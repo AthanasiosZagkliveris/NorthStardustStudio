@@ -61,15 +61,15 @@ By place, the median is 245 characters in a tile dialog, 74 on a floating card (
 
 ### 3.2 The structure of the "i" of a field or question
 
-In this order; a point that has nothing to say is left out.
+In the order of section 8 (owner, 2026-12-15, which replaces the order written here on 2026-11-01); a point that has nothing to say is left out.
 
-| # | Point | What it holds | Example |
+| # | Group (section 8) | What it holds | Example |
 |---|---|---|---|
-| 1 | **What it asks** | One sentence: what the question is for, in the user's words (or the owner's prompt) | "How steady their pay is." |
-| 2 | **How to answer** | The rule of the control and what to do when it does not fit | "Choose up to three." / "If they are in more than one place, make another Segment." |
-| 3 | **What it changes now** | One line, only where the answer changes what the user sees | "The age groups offered follow the life stage chosen in Positioning." |
-| 4 | **Option notes** | One line per option that needs one, "Option: meaning", at most six; the ranges, examples and brackets taken out of the options | "Direct Buyers: purchasing exclusively for their own personal use." |
-| 5 | **Source** | Last, only where the idea or a figure rests on evidence: "Based on: …" (the reference id, Research 1) | "Based on: the buying-centre roles of Webster and Wind (1972)." |
+| 1 | **Helpful app information** | What the question is for, in the user's words (or the owner's prompt); the option notes, one line per option that needs one, "Option: meaning", at most six | "How steady their pay is." / "Direct Buyers: purchasing exclusively for their own personal use." |
+| 2 | **From previous parts** | What the place shows or uses that was answered before it | "The age groups offered follow the life stage chosen in Positioning." |
+| 3 | **From following parts** | One line on what the answer starts or changes further on, where the user can see it | "Your choice starts the ratings on Body Language." |
+| 4 | **Instructions** | The rule of the control and what to do when it does not fit; what 1 and 5 mean on a rating | "Choose up to three." / "1 = Weak, 5 = Strong." |
+| 5 | **References** | Last, only where the idea or a figure rests on evidence: its Harvard in-text citation | "Based on: the buying-centre roles (Webster and Wind, 1972)." |
 
 ### 3.3 The "i" of each kind of place
 
@@ -165,4 +165,16 @@ Places it covers today (2026-12-13): the App Guide (Back, the Capabilities' arro
 ## 7. The warning mark: a red "!" (owner, 2026-12-14)
 
 Owner, 2026-12-14 11:5x UTC+2: "let's create a new control/icon. a red exclamation mark, and by clicking the user could read the warning". A figure that is allowed but needs the founder's attention carries a red "!" in place of the "i": the same control (`InfoNote` with `tone="warning"`), the same size, place and press area, drawn in the danger tokens (`--line-danger`, `--text-danger`; pressed or open, filled with `--bg-danger`). It opens a note like any "i": what the figure is, why it needs attention, the figure it is compared with and its source. It never blocks, and a figure the app holds to a rule (a floor it cannot go under) takes an ordinary "i": nothing is wrong. Its name for assistive technology is the label followed by ": warning". The first use: a Staff card's pay between the lowest legal minimum wage and the adult rate (Questions 20 s19).
+
+## 8. The order of an "i" (owner, 2026-12-15)
+
+The owner's words: *"The i - information should be restructured. It currently contains: Helpful information; Information extracted by the user's options and inputs in previous or following parts; How to use / what to do / instructions; References. Lets place them in a logical and reasonable order. 1. Helpful app information, 2. Helpful information extracted from previous parts, 3. Helpful information extracted from following parts, 4. Instructions, 5. References. If an i have many of this information, it could be divided by hairlines. If there are key points (values, text), it could be used bold style (with the text spacing). References that are related to countries' laws should have those references. References always follow Harvard's style. In the i, they should look like the in-text citations, with an internal link to the related reference on the specific page in the Handbook."*
+
+1. **Five groups, always in this order**: (1) helpful app information (what the place is for, what a word or an option means, a formula), (2) from previous parts (what the place shows or uses that was answered before it, on this page or another, and the links to where that was answered), (3) from following parts (what this answer starts, fills or changes further on), (4) instructions (what to do here: the standard phrases of 3.4, what 1 and 5 mean), (5) references. A group with nothing in it is left out; inside a group the points keep the order they were written in.
+2. **A hairline between two groups** (`.info-note-rule`: the divider's 12/1/12, 12px clear, a 1px line in `--line-rule`, 12px clear; Design 2, the dividers). A note of one group has none.
+3. **Key values bold**: an amount of money, a share (%), a figure with its unit (months, hours, KB ...) and words its writer marks `**so**` are drawn bold at the bold tracking of section 5 (700, 5%), the line spacing unchanged. Bold names a point or a value, never a whole sentence (section 5, item 2).
+4. **References as Harvard in-text citations**: a reference reads as its in-text citation, "(Moore, 2014)", "(HM Revenue & Customs, 2025)", and that citation is the link that opens the Handbook's References at the full reference (`Citation`, `openWorkbook` with the reference's id). The full Harvard reference is written once, on the References page (Research 1). A "Based on:" line names its works with `{sourceId}` in its words, each drawn as its citation; every work it cites is in `Sources.ts`.
+5. **A law cites the law of each country**: a point that states what a law asks or a figure the law sets (a threshold, a rate, a minimum, a right) cites that country's law or its official guidance, for each country the place can show (the Legal Entity's country picks the one shown); Research 25 owns the register of these figures.
+6. **One part says it**: `InfoNote` draws every note in this order; `infoGroups.ts` (`groupOf`) reads a point's group from its words by the standard phrases (an instruction starts with the control's verb: Choose, Select, Tick, Type, Add ...; a previous part reads "From your ...", "... chosen in ..."; a following part "starts ...", "then shows ...", "in the Business Plan"), and a point whose words would mislead it names its group (`inGroup(group, text)`); a citation and a "Based on:" line are references; a link to where something is answered is a previous part. Each drawn group carries `data-info-group`, which the walk of Interface 8 reads.
+7. **The check**: `src/components/interview/fields/InfoNote.test.tsx` (the order, the hairlines, the bold values, the citation link) and `src/components/interview/fields/infoGroups.test.ts` (each standard phrase in its group).
 

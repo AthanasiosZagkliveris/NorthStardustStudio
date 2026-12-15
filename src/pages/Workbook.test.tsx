@@ -201,7 +201,8 @@ describe("the Glossary's titles", () => {
     it("carry an i with what the page is and how to read it, at most three points of 160 characters", () => {
         open();
         fireEvent.click(screen.getByRole("button", { name: "Glossary: what this means" }));
-        expect(screen.getByText(/^App terms, in blue: the app's own words/)).toBeTruthy();
+        // (The option's name before its colon is drawn bold, its own element: the point is read whole, Interface 9 s8.)
+        expect([...document.querySelectorAll(".info-note-panel li, .info-note-panel p")].some(node => /^App terms, in blue: the app's own words/.test(node.textContent ?? ""))).toBe(true);
         cleanup();
         openHandbook("References");
         fireEvent.click(screen.getByRole("button", { name: "References: what this means" }));

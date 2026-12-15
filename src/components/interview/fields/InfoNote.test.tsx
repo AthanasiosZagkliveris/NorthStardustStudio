@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 
-import { harvardReference, SOURCES } from "../../../framework/engine/Sources";
+import { MemoryRouter } from "react-router-dom";
+
+import { harvardCitation, SOURCES } from "../../../framework/engine/Sources";
 
 import InfoNote, { InfoText } from "./InfoNote";
 
@@ -27,13 +29,58 @@ describe("InfoNote", () => {
         expect(screen.getByText("Formula:")).toBeTruthy();
         expect(screen.getByText("Sales / month = Prospects × Qualified% × Buy%")).toBeTruthy();
 
-        // The full Harvard reference, its address the link.
-        expect(document.querySelector(".harvard-reference")?.textContent).toBe(harvardReference(SOURCES.breakEvenPoint));
-        expect(document.querySelector(".harvard-reference cite.harvard-reference-title")?.textContent).toBe("Calculate your startup costs: break-even point");
-        const link = screen.getByRole("link", { name: SOURCES.breakEvenPoint.url });
-        expect(link.getAttribute("href")).toBe(SOURCES.breakEvenPoint.url);
-        expect(link.getAttribute("target")).toBe("_blank");
-        expect(link.getAttribute("rel")).toBe("noreferrer");
+        // The reference as its Harvard in-text citation (owner, 2026-12-15); its full reference is on the Handbook's References page.
+        expect(document.querySelector(".info-note-citation")?.textContent).toBe(harvardCitation(SOURCES.breakEvenPoint));
+        expect(document.querySelector(".harvard-reference")).toBeNull();
+
+    });
+
+    it("draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)", () => {
+
+        render(
+            <InfoNote
+                label="Price"
+                fullList
+                points={[
+                    "Based on: the full cost {breakEvenPoint}.",
+                    "Choose the price customers pay.",
+                    "The price then shows in the Business Plan.",
+                    "From your Offerings on Foundation & Engagement: £1,500 a month.",
+                    "What one sale brings in, 20% of it kept."
+                ]}
+            />
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Price: what this means" }));
+
+        const groups = [...document.querySelectorAll("[data-info-group]")].map(node => node.getAttribute("data-info-group"));
+        expect(groups).toEqual(["app", "before", "after", "how", "references"]);
+        expect(document.querySelectorAll(".info-note-rule")).toHaveLength(4);
+        expect([...document.querySelectorAll(".info-note-key")].map(node => node.textContent)).toEqual(["20%", "£1,500"]);
+        expect(document.querySelector("[data-info-group=references] .info-note-citation")?.textContent).toBe(harvardCitation(SOURCES.breakEvenPoint));
+
+    });
+
+    it("draws an option's name before its colon bold", () => {
+
+        render(<InfoNote label="Buyer" points={["What the buyer buys for.", "Direct Buyers: purchasing for their own use."]} />);
+        fireEvent.click(screen.getByRole("button", { name: "Buyer: what this means" }));
+        expect([...document.querySelectorAll(".info-note-point-title")].map(node => node.textContent)).toEqual(["Direct Buyers:"]);
+
+    });
+
+    it("opens the reference in the Handbook from its citation", () => {
+
+        render(
+            <MemoryRouter>
+                <InfoNote label="Rate" points={["A rate.", { title: "Source", source: SOURCES.breakEvenPoint }]} />
+            </MemoryRouter>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Rate: what this means" }));
+
+        const citation = screen.getByRole("button", { name: harvardCitation(SOURCES.breakEvenPoint) });
+        expect(citation.getAttribute("data-reference")).toBe("breakEvenPoint");
 
     });
 

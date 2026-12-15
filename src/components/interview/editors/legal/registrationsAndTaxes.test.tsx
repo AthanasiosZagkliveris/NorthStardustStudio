@@ -227,14 +227,15 @@ describe("LegalEntityEditor VAT note", () => {
         return <LegalEntityEditor value={value} onChange={setValue} />;
     }
 
-    it("explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source", () => {
+    it("explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source cited", () => {
         render(<Vat country="GB" />);
         const row = document.querySelector(".legal-entity-tax-row")!;
         const note = row.querySelector(".info-note")!;
         expect(note.closest("label")).toBeNull();
         fireEvent.click(note.querySelector("button")!);
         expect(document.body.textContent).toContain("£90,000");
-        expect(document.querySelector('a[href*="vat-registration"]')).toBeTruthy();
+        // (Its GOV.UK source as its in-text citation, the link to the reference in the Handbook: owner, 2026-12-15.)
+        expect(document.querySelector(".info-note-citation")?.textContent).toMatch(/^\(HM Revenue & Customs, \d{4}\)$|^\([^)]+, [^)]+\)$/);
         expect(document.body.textContent).toContain("excluding VAT");
     });
 
