@@ -173,7 +173,7 @@ Every rule of how the app looks, in one place: the map of who owns which rule (1
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [08-design/01-design-system-map.md](08-design/01-design-system-map.md) | index | The design system: for each kind of design fact (tokens, text sizes, part sizes, components, layout, reactions, checks, history), the one document that owns it. | 2026-12-14 |
-| [08-design/02-layout-rules.md](08-design/02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-15 |
+| [08-design/02-layout-rules.md](08-design/02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-14 |
 | [08-design/03-layout-assets.md](08-design/03-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-14 |
 | [08-design/04-shared-components.md](08-design/04-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-12-14 |
 | [08-design/05-colours.md](08-design/05-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-14 |

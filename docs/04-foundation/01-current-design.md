@@ -202,7 +202,7 @@ Tile dialogs (`SectionTiles.tsx`): header with a trail and Back (`DialogHeading`
 | Order number | `CardNumber.tsx` |
 | Remove × | `BusinessRemove`, `.strategy-box-remove`, `removal-marks`; contract `src/library/assets/removeX.ts` |
 | Link symbol and dots | `LinkSymbol`, `Dots` and `SYMBOLS` (`CardTile.tsx`), `ActionMarkers.tsx` |
-| The mark icons | `MarkIcon` (`ActionMarkers.tsx`): one set, Tabler's 24px outline icons with 2px round strokes, drawn inline: **link** and **tag**. (The responsible mark, a person with a tick after a founder's link, was taken away on 2026-11-20, owner 18:35 UTC+2: the Links filter's "Responsible" shows it.) |
+| The mark icons | `MarkIcon` (`ActionMarkers.tsx`): one set, Tabler's 24px outline icons with 2px round strokes, drawn inline: **link**, and the Finance System's **$** (its 20px drawing, `17-finance.svg`) on an action linked to a resource, in place of the tag (owner, 2026-12-15: "replace this symbol with the $ one (use the one from the finance system)"). (The responsible mark, a person with a tick after a founder's link, was taken away on 2026-11-20, owner 18:35 UTC+2: the Links filter's "Responsible" shows it.) |
 | Dates | `DateCellInput` |
 | Status | `status-shape.css`, `ResourceStatuses` |
 | Quantity, price, groups | `BusinessField`, `BusinessGroup` |
