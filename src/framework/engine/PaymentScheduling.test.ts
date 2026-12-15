@@ -152,9 +152,9 @@ describe("the forecast with a payment plan", () => {
 
     it("counts the whole cost in the month of the Start date, and the cash on the plan's dates", () => {
         const forecast = run({ startDate: "2027-05-10", endDate: "2027-08-10", paymentPlan: plan("deposit-balance", [{ percent: "50" }, { percent: "50" }]) });
-        const expense = row(forecast, "profitAndLoss", "Outsourced services")!.values;
+        const expense = row(forecast, "profitAndLoss", "Advertising and marketing")!.values;
         expect(expense[4]).toBe(2000);
-        const cash = row(forecast, "cashFlow", "Outsourced services")!.values;
+        const cash = row(forecast, "cashFlow", "Advertising and marketing")!.values;
         expect([cash[4], cash[7]]).toEqual([-1000, -1000]);
     });
 
