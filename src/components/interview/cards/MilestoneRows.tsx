@@ -14,13 +14,15 @@ export interface Milestone {
     title: string;
 }
 
-export default function MilestoneRows<Row extends Milestone>({ what, rows, placeholder, disabled, maxRows = 20, onTitle, onAdd, onRemove, values }: {
+export default function MilestoneRows<Row extends Milestone>({ what, rows, placeholder, disabled, maxRows = 20, noun = "milestone", onTitle, onAdd, onRemove, values }: {
     /** Whose milestones, for the cells' names ("Website build", "Hackney Growth Grant"). */
     what: string;
     rows: readonly Row[];
     placeholder: string;
     disabled?: boolean;
     maxRows?: number;
+    /** What one row is, in its cells' names and its "+": "milestone", or "price option" (a Revenue stream's price options). */
+    noun?: string;
     onTitle: (id: string, title: string) => void;
     onAdd: () => void;
     onRemove: (id: string) => void;
@@ -30,7 +32,7 @@ export default function MilestoneRows<Row extends Milestone>({ what, rows, place
     return (
         <>
             {rows.flatMap((row, at) => {
-                const label = what + " milestone " + (at + 1);
+                const label = what + " " + noun + " " + (at + 1);
                 return [
                     <div className="business-capability-plan-row business-capability-plan-stage business-capability-plan-row-numbered" key={row.id + ":stage"}>
                         <span className="business-capability-plan-order">{(at + 1) + "."}</span>
@@ -45,8 +47,8 @@ export default function MilestoneRows<Row extends Milestone>({ what, rows, place
                         {at === 0
                             ? (
                                 <AddButton shape="box" small
-                                    aria-label={"Add milestone to " + what}
-                                    title="Add milestone"
+                                    aria-label={"Add " + noun + " to " + what}
+                                    title={"Add " + noun}
                                     disabled={disabled || rows.length >= maxRows}
                                     onClick={onAdd}
                                 />

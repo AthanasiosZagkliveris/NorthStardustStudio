@@ -247,8 +247,17 @@ Age is not used to pick a channel by rule (section 11.4). The channel categories
 
 **Not built:** D1 "What is this estimate based on?" (a dropdown per source) was proposed here and never built: the Basis note carries it. The cost per customer per channel (below) waits: the Channel Costs tile it was to stand on is gone (Channels specification, "As built, 19:54").
 
-**Proposed 2026-12-15 (awaiting the owner):** the sources made by route to a sale, so no source is made that can only stay at 0, in the proposal "Financials, Channels and Expected Sales" of 2026-12-15; nothing changes before the owner decides.
+**Approved 2026-12-15 (owner, 10:03 UTC: "Yes"; the proposal "Financials, Channels and Expected Sales"): sources by route to a sale.** No source is made that can only stay at 0. Replaces the "As built" rules above as each part is built; the figures each source asks are in Questions 18, section 3.
 
+- **One first source for each Offering, by how it is bought** (C1). *Bought where people come* (an Online Store, a shop, a stall, a marketplace) → **Visitors**. *Bought by enquiry* → **Sales funnel**: an Offering paid per project (O3), or a Segment whose buying needs approval (`authorise`: a manager, several departments). *By tender* (`authorise` procurement, or I3 B2G) → **Contracts or tenders**. Bought where people come, by Profiles who try first (D1, `funnelIsTrial`) → **Sales funnel** with its Tried it step (R3).
+- **Never a second first source.** Where the Offering already holds one (made before, or typed by the founder, or After another Offering below), the app makes no other: the new channels join it.
+- **The other channels feed it** (C2): a Discover channel, a referral channel bringing followers, or (bought by enquiry) an event or a shop, is listed in the first source's Channels That Bring Them, not made a source of its own.
+- **Referrals** only where the Offering is bought by enquiry and a Referral & Affiliates channel serves it (C3), and not where its first source is After another Offering.
+- **Repeat customers** as now (one-off Offerings bought out of habit or kept up after the sale), worked out from the customers the other sources win (C4, `demandResult`'s base).
+- **After another Offering** (C5): the founder adds it; its customers come from another Offering's sales.
+- **Capacity** (R7): the founder adds it for an Offering limited by places, chairs or hours.
+- **A made source no longer made** (its rule no longer applies) goes while untouched, as a made channel does; one with a figure or a basis stays.
+- **A source at 0** shows "Adds no sales" under its figure, with its x (C6).
 `demand.channelIds` is finally read: spend on a channel divided by the customers its row brings gives the **cost per customer** shown in the Channel Costs tile. The app proposes **no default conversion percentage and no sales-cycle length** (11.6).
 
 **An Offering not ready to sell (Questions 5 #79, as built).** Where the Offering's O2 is an idea or being built, the Demand card says so in place of its sales: "This Offering is still an idea. Its sales start once it is ready." or "This Offering is still being built. Its sales start once it is ready." (`DemandCapacity.ts`: `NOT_READY_NOTES`).

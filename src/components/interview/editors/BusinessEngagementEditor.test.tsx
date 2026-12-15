@@ -721,6 +721,8 @@ describe("a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15
         };
         // (A walk-in source: the places, not the website. Saved, the one Visitors source takes the kind's channels, listed: owner, 2026-11-16 20:29.)
         expect(channels).toBeTypeOf("function");
+        // (Channels That Bring Them opens folded: owner, 2026-12-15.)
+        fireEvent.click(screen.getByRole("button", { name: /^Maximise Channels That Bring Them/ }));
         const card = document.querySelector(".floating-card-host")?.textContent ?? "";
         expect(card).toContain("Studio");
         expect(card).not.toContain("Main Website");

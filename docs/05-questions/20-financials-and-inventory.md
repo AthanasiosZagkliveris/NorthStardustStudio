@@ -231,7 +231,7 @@ The app knows how much price matters and how customers pay; it holds no amount: 
 - **Placed (owner, 2026-11-17 07:16: "Yes to all"):** asked on the Competitor card, since it describes the competitor; the Revenue & Pricing section shows it beside the price as a record.
 
 - **Label:** What do they charge for a similar offer?
-- **Control:** an amount range (From, To) in the organisation's currency (no "per" line and no "Not known yet" tick: owner, 2026-12-09, round 3).
+- **Control:** an amount range (From, To) in the organisation's currency, and Per (owner, 2026-12-15, superseding round 3's "no per line"; Questions 14, K15); no "Not known yet" tick (owner, 2026-12-09, round 3). Beside a stream's price only ranges per the same unit count.
 - **"i":**
   - The price range customers see today. It helps you place your own price.
   - Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method*.
@@ -277,6 +277,17 @@ In each Revenue Stream's This Offering's Economics, beside the Price tile (`pric
 - **What to change**, at most three notes under the tiles, never blocking: the founders' delivery hours full, the Offerings by what one delivery hour of each earns, the most first ("give the hours to the first, and add hours as its sales are confirmed"; `rankedByEarnedAnHour`, CIMA BA2 limiting factor analysis; owner, 2026-12-14 07:40 UTC+2, point 3); delivery hours short of what the expected sales need ("add hours, someone paid by the hour, or raise the price"); sales needed above expected (the sustainable price, or the largest costs on Costs); a sustainable price above what the competitors charge (lower the largest costs, sell more, or set it apart).
 - **The other price factors the answers hold** (owner, 07:34 UTC+2: "Check, if there are other extra factors that could influence the offering's price"; OpenStax, the five Cs of pricing; LibreTexts, factors that affect pricing decisions): a Segment whose household income is low or lower-middle (1 or 2) keeps the range out of the market's upper third (the customers' ability to pay); said in the suggested price's "i", never counted: a charge made again and again (O3: subscription, retainer, rent, licence) is compared with competitors' prices for the same period; an Offering not on sale yet (O2: idea, being built, trial) has an introductory price that must still reach the sustainable price; growing competitors (K4 4 or 5); the economy rated a threat to them (K9 1 or 2); prices kept without VAT (Financial Foundation's VAT basis) against consumer prices that usually include it. Channel fees are already in the direct cost; alternatives (substitutes) already count in the market.
 - Not counted (they cannot be worked out offline without guessing): price elasticity (it needs real sales at several prices or a customer survey), economic conditions (no live data offline), law (by country, the founder's own check).
+
+### 12.5 A price never under its full cost (2026-12-15)
+
+Asked (owner, 2026-12-15 11:02 UTC+2): "I have said price cannot be lower that its cost, it should change automatically." Superseding 12.4's "nothing is written into the price" for the floor alone:
+
+- **Typed under it:** a Price, or a price option, left under its floor -- the full cost of one sale (Cost of each Offering, 15.2) less the delivery charge the price counts -- is raised to it, to the penny above, when the cell is left (`raisedPrice` in `priceRange.ts`). The Price's "i" says the floor and that it is raised.
+- **A cost rises over it:** when a cost moves the full cost over a price already typed (a hire, a dearer material), the price rises to it by itself, while the Revenue page is open. Only where the running costs are shared by delivery hours: shared by revenue, the full cost moves with the price itself, so there it is raised only when typed.
+- With price options, each option is raised to the floor and the Price stays their average.
+- The suggested range above the floor (12.4) is still a guide: nothing above the floor is written.
+- Checks: `priceRange.test.ts` (raisedPrice), `FundsBlock.test.tsx` (Lumen's Homeware at £180 rises by itself; the Trade Collection's £90 stands).
+- Lumen's prices were raised to stand over their full cost with the apprentice paid: Homeware Collection £225 (was £180), Trade Collection £90 (was £68).
 
 ## 13. The Financials chapter: one proposal for the page (2026-11-20)
 
@@ -571,3 +582,11 @@ The Funding dialog ends with a titled section, "What Funders Check": a figure ti
 - **One combined change:** where the cash runs out and no single change (prices, sales or costs) within reach keeps it above zero, the Costs dialog's notes give the smallest same step on all three together: "prices up N%, sales up N% and costs down N%" (`together` in whatItWouldTake.ts). Where one change is enough, nothing more shows. Still at most three notes.
 - **Sources equal uses** is the Funding Gap (Total Funding Need less the money recorded), already on the Funding tile and the Cash to break even tile; no second figure.
 - **An investor's check** is not added: no official source sets a number an investor asks of a plan; break even is already a key figure.
+## 29. Price options (owner's pick 2026-12-15 09:32 UTC+2: the price proposal "How a price is shaped: five scenarios", P4)
+
+- **What:** one Offering's price may hold up to three options (`MAX_PRICE_OPTIONS`), each a name, a price and its share of the sales: software tiers (Starter 70%, Pro 30%), a clinic's first visit and follow-up, a block of sessions. No option: one price, as before. No new question to an Offering.
+- **The card:** "+ Add Price Option" under Price makes two options, the first with the price already typed and 100%. The options are drawn on the Payment Plan's milestone rows (`MilestoneRows`, noun "price option"): the name with the "+" or the x, then its price and its share in the plan's amount and percent columns; the Total under the shares, in the alarm's colour until 100%. Down to one option, the options go and its price is the price.
+- **One price for every figure:** with options, the Price cell is worked out, not typed: their average by share, out of the shares given (`optionsAverage`), kept as the stream's price, so the forecast, the economics and the documents read one price. Its "i" says so.
+- **Against competitors:** each priced option has its own line under the competitors' range: below, within or above what competitors charge per the same unit (s12.2).
+- **Documents:** the Business Plan's Expected Sales lists each Offering's options under the table, as the card holds them (`optionsSentence`): "Its price is the average of its options: Starter £8.00 for 70% of the sales, Pro £14.00 for 30%."
+- Checks: `FinancialModel.test.ts` (average, three at most, words), `FinancialEditors.test.tsx` (two options, the average, back to one price).

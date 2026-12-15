@@ -2719,10 +2719,11 @@ export function measureFloatedCardGrid() {
         .filter(node => shown(node) && node !== name && !name?.contains(node) && !node.parentElement.closest(".date-cell, .month-picker-trigger, .option-picker-trigger, .numbered-list") && !node.closest(".brand-hex-cell, .card-head, .strategy-box-head, .rating-scale-group-list"))
         // (Rows that keep their own layout, as before the grid (owner, 2026-12-10: "Why did you change the From To?", "This section was very nice placed all these
         // information horizontally next to each other!"): a Competitor's or an Offering's Type and price range, a cost row, a founder's pairs. Their own rows:
-        // floated-rows-one-line, range-cells-aligned, picker-options-whole.)
+        // floated-rows-one-line, range-cells-aligned, picker-options-whole. A Competitor's Per, Unit Name and How Often under its range (the price proposal's P1)
+        // are the range's own rows, their cells from its label column: card-cells-one-edge.)
         // (A Relationship Type's stage table keeps its own columns, each at least its heading (owner, 2026-12-10, "Adjust the columns so the journey stage i
         // could fit in a single row"; Design 2 s11, "The Customer Relationship table keeps its own columns"): row relationship-heads-one-row.)
-        .filter(node => !node.closest(".business-demand-range, .business-field-run-compact, .business-capability-cost-row, .business-founder-grid, .business-relationship-stage-row"));
+        .filter(node => !node.closest(".business-demand-range, .business-demand-per, .business-field-run-compact, .business-capability-cost-row, .business-founder-grid, .business-relationship-stage-row"));
     // (A rated group's two lists side by side (a Competitor's strengths and weaknesses) are the rating group's own two halves, not rows of the grid.)
     const labels = [...card.querySelectorAll(".field-label, .business-foundation-label-info, .info-note-button, label")].filter(shown);
     // (A label cut by its column -- its "i" hidden under the cell, owner 2026-12-09 -- is covered as surely as one a cell stands on.)
@@ -2966,6 +2967,9 @@ export function measureTextSizes() {
             // (A dialog's title in a band's box (a Mission & Vision part on a tablet or laptop, in capitals as every dialog title since 2026-12-09) is a dialog
             // title, not a band: acts.mjs's rule. On a phone such a part is a section band, in mixed case.)
             if (purpose === "item" && node.closest('[data-part~="dialog-title"]') && (!phone || getComputedStyle(node).textTransform !== "uppercase")) continue;
+            // (A dialog's tile titles on a phone take the small step (owner, 2026-12-15: "I prefer the smaller text, use that one on mobiles, for the in dialogue
+            // card tiles"): row dialog-tile-titles-item-size checks them.)
+            if (purpose === "item" && phone && node.matches(".section-tile-title") && node.closest(".section-tile-dialog")) continue;
             if (node.matches(":is(.section-band, .section-band-stacked) *") && ![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) continue;
             const size = parseFloat(getComputedStyle(node).fontSize);
             // (A chapter heading too long for its frame steps down 2px at a time to 18px, on one line (fitHeading; Design 2 s4, "Text sizes by screen group", Rules).)
@@ -4904,23 +4908,31 @@ export function measureCardFrame(root) {
     return found;
 }
 
-/** EVERY DIALOG TILE TITLE IS THE ITEM STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; Design 2 s8,
- *  "Tile anatomy"): in the topmost dialog drawn with words (not its symbols), every tile title stands at --font-item, never the small step. */
+/** A DIALOG'S TILE TITLES ARE ONE SIZE: THE ITEM STEP, OR THE SMALL STEP ALL TOGETHER WHERE ONE DOES NOT FIT, AND THE SMALL STEP ON A PHONE (owner, 2026-12-15:
+ *  "DIGITAL INFRASTRUCTUR / E" at a laptop; "I prefer the smaller text, use that one on mobiles, for the in dialogue card tiles"; Design 2 s8, "Tile anatomy"): in the
+ *  topmost dialog, the words of every tile title as drawn (over a symbol, in their own span) stand at --font-small on a phone, else at --font-item, or at
+ *  --font-small on every tile where TileTitle found one that does not fit (data-title-small). */
 export function measureDialogTileItemSize() {
     // (A type table step as drawn here (Design 2 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
     const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
-    if (!dialog || dialog.hasAttribute("data-title-symbols")) {
+    if (!dialog) {
         return [];
     }
+    const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+    const small = stepSize("--font-small");
     const item = stepSize("--font-item");
+    const tiles = [...dialog.querySelectorAll(phone ? ".section-tile" : ".section-tile:not(.card-tile)")].filter(tile => tile.closest(".section-tile-dialog") === dialog);
+    const anySmall = tiles.some(tile => tile.hasAttribute("data-title-small"));
+    const want = phone || anySmall ? small : item;
     const out = [];
-    for (const tile of dialog.querySelectorAll(".section-tile:not(.card-tile)")) {
+    for (const tile of tiles) {
         const title = tile.querySelector(":scope > .section-tile-title");
-        if (!title || !title.getClientRects().length || tile.closest(".section-tile-dialog") !== dialog) continue;
-        const size = parseFloat(getComputedStyle(title).fontSize);
-        if (Math.abs(size - item) > 0.1) {
-            out.push({ rule: "a dialog's tile titles are the item step", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, the item step " + item + "px" });
+        if (!title || !title.getClientRects().length || !title.textContent.trim()) continue;
+        const words = title.querySelector(":scope > :is(.section-tile-title-named, .section-tile-title-lines)") ?? title;
+        const size = parseFloat(getComputedStyle(words).fontSize);
+        if (Math.abs(size - want) > 0.1) {
+            out.push({ rule: "a dialog's tile titles are the item step, the small step together where one does not fit, the small step on a phone", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, wanted " + want + "px" + (phone ? " (a phone)" : anySmall ? " (one title does not fit)" : "") });
         }
     }
     return out;
@@ -5576,6 +5588,23 @@ export function measureEmptyTileBand() {
         }
     }
     return found;
+}
+
+/** A DIALOG'S TITLE IS BOLD ON A PHONE (owner, 2026-12-15, a category's Resources dialog: "RESOURCES" regular beside the other dialogs' bold titles; Design 2 s10,
+ *  "The dialog header"): the one name a phone shows beside the Back arrow is drawn bold, also where it is a link back to the dialog's first view. */
+export function measurePhoneDialogTitleBold() {
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const out = [];
+    for (const line of document.querySelectorAll(".dialog-heading-line")) {
+        const names = [...line.querySelectorAll(".dialog-heading-title, .dialog-heading-sub")].filter(shown);
+        for (const name of names) {
+            const weight = Number(getComputedStyle(name).fontWeight);
+            if (weight < 600) {
+                out.push({ rule: "a dialog's title is bold on a phone", detail: (name.textContent ?? "").trim().slice(0, 40) + ": weight " + weight });
+            }
+        }
+    }
+    return out;
 }
 
 /** ONE TOP BAND HEIGHT ON A PHONE (owner, 2026-12-13 08:38 UTC+2, the Identity System page beside the Mission & Vision dialog: "Why bands have different

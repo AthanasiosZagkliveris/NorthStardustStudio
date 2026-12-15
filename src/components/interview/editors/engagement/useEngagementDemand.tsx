@@ -406,6 +406,8 @@ export function useEngagementDemand(earlier: Earlier) {
                             {
                                 key: "channels",
                                 title: "Channels That Bring Them",
+                                // (Folded until opened, its ▷ before the title (owner, 2026-12-15: "Add a folded arrow, and fold that part").)
+                                fold: sectionFold("source-channels-" + source.id, "Channels That Bring Them", true),
                                 bands: sourceChannels.length > 0
                                     ? sourceChannels.map(channel => (
                                         <SourceNote key={channel.id}>

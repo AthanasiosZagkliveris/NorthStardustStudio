@@ -3842,6 +3842,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+        /* (A competitor's Per, Unit Name and How Often under From and To (the price proposal's P1): their cells start where From's does, the card's own label
+           column (OneLabelColumn), not the phone's wider one; Design 2 s11, "A card's cells start at one left edge"; walk row card-cells-one-edge.) */
+        .floating-card-host .business-demand-per {
+
+        --card-label-col: var(--card-own-label-col, auto);
+
+    }
+
     /* (A card's Links row (owner, 07:39: "Fix the alignment"): its fold arrow, "Links", the "i" and the count "0/9" from one top, so their words share a line; the funnel at the row's
        end on its centre line.) */
 
