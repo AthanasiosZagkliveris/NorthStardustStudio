@@ -13,7 +13,8 @@ import type { LegalEntityValue, StrategyMonthValue } from "../../../framework/en
 import { jurisdictionProfile } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 
 import { settingAnchor } from "../../menu/settingsIndex.ts";
-import InfoNote from "../fields/InfoNote.tsx";
+import InfoNote, { type InfoPoint } from "../fields/InfoNote.tsx";
+import { lawReference } from "../../../framework/engine/legal/LawSources.ts";
 import { NUMBER_LIMITS, limitedNumberText } from "../fields/numberInput.ts";
 import OptionPicker from "../fields/OptionPicker.tsx";
 
@@ -45,7 +46,7 @@ export default function FinancialPlanSettings({
 
     // (The field bands' run, every second row at the field step, as every Global Settings section draws it: GlobalSettings.tsx, "THE FIELD BANDS' RUN".)
     let bandAt = 0;
-    const row = (label: string, hint: string[], control: React.ReactNode, alarm = "") => (
+    const row = (label: string, hint: InfoPoint[], control: React.ReactNode, alarm = "") => (
         <div className="settings-field" data-band={bandAt++ % 2 === 1 ? "on" : undefined} data-anchor={settingAnchor(label)}>
             <FieldLabel className="settings-label">
                 <LabelWords text={label}><InfoNote label={label} points={hint} /></LabelWords>
@@ -104,7 +105,8 @@ export default function FinancialPlanSettings({
 
             {row(
                 "Income Tax",
-                ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate; ask your accountant."],
+                ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate; ask your accountant.",
+                    ...lawReference("income-tax", legalEntity.organisation.country)],
                 <OptionPicker
                     hug
                     keepWidth

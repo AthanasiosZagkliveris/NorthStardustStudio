@@ -1407,6 +1407,124 @@ export const SOURCES = {
         publisher: "U.S. Small Business Administration",
         url: "https://www.sba.gov/sites/sbagov/files/2021-07/Information%20Notice%205000-813332_SBA%20Form%20413%20Updated%20and%20Issued-508.pdf",
         checked: "2026-12-15"
+    },
+
+    // (THE COUNTRY LAW OF AN "i" (Interface 9 s8 item 5; owner, 2026-12-15): who pays tax on a business's profit, and what an employer adds to pay, by country.)
+    ukBusinessStructures: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Set up a business",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/business-legal-structures",
+        checked: "2026-12-15"
+    },
+
+    ieWhatIsABusiness: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "What is a business?",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/starting-a-business/what-is-a-business/index.aspx",
+        checked: "2026-12-15"
+    },
+
+    usSingleMemberLlc: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Single member limited liability companies",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies",
+        checked: "2026-12-15"
+    },
+
+    caSoleProprietorship: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Sole proprietorship",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/setting-your-business/sole-proprietorship.html",
+        checked: "2026-12-15"
+    },
+
+    auBusinessStructuresTax: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Business structures: key tax obligations",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/business-structures-key-tax-obligations",
+        checked: "2026-12-15"
+    },
+
+    nzBusinessTaxRates: {
+        authors: ["Inland Revenue"],
+        year: "2024",
+        title: "Tax rates for businesses",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/tax-rates-for-businesses",
+        checked: "2026-12-15"
+    },
+
+    ukEmployerRates: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Rates and thresholds for employers 2026 to 2027",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        checked: "2026-12-15"
+    },
+
+    iePrsiClassA: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "PRSI Class A rates",
+        publisher: "Government of Ireland",
+        url: "https://www.gov.ie/en/publication/ffa563-prsi-class-a-rates",
+        checked: "2026-12-15"
+    },
+
+    usEmployersTaxGuide: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Publication 15 (2026), (Circular E), Employer's Tax Guide",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/publications/p15",
+        checked: "2026-12-15"
+    },
+
+    usStateUiContacts: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "Contacts for State UI Tax Information and Assistance",
+        publisher: "Employment and Training Administration",
+        url: "https://oui.doleta.gov/unemploy/agencies.asp",
+        checked: "2026-12-15"
+    },
+
+    caPayrollGuide: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Employers' guide: payroll deductions and remittances (T4001)",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4001/employers-guide-payroll-deductions-remittances.html",
+        checked: "2026-12-15"
+    },
+
+    auSuperGuarantee: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Super guarantee",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+        checked: "2026-12-15"
+    },
+
+    nzKiwiSaverEmployer: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Employer contributions to KiwiSaver schemes and complying funds",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/kiwisaver/kiwisaver-for-employers/contributions-and-deductions/employer-contributions-to-kiwisaver-and-complying-funds",
+        checked: "2026-12-15"
     }
 
 } satisfies Record<string, Source>;
