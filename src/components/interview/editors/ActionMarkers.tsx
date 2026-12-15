@@ -8,7 +8,7 @@ import { consumeKey } from "../fields/consumeKey.ts";
     is tied to with up to two small symbols under its x:
 
       - SHARED (placed in more than one row): a link symbol.
-      - LINKED TO A RESOURCE: a tag symbol.
+      - LINKED TO A RESOURCE: the Finance System's $ (owner, 2026-12-15).
 
     The SHAPE says the kind of tie, the COLOUR says which one: each shared
     action has a colour of its own (a cool palette) and each resource one
@@ -40,9 +40,9 @@ export type ActionIsolation =
     | { kind: "resource"; segmentId: string; resourceIds: readonly string[]; fromActionId?: string }
     | null;
 
-/* Tabler's "link" and "tag" (24px, 2px strokes), drawn inline: the
+/* Tabler's "link" (24px, 2px strokes) and the Finance System's $, drawn inline: the
    app has no icon library, and its x is drawn the same way (Foundation 1, "The mark icons"). */
-export function MarkIcon({ kind, size = 16 }: { kind: "link" | "tag"; size?: number }) {
+export function MarkIcon({ kind, size = 16 }: { kind: "link" | "money"; size?: number }) {
     return (
         <svg
             className="action-mark-icon"
@@ -66,10 +66,9 @@ export function MarkIcon({ kind, size = 16 }: { kind: "link" | "tag"; size?: num
                     </>
                 )
                 : (
-                    <>
-                        <path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-                        <path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z" />
-                    </>
+                    /* (The Finance System's $, its small drawing (src/assets/system-icons/17-finance.svg, the 20px group) in place of the tag: owner,
+                       2026-12-15, "replace this symbol with the $ one (use the one from the finance system)".) */
+                    <path d="M63.097 32.42v.015a6.5 6.5 0 0 1-1.495 4.24 6.55 6.55 0 0 1-3.805 2.252C43.86 41.629 43.286 58.422 54.693 62.75c.583.216 1.879.406 4.288.555 2.083.128 4.92.225 7.466.529 2.5.298 5.557.87 8.088 2.37 2.904 1.722 5.049 4.665 5.028 8.798l.002.001c-.01 2.816-.786 5.38-2.464 7.454-1.632 2.016-3.758 3.13-5.7 3.76-3.621 1.176-7.91 1.036-10.36 1.013-2.732-.013-5.357-.686-7.675-2.195-1.79-1.165-3.214-2.711-4.33-4.495l-1.114.015c.643 1.38 1.428 2.519 2.326 3.46 1.71 1.791 4.118 3.167 7.515 3.948l.015.004c1.315.306 2.838 1.013 3.976 2.477 1.064 1.37 1.402 2.902 1.422 4.192v.263l-.001.01-.038 1.918.898-.009-.015-.87c-.03-1.405.274-2.969 1.216-4.403.954-1.452 2.29-2.355 3.6-2.883l.004-.002c5.257-2.113 9.03-5.3 10.758-8.639 1.559-3.012 1.758-6.674-1.19-11.141v-.001c-3.891-5.883-9.535-6.187-19.28-6h-.01a11.02 11.02 0 0 1-10.636-7.51v-.002c-1.432-4.251-1.038-8.558 2.023-11.748 2.679-2.792 6.539-3.761 9.828-4.005h.005c2.039-.15 5.49-.494 8.628-.006 3.224.503 7.291 2.086 9.25 6.57l1.168-.011c-.759-1.62-1.7-2.917-2.79-3.955-1.713-1.633-4.048-2.873-7.246-3.56l-.012-.004-.01-.002c-1.221-.268-2.7-.915-3.818-2.329-1.12-1.416-1.409-3.008-1.384-4.265v-.02l.052-2.239-1.125-.008z" transform="translate(-3.2 -3.11) scale(0.2387)" fill="currentColor" stroke="none" />
                 )}
         </svg>
     );
@@ -120,7 +119,7 @@ function ActionSymbol({
                     tip.props.onKeyDown(event);
                 }}
             >
-                <MarkIcon kind={kind === "shared" ? "link" : "tag"} />
+                <MarkIcon kind={kind === "shared" ? "link" : "money"} />
             </button>
             {tip.node}
         </>
@@ -146,7 +145,7 @@ export function SharedSymbol({
 }
 
 /**
- * The tag symbol, on every action linked to a resource ("Linked to
+ * The $ symbol, on every action linked to a resource ("Linked to
  * Shopify Basic", or "Linked to 2 resources"). A resource's own card
  * has none: its summary line says "N actions" in words.
  */
