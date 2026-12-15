@@ -13,8 +13,11 @@ import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerL
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
 import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { WEEKS_PER_MONTH, founderDeliveryHours, founderMonthlySalary, founderWorkingHours } from "../../../../framework/engine/DemandCapacity.ts";
-import { steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { WEEKS_PER_MONTH, founderDeliveryHours, founderMonthlySalary, founderWorkingHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
+import { activityHoursByPerson, activityHoursOf, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { timeBudget } from "../../../../framework/engine/capability/timeBudget.ts";
+import SumSteps from "../../cards/SumSteps.tsx";
+import { planMonthLabel } from "../../../../framework/engine/financial/period.ts";
 import { asFinancialFoundationValue, hasLoan, moneyFormatter, survivalDay, survivalResult } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
@@ -25,7 +28,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, deliveryHoursLine, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
+import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, deliveryHoursLine, fullMonthLabel, hoursText, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
@@ -36,7 +39,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { capability, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -164,6 +167,19 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
         const founderLabel = founder.name.trim() || "Founder " + (index + 1);
 
+        // (THE TIME BUDGET (T3; Questions 19 s4.10): the founder's month by month -- working, less Time Off, less that month's activities, leaves the hours for
+        // delivery, which the expected sales use; the card shows the busiest month as a sum in words, and when the sales pass 85% and 100% of those hours.)
+        const load = capacityRamp?.founders.find(entry => entry.id === founder.id);
+        const planMonths = capacityRamp?.needed.length ?? 0;
+        const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+        const budgetWorking = founderWorkingHours(founder);
+        const hoursBudget = load && budgetWorking !== null && budgetWorking > 0 ? timeBudget({
+            working: budgetWorking,
+            timeOffShare: timeOffShare(founder.timeOff),
+            activities: activityHoursByPerson(everyActivity, rampPlan.planStart, planMonths)[founder.id] ?? [],
+            used: load.recurring.map((hours, month) => hours + (load.other[month] ?? 0)),
+            length: planMonths
+        }) : null;
         // (THE DELIVERY HOURS, WORKED OUT (the time budget, T7; Questions 19 s4.9): working, less Time Off, less the ongoing activities' hours; never typed.)
         const activityHours = steadyActivityHours(capability)[founder.id] ?? 0;
         const founderDelivery = founderDeliveryHours({ ...founder, activityHours });
@@ -343,6 +359,37 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         </InfoText>
                     </SourceNote>
                 )}
+                {hoursBudget?.busiest && hoursBudget.busiest.used > 0 && (() => {
+                    const month = hoursBudget.busiest;
+                    const monthName = (index: number) => fullMonthLabel(planMonthLabel(rampPlan.planStart, index + 1));
+                    const shown = (hours: number) => hoursText(Math.round(hours * 100) / 100);
+                    const percent = month.share === null ? null : Math.round(month.share * 100);
+                    const onMonth = everyActivity.flatMap(activity => {
+                        const hours = activityHoursOf(activity, rampPlan.planStart, planMonths)[founder.id]?.[month.index] ?? 0;
+                        return hours > 0 ? [(activity.name.trim() || "An activity") + ": " + shown(hours)] : [];
+                    });
+                    const note = percent === null
+                        ? "No hours are left for delivery that month."
+                        : hoursBudget.firstShort !== null
+                            ? "The expected sales need " + percent + "% of the hours left for delivery: short from " + monthName(hoursBudget.firstShort) + "."
+                            : hoursBudget.firstAboveCeiling !== null
+                                ? "The expected sales use " + percent + "% of the hours left for delivery, above the 85% that keeps work on time, from " + monthName(hoursBudget.firstAboveCeiling) + "."
+                                : "The expected sales use " + percent + "% of the hours left for delivery.";
+                    return (
+                        <SumSteps
+                            caption={founderLabel + "'s busiest month, " + monthName(month.index)}
+                            start={{ words: "Working hours", value: shown(month.working) }}
+                            steps={[
+                                ...(month.timeOff > 0 ? [{ words: "Time Off takes", value: shown(month.timeOff) }] : []),
+                                ...(month.activities > 0 ? [{ words: "Activities take", value: shown(month.activities), info: onMonth }] : []),
+                                { words: "The expected sales use", value: shown(month.used) }
+                            ]}
+                            result={{ words: month.free < 0 ? "Short by" : "Free", value: shown(Math.abs(month.free)) }}
+                            short={month.free < 0}
+                            note={note}
+                        />
+                    );
+                })()}
 
                 </> }] },
 

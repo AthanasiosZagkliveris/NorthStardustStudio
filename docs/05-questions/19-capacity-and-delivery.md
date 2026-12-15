@@ -168,6 +168,16 @@ From the Five-Step Proposal "Time budget for each person", change T7.
 - **The examples:** Lumen, Time Off 5.6 weeks each; Maya 14 activity hours (Yarns, samples and photography), Oliver 74 (Instagram 20; Website, fairs, stockists and market days 54), Priya 20 (Monthly bookkeeping 8; Studio admin and loom repairs 12): about 129, 69 and 123 delivery hours; the Studio weaver 52 hours less 5.6 weeks, about 46. Quillfield: Jordan 2 weeks off, 49 activity hours (LinkedIn 10, newsletter 6; Discovery calls, proposals and admin 33): about 105.
 - Checks: `DemandCapacity.test.ts`, `founders.test.tsx`, `BusinessCapabilityEditor.test.tsx`, the golden figures (`FounderPeriod.test.ts`), the example page snapshots.
 
+### 4.10 The time budget on each Founder card (the time budget, T3; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T3.
+
+- **What:** each founder's month, month by month over the plan (`timeBudget`, `src/framework/engine/capability/timeBudget.ts`): working hours, less the Time Off's share, less that month's activity hours (dated ones only in their months, `activityHoursByPerson`), leave the hours for delivery; the expected sales use some (the capacity check's load); the rest is free, or short.
+- **Shown** under the delivery hours line, as a sum in words (`SumSteps`, Interface 9 s5): "<Name>'s busiest month, <Month Year>": Working hours; Time Off takes; Activities take (its "i" lists each activity's hours that month); The expected sales use; **Free** or **Short by** (in the risk ink). One sentence under it: the share used, and the first month above 85% (the planning ceiling, s4.1) or above 100%. Nothing before the expected sales use any of the founder's hours.
+- **The busiest month** is the one with the highest share of the hours for delivery used.
+- Quillfield: Jordan's busiest month, April 2029: 160 working, 6.15 Time Off, 49 activities, 77 used, 28 free (73%).
+- Checks: `timeBudget.test.ts`, the example page snapshots.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

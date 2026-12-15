@@ -157,6 +157,13 @@ export function formatHours(hours: number): string {
     return Number.isInteger(rounded) ? rounded.toLocaleString("en-GB") : rounded.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+const FULL_MONTHS: Record<string, string> = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", May: "May", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
+
+/** A plan month's label with its month in full: "Mar 2027" reads "March 2027" (Design 2 s16, "Reading for everyone"). */
+export function fullMonthLabel(label: string): string {
+    return label.replace(/^[A-Z][a-z]{2}/, short => FULL_MONTHS[short] ?? short);
+}
+
 /**
  * THE DELIVERY HOURS LINE (the time budget, T7; Questions 19 s4.9), under a Founder card's hours: "About 129 hours a month for delivery: 160 working, less
  * 17 Time Off, less 14 for activities." Only the parts there are.

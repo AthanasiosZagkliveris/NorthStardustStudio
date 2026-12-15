@@ -31,7 +31,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { CAPACITY_UTILISATION_HELP } from "../FinancialParts.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, fullMonthLabel, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -1378,7 +1378,6 @@ batches && (
         items.sort((a, b) => Number(b.monthly) - Number(a.monthly));
         return items;
     }
-    const FULL_MONTHS: Record<string, string> = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", May: "May", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
     /* (The planning ceiling's and the hiring lead time's "i" lines, with their sources last.) */
     // (The figure and its reference as two points, the reference last as its in-text citation: Interface 9 s8.)
     const CEILING_HELP = ["Above about 85%, waiting and late work grow fast.", "Based on: Choo, Project Production Institute (2016), after Kingman (1961); waiting against the hours used {capacityQueueing}."];
@@ -1565,7 +1564,7 @@ batches && (
                                         return null;
                                     }
                                     // (Months in full: "March 2027".)
-                                    const full = (label: string) => label.replace(/^[A-Z][a-z]{2}/, short => FULL_MONTHS[short] ?? short);
+                                    const full = fullMonthLabel;
                                     const passes = full(planMonthLabel(rampPlan.planStart, load.firstAboveCeiling + 1));
                                     const looking = load.firstAboveCeiling - 2;
                                     const lookBy = looking >= 0 ? full(planMonthLabel(rampPlan.planStart, looking + 1)) : "";

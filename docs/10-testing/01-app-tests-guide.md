@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,609 tests in 255 files.**
+**2,611 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,094 | 114 |
-| [Business rules](#business-rules-every-test) | 1,032 | 85 |
+| [Business rules](#business-rules-every-test) | 1,034 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1970,7 +1970,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-85 files, 1,032 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+86 files, 1,034 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 476 tests)
 
@@ -2792,7 +2792,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (2 files, 10 tests)
+### src/framework/engine/capability/ (3 files, 12 tests)
 
 #### activityHours.test.ts (4)
 
@@ -2812,6 +2812,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Review lists each skill not covered yet, linking to Capacity & Delivery
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
+
+#### timeBudget.test.ts (2)
+
+- **a person's time budget** (2)
+  - takes Time Off and the month's activities from the working hours, then the expected sales; marks the busiest month and the first above 85% and 100%
+  - starts at the person's own start, and reads a dated activity only in its months
 
 ### src/framework/engine/cards/ (2 files, 17 tests)
 
