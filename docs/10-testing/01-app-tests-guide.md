@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,611 tests in 256 files.**
+**2,612 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,094 | 114 |
-| [Business rules](#business-rules-every-test) | 1,034 | 86 |
+| [Business rules](#business-rules-every-test) | 1,035 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1970,7 +1970,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-86 files, 1,034 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+86 files, 1,035 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 476 tests)
 
@@ -2792,15 +2792,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (3 files, 12 tests)
+### src/framework/engine/capability/ (3 files, 13 tests)
 
-#### activityHours.test.ts (4)
+#### activityHours.test.ts (5)
 
 - **the hours the activities take (the time budget, T1; Questions 19 s4.7)** (4)
   - takes an ongoing activity's hours every month from its start
   - spreads an activity with an end date over its months, its hours in all
   - counts only the people who perform it, and only hours given
   - adds every activity up by person
+- **the activity hours each Offering carries** (1)
+  - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
 
 #### skills.test.ts (6)
 

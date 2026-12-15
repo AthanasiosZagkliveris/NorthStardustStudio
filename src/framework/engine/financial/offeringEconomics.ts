@@ -4,7 +4,7 @@ import { type CostLine } from "./costs.ts";
 import { offeringCosts } from "./offeringCosts.ts";
 import { type StreamAnalysis } from "./breakEven.ts";
 import { deliveryShare } from "./revenue.ts";
-import { foundersWithActivityHours, steadyActivityHours } from "../capability/activityHours.ts";
+import { activityHoursByOffering, steadyActivityHours } from "../capability/activityHours.ts";
 import { deliveryAllocation, deliveryHours, type DeliveryValue, staffWithHours } from "../DemandCapacity.ts";
 
 /* ==========================================================
@@ -122,16 +122,32 @@ export function offeringEconomicsOf(
     // theirs, at the plan's normal level -- once all have started. A Partner's or Supplier's hours stay a cost of their own, on their card.)
     const staff = staffWithHours(capability);
     const teamIds = new Set([...capability.founders.map(founder => founder.id), ...staff.map(person => person.id)]);
-    const hoursPerSale = Object.fromEntries(outlook.streams.map(entry => {
+    const deliveryOfSale = Object.fromEntries(outlook.streams.map(entry => {
         const team = Object.entries(deliveryAllocation(capability.delivery[entry.stream.offeringId]))
             .filter(([personId]) => personId === "" || teamIds.has(personId))
             .reduce((sum, [, hours]) => sum + hours, 0);
-        return [entry.stream.offeringId, team > 0 ? team : null];
+        return [entry.stream.offeringId, team];
     }));
-    // (Each founder's delivery hours less their ongoing activities' hours: the time budget, T7, Questions 19 s4.9.)
-    const founders = deliveryHours(capability.activities && capability.offering?.activities
-        ? foundersWithActivityHours({ founders: capability.founders, activities: capability.activities, offering: { activities: capability.offering.activities } })
-        : capability.founders);
+    // (THE ACTIVITIES' HOURS TOO (the time budget, T8; Questions 19 s4.11): each Offering's ongoing activities, its own and its share of the shared ones, by the
+    // founders and the staff, spread over its sales a month at the normal level, join the hours one sale carries; the hours the rate is shared over are then
+    // the working hours less Time Off, so every hour given to the work is charged and only the free hours stay out.)
+    const salesOf: Record<string, number> = {};
+    outlook.streams.forEach(entry => { salesOf[entry.stream.offeringId] = (salesOf[entry.stream.offeringId] ?? 0) + entry.volume; });
+    const offeringIds = Object.keys(salesOf);
+    const activities = capability.activities && capability.offering?.activities
+        ? activityHoursByOffering({ activities: capability.activities, offering: { activities: capability.offering.activities } }, teamIds, offeringIds,
+            Object.fromEntries(offeringIds.map(id => [id, (deliveryOfSale[id] ?? 0) * salesOf[id]])))
+        : {};
+    const activityOf = (id: string) => {
+        const entry = activities[id];
+        return entry ? [...Object.values(entry.own), ...Object.values(entry.shared)].reduce((sum, hours) => sum + hours, 0) : 0;
+    };
+    const hoursPerSale = Object.fromEntries(offeringIds.map(id => {
+        const perSale = (deliveryOfSale[id] ?? 0) + (salesOf[id] > 0 ? activityOf(id) / salesOf[id] : 0);
+        return [id, perSale > 0 ? perSale : null];
+    }));
+    // (The founders' working hours less Time Off -- read without their activities' hours taken away, as those are now charged with each sale.)
+    const founders = deliveryHours(capability.founders);
     const staffHours = staff.reduce((sum, person) => sum + person.hours, 0);
     return offeringEconomics(outlook, lines, founders === null && staffHours === 0 ? null : (founders ?? 0) + staffHours, hoursPerSale);
 }

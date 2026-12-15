@@ -11,6 +11,7 @@ Status: **log**, started 2026-10-14. The rows dated before 2026-12-06, the old s
 
 | Dates | What happened |
 |---|---|
+| 2026-12-15 | **The hours each Offering carries** (T8): each Delivery card sums delivering it, its own ongoing activities and its share of the shared ones; the full cost reads the same hours, the rate over working hours less Time Off. Lumen's Trade price £115 (about half the Homeware's £225), its cost having passed £90. Questions 19 s4.11. |
 | 2026-12-15 | **The time budget on each Founder card** (T3): the busiest month as a sum in words (working, Time Off, activities, the expected sales, Free or Short by) and when the sales pass 85% and 100% of the hours left for delivery. Questions 19 s4.10. |
 | 2026-12-15 | **Delivery hours worked out, not typed** (the time budget, T7): working hours less Time Off less the ongoing activities' hours; the Delivery Hours box and the older percent removed; examples given activity hours and Time Off (Lumen 129/69/123, Quillfield 105). Questions 19 s4.9. |
 | 2026-12-15 | **Time Off, weeks a year** (the time budget, T2): on the Founder and Staff cards; a Staff card's raised to the country's least paid leave (GB 5.6, IE 4, US none, CA 2 Ontario, AU 4, NZ 4 weeks), read from the figures register's `annual-leave-least`; a founder's their own. Questions 19 s4.8. |

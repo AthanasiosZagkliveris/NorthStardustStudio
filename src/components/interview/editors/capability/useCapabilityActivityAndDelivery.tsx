@@ -15,8 +15,8 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours } from "../../../../framework/engine/DemandCapacity.ts";
+import { activityHoursByOffering, foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -823,6 +823,17 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     /** The founders, under a name the pace's own founders' hours do not hide. */
     // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
     const capabilityFounders = foundersWithActivityHours({ ...capability, founders });
+    // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
+    // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
+    const teamStaff = staffWithHours(capability);
+    const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
+    const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
+        .filter(([personId]) => personId === "" || teamIds.has(personId)).reduce((sum, [, hours]) => sum + hours, 0);
+    const offeringActivity = activityHoursByOffering(capability, teamIds, offeringChoices.map(choice => choice.id),
+        Object.fromEntries(offeringChoices.map(choice => [choice.id, teamDeliveryOf(choice.id) * (expectedFor(choice.id)?.volume ?? 0)])));
+    const personName = (personId: string) => founderChoices.find(choice => choice.id === personId)?.label
+        ?? (staffOf("offering").find(card => card.id === personId)?.name.trim() || "Staff");
+
     function deliveryPace(
         offeringId: string,
         rows: { id: string; label: string; external: boolean }[],
@@ -895,6 +906,36 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         ].map(line => <li key={line}>{line}</li>)}
                     </ul>
                 )}
+
+                {/* (HOURS FOR THIS OFFERING (T8; Questions 19 s4.11): a month at the expected sales, as a sum in words -- delivering it, its own activities,
+                    its share of the shared ones -- each step's "i" by person; one sentence: the hours one sale carries.) */}
+                {expected && expected.volume > 0 && (() => {
+                    const activity = offeringActivity[offeringId] ?? { own: {}, shared: {} };
+                    const sum = (hours: Record<string, number>) => Object.values(hours).reduce((total, value) => total + value, 0);
+                    const byPerson = (hours: Record<string, number>) => Object.entries(hours).filter(([, value]) => value > 0).map(([personId, value]) => personName(personId) + ": " + hoursText(Math.round(value * 100) / 100));
+                    const own = sum(activity.own);
+                    const shared = sum(activity.shared);
+                    if (own + shared <= 0) {
+                        return null;
+                    }
+                    const deliverPerSale = teamDeliveryOf(offeringId);
+                    const deliveryMonth = deliverPerSale * expected.volume;
+                    const deliveryPeople = Object.fromEntries(Object.entries(allocation).filter(([personId]) => teamIds.has(personId)).map(([personId, perUnit]) => [personId, perUnit * expected.volume]));
+                    const total = deliveryMonth + own + shared;
+                    const shown = (hours: number) => hoursText(Math.round(hours * 100) / 100);
+                    return (
+                        <SumSteps
+                            caption="Hours for this Offering, a month at the expected sales"
+                            start={{ words: "Delivering it", value: shown(deliveryMonth), info: byPerson(deliveryPeople) }}
+                            steps={[
+                                ...(own > 0 ? [{ words: "Its own activities add", value: shown(own), info: byPerson(activity.own) }] : []),
+                                ...(shared > 0 ? [{ words: "Its share of the shared activities adds", value: shown(shared), info: byPerson(activity.shared) }] : [])
+                            ]}
+                            result={{ words: "In all", value: shown(total) }}
+                            note={"One sale carries about " + shown(total / expected.volume) + ": " + shown(deliverPerSale) + " delivering it and " + shown((own + shared) / expected.volume) + " for its activities. Its full cost counts them all."}
+                        />
+                    );
+                })()}
 
                 {/* (WHAT ONE SALE USES AND WHAT LIMITS THE SALES (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product"): each resource
                     one sale draws on, and the one that allows the fewest sales a month; Questions 19 s4.4. No new question: read from the hours, the

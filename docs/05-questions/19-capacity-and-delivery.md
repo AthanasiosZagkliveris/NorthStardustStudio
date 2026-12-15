@@ -178,6 +178,16 @@ From the Five-Step Proposal "Time budget for each person", change T3.
 - Quillfield: Jordan's busiest month, April 2029: 160 working, 6.15 Time Off, 49 activities, 77 used, 28 free (73%).
 - Checks: `timeBudget.test.ts`, the example page snapshots.
 
+### 4.11 The hours each Offering carries (the time budget, T8; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T8.
+
+- **What:** each Offering's hours a month at the expected sales: delivering it (its Delivery card), its own ongoing activities (an activity linked to Offerings, split as its card says: `offeringFractions`), and its share of the shared ones (an activity linked to none, such as bookkeeping or admin, shared by the delivery hours each Offering uses, in equal parts where none is known). Only the founders' and the staff's hours: a partner's time is a cost of its own. Dated activities stay out (they show in the time budget, s4.10). `activityHoursByOffering`.
+- **Shown** on each Delivery card, after the load at the expected sales, as a sum in words: "Hours for this Offering, a month at the expected sales": Delivering it; Its own activities add; Its share of the shared activities adds; **In all**; each step's "i" by person. One sentence: "One sale carries about 8.02 hours: 3 hours delivering it and 5.02 hours for its activities. Its full cost counts them all."
+- **The full cost reads the same hours** (`offeringEconomicsOf`): the hours one sale carries are its delivery and its activities over its sales a month at the normal level; the rate is the shared running costs over the working hours less Time Off (founders and staff), so every hour given to the work is charged and only the free hours stay out (Kaplan and Anderson, 2004).
+- **Lumen:** the Trade Collection's full cost rose to about £107, over its £90 price; its price is now about half the Homeware's £225, £115 (a whole pound, as the documents print it), the trade discount its description already used (Questions 20 s12.5, a price never under its full cost).
+- Checks: `activityHours.test.ts`, `FundsBlock.test.tsx`, the golden figures, the example page snapshots.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

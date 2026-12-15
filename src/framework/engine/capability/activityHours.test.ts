@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activityHoursByPerson, activityHoursOf } from "./activityHours.ts";
+import { activityHoursByOffering, activityHoursByPerson, activityHoursOf } from "./activityHours.ts";
 
 const start = { month: "04", year: "2025" };
 
@@ -26,5 +26,28 @@ describe("the hours the activities take (the time budget, T1; Questions 19 s4.7)
             { performerIds: ["maya", "priya"], startDate: "2025-05-01", endDate: "", hours: { maya: "6", priya: "8" } }
         ], start, 3);
         expect(total).toEqual({ maya: [4, 10, 10], priya: [0, 8, 8] });
+    });
+});
+
+/* THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11). */
+describe("the activity hours each Offering carries", () => {
+    const activity = (fields: Partial<Parameters<typeof activityHoursOf>[0]> & { offeringIds?: string[]; offeringShares?: Record<string, string> }) =>
+        ({ performerIds: ["f1"], startDate: "2027-01-01", endDate: "", hours: {}, offeringIds: [], offeringShares: {}, ...fields }) as never;
+
+    it("gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners", () => {
+        const capability = {
+            activities: [{ activities: [
+                activity({ hours: { f1: "10" } }),
+                activity({ hours: { f1: "50" }, endDate: "2027-03-31" })
+            ] }],
+            offering: { activities: [
+                activity({ hours: { f1: "20", p1: "5" }, performerIds: ["f1", "p1"], offeringIds: ["a", "b"], offeringShares: { a: "75", b: "25", "~basis": "own" } })
+            ] }
+        };
+        const result = activityHoursByOffering(capability, new Set(["f1"]), ["a", "b"], { a: 30, b: 10 });
+        expect(result.a.own).toEqual({ f1: 15 });
+        expect(result.b.own).toEqual({ f1: 5 });
+        expect(result.a.shared.f1).toBeCloseTo(7.5, 5);
+        expect(result.b.shared.f1).toBeCloseTo(2.5, 5);
     });
 });

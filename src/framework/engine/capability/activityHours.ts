@@ -4,6 +4,7 @@
  * its start to its end. A month before the plan's first counts nothing: the plan begins at month 0.
  */
 import { type BusinessActivityValue } from "./types.ts";
+import { offeringFractions } from "./offeringShares.ts";
 
 type PlanMonth = { month: string; year: string };
 
@@ -75,4 +76,50 @@ export function steadyActivityHours(capability: { activities: readonly { activit
 export function foundersWithActivityHours<F extends { id: string }>(capability: { founders: readonly F[] } & Parameters<typeof steadyActivityHours>[0]): (F & { activityHours: number })[] {
     const steady = steadyActivityHours(capability);
     return capability.founders.map(founder => ({ ...founder, activityHours: steady[founder.id] ?? 0 }));
+}
+
+/** One Offering's activity hours a month, by person: from its own activities, and its share of the shared ones. */
+interface OfferingActivityHours {
+    own: Record<string, number>;
+    shared: Record<string, number>;
+}
+
+/**
+ * THE ACTIVITY HOURS EACH OFFERING CARRIES, a steady month (the time budget, T8; his pick 2026-12-15 13:10 UTC+2; Questions 19 s4.11): an ongoing activity
+ * linked to Offerings is theirs, split as its card says (`offeringFractions`: by hours, revenue, in equal parts or the owner's own split); one linked to none
+ * (an Infrastructure activity: bookkeeping, admin) is shared by every Offering by the delivery hours each uses (`deliveryWeights`, Delivery card x expected
+ * sales), in equal parts where none is known. Only the hours of the people in `teamIds` (the founders and the staff): a partner's time is its own cost.
+ */
+export function activityHoursByOffering(
+    capability: Parameters<typeof steadyActivityHours>[0],
+    teamIds: ReadonlySet<string>,
+    offeringIds: readonly string[],
+    deliveryWeights: Readonly<Record<string, number>>
+): Record<string, OfferingActivityHours> {
+    const result: Record<string, OfferingActivityHours> = Object.fromEntries(offeringIds.map(id => [id, { own: {}, shared: {} }]));
+    const weightTotal = offeringIds.reduce((sum, id) => sum + Math.max(0, deliveryWeights[id] ?? 0), 0);
+    const sharedFractions = Object.fromEntries(offeringIds.map(id => [id, weightTotal > 0 ? Math.max(0, deliveryWeights[id] ?? 0) / weightTotal : 1 / Math.max(1, offeringIds.length)]));
+    for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
+        if (activity.endDate) {
+            continue;
+        }
+        const linked = (activity.offeringIds ?? []).filter(id => offeringIds.includes(id));
+        const fractions = linked.length > 0
+            ? offeringFractions(linked, activity.offeringShares ?? {}, { hours: deliveryWeights, revenue: {} })
+            : sharedFractions;
+        const into = linked.length > 0 ? "own" : "shared";
+        for (const [personId, text] of Object.entries(activity.hours ?? {})) {
+            const hours = Number.parseFloat(text);
+            if (!Number.isFinite(hours) || hours <= 0 || !teamIds.has(personId) || !activity.performerIds.includes(personId)) {
+                continue;
+            }
+            for (const [offeringId, fraction] of Object.entries(fractions)) {
+                const target = result[offeringId]?.[into];
+                if (target && fraction > 0) {
+                    target[personId] = (target[personId] ?? 0) + hours * fraction;
+                }
+            }
+        }
+    }
+    return result;
 }
