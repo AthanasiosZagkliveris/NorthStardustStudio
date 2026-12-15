@@ -3453,58 +3453,25 @@
                     "channelIds": [
                       "channel-xrenzwzk",
                       "channel-lnstudio1",
-                      "channel-kuy4u7hj"
-                    ]
-                  },
-                  {
-                    "id": "source-qk1dt2m5",
-                    "type": "funnel",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the online store: Instagram, Pinterest, TikTok and the newsletter send the visitors who buy there.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Sales funnel",
-                    "channelIds": [
+                      "channel-kuy4u7hj",
                       "segment-8lu427u5-channel",
                       "channel-enk0uesk",
                       "channel-segment-8lu427u5-social-media-tiktok",
                       "channel-segment-8lu427u5-social-media-youtube",
                       "channel-segment-8lu427u5-community-meetup",
                       "channel-substack1",
-                      "channel-whatsapp1"
-                    ]
-                  },
-                  {
-                    "id": "source-77w0vdn2",
-                    "type": "referrals",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the online store: an ambassador's followers arrive as store visitors.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Referrals",
-                    "channelIds": [
+                      "channel-whatsapp1",
                       "channel-segment-8lu427u5-referral-affiliates-influencer-ambassador"
                     ]
-                  },
-                  {
-                    "id": "source-th434sq4",
-                    "type": "repeat",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Not counted in the first year: a cushion or a throw is bought once every few years.",
-                    "channelId": "",
-                    "fromAnswers": true
                   }
                 ],
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Reached over the first year, as Sustainability's gradual start plans: about 3 pieces a month at the opening. What one weaver makes beside the commissions: about 3.5 hours of weaving and warping a piece, and 1.75 hours of finishing."
+                "assumptions": "Reached over the first year, as Sustainability's gradual start plans: about 3 pieces a month at the opening. What one weaver makes beside the commissions: about 3.5 hours of weaving and warping a piece, and 1.75 hours of finishing.",
+                "dismissed": [
+                  "repeat|"
+                ]
               },
               "offering-8e935f0e": {
                 "sources": [
@@ -3529,7 +3496,10 @@
                       "channel-segment-8lu427u5-social-media-youtube",
                       "channel-segment-8lu427u5-community-meetup",
                       "channel-substack1",
-                      "channel-whatsapp1"
+                      "channel-whatsapp1",
+                      "channel-lnstudio1",
+                      "channel-kuy4u7hj",
+                      "channel-lumen-taster"
                     ]
                   },
                   {
@@ -3547,22 +3517,6 @@
                     "channelIds": [
                       "channel-segment-8lu427u5-referral-affiliates-customer-referral",
                       "channel-segment-8lu427u5-referral-affiliates-influencer-ambassador"
-                    ]
-                  },
-                  {
-                    "id": "source-3tkxi2f1",
-                    "type": "marketplace",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the sales funnel: the studio, market and taster sessions lead to the bookings made in the online store.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Visitors",
-                    "channelIds": [
-                      "channel-lnstudio1",
-                      "channel-kuy4u7hj",
-                      "channel-lumen-taster"
                     ]
                   }
                 ],
@@ -3584,7 +3538,17 @@
                       "units": "1"
                     },
                     "basis": "About 36 quotes a year to designers met at trade fairs; half are won, one commission each.",
-                    "channelId": "channel-imbnizvs"
+                    "channelId": "",
+                    "channelIds": [
+                      "channel-imbnizvs",
+                      "segment-majxtl1u-channel",
+                      "channel-eo91172u",
+                      "channel-segment-majxtl1u-social-media-pinterest",
+                      "channel-segment-majxtl1u-website-main-website",
+                      "channel-stockist1",
+                      "channel-wholesale1"
+                    ],
+                    "group": "Contracts or tenders"
                   },
                   {
                     "id": "source-lumen-bespoke-referrals",
@@ -3597,54 +3561,15 @@
                     },
                     "basis": "Designers recommend us to other studios: about 5 introductions a month, three in ten commission.",
                     "channelId": "channel-segment-majxtl1u-referral-affiliates-customer-referral"
-                  },
-                  {
-                    "id": "source-ofw6g2wh",
-                    "type": "funnel",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the trade fairs and the referrals: designers who find us online ask for a quote there.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Sales funnel",
-                    "channelIds": [
-                      "segment-majxtl1u-channel",
-                      "channel-eo91172u",
-                      "channel-segment-majxtl1u-social-media-pinterest",
-                      "channel-segment-majxtl1u-website-main-website"
-                    ]
-                  },
-                  {
-                    "id": "source-urzggh19",
-                    "type": "marketplace",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Stockists and wholesale accounts buy the Trade Collection, not commissions.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Visitors",
-                    "channelIds": [
-                      "channel-stockist1",
-                      "channel-wholesale1"
-                    ]
-                  },
-                  {
-                    "id": "source-88bclcmh",
-                    "type": "repeat",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "A designer's next project comes through the referrals above.",
-                    "channelId": "",
-                    "fromAnswers": true
                   }
                 ],
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Commissions a month, reached over the first year from about one every two months."
+                "assumptions": "Commissions a month, reached over the first year from about one every two months.",
+                "dismissed": [
+                  "repeat|"
+                ]
               },
               "offering-kfyakcw5": {
                 "sources": [
@@ -3683,20 +3608,7 @@
                     "channelIds": [
                       "channel-imbnizvs",
                       "channel-stockist1",
-                      "channel-wholesale1"
-                    ]
-                  },
-                  {
-                    "id": "source-99tao63s",
-                    "type": "referrals",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the trade fairs: a stockist's recommendation brings the buyer to the next fair.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Referrals",
-                    "channelIds": [
+                      "channel-wholesale1",
                       "channel-segment-majxtl1u-referral-affiliates-customer-referral"
                     ]
                   }

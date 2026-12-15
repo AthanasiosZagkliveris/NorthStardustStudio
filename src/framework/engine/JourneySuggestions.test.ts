@@ -1,6 +1,6 @@
 import { describe, expect, test, it } from "vitest";
 import { asBusinessEngagementValue, asBusinessFoundationValue, createBusinessChannel } from "./answers/AnswerUtils.ts";
-import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, demandSourceKey, withAnswerSources } from "./JourneySuggestions.ts";
+import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, demandSourceKey, withAnswerSources, offeringRoute, firstSourceKind } from "./JourneySuggestions.ts";
 import { createDemand, createDemandSource } from "./DemandCapacity.ts";
 import { relationshipTypeLabel } from "./businessFoundation/engagementReaders.ts";
 import { effectiveProfileAnswers, segmentTrials } from "./answers/EffectiveAnswers.ts";
@@ -94,7 +94,10 @@ describe("the Demand rows the Foundation proposes", () => {
         // (The Audit's sources name LinkedIn and Referral partners, so those already bring its customers: only its other Discover channels are proposed.)
         const audit = segment.offerings[0];
         const auditDemand = quill.engagement.demand[audit.id];
-        expect(demandSuggestions(segment, audit.id, channels, { ...auditDemand, sources: auditDemand.sources.filter(source => !source.group) }).map(row => row.label)).toEqual(["Sales funnel", "Referrals", "Visitors"]);
+        // (Bought by enquiry -- a manager signs off --: an event feeds the Sales funnel, never Visitors of its own; Questions 17, 7.5, approved 2026-12-15.)
+        const auditRows = demandSuggestions(segment, audit.id, channels, { ...auditDemand, sources: auditDemand.sources.filter(source => !source.group) });
+        expect(auditRows.map(row => row.label)).toEqual(["Sales funnel", "Referrals"]);
+        expect(auditRows[0].channelIds?.map(named)).toContain("Event / Talk");
         // (In the order of the first open channel of each kind, as the example replayed on 2026-11-17 holds its channels.)
     });
 
@@ -312,29 +315,30 @@ describe("relationship types and Customer Sources from the answers", () => {
         expect(entry?.typeDetail["other:Monthly clinic"]?.purpose).toBe("Drop-in help");
     });
 
-    test("the new categories bring prospects; an Other channel's source carries its name; a removed source stays removed; a saved one takes its kind's channels", () => {
+    test("the new categories bring prospects; every channel feeds the one first source; a removed source stays removed; a saved one takes its kind's channels", () => {
         expect(["Advertising", "Print & Mail", "Samples & Trials"].map(category => demandSourceOf(category))).toEqual(["funnel", "funnel", "funnel"]);
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };
         const board = { ...createBusinessChannel(), id: "board", category: "Other", name: "Church noticeboard", stages: ["discovery"] };
         const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, offerings: [{ ...offering, questions: { ...(offering.questions ?? {}), o17: [] } }] };
         const made = withAnswerSources(undefined, segment, offering.id, [site, board], false)!;
-        expect(made.sources.map(source => [source.type, source.group ?? source.channelId, source.name ?? "", source.fromAnswers])).toEqual([["funnel", "Sales funnel", "", true], ["other", "board", "Church noticeboard", true]]);
-        // (A new channel of a group joins its source; a group removed stays removed.)
+        // (One first source, every channel feeding it -- the noticeboard too; Questions 17, 7.5, approved 2026-12-15.)
+        expect(made.sources.map(source => [source.type, source.group ?? source.channelId, source.channelIds, source.fromAnswers])).toEqual([["funnel", "Sales funnel", ["site", "board"], true]]);
+        // (A new channel joins its source.)
         const landing = { ...createBusinessChannel(), id: "landing", category: "Website", name: "Landing Page", stages: ["discovery"] };
         const grown = withAnswerSources(made, segment, offering.id, [site, board, landing], false)!;
-        expect(grown.sources.length).toBe(2);
-        expect(grown.sources[0].channelIds).toEqual(["site", "landing"]);
+        expect(grown.sources.length).toBe(1);
+        expect(grown.sources[0].channelIds).toEqual(["site", "board", "landing"]);
         expect(demandSourceKey(grown.sources[0])).toBe("funnel|group:Sales funnel");
         // (Nothing new: the same value.)
         expect(withAnswerSources(made, segment, offering.id, [site, board], false)).toBe(made);
         // (Removed: not made again until restored.)
-        const removed = { ...made, sources: made.sources.slice(1), dismissed: [demandSourceKey(made.sources[0])] };
+        const removed = { ...made, sources: [], dismissed: [demandSourceKey(made.sources[0])] };
         expect(withAnswerSources(removed, segment, offering.id, [site, board], false)).toBe(removed);
         // (A source saved by hand keeps its figures and takes its kind's channels: a kind never twice; owner, 2026-11-16 20:29.)
         const hand = { ...createDemand(), sources: [{ ...createDemandSource("funnel", "site"), id: "mine", estimate: "4" }] };
         const kept = withAnswerSources(hand, segment, offering.id, [site, board, landing], false)!;
-        expect(kept.sources[0]).toMatchObject({ id: "mine", estimate: "4", group: "Sales funnel", channelIds: ["site", "landing"] });
-        expect(kept.sources.map(source => source.group ?? source.channelId)).toEqual(["Sales funnel", "board"]);
+        expect(kept.sources[0]).toMatchObject({ id: "mine", estimate: "4", group: "Sales funnel", channelIds: ["site", "board", "landing"] });
+        expect(kept.sources.map(source => source.group ?? source.channelId)).toEqual(["Sales funnel"]);
         // (A source through a Samples & Trials channel: "Tried it".)
         expect(funnelIsTrial({ ...segment, profiles: [] }, undefined, { category: "Samples & Trials" })).toBe(true);
     });
@@ -407,5 +411,80 @@ describe("3.2: Visitors from where they buy", () => {
         const etsy = { id: "etsy", category: "Marketplace", name: "Etsy", links: [""], offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS], stages: ["purchase"], actionIds: {}, actions: {} };
         const rows = demandSuggestions(segment, "kit", [etsy], { sources: [] }, people);
         expect(rows.map(row => row.type)).toContain("marketplace");
+    });
+});
+
+/* Questions 17, 7.5 (approved 2026-12-15): sources by route to a sale. */
+describe("sources by route to a sale", () => {
+    const base = lumen.foundation.segments[0];
+    const shopper = { ...base, profiles: [], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[] } };
+    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"], o17: [] as string[] } };
+    const segment = { ...shopper, offerings: [item] };
+    const channel = (id: string, category: string, name: string, stages = ["discovery"]) => ({ ...createBusinessChannel(), id, category, name, stages, offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS] });
+    const store = channel("store", "Website", "Online Store", ["purchase"]);
+    const insta = channel("insta", "Social Media", "Instagram");
+    const friend = channel("friend", "Referral & Affiliates", "Customer Referral");
+
+    test("the route: where people come, by enquiry, by tender", () => {
+        expect(offeringRoute(segment, "item")).toBe("visit");
+        expect(firstSourceKind(segment, "item")).toBe("marketplace");
+        const project = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o3: ["project"] } }] };
+        expect(offeringRoute(project, "item")).toBe("enquiry");
+        expect(firstSourceKind(project, "item")).toBe("funnel");
+        const signed = { ...segment, questions: { ...segment.questions, authorise: ["executive"] } };
+        expect(offeringRoute(signed, "item")).toBe("enquiry");
+        const tender = { ...segment, questions: { ...segment.questions, authorise: ["procurement"] } };
+        expect(firstSourceKind(tender, "item")).toBe("contracts");
+        expect(firstSourceKind(segment, "item", { relationships: ["b2g"] } as unknown as SegmentIdentity)).toBe("contracts");
+    });
+
+    test("bought where people come: one Visitors source, social and referral channels feed it, no Sales funnel or Referrals made", () => {
+        const made = withAnswerSources(undefined, segment, "item", [store, insta, friend], false)!;
+        expect(made.sources.map(source => [source.type, source.channelIds])).toEqual([["marketplace", ["store", "insta", "friend"]]]);
+    });
+
+    test("bought by enquiry: a Sales funnel, and Referrals of its own", () => {
+        const project = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o3: ["project"] } }] };
+        const made = withAnswerSources(undefined, project, "item", [store, insta, friend], false)!;
+        expect(made.sources.map(source => [source.type, source.channelIds])).toEqual([["funnel", ["store", "insta"]], ["referrals", ["friend"]]]);
+    });
+
+    test("never a second first source: a held one takes the new channels, whatever its kind", () => {
+        const held = { ...createDemand(), sources: [{ ...createDemandSource("funnel"), id: "mine", calculate: true, inputs: { prospects: "100", qualified: "20", buy: "50" } }] };
+        const made = withAnswerSources(held, segment, "item", [store, insta], false)!;
+        expect(made.sources.map(source => [source.id, source.type, source.channelIds])).toEqual([["mine", "funnel", ["store", "insta"]]]);
+    });
+
+    test("a made source no longer made goes while untouched; one with a figure stays", () => {
+        const blank = { ...createDemandSource("referrals"), id: "blank", fromAnswers: true, group: "Referrals", channelIds: ["friend"] };
+        const typed = { ...createDemandSource("funnel"), id: "typed", fromAnswers: true, estimate: "0", group: "Sales funnel", channelIds: ["insta"] };
+        const made = withAnswerSources({ ...createDemand(), sources: [blank, typed] }, segment, "item", [store, insta, friend], false)!;
+        // (The typed funnel stays and, as the first source held, takes the store and the friend's channel.)
+        expect(made.sources.map(source => [source.id, source.channelIds])).toEqual([["typed", ["insta", "store", "friend"]]]);
+    });
+
+    test("Repeat customers where they come back, as before", () => {
+        const kept = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o17: ["repairs"] } }] };
+        const made = withAnswerSources(undefined, kept, "item", [store], false)!;
+        expect(made.sources.map(source => source.type)).toEqual(["marketplace", "repeat"]);
+        expect(withAnswerSources(undefined, kept, "item", [store], true)!.sources.map(source => source.type)).toEqual(["marketplace"]);
+    });
+});
+
+describe("both examples hold their sources as the rules make them", () => {
+    test("no made source is added or taken away, every channel that serves an Offering already brings its customers", () => {
+        for (const [name, plan] of [["Lumen", lumen], ["Quillfield", quill]] as const) {
+            for (const segment of plan.foundation.segments) {
+                const channels = plan.engagement.segments.find(entry => entry.segmentId === segment.id)?.channels ?? [];
+                for (const offering of segment.offerings) {
+                    const demand = plan.engagement.demand[offering.id];
+                    if (!demand) {
+                        continue;
+                    }
+                    const made = withAnswerSources(demand, segment, offering.id, channels, demand.recurring);
+                    expect(made === demand ? "same" : name + " " + offering.name + ": " + JSON.stringify(made?.sources.map(source => [source.type, source.channelIds]))).toBe("same");
+                }
+            }
+        }
     });
 });
