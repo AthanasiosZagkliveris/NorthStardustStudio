@@ -119,6 +119,8 @@ export interface BusinessFounderValue {
     deliveryHours: string;
     /** Or the percent of working hours spent delivering (see founderDeliveryHours). */
     deliveryShare: string;
+    /** Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work -- holidays and public holidays; absent where not typed. */
+    timeOff?: string;
     /** The day the founder starts (an ISO date): a founder has a start date only. */
     startDate: string;
     /** The founder's optional Allowance, Commission and Bonus. */
@@ -144,6 +146,8 @@ export interface BusinessResourceSlotValue {
     quantity: string;
     /** A Staff (Human Resources) card's hours a month they can give (Questions 19, 14): their own row and bar in Capacity & Delivery; "" where not said. */
     hoursAvailable: string;
+    /** A Staff card's Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work, never under the country's least paid leave; absent where not typed. */
+    timeOff?: string;
     /** LF3 (Questions 10, stage 4): "Is this person part of your family?" -- "yes", "no", or "" unasked; asked on a paid Staff card of a business that is not a company. */
     family?: "" | "yes" | "no";
     description: string;

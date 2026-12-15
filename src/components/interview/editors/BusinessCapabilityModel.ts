@@ -82,6 +82,11 @@ export const DELIVERY_HELP = {
         "Every Offering has its card here. Leave a card empty if it does not apply."
     ],
     hours: ["Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere."],
+    // (The time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8.)
+    timeOff: [
+        "The weeks a year you are away from work: holidays and public holidays. They come out of your working hours before anything else.",
+        "An employee's paid leave has a legal least, which a Staff card's Time Off never goes under; a founder sets their own."
+    ],
     deliveryHours: ["Of those, the hours you can give to delivering Offerings. Selling, admin, learning and holidays take the rest, often 30 to 50% for a founder."],
     period: ["The period of the salary and of both hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."],
     mode: [

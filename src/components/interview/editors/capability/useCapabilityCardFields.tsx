@@ -6,7 +6,7 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { figureNote, hourlyPayOf, legalFigure, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { figureNote, hourlyPayOf, leastTimeOffWeeks, legalFigure, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import type { InfoPoint } from "../../fields/InfoNote.tsx";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -955,7 +955,41 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                 onChange={(event) => onSlot({ hoursAvailable: limitedNumberText(event.target.value, slot.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
                             />
                         )
-                    }
+                    },
+                    // (TIME OFF (the time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8): the weeks a year away, raised to the country's least paid leave
+                    // when the cell is left -- a Staff card only; a Partner's or Supplier's own leave is theirs.)
+                    scope === "offering" && slot.category === "hr" && (() => {
+                        const least = leastTimeOffWeeks(asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate());
+                        const figure = legalFigure("annual-leave-least", asLegalEntityValue(legalEntity).organisation.country);
+                        return {
+                            field: "Time Off (weeks a year)", by: "business", keyLabel: "Time Off (weeks a year)", side: true,
+                            info: [
+                                "The weeks a year they are away from work: holidays and public holidays. They come out of their working hours before anything else.",
+                                ...(figure && least !== null ? [
+                                    least > 0
+                                        ? figure.label + ": at least " + least + " weeks a year, so the cell never goes under it." + (figure.note ? " " + figure.note : "")
+                                        : figure.note ?? "",
+                                    { title: "Source", source: figure.source }
+                                ] : [])
+                            ].filter(point => point !== ""),
+                            control: (
+                                <NumberCell
+                                    limits={NUMBER_LIMITS.weeksYear} kind="decimal"
+                                    aria-label={"Resource " + number + " time off, weeks a year"}
+                                    placeholder={least ? String(least) : "weeks"}
+                                    disabled={disabled}
+                                    value={slot.timeOff ?? ""}
+                                    onChange={(event) => onSlot({ timeOff: limitedNumberText(event.target.value, slot.timeOff ?? "", NUMBER_LIMITS.weeksYear) })}
+                                    onBlur={() => {
+                                        const typed = Number.parseFloat(slot.timeOff ?? "");
+                                        if (least && Number.isFinite(typed) && typed < least) {
+                                            onSlot({ timeOff: String(least) });
+                                        }
+                                    }}
+                                />
+                            )
+                        };
+                    })()
                 ] },
                 { section: "notes", parts: [{ shared: (
                     <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Resource " + number + " description", placeholder: noteHint(groupId), disabled: disabled, value: slot.description, onChange: (next) => onSlot({ description: next }), bare: true }]} />

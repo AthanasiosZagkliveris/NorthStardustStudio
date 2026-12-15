@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,606 tests in 254 files.**
+**2,609 tests in 255 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,092 | 113 |
-| [Business rules](#business-rules-every-test) | 1,031 | 85 |
+| [Screens](#screens-every-test) | 1,094 | 114 |
+| [Business rules](#business-rules-every-test) | 1,032 | 85 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-113 files, 1,092 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+114 files, 1,094 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -683,7 +683,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (22 files, 264 tests)
+### src/components/interview/editors/capability/ (23 files, 266 tests)
 
 #### activities.test.tsx (12)
 
@@ -1106,6 +1106,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - 'Other…' makes a new card in the Category and Group picked, and chooses it
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
+
+#### timeOff.test.tsx (2)
+
+- **Time Off, weeks a year** (2)
+  - keeps what a founder types, even under an employee's least
+  - raises a Staff card's to the country's least when the cell is left, and keeps one above it
 
 ### src/components/interview/editors/engagement/ (2 files, 25 tests)
 
@@ -1964,7 +1970,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-85 files, 1,031 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+85 files, 1,032 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 476 tests)
 
@@ -3468,7 +3474,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (7 files, 48 tests)
+### src/framework/engine/legal/ (7 files, 49 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3497,7 +3503,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (12)
+#### LegalFigures.test.ts (13)
 
 - **the figures register** (11)
   - keeps every row sourced, checked and its values in date order
@@ -3513,6 +3519,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - dates the next review and lists the rows due
 - **the activity-code editions (Research 25 L1 to L5)** (1)
   - holds, for every list the app ships, the edition that list is built from, never projected
+- **the least paid leave a year** (1)
+  - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
 #### LegalStarts.test.ts (5)
 

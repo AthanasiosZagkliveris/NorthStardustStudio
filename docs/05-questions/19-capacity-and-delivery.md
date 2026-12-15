@@ -137,6 +137,25 @@ From the Five-Step Proposal "Time budget for each person" (https://claude.ai/art
 - **What reads it:** the time budget (T3) takes them out of each person's working hours before the hours left for delivery.
 - Checks: `activityHours.test.ts`, `ActivityPeriodAndResources.test.tsx`.
 
+### 4.8 Time Off, weeks a year (the time budget, T2; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T2.
+
+- **Where:** **Time Off (weeks a year)** on each Founder card (after Working Hours) and on each Staff card of an Offering (after "Hours a month they can give"). Stored as `timeOff` (`BusinessFounderValue`, `BusinessResourceSlotValue`), the key left out when none is given; up to 52, one decimal (`NUMBER_LIMITS.weeksYear`).
+- **The legal least:** a Staff card's Time Off is raised to the country's least paid leave when the cell is left; its placeholder shows that least, and its "i" names the law and links the source. A founder is not an employee and types their own. Read from the figures register, `annual-leave-least` (`leastTimeOffWeeks`), checked 2026-12-15:
+
+| Country | Least paid leave | Source |
+| --- | --- | --- |
+| GB | 5.6 weeks (bank holidays can be counted in it) | GOV.UK, Holiday entitlement |
+| IE | 4 weeks (public holidays on top) | Workplace Relations Commission, Annual leave |
+| US | none: no federal law requires paid vacation | U.S. Department of Labor, Vacation leave |
+| CA | 2 weeks, Ontario (3 after five years; other provinces set their own) | Government of Ontario, ESA guide: vacation |
+| AU | 4 weeks | Fair Work Ombudsman, Annual leave |
+| NZ | 4 weeks, after 12 months | Employment New Zealand, Annual holidays |
+
+- **What reads it:** the time budget (T3) and the worked-out delivery hours (T7) take it out of each person's working hours first.
+- Checks: `LegalFigures.test.ts` (the least by country), `timeOff.test.tsx` (a founder's kept, a Staff card's raised).
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

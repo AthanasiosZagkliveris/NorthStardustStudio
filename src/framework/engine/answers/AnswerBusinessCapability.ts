@@ -953,6 +953,7 @@ function asBusinessResourceSlot(
         name: asText(slot.name),
         quantity: moved ? "" : quantity,
         hoursAvailable: businessDecimalText(asText(slot.hoursAvailable)),
+        ...(businessDecimalText(asText(slot.timeOff)) ? { timeOff: businessDecimalText(asText(slot.timeOff)) } : {}),
         ...(["yes", "no"].includes(asText(slot.family)) ? { family: asText(slot.family) as "yes" | "no" } : {}),
         description: withEarlier(withEarlier(moved
             ? ("Quantity: " + quantity.replace(/\.$/, "") + ". " + description).trim()
@@ -1323,6 +1324,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
                     hours: businessDecimalText(asText(founder.hours)),
                     deliveryHours: businessDecimalText(asText(founder.deliveryHours)),
                     deliveryShare: businessDecimalText(asText(founder.deliveryShare)),
+                    ...(businessDecimalText(asText(founder.timeOff)) ? { timeOff: businessDecimalText(asText(founder.timeOff)) } : {}),
                     startDate: isoDateText(founder.startDate),
                     extras: asBusinessExtras(founder.extras)
                 };
@@ -1472,6 +1474,7 @@ export function withLegalEntityFounders(
             deliveryHours: match?.deliveryHours ?? "",
             period: match?.period ?? "",
             deliveryShare: match?.deliveryShare ?? "",
+            ...(match?.timeOff ? { timeOff: match.timeOff } : {}),
             startDate: match?.startDate ?? "",
             extras: match?.extras ?? {}
         };

@@ -110,6 +110,8 @@ export const NUMBER_LIMITS = {
     /** A useful life or an amortisation period: whole years, in the square box (Design 7, TXT.SQR.001.005: years; owner, 2026-10-15 and 2026-12-08). */
     years: { max: 100, decimals: 0, unit: "years" },
     weeks: { max: 520, decimals: 1 },
+    /** Weeks a year away from work (Time Off, Questions 19 s4.8): up to 52, one decimal (5.6 weeks), the XS cell. */
+    weeksYear: { max: 52, decimals: 1 },
     /** A Resource's or a Partner's Qty: a whole count of 4 digits, XS (owner, 2026-12-12: "Agreed"); a unit that can be split takes `measured`. */
     quantity: { max: 9_999, decimals: 0 },
     /** A count of hours, metres, litres or kWh (businessUnitIsMeasured): up to 999.99, so still the XS cell (owner, 2026-12-12). */

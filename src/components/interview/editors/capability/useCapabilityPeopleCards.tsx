@@ -323,6 +323,21 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
 
+                    <CardBody parts={[{ field: "Time Off (weeks a year)", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
+                        <NumberCell
+                            className="delivery-number"
+                            limits={NUMBER_LIMITS.weeksYear}
+                            kind="decimal"
+                            aria-label={founderLabel + " time off, weeks a year"}
+                            placeholder="weeks"
+                            disabled={disabled}
+                            value={founder.timeOff ?? ""}
+                            onChange={(event) => change({
+                                timeOff: limitedNumberText(event.target.value, founder.timeOff ?? "", NUMBER_LIMITS.weeksYear)
+                            })}
+                        />
+                    </> }]} />
+
                     <CardBody parts={[{ field: "Delivery Hours", info: DELIVERY_HELP.deliveryHours, keyLabel: "delivery-hours", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
