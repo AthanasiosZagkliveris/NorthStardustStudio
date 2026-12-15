@@ -381,7 +381,7 @@ describe("action markers in the Customer Channel table", () => {
     // (The Relationship Types' own Add is not the table's: it is open now that the page starts open.)
     const adds = () => [...document.querySelectorAll(".business-channel-table-wrap .strategy-add-button")].filter(button => !/Relationship Type/.test(button.textContent ?? ""));
 
-    it("puts a link symbol on every row of a shared action and a tag symbol on a linked one, each in its own colour, with a line at the cell's edge", () => {
+    it("puts a link symbol on every row of a shared action and a $ symbol on a linked one, each in its own colour, with a line at the cell's edge", () => {
         renderTable();
         // "Post reels" stands in two rows and is linked to a resource: both symbols on each.
         expect(shared()).toHaveLength(2);

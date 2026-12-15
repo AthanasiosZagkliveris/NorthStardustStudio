@@ -429,7 +429,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                                                 {(record.shared > 0 || record.expenses.length > 0) && (
                                                                                     <span className="stage-record-marks">
                                                                                         {record.shared > 0 && <span className="stage-record-mark" title={"In " + record.shared + " places"} aria-label={"In " + record.shared + " places"}><MarkIcon kind="link" /></span>}
-                                                                                        {record.expenses.length > 0 && <span className="stage-record-mark" title={"Linked to " + record.expenses.map(entry => entry.name).join(", ")} aria-label={"Linked to " + record.expenses.map(entry => entry.name).join(", ")}><MarkIcon kind="tag" /></span>}
+                                                                                        {record.expenses.length > 0 && <span className="stage-record-mark" title={"Linked to " + record.expenses.map(entry => entry.name).join(", ")} aria-label={"Linked to " + record.expenses.map(entry => entry.name).join(", ")}><MarkIcon kind="money" /></span>}
                                                                                     </span>
                                                                                 )}
                                                                                 {record.order !== undefined && <span className="notepad-chip-number stage-record-order">{"#" + record.order}</span>}
