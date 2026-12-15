@@ -50,7 +50,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 | Item | Where in the app | Described in |
 |---|---|---|
 | Delivery | Business › 2 Infrastructure & Capability › Offering's Capability › Capacity & Delivery | Questions 2, 10.1; Section 3 |
-| Sales Forecast | Business › 1 Foundation & Engagement › Engagement › Sales Forecast | Questions 2, 7.5 |
+| Sales Forecast | Business › 1 Foundation & Engagement › Engagement › Sales Forecast | Questions 17, 7.5 |
 
 ## E
 
