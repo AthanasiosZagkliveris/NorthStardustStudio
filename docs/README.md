@@ -211,8 +211,8 @@ Standing rules, references and playbooks for an AI assistant working on the proj
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [11-ai/README.md](11-ai/README.md) | index | The map of this folder: what to read first, what to read for a task. | 2026-12-14 |
-| [11-ai/01-ai-collaboration-rules.md](11-ai/01-ai-collaboration-rules.md) | rules | Standing rules for an AI assistant: commit but do not push, no unrequested changes, when to ask, what done requires, how work flows. | 2026-12-14 |
+| [11-ai/README.md](11-ai/README.md) | index | The map of this folder: what to read first, what to read for a task. | 2026-12-15 |
+| [11-ai/01-ai-collaboration-rules.md](11-ai/01-ai-collaboration-rules.md) | rules | Standing rules for an AI assistant: commit but do not push, no unrequested changes, when to ask, what done requires, how work flows. | 2026-12-15 |
 | [11-ai/02-review.md](11-ai/02-review.md) | rules | The standard a screen is judged by: criteria by kind (type, spacing, controls, colour, tiles, cards, tables, windows, pages, data), how each is measured and the report (sections 1 to 12), and the checklist to tick before saying done (section 13). | 2026-12-14 |
 | [11-ai/03-toolchain-and-verification-playbook.md](11-ai/03-toolchain-and-verification-playbook.md) | playbook | What to run after a change (typecheck, tests, the lints and document checks, build, layout check) and the list of expected test failures. | 2026-12-14 |
 | [11-ai/09-github-process.md](11-ai/09-github-process.md) | playbook | The GitHub process, step by step: branch, pull request, checks, taking main in, merge, after the merge; each step names the document that owns its rule. | 2026-12-14 |
