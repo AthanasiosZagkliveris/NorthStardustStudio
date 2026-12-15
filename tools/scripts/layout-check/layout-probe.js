@@ -2017,8 +2017,11 @@
                     const title = box.querySelector(".section-tile-title");
                     if (title) {
                         const size = parseFloat(getComputedStyle(title).fontSize);
-                        // (A tile in a dialog keeps the item step even where its title is too long: owner, 2026-12-11, "All the tiles' titles (in dialogue cards) should have this size".)
-                        if (!rules.near(size, box.hasAttribute("data-title-small") && !box.closest(".section-tile-dialog") ? 14 : 18, 0.5)) {
+                        // (A title too long for its room takes the small step; in a dialog every tile's does together, and every dialog tile's on a phone: owner,
+                        // 2026-12-15, replacing 2026-12-11's item step in every dialog. Design 2 s8, "Tile anatomy".)
+                        const smallStep = tokenPx("--font-small") || 14;
+                        const phoneDialog = !!box.closest(".section-tile-dialog") && window.matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+                        if (!rules.near(size, box.hasAttribute("data-title-small") || phoneDialog ? smallStep : 18, 0.5)) {
                             fail("a card tile's title is 18px (14px where it is too long for its room)", box, { size });
                         }
                     }
@@ -2761,8 +2764,10 @@
             expect([...document.querySelectorAll(".business-capability-tiles-section > .business-engagement-section-head .field-group-title")].filter(title => !title.closest(".column-tiles-page")), h3, "a section heading is the h3 size (24)");
             expect([...document.querySelectorAll(".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title")], h3, "a dialog title is the h3 size (24), never smaller than the tile that opened it");
             // (A dialog's tiles keep the item step even where a title is too long: owner, 2026-12-11; Design 2 s9 "Tile anatomy".)
-            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words), .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
-            expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")].filter(title => !title.closest(".section-tile-dialog")), scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
+            // (Since 2026-12-15 a dialog's tiles take the small step all together where one title is too long, and on a phone always: Design 2 s8, "Tile anatomy".)
+            const phoneNow = window.matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]") && !(phoneNow && title.closest(".section-tile-dialog"))), item, "a tile or box title is the item step");
+            expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")], scale("--font-small") || 14, "a title too long for its room is the small size (14), in a dialog every title with it");
             expect([...document.querySelectorAll(".section-tile-dialog .section-tile-list > li")], scale("--font-small") || 14, "a dialog tile's list is the small step");
             expect([...document.querySelectorAll(".section-tile-list > li")].filter(line => !line.closest(".section-tile-dialog")), body, "a master tile's list is the body step");
             expect([...document.querySelectorAll(".section-tile-empty, .section-tile-add-plus")], h3, "the + of an empty section and of an add box is the h3 size (24)");
