@@ -295,6 +295,23 @@ export interface DemandValue {
      * moves Sustainability's Begins to it where Begins is earlier). Read only while O2 says so.
      */
     readyFrom?: { month: string; year: string };
+    /**
+     * SEASONS (Questions 18, section 3, C10, approved 2026-12-15): each calendar month's sales against a usual month, January first, as typed -- "100" a usual
+     * month, "0" closed, "" a usual month. Sustainability's volumes follow it.
+     */
+    seasons?: string[];
+}
+
+/** A month's share of a usual month's sales, January first, from Sales Forecast's Seasons; null where none is typed. */
+export function seasonFactors(demand: DemandValue | undefined): number[] | null {
+    const typed = (demand?.seasons ?? []).slice(0, 12);
+    if (!typed.some(text => text.trim() !== "")) {
+        return null;
+    }
+    return Array.from({ length: 12 }, (_, at) => {
+        const value = readNumber(typed[at]);
+        return value === null ? 1 : Math.min(999, value) / 100;
+    });
 }
 
 export function createDemand(): DemandValue {
@@ -403,7 +420,8 @@ export function asDemandValue(value: unknown): DemandValue {
             : [],
         assumptions: asText(source.assumptions),
         ...(Array.isArray(source.dismissed) && source.dismissed.length > 0 ? { dismissed: [...new Set(source.dismissed.map(asText).filter(Boolean))] } : {}),
-        ...(asObject(source.readyFrom).month && asObject(source.readyFrom).year ? { readyFrom: { month: asText(asObject(source.readyFrom).month), year: asText(asObject(source.readyFrom).year) } } : {})
+        ...(asObject(source.readyFrom).month && asObject(source.readyFrom).year ? { readyFrom: { month: asText(asObject(source.readyFrom).month), year: asText(asObject(source.readyFrom).year) } } : {}),
+        ...(Array.isArray(source.seasons) && source.seasons.some(entry => asText(entry) !== "") ? { seasons: Array.from({ length: 12 }, (_, at) => asText((source.seasons as unknown[])[at])) } : {})
     };
 }
 

@@ -175,7 +175,7 @@ export function useEngagementDemand(earlier: Earlier) {
             // Visitors card: "Make the cells equal size"; Design 2 s4, "Cells paired in one step").)
             const pairStep = paired && numberStep(limits) === "code";
             return (
-                <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? [help] : [...help], side: side, by: "business", control: <>
+                <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? (help === "" ? undefined : [help]) : [...help], side: side, by: "business", control: <>
                     <NumberCell
                         limits={limits}
                         cellStep={pairStep ? "date" : undefined}
@@ -714,6 +714,19 @@ export function useEngagementDemand(earlier: Earlier) {
                         )}
                 </div>
             );
+        // SEASONS (Questions 18, section 3, C10, approved 2026-12-15): each calendar month's sales against a usual month -- 100 usual, 0 closed --, folded until
+        // opened; Sustainability's volumes follow it.
+        const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const seasonRows = MONTH_NAMES.map((name, at) => numberField(
+            name + " (%)",
+            at === 0 ? ["A month's sales against a usual month: 100 is usual, 0 closed, 150 half as busy again.", "Sustainability's sales follow it."] : "",
+            name + ", sales against a usual month, " + offeringLabel,
+            "100",
+            demand.seasons?.[at] ?? "",
+            (next) => updateDemand(offeringId, { seasons: MONTH_NAMES.map((_, other) => other === at ? next : demand.seasons?.[other] ?? "") }),
+            NUMBER_LIMITS.seasonPercent,
+            true
+        ));
         const assumptions = (
             <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
@@ -763,7 +776,10 @@ export function useEngagementDemand(earlier: Earlier) {
         if (asCard && part === "expected") {
             const bands = [<CardBody key="buy" parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} />, cancelField, resultBlock, assumptions].filter(Boolean);
             // (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.)
-            return <CardBody parts={[{ column: true, boxes: [{ key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands }] }]} />;
+            return <CardBody parts={[{ column: true, boxes: [
+                { key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands },
+                { key: "seasons", title: "Seasons", fold: sectionFold("seasons-" + offeringId, "Seasons", true), bands: seasonRows }
+            ] }]} />;
         }
         if (asCard) {
             const number = segment.offerings.findIndex(offering => offering.id === offeringId) + 1;
@@ -785,6 +801,9 @@ export function useEngagementDemand(earlier: Earlier) {
                         {/* (Its bands, the tints alternating: the share cancelling a month where it applies, the result, then the Assumptions, the note band.) */}
                         {[cancelField, resultBlock].filter(Boolean).map((band, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: band }], key: String(at) }]} />)}
                         <CardBody parts={[{ note: true, tint: [cancelField, resultBlock].filter(Boolean).length % 2 === 1, band: [{ shared: assumptions }], key: "band" }]} />
+                    </EngagementSection>
+                    <EngagementSection title="Seasons" fold={sectionFold(offeringId + " seasons", whose + " → Seasons", true)}>
+                        {seasonRows.map((row, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: row }], key: String(at) }]} />)}
                     </EngagementSection>
                     <EngagementSection title="Channels That Bring Them" fold={sectionFold(offeringId + " channels", whose + " → Channels That Bring Them")}>
                         <CardBody parts={[{ band: [{ shared: channelsBringing }], key: "band" }]} />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits, seasonFactors } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -436,4 +436,14 @@ describe("demandResult: Visitors by place", () => {
         expect(demandResult({ ...createDemand(), sources: [{ ...byPlace, inputs: { "visitors:store": "525", visitors: "900", buy: "50" } }] }).expected).toBeNull();
         expect(asDemandValue({ sources: [byPlace] }).sources[0].byPlace).toBe(true);
     });
+});
+
+describe("seasons", () => {
+
+    it("reads nothing until a month is typed, then blank months count as usual", () => {
+        expect(seasonFactors(createDemand())).toBeNull();
+        const seasons = ["", "0", "150", "", "", "", "", "", "", "", "", ""];
+        expect(seasonFactors({ ...createDemand(), seasons })).toEqual([1, 0, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
+    });
+
 });

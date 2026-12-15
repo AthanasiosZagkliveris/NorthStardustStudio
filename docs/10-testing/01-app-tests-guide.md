@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,611 tests in 253 files.**
+**2,613 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,090 | 113 |
-| [Business rules](#business-rules-every-test) | 1,038 | 84 |
+| [Business rules](#business-rules-every-test) | 1,040 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1961,9 +1961,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-84 files, 1,038 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,040 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 486 tests)
+### src/framework/engine/ (42 files, 487 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2217,7 +2217,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (50)
+#### DemandCapacity.test.ts (51)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2284,6 +2284,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
+- **seasons** (1)
+  - reads nothing until a month is typed, then blank months count as usual
 
 #### demandReaders.test.ts (7)
 
@@ -3197,7 +3199,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 184 tests)
+### src/framework/engine/financial/ (13 files, 185 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3377,7 +3379,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a grant paying 70% of the costs: the other 30% against the other money
   - in kind is not money; a grant paying all of them asks nothing
 
-#### fundingAndPosition.test.ts (43)
+#### fundingAndPosition.test.ts (44)
 
 - **funding** (4)
   - Expected ≠ Confirmed ≠ Available: the specification's grant
@@ -3392,8 +3394,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - runway: €6,000 against €1,000 a month lasts six months
   - founders' capital is read from the Legal Entity as available
   - a cost saved with another currency counts in the organisation's (one currency, Research 15)
-- **revenue and break even** (9)
+- **revenue and break even** (10)
   - a gradual build-up reaches the normal volume
+  - seasons scale each calendar month's volume
   - month by month: each entry holds until the next
   - a split payment moves half of each sale to later
   - the specification's break even: ≈2.86 projects on €2,000 fixed
