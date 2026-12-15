@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { cleanup, fireEvent, render as renderBase, screen } from "@testing-library/react";
 import { openFolds } from "../../../test/openFolds.ts";
@@ -267,8 +267,16 @@ describe("Costs by group (Questions 20, s1)", () => {
         expect(links.length).toBeGreaterThan(0);
         expect(links.length).toBeLessThanOrEqual(3);
         expect(line.textContent).not.toMatch(/Salary:/);
-        fireEvent.click(links[0]);
-        expect(opened).toHaveLength(1);
+        // (The card is looked for again and again for up to four seconds: run that out here, so no look is left
+        // running once the file's page has closed.)
+        vi.useFakeTimers();
+        try {
+            fireEvent.click(links[0]);
+            expect(opened).toHaveLength(1);
+            vi.advanceTimersByTime(10_000);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it("says the cash to break even, the Total Funding Need, with the month the cash stops falling", async () => {
