@@ -453,7 +453,7 @@ When the user picks a level-2 industry, the app has a **pack** of examples for i
 | Example offerings (name, form, how bought) | the first Offering | Business 1, Offerings tile |
 | Skill areas usually needed | the Delivery card's skill areas (W2) | Business 3, Delivery |
 | Resource groups shown or hidden | the presets (for example a service business hides Materials and Stock) | Business 3, Resources |
-| Channel categories to consider at the Discover stage | the stage suggestions (Questions 2, 7.4) | Business 2, Discover tile |
+| Channel categories to consider at the Discover stage | the stage suggestions (Questions 17, 7.4) | Business 2, Discover tile |
 | Activity code of the country | the code field | Identity, Organisation tile |
 | (parked) Typeface fit for the kind of business | one starting point | Brand, Typography tile |
 
