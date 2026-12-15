@@ -17,7 +17,7 @@ describe("the text links", () => {
     });
 
     it("rest regular and plain and go bold and underlined under the pointer", () => {
-        expect(css).toContain("font-weight: 400 !important;");
+        expect(css).toContain("font-weight: var(--link-weight, 400) !important;");
         expect(css).toContain("text-decoration: none !important;");
         expect(css).toContain("text-shadow: var(--hover-bold) !important;");
         expect(css).toContain("text-decoration: underline !important;");
