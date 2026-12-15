@@ -68,7 +68,7 @@ describe("the forecast's accounting conventions", () => {
     });
 
     test("reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)", () => {
-        // (Lumen's Kickstarter, approved: £6,000 in Jun 2025, £480 of fees.)
+        // (Lumen's Kickstarter, approved: £7,000 in Jun 2025, £480 of fees.)
         const changed = JSON.parse(exampleText) as typeof example;
         const funding = (changed.systems["3"] as unknown as { responses: { value: { funding: { type: string; status: string; fees?: string; schedule: { kind: string; month: { month: string; year: string } } }[] } }[] }).responses[3].value.funding;
         const kickstarter = funding.find(source => source.type === "reward-crowdfunding")!;
@@ -80,9 +80,9 @@ describe("the forecast's accounting conventions", () => {
         const pl = (label: string) => forecast.profitAndLoss.rows.find(entry => entry.label === label)?.values ?? [];
         const cash = (label: string) => forecast.cashFlow.rows.find(entry => entry.label === label)?.values ?? [];
         const sheet = (label: string) => forecast.balanceSheet.rows.find(entry => entry.label === label)!.values;
-        expect(pl("Other income (crowdfunding pre-sales)")[june]).toBeCloseTo(6000, 6);
+        expect(pl("Other income (crowdfunding pre-sales)")[june]).toBeCloseTo(7000, 6);
         expect(pl("Finance costs (funding fees)")[june]).toBeCloseTo(480, 6);
-        expect(cash("Crowdfunding pre-sales received")[june]).toBeCloseTo(6000, 6);
+        expect(cash("Crowdfunding pre-sales received")[june]).toBeCloseTo(7000, 6);
         expect(cash("Funding fees paid")[june]).toBeCloseTo(-480, 6);
         expect(cash("Capital introduced")[june] ?? 0).toBeCloseTo(0, 6);
         sheet("Total assets").forEach((amount, index) =>
@@ -192,6 +192,15 @@ describe("Quillfield: an unresolved funding gap", () => {
         expect(take.shortBy).toBe("Jun 2027");
         expect({ prices: take.prices, sales: take.sales, costs: take.costs, earlier: take.earlier })
             .toEqual({ prices: 22, sales: 25, costs: 28, earlier: 1 });
+        // (One combined change only where no single one is enough: the funding doc, section 6.)
+        expect(take.together).toBeNull();
+    });
+
+    test("before and after: the cash without any funding runs below the cash with it (Questions 20 s28)", () => {
+        const outlook = sustainability(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format, f.calculated);
+        expect(outlook.withoutFundingTimeline).toHaveLength(outlook.revenueTimeline.length);
+        outlook.withoutFundingTimeline.forEach((month, index) => expect(month.balance).toBeLessThanOrEqual(outlook.revenueTimeline[index].balance + 0.005));
+        expect(Math.min(...outlook.withoutFundingTimeline.map(month => month.balance))).toBeLessThan(Math.min(...outlook.revenueTimeline.map(month => month.balance)));
     });
 
     test("what if: prices 30% higher close it; a $16,000 loan does not", () => {

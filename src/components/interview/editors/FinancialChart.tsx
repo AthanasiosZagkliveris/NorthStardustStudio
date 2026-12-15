@@ -243,8 +243,10 @@ export default function FinancialChart({ name, months, series, format, markers =
  * MONEY IN AND MONEY OUT, MONTH BY MONTH, AND THE BALANCE THEY LEAVE (the Financial Forecast's Funding Timeline and Revenue-Adjusted Financial Position): in
  * rises above the zero line and out falls below it, on one scale, the balance a line over both.
  */
-export function CashTimelineChart({ timeline, format, markers = [], inLabel = "Money in", outLabel = "Money out" }: {
+export function CashTimelineChart({ timeline, format, markers = [], inLabel = "Money in", outLabel = "Money out", without }: {
     timeline: CashMonth[];
+    /** The balance with no funding at all, a second line beside the balance (Questions 20 s28). */
+    without?: CashMonth[];
     format: (amount: number) => string;
     markers?: ChartMarker[];
     inLabel?: string;
@@ -261,7 +263,8 @@ export function CashTimelineChart({ timeline, format, markers = [], inLabel = "M
                 { label: inLabel, tone: "in", form: "bar", values: timeline.map(month => month.inflow) },
                 { label: outLabel, tone: "out", form: "bar", values: timeline.map(month => -month.outflow),
                     note: index => timeline[index].loanRepayment > 0 ? "incl. loan repayments " + format(timeline[index].loanRepayment) : null },
-                { label: "Balance", tone: "balance", form: "line", values: timeline.map(month => month.balance) }
+                { label: "Balance", tone: "balance", form: "line", values: timeline.map(month => month.balance) },
+                ...(without ? [{ label: "Balance without the funding", tone: "risk" as const, form: "line" as const, values: without.map(month => month.balance) }] : [])
             ]}
         />
     );

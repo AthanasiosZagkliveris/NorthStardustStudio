@@ -243,7 +243,7 @@ describe("each figure says what it counts", () => {
         // The same figures as the Business Plan and the Funding Request.
         expect(summary).toMatch(/^\| Funding need \| £66,963 \|/m);
         expect(summary).toMatch(/^\| Break even \| Dec 2025 \|/m);
-        expect(summary).toContain("is seeking £26,000 of additional funding towards a funding gap of £20,963.");
+        expect(summary).toContain("is seeking £27,000 of additional funding towards a funding gap of £20,963.");
         expect(summary).toContain("### Use of Funds");
         expect(summary).toMatch(/^\| Founder \| Ownership \|/m);
     });
@@ -266,7 +266,7 @@ describe("each figure says what it counts", () => {
         expect(plan).toContain("- Liability insurance: £360 annually");
         expect(plan).toMatch(/^\| 1\.1\.1 Close the funding gap \| Apr 2025 – Oct 2025, Short term \|/m);
         expect(plan).toContain("### Back-up Plan");
-        expect(plan).toContain("The cash falls £274 short in Jul 2025, the funding sought counted.");
+        expect(plan).toContain("- The cash stays above zero with sales up to 5% lower.");
         expect(plan).toContain("lowest point £20,978 below zero");
         expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });
