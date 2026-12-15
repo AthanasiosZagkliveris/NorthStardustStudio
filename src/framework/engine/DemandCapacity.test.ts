@@ -412,3 +412,17 @@ describe("demandResult: Capacity", () => {
         expect(demandResult({ ...cafe, sources: [{ ...cafe.sources[0], inputs: { capacity: "120" } }] }).expected).toBeNull();
     });
 });
+
+/* Questions 18, section 3, R1 (approved 2026-12-15): how often a repeat customer comes back. */
+describe("demandResult: Repeat customers by how often they come back", () => {
+    const won = { ...createDemandSource("marketplace"), calculate: true, inputs: { visitors: "1000", buy: "10" } };
+    const repeat = (inputs: Record<string, string>) => ({ ...createDemand(), sources: [won, { ...createDemandSource("repeat"), calculate: true, inputs }] });
+    it("buys the purchases of their first year", () => {
+        expect(demandResult(repeat({ again: "30", often: "monthly" })).expected).toBe(100 + 360);
+        expect(demandResult(repeat({ again: "30", often: "annually" })).expected).toBe(130);
+        expect(demandResult(repeat({ again: "30", often: "monthly" })).working).toContain("monthly through their first year");
+    });
+    it("reads Repeat Purchases Each where saved before", () => {
+        expect(demandResult(repeat({ again: "30", times: "2" })).expected).toBe(160);
+    });
+});

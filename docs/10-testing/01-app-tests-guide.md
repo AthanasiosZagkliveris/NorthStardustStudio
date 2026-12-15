@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,607 tests in 253 files.**
+**2,609 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,090 | 113 |
-| [Business rules](#business-rules-every-test) | 1,034 | 84 |
+| [Business rules](#business-rules-every-test) | 1,036 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1961,9 +1961,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-84 files, 1,034 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,036 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 483 tests)
+### src/framework/engine/ (42 files, 485 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2217,7 +2217,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (47)
+#### DemandCapacity.test.ts (49)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2279,6 +2279,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - always worked out: an entered figure is not read
 - **demandResult: Capacity** (1)
   - sells the share of the capacity filled
+- **demandResult: Repeat customers by how often they come back** (2)
+  - buys the purchases of their first year
+  - reads Repeat Purchases Each where saved before
 
 #### demandReaders.test.ts (7)
 

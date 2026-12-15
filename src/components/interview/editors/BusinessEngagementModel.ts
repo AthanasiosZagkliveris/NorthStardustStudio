@@ -221,8 +221,8 @@ export const DEMAND_SOURCE_FORMULA_HELP: Record<string, InfoPoint[]> = {
         "Occupancy is the share of places, seats or appointments sold: 45 of 60 places is 75%."
     ],
     repeat: [
-        { title: "Formula", text: "Sales from other sources × Buy again% × Times each" },
-        "Repeat rate is the share of customers who buy again; only their extra purchases are counted, never the customers twice.",
+        { title: "Formula", text: "Sales from other sources × Buy again% × Purchases in their first year" },
+        "Repeat rate is the share of customers who buy again; only their extra purchases are counted, never the customers twice. Weekly is 52 purchases a year, Monthly 12, Quarterly 4, Semiannually 2, Annually 1.",
         { title: "Based on", source: SOURCES.repeatCustomers }
     ]
 };

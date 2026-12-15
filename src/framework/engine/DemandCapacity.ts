@@ -58,8 +58,8 @@ function readNumber(text: string | undefined): number | null {
 interface DemandField {
     key: string;
     label: string;
-    /** "number" as typed; "percent" of 100; "offering" another Offering of the plan, by its id. */
-    kind: "number" | "percent" | "offering";
+    /** "number" as typed; "percent" of 100; "offering" another Offering of the plan, by its id; "frequency" one of REPEAT_FREQUENCIES, by its id. */
+    kind: "number" | "percent" | "offering" | "frequency";
     placeholder: string;
     help: string;
 }
@@ -76,6 +76,19 @@ interface DemandSourceType {
     /** Always worked out from its inputs: no figure entered instead (After another Offering). */
     alwaysCalculated?: boolean;
 }
+
+/**
+ * HOW OFTEN A REPEAT CUSTOMER COMES BACK (Questions 18, section 3, R1, approved 2026-12-15): the frequency options of a Strategy Metric (Interface 3), each with the
+ * purchases it makes in a year. A regular is counted over the first year: repeat sales a month = customers won a month x Buy Again (%) x purchases in a year,
+ * the flow of each month's new regulars buying through their year.
+ */
+export const REPEAT_FREQUENCIES: readonly { id: string; label: string; perYear: number }[] = [
+    { id: "weekly", label: "Weekly", perYear: 52 },
+    { id: "monthly", label: "Monthly", perYear: 12 },
+    { id: "quarterly", label: "Quarterly", perYear: 4 },
+    { id: "semiannually", label: "Semiannually", perYear: 2 },
+    { id: "annually", label: "Annually", perYear: 1 }
+];
 
 /** Where customers come from, each with the calculation that suits it. */
 export const DEMAND_SOURCES: DemandSourceType[] = [
@@ -105,7 +118,7 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         oneOffOnly: true,
         fields: [
             { key: "again", label: "Buy Again (%)", kind: "percent", placeholder: "e.g. 30", help: "The share of the customers won through the other sources who buy again." },
-            { key: "times", label: "Repeat Purchases Each", kind: "number", placeholder: "1", help: "How many more times each of them buys: 1 if once more." }
+            { key: "often", label: "Comes Back", kind: "frequency", placeholder: "Select", help: "How often they buy again, counted over their first year: Annually is once more." }
         ]
     },
     {
@@ -494,11 +507,13 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
         }
         case "repeat": {
             const again = pct("again");
-            const times = atLeastOne("times");
+            // (How often they come back (R1); answers saved before it give Repeat Purchases Each.)
+            const often = REPEAT_FREQUENCIES.find(entry => entry.id === source.inputs.often);
+            const times = often ? often.perYear : atLeastOne("times");
             if (again === null || base === null || base <= 0) return done(null, "");
             const expected = round(base * again * times);
             return done(expected, "of the " + round(base) + " a month won through the other sources, " + round(again * 100) + "% buy again" +
-                (times === 1 ? "" : ", " + times + " times each") + ": about " + expected + " a month");
+                (often ? ", " + often.label.toLowerCase() + " through their first year" : times === 1 ? "" : ", " + times + " times each") + ": about " + expected + " a month");
         }
         case "contracts": {
             const [bids, win] = [n("bids"), pct("win")];

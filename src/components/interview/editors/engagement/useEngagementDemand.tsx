@@ -29,7 +29,7 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, NOT_READY_NOTES } from "../../../../framework/engine/DemandCapacity.ts";
+import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 
@@ -310,26 +310,36 @@ export function useEngagementDemand(earlier: Earlier) {
             const trial = type?.id === "funnel" && funnelIsTrial(segment, identity, source.group ? { category: source.group } : segmentOf(segment.id).channels.find(channel => channel.id === source.channelId));
             // (The channels it comes through, for a rate's typical range: demandFieldShown; owner, 2026-11-17.)
             const sourceChannels = (source.group ? source.channelIds ?? [] : [source.channelId]).map(id => channelOf(id)).filter((channel): channel is NonNullable<typeof channel> => !!channel);
+            // (NEW VISITORS where the Offering also has Repeat customers, so the regulars are counted once: Questions 18, section 3, R5.)
+            const regulars = type?.id === "marketplace" && demand.sources.some(other => other.type === "repeat") && !demand.recurring;
             const shown = (field: (typeof DEMAND_SOURCES)[number]["fields"][number]) => trial && field.key === "qualified"
                 ? { ...field, label: "Tried it (%)", help: "The share of the prospects that take the demo, trial or sample (your Profiles compare options that way)." }
-                : field;
+                : regulars && field.key === "visitors"
+                    ? { ...field, label: "New Visitors / Month", help: "People who visit for the first time in a month: your regulars are counted by Repeat customers." }
+                    : field;
             // (AFTER ANOTHER OFFERING's first figure: the Offering bought before, any of the plan's other Offerings; Questions 17, 7.5, approved 2026-12-15.)
             const otherOfferings = segments.flatMap(entry => entry.offerings).filter(entry => entry.id !== offeringId);
-            const offeringField = (field: (typeof DEMAND_SOURCES)[number]["fields"][number]) => (
-                <CardBody key={field.key} parts={[{ field: field.label, info: [field.help], side: own, by: "business", control: <>
-                    <OptionPicker
-                        label={field.label + ", " + what}
-                        placeholder="Select"
-                        hug={!own}
-                        options={otherOfferings.map(entry => entry.name.trim() || "Unnamed Offering")}
-                        disabled={disabled}
-                        value={otherOfferings.find(entry => entry.id === source.inputs[field.key])?.name.trim() ?? ""}
-                        onChange={(next) => changeSource(source.id, {
-                            inputs: { ...source.inputs, [field.key]: otherOfferings.find(entry => (entry.name.trim() || "Unnamed Offering") === next)?.id ?? "" }
-                        })}
-                    />
-                </> }]} />
-            );
+            // (A figure chosen from a list: the Offering bought before, or how often a repeat customer comes back (R1); each stored by its id.)
+            const choiceField = (field: (typeof DEMAND_SOURCES)[number]["fields"][number]) => {
+                const choices = field.kind === "offering"
+                    ? otherOfferings.map(entry => ({ id: entry.id, label: entry.name.trim() || "Unnamed Offering" }))
+                    : REPEAT_FREQUENCIES.map(entry => ({ id: entry.id, label: entry.label }));
+                return (
+                    <CardBody key={field.key} parts={[{ field: field.label, info: [field.help], side: own, by: "business", control: <>
+                        <OptionPicker
+                            label={field.label + ", " + what}
+                            placeholder="Select"
+                            hug={!own}
+                            options={choices.map(entry => entry.label)}
+                            disabled={disabled}
+                            value={choices.find(entry => entry.id === source.inputs[field.key])?.label ?? ""}
+                            onChange={(next) => changeSource(source.id, {
+                                inputs: { ...source.inputs, [field.key]: choices.find(entry => entry.label === next)?.id ?? "" }
+                            })}
+                        />
+                    </> }]} />
+                );
+            };
             // (A CAPACITY's figure, where Capacity & Delivery gives one: the founders' delivery hours over the hours a sale takes, in its "i" and as its example;
             // places, seats or tables the founder types, as Capacity & Delivery does not count them. Questions 18, section 3, R7.)
             const ceiling = type?.id === "capacity" ? capacityCeiling(capabilityValue.founders, capabilityValue.delivery[offeringId]) : null;
@@ -338,7 +348,7 @@ export function useEngagementDemand(earlier: Earlier) {
                 : typical;
             const figures = type && !excluded && (
                 calculated
-                    ? type.fields.map(shown).map(field => ({ field, typical: withCeiling(field, demandFieldShown(type.id, field, sourceChannels)) })).map(({ field, typical }) => field.kind === "offering" ? offeringField(field) : numberField(
+                    ? type.fields.map(shown).map(field => ({ field, typical: withCeiling(field, demandFieldShown(type.id, field, sourceChannels)) })).map(({ field, typical }) => field.kind === "offering" || field.kind === "frequency" ? choiceField(field) : numberField(
                         field.label,
                         typical.help,
                         field.label + ", " + what,
