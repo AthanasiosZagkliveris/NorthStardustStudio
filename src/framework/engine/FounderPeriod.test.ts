@@ -228,6 +228,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-15, the price proposal (P1 to P6) on top of the examples made fundable: the competitor lines and digests written again on the latest main.
     2026-12-15, a price never under its full cost (Questions 20 s12.5): Lumen's Homeware Collection £225 (was £180) and Trade Collection £90 (was £68),
     each over its full cost with the apprentice paid. Revenue, break even and the funding gap moved: written again.
+    2026-12-15, a part-time weaver in place of the apprentice (the staff proposal, "Lumen's apprentice"; owner, 12:18 UTC+2, "what role is missing"):
+    Lumen's Studio weaver from January 2027 works 52 hours a month at the London Living Wage, £770 a month (was £1,924 for 130). Every figure from 2027 moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
