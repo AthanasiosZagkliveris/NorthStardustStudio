@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,574 tests in 249 files.**
+**2,579 tests in 250 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,082 | 111 |
-| [Business rules](#business-rules-every-test) | 1,009 | 82 |
+| [Business rules](#business-rules-every-test) | 1,014 | 83 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1942,7 +1942,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-82 files, 1,009 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+83 files, 1,014 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 470 tests)
 
@@ -3153,7 +3153,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (12 files, 175 tests)
+### src/framework/engine/financial/ (13 files, 180 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3390,6 +3390,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - money in hand when the plan starts: the fee comes out of the opening money
   - money still to come: the fee is paid in the month it arrives
   - planned money has no fee yet; an empty cell is none
+
+#### fundingSchemes.test.ts (5)
+
+- **funding you can apply for (Questions 20 s27)** (5)
+  - opens the UK schemes to a new company limited by shares, each with what the app cannot tell
+  - says what to change: a sole trader is not open to SEIS, an older trade is past it
+  - a US sole proprietor can ask the SBA but must form a company for Regulation Crowdfunding
+  - Ireland's microfinance counts people and turnover; Australia lists nothing
+  - counts the months traded at the plan's first month
 
 #### oneSaleUses.test.ts (2)
 

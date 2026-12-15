@@ -48,6 +48,7 @@ export * from "./offeringCosts.ts";
 export * from "./survivalBudget.ts";
 export * from "./fairPay.ts";
 export * from "./funderChecks.ts";
+export * from "./fundingSchemes.ts";
 export * from "./offeringEconomics.ts";
 export * from "./expectedSales.ts";
 export * from "./stressTest.ts";
