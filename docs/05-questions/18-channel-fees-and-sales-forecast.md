@@ -108,3 +108,22 @@ Add the two that change a figure the app writes and that nothing else asks: **Ac
 **Sources for the funnel's stages** (read in excerpt): Singapore Management University Academy, *Marketing funnel*; University of Newcastle Business School, Marketing Technology Lab, *The Marketing Funnel*; Santa Clara University, *Digital marketing and marketing funnel*; Elias St. Elmo Lewis's AIDA (as cited by MasterClass, *AIDA Model*).
 
 **Sources** (each read in excerpt through a search; opened in full before an "i" cites it): LaunchRock, *Bottoms Up Forecast* and *Revenue Forecast*; Forecastr, *How to build a great forecast: key startup metrics and techniques*; ProductPlan, *AARRR framework*; Dave McClure, *Startup Metrics for Pirates* (2007); NI Business Info, *Financial forecasts for your business plan*; Start Up Loans, *What is a cash flow forecast?*; South Tyneside Council, *Prepare a business plan*. University sources for the funnel's stages are in 2.5.
+
+## 3. Expected Sales by route to a sale (owner, 2026-12-15 10:03 UTC: "Yes")
+
+The approved proposal "Financials, Channels and Expected Sales" (part C, with R1 to R8). Which sources the answers make is Questions 17, 7.5; this section owns what each source asks and works out. No new question: every figure below is a source's own, like today's.
+
+| # | Part | Rule | Based on |
+|---|---|---|---|
+| R1 | Repeat customers: how often | "Comes Back" takes the frequency options (Interface 3) in place of Repeat Purchases Each; repeat sales a month = customers won a month x Buy Again (%) x purchases a month at that frequency. | Lightspeed's e-commerce model: returning customers come from each month's earlier buyers |
+| R5 | New visitors | Where the Offering has a Repeat customers source, Visitors / Month reads "New Visitors / Month" and its "i" says to leave out the regulars. | Repeat purchases are never counted inside the first sale's rate (same) |
+| C1, R8 | A line for each place | A Visitors source holds a line for each place where people buy (its Purchase channels): Visitors / Month and Buy (%). A place's visitors are typed once for the Segment; each Offering sold there types its own Buy (%). | Start Up Loans, *Sales forecasts*: sales split by channel; Forecastr: new customers counted once, split across streams |
+| R6 | Stockists | A Retail & Wholesale place serving a business Segment asks Stockists, Orders / Month (each) and Units / Order in place of visitors. | SBA, *What makes a new business forecast realistic?*: stores carrying it x units a store |
+| C2, R2 | Shares of the feeders | Each channel in Channels That Bring Them may take a share (%) of the source's visitors or prospects; the place itself is one of them ("Found on Etsy"). Optional; read only by the cost per customer. | SBA: traffic split by source |
+| C5 | After another Offering | Cross-sell Rate (%) of another Offering's sales (a dropdown of the Segment's other Offerings); sales a month = that Offering's expected sales x the rate. | Cross-sell rate = cross-sell conversions / customers (Wall Street Prep) |
+| R7 | Capacity | Filled (%) of the Offering's capacity a month, read from Capacity & Delivery (`offeringLimits`); sales a month = capacity x Filled (%). | ProjectionHub's capacity approach; IdeaBuddy's occupancy model |
+| C6 | Adds no sales | A source at 0 says so under its figure. | |
+| C8 | One term | A source's figure is "Sales a Month"; "Expected Sales" is the sum only. | Accessibility audit 2026-12-14 |
+| C9 | Cost per customer | On each source: its channels' costs a month (Inventory, by channel; each feeder's share where typed) / the customers it brings a month, e.g. "About £3 to win a customer", plus the founders' hours on those channels (B8) as time. | Indie Hackers founders' discussion (time is a cost); Brixx (cost per customer as a figure to watch) |
+| C10 | Seasons | A monthly row of 12 multipliers (1 = a usual month, 0 = closed) under Assumptions, read from D3 and the closed months; the founder may change a month. Sustainability's volumes follow it. | Start Up Loans: seasonality and closed periods; Forecastr's seasonality multiplier |
+| C11 | What if | A line under Assumptions to the levers on Costs ("What it would take"). | Research 16, M7 |
