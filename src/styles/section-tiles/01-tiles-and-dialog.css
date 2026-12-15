@@ -1428,12 +1428,22 @@
     height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
 }
 
-/* (EVERY DIALOG TILE TITLE ONE SIZE, THE TILE STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; Design 2
-   s4, "Text sizes by screen group", level 3 Item): a dialog's tile titles keep --font-item on every screen; a title too long for its tile takes a third row (the
-   rule below) and a word wider than the tile breaks inside it, never the small size. The small size stays the lists' alone (four listed items, data-title-small
-   on the tile); a capitals title that does not fit keeps the bold tracking, 0.05em (card-tile.css; Design 2 s6, "Tracking follows weight"). Rule table `dialog-tile-titles-item-size`.) */
+/* (A DIALOG'S TILE TITLES ARE ONE SIZE: THE TILE STEP, OR THE SMALL STEP ALL TOGETHER WHERE ONE DOES NOT FIT (owner, 2026-12-15, the Resources dialog at a laptop,
+   "DIGITAL INFRASTRUCTUR / E": "What is the in dialogue title tiles text size?"; Design 2 s4, levels 3 Item and 6 Caption): a dialog's tile titles keep
+   --font-item; where a word is wider than its tile or a title needs a third row (TileTitle, data-title-small on every tile of the dialog), every title of the
+   dialog takes --font-small, so a word breaks at a letter only where it is wider than its tile even at the small step. This replaces the item step held on
+   every screen (owner, 2026-12-11). A capitals title at the small step keeps the bold tracking (card-tile.css). Rule table `dialog-tile-titles-item-size`.) */
 .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] > .section-tile-title {
-    font-size: var(--font-item);
+    font-size: var(--font-small);
+}
+
+/* (ON A PHONE EVERY DIALOG TILE'S TITLE IS THE SMALL STEP (owner, 2026-12-15 07:59 UTC+2: "I prefer the smaller text, use that one on mobiles, for the in dialogue card
+   tiles"): the size the titles over their symbols took (data-symbol-layout "named", 12px), now every dialog tile's on a phone held upright or sideways, card
+   tiles included, so one dialog never draws its titles larger than the next.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+    .section-tile-dialog .section-tile > .section-tile-title {
+        font-size: var(--font-small);
+    }
 }
 
 /* (A THIRD ROW, EVERY BAND OF THE DIALOG WITH IT (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; Design 2 s8, "Tile anatomy": a
@@ -1458,6 +1468,9 @@
    still reads the word whole; data-title-breaks, TileFace. Walk row "dialog-tile-titles-whole".) */
 .section-tile-dialog:not([data-title-symbols]) .section-tile[data-title-breaks]:not(.card-tile, [data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
     overflow-wrap: anywhere;
+    /* (AT A SYLLABLE, WITH A HYPHEN, where the browser holds the language's hyphenation ("INFRA- / STRUCTURE", never "INFRASTRUCTU / RE": owner, 2026-12-15, the
+       Resources dialog at a laptop); a letter break only where it holds none.) */
+    hyphens: auto;
     /* (Only the word that is wider than the tile breaks -- with the "&" joined to it (drawnTitle), "& HOSPITALITY" in a 131px title --; the others stay whole:
        break-all cut every word at the row's end, "GR / OWTH" beside a word that fitted (owner, 2026-12-13 07:58 UTC+2, the Themes on a 1280px laptop: "Compare the layouts mobile and laptop"; walk row "tile-words-whole").) */
     word-break: normal;

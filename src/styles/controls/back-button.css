@@ -268,6 +268,16 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+    /* (THAT NAME BOLD, AS EVERY DIALOG'S TITLE ON A PHONE (owner, 2026-12-15, the Resources dialog of a category, "RESOURCES" in regular letters beside the
+       Resources dialog's bold one): where a view is open inside the dialog its title is a link back to it, regular at rest; drawn alone beside the arrow it
+       is the title and keeps the title's weight, the Back beside it taking the person back. Walk row "phone-dialog-title-bold".) */
+
+        [data-top-back] .dialog-heading-part-title > .dialog-heading-crumb {
+
+        --link-weight: 700;
+
+    }
+
         [data-top-back] .strategy-box-head[data-top-title] > .strategy-name-static {
 
         /* (28px after the number, as on every card's head: owner, 2026-12-06, "Check the alignment and gaps on the card's names"; it stood 38px after it.) */

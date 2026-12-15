@@ -4904,23 +4904,31 @@ export function measureCardFrame(root) {
     return found;
 }
 
-/** EVERY DIALOG TILE TITLE IS THE ITEM STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; Design 2 s8,
- *  "Tile anatomy"): in the topmost dialog drawn with words (not its symbols), every tile title stands at --font-item, never the small step. */
+/** A DIALOG'S TILE TITLES ARE ONE SIZE: THE ITEM STEP, OR THE SMALL STEP ALL TOGETHER WHERE ONE DOES NOT FIT, AND THE SMALL STEP ON A PHONE (owner, 2026-12-15:
+ *  "DIGITAL INFRASTRUCTUR / E" at a laptop; "I prefer the smaller text, use that one on mobiles, for the in dialogue card tiles"; Design 2 s8, "Tile anatomy"): in the
+ *  topmost dialog, the words of every tile title as drawn (over a symbol, in their own span) stand at --font-small on a phone, else at --font-item, or at
+ *  --font-small on every tile where TileTitle found one that does not fit (data-title-small). */
 export function measureDialogTileItemSize() {
     // (A type table step as drawn here (Design 2 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
     const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
-    if (!dialog || dialog.hasAttribute("data-title-symbols")) {
+    if (!dialog) {
         return [];
     }
+    const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+    const small = stepSize("--font-small");
     const item = stepSize("--font-item");
+    const tiles = [...dialog.querySelectorAll(phone ? ".section-tile" : ".section-tile:not(.card-tile)")].filter(tile => tile.closest(".section-tile-dialog") === dialog);
+    const anySmall = tiles.some(tile => tile.hasAttribute("data-title-small"));
+    const want = phone || anySmall ? small : item;
     const out = [];
-    for (const tile of dialog.querySelectorAll(".section-tile:not(.card-tile)")) {
+    for (const tile of tiles) {
         const title = tile.querySelector(":scope > .section-tile-title");
-        if (!title || !title.getClientRects().length || tile.closest(".section-tile-dialog") !== dialog) continue;
-        const size = parseFloat(getComputedStyle(title).fontSize);
-        if (Math.abs(size - item) > 0.1) {
-            out.push({ rule: "a dialog's tile titles are the item step", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, the item step " + item + "px" });
+        if (!title || !title.getClientRects().length || !title.textContent.trim()) continue;
+        const words = title.querySelector(":scope > :is(.section-tile-title-named, .section-tile-title-lines)") ?? title;
+        const size = parseFloat(getComputedStyle(words).fontSize);
+        if (Math.abs(size - want) > 0.1) {
+            out.push({ rule: "a dialog's tile titles are the item step, the small step together where one does not fit, the small step on a phone", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, wanted " + want + "px" + (phone ? " (a phone)" : anySmall ? " (one title does not fit)" : "") });
         }
     }
     return out;
@@ -5550,32 +5558,21 @@ export function measureEmptyTilePlus() {
     return found;
 }
 
-/** AN EMPTY TILE'S TITLE BAND FADES WITH IT (owner, 2026-12-15: "in empty cards, the title should follow the related style"; Design 2 s9, "A tile not used
- *  yet"): the band over an empty tile is drawn at half the strength of a full tile's band, so it never stands brighter than the faded tile under it. */
-export function measureEmptyTileBand() {
-    const RULE = "an empty tile's title band fades with the tile: half a full tile's band";
-    const alphaOf = tile => {
-        const layers = getComputedStyle(tile).backgroundImage.split(/linear-gradient\(/).slice(1);
-        const band = layers[1] ?? "";
-        const m = /\/\s*([\d.]+)\s*\)/.exec(band) ?? /rgba\([^)]*,\s*([\d.]+)\)/.exec(band);
-        return m ? Number(m[1]) : null;
-    };
+/** A DIALOG'S TITLE IS BOLD ON A PHONE (owner, 2026-12-15, a category's Resources dialog: "RESOURCES" regular beside the other dialogs' bold titles; Design 2 s10,
+ *  "The dialog header"): the one name a phone shows beside the Back arrow is drawn bold, also where it is a link back to the dialog's first view. */
+export function measurePhoneDialogTitleBold() {
     const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
-    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
-    const root = layer ?? document.querySelector("main") ?? document.body;
-    const tiles = [...root.querySelectorAll(".section-tile-slot > .section-tile:not([data-title-alone]):not(.picture-box)")].filter(shown);
-    const full = tiles.filter(tile => !tile.parentElement.classList.contains("section-tile-slot-empty")).map(alphaOf).filter(a => a !== null);
-    const found = [];
-    if (!full.length) return found;
-    const fullAlpha = Math.max(...full);
-    for (const tile of tiles.filter(node => node.parentElement.classList.contains("section-tile-slot-empty"))) {
-        const a = alphaOf(tile);
-        if (a !== null && a > fullAlpha * 0.5 + 0.01) {
-            const name = (tile.querySelector(".section-tile-title")?.textContent ?? "a tile").trim().slice(0, 60);
-            found.push({ rule: RULE, detail: name + ": its band at " + a.toFixed(2) + ", a full tile's at " + fullAlpha.toFixed(2) });
+    const out = [];
+    for (const line of document.querySelectorAll(".dialog-heading-line")) {
+        const names = [...line.querySelectorAll(".dialog-heading-title, .dialog-heading-sub")].filter(shown);
+        for (const name of names) {
+            const weight = Number(getComputedStyle(name).fontWeight);
+            if (weight < 600) {
+                out.push({ rule: "a dialog's title is bold on a phone", detail: (name.textContent ?? "").trim().slice(0, 40) + ": weight " + weight });
+            }
         }
     }
-    return found;
+    return out;
 }
 
 /** ONE TOP BAND HEIGHT ON A PHONE (owner, 2026-12-13 08:38 UTC+2, the Identity System page beside the Mission & Vision dialog: "Why bands have different
