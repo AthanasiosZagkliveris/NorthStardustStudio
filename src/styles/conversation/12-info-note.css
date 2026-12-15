@@ -593,6 +593,23 @@
 
 }
 
+/* THE GROUPS OF AN "i" (owner, 2026-12-15; Interface 9, section 8): a hairline between two groups, the divider's 12/1/12 (12px clear above and below a 1px
+   line in the rule ink); a group that follows a written text or the lead without a hairline stands a paragraph's 12px under it. */
+.info-note-rule{
+
+    margin:12px 0;
+
+    border:0;
+    border-top:1px solid var(--line-rule);
+
+}
+
+.info-note-paragraph + [data-info-group]{
+
+    margin-top:12px;
+
+}
+
 /* THE LEAD (InfoNote `lead`; owner, 2026-11-16 17:38): what the question asks, plain text over the list, the list's gap under it. */
 .info-note-lead{
 
