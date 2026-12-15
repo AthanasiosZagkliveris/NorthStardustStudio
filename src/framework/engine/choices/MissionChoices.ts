@@ -26,11 +26,11 @@ export const PB13_LABEL = "What matters most in how you work?";
 
 export const PB10_INFO = ["The customers your Mission speaks of first: your Segments.", "Your choices write the Mission's draft; change the text freely."];
 export const PB11_INFO = ["What you offer those customers: the Offerings of the Segments you chose."];
-export const PB12_INFO = ["Why it matters to them: what they want to achieve, as ticked on their Profiles, the most chosen first.", "Based on: gains (Value Proposition Canvas)."];
+export const PB12_INFO = ["Why it matters to them: what they want to achieve, as ticked on their Profiles, the most chosen first.", "Based on: gains {valuePropositionDesign}."];
 export const PB13_INFO = [
     "The kind of value your business holds to in its daily work.",
     "Each choice starts a line of your Values; finish it in your own words.",
-    "Based on: Cameron, K. S. and Quinn, R. E. (2011), Diagnosing and Changing Organizational Culture (the Competing Values Framework), University of Michigan."
+    "Based on: the Competing Values Framework {cameronQuinnCulture}."
 ];
 
 /** PB13's options: the four kinds of the Competing Values Framework, each with the word its Values line starts with. */

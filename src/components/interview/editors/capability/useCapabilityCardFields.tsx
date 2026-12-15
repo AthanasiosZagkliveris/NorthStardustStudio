@@ -11,7 +11,7 @@ import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntit
 import type { InfoPoint } from "../../fields/InfoNote.tsx";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
-const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: HSE40, the Health and Safety Executive's guide to the Employers' Liability (Compulsory Insurance) Act 1969."];
+const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: the Employers' Liability (Compulsory Insurance) Act 1969 {employersLiability}."];
 import AddButton from "../../../controls/AddButton.tsx";
 import FoldList from "../../fields/FoldList.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";

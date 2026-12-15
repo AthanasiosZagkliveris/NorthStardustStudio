@@ -23,7 +23,7 @@ export const SHARE_BASES: readonly { id: ShareBasis; label: string }[] = [
 /** The "i" of "How is it shared?". */
 export const SHARE_BASIS_HELP = [
     "Share a fixed cost by how much each Offering uses it: hours for a loom, a studio or a van; revenue for rent or software.",
-    "Based on: The Open University, OpenLearn, Fundamentals of cost accounting."
+    "Based on: the fundamentals of cost accounting {costAccounting}."
 ];
 
 export const OFFERING_BASIS_KEY = "~basis";

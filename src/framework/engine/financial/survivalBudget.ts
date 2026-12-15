@@ -1,6 +1,7 @@
 /* Part of FinancialModel.ts (FinancialModel.ts re-exports every part). */
 
 import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
+import type { Source } from "../Sources.ts";
 import { parseAmount } from "./Amounts.ts";
 
 /*
@@ -120,6 +121,11 @@ export function everydayLeast(budget: SurvivalBudgetValue, date: Date | string, 
 /** The name of the country's least to live on, for the "i" ("Universal Credit standard allowance"); "" where it has none. */
 export function leastName(country: string): string {
     return country === "GB" ? legalFigure("uc-standard-allowance", "GB")?.label ?? "" : legalFigure("living-least", country)?.label ?? "";
+}
+
+/** The official page of the country's least to live on, for the "i"'s reference (Interface 9 s8 item 5); undefined where it has none. */
+export function leastSource(country: string): Source | undefined {
+    return (country === "GB" ? legalFigure("uc-standard-allowance", "GB") : legalFigure("living-least", country))?.source;
 }
 
 const CHILD_KINDS: readonly DependantKind[] = ["child", "young", "disabledChild"];

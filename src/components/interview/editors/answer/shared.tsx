@@ -376,7 +376,7 @@ export interface AnswerRendererProps {
         guardSituationRefresh?: (apply: () => void) => void;
 
         /** Opens a Business System page, by its Answer Structure. */
-        openBusinessPage?: (type: AnswerType) => void;
+        openBusinessPage?: (type: AnswerType, rail?: string) => void;
 
         /** The financial plan's first and last month; null when it has none. */
         financialPlan?: StrategyRangeValue | null;

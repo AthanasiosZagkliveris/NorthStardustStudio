@@ -42,6 +42,41 @@ describe("opening a field", () => {
 
 });
 
+describe("a link to a page's section that a tile holds (Design 2 s10; the links walk, 2026-12-15)", () => {
+
+    it("presses the tile that also holds the section: a link to the Vision opens Mission & Vision", () => {
+        vi.useFakeTimers();
+        window.scrollTo = () => undefined;
+        const tile = document.createElement("button");
+        tile.className = "section-tile";
+        tile.dataset.fieldKey = "1.2:mission-vision";
+        tile.dataset.rail = "mission";
+        tile.dataset.also = "vision";
+        const pressed = vi.fn();
+        tile.addEventListener("click", pressed);
+        document.body.append(tile);
+
+        focusField("1.1:vision");
+        vi.advanceTimersByTime(3000);
+
+        expect(pressed).toHaveBeenCalledTimes(1);
+    });
+
+    it("lands on a section drawn as a chapter of the page, never on a tile", () => {
+        vi.useFakeTimers();
+        window.scrollTo = () => undefined;
+        const chapter = document.createElement("section");
+        chapter.dataset.rail = "infrastructure";
+        chapter.textContent = "Infrastructure";
+        document.body.append(chapter);
+
+        focusField("3.3:infrastructure");
+        vi.advanceTimersByTime(400);
+
+        expect(chapter.classList.contains("jump-highlight")).toBe(true);
+    });
+});
+
 describe("the field status line", () => {
 
     it("says nothing when there is nothing to say", () => {

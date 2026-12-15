@@ -6,6 +6,7 @@ import { isoToDisplay } from "../../fields/DateCellInput.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { FoundersProfileValue, LegalEntityValue, todayIsoDate, createLegalEntityExpense } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { InfoPoint } from "../../fields/InfoNote.tsx";
+import { inGroup } from "../../fields/infoGroups.ts";
 import { SOURCES } from "../../../../framework/engine/Sources.ts";
 import { FIRST_VERSION_COUNTRIES } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { categoryOfModel, orderedByCategory, relationshipFits, relationshipFitsBuyerStage, userStageFits } from "../../../../framework/engine/RelationshipFit.ts";
@@ -328,7 +329,8 @@ export const INFO = {
 
     expenses: [
         "What it costs to register and keep registered: filing, renewal and agent fees. Each is linked to one registration or requirement.",
-        "Licences, insurance and certificates for an offering are recorded in Documents & Rights, on Infrastructure & Capability."
+        // (A part further on: Infrastructure & Capability is the page after this one; Interface 9 s8.)
+        inGroup("after", "Licences, insurance and certificates for an offering are recorded in Documents & Rights, on Infrastructure & Capability.")
     ],
 
     mainActivity: [

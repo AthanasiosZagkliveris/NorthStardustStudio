@@ -864,6 +864,7 @@ function TileSlot({
                 data-field-section={tile.section}
                 data-anchor={tile.anchor}
                 data-rail={tile.rail}
+                data-also={tile.also && tile.also.length > 0 ? tile.also.join(" ") : undefined}
                 data-holds={tile.holds && tile.holds.length > 0 ? tile.holds.join(" ") : undefined}
                 aria-haspopup="dialog"
                 aria-label={tileName(tile.title, tile.empty ? [] : tile.items)}

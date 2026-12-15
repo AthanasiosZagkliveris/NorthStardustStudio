@@ -293,7 +293,8 @@ async function loadCode() {
         "export * as legal from './src/components/interview/editors/legal/shared.tsx';",
         "export * as foundation from './src/components/interview/editors/foundation/shared.tsx';",
         "export { ratingScaleMeaning, withRatingMeaning } from './src/components/controls/RatingScaleEnds.tsx';",
-        "export { FIRST_VERSION_COUNTRIES } from './src/framework/engine/legal/LegalEntityJurisdictions.ts';"
+        "export { FIRST_VERSION_COUNTRIES } from './src/framework/engine/legal/LegalEntityJurisdictions.ts';",
+        "export { citedWords } from './src/framework/engine/Sources.ts';"
     ].join("\n");
     const out = await build({
         stdin: { contents: entry, resolveDir: R, loader: "ts" }, bundle: true, write: false, format: "esm", platform: "node",
@@ -304,8 +305,10 @@ async function loadCode() {
 
 const cell = text => String(text ?? "").replace(/\|/g, "/").replace(/\s*\n\s*/g, " ").trim() || "–";
 const list = options => options.map(option => option.label).join("; ");
+/** A "Based on:" line's `{sourceId}` as its in-text citation (Sources.ts, citedWords; set once the code is loaded). */
+let cited = text => text;
 /** An "i" point as shown: a string, or a source ("Based on: …"). */
-const point = entry => typeof entry === "string" ? entry
+const point = entry => typeof entry === "string" ? cited(entry)
     : entry && entry.source ? (entry.title ?? "Based on") + ": " + [entry.source.authors?.join(", "), entry.source.year && "(" + entry.source.year + ")", entry.source.title].filter(Boolean).join(" ")
         : String(entry);
 const STAGES = [["plan", "Planning"], ["launch", "Launching"], ["manage", "Managing"], ["grow", "Growing"]];
@@ -588,7 +591,7 @@ function render(cards, commit) {
                 if (question.info.length === 0) md.push("  - \"i\": none.");
                 else {
                     md.push("  - \"i\":");
-                    for (const entry of question.info) md.push("    - " + cell(entry));
+                    for (const entry of question.info) md.push("    - " + cell(cited(entry)));
                 }
             }
             md.push("");
@@ -680,7 +683,9 @@ const git = args => { try { return execSync("git " + args, { cwd: R, encoding: "
 
 async function main() {
     const check = process.argv.includes("--check");
-    const cards = rows(await loadCode());
+    const code = await loadCode();
+    cited = text => typeof text === "string" ? code.citedWords(text) : text;
+    const cards = rows(code);
     const commit = git("log -1 --format=%h -- " + SOURCES.map(path => "\"" + path + "\"").join(" ")) || "uncommitted";
     const text = render(cards, commit);
     const strip = value => value.replace(/\r\n/g, "\n").split("\n").filter(line => !line.startsWith(REFLECTS)).join("\n");

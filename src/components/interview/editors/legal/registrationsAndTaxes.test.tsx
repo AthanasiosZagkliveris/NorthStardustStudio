@@ -239,6 +239,13 @@ describe("LegalEntityEditor VAT note", () => {
         expect(document.body.textContent).toContain("excluding VAT");
     });
 
+    it("names the threshold the register holds for another country, with its own official source", () => {
+        render(<Vat country="IE" />);
+        fireEvent.click(document.querySelector(".legal-entity-tax-row .info-note button")!);
+        expect(document.body.textContent).toContain("€42,500 for services or €85,000 for goods");
+        expect(document.querySelector(".info-note-citation")?.textContent).toMatch(/^\(Revenue, \d{4}\)$/);
+    });
+
     it("gives no figure where none is verified", () => {
         render(<Vat country="DE" />);
         fireEvent.click(document.querySelector(".legal-entity-tax-row .info-note button")!);

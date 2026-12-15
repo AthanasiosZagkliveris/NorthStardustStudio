@@ -19,6 +19,8 @@ import { useEngagementState } from "./engagement/useEngagementState.tsx";
 import { useEngagementChannelBoxes } from "./engagement/useEngagementChannelBoxes.tsx";
 import { useEngagementRelationships } from "./engagement/useEngagementRelationships.tsx";
 import { useEngagementDemand } from "./engagement/useEngagementDemand.tsx";
+import { railId } from "../rails/railItems.ts";
+import { BUSINESS_ENGAGEMENT_SECTIONS } from "../../../framework/engine/answers/AnswerUtils.ts";
 
 export default function BusinessEngagementEditor(props: BusinessEngagementEditorProps) {
 
@@ -208,6 +210,8 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     // (The chapter's three Master Tiles keep the size of a 2 x 2 chapter's, two to a row, as Page 1's: layout rules 9, "Large tiles".)
                     large: true,
                     anchor: "engagement-section-" + segment.id + "-channels",
+                    // (The Customer Channel section a link names: the first Segment's tile; Design 2 s10.)
+                    also: [railId(BUSINESS_ENGAGEMENT_SECTIONS[0])],
                     // The five stages, each with the number of channels used at it.
                     items: (BUSINESS_JOURNEY_STAGES.map(stage => pair(stage.label, String(answers.channels.filter(channel => channel.stages.includes(stage.id)).length)))),
                     // (Each item a link to what it names, as the other Master Tiles' items: a stage opens its tile in the dialog; owner, 2026-11-14 11:15.)
@@ -222,6 +226,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     title: "Customer's\nRelationship",
                     large: true,
                     anchor: "engagement-section-" + segment.id + "-relationships",
+                    also: [railId(BUSINESS_ENGAGEMENT_SECTIONS[1])],
                     // Each Offering with its relationship types.
                     items: stacked(offeringIds.map(offeringId => ({ name: offeringName(segment, offeringId), under: offeringRelationshipsOf(segment.id, offeringId).types
                         .map(type => relationshipTypeLabel(type) ?? "").filter(label => label !== "").join(", ") }))),

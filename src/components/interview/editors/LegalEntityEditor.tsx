@@ -10,7 +10,7 @@ import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
 import SubTiles from "../tiles/SubTiles.tsx";
 import FoundersProfileEditor from "./FoundersProfileEditor.tsx";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
-import { LEGAL_ENTITY_SECTIONS, LegalEntityValue, asLegalEntityValue, createLegalEntityExpense, createLegalEntityRequirement } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { FOUNDERS_PROFILE_SECTIONS, LEGAL_ENTITY_SECTIONS, LegalEntityValue, asLegalEntityValue, createLegalEntityExpense, createLegalEntityRequirement } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { LEGAL_REQUIREMENT_TYPES, legalFormOptions, registrationAuthorityFor } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { moneyText } from "../../../framework/engine/export/ExportRenderers.ts";
 import { railId } from "../rails/railItems.ts";
@@ -225,7 +225,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
         // (`foundersOnly`); its face is `foundersTileFace`. It is no tile of the Legal Entity section.
         // (The dialog holds the Ownership, with the founders' profile tiles under it; without the Founders Profile saver, the Ownership alone.)
         const foundersTile: SectionTile = {
-                id: "legal-entity-founders", title: "Founders & Ownership", large: true, rail: rail(1), anchor: "legal-section-1",
+                id: "legal-entity-founders", title: "Founders & Ownership", large: true, rail: rail(1), also: [railId(FOUNDERS_PROFILE_SECTIONS[0])], anchor: "legal-section-1",
                 ...foundersTileFace(entity, holdsFounders),
                 content: () => holdsFounders && onChangeFoundersProfile
                     ? (
@@ -266,7 +266,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
             // Registration Numbers, Additional Legal Requirements, Expenses -- where there were two master tiles. Its id is the Registrations tile's, so every link,
             // note and card opened by it lands; no saved data changes.)
             {
-                id: "legal-entity-registrations", title: "Registrations & Expenses", large: true, rail: rail(2), view: true,
+                id: "legal-entity-registrations", title: "Registrations & Expenses", large: true, rail: rail(2), also: [rail(3), rail(4), rail(5)], view: true,
                 // What its dialog holds, in the dialog's words: its three sub tiles, each line a link to its own.
                 // (Two sub tiles since 2026-11-19 16:52: the Registrations, which hold the Additional Legal Requirements as nested tiles, and the Expenses.)
                 items: ["Registrations", "Expenses"],
