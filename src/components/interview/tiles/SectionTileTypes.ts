@@ -74,6 +74,10 @@ export interface SectionTile {
     /** The id of the Sections rail's item that stands for this tile (a column page drawn as tiles): `data-rail`. */
     rail?: string;
 
+    /** The rail ids of the other sections this tile holds (a pair's second text, a section drawn in its dialog, a page's section drawn on another page), so a
+     *  link to any of them opens this tile (`data-also`; Design 2 s10, "Every internal link opens the exact card"). */
+    also?: readonly string[];
+
     /** The ids of the cards inside, so a link to one of them opens this tile (`data-holds`). */
     holds?: readonly string[];
 

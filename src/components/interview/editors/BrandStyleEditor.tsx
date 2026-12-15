@@ -989,6 +989,7 @@ export default function BrandStyleEditor({
             large: true,
             view: true,
             rail: rail(1),
+            also: [rail(2)],
             holds: typefaceCards.map(entry => typefaceId(entry.slot.id)),
             add: addOf("typefaces", "typeface", "typeface"),
             cardFor: (id: string) => {

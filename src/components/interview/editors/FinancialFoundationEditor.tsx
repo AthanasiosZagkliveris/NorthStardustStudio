@@ -1564,6 +1564,8 @@ export default function FinancialFoundationEditor({
         large: true,
         anchor: entry.anchor,
         rail: railId(entry.id === "financial-survival" ? SECTIONS.survival.title : FINANCIAL_FOUNDATION_SECTIONS[index]),
+        // (The Financial Position is drawn in the Funding tile's dialog: a link to it lands there; Design 2 s10.)
+        also: entry.id === "financial-funding" ? [railId(FINANCIAL_FOUNDATION_SECTIONS[2])] : undefined,
         items: entry.items,
         // (Capital & Funding's sources float from their tiles: owner, 2026-11-18 12:41.)
         // (Cost of each Offering's Offerings float from their tiles, as the funding sources do: owner, 2026-11-22 18:58 UTC+2.)

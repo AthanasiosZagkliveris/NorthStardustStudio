@@ -20,7 +20,7 @@ import { FieldMark, FieldPageProvider, FieldStatus, useFieldPage } from "../fiel
 import SectionTiles, { DialogHeading, TILE_DIVIDER, type SectionTile } from "../tiles/SectionTiles.tsx";
 import LegalEntityEditor, { foundersTileFace } from "./LegalEntityEditor.tsx";
 import { railId } from "../rails/railItems.ts";
-import { LEGAL_ENTITY_SECTIONS } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { FOUNDERS_PROFILE_SECTIONS, LEGAL_ENTITY_SECTIONS } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { ImprintFields, NumberedTextList } from "../fields/ColumnFields.tsx";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
 
@@ -196,6 +196,8 @@ function MultiPartAnswerRenderer({
             id: "organization",
             title: "Organisation",
             rail: part.id,
+            // (The Legal Entity's Organisation section is this tile's dialog: a link to it lands here.)
+            also: [railId(LEGAL_ENTITY_SECTIONS[0])],
             large: true,
             // The name (in bold), its legal form, then the address.
             items: organisation.name.trim() || organisation.legalForm.trim() || addressLines.length > 0
@@ -301,6 +303,8 @@ function MultiPartAnswerRenderer({
             // 2026-12-09, round 3: "Mission & Vision do they fit in the same line?"; layout rules, "A title with a forced break"). Was " &\n", always two lines.)
             title: texts.map(text => text.part.label).join(" & "),
             rail: texts[0]?.part.id,
+            // (The pair's second text: a link to the Vision lands on Mission & Vision.)
+            also: texts.slice(1).map(text => text.part.id),
             items: texts.flatMap((text, at) => [...(at > 0 ? [TILE_DIVIDER] : []), ...snippet(text.part, text.from)]),
             content: () => (
                 // SIDE BY SIDE (owner, 2026-11-09: "place them side by side"): the two texts in the Organisation's two columns, its 1px divider down the middle,
@@ -398,6 +402,8 @@ function MultiPartAnswerRenderer({
                 title: "Founders & Ownership",
                 large: true,
                 rail: railId(LEGAL_ENTITY_SECTIONS[1]),
+                // (The Founders Profile's founders are its dialog's tiles.)
+                also: [railId(FOUNDERS_PROFILE_SECTIONS[0])],
                 anchor: "legal-section-1",
                 ...foundersTileFace(legalEntity, true),
                 content: () => fieldPage && legalEntitySectionNumber !== undefined

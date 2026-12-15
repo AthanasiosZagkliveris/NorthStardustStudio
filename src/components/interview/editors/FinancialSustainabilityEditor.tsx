@@ -32,6 +32,7 @@ import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
+import { FINANCIAL_SUSTAINABILITY_SECTIONS } from "../../../framework/engine/financial/revenueStored.ts";
 import { useItemFolds } from "../fields/useItemFolds.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import TextLink from "../fields/TextLink.tsx";
@@ -926,6 +927,8 @@ export default function FinancialSustainabilityEditor({
             large: true,
             anchor: prefix + "-" + entry.id,
             rail: railId(entry.title),
+            // (The page's own sections, Revenue and Break Even, are what Revenue Streams holds: a link to either lands on it; Design 2 s10.)
+            also: entry.id === "streams" ? FINANCIAL_SUSTAINABILITY_SECTIONS.map(title => railId(title)) : undefined,
             items: stackedFace(entry.face),
             content: () => (
                 <div className="column-tile-content" data-anchor={prefix + "-" + entry.id} data-rail={railId(entry.title)} role="group" aria-label={entry.title}>
