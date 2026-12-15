@@ -138,7 +138,18 @@
 .field-label > .label-arrow,
 .strategy-box-number > .label-arrow {
 
+    /* (Over, and under below: the press area overhangs the label's line both ways and never sets the row's height ("takes no more room than the triangle", above).
+       Only its top was taken back, so a fold row last in a band (a Revenue Stream's "Volume from Each Month" on a phone) stood 8px taller than its words
+       and its words 26px over the band's foot; walk row band-content-foot. Owner, 2026-12-15: "have you check the mobile version?") */
     margin-top: calc((var(--label-line) - var(--label-arrow-hit)) / 2);
+
+}
+
+/* (A label in a row of its own (not one inline in its words, as the Organisation's "Primary activity", whose line the arrow's foot keeps on its middle).) */
+.field-label:not(.legal-entity-sublabel) > .label-arrow,
+.strategy-box-number > .label-arrow {
+
+    margin-bottom: calc((var(--label-line) - var(--label-arrow-hit)) / 2);
 
 }
 
