@@ -232,6 +232,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     Lumen's Studio weaver from January 2027 works 52 hours a month at the London Living Wage, £770 a month (was £1,924 for 130). Every figure from 2027 moved: written again.
     2026-12-15, staff on the Delivery cards (Questions 19 s4.6; owner's pick 13:10 UTC+2, "Build both, staff first"): the Studio weaver's 52 hours join the
     delivery hours the shared running costs are spread over, and weave part of each Homeware and Trade piece from January 2027: written again.
+    2026-12-15, the time budget (Questions 19 s4.8, s4.9; T2, T7): Delivery Hours are worked out, not typed (working, less Time Off, less the ongoing
+    activities' hours). Lumen: Time Off 5.6 weeks each, Maya 14 activity hours (yarns, samples, photography), Oliver 74, Priya 20: 129, 69 and 123 hours
+    (were 128, 48 and 40 typed); the weaver's 52 hours less 5.6 weeks. Quillfield: Jordan 2 weeks off and 49 activity hours, about 105 (was 96). The cost
+    of an hour fell, every full cost and price floor moved: written again. The weekly fixture's typed 26 delivery hours a week are dropped with the field.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
@@ -256,7 +260,6 @@ function weekly(example: Example): Example {
         for (const founder of response.value?.founders ?? []) {
             founder.hoursPeriod = "week";
             founder.hours = "37.5";
-            founder.deliveryHours = "26";
         }
     }
     return copy;

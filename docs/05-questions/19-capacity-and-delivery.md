@@ -156,6 +156,18 @@ From the Five-Step Proposal "Time budget for each person", change T2.
 - **What reads it:** the time budget (T3) and the worked-out delivery hours (T7) take it out of each person's working hours first.
 - Checks: `LegalFigures.test.ts` (the least by country), `timeOff.test.tsx` (a founder's kept, a Staff card's raised).
 
+### 4.9 Delivery hours worked out, not typed (the time budget, T7; owner, 2026-12-15 12:30 UTC+2, "they should be counted by existed activities, or other parts"; his pick 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T7.
+
+- **Working Hours stays the one hours figure typed** on a Founder card. The **Delivery Hours** box and the older "Delivering (%)" are gone; a saved value of either is dropped when the answer is read.
+- **The delivery hours a month** = the working hours a month, less the Time Off's share of them (weeks ÷ 52), less the person's **ongoing** activities' hours a month (activities with no End date, Infrastructure's and the Offerings', `steadyActivityHours`). Never under 0 (`founderDeliveryHours`, `foundersWithActivityHours`). A dated activity's hours show month by month in the time budget (T3), not here.
+- **A Staff card's** hours a month they can give are counted less its Time Off's share (`staffWithHours`, the capacity check).
+- **Shown** as one muted line under the founder's hours: "About 129 hours a month for delivery: 160 working, less 17 Time Off, less 14 for activities."
+- **What reads it:** the capacity bars and limits (Capacity & Delivery), the cost of an hour (`offeringEconomicsOf`, TDABC: the running costs over the hours left for delivery), what the founders' hours allow (Expected Sales), the Business documents' founders table.
+- **The examples:** Lumen, Time Off 5.6 weeks each; Maya 14 activity hours (Yarns, samples and photography), Oliver 74 (Instagram 20; Website, fairs, stockists and market days 54), Priya 20 (Monthly bookkeeping 8; Studio admin and loom repairs 12): about 129, 69 and 123 delivery hours; the Studio weaver 52 hours less 5.6 weeks, about 46. Quillfield: Jordan 2 weeks off, 49 activity hours (LinkedIn 10, newsletter 6; Discovery calls, proposals and admin 33): about 105.
+- Checks: `DemandCapacity.test.ts`, `founders.test.tsx`, `BusinessCapabilityEditor.test.tsx`, the golden figures (`FounderPeriod.test.ts`), the example page snapshots.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

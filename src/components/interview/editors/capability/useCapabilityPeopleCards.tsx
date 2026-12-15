@@ -11,11 +11,11 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessDecimalText, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { WEEKS_PER_MONTH, founderDeliveryHours, founderMonthlySalary, founderWorkingHours } from "../../../../framework/engine/DemandCapacity.ts";
+import { steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { asFinancialFoundationValue, hasLoan, moneyFormatter, survivalDay, survivalResult } from "../../../../framework/engine/financial/FinancialModel.ts";
-import { parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
 import { TileAdd, OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -25,7 +25,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, formatHours, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
+import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, deliveryHoursLine, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
@@ -164,11 +164,13 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
         const founderLabel = founder.name.trim() || "Founder " + (index + 1);
 
-        const founderDelivery = founderDeliveryHours(founder);
+        // (THE DELIVERY HOURS, WORKED OUT (the time budget, T7; Questions 19 s4.9): working, less Time Off, less the ongoing activities' hours; never typed.)
+        const activityHours = steadyActivityHours(capability)[founder.id] ?? 0;
+        const founderDelivery = founderDeliveryHours({ ...founder, activityHours });
 
         const workingHours = founderWorkingHours(founder);
 
-        /* The salary and both hours are for the founder's one
+        /* The salary and the working hours are for the founder's one
            Frequency, a week, a month or a year; the capacity and the
            pay are always counted a month. */
         const period = founder.period || "month";
@@ -198,15 +200,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         /* Hours in the period chosen; delivery hours never more
            than the working hours typed beside them. */
         const hoursLimit = weekly ? NUMBER_LIMITS.hoursWeek : period === "year" ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
-        const typedWorking = parseDecimal(founder.hours);
-        const deliveryLimit = typedWorking !== null
-            ? { ...hoursLimit, max: Math.min(hoursLimit.max, typedWorking) }
-            : hoursLimit;
-
-        /* Saved as a percent before delivery hours were asked for. */
-        const legacyShare = founder.deliveryShare.trim() !== "" &&
-            founder.deliveryHours.trim() === "";
-
         /* Named, added and removed on the Legal Entity section -- so
            the name is shown rather than asked, and there is no ×. */
         return (
@@ -338,65 +331,15 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
 
-                    <CardBody parts={[{ field: "Delivery Hours", info: DELIVERY_HELP.deliveryHours, keyLabel: "delivery-hours", by: "business", control: <>
-                        <NumberCell
-                            className="delivery-number"
-                            limits={deliveryLimit}
-                            aria-label={founderLabel + " delivery hours " + per}
-                            placeholder={period === "week" ? "e.g. 22" : period === "year" ? "e.g. 1150" : "e.g. 96"}
-                            disabled={disabled}
-                            value={founder.deliveryHours}
-                            onChange={(event) => {
-                                const next = limitedNumberText(event.target.value, founder.deliveryHours, deliveryLimit);
-                                /* Hours given directly replace the
-                                   older percent: one answer, not two. */
-                                change(next.trim() !== ""
-                                    ? { deliveryHours: next, deliveryShare: "" }
-                                    : { deliveryHours: next });
-                            }}
-                        />
-                    </> }]} />
-
-                    {/* The older answer, a percent of working hours:
-                        shown only while it is the one there is, so it
-                        can still be read and converted. */}
-                    {legacyShare && (
-                        <CardBody parts={[{ field: "Delivering (%)", info: DELIVERY_HELP.share, by: "business", control: <>
-                            <NumberCell
-                                className="delivery-number"
-                                limits={NUMBER_LIMITS.percent}
-                                aria-label={founderLabel + " share of working hours spent delivering, percent"}
-                                placeholder="60"
-                                disabled={disabled}
-                                value={founder.deliveryShare}
-                                onChange={(event) => change({
-                                    deliveryShare: businessDecimalText(event.target.value)
-                                })}
-                            />
-                        </> }]} />
-                    )}
-
                 </div>
                 </div>
 
-                {/* One short muted line, the share of the working hours the
-                    delivery hours are -- the hours themselves are in the field
-                    above. Nothing without working hours. A weekly or yearly
-                    Frequency adds the month the capacity counts (not shown
-                    elsewhere); a saved percent shows the hours it comes to. */}
-                {founderDelivery !== null && (legacyShare || (workingHours !== null && workingHours > 0)) && (
+                {/* One short muted line, the delivery hours a month worked out (the time budget, T7; Questions 19 s4.9): the working hours, less the Time
+                    Off's share, less the ongoing activities' hours. A weekly Frequency adds how a week becomes a month. Nothing without working hours. */}
+                {founderDelivery !== null && workingHours !== null && workingHours > 0 && (
                     <SourceNote className="business-founder-share">
-                        <InfoText
-                            text={legacyShare
-                                ? "About " + formatHours(founderDelivery) + " hours a month for delivery"
-                                : formatHours(Math.round(founderDelivery / (workingHours ?? 1) * 100)) + "% of working hours" +
-                                    (weekly || period === "year" ? ", about " + formatHours(founderDelivery) + " a month" : "")}
-                        >
-                            {/* The weekly-to-monthly conversion just shown,
-                                when that is the one given. */}
-                            {!legacyShare && weekly && (
-                                <InfoNote label="Hours a month" points={HOURS_PER_MONTH_HELP} />
-                            )}
+                        <InfoText text={deliveryHoursLine(workingHours, founder.timeOff, activityHours, founderDelivery)}>
+                            {weekly && <InfoNote label="Hours a month" points={HOURS_PER_MONTH_HELP} />}
                         </InfoText>
                     </SourceNote>
                 )}

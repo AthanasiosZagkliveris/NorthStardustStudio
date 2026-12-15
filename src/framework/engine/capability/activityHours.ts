@@ -49,3 +49,30 @@ export function activityHoursByPerson(activities: readonly Pick<BusinessActivity
     }
     return total;
 }
+
+/**
+ * A person's activity hours in a steady month (the time budget, T7; Questions 19 s4.9): every ongoing activity's hours a month (one with no End date), by
+ * person, across Infrastructure's and the Offerings' activities. What the delivery hours a month leave out; a dated activity's hours show month by month in
+ * the time budget (T3), not here.
+ */
+export function steadyActivityHours(capability: { activities: readonly { activities: readonly BusinessActivityValue[] }[]; offering: { activities: readonly BusinessActivityValue[] } }): Record<string, number> {
+    const total: Record<string, number> = {};
+    for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
+        if (activity.endDate) {
+            continue;
+        }
+        for (const [personId, text] of Object.entries(activity.hours ?? {})) {
+            const hours = Number.parseFloat(text);
+            if (Number.isFinite(hours) && hours > 0 && activity.performerIds.includes(personId)) {
+                total[personId] = (total[personId] ?? 0) + hours;
+            }
+        }
+    }
+    return total;
+}
+
+/** The founders, each with their activity hours in a steady month (`steadyActivityHours`), as the delivery hours read them (`founderDeliveryHours`). */
+export function foundersWithActivityHours<F extends { id: string }>(capability: { founders: readonly F[] } & Parameters<typeof steadyActivityHours>[0]): (F & { activityHours: number })[] {
+    const steady = steadyActivityHours(capability);
+    return capability.founders.map(founder => ({ ...founder, activityHours: steady[founder.id] ?? 0 }));
+}

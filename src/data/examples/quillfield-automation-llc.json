@@ -2305,8 +2305,7 @@
                 "salary": "4500",
                 "period": "",
                 "hours": "160",
-                "deliveryHours": "96",
-                "deliveryShare": "",
+                "timeOff": "2",
                 "startDate": "2027-01-01",
                 "extras": {}
               }
@@ -3230,6 +3229,28 @@
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {}
+                  },
+                  {
+                    "id": "activity-qf-calls-admin",
+                    "category": "operational",
+                    "name": "Discovery calls, proposals and admin",
+                    "description": "Discovery calls and proposals (25 hours a month), invoices, email and bookkeeping with the accountant (8).",
+                    "performerIds": [
+                      "founder-q7m2x4ke"
+                    ],
+                    "responsibleId": "founder-q7m2x4ke",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "startDate": "2027-02-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "33"
+                    }
                   }
                 ]
               }
@@ -4048,7 +4069,10 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "10"
+                  }
                 },
                 {
                   "id": "activity-n4e1w7zo",
@@ -4081,7 +4105,10 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "6"
+                  }
                 },
                 {
                   "id": "activity-c1s4e7yb",

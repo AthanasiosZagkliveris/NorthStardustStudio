@@ -113,12 +113,8 @@ export interface BusinessFounderValue {
     roles: string[];
     /** The salary for the founder's period (see founderMonthlySalary). */
     salary: string;
-    /** Working hours for the period (see DemandCapacity.ts, deliveryHours). */
+    /** Working hours for the period: the one hours figure typed; the delivery hours are worked out from it (DemandCapacity.ts, founderDeliveryHours). */
     hours: string;
-    /** Hours for the period available for delivering Offerings: the preferred answer. */
-    deliveryHours: string;
-    /** Or the percent of working hours spent delivering (see founderDeliveryHours). */
-    deliveryShare: string;
     /** Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work -- holidays and public holidays; absent where not typed. */
     timeOff?: string;
     /** The day the founder starts (an ISO date): a founder has a start date only. */

@@ -832,7 +832,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - carries only the heading on an activity category's title row (no Expand all)
   - shows the cards as closed boxes again on reload: nothing is open
 - **BusinessCapabilityEditor number limits** (1)
-  - refuses Delivery Hours above the founder's Working Hours
+  - keeps Working Hours and Time Off within their limits (Time Off up to 52 weeks)
 - **BusinessCapabilityEditor legacy numbers** (4)
   - reads a delivery's hours as the engine does
   - reads a resource's price as the engine does for its total
@@ -956,7 +956,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### founders.test.tsx (24)
 
 - **BusinessCapabilityEditor founders' roles** (4)
-  - asks one Frequency for the salary and both hours
+  - asks one Frequency for the salary and the working hours
   - shows each founder's roles from the Founders Profile, read-only
   - reads the roles a Legal Entity saved before the Founders Profile existed
   - points to Founders & Ownership when a founder has none
@@ -979,10 +979,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts unticked from a stored responsibleOff, and a card without the key is ticked
   - an unticked activity is not given the founder its single Performer would make responsible
   - shows no tick, no label and no dropdown with ONE founder
-- **BusinessCapabilityEditor founders' share of working hours** (4)
-  - says only the share of the working hours, without repeating the delivery hours of the field above
+- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (4)
+  - says the delivery hours a month: the working hours less the Time Off's share
   - shows nothing while the working hours are blank or 0
-  - adds the month a weekly Frequency counts to (new information), still without the delivery figure
+  - counts a weekly Frequency's hours as a month's
   - lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it
 
 #### GeneratedInsurances.test.tsx (6)
@@ -2250,7 +2250,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
 - **capacity: the founders' hours** (8)
-  - delivery hours are given, or working hours times the share
+  - works the delivery hours out: working, less Time Off's share, less the ongoing activities (Questions 19 s4.9)
   - before a person starts, the others who deliver the Offering do their part (Questions 19 s4.6)
   - the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards
   - counts only the staff named on a Delivery card when the Delivery cards are given (a receptionist delivers no Offering)
@@ -2268,7 +2268,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads a percentage within 0 to 100
   - stops a count at its maximum
   - counts Repeat Purchases Each and Units per Contract of 0 as not entered: 1
-  - never gives more delivery hours than working hours
+  - never gives fewer than no delivery hours
 - **the channels that bring an Offering's customers, from its sources (owner, 2026-11-12: "Fill it from the sources")** (2)
   - are each source's channel, once, in the sources' order; a source with no channel adds none
   - read each source's channel as saved, and keep the ticks saved before readable but not counted

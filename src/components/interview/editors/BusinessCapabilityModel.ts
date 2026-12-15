@@ -81,21 +81,22 @@ export const DELIVERY_HELP = {
         "The capacity the founders have, the skills the business still needs, and how each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it.",
         "Every Offering has its card here. Leave a card empty if it does not apply."
     ],
-    hours: ["Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere."],
+    hours: [
+        "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere.",
+        "The hours for delivering Offerings are worked out from them: less your Time Off, less the hours your ongoing activities take."
+    ],
     // (The time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8.)
     timeOff: [
         "The weeks a year you are away from work: holidays and public holidays. They come out of your working hours before anything else.",
         "An employee's paid leave has a legal least, which a Staff card's Time Off never goes under; a founder sets their own."
     ],
-    deliveryHours: ["Of those, the hours you can give to delivering Offerings. Selling, admin, learning and holidays take the rest, often 30 to 50% for a founder."],
-    period: ["The period of the salary and of both hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."],
+    period: ["The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."],
     mode: [
         { title: "Per unit", text: "Done once for each unit sold (a project, a product, a session), over its Calendar Time in weeks." },
         { title: "Every month", text: "Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it uses founders' hours first." },
         "Match how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month."
     ],
     recurring: ["A subscription or retainer is served every period. Give each client's hours a week or a month; weekly hours become monthly at about 4.33 weeks a month."],
-    share: ["The share of working hours spent delivering Offerings, as recorded before delivery hours were asked for. Enter Delivery Hours instead to replace it."],
     effort: [
         "The working hours one unit of this Offering takes, by each person who works on it.",
         "Founders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.",
@@ -154,6 +155,20 @@ export const HOURS_PER_MONTH_HELP: InfoPoint[] = [
 export function formatHours(hours: number): string {
     const rounded = hours < 10 ? Math.round(hours * 100) / 100 : Math.round(hours);
     return Number.isInteger(rounded) ? rounded.toLocaleString("en-GB") : rounded.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/**
+ * THE DELIVERY HOURS LINE (the time budget, T7; Questions 19 s4.9), under a Founder card's hours: "About 129 hours a month for delivery: 160 working, less
+ * 17 Time Off, less 14 for activities." Only the parts there are.
+ */
+export function deliveryHoursLine(working: number, timeOff: string | undefined, activities: number, delivery: number): string {
+    const weeks = Number.parseFloat(timeOff ?? "");
+    const off = Number.isFinite(weeks) && weeks > 0 ? working * Math.min(52, weeks) / 52 : 0;
+    const parts = [
+        ...(off > 0 ? ["less " + formatHours(off) + " Time Off"] : []),
+        ...(activities > 0 ? ["less " + formatHours(activities) + " for activities"] : [])
+    ];
+    return "About " + formatHours(delivery) + " hours a month for delivery" + (parts.length > 0 ? ": " + formatHours(working) + " working, " + parts.join(", ") : "") + ".";
 }
 
 /** Hours said as a word, never "h" (Design 2 s16, "Reading for everyone", item 4): "1 hour", "2.50 hours". */

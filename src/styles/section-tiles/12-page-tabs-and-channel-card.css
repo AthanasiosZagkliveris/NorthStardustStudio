@@ -1231,7 +1231,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 }
 
 
-/* A FOUNDER'S FLOATING CARD keeps its pairs side by side whatever its width (Salary | Frequency, Working Hours | Delivery Hours): where the card cannot hold each label beside its cell, the label stands over its cell (6px), as every card's pair of fields does. */
+/* A FOUNDER'S FLOATING CARD keeps its pairs side by side whatever its width (Salary | Frequency, Working Hours | Time Off): where the card cannot hold each label beside its cell, the label stands over its cell (6px), as every card's pair of fields does. */
 @container cost-fields (max-width: 599.98px) {
 
     .floating-card-body .business-founder-open .business-founder-grid {
@@ -1812,7 +1812,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 /* (A FOUNDER'S AND A DELIVERY'S LABELS ON ONE LINE ON AN UPRIGHT PHONE (owner, 2026-12-13, the Founders card: "Review the cells size", "Also the columns layout"; Design 2 s5, "A
    measured label column"): the card's label column is its widest label and "i" (OneLabelColumn, --phone-label-col: read on an upright phone only, so a wider screen keeps its own column), never under the phone's 112px, and
-   never so wide that a Date cell (160px, Design 2 s4) and its 12px no longer fit beside it inside the 16px gutters; "Working Hours", "Delivery Hours" and
+   never so wide that a Date cell (160px, Design 2 s4) and its 12px no longer fit beside it inside the 16px gutters; "Working Hours", "Time Off (weeks a year)" and
    "Allowance ($)" stood on two lines in 112px. Check `measured-column-cards`.) */
 @layer screen {
 

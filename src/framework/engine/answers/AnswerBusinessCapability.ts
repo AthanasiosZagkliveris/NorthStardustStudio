@@ -749,7 +749,7 @@ function createBusinessCost(): BusinessCostValue {
 }
 
 function createBusinessFounder(): BusinessFounderValue {
-    return { id: randomId("founder"), name: "", roles: [""], salary: "", hours: "", deliveryHours: "", deliveryShare: "", period: "", startDate: "", extras: {} };
+    return { id: randomId("founder"), name: "", roles: [""], salary: "", hours: "", period: "", startDate: "", extras: {} };
 }
 
 export function createBusinessResourceSlot(): BusinessResourceSlotValue {
@@ -1322,8 +1322,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
                         : businessNeedList(founder.roles, 1),
                     ...founderSalaryAndPeriod(founder),
                     hours: businessDecimalText(asText(founder.hours)),
-                    deliveryHours: businessDecimalText(asText(founder.deliveryHours)),
-                    deliveryShare: businessDecimalText(asText(founder.deliveryShare)),
+                    // (A saved Delivery Hours, or the older percent, is dropped: the delivery hours are worked out now; Questions 19 s4.9.)
                     ...(businessDecimalText(asText(founder.timeOff)) ? { timeOff: businessDecimalText(asText(founder.timeOff)) } : {}),
                     startDate: isoDateText(founder.startDate),
                     extras: asBusinessExtras(founder.extras)
@@ -1471,9 +1470,7 @@ export function withLegalEntityFounders(
             roles: founderProfileOf(legal, profile).roles.filter(role => role.trim().length > 0),
             salary: match?.salary ?? "",
             hours: match?.hours ?? "",
-            deliveryHours: match?.deliveryHours ?? "",
             period: match?.period ?? "",
-            deliveryShare: match?.deliveryShare ?? "",
             ...(match?.timeOff ? { timeOff: match.timeOff } : {}),
             startDate: match?.startDate ?? "",
             extras: match?.extras ?? {}

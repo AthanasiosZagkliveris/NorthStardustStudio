@@ -15,6 +15,7 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -820,7 +821,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      *   apart, and how many units run at once.
      */
     /** The founders, under a name the pace's own founders' hours do not hide. */
-    const capabilityFounders = founders;
+    // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
+    const capabilityFounders = foundersWithActivityHours({ ...capability, founders });
     function deliveryPace(
         offeringId: string,
         rows: { id: string; label: string; external: boolean }[],
@@ -1437,9 +1439,9 @@ batches && (
     }
     function deliverySection() {
 
-        const available = deliveryHours(founders);
+        const available = deliveryHours(capabilityFounders);
 
-        const perFounder = founders
+        const perFounder = capabilityFounders
             .map((founder, position) => ({
                 label: founderChoices[position]?.label ?? founder.name,
                 hours: founderDeliveryHours(founder)
@@ -1496,7 +1498,7 @@ batches && (
                         and what is left. On this page, before
                         Sustainability, so it can be acted on here. */}
                     {founders.map((founder, position) => {
-                        const available = founderDeliveryHours(founder);
+                        const available = founderDeliveryHours(capabilityFounders[position]);
                         const items = founderBudget(founder.id);
                         if (available === null || items.length === 0) {
                             return null;
