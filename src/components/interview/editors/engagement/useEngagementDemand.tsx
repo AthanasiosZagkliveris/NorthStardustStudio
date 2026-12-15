@@ -330,9 +330,15 @@ export function useEngagementDemand(earlier: Earlier) {
                     />
                 </> }]} />
             );
+            // (A CAPACITY's figure, where Capacity & Delivery gives one: the founders' delivery hours over the hours a sale takes, in its "i" and as its example;
+            // places, seats or tables the founder types, as Capacity & Delivery does not count them. Questions 18, section 3, R7.)
+            const ceiling = type?.id === "capacity" ? capacityCeiling(capabilityValue.founders, capabilityValue.delivery[offeringId]) : null;
+            const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
+                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: the founders' delivery hours allow about " + ceiling + " a month of this Offering alone."], placeholder: "e.g. " + ceiling }
+                : typical;
             const figures = type && !excluded && (
                 calculated
-                    ? type.fields.map(shown).map(field => ({ field, typical: demandFieldShown(type.id, field, sourceChannels) })).map(({ field, typical }) => field.kind === "offering" ? offeringField(field) : numberField(
+                    ? type.fields.map(shown).map(field => ({ field, typical: withCeiling(field, demandFieldShown(type.id, field, sourceChannels)) })).map(({ field, typical }) => field.kind === "offering" ? offeringField(field) : numberField(
                         field.label,
                         typical.help,
                         field.label + ", " + what,

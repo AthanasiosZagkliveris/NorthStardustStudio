@@ -255,7 +255,7 @@ Age is not used to pick a channel by rule (section 11.4). The channel categories
 - **Referrals** only where the Offering is bought by enquiry and a Referral & Affiliates channel serves it (C3), and not where its first source is After another Offering.
 - **Repeat customers** as now (one-off Offerings bought out of habit or kept up after the sale), worked out from the customers the other sources win (C4, `demandResult`'s base).
 - **After another Offering** (C5): the founder adds it; its customers come from another Offering's sales. **Built:** kind `crosssell`, figures After (an Offering of the plan) and Cross-sell Rate (%), always worked out: the other Offering's sales a month (its new clients a month where it is bought every month) x the rate (`demandResult(demand, all)`); none where the chain leads back. Quillfield's Build (40% of audits) and Retainer (50% of builds) use it.
-- **Capacity** (R7): the founder adds it for an Offering limited by places, chairs or hours.
+- **Capacity** (R7): the founder adds it for an Offering limited by places, chairs or hours. **Built:** Capacity / Month x Filled (%) (Questions 18, section 3).
 - **A made source no longer made** (its rule no longer applies) goes while untouched, as a made channel does; one with a figure or a basis stays.
 - **A source at 0** shows "Adds no sales" under its figure, with its x (C6).
 

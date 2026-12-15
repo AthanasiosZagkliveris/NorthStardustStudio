@@ -14,7 +14,8 @@ export const DEMAND_COUNT_LIMITS: Record<string, NumberLimit> = {
     visitors: NUMBER_LIMITS.perMonth,
     bids: NUMBER_LIMITS.bidsPerYear,
     times: NUMBER_LIMITS.perItem,
-    units: NUMBER_LIMITS.perItem
+    units: NUMBER_LIMITS.perItem,
+    capacity: NUMBER_LIMITS.perMonth
 };
 
 /**
@@ -210,6 +211,14 @@ export const DEMAND_SOURCE_FORMULA_HELP: Record<string, InfoPoint[]> = {
     contracts: [
         { title: "Formula", text: "Bids per year × Won% × Units per contract ÷ 12" },
         "Win rate is the share of bids you win. Dividing by 12 gives contracts a month."
+    ],
+    crosssell: [
+        { title: "Formula", text: "Sales of the Offering before × Cross-sell rate%" },
+        "Cross-sell rate is the share of one Offering's customers who go on to buy another."
+    ],
+    capacity: [
+        { title: "Formula", text: "Capacity a month × Filled%" },
+        "Occupancy is the share of places, seats or appointments sold: 45 of 60 places is 75%."
     ],
     repeat: [
         { title: "Formula", text: "Sales from other sources × Buy again% × Times each" },

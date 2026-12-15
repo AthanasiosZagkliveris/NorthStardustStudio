@@ -402,3 +402,13 @@ describe("demandResult: After another Offering", () => {
         expect(demandResult(typed, { ...all, typed }).expected).toBe(0.6);
     });
 });
+
+/* Questions 18, section 3, R7 (approved 2026-12-15): sales limited by capacity. */
+describe("demandResult: Capacity", () => {
+    it("sells the share of the capacity filled", () => {
+        const cafe = { ...createDemand(), sources: [{ ...createDemandSource("capacity"), calculate: true, inputs: { capacity: "120", filled: "60" } }] };
+        expect(demandResult(cafe).expected).toBe(72);
+        expect(demandResult(cafe).working).toContain("60% filled");
+        expect(demandResult({ ...cafe, sources: [{ ...cafe.sources[0], inputs: { capacity: "120" } }] }).expected).toBeNull();
+    });
+});

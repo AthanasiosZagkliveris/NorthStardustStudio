@@ -141,6 +141,17 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         ]
     },
     {
+        // (CAPACITY (Questions 18, section 3, R7, approved 2026-12-15): an Offering limited by places, chairs, tables or hours -- a class, a salon, a cafe --
+        // sells the share of its capacity that is filled; the occupancy model of ProjectionHub and IdeaBuddy.)
+        id: "capacity",
+        label: "Capacity",
+        explanation: "Sales limited by the places, chairs, tables or hours you have: the capacity a month and the share of it that is filled.",
+        fields: [
+            { key: "capacity", label: "Capacity / Month", kind: "number", placeholder: "e.g. 120", help: "The most you can sell in a month: places, seats or appointments." },
+            { key: "filled", label: "Filled (%)", kind: "percent", placeholder: "e.g. 60", help: "The share of that capacity sold in a normal month." }
+        ]
+    },
+    {
         id: "other",
         label: "Other",
         explanation: "Any other source: enter the figure and say what it rests on.",
@@ -421,7 +432,8 @@ const COUNT_LIMITS: Record<string, number> = {
     visitors: 1_000_000,
     bids: 10_000,
     times: 10_000,
-    units: 10_000
+    units: 10_000,
+    capacity: 1_000_000
 };
 
 /* Two decimals: a quarter of a project a month is a real figure. */
@@ -500,6 +512,12 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
             if (rate === null || before === null) return done(null, "");
             const expected = round(before * rate);
             return done(expected, "of the " + round(before) + " a month who buy the Offering before, " + round(rate * 100) + "% go on to this one: about " + expected + per);
+        }
+        case "capacity": {
+            const [c, f] = [n("capacity"), pct("filled")];
+            if (!all(c, f)) return done(null, "");
+            const expected = round(c! * f!);
+            return done(expected, c + " a month at full capacity, " + round(f! * 100) + "% filled: about " + expected + per);
         }
         case "marketplace": {
             const [v, b] = [n("visitors"), pct("buy")];
