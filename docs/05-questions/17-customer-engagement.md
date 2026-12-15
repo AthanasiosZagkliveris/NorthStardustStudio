@@ -258,6 +258,8 @@ Age is not used to pick a channel by rule (section 11.4). The channel categories
 - **Capacity** (R7): the founder adds it for an Offering limited by places, chairs or hours.
 - **A made source no longer made** (its rule no longer applies) goes while untouched, as a made channel does; one with a figure or a basis stays.
 - **A source at 0** shows "Adds no sales" under its figure, with its x (C6).
+
+**Built (2026-12-15):** one first source by route, never a second, the other channels feeding it, Referrals only by enquiry or tender, a made source no longer made going while untouched, and "Adds no sales" (`JourneySuggestions.ts`: `offeringRoute`, `firstSourceKind`, `demandSuggestions`, `withAnswerSources`; `useEngagementDemand.tsx`). Both examples hold their sources as these rules make them (`JourneySuggestions.test.ts`).
 `demand.channelIds` is finally read: spend on a channel divided by the customers its row brings gives the **cost per customer** shown in the Channel Costs tile. The app proposes **no default conversion percentage and no sales-cycle length** (11.6).
 
 **An Offering not ready to sell (Questions 5 #79, as built).** Where the Offering's O2 is an idea or being built, the Demand card says so in place of its sales: "This Offering is still an idea. Its sales start once it is ready." or "This Offering is still being built. Its sales start once it is ready." (`DemandCapacity.ts`: `NOT_READY_NOTES`).
