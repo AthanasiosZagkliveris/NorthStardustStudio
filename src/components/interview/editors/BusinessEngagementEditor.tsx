@@ -71,7 +71,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
             const relTypes = (offeringId: string) => offeringRelationshipsOf(segment.id, offeringId).types
                 .map(type => relationshipTypeLabel(type) ?? "").filter(label => label !== "");
             const expected = (offeringId: string) => {
-                const result = demandResult(engagement.demand[offeringId]);
+                const result = demandResult(engagement.demand[offeringId], engagement.demand);
                 return result.expected === null ? "" : result.recurring ? result.expected + " active" : result.expected + " a month";
             };
             // (Under the Offering's name on its relationship tile, the Profiles it serves, then its relationship types: owner, 2026-11-12 19:54.)
@@ -93,7 +93,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
             const sourceChannels = (source: { channelId: string; channelIds?: readonly string[] }) => ((source.channelIds ?? []).length > 0 ? source.channelIds! : [source.channelId]).map(channelLabel).filter(Boolean);
             const channelLabel = (channelId: string) => segmentOf(segment.id).channels.find(channel => channel.id === channelId)?.name.trim() ?? "";
             const sourceLine = (offeringId: string, sourceId: string) => {
-                const part = demandResult(engagement.demand[offeringId]).sources.find(entry => entry.id === sourceId);
+                const part = demandResult(engagement.demand[offeringId], engagement.demand).sources.find(entry => entry.id === sourceId);
                 return part && part.expected !== null ? "About " + part.expected + (engagement.demand[offeringId]?.recurring ? " new a month" : " a month") : "";
             };
             const demTiles = (): SectionTile[] => offeringIds.map((offeringId, at) => {
@@ -246,7 +246,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     // Each Offering with its expected sales a month (active clients for a recurring one), laid out as Customer's Relationship's: the Offering, its
                     // figure in bold under it, a line between one and the next (owner, 2026-11-14 20:08: "consistent ... like the Customer's Relationship Master Tile").
                     items: stacked(offeringIds.map(offeringId => {
-                        const result = demandResult(engagement.demand[offeringId]);
+                        const result = demandResult(engagement.demand[offeringId], engagement.demand);
                         return { name: offeringName(segment, offeringId), under: result.expected === null ? "" : result.recurring ? result.expected + " active" : result.expected + " a month" };
                     })),
                     // (Each Offering a link to its tile in the dialog; the lines between them none.)

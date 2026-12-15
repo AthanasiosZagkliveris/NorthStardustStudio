@@ -91,7 +91,7 @@ export function useEngagementDemand(earlier: Earlier) {
 
         const demand = demandOf(offeringId);
 
-        const result = demandResult(demand);
+        const result = demandResult(demand, engagement.demand);
 
         /* Folded with the same arrow as the page's sections; folded,
            its head still says what it gives. Unlike the structural
@@ -192,7 +192,7 @@ export function useEngagementDemand(earlier: Earlier) {
 
             const type = DEMAND_SOURCES.find(entry => entry.id === source.type);
             const what = "customer source " + (index + 1) + " for " + offeringLabel;
-            const calculated = source.calculate && (type?.fields.length ?? 0) > 0;
+            const calculated = (source.calculate || type?.alwaysCalculated === true) && (type?.fields.length ?? 0) > 0;
             const part = result.sources.find(entry => entry.id === source.id);
             const excluded = demand.recurring && type?.oneOffOnly === true;
 
@@ -287,7 +287,7 @@ export function useEngagementDemand(earlier: Earlier) {
                     />
                 </> }]} />
             );
-            const estimatedPicker = type && type.fields.length > 0 && (
+            const estimatedPicker = type && type.fields.length > 0 && !type.alwaysCalculated && (
                 <CardBody key="estimated" parts={[{ field: "Estimated", info: DEMAND_CALCULATION_HELP, side: own, by: "business", control: <>
                     <OptionPicker
                         label={"How the sales are estimated, " + what}
@@ -313,9 +313,26 @@ export function useEngagementDemand(earlier: Earlier) {
             const shown = (field: (typeof DEMAND_SOURCES)[number]["fields"][number]) => trial && field.key === "qualified"
                 ? { ...field, label: "Tried it (%)", help: "The share of the prospects that take the demo, trial or sample (your Profiles compare options that way)." }
                 : field;
+            // (AFTER ANOTHER OFFERING's first figure: the Offering bought before, any of the plan's other Offerings; Questions 17, 7.5, approved 2026-12-15.)
+            const otherOfferings = segments.flatMap(entry => entry.offerings).filter(entry => entry.id !== offeringId);
+            const offeringField = (field: (typeof DEMAND_SOURCES)[number]["fields"][number]) => (
+                <CardBody key={field.key} parts={[{ field: field.label, info: [field.help], side: own, by: "business", control: <>
+                    <OptionPicker
+                        label={field.label + ", " + what}
+                        placeholder="Select"
+                        hug={!own}
+                        options={otherOfferings.map(entry => entry.name.trim() || "Unnamed Offering")}
+                        disabled={disabled}
+                        value={otherOfferings.find(entry => entry.id === source.inputs[field.key])?.name.trim() ?? ""}
+                        onChange={(next) => changeSource(source.id, {
+                            inputs: { ...source.inputs, [field.key]: otherOfferings.find(entry => (entry.name.trim() || "Unnamed Offering") === next)?.id ?? "" }
+                        })}
+                    />
+                </> }]} />
+            );
             const figures = type && !excluded && (
                 calculated
-                    ? type.fields.map(shown).map(field => ({ field, typical: demandFieldShown(type.id, field, sourceChannels) })).map(({ field, typical }) => numberField(
+                    ? type.fields.map(shown).map(field => ({ field, typical: demandFieldShown(type.id, field, sourceChannels) })).map(({ field, typical }) => field.kind === "offering" ? offeringField(field) : numberField(
                         field.label,
                         typical.help,
                         field.label + ", " + what,
@@ -359,7 +376,7 @@ export function useEngagementDemand(earlier: Earlier) {
                 <CardBody parts={[{ field: "Basis", info: ["What this source's figure rests on: a test, an enquiry, a promise, past sales."], by: "business", control: <>
                     {/* (THE DRAFT, WRITTEN IN BY ITSELF (P1; owner, 2026-11-18 03:01 and 2026-11-20 18:35 UTC+2): the source's own working as a sentence while the Basis is
                         empty or still the app's; the details go in its Notes, under it.) */}
-                    <AutoDraft text={source.basis} draft={demandBasisDraft(demand, source.id)} write={(next) => changeSource(source.id, { basis: next })} disabled={disabled} />
+                    <AutoDraft text={source.basis} draft={demandBasisDraft(demand, source.id, engagement.demand)} write={(next) => changeSource(source.id, { basis: next })} disabled={disabled} />
                     <StrategyTextArea
                         className="interview-input business-demand-basis"
                         ariaLabel={"Basis, " + what}

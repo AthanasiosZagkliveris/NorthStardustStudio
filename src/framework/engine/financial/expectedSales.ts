@@ -75,7 +75,7 @@ export function withDemand(
         ...page,
         streams: page.streams.map(entry => {
             const stream = timed(entry);
-            const result = demand ? demandResult(demand[stream.offeringId]) : null;
+            const result = demand ? demandResult(demand[stream.offeringId], demand) : null;
             if (!result || result.expected === null) {
                 return stream;
             }

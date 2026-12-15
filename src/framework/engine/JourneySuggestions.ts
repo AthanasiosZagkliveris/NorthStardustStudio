@@ -549,7 +549,7 @@ const untouched = (source: DemandValue["sources"][number]) =>
  */
 export function withAnswerSources(demand: DemandValue | undefined, segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], recurring: boolean, identity?: SegmentIdentity): DemandValue | undefined {
     const start = demand ?? { ...createDemand(), recurring };
-    const kinds = madeKinds(segment, offeringId, channels, identity);
+    const kinds = madeKinds(segment, offeringId, channels, start.sources, identity);
     const kept = start.sources.filter(source => !untouched(source) || kinds.includes(source.type));
     const base = kept.length === start.sources.length ? start : { ...start, sources: kept };
     let changed = base !== start;
@@ -611,8 +611,9 @@ function servingChannels(channels: readonly BusinessChannelValue[], offeringId: 
 }
 
 /** Referrals is a source of its own only for an Offering bought by enquiry or by tender, with a Referral & Affiliates channel serving it. */
-function referralsOwn(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], identity?: SegmentIdentity): boolean {
-    return offeringRoute(segment, offeringId, identity) !== "visit" && servingChannels(channels, offeringId).some(channel => demandSourceOf(channel.category, channel.name) === "referrals");
+function referralsOwn(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], sources: readonly { type: string }[], identity?: SegmentIdentity): boolean {
+    // (Not where its customers come After another Offering: an introduced customer starts with that one.)
+    return !sources.some(source => source.type === "crosssell") && offeringRoute(segment, offeringId, identity) !== "visit" && servingChannels(channels, offeringId).some(channel => demandSourceOf(channel.category, channel.name) === "referrals");
 }
 
 /** Repeat customers, where the answers say they come back: bought out of habit (the Segment's `path`), or kept up after the sale (O17 repairs, replacements). */
@@ -623,9 +624,9 @@ function repeatMade(segment: BusinessCustomerSegmentValue, offeringId: string, i
 }
 
 /** The kinds of source the answers make for an Offering today: its first source, Referrals, Contracts and Repeat where their rules apply. */
-function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], identity?: SegmentIdentity): string[] {
+function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], sources: readonly { type: string }[], identity?: SegmentIdentity): string[] {
     const first = firstSourceKind(segment, offeringId, identity);
-    return [first, ...(referralsOwn(segment, offeringId, channels, identity) ? ["referrals"] : []), ...(repeatMade(segment, offeringId, identity) ? ["repeat"] : [])];
+    return [first, ...(referralsOwn(segment, offeringId, channels, sources, identity) ? ["referrals"] : []), ...(repeatMade(segment, offeringId, identity) ? ["repeat"] : [])];
 }
 
 /** A Discover channel's category → the Customer Source its customers come by (Questions 2, 7.5). */
@@ -658,7 +659,7 @@ export function demandSuggestions(segment: BusinessCustomerSegmentValue, offerin
     // (The channels that already bring its customers: those its sources name, demandChannelIds.)
     const used = demandChannelIds(demand as never);
     const open = servingChannels(channels, offeringId).filter(channel => !used.includes(channel.id));
-    const ownReferrals = referralsOwn(segment, offeringId, channels, identity);
+    const ownReferrals = referralsOwn(segment, offeringId, channels, demand.sources, identity);
     const referral = (channel: BusinessChannelValue) => ownReferrals && demandSourceOf(channel.category, channel.name) === "referrals";
     // (THE FIRST SOURCE: the one the Offering holds -- its route's kind first --, else its route's kind, made.)
     const route = firstSourceKind(segment, offeringId, identity);

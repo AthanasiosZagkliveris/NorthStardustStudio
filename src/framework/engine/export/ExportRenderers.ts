@@ -686,7 +686,7 @@ function businessEngagementBlocks(value: unknown, context: ExportContext): Expor
     const demandRows = Object.entries(engagement.demand)
         .filter(([, entry]) => hasDemand(entry))
         .map(([offeringId, entry]) => {
-            const result = demandResult(entry);
+            const result = demandResult(entry, engagement.demand);
             return [
                 offeringsById.get(offeringId) || "Unnamed offering",
                 result.sources.map(source => source.label).join(", "),

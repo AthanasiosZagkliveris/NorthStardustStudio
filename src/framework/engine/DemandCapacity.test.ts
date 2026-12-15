@@ -374,3 +374,31 @@ describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () =
     });
 
 });
+
+/* Questions 17, 7.5 (approved 2026-12-15, C5): customers who come after another Offering. */
+describe("demandResult: After another Offering", () => {
+    const made = (type: string, inputs: Record<string, string>) => ({ ...createDemandSource(type), calculate: true, inputs });
+    const audit = { ...createDemand(), sources: [made("funnel", { prospects: "24", qualified: "15", buy: "25" }), made("referrals", { referrals: "1.5", buy: "40" })] };
+    const build = { ...createDemand(), sources: [made("crosssell", { from: "audit", rate: "40" })] };
+    const retainer = { ...createDemand(), recurring: true, cancel: "5", sources: [made("crosssell", { from: "build", rate: "50" })] };
+    const all = { audit, build, retainer };
+
+    it("follows the other Offering's sales, its new clients for a retainer", () => {
+        expect(demandResult(build, all).expected).toBe(0.6);
+        expect(demandResult(retainer, all).joining).toBe(0.3);
+        expect(demandResult(build, all).working).toContain("40% go on to this one");
+    });
+
+    it("not counted without the plan, without an Offering chosen, or where it leads back", () => {
+        expect(demandResult(build).expected).toBeNull();
+        expect(demandResult({ ...build, sources: [made("crosssell", { rate: "40" })] }, all).expected).toBeNull();
+        const loop = { ...createDemand(), sources: [made("crosssell", { from: "back", rate: "50" })] };
+        const back = { ...createDemand(), sources: [made("crosssell", { from: "loop", rate: "50" })] };
+        expect(demandResult(loop, { loop, back }).expected).toBeNull();
+    });
+
+    it("always worked out: an entered figure is not read", () => {
+        const typed = { ...createDemand(), sources: [{ ...made("crosssell", { from: "audit", rate: "40" }), calculate: false, estimate: "9" }] };
+        expect(demandResult(typed, { ...all, typed }).expected).toBe(0.6);
+    });
+});

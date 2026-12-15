@@ -2101,41 +2101,21 @@
                 "sources": [
                   {
                     "id": "source-c4v8p2ht",
-                    "type": "other",
-                    "calculate": false,
-                    "estimate": "0.6",
-                    "inputs": {},
+                    "type": "crosssell",
+                    "calculate": true,
+                    "estimate": "",
+                    "inputs": {
+                      "from": "offering-a4k9r2td",
+                      "rate": "40"
+                    },
                     "basis": "Builds come from audits: about 40% of audited firms go on to a build (1.5 audits a month x 40%).",
-                    "channelId": "channel-qfzoom01"
-                  },
-                  {
-                    "id": "source-23ghn3hx",
-                    "type": "funnel",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the audits: builds come from audited firms, not straight from the funnel.",
                     "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Sales funnel",
+                    "group": "After another Offering",
                     "channelIds": [
                       "segment-qf3n8d2w-channel",
                       "channel-w8e2b5sq",
                       "channel-segment-qf3n8d2w-social-media-x-twitter",
-                      "channel-agencyfc1"
-                    ]
-                  },
-                  {
-                    "id": "source-53h6k4qs",
-                    "type": "referrals",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the audits: an introduced firm starts with an audit.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Referrals",
-                    "channelIds": [
+                      "channel-agencyfc1",
                       "channel-r4f7p1xk",
                       "channel-segment-qf3n8d2w-referral-affiliates-customer-referral"
                     ]
@@ -2150,12 +2130,22 @@
                 "sources": [
                   {
                     "id": "source-h6q1x5ze",
-                    "type": "other",
-                    "calculate": false,
-                    "estimate": "0.3",
-                    "inputs": {},
+                    "type": "crosssell",
+                    "calculate": true,
+                    "estimate": "",
+                    "inputs": {
+                      "from": "offering-b7w3m5qx",
+                      "rate": "50"
+                    },
                     "basis": "About half of finished builds move onto the retainer (0.6 builds a month x 50%).",
-                    "channelId": "channel-qfportal1"
+                    "channelId": "",
+                    "group": "After another Offering",
+                    "channelIds": [
+                      "segment-qf3n8d2w-channel",
+                      "channel-w8e2b5sq",
+                      "channel-segment-qf3n8d2w-social-media-x-twitter",
+                      "channel-agencyfc1"
+                    ]
                   },
                   {
                     "id": "source-m9t4k7jr",
@@ -2168,23 +2158,6 @@
                     },
                     "basis": "Firms introduced by retainer clients who want ongoing support without a build first.",
                     "channelId": "channel-segment-qf3n8d2w-referral-affiliates-customer-referral"
-                  },
-                  {
-                    "id": "source-dpd9fgw8",
-                    "type": "funnel",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the builds: a retainer follows a finished build.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Sales funnel",
-                    "channelIds": [
-                      "segment-qf3n8d2w-channel",
-                      "channel-w8e2b5sq",
-                      "channel-segment-qf3n8d2w-social-media-x-twitter",
-                      "channel-agencyfc1"
-                    ]
                   }
                 ],
                 "recurring": true,

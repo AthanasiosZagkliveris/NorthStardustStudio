@@ -793,7 +793,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     }
     const demandByOffering = engagementValue.demand;
     function expectedFor(offeringId: string): { volume: number; source: string } | null {
-        const fromDemand = demandResult(demandByOffering[offeringId]).expected;
+        const fromDemand = demandResult(demandByOffering[offeringId], demandByOffering).expected;
         return fromDemand !== null && fromDemand > 0
             ? { volume: fromDemand, source: "Sales Forecast" }
             : null;

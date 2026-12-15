@@ -58,8 +58,8 @@ function readNumber(text: string | undefined): number | null {
 interface DemandField {
     key: string;
     label: string;
-    /** "number" as typed; "percent" of 100. */
-    kind: "number" | "percent";
+    /** "number" as typed; "percent" of 100; "offering" another Offering of the plan, by its id. */
+    kind: "number" | "percent" | "offering";
     placeholder: string;
     help: string;
 }
@@ -73,6 +73,8 @@ interface DemandSourceType {
     fields: DemandField[];
     /** Only for an Offering sold one at a time: repeat purchases. */
     oneOffOnly?: boolean;
+    /** Always worked out from its inputs: no figure entered instead (After another Offering). */
+    alwaysCalculated?: boolean;
 }
 
 /** Where customers come from, each with the calculation that suits it. */
@@ -127,9 +129,21 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         ]
     },
     {
+        // (AFTER ANOTHER OFFERING (Questions 17, 7.5, approved 2026-12-15, C5): customers who move on from another Offering's sales -- an audit before a build,
+        // a build before a retainer. Its sales follow the other Offering's, so they are never typed twice.)
+        id: "crosssell",
+        label: "After another Offering",
+        explanation: "Customers who buy it after buying another of your Offerings: choose that Offering and the share who go on to this one.",
+        alwaysCalculated: true,
+        fields: [
+            { key: "from", label: "After", kind: "offering", placeholder: "Select", help: "The Offering they buy first." },
+            { key: "rate", label: "Cross-sell Rate (%)", kind: "percent", placeholder: "e.g. 40", help: "The share of that Offering's customers who go on to buy this one." }
+        ]
+    },
+    {
         id: "other",
         label: "Other",
-        explanation: "Any other source, such as customers moving on from another Offering: enter the figure and say what it rests on.",
+        explanation: "Any other source: enter the figure and say what it rests on.",
         fields: []
     }
 ];
@@ -418,7 +432,7 @@ const round = (value: number) => Math.round(value * 100) / 100;
  * the customers the other sources bring ("base"), so they are never
  * counted twice.
  */
-function sourceResult(source: DemandSource, recurring: boolean, base: number | null): DemandSourceResult {
+function sourceResult(source: DemandSource, recurring: boolean, base: number | null, before: number | null = null): DemandSourceResult {
 
     const type = DEMAND_SOURCES.find(entry => entry.id === source.type);
     const label = type?.label ?? "Unnamed source";
@@ -430,7 +444,7 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
         return done(null, "");
     }
 
-    if (!source.calculate || type.fields.length === 0) {
+    if ((!source.calculate && !type.alwaysCalculated) || type.fields.length === 0) {
         const estimate = readNumber(source.estimate);
         return done(estimate, "estimated at " + estimate + per);
     }
@@ -481,6 +495,12 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
             const expected = round(bids! * win! * units / 12);
             return done(expected, bids + " bids a year, " + round(win! * 100) + "% won, " + units + " per contract: about " + expected + per);
         }
+        case "crosssell": {
+            const rate = pct("rate");
+            if (rate === null || before === null) return done(null, "");
+            const expected = round(before * rate);
+            return done(expected, "of the " + round(before) + " a month who buy the Offering before, " + round(rate * 100) + "% go on to this one: about " + expected + per);
+        }
         case "marketplace": {
             const [v, b] = [n("visitors"), pct("buy")];
             if (!all(v, b)) return done(null, "");
@@ -494,7 +514,7 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
 }
 
 /** What a demand entry gives: expected sales, and how they were worked out. */
-export function demandResult(demand: DemandValue | undefined): DemandResult {
+export function demandResult(demand: DemandValue | undefined, all?: Readonly<Record<string, DemandValue | undefined>>, seen: readonly DemandValue[] = []): DemandResult {
 
     const recurring = demand?.recurring === true;
     const empty: DemandResult = { expected: null, recurring, joining: null, monthsToNormal: null, sources: [], working: "" };
@@ -510,7 +530,17 @@ export function demandResult(demand: DemandValue | undefined): DemandResult {
 
     // Every source but repeat customers first: they are the base repeat purchases come from.
     const isRepeat = (source: DemandSource) => source.type === "repeat";
-    const firstResults = counted.filter(source => !isRepeat(source)).map(source => sourceResult(source, recurring, null));
+    // (After another Offering: that Offering's sales a month -- its new clients a month where it is bought every month --, read from the plan's other entries;
+    // none where it would lead back here.)
+    const before = (source: DemandSource): number | null => {
+        const other = source.type === "crosssell" && source.inputs.from ? all?.[source.inputs.from] : undefined;
+        if (!other || other === demand || seen.includes(other)) {
+            return null;
+        }
+        const result = demandResult(other, all, [...seen, demand]);
+        return result.recurring ? result.joining : result.expected;
+    };
+    const firstResults = counted.filter(source => !isRepeat(source)).map(source => sourceResult(source, recurring, null, before(source)));
     const complete = firstResults.filter(result => result.expected !== null);
     const base = complete.length > 0 ? round(complete.reduce((sum, result) => sum + result.expected!, 0)) : null;
     const byId = new Map(firstResults.map(result => [result.id, result]));
@@ -874,8 +904,8 @@ export function offeringLimits(
  * A SOURCE'S BASIS, DRAFTED FROM ITS OWN FIGURES (P1; owner, 2026-11-18 03:01, "All, P1 to P9"): the working the result shows ("625 visitors a month, 1.6% buy: about 10 a month"), as a
  * sentence; "" while its figures give nothing.
  */
-export function demandBasisDraft(demand: DemandValue | undefined, sourceId: string): string {
-    const part = demandResult(demand).sources.find(entry => entry.id === sourceId);
+export function demandBasisDraft(demand: DemandValue | undefined, sourceId: string, all?: Readonly<Record<string, DemandValue | undefined>>): string {
+    const part = demandResult(demand, all).sources.find(entry => entry.id === sourceId);
     const working = part?.expected !== null && part?.expected !== undefined ? part.working.trim() : "";
     return working ? working.charAt(0).toUpperCase() + working.slice(1).replace(/\.?$/, ".") : "";
 }
@@ -1053,7 +1083,7 @@ export function offeringMonthlyRevenue(
 ): Record<string, number> {
     const out: Record<string, number> = {};
     for (const [offeringId, value] of Object.entries(demand)) {
-        const expected = demandResult(value).expected;
+        const expected = demandResult(value, demand).expected;
         const stream = streams.find(entry => entry.offeringId === offeringId);
         const price = parseDecimal(stream?.price ?? "");
         const items = parseDecimal(stream?.itemsPerOrder ?? "") || 1;
@@ -1076,7 +1106,7 @@ export function offeringShareWeights(
     const hours: Record<string, number> = {};
     for (const [offeringId, entry] of Object.entries(delivery)) {
         const effort = deliveryEffort(entry);
-        const expected = demandResult(demand[offeringId]).expected;
+        const expected = demandResult(demand[offeringId], demand).expected;
         if (effort !== null && expected !== null && expected > 0) {
             hours[offeringId] = effort * expected;
         }
@@ -1103,7 +1133,7 @@ export function offeringChannelRevenue(
         if (!value || price === null || price <= 0) {
             continue;
         }
-        const parts = demandResult(value).sources;
+        const parts = demandResult(value, demand).sources;
         for (const source of value.sources) {
             // (A group's sales shared evenly among its channels: owner, 2026-11-16 20:11.)
             const own = (source.channelIds ?? []).length > 0 ? source.channelIds! : [source.channelId];
