@@ -394,20 +394,20 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-ground-paper` | A system ground -- a card, a tint inside it, a roadmap bar -- | #ffffff | #ffffff | #f4ebdd | 31 | 2 |
 | `--capability-ink-weight` | A capability or system colour used as text or a thin line is | 100% | 45% | 100% | 3 | 2, 7 |
 | `--capability-ink-base` | A capability or system colour used as text or a thin line is | #ffffff | #ffffff | #ffffff | 3 |  |
-| `--capability-title-weight` | The same for a system's title | 100% | 20% | 80% | 3 | 2, 6 |
-| `--capability-title-base` | The same for a system's title | #ffffff | var(--text-default) | var(--text-default) | 3 |  |
+| `--capability-title-weight` | The same for a system's title | 100% | 20% | 80% | 4 | 2, 6 |
+| `--capability-title-base` | The same for a system's title | #ffffff | var(--text-default) | var(--text-default) | 4 |  |
 | `--capability-list-ink-weight` | A capability or system row's text, in every list of them | 85% | 35% | 85% | 1 | 2, 6 |
 | `--capability-list-ink-base` | A capability or system row's text, in every list of them | #000000 | #ffffff | #000000 | 1 |  |
 | `--title-ink` | Titles and captions that tire the eye least | #303339 | #c8cbce | #3b2f25 | 9 | 1, 6 |
 | `--theme-text-bar-ink` | Card-tint family | hue 90% 20% | hue 45% 87% | hue 45% 21% | 1 |  |
-| `--theme-text-ink` | Card-tint family | hue 28% 34% | hue 28% 77.9% | hue 24% 31% | 16 | 6 |
+| `--theme-text-ink` | Card-tint family | hue 28% 34% | hue 28% 77.9% | hue 24% 31% | 17 | 6 |
 | `--theme-text-ink-deep` | Card-tint family | hue 28% 30% | hue 28% 80.5% | hue 24% 28% | 3 | 6, 7 |
 | `--theme-bg-bar` | Card-tint family | hue 62% 84% | hue 28% 23.8% | hue 62% 84% | 2 | 2 |
 | `--theme-bg-bar-hover` | Card-tint family | hue 62% 76% | hue 28% 28.2% | hue 62% 76% | 1 |  |
 | `--theme-bg-bar-open` | Card-tint family | hue 62% 20% | hue 62% 20% | hue 40% 24% | 1 |  |
 | `--theme-bg-ground` | Card-tint family | hue 62% 96% | hue 28% 17.2% | hue 62% 96% | 18 | 3, 6 |
 | `--theme-bg-ground-alt` | Card-tint family | hue 62% 95% | hue 28% 17.8% | hue 62% 95% | 1 | 3 |
-| `--theme-bg-hover` | Card-tint family | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 7 | 3 |
+| `--theme-bg-hover` | Card-tint family | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 8 | 3 |
 | `--theme-bg-ink` | Card-tint family | hue 28% 34% | hue 28% 34% | hue 24% 33% | 7 | 3, 4 |
 | `--theme-bg-inner` | Card-tint family | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 24 | 2, 3 |
 | `--theme-bg-wash` | Card-tint family | hue 62% 98% | hue 28% 16.1% | hue 62% 98% | 2 | 2, 3 |
@@ -416,7 +416,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-line-bar-open` | Card-tint family | hue 62% 20% | hue 40% 76% | hue 40% 24% | 1 |  |
 | `--theme-line-edge` | Card-tint family | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 21 | 3 |
 | `--theme-line-edge-soft` | Card-tint family | hue 24% 62% | hue 24% 50.8% | hue 20% 58% | 1 |  |
-| `--theme-line-ink` | Card-tint family | hue 28% 34% | hue 28% 67.6% | hue 24% 33% | 5 |  |
+| `--theme-line-ink` | Card-tint family | hue 28% 34% | hue 28% 67.6% | hue 24% 33% | 6 |  |
 | `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 6 | 3, 6, 7 |
 | `--theme-line-meter` | Card-tint family | hue 30% 84% | hue 18% 33.6% | hue 24% 78% | 1 |  |
 | `--theme-line-result-edge` | Card-tint family | hue 40% 44% | hue 40% 61.6% | hue 30% 44% | 1 |  |
@@ -710,13 +710,13 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `section-tiles/06-floating-card-links-and-rows.css` | `--bg-hover`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `section-tiles/07-floating-cards-and-page-layout.css` | `--bg-card-tint`, `--bg-hover`, `--bg-page`, `--line-card`, `--line-rule`, `--shadow-18`, `--text-completed-ink`, `--text-default`, `--text-on-fill`, `--text-strong`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--title-ink` |
 | `section-tiles/08-card-costs-and-payment-plans.css` | `--line-faint`, `--line-primary`, `--text-default`, `--text-muted` |
-| `section-tiles/09-segment-frame-and-dialogs.css` | `--bg-hover`, `--line-card`, `--text-secondary`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge` |
+| `section-tiles/09-segment-frame-and-dialogs.css` | `--bg-hover`, `--line-card`, `--text-secondary`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
 | `section-tiles/10-channel-and-strategy-cards.css` | `--bg-panel`, `--text-default`, `--text-secondary`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
 | `section-tiles/11-carousel-rail-and-strategic-period.css` | `--bg-surface`, `--line-primary`, `--shadow-18`, `--text-default`, `--text-primary`, `--text-strong`, `--theme-line-accent`, `--title-ink`, `--tooltip-bg`, `--tooltip-border`, `--tooltip-text` |
 | `section-tiles/12-page-tabs-and-channel-card.css` | `--bg-surface`, `--line-danger`, `--line-met`, `--line-short`, `--text-default`, `--text-secondary`, `--text-strong`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--tooltip-bg`, `--tooltip-border`, `--tooltip-text` |
 | `section-tiles/13-tall-dialogs-and-channel-card-rhythm.css` | `--line-primary`, `--text-muted`, `--text-primary`, `--text-subtle` |
 | `shell/app-header.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-navy`, `--text-primary`, `--text-subtle`, `--text-warn` |
-| `shell/bullet-rail.css` | `--bg-page`, `--bg-primary`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-rail-hover-ring`, `--bg-status-ink`, `--bg-status-ink-hover`, `--line-primary`, `--shadow-ink-12`, `--text-primary`, `--text-strong`, `--text-subtle` |
+| `shell/bullet-rail.css` | `--bg-page`, `--bg-primary`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-rail-hover-ring`, `--bg-status-ink`, `--bg-status-ink-hover`, `--capability-title-base`, `--line-primary`, `--shadow-ink-12`, `--text-primary`, `--text-strong`, `--text-subtle` |
 | `shell/focus-mode.css` | `--bg-list-hover`, `--bg-surface` |
 | `shell/notepad.css` | `--bg-panel`, `--bg-surface`, `--bg-warn`, `--glow-noted`, `--line-noted`, `--line-primary`, `--line-rule`, `--shadow-ink-18`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--title-ink` |
 | `shell/organization-calendar.css` | `--bg-panel`, `--bg-primary`, `--bg-primary-selected`, `--bg-surface`, `--capability-ink-base`, `--capability-list-ink-base`, `--line-picker`, `--line-primary`, `--line-primary-a18`, `--line-rule`, `--shadow-ink-18`, `--text-black`, `--text-default`, `--text-faint`, `--text-on-fill`, `--text-primary`, `--text-primary-ink`, `--text-soft`, `--text-subtle` |

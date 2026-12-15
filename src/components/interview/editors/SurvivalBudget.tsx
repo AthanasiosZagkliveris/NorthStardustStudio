@@ -10,7 +10,7 @@ import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
 import { FigureTiles } from "./FinancialParts.tsx";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import {
-    DEPENDANT_KINDS, createSurvivalBudget, dependantRows, everydayLeast, leastName, parseAmount, survivalResult,
+    DEPENDANT_KINDS, createSurvivalBudget, dependantRows, everydayLeast, leastName, leastSource, parseAmount, survivalResult,
     type DependantKind, type Lives, type SurvivalBudgetValue, type SurvivalDebt, type SurvivalRow
 } from "../../../framework/engine/financial/FinancialModel.ts";
 
@@ -202,7 +202,8 @@ function budgetParts(id: string, what: string, props: SurvivalProps) {
                     + (b.lives === "partner" ? format(everyday) + " a month for a couple" : b.lives === "alone" ? format(everyday) + " a month for one person" : "none with family or in a shared home")
                     + ". Each child adds a row at least the government's amount for them. Raise any to what you spend; none goes lower."
                 : "What the household pays a month. Type what you spend: there is no one national figure for the least to live on here.",
-            "Rent or mortgage takes in the home's bills that come with it, such as local taxes and insurance."
+            "Rent or mortgage takes in the home's bills that come with it, such as local taxes and insurance.",
+            ...(leastSource(country) ? [{ title: "Source", source: leastSource(country)! }] : [])
         ], control: whole(<div className="financial-schedule">
             <AmountHead text={monthHead} />
             {leastRow("rent", "Rent or mortgage", b.rent, 0, (next) => set({ rent: next }))}

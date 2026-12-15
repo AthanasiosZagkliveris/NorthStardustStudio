@@ -574,7 +574,8 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
     });
 
     it("makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)", () => {
-        const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [{ ...createBusinessOffering(), name: "Audit" }, { ...createBusinessOffering(), name: "Payroll" }] };
+        // (Paid per project: bought by enquiry, so a Sales funnel; Questions 17, 7.5, approved 2026-12-15.)
+        const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [{ ...createBusinessOffering(), name: "Audit", questions: { o3: ["project"] } }, { ...createBusinessOffering(), name: "Payroll" }] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
         const site = { ...createBusinessChannel(), category: "Website", name: "Main Website", stages: ["discovery"] };
         const flyers = { ...createBusinessChannel(), category: "Other", name: "Church noticeboard", stages: ["discovery"] };
@@ -587,9 +588,9 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
         openTile("Sales Forecast");
         openTile("1. Audit");
         const tiles = () => [...document.querySelectorAll<HTMLElement>(".section-tile-overlay .card-tile")].map(tile => tile.textContent ?? "");
-        // (A sales funnel through the website, and an Other source by its channel's name.)
-        expect(tiles().some(text => text.includes("Sales funnel") && text.includes("Main Website"))).toBe(true);
-        expect(tiles().some(text => text.includes("Church noticeboard"))).toBe(true);
+        // (One Sales funnel, the website and the noticeboard both feeding it: no Other source of its own.)
+        expect(tiles().some(text => text.includes("Sales funnel"))).toBe(true);
+        expect(tiles().some(text => text.startsWith("Other") || text.includes("Church noticeboard ·"))).toBe(false);
         expect(tiles().some(text => text.includes("Suggested from your Foundation"))).toBe(false);
         expect(screen.queryAllByRole("button", { name: /Add Card/ })).toHaveLength(0);
     });
@@ -688,7 +689,7 @@ describe("a Customer Source's choices narrowed by the earlier answers (owner, 20
 
 describe("a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15)", () => {
 
-    it("lists the channels whose customers come by the source's kind; All lists every one", () => {
+    it("lists every channel that serves the Offering on its first source", () => {
         const audit = { ...createBusinessOffering(), name: "Audit" };
         const build = { ...createBusinessOffering(), name: "Build" };
         const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [audit, build] };
@@ -719,13 +720,14 @@ describe("a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15
             fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
             return names;
         };
-        // (A walk-in source: the places, not the website. Saved, the one Visitors source takes the kind's channels, listed: owner, 2026-11-16 20:29.)
+        // (The saved Visitors source is the Offering's first source: every channel that serves it feeds it, the website too -- never a second first source;
+        // Questions 17, 7.5, approved 2026-12-15.)
         expect(channels).toBeTypeOf("function");
         // (Channels That Bring Them opens folded: owner, 2026-12-15.)
         fireEvent.click(screen.getByRole("button", { name: /^Maximise Channels That Bring Them/ }));
         const card = document.querySelector(".floating-card-host")?.textContent ?? "";
         expect(card).toContain("Studio");
-        expect(card).not.toContain("Main Website");
+        expect(card).toContain("Main Website");
     });
 
 });
@@ -747,7 +749,7 @@ describe("the Removed lists of Customer's Relationship and Sales Forecast", () =
     });
 
     it("lists a removed source, and Restore brings it back; a relationship dialog lists no removed type", () => {
-        const offering = { ...createBusinessOffering(), name: "Audit", questions: { o7: ["personal", "dedicated"] } };
+        const offering = { ...createBusinessOffering(), name: "Audit", questions: { o7: ["personal", "dedicated"], o3: ["project"] } };
         const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [offering] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };

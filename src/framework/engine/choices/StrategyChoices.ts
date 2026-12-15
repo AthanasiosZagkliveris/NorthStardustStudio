@@ -20,7 +20,7 @@ export const SW1_INFO = [
     "1 = Threat, 5 = Opportunity; 3 = little effect either way.",
     "How each change could help or hurt your business. The changes your Segments named start ticked.",
     "A change rated 4 or 5 is written into your Opportunities, one rated 1 or 2 into your Threats.",
-    "Based on: Aguilar (1967), Scanning the business environment (the external scan behind PESTLE)."
+    "Based on: the external scan behind PESTLE {aguilarScanning}."
 ];
 
 /** SC1's options (Questions 21, SC1). */
@@ -47,8 +47,8 @@ export const SC_LABELS = {
 } as const;
 
 export const SC_INFO = {
-    sc1: ["Match what is inside your business with what is outside it, then choose where the effort goes.", "Your gaps are your SWOT's Weaknesses. Your SWOT suggests a start; change it freely.", "Based on: Weihrich (1982), The TOWS matrix: a tool for situational analysis."],
-    sc2: ["The direction your sales grow in during this period: Ansoff's four directions, plus a first launch for a business yet to sell.", "Based on: Ansoff (1957), Strategies for diversification."],
+    sc1: ["Match what is inside your business with what is outside it, then choose where the effort goes.", "Your gaps are your SWOT's Weaknesses. Your SWOT suggests a start; change it freely.", "Based on: the TOWS matrix {towsMatrix}."],
+    sc2: ["The direction your sales grow in during this period: Ansoff's four directions, plus a first launch for a business yet to sell.", "Based on: Ansoff's growth directions {ansoffMatrix}."],
     sc3: ["The customers you focus on first in this period. Your other Segments stay in the plan, with less of your time."]
 } as const;
 

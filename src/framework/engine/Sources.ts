@@ -246,6 +246,11 @@ export function harvardParts(source: Source): ReferencePart[] {
     return parts;
 }
 
+/** A "Based on:" line's words with each `{sourceId}` it names written as its in-text citation, for a text that cannot hold the link (a generated document). */
+export function citedWords(text: string): string {
+    return text.replace(/\{([A-Za-z0-9]+)\}/g, (whole, id: string) => id in SOURCES ? harvardCitation(SOURCES[id as SourceId]) : whole);
+}
+
 /** The full Harvard reference as one line of text. */
 export function harvardReference(source: Source): string {
     return harvardParts(source).map(part => part.text).join("");
@@ -1197,6 +1202,328 @@ export const SOURCES = {
         title: "Eligibility",
         publisher: "Futurpreneur Canada",
         url: "https://futurpreneur.ca/eligibility/",
+        checked: "2026-12-15"
+    },
+
+    /* THE WORKS THE "Based on:" LINES OF THE "i" CITE, each as its Harvard in-text citation (owner, 2026-12-15: "References always follow Harvard's style. In the
+       i, they should look like the in-text citations, with an internal link to the related reference on the specific page in the Handbook"; Interface 9 s8). */
+    aakerBrandPersonality: {
+        authors: ["Aaker, J.L."],
+        year: "1997",
+        title: "Dimensions of brand personality",
+        in: "Journal of Marketing Research",
+        details: "34(3), pp. 347-356",
+        publisher: "Stanford Graduate School of Business",
+        url: "https://gsb.stanford.edu/faculty-research/publications/dimensions-brand-personality",
+        checked: "2026-12-15"
+    },
+
+    aguilarScanning: {
+        authors: ["Aguilar, F.J."],
+        year: "1967",
+        title: "Scanning the business environment",
+        details: "New York: Macmillan",
+        publisher: "Texas A&M University Libraries",
+        url: "https://libcat.library.tamu.edu/Record/in00000219301",
+        checked: "2026-12-15"
+    },
+
+    cameronQuinnCulture: {
+        authors: ["Cameron, K.S.", "Quinn, R.E."],
+        year: "2011",
+        title: "Diagnosing and changing organizational culture: based on the competing values framework",
+        details: "3rd edn. San Francisco: Jossey-Bass",
+        publisher: "University of Michigan, Center for Positive Organizations",
+        url: "https://positiveorgs.bus.umich.edu/books/diagnosing-and-changing-organizational-culture-based-on-the-competing-values-framework/",
+        checked: "2026-12-15"
+    },
+
+    gilbertTimeDrivenAbc: {
+        authors: ["Gilbert, S."],
+        year: "2007",
+        title: "Adding time to activity-based costing",
+        in: "Working Knowledge",
+        publisher: "Harvard Business School",
+        url: "https://www.library.hbs.edu/working-knowledge/adding-time-to-activity-based-costing",
+        checked: "2026-12-15"
+    },
+
+    commonSizeStatements: {
+        authors: ["Dahlquist, J.", "Knight, R."],
+        year: "2022",
+        title: "5.7 Common-size statements",
+        in: "Principles of Finance",
+        inBook: true,
+        details: "Houston: OpenStax",
+        publisher: "OpenStax, Rice University",
+        url: "https://openstax.org/books/principles-finance/pages/5-7-common-size-statements",
+        checked: "2026-12-15"
+    },
+
+    icaewValuePricing: {
+        authors: ["ICAEW"],
+        year: "2023",
+        title: "The importance of value pricing",
+        in: "ICAEW Insights",
+        publisher: "ICAEW",
+        url: "https://icaew.com/insights/viewpoints-on-the-news/2023/nov-2023/the-importance-of-value-pricing",
+        checked: "2026-12-15"
+    },
+
+    startUpLoansPricing: {
+        authors: ["Start Up Loans"],
+        year: "n.d.",
+        title: "How to price your products and services",
+        publisher: "British Business Bank",
+        url: "https://www.startuploans.co.uk/business-advice/how-to-price-your-products-and-services",
+        checked: "2026-12-15"
+    },
+
+    breakevenPricing: {
+        authors: ["Hood, K.", "Morgan, K."],
+        year: "2021",
+        title: "Product pricing and breakeven concept",
+        details: "Publication 3671",
+        publisher: "Mississippi State University Extension",
+        url: "https://extension.msstate.edu/publications/product-pricing-and-breakeven-concept",
+        checked: "2026-12-15"
+    },
+
+    mitPricing: {
+        authors: ["Tucker, C."],
+        year: "2010",
+        title: "15.818 Pricing, Spring 2010",
+        publisher: "MIT OpenCourseWare, Massachusetts Institute of Technology",
+        url: "https://ocw.mit.edu/courses/15-818-pricing-spring-2010",
+        checked: "2026-12-15"
+    },
+
+    costAccounting: {
+        authors: ["The Open University"],
+        year: "n.d.",
+        title: "Fundamentals of cost accounting and environmental management accounting",
+        details: "Milton Keynes: The Open University (OpenLearn)",
+        publisher: "The Open University",
+        url: "https://www.open.edu/openlearn/money-business/fundamentals-cost-accounting-and-environmental-management-accounting",
+        checked: "2026-12-15"
+    },
+
+    employersLiability: {
+        authors: ["Health and Safety Executive"],
+        year: "2012",
+        title: "Employers' Liability (Compulsory Insurance) Act 1969: a brief guide for employers",
+        details: "HSE40(rev4)",
+        publisher: "Health and Safety Executive",
+        url: "https://www.hse.gov.uk/pubns/hse40.htm",
+        checked: "2026-12-15"
+    },
+
+    towsMatrix: {
+        authors: ["Benzaghta, M.A.", "Elwalda, A.", "Mousa, M.M.", "Erkan, I.", "Rahman, M."],
+        year: "2021",
+        title: "SWOT analysis applications: an integrative literature review",
+        in: "Journal of Global Business Insights",
+        details: "6(1), pp. 55-73",
+        publisher: "University of South Florida",
+        url: "https://digitalcommons.usf.edu/globe/vol6/iss1/5/",
+        checked: "2026-12-15"
+    },
+
+    ansoffMatrix: {
+        authors: ["eCornell"],
+        year: "2013",
+        title: "Ansoff's growth strategy matrix",
+        publisher: "eCornell, Cornell University",
+        url: "https://ecornell.cornell.edu/wp-content/uploads/sites/8/2013/07/Ansoffs-Growth-Strategy-Matrix1.pdf",
+        checked: "2026-12-15"
+    },
+
+    capacityQueueing: {
+        authors: ["Gallien, J."],
+        year: "2002",
+        title: "Class 3: capacity",
+        in: "15.760B Introduction to Operations Management",
+        publisher: "MIT OpenCourseWare, Massachusetts Institute of Technology",
+        url: "https://www.ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/16dde953a29f89a4d2018361900ce886_lec3_capacity.pdf",
+        checked: "2026-12-15"
+    },
+
+    littlesLaw: {
+        authors: ["Little, J.D.C."],
+        year: "2011",
+        title: "Little's Law as viewed on its 50th anniversary",
+        in: "Operations Research",
+        details: "59(3), pp. 536-549",
+        publisher: "University of Massachusetts Amherst",
+        url: "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf",
+        checked: "2026-12-15"
+    },
+
+    tenderWinRate: {
+        authors: ["Flynn, A.", "Davis, P."],
+        year: "2016",
+        title: "Firms' experience of SME-friendly policy and their participation and success in public procurement",
+        in: "Journal of Small Business and Enterprise Development",
+        details: "23(3), pp. 616-635",
+        publisher: "Cardiff University",
+        url: "https://orca.cardiff.ac.uk/id/eprint/94446/",
+        checked: "2026-12-15"
+    },
+
+    websiteDesignConversion: {
+        authors: ["McDowell, W.C.", "Wilson, R.C.", "Kile, C.O."],
+        year: "2016",
+        title: "An examination of retail website design and conversion rate",
+        in: "Journal of Business Research",
+        details: "69(11), pp. 4837-4842",
+        publisher: "Florida Gulf Coast University",
+        url: "https://scholarscommons.fgcu.edu/esploro/outputs/journalArticle/An-examination-of-retail-website-design/99384088495606570",
+        checked: "2026-12-15"
+    },
+
+    jobsToBeDone: {
+        authors: ["Christensen, C.M.", "Cook, S.", "Hall, T."],
+        year: "2006",
+        title: "What customers want from your products",
+        in: "Working Knowledge",
+        publisher: "Harvard Business School",
+        url: "https://www.library.hbs.edu/working-knowledge/what-customers-want-from-your-products",
+        checked: "2026-12-15"
+    },
+
+    employingFirstTime: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "Get ready to employ someone for the first time: step by step",
+        publisher: "UK Government",
+        url: "https://www.gov.uk/employing-staff",
+        checked: "2026-12-15"
+    },
+
+    sbaPersonalFinancialStatement: {
+        authors: ["U.S. Small Business Administration"],
+        year: "2021",
+        title: "Information Notice 5000-813332: SBA Form 413 updated and issued",
+        publisher: "U.S. Small Business Administration",
+        url: "https://www.sba.gov/sites/sbagov/files/2021-07/Information%20Notice%205000-813332_SBA%20Form%20413%20Updated%20and%20Issued-508.pdf",
+        checked: "2026-12-15"
+    },
+
+    // (THE COUNTRY LAW OF AN "i" (Interface 9 s8 item 5; owner, 2026-12-15): who pays tax on a business's profit, and what an employer adds to pay, by country.)
+    ukBusinessStructures: {
+        authors: ["Government Digital Service"],
+        year: "2026",
+        title: "Set up a business",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/business-legal-structures",
+        checked: "2026-12-15"
+    },
+
+    ieWhatIsABusiness: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "What is a business?",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/starting-a-business/what-is-a-business/index.aspx",
+        checked: "2026-12-15"
+    },
+
+    usSingleMemberLlc: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Single member limited liability companies",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies",
+        checked: "2026-12-15"
+    },
+
+    caSoleProprietorship: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Sole proprietorship",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/setting-your-business/sole-proprietorship.html",
+        checked: "2026-12-15"
+    },
+
+    auBusinessStructuresTax: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Business structures: key tax obligations",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/business-structures-key-tax-obligations",
+        checked: "2026-12-15"
+    },
+
+    nzBusinessTaxRates: {
+        authors: ["Inland Revenue"],
+        year: "2024",
+        title: "Tax rates for businesses",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/tax-rates-for-businesses",
+        checked: "2026-12-15"
+    },
+
+    ukEmployerRates: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Rates and thresholds for employers 2026 to 2027",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        checked: "2026-12-15"
+    },
+
+    iePrsiClassA: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "PRSI Class A rates",
+        publisher: "Government of Ireland",
+        url: "https://www.gov.ie/en/publication/ffa563-prsi-class-a-rates",
+        checked: "2026-12-15"
+    },
+
+    usEmployersTaxGuide: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Publication 15 (2026), (Circular E), Employer's Tax Guide",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/publications/p15",
+        checked: "2026-12-15"
+    },
+
+    usStateUiContacts: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "Contacts for State UI Tax Information and Assistance",
+        publisher: "Employment and Training Administration",
+        url: "https://oui.doleta.gov/unemploy/agencies.asp",
+        checked: "2026-12-15"
+    },
+
+    caPayrollGuide: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Employers' guide: payroll deductions and remittances (T4001)",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4001/employers-guide-payroll-deductions-remittances.html",
+        checked: "2026-12-15"
+    },
+
+    auSuperGuarantee: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Super guarantee",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+        checked: "2026-12-15"
+    },
+
+    nzKiwiSaverEmployer: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Employer contributions to KiwiSaver schemes and complying funds",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/kiwisaver/kiwisaver-for-employers/contributions-and-deductions/employer-contributions-to-kiwisaver-and-complying-funds",
         checked: "2026-12-15"
     }
 

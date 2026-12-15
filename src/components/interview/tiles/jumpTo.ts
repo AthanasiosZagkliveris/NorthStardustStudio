@@ -276,7 +276,15 @@ export function focusCard(ids: readonly string[], field?: string) {
 */
 
 function findField(key: string): HTMLElement | null {
-    return document.querySelector<HTMLElement>('[data-field-key="' + CSS.escape(key) + '"]');
+    return document.querySelector<HTMLElement>('[data-field-key="' + CSS.escape(key) + '"]') ?? chapterOf(key);
+}
+
+/** A page section drawn as a chapter of the page (the Business System's Infrastructure, its Offering's Capability): the chapter its rail names, never a tile. */
+function chapterOf(key: string): HTMLElement | null {
+    const path = key.replace(/^[^:]*:/, "").split("/");
+    return path.length === 1
+        ? [...document.querySelectorAll<HTMLElement>('[data-rail="' + CSS.escape(path[0]) + '"]')].find(element => !(element instanceof HTMLButtonElement) && !element.closest(".section-tile-dialog")) ?? null
+        : null;
 }
 
 /** The control a person types or chooses in, inside a field. */
@@ -307,7 +315,8 @@ function tileHolding(key: string): HTMLElement | null {
     }
     // (A section of a page that a tile stands for: the tile its rail names, "formation-registration".)
     const section = key.replace(/^[^:]*:/, "").split("/")[0];
-    return best ?? document.querySelector<HTMLElement>('button.section-tile[data-rail="' + CSS.escape(section) + '"]');
+    // (Else the tile that also holds it: a pair's second text, a section drawn in another tile's dialog; `data-also`, SectionTileTypes.)
+    return best ?? document.querySelector<HTMLElement>('button.section-tile[data-rail="' + CSS.escape(section) + '"], button.section-tile[data-also~="' + CSS.escape(section) + '"]');
 }
 
 /** Scrolls to, focuses and highlights the field `key` names on the page open now. */

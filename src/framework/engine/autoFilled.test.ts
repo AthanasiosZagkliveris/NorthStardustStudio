@@ -51,11 +51,38 @@ describe("K15 and P7: what competitors charge", () => {
             { type: "indirect", name: "Market stall", questions: { k15: ["15", "60"], k16: ["need-b"] } },
             { type: "direct", name: "Atelier", questions: { k15: ["2000", "6000"], k16: ["need-a", "need-b"] } }
         ];
-        expect(competitorsPriceRange(rivals, ["need-a"])).toEqual({ low: 1800, high: 6000, names: ["Loomcraft", "Atelier"], byNeeds: true });
-        expect(competitorsPriceRange(rivals, ["need-b"])).toEqual({ low: 15, high: 6000, names: ["Market stall", "Atelier"], byNeeds: true });
+        expect(competitorsPriceRange(rivals, ["need-a"])).toEqual({ low: 1800, high: 6000, names: ["Loomcraft", "Atelier"], byNeeds: true, left: [], turned: false });
+        expect(competitorsPriceRange(rivals, ["need-b"])).toEqual({ low: 15, high: 6000, names: ["Market stall", "Atelier"], byNeeds: true, left: [], turned: false });
         expect(competitorsPriceRange(rivals, ["need-c"])).toBeNull();
         expect(competitorsPriceRange(rivals.map(rival => ({ ...rival, questions: { k15: rival.questions.k15 } })), ["need-a"])).toMatchObject({ low: 15, high: 6000, byNeeds: false });
         expect(competitorsPriceRange(rivals, [])).toMatchObject({ low: 15, high: 6000, byNeeds: false });
+        // PER (owner, 2026-12-15): kept through saving; beside a price per a unit, only ranges per that unit (or typed before Per was asked) count.
+        expect(competitorSettle({ k15: ["30", "80", "Product"] }, "direct").k15).toEqual(["30", "80", "Product"]);
+        expect(competitorSettle({ k15: ["30", "80", "Metre"] }, "direct").k15).toEqual(["30", "80"]);
+        const perUnit = [
+            { type: "direct", name: "Mill, an order", questions: { k15: ["1500", "6000", "Project"] } },
+            { type: "direct", name: "Mill, a piece", questions: { k15: ["30", "80", "Product"] } },
+            { type: "direct", name: "Older", questions: { k15: ["50", "90"] } }
+        ];
+        expect(competitorsPriceRange(perUnit, undefined, { unit: "Product" })).toMatchObject({ low: 30, high: 90, names: ["Mill, a piece", "Older"], left: [{ name: "Mill, an order", why: "per project" }] });
+        // (P2: a year turned into a month; a price paid once left out beside a monthly one; an Other unit by its name. P5: the tax taken off.)
+        const seats = [
+            { type: "direct", name: "Yearly", questions: { k15: ["120", "192", "User", "year"] } },
+            { type: "direct", name: "Monthly", questions: { k15: ["10", "16", "User", "month"] } },
+            { type: "direct", name: "Lifetime", questions: { k15: ["300", "", "User", "once"] } }
+        ];
+        expect(competitorsPriceRange(seats, undefined, { unit: "User", frequency: "monthly" })).toMatchObject({ low: 10, high: 16, turned: true, left: [{ name: "Lifetime", why: "paid once" }] });
+        const patios = [{ type: "direct", name: "Pavers", questions: { k15: ["15", "35", "Other", "", "Square foot"] } }, { type: "direct", name: "Decks", questions: { k15: ["20", "40", "Other", "", "linear foot"] } }];
+        expect(competitorsPriceRange(patios, undefined, { unit: "Other", unitOther: "square foot" })).toMatchObject({ low: 15, high: 35, left: [{ name: "Decks", why: "per linear foot" }] });
+        expect(competitorsPriceRange([{ type: "direct", name: "Cafe", questions: { k15: ["3.60", "4.20", "Product"] } }], undefined, { unit: "Product", taxOff: 20 })).toMatchObject({ low: 3, high: 3.5 });
+        expect(competitorSettle({ k15: ["10", "16", "User", "month"] }, "direct").k15).toEqual(["10", "16", "User", "month"]);
+        expect(competitorSettle({ k15: ["10", "16", "Product", "month"] }, "direct").k15).toEqual(["10", "16", "Product"]);
+        expect(competitorsPriceRange(perUnit)).toMatchObject({ low: 30, high: 6000 });
+        const { competitorPriceText } = await import("./choices/CompetitorQuestions");
+        expect(competitorPriceText({ k15: ["30", "80", "Product"] }, "£")).toBe("£30 to £80 per product");
+        expect(competitorPriceText({ k15: ["30", "80"] }, "£")).toBe("£30 to £80");
+        expect(competitorPriceText({ k15: ["10", "16", "User", "month"] }, "$")).toBe("$10 to $16 per user a month");
+        expect(competitorPriceText({ k15: ["15", "35", "Other", "", "Square foot"] }, "$")).toBe("$15 to $35 per square foot");
         // (K16 is kept through saving, as ids; not asked of the status quo.)
         expect(competitorSettle({ k16: ["need-a", "need-a", "need-b"] }, "direct").k16).toEqual(["need-a", "need-b"]);
         expect(competitorSettle({ k16: ["need-a"] }, "status-quo").k16).toBeUndefined();

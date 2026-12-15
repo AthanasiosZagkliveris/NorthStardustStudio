@@ -316,7 +316,11 @@ The confirmed problems that a diagnostic found and no turn has fixed (it was `do
 - Before a new diagnostic scan, check here for anything already confirmed in the same area: re-verify it if the files changed since, confirm or correct the entry, and never add a second one beside it.
 - The form of an entry: `### <short title>`, then Found by: `<skill>` · Confirmed: `<what was verified independently, not only what a scan reported>` · Fix: `<the correct fix, if known>`.
 
-**Open today:** none.
+**Open today:**
+
+### Seven "Based on:" works with no accepted page
+
+Found by: the references check of Interface 9 s8 (`src/framework/engine/Sources.test.ts`, `UNCITED`) · Confirmed: 2026-12-15, by a search for each work on an accepted domain (Sources.ts, the accepted-sources rule): none found for Nielsen Norman Group (tone of voice, BA6), Unbounce 2024 (landing-page enquiries), HubSpot 2024 (sales win rate), LinkedIn (seniority levels), Totaljobs (hiring time), Littledata 2026 (online shop conversion) and Choo 2016 (the 85% ceiling); each line keeps its words and draws no citation link, the last three beside a cited reference · Fix: replace each with an accepted source that states the same figure or list, or drop the figure; then remove it from `UNCITED`.
 
 ## 5.10 What stayed in the project, and why
 

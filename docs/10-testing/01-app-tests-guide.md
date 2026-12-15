@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,583 tests in 252 files.**
+**2,603 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,085 | 113 |
-| [Business rules](#business-rules-every-test) | 1,015 | 83 |
+| [Screens](#screens-every-test) | 1,090 | 113 |
+| [Business rules](#business-rules-every-test) | 1,030 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-113 files, 1,085 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+113 files, 1,090 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 251 tests)
+### src/components/interview/editors/ (20 files, 253 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -372,7 +372,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a Customer Source's choices narrowed by the earlier answers (owner, 2026-11-13 13:56)** (1)
   - lists the channels serving the Offering and the source kind its channel's customers come by; All lists every one; a chosen channel fills an empty kind
 - **a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15)** (1)
-  - lists the channels whose customers come by the source's kind; All lists every one
+  - lists every channel that serves the Offering on its first source
 - **the Removed lists of Customer's Relationship and Sales Forecast** (2)
   - opens a lone type's card at once from its Offering's tile while nothing is removed (owner, 2026-11-14 13:54; kept 2026-11-16 19:18)
   - lists a removed source, and Restore brings it back; a relationship dialog lists no removed type
@@ -489,7 +489,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the break-even from the Profit & Loss: revenue against the costs, the first month revenue covers them
   - says the deepest loss and the month the profit holds from
 
-#### FinancialEditors.test.tsx (18)
+#### FinancialEditors.test.tsx (19)
 
 - **FinancialFoundationEditor folding** (1)
   - draws each funding source as a tile whose card opens from it (owner, 2026-11-18 12:41: "make the Funding Sources into tiles")
@@ -503,6 +503,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - refuses an interest rate over 100%, a minus sign and more than 600 payments
 - **FinancialSustainabilityEditor number limits** (1)
   - refuses an Upfront share over 100% and letters in a price
+- **FinancialSustainabilityEditor price options (Questions 20 s29)** (1)
+  - turns one price into two options, the price their average by share, and back to one price when the second goes
 - **the plan's income tax setting (Global Settings)** (1)
   - asks for a basis, with none chosen at first, and a rate from 0 to 100 with two decimals
 - **a revenue stream's Begins & Payment and Orders & Delivery** (2)
@@ -532,7 +534,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
 
-#### FundsBlock.test.tsx (14)
+#### FundsBlock.test.tsx (15)
 
 - **the funds before and after the opening** (3)
   - the Costs tile asks for the Opening Date while there is none
@@ -553,6 +555,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the three largest expenses besides the founders' pay, and each opens the card where it was recorded
   - says the cash to break even, the Total Funding Need, with the month the cash stops falling
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
+- **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
+  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware at £180 with its apprentice paid)
 
 #### LegalEntityEditor.test.tsx (33)
 
@@ -1152,7 +1156,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers a business Segment's end user only working ages (owner, 2026-11-08; no retirees, phase 5)
   - takes the user's life stage that fits where only one does, even if it was never saved
 
-### src/components/interview/editors/legal/ (5 files, 61 tests)
+### src/components/interview/editors/legal/ (5 files, 62 tests)
 
 #### earlyPositioning.test.tsx (21)
 
@@ -1229,7 +1233,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads an older answer to what matters most as the outcome for the user
   - keeps the audience Enterprise or Public Sector: the scale is the app user's audience
 
-#### registrationsAndTaxes.test.tsx (12)
+#### registrationsAndTaxes.test.tsx (13)
 
 - **LegalEntityEditor registrations** (1)
   - heads one list of rows, each with its ×: the first moves the next up, the last leaves one empty row
@@ -1244,8 +1248,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **LegalEntityEditor requirement type and free-text numbers** (2)
   - offers plain Type options beside the reference, the country's usual kinds in the Type's note, and Other for a legal form not listed
   - asks registration and tax numbers on one line, a text input that slides (owner, 2026-12-12: "keep it in a single line")
-- **LegalEntityEditor VAT note** (2)
+- **LegalEntityEditor VAT note** (3)
   - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source cited
+  - names the threshold the register holds for another country, with its own official source
   - gives no figure where none is verified
 - **LegalEntityEditor Add to Legal Entity Expenses** (2)
   - ticking a requirement makes an expense named as it is and linked to it; unticking takes it away, undoably
@@ -1461,7 +1466,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (12 files, 203 tests)
+### src/components/interview/tiles/ (12 files, 205 tests)
 
 #### AllLinks.test.tsx (3)
 
@@ -1625,11 +1630,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws the table on an opaque calm surface per theme with a sticky heading, a band of the card's hue
   - keeps the fixed Name column on top and opaque in every row state, its heading fixed to the left too (owner, 2026-11-12 23:54)
 
-#### openField.test.tsx (4)
+#### openField.test.tsx (6)
 
 - **opening a field** (2)
   - opens the field's System at its page, with the field to focus
   - focuses and highlights the field once it is on the page
+- **a link to a page's section that a tile holds (Design 2 s10; the links walk, 2026-12-15)** (2)
+  - presses the tile that also holds the section: a link to the Vision opens Mission & Vision
+  - lands on a section drawn as a chapter of the page, never on a tile
 - **the field status line** (2)
   - says nothing when there is nothing to say
   - says a scenario's own value, with its reset
@@ -1953,9 +1961,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-83 files, 1,015 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,030 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 471 tests)
+### src/framework/engine/ (42 files, 479 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2392,7 +2400,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (28)
+#### JourneySuggestions.test.ts (35)
 
 - **the channels the Foundation suggests, stage by stage** (5)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2428,7 +2436,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a Free Sample is hidden from its picker while no Offering is physical
 - **relationship types and Customer Sources from the answers** (2)
   - an Other written under O7 is a named relationship type; its label is its name
-  - the new categories bring prospects; an Other channel's source carries its name; a removed source stays removed; a saved one takes its kind's channels
+  - the new categories bring prospects; every channel feeds the one first source; a removed source stays removed; a saved one takes its kind's channels
 - **one source of a kind** (1)
   - a saved source of a kind takes the kind's channels, its figures kept; two saved of a kind stay apart and none is made
 - **1.12: O10 says where an in-person Offering is given** (1)
@@ -2437,6 +2445,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - serves the Offerings received that way, and every Offering where the Segment's own answer made it
 - **3.2: Visitors from where they buy** (1)
   - makes a Visitors row from a Purchase channel of a marketplace, a shop or an online store
+- **sources by route to a sale** (6)
+  - the route: where people come, by enquiry, by tender
+  - bought where people come: one Visitors source, social and referral channels feed it, no Sales funnel or Referrals made
+  - bought by enquiry: a Sales funnel, and Referrals of its own
+  - never a second first source: a held one takes the new channels, whatever its kind
+  - a made source no longer made goes while untouched; one with a figure stays
+  - Repeat customers where they come back, as before
+- **both examples hold their sources as the rules make them** (1)
+  - no made source is added or taken away, every channel that serves an Offering already brings its customers
 
 #### KeyDates.test.ts (2)
 
@@ -2665,7 +2682,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps each group short
   - shows a short piece of an answer around what it found, the words marked
 
-#### Sources.test.ts (7)
+#### Sources.test.ts (8)
 
 - **accepted sources** (7)
   - accepts governments, universities and the named official bodies
@@ -2675,6 +2692,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists every source once, in alphabetical order, as a reference list does
   - keeps every registered source accepted and dated
   - finds no external URL in the app outside the accepted sources
+- **the references of the "i" (Interface 9, section 8)** (1)
+  - cites every work of a "Based on:" line as {sourceId} of a registered reference
 
 #### ValueIds.test.ts (4)
 
@@ -3165,7 +3184,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 180 tests)
+### src/framework/engine/financial/ (13 files, 184 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3276,7 +3295,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts from the month the founder's pay starts
   - counts no founder who gives no hours
 
-#### FinancialModel.test.ts (37)
+#### FinancialModel.test.ts (40)
 
 - **numbers written back as text** (1)
   - half a unit is never five hundred
@@ -3328,6 +3347,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the financial plan's months in the Financial pages' titles** (2)
   - run from the Plan Start for the Plan Length
   - say nothing until a Plan Start is chosen
+- **price options (Questions 20 s29)** (3)
+  - their average weighs each price by its share, out of the shares given
+  - are kept on a stream, three at most, and dropped when there are none
+  - read in words in the documents
 
 #### funderChecks.test.ts (7)
 
@@ -3418,12 +3441,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
 
-#### priceRange.test.ts (3)
+#### priceRange.test.ts (4)
 
 - **priceRange** (3)
   - never suggests under the full cost, and counts the sustainable price at the expected sales
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
+- **a price never under its full cost (Questions 20 s12.5)** (1)
+  - a price under the floor is raised to it, to the penny above; at or over it, it stands
 
 #### survivalBudget.test.ts (7)
 
@@ -3436,7 +3461,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (6 files, 45 tests)
+### src/framework/engine/legal/ (7 files, 48 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3445,6 +3470,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
   - says an expected value and its basis once the published ones run out
   - holds nothing for a country the register has no rows for
+
+#### LawSources.test.ts (3)
+
+- **the country law behind an "i"** (3)
+  - cites an official page for income tax and employer costs in each of the six countries
+  - cites nothing where the app holds no page for the country
+  - cites the least to live on from the register's own source
 
 #### LegalFacts.test.ts (7)
 
