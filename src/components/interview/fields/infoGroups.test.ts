@@ -19,6 +19,17 @@ describe("the order of an \"i\" (Interface 9, section 8)", () => {
         expect(groupOf("If they are in more than one place, make another Segment.")).toBe("how");
         expect(groupOf("Based on: Aaker (1997), Dimensions of brand personality.")).toBe("references");
         expect(groupOf(inGroup("after", "Shown on the Calendar."))).toBe("after");
+        // (Read from the walk of every "i", 2026-12-15: each kind as the owner's five groups place it.)
+        expect(groupOf("Keep: Maintain satisfaction and encourage continued engagement.")).toBe("app");
+        expect(groupOf("From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves.")).toBe("app");
+        expect(groupOf("Expected sales come from Sales Forecast on Foundation & Engagement where it is filled in; otherwise enter them here.")).toBe("before");
+        expect(groupOf("The Segment's choice of where they buy starts this; change it freely.")).toBe("before");
+        expect(groupOf("Why it matters to them: what they want to achieve, as ticked on their Profiles, the most chosen first.")).toBe("before");
+        expect(groupOf("Your choices write the Mission's draft; change the text freely.")).toBe("after");
+        expect(groupOf("Your Offerings tick these lines, so each task can be matched with what does it for them.")).toBe("after");
+        expect(groupOf("Colours, grooming and scent go in the text below.")).toBe("how");
+        expect(groupOf("For another place, tick Other and write it.")).toBe("how");
+        expect(groupOf("Example: \"We believe a thing made slowly is used for longer.\"")).toBe("app");
     });
 
     it("keeps each group's points in their written order, the groups in theirs", () => {
