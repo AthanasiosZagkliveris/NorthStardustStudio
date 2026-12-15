@@ -15,8 +15,8 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { activityHoursByOffering, foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
+import { activityHoursByOffering, foundersWithActivityHours, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours, staffWithHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -825,6 +825,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     const capabilityFounders = foundersWithActivityHours({ ...capability, founders });
     // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
     // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
+    const steadyHours = steadyActivityHours(capability);
     const teamStaff = staffWithHours(capability);
     const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
     const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
@@ -956,7 +957,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     const limits = offeringLimits(
                         capabilityFounders,
                         delivery ? { ...delivery, hours } : undefined,
-                        perPerson.filter(row => row.external).map(row => ({ id: row.id, name: row.label, hoursAvailable: readHours(people.find(card => card.id === row.id)?.hoursAvailable) })),
+                        perPerson.filter(row => row.external).map(row => {
+                            // (Less a Staff card's Time Off and their ongoing activities: T5, Questions 19 s4.12.)
+                            const card = people.find(entry => entry.id === row.id);
+                            const given = readHours(card?.hoursAvailable);
+                            return { id: row.id, name: row.label, hoursAvailable: given === null ? null : Math.max(0, given * (1 - timeOffShare((card as { timeOff?: string } | undefined)?.timeOff)) - (steadyHours[row.id] ?? 0)) };
+                        }),
                         equipment?.name.trim() ?? ""
                     );
                     const limit = limits[0];
@@ -1624,7 +1630,12 @@ batches && (
 
                     {/* PEOPLE WHO SAY THE HOURS THEY CAN GIVE (Questions 19, 14): Staff, Partners and Suppliers on a Delivery card, each a row and bar of their own. */}
                     {[...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers].map(card => {
-                        const given = readHours(card.hoursAvailable) ?? 0;
+                        // (THEIR ACTIVITIES AND TIME OFF TOO (the time budget, T5; Questions 19 s4.12): the hours a month they can give, less a Staff card's Time Off,
+                        // less their ongoing activities' hours, are what the deliveries draw on.)
+                        const offShare = timeOffShare((card as { timeOff?: string }).timeOff);
+                        const given = (readHours(card.hoursAvailable) ?? 0);
+                        const away = given * offShare;
+                        const busy = steadyHours[card.id] ?? 0;
                         const uses = offeringChoices.map(choice => {
                             const expected = expectedFor(choice.id);
                             return { label: choice.label, hours: expected ? (deliveryAllocation(capability.delivery[choice.id])[card.id] ?? 0) * expected.volume : 0 };
@@ -1634,7 +1645,8 @@ batches && (
                             return null;
                         }
                         const name = card.name.trim() || "Unnamed card";
-                        const spare = given - needed;
+                        const forDelivery = Math.max(0, given - away - busy);
+                        const spare = forDelivery - needed;
                         const month = (hours: number) => hoursText(Math.round(hours * 100) / 100) + " a month";
                         // (Read as the founders' month is: a named sum, in words, one step a line (Design 2 s16, "Reading for everyone"; Interface 9 s5).)
                         return (
@@ -1642,11 +1654,15 @@ batches && (
                                 <SumSteps
                                     caption={name + "'s month at the expected sales"}
                                     start={{ words: "Hours available", value: month(given) }}
-                                    steps={uses.map(use => ({ words: use.label + " uses", value: month(use.hours) }))}
+                                    steps={[
+                                        ...(away > 0 ? [{ words: "Time Off takes", value: month(away) }] : []),
+                                        ...(busy > 0 ? [{ words: "Activities take", value: month(busy) }] : []),
+                                        ...uses.map(use => ({ words: use.label + " uses", value: month(use.hours) }))
+                                    ]}
                                     result={{ words: spare < 0 ? "Short by" : "Left", value: month(Math.abs(spare)) }}
                                     short={spare < 0}
                                 />
-                                {budgetBar(name, needed, given)}
+                                {budgetBar(name, needed, forDelivery)}
                             </div>
                         );
                     })}

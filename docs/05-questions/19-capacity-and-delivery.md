@@ -188,6 +188,14 @@ From the Five-Step Proposal "Time budget for each person", change T8.
 - **Lumen:** the Trade Collection's full cost rose to about £107, over its £90 price; its price is now about half the Homeware's £225, £115 (a whole pound, as the documents print it), the trade discount its description already used (Questions 20 s12.5, a price never under its full cost).
 - Checks: `activityHours.test.ts`, `FundsBlock.test.tsx`, the golden figures, the example page snapshots.
 
+### 4.12 Hours on the Links list, and partners' and staff's activities (the time budget, T4 and T5; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", changes T4 and T5.
+
+- **T4, the Links list:** each activity line of a founder's Links (their Responsibilities) ends with that founder's hours on it, in the muted ink: "20 hours a month", or "30 hours in all" for one with an End date.
+- **T5, partners and staff:** the hours a month a Staff, Partner or Supplier card can give are counted less a Staff card's Time Off and less their ongoing activities' hours, wherever the deliveries draw on them: their month in Capacity & Delivery (the sum gains "Time Off takes" and "Activities take"), "Limited by <name>" on a Delivery card, and the capacity check behind Expected Sales.
+- Checks: `founders.test.tsx` (the hours' style), the example page snapshots.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

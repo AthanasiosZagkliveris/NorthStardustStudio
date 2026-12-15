@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,612 tests in 256 files.**
+**2,613 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,094 | 114 |
+| [Screens](#screens-every-test) | 1,095 | 114 |
 | [Business rules](#business-rules-every-test) | 1,035 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,094 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+114 files, 1,095 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -683,7 +683,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 266 tests)
+### src/components/interview/editors/capability/ (23 files, 267 tests)
 
 #### activities.test.tsx (12)
 
@@ -953,7 +953,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
   - a founder card offers Allowance, Commission and Bonus
 
-#### founders.test.tsx (24)
+#### founders.test.tsx (25)
 
 - **BusinessCapabilityEditor founders' roles** (4)
   - asks one Frequency for the salary and the working hours
@@ -979,10 +979,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts unticked from a stored responsibleOff, and a card without the key is ticked
   - an unticked activity is not given the founder its single Performer would make responsible
   - shows no tick, no label and no dropdown with ONE founder
-- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (4)
+- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (5)
   - says the delivery hours a month: the working hours less the Time Off's share
   - shows nothing while the working hours are blank or 0
   - counts a weekly Frequency's hours as a month's
+  - ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)
   - lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it
 
 #### GeneratedInsurances.test.tsx (6)

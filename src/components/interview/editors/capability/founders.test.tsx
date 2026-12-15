@@ -406,6 +406,11 @@ describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questio
         expect(note()?.textContent).toMatch(/^About 173 hours a month for delivery\./);
     });
 
+    it("ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)", () => {
+        const css = stylesheet("conversation.css");
+        expect(css).toMatch(/\.business-capability-responsibility-line > \.business-capability-responsibility-hours\{[^}]*margin-left:auto;[^}]*color:var\(--text-muted\);[^}]*white-space:nowrap;/);
+    });
+
     it("lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it", () => {
         const css = stylesheet("section-tiles.css");
         // The number hangs in the marker column (left of the content edge); the name follows at the head's one 8px gap.

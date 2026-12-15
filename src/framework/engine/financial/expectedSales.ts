@@ -1,6 +1,6 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
-import { foundersWithActivityHours } from "../capability/activityHours.ts";
+import { foundersWithActivityHours, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
 import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, timeOffShare } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
@@ -123,10 +123,11 @@ export function salesCapacity(
         ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)
     ];
     const names: Record<string, string> = Object.fromEntries(people.map(person => [person.id, person.name.trim() || "Unnamed professional"]));
-    // (A Staff card's less its Time Off's share: Questions 19 s4.8.)
+    // (A Staff card's less its Time Off's share (Questions 19 s4.8), and anyone's less their ongoing activities' hours (T5, s4.12).)
+    const busy = steadyActivityHours(capability);
     const available: Record<string, number> = Object.fromEntries(people.flatMap(person => {
         const hours = Number.parseFloat(person.hoursAvailable);
-        return Number.isFinite(hours) && hours > 0 ? [[person.id, hours * (1 - timeOffShare((person as { timeOff?: string }).timeOff))]] : [];
+        return Number.isFinite(hours) && hours > 0 ? [[person.id, Math.max(0, hours * (1 - timeOffShare((person as { timeOff?: string }).timeOff)) - (busy[person.id] ?? 0))]] : [];
     }));
     // (Each one's start, where it is after the plan's: before it, their part is done by the others who deliver the Offering.)
     const starts: Record<string, number> = Object.fromEntries(people.flatMap(person => {
