@@ -4697,6 +4697,38 @@ export function measureSurvivalColumns() {
 }
 
 /**
+ * A SURVIVAL BUDGET'S GAPS (Design 2 s3, "Gaps are 12px or 6px"; owner, 2026-12-15, "Check the gaps, use the design system"): a list's rows stand 6px under
+ * its label, as a cell under its label, and a list's names (the small heading over its amounts) 6px over its first row.
+ */
+export function measureSurvivalGaps() {
+    const RULE = "a survival budget's rows 6px under its label, its list names 6px over the first row";
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
+    const found = [];
+    for (const list of document.querySelectorAll(".survival-whole")) {
+        if (!shown(list)) {
+            continue;
+        }
+        const label = list.closest(".business-foundation-field")?.querySelector(":scope > .business-foundation-label-info");
+        const name = (label?.textContent ?? "").trim().slice(0, 60);
+        if (label && shown(label)) {
+            const gap = Math.round(list.getBoundingClientRect().top - label.getBoundingClientRect().bottom);
+            if (Math.abs(gap - 6) > 1) {
+                found.push({ rule: RULE, detail: name + ", under its label: " + gap + "px" });
+            }
+        }
+        const head = [...list.querySelectorAll(".survival-head")].find(shown);
+        const row = head && [...list.querySelectorAll(".survival-row")].find(node => shown(node) && node.getBoundingClientRect().top >= head.getBoundingClientRect().bottom - 1);
+        if (head && row) {
+            const gap = Math.round(row.getBoundingClientRect().top - head.getBoundingClientRect().bottom);
+            if (Math.abs(gap - 6) > 1) {
+                found.push({ rule: RULE, detail: name + ", names to first row: " + gap + "px" });
+            }
+        }
+    }
+    return found;
+}
+
+/**
  * A FOUNDER'S FIGURES BESIDE THEIR LABELS (round 9, short fields label-left and cell-right; owner, 2026-12-09: "The capital cell could fit next to its
  * label"): where a founder's Ownership % and Capital stand under the name, each cell is on its own label's line, and no cell covers another.
  */
