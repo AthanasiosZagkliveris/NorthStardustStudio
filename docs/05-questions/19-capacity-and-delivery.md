@@ -128,6 +128,15 @@ Asked: "Staff hrs is part of the resources. Are they related with any of the off
 - Lumen: the Studio weaver (from January 2027, 52 hours a month) weaves 1.25 hours of each Homeware piece and 0.35 hours of each Trade piece, with Maya 1.25 and 0.4; before January 2027 the founders weave those parts, as before.
 - Checks: `DemandCapacity.test.ts` (a part done by the others before the start; only staff named on a Delivery card), `offeringEconomics.test.ts` (staff hours in the rate).
 
+### 4.7 The hours an activity takes, by person (the time budget, T1; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person" (https://claude.ai/artifact/CkKSv4rsUKLodp9WxGZJ8i), change T1.
+
+- **Where:** on every Activity card, after its Team, one row a person of the Team, the Delivery card's "Working Hours per Unit, by person" layout (`delivery-person`): **Working Hours a Month, by person** while it has no End date, **Working Hours in All, by person** when it has one. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
+- **How it is read:** `activityHoursByPerson` (`src/framework/engine/capability/activityHours.ts`): a month's hours every month from its Start; hours in all spread evenly over the months from its Start to its End.
+- **What reads it:** the time budget (T3) takes them out of each person's working hours before the hours left for delivery.
+- Checks: `activityHours.test.ts`, `ActivityPeriodAndResources.test.tsx`.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

@@ -70,6 +70,12 @@ export const TEAM_HELP = ["Who does this work: founders, staff, partners or supp
 export type TeamKind = "staff" | "partner" | "supplier";
 export const NEW_TEAM_CARD: Readonly<Record<TeamKind, string>> = { staff: "+ New staff card", partner: "+ New partner card", supplier: "+ New supplier card" };
 
+/** The "i" of an Activity's Working Hours, by person (the time budget, T1; Questions 19 s4.7). */
+export const ACTIVITY_HOURS_HELP = [
+    "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
+    "They come out of that person's working hours, before the hours left for delivering Offerings."
+];
+
 export const DELIVERY_HELP = {
     section: [
         "The capacity the founders have, the skills the business still needs, and how each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it.",

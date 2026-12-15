@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,600 tests in 253 files.**
+**2,606 tests in 254 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,090 | 113 |
-| [Business rules](#business-rules-every-test) | 1,027 | 84 |
+| [Screens](#screens-every-test) | 1,092 | 113 |
+| [Business rules](#business-rules-every-test) | 1,031 | 85 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-113 files, 1,090 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+113 files, 1,092 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -683,7 +683,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (22 files, 262 tests)
+### src/components/interview/editors/capability/ (22 files, 264 tests)
 
 #### activities.test.tsx (12)
 
@@ -703,7 +703,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not shown at all in an organisation with ONE founder, and he is still the responsible one
   - is unchanged with several founders (a Responsible dropdown)
 
-#### ActivityPeriodAndResources.test.tsx (13)
+#### ActivityPeriodAndResources.test.tsx (15)
 
 - **the period of an activity** (3)
   - Pre-Operational runs from Plan Start to the day before the Opening Date; Operational and Sales from the Opening Date; Production and Marketing from Plan Start
@@ -723,6 +723,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a new card from the picker and puts it in the row; a Staff card's cost stands under the Team; each card lists the activity it works on
 - **the cards on a Team link back** (1)
   - a founder's card lists the activities it works on, in its one Responsibilities list
+- **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (2)
+  - asks each person of its Team for their hours a month, in all once it has an end date, and keeps them as typed
+  - keeps only numbers when an activity is read
 
 #### ActivityStatus.test.tsx (8)
 
@@ -1961,7 +1964,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-84 files, 1,027 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+85 files, 1,031 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 476 tests)
 
@@ -2783,7 +2786,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (1 file, 6 tests)
+### src/framework/engine/capability/ (2 files, 10 tests)
+
+#### activityHours.test.ts (4)
+
+- **the hours the activities take (the time budget, T1; Questions 19 s4.7)** (4)
+  - takes an ongoing activity's hours every month from its start
+  - spreads an activity with an end date over its months, its hours in all
+  - counts only the people who perform it, and only hours given
+  - adds every activity up by person
 
 #### skills.test.ts (6)
 

@@ -279,6 +279,11 @@ export interface BusinessActivityValue {
     resources: BusinessActivityResource[];
     /** How many people each performer is, by performer id ("" is one). */
     performerPeople: Record<string, string>;
+    /**
+     * THE HOURS IT TAKES, by performer id (the time budget, T1; owner, 2026-12-15 13:10 UTC+2): a month while it has no end date, in all when it has one
+     * (spread over its months). Absent or "" is not given. Read by activityHoursByPerson.
+     */
+    hours?: Record<string, string>;
 }
 
 export interface BusinessActivityCategoryValue {

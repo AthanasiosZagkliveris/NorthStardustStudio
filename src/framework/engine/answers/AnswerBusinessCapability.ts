@@ -1036,7 +1036,14 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
             .filter((entry, at, all) => entry.id === "" || all.findIndex(other => other.id === entry.id) === at),
         performerPeople: Object.fromEntries(Object.entries(asObject(activity.performerPeople))
             .map(([id, people]) => [id, asText(people).replace(/\D/g, "").slice(0, 4)])
-            .filter(([, people]) => people !== ""))
+            .filter(([, people]) => people !== "")),
+        // (The hours it takes, by person (T1): kept as typed, a number only; the key is left out when none is given.)
+        ...(() => {
+            const hours = Object.fromEntries(Object.entries(asObject(activity.hours))
+                .map(([id, text]) => [id, asText(text).trim()])
+                .filter(([, text]) => /^\d*\.?\d+$|^\d+\.?$/.test(text)));
+            return Object.keys(hours).length > 0 ? { hours } : {};
+        })()
     };
 
 }
