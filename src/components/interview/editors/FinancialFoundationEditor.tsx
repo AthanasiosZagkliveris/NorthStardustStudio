@@ -13,7 +13,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, fairPayTopUp, loanCover, matchFunding, allFunding } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, fairPayTopUp, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
@@ -1219,7 +1219,7 @@ export default function FinancialFoundationEditor({
                                                 [nature === "debt"
                                                     ? "What the lender charges to set up the loan, paid when the money arrives. It is a finance cost in the profit and loss."
                                                     : "What the platform keeps and the card payments cost, paid when the money arrives. It is a finance cost in the profit and loss.",
-                                                    // (REWARD CROWDFUNDING IS PRE-SALES (Questions 20 s24): the backers buy a reward.)
+                                                    // (REWARD CROWDFUNDING IS PRE-SALES (Questions 20 s27): the backers buy a reward.)
                                                     ...(source.type === "reward-crowdfunding" ? [
                                                         "Backers pay for a reward, so the money is pre-sales: income in the profit and loss, not the owners' capital. Making and sending the rewards is a cost to record with the others.",
                                                         "Where the business is VAT registered, a reward is a sale for VAT: type the amount before VAT.",
@@ -1387,6 +1387,7 @@ export default function FinancialFoundationEditor({
 
                 })}
                 {funderChecks()}
+                {fundingOpen()}
             </div>
         );
 
@@ -1434,6 +1435,47 @@ export default function FinancialFoundationEditor({
                             { title: "Source", source: SOURCES.startUpLoansApplication }
                         ] as InfoPoint[]
                     }] : [])]} />
+                </DialogSectionBand>
+            </div>
+        );
+    }
+
+    /**
+     * FUNDING YOU CAN APPLY FOR (owner, 2026-12-15 08:25 UTC+2: "a filter on what funding the app user is able to apply for, according the information, or what he
+     * has to change to be able to apply"; Questions 20 s27): only when the plan seeks money (a need, or a source recorded), the country's national schemes, a
+     * figure tile each: "You can apply" with what to make sure of, or "Not yet" with what to change. Its rules and source in its "i".
+     */
+    function fundingOpen() {
+        if (position.need <= 0.005 && stored.funding.length === 0) {
+            return null;
+        }
+        const planned = sustainability(revenuePage, page, lines, legalEntity, format, calculated);
+        const results = fundingYouCanApplyFor({
+            country: legalEntity.organisation.country,
+            legalForm: legalEntity.organisation.legalForm,
+            tradingMonths: tradingMonthsAt(openingDate, start),
+            people: paidPeople(legalEntity.founders.length, lines),
+            firstYearRevenue: planned.months.slice(0, 12).reduce((sum, month) => sum + month.revenue, 0)
+        });
+        if (results.length === 0) {
+            return null;
+        }
+        return (
+            <div data-anchor="financial-funding-open">
+                <DialogSectionBand title="Funding You Can Apply For" tiles>
+                    <FigureTiles tiles={results.map(result => ({
+                        label: result.name,
+                        value: result.standing === "open" ? "You can apply" : "Not yet",
+                        ...(result.standing === "not-yet" ? { tone: "risk" as const } : {}),
+                        detail: result.standing === "open" ? [result.gives] : result.changes,
+                        info: [
+                            result.gives + ".",
+                            ...result.rules,
+                            ...result.changes.map(change => "To apply: " + change + "."),
+                            ...result.checks.map(item => "The app cannot tell, so check: " + item + "."),
+                            { title: "Source", source: SOURCES[result.source] }
+                        ] as InfoPoint[]
+                    }))} />
                 </DialogSectionBand>
             </div>
         );
