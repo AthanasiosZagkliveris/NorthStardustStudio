@@ -309,7 +309,7 @@ describe("the forecast with the calculated lines", () => {
 
     it("keeps the cash of the Startup Expenses in the months they fall", () => {
         const { forecast } = run(true);
-        const rent = row(forecast.cashFlow, "Utilities")!.values;
+        const rent = row(forecast.cashFlow, "Premises, power and insurance")!.values;
         expect(rent.slice(0, 3).every(amount => amount < 0)).toBe(true);
     });
 

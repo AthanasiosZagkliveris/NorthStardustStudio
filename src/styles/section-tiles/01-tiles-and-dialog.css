@@ -1108,8 +1108,8 @@
 .section-tile {
 
     background-image:
-        linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 30%, transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 30%, transparent)),
-        linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent));
+        linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tile-band-line-step, 30%), transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tile-band-line-step, 30%), transparent)),
+        linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tile-band-step, var(--tint-step-title)), transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tile-band-step, var(--tint-step-title)), transparent));
     background-size: 100% 1px, 100% var(--tile-title-band, 0px);
     background-position: 0 calc(var(--tile-title-band, -2px) - 1px), 0 0;
 

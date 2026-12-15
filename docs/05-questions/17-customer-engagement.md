@@ -2,7 +2,16 @@
 
 Status: **specification**, written 2026-11-12. Customer Engagement: the Engagement subchapter of each Segment's chapter on the page Foundation & Engagement, beside its Business Foundation subchapter in one frame of the Segment's hue (layout rules, section 13): three Master Tiles, Channels & Journey, Customer's Relationship and Sales Forecast, the Offering's four faces and the journey rebuild, with the owner's decision D6. The section keeps its number and its saved answer, keyed by the Segment's id. Built in part: the tiles (section 3) and the answers the page reads from the Foundation (the suggested channels, the suggested relationship type, the proposed Demand rows; section 3, "Built"); still to build: the rest of step two (the stage-first Journey, the channel card with J1 and J2, the goals reading Demand, the cost per customer), in phase 5 of the order of work (Questions 1, section 10). The dates of each step are in the log.
 
-Related: Questions 2 (section 7, the journey and its questions J1, J2, J3, J7), Questions 1, section 11 (the form), the Customer Engagement specification (`03-specifications/03-business-system/02-channels.md`), `08-design/02-layout-rules.md` (sections 8 and 11), Records 2 (5.3, C4, C7, C8), Questions 20 (the Offering Economics card), Questions 11 (the Body Language draft reads this page's relationship type, J3).
+Related: section 6 here (the journey and its questions J1, J2, J3, J7; moved from Questions 2, section 7, on 2026-11-21), Questions 1, section 11 (the form), the Customer Engagement specification (`03-specifications/03-business-system/02-channels.md`), `08-design/02-layout-rules.md` (sections 8 and 11), Records 2 (5.3, C4, C7, C8), Questions 20 (the Offering Economics card), Questions 11 (the Body Language draft reads this page's relationship type, J3).
+
+## Contents
+
+- [1. What the page holds today](#1-what-the-page-holds-today)
+- [2. The Offering's four faces](#2-the-offerings-four-faces)
+- [3. One chapter per Segment](#3-one-chapter-per-segment)
+- [4. The questions](#4-the-questions)
+- [5. Decided](#5-decided)
+- [6. The journey rebuild: the design and its reasons](#6-the-journey-rebuild-the-design-and-its-reasons) (its parts keep their old numbers, 7.1 to 7.5, as the code and the other documents cite them; [7.5 Demand card](#75-demand-card-one-per-offering) owns the Customer Source rules)
 
 ## 1. What the page holds today
 
@@ -95,18 +104,18 @@ The Foundation page's shape (one chapter per Segment, four Master Tiles, 2 × 2)
 - **Media, reviews & comparison sites** (discover) leads to Website › Main Website, as the Profiles' online reviews do. **Left out, no channel of their own:** "Buy Now, Pay Later or financing" (pay); "None" (O7); C2 to C4's Other. **Not proposed:** Repeat customers for a recurring Offering, which the Demand rules exclude (a recurring Offering's clients stay rather than buy again): the owner decides.
 
 **Step two (the journey rebuild, Questions 2, 7):**
-- **The channel card** holds Questions 2, 7.3's fields: category (the stage's usual ones), subchannel, Links, Offerings served, J1 *Are you using this channel yet?*, J2 *What do you do here?* (by stage), the Approach (a note), J7 the goal, "+ Add expense". One channel at several stages is one card shown in each (the shared-action pattern).
+- **The channel card** holds 7.3's fields: category (the stage's usual ones), subchannel, Links, Offerings served, J1 *Are you using this channel yet?*, J2 *What do you do here?* (by stage), the Approach (a note), J7 the goal, "+ Add expense". One channel at several stages is one card shown in each (the shared-action pattern).
 - **The suggested channels read Page 1** (built 2026-11-12, above; the "Asked, not read" items): Discover from the Segment's discover and reach and the Profiles' social hubs (C2 to C4); Evaluation from D1; Purchase from the Segment's pay and shopping answers; Delivery from O6; Support & Follow Up from O7 and D2. Each names its source.
 - **Relationships suggest a type** (built 2026-11-12, above) from D2 and O7, and each type's "i" carries its fixed definition (touch level, who delivers, typical channels, cost driver; Records 2, C4).
-- **Demand proposes its rows** (built 2026-11-12, above; Repeat customers left for the owner) from the Discover channels serving the Offering, plus Repeat customers for a recurring O3, plus Contracts or tenders where the Segment's buyer authorises by tender (Questions 2, 7.5). The channels its sources name (`demandChannelIds`; owner, 2026-11-12: "Fill it from the sources") then give the cost per customer per channel (phase 7).
+- **Demand proposes its rows** (built 2026-11-12, one per kind since 2026-11-16; the rules as built are in 7.5): from the Discover channels serving the Offering and the Purchase channels where people come and buy, plus Repeat customers for a one-off Offering bought out of habit or kept up after the sale, plus Contracts or tenders where the Segment's buyer decides by tender or the organisation sells to government. The channels its sources name (`demandChannelIds`; owner, 2026-11-12: "Fill it from the sources") then give the cost per customer per channel (phase 7).
 - **The goals read Demand's figures** (the J7 targets are withdrawn, section 4): Get reads the Demand rows of the channel (`demand.channelIds`), Keep reads Cancel / Month, Grow reads the Repeat customers row. Strategy's Metrics link to them (Questions 21, 2.7).
-- **Prototype first:** a card is 492px wide and the journey reverses today's order; the stage card is prototyped and passes the layout check before anything is built on it (Questions 2, 7.2).
+- **Prototype first:** a card keeps the floated card's one width (layout rules) and the journey reverses today's order; the stage card is prototyped and passes the layout check before anything is built on it (7.2).
 
 **Two lines from the Foundation (owner, 2026-11-17; the open decisions and gaps, Group 4c).** The Main Website's subchannel card says "Design for phones first: your customers find and buy on a smartphone." where every Profile of the Segment uses a smartphone only (Questions 13, C1). Each Offering's relationship block says its Support promise from O16 (Questions 16): "Support promise: you reply within one working day.". Both in the settled note's look (`business-segment-settled`).
 
 ## 4. The questions
 
-The channel card's questions are worded in Questions 2, section 7.3, with their options, and are unchanged: **J1** Are you using this channel yet?; **J2** What do you do here?; **J3** How do you keep the relationship?; **J7** What should this achieve?. This card adds none.
+The channel card's questions are worded in 7.3, with their options, and are unchanged: **J1** Are you using this channel yet?; **J2** What do you do here?; **J3** How do you keep the relationship?; **J7** What should this achieve?. This card adds none.
 
 **Withdrawn on 2026-11-12: the J7 goal targets.** Sales Forecast already owns each figure (Get: the rows of new customers per channel, `demand.channelIds`; Keep: Cancel / Month; Grow: the Repeat customers row); Strategy's Metrics link to those figures (Questions 21).
 
@@ -218,19 +227,27 @@ Age is not used to pick a channel by rule (section 11.4). The channel categories
 
 ### 7.5 Demand card (one per Offering)
 
-Rows are no longer typed from a source list: **one row is proposed for each Discover-stage channel that serves the offering**, plus "Repeat customers" for a recurring offering and "Contracts or tenders" when P13 includes a contract or tender or P22 says so. The six existing sources keep their formulas; a channel category maps to one of them (Referral & Affiliates → Referrals; Marketplace, In Person, Retail & Wholesale → Marketplace or walk-in; Website, Social Media, Email, Community, Online / Live → Sales funnel).
+**As built (checked against the app 2026-12-15; this section owns the Customer Source rules).** The answers make the sources, never by hand (`demandSuggestions` and `withAnswerSources` in `JourneySuggestions.ts`), each blank and marked as made by the answers; a source the founder removes stays removed (its Removed list restores it), and one saved before keeps its figures:
+
+- **One source per kind, never one per channel** (owner, 2026-11-16 20:22): every channel that serves the Offering and leads to the same kind is listed in that one source, so a customer is counted once. A channel's category gives the kind (`demandSourceOf`): Referral & Affiliates → **Referrals**; Website, Social Media, Email, Community, Online / Live, Advertising, Print & Mail, Samples & Trials → **Sales funnel**; Marketplace, In Person, Retail & Wholesale, and a Website's Online Store → **Visitors** (formerly "Marketplace or walk-in", its id `marketplace` kept; 2026-11-14). A channel of a category the founder named gets an **Other** source of its own, carrying its name.
+- **Which channels count:** those at the Discover stage, and those at Purchase that bring Visitors (where people come and buy: a marketplace, an Online Store, a Studio / Shop, a stockist; owner, 2026-11-17 08:38).
+- **Repeat customers** for a one-off Offering where the Segment buys out of habit (`path`) or the Offering is kept up after the sale (O17: repairs, replacements); never for a recurring Offering, whose clients stay rather than buy again (`oneOffOnly`).
+- **Contracts or tenders** where the Segment's buyer decides by formal tender (`authorise`) or the organisation sells to government (Identity, I3 B2G).
 
 | Field | Component | Status | Options |
 |---|---|---|---|
 | Customers Buy | Dropdown | keep, **derived** from O3 | One sale at a time; Every month, until they cancel |
 | Cancel / Month (%) | Number | keep, recurring only | |
-| Row: channel or source | Dropdown | keep, **proposed** | Referrals; Sales funnel; Repeat customers; Contracts or tenders; Visitors (formerly "Marketplace or walk-in", its id `marketplace` kept; 2026-11-14); Other |
-| Row: Estimated | Dropdown | keep | Enter a figure; Calculate |
-| Row: numbers (visitors, prospects, qualified %, buy %, bids, won %, units, sales) | Number | keep | |
-| **D1** What is this estimate based on? | Dropdown, per row | new, Core | L16 without "My costs plus a margin" |
+| Customer Source | Dropdown | keep, **made by the answers** (above) | Referrals; Sales funnel; Repeat customers; Contracts or tenders; Visitors; Other |
+| Estimated | Dropdown | keep | Enter a figure; Calculate |
+| The source's figures | Number | keep | by kind (`DEMAND_SOURCES` in `DemandCapacity.ts`): Visitors / Month and Buy (%); Prospects / Month, Qualified (%) (Tried it (%) where the Profiles compare by a trial, Questions 18 s2.5) and Buy (%); Introductions / Month and Buy (%); Buy Again (%) and Repeat Purchases Each; Bids, Won (%) and Units; Other a figure |
 | Basis, Assumptions | Text | keep (notes) | |
-| Channels That Bring Them | Ticks | **replaced** by the rows | |
-| Expected Sales | read-only | keep | |
+| Channels That Bring Them | read-only list | the source's channels, each a link to its card | |
+| Expected Sales | read-only | keep | the sum of the sources, with the capacity and market-size checks (Questions 18 s2.6) |
+
+**Not built:** D1 "What is this estimate based on?" (a dropdown per source) was proposed here and never built: the Basis note carries it. The cost per customer per channel (below) waits: the Channel Costs tile it was to stand on is gone (Channels specification, "As built, 19:54").
+
+**Proposed 2026-12-15 (awaiting the owner):** the sources made by route to a sale, so no source is made that can only stay at 0, in the proposal "Financials, Channels and Expected Sales" of 2026-12-15; nothing changes before the owner decides.
 
 `demand.channelIds` is finally read: spend on a channel divided by the customers its row brings gives the **cost per customer** shown in the Channel Costs tile. The app proposes **no default conversion percentage and no sales-cycle length** (11.6).
 
