@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,582 tests in 252 files.**
+**2,569 tests in 248 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,084 | 113 |
-| [Business rules](#business-rules-every-test) | 1,015 | 83 |
+| [Screens](#screens-every-test) | 1,077 | 110 |
+| [Business rules](#business-rules-every-test) | 1,009 | 82 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-113 files, 1,084 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+110 files, 1,077 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,12 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 251 tests)
-
-#### ActionMarkers.test.tsx (1)
-
-- **MarkIcon** (1)
-  - marks an action linked to a resource with the Finance System's $, filled, never the old tag
+### src/components/interview/editors/ (19 files, 250 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -1100,7 +1095,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-### src/components/interview/editors/engagement/ (2 files, 25 tests)
+### src/components/interview/editors/engagement/ (1 file, 24 tests)
 
 #### customerChannels.test.tsx (24)
 
@@ -1123,7 +1118,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lets an empty line go when focus leaves it, and keeps the one line of an empty row
   - keeps the one empty line of a row with no action, whatever focus does
 - **action markers in the Customer Channel table** (10)
-  - puts a link symbol on every row of a shared action and a $ symbol on a linked one, each in its own colour, with a line at the cell's edge
+  - puts a link symbol on every row of a shared action and a tag symbol on a linked one, each in its own colour, with a line at the cell's edge
   - numbers every placement down the whole table, under its list number, and the resource's chips with the same numbers
   - shows the app's tooltip, one line of words, on hover or focus, and Escape closes it
   - lights an action's twins when its row is pointed at, and a resource's actions when its card or its symbol is
@@ -1133,11 +1128,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a click on empty space ends the isolation; a click on a control or a cell's content does not
   - isolates a resource from an action's symbol: only its card(s), with all its actions as chips and the clicked one highlighted, and the note names the resources
   - isolates a resource from its own card: its symbol, or the actions part of its summary, and a second click restores
-
-#### EngagementCard.test.tsx (1)
-
-- **EngagementBox** (1)
-  - folds a box under its title band: the label arrow before the title, the bands shown once unfolded
 
 ### src/components/interview/editors/foundation/ (1 file, 7 tests)
 
@@ -1245,7 +1235,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers plain Type options beside the reference, the country's usual kinds in the Type's note, and Other for a legal form not listed
   - asks registration and tax numbers on one line, a text input that slides (owner, 2026-12-12: "keep it in a single line")
 - **LegalEntityEditor VAT note** (2)
-  - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source cited
+  - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source
   - gives no figure where none is verified
 - **LegalEntityEditor Add to Legal Entity Expenses** (2)
   - ticking a requirement makes an expense named as it is and linked to it; unticking takes it away, undoably
@@ -1264,7 +1254,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (14 files, 70 tests)
+### src/components/interview/fields/ (13 files, 64 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1301,20 +1291,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins a hyphen to the letter after it
   - leaves a hyphen that does not stand between two letters
 
-#### infoGroups.test.ts (3)
+#### InfoNote.test.tsx (6)
 
-- **the order of an "i" (Interface 9, section 8)** (3)
-  - reads each standard phrase into its group
-  - keeps each group's points in their written order, the groups in theirs
-  - finds the key values: money, shares, figures with units, marked words
-
-#### InfoNote.test.tsx (9)
-
-- **InfoNote** (9)
+- **InfoNote** (6)
   - renders a Formula point and a source link
-  - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
-  - draws an option's name before its colon bold
-  - opens the reference in the Handbook from its citation
   - never links a source whose domain is not accepted
   - glues the i to the last word of its label
   - leaves a label without a note as plain text
@@ -1941,20 +1921,21 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (1 file, 3 tests)
+### src/components/workbook/ (1 file, 4 tests)
 
-#### FinancialDocuments.test.tsx (3)
+#### FinancialDocuments.test.tsx (4)
 
-- **the Workbook's Financial Documents** (3)
+- **the Workbook's Financial Documents** (4)
   - draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test
+  - choose the Forecast's period and years with radios in the title row, as the text size, never pickers on the sheet
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
 ## Business rules: every test
 
-83 files, 1,015 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+82 files, 1,009 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 471 tests)
+### src/framework/engine/ (42 files, 470 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2049,13 +2030,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the plan's Market Analysis gives each segment's market size and outlook, or leaves the part out
   - the Business System's export carries it
 
-#### BusinessForecast.test.ts (54)
+#### BusinessForecast.test.ts (53)
 
 - **the forecast's accounting conventions** (3)
   - a sole proprietor's founder pay is drawings, and the balance sheet still balances
   - reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)
   - a company's founders are paid a salary; a grant is never capital
-- **Quillfield: an unresolved funding gap** (12)
+- **Quillfield: an unresolved funding gap** (11)
   - the Current Situation is drafted from the Business System
   - reads the Foundation once a draw: the same sessions give the one reading until the work in hand ends (Research 12, s4)
   - the Strategy System reads the financial plan's dates
@@ -2066,7 +2047,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
-  - before and after: the cash without any funding runs below the cash with it (Questions 20 s28)
   - what if: prices 30% higher close it; a $16,000 loan does not
 - **Quillfield: the documents tie together** (22)
   - names the channels' journey stages as the page does, and their new channel names
@@ -3164,7 +3144,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 180 tests)
+### src/framework/engine/financial/ (12 files, 175 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3401,15 +3381,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - money in hand when the plan starts: the fee comes out of the opening money
   - money still to come: the fee is paid in the month it arrives
   - planned money has no fee yet; an empty cell is none
-
-#### fundingSchemes.test.ts (5)
-
-- **funding you can apply for (Questions 20 s27)** (5)
-  - opens the UK schemes to a new company limited by shares, each with what the app cannot tell
-  - says what to change: a sole trader is not open to SEIS, an older trade is past it
-  - a US sole proprietor can ask the SBA but must form a company for Regulation Crowdfunding
-  - Ireland's microfinance counts people and turnover; Australia lists nothing
-  - counts the months traded at the plan's first month
 
 #### oneSaleUses.test.ts (2)
 
