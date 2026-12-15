@@ -8,6 +8,7 @@ import { openWorkbook } from "../../notepad/WorkbookButton.tsx";
 import HarvardReference from "../../references/HarvardReference.tsx";
 
 import TextLink from "./TextLink.tsx";
+import { groupOf, inGroups, keyValueRuns, type InfoGroup } from "./infoGroups.ts";
 
 /**
  * One point of a note: a sentence, or a title and its text
@@ -26,7 +27,7 @@ import TextLink from "./TextLink.tsx";
  */
 export type InfoPoint =
     | string
-    | { title: string; text: string; onOpen?: () => void }
+    | { title: string; text: string; onOpen?: () => void; group?: InfoGroup }
     | { title: string; source: Source };
 
 interface InfoNoteProps {
@@ -199,35 +200,71 @@ function sourceIdOf(source: Source): SourceId | undefined {
 }
 
 /**
- * A REFERENCE IN AN "i" LINKS TO THE REFERENCES (owner, 2026-11-10: "When placing a reference in the i, it should be linked to the references table"):
- * "In the References" opens the Workbook's References at it. Drawn only inside the app's pages (a router), never in a document or a test with none.
+ * A REFERENCE IN AN "i" IS ITS HARVARD IN-TEXT CITATION, A LINK TO THE REFERENCE IN THE HANDBOOK (owner, 2026-12-15: "References always follow Harvard's style. In
+ * the i, they should look like the in-text citations, with an internal link to the related reference on the specific page in the Handbook"; earlier, 2026-11-10:
+ * "When placing a reference in the i, it should be linked to the references table"): "(Moore, 2014)", pressed, opens the Handbook's References at that
+ * reference (openWorkbook, the References' row "reference-<id>"). The full reference is written once, on that page. Outside the app's pages (a document, a test
+ * with no router) the citation is plain text.
  */
-function ReferencesLink({ id, cite = false }: { id: SourceId; cite?: boolean }) {
+export function Citation({ id }: { id: SourceId }) {
+    const words = harvardCitation(SOURCES[id]);
     if (!useInRouterContext()) {
-        return null;
+        return <span className="info-note-citation">{words}</span>;
     }
-    return <ReferencesLinkInRouter id={id} cite={cite} />;
+    return <CitationInRouter id={id} words={words} />;
 }
 
-/** (A "Based on:" line in words names its work by its citation in the link, so two works on one line are told apart.) */
-function ReferencesLinkInRouter({ id, cite }: { id: SourceId; cite: boolean }) {
+function CitationInRouter({ id, words }: { id: SourceId; words: string }) {
     const navigate = useNavigate();
     const location = useLocation();
     return (
+        <TextLink className="info-note-reference-link info-note-citation" data-reference={id} onClick={() => openWorkbook(navigate, location, { tab: "references", term: id })}>
+            {words}
+        </TextLink>
+    );
+}
+
+/** A "Based on:" line's citations: each `{id}` it holds drawn as its in-text citation; a work named in words (BASED_ON_SOURCES) followed by its citation. */
+function BasedOnLine({ text: line }: { text: string }) {
+    // ("Based on:" names what the line is, bold like a citation point's title.)
+    const text = line.replace(/^Based on:\s*/, "");
+    const pieces = text.split(/(\{[A-Za-z0-9]+\})/).filter(piece => piece !== "");
+    const placed = pieces.some(piece => /^\{[A-Za-z0-9]+\}$/.test(piece) && piece.slice(1, -1) in SOURCES);
+    return (
         <>
+            <strong className="info-note-point-title">Based on:</strong>
             {" "}
-            <TextLink className="info-note-reference-link" onClick={() => openWorkbook(navigate, location, { tab: "references", term: id })}>
-                {"In the References" + (cite ? " " + harvardCitation(SOURCES[id]) : "")}
-            </TextLink>
+            {pieces.map((piece, at) => {
+                const id = /^\{([A-Za-z0-9]+)\}$/.exec(piece)?.[1];
+                return id && id in SOURCES ? <Citation key={at} id={id as SourceId} /> : <Fragment key={at}>{withKeyValues(piece)}</Fragment>;
+            })}
+            {!placed && [...new Set(BASED_ON_SOURCES.filter(entry => text.includes(entry.phrase)).map(entry => entry.id))].map(id => <Fragment key={id}>{" "}<Citation id={id} /></Fragment>)}
         </>
+    );
+}
+
+/**
+ * A written point's words: an option's or a parameter's name before its colon ("Direct Buyers: purchasing ...", Interface 9 s3.2, the option notes) bold like a
+ * titled point's, then the words with their key values bold.
+ */
+function pointText(text: string): ReactNode[] {
+    const named = /^([^:.!?()]{1,48}):\s/.exec(text);
+    if (!named) {
+        return withKeyValues(text);
+    }
+    return [<strong key="name" className="info-note-point-title">{named[1] + ":"}</strong>, " ", ...withKeyValues(text.slice(named[0].length))];
+}
+
+/** A point's words, its key values bold (infoGroups.ts, keyValueRuns). */
+function withKeyValues(text: string): ReactNode[] {
+    return keyValueRuns(text).map((run, index) =>
+        run.bold ? <strong key={index} className="info-note-point-title info-note-key">{run.text}</strong> : <Fragment key={index}>{run.text}</Fragment>
     );
 }
 
 /** A written text's **bold** runs, drawn bold. */
 function bolded(text: string): ReactNode[] {
-    return text.split(/(\*\*[^*]+\*\*)/).filter(part => part.length > 0).map((part, index) =>
-        /^\*\*[^*]+\*\*$/.test(part) ? <strong key={index} className="info-note-point-title">{part.slice(2, -2)}</strong> : <Fragment key={index}>{part}</Fragment>
-    );
+    return withKeyValues(text);
 }
 
 /** A written text (`text`) as the note's paragraphs and bulleted lists. */
@@ -284,13 +321,14 @@ export default function InfoNote({
     // (Placed, drawn outside the boxes around its button, in the hue of the box it opens from, and closed by a press outside or Escape: PopupPanel.)
 
 
-    // References always come last in an "i" (owner, 2026-11-12: "the references in the i, should always be at the end. That is a rule"): a citation, or a "Based on:" line.
-    const isReference = (point: InfoPoint) => typeof point === "string" ? point.startsWith("Based on:") : "source" in point;
+    // THE ORDER OF AN "i" (owner, 2026-12-15; Interface 9, section 8): app information, from previous parts, from following parts, instructions, references
+    // (references last: owner, 2026-11-12, "That is a rule"), a hairline between two groups. The cap of three is taken on the points as written.
     const picked = fullList ? points : points.slice(0, 3);
-    const shown = [...picked.filter(point => !isReference(point)), ...picked.filter(isReference)];
-    // (The lead: the first point, a sentence, drawn as plain text over the list; owner, 2026-11-16 17:38.)
-    const leadText = lead && shown.length > 1 && typeof shown[0] === "string" && !isReference(shown[0]) ? shown[0] : undefined;
-    const listed = leadText === undefined ? shown : shown.slice(1);
+    // (The lead: the first point, a sentence of app information, drawn as plain text over the list; owner, 2026-11-16 17:38.)
+    const leadText = lead && picked.length > 1 && typeof picked[0] === "string" && groupOf(picked[0]) === "app" ? picked[0] : undefined;
+    const groups = inGroups(leadText === undefined ? picked : picked.slice(1));
+    // (What stands before the first group: the lead or a written text, both app information.)
+    const before: InfoGroup | undefined = leadText !== undefined || text !== undefined ? "app" : undefined;
 
     function close() {
         setOpen(false);
@@ -340,94 +378,95 @@ export default function InfoNote({
                     {leadText !== undefined && <p className="info-note-single info-note-lead">{leadText}</p>}
                     {/* A written text: its paragraphs and lists, in the note's type (`text`). */}
                     {text !== undefined && <WrittenText text={text} />}
-                    {/* One point is a sentence, not a list. */}
-                    {listed.length === 0
-                        ? null
-                        : listed.length === 1 && typeof listed[0] === "string"
-                        ? (
-                            <p
-                                className={"info-note-single" +
-                                    (asReference ? " info-note-pre-line" : "")}
-                            >
-                                {listed[0]}
-                            </p>
-                        )
-                        : (
-                            <ul
-                                className={"info-note-points" +
-                                    (asReference
-                                        ? " info-note-points-reference"
-                                        : "")}
-                            >
-                                {listed.map(point => (
-                                    typeof point === "string"
-                                        ? (
-                                            <li key={point}>
-                                                {point}
-                                                {point.startsWith("Based on:") && [...new Set(BASED_ON_SOURCES.filter(entry => point.includes(entry.phrase)).map(entry => entry.id))].map(id => <ReferencesLink key={id} id={id} cite />)}
-                                            </li>
-                                        )
-                                        : "source" in point
-                                        ? (
-                                            /* A citation: the title names
-                                               what it is ("Source",
-                                               "Based on"), then the full
-                                               Harvard reference, its
-                                               address the link, opened in
-                                               the reader's own browser. */
-                                            <li key={point.title}>
-                                                <strong className="info-note-point-title">
-                                                    {point.title + ":"}
-                                                </strong>
-                                                {" "}
-                                                <HarvardReference source={point.source} />
-                                                {sourceIdOf(point.source) && <ReferencesLink id={sourceIdOf(point.source) as SourceId} />}
-                                            </li>
-                                        )
-                                        : asReference
-                                        ? (
-                                            /* THE HEADING, THEN WHAT IS
-                                               RECORDED UNDER IT -- the
-                                               shape these sections had
-                                               when they were drawn in
-                                               the table itself. */
-                                            <li key={point.title}>
-                                                <span className="info-note-point-heading">
-                                                    {point.title}
-                                                </span>
-                                                <p className="info-note-point-text">
-                                                    {point.text}
-                                                </p>
-                                            </li>
-                                        )
-                                        : point.onOpen
-                                        ? (
-                                            /* A link to where it is answered. */
-                                            <li key={point.title}>
-                                                <TextLink
-                                                    type="button"
-                                                    className="business-engagement-link info-note-link"
-                                                    onClick={point.onOpen}
-                                                >
-                                                    {point.title}
-                                                </TextLink>
-                                                {point.text ? " " + point.text : ""}
-                                            </li>
-                                        )
-                                        : (
-                                            <li key={point.title}>
-                                                <strong className="info-note-point-title">
-                                                    {point.title + ":"}
-                                                </strong>
-                                                {" " + point.text}
-                                            </li>
-                                        )
-                                ))}
-                            </ul>
-                        )}
+                    {groups.map((entry, at) => {
+                        const previous = at > 0 ? groups[at - 1].group : before;
+                        return (
+                            <Fragment key={entry.group}>
+                                {/* A hairline between two groups (owner, 2026-12-15: "it could be divided by hairlines"). */}
+                                {previous !== undefined && previous !== entry.group && <hr className="info-note-rule" aria-hidden="true" />}
+                                <PointGroup group={entry.group} points={entry.points} asReference={asReference} />
+                            </Fragment>
+                        );
+                    })}
             </PopupPanel>
 
         </span>
+    );
+
+}
+
+/** One group of a note's points: one sentence is a sentence, more are a list (and a note drawn `asReference` keeps its headings over its answers). */
+function PointGroup({ group, points, asReference }: { group: InfoGroup; points: InfoPoint[]; asReference?: boolean }) {
+
+    if (points.length === 1 && typeof points[0] === "string") {
+        return (
+            <p className={"info-note-single" + (asReference ? " info-note-pre-line" : "")} data-info-group={group}>
+                {points[0].startsWith("Based on:") ? <BasedOnLine text={points[0]} /> : asReference ? points[0] : pointText(points[0])}
+            </p>
+        );
+    }
+
+    return (
+        <ul className={"info-note-points" + (asReference ? " info-note-points-reference" : "")} data-info-group={group}>
+            {points.map((point, at) => <PointItem key={(typeof point === "string" ? point : point.title) + at} point={point} asReference={asReference} />)}
+        </ul>
+    );
+
+}
+
+/** One point of a list. */
+function PointItem({ point, asReference }: { point: InfoPoint; asReference?: boolean }) {
+
+    if (typeof point === "string") {
+        return <li>{point.startsWith("Based on:") ? <BasedOnLine text={point} /> : pointText(point)}</li>;
+    }
+
+    if ("source" in point) {
+        // A citation: what it is ("Source", "Based on"), then its in-text citation, the link to the reference in the Handbook; a work the References do not
+        // list (none should be: Sources.ts holds them all) is written in full.
+        const id = sourceIdOf(point.source);
+        return (
+            <li>
+                <strong className="info-note-point-title">{point.title + ":"}</strong>
+                {" "}
+                {id ? <Citation id={id} /> : <HarvardReference source={point.source} />}
+            </li>
+        );
+    }
+
+    if (asReference) {
+        // THE HEADING, THEN WHAT IS RECORDED UNDER IT -- the shape these sections had when they were drawn in the table itself.
+        return (
+            <li>
+                <span className="info-note-point-heading">{point.title}</span>
+                <p className="info-note-point-text">{point.text}</p>
+            </li>
+        );
+    }
+
+    if (point.onOpen) {
+        // A link to where it is answered.
+        return (
+            <li>
+                <TextLink type="button" className="business-engagement-link info-note-link" onClick={point.onOpen}>
+                    {point.title}
+                </TextLink>
+                {point.text ? " " + point.text : ""}
+            </li>
+        );
+    }
+
+    if (point.title === "") {
+        // A sentence its writer placed in a group (infoGroups.ts, inGroup).
+        return <li>{withKeyValues(point.text)}</li>;
+    }
+
+    return (
+        <li>
+            <strong className="info-note-point-title">{point.title + ":"}</strong>
+            {" "}
+            {withKeyValues(point.text)}
+        </li>
     );
 
 }

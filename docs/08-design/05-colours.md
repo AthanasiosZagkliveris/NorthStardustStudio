@@ -378,7 +378,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #85b1fc | #043c8f | #91b5d8 | 2 |  |
 | `--line-quiet` | Its tint | #9498a0 | #7a7f87 | #85796a | 4 |  |
 | `--line-retention` | Its tint | #f4e1cc | #3f4348 | #d2c9bb | 1 |  |
-| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 33 | 2, 3, 4, 6 |
+| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 34 | 2, 3, 4, 6 |
 | `--line-short` | Its tint | #b13d10 | #ef675b | #a34a40 | 2 |  |
 | `--line-totals` | Its tint | #c8cbcf | #3f4348 | #b9b0a2 | 1 |  |
 | `--line-warn` | Its tint | #e8c399 | #873d06 | #b9b0a2 | 1 |  |
@@ -677,7 +677,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `conversation/09-brand-style-cards.css` | `--bg-card-tint`, `--bg-help`, `--bg-panel`, `--bg-primary`, `--line-primary`, `--text-default`, `--text-on-fill`, `--text-subtle`, `--theme-bg-bar`, `--theme-bg-bar-hover`, `--theme-bg-bar-open`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-bar-open`, `--theme-line-edge`, `--theme-text-bar-ink` |
 | `conversation/10-remove-buttons.css` | `--bg-danger-strong`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-default`, `--text-faint`, `--text-on-fill`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-accent-deeper` |
 | `conversation/11-legal-entity.css` | `--bg-card-tint`, `--bg-caution`, `--bg-danger`, `--bg-met`, `--bg-met-tint`, `--bg-over`, `--bg-panel`, `--bg-short-tint`, `--bg-surface`, `--bg-warn`, `--line-card`, `--line-danger`, `--line-met`, `--line-rule`, `--line-short`, `--line-warn`, `--text-danger-alt`, `--text-default`, `--text-met-ink`, `--text-muted`, `--text-on-fill`, `--text-short-ink`, `--text-strong`, `--text-subtle`, `--text-warn` |
-| `conversation/12-info-note.css` | `--bg-danger`, `--bg-primary`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-danger`, `--line-primary`, `--text-danger`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-secondary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-text-ink` |
+| `conversation/12-info-note.css` | `--bg-danger`, `--bg-primary`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-danger`, `--line-primary`, `--line-rule`, `--text-danger`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-secondary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-text-ink` |
 | `conversation/13-business-foundation.css` | `--bg-card-tint`, `--bg-primary`, `--bg-surface`, `--line-card`, `--line-rule`, `--text-default`, `--text-muted`, `--text-on-fill`, `--text-primary`, `--text-subtle`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink`, `--title-ink` |
 | `conversation/14-business-customer-engagement-1.css` | `--line-rule`, `--text-default`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-bg-wash`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
 | `conversation/15-business-customer-engagement-2.css` | `--bg-panel`, `--line-primary`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-ink`, `--theme-text-ink` |
@@ -723,5 +723,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**148 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--text-primary` (32), `--line-rule` (31), `--theme-ground-paper` (30), `--text-subtle` (27).
+**148 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--line-rule` (32), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->

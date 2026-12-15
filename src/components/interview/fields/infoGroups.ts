@@ -1,0 +1,127 @@
+/**
+ * THE ORDER OF AN "i" (owner, 2026-12-15: "Lets place them in a logical and reasonable order. 1. Helpful app information, 2. Helpful information extracted from
+ * previous parts, 3. Helpful information extracted from following parts, 4. Instructions, 5. References"; Interface 9, section 8).
+ *
+ * Every point of a note belongs to one of five groups, and the note draws them in this order, a hairline between two groups (InfoNote). A point names its group
+ * where the words alone cannot tell it (`{ title: "", text, group }`, made by `inGroup`); otherwise its words say it, read here by the phrases the help texts
+ * are written in (Interface 9, section 3.4, the standard phrases). One reader for every "i", so the same kind of sentence lands in the same place everywhere.
+ */
+export type InfoGroup = "app" | "before" | "after" | "how" | "references";
+
+/** The five groups, in the order a note draws them. */
+const INFO_GROUP_ORDER: readonly InfoGroup[] = ["app", "before", "after", "how", "references"];
+
+/** A reference: a citation, or a line that names where an idea or a figure comes from. */
+const REFERENCE = /^(Based on|Source|Sources)\s*:/;
+
+/**
+ * An instruction: what to do here, said as the standard phrases say it (Interface 9, section 3.4: "Choose one.", "Choose up to three.", "Select all that
+ * apply.", "Optional."), a rating's ends ("1 = Weak, 5 = Strong."), or a sentence that tells the founder what to type, pick, add or leave.
+ */
+const INSTRUCTION = new RegExp(
+    "^(?:1 = |Optional\\b|If (?:it|they|you|the|a|an|this|one|there)\\b[^.]*,\\s*(?:choose|select|tick|type|add|pick|make|leave|use|name|list|give|keep|set|put|enter|write|rate|upload|press|click|tap|open|change)\\b|" +
+    "(?:Choose|Select|Tick|Untick|Type|Add|Pick|Press|Click|Tap|Upload|Leave|Use|Enter|Write|Rate|Drag|Name|List|Give|Keep|Fill in|Open|Make|Start with|Put|Include|Link|Move|Remove|Delete|Change)\\b)"
+);
+
+/**
+ * From a previous part: what the note shows or uses that the founder answered before this place, on this page or another ("From this Offering's Sales
+ * Forecast on Foundation & Engagement: ...", "The age groups offered follow the life stage chosen in Positioning.", "Set from your Legal Entity's country.").
+ */
+const PREVIOUS = new RegExp(
+    "^(?:From (?:this|the|your|its|their|each)\\b|Set (?:for you )?from\\b|Read from\\b|Taken from\\b|Filled (?:in )?from\\b|Counted from\\b|Worked out from\\b|Made from\\b|Drawn from\\b|Comes? from\\b|As (?:typed|recorded|chosen|set|answered) (?:in|on)\\b)|" +
+    "\\b(?:follows? (?:the|your|what|its)\\b[^.]*\\b(?:chosen|typed|answered|recorded|set)\\b|(?:come|comes|read|taken|set|filled|counted|worked out|carried over) from (?:the|your|its|their|this|each)\\b|from your (?:answers?|Profiles?|Segments?|Offerings?|Positioning|Legal Entity|Settings|Founders?)\\b|as (?:you )?(?:chose|typed|answered|recorded|set) (?:it )?(?:in|on)\\b|(?:chosen|typed|answered|recorded|ticked) (?:in|on) (?:the |your )?[A-Z])",
+    ""
+);
+
+/**
+ * To a following part: what this answer starts, fills or changes further on ("Your choice starts the ratings on Body Language ...", "The price beside each
+ * of your Offerings on Financials then counts only ...", "Used in the Business Plan.").
+ */
+const FOLLOWING = new RegExp(
+    "\\b(?:starts? (?:the|both|all|every|each)\\b|feeds?\\b|is used (?:in|on|by|for)\\b|are used (?:in|on|by|for)\\b|used (?:in|on|by) the\\b|goes? (?:into|in) the\\b|shows? (?:on|in) the\\b[^.]*(?:page|plan|documents?|Calendar|Financials|Business Plan)|appears? (?:on|in)\\b|printed (?:in|on)\\b|(?:in|into) the (?:Business Plan|Business Model Canvas|documents?|Funding Request|Financial Documents)\\b|then (?:counts?|shows?|uses?|fills?|offers?|asks?)\\b|is (?:then )?offered (?:on|in)\\b|(?:later|next|further on)(?: pages?| parts?)?\\b[^.]*\\b(?:use|uses|show|shows|ask|asks)\\b)"
+);
+
+/**
+ * The group of one point. Its own `group` first; a citation (`source`) is a reference; a titled point whose title names an option or a parameter is app
+ * information; otherwise its words decide.
+ */
+export function groupOf(point: string | { title?: string; text?: string; group?: InfoGroup; source?: unknown; onOpen?: unknown }): InfoGroup {
+    if (typeof point === "object") {
+        if (point.group) {
+            return point.group;
+        }
+        if (point.source !== undefined) {
+            return "references";
+        }
+        if (point.onOpen !== undefined) {
+            // A link to where something is answered names a part the founder answers elsewhere: a previous part.
+            return "before";
+        }
+        if (point.title && REFERENCE.test(point.title + ":")) {
+            return "references";
+        }
+        if (point.title) {
+            // "Option: what it means", "Formula: ...": what the app means by a word, read before anything else.
+            return "app";
+        }
+    }
+    const words = typeof point === "string" ? point.trim() : (point.text ?? "").trim();
+    if (REFERENCE.test(words)) {
+        return "references";
+    }
+    if (INSTRUCTION.test(words)) {
+        return "how";
+    }
+    if (PREVIOUS.test(words)) {
+        return "before";
+    }
+    if (FOLLOWING.test(words)) {
+        return "after";
+    }
+    return "app";
+}
+
+/**
+ * The points in the note's order, grouped: each group's points in the order they were written, the groups in INFO_GROUP_ORDER, an empty group left out.
+ */
+export function inGroups<T extends string | { title?: string; text?: string; group?: InfoGroup; source?: unknown; onOpen?: unknown }>(points: readonly T[]): { group: InfoGroup; points: T[] }[] {
+    return INFO_GROUP_ORDER
+        .map(group => ({ group, points: points.filter(point => groupOf(point) === group) }))
+        .filter(entry => entry.points.length > 0);
+}
+
+/** A sentence placed in a group by its writer, where its words alone would put it elsewhere. */
+export function inGroup(group: InfoGroup, text: string): { title: string; text: string; group: InfoGroup } {
+    return { title: "", text, group };
+}
+
+/**
+ * THE KEY VALUES OF A POINT, BOLD (owner, 2026-12-15: "If there are key points (values, text), it could be used bold style (with the text spacing)"): an
+ * amount of money ("£1,500", "$53.00"), a share ("85%", "7.5%"), a figure with its unit ("3 months", "50 KB", "24 hours"), and the words its writer marked
+ * **so**. Each run is returned with whether it is bold; the bold runs take the app's bold tracking (5%, Interface 9, section 5).
+ */
+const KEY_VALUE = new RegExp(
+    "\\*\\*[^*]+\\*\\*|" +
+    "(?:[£$€]|A\\$|C\\$|NZ\\$)\\s?\\d[\\d,]*(?:\\.\\d+)?(?:\\s?(?:k|m|bn)\\b)?(?:\\s?(?:to|-|–)\\s?(?:[£$€]|A\\$|C\\$|NZ\\$)?\\s?\\d[\\d,]*(?:\\.\\d+)?)?|" +
+    "\\b\\d[\\d,]*(?:\\.\\d+)?(?:\\s?(?:to|-|–)\\s?\\d[\\d,]*(?:\\.\\d+)?)?\\s?%|" +
+    "\\b\\d[\\d,]*(?:\\.\\d+)?(?:\\s?(?:to|-|–)\\s?\\d[\\d,]*(?:\\.\\d+)?)?\\s(?:months?|weeks?|days?|years?|hours?|minutes?|KB|MB|GB|px)\\b",
+    "g"
+);
+
+export function keyValueRuns(text: string): { text: string; bold: boolean }[] {
+    const runs: { text: string; bold: boolean }[] = [];
+    let at = 0;
+    for (const match of text.matchAll(KEY_VALUE)) {
+        const start = match.index ?? 0;
+        if (start > at) {
+            runs.push({ text: text.slice(at, start), bold: false });
+        }
+        const found = match[0];
+        runs.push({ text: found.startsWith("**") ? found.slice(2, -2) : found, bold: true });
+        at = start + found.length;
+    }
+    if (at < text.length) {
+        runs.push({ text: text.slice(at), bold: false });
+    }
+    return runs;
+}

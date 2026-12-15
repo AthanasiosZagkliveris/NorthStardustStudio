@@ -437,26 +437,7 @@
 
 /* ---------- The financial forecast ---------- */
 
-/* A field and its label, as everywhere: the label in the body size, regular, the card's label colour, a label gap over its cell; the cell is the app's one dropdown cell (option-picker.css), drawn by no rule of this page. */
-.business-documents-option{
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:var(--space-label);
-
-    min-width:220px;
-
-    font-size:var(--font-body);
-    font-weight:400;
-
-    color:var(--label-color);
-
-}
-
-/* THE FORECAST'S HEAD: the logo, and beside it the Period and the Forecast, each label beside its picker (owner, 2026-11-12: "Place the Period and
-   Forecast buttons in the page next to the logo"); under the logo where the sheet is too narrow for both. */
+/* THE FORECAST'S HEAD: the logo (its Period and Forecast stand in the Workbook's title row since 2026-12-15). */
 .business-forecast-head{
 
     display:flex;
@@ -466,28 +447,6 @@
     align-items:center;
 
     gap:var(--gap-24);
-
-}
-
-.business-forecast-options{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    align-items:center;
-
-    gap:var(--gap-24);
-
-}
-
-.business-forecast-options .business-documents-option{
-
-    flex-direction:row;
-
-    align-items:center;
-
-    gap:var(--gap-8);
 
 }
 
@@ -947,33 +906,6 @@
 }
 
 /* The export buttons stand on the foot of the row, level with the cells (their own place is the top of a row). */
-
-/* (THE FORECAST'S PERIOD AND FORECAST ON A PHONE (owner, 2026-11-29, phone round 10: "Use the web's monitor layout as a guide"): the two rows share one label
-   column, so both pickers start at one x, each label beside its picker as on the desktop.) */
-@layer screen {
-
-    @media (max-width: 600px){
-
-        .business-forecast-options{
-
-            display:grid;
-
-            grid-template-columns:max-content minmax(0, max-content);
-
-            row-gap:var(--gap-12);
-            column-gap:var(--gap-8);
-
-        }
-
-        .business-forecast-options .business-documents-option{
-
-            display:contents;
-
-        }
-
-    }
-
-}
 
 /* (THE CANVAS ON A PHONE, ONE EDGE FOR ITS WORDS (owner, 2026-11-30 07:43 UTC+2, phone round 13: "Fix the gaps"): each block a band from the page's one side to
    the other, its words 12px in -- on the page's own edge for words, as the title's -- so the shaded Value Propositions keeps no strip of white beside it and every

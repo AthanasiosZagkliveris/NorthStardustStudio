@@ -53,6 +53,17 @@ describe("the Workbook's Financial Documents", () => {
         expect(documents().textContent).toContain("Stress Test");
     });
 
+    it("choose the Forecast's period and years with radios in the title row, as the text size, never pickers on the sheet", () => {
+        openOn({ tab: "financial-documents" });
+        const period = screen.getByRole("radiogroup", { name: "Forecast period" });
+        expect(period.closest(".workbook-tools")).not.toBeNull();
+        expect(within(period).getAllByRole("radio")).toHaveLength(3);
+        expect(screen.getByRole("radiogroup", { name: "Forecast" }).closest(".workbook-tools")).not.toBeNull();
+        expect(documents().querySelector(".business-forecast-head .option-picker, .business-forecast-head select")).toBeNull();
+        act(() => { fireEvent.click(within(period).getByRole("radio", { name: "Monthly" })); });
+        expect((within(period).getByRole("radio", { name: "Monthly" }) as HTMLInputElement).checked).toBe(true);
+    });
+
     it("opens on the document a link names", () => {
         openOn({ tab: "financial-documents", document: "financial-plan" });
         expect(tab("Financial Plan").getAttribute("aria-selected")).toBe("true");

@@ -1,3 +1,4 @@
+import FoldArrow from "../../fields/FoldArrow.tsx";
 import Line from "../../tiles/Line.tsx";
 /**
  * A CUSTOMER ENGAGEMENT FLOATING CARD, in the default floating card layout (owner, 2026-11-12 18:41: "does not follow the default floated card's lay out ... Compare it
@@ -54,8 +55,9 @@ export function EngagementCard({ kind, number, name, anchor, ariaPrefix, onOpenN
 /** The folds of a card's sections, open until folded, kept while the page is open (as the Foundation cards' groupFold). */
 export function useSectionFolds() {
     const [folded, setFolded] = useState<ReadonlySet<string>>(new Set());
-    return (key: string, label: string) => ({
-        open: !folded.has(key),
+    // (`startFolded`: a part that opens folded, as a source's Channels That Bring Them (owner, 2026-12-15); the set then holds the ones unfolded.)
+    return (key: string, label: string, startFolded = false) => ({
+        open: folded.has(key) === startFolded,
         label,
         onToggle: () => setFolded(current => {
             const next = new Set(current);
@@ -102,9 +104,14 @@ export function EngagementBoxes({ children, lead = false }: { children: ReactNod
 }
 
 /** One box: its title band (with its "i" and what stands at its end), then a band per question, the tints alternating. */
-export function EngagementBox({ title, info, extra, bands, anchor, sections, headings }: {
+export function EngagementBox({ title, info, extra, bands, anchor, sections, headings, fold }: {
     /** Absent where the card's head names the box (a relationship type's own card): its bands only. */
     title?: ReactNode;
+    /**
+     * A box that folds (owner, 2026-12-15, a Customer Source's Channels That Bring Them: "Add a folded arrow, and fold that part"): the label arrow before its
+     * title in its title band; folded, the band alone shows (Design 2 s11, "A folded box").
+     */
+    fold?: { open: boolean; label: string; onToggle: () => void };
     info?: InfoPoint[];
     extra?: ReactNode;
     bands: ReactNode[];
@@ -118,6 +125,7 @@ export function EngagementBox({ title, info, extra, bands, anchor, sections, hea
     const label = (
         <span className="business-foundation-label-info legal-entity-label-info">
             <FieldLabel className="business-foundation-label" role="heading" aria-level={4}>
+                {fold && <FoldArrow variant="label" open={fold.open} label={fold.label} onToggle={fold.onToggle} />}
                 {info && typeof title === "string"
                     ? <InfoText text={title}><InfoNote label={title} points={info} fullList /></InfoText>
                     : title}
@@ -143,9 +151,9 @@ export function EngagementBox({ title, info, extra, bands, anchor, sections, hea
         return <>{bandsOf}</>;
     }
     return (
-        <div className="business-segment-box" data-anchor={anchor}>
+        <div className="business-segment-box" data-anchor={anchor} data-folded={fold && !fold.open ? "" : undefined}>
             <div className="legal-entity-org-section">{label}</div>
-            {shown.map((band, at) => (
+            {(!fold || fold.open) && shown.map((band, at) => (
                 <FieldBand tint={at % 2 === 1} key={at}>{band}</FieldBand>
             ))}
         </div>

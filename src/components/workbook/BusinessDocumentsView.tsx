@@ -4,6 +4,7 @@ import AddButton from "../controls/AddButton.tsx";
 import MenuOption from "../controls/MenuOption.tsx";
 import { usePopupDismiss } from "../controls/PopupPanel.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
+import RadioChoice from "../controls/RadioChoice.tsx";
 import ForecastTable from "./ForecastTable.tsx";
 import { BreakEvenChart, CashTimelineChart, ProfitChart } from "../interview/editors/FinancialChart.tsx";
 
@@ -27,7 +28,6 @@ import {
     forecastCsv,
     forecastView
 } from "../../framework/engine/financial/FinancialForecast.ts";
-import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import { contentSectionsHtml, documentMetaHtml } from "../../framework/engine/export/PdfExporter.ts";
 import { OrganizationService } from "../../services/OrganizationService";
 import { asGlobalSettings } from "../../framework/engine/GlobalSettings";
@@ -237,6 +237,28 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
 
                 {/* ONE EXPORT (owner, 2026-11-09: "a single button, with CSV, MD and PDF drop down options. It should have its symbol too"), in the Workbook's
                     title row with the other buttons (WorkbookTools): the formats the document has, the Forecast's CSV too. */}
+                {/* (THE FORECAST'S PERIOD AND LENGTH IN THE TITLE ROW, AS THE TEXT SIZE'S RADIOS (owner, 2026-12-15: "Move these buttons at the heading part. Fix them to
+                    match the reading modes"): two radio groups beside the "Aa", the Forecast's alone; their pickers had stood on the sheet beside the logo (owner,
+                    2026-11-12). On an upright phone they go into the funnel's panel with the page's other buttons (WorkbookTools).) */}
+                {documentId === "forecast" && <WorkbookTools>
+                    <RadioChoice
+                        className="workbook-forecast-choice"
+                        label="Forecast period"
+                        group="forecast-period"
+                        options={PERIODS.map(entry => ({ id: entry.id, label: entry.label }))}
+                        value={period}
+                        onChange={setPeriod}
+                    />
+                    <RadioChoice
+                        className="workbook-forecast-choice"
+                        label="Forecast"
+                        group="forecast-years"
+                        options={Array.from({ length: planYearCount }, (_, index) => ({ id: String(index + 1), label: "Year " + (index + 1), name: yearLabel(index + 1) }))}
+                        value={String(lastYear)}
+                        onChange={(next) => setUntilYear(Number(next) || planYearCount)}
+                    />
+                </WorkbookTools>}
+
                 {!example && <WorkbookTools>
                     <ExportMenu
                         what={TAB_NAME(documentId)}
@@ -289,7 +311,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
 
                 {documentId === "forecast" && (
                     <div className="business-forecast">
-                        {/* The logo on the Forecast's cover, as on the Plan's, and beside it the Period and the Forecast. */}
+                        {/* The logo on the Forecast's cover, as on the Plan's. */}
                         <div className="business-forecast-head">
                             {loaded.plan.documentLogo && (
                                 <div className="business-forecast-logo">
@@ -298,30 +320,6 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
                                     </div>
                                 </div>
                             )}
-                            {/* THE FORECAST'S PERIOD AND LENGTH, on the sheet beside the logo (owner, 2026-11-12: "Place the Period and Forecast buttons in the page next to the logo"). */}
-                            <div className="business-forecast-options">
-                                <div className="business-documents-option">
-                                    <span>Period</span>
-                                    <OptionPicker
-                                        label="Forecast period"
-                                        placeholder="Select"
-                                        options={PERIODS.map(entry => entry.label)}
-                                        value={PERIODS.find(entry => entry.id === period)?.label ?? ""}
-                                        onChange={(next) => setPeriod(PERIODS.find(entry => entry.label === next)?.id ?? "annual")}
-                                    />
-                                </div>
-                                <div className="business-documents-option">
-                                    {/* ("Forecast": how far the forecast runs; one short word, owner 2026-11-12.) */}
-                                    <span>Forecast</span>
-                                    <OptionPicker
-                                        label="Forecast"
-                                        placeholder="Select"
-                                        options={Array.from({ length: planYearCount }, (_, index) => yearLabel(index + 1))}
-                                        value={yearLabel(lastYear)}
-                                        onChange={(next) => setUntilYear(Number(next.split(" ")[1]) || planYearCount)}
-                                    />
-                                </div>
-                            </div>
                         </div>
                         {view.tables.map(table => (
                             <Fragment key={table.title}>

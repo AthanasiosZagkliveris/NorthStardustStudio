@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,581 tests in 250 files.**
+**2,589 tests in 252 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,079 | 111 |
+| [Screens](#screens-every-test) | 1,087 | 113 |
 | [Business rules](#business-rules-every-test) | 1,019 | 83 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-111 files, 1,079 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+113 files, 1,087 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1104,7 +1104,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-### src/components/interview/editors/engagement/ (1 file, 24 tests)
+### src/components/interview/editors/engagement/ (2 files, 25 tests)
 
 #### customerChannels.test.tsx (24)
 
@@ -1137,6 +1137,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a click on empty space ends the isolation; a click on a control or a cell's content does not
   - isolates a resource from an action's symbol: only its card(s), with all its actions as chips and the clicked one highlighted, and the note names the resources
   - isolates a resource from its own card: its symbol, or the actions part of its summary, and a second click restores
+
+#### EngagementCard.test.tsx (1)
+
+- **EngagementBox** (1)
+  - folds a box under its title band: the label arrow before the title, the bands shown once unfolded
 
 ### src/components/interview/editors/foundation/ (1 file, 7 tests)
 
@@ -1244,7 +1249,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers plain Type options beside the reference, the country's usual kinds in the Type's note, and Other for a legal form not listed
   - asks registration and tax numbers on one line, a text input that slides (owner, 2026-12-12: "keep it in a single line")
 - **LegalEntityEditor VAT note** (2)
-  - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source
+  - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source cited
   - gives no figure where none is verified
 - **LegalEntityEditor Add to Legal Entity Expenses** (2)
   - ticking a requirement makes an expense named as it is and linked to it; unticking takes it away, undoably
@@ -1263,7 +1268,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (13 files, 64 tests)
+### src/components/interview/fields/ (14 files, 70 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1300,10 +1305,20 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins a hyphen to the letter after it
   - leaves a hyphen that does not stand between two letters
 
-#### InfoNote.test.tsx (6)
+#### infoGroups.test.ts (3)
 
-- **InfoNote** (6)
+- **the order of an "i" (Interface 9, section 8)** (3)
+  - reads each standard phrase into its group
+  - keeps each group's points in their written order, the groups in theirs
+  - finds the key values: money, shares, figures with units, marked words
+
+#### InfoNote.test.tsx (9)
+
+- **InfoNote** (9)
   - renders a Formula point and a source link
+  - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
+  - draws an option's name before its colon bold
+  - opens the reference in the Handbook from its citation
   - never links a source whose domain is not accepted
   - glues the i to the last word of its label
   - leaves a label without a note as plain text
@@ -1930,12 +1945,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (1 file, 3 tests)
+### src/components/workbook/ (1 file, 4 tests)
 
-#### FinancialDocuments.test.tsx (3)
+#### FinancialDocuments.test.tsx (4)
 
-- **the Workbook's Financial Documents** (3)
+- **the Workbook's Financial Documents** (4)
   - draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test
+  - choose the Forecast's period and years with radios in the title row, as the text size, never pickers on the sheet
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
