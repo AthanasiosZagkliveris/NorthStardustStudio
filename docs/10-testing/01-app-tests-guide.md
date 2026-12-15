@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,581 tests in 251 files.**
+**2,582 tests in 252 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,083 | 112 |
+| [Screens](#screens-every-test) | 1,084 | 113 |
 | [Business rules](#business-rules-every-test) | 1,015 | 83 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-112 files, 1,083 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+113 files, 1,084 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1100,7 +1100,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-### src/components/interview/editors/engagement/ (1 file, 24 tests)
+### src/components/interview/editors/engagement/ (2 files, 25 tests)
 
 #### customerChannels.test.tsx (24)
 
@@ -1133,6 +1133,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a click on empty space ends the isolation; a click on a control or a cell's content does not
   - isolates a resource from an action's symbol: only its card(s), with all its actions as chips and the clicked one highlighted, and the note names the resources
   - isolates a resource from its own card: its symbol, or the actions part of its summary, and a second click restores
+
+#### EngagementCard.test.tsx (1)
+
+- **EngagementBox** (1)
+  - folds a box under its title band: the label arrow before the title, the bands shown once unfolded
 
 ### src/components/interview/editors/foundation/ (1 file, 7 tests)
 
