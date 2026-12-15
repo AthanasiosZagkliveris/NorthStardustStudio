@@ -14,10 +14,10 @@ import { railId } from "../../rails/railItems.ts";
 import InfoNote, { InfoPoint } from "../../fields/InfoNote.tsx";
 import { FieldMark, FieldStatus } from "../../fields/fieldMarks.tsx";
 import { waitingHint } from "../../../../framework/engine/fields/FieldDependencies.ts";
-import { SOURCES } from "../../../../framework/engine/Sources.ts";
 import { UndoService } from "../../../../services/UndoService";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
-import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
+import { currencyMark, labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
+import { figureOn, legalFigure } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { LEGAL_FORM_OTHER, LegalEntityEditorProps, withAutoExpenses, withExpensesInOrder } from "./shared.tsx";
 import { pendingLegalStarts, withLegalStarts } from "../../../../framework/engine/legal/LegalStarts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -550,21 +550,29 @@ export function useLegalState(props: LegalEntityEditorProps) {
             }))
     ];
     /**
-     * The consumption tax's "i": what it is, when registering is required
-     * (the UK's threshold, from GOV.UK; elsewhere no figure, since none is
+     * The consumption tax's "i": what it is, when registering is required (the
+     * threshold the register of legal figures holds for the country, with its
+     * official source: Interface 9 s8 item 5; elsewhere no figure, since none is
      * verified), and what the tick does in this app.
      */
+    const taxCountry = entity.organisation.country;
+    const taxThreshold = figureOn<Record<string, number>>("consumption-tax-threshold", taxCountry, new Date())?.value;
+    const taxSource = taxThreshold ? legalFigure("consumption-tax-threshold", taxCountry)?.source : undefined;
+    const taxMark = currencyMark(countryCurrency(taxCountry));
+    const taxAmounts = taxThreshold
+        ? Object.entries(taxThreshold).map(([kind, amount]) => taxMark + amount.toLocaleString("en-GB") + (kind === "0" ? "" : " for " + kind)).join(" or ")
+        : "";
     const consumptionTaxNote: InfoPoint[] = [
         profile.consumptionTax + " is a tax on sales: you add it to your prices, pay it to the tax authority " +
             "and reclaim what you paid on your purchases.",
-        entity.organisation.country === "GB"
-            ? "You must register when your taxable turnover for the last 12 months goes over £90,000, " +
+        taxAmounts
+            ? "You must register when your taxable turnover for 12 months goes over " + taxAmounts + ", " +
                 "and you can register below that by choice."
             : "Registration is required once your sales pass the threshold your country sets, and " +
                 "some businesses can register by choice. Check with your tax authority.",
         "Ticked, it asks for your number, and the Financial Foundation reads your amounts as excluding " +
             profile.consumptionTax + " unless you choose otherwise.",
-        ...(entity.organisation.country === "GB" ? [{ title: "Source", source: SOURCES.ukVatRegistration }] : [])
+        ...(taxSource ? [{ title: "Source", source: taxSource }] : [])
     ];
     /** The Type's "i": the kinds of requirement this country usually asks for. */
     const commonRequirementsNote = profile.commonRequirements.length > 0

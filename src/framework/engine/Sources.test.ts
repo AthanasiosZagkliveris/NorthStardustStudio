@@ -98,7 +98,7 @@ describe("accepted sources", () => {
         expect(list).toHaveLength(Object.keys(SOURCES).length);
         const lines = list.map(({ source }) => harvardReference(source));
         expect([...lines].sort((one, other) => one.localeCompare(other, "en-GB", { sensitivity: "base" }))).toEqual(lines);
-        expect(list[0].id).toBe("frs102Intangibles");
+        expect(list[0].id).toBe("aakerBrandPersonality");
     });
 
     it("keeps every registered source accepted and dated", () => {
@@ -118,6 +118,42 @@ describe("accepted sources", () => {
         const refused = urls.filter(({ url }) =>
             !NOT_REFERENCES.some(exception => url.startsWith(exception.prefix)) && !isAcceptedUrl(url));
         expect(refused).toEqual([]);
+    });
+
+});
+
+describe("the references of the \"i\" (Interface 9, section 8)", () => {
+
+    /**
+     * The "Based on:" lines that still name a work the References cannot hold, each with why: a commercial page the accepted-sources rule turns away, with no
+     * accepted page found yet that says the same (Records 2, the references to replace). Every other "Based on:" line cites its works as `{sourceId}`.
+     */
+    const UNCITED: readonly string[] = [
+        "Nielsen Norman Group",           // the four dimensions of tone of voice: a consultancy's page (Brand, BA6)
+        "Unbounce (2024)",                // landing-page enquiry rate: a vendor's benchmark (Sales Forecast)
+        "HubSpot (2024)",                 // sales win rate: a vendor's report (Sales Forecast)
+        "(LinkedIn)",                     // seniority levels: a platform's list (Profile)
+        "Totaljobs",                      // hiring time: a job board's index (Capacity & Delivery), beside its cited GOV.UK steps
+        "Littledata (2026)",              // online shop conversion: a vendor's benchmark, beside its cited study
+        "Choo, Project Production Institute" // the 85% ceiling: an institute's page (.org), beside its cited figures
+    ];
+
+    it("cites every work of a \"Based on:\" line as {sourceId} of a registered reference", () => {
+        // (The Business Documents print their own "Based on:" lines as plain text, plan.ts; the "i" lines are everywhere else.)
+        const files = readdirSync(SRC, { recursive: true }).map(file => String(file).replace(/\\/g, "/"))
+            .filter(file => /\.(ts|tsx)$/.test(file) && !/\.test\./.test(file) && !file.endsWith("businessDocuments/plan.ts"));
+        const problems: string[] = [];
+        for (const file of files) {
+            const text = readFileSync(new URL(file, SRC), "utf8");
+            for (const [line] of text.matchAll(/Based on: [^"\n]*/g)) {
+                const ids = [...line.matchAll(/\{([A-Za-z0-9]+)\}/g)].map(match => match[1]);
+                ids.filter(id => !(id in SOURCES)).forEach(id => problems.push(file + ": {" + id + "} is no reference"));
+                if (ids.length === 0 && !UNCITED.some(work => line.includes(work)) && !/^Based on:"?$/.test(line.trim())) {
+                    problems.push(file + ": " + line.slice(0, 80));
+                }
+            }
+        }
+        expect(problems).toEqual([]);
     });
 
 });

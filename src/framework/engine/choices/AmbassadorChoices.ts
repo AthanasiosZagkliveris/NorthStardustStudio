@@ -91,7 +91,7 @@ export const DIFFERENTIATION_PHRASES: Readonly<Record<string, string>> = {
 export const AMBASSADOR_TICKS_MAX = 2;
 
 export const BA_INFO = {
-    ba1: ["Picture your brand as a person: the character people describe after meeting it.", "Your choice starts the ratings on Body Language and Communication & Voice.", "Based on: Aaker (1997), Dimensions of brand personality."],
+    ba1: ["Picture your brand as a person: the character people describe after meeting it.", "Your choice starts the ratings on Body Language and Communication & Voice.", "Based on: the dimensions of brand personality {aakerBrandPersonality}."],
     ba2: ["Clothing speaks before a word is said.", "Colours, grooming and scent go in the text below."],
     ba3: ["Picture your Ambassador somewhere: the surroundings that carry your brand's feel, in your photos and your spaces."],
     ba4: ["How your Ambassador stands, moves and reacts.", "Your character choice starts both ratings."],

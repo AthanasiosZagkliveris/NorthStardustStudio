@@ -144,7 +144,7 @@ const TYPICAL: readonly { type: string; key: string; channel?: (channel: { categ
     {
         type: "marketplace", key: "buy", channel: channel => channel.category === "Website" && channel.name.trim() !== "Landing Page",
         text: "Most online shops turn about 1.3% of visits into a sale; one in five is below 0.5% and one in five above 2.8%.",
-        source: "Based on: Littledata (2026), conversion rates of 450 Shopify stores; McDowell, Wilson and Kile (2016), Journal of Business Research 69(11).",
+        source: "Based on: Littledata (2026), conversion rates of 450 Shopify stores; retail website design and conversion {websiteDesignConversion}.",
         placeholder: "e.g. 1.3"
     },
     {
@@ -161,7 +161,7 @@ const TYPICAL: readonly { type: string; key: string; channel?: (channel: { categ
     {
         type: "contracts", key: "win",
         text: "Small firms win about 1 tender in 4.",
-        source: "Based on: Flynn and Davis (2016), Journal of Small Business and Enterprise Development 23(3).",
+        source: "Based on: a survey of 2,755 small firms {tenderWinRate}.",
         placeholder: "e.g. 25"
     }
 ];

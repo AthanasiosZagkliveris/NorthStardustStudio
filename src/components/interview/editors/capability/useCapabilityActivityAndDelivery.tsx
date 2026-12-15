@@ -1378,10 +1378,11 @@ batches && (
     }
     const FULL_MONTHS: Record<string, string> = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", May: "May", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
     /* (The planning ceiling's and the hiring lead time's "i" lines, with their sources last.) */
-    const CEILING_HELP = "Above about 85%, waiting and late work grow fast. Based on: Choo, Project Production Institute (2016), after Kingman (1961).";
+    // (The figure and its reference as two points, the reference last as its in-text citation: Interface 9 s8.)
+    const CEILING_HELP = ["Above about 85%, waiting and late work grow fast.", "Based on: Choo, Project Production Institute (2016), after Kingman (1961); waiting against the hours used {capacityQueueing}."];
     const HELP_LEAD_HELP = [
         "Hiring takes about 5 weeks in the UK, then notice and training: about 8 weeks in all. A first employee also needs PAYE registration and Employers' Liability insurance.",
-        "Based on: Totaljobs, Hiring Trends Index, Q4 2024 (2025); GOV.UK."
+        "Based on: Totaljobs, Hiring Trends Index, Q4 2024 (2025); employing someone for the first time {employingFirstTime}."
     ];
     /** A person's month as a bar: the hours used of the hours they have, with the planning ceiling marked at 85% (Questions 19, 4.1). */
     function budgetBar(label: string, used: number, available: number) {
@@ -1517,7 +1518,7 @@ batches && (
                                 {budgetBar(label, used, available)}
                                 <p className="delivery-muted">
                                     <InfoText text={useLine(label, used, available)}>
-                                        <InfoNote label="Capacity used" points={[...CAPACITY_UTILISATION_HELP, CEILING_HELP]} />
+                                        <InfoNote label="Capacity used" points={[...CAPACITY_UTILISATION_HELP, ...CEILING_HELP]} />
                                     </InfoText>
                                 </p>
                                 {/* WHAT FITS (Questions 19, 4.2): above the ceiling, the last Offering in the budget gives way; the sales beyond it stay out of the forecast. */}

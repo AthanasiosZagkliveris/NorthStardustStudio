@@ -222,7 +222,7 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     { id: "o10", label: "What do your customers need to give you?", many: true, info: ["What you need from them before or during the work. The details go in the Notes.",
         "A place to work: a desk or a room for you to use. Access to their home or site: the work is done there, such as a repair or a fitting.",
         "Their time or attendance: they must take part or be there, such as at a session or a fitting."] },
-    { id: "o14", label: "How is it offered?", many: true, max: 3, info: ["How it is put together for sale: one range, made to each order, packages, limited runs or extras. Counts and what is included go in the Notes.", "Based on: the product mix (Kotler and Keller)."] },
+    { id: "o14", label: "How is it offered?", many: true, max: 3, info: ["How it is put together for sale: one range, made to each order, packages, limited runs or extras. Counts and what is included go in the Notes.", "Based on: the product mix {marketingManagement}."] },
     { id: "o15", label: "How long until they have it?", many: false, info: ["The time from order to having it. How it reaches them is the question above."] },
     { id: "o23", label: "How do you keep in touch after the sale?", many: true, other: true, info: ["How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.", "Only when they get in touch stands alone: ticking it clears the others.", "Tick Other to write another."] },
     // (O24, Questions 10, stage 4: what a law turns on -- food registration (GB20), a safety marking (GB16). None of these stands alone.)
@@ -239,27 +239,27 @@ const NOT_COVERED = "Exceptions: goods made to their specification or personalis
 const CANCELLING: Readonly<Record<string, { rule: readonly string[]; source: string }>> = {
     GB: {
         rule: ["In the UK, a consumer can cancel most online, phone and doorstep sales within 14 days (goods: from delivery; services: from the contract).", NOT_COVERED],
-        source: "Based on: the Consumer Contracts Regulations 2013, regulation 28 (UK)."
+        source: "Based on: the Consumer Contracts Regulations 2013, regulation 28 {ukConsumerContracts} (UK)."
     },
     IE: {
         rule: ["In Ireland and the EU, a consumer can cancel most online, phone and doorstep sales within 14 days (goods: from delivery; services: from the contract).", NOT_COVERED],
-        source: "Based on: the Consumer Rights Directive 2011/83/EU, Article 16 (EU)."
+        source: "Based on: the Consumer Rights Directive 2011/83/EU, Article 16 {euConsumerRights} (EU)."
     },
     US: {
         rule: ["No general right to cancel. The FTC Cooling-Off Rule gives 3 business days for sales made at the customer's home or at a temporary location.", "Online, phone and shop sales are not covered. State laws can add more."],
-        source: "Based on: the FTC Cooling-Off Rule (US)."
+        source: "Based on: the FTC Cooling-Off Rule {ftcCoolingOff} (US)."
     },
     CA: {
         rule: ["Set by each province, with no general right to cancel an online purchase (Ontario: 10 days for door-to-door sales)."],
-        source: "Based on: Ontario's Consumer Protection Act (CA)."
+        source: "Based on: Ontario's Consumer Protection Act {ontarioConsumerProtection} (CA)."
     },
     AU: {
         rule: ["No change-of-mind right for shop or website purchases; 10 business days to cancel an unsolicited sale of $100 or more."],
-        source: "Based on: the Australian Consumer Law (ACCC)."
+        source: "Based on: the Australian Consumer Law {acccDoorToDoor} (AU)."
     },
     NZ: {
         rule: ["No change-of-mind right; 5 working days to cancel an uninvited direct sale over $100."],
-        source: "Based on: the Fair Trading Act 1986, section 36M (NZ)."
+        source: "Based on: the Fair Trading Act 1986, section 36M {nzUninvitedSales} (NZ)."
     }
 };
 

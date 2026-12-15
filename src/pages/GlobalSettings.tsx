@@ -45,7 +45,8 @@ import { asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpe
 import FinancialPlanSettings from "../components/interview/editors/FinancialPlanSettings";
 import { STAGES, addMonthsIso, dayWords, stageEnds, stageOf, stageMessages, type StageKey } from "../framework/engine/BusinessStage";
 import { INFO as LEGAL_INFO } from "../components/interview/editors/legal/shared";
-import InfoNote from "../components/interview/fields/InfoNote";
+import InfoNote, { type InfoPoint } from "../components/interview/fields/InfoNote";
+import { lawReference } from "../framework/engine/legal/LawSources";
 import FieldLabel, { LabelWords } from "../components/controls/FieldLabel";
 import { USEFUL_LIFE_MEANING, USEFUL_LIFE_SOURCES, usefulLifePoints } from "../framework/engine/UsefulLifeReferences";
 import { SOURCES } from "../framework/engine/Sources";
@@ -261,12 +262,12 @@ export default function GlobalSettings() {
     );
 
     /** One labelled number box; what it means is in the "i" beside its label. (ITS UNIT IN ITS LABEL, as the Channel Fee Table's columns name theirs -- "Commission (%)" --: owner, 2026-11-30 16:18 UTC+2, round 14, "Be consistent how will present the information (symbols, %, time period, months, etc.)".) */
-    function figureField(label: string, hint: string, value: string, onNext: (next: string) => void, limits: NumberLimit, unit = "", note?: React.ReactNode) {
+    function figureField(label: string, hint: string | InfoPoint[], value: string, onNext: (next: string) => void, limits: NumberLimit, unit = "", note?: React.ReactNode) {
         return (
             <div className="settings-field" data-band={band()} data-anchor={settingAnchor(label)}>
                 <span className="field-label settings-label">
                     <LabelWords text={unit ? label + " (" + unit + ")" : label}>
-                        {hint && <InfoNote label={label} points={[hint]} />}
+                        {hint.length > 0 && <InfoNote label={label} points={typeof hint === "string" ? [hint] : hint} />}
                         {note}
                     </LabelWords>
                 </span>
@@ -521,7 +522,9 @@ export default function GlobalSettings() {
 
                 <section className="settings-section" aria-label="Pay & tax" data-rail={railId("Pay & tax")}>
                     {sectionTitle("Pay & tax")}
-                    {figureField("Employer on-cost coefficient", "Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp" : ""), settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
+                    {figureField("Employer on-cost coefficient", ["Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you." : ""),
+                        ...lawReference("employer-costs", legalEntity.organisation.country),
+                        ...(legalEntity.organisation.country === "US" ? [{ title: "Source", source: SOURCES.usStateUiContacts }] : [])], settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
                 </section>
 
                 <section className="settings-section" aria-label="Assets" data-rail={railId("Assets")}>

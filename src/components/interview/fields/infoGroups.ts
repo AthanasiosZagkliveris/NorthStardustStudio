@@ -19,8 +19,9 @@ const REFERENCE = /^(Based on|Source|Sources)\s*:/;
  * apply.", "Optional."), a rating's ends ("1 = Weak, 5 = Strong."), or a sentence that tells the founder what to type, pick, add or leave.
  */
 const INSTRUCTION = new RegExp(
-    "^(?:1 = |Optional\\b|If (?:it|they|you|the|a|an|this|one|there)\\b[^.]*,\\s*(?:choose|select|tick|type|add|pick|make|leave|use|name|list|give|keep|set|put|enter|write|rate|upload|press|click|tap|open|change)\\b|" +
-    "(?:Choose|Select|Tick|Untick|Type|Add|Pick|Press|Click|Tap|Upload|Leave|Use|Enter|Write|Rate|Drag|Name|List|Give|Keep|Fill in|Open|Make|Start with|Put|Include|Link|Move|Remove|Delete|Change)\\b)"
+    "^(?:1 = |Optional\\b|(?:If|For|With|Where|When) (?:it|they|you|the|a|an|another|this|one|there|seasons|each)\\b[^.]*?,\\s*(?:choose|select|tick|type|add|pick|make|leave|use|name|list|give|keep|set|put|enter|write|rate|upload|press|click|tap|open|change)\\b|" +
+    "(?:Choose|Select|Tick|Untick|Type|Add|Pick|Press|Click|Tap|Upload|Leave|Use|Enter|Write|Rate|Drag|Name|List|Give|Keep|Fill in|Open|Make|Start with|Start from|Start each|Put|Include|Link|Move|Remove|Delete|Change|Count|Say|Think about)\\b)|" +
+    "^[^.]*\\bgo(?:es)? in (?:the|its|their) (?:text|Notes|note)\\b"
 );
 
 /**
@@ -28,8 +29,8 @@ const INSTRUCTION = new RegExp(
  * Forecast on Foundation & Engagement: ...", "The age groups offered follow the life stage chosen in Positioning.", "Set from your Legal Entity's country.").
  */
 const PREVIOUS = new RegExp(
-    "^(?:From (?:this|the|your|its|their|each)\\b|Set (?:for you )?from\\b|Read from\\b|Taken from\\b|Filled (?:in )?from\\b|Counted from\\b|Worked out from\\b|Made from\\b|Drawn from\\b|Comes? from\\b|As (?:typed|recorded|chosen|set|answered) (?:in|on)\\b)|" +
-    "\\b(?:follows? (?:the|your|what|its)\\b[^.]*\\b(?:chosen|typed|answered|recorded|set)\\b|(?:come|comes|read|taken|set|filled|counted|worked out|carried over) from (?:the|your|its|their|this|each)\\b|from your (?:answers?|Profiles?|Segments?|Offerings?|Positioning|Legal Entity|Settings|Founders?)\\b|as (?:you )?(?:chose|typed|answered|recorded|set) (?:it )?(?:in|on)\\b|(?:chosen|typed|answered|recorded|ticked) (?:in|on) (?:the |your )?[A-Z])",
+    "^(?:From (?:this|the|your|its|their|each) [^:]*(?:'s|on|in) [A-Z]|Set (?:for you )?(?:from|by)\\b|Read from\\b|Taken from\\b|Filled (?:in )?from\\b|Counted from\\b|Worked out from\\b|Made from\\b|Drawn from\\b|Chosen from\\b|Comes? from\\b|It follows\\b|As (?:typed|recorded|chosen|set|answered) (?:in|on)\\b)|" +
+    "\\b(?:follows? (?:your|the [A-Z]|the Offering's)\\b|follows? (?:the|what|its)\\b[^.]*\\b(?:chosen|typed|answered|recorded|set)\\b|(?:come|comes|read|taken|set|filled|counted|worked out|carried over|drawn) from (?:the|your|its|their|this|each|what you|[A-Z])|from your (?:answers?|Profiles?|Segments?|Offerings?|Positioning|Legal Entity|Settings|Founders?|business stage)\\b|starts? from your\\b|(?:you|your [A-Z]\\w*) (?:chose|named|ticked|typed|answered|recorded)\\b|your [A-Z][\\w ]* answers\\b|your answers above\\b|as (?:you )?(?:chose|typed|answered|recorded|set|ticked|chosen) (?:it )?(?:in|on)\\b|(?:chosen|typed|answered|recorded|ticked) (?:in|on|under) (?:the |your |their )?[A-Z]|, from the [A-Z]|\\(set on the\\b|starts (?:this|these|it|them)\\b|\\bstarts with the\\b)",
     ""
 );
 
@@ -38,7 +39,7 @@ const PREVIOUS = new RegExp(
  * of your Offerings on Financials then counts only ...", "Used in the Business Plan.").
  */
 const FOLLOWING = new RegExp(
-    "\\b(?:starts? (?:the|both|all|every|each)\\b|feeds?\\b|is used (?:in|on|by|for)\\b|are used (?:in|on|by|for)\\b|used (?:in|on|by) the\\b|goes? (?:into|in) the\\b|shows? (?:on|in) the\\b[^.]*(?:page|plan|documents?|Calendar|Financials|Business Plan)|appears? (?:on|in)\\b|printed (?:in|on)\\b|(?:in|into) the (?:Business Plan|Business Model Canvas|documents?|Funding Request|Financial Documents)\\b|then (?:counts?|shows?|uses?|fills?|offers?|asks?)\\b|is (?:then )?offered (?:on|in)\\b|(?:later|next|further on)(?: pages?| parts?)?\\b[^.]*\\b(?:use|uses|show|shows|ask|asks)\\b)"
+    "\\b(?:starts? (?:the|both|all|every|each|an?)\\b|feeds?\\b|is used (?:in|on|by)\\b|are used (?:in|on|by)\\b|used (?:in|on|by) the\\b|goes? (?:into|in) the\\b|shows? (?:on|in) the\\b[^.]*(?:page|plan|documents?|Calendar|Financials|Business Plan)|appears? (?:on|in)\\b|printed (?:in|on)\\b|(?:in|into) the (?:Business Plan|Business Model Canvas|documents?|Funding Request|Financial Documents)\\b|then (?:counts?|shows?|uses?|fills?|offers?|asks?)\\b|is (?:then )?offered (?:on|in)\\b|(?:later|next|further on)(?: pages?| parts?)?\\b[^.]*\\b(?:use|uses|show|shows|ask|asks)\\b|write the [\\w']+ draft|reads your\\b|every line that uses it\\b|Your [A-Z]\\w+ (?:tick|choose|use|read)\\b|\\w+s choose from these\\b|is rated on how\\b|questions? [^.]* follows?\\.$)"
 );
 
 /**
@@ -68,6 +69,11 @@ export function groupOf(point: string | { title?: string; text?: string; group?:
     const words = typeof point === "string" ? point.trim() : (point.text ?? "").trim();
     if (REFERENCE.test(words)) {
         return "references";
+    }
+    // ("Keep: Maintain satisfaction ...": an option's name and what it means, Interface 9 s3.2, is app information, whatever its words begin with.)
+    const named = /^([^:.!?()]{1,40}):\s/.exec(words);
+    if (named && named[1].split(" ").length <= 4) {
+        return "app";
     }
     if (INSTRUCTION.test(words)) {
         return "how";

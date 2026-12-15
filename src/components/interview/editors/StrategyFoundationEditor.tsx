@@ -68,7 +68,8 @@ interface StrategyFoundationEditorProps {
     guardSituationRefresh?: (apply: () => void) => void;
 
     /** Opens a Business System page: the "i" on 1. Current Situation Analysis links to where each answer comes from. */
-    openBusinessPage?: (type: AnswerType) => void;
+    /** Opens a Business System page at the tile of the section `rail` names (Design 2 s10, "Every internal link opens the exact card"). */
+    openBusinessPage?: (type: AnswerType, rail?: string) => void;
 
     /** The financial plan's first and last month (Business System), to compare the Period with. */
     financialPlan?: StrategyRangeValue | null;
@@ -288,12 +289,13 @@ export default function StrategyFoundationEditor({
     /* ---------- The four columns, each in a tile's dialog ---------- */
 
     /** Each column's guidance as the "i" beside its title. */
-    const pageLink = (type: AnswerType) => openBusinessPage ? () => openBusinessPage(type) : undefined;
+    // (Each link opens the first tile its words name, never the page alone: the links walk, 2026-12-15; Design 2 s10.)
+    const pageLink = (type: AnswerType, rail: string) => openBusinessPage ? () => openBusinessPage(type, rail) : undefined;
     const columnInfo: InfoPoint[][] = [
         [
-            { title: "What do you sell, and who uses it?", text: "(3. Business System → Foundation & Engagement: Offerings and Customer Segments)", onOpen: pageLink(AnswerType.BusinessFoundation) },
-            { title: "How do people discover and reach you?", text: "(3. Business System → Foundation & Engagement: Customer Channels)", onOpen: pageLink(AnswerType.BusinessEngagement) },
-            { title: "How are you supported financially today?", text: "(3. Business System → Financials: Revenue and prices; costs, funding and break even)", onOpen: pageLink(AnswerType.FinancialFoundation) }
+            { title: "What do you sell, and who uses it?", text: "(3. Business System → Foundation & Engagement: Offerings and Customer Segments)", onOpen: pageLink(AnswerType.BusinessFoundation, "offering") },
+            { title: "How do people discover and reach you?", text: "(3. Business System → Foundation & Engagement: Customer Channels)", onOpen: pageLink(AnswerType.BusinessEngagement, "customer-channel") },
+            { title: "How are you supported financially today?", text: "(3. Business System → Financials: Revenue and prices; costs, funding and break even)", onOpen: pageLink(AnswerType.FinancialFoundation, "revenue") }
         ],
         [
             "Strengths and Weaknesses: inside your organisation.",

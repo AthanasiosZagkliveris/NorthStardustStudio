@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,589 tests in 252 files.**
+**2,596 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,087 | 113 |
-| [Business rules](#business-rules-every-test) | 1,019 | 83 |
+| [Screens](#screens-every-test) | 1,090 | 113 |
+| [Business rules](#business-rules-every-test) | 1,023 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-113 files, 1,087 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+113 files, 1,090 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1156,7 +1156,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers a business Segment's end user only working ages (owner, 2026-11-08; no retirees, phase 5)
   - takes the user's life stage that fits where only one does, even if it was never saved
 
-### src/components/interview/editors/legal/ (5 files, 61 tests)
+### src/components/interview/editors/legal/ (5 files, 62 tests)
 
 #### earlyPositioning.test.tsx (21)
 
@@ -1233,7 +1233,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads an older answer to what matters most as the outcome for the user
   - keeps the audience Enterprise or Public Sector: the scale is the app user's audience
 
-#### registrationsAndTaxes.test.tsx (12)
+#### registrationsAndTaxes.test.tsx (13)
 
 - **LegalEntityEditor registrations** (1)
   - heads one list of rows, each with its ×: the first moves the next up, the last leaves one empty row
@@ -1248,8 +1248,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **LegalEntityEditor requirement type and free-text numbers** (2)
   - offers plain Type options beside the reference, the country's usual kinds in the Type's note, and Other for a legal form not listed
   - asks registration and tax numbers on one line, a text input that slides (owner, 2026-12-12: "keep it in a single line")
-- **LegalEntityEditor VAT note** (2)
+- **LegalEntityEditor VAT note** (3)
   - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source cited
+  - names the threshold the register holds for another country, with its own official source
   - gives no figure where none is verified
 - **LegalEntityEditor Add to Legal Entity Expenses** (2)
   - ticking a requirement makes an expense named as it is and linked to it; unticking takes it away, undoably
@@ -1465,7 +1466,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (12 files, 203 tests)
+### src/components/interview/tiles/ (12 files, 205 tests)
 
 #### AllLinks.test.tsx (3)
 
@@ -1629,11 +1630,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws the table on an opaque calm surface per theme with a sticky heading, a band of the card's hue
   - keeps the fixed Name column on top and opaque in every row state, its heading fixed to the left too (owner, 2026-11-12 23:54)
 
-#### openField.test.tsx (4)
+#### openField.test.tsx (6)
 
 - **opening a field** (2)
   - opens the field's System at its page, with the field to focus
   - focuses and highlights the field once it is on the page
+- **a link to a page's section that a tile holds (Design 2 s10; the links walk, 2026-12-15)** (2)
+  - presses the tile that also holds the section: a link to the Vision opens Mission & Vision
+  - lands on a section drawn as a chapter of the page, never on a tile
 - **the field status line** (2)
   - says nothing when there is nothing to say
   - says a scenario's own value, with its reset
@@ -1957,9 +1961,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-83 files, 1,019 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,023 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 471 tests)
+### src/framework/engine/ (42 files, 472 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2669,7 +2673,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps each group short
   - shows a short piece of an answer around what it found, the words marked
 
-#### Sources.test.ts (7)
+#### Sources.test.ts (8)
 
 - **accepted sources** (7)
   - accepts governments, universities and the named official bodies
@@ -2679,6 +2683,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists every source once, in alphabetical order, as a reference list does
   - keeps every registered source accepted and dated
   - finds no external URL in the app outside the accepted sources
+- **the references of the "i" (Interface 9, section 8)** (1)
+  - cites every work of a "Based on:" line as {sourceId} of a registered reference
 
 #### ValueIds.test.ts (4)
 
@@ -3446,7 +3452,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (6 files, 45 tests)
+### src/framework/engine/legal/ (7 files, 48 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3455,6 +3461,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
   - says an expected value and its basis once the published ones run out
   - holds nothing for a country the register has no rows for
+
+#### LawSources.test.ts (3)
+
+- **the country law behind an "i"** (3)
+  - cites an official page for income tax and employer costs in each of the six countries
+  - cites nothing where the app holds no page for the country
+  - cites the least to live on from the register's own source
 
 #### LegalFacts.test.ts (7)
 

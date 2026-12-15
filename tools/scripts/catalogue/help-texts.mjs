@@ -15,13 +15,14 @@ const base = arg("base", "http://localhost:1420");
 const out = arg("out", "tools/catalogue/measures/help-texts.json");
 const only = arg("only", "");
 const org = JSON.parse(readFileSync(new URL("../../../src/data/examples/quillfield-automation-llc.json", import.meta.url), "utf8"));
-const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : process.env.PW_PATH ? { executablePath: process.env.PW_PATH } : {});
 // A page that crashes (the renderer runs out of memory on a long walk) is replaced, and the step is tried once more on the new one.
 const context = await browser.newContext({ viewport: { width: 1920, height: 1000 } });
 let page = await context.newPage();
 page.setDefaultTimeout(6000);
 const wait = ms => page.waitForTimeout(ms);
 const found = new Map();
+let shots = 0;
 
 async function reset() {
     await page.goto(base + "/");
@@ -58,9 +59,15 @@ async function collectHelp() {
                 const lh = parseFloat(getComputedStyle(node).lineHeight) || parseFloat(getComputedStyle(node).fontSize) * 1.4;
                 const items = [...node.querySelectorAll("li, p")];
                 const text = node.innerText.trim();
-                return { text, lines: Math.max(1, Math.round(node.scrollHeight / lh)), points: items.length || 1, w: Math.round(node.getBoundingClientRect().width) };
+                // (Each drawn group of the note and its points, in the order of Interface 9, section 8: data-info-group, InfoNote.)
+                const groups = [...node.querySelectorAll("[data-info-group]")].map(group => ({ group: group.getAttribute("data-info-group"), points: (group.matches("ul") ? [...group.querySelectorAll(":scope > li")] : [group]).map(item => item.innerText.trim()) }));
+                return { text, groups, lines: Math.max(1, Math.round(node.scrollHeight / lh)), points: items.length || 1, w: Math.round(node.getBoundingClientRect().width) };
             });
             rows.push({ label, place, ...info, chars: info.text.length });
+            // (SHOTS=<folder>: a picture of each note of two groups or more, to look at the hairlines and the bold values.)
+            if (process.env.SHOTS && info.groups.length > 1 && shots < 40) {
+                await panel.screenshot({ path: process.env.SHOTS + "/note-" + String(++shots).padStart(2, "0") + ".png" }).catch(() => {});
+            }
             await page.keyboard.press("Escape");
             await wait(80);
         } catch (error) { /* a button hidden behind another layer */ }

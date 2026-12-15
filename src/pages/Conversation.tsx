@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { getCapabilityColor } from "../data/capabilities";
+import { fieldKey } from "../framework/engine/fields/FieldKeys";
 import AddButton from "../components/controls/AddButton.tsx";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -1074,7 +1075,7 @@ export default function Conversation() {
         Section. The browser's Back, and the app's, return here.
     */
     const businessSystem = systems.find(candidate => candidate.id === "business");
-    const openBusinessPage = (type: AnswerType) => {
+    const openBusinessPage = (type: AnswerType, rail?: string) => {
         const target = businessSystem
             ? frameworkRegistry.getFramework(businessSystem.id).sections.find(candidate => candidate.answer?.type === type)
             : undefined;
@@ -1084,7 +1085,9 @@ export default function Conversation() {
         if (organizationId) {
             persistAndRedraw(session);
         }
-        navigate("/introduction", { state: { system: businessSystem, targetSectionNumber: target.number } });
+        // (At the tile of the section the link names, as every internal link lands: Design 2 s10.)
+        const key = rail ? fieldKey({ systemNumber: businessSystem.number, sectionNumber: target.number, path: [rail] }) : "";
+        navigate("/introduction", { state: { system: businessSystem, targetSectionNumber: target.number, ...(key ? { focusField: { key, anchors: [] } } : {}) } });
     };
 
     const strategyContext =
