@@ -61,6 +61,14 @@ describe("InfoNote", () => {
 
     });
 
+    it("draws an option's name before its colon bold", () => {
+
+        render(<InfoNote label="Buyer" points={["What the buyer buys for.", "Direct Buyers: purchasing for their own use."]} />);
+        fireEvent.click(screen.getByRole("button", { name: "Buyer: what this means" }));
+        expect([...document.querySelectorAll(".info-note-point-title")].map(node => node.textContent)).toEqual(["Direct Buyers:"]);
+
+    });
+
     it("opens the reference in the Handbook from its citation", () => {
 
         render(

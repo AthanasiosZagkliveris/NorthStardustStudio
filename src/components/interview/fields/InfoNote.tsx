@@ -225,11 +225,15 @@ function CitationInRouter({ id, words }: { id: SourceId; words: string }) {
 }
 
 /** A "Based on:" line's citations: each `{id}` it holds drawn as its in-text citation; a work named in words (BASED_ON_SOURCES) followed by its citation. */
-function BasedOnLine({ text }: { text: string }) {
+function BasedOnLine({ text: line }: { text: string }) {
+    // ("Based on:" names what the line is, bold like a citation point's title.)
+    const text = line.replace(/^Based on:\s*/, "");
     const pieces = text.split(/(\{[A-Za-z0-9]+\})/).filter(piece => piece !== "");
     const placed = pieces.some(piece => /^\{[A-Za-z0-9]+\}$/.test(piece) && piece.slice(1, -1) in SOURCES);
     return (
         <>
+            <strong className="info-note-point-title">Based on:</strong>
+            {" "}
             {pieces.map((piece, at) => {
                 const id = /^\{([A-Za-z0-9]+)\}$/.exec(piece)?.[1];
                 return id && id in SOURCES ? <Citation key={at} id={id as SourceId} /> : <Fragment key={at}>{withKeyValues(piece)}</Fragment>;
@@ -237,6 +241,18 @@ function BasedOnLine({ text }: { text: string }) {
             {!placed && [...new Set(BASED_ON_SOURCES.filter(entry => text.includes(entry.phrase)).map(entry => entry.id))].map(id => <Fragment key={id}>{" "}<Citation id={id} /></Fragment>)}
         </>
     );
+}
+
+/**
+ * A written point's words: an option's or a parameter's name before its colon ("Direct Buyers: purchasing ...", Interface 9 s3.2, the option notes) bold like a
+ * titled point's, then the words with their key values bold.
+ */
+function pointText(text: string): ReactNode[] {
+    const named = /^([^:.!?()]{1,48}):\s/.exec(text);
+    if (!named) {
+        return withKeyValues(text);
+    }
+    return [<strong key="name" className="info-note-point-title">{named[1] + ":"}</strong>, " ", ...withKeyValues(text.slice(named[0].length))];
 }
 
 /** A point's words, its key values bold (infoGroups.ts, keyValueRuns). */
@@ -385,7 +401,7 @@ function PointGroup({ group, points, asReference }: { group: InfoGroup; points: 
     if (points.length === 1 && typeof points[0] === "string") {
         return (
             <p className={"info-note-single" + (asReference ? " info-note-pre-line" : "")} data-info-group={group}>
-                {points[0].startsWith("Based on:") ? <BasedOnLine text={points[0]} /> : asReference ? points[0] : withKeyValues(points[0])}
+                {points[0].startsWith("Based on:") ? <BasedOnLine text={points[0]} /> : asReference ? points[0] : pointText(points[0])}
             </p>
         );
     }
@@ -402,7 +418,7 @@ function PointGroup({ group, points, asReference }: { group: InfoGroup; points: 
 function PointItem({ point, asReference }: { point: InfoPoint; asReference?: boolean }) {
 
     if (typeof point === "string") {
-        return <li>{point.startsWith("Based on:") ? <BasedOnLine text={point} /> : withKeyValues(point)}</li>;
+        return <li>{point.startsWith("Based on:") ? <BasedOnLine text={point} /> : pointText(point)}</li>;
     }
 
     if ("source" in point) {
