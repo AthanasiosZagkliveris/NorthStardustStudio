@@ -46,7 +46,7 @@ How the app is entered, its Systems and pages, the places in it, and the terms.
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [01-app/01-contents.md](01-app/01-contents.md) | contents | The contents of the app: how it is entered, the Systems and pages, where the figures and dates come from, where things are in the code. | 2026-12-14 |
-| [01-app/02-index.md](01-app/02-index.md) | index | An alphabetical index of the places in the app (pages, tiles, cards, the header): where each is, and which document describes it. | 2026-12-14 |
+| [01-app/02-index.md](01-app/02-index.md) | index | An alphabetical index of the places in the app (pages, tiles, cards, the header): where each is, and which document describes it. | 2026-12-15 |
 | [01-app/03-glossary.md](01-app/03-glossary.md) | reference | One line per term: the framework, the app, the business stage, positioning, buyer and user, the question ids, the documents. | 2026-12-14 |
 
 ## 3. The user guide (`02-guide/`)
@@ -67,10 +67,10 @@ The pages of the four Systems (Identity, Brand, Business, Strategy), the Invento
 |---|---|---|---|
 | [03-specifications/01-identity-system/01-definition.md](03-specifications/01-identity-system/01-definition.md) | current design | 1. Identity System, 1. Definition: the master tile with its four tiles (Organisation, Early Positioning, Mission, Vision), its layout, reactions and readers, and the extra information that is neither built nor a future feature. | 2026-12-14 |
 | [03-specifications/02-brand-system/01-brand.md](03-specifications/02-brand-system/01-brand.md) | current design | 2. Brand System: the one page, its two chapters and their tiles, what each asks, reads and writes, and the rules it follows. | 2026-12-14 |
-| [03-specifications/03-business-system/README.md](03-specifications/03-business-system/README.md) | index | The Business System: its five sections on three pages, the file, editor and data module of each, and what crosses between the pages. | 2026-12-14 |
+| [03-specifications/03-business-system/README.md](03-specifications/03-business-system/README.md) | index | The Business System: its five sections on three pages, the file, editor and data module of each, and what crosses between the pages. | 2026-12-15 |
 | [03-specifications/03-business-system/01-foundation.md](03-specifications/03-business-system/01-foundation.md) | specification | Page 1, Foundation & Engagement, Section 1: the Foundation. | 2026-12-14 |
-| [03-specifications/03-business-system/02-channels.md](03-specifications/03-business-system/02-channels.md) | specification | Page 1, Foundation & Engagement, Section 2, part 1: the channels. | 2026-12-14 |
-| [03-specifications/03-business-system/03-customer-relationships.md](03-specifications/03-business-system/03-customer-relationships.md) | specification | Page 1, Foundation & Engagement, Section 2, part 2: customer relationships (section 18 holds a worked example and the column rules). | 2026-12-14 |
+| [03-specifications/03-business-system/02-channels.md](03-specifications/03-business-system/02-channels.md) | specification | Page 1, Foundation & Engagement, Section 2, part 1: the channels. | 2026-12-15 |
+| [03-specifications/03-business-system/03-customer-relationships.md](03-specifications/03-business-system/03-customer-relationships.md) | specification | Page 1, Foundation & Engagement, Section 2, part 2: customer relationships (section 18 holds a worked example and the column rules). | 2026-12-15 |
 | [03-specifications/03-business-system/04-infrastructure-and-capability.md](03-specifications/03-business-system/04-infrastructure-and-capability.md) | specification | Page 2, Section 3: Infrastructure & Capability. | 2026-12-14 |
 | [03-specifications/03-business-system/05-revenue-and-pricing.md](03-specifications/03-business-system/05-revenue-and-pricing.md) | specification | Section 4: Revenue & Pricing, drawn on the page Financials. | 2026-12-14 |
 | [03-specifications/03-business-system/06-costs-funding-and-position.md](03-specifications/03-business-system/06-costs-funding-and-position.md) | specification | Section 5: Costs, Funding & Position, drawn on the page Financials. | 2026-12-14 |
@@ -85,7 +85,7 @@ The single description of the Foundation capability (1) and its Part F, the card
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-14 |
+| [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-15 |
 | [04-foundation/02-card-structure.md](04-foundation/02-card-structure.md) | current design | Card structure: what the user can reach in each card, row by row, and why. The structure tables and the catalogue record are generated from it. | 2026-12-14 |
 
 ## 6. The questions (`05-questions/`, Questions 1 to 21)
@@ -110,7 +110,7 @@ How the questions work, then one document for each tile in the order the app sho
 | [05-questions/14-competitor-questions.md](05-questions/14-competitor-questions.md) | specification | The Competitor card: every question and option, as built (K1 to K10, in the card's order, by the competitor's type). | 2026-12-14 |
 | [05-questions/15-value-proposition.md](05-questions/15-value-proposition.md) | specification | The Value Proposition tile: what it asks, the draft sentence it writes and the open items it lists, built in part. | 2026-12-14 |
 | [05-questions/16-offering-questions.md](05-questions/16-offering-questions.md) | specification | The Offering card: every question and option (O1 to O18), built in part. | 2026-12-14 |
-| [05-questions/17-customer-engagement.md](05-questions/17-customer-engagement.md) | specification | Customer Engagement as the Engagement subchapter of each Segment's chapter, its Master Tiles, the Offering's four faces and the journey rebuild; built in part (the journey rebuild is still to build). | 2026-12-14 |
+| [05-questions/17-customer-engagement.md](05-questions/17-customer-engagement.md) | specification | Customer Engagement as the Engagement subchapter of each Segment's chapter, its Master Tiles, the Offering's four faces and the journey rebuild; built in part (the journey rebuild is still to build). | 2026-12-15 |
 | [05-questions/18-channel-fees-and-sales-forecast.md](05-questions/18-channel-fees-and-sales-forecast.md) | specification | Channel fees on Customer Engagement (the read-only Fees on a subchannel, the UK rows) and what Sales Forecast adds (Tried it, the time to buy, the market-size check); built. | 2026-12-14 |
 | [05-questions/19-capacity-and-delivery.md](05-questions/19-capacity-and-delivery.md) | specification | Capacity & Delivery: the Delivery tile renamed, Research 7's seven additions on the Delivery card (DV1 to DV13), the dialog and Sustainability's check, the Lumen Workshops through the Online Store, and the decisions; built in part (Sustainability's check, section 5, is still to build). | 2026-12-14 |
 | [05-questions/20-financials-and-inventory.md](05-questions/20-financials-and-inventory.md) | specification | The page Financials as one chapter of Master Tiles, the Offering Economics card, the questions RV1 and FN1, and the Inventory's changes IN1 to IN5; built in part (the questions and the Offering Economics card are still to build). | 2026-12-15 |
@@ -130,7 +130,7 @@ The smaller things every screen shares, down to the smallest text: the text hold
 | [06-interface/06-popups.md](06-interface/06-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-12-14 |
 | [06-interface/07-tooltips.md](06-interface/07-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-12-14 |
 | [06-interface/08-help-texts.md](06-interface/08-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-14 |
-| [06-interface/09-help-texts-guide.md](06-interface/09-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-14 |
+| [06-interface/09-help-texts-guide.md](06-interface/09-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-15 |
 | [06-interface/10-symbols.md](06-interface/10-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-12-14 |
 | [06-interface/11-first-visit-tour.md](06-interface/11-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-14 |
 
@@ -142,7 +142,7 @@ The source register (1), the research behind the design (2), the lists and class
 |---|---|---|---|
 | [07-research/01-references.md](07-research/01-references.md) | reference | The source register: the rule for what counts as a reference, and every decision in the app and in these documents with the source behind it. | 2026-12-14 |
 | [07-research/02-research.md](07-research/02-research.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-12-14 |
-| [07-research/03-lists-and-classifications.md](07-research/03-lists-and-classifications.md) | proposal | The countries, the shared lists, the national crosswalks, the industry lists, the activity cascade, the codes and the classification data (section 5 of the former questionnaire specification). | 2026-12-14 |
+| [07-research/03-lists-and-classifications.md](07-research/03-lists-and-classifications.md) | proposal | The countries, the shared lists, the national crosswalks, the industry lists, the activity cascade, the codes and the classification data (section 5 of the former questionnaire specification). | 2026-12-15 |
 | [07-research/04-age-limits-by-activity.md](07-research/04-age-limits-by-activity.md) | research | Age limits by activity and country: which kinds of business are connected with a minimum age (direct or possible) in the six countries, with sources and status. | 2026-12-14 |
 | [07-research/05-positioning-categories.md](07-research/05-positioning-categories.md) | collection | The owner's positioning data as given (age stages, buyer categories, relationships, purposes), the register of decisions on it and the reference tables. | 2026-12-14 |
 | [07-research/06-positioning-sources.md](07-research/06-positioning-sources.md) | research | The sources behind each positioning list of Research 5, what has none, and the pages checked. | 2026-12-14 |
@@ -173,10 +173,10 @@ Every rule of how the app looks, in one place: the map of who owns which rule (1
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [08-design/01-design-system-map.md](08-design/01-design-system-map.md) | index | The design system: for each kind of design fact (tokens, text sizes, part sizes, components, layout, reactions, checks, history), the one document that owns it. | 2026-12-14 |
-| [08-design/02-layout-rules.md](08-design/02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-14 |
+| [08-design/02-layout-rules.md](08-design/02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-15 |
 | [08-design/03-layout-assets.md](08-design/03-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-14 |
 | [08-design/04-shared-components.md](08-design/04-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-12-14 |
-| [08-design/05-colours.md](08-design/05-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-14 |
+| [08-design/05-colours.md](08-design/05-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-15 |
 | [08-design/06-library-system.md](08-design/06-library-system.md) | specification | The library system: the tables, the library, the inventory and the two logs, with the procedure to change an asset and the steps built. | 2026-12-14 |
 | [08-design/07-assets-library.md](08-design/07-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-12-14 |
 | [08-design/08-components-list.md](08-design/08-components-list.md) | generated | The components, and which fields and cards use each. | 2026-12-14 |
