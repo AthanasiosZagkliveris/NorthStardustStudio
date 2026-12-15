@@ -111,8 +111,8 @@ export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = 
     k8: ["Rate each from what their customers say and what you have seen."],
     k9: ["How each change could help or hurt them. The changes and their examples are your Segment's."],
     k10: ["Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text.", "Your ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match."],
-    k15: ["The price range customers see today, From and To in your currency. It helps you place your own price.", "Based on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method."],
-    k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: Osterwalder et al. (2014), Value Proposition Design; Christensen et al. (2016), Know your customers' jobs to be done."]
+    k15: ["The price range customers see today, From and To in your currency. It helps you place your own price.", "Based on: competitors and pricing {startUpLoansPricing}; {mitPricing}."],
+    k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: {valuePropositionDesign}; jobs to be done {jobsToBeDone}."]
 };
 
 /** K8's "i" line for the band (owner, 2026-11-04). */

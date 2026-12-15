@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,581 tests in 251 files.**
+**2,582 tests in 251 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,083 | 112 |
-| [Business rules](#business-rules-every-test) | 1,015 | 83 |
+| [Business rules](#business-rules-every-test) | 1,016 | 83 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1947,9 +1947,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-83 files, 1,015 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+83 files, 1,016 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 471 tests)
+### src/framework/engine/ (42 files, 472 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2659,7 +2659,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps each group short
   - shows a short piece of an answer around what it found, the words marked
 
-#### Sources.test.ts (7)
+#### Sources.test.ts (8)
 
 - **accepted sources** (7)
   - accepts governments, universities and the named official bodies
@@ -2669,6 +2669,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists every source once, in alphabetical order, as a reference list does
   - keeps every registered source accepted and dated
   - finds no external URL in the app outside the accepted sources
+- **the references of the "i" (Interface 9, section 8)** (1)
+  - cites every work of a "Based on:" line as {sourceId} of a registered reference
 
 #### ValueIds.test.ts (4)
 

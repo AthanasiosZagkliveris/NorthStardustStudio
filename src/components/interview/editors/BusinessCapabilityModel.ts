@@ -113,7 +113,7 @@ export const DELIVERY_HELP = {
     /** DV7 and DV8. */
     equipment: [
         "The equipment or room each unit needs while it runs, and how many units it holds at once. A loom, a kiln or a treatment room often sets the pace while the founders still have hours.",
-        "Based on: Little, Operations Research 59(3), 2011; Choo, Project Production Institute, 2016."
+        "Based on: Little's Law {littlesLaw}; Choo, Project Production Institute (2016)."
     ],
     /** What one sale uses, and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2). */
     limit: [

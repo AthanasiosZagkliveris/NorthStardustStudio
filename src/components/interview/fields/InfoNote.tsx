@@ -175,25 +175,6 @@ export function InfoText({ text, children }: { text: string; children?: ReactNod
  * (see useFloatingPanel). A note that opened under the window edge
  * would be a note nobody reads.
  */
-/** The references a "Based on:" line names in words, by the phrase that names them: each a link to the References (owner, 2026-11-10). */
-const BASED_ON_SOURCES: readonly { phrase: string; id: SourceId }[] = [
-    { phrase: "Moore's positioning template", id: "positioningTemplate" },
-    // (Every work a "Based on:" line names, each in the References: owner, 2026-11-10, "Yes".)
-    { phrase: "Elements of Value (HBR, 2016", id: "elementsOfValue" },
-    { phrase: "2016 and 2018", id: "b2bElementsOfValue" },
-    { phrase: "Value Proposition Design", id: "valuePropositionDesign" },
-    { phrase: "Value Proposition Canvas", id: "valuePropositionDesign" },
-    { phrase: "Kotler and Keller", id: "marketingManagement" },
-    { phrase: "ONS, Census 2021", id: "householdComposition" },
-    { phrase: "ISCO-08", id: "isco08" },
-    { phrase: "Consumer Contracts Regulations 2013", id: "ukConsumerContracts" },
-    { phrase: "Consumer Rights Directive 2011/83/EU", id: "euConsumerRights" },
-    { phrase: "FTC Cooling-Off Rule", id: "ftcCoolingOff" },
-    { phrase: "Ontario's Consumer Protection Act", id: "ontarioConsumerProtection" },
-    { phrase: "Australian Consumer Law", id: "acccDoorToDoor" },
-    { phrase: "Fair Trading Act 1986", id: "nzUninvitedSales" }
-];
-
 /** The id of a reference in the app's list, or none. */
 function sourceIdOf(source: Source): SourceId | undefined {
     return (Object.keys(SOURCES) as SourceId[]).find(id => SOURCES[id] === source);
@@ -224,12 +205,11 @@ function CitationInRouter({ id, words }: { id: SourceId; words: string }) {
     );
 }
 
-/** A "Based on:" line's citations: each `{id}` it holds drawn as its in-text citation; a work named in words (BASED_ON_SOURCES) followed by its citation. */
+/** A "Based on:" line's citations: each `{id}` it holds drawn as its in-text citation, the link to its reference in the Handbook. */
 function BasedOnLine({ text: line }: { text: string }) {
     // ("Based on:" names what the line is, bold like a citation point's title.)
     const text = line.replace(/^Based on:\s*/, "");
     const pieces = text.split(/(\{[A-Za-z0-9]+\})/).filter(piece => piece !== "");
-    const placed = pieces.some(piece => /^\{[A-Za-z0-9]+\}$/.test(piece) && piece.slice(1, -1) in SOURCES);
     return (
         <>
             <strong className="info-note-point-title">Based on:</strong>
@@ -238,7 +218,6 @@ function BasedOnLine({ text: line }: { text: string }) {
                 const id = /^\{([A-Za-z0-9]+)\}$/.exec(piece)?.[1];
                 return id && id in SOURCES ? <Citation key={at} id={id as SourceId} /> : <Fragment key={at}>{withKeyValues(piece)}</Fragment>;
             })}
-            {!placed && [...new Set(BASED_ON_SOURCES.filter(entry => text.includes(entry.phrase)).map(entry => entry.id))].map(id => <Fragment key={id}>{" "}<Citation id={id} /></Fragment>)}
         </>
     );
 }

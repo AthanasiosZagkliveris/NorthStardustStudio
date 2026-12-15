@@ -455,7 +455,7 @@ export default function FinancialSustainabilityEditor({
                                     ? "From the competitors that meet at least one need this Offering meets (" + competitorsRange.names.join(", ") + "): their prices, lowest to highest."
                                     : "From every competitor of the Segment with a price (" + competitorsRange.names.join(", ") + "). Tick which needs each one meets, on its card, and this counts only those that meet this Offering's needs.",
                                 "What customers already pay for these needs: a guide for your price, never a price the app sets.",
-                                "Based on: ICAEW, value-based pricing; Osterwalder et al. (2014), Value Proposition Design."
+                                "Based on: value-based pricing {icaewValuePricing}; {valuePropositionDesign}."
                             ]} />
                         </InfoText>
                     </p>
@@ -743,7 +743,7 @@ export default function FinancialSustainabilityEditor({
                 const positionWords = position.position === "lower" ? "Lower part of the market" : position.position === "upper" ? "Upper part of the market" : "Middle of the market";
                 return [{
                     key: "economics", title: "This Offering's Economics",
-                    info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing."] as InfoPoint[],
+                    info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}; value-based pricing {icaewValuePricing}."] as InfoPoint[],
                     body: (
                         <>
                         <FigureTiles tiles={[
@@ -772,7 +772,7 @@ export default function FinancialSustainabilityEditor({
                                         : "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
                                     ...priceFactors,
                                     "A guide for the price you type, never a price the app sets.",
-                                    "Based on: Start Up Loans, How to price your products and services; McKinsey, Setting value, not price (the customer value map); AgMRC, Breakeven selling price."
+                                    "Based on: pricing from costs, competitors and value {startUpLoansPricing}; the breakeven selling price {breakevenPricing}."
                                 ]
                             },
                             ...(range.salesNeeded !== null ? [{
@@ -780,7 +780,7 @@ export default function FinancialSustainabilityEditor({
                                 value: formatUnits(Math.ceil(range.salesNeeded)) + " a month",
                                 detail: "Expects " + formatUnits(Math.round(own.sales * 10) / 10),
                                 ...(range.salesNeeded > own.sales + 0.005 ? { tone: "risk" as const } : {}),
-                                info: ["The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-even quantity).", "Based on: Mississippi State University Extension, Product pricing and the breakeven concept."]
+                                info: ["The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-even quantity).", "Based on: the breakeven concept {breakevenPricing}."]
                             }] : []),
                             // (No Direct cost, Contribution, Full cost, Margin or Sales a month here (owner, 2026-12-14: "They are in a mess, optimise them"; Design 2
                             // s16, "Reading for everyone", item 2): one sale's costs are the Offering's sum on the Costs tile, its sales the Expected Sales above.)

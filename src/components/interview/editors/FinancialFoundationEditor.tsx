@@ -651,7 +651,7 @@ export default function FinancialFoundationEditor({
                     the largest first, so the founder sees which few costs to work on. */}
                 {costGroupTable("launch", "Launch costs by group", "Amount", launchGroups, [
                     "What is spent before the opening, by its nature: Startup Expense (one-time, written off), Pre-Operating Expense (time-dependent before the opening, written off) and CapEx (assets kept, depreciated). The largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart.",
-                    "Each share is the cost as a part of the whole, as accountants read a common-size statement (CIMA, 2005)."
+                    "Based on: each cost as a share of the whole, as a common-size statement reads {commonSizeStatements}."
                 ])}
                 {costGroupTable("running", "Running costs by group", "A month", runningGroups, [
                     "Each running cost a month, under the heading HMRC's self-employment tax return gives it (boxes 17 to 30), the same headings the profit and loss uses. The largest first; open a group to see its costs. Each share is of all the running costs a month.",
@@ -717,7 +717,7 @@ export default function FinancialFoundationEditor({
                                                 ? "Shared at " + format(economics.rate) + " for each of the founders' " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours available a month: each Offering carries the hours one sale takes. Hours left over are capacity still free."
                                                 : "Shared by each Offering's revenue: give the founders' delivery hours on Infrastructure & Capability to share them by the time each sale takes.",
                                             "How they are shared changes each Offering's cost, never the total profit.",
-                                            "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing, Harvard Business Review; CIMA (2005), Management Accounting Official Terminology."
+                                            "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}; each cost as a share of the total {commonSizeStatements}."
                                         ]}
                                         fullList
                                     />

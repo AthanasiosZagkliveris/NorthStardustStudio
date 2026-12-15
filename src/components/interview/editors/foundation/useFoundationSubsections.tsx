@@ -1022,7 +1022,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 }], key: "open-items", className: "business-proposition-items" }
 
             ] }]} />,
-            [...SUBSECTIONS.valueProposition.note, "A starting sentence made from your answers on this page is written in while the text is empty. It is yours: change it freely.", "Based on: Moore's positioning template, and the pains and gains of the Value Proposition Canvas."]
+            [...SUBSECTIONS.valueProposition.note, "A starting sentence made from your answers on this page is written in while the text is empty. It is yours: change it freely.", "Based on: Moore's positioning template {positioningTemplate}, and the pains and gains {valuePropositionDesign}."]
         );
 
         /* ---- 4. The Offerings sold to this Segment ---- */
