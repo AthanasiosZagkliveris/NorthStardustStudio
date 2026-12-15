@@ -56,6 +56,19 @@ describe("K15 and P7: what competitors charge", () => {
         expect(competitorsPriceRange(rivals, ["need-c"])).toBeNull();
         expect(competitorsPriceRange(rivals.map(rival => ({ ...rival, questions: { k15: rival.questions.k15 } })), ["need-a"])).toMatchObject({ low: 15, high: 6000, byNeeds: false });
         expect(competitorsPriceRange(rivals, [])).toMatchObject({ low: 15, high: 6000, byNeeds: false });
+        // PER (owner, 2026-12-15): kept through saving; beside a price per a unit, only ranges per that unit (or typed before Per was asked) count.
+        expect(competitorSettle({ k15: ["30", "80", "Product"] }, "direct").k15).toEqual(["30", "80", "Product"]);
+        expect(competitorSettle({ k15: ["30", "80", "Metre"] }, "direct").k15).toEqual(["30", "80"]);
+        const perUnit = [
+            { type: "direct", name: "Mill, an order", questions: { k15: ["1500", "6000", "Project"] } },
+            { type: "direct", name: "Mill, a piece", questions: { k15: ["30", "80", "Product"] } },
+            { type: "direct", name: "Older", questions: { k15: ["50", "90"] } }
+        ];
+        expect(competitorsPriceRange(perUnit, undefined, "Product")).toMatchObject({ low: 30, high: 90, names: ["Mill, a piece", "Older"] });
+        expect(competitorsPriceRange(perUnit)).toMatchObject({ low: 30, high: 6000 });
+        const { competitorPriceText } = await import("./choices/CompetitorQuestions");
+        expect(competitorPriceText({ k15: ["30", "80", "Product"] }, "£")).toBe("£30 to £80 per product");
+        expect(competitorPriceText({ k15: ["30", "80"] }, "£")).toBe("£30 to £80");
         // (K16 is kept through saving, as ids; not asked of the status quo.)
         expect(competitorSettle({ k16: ["need-a", "need-a", "need-b"] }, "direct").k16).toEqual(["need-a", "need-b"]);
         expect(competitorSettle({ k16: ["need-a"] }, "status-quo").k16).toBeUndefined();

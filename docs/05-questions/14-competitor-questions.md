@@ -181,10 +181,10 @@ This follows the type rules already built for the text boxes: a substitute has n
 *Built (owner, 2026-11-18 03:08 UTC+2: "Build K15 and P7 now"), as Questions 20, 12.2 proposed.*
 
 - **Where:** the Offerings part, under K1; asked of direct and indirect competitors and substitutes (a substitute: "What does this alternative cost?").
-- **Control:** From and To (`NumberCell`, the organisation's currency in the label). No "per" line and no "Not known yet" tick (owner, 2026-12-09, round 3: removed; an empty range says it is not known).
-- **The "i":** the price range customers see today, From and To in your currency, to help place your own price; Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method* (last).
-- **Saved as:** `k15` [From, To] as typed (an old `k15-unknown` is dropped when the card settles).
-- **Read by:** the Business Plan's competitor table ("What they charge", "£40 to £120"); the export, a "What they charge" line under each competitor's description; the price's "i" on Revenue & Pricing (P7: "Your competitors charge about £40 to £300 for a similar offer", the lowest From to the highest To across the Segment's competitors). Never compared with the founder's own price (the start-up rule).
+- **Control:** From and To (`NumberCell`, the organisation's currency in the label), then **Per** under them (owner, 2026-12-15 08:33 UTC+2, superseding round 3's "no per line": Lumen's mills read £1,500 to £6,000, a whole order, beside a £68 piece): the units an Offering's price is per (`REVENUE_UNITS`, "Other" apart; `competitorPriceUnits`). No "Not known yet" tick (owner, 2026-12-09, round 3: an empty range says it is not known).
+- **The "i":** the price range customers see today, From and To in your currency, and what one price is for, to help place your own price; Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method* (last).
+- **Saved as:** `k15` [From, To, Per] as typed (Per left out while not chosen) (an old `k15-unknown` is dropped when the card settles).
+- **Read by:** the Business Plan's competitor table ("What they charge", "£40 to £120 per product"); the export, a "What they charge" line under each competitor's description; the price's "i" on Revenue & Pricing (P7: "Your competitors charge about £40 to £300 for a similar offer", the lowest From to the highest To across the Segment's competitors), like for like: a range per another unit than the stream's Per is left out, a range typed before Per was asked still counts. Never compared with the founder's own price (the start-up rule).
 
 ### K16. Which of the Profile's needs do they meet?
 

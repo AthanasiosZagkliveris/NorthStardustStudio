@@ -11,6 +11,7 @@ import { PROFILE_QUESTIONS } from "./ProfileQuestions.ts";
 import { SEGMENT_QUESTIONS, type SegmentOption } from "./SegmentQuestions.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
 import { BUSINESS_CHANNEL_CATEGORIES } from "../businessFoundation/channelCategories.ts";
+import { REVENUE_UNITS } from "../financial/revenueStored.ts";
 
 /** One saved answer: question id to the ids chosen. */
 export type CompetitorAnswers = Record<string, string[]>;
@@ -111,7 +112,7 @@ export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = 
     k8: ["Rate each from what their customers say and what you have seen."],
     k9: ["How each change could help or hurt them. The changes and their examples are your Segment's."],
     k10: ["Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text.", "Your ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match."],
-    k15: ["The price range customers see today, From and To in your currency. It helps you place your own price.", "Based on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method."],
+    k15: ["The price range customers see today, From and To in your currency, and what one price is for. It helps you place your own price: only a range per the same unit as your Offering's price is set beside it.", "Based on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method."],
     k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: Osterwalder et al. (2014), Value Proposition Design; Christensen et al. (2016), Know your customers' jobs to be done."]
 };
 
@@ -543,10 +544,26 @@ export function competitorReviewStarts(answers: CompetitorAnswers): string[] {
     ];
 }
 
-/** K15's range as saved: From and To (amounts as typed, "" where not given). (No "Not known yet": owner, 2026-12-09, round 3; an empty range says it.) */
-export function competitorPriceRange(answers: CompetitorAnswers): { from: string; to: string } {
-    const [from = "", to = ""] = answers.k15 ?? [];
-    return { from, to };
+/**
+ * WHAT K15'S PRICE IS FOR (owner, 2026-12-15 08:33 UTC+2, "Do all the above changes": a competitor's range of £1,500 to £6,000 was a whole order beside a
+ * £68 cushion): the same units an Offering's price is per (REVENUE_UNITS), "Other" apart, so a range is only set beside a price per the same unit.
+ */
+export function competitorPriceUnits(): string[] {
+    // (A function, not a list made on loading: the financial lists load after this file in some import orders.)
+    return REVENUE_UNITS.filter(unit => unit !== "Other");
+}
+
+/** K15's range as saved: From, To and Per (as typed, "" where not given). (No "Not known yet": owner, 2026-12-09, round 3; an empty range says it.) */
+export function competitorPriceRange(answers: CompetitorAnswers): { from: string; to: string; per: string } {
+    const [from = "", to = "", per = ""] = answers.k15 ?? [];
+    return { from, to, per: competitorPriceUnits().includes(per) ? per : "" };
+}
+
+/** "£40 to £90 per product": a competitor's range as the documents say it; "" where none is typed. */
+export function competitorPriceText(answers: CompetitorAnswers, symbol: string): string {
+    const price = competitorPriceRange(answers);
+    const said = [price.from, price.to].filter(Boolean).map(amount => symbol + amount).join(" to ");
+    return said && price.per ? said + " per " + price.per.toLowerCase() : said;
 }
 
 /**
@@ -556,8 +573,13 @@ export function competitorPriceRange(answers: CompetitorAnswers): { from: string
  * needs (its "Functional Needs Addressed", by id), only the competitors whose K16 meets at least one of them count; while no competitor of the Segment ticks K16,
  * every one counts (`byNeeds` false). `names` are the competitors counted, for the range's "i".
  */
-export function competitorsPriceRange(competitors: readonly { type: string; name?: string; questions?: CompetitorAnswers }[], needs?: readonly string[]): { low: number; high: number; names: string[]; byNeeds: boolean } | null {
-    const priced = competitors.filter(competitor => competitorAsks(competitor.type, "k15"));
+export function competitorsPriceRange(competitors: readonly { type: string; name?: string; questions?: CompetitorAnswers }[], needs?: readonly string[], unit?: string): { low: number; high: number; names: string[]; byNeeds: boolean } | null {
+    // (LIKE FOR LIKE (owner, 2026-12-15): given the Offering's unit, a range per another unit is left out; a range typed before Per was asked still counts.)
+    const priced = competitors.filter(competitor => competitorAsks(competitor.type, "k15"))
+        .filter(competitor => {
+            const per = competitorPriceRange(competitor.questions ?? {}).per;
+            return !unit || unit === "Other" || per === "" || per === unit;
+        });
     const ticking = priced.some(competitor => (competitor.questions?.k16 ?? []).length > 0);
     const byNeeds = !!needs && needs.length > 0 && ticking;
     const counted = byNeeds ? priced.filter(competitor => (competitor.questions?.k16 ?? []).some(id => needs!.includes(id))) : priced;
@@ -574,11 +596,11 @@ export function competitorSettle(answers: CompetitorAnswers, type: string): Comp
         if (!competitorAsks(type, id)) {
             continue;
         }
-        // (K15: two amounts, From and To, kept as typed; an old "Not known yet" goes.)
+        // (K15: two amounts, From and To, kept as typed, and what they are per; an old "Not known yet" goes.)
         if (id === "k15") {
             const range = competitorPriceRange(answers);
             if (range.from.trim() !== "" || range.to.trim() !== "") {
-                settled.k15 = [range.from, range.to];
+                settled.k15 = range.per ? [range.from, range.to, range.per] : [range.from, range.to];
             }
             continue;
         }
@@ -831,11 +853,10 @@ export function competitorTable(
         const others = competitors.filter((_, other) => other !== at).map(other => other.questions ?? {});
         const openings = competitorOpenings(answers, competitor.type, { profiles: context.profiles, others, reach: context.reach });
         const growth = answers.k4?.[0];
-        const price = competitorPriceRange(answers);
         return [
             label(COMPETITOR_OFFER_OPTIONS, answers.k1?.[0] ?? ""),
-            // (K15: the range they charge, as typed, in the organisation's currency.)
-            price.from || price.to ? [price.from, price.to].filter(Boolean).map(amount => (context.currencySymbol ?? "") + amount).join(" to ") : "",
+            // (K15: the range they charge, as typed, in the organisation's currency, and what it is per.)
+            competitorPriceText(answers, context.currencySymbol ?? ""),
             label(COMPETITOR_REACH_OPTIONS, answers.k2?.[0] ?? ""),
             label(COMPETITOR_SIZE_OPTIONS, answers.k3?.[0] ?? ""),
             // (In words, never "3 of 5": Design 2 s16, "Reading for everyone"; owner, 2026-12-14, the documents compared with real published plans.)

@@ -231,7 +231,7 @@ The app knows how much price matters and how customers pay; it holds no amount: 
 - **Placed (owner, 2026-11-17 07:16: "Yes to all"):** asked on the Competitor card, since it describes the competitor; the Revenue & Pricing section shows it beside the price as a record.
 
 - **Label:** What do they charge for a similar offer?
-- **Control:** an amount range (From, To) in the organisation's currency (no "per" line and no "Not known yet" tick: owner, 2026-12-09, round 3).
+- **Control:** an amount range (From, To) in the organisation's currency, and Per (owner, 2026-12-15, superseding round 3's "no per line"; Questions 14, K15); no "Not known yet" tick (owner, 2026-12-09, round 3). Beside a stream's price only ranges per the same unit count.
 - **"i":**
   - The price range customers see today. It helps you place your own price.
   - Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method*.

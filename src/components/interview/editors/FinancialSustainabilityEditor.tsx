@@ -394,7 +394,7 @@ export default function FinancialSustainabilityEditor({
         // (THE OFFERING'S OWN COMPETITORS (owner, 2026-12-14 07:28 UTC+2: found automatically, "Without adding any extra question"; Questions 20 s12): of the
         // Segment's, those of its kind that meet its needs, each with the Offering of the Segment it is closest to (offeringCompetitors).)
         const matched = competitorsSegment ? offeringCompetitors(competitorsSegment.competitors, competitorsSegment.offerings, stream.offeringId) : { competitors: [], byNeeds: false };
-        const ranged = competitorsPriceRange(matched.competitors);
+        const ranged = competitorsPriceRange(matched.competitors, undefined, stream.unit);
         const competitorsRange = ranged ? { ...ranged, byNeeds: matched.byNeeds } : null;
         const strengths = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.questions?.o4 ?? [];
         // (THE OTHER PRICE FACTORS THE ANSWERS HOLD (owner, 2026-12-14 07:34 UTC+2: "Check, if there are other extra factors that could influence the offering's
