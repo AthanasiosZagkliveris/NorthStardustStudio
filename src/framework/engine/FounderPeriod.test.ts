@@ -213,6 +213,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     the insurance costs and the Back-up Plan's percents came. Where the Sales Come From is a table, a row a customer source with its sales a
     month. No amount changed.
 
+    2026-12-15, a competitor's price says what it is per (Questions 14 K15): the competitor table and export read "£30 to £80 per product"; Lumen's
+    Contract textile mills priced per piece (they were a whole order). The plan and export digests were written again. No amount changed.
+    And again for How Often (the price proposal's P1): Quillfield's DIY AI tools read "per subscription a year". No amount changed.
     2026-12-15, the running costs under HMRC's self-employment headings (SA103F boxes 17 to 30; owner, "Where did you get the groups?"): the profit and
     loss and cash flow lines are named Goods and materials, Staff and subcontractors, Premises, power and insurance and the rest, and a card goes
     under the heading of the group it is filed in (a landlord's rent is Premises, no longer Outsourced services). The digests were written again.

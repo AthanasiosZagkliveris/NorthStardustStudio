@@ -21,8 +21,9 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
-import { competitorPriceUnits, competitorChannelOptions, competitorPriceRange } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorPriceUnits, competitorChannelOptions, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import TextBox from "../../../controls/TextBox.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { labelWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
@@ -167,7 +168,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     value={range[key]}
                     onChange={(event) => {
                         const next = limitedNumberText(event.target.value, range[key], NUMBER_LIMITS.competitorPrice);
-                        write({ ...answers, k15: key === "from" ? [next, range.to] : [range.from, next] });
+                        write({ ...answers, k15: competitorPriceSaved({ ...range, [key]: next }) });
                     }}
                 />
             </> }]} />
@@ -191,9 +192,37 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                         disabled={disabled}
                         value={range.per}
                         placeholder="Unit"
-                        onChange={(next) => write({ ...answers, k15: [range.from, range.to, next] })}
+                        onChange={(next) => write({ ...answers, k15: competitorPriceSaved({ ...range, per: next, often: COMPETITOR_RECURRING_UNITS.includes(next) ? range.often || "month" : "", perOther: next === "Other" ? range.perOther : "" }) })}
                     />
                 ) }]} />
+                {/* (A UNIT OF ITS OWN, NAMED (the price proposal's P2; owner's pick 2026-12-15 09:32 UTC+2): as the stream card's Unit Name, so "square foot" meets
+                    "square foot".) */}
+                {range.per === "Other" && (
+                    <CardBody parts={[{ field: "Unit Name", inline: true, by: "business", control: (
+                        <TextBox
+                            className="interview-input"
+                            aria-label={"Unit name, " + words("k15") + ", " + whose}
+                            placeholder="e.g. square foot"
+                            disabled={disabled}
+                            value={range.perOther}
+                            onChange={(event) => write({ ...answers, k15: competitorPriceSaved({ ...range, perOther: event.target.value }) })}
+                        />
+                    ) }]} />
+                )}
+                {/* (HOW OFTEN (P1): only for a unit paid again and again, as a seat or a subscription is: once, a month or a year.) */}
+                {COMPETITOR_RECURRING_UNITS.includes(range.per) && (
+                    <CardBody parts={[{ field: "How Often", inline: true, by: "business", control: (
+                        <OptionPicker
+                            label={"How often, " + words("k15") + ", " + whose}
+                            hug
+                            options={COMPETITOR_PRICE_OFTEN.map(entry => entry.label)}
+                            disabled={disabled}
+                            value={COMPETITOR_PRICE_OFTEN.find(entry => entry.id === range.often)?.label ?? ""}
+                            placeholder="Select"
+                            onChange={(next) => write({ ...answers, k15: competitorPriceSaved({ ...range, often: COMPETITOR_PRICE_OFTEN.find(entry => entry.label === next)?.id ?? "" }) })}
+                        />
+                    ) }]} />
+                )}
                 </div>
                 {/* (From's cell starts where the Type's does: the card's side labels share one column, the widest of their words (owner, 2026-12-09: "Their
                     cells need alignment"; Design 2 s11, "A card's cells start at one left edge").) */}

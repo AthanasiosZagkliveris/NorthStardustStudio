@@ -11,7 +11,7 @@ import { asList, asMonth, oneOf } from "./period.ts";
 
 export const REVENUE_UNITS = [
     "Product", "Project", "Session", "Participant", "Hour", "Day",
-    "Client", "Licence", "Subscription", "Other"
+    "Client", "Licence", "Subscription", "User", "Order", "Other"
 ] as const;
 
 /**

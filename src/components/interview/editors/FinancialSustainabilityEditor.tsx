@@ -1,3 +1,5 @@
+import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
+import { figureOn } from "../../../framework/engine/legal/LegalFigures.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
 import { priceRange } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
@@ -394,7 +396,12 @@ export default function FinancialSustainabilityEditor({
         // (THE OFFERING'S OWN COMPETITORS (owner, 2026-12-14 07:28 UTC+2: found automatically, "Without adding any extra question"; Questions 20 s12): of the
         // Segment's, those of its kind that meet its needs, each with the Offering of the Segment it is closest to (offeringCompetitors).)
         const matched = competitorsSegment ? offeringCompetitors(competitorsSegment.competitors, competitorsSegment.offerings, stream.offeringId) : { competitors: [], byNeeds: false };
-        const ranged = competitorsPriceRange(matched.competitors, undefined, stream.unit);
+        // (LIKE FOR LIKE (the price proposal's P2 and P5; owner's pick 2026-12-15 09:32 UTC+2): per the same unit and period as this price; where the plan's prices
+        // are without VAT and the Segment is of people, the tax taken off the competitors' prices, which customers see with it.)
+        const taxOff = stored.vatBasis === "excluding" && competitorsSegment && !segmentIsBusiness(competitorsSegment)
+            ? figureOn<number>("consumption-tax-rate", legalEntity.organisation.country, new Date())?.value ?? 0
+            : 0;
+        const ranged = competitorsPriceRange(matched.competitors, undefined, { unit: stream.unit, unitOther: stream.unitOther, frequency: stream.frequency, taxOff });
         const competitorsRange = ranged ? { ...ranged, byNeeds: matched.byNeeds } : null;
         const strengths = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.questions?.o4 ?? [];
         // (THE OTHER PRICE FACTORS THE ANSWERS HOLD (owner, 2026-12-14 07:34 UTC+2: "Check, if there are other extra factors that could influence the offering's
@@ -455,6 +462,9 @@ export default function FinancialSustainabilityEditor({
                                     ? "From the competitors that meet at least one need this Offering meets (" + competitorsRange.names.join(", ") + "): their prices, lowest to highest."
                                     : "From every competitor of the Segment with a price (" + competitorsRange.names.join(", ") + "). Tick which needs each one meets, on its card, and this counts only those that meet this Offering's needs.",
                                 "What customers already pay for these needs: a guide for your price, never a price the app sets.",
+                                ...(competitorsRange.turned ? ["A price a month or a year is turned into this price's period: a year divided by 12, a quarter is 3 months."] : []),
+                                ...(taxOff > 0 ? ["Customers see these prices with VAT; this price is without it, so " + taxOff + "% is taken off theirs to compare like for like."] : []),
+                                ...competitorsRange.left.map(entry => (entry.name || "A competitor") + " is left out: its price is " + entry.why + "."),
                                 "Based on: ICAEW, value-based pricing; Osterwalder et al. (2014), Value Proposition Design."
                             ]} />
                         </InfoText>
