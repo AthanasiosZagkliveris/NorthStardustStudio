@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,566 tests in 248 files.**
+**2,568 tests in 248 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,076 | 110 |
-| [Business rules](#business-rules-every-test) | 1,007 | 82 |
+| [Business rules](#business-rules-every-test) | 1,009 | 82 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1932,7 +1932,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-82 files, 1,007 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+82 files, 1,009 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 470 tests)
 
@@ -2718,9 +2718,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
 
-### src/framework/engine/businessDocuments/ (1 file, 19 tests)
+### src/framework/engine/businessDocuments/ (1 file, 21 tests)
 
-#### documentsAsTyped.test.ts (19)
+#### documentsAsTyped.test.ts (21)
 
 - **the documents print what the app holds** (5)
   - Lumen & Loom Studio: typed names keep their capitals
@@ -2728,7 +2728,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: each Offering's price as typed is in every row that prices it
   - Quillfield Automation: each Offering's price as typed is in every row that prices it
   - the check finds a changed name and a hidden price (it is not run on nothing)
-- **each figure says what it counts** (14)
+- **each figure says what it counts** (16)
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
@@ -2743,6 +2743,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Business Plan's Financial Documents part opens with the key figures, the same as the Funding Request's (Lumen)
   - the Funding Request says what funders check, and the documents a lender also asks for (Questions 20 s21, the funding doc s9)
   - the One-Page Summary tells the plan's story in its own words and figures: problem, offer, competition, milestones, team, figures, the ask (Questions 20 s26)
+  - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
+  - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
 ### src/framework/engine/capability/ (1 file, 6 tests)
 

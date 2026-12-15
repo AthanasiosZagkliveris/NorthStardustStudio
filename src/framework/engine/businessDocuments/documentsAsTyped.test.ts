@@ -199,7 +199,11 @@ describe("each figure says what it counts", () => {
 
     test("the Canvas keeps a few short items a block: channels and partners by kind, the founders' pay as one cost (Lumen)", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
-        expect(documents).toContain("Social Media: Instagram, Pinterest, TikTok, YouTube, Substack, LinkedIn");
+        // (Each kind its first three channels and how many more; a payment channel is not a channel; the key resources the equipment, first five.)
+        expect(documents).toContain("Social Media: Instagram, Pinterest, TikTok and 3 more");
+        expect(documents).not.toContain("Direct Payment: Card");
+        expect(documents).toContain("Physical: 8-shaft floor looms; Frame looms for workshops");
+        expect(documents).not.toMatch(/Physical: [^\n]*(Liability insurance|Fibre broadband)/);
         expect(documents).toContain("Founders' pay (£6,102 a month)");
         expect(documents).toContain("Costs of each sale: £35 per product (Homeware Collection)");
         expect(documents).not.toContain("Instagram (Social Media)");
@@ -240,6 +244,29 @@ describe("each figure says what it counts", () => {
         expect(summary).toContain("is seeking £26,000 of additional funding towards a funding gap of £20,963.");
         expect(summary).toContain("### Use of Funds");
         expect(summary).toMatch(/^\| Founder \| Ownership \|/m);
+    });
+
+    test("the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never \"4 of 5\" (Questions 20 s9)", () => {
+        for (const example of [lumenText, quillfieldText]) {
+            const plan = new MarkdownExporter().toMarkdown(documentsOf(JSON.parse(example) as Example).sessions.business, "Foundation", businessPlan(documentsOf(JSON.parse(example) as Example).sessions));
+            const market = plan.slice(plan.indexOf("## 3. Market Analysis"), plan.indexOf("## 4. "));
+            const known = market.split("#### What we know of them").slice(1).map(part => part.split("####")[0]).join("\n");
+            expect(known).not.toMatch(/\?:/);
+            expect(known).not.toMatch(/\d of 5/);
+        }
+        const { sessions } = documentsOf(JSON.parse(lumenText) as Example);
+        expect(new MarkdownExporter().toMarkdown(sessions.business, "Foundation", businessPlan(sessions))).toContain("- Household income: Above the median");
+    });
+
+    test("the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)", () => {
+        const { sessions } = documentsOf(JSON.parse(lumenText) as Example);
+        const plan = new MarkdownExporter().toMarkdown(sessions.business, "Foundation", businessPlan(sessions));
+        expect(plan).toContain("- Liability insurance: £360 annually");
+        expect(plan).toMatch(/^\| 1\.1\.1 Close the funding gap \| Apr 2025 – Oct 2025, Short term \|/m);
+        expect(plan).toContain("### Back-up Plan");
+        expect(plan).toContain("The cash falls £274 short in Jul 2025, the funding sought counted.");
+        expect(plan).toContain("lowest point £20,978 below zero");
+        expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });
 
 });

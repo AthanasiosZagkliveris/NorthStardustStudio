@@ -838,7 +838,8 @@ export function competitorTable(
             price.from || price.to ? [price.from, price.to].filter(Boolean).map(amount => (context.currencySymbol ?? "") + amount).join(" to ") : "",
             label(COMPETITOR_REACH_OPTIONS, answers.k2?.[0] ?? ""),
             label(COMPETITOR_SIZE_OPTIONS, answers.k3?.[0] ?? ""),
-            growth ? growth + " of 5 (" + COMPETITOR_RATINGS.k4.low + " to " + COMPETITOR_RATINGS.k4.high + ")" : "",
+            // (In words, never "3 of 5": Design 2 s16, "Reading for everyone"; owner, 2026-12-14, the documents compared with real published plans.)
+            growth ? (["Declining", "Slightly declining", "Steady", "Slightly growing", "Growing"][Number(growth) - 1] ?? "") : "",
             (answers.k5 ?? []).map(id => label(COMPETITOR_CHANNEL_OPTIONS, id)).filter(Boolean).join("; "),
             Object.entries(competitorRatings(answers, "k6")).filter(([, point]) => point !== undefined)
                 .map(([id, point]) => (label(REVIEW_PLATFORMS, id) || competitorOthers(answers, "k6")[Number(id.replace(/^other-/, ""))]?.trim() || "Another platform") + ", " + point + " of 5").join("; "),

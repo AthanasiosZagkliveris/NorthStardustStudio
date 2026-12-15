@@ -7,7 +7,7 @@ import { OFFERING_QUESTIONS, offeringAnswerLines, offeringOptions } from "../cho
 import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { offeringRelationshipsFor } from "../JourneySuggestions.ts";
 import { activitiesLine, positioningDocumentTitle } from "../ActivityClassification.ts";
-import { segmentAnswerLines, segmentBoxAnswered } from "../choices/SegmentQuestions.ts";
+import { segmentDocumentLines, segmentBoxAnswered } from "../choices/SegmentQuestions.ts";
 import { segmentContextFor, segmentIdentityOf, segmentIsBusiness, settledSegmentAnswers } from "../SegmentContext.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, offeringContextOf } from "../answers/EffectiveAnswers.ts";
 import { profilePersona } from "../choices/ProfileQuestions.ts";
@@ -17,7 +17,7 @@ import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERIN
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { demandBasis, details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
-import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare } from "../financial/FinancialModel.ts";
+import { whatItWouldTake, COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare } from "../financial/FinancialModel.ts";
 import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
@@ -197,7 +197,7 @@ function marketBlocks(f: Foundation): ExportBlock[] {
         ...labelled(positioningDocumentTitle(f.stage), text(f.definition.positioning)),
         ...f.segments.flatMap((segment, index) => [
             heading("Segment " + (index + 1) + ": " + (segment.name.trim() || "Unnamed segment")),
-            ...titled2("What we know of them", details(segmentAnswerLines(settledSegmentAnswers(segment, f.legalEntity.organisation), segmentContextFor(segmentIdentityOf(f.legalEntity.organisation, f.stage), segmentIsBusiness(segment))).map(line => [line.label, line.value]))),
+            ...titled2("What we know of them", details(segmentDocumentLines(settledSegmentAnswers(segment, f.legalEntity.organisation), segmentContextFor(segmentIdentityOf(f.legalEntity.organisation, f.stage), segmentIsBusiness(segment))).map(line => [line.label, line.value]))),
             // A Segment with an end user (Proxy or Dual-Intent): the goals, challenges and needs are the end user's (Questions 13, 2.1).
             // (Each Profile in a sentence first, its persona: profilePersona; owner, 2026-11-17.)
             ...titled2("Customer Profiles", [...list(segment.profiles.map(profile => profilePersona(profile.name, effectiveProfileAnswers(profile, segment, segmentIdentityOf(f.legalEntity.organisation, f.stage)))).filter(Boolean)), ...table(segmentContextFor(segmentIdentityOf(f.legalEntity.organisation), segmentIsBusiness(segment)).endsUser ? ["Profile", "End user's goals", "End user's challenges", "End user's needs"] : ["Profile", "Goals", "Challenges", "Needs"], segment.profiles.map(profile => [
@@ -402,6 +402,10 @@ function operationsBlocks(f: Foundation): ExportBlock[] {
             .map(person => person.name.trim() + (text(person.description) ? ": " + text(person.description) : "")))),
         // Tax and legal registrations: part of operating, as Start Up Loans has it.
         ...titled("Licences and Registrations", list(licenceItems(f))),
+        // INSURANCE, its cost and how often (Start Up Loans' template asks each policy and its cost; owner, 2026-12-14, the documents compared with real
+        // published plans): each insurance card, as the costs hold it.
+        ...titled("Insurance", list(f.lines.filter(line => line.groupId === "insurances" && line.name.trim()).map(line =>
+            costName(f, line) + ": " + costAmountShown(line, f.format) + " " + (COST_FREQUENCIES.find(entry => entry.id === line.frequency)?.label ?? line.frequency).toLowerCase()))),
         ...capacity
     ];
 }
@@ -521,6 +525,14 @@ function strategyBlocks(f: Foundation): ExportBlock[] {
         f.legalEntity.founders.find(founder => founder.id === strategyObjectiveOwnerId(objective, founderIds))?.name ?? "";
     const range = (value: { start: StrategyMonthValue; end: StrategyMonthValue }) =>
         [monthName(value.start), monthName(value.end)].filter(Boolean).join(" – ");
+    // THE TERM OF AN OBJECTIVE (Start Up Loans' template: short term this year, medium term 1 to 2 years, long term 3 years or more; owner, 2026-12-14, the
+    // documents compared with real published plans): from the plan's first month to the month it is due by.
+    const startYear = Number(f.financial.planStart.year), startMonth = Number(f.financial.planStart.month);
+    const term = (value: { start: StrategyMonthValue; end: StrategyMonthValue }) => {
+        const due = value.end.year ? value.end : value.start;
+        const months = (Number(due.year) - startYear) * 12 + (Number(due.month) - startMonth) + 1;
+        return !due.year || !Number.isFinite(months) ? "" : months <= 12 ? "Short term" : months <= 24 ? "Medium term" : "Long term";
+    };
     const bullets = bulletCell;
     // (Opportunities and Threats as the Strategy page shows them: the market's starts while a quadrant was never edited; swotStartsOf.)
     const shown = swotShownOf(f);
@@ -554,7 +566,7 @@ function strategyBlocks(f: Foundation): ExportBlock[] {
                         : paragraph((themeIndex + 1) + "." + (goalIndex + 1) + " " + (goal.name || "Unnamed goal"))),
                     ...table(["Objective", "When", "Responsible", "Description", "Initiatives"], goal.objectives.map((objective, objectiveIndex) => [
                         (themeIndex + 1) + "." + (goalIndex + 1) + "." + (objectiveIndex + 1) + " " + objective.name,
-                        range(objective.period),
+                        [range(objective.period), term(objective.period)].filter(Boolean).join(", "),
                         owner(objective),
                         objective.description,
                         bullets(objective.initiatives)
@@ -604,7 +616,35 @@ function riskBlocks(f: Foundation): ExportBlock[] {
     return [
         ...titled("Internal Weaknesses", list((shown.weaknesses ?? []).map(text).filter(Boolean))),
         ...titled("External Threats", list((shown.threats ?? []).map(text).filter(Boolean))),
-        ...titled("Financial Signals", list(signals.map(signal => signal.title + ": " + signal.text)))
+        ...titled("Financial Signals", list(signals.map(signal => signal.title + ": " + signal.text))),
+        ...titled("Back-up Plan", backUpLines(f))
+    ];
+}
+
+/**
+ * THE BACK-UP PLAN IN WORDS (Start Up Loans' template asks how the repayments are met if something goes wrong; owner, 2026-12-14, the documents compared
+ * with real published plans): what the plan can take, or the smallest single change that keeps the cash above zero, from the same search as the Costs
+ * dialog (whatItWouldTake, the funding sought counted). The cases themselves are the Financial Plan's Stress Test.
+ */
+function backUpLines(f: Foundation): ExportBlock[] {
+    const take = whatItWouldTake(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format);
+    const months = (count: number) => count + (count === 1 ? " month" : " months");
+    if (take.holds && take.room) {
+        return list([
+            ...(take.room.sales > 0 ? ["The cash stays above zero with sales up to " + take.room.sales + "% lower."] : []),
+            ...(take.room.later > 0 ? ["Or with the first sales up to " + months(take.room.later) + " later."] : []),
+            ...(take.room.costs > 0 ? ["Or with costs up to " + take.room.costs + "% higher."] : [])
+        ]);
+    }
+    const levers = [
+        ...(take.prices !== null ? ["prices " + take.prices + "% higher"] : []),
+        ...(take.sales !== null ? ["sales " + take.sales + "% higher"] : []),
+        ...(take.costs !== null ? ["costs " + take.costs + "% lower"] : []),
+        ...(take.earlier !== null ? ["the first sales " + months(take.earlier) + " earlier"] : [])
+    ];
+    return levers.length === 0 ? [] : [
+        ...paragraph("The cash falls " + f.format(take.shortfall) + " short in " + take.shortBy + ", the funding sought counted. Any one of these keeps it above zero:"),
+        ...list(levers.map(lever => lever.charAt(0).toUpperCase() + lever.slice(1) + "."))
     ];
 }
 
