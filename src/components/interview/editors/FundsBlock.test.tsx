@@ -12,6 +12,7 @@ function render(ui: Parameters<typeof renderBase>[0], options?: Parameters<typeo
 }
 
 import FinancialFoundationEditor from "./FinancialFoundationEditor";
+import FinancialSustainabilityEditor from "./FinancialSustainabilityEditor";
 import { asBusinessCapabilityValue, asLegalEntityValue, createBusinessResourceSlot } from "../../../framework/engine/answers/AnswerUtils";
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines";
 import { launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds";
@@ -333,7 +334,6 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
         const legalEntity = asLegalEntityValue(identity.find(response => response.sectionNumber === 3)?.value);
         const cheap = { ...typed, streams: typed.streams.map(stream => stream.id === "stream-lky54am1" ? { ...stream, price: "180" } : stream) };
         const written: unknown[] = [];
-        const { default: FinancialSustainabilityEditor } = await import("./FinancialSustainabilityEditor");
         render(
             <FinancialSustainabilityEditor
                 value={cheap}
