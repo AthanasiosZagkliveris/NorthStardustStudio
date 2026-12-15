@@ -16,7 +16,7 @@ import { WEEKS_PER_MONTH, demandResult, founderMonthlySalary, founderWorkingHour
 import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_JOURNEY_STAGES, BUSINESS_COMPETITOR_TYPES, relationshipTypeLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_RESOURCE_STATUSES, BUSINESS_WORKSPACE_KINDS, isCostingStatus, type BusinessPartnerValue, type ExportBlock, type LegalEntityValue, type StrategyMonthValue, asFoundersProfileValue, type StrategyMetricValue, founderProfileHasText, founderProfileOf, founderProfiles, founderSkillLines, strategyObjectiveOwnerId, workspaceCardName } from "../answers/AnswerUtils.ts";
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
-import { demandBasis, details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
+import { details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
 import { whatItWouldTake, COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare } from "../financial/FinancialModel.ts";
 import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
@@ -322,19 +322,26 @@ function marketingBlocks(f: Foundation): ExportBlock[] {
         priceShown(entry.price ?? 0, deliveryShare(entry.stream), f.format),
         f.format(entry.revenue)
     ]);
-    const forecast = Object.entries(f.engagement.demand).filter(([, entry]) => hasDemand(entry)).map(([offeringId, entry]) => {
+    // WHERE THE SALES COME FROM, A ROW EACH (owner, 2026-12-14, the documents compared with real published plans: Start Up Loans' template asks each key
+    // promotional activity with its expected results): each Offering's customer sources that bring sales, the sales a month each brings, and what it is
+    // based on (the founder's note, else the working); the Offering's own assumptions under the table.
+    const sourceRows = Object.entries(f.engagement.demand).filter(([, entry]) => hasDemand(entry)).flatMap(([offeringId, entry]) => {
         const result = demandResult(entry);
-        const bringing = result.sources.filter(source => source.expected !== null && source.expected > 0);
-        const basis = demandBasis({ ...result, sources: bringing }, entry.assumptions);
-        return (offeringName(f.foundationValue, offeringId) || "An Offering") + ": " +
-            (result.expected === null ? "demand not yet estimated." : bringing.map(source => source.label + ": " + source.working + ".").join(" ")) +
-            (basis ? " " + basis : "");
+        const name = offeringName(f.foundationValue, offeringId) || "An Offering";
+        return result.expected === null
+            ? [[name, "Not yet estimated", "", ""]]
+            : result.sources.filter(source => source.expected !== null && source.expected > 0).map(source => [
+                name, source.label, String(Math.round((source.expected ?? 0) * 10) / 10), text(source.basis) || source.working
+            ]);
     });
+    const assumptions = Object.entries(f.engagement.demand).filter(([, entry]) => hasDemand(entry) && text(entry.assumptions))
+        .map(([offeringId, entry]) => (offeringName(f.foundationValue, offeringId) || "An Offering") + ": " + text(entry.assumptions));
+    const forecast = sourceRows.length > 0 ? [...table(["Offering", "Where the sales come from", "Sales a month", "Based on"], sourceRows), ...list(assumptions)] : [];
     return [
         ...bySegment,
         ...(salesRows.length > 0 || forecast.length > 0 ? [heading("Expected Sales")] : []),
         ...table(["Offering", "Sales a month", "Price", "Revenue a month"], salesRows),
-        ...(forecast.length > 0 ? [heading("How the Sales Are Worked Out", 2), ...list(forecast)] : []),
+        ...(forecast.length > 0 ? [heading("Where the Sales Come From", 2), ...forecast] : []),
         ...brandVoiceBlocks(f)
     ];
 }

@@ -210,7 +210,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     short name ("Household income: Above the median"), never the app's question or "4 of 5", and the competitor table's Growing in words ("Slightly
     growing"); Operations lists the Insurance with its cost; each Objective says its term (short, medium, long); Risks ends with a Back-up Plan in
     words (whatItWouldTake); the Runway signal says "£X below zero", never "-£X". The plan digests were written again; the ratings' points went and
-    the insurance costs and the Back-up Plan's percents came. No amount changed.
+    the insurance costs and the Back-up Plan's percents came. Where the Sales Come From is a table, a row a customer source with its sales a
+    month. No amount changed.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

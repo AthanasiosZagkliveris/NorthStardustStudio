@@ -162,7 +162,9 @@ describe("each figure says what it counts", () => {
             // The same Offering, price and sales in Each Offering's Economics.
             expect(documents).toMatch(new RegExp("\\| " + escape(offering) + " \\| " + escape(price) + " \\|.*\\| " + escape(count) + " \\|"));
         });
-        expect(sales).toContain("#### How the Sales Are Worked Out");
+        // (Where the sales come from, a row a source with its sales a month: Start Up Loans' template, each activity with its expected results.)
+        expect(sales).toContain("#### Where the Sales Come From");
+        expect(sales).toMatch(/^\| Offering \| Where the sales come from \| Sales a month \| Based on \|/m);
     });
 
 
