@@ -1444,6 +1444,12 @@
     .section-tile-dialog .section-tile > .section-tile-title {
         font-size: var(--font-small);
     }
+
+    /* (A card tile's band one height with them, two rows and 12px, as a category tile's (rule table `dialog-tile-band-two-rows`): at the small step its words'
+       rows no longer set it, 47 and 48px side by side.) */
+    .section-tile-dialog:not([data-title-symbols]) .section-tile.card-tile:not([data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
+        height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
+    }
 }
 
 /* (A THIRD ROW, EVERY BAND OF THE DIALOG WITH IT (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; Design 2 s8, "Tile anatomy": a
