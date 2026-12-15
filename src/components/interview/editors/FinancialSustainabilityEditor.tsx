@@ -19,7 +19,7 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
-import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createRevenueStream, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
@@ -30,6 +30,8 @@ import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/numberInput.ts";
 import OneLabelColumn from "../cards/OneLabelColumn.tsx";
+import MilestoneRows, { MilestoneValues } from "../cards/MilestoneRows.tsx";
+import { PlanPercentCell, PlanTotalRow } from "../cards/PlanParts.tsx";
 
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { type OpenPage } from "../tiles/jumpTo.ts";
@@ -277,7 +279,8 @@ export default function FinancialSustainabilityEditor({
         current: string,
         onNext: (next: string) => void,
         placeholder?: string,
-        info?: InfoPoint[]
+        info?: InfoPoint[],
+        readOnly?: boolean
     ) {
         return (
             <CardBody parts={[{ field: labelWithCurrency(label, currency), info: info, inline: true, by: "business", control: <>
@@ -287,6 +290,7 @@ export default function FinancialSustainabilityEditor({
                         aria-label={nameWithCurrency(ariaLabel, currency)}
                         placeholder={placeholder}
                         disabled={disabled}
+                        readOnly={readOnly}
                         value={current}
                         onChange={(event) => onNext(limitedNumberText(event.target.value, current, NUMBER_LIMITS.cardMoney))}
                     />
@@ -420,6 +424,22 @@ export default function FinancialSustainabilityEditor({
             ...(matched.competitors.some(competitor => (competitor.questions?.["k9-rating"] ?? []).some(entry => entry === "economy:1" || entry === "economy:2")) ? ["The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely."] : []),
             ...(stored.vatBasis === "excluding" ? ["Its prices here are without VAT; competitors usually show consumers prices with VAT."] : [])
         ];
+        const options = stream.options ?? [];
+        // (An option's change keeps the stream's price their average; down to one option, the options go and its price is the price: one price, as before.)
+        const setOptions = (next: PriceOption[]) => {
+            if (next.length < 2) {
+                changeStream(stream.id, { options: undefined, price: next[0]?.price ?? stream.price });
+                return;
+            }
+            const average = optionsAverage(next);
+            changeStream(stream.id, { options: next, price: average === null ? stream.price : String(average) });
+        };
+        // (AN OPTION'S OWN COMPETITOR LINE (P4): where its price stands against what competitors charge per the same unit.)
+        const optionLines = competitorsRange ? options.filter(option => parseAmount(option.price) !== null).map(option => {
+            const price = parseAmount(option.price) ?? 0;
+            const where = price < competitorsRange.low ? "below what competitors charge" : price > competitorsRange.high ? "above what competitors charge" : "within what competitors charge";
+            return (option.name.trim() || "An option") + ", " + format(price) + ": " + where + ".";
+        }) : [];
         const groups: { key: string; title: string; info?: InfoPoint[]; body: ReactNode }[] = [
             {
                 key: "price", title: "Price", info: STREAM_HELP.price,
@@ -444,8 +464,12 @@ export default function FinancialSustainabilityEditor({
 
                     {/* (THE LABELS ON ONE ROW (owner, 2026-12-10: "The labels should fit in a single row"): the card's label column is its widest label and "i".) */}
                     <OneLabelColumn labels={STREAM_LABELS} />
+                    {/* (PRICE OPTIONS (the price proposal's P4; owner's pick 2026-12-15 09:32 UTC+2): with options, the Price is their average by share, worked
+                        out, never typed; its "i" says so.) */}
                     {moneyInput("Price", what + " price", stream.price,
-                        (next) => changeStream(stream.id, { price: next }), "0")}
+                        (next) => changeStream(stream.id, { price: next }), "0",
+                        options.length > 0 ? ["The average of its price options, each by its share of the sales: every figure of the plan reads this one price."] : undefined,
+                        options.length > 0)}
                     {listPicker("Per", what + " unit", REVENUE_UNITS, stream.unit,
                         (next) => changeStream(stream.id, { unit: next }), "Unit", undefined, true)}
 
@@ -453,6 +477,56 @@ export default function FinancialSustainabilityEditor({
                         (next) => changeStream(stream.id, { unitOther: next }), undefined, undefined, true)}
 
                 </div>
+
+                {options.length > 0
+                    ? (
+                        <div className="financial-funding-wide">
+                            <div className="financial-schedule">
+                                {/* THE OPTIONS ON THE PAYMENT PLAN'S MILESTONE ROWS (owner, 2026-12-09: "milestones have already a layout"): its name with the "+"
+                                    or the x, then its price and its share of the sales in the plan's amount and percent columns; the Total under the shares. */}
+                                <MilestoneRows
+                                    what={what}
+                                    noun="price option"
+                                    rows={options.map(option => ({ ...option, title: option.name }))}
+                                    placeholder="An option, e.g. Starter"
+                                    disabled={disabled}
+                                    maxRows={MAX_PRICE_OPTIONS}
+                                    onTitle={(id, name) => setOptions(options.map(option => option.id === id ? { ...option, name: name.slice(0, 40) } : option))}
+                                    onAdd={() => setOptions([...options, createPriceOption()])}
+                                    onRemove={(id) => setOptions(options.filter(option => option.id !== id))}
+                                    values={(option, label) => (
+                                        <MilestoneValues key={option.id + ":values"}>
+                                            <NumberCell
+                                                limits={NUMBER_LIMITS.cardMoney}
+                                                className="business-capability-plan-amount"
+                                                aria-label={nameWithCurrency(label + " price", currency)}
+                                                placeholder="0"
+                                                disabled={disabled}
+                                                value={option.price}
+                                                onChange={(event) => setOptions(options.map(entry => entry.id === option.id
+                                                    ? { ...entry, price: limitedNumberText(event.target.value, option.price, NUMBER_LIMITS.cardMoney) } : entry))}
+                                            />
+                                            <PlanPercentCell
+                                                label={label + " share of the sales"}
+                                                value={option.share}
+                                                disabled={disabled}
+                                                onPercent={(share) => setOptions(options.map(entry => entry.id === option.id ? { ...entry, share } : entry))}
+                                            />
+                                            <span aria-hidden="true" />
+                                        </MilestoneValues>
+                                    )}
+                                />
+                                <PlanTotalRow sum={options.reduce((sum, option) => sum + (Number.parseFloat(option.share) || 0), 0)} numbered />
+                            </div>
+                        </div>
+                    )
+                    : (
+                        <BusinessAddButton
+                            label="Price Option"
+                            disabled={disabled}
+                            onAdd={() => setOptions([{ ...createPriceOption(), price: stream.price, share: "100" }, createPriceOption()])}
+                        />
+                    )}
 
                 {competitorsRange && (
                     <p className="financial-muted financial-inline-note">
@@ -470,6 +544,9 @@ export default function FinancialSustainabilityEditor({
                         </InfoText>
                     </p>
                 )}
+                {optionLines.map(line => (
+                    <p className="financial-muted financial-inline-note" key={line}>{line}</p>
+                ))}
 
                 {/* How customers buy is said once, on Customer
                     Engagement; a charge that disagrees counts the

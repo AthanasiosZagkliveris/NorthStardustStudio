@@ -118,6 +118,45 @@ export interface RevenueStreamValue {
     /** Split / milestone: percent paid at the start. */
     firstPercent: string;
     description: string;
+    /**
+     * PRICE OPTIONS (the price proposal's P4; owner's pick 2026-12-15 09:32 UTC+2): up to three prices for one Offering, each a name, a price and its share of
+     * the sales (Starter 70%, Pro 30%; a first visit and a follow-up). Where any is given, the stream's price is their average by share (`optionsAverage`),
+     * so every figure reads one price. Absent: one price, as before.
+     */
+    options?: PriceOption[];
+}
+
+export interface PriceOption {
+    id: string;
+    name: string;
+    price: string;
+    /** Its share of the sales, in percent. */
+    share: string;
+}
+
+/** The most price options one Offering holds. */
+export const MAX_PRICE_OPTIONS = 3;
+
+export function createPriceOption(): PriceOption {
+    return { id: randomId("option"), name: "", price: "", share: "" };
+}
+
+/** The options' price, weighted by their shares (out of the shares given); null while no option has both a price and a share. */
+export function optionsAverage(options: readonly PriceOption[]): number | null {
+    const priced = options.map(option => ({ price: Number.parseFloat(option.price.replace(/,/g, "")), share: Number.parseFloat(option.share) }))
+        .filter(option => Number.isFinite(option.price) && option.price >= 0 && Number.isFinite(option.share) && option.share > 0);
+    const shares = priced.reduce((sum, option) => sum + option.share, 0);
+    return shares > 0 ? Math.round(priced.reduce((sum, option) => sum + option.price * option.share, 0) / shares * 100) / 100 : null;
+}
+
+/** The options in words, for the documents: "Starter £8.00 for 70% of the sales, Pro £14.00 for 30%". Empty without two options priced. */
+export function optionsSentence(options: readonly PriceOption[] | undefined, format: (amount: number) => string): string {
+    const priced = (options ?? []).filter(option => Number.isFinite(Number.parseFloat(option.price.replace(/,/g, ""))));
+    if (priced.length < 2) {
+        return "";
+    }
+    return priced.map((option, at) => (option.name.trim() || "An option") + " " + format(Number.parseFloat(option.price.replace(/,/g, "")))
+        + " for " + (Number.parseFloat(option.share) || 0) + "%" + (at === 0 ? " of the sales" : "")).join(", ");
 }
 
 export interface FinancialSustainabilityValue {
@@ -194,7 +233,14 @@ export function asFinancialSustainabilityValue(value: unknown): FinancialSustain
                 paymentTiming: oneOf(row.paymentTiming, TIMING_IDS, ""),
                 paymentDelay: asText(row.paymentDelay),
                 firstPercent: asText(row.firstPercent),
-                description: asText(row.description)
+                description: asText(row.description),
+                ...(() => {
+                    const options = asList(row.options).slice(0, MAX_PRICE_OPTIONS).map(item => {
+                        const part = asObject(item);
+                        return { id: asText(part.id) || randomId("option"), name: asText(part.name), price: asText(part.price), share: asText(part.share) };
+                    });
+                    return options.length > 0 ? { options } : {};
+                })()
             };
         })
     };

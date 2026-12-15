@@ -1,7 +1,7 @@
 import { workspacesOf } from "../answers/AnswerUtils.ts";
 import { describe, expect, test } from "vitest";
 import { asBusinessCapabilityValue, asLegalEntityValue, brandInventorySectionsEmpty, strategyFoundationSectionsEmpty, legalEntitySectionsEmpty, legalEntityTotalCapital, legalEntityTotalOwnership, resourceUnitCount, titleWithPeriod } from "../answers/AnswerUtils.ts";
-import { asFinancialFoundationValue, breakEvenInputs, consolidateCosts, costSchedule, createFundingSource, createRevenueStream, financialPlanPeriod, offeringCosts, financialPosition, similarCostNames, fundingStanding, loanSchedule, monthlyPrice, numberAsText, parsePercent, parseAmount, planMonth, streamVolumes, type CostSources, type FinancialFoundationValue } from "./FinancialModel.ts";
+import { asFinancialSustainabilityValue, optionsAverage, optionsSentence, asFinancialFoundationValue, breakEvenInputs, consolidateCosts, costSchedule, createFundingSource, createRevenueStream, financialPlanPeriod, offeringCosts, financialPosition, similarCostNames, fundingStanding, loanSchedule, monthlyPrice, numberAsText, parsePercent, parseAmount, planMonth, streamVolumes, type CostSources, type FinancialFoundationValue } from "./FinancialModel.ts";
 import { createOwnCost } from "../../../test/financialTestUtils.ts";
 
 const START = { month: "01", year: "2027" };
@@ -522,5 +522,28 @@ describe("the financial plan's months in the Financial pages' titles", () => {
     test("say nothing until a Plan Start is chosen", () => {
         expect(titleWithPeriod("Sustainability MM/YY - MM/YY", financialPlanPeriod(undefined)))
             .toBe("Sustainability");
+    });
+});
+
+describe("price options (Questions 20 s29)", () => {
+
+    const option = (name: string, price: string, share: string) => ({ id: name, name, price, share });
+
+    test("their average weighs each price by its share, out of the shares given", () => {
+        expect(optionsAverage([option("Starter", "8", "70"), option("Pro", "14", "30")])).toBe(9.8);
+        expect(optionsAverage([option("First visit", "80", "30"), option("Follow-up", "65", "40")])).toBe(71.43);
+        expect(optionsAverage([option("A", "", "50"), option("B", "10", "0")])).toBeNull();
+    });
+
+    test("are kept on a stream, three at most, and dropped when there are none", () => {
+        const kept = asFinancialSustainabilityValue({ streams: [{ offeringId: "o", options: [option("A", "1", "25"), option("B", "2", "25"), option("C", "3", "25"), option("D", "4", "25")] }] });
+        expect(kept.streams[0].options?.map(entry => entry.name)).toEqual(["A", "B", "C"]);
+        expect("options" in asFinancialSustainabilityValue({ streams: [{ offeringId: "o" }] }).streams[0]).toBe(false);
+    });
+
+    test("read in words in the documents", () => {
+        expect(optionsSentence([option("Starter", "8", "70"), option("Pro", "14", "30")], amount => "£" + amount.toFixed(2)))
+            .toBe("Starter £8.00 for 70% of the sales, Pro £14.00 for 30%");
+        expect(optionsSentence([option("Starter", "8", "100")], String)).toBe("");
     });
 });
