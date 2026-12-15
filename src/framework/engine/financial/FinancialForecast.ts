@@ -166,70 +166,119 @@ function assetOf(line: CostLine): "equipment" | "deposit" | "" {
 }
 
 /**
- * The expense lines, by nature (IFRS for SMEs 5.11): what a cost is,
- * not which page recorded it. In the order they are listed.
+ * THE EXPENSE LINES, by what the money buys (IFRS for SMEs 5.11, by nature), under the headings HMRC's self-employment form uses for allowable expenses
+ * (SA103F, boxes 17 to 30; GOV.UK, Expenses if you're self-employed): owner, 2026-12-15 07:31 UTC+2, "Where did you get the groups?". The IRS Schedule C
+ * lines group the same costs alike. Loan interest (box 25) and depreciation (box 29) are the forecast's own lines. In the form's order.
  */
 const EXPENSE_NATURES = [
-    "Salaries",
-    "Premises",
-    "Utilities",
-    "Software and digital services",
-    "Marketing and sales",
+    "Goods and materials",
+    "Staff and subcontractors",
+    "Travel and vehicles",
+    "Premises, power and insurance",
+    "Repairs and maintenance",
+    "Phone, office and software",
+    "Advertising and marketing",
+    "Bank and payment charges",
     "Professional fees",
-    "Insurance",
-    "Registration and licence fees",
-    "Equipment hire and maintenance",
-    "Delivery tools and supplies",
-    "Outsourced services",
-    "Other expenses"
+    "Other business expenses"
 ] as const;
 
 type ExpenseNature = typeof EXPENSE_NATURES[number];
 
+/** Where a card is filed (its group on Page 3) → the heading, where the group says it. */
+const NATURE_OF_GROUP: Readonly<Record<string, ExpenseNature>> = {
+    "materials": "Goods and materials", "materials-stock": "Goods and materials", "producers-wholesalers": "Goods and materials",
+    "admin-team": "Staff and subcontractors", "delivery-team": "Staff and subcontractors", "hr": "Staff and subcontractors", "contractors-advisers": "Staff and subcontractors",
+    "vehicles": "Travel and vehicles", "company-vehicles": "Travel and vehicles", "vehicle-running-costs": "Travel and vehicles", "delivery-vehicles": "Travel and vehicles",
+    "delivery-running-costs": "Travel and vehicles", "tickets-trips": "Travel and vehicles",
+    "workspace": "Premises, power and insurance", "premises": "Premises, power and insurance", "premises-utilities": "Premises, power and insurance",
+    "utilities": "Premises, power and insurance", "process-utilities": "Premises, power and insurance", "workshop-storage": "Premises, power and insurance",
+    "property-vehicles-facilities": "Premises, power and insurance", "landlords-leasing-warehouses": "Premises, power and insurance", "insurances": "Premises, power and insurance",
+    "technical-support": "Repairs and maintenance",
+    "software-web": "Phone, office and software", "cloud-security": "Phone, office and software", "digital": "Phone, office and software",
+    "sales-delivery-tools": "Phone, office and software", "platforms-apis": "Phone, office and software", "business-consumables": "Phone, office and software",
+    "logistics-fulfilment": "Phone, office and software",
+    "site-hire": "Advertising and marketing", "venues-organisers": "Advertising and marketing", "agencies-influencers": "Advertising and marketing",
+    "revenue-partners": "Advertising and marketing",
+    "platforms-payments": "Bank and payment charges",
+    "business-services": "Professional fees", "creative-it-services": "Professional fees",
+    "licences": "Other business expenses", "certificates": "Other business expenses", "royalties": "Other business expenses", "documents": "Other business expenses",
+    "accreditation-bodies": "Other business expenses", "alliances-networks": "Other business expenses"
+};
+
+const EQUIPMENT_GROUPS: readonly string[] = ["furniture-fittings", "devices-tools", "equipment", "production-machinery", "workstation", "fixtures-displays", "goods-equipment"];
+
+const MARKETING_NAME = /market(?!s? ?trading)|advertis|promot|\bstand\b|\bfair\b|\bstall\b|network|meetup|linkedin|copywrit|web design|signage|\bads?\b|newsletter|mailchimp|email marketing/i;
+
 /**
- * A cost's nature, from where it was recorded (its sourcePath) and,
- * for a cost the path cannot tell (a Legal Entity expense, a cost
- * added on the Financial Foundation page), from its name.
+ * A cost's heading: from where its card is filed (its group), then, for a cost the group cannot tell (a Legal Entity expense, a cost added on the Financial
+ * Foundation page, a card whose name says more), from its name.
  */
 export function expenseNature(line: CostLine): ExpenseNature {
     const path = (token: string) => line.sourcePath.some(entry => entry === token || entry.startsWith(token));
     const name = line.name;
     if (path(FOUNDER_PAY)) {
-        return "Salaries";
+        return "Staff and subcontractors";
     }
     if (/insur/i.test(name)) {
-        return "Insurance";
+        return "Premises, power and insurance";
+    }
+    if (/repair|maintenan|servicing/i.test(name)) {
+        return "Repairs and maintenance";
+    }
+    if (/travel|mileage|fuel|\btrain\b|flight|taxi|parking/i.test(name)) {
+        return "Travel and vehicles";
+    }
+    const group = line.groupId ?? "";
+    // (A card's cost option says more than its group: a payment gateway is a financial charge, a marketplace's cut a selling cost, a shop platform software.)
+    if (line.costOption === "marketplace-platform") {
+        return "Advertising and marketing";
+    }
+    if (line.costOption === "saas-platform") {
+        return "Phone, office and software";
+    }
+    if (group === "premises-utilities" && /broadband|fibre|internet|phone|mobile/i.test(name)) {
+        return "Phone, office and software";
+    }
+    if (group === "property-vehicles-facilities" && /\bvan\b|\bcar\b|vehicle|lease car/i.test(name)) {
+        return "Travel and vehicles";
+    }
+    if ((group === "sales-delivery-tools" || group === "business-services" || group === "creative-it-services") && MARKETING_NAME.test(name)) {
+        return "Advertising and marketing";
+    }
+    if (group === "business-services" && /\bbank\b/i.test(name)) {
+        return "Bank and payment charges";
+    }
+    if (group === "business-services" && /host|domain|software/i.test(name)) {
+        return "Phone, office and software";
+    }
+    // (Equipment bought outright is a capital cost the forecast depreciates (box 29); where it still stands as a cost, it is an other expense, a fit-out the premises'.)
+    if (EQUIPMENT_GROUPS.includes(group)) {
+        return /fit-?out/i.test(name) ? "Premises, power and insurance" : "Other business expenses";
+    }
+    if (NATURE_OF_GROUP[group]) {
+        return NATURE_OF_GROUP[group];
     }
     if (path("partners-infrastructure-professionals") || path("partners-offering-professionals") ||
         /accountan|bookkeep|lawyer|solicitor|attorney|legal advice|consultan|tutor|freelanc/i.test(name)) {
         return "Professional fees";
     }
     if (path("resource-group-digital")) {
-        return "Software and digital services";
+        return "Phone, office and software";
     }
-    if (path("resource-group-utilities")) {
-        return "Utilities";
+    if (path("resource-group-utilities") || path("resource-group-workspace") || /cowork|\brent\b|premises|office|\bdesk\b|fit-?out|studio space/i.test(name)) {
+        return "Premises, power and insurance";
     }
-    if (path("resource-group-workspace") || /cowork|\brent\b|premises|office|\bdesk\b|fit-?out|studio space/i.test(name)) {
-        return "Premises";
-    }
-    if (path("resource-group-marketing") || path("resource-group-sales") ||
-        /market|advertis|promot|\bstand\b|\bfair\b|\bstall\b|network|meetup|linkedin|copywrit|web design|signage|\bads?\b/i.test(name)) {
-        return "Marketing and sales";
-    }
-    if (path("legal-section") || /filing|registration|licen[cs]e|\bfees?\b|publication|incorporation|trade ?mark|confirmation statement/i.test(name)) {
-        return "Registration and licence fees";
-    }
-    if (ASSET_GROUPS.some(group => path(group))) {
-        return "Equipment hire and maintenance";
+    if (path("resource-group-marketing") || path("resource-group-sales") || MARKETING_NAME.test(name)) {
+        return "Advertising and marketing";
     }
     if (path("section-offering-resources") || path("resource-group-operational") || path("resource-group-production")) {
-        return "Delivery tools and supplies";
+        return "Goods and materials";
     }
     if (path("partners-infrastructure-providers") || path("partners-offering-providers")) {
-        return "Outsourced services";
+        return "Staff and subcontractors";
     }
-    return "Other expenses";
+    return "Other business expenses";
 }
 
 function zeros(): number[] {

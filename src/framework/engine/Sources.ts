@@ -679,6 +679,15 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    hmrcSa103fNotes: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Self-employment (full) notes, SA103F Notes 2026: boxes 17 to 30, allowable business expenses",
+        publisher: "HMRC",
+        url: "https://assets.publishing.service.gov.uk/media/69c26565cfa346b9d4704b35/SA103F_Notes_2026.pdf",
+        checked: "2026-12-15"
+    },
+
     ukUniversalCreditAmounts: {
         authors: ["GOV.UK"],
         year: "2026",

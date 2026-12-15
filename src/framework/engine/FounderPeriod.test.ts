@@ -212,6 +212,11 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     words (whatItWouldTake); the Runway signal says "£X below zero", never "-£X". The plan digests were written again; the ratings' points went and
     the insurance costs and the Back-up Plan's percents came. Where the Sales Come From is a table, a row a customer source with its sales a
     month. No amount changed.
+
+    2026-12-15, the running costs under HMRC's self-employment headings (SA103F boxes 17 to 30; owner, "Where did you get the groups?"): the profit and
+    loss and cash flow lines are named Goods and materials, Staff and subcontractors, Premises, power and insurance and the rest, and a card goes
+    under the heading of the group it is filed in (a landlord's rent is Premises, no longer Outsourced services). The digests were written again.
+    No total changed.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
