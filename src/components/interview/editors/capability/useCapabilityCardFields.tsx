@@ -939,6 +939,12 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     },
                     scope === "offering" && slot.category === "hr" && {
                         field: "Hours a month they can give", by: "business", keyLabel: "Hours a month they can give", side: true,
+                        // (The staff proposal, change 4 (owner, 2026-12-15 13:10 UTC+2): the hours that deliver, so holidays and an apprentice's training stay out.)
+                        info: [
+                            "The hours they can give to delivering Offerings a month. Their part of each sale, on the Delivery card, is counted against them from their start date, and their hours share the running costs with the founders'.",
+                            "Leave out holidays and an apprentice's off-the-job training: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.",
+                            "Based on: the apprenticeship off-the-job training guidance {ukApprenticeOffTheJob}."
+                        ],
                         control: (
                             <NumberCell
  limits={NUMBER_LIMITS.hoursMonth} kind="decimal"

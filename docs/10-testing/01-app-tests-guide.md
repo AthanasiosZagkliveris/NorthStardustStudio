@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,596 tests in 253 files.**
+**2,600 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,090 | 113 |
-| [Business rules](#business-rules-every-test) | 1,023 | 84 |
+| [Business rules](#business-rules-every-test) | 1,027 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -556,7 +556,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the cash to break even, the Total Funding Need, with the month the cash stops falling
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
 - **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
-  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware at £180 with its apprentice paid)
+  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)
 
 #### LegalEntityEditor.test.tsx (33)
 
@@ -1961,9 +1961,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-84 files, 1,023 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,027 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 472 tests)
+### src/framework/engine/ (42 files, 476 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2217,7 +2217,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (43)
+#### DemandCapacity.test.ts (46)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2240,8 +2240,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - repeat customers need another source to count
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
-- **capacity: the founders' hours** (5)
+- **capacity: the founders' hours** (8)
   - delivery hours are given, or working hours times the share
+  - before a person starts, the others who deliver the Offering do their part (Questions 19 s4.6)
+  - the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards
+  - counts only the staff named on a Delivery card when the Delivery cards are given (a receptionist delivers no Offering)
   - recurring work comes first; external hours are not capacity
   - a founder over their hours is a shortfall, from that month
   - flat monthly sales (no seasons yet, Questions 18, 2.3): the busiest month is the first at the level, with no shortfall and whole figures
@@ -2465,7 +2468,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
 
-#### offeringEconomics.test.ts (5)
+#### offeringEconomics.test.ts (6)
 
 - **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (5)
   - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
@@ -2473,6 +2476,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shares by revenue where the founders have no delivery hours available, with no division by nothing
   - says what a sale gives where its price is below its direct cost
   - ranks the Offerings by what a delivery hour of each earns, the most first (CIMA limiting factor)
+- **the staff's hours in the rate, a partner's not (Questions 19 s4.6)** (1)
+  - adds a Staff card's hours a month and its hours a sale to the founders'; a partner's hours stay out
 
 #### offeringRemoval.test.ts (4)
 

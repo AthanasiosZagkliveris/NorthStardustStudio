@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits, staffWithHours } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -158,6 +158,30 @@ describe("capacity: the founders' hours", () => {
         expect(founderDeliveryHours(founder)).toBe(96);
         expect(founderDeliveryHours({ name: "Old", hours: "160", deliveryShare: "60" })).toBe(96);
         expect(founderDeliveryHours({ name: "None", hours: "160", deliveryShare: "" })).toBeNull();
+    });
+
+    it("before a person starts, the others who deliver the Offering do their part (Questions 19 s4.6)", () => {
+        const delivery = { build: { ...createDelivery(), hours: { f: "2", apprentice: "3" } } };
+        const check = capacityCheck([founder], { build: [10, 10, 10] }, delivery, 3, new Set(), { apprentice: "Apprentice" }, { apprentice: 130 }, { apprentice: 2 })!;
+        // Months 1 and 2: the founder weaves the apprentice's 3 hours too, 10 x 5 = 50; month 3: 10 x 2 = 20.
+        expect(check.founders[0].other).toEqual([50, 50, 20]);
+        expect(check.external).toEqual([{ id: "apprentice", name: "Apprentice", hours: [0, 0, 30], peak: 30, available: 130 }]);
+    });
+
+    it("the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards", () => {
+        expect(staffWithHours({
+            offering: { resources: [{ id: "a", category: "hr", hoursAvailable: "130", startDate: "2027-01-01" }, { id: "b", category: "materials", hoursAvailable: "", startDate: "" }] },
+            resources: { hr: [{ slots: [{ id: "c", hoursAvailable: "", startDate: "" }, { id: "d", hoursAvailable: "40", startDate: "" }] }] }
+        })).toEqual([{ id: "a", hours: 130, startDate: "2027-01-01" }, { id: "d", hours: 40, startDate: "" }]);
+    });
+
+    it("counts only the staff named on a Delivery card when the Delivery cards are given (a receptionist delivers no Offering)", () => {
+        const delivery = { o1: { ...createDelivery(), hours: { a: "1.5" } } };
+        expect(staffWithHours({
+            offering: { resources: [{ id: "a", category: "hr", hoursAvailable: "52", startDate: "2027-01-01" }] },
+            resources: { hr: [{ slots: [{ id: "reception", hoursAvailable: "120", startDate: "" }] }] },
+            delivery
+        })).toEqual([{ id: "a", hours: 52, startDate: "2027-01-01" }]);
     });
 
     it("recurring work comes first; external hours are not capacity", () => {

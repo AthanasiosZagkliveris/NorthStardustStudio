@@ -6623,8 +6623,9 @@
             "delivery": {
               "offering-nvfuu2km": {
                 "hours": {
-                  "founder-3aux8uyh": "2.5",
-                  "founder-3fhkh0cm": "0.5"
+                  "founder-3aux8uyh": "1.25",
+                  "founder-3fhkh0cm": "0.5",
+                  "resource-apprentice27": "1.25"
                 },
                 "duration": "2",
                 "constraints": "",
@@ -6639,7 +6640,7 @@
                 "holdsAtOnce": "3",
                 "supplierId": "",
                 "holdUpsOther": [
-                  "Only one weaver: two of the three looms run at a time.",
+                  "Only one weaver until the studio weaver joins in January 2027: two of the three looms run at a time.",
                   "A new design waits until the long warp on the loom is woven off."
                 ],
                 "effort": "",
@@ -6698,9 +6699,10 @@
               },
               "offering-kfyakcw5": {
                 "hours": {
-                  "founder-3aux8uyh": "0.75",
+                  "founder-3aux8uyh": "0.4",
                   "founder-3fhkh0cm": "0.15",
-                  "founder-z2jgpf8v": "0.05"
+                  "founder-z2jgpf8v": "0.05",
+                  "resource-apprentice27": "0.35"
                 },
                 "duration": "2",
                 "constraints": "",
