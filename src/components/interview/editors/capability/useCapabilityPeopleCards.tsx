@@ -786,7 +786,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
         if (automatic.length > 0) {
             return (
-                <CardBody parts={[{ field: label, info: info, inline: !side, side: side, keyLabel: keyLabel, tick: tick, by: "business", control: <>
+                // (The Responsible row's mark, as ResponsibleField's: ONE ROW on a phone too, the founder's name beside the tick (Design 2 s8; owner, 2026-12-15,
+                // the phone audit: a Completed Activity's name stood under its tick). Walk row responsible-one-row.)
+                <CardBody parts={[{ field: label, info: info, inline: !side, side: side, keyLabel: keyLabel, tick: tick, by: "business", className: "business-responsible", control: <>
                     <span className="business-capability-automatic">
                         {founderChoices.find(choice => choice.id === automatic)?.label ?? ""}
                     </span>
