@@ -225,8 +225,7 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     weaver from January 2027, the Hackney grant's condition of one local job (£1,924 a month, the London Living Wage for 130 hours); its Homeware Collection
     rises to 22 pieces and its Trade Collection to 6 orders a month from then (month by month volumes, the same ramp before); its Kickstarter target is
     £7,000 (fees £574), so the cash no longer falls short in July 2025. Every figure from 2027, and the funding sought, moved: written again.
-    2026-12-15, a competitor's price says what it is per (Questions 14 K15): the competitor table and export read "£30 to £80 per product"; Lumen's
-    Contract textile mills priced per piece (they were a whole order). The plan and export digests were written again. No amount changed.
+    2026-12-15, the price proposal (P1 to P6) on top of the examples made fundable: the competitor lines and digests written again on the latest main.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

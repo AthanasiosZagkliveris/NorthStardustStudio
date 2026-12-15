@@ -2,17 +2,17 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 128 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Freelance weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 48 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; DPD Local (courier); Royal Mail Tracked 48 |\n| Priya Shah |  | £2,034 | 160 | 40 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Set up repair service; Accountant; Lawyer; Hackney Wick Maker Yard; Hackney Sparks; FlameGuard Finishing; Shopify Payments; SumUp in-person card fees |\n\n",
     "forecast": "1e7acebd2f4945:14993",
-    "plan": "9dfd939b17a57:151028",
-    "exported": "1596594e3bac:53257",
-    "planSettings": "f6d81961eaa4e:151024",
+    "plan": "135299996e3174:151100",
+    "exported": "df6bd5380acb5:53396",
+    "planSettings": "13632837096956:151096",
     "forecastSettings": "16b423baa23125:16284"
   },
   "quillfield": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | 160 | 96 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant (CPA); Lawyer; Launch web design; Brooklyn coworking; Referral partners; Freelance developer; QuickBooks Payments |\n\n",
     "forecast": "c723bd560b486:11334",
-    "plan": "3e4489c45b066:73648",
-    "exported": "1cc72af6347160:40284",
-    "planSettings": "b7bab81a0d683:73648",
+    "plan": "46bd8b0c2409c:73708",
+    "exported": "dc3bd07f3ace8:40344",
+    "planSettings": "663c018855b5e:73708",
     "forecastSettings": "152f47efc174e0:11165"
   },
   "lumen-weekly": {
@@ -2254,7 +2254,7 @@
       0,
       0
     ],
-    "planShape": "109c9b561875c2:147646",
+    "planShape": "353ab47b2f83a:147722",
     "planNumbers": [
       64,
       2,
@@ -2426,8 +2426,8 @@
       1000,
       49999,
       41,
-      1500,
-      6000,
+      30,
+      80,
       1800,
       5000,
       250,
@@ -15664,7 +15664,7 @@
       4,
       5
     ],
-    "exportedShape": "15a19517173bc3:51915",
+    "exportedShape": "1866b09b121814:52056",
     "exportedNumbers": [
       3,
       1,
@@ -15838,8 +15838,10 @@
       5,
       6,
       30,
-      1500,
-      6000,
+      30,
+      80,
+      30,
+      80,
       385,
       1800,
       5000,
