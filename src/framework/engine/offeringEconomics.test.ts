@@ -92,4 +92,16 @@ describe("the staff's hours in the rate, a partner's not (Questions 19 s4.6)", (
         expect(result).toMatchObject({ hoursAvailable: 100, rate: 20 });
         expect(result.rows[0]).toMatchObject({ hours: 4, runningOfOne: 80 });
     });
+
+    it("charges a channel's hours to the Offerings it serves, as an ongoing activity (channel cards, B8)", () => {
+        const outlook = { inputs: { fixed: 2000 }, streams: [analysis("product", 160, 90, 10)] };
+        const founder = { id: "f", name: "Founder", hours: "100" };
+        const delivery = { product: { ...createDelivery(), hours: { f: "2" } } };
+        const base = { founders: [founder], delivery, activities: [], offering: { resources: [], activities: [] } };
+        const without = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], base);
+        const withChannel = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], { ...base, channelActivities: [{ name: "Instagram", performerIds: ["f"], startDate: "", endDate: "", hours: { f: "20" }, offeringIds: ["product"], offeringShares: {} }] });
+        // (20 hours a month over 10 sales: 2 more hours a sale.)
+        expect(without.rows[0].hours).toBe(2);
+        expect(withChannel.rows[0].hours).toBe(4);
+    });
 });
