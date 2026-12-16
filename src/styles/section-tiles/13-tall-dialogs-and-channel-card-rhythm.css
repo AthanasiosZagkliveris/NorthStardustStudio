@@ -763,20 +763,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
-/* THE TEAM'S HOURS ON A CHANNEL (channel cards, B8; Questions 18 s1.5): under the expenses and fees in the same section, 12px under them, a row a person as the
-   Activity card's Working Hours (the Delivery card's people rows). */
-.business-subchannel-card .business-channel-expenses > .business-channel-hours {
-
-    margin-top: var(--gap-12);
-
-}
-
-.business-subchannel-card .business-channel-expenses > .business-channel-hours > .delivery-effort {
-
-    margin-top: var(--gap-12);
-
-}
-
 }
 @layer screen {
 

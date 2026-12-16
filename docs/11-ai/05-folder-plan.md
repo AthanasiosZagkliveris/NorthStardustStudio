@@ -16,7 +16,7 @@ Status: **reference**, written 2026-10-22. Where the app's files, the examples a
 | **The examples** | `src/data/examples/` (two organisations; the app loads them through `services/ExampleOrganizations.ts`); one copy only (`examples.test.ts` updates it) | yes (they are the demo data) |
 | **Documents** | `docs/` and `src/docs/` (the tests of the documents) | no |
 | **Working tools** | `tools/scripts/` (library, catalogue, docs, lint, tokens, layout check, cards, export) and `tools/catalogue/` (measures, probes, scans, exports) | no |
-| Automation | `.github/workflows/ci.yml` | no |
+| Automation | `.github/workflows/` (`ci.yml`, `layout.yml`, `screens.yml`, `nightly.yml`) | no |
 | Not tracked | `dist/`, `exports/`, `.claude/`, `.vscode/`, `.playwright-mcp/`, `node_modules/`, `.superpowers/`, `.scratch/`, `claude-project/` (all in `.gitignore`; `exports/snapshots/` holds the screen snapshots while they are compared, and is emptied after) | no |
 
 The root holds `src/`, `src-tauri/`, `public/`, `docs/`, `tools/` and the settings files. `src/library/` stays in `src/`: it is development-only and the app does not import it.

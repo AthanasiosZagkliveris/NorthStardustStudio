@@ -149,13 +149,6 @@ export const GOAL_OPTIONS: BusinessTickOption[] = BUSINESS_RELATIONSHIP_GOALS.ma
 }));
 
 /** What the "carries everything" mark is called in the list. */
-/** The "i" of a channel card's Working Hours a Month (channel cards, B8; Questions 18 s1.5). */
-export const CHANNEL_HOURS_HELP = [
-    "The hours each founder or member of staff gives this channel a month: posting, answering messages, running the stall.",
-    "They come out of that person's working hours, before the hours left for delivering Offerings, and count in the full cost of the Offerings it serves.",
-    "Leave it empty where an activity in Infrastructure & Capability already holds this time, so it is counted once."
-];
-
 export const ALL_OFFERINGS_LABEL = "All Offerings";
 
 export const STAGE_LABELS: Record<string, string> = Object.fromEntries(

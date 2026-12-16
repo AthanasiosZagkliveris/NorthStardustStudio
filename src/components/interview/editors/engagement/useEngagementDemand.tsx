@@ -3,7 +3,7 @@ import SourceNote from "../../fields/SourceNote.tsx";
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
-import { foundersWithActivityHours, withChannelHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import { AutoDraft } from "../../fields/useAutoDraft.ts";
@@ -34,8 +34,7 @@ import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES,
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveProfileAnswers, effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
-import { channelsMonthlyCost, channelsMonthlyHours } from "../../../../framework/engine/channels/ChannelResources.ts";
-import { hoursText } from "../BusinessCapabilityModel.ts";
+import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
@@ -443,16 +442,12 @@ export function useEngagementDemand(earlier: Earlier) {
             // (Two lines, one figure each: Design 2 s16, "Reading for everyone".)
             const costText = channelCost !== null && channelCost > 0 ? "Its channels cost about " + money(channelCost) + " a month." : "";
             const perCustomerText = costText ? "About " + money(channelCost! / part!.expected!) + " to win each customer." : "";
-            // (And the team's time on those channels (B8): their cards' Working Hours a Month, added up.)
-            const channelHoursTotal = counted && part!.expected! > 0 ? channelsMonthlyHours(engagement, segment.id, demandChannelIds({ ...demand, sources: [source] })) : null;
-            const teamHoursText = channelHoursTotal !== null ? "Its channels take about " + hoursText(channelHoursTotal) + " of the team's time a month." : "";
-            const noteLine = (note || closeText || costText || teamHoursText) && (
+            const noteLine = (note || closeText || costText) && (
                 <>
                     {note && <SourceNote>{note}</SourceNote>}
                     {closeText && <SourceNote className="business-demand-close">{closeText}</SourceNote>}
                     {costText && <SourceNote>{costText}</SourceNote>}
                     {perCustomerText && <SourceNote>{perCustomerText}</SourceNote>}
-                    {teamHoursText && <SourceNote>{teamHoursText}</SourceNote>}
                 </>
             );
             const basis = type && !excluded && (
@@ -698,7 +693,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                 </p>
                                 {/* (WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01): a ceiling to check against, read from Capacity & Delivery, never a start.) */}
                                 {(() => {
-                                    const ceiling = result.recurring ? null : capacityCeiling(foundersWithActivityHours(withChannelHours(capabilityValue, engagement)), capabilityValue.delivery[offeringId]);
+                                    const ceiling = result.recurring ? null : capacityCeiling(foundersWithActivityHours(capabilityValue), capabilityValue.delivery[offeringId]);
                                     return ceiling !== null ? <SourceNote>{"The founders' delivery hours allow about " + ceiling + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
                                 })()}
                                 <ul className="business-demand-working">

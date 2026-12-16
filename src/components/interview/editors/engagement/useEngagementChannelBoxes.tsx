@@ -20,9 +20,7 @@ import TextLink from "../../fields/TextLink.tsx";
 import SourceNote from "../../fields/SourceNote.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { DEMAND_SOURCES } from "../../../../framework/engine/DemandCapacity.ts";
-import NumberCell from "../../../controls/NumberCell.tsx";
-import { NUMBER_LIMITS, limitedNumberText } from "../../../controls/numberInput.ts";
-import { SECTIONS, CHANNEL_HOURS_HELP, ALL_OFFERINGS_LABEL, STAGE_LABELS, NOTHING_RECORDED, RelativeQuestion, relativeInformation, relativeInformationFor, channelNameOptions, stageOptionsFor, stageIsUsual } from "../BusinessEngagementModel.ts";
+import { SECTIONS, ALL_OFFERINGS_LABEL, STAGE_LABELS, NOTHING_RECORDED, RelativeQuestion, relativeInformation, relativeInformationFor, channelNameOptions, stageOptionsFor, stageIsUsual } from "../BusinessEngagementModel.ts";
 
 import type { useEngagementState } from "./useEngagementState.tsx";
 import { segmentPhonesOnly } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
@@ -31,67 +29,12 @@ type Earlier = ReturnType<typeof useEngagementState>;
 
 export function useEngagementChannelBoxes(earlier: Earlier) {
 
-    const { identity, capabilityValue, feeBand, cards, channelActions, channelCategoryFoldKey, channelResources, collapsed, currency, disabled, engagement, folds, isolatingSegment, noPhysical, offeringsOfMadeCards, onOpenCapability, onOpenFoundation, openAction, relatedStages, segmentOf, segments, setLit, toggle, updateChannel, updateSegment } = earlier;
+    const { identity, feeBand, cards, channelActions, channelCategoryFoldKey, channelResources, collapsed, currency, disabled, engagement, folds, isolatingSegment, noPhysical, offeringsOfMadeCards, onOpenCapability, onOpenFoundation, openAction, relatedStages, segmentOf, segments, setLit, toggle, updateChannel, updateSegment } = earlier;
 
     /*
         WHERE A CHANNEL'S CUSTOMERS ARE COUNTED (B1, approved 2026-12-15; Questions 17 s7.5): under a subchannel card's Offerings, each Customer Source of the Sales
         Forecast that names it, "Homeware Collection, Visitors", a link that opens that source's card; a channel no source names says it brings no counted sales.
     */
-    /**
-     * THE TEAM'S HOURS ON IT A MONTH (channel cards, B8; owner, 2026-12-15 10:03 UTC "Yes"; Questions 18 s1.5): a row a founder and a Staff card, as the
-     * Activity card's "Working Hours a Month, by person" (Questions 19 s4.7). Counted as one more ongoing activity (channelActivities): out of that person's
-     * working hours before delivery, and in the full cost of the Offerings it serves. A partner's time is its own cost, so partners have no row.
-     */
-    function channelHours(channel: BusinessChannelValue, number: string, change: (patch: Partial<BusinessChannelValue>) => void): ReactNode {
-        const people = [
-            ...capabilityValue.founders.map((founder, index) => ({ id: founder.id, label: founder.name.trim() || "Founder " + (index + 1) })),
-            ...[...capabilityValue.offering.resources.filter(slot => slot.category === "hr"), ...(capabilityValue.resources["hr"] ?? []).flatMap(subsection => subsection.slots)]
-                .map(slot => ({ id: slot.id, label: slot.name.trim() || "Staff" }))
-        ];
-        if (people.length === 0) {
-            return null;
-        }
-        return (
-            <div className="business-channel-hours">
-                <span className="business-foundation-label-info business-channel-field-label">
-                    <InfoText text="Working Hours a Month">
-                        <InfoNote label="Working Hours a Month" points={CHANNEL_HOURS_HELP} />
-                    </InfoText>
-                </span>
-                <div className="delivery-effort">
-                    <div className="delivery-people">
-                        {people.map(person => {
-                            const value = channel.hours?.[person.id] ?? "";
-                            return (
-                                <div className="delivery-person" key={person.id}>
-                                    <span className="delivery-person-name" title={person.label}>{person.label}</span>
-                                    <NumberCell
-                                        limits={NUMBER_LIMITS.hoursMonth}
-                                        className="delivery-number delivery-person-hours"
-                                        aria-label={number + " hours a month of " + person.label}
-                                        placeholder="0"
-                                        disabled={disabled}
-                                        value={value}
-                                        onChange={(event) => {
-                                            const text = limitedNumberText(event.target.value, value, NUMBER_LIMITS.hoursMonth);
-                                            const hours = { ...(channel.hours ?? {}) };
-                                            if (text.trim() === "") {
-                                                delete hours[person.id];
-                                            } else {
-                                                hours[person.id] = text;
-                                            }
-                                            change({ hours: Object.keys(hours).length > 0 ? hours : undefined });
-                                        }}
-                                    />
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
     function countedIn(segmentId: string, channelId: string, offerings: readonly { id: string; label: string }[]): ReactNode {
         const places = offerings.flatMap(offering => (engagement.demand[offering.id]?.sources ?? [])
             .filter(source => source.channelId === channelId || (source.channelIds ?? []).includes(channelId))
@@ -1050,7 +993,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 {channelResources(answers, channel.id, "Subchannel " + number, "Expenses")}
                                                                 {/* (Its fees, read from the Global Settings, under its expenses: a paying subchannel's card only; Questions 18, section 1.4.) */}
                                                                 {feeBand(channel, segment.offerings.map(offering => ({ id: offering.id, name: offering.name })))}
-                                                                {channelHours(channel, "Subchannel " + number, change)}
                                                             </div>
                                                         )
                                                         : channelResources(answers, channel.id, "Subchannel " + number)}

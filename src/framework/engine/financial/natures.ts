@@ -2,7 +2,7 @@
 
 import { parseDecimal } from "./Amounts.ts";
 import { type CostFrequency } from "./lists.ts";
-import { dayNumber, isProjectPayment, monthsBetween, projectTotal, type CostLine } from "./costs.ts";
+import { dayNumber, isOfferingProjectCost, isProjectPayment, monthsBetween, projectTotal, type CostLine } from "./costs.ts";
 
 /* ==========================================================
    The cost nature (cost model, section 4; automatic rules C1 to C16)
@@ -211,6 +211,11 @@ export function splitAtOpening(line: CostLine, openingDate: string): { before: n
     }
     // (Per unit, per order and % of Rev follow the sales, not the calendar: the forecast places them.)
     return { before: 0, startsBefore: true, runsPast };
+}
+
+/** A scheduled cost a month: a dated project cost of the Offerings, its total over 12 months (isOfferingProjectCost); any other, its monthly equivalent. */
+export function lineMonthly(line: CostLine, amount: number): number {
+    return isOfferingProjectCost(line) ? projectTotal(line) / 12 : monthlyEquivalent(amount, line.frequency);
 }
 
 export function monthlyEquivalent(amount: number, frequency: CostFrequency): number {
