@@ -5684,7 +5684,8 @@ export function measureButtonWordsTracking() {
     const out = [];
     const seen = new Set();
     const shown = node => node.getClientRects().length > 0 && !node.closest("[hidden], [aria-hidden='true']") && getComputedStyle(node).visibility !== "hidden";
-    for (const node of document.body.querySelectorAll("button")) {
+    // (Every button; the parts in words named, as they first broke it: a tile's list line, a chip, an expense's cost line.)
+    for (const node of document.body.querySelectorAll("button, .section-tile-link, .notepad-chip-open, .business-channel-resource-cost")) {
         const text = (node.innerText ?? "").trim();
         if (!/[\p{Ll}\p{N}]/u.test(text) || !shown(node)) continue;
         for (const part of [node, ...node.querySelectorAll("*")]) {
