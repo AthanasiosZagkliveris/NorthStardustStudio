@@ -784,9 +784,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the box name above a floating card** (3)
   - is plain text centred above the card, outside it, and the card is under it
   - is also over a Workspace card, which floats under the name of the Resources tile whose list names it
-  - says the box's own 'i' after its name where the box has a note (what the dialog's header says), and none where it has none
+  - leaves out the box's 'i' over a card opened from its own open dialog, whose header already says it (Interface 9 s3.7)
 - **the box name above a card opened from a subcategory** (1)
-  - leaves the subcategory's own note to the dialog's header, and says the section's note after the name of a card opened from it
+  - leaves the subcategory's own note to the dialog's header, and no note after the name of a card opened from it
 - **the page behind a floating card is only dimmed** (1)
   - is a flat scrim: no blur, no lift of brightness, no inset light or shade on the page
 - **the fold arrows of a founder's card do not move when toggled, and neither they nor the title arrows react to the pointer** (1)
