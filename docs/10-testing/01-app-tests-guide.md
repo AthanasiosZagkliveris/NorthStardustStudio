@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,669 tests in 262 files.**
+**2,671 tests in 262 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,105 | 116 |
-| [Business rules](#business-rules-every-test) | 1,081 | 90 |
+| [Screens](#screens-every-test) | 1,106 | 116 |
+| [Business rules](#business-rules-every-test) | 1,082 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,105 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,106 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (21 files, 257 tests)
+### src/components/interview/editors/ (21 files, 258 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -336,7 +336,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
   - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 
-#### BusinessEngagementEditor.test.tsx (26)
+#### BusinessEngagementEditor.test.tsx (27)
 
 - **BusinessEngagementEditor folding** (6)
   - starts the per-Offering blocks and the page sections open (they are content)
@@ -349,6 +349,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - refuses a keystroke that would take Buy (%) over 100
 - **BusinessEngagementEditor formula references** (1)
   - shows the sales funnel formula beside a counted result
+- **BusinessEngagementEditor what if (Questions 18, section 3, C11)** (1)
+  - links the Assumptions' "i" to the Funding dialog, where what it would take is worked out
 - **BusinessEngagementEditor offering picker** (3)
   - tells apart and records two Offerings with the same name
   - never offers to remove a channel's last Offering
@@ -1991,9 +1993,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,081 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,082 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 488 tests)
+### src/framework/engine/ (42 files, 489 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2246,7 +2248,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (52)
+#### DemandCapacity.test.ts (53)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2269,9 +2271,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - repeat customers need another source to count
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
-- **capacity: the founders' hours** (7)
+- **capacity: the founders' hours** (8)
   - a founder has no limit: the check reports their hours without a capacity or a shortfall (Questions 19 s4.19)
   - before a person starts, the others who deliver the Offering do their part (Questions 19 s4.6)
+  - after a person's End date, the others who deliver the Offering do their part again (K1)
   - the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards
   - counts only the staff named on a Delivery card when the Delivery cards are given (a receptionist delivers no Offering)
   - recurring work comes first; external hours are not capacity

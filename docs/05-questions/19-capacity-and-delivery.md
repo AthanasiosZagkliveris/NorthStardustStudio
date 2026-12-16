@@ -4,6 +4,21 @@ Status: **specification**, written 2026-11-15. Capacity & Delivery: the Delivery
 
 Related: Research 7 (the research and the seven additions), Questions 18 (Sales Forecast, seasons from D3), Questions 16 (the Offering card: O1, O3, O10, O15), Questions 17 (Customer Engagement: the subchannels and the journey stage Delivery), Questions 20 (the Financial pages), Questions 1, section 11 (the form of a tile document), Questions 6 (the register); `src/components/interview/editors/capability/useCapabilitySections.tsx` (the tile), `src/components/interview/editors/capability/useCapabilityActivityAndDelivery.tsx` (the dialog and the cards), `src/components/interview/editors/BusinessCapabilityModel.ts` (`DELIVERY_HELP`), `src/framework/engine/DemandCapacity.ts` (`founderDeliveryHours`, `capacityCheck`), `src/framework/engine/export/ExportRenderers.ts` (`capacityBlocks`, the Business Plan's Operations, Capacity).
 
+**Contents**
+
+- [1. The rename](#1-the-rename)
+- [2. What the tile is](#2-what-the-tile-is)
+- [3. The Delivery card, one for each Offering](#3-the-delivery-card-one-for-each-offering)
+- [4. The Delivery dialog: the Capacity band](#4-the-delivery-dialog-the-capacity-band)
+- [5. Sustainability: "Can the Expected Sales Be Delivered?"](#5-sustainability-can-the-expected-sales-be-delivered)
+- [6. Order of building](#6-order-of-building)
+- [7. The Lumen example: Weaving Workshops sold through the Online Store](#7-the-lumen-example-weaving-workshops-sold-through-the-online-store)
+- [8. Decisions for Thanos](#8-decisions-for-thanos)
+- [9. The Skills band (LC1), built 2026-11-16](#9-the-skills-band-lc1-built-2026-11-16)
+- [10. Built 2026-11-17: the band, the card, and what can hold up delivery](#10-built-2026-11-17-the-band-the-card-and-what-can-hold-up-delivery)
+- [11. Decided 2026-11-18: the order a founder thinks in](#11-decided-2026-11-18-the-order-a-founder-thinks-in)
+- [12. The Delivery card: the first design](#12-the-delivery-card-the-first-design)
+
 ## 1. The rename
 
 - **Built:** the tile (`useCapabilitySections.tsx`, the tile with id `delivery`) and its dialog are titled **Capacity & Delivery**. The dialog's first part is the founders' capacity (and, with this proposal, the planning ceiling, the deliverable sales and when to add help); the cards below hold each Offering's delivery. The new name says both.
@@ -114,6 +129,8 @@ No new question: the Delivery card's Results read what is already given.
 - **Limited by:** each resource on its own, the sales a month it allows, were this the only Offering (`offeringLimits`): the founders' delivery hours over their hours a unit (4.2), a person's hours a month they can give (DV11) over their hours a unit, the equipment's places (DV8, times DV6's customers in a session) over the weeks each sale holds one. The smallest is shown, "Limited by (i): Floor loom, about 2 a month" (the expected sales stand in the label above it); its "i" lists every resource, the formula and the source.
 - **One note** when the expected sales pass the limit: give the limiting resource to the Offerings that earn most an hour first, then add to it in step with confirmed sales.
 - **Their order** (owner, 2026-12-15, "review the content optimise, organise, and restructure it"): one sale first (One sale uses; While one runs, for N weeks, a line for each person's hours a week; Each sale pays for), then the month ("At the expected 10 a month (i):" the founders' hours, the units running at once, the equipment's room), then Limited by, then the advice, which no longer repeats the figures listed above it ("More run at once than there is room for on 8-shaft floor looms. Plan for a longer Calendar Time, or add to it."). Each label a line of its own with its list under it; an "i" stands before a label's colon (InfoText, every label that ends in a colon).
+- **The same limit everywhere (K7 of the merged time & cost plan, 2026-12-16):** Expected Sales' Capacity source (its "i" and example) and its note read the smallest limit too, staff, partners or equipment (no founder's, s4.19), as the Delivery card does (`offeringLimitsOf`, `limitWords`): "The 8-shaft floor looms allow about 6 a month of this Offering alone." Each founder's own limit (K1) was dropped: founders' hours come from their Activities and the sales (owner's pick, 2026-12-16 12:10 UTC).
+- **The Business Plan's verdict reads every limit (K5):** under Capacity, after the founders' hours (s4.19), "Limits the expected sales reach:" and each one reached: a Staff, Partner or Supplier needed for more hours than they can give, equipment that allows fewer sales than the busiest month needs (`capacityBlocks`, `salesCapacity`'s `equipment`). A Staff, Partner or Supplier card's End date within the plan hands their part back to the others (`capacityCheck`'s `ends`). Lumen: the 8-shaft floor looms allow about 6 a month against 22.
 - **Based on:** ACCA (2018) *Throughput accounting and the theory of constraints, part 2*: exploit the bottleneck first, elevate it only after.
 
 ### 4.6 Staff and partners: their hours and their start (owner, 2026-12-15 11:58 UTC+2; the staff proposal, his pick 13:10 UTC+2; built)
@@ -122,6 +139,7 @@ Asked: "Staff hrs is part of the resources. Are they related with any of the off
 
 - **Named on the Delivery card** (DV3), a Staff, Partner or Supplier card carries its hours a unit, checked against its own hours a month (DV11, its own bar) and its own "Limited by" line (4.5), as before.
 - **From its start date:** in the months before a person's start date (their card's Start), their part of each sale is done by the others who deliver the Offering, each by their own share; with nobody else named, by the founders together (`capacityCheck`, `starts`, from `salesCapacity`). Their own bar counts only the months from their start.
+- **To its End date (K1, 2026-12-16):** the same after a card's End date within the plan: from the month after it, their part is done by the others again (`capacityCheck`, `ends`).
 - **Staff join the delivery hours:** a Staff (Human Resources) card is paid for its time as a founder is, so its hours a month join the founders' delivery hours that the shared running costs are spread over, and its hours a sale join theirs (`staffWithHours`, `offeringEconomicsOf`; Cost of each Offering, Questions 20 s15.2). At the plan's normal level, once all have started.
 - **Partners and Suppliers stay out of that rate:** their time is bought by the job, a cost of its own on their card, so they never carry the shared running costs.
 - **Only those named on a Delivery card:** a Staff card whose person delivers no Offering (a receptionist) keeps its hours out of the delivery hours (`staffWithHours` with the Delivery cards).

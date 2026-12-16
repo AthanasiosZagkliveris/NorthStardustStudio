@@ -4,6 +4,7 @@ import SourceNote from "../../fields/SourceNote.tsx";
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
+import { offeringLimitsOf } from "../../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import { AutoDraft } from "../../fields/useAutoDraft.ts";
@@ -11,7 +12,7 @@ import type { ReactNode } from "react";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessCustomerSegmentValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, demandBasisDraft } from "../../../../framework/engine/DemandCapacity.ts";
+import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, demandBasisDraft, limitWords } from "../../../../framework/engine/DemandCapacity.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
@@ -40,7 +41,7 @@ type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEnga
 
 export function useEngagementDemand(earlier: Earlier) {
 
-    const { cards, currency, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
+    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, onOpenFinancialFoundation, openFoundationAt, openingDate, segmentOf, segments } = earlier;
     // (The folds of the floating card's sections: open until folded.)
     const sectionFold = useSectionFolds();
 
@@ -358,6 +359,13 @@ export function useEngagementDemand(earlier: Earlier) {
                     </> }]} />
                 );
             };
+            // (A CAPACITY's figure, where Capacity & Delivery gives one: what limits the Offering first -- a Staff or Partner's hours, or the equipment;
+            // never a founder's (Questions 19 s4.19) (offeringLimitsOf, K7 of the merged time & cost plan) --, in its "i" and as its example; places, seats or tables the founder types, as
+            // Capacity & Delivery does not count them. Questions 18, section 3, R7.)
+            const ceiling = type?.id === "capacity" ? offeringLimitsOf(capabilityValue, offeringId)[0] ?? null : null;
+            const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
+                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: " + limitWords(ceiling) + " about " + ceiling.sales + " a month of this Offering alone."], placeholder: "e.g. " + ceiling.sales }
+                : typical;
             // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
             const changePlace = (figure: string, channelId: string, next: string) => {
                 const key = placeKey(figure, channelId);
@@ -395,7 +403,7 @@ export function useEngagementDemand(earlier: Earlier) {
                         </div>
                     ))
                     : calculated
-                    ? type.fields.map(shown).map(field => ({ field, typical: demandFieldShown(type.id, field, sourceChannels) })).map(({ field, typical }) => field.kind === "offering" || field.kind === "frequency" ? choiceField(field) : numberField(
+                    ? type.fields.map(shown).map(field => ({ field, typical: withCeiling(field, demandFieldShown(type.id, field, sourceChannels)) })).map(({ field, typical }) => field.kind === "offering" || field.kind === "frequency" ? choiceField(field) : numberField(
                         field.label,
                         typical.help,
                         field.label + ", " + what,
@@ -684,6 +692,11 @@ export function useEngagementDemand(earlier: Earlier) {
                                         )
                                         : "Expected Sales: about " + result.expected + " a month"}
                                 </p>
+                                {/* (WHAT LIMITS IT (P2, K7): a ceiling to check against, read from Capacity & Delivery, never a start; founders have none, s4.19.) */}
+                                {(() => {
+                                    const ceiling = result.recurring ? null : offeringLimitsOf(capabilityValue, offeringId)[0] ?? null;
+                                    return ceiling ? <SourceNote>{limitWords(ceiling).charAt(0).toUpperCase() + limitWords(ceiling).slice(1) + " about " + ceiling.sales + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
+                                })()}
                                 <ul className="business-demand-working">
                                     {result.sources.filter(part => part.expected !== null).map(part => (
                                         <li key={part.id}>{part.label}: {part.working}.</li>
@@ -727,7 +740,12 @@ export function useEngagementDemand(earlier: Earlier) {
         // (Open from the start for seasonal customers, typed or not, so it never folds under the founder's hand.)
         const seasonsFolded = !seasonal;
         const assumptions = (
-            <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
+            // (WHAT IF (Questions 18, section 3, C11): the Assumptions' "i" links to the Funding dialog, where what it would take -- prices, sales or costs, the
+            // amount to ask -- is worked out from these sales once the cash falls short (cashLevers, FinancialFoundationEditor.tsx).)
+            <CardBody parts={[{ note: "Assumptions", info: [
+                "Anything else the figures rest on, beyond each source's basis.",
+                ...(onOpenFinancialFoundation ? [{ title: "What it would take", text: "(Financials: Funding)", onOpen: () => onOpenFinancialFoundation(["financial-need"]) }] : [])
+            ], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
                 }), bare: true }]} />
         );
