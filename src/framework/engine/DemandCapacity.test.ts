@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits, seasonFactors } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -371,6 +371,79 @@ describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () =
     it("leaves out a resource whose figures are not given", () => {
         const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" }, holdUps: ["equipment"] };
         expect(offeringLimits([founder], delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: null }], "Loom").map(entry => entry.kind)).toEqual(["founders"]);
+    });
+
+});
+
+/* Questions 17, 7.5 (approved 2026-12-15, C5): customers who come after another Offering. */
+describe("demandResult: After another Offering", () => {
+    const made = (type: string, inputs: Record<string, string>) => ({ ...createDemandSource(type), calculate: true, inputs });
+    const audit = { ...createDemand(), sources: [made("funnel", { prospects: "24", qualified: "15", buy: "25" }), made("referrals", { referrals: "1.5", buy: "40" })] };
+    const build = { ...createDemand(), sources: [made("crosssell", { from: "audit", rate: "40" })] };
+    const retainer = { ...createDemand(), recurring: true, cancel: "5", sources: [made("crosssell", { from: "build", rate: "50" })] };
+    const all = { audit, build, retainer };
+
+    it("follows the other Offering's sales, its new clients for a retainer", () => {
+        expect(demandResult(build, all).expected).toBe(0.6);
+        expect(demandResult(retainer, all).joining).toBe(0.3);
+        expect(demandResult(build, all).working).toContain("40% go on to this one");
+    });
+
+    it("not counted without the plan, without an Offering chosen, or where it leads back", () => {
+        expect(demandResult(build).expected).toBeNull();
+        expect(demandResult({ ...build, sources: [made("crosssell", { rate: "40" })] }, all).expected).toBeNull();
+        const loop = { ...createDemand(), sources: [made("crosssell", { from: "back", rate: "50" })] };
+        const back = { ...createDemand(), sources: [made("crosssell", { from: "loop", rate: "50" })] };
+        expect(demandResult(loop, { loop, back }).expected).toBeNull();
+    });
+
+    it("always worked out: an entered figure is not read", () => {
+        const typed = { ...createDemand(), sources: [{ ...made("crosssell", { from: "audit", rate: "40" }), calculate: false, estimate: "9" }] };
+        expect(demandResult(typed, { ...all, typed }).expected).toBe(0.6);
+    });
+});
+
+/* Questions 18, section 3, R7 (approved 2026-12-15): sales limited by capacity. */
+describe("demandResult: Capacity", () => {
+    it("sells the share of the capacity filled", () => {
+        const cafe = { ...createDemand(), sources: [{ ...createDemandSource("capacity"), calculate: true, inputs: { capacity: "120", filled: "60" } }] };
+        expect(demandResult(cafe).expected).toBe(72);
+        expect(demandResult(cafe).working).toContain("60% filled");
+        expect(demandResult({ ...cafe, sources: [{ ...cafe.sources[0], inputs: { capacity: "120" } }] }).expected).toBeNull();
+    });
+});
+
+/* Questions 18, section 3, R1 (approved 2026-12-15): how often a repeat customer comes back. */
+describe("demandResult: Repeat customers by how often they come back", () => {
+    const won = { ...createDemandSource("marketplace"), calculate: true, inputs: { visitors: "1000", buy: "10" } };
+    const repeat = (inputs: Record<string, string>) => ({ ...createDemand(), sources: [won, { ...createDemandSource("repeat"), calculate: true, inputs }] });
+    it("buys the purchases of their first year", () => {
+        expect(demandResult(repeat({ again: "30", often: "monthly" })).expected).toBe(100 + 360);
+        expect(demandResult(repeat({ again: "30", often: "annually" })).expected).toBe(130);
+        expect(demandResult(repeat({ again: "30", often: "monthly" })).working).toContain("monthly through their first year");
+    });
+    it("reads Repeat Purchases Each where saved before", () => {
+        expect(demandResult(repeat({ again: "30", times: "2" })).expected).toBe(160);
+    });
+});
+
+/* Questions 18, section 3, C1/R8 and R6 (approved 2026-12-15): a Visitors source by place. */
+describe("demandResult: Visitors by place", () => {
+    it("adds a line for each place: visitors x Buy (%), or stockists x orders x units", () => {
+        const byPlace = { ...createDemandSource("marketplace"), calculate: true, byPlace: true, inputs: { "visitors:store": "525", "buy:store": "1.1", "visitors:stall": "100", "buy:stall": "4", "stockists:shops": "6", "orders:shops": "1", "units:shops": "4" } };
+        expect(demandResult({ ...createDemand(), sources: [byPlace] }).expected).toBe(Math.round((5.775 + 4 + 24) * 100) / 100);
+        // (A place not fully typed is left out; the blended figures are not read by place.)
+        expect(demandResult({ ...createDemand(), sources: [{ ...byPlace, inputs: { "visitors:store": "525", visitors: "900", buy: "50" } }] }).expected).toBeNull();
+        expect(asDemandValue({ sources: [byPlace] }).sources[0].byPlace).toBe(true);
+    });
+});
+
+describe("seasons", () => {
+
+    it("reads nothing until a month is typed, then blank months count as usual", () => {
+        expect(seasonFactors(createDemand())).toBeNull();
+        const seasons = ["", "0", "150", "", "", "", "", "", "", "", "", ""];
+        expect(seasonFactors({ ...createDemand(), seasons })).toEqual([1, 0, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
     });
 
 });

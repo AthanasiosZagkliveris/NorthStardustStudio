@@ -116,11 +116,14 @@ export function streamVolumes(stream: RevenueStreamValue, start: StrategyMonthVa
     const initial = Math.max(0, parseDecimal(stream.initialVolume) ?? 0);
     const ramp = Math.min(MAX_MONTHS, Math.max(1, Math.floor(parseDecimal(stream.rampMonths) ?? 1)));
 
+    // (SEASONS, from Sales Forecast (Questions 18, section 3, C10): each calendar month's share of a usual month.)
+    const startMonth = /^\d+$/.test(start.month) ? Number(start.month) - 1 : null;
+    const season = (index: number) => stream.seasons && startMonth !== null ? stream.seasons[(startMonth + index) % 12] ?? 1 : 1;
     for (let index = first; index < MODEL_MONTHS; index++) {
         const since = index - first;
-        volumes[index] = stream.development === "gradual" && since < ramp - 1
+        volumes[index] = (stream.development === "gradual" && since < ramp - 1
             ? initial + (normal - initial) * since / (ramp - 1)
-            : normal;
+            : normal) * season(index);
     }
 
     return volumes;
