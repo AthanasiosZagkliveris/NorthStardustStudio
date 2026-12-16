@@ -42,7 +42,7 @@ import { FINANCIAL_SUSTAINABILITY_SECTIONS } from "../../../framework/engine/fin
 import { useItemFolds } from "../fields/useItemFolds.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import TextLink from "../fields/TextLink.tsx";
-import { ORDERS_HELP, SECTIONS, SECTION_HUES, STREAM_HELP } from "./financialSustainabilityTexts.ts";
+import { ASSUMPTIONS_HELP, ORDERS_HELP, SECTIONS, SECTION_HUES, STREAM_HELP } from "./financialSustainabilityTexts.ts";
 
 /** A Revenue Stream card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 const STREAM_LABELS = ".financial-stream-grid .business-field-inline > :first-child";
@@ -947,7 +947,7 @@ export default function FinancialSustainabilityEditor({
                     </p>
         );
         const notes = (
-            <CardBody parts={[{ note: "Assumptions", ariaLabel: what + " assumptions", disabled: disabled, value: stream.description, onChange: (next) => changeStream(stream.id, { description: next }), bare: true }]} />
+            <CardBody parts={[{ note: "Assumptions", info: ASSUMPTIONS_HELP, ariaLabel: what + " assumptions", disabled: disabled, value: stream.description, onChange: (next) => changeStream(stream.id, { description: next }), bare: true }]} />
         );
 
         return (

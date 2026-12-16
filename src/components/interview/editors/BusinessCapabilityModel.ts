@@ -21,9 +21,8 @@ export const SECTIONS = {
 
     infrastructure: {
         instructions: [
-            "Record the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver.",
-            "Mark what each resource needs: it already exists, it is rented or bought, it comes from a partner or a supplier, it needs work, it needs looking into, or it costs money.",
-            "Give every activity one person who is responsible for it."
+            // (Each "i" on the part it explains (owner, 2026-12-16; Interface 9 s3.7): what each resource needs is its Status's "i", an activity's Responsible explains itself.)
+            "Record the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver."
         ],
         note: [
             "Existing or planned resources, activities, partners and suppliers the organisation needs to establish, operate, and deliver."
@@ -32,8 +31,7 @@ export const SECTIONS = {
         workspace: ["Where the organisation's work is carried out."],
         responsibilities: ["Every card this founder works on, as a Team member, or answers for, as its Responsible (marked). The list builds itself from those cards."],
         activities: [
-            "Add activities directly or create them from resources marked Activity.",
-            "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier."
+            "Add activities directly or create them from resources marked Activity."
         ],
         partnerships: [
             "Add Partners & Suppliers directly or create them from Resources or Activities."
@@ -62,6 +60,9 @@ export const SECTIONS = {
  * What the capacity fields say behind their "i": the founders' hours
  * on each Founder card, and 4. Delivery under Offering's Capability.
  */
+/** The "i" of an activity's Resources: where its costs are recorded (moved from the Activities tile's "i", owner, 2026-12-16; Interface 9 s3.7). */
+export const ACTIVITY_RESOURCES_HELP = ["Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier."];
+
 /** The Team of an activity (owner, 2026-11-16 20:22: "Team" for "Performer"), its "i". */
 export const TEAM_HELP = ["Who does this work: founders, staff, partners or suppliers."];
 
