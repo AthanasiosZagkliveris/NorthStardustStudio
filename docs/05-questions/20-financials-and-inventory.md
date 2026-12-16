@@ -526,7 +526,7 @@ What each owner needs from the business a month to live on, as Start Up Loans' P
 His words: "No need any age band, there are specific wadges. 1. Cannot go lower that the minimum. 2. If the wadges are above the legal (above 21) no need to ask anything. 3. If goes between minimum (total) and the minimum (above 21), just appear a warning message."
 
 - **Read from the register only:** the rates come from `minimumWageRange(country, date, region)` in LegalFigures.ts (Research 25): the lowest rate in force (in GB the under-18 and apprentice rate) and the adult rate (in GB 21 and over), for the Organisation's country and region on the card's Start date (today where it has none). No rate is held anywhere else.
-- **The hourly pay:** a price per hour as typed; a monthly pay over the card's "Hours a month they can give" (`hourlyPayOf`). Without hours a monthly pay is not checked.
+- **The hourly pay:** a price per hour as typed; a monthly pay over the Staff card's Working Hours (`hourlyPayOf`; Questions 19 s4.13). Without hours a monthly pay is not checked.
 - **Never below the lowest rate:** leaving the cell, a pay under it is raised to it (a month: the lowest rate times the hours, rounded up to the pound).
 - **At or above the adult rate:** nothing shown.
 - **Between the two:** the price's label carries the red "!" (Interface 9 s7): the pay an hour against the adult rate, "legal only for someone younger or an apprentice", the figure's in-force date (`figureNote`) and its source.

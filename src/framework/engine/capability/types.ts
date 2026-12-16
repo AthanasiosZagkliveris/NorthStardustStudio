@@ -1,6 +1,7 @@
 /**
  * Split out of AnswerBusinessCapability.ts (2026-11-11, the folder report's item 6); that file re-exports what is exported here.
  */
+import type { DateAwayValue } from "./datesAway.ts";
 import { type DeliveryValue, type FounderPeriod } from "../DemandCapacity.ts";
 
 export interface BusinessResourceKind { id: string; label: string; help: string }
@@ -117,6 +118,8 @@ export interface BusinessFounderValue {
     hours: string;
     /** Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work -- holidays and public holidays; absent where not typed. */
     timeOff?: string;
+    /** Dates Away (holidays 4; Questions 19 s4.17): the days away, each with its kind; absent where none. */
+    datesAway?: DateAwayValue[];
     /** The day the founder starts (an ISO date): a founder has a start date only. */
     startDate: string;
     /** The founder's optional Allowance, Commission and Bonus. */
@@ -144,6 +147,8 @@ export interface BusinessResourceSlotValue {
     hoursAvailable: string;
     /** A Staff card's Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work, never under the country's least paid leave; absent where not typed. */
     timeOff?: string;
+    /** A Staff card's Dates Away (holidays 4; Questions 19 s4.17); absent where none. */
+    datesAway?: DateAwayValue[];
     /** LF3 (Questions 10, stage 4): "Is this person part of your family?" -- "yes", "no", or "" unasked; asked on a paid Staff card of a business that is not a company. */
     family?: "" | "yes" | "no";
     description: string;

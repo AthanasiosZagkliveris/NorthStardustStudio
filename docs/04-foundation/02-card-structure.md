@@ -1187,7 +1187,7 @@ Leased (status Partners & Suppliers): the cost sits on the supplier's card. Boug
 
 #### Category: Human Resources
 
-**Every Delivery Team card also has** (owner, 2026-11-17; Questions 19, 14): **Hours a month they can give** -- a side number box, optional, in its Team section before the Notes (2026-11-19, 3.5). Read by Capacity & Delivery: the card's own row and bar there. **A paid Staff card** (its Status Costs, a price above 0; Infrastructure's Admin Team or the Offering's Delivery Team) **of a business that is not a company also asks** "Is this person part of your family?" (Yes / No; Questions 10, LF3; HSE40), in its Team section; never a Partner's or Supplier's card.
+**Every Staff card, the Delivery Team's and the Admin Team's, also has** (owner, 2026-11-17; Questions 19, 14; since 2026-12-16 Questions 19 s4.13, D2 and D3): **Working Hours** (the hours a month the person is paid to work; it replaced "Hours a month they can give", stored the same) and **Weeks Off** -- side number boxes, optional, in its Team section before the Notes (2026-11-19, 3.5). Under them, **Dates Away** (Questions 19 s4.17, holidays 4; a Founder card has it too, under its Weeks Off): "+ Add Dates Away", then a row each, its Kind and its From and To. Read by Capacity & Delivery: the card's own row and bar there, and by the hourly pay check. **A paid Staff card** (its Status Costs, a price above 0; Infrastructure's Admin Team or the Offering's Delivery Team) **of a business that is not a company also asks** "Is this person part of your family?" (Yes / No; Questions 10, LF3; HSE40), in its Team section; never a Partner's or Supplier's card.
 
 ##### Offering > Resources > Human Resources > Delivery Team
 

@@ -1,3 +1,4 @@
+import { withPublicHolidayWeeks } from "../../../framework/engine/capability/yearOff.ts";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
@@ -337,7 +338,7 @@ export default function FinancialFoundationEditor({
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
     function offeringEconomicsHere() {
-        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, capability);
+        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, withPublicHolidayWeeks(capability, legalEntity.organisation, Number(page.planStart.year) || new Date().getFullYear()));
     }
 
     /** The id of an Offering's tile in Cost of each Offering (its Revenue Stream's). */
