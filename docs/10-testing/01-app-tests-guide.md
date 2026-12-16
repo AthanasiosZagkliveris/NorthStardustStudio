@@ -116,14 +116,14 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,631 tests in 256 files.**
+**2,637 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,096 | 114 |
-| [Business rules](#business-rules-every-test) | 1,052 | 86 |
+| [Business rules](#business-rules-every-test) | 1,057 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
-| [Whole pages](#whole-pages-every-test) | 111 | 10 |
+| [Whole pages](#whole-pages-every-test) | 112 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
 
@@ -1973,7 +1973,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-86 files, 1,052 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+86 files, 1,057 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 491 tests)
 
@@ -2817,9 +2817,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (3 files, 13 tests)
+### src/framework/engine/capability/ (3 files, 17 tests)
 
-#### activityHours.test.ts (5)
+#### activityHours.test.ts (9)
 
 - **the hours the activities take (the time budget, T1; Questions 19 s4.7)** (4)
   - takes an ongoing activity's hours every month from its start
@@ -2828,6 +2828,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds every activity up by person
 - **the activity hours each Offering carries** (1)
   - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
+- **the team's hours on a channel (channel cards, B8; Questions 18 s1.5)** (4)
+  - makes each channel with hours one ongoing activity, its Team the people with hours
+  - takes the channels' hours out of each person's month beside the activities
+  - gives a channel's hours to its Offerings, and one for every Offering shared by delivery hours
+  - keeps a channel's hours as typed numbers only, and none when none is given
 
 #### skills.test.ts (6)
 
@@ -2877,7 +2882,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a generated card serve the Offerings of its parent
   - adds, never removes: another connected card's Offerings are added, the user's own stay, and the parent's change does not take them off
 
-### src/framework/engine/channels/ (4 files, 40 tests)
+### src/framework/engine/channels/ (4 files, 41 tests)
 
 #### ChannelActions.test.ts (5)
 
@@ -2888,7 +2893,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the markets
 
-#### ChannelResources.test.ts (19)
+#### ChannelResources.test.ts (20)
 
 - **a channel's resources** (12)
   - "+ Add resource" makes a blank Resource in Offering's Capability and links it, not in Infrastructure
@@ -2912,8 +2917,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - an answer gone takes its untouched card away; an edited one stays
 - **one card a payment service for the Organisation (owner, 2026-11-15 16:43)** (1)
   - a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link
-- **a customer source's channels' running cost a month** (1)
+- **a customer source's channels' running cost a month** (2)
   - Lumen's Homeware Visitors: each card once, a month, one-time and per-sale costs left out
+  - the team's hours on those channels (B8, section 1.5): added up, none given is null
 
 #### ChannelResourceTable.test.ts (11)
 
@@ -3943,9 +3949,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Whole pages: every test
 
-10 files, 111 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
+10 files, 112 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
 
-### src/pages/ (10 files, 111 tests)
+### src/pages/ (10 files, 112 tests)
 
 #### Conversation.test.tsx (16)
 
@@ -3970,7 +3976,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **3. Infrastructure & Capability: each title's guidance is its 'i'** (1)
   - has no Hide Help button: each column title has its own 'i' (owner, 2026-12-03), the guidance closed to begin with
 
-#### examplePages.lumen.test.tsx (19)
+#### examplePages.lumen.test.tsx (20)
 
 - **Lumen & Loom Studio** (18)
   - Identity System › 1. Definition
@@ -3993,6 +3999,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Operations System › 4. Roles & Responsibilities
 - **the Financials page** (1)
   - draws one chapter of Master Tiles that ask, each after what it reads, the Survival Budget last for a UK plan with a loan (Questions 20, sections 14 and 18)
+- **a subchannel card's Working Hours a Month** (1)
+  - lists each founder with a box for their hours on the channel
 
 #### examplePages.quillfield.test.tsx (18)
 

@@ -161,7 +161,7 @@ From the Five-Step Proposal "Time budget for each person", change T2.
 From the Five-Step Proposal "Time budget for each person", change T7.
 
 - **Working Hours stays the one hours figure typed** on a Founder card. The **Delivery Hours** box and the older "Delivering (%)" are gone; a saved value of either is dropped when the answer is read.
-- **The delivery hours a month** = the working hours a month, less the Time Off's share of them (weeks ÷ 52), less the person's **ongoing** activities' hours a month (activities with no End date, Infrastructure's and the Offerings', `steadyActivityHours`). Never under 0 (`founderDeliveryHours`, `foundersWithActivityHours`). A dated activity's hours show month by month in the time budget (T3), not here.
+- **The delivery hours a month** = the working hours a month, less the Time Off's share of them (weeks ÷ 52), less the person's **ongoing** activities' hours a month (activities with no End date, Infrastructure's and the Offerings', and the hours typed on a channel card, Questions 18 s1.5; `steadyActivityHours`). Never under 0 (`founderDeliveryHours`, `foundersWithActivityHours`). A dated activity's hours show month by month in the time budget (T3), not here.
 - **A Staff card's** hours a month they can give are counted less its Time Off's share (`staffWithHours`, the capacity check).
 - **Shown** as one muted line under the founder's hours: "About 129 hours a month for delivery: 160 working, less 17 Time Off, less 14 for activities."
 - **What reads it:** the capacity bars and limits (Capacity & Delivery), the cost of an hour (`offeringEconomicsOf`, TDABC: the running costs over the hours left for delivery), what the founders' hours allow (Expected Sales), the Business documents' founders table.

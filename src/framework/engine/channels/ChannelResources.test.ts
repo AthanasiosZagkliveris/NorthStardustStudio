@@ -16,6 +16,7 @@ import {
     capabilityCards,
     channelActionIds,
     channelsMonthlyCost,
+    channelsMonthlyHours,
     channelResourceLinks,
     resourceReach,
     sharedResourceLinks,
@@ -388,5 +389,16 @@ describe("a customer source's channels' running cost a month", () => {
         const cost = channelsMonthlyCost(engagement, segmentId, visitors.channelIds!, cards, "GBP");
         expect(cost).toBe(48);
         expect(channelsMonthlyCost(engagement, segmentId, [], cards, "GBP")).toBeNull();
+    });
+
+    test("the team's hours on those channels (B8, section 1.5): added up, none given is null", () => {
+        const engagement = asBusinessEngagementValue({ segments: [{ segmentId: "s1", channels: [
+            { id: "c1", name: "Instagram", hours: { maya: "8", priya: "4.5" } },
+            { id: "c2", name: "Website", hours: { oliver: "6" } },
+            { id: "c3", name: "Fair" }
+        ] }] });
+        expect(channelsMonthlyHours(engagement, "s1", ["c1", "c3"])).toBe(12.5);
+        expect(channelsMonthlyHours(engagement, "s1", ["c3"])).toBeNull();
+        expect(channelsMonthlyHours(engagement, "other", ["c1"])).toBeNull();
     });
 });
