@@ -254,6 +254,8 @@ export const FAULTS = [
     { rules: ["calendar-note-tone"], size: "laptop", js: force(".notepad-note .date-cell", { "--plus-fill": "rgb(132, 62, 62)" }) },
     { rules: ["landing-name"], size: "phone", css: ".organization-name { width: 2000px !important; max-width: none !important; flex: none !important; }" },
     { rules: ["cell-not-login"], size: "laptop", js: "document.querySelectorAll('.your-name-input').forEach(node => node.id = 'username');" },
+    // (A dropdown whose options are written in the page again, before a cell: Bitwarden reads "email" as the cell's label; owner, 2026-12-16.)
+    { rules: ["cell-not-login-layer"], size: "laptop", pages: INFRASTRUCTURE, js: "document.querySelectorAll('.number-cell, .interview-input:not(button)').forEach(node => { if (!node.previousElementSibling?.matches('.fault-words')) { const words = document.createElement('span'); words.className = 'fault-words'; words.hidden = true; words.textContent = 'Klaviyo email marketing'; node.before(words); } });" },
     { rules: ["landing-phone-buttons"], size: "phone", js: force(".landing button.strategy-add-button:not(header *)", { width: "64px", "min-width": "64px", "max-width": "none", flex: "none" }) },
     { rules: ["capability-arrows"], size: "window-1870x1000", css: ".bullet-rail-head > .page-arrow { transform: translateY(32px) !important; }" },
     { rules: ["systems-centred"], size: "laptop", css: ".capability-systems-frame { border: 1px solid rgb(255, 0, 0) !important; }" },

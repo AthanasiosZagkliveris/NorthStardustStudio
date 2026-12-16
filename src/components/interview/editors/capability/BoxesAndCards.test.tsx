@@ -150,7 +150,7 @@ describe("a hugging picker is as wide as its longest option", () => {
 
     it("leaves its placeholder out of the width when it is told to be tight", () => {
         const { container, rerender } = render(<OptionPicker label="Frequency" placeholder="Select a frequency" hug tight options={["One-time", "Monthly"]} value="" onChange={() => undefined} />);
-        const sizers = () => [...container.querySelectorAll(".option-picker-sizer")].map(span => span.textContent);
+        const sizers = () => [...container.querySelectorAll(".option-picker-sizer")].map(span => span.getAttribute("data-option"));
         expect(sizers()).toEqual(["One-time", "Monthly"]);
         expect(container.querySelector(".option-picker-value")!.hasAttribute("data-empty")).toBe(true);
         rerender(<OptionPicker label="Frequency" placeholder="Select a frequency" hug options={["One-time", "Monthly"]} value="" onChange={() => undefined} />);
@@ -167,7 +167,7 @@ describe("a hugging picker is as wide as its longest option", () => {
         openBox("Devices & Tools");
         openCard("Loom");
         const frequency = screen.getByRole("button", { name: /payment frequency/ }).closest(".option-picker")!;
-        expect([...frequency.querySelectorAll(".option-picker-sizer")].map(span => span.textContent)).not.toContain("Select a frequency");
+        expect([...frequency.querySelectorAll(".option-picker-sizer")].map(span => span.getAttribute("data-option"))).not.toContain("Select a frequency");
     });
 
 });

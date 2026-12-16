@@ -46,20 +46,43 @@ export function controlNeed(trigger: HTMLElement): number {
 
     let widest = 0;
 
-    trigger.querySelectorAll(".option-picker-sizer, .option-picker-value:not([data-empty])").forEach(span => {
-        const range = document.createRange();
-        range.selectNodeContents(span);
-        // A range's box is its text's full width even where the span
-        // clips it -- which is what a trigger narrower than its
-        // widest option does.
-        const width = typeof range.getBoundingClientRect === "function"
-            ? range.getBoundingClientRect().width
-            : 0;
-        widest = Math.max(widest, width);
+    trigger.querySelectorAll<HTMLElement>(".option-picker-sizer, .option-picker-value:not([data-empty])").forEach(span => {
+        widest = Math.max(widest, optionTextWidth(span));
     });
 
     return widest + chrome;
 
+}
+
+/**
+ * THE WORDS OF A SIZER: a sizer holds its option in `data-option`, drawn by CSS (`::before`), never as text in the page (Design 2 s6, "Cells are not login
+ * fields"; owner, 2026-12-16, Bitwarden's icon in an activity's Resources units cell again): a password manager reads the words before a cell as its label, and
+ * a dropdown's hidden list of every option ("Klaviyo email marketing") made the cell beside it an email field. A span written as text (a test's) reads as before.
+ */
+export function sizerOption(span: Element): string {
+    return span.getAttribute("data-option") ?? span.textContent ?? "";
+}
+
+/**
+ * The width of a sizer's or the value's words. A range's box is its text's full width even where the span clips it -- which is what a trigger narrower than its
+ * widest option does. A sizer's words, drawn by CSS, are set in it as text for the measure and taken out at once, in the same task (nothing is drawn between).
+ */
+export function optionTextWidth(span: HTMLElement): number {
+    const range = document.createRange();
+    if (typeof range.getBoundingClientRect !== "function") {
+        return 0;
+    }
+    const option = span.getAttribute("data-option");
+    if (option === null) {
+        range.selectNodeContents(span);
+        return range.getBoundingClientRect().width;
+    }
+    const words = document.createTextNode(option);
+    span.appendChild(words);
+    range.selectNodeContents(words);
+    const width = range.getBoundingClientRect().width;
+    words.remove();
+    return width;
 }
 
 /**
@@ -363,9 +386,7 @@ export default function OptionPicker({
             }
             let widest = 0;
             trigger.querySelectorAll<HTMLElement>(".option-picker-sizer[data-lead]").forEach(span => {
-                const range = document.createRange();
-                range.selectNodeContents(span);
-                widest = Math.max(widest, typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect().width : 0);
+                widest = Math.max(widest, optionTextWidth(span));
             });
             return trigger.offsetWidth - value.clientWidth + widest;
         };
@@ -730,13 +751,12 @@ export default function OptionPicker({
                         key={option}
                         aria-hidden="true"
                         data-lead={fill === "fit" && (!boxShort || boxShort(option) === option) ? "" : undefined}
-                    >
-                        {option}
-                    </span>
+                        data-option={option}
+                    />
                 ))}
                 {/* (An option's short words, where they differ: what a fitting picker in a side row needs beside its label, data-lead.) */}
                 {fill === "fit" && boxShort && [...new Set(options.map(option => boxShort(option)).filter((lead, index) => lead !== options[index]))].map(lead => (
-                    <span className="option-picker-sizer" key={"lead:" + lead} aria-hidden="true" data-lead="">{lead}</span>
+                    <span className="option-picker-sizer" key={"lead:" + lead} aria-hidden="true" data-lead="" data-option={lead} />
                 ))}
 
             </button>

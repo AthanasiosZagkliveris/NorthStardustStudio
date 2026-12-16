@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,639 tests in 256 files.**
+**2,640 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,097 | 114 |
+| [Screens](#screens-every-test) | 1,098 | 114 |
 | [Business rules](#business-rules-every-test) | 1,058 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,097 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+114 files, 1,098 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1282,7 +1282,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (14 files, 70 tests)
+### src/components/interview/fields/ (14 files, 71 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1384,7 +1384,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps a # and up to six hex characters
   - blocks anything else
 
-#### OptionPicker.test.tsx (5)
+#### OptionPicker.test.tsx (6)
 
 - **one control-sizing rule for pickers** (3)
   - takes the smallest standard width that fits its widest option
@@ -1393,6 +1393,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **one option is a record, not a dropdown (owner, 2026-11-14 14:21 and 14:26)** (2)
   - shows the one option read only and saves it; a second option makes a dropdown again
   - keeps a dropdown where none is an answer too (an optional link), and for an option that does something
+- **a picker's options are never words of the page (Design 2 s6, "Cells are not login fields")** (1)
+  - keeps every option out of its text, so a cell beside it never reads them as its label
 
 #### PageArrow.test.tsx (2)
 
