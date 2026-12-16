@@ -300,6 +300,17 @@ Supersedes, for founders, the typed Working Hours and Weeks Off of s4.8 and s4.9
 - **The examples:** neither changes. Lumen & Loom is in Great Britain; Quillfield (Colorado, US) has no staff.
 - Checks: `overtime.test.ts`, `timeOff.test.tsx`, `LegalFigures.test.ts` (every row sourced).
 
+### 4.21 No Weeks Off on Staff cards: the law's paid leave as information only (owner, 2026-12-16 16:09 UTC+2: "I said that their need and contract would be defined by the offering's delivery needs. So the time off should be removed from the human resource cards too. If later on would be required to know the working hrs per year or month for a worker we could calculate it according to his hours and contract. Keep as information only for now."; built)
+
+Supersedes, for Staff cards, the Weeks Off of s4.8, the monthly Weeks Off and the public holidays on top of them (s4.18), and the Dates Away's count against the Weeks Off (s4.17).
+
+- **A Staff card asks no Weeks Off.** Its Working Hours are the hours a month the Offerings' delivery needs of the person; their "i" names the country's least paid leave and its note (figures register `annual-leave-least`, `paidLeaveInfo`), with "For information: it is not taken out of the hours." A saved Weeks Off is left behind on reading.
+- **No figure takes leave out of the hours:** the staff's hours the running costs are shared over (`staffWithHours`), what limits an Offering (`offeringLimits`), each Staff card's month in Capacity & Delivery (no "Weeks off take" step) and the capacity check read the Working Hours less ongoing activities only.
+- **Dates Away stay**, on Founder and Staff cards, every kind on the Calendars only; no line counts holiday days against anything. The public holidays stay on both Calendars and on the Legal Entity's "Public Holidays" record. The Legal Entity's "Open on Public Holidays" tick is removed: it only fed the Weeks Off.
+- **Later:** a worker's hours a year or a month will be worked out from their hours and their contract (the contracts proposal, K1 to K5).
+- **The examples:** Lumen's studio weaver loses "5.6" Weeks Off; the staff hours the running costs are shared over rise a little, so full costs fall: Homeware £212 to £210, Workshops £45 to £44, Commissions £2,074 to £2,057, Trade £170 to £168 (its price, £170, stays over it). Quillfield has no staff: unchanged but for the tick.
+- Checks: `timeOff.test.tsx`, `datesAway.test.ts`, the example page snapshots (`yearOff.test.ts` and `timeBudget.test.ts` retired with their files).
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

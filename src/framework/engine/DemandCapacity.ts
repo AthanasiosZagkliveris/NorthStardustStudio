@@ -895,12 +895,6 @@ interface FounderHours {
     name: string;
 }
 
-/** Time Off, weeks a year, as a share of the year (0 to 1): a Staff card's Weeks Off. */
-export function timeOffShare(timeOff: string | undefined): number {
-    const weeks = readNumber(timeOff ?? "");
-    return weeks === null ? 0 : Math.min(52, Math.max(0, weeks)) / 52;
-}
-
 /** One thing an Offering's sales a month are limited by, and how many it allows. */
 interface OfferingLimit {
     kind: "person" | "equipment";
@@ -954,8 +948,8 @@ export function demandBasisDraft(demand: DemandValue | undefined, sourceId: stri
  * hours the running costs are shared over (offeringEconomicsOf); a Partner's or Supplier's time is bought by the job, so it never does.
  */
 export function staffWithHours(capability: {
-    offering?: { resources: readonly { id: string; category: string; hoursAvailable: string; timeOff?: string; startDate?: string }[] };
-    resources?: Readonly<Record<string, readonly { slots: readonly { id: string; hoursAvailable: string; timeOff?: string; startDate?: string }[] }[]>>;
+    offering?: { resources: readonly { id: string; category: string; hoursAvailable: string; startDate?: string }[] };
+    resources?: Readonly<Record<string, readonly { slots: readonly { id: string; hoursAvailable: string; startDate?: string }[] }[]>>;
     delivery?: Readonly<Record<string, DeliveryValue | undefined>>;
 }): { id: string; hours: number; startDate: string }[] {
     const cards = [
@@ -967,9 +961,9 @@ export function staffWithHours(capability: {
         ? new Set(Object.values(capability.delivery).flatMap(delivery => Object.keys(deliveryAllocation(delivery))))
         : null;
     return cards.filter(card => delivering === null || delivering.has(card.id)).flatMap(card => {
-        // (Less their Time Off's share: Questions 19 s4.8.)
+        // (Their Working Hours as typed: no Weeks Off come out of them (Questions 19 s4.21).)
         const hours = readNumber(card.hoursAvailable);
-        return hours !== null && hours > 0 ? [{ id: card.id, hours: hours * (1 - timeOffShare(card.timeOff)), startDate: card.startDate ?? "" }] : [];
+        return hours !== null && hours > 0 ? [{ id: card.id, hours, startDate: card.startDate ?? "" }] : [];
     });
 }
 

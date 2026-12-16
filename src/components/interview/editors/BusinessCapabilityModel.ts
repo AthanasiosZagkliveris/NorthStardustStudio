@@ -1,4 +1,5 @@
-import { BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../framework/engine/financial/Amounts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
@@ -144,15 +145,20 @@ export function fullMonthLabel(label: string): string {
 }
 
 /**
- * THE WEEKS OFF "i", BY COUNTRY (the merged time plan, holidays 5; Questions 19 s4.18): in GB the leave holds the bank holidays (GOV.UK, "Holiday entitlement");
- * in the other five countries public holidays come on top. Then how the weeks fall in the months. A Staff card's (a founder's month has no Weeks Off: s4.19).
+ * THE PAID LEAVE THE LAW GIVES, AS INFORMATION ONLY (owner, 2026-12-16 16:09 UTC+2: "the time off should be removed from the human resource cards too ... Keep
+ * as information only for now"; Questions 19 s4.21): in a Staff card's Working Hours "i", the country's least paid leave (the figures register,
+ * `annual-leave-least`) and its note; no figure takes it out of the hours.
  */
-export function weeksOffInfo(country: string): string[] {
-    const away = "The weeks a year they are away from work";
-    const first = country === "GB"
-        ? away + ", bank holidays included."
-        : ["IE", "US", "CA", "AU", "NZ"].includes(country) ? away + ". Public holidays come on top." : away + ".";
-    return [first, "Each month takes its own public holidays and dated Holidays; the rest of the weeks spread over the year. They come out of their working hours before anything else."];
+export function paidLeaveInfo(country: string): InfoPoint[] {
+    const figure = legalFigure("annual-leave-least", country);
+    const least = leastTimeOffWeeks(country, todayIsoDate());
+    if (!figure || least === null) {
+        return [];
+    }
+    return [
+        (least > 0 ? figure.label + ": at least " + least + " weeks of paid leave a year." : figure.label + ": none in law.") + (figure.note ? " " + figure.note : "") + " For information: it is not taken out of the hours.",
+        { title: "Source", source: figure.source }
+    ];
 }
 
 /** Hours said as a word, never "h" (Design 2 s16, "Reading for everyone", item 4): "1 hour", "2.50 hours". */

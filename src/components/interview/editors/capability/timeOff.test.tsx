@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 
 import BusinessCapabilityEditor from "../BusinessCapabilityEditor";
@@ -22,51 +21,35 @@ describe("Time Off, weeks a year", () => {
         expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
     });
 
-    it("raises a Staff card's to the country's least when the cell is left, and keeps one above it", () => {
-        const value = asBusinessCapabilityValue(undefined);
-        let saved: unknown;
-        function Harness() {
-            const [current, setValue] = useState<unknown>({ ...value, offering: { ...value.offering, resources: [
-                { ...createBusinessResourceSlot(), name: "Weaver", status: "exists", category: "hr", group: "delivery-team" }
-            ] } });
-            return <BusinessCapabilityEditor value={current} onChange={(next) => { saved = next; setValue(next); }} legalEntity={{ organisation: { country: "GB" } }} />;
-        }
-        render(<Harness />);
+    // (STAFF HAVE NO WEEKS OFF EITHER (owner, 2026-12-16 16:09 UTC+2: "the time off should be removed from the human resource cards too ... Keep as information
+    // only for now"; Questions 19 s4.21): the law's paid leave is in the Working Hours "i", taken out of nothing; a saved Weeks Off is left behind.)
+    it("a Staff card asks no Weeks Off, and a saved one is left behind", () => {
+        const value = asBusinessCapabilityValue({ offering: { resources: [
+            { ...createBusinessResourceSlot(), id: "w", name: "Weaver", status: "exists", category: "hr", group: "delivery-team", hoursAvailable: "52", timeOff: "5.6" }
+        ] } });
+        expect("timeOff" in value.offering.resources[0]).toBe(false);
+        render(<BusinessCapabilityEditor value={value} onChange={() => undefined} legalEntity={{ organisation: { country: "GB" } }} />);
         openTile("Resources", "Human Resources");
         openBox("Delivery Team");
         openCard("Weaver");
-        const cell = () => screen.getByLabelText(/time off, weeks a year/);
-        expect(cell().getAttribute("placeholder")).toBe("5.6");
-        fireEvent.change(cell(), { target: { value: "3" } });
-        fireEvent.blur(cell());
-        expect(asBusinessCapabilityValue(saved).offering.resources[0].timeOff).toBe("5.6");
-        fireEvent.change(cell(), { target: { value: "6" } });
-        fireEvent.blur(cell());
-        expect(asBusinessCapabilityValue(saved).offering.resources[0].timeOff).toBe("6");
+        expect(screen.queryByLabelText(/time off, weeks a year/)).toBeNull();
+        expect((screen.getByLabelText(/working hours a month/) as HTMLInputElement).value).toBe("52");
     });
 
     // (D2 and D3, the merged time plan (owner's go 2026-12-16 11:00 UTC+2; Questions 19 s4.13): every Staff card asks Working Hours, the Admin Team's too,
-    // with its Weeks Off raised to the legal least; a saved "Hours a month they can give" is read as Working Hours.)
-    it("asks an Admin Team card its Working Hours and Weeks Off, the saved hours read as Working Hours", () => {
+    // a saved "Hours a month they can give" is read as Working Hours.)
+    it("asks an Admin Team card its Working Hours, the saved hours read as Working Hours", () => {
         const value = asBusinessCapabilityValue(undefined);
-        let saved: unknown;
-        function Harness() {
-            const [current, setValue] = useState<unknown>({ ...value, resources: { ...value.resources, hr: [{ id: "admin-team", name: "", slots: [
-                { ...createBusinessResourceSlot(), name: "Bookkeeper", status: "exists", hoursAvailable: "60" }
-            ] }] } });
-            return <BusinessCapabilityEditor value={current} onChange={(next) => { saved = next; setValue(next); }} legalEntity={{ organisation: { country: "GB" } }} />;
-        }
-        render(<Harness />);
+        render(<BusinessCapabilityEditor value={{ ...value, resources: { ...value.resources, hr: [{ id: "admin-team", name: "", slots: [
+            { ...createBusinessResourceSlot(), name: "Bookkeeper", status: "exists", hoursAvailable: "60" }
+        ] }] } }} onChange={() => undefined} legalEntity={{ organisation: { country: "GB" } }} />);
         fireEvent.click(tileButton("Resources", infrastructureCard()));
         openBox("Human Resources");
         openBox("Admin Team");
         openCard("Bookkeeper");
         expect((screen.getByLabelText(/working hours a month/) as HTMLInputElement).value).toBe("60");
         expect(screen.queryByLabelText(/hours a month they can give/)).toBeNull();
-        const cell = () => screen.getByLabelText(/time off, weeks a year/);
-        fireEvent.change(cell(), { target: { value: "2" } });
-        fireEvent.blur(cell());
-        expect(asBusinessCapabilityValue(saved).resources.hr[0].slots[0].timeOff).toBe("5.6");
+        expect(screen.queryByLabelText(/time off, weeks a year/)).toBeNull();
     });
 
     // (OVERTIME (holidays 9; Questions 19 s4.20): Working Hours past the country's week cost more; a line under them says how much, no field.)

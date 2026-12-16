@@ -47,7 +47,7 @@ interface OfferingEconomics {
     own: number;
     /** The rest, shared among the Offerings. */
     shared: number;
-    /** The hours the running costs are shared over a month: the founders' hours their work takes at the expected sales, and the staff's Working Hours less Weeks Off. */
+    /** The hours the running costs are shared over a month: the founders' hours their work takes at the expected sales, and the staff's Working Hours. */
     hoursAvailable: number | null;
     /** The shared running costs for each of those hours. */
     rate: number | null;
@@ -151,7 +151,7 @@ export function offeringEconomicsOf(
     }));
     // (THE FOUNDERS' HOURS ARE THE HOURS THEIR WORK TAKES (owner's pick 2026-12-16 14:10 UTC+2, "From their Activities and sales"; Questions 19 s4.19): the
     // delivery the expected sales need of them -- their own and the unnamed -- and their ongoing activities' hours, at the plan's normal level; nothing typed.
-    // A Staff card's hours stay what they are paid for, less Weeks Off, so a staff hour no sale uses stays free.)
+    // A Staff card's hours stay what they are paid for (no Weeks Off, s4.21), so a staff hour no sale uses stays free.)
     const founderIds = new Set(capability.founders.map(founder => founder.id));
     const founderDelivery = outlook.streams.reduce((sum, entry) => sum + entry.volume * Object.entries(deliveryAllocation(capability.delivery[entry.stream.offeringId]))
         .filter(([personId]) => personId === "" || founderIds.has(personId))

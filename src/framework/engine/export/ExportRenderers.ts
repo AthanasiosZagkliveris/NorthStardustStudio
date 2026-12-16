@@ -31,7 +31,6 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
-import { withPublicHolidayWeeks } from "../capability/yearOff.ts";
 import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, demandResult, founderMonthlySalary, hasDemand } from "../DemandCapacity.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
 import {
@@ -255,12 +254,9 @@ export function offeringSplitText(foundation: unknown, ids: readonly string[], f
 export function capabilityOf(value: unknown, context: ExportContext): BusinessCapabilityValue {
     const capability = asBusinessCapabilityValue(value);
     // (As every calculation, count, export and document reads it: the incomplete cards left out -- see CardCompleteness.ts.)
-    // (With each person's Weeks Off raised by the public holidays that come on top of them, outside GB, the plan's first year's: holidays 5, Questions 19 s4.18.)
-    return withPublicHolidayWeeks(countedCapability(context.legalEntity
+    return countedCapability(context.legalEntity
         ? withLegalEntityFounders(capability, context.legalEntity.founders, context.foundersProfile)
-        : capability),
-        context.legalEntity?.organisation,
-        Number(withPlanStart(asFinancialFoundationValue(context.responseOf?.(AnswerType.FinancialFoundation))).planStart.year) || new Date().getFullYear());
+        : capability);
 }
 
 /** "£1,250 monthly", in the price's own currency. */

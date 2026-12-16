@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,673 tests in 263 files.**
+**2,664 tests in 261 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,106 | 116 |
-| [Business rules](#business-rules-every-test) | 1,084 | 91 |
+| [Business rules](#business-rules-every-test) | 1,075 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1122,8 +1122,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **Time Off, weeks a year** (4)
   - a Founder card asks no Weeks Off: a founder's month is the hours their work takes (Questions 19 s4.19)
-  - raises a Staff card's to the country's least when the cell is left, and keeps one above it
-  - asks an Admin Team card its Working Hours and Weeks Off, the saved hours read as Working Hours
+  - a Staff card asks no Weeks Off, and a saved one is left behind
+  - asks an Admin Team card its Working Hours, the saved hours read as Working Hours
   - says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain
 
 ### src/components/interview/editors/engagement/ (2 files, 25 tests)
@@ -1992,7 +1992,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-91 files, 1,084 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+89 files, 1,075 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 491 tests)
 
@@ -2840,7 +2840,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (6 files, 26 tests)
+### src/framework/engine/capability/ (4 files, 17 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2852,12 +2852,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the activity hours each Offering carries** (1)
   - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
 
-#### datesAway.test.ts (4)
+#### datesAway.test.ts (2)
 
-- **dates away** (4)
+- **dates away** (2)
   - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
-  - counts the weekdays of one kind, each once, To before From being the From day alone
-  - says how many holiday days are dated and how many spread, GB's bank holidays inside the leave
   - lays every day away on the Calendar, each kind named
 
 #### partnerGroups.test.ts (4)
@@ -2878,22 +2876,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Review lists each skill not covered yet, linking to Capacity & Delivery
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
-
-#### timeBudget.test.ts (2)
-
-- **a person's time budget** (2)
-  - takes Time Off and the month's activities from the working hours, then the expected sales; marks the busiest month and the first above 85% and 100%
-  - starts at the person's own start, and reads a dated activity only in its months
-
-#### yearOff.test.ts (5)
-
-- **the weeks off with the public holidays** (3)
-  - keeps GB's weeks, which hold the bank holidays, and never fewer days off than the bank holidays closed
-  - adds the public holidays on top elsewhere, unless the business is open on them
-  - raises the Staff cards' weeks, never a partner's (a founder has none: Questions 19 s4.19)
-- **each month's share** (2)
-  - lays each month's public holidays and dated Holidays in it, and spreads the rest evenly
-  - averages the weeks with the holidays on top over a year
 
 ### src/framework/engine/cards/ (2 files, 17 tests)
 

@@ -2,7 +2,7 @@
 
 import { activityHoursByPerson, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, seasonFactors, timeOffShare } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, seasonFactors } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
@@ -126,11 +126,11 @@ export function salesCapacity(
         ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)
     ];
     const names: Record<string, string> = Object.fromEntries(people.map(person => [person.id, person.name.trim() || "Unnamed professional"]));
-    // (A Staff card's less its Time Off's share (Questions 19 s4.8), and anyone's less their ongoing activities' hours (T5, s4.12).)
+    // (Anyone's less their ongoing activities' hours (T5, s4.12); Staff have no Weeks Off (s4.21).)
     const busy = steadyActivityHours(capability);
     const available: Record<string, number> = Object.fromEntries(people.flatMap(person => {
         const hours = Number.parseFloat(person.hoursAvailable);
-        return Number.isFinite(hours) && hours > 0 ? [[person.id, Math.max(0, hours * (1 - timeOffShare((person as { timeOff?: string }).timeOff)) - (busy[person.id] ?? 0))]] : [];
+        return Number.isFinite(hours) && hours > 0 ? [[person.id, Math.max(0, hours - (busy[person.id] ?? 0))]] : [];
     }));
     // (Each one's start, where it is after the plan's: before it, their part is done by the others who deliver the Offering.)
     const starts: Record<string, number> = Object.fromEntries(people.flatMap(person => {

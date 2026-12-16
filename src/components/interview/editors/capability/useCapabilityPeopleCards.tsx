@@ -312,8 +312,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 <DatesAway
                     what={founderLabel}
                     rows={founder.datesAway}
-                    weeksOff={undefined}
-                    organisation={organisation}
                     disabled={disabled}
                     ownEdge
                     onChange={(datesAway) => change({ datesAway })}

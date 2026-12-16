@@ -954,7 +954,7 @@ function asBusinessResourceSlot(
         name: asText(slot.name),
         quantity: moved ? "" : quantity,
         hoursAvailable: businessDecimalText(asText(slot.hoursAvailable)),
-        ...(businessDecimalText(asText(slot.timeOff)) ? { timeOff: businessDecimalText(asText(slot.timeOff)) } : {}),
+        // (A saved Weeks Off is left behind: Staff cards hold none since 2026-12-16, the law's paid leave being information only (Questions 19 s4.21).)
         ...(Array.isArray(slot.datesAway) && slot.datesAway.length ? { datesAway: asDatesAway(slot.datesAway) } : {}),
         ...(["yes", "no"].includes(asText(slot.family)) ? { family: asText(slot.family) as "yes" | "no" } : {}),
         description: withEarlier(withEarlier(moved
