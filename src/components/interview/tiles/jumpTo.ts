@@ -511,3 +511,40 @@ async function findInTiles(text: string): Promise<void> {
     }
     document.dispatchEvent(new CustomEvent("section-tiles:close"));
 }
+
+/*
+    A CARD INSIDE A TILE THAT STANDS IN ANOTHER TILE'S DIALOG (a channel's card: the Segment's Channels & Journey tile, then its category's tile, then the card;
+    owner, 2026-12-16: "The links to channels do not work properly"). Neither tile is on the page until the one before it opens, so each is waited for, then
+    opened, and the last one asked for the card (OPEN_EVENT, as a press on its box does). Works from another page too: the steps wait for it to draw.
+*/
+
+/** Opens `tiles` one inside the other, outermost first, then asks the last for `card` as a floating card. */
+export function openNestedCard(tiles: readonly string[], card: string) {
+
+    const started = Date.now();
+    let step = 0;
+
+    const attempt = () => {
+        if (step === tiles.length) {
+            // (Asked for once its tile is drawn.)
+            document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: tiles[tiles.length - 1], card } }));
+            return;
+        }
+        const tile = document.querySelector<HTMLElement>('.section-tile[data-tile="' + CSS.escape(tiles[step]) + '"]');
+        if (tile) {
+            // (The last tile holds the card: asked for it directly, its own dialog is not opened first.)
+            if (step < tiles.length - 1) {
+                document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: tiles[step], box: "open" } }));
+            }
+            step += 1;
+            window.setTimeout(attempt, STEP_MS * 3);
+            return;
+        }
+        if (Date.now() - started <= GIVE_UP_MS) {
+            window.setTimeout(attempt, STEP_MS);
+        }
+    };
+
+    window.setTimeout(attempt, STEP_MS);
+
+}
