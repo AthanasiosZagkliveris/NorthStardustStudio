@@ -198,6 +198,18 @@ From the Five-Step Proposal "Time budget for each person", changes T4 and T5.
 - Checks: `founders.test.tsx` (the hours' style), the example page snapshots.
 - **The examples' dated activities** carry their hours in all (T6): Lumen, e.g. Weave the first collection, Maya 120 and Priya 40; Run first workshops, Maya 24 and Priya 12. Quillfield, e.g. Build component library, Jordan 60; Launch the website with booking, 20. They show month by month in the time budget.
 
+### 4.14 The public holidays register (the merged time plan, holidays 1; owner's go 2026-12-16 11:00 UTC+2, "Do what is the best"; built)
+
+From the merged time and cost plan (https://claude.ai/artifact/37WJKis87wPdUv252tPz3d), wave 1, holidays 1. Nothing reads it yet: the place (holidays 2), the calendars (holidays 3) and the monthly Weeks Off (holidays 5) do.
+
+- **Where:** `src/framework/engine/legal/PublicHolidays.ts`, beside the figures register (Research 25 s5) and kept the same way: one list per place, each citing its official page, the day it was read (`checked`) and its yearly review day; the nightly "figures due" check (`tools/scripts/figures/due.mjs`) lists the lists due with the figures. The app works the dates out itself, offline; it never fetches a calendar.
+- **The lists (52):** GB, England & Wales, Scotland and Northern Ireland (GOV.UK, UK bank holidays); Ireland (Workplace Relations Commission); the United States' 11 federal holidays (OPM); Canada, the Canada Labour Code's list and each of the 13 provinces and territories from its own government's page; Australia, each of the 8 states and territories (Fair Work Ombudsman), with Queensland's show holidays: the City of Brisbane's Royal Queensland Show Wednesday by its rule and the 11 largest other areas by the year's published dates (Queensland Government, Show holiday dates); New Zealand's national holidays (Employment New Zealand), Matariki's dates to 2052 (Te Kāhui o Matariki Public Holiday Act 2022) and the 12 regional anniversary days.
+- **A holiday is a rule or a date:** a fixed day, the nth weekday of a month, days from Easter, the Monday nearest a day; or dates a government sets each year (Matariki, Victoria's AFL Grand Final Friday, Queensland's local shows), read again at the review.
+- **A holiday on a weekend** stays listed as the law lists it and takes no working hours; where the law gives a weekday, the list says how: moved to the next free weekday (GB, NZ, Ontario), a weekday added beside it (Australia), moved only from a Sunday (Queensland's and the Northern Territory's Anzac Day, Alberta's and Quebec's Canada Day), or to the Friday before or the Monday after (US federal). Ireland's holidays never move: the law gives another benefit, not a day.
+- **Left out on purpose:** part-day holidays (Queensland's Christmas Eve from 6pm; South Australia's and the Northern Territory's Christmas Eve and New Year's Eve from 7pm), Tasmania's regional days, and the US states' own holidays: each list's "i" note says so.
+- **What it gives:** `publicHolidaysBetween` (each holiday of the given lists between two days, a day two lists share given once) and `holidayWeekdays` (the weekdays they take).
+- Checks: `PublicHolidays.test.ts` (each list against its official 2026 or 2027 dates; a failing row means a rule or a page changed).
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,640 tests in 256 files.**
+**2,650 tests in 257 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,098 | 114 |
-| [Business rules](#business-rules-every-test) | 1,058 | 86 |
+| [Business rules](#business-rules-every-test) | 1,068 | 87 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1976,7 +1976,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-86 files, 1,058 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+87 files, 1,068 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 492 tests)
 
@@ -3520,7 +3520,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (7 files, 49 tests)
+### src/framework/engine/legal/ (8 files, 59 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3586,6 +3586,20 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where Lumen's Market / Pop-up channel holds public gatherings, with no question (GB18)
+
+#### PublicHolidays.test.ts (10)
+
+- **the public holidays register** (10)
+  - works Easter out for any year
+  - gives GOV.UK's bank holidays for 2027, the weekend days moved to the next weekdays
+  - gives Ireland's ten public holidays, St Brigid's Day on the first Monday in February
+  - gives the 11 US federal holidays, a Saturday's on the Friday before (1 January 2028 on 31 December 2027)
+  - gives the provinces' own lists, as their governments list them
+  - gives each Australian state's list as Fair Work does, the extra Monday where the state adds one
+  - adds Queensland's show holidays: Brisbane's by its rule, the other areas by the year's dates
+  - gives New Zealand's holidays, Mondayised, Matariki from its Act, and each region's anniversary day
+  - counts each weekday holiday once, and never a weekend day
+  - cites an official page for every list and lists none as due before its review day
 
 #### UsStates.test.ts (11)
 

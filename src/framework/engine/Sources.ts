@@ -1584,8 +1584,197 @@ export const SOURCES = {
         publisher: "Inland Revenue",
         url: "https://www.ird.govt.nz/kiwisaver/kiwisaver-for-employers/contributions-and-deductions/employer-contributions-to-kiwisaver-and-complying-funds",
         checked: "2026-12-15"
-    }
+    },
 
+    // The public holidays register (PublicHolidays.ts; the merged time plan, holidays 1; Questions 19 s4.14): one official page per list, read 2026-12-16.
+    ukBankHolidays: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "UK bank holidays",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/bank-holidays",
+        checked: "2026-12-16"
+    },
+
+    iePublicHolidays: {
+        authors: ["Workplace Relations Commission"],
+        year: "2026",
+        title: "Public holidays",
+        publisher: "Workplace Relations Commission",
+        url: "https://www.workplacerelations.ie/en/what_you_should_know/public-holidays",
+        checked: "2026-12-16"
+    },
+
+    usFederalHolidays: {
+        authors: ["U.S. Office of Personnel Management"],
+        year: "2026",
+        title: "Federal holidays",
+        publisher: "U.S. Office of Personnel Management",
+        url: "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        checked: "2026-12-16"
+    },
+
+    caFederalHolidays: {
+        authors: ["Employment and Social Development Canada"],
+        year: "2025",
+        title: "General holidays",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/employment-social-development/services/labour-standards/reports/holidays.html",
+        checked: "2026-12-16"
+    },
+
+    onPublicHolidays: {
+        authors: ["Government of Ontario"],
+        year: "2026",
+        title: "Your guide to the Employment Standards Act: Public holidays",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
+        checked: "2026-12-16"
+    },
+
+    bcStatHolidays: {
+        authors: ["Province of British Columbia"],
+        year: "2026",
+        title: "Statutory holidays",
+        publisher: "Province of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays",
+        checked: "2026-12-16"
+    },
+
+    abGeneralHolidays: {
+        authors: ["Government of Alberta"],
+        year: "2026",
+        title: "Alberta general holidays",
+        publisher: "Government of Alberta",
+        url: "https://www.alberta.ca/alberta-general-holidays",
+        checked: "2026-12-16"
+    },
+
+    skPublicHolidays: {
+        authors: ["Government of Saskatchewan"],
+        year: "2026",
+        title: "List of Saskatchewan public holidays",
+        publisher: "Government of Saskatchewan",
+        url: "https://www.saskatchewan.ca/business/employment-standards/public-statutory-holidays/list-of-saskatchewan-public-holidays",
+        checked: "2026-12-16"
+    },
+
+    mbGeneralHolidays: {
+        authors: ["Manitoba Employment Standards"],
+        year: "2026",
+        title: "General holidays",
+        publisher: "Government of Manitoba",
+        url: "https://www.gov.mb.ca/labour/standards/doc,gen-holidays-after-april-30-07,factsheet.html",
+        checked: "2026-12-16"
+    },
+
+    qcStatHolidays: {
+        authors: ["CNESST"],
+        year: "2026",
+        title: "List of paid statutory holidays",
+        publisher: "Commission des normes, de l'équité, de la santé et de la sécurité du travail",
+        url: "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays/list-paid-statutory-holidays",
+        checked: "2026-12-16"
+    },
+
+    nbPublicHolidays: {
+        authors: ["Government of New Brunswick"],
+        year: "2026",
+        title: "Paid public holidays, vacation time and pay",
+        publisher: "Government of New Brunswick",
+        url: "https://www.gnb.ca/en/topic/jobs-workplaces/labour-market-workforce/employment-standards/holiday-vacation.html",
+        checked: "2026-12-16"
+    },
+
+    nsHolidayPay: {
+        authors: ["Province of Nova Scotia"],
+        year: "2026",
+        title: "Holiday pay",
+        publisher: "Province of Nova Scotia",
+        url: "https://novascotia.ca/lae/employmentrights/holidaypay.asp",
+        checked: "2026-12-16"
+    },
+
+    pePaidHolidays: {
+        authors: ["Government of Prince Edward Island"],
+        year: "2026",
+        title: "Paid holidays",
+        publisher: "Government of Prince Edward Island",
+        url: "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/paid-holidays",
+        checked: "2026-12-16"
+    },
+
+    nlPublicHolidays: {
+        authors: ["Government of Newfoundland and Labrador"],
+        year: "2002",
+        title: "Remembrance Day: Province's sixth paid public holiday",
+        publisher: "Government of Newfoundland and Labrador",
+        url: "https://www.releases.gov.nl.ca/releases/2002/labour/1106n06.htm",
+        checked: "2026-12-16"
+    },
+
+    ytGeneralHolidays: {
+        authors: ["Government of Yukon"],
+        year: "2025",
+        title: "Employment Standards Act: General holiday pay",
+        publisher: "Government of Yukon",
+        url: "https://yukon.ca/sites/default/files/2025-12/cs-general-holiday-pay-fact-sheet-dec-2025.pdf",
+        checked: "2026-12-16"
+    },
+
+    ntStatHolidays: {
+        authors: ["Government of the Northwest Territories"],
+        year: "2026",
+        title: "Employment standards: Frequently asked questions",
+        publisher: "Government of the Northwest Territories",
+        url: "https://www.ece.gov.nt.ca/en/services/employment-standards/frequently-asked-questions",
+        checked: "2026-12-16"
+    },
+
+    nuGeneralHolidays: {
+        authors: ["Government of Nunavut"],
+        year: "2025",
+        title: "Labour Standards Act, consolidation",
+        publisher: "Government of Nunavut",
+        url: "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-11/Labour_Standards_Act__2022_.pdf",
+        checked: "2026-12-16"
+    },
+
+    auPublicHolidays: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "2027 public holidays",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays",
+        checked: "2026-12-16"
+    },
+
+    qldPublicHolidays: {
+        authors: ["Queensland Government"],
+        year: "2026",
+        title: "Public holidays",
+        publisher: "Queensland Government",
+        url: "https://www.qld.gov.au/recreation/travel/holidays/public",
+        checked: "2026-12-16"
+    },
+
+    qldShowHolidays: {
+        authors: ["Queensland Government"],
+        year: "2026",
+        title: "Show holiday dates",
+        publisher: "Queensland Government",
+        url: "https://www.qld.gov.au/recreation/travel/holidays/show",
+        checked: "2026-12-16"
+    },
+
+    nzPublicHolidays: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Public holidays and anniversary dates",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
+        checked: "2026-12-16"
+    }
 } satisfies Record<string, Source>;
 
 /** The name of one registered source. */
