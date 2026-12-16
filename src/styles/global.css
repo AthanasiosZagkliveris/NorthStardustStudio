@@ -1024,6 +1024,15 @@ button {
   letter-spacing: var(--rest-tracking);
 }
 
+/* WORDS AS TYPED INSIDE A BUTTON ARE NOT LETTER-SPACED (Design 2 s6, "A button in words is not letter-spaced"; check button-words-tracking): a
+   button's 0.1em is for words in capitals. These parts hold words as typed -- a tile's list lines and its bold figures, a picture box's name and
+   lines, the type specimens, a roadmap bar's name --, so they rest at none. :where() keeps it below every part's own rule, so a
+   bold part keeps its bold 0.05em (calc of --rest-tracking). */
+:where(.section-tile-list, .picture-box-name, .picture-box-line, .picture-box-specimen, .brand-specimens, .roadmap-bar-label) {
+  --rest-tracking: 0em;
+  letter-spacing: var(--rest-tracking);
+}
+
 /* ==========================================================
    Bold text tracking
 
