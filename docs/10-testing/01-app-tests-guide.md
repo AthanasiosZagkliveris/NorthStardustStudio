@@ -556,7 +556,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the cash to break even, the Total Funding Need, with the month the cash stops falling
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
 - **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
-  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware at £180 with its apprentice paid)
+  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)
 
 #### LegalEntityEditor.test.tsx (33)
 
