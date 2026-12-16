@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,653 tests in 257 files.**
+**2,657 tests in 258 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,098 | 114 |
-| [Business rules](#business-rules-every-test) | 1,071 | 87 |
+| [Business rules](#business-rules-every-test) | 1,075 | 88 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1976,7 +1976,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-87 files, 1,071 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+88 files, 1,075 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 492 tests)
 
@@ -2821,7 +2821,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (3 files, 17 tests)
+### src/framework/engine/capability/ (4 files, 21 tests)
 
 #### activityHours.test.ts (9)
 
@@ -2837,6 +2837,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the channels' hours out of each person's month beside the activities
   - gives a channel's hours to its Offerings, and one for every Offering shared by delivery hours
   - keeps a channel's hours as typed numbers only, and none when none is given
+
+#### partnerGroups.test.ts (4)
+
+- **partnerGroupInfo** (4)
+  - opens a supplier's Group with the rule, then the group's text and the staff line, the country's status test as its source
+  - gives a supplier group that does no part of the job no staff line
+  - gives a partner the partners' rule and no staff line
+  - leaves the source out for a country without a status test, and gives nothing without a type
 
 #### skills.test.ts (6)
 
