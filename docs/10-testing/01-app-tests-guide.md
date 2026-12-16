@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,631 tests in 256 files.**
+**2,632 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,096 | 114 |
+| [Screens](#screens-every-test) | 1,097 | 114 |
 | [Business rules](#business-rules-every-test) | 1,052 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,096 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+114 files, 1,097 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 253 tests)
+### src/components/interview/editors/ (20 files, 254 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -534,7 +534,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
 
-#### FundsBlock.test.tsx (15)
+#### FundsBlock.test.tsx (16)
 
 - **the funds before and after the opening** (3)
   - the Costs tile asks for the Opening Date while there is none
@@ -557,6 +557,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
 - **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
   - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)
+- **the Revenue Streams dialog carries the whole of the revenue (A3 and A4, approved 2026-12-15; Questions 20 s20)** (1)
+  - gives the revenue a month, break even, break even with a fair pay and each stream's share
 
 #### LegalEntityEditor.test.tsx (33)
 

@@ -295,8 +295,8 @@ describe("Costs by group (Questions 20, s1)", () => {
                 openingDate="2025-04-01"
             />
         );
-        openTile("Costs");
-        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Cash to break even"));
+        openTile("Funding");
+        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Total Funding Need"));
         expect(tile?.querySelector(".financial-tile-value")?.textContent).toMatch(/^£[\d,]+$/);
         expect(tile?.querySelector(".financial-tile-detail")?.textContent).toMatch(/^Until [A-Z][a-z]{2} \d{4}$/);
     });
@@ -318,8 +318,8 @@ describe("Costs by group (Questions 20, s1)", () => {
                 openingDate="2025-04-01"
             />
         );
-        openTile("Costs");
-        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Cash to break even"));
+        openTile("Funding");
+        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Total Funding Need"));
         expect(tile?.className).toContain("financial-tile-risk");
         expect(tile?.textContent).toMatch(/£[\d,]+ not covered yet/);
         const notes = [...document.querySelectorAll(".financial-section-body > .financial-inline-note")].map(note => note.textContent);
@@ -360,4 +360,36 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
         // (A price over its full cost stands: the Trade Collection's £115 is not written.)
         expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("115");
     });
+});
+
+describe("the Revenue Streams dialog carries the whole of the revenue (A3 and A4, approved 2026-12-15; Questions 20 s20)", () => {
+
+    it("gives the revenue a month, break even, break even with a fair pay and each stream's share", async () => {
+        const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
+        const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
+        const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
+        const identity = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["1"].responses;
+        const legalEntity = asLegalEntityValue(identity.find(response => response.sectionNumber === 3)?.value);
+        render(
+            <FinancialSustainabilityEditor
+                value={valueOf(4)}
+                onChange={() => undefined}
+                foundation={valueOf(1)}
+                engagement={valueOf(2)}
+                capability={valueOf(3)}
+                financialFoundation={valueOf(5)}
+                legalEntity={legalEntity}
+                currency="GBP"
+                openingDate="2025-04-01"
+            />
+        );
+        openTile("Revenue Streams");
+        const labels = [...document.querySelectorAll(".financial-tile-label")].map(label => label.textContent ?? "");
+        expect(labels.some(label => label.startsWith("Revenue a month"))).toBe(true);
+        expect(labels.some(label => label.startsWith("Break even with a fair pay"))).toBe(true);
+        const rows = [...document.querySelectorAll("[data-anchor='financial-revenue-shares'] tbody tr")].map(row => row.textContent ?? "");
+        expect(rows[rows.length - 1]).toMatch(/^Total£[\d,]+100%$/);
+        expect(rows.length).toBeGreaterThan(2);
+    });
+
 });

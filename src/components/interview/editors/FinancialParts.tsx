@@ -1,5 +1,5 @@
 import CardBody from "../cards/CardBody.tsx";
-import { ReactNode, useLayoutEffect, useRef } from "react";
+import { ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import type { StrategyMonthValue } from "../../../framework/engine/answers/AnswerUtils.ts";
 import {
@@ -9,6 +9,9 @@ import { SOURCES } from "../../../framework/engine/Sources.ts";
 
 import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
+import FoldArrow from "../fields/FoldArrow.tsx";
+import { toggledIn } from "../fields/toggledIn.ts";
+import { shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import { fontsReady, fontsSettled } from "../../../hooks/fontsReady.ts";
 
 /*
@@ -191,3 +194,72 @@ export interface FinancialSection {
 }
 
 
+
+/**
+ * A WHOLE BY ITS PARTS, EACH A SHARE (owner, 2026-12-13 22:16 and 23:29 UTC+2, the Costs dialog's groups; the Revenue Streams dialog's streams since A4, approved
+ * 2026-12-15): its title with an "i", then a table of Name | Amount | Share, the largest first, a group of several lines folded with its arrow and drilled to
+ * them, and the Total at 100%. One part for every such table, so they read alike.
+ */
+export function ShareTable({ anchor, title, info, nameHeading, amountHeading, table, format }: {
+    anchor: string;
+    title: string;
+    info: InfoPoint[];
+    nameHeading: string;
+    amountHeading: string;
+    table: { groups: CostGroupShare[]; total: number };
+    format: (amount: number) => string;
+}) {
+    const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+    if (table.groups.length === 0) {
+        return null;
+    }
+    return (
+        <div className="financial-table-scroll" data-anchor={anchor}>
+            <p className="financial-total">
+                <strong>
+                    <InfoText text={title}>
+                        <InfoNote label={title} points={info} fullList />
+                    </InfoText>
+                </strong>
+            </p>
+            <FigureTable className="financial-cost-groups">
+                <thead>
+                    <tr>
+                        <th scope="col">{nameHeading}</th>
+                        <th scope="col">{amountHeading}</th>
+                        <th scope="col">Share</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {table.groups.map(group => {
+                        // (A group of one line, named as its group, is a row of its own with no fold: nothing to drill to.)
+                        const drills = !(group.lines.length === 1 && group.lines[0].name === group.name);
+                        const shown = drills && open.has(group.name);
+                        return [
+                            <tr key={group.name} className="financial-cost-group">
+                                <th scope="row">
+                                    {drills && <FoldArrow variant="label" open={shown} label={group.name} onToggle={() => setOpen(current => toggledIn(current, group.name))} />}
+                                    {group.name}
+                                </th>
+                                <td>{format(group.amount)}</td>
+                                <td>{shareText(group.share)}</td>
+                            </tr>,
+                            ...(shown ? group.lines.map((line, at) => (
+                                <tr key={group.name + ":" + at} className="financial-cost-group-line">
+                                    <th scope="row">{line.name}</th>
+                                    <td>{format(line.amount)}</td>
+                                    <td>{shareText(line.share)}</td>
+                                </tr>
+                            )) : [])
+                        ];
+                    })}
+                    <tr>
+                        <th scope="row">Total</th>
+                        <td>{format(table.total)}</td>
+                        <td>100%</td>
+                    </tr>
+                </tbody>
+            </FigureTable>
+        </div>
+    );
+}
