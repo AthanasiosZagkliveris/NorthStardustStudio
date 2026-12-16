@@ -467,90 +467,89 @@
 
 /* ---------- 4. Financial Position ---------- */
 
+/* A CARD'S HEADLINE FIGURES ARE PART OF THE CARD, NOT WINDOWS ON IT (owner, 2026-12-15: "I do not like these windows in the dialogue and floating cards, they
+   should integrate organically in the card's part"): one figure a row, as a sum in words is drawn (sum-steps.css) -- its name and "i" at the left in the
+   secondary ink, its figure at the right in the strong ink and the bold step, the lines that explain it under the name in the muted ink --, a light rule
+   between two figures; no box, ground or coloured edge. A figure at risk is drawn in the danger ink, as a sum's shortfall. FigureTiles (FinancialParts.tsx)
+   in every dialog and floated card; walk row "figures-in-card". */
 .financial-tiles{
-
-    display:grid;
-
-    grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
-
-    gap:var(--gap-12);
-
-}
-
-.financial-tile{
 
     display:flex;
 
     flex-direction:column;
 
-    gap:var(--gap-4);
-
-    padding:12px 14px;
-
-    border:1px solid var(--line-grid);
-    border-radius:var(--radius-lg);
-
-    background:var(--bg-surface);
+    max-width:560px;
 
 }
 
-/* A block of words, the "i" at the end of the last line (see
-   .info-note, InfoText), not a flex row that set it apart. Held to
-   a fixed two-line height so a label that wraps ("Expected Monthly
-   Revenue", "Offering Development / Launch") does not push its own
-   tile's figure down past where the one-line labels beside it sit
-   theirs -- every tile's value lands on the same row. */
+.financial-tile{
+
+    display:grid;
+
+    grid-template-columns:minmax(0, 1fr) auto;
+
+    column-gap:var(--gap-12);
+    row-gap:var(--gap-4);
+
+    align-items:baseline;
+
+    padding:var(--gap-6) 0;
+
+}
+
+.financial-tile + .financial-tile{
+
+    border-top:1px solid var(--line-rule);
+
+}
+
+/* A block of words, the "i" at the end of the last line (see .info-note, InfoText). */
 .financial-tile-label{
 
     display:block;
 
-    min-height:2.6em;
+    grid-column:1;
 
     font-size:var(--font-body);
-    font-weight:600;
-    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
     line-height:1.3;
 
-    color:var(--text-muted);
+    color:var(--text-secondary);
 
 }
 
 .financial-tile-value{
 
-    font-size:var(--font-h3);
-    font-weight:700;
+    grid-column:2;
+
+    font-size:var(--font-body);
+    font-weight:600;
     letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+
+    text-align:right;
 
     font-variant-numeric:tabular-nums;
 
-    color:var(--text-default);
+    color:var(--text-strong);
 
-    /* (A value of several parts (a cost and a fee) wraps between its parts, so it stays inside its tile on a phone; each figure stays whole.) */
+    /* (A value of several parts (a cost and a fee) wraps between its parts, so it stays inside its card on a phone; each figure stays whole.) */
     white-space:normal;
 
 }
 
 .financial-tile-detail{
 
+    grid-column:1 / -1;
+
     font-size:var(--font-body);
+    line-height:1.5;
 
     color:var(--text-muted);
 
 }
 
-/* An inset shadow, not a thicker top border: a real 4px border
-   pushed every tile's own content down 3px past the 1px-bordered
-   tiles beside it. A shadow draws inside the same 1px box without
-   adding to it, so the row of tiles keeps one shared baseline. */
-.financial-tile-risk{
+.financial-tile-risk > :is(.financial-tile-label, .financial-tile-value){
 
-    box-shadow:inset 0 4px 0 0 var(--financial-risk);
-
-}
-
-.financial-tile-good{
-
-    box-shadow:inset 0 4px 0 0 var(--financial-good);
+    color:var(--text-danger-deep);
 
 }
 

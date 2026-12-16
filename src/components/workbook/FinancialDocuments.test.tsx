@@ -53,15 +53,19 @@ describe("the Workbook's Financial Documents", () => {
         expect(documents().textContent).toContain("Stress Test");
     });
 
-    it("choose the Forecast's period and years with radios in the title row, as the text size, never pickers on the sheet", () => {
+    it("choose the Forecast's period and years with radios inside the funnel in the title row, never pickers on the sheet", () => {
         openOn({ tab: "financial-documents" });
+        expect(screen.queryByRole("radiogroup", { name: "Forecast period" })).toBeNull();
+        const funnel = screen.getByRole("button", { name: "Choose the Forecast's period and years" });
+        expect(funnel.closest(".workbook-tools")).not.toBeNull();
+        act(() => { fireEvent.click(funnel); });
         const period = screen.getByRole("radiogroup", { name: "Forecast period" });
-        expect(period.closest(".workbook-tools")).not.toBeNull();
+        expect(period.closest(".responsibility-filter-panel, .responsibility-filter-inline")).not.toBeNull();
         expect(within(period).getAllByRole("radio")).toHaveLength(3);
-        expect(screen.getByRole("radiogroup", { name: "Forecast" }).closest(".workbook-tools")).not.toBeNull();
+        expect(screen.getByRole("radiogroup", { name: "Forecast" }).closest(".responsibility-filter-panel, .responsibility-filter-inline")).not.toBeNull();
         expect(documents().querySelector(".business-forecast-head .option-picker, .business-forecast-head select")).toBeNull();
         act(() => { fireEvent.click(within(period).getByRole("radio", { name: "Monthly" })); });
-        expect((within(period).getByRole("radio", { name: "Monthly" }) as HTMLInputElement).checked).toBe(true);
+        expect((screen.getByRole("radio", { name: "Monthly" }) as HTMLInputElement).checked).toBe(true);
     });
 
     it("opens on the document a link names", () => {
