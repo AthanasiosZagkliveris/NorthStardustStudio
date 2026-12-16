@@ -364,6 +364,22 @@ export const SOURCES = {
         url: "https://www.dol.gov/general/topic/workhours/vacation_leave",
         checked: "2026-12-15"
     },
+    usOvertime: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "Overtime pay",
+        publisher: "U.S. Department of Labor, Wage and Hour Division",
+        url: "https://www.dol.gov/agencies/whd/overtime",
+        checked: "2026-12-16"
+    },
+    onOvertime: {
+        authors: ["Government of Ontario"],
+        year: "2026",
+        title: "Your guide to the Employment Standards Act: overtime pay",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/overtime-pay",
+        checked: "2026-12-16"
+    },
     onVacation: {
         authors: ["Government of Ontario"],
         year: "2026",

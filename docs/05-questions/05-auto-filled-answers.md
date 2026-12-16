@@ -149,7 +149,7 @@ Note: the doc comment on `ambassadorShown` still says "BA3 from O6", but the cod
 | 87 | Capacity & Delivery > Delivery card > DV4 Calendar Time (weeks) | start | O15, less the sending time (O20) | EffectiveAnswers.ts:`offeringStarts`; `startedDelivery` | Questions 19 DV4; Questions 16 O15; Biz README |
 | 88 | Capacity & Delivery > Delivery card > DV12 "What can hold up delivery?" (and which equipment / supplier) | start | The Offering's equipment or workspace Resources; Suppliers with a lead time | useCapabilityActivityAndDelivery.tsx:`holdUpStarts` | Questions 19 §10 (unverified); spec P2 §11 |
 | 89 | Capacity & Delivery > Delivery card > DV6 customers in one session | start | Quantity of the one equipment / workspace card serving only this Offering; a session Offering | useCapabilityActivityAndDelivery.tsx:`perSessionStart` | Questions 19 DV6 (proposed); Questions 17 §5 (P4, unverified) |
-| 90 | Engagement Expected Sales > "The founders' delivery hours allow about ..." | computed | Founders' delivery hours; hours per unit | DemandCapacity.ts:`capacityCeiling` | Questions 17 §5 (P2) |
+| 90 | (Retired 2026-12-16, Questions 19 s4.19) Engagement Expected Sales > "The founders' delivery hours allow about ..." | computed | Founders' delivery hours; hours per unit | DemandCapacity.ts:`capacityCeiling` | Questions 17 §5 (P2) |
 | 91 | Infrastructure > Inventory: the Legal Entity's expenses shown as rows | auto card (shown only) | Identity > Registrations & Expenses | tiles/capabilityFloor.ts:`floorRows` | spec P2 §8 |
 
 ### 3.4 Page 3 Financials > Revenue & Pricing (Section 4)

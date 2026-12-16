@@ -305,7 +305,8 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     const headcount = zeros();
     counted.filter(isPay).forEach(line => {
         const paid = costSchedule(line, start);
-        const people = line.id.startsWith("salary-") ? 1 : Math.max(1, line.quantity ?? 1);
+        // (A Staff card's overtime is more of its pay, never another person: holidays 9, Questions 19 s4.20.)
+        const people = line.id.endsWith(":overtime") ? 0 : line.id.startsWith("salary-") ? 1 : Math.max(1, line.quantity ?? 1);
         paid.forEach((amount, index) => {
             salaries[index] += amount;
             headcount[index] += amount > 0 ? people : 0;

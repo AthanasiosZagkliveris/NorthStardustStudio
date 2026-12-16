@@ -104,7 +104,7 @@ A card needs an answer in every field that is not behind an optional tick box (`
 - **Resource**: Name; **Start date**; Status; at Partners & Suppliers the partner or supplier, at Rent the supplier, at Activity the activity; at Costs or Buy the Price and the Payment Frequency (and the Cost option, the Amortisation period of a franchise fee and a complete Payment plan where they apply); a new card's Category and Group. In Offering's Capability also **Linked Offerings**. Qty and Description are optional.
 - **Activity**: Category; Name; Start date; at least one Team; the Responsible, unless the tick is off, the rule names him (a one-founder organisation; one founder among the Team) or there is no founder; in Offering's Capability also Linked Offerings.
 - **Partner / Supplier**: Category; Name; Start date; Price and Payment Frequency (and the Cost option, Payment plan); the Responsible as for an Activity; in Offering's Capability also Linked Offerings.
-- **Founder**: Start date, Salary, Working Hours (Weeks Off optional; the delivery hours are worked out, Questions 19 s4.9). A founder with none of these filled is not an error.
+- **Founder**: Start date and Salary (no hours: a founder's month is the hours their work takes, Questions 19 s4.19). A founder with neither filled is not an error.
 
 **Left out of** every total (through `countedCapability`, read at `capabilityOf`: every export and document, the Financial Foundation's Costs and everything built on them, the capacity and the page tiles' counts): an incomplete Resource, Activity, Partner or Supplier, and a founder's incomplete pay and hours. **Shown**: the card is in the Inventory (red, never counted) and is an item of the **Review** page ("<name>: price missing; it is not counted yet."). **Indicators**: the card tile has a red glow that flashes (steady where motion is reduced) with what is missing in its tooltip; the same red flashing glow and a red first line show on every tile above it up the hierarchy (group, category, page tile, Inventory with its count, Completed); they clear the moment the card is complete.
 
@@ -113,7 +113,7 @@ A card needs an answer in every field that is not behind an optional tick box (`
 - **The Financials' Costs** (Section 5) read every card with a price, grouped by cost nature, with the **Opening Date** (set on the Identity System's Organisation tile) and the **Settings** (`/settings`: capitalisation limit, useful lives by asset group, fee tables, contingency rates, income tax) that this page never asks for again. Its Costs section is a read-only summary: nothing is typed there.
 - **Customer Engagement's** (Section 2, on Page 1, Foundation & Engagement) channel expenses create cards here (section 7).
 - **Currency** (owner, 2026-11-29 21:11 UTC+2: "Currencies -yes apply the changes"; Research 15): one currency, the registered country's (Identity System, Legal Entity), shown and never chosen. Every price, cost, deposit and salary is in it, its symbol in the field's label, "Price (£)" (`labelWithCurrency`, Research 15 item 1); a cost paid in another currency is typed as it comes to in the organisation's currency, as the bank shows it. A currency saved on a card before this is no longer read: the amount counts in the organisation's currency.
-- **The Business Plan's Operations, Capacity** reads the capacity (founders' delivery hours) against the expected sales (the Delivery Check is no longer a page part since the round of 2026-11-20 18:35, Questions 20, section 14).
+- **The Business Plan's Operations, Capacity** reads the founders' hours the expected sales need (no founders' capacity since 2026-12-16, Questions 19 s4.19) (the Delivery Check is no longer a page part since the round of 2026-11-20 18:35, Questions 20, section 14).
 - **The Business Plan** (Management and Organisation, "Skills and Cover"), the Business System's export and the **Review** (one item per skill not covered yet) read the Skills.
 
 ## 11. Where the rest is
@@ -161,7 +161,7 @@ A card needs an answer in every field that is not behind an optional tick box (`
 |---|---|
 | Identity 1 › Definition › Founders & Ownership (saved in the Legal Entity) | a table: name; ownership %; capital; totals; one-founder organisations hide ownership and the add and remove buttons |
 | Identity 2 › Founders Profile | one tile per founder (roles; industry experience; management experience; key achievements; skills with a type: Skill, Professional / Technical Expertise, Degree / Qualification, Certification, Licence, Membership / Other Credential); the Capability tile (two free-text boxes) is removed, its question asked on Capacity & Delivery (Questions 19, section 9) |
-| Business 3 › Infrastructure › Founders | pay, frequency (Weekly, Monthly, Annually), working hours, delivery hours, start date, allowance, commission, bonus; name, id and roles are overwritten from Identity |
+| Business 3 › Infrastructure › Founders | pay, frequency (Weekly, Monthly, Annually), start date, allowance, commission, bonus; name, id and roles are overwritten from Identity |
 
 The id is created in the Legal Entity; roles and experience are owned by the profile and shown read-only on page 3; nothing in the cost model or capacity reads the profile or the capability text.
 
