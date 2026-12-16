@@ -128,6 +128,9 @@ interface LegalEntityOrganisationValue {
     city: string;
 
     postalCode: string;
+
+    /** Open on Public Holidays (holidays 5; Questions 19 s4.18): ticked, public holidays are working days; absent or false, everyone is off on them. */
+    openOnPublicHolidays?: boolean;
 }
 
 export interface LegalEntityFounderValue {
@@ -487,7 +490,8 @@ export function asLegalEntityValue(value: unknown): LegalEntityValue {
             ].filter(line => line.trim().length > 0).join("\n"),
             addressLine2: "",
             city: "",
-            postalCode: ""
+            postalCode: "",
+            ...(organisationSource.openOnPublicHolidays === true ? { openOnPublicHolidays: true } : {})
         },
 
         capitalApplies: source.capitalApplies === true,

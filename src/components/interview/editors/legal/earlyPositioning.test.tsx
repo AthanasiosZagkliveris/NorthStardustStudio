@@ -34,7 +34,7 @@ describe("LegalEntityEditor organisation columns", () => {
         const columns = [...grid.children].filter(child => child.classList.contains("legal-entity-field"));
         expect(columns).toHaveLength(2);
         const labels = (column: Element) => [...column.querySelectorAll(".field-label")].map(label => label.textContent?.replace(/\s+/g, " ").replace(/i$/, "").trim());
-        expect(labels(columns[0])).toEqual(["Organisation Name", "Country", "Address"]);
+        expect(labels(columns[0])).toEqual(["Organisation Name", "Country", "Address", "Public Holidays"]);
         expect(columns[1].classList.contains("legal-entity-questions")).toBe(true);
         // (With no activity code yet, the profession it would settle is asked beside the activities: Questions 10, stage 4.)
         expect(labels(columns[1])).toEqual(["Legal Form", "Registration Date", "Opening Date", "Activities", "Primary", "Is your work a regulated profession?"]);
