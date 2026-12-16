@@ -50,7 +50,7 @@ export const SECTIONS = {
         title: "Costs",
         instructions: [
             // (Its purpose only, no list of what the dialog shows (owner, 2026-12-16 20:03 UTC+2; Interface 9 s3.7 item 5).)
-            "See what launching and running the organisation costs, and where it could cost less.",
+            "What it costs to launch and run, and where to save.",
             "The costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan."
         ],
         info: [
@@ -83,7 +83,7 @@ export const SECTIONS = {
         title: "Capital & Funding",
         instructions: [
             // (How certain, when it arrives and what it obliges are the card's Status, When It Arrives and Loan Terms or Equity, each with its own "i": owner, 2026-12-16; Interface 9 s3.7.)
-            "Identify where the money will come from."
+            "Where the money comes from."
         ],
         info: [
             DEFINITIONS.capital,

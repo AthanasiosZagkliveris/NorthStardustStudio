@@ -426,7 +426,7 @@ describe("3. Infrastructure & Capability: each title's guidance is its 'i'", () 
         expect(document.querySelector(".card-title-row .label-arrow")).toBeNull();
         fireEvent.click(note);
         // (One point since 2026-12-16 (Interface 9 s3.7): the page's own, what it records.)
-        expect(screen.getByRole("dialog", { name: "Infrastructure" }).textContent).toMatch(/Record what the organisation itself needs to set up and run/);
+        expect(screen.getByRole("dialog", { name: "Infrastructure" }).textContent).toMatch(/What it takes to set up and run the organisation/);
         // (Each card's "i" gives its purpose and lists none of its tiles, which are on screen (owner, 2026-12-16 20:03 UTC+2: "No need to repeat the same
         // information ... you should never do that!"; Interface 9 s3.7 item 5): a list of tile names fails here.)
         for (const [card, name] of [["capability-infrastructure", "Infrastructure"], ["capability-offering-capability", "Offering's Capability"]] as const) {

@@ -23,7 +23,7 @@ describe("the help of a category's header", () => {
         openTile("Equipment");
         const text = noteOf("Equipment");
         expect(text).toMatch(/The devices and tools the team uses for its own work, bought or leased/);
-        expect(text).not.toMatch(/Record what the organisation needs to operate, by category/);
+        expect(text).not.toMatch(/What the organisation uses to operate, by category/);
     });
 
     it("Vehicles (two groups) says one line for each", () => {

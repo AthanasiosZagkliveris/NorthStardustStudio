@@ -306,7 +306,7 @@ export default function StrategyFoundationEditor({
         // (Its purpose only (owner, 2026-12-16 20:03 UTC+2; Interface 9 s3.7 item 5): the Vision's own question and the period's length are the Vision's
         // and the Strategic Period's "i"s, one owner per fact.)
         [
-            "Set the route from where the organisation is today towards your Vision.",
+            "Your route from today towards your Vision.",
             vision.trim()
                 ? inGroup("before", "Your Vision, from Mission & Vision: " + vision.trim())
                 : inGroup("before", "Write your Vision under 1. Identity System → Definition & Purpose → Mission & Vision."),

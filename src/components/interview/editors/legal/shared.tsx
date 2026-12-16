@@ -329,14 +329,14 @@ export const INFO = {
 
     /** The Registrations & Expenses dialog's own "i": its purpose, then where a neighbour's part is recorded (Interface 9 s3.7 item 5). */
     registrationsAndExpenses: [
-        "Record what the organisation must register and keep up in law, and what that costs.",
+        "What the organisation must register, and what it costs.",
         // (A part further on: Infrastructure & Capability is the page after this one; Interface 9 s8.)
         inGroup("after", "Licences, insurance and certificates for an offering are recorded in Documents & Rights, on Infrastructure & Capability.")
     ],
 
     /** The organisation's own "i": its purpose, then where to begin. */
     organisation: [
-        "Record what the organisation is in law, what it does and where it is.",
+        "What the organisation is in law, what it does and where.",
         "Choose the country first: the legal forms, the registry and the activity codes follow it."
     ],
 
