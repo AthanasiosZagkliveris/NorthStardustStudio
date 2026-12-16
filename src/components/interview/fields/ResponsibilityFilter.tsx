@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, useLayoutEffect } from "react";
+import { createContext, ReactNode, useContext, useRef, useState, useLayoutEffect } from "react";
 
 import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
 import TickField from "../../controls/TickField.tsx";
@@ -29,8 +29,14 @@ export default function ResponsibilityFilter({
     options = RESPONSIBILITY_FILTER_OPTIONS,
     sets,
     groups,
-    allOption = false
+    allOption = false,
+    content,
+    active
 }: {
+    /** CHOICES OF ANOTHER KIND IN THE SAME FUNNEL (owner, 2026-12-15, the Financial Forecast's Period and years: "Create a funnel and place them in"): given, they
+     *  take the place of the ticks (radio groups, a line between them); `active` then says whether the funnel is filled. */
+    content?: ReactNode;
+    active?: boolean;
     /** ALL FIRST, AND THE DEFAULT (owner, 2026-11-23 16:19 UTC+2: "Fix the Total review filter, add an ALL option, as default, and when the user click on another
      *  option then it would appear only that one"): an "All" tick heads the list; while All is ticked, a tick on one option shows that one alone; after that, ticks
      *  add and take away; the last one taken away is All again (as the Calendar's lists, MultiPicker). With `sets`, All heads every set, and each set is its own choice under it. */
@@ -90,7 +96,7 @@ export default function ResponsibilityFilter({
         return () => observer.disconnect();
     });
 
-    const choices = (
+    const choices = content !== undefined ? <>{content}</> : (
         <>
                     {groups
                         // (The Inventory's folded categories: its MenuHead, its tick list, BusinessTicks; owner, 2026-11-10.)
@@ -177,7 +183,7 @@ export default function ResponsibilityFilter({
                 aria-label={label}
                 aria-expanded={open}
                 aria-haspopup="true"
-                active={off.size > 0}
+                active={active ?? off.size > 0}
                 onClick={() => setOpen(current => !current)}
             />
 
