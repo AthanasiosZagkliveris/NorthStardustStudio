@@ -2153,7 +2153,9 @@
                     continue;
                 }
                 const width = rect(grid).width;
-                const rights = [...grid.querySelectorAll("input.interview-input:not([type=checkbox]):not([type=radio]), textarea.interview-input, .option-picker")].filter(visible).map(rect).filter(box => box.width > width * 0.6).map(box => Math.round(box.right));
+                // (Not a Survival Budget row's type: the card borrows this grid, but its dropdowns keep the step of their longest option beside the + or x --
+                // the probe's "a picker in an opened card is not stretched across it", 2026-12-15 -- so the debt's L ends 4px short of the amounts. Nightly 2026-12-16.)
+                const rights = [...grid.querySelectorAll("input.interview-input:not([type=checkbox]):not([type=radio]), textarea.interview-input, .option-picker:not(.survival-row .option-picker)")].filter(visible).map(rect).filter(box => box.width > width * 0.6).map(box => Math.round(box.right));
                 if (rights.length > 1 && Math.max(...rights) - Math.min(...rights) > tolerance + 1) {
                     fail("the wide fields of stacked columns end on one right edge", grid, { rights: [...new Set(rights)] });
                 }
