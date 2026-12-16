@@ -422,7 +422,7 @@ describe("action markers in the Customer Channel table", () => {
         expect(order("a-pins")).toEqual(["#3"]);
         expect(order("a-news")).toEqual(["#4"]);
         const chips = [...document.querySelectorAll('[data-channel-resource="link-shop"] .notepad-chip-open')].map(chip => chip.textContent);
-        expect(chips).toEqual(["#1Post reels", "#2Answer DMs"]);
+        expect(chips).toEqual(["#1", "#2"]);
         // Isolating renumbers nothing.
         fireEvent.click(shared()[0]);
         expect(order("a-reels")).toEqual(["#1", "#1"]);
@@ -589,7 +589,7 @@ describe("action markers in the Customer Channel table", () => {
         expect(screen.queryByRole("button", { name: /Link an action to/ })).toBeNull();
         // All of its actions are chips; the one clicked from is highlighted.
         const chips = [...document.querySelectorAll('[data-channel-resource="link-shop"] .notepad-chip')];
-        expect(chips.map(chip => chip.querySelector(".notepad-chip-open")?.textContent)).toEqual(["#1Post reels", "#2Answer DMs"]);
+        expect(chips.map(chip => chip.querySelector(".notepad-chip-open")?.textContent)).toEqual(["#1", "#2"]);
         expect(chips.map(chip => chip.classList.contains("is-picked"))).toEqual([true, false]);
         expect(screen.getByRole("button", { name: /Show every action again/ }).textContent).toBe("Linked: Shopify Basic ×");
         // Only one isolation at a time: the shared symbol replaces it.
@@ -602,11 +602,11 @@ describe("action markers in the Customer Channel table", () => {
     it("isolates a resource from its own card: its symbol, or the actions part of its summary, and a second click restores", () => {
         renderTable();
         const card = () => document.querySelector('[data-channel-resource="link-shop"]')!;
-        const words = () => within(card() as HTMLElement).getByRole("button", { name: "2 actions" });
+        const words = () => within(card() as HTMLElement).getByRole("button", { name: "2 Actions" });
         // The card has no symbol: its summary line says "2 actions" (one action: "action"; none: "no actions").
         expect(card().querySelector(".action-symbol")).toBeNull();
-        expect(card().querySelector(".business-channel-resource-summary")?.textContent).toBe("No cost yet2 actions");
-        expect(document.querySelector('[data-channel-resource="link-ads"] .business-channel-resource-summary')?.textContent).toBe("No cost yetaction");
+        expect(card().querySelector(".business-channel-resource-summary")?.textContent).toBe("No cost yet2 Actions");
+        expect(document.querySelector('[data-channel-resource="link-ads"] .business-channel-resource-summary')?.textContent).toBe("No cost yetAction");
         fireEvent.click(words());
         expect(words().getAttribute("aria-pressed")).toBe("true");
         expect(collapsed("a-pins")).toEqual([true]);

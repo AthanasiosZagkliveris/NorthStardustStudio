@@ -102,20 +102,21 @@
 }
 
 
-/* AN ACTION OF A CHANNEL'S EXPENSE (owner, 2026-11-14 12:00, 12:20 and 12:33): the chip a row of its own, 32px tall (--chip-height), its whole action in a
-   tooltip, and its x INSIDE it at its right end: the in-cell x (CellRemoveButton, remove-button.css), 4px from the chip's edge. */
+/* AN ACTION OF A CHANNEL'S EXPENSE (owner, 2026-11-14 12:00, 12:20 and 12:33): 32px tall (--chip-height), its whole action in a tooltip, and its x INSIDE
+   it at its right end: the in-cell x (CellRemoveButton, remove-button.css), 4px from the chip's edge. Since B4 (approved 2026-12-15) it shows its number only,
+   so it hugs it and the chips stand side by side. */
 .business-channel-resource-actions > .business-channel-resource-action {
 
     display: flex;
 
-    flex: 1 1 100%;
+    flex: 0 0 auto;
     min-width: 0;
 
 }
 
 .business-channel-resource-action > .notepad-chip {
 
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     min-width: 0;
 
     min-height: var(--chip-height);

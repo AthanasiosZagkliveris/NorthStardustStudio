@@ -5402,7 +5402,7 @@
                   "status": "costs",
                   "cost": {
                     "price": "30",
-                    "frequency": "per-unit",
+                    "frequency": "one-time",
                     "frequencyOther": "",
                     "unit": "item",
                     "currency": ""
