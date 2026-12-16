@@ -6,7 +6,7 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { figureNote, hourlyPayOf, leastTimeOffWeeks, legalFigure, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { figureNote, hourlyPayOf, leastTimeOffWeeks, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import type { InfoPoint } from "../../fields/InfoNote.tsx";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -960,6 +960,21 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         )
                     },
+                    // (OVERTIME (holidays 9; Questions 19 s4.20): Working Hours past the country's overtime week, each such hour paid at the law's rate; the extra is a
+                    // cost line of the card's own a month. No field: a line under the Working Hours where there is overtime.)
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (() => {
+                        const over = overtimeOf(slot.cost, slot.hoursAvailable, asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate());
+                        if (!over || over.extra <= 0) {
+                            return false;
+                        }
+                        const two = (hours: number) => (Math.round(hours * 100) / 100).toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(Math.round(hours * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 });
+                        return { shared: (
+                            <p className="business-capability-total">
+                                {"About " + two(over.weekly) + " hours a week: " + two(over.weekly - over.limit) + " over the " + over.limit + "-hour week, each paid at " + over.times + " times, so "
+                                    + moneyFormatter(organisationCurrency)(over.extra) + " a month more."}
+                            </p>
+                        ) };
+                    })(),
                     // (TIME OFF (the time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8): the weeks a year away, raised to the country's least paid leave
                     // when the cell is left -- every Staff card, the Admin Team's too (D3); a Partner's or Supplier's own leave is theirs.)
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && (() => {

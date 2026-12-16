@@ -4,6 +4,21 @@ Status: **specification**, written 2026-11-15. Capacity & Delivery: the Delivery
 
 Related: Research 7 (the research and the seven additions), Questions 18 (Sales Forecast, seasons from D3), Questions 16 (the Offering card: O1, O3, O10, O15), Questions 17 (Customer Engagement: the subchannels and the journey stage Delivery), Questions 20 (the Financial pages), Questions 1, section 11 (the form of a tile document), Questions 6 (the register); `src/components/interview/editors/capability/useCapabilitySections.tsx` (the tile), `src/components/interview/editors/capability/useCapabilityActivityAndDelivery.tsx` (the dialog and the cards), `src/components/interview/editors/BusinessCapabilityModel.ts` (`DELIVERY_HELP`), `src/framework/engine/DemandCapacity.ts` (`founderDeliveryHours`, `capacityCheck`), `src/framework/engine/export/ExportRenderers.ts` (`capacityBlocks`, the Business Plan's Operations, Capacity).
 
+**Contents**
+
+- [1. The rename](#1-the-rename)
+- [2. What the tile is](#2-what-the-tile-is)
+- [3. The Delivery card, one for each Offering](#3-the-delivery-card-one-for-each-offering)
+- [4. The Delivery dialog: the Capacity band](#4-the-delivery-dialog-the-capacity-band)
+- [5. Sustainability: "Can the Expected Sales Be Delivered?"](#5-sustainability-can-the-expected-sales-be-delivered)
+- [6. Order of building](#6-order-of-building)
+- [7. The Lumen example: Weaving Workshops sold through the Online Store](#7-the-lumen-example-weaving-workshops-sold-through-the-online-store)
+- [8. Decisions for Thanos](#8-decisions-for-thanos)
+- [9. The Skills band (LC1), built 2026-11-16](#9-the-skills-band-lc1-built-2026-11-16)
+- [10. Built 2026-11-17: the band, the card, and what can hold up delivery](#10-built-2026-11-17-the-band-the-card-and-what-can-hold-up-delivery)
+- [11. Decided 2026-11-18: the order a founder thinks in](#11-decided-2026-11-18-the-order-a-founder-thinks-in)
+- [12. The Delivery card: the first design](#12-the-delivery-card-the-first-design)
+
 ## 1. The rename
 
 - **Built:** the tile (`useCapabilitySections.tsx`, the tile with id `delivery`) and its dialog are titled **Capacity & Delivery**. The dialog's first part is the founders' capacity (and, with this proposal, the planning ceiling, the deliverable sales and when to add help); the cards below hold each Offering's delivery. The new name says both.
@@ -275,6 +290,15 @@ Supersedes, for founders, the typed Working Hours and Weeks Off of s4.8 and s4.9
 - **Documents:** the Business Plan's commitment reads the busiest month ("Part-time (about 29 hours a week)"); its Capacity part lists each founder's recurring work, other Offerings and busiest month, with no capacity or shortfall; the Business System export drops the founders' hours columns and the capacity line.
 - **The examples:** both lose the founders' typed hours and Weeks Off. Lumen: the hours the running costs are shared over fall from about 475 to 310 a month, an hour's share from £16.72 to £25.62; full costs Homeware £161 to £210, Workshops £35 to £44, Commissions £1,712 to £2,045, Trade £128 to £168, so the Trade price is raised from £132 to £170, a whole price over the new floor (Questions 20 s12.5). Busiest months: Maya 129 hours, Oliver 100, Priya 36. Quillfield: about 147 to 126 hours, $34.66 to $40.45 an hour; Jordan's busiest month (April 2029) is 125.5 hours, "Part-time (about 29 hours a week)" in the Plan. Break even and fair break even unchanged.
 - Checks: `DemandCapacity.test.ts`, `fairPay.test.ts`, `offeringEconomics.test.ts`, `founders.test.tsx`, `BusinessCapabilityEditor.test.tsx`, `timeOff.test.tsx`, `CardCompleteness.test.ts`, the documents' tests, the golden figures, the example page snapshots.
+
+### 4.20 Overtime: Working Hours past the law's week (the merged time plan, holidays 9; owner's go 2026-12-16 11:00 UTC+2, "Do what is the best"; built)
+
+- **The law's week** (figures register `overtime-week`, checked 2026-12-16): the United States, 40 hours a week, each hour past them at 1.5 times the regular rate (the Fair Labor Standards Act, for employees not exempt; some states also count a day's hours); Canada, Ontario's 44 hours at 1.5 times (the provinces set their own). Great Britain, Ireland, Australia and New Zealand set no overtime rate in law (an Australian award may): no row, nothing changes there.
+- **On a Staff card** (Delivery Team and Admin Team, paid): no field. Where its Working Hours a month, as a week (x 12 / 52), pass the law's week, a line under them says it: "About 46.15 hours a week: 6.15 over the 40-hour week, each paid at 1.5 times, so $266.67 a month more."
+- **The cost** (`overtimeOf`, `LegalFigures.ts`; `consolidateCosts`): the hours past the week a month x the pay an hour x 0.5 (the pay already holds one time); the pay an hour is the Per hour price, or a Monthly salary over the Working Hours (`hourlyPayOf`). A monthly line of the card's own, "<Name>: overtime", with its dates and group: the employer's on-costs read it as pay, never as another person.
+- **Founders** have no Working Hours (s4.19), so no overtime.
+- **The examples:** neither changes. Lumen & Loom is in Great Britain; Quillfield (Colorado, US) has no staff.
+- Checks: `overtime.test.ts`, `timeOff.test.tsx`, `LegalFigures.test.ts` (every row sourced).
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

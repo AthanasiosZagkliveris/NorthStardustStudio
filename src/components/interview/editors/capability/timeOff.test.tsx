@@ -68,4 +68,23 @@ describe("Time Off, weeks a year", () => {
         fireEvent.blur(cell());
         expect(asBusinessCapabilityValue(saved).resources.hr[0].slots[0].timeOff).toBe("5.6");
     });
+
+    // (OVERTIME (holidays 9; Questions 19 s4.20): Working Hours past the country's week cost more; a line under them says how much, no field.)
+    it("says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain", () => {
+        const value = asBusinessCapabilityValue(undefined);
+        const card = (country: string) => {
+            render(<BusinessCapabilityEditor value={{ ...value, offering: { ...value.offering, resources: [
+                { ...createBusinessResourceSlot(), name: "Technician", status: "costs", category: "hr", group: "delivery-team", hoursAvailable: "200",
+                    cost: { price: "4000", frequency: "monthly", frequencyOther: "", unit: "", currency: "" } }
+            ] } }} onChange={() => undefined} legalEntity={{ organisation: { country } }} />);
+            openTile("Resources", "Human Resources");
+            openBox("Delivery Team");
+            openCard("Technician");
+        };
+        card("US");
+        expect(screen.getByText(/^About 46\.15 hours a week: 6\.15 over the 40-hour week, each paid at 1\.5 times, so \$?266\.67 a month more\.$/)).toBeTruthy();
+        cleanup();
+        card("GB");
+        expect(screen.queryByText(/over the \d+-hour week/)).toBeNull();
+    });
 });

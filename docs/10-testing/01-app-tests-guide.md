@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,669 tests in 262 files.**
+**2,673 tests in 263 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,105 | 116 |
-| [Business rules](#business-rules-every-test) | 1,081 | 90 |
+| [Screens](#screens-every-test) | 1,106 | 116 |
+| [Business rules](#business-rules-every-test) | 1,084 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,105 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,106 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -692,7 +692,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 269 tests)
+### src/components/interview/editors/capability/ (23 files, 270 tests)
 
 #### activities.test.tsx (12)
 
@@ -1118,12 +1118,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-#### timeOff.test.tsx (3)
+#### timeOff.test.tsx (4)
 
-- **Time Off, weeks a year** (3)
+- **Time Off, weeks a year** (4)
   - a Founder card asks no Weeks Off: a founder's month is the hours their work takes (Questions 19 s4.19)
   - raises a Staff card's to the country's least when the cell is left, and keeps one above it
   - asks an Admin Team card its Working Hours and Weeks Off, the saved hours read as Working Hours
+  - says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain
 
 ### src/components/interview/editors/engagement/ (2 files, 25 tests)
 
@@ -1991,9 +1992,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,081 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+91 files, 1,084 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 488 tests)
+### src/framework/engine/ (43 files, 491 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2535,6 +2536,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - unticks it on Offering's Capability's resources, activities, partners and suppliers, with its share
   - unticks it on a Customer Engagement channel, keeping what is keyed by Offering
   - leaves an answer that holds none of them as it is
+
+#### overtime.test.ts (3)
+
+- **the hours past the law's week** (3)
+  - cost half as much again in the US past 40 hours a week, and in Ontario past 44
+  - adds nothing within the week, where the law sets no rate, or where the pay an hour is not known
+  - is a monthly line of the Staff card's own, which the employer's on-costs read as pay
 
 #### OwnerMinimumPay.test.ts (5)
 
