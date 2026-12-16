@@ -2,9 +2,9 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 160 | 123 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecast": "14408aa15b6148:15058",
-    "plan": "793617b3f43ed:151703",
-    "exported": "671e471549219:54318",
-    "planSettings": "158b801b51aa2f:151699",
+    "plan": "1acff53cf4c5db:151550",
+    "exported": "16d682aebac505:54165",
+    "planSettings": "1ae7ac9fa7bea8:151546",
     "forecastSettings": "15e6c344bb8c29:16393"
   },
   "quillfield": {
@@ -2254,7 +2254,7 @@
       0,
       0
     ],
-    "planShape": "469a3d310da9c:148375",
+    "planShape": "2b41c0e6feba2:148233",
     "planNumbers": [
       64,
       2,
@@ -2516,11 +2516,6 @@
       12,
       2027,
       2025,
-      2027,
-      85,
-      12,
-      13,
-      2027,
       2025,
       8,
       6,
@@ -15674,7 +15669,7 @@
       4,
       5
     ],
-    "exportedShape": "1b1963e434dce4:53014",
+    "exportedShape": "1caed218c0fcb0:52872",
     "exportedNumbers": [
       3,
       1,
@@ -16133,11 +16128,6 @@
       12,
       2027,
       2025,
-      2027,
-      85,
-      12,
-      13,
-      2027,
       2025,
       8,
       6,

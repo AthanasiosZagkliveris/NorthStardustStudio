@@ -395,17 +395,9 @@ describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () =
         const limits = offeringLimits([founder], delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: 40 }], "Loom");
         expect(limits.map(entry => [entry.kind, entry.name, entry.sales])).toEqual([
             ["equipment", "Loom", 2],
-            ["founders", "Ana", 20],
+            ["founders", "Founders' hours", 20],
             ["person", "Maker Yard", 20]
         ]);
-    });
-
-    it("counts each founder apart, by their own hours a unit, and the hours given to no one founder by the founders together (K1)", () => {
-        const ben = { id: "f2", name: "Ben", hours: "160", activityHours: 60 };
-        // (Ana gives 10 hours a sale of her 100: 10 a month, though the two together have 200.)
-        expect(offeringLimits([founder, ben], { ...createDelivery(), hours: { f1: "10" } }, [], "").map(entry => [entry.name, entry.sales])).toEqual([["Ana", 10]]);
-        // (5 hours a sale by anyone: 200 / 5 = 40 together; Ben's own 2 hours allow 50.)
-        expect(offeringLimits([founder, ben], { ...createDelivery(), hours: { f2: "2", "": "3" } }, [], "").map(entry => [entry.name, entry.sales])).toEqual([["Founders' hours", 40], ["Ben", 50]]);
     });
 
     it("leaves out a resource whose figures are not given", () => {

@@ -926,36 +926,14 @@ export function founderWorkingHours(founder: FounderHours): number | null {
 }
 
 /**
- * WHAT EACH FOUNDER'S HOURS ALLOW (K1 of the merged time & cost plan, 2026-12-16): one sale's hours fall on the founders named on its Delivery card, each
- * by their own hours a unit, so each founder allows their own delivery hours over their own hours a unit -- Maya's five Commissions, not the founders' ten
- * together. Hours given to no one founder ("" on the card) are done by the founders together: their pooled hours over everything a unit takes from them.
- */
-function founderLimits(founders: readonly (FounderHours & { id: string })[], delivery: DeliveryValue | undefined): { name: string; sales: number }[] {
-    const allocation = deliveryAllocation(delivery);
-    const limits: { name: string; sales: number }[] = [];
-    for (const founder of founders) {
-        const perUnit = allocation[founder.id] ?? 0;
-        const hours = founderDeliveryHours(founder);
-        if (perUnit > 0 && hours !== null) {
-            limits.push({ name: founder.name.trim() || "A founder", sales: Math.max(0, Math.floor(hours / perUnit)) });
-        }
-    }
-    const shared = allocation[""] ?? 0;
-    const available = deliveryHours(founders);
-    if (shared > 0 && available !== null && available > 0) {
-        const all = shared + founders.reduce((sum, founder) => sum + (allocation[founder.id] ?? 0), 0);
-        limits.push({ name: "Founders' hours", sales: Math.floor(available / all) });
-    }
-    return limits;
-}
-
-/**
- * WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01, "All, P1 to P9"; each founder apart since K1, 2026-12-16): the fewest sales a month any
- * founder's delivery hours allow of an Offering alone (founderLimits) -- a ceiling to check the expected sales against, never a start. Null where none is said.
+ * WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01, "All, P1 to P9"): the founders' delivery hours a month over the founders' hours one unit of an Offering takes -- how many a month
+ * they could deliver of it alone, a ceiling to check the expected sales against, never a start. Null where either is not said.
  */
 export function capacityCeiling(founders: readonly (FounderHours & { id: string })[], delivery: DeliveryValue | undefined): number | null {
-    const limits = founderLimits(founders, delivery);
-    return limits.length > 0 ? Math.min(...limits.map(limit => limit.sales)) : null;
+    const available = deliveryHours(founders);
+    const ids = new Set(founders.map(founder => founder.id));
+    const perUnit = Object.entries(deliveryAllocation(delivery)).filter(([id]) => ids.has(id) || id === "").reduce((sum, [, hours]) => sum + hours, 0);
+    return available !== null && available > 0 && perUnit > 0 ? Math.floor(available / perUnit) : null;
 }
 
 /** One thing an Offering's sales a month are limited by, and how many it allows. */
@@ -967,11 +945,9 @@ interface OfferingLimit {
     sales: number;
 }
 
-/** A limit in words, before "about N a month": "Maya Chen's delivery hours allow", "the founders' delivery hours allow", "the looms allow". */
+/** A limit in words, before "about N a month": "the founders' delivery hours allow", "Studio weaver's hours allow", "the looms allow". */
 export function limitWords(limit: OfferingLimit): string {
-    return limit.kind === "founders"
-        ? (limit.name === "Founders' hours" ? "the founders' delivery hours allow" : limit.name + "'s delivery hours allow")
-        : limit.kind === "person" ? limit.name + "'s hours allow" : limit.name + " allows";
+    return limit.kind === "founders" ? "the founders' delivery hours allow" : limit.kind === "person" ? limit.name + "'s hours allow" : limit.name + " allows";
 }
 
 /**
@@ -986,8 +962,11 @@ export function offeringLimits(
     external: readonly { id: string; name: string; hoursAvailable: number | null }[],
     equipmentName: string
 ): OfferingLimit[] {
-    // (Each founder apart, by name (K1): the one whose hours run out first is the limit.)
-    const limits: OfferingLimit[] = founderLimits(founders, delivery).map(limit => ({ kind: "founders" as const, ...limit }));
+    const limits: OfferingLimit[] = [];
+    const ceiling = capacityCeiling(founders, delivery);
+    if (ceiling !== null) {
+        limits.push({ kind: "founders", name: "Founders' hours", sales: ceiling });
+    }
     const allocation = deliveryAllocation(delivery);
     for (const person of external) {
         const perUnit = allocation[person.id] ?? 0;

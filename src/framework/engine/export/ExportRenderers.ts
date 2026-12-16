@@ -31,8 +31,8 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
-import { foundersWithActivityHours, withChannelHours } from "../capability/activityHours.ts";
-import { type CapacityCheck, type DemandResult, PLANNING_CEILING, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
+import { foundersWithActivityHours } from "../capability/activityHours.ts";
+import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
 import {
     BRAND_COLOUR_SLOTS,
@@ -255,10 +255,9 @@ export function offeringSplitText(foundation: unknown, ids: readonly string[], f
 export function capabilityOf(value: unknown, context: ExportContext): BusinessCapabilityValue {
     const capability = asBusinessCapabilityValue(value);
     // (As every calculation, count, export and document reads it: the incomplete cards left out -- see CardCompleteness.ts.)
-    // (With the channels' hours beside the activities (B8): they come out of the founders' hours and stand in the Offerings' full cost.)
-    return withChannelHours(countedCapability(context.legalEntity
+    return countedCapability(context.legalEntity
         ? withLegalEntityFounders(capability, context.legalEntity.founders, context.foundersProfile)
-        : capability), asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement)));
+        : capability);
 }
 
 /** "£1,250 monthly", in the price's own currency. */
@@ -1172,15 +1171,12 @@ export function capacityBlocks(capacity: CapacityCheck | null, start: StrategyMo
                     month(founder.peakIndex) + (founder.firstShortfall !== null ? " (short)" : "")
                 ];
             })),
-        // (THE VERDICT READS EVERY LIMIT (K5 of the merged time & cost plan, 2026-12-16): a founder over 85% of their hours (PLANNING_CEILING), a Staff,
-        // Partner or Supplier needed for more hours than they can give, and equipment that holds fewer than the sales need -- "fit" only where none is.)
+        // (THE VERDICT READS EVERY LIMIT (K5 of the merged time & cost plan, 2026-12-16): a Staff, Partner or Supplier needed for more hours than they can
+        // give, and equipment that holds fewer than the sales need -- "fit" only where none is. Founders have no ceiling of their own (owner, 2026-12-16).)
         ...(() => {
-            const pressed = capacity.founders.filter(founder => founder.firstShortfall === null && founder.firstAboveCeiling !== null);
             const overGiven = capacity.external.filter(entry => entry.available !== null && entry.peak > entry.available + 0.05);
             const equipment = capacity.equipment ?? [];
             const notes = [
-                ...pressed.map(founder => "From " + month(founder.firstAboveCeiling!) + ", " + founder.name + "'s work passes " + Math.round(PLANNING_CEILING * 100) +
-                    "% of their delivery hours, the most a plan counts on: about " + hours(founder.peak) + " of " + hours(founder.available) + " at the busiest (" + month(founder.peakIndex) + ")."),
                 ...overGiven.map(entry => entry.name + " is needed for about " + hours(entry.peak) + " a month at the busiest, more than the " + hours(entry.available ?? 0) + " they can give."),
                 ...equipment.map(entry => "From " + month(entry.firstShort) + ", the expected sales need more than the equipment allows (" + entry.name + "): about " + entry.allows + " a month, against " + Math.round(entry.peak) + " at the busiest.")
             ];
