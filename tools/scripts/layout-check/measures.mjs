@@ -166,7 +166,10 @@ export function measureLayer() {
         if (!shown(type)) {
             continue;
         }
-        const edge = type.getBoundingClientRect();
+        // (The labels' edge: the type's own, or, where it stands on the card's dropdowns' column with its label over it (a floated card, 2026-12-13), its label's.)
+        const typeBox = type.getBoundingClientRect();
+        const label = type.parentElement?.querySelector(":scope > .business-foundation-label-info");
+        const edge = { left: label && shown(label) ? Math.min(typeBox.left, label.getBoundingClientRect().left) : typeBox.left, right: typeBox.right };
         // (The cells only: a milestone's "+" and x stand in the card's x column, past the dropdowns' edge -- rule row-x-column; the Total row has no cell.)
         for (const row of [...layer.querySelectorAll(".business-capability-plan-row")].filter(shown)) {
             const boxes = [...row.querySelectorAll("input, .date-cell, .month-picker")].filter(shown).map(node => node.getBoundingClientRect());
@@ -3944,6 +3947,37 @@ export function measureBrandHolderGaps() {
     return out;
 }
 
+/** A PHONE'S PAGE RAIL READS IN EVERY READING MODE (owner, 2026-12-15, his phone in Dark: "many things have broken", the bottom rail's arrows and bullets
+ *  unreadable): the lit bullet, drawn in the capability's ink as the page title mixes it, stands at 3:1 or more on the band under it (WCAG 2.2, 1.4.11). */
+export function measurePhoneRailContrast() {
+    const RULE = "a phone's page rail: its lit bullet 3:1 on its band";
+    const parse = value => {
+        const m = /rgba?\(([^)]+)\)/.exec(value);
+        if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+        const c = /color\(srgb ([^)]+)\)/.exec(value);
+        if (c) { const p = c[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0] * 255, p[1] * 255, p[2] * 255, p.length > 3 ? p[3] : 1]; }
+        return null;
+    };
+    const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const dot = [...document.querySelectorAll(".bullet-rails .bullet-rail-item.active .bullet-rail-dot")].find(node => node.getClientRects().length);
+    if (!dot) {
+        return [];
+    }
+    const ink = parse(getComputedStyle(dot).backgroundColor);
+    let ground = null;
+    for (let n = dot.closest(".bullet-rails"); n && !ground; n = n.parentElement) {
+        const c = parse(getComputedStyle(n).backgroundColor);
+        if (c && c[3] >= 1) ground = c;
+    }
+    ground = ground ?? parse(getComputedStyle(document.body).backgroundColor) ?? [255, 255, 255, 1];
+    if (!ink) {
+        return [];
+    }
+    const a = lum(ink), b = lum(ground);
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    return ratio < 3 ? [{ rule: RULE, detail: "the lit bullet at " + ratio.toFixed(2) + ":1" }] : [];
+}
+
 /** TEXT HOLDS ITS CONTRAST (owner, 2026-12-09, round 3: "Generally, The text colour need a review across all the app"; Design 2 s2, the colour tokens and the
  *  contrast report, WCAG 2.2 1.4.3): every line of words shown in the topmost layer (or the page, with no layer) stands at 4.5:1 or more on the ground it is
  *  drawn on (3:1 for large words: 24px, or 18.66px bold), the ground composed from the element up through every see-through background over the page's. A
@@ -4657,6 +4691,38 @@ export function measureSurvivalColumns() {
         const edges = [...list.querySelectorAll(":scope .survival-row > input.number-cell")].filter(shown).map(cell => Math.round(cell.getBoundingClientRect().right));
         if (edges.length > 1 && Math.max(...edges) - Math.min(...edges) > 1) {
             found.push({ rule: "a survival budget's amounts end on one edge", detail: (label?.textContent ?? "").trim() + " " + edges.join(", ") });
+        }
+    }
+    return found;
+}
+
+/**
+ * A SURVIVAL BUDGET'S GAPS (Design 2 s3, "Gaps are 12px or 6px"; owner, 2026-12-15, "Check the gaps, use the design system"): a list's rows stand 6px under
+ * its label, as a cell under its label, and a list's names (the small heading over its amounts) 6px over its first row.
+ */
+export function measureSurvivalGaps() {
+    const RULE = "a survival budget's rows 6px under its label, its list names 6px over the first row";
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
+    const found = [];
+    for (const list of document.querySelectorAll(".survival-whole")) {
+        if (!shown(list)) {
+            continue;
+        }
+        const label = list.closest(".business-foundation-field")?.querySelector(":scope > .business-foundation-label-info");
+        const name = (label?.textContent ?? "").trim().slice(0, 60);
+        if (label && shown(label)) {
+            const gap = Math.round(list.getBoundingClientRect().top - label.getBoundingClientRect().bottom);
+            if (Math.abs(gap - 6) > 1) {
+                found.push({ rule: RULE, detail: name + ", under its label: " + gap + "px" });
+            }
+        }
+        const head = [...list.querySelectorAll(".survival-head")].find(shown);
+        const row = head && [...list.querySelectorAll(".survival-row")].find(node => shown(node) && node.getBoundingClientRect().top >= head.getBoundingClientRect().bottom - 1);
+        if (head && row) {
+            const gap = Math.round(row.getBoundingClientRect().top - head.getBoundingClientRect().bottom);
+            if (Math.abs(gap - 6) > 1) {
+                found.push({ rule: RULE, detail: name + ", names to first row: " + gap + "px" });
+            }
         }
     }
     return found;

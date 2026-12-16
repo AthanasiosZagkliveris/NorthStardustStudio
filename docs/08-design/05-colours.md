@@ -394,8 +394,8 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-ground-paper` | A system ground -- a card, a tint inside it, a roadmap bar -- | #ffffff | #ffffff | #f4ebdd | 31 | 2 |
 | `--capability-ink-weight` | A capability or system colour used as text or a thin line is | 100% | 45% | 100% | 3 | 2, 7 |
 | `--capability-ink-base` | A capability or system colour used as text or a thin line is | #ffffff | #ffffff | #ffffff | 3 |  |
-| `--capability-title-weight` | The same for a system's title | 100% | 20% | 80% | 3 | 2, 6 |
-| `--capability-title-base` | The same for a system's title | #ffffff | var(--text-default) | var(--text-default) | 3 |  |
+| `--capability-title-weight` | The same for a system's title | 100% | 20% | 80% | 4 | 2, 6 |
+| `--capability-title-base` | The same for a system's title | #ffffff | var(--text-default) | var(--text-default) | 4 |  |
 | `--capability-list-ink-weight` | A capability or system row's text, in every list of them | 85% | 35% | 85% | 1 | 2, 6 |
 | `--capability-list-ink-base` | A capability or system row's text, in every list of them | #000000 | #ffffff | #000000 | 1 |  |
 | `--title-ink` | Titles and captions that tire the eye least | #303339 | #c8cbce | #3b2f25 | 9 | 1, 6 |
@@ -716,7 +716,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `section-tiles/12-page-tabs-and-channel-card.css` | `--bg-surface`, `--line-danger`, `--line-met`, `--line-short`, `--text-default`, `--text-secondary`, `--text-strong`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--tooltip-bg`, `--tooltip-border`, `--tooltip-text` |
 | `section-tiles/13-tall-dialogs-and-channel-card-rhythm.css` | `--line-primary`, `--text-muted`, `--text-primary`, `--text-subtle` |
 | `shell/app-header.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-navy`, `--text-primary`, `--text-subtle`, `--text-warn` |
-| `shell/bullet-rail.css` | `--bg-page`, `--bg-primary`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-rail-hover-ring`, `--bg-status-ink`, `--bg-status-ink-hover`, `--line-primary`, `--shadow-ink-12`, `--text-primary`, `--text-strong`, `--text-subtle` |
+| `shell/bullet-rail.css` | `--bg-page`, `--bg-primary`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-rail-hover-ring`, `--bg-status-ink`, `--bg-status-ink-hover`, `--capability-title-base`, `--line-primary`, `--shadow-ink-12`, `--text-primary`, `--text-strong`, `--text-subtle` |
 | `shell/focus-mode.css` | `--bg-list-hover`, `--bg-surface` |
 | `shell/notepad.css` | `--bg-panel`, `--bg-surface`, `--bg-warn`, `--glow-noted`, `--line-noted`, `--line-primary`, `--line-rule`, `--shadow-ink-18`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--title-ink` |
 | `shell/organization-calendar.css` | `--bg-panel`, `--bg-primary`, `--bg-primary-selected`, `--bg-surface`, `--capability-ink-base`, `--capability-list-ink-base`, `--line-picker`, `--line-primary`, `--line-primary-a18`, `--line-rule`, `--shadow-ink-18`, `--text-black`, `--text-default`, `--text-faint`, `--text-on-fill`, `--text-primary`, `--text-primary-ink`, `--text-soft`, `--text-subtle` |
