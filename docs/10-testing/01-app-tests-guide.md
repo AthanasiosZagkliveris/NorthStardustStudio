@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,646 tests in 257 files.**
+**2,649 tests in 258 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,098 | 114 |
+| [Screens](#screens-every-test) | 1,101 | 115 |
 | [Business rules](#business-rules-every-test) | 1,064 | 87 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,098 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+115 files, 1,101 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 254 tests)
+### src/components/interview/editors/ (21 files, 256 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -605,6 +605,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the founders' ownership as the person reads it (owner, 2026-12-08: three equal owners show 33.33% and make 100%)** (2)
   - reads equal shares typed to 2 decimals as the whole
   - keeps a total that is really short or over
+
+#### OfferingInfo.test.tsx (2)
+
+- **An Offering's "i" beside its name (owner, 2026-12-15)** (2)
+  - glues the i to the shown name and opens what Foundation & Engagement records of the Offering
+  - draws no i for an Offering with nothing recorded
 
 #### OpeningDate.test.tsx (11)
 
@@ -1282,7 +1288,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (14 files, 71 tests)
+### src/components/interview/fields/ (14 files, 72 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1326,15 +1332,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps each group's points in their written order, the groups in theirs
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (9)
+#### InfoNote.test.tsx (10)
 
-- **InfoNote** (9)
+- **InfoNote** (10)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws an option's name before its colon bold
   - opens the reference in the Handbook from its citation
   - never links a source whose domain is not accepted
   - glues the i to the last word of its label
+  - keeps a label's i before its colon (owner, 2026-12-15)
   - leaves a label without a note as plain text
   - opens inside a locked card's disabled fieldset, by tap and by key (owner, 2026-12-03)
   - draws a warning as a red "!" that opens its note as an "i" does (owner, 2026-12-14)

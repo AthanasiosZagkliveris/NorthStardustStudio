@@ -36,6 +36,7 @@ import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 import MilestoneRows, { MilestoneValues } from "../cards/MilestoneRows.tsx";
 import { PlanPercentCell, PlanTotalRow } from "../cards/PlanParts.tsx";
 
+import { OfferingInfo } from "./OfferingInfo.tsx";
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
@@ -974,6 +975,7 @@ export default function FinancialSustainabilityEditor({
                 kind="Revenue Stream"
                 number={index + 1}
                 name={orphan ? "Offering removed from the Foundation page" : offeringName(stream)}
+                nameInfo={!orphan && <OfferingInfo name={offeringName(stream)} offering={businessFoundationSegments(foundation).flatMap(segment => segment.offerings).find(entry => entry.id === stream.offeringId)} />}
                 open={floating || folds.isOpen(stream.id)}
                 onToggle={floating ? undefined : () => folds.toggle(stream.id)}
                 disabled={disabled}

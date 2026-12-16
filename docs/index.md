@@ -1,6 +1,6 @@
 # Index of the documents
 
-Status: **index**, written 2026-12-15, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).
+Status: **index**, written 2026-12-16, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).
 
 ## A
 

@@ -132,6 +132,10 @@ interface InfoNoteProps {
  * Every label renderer that draws an "i" after words uses this, so the
  * rule is the same wherever an "i" appears. Without a note (`children`
  * empty) the text is returned as it is.
+ *
+ * A label that ends in a colon keeps its "i" BEFORE the colon (owner,
+ * 2026-12-15, Delivery's Results: "The i before the colon"): "Limited
+ * by (i):", the colon closing the label and its "i" together.
  */
 export function InfoText({ text, children }: { text: string; children?: ReactNode }) {
 
@@ -139,7 +143,9 @@ export function InfoText({ text, children }: { text: string; children?: ReactNod
         return <>{text}</>;
     }
 
-    const trimmed = text.trimEnd();
+    const whole = text.trimEnd();
+    const colon = whole.endsWith(":");
+    const trimmed = colon ? whole.slice(0, -1).trimEnd() : whole;
     const at = trimmed.lastIndexOf(" ") + 1;
 
     return (
@@ -148,6 +154,7 @@ export function InfoText({ text, children }: { text: string; children?: ReactNod
             <span className="info-note-glue">
                 {trimmed.slice(at)}
                 {children}
+                {colon && ":"}
             </span>
         </>
     );
