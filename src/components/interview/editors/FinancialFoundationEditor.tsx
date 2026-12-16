@@ -1247,7 +1247,8 @@ export default function FinancialFoundationEditor({
                                                         name={what + " funding needs"}
                                                         options={calculatedNeeds
                                                             .filter(need => need.amount > 0.005 || source.needIds.includes(need.id))
-                                                            .map(need => ({ id: need.id, label: need.label, meaning: format(need.amount) }))}
+                                                            // (Which need this source pays for, its name only: the needs' amounts stand once, in the Total Funding Need at the dialog's head; A2, approved 2026-12-15.)
+                                                            .map(need => ({ id: need.id, label: need.label }))}
                                                         chosen={source.needIds}
                                                         disabled={disabled}
                                                         onChange={(next) => changeSource(source.id, { needIds: next })}
