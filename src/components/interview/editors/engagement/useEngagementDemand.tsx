@@ -41,7 +41,7 @@ type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEnga
 
 export function useEngagementDemand(earlier: Earlier) {
 
-    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
+    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, onOpenFinancialFoundation, openFoundationAt, openingDate, segmentOf, segments } = earlier;
     // (The folds of the floating card's sections: open until folded.)
     const sectionFold = useSectionFolds();
 
@@ -740,7 +740,12 @@ export function useEngagementDemand(earlier: Earlier) {
         // (Open from the start for seasonal customers, typed or not, so it never folds under the founder's hand.)
         const seasonsFolded = !seasonal;
         const assumptions = (
-            <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
+            // (WHAT IF (Questions 18, section 3, C11): the Assumptions' "i" links to the Funding dialog, where what it would take -- prices, sales or costs, the
+            // amount to ask -- is worked out from these sales once the cash falls short (cashLevers, FinancialFoundationEditor.tsx).)
+            <CardBody parts={[{ note: "Assumptions", info: [
+                "Anything else the figures rest on, beyond each source's basis.",
+                ...(onOpenFinancialFoundation ? [{ title: "What it would take", text: "(Financials: Funding)", onOpen: () => onOpenFinancialFoundation(["financial-need"]) }] : [])
+            ], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
                 }), bare: true }]} />
         );
