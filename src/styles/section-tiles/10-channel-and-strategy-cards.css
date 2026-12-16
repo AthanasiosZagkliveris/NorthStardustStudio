@@ -907,7 +907,10 @@ table.business-relationship-table {
 
         display: grid;
 
-        grid-template-columns: minmax(0, max-content) minmax(8em, 1fr);
+        /* (The dates' column is their whole width, a label and the Date step, never squeezed (Design 2 s4, "a date cell always the Date step"); the Responsible
+           takes what is left: at 768 the objective's top is 348px and the dates' 160px cells stood at 152 -- nightly issues 457 and 462, "control width is a
+           size step".) */
+        grid-template-columns: max-content minmax(0, 1fr);
 
         grid-template-rows: auto auto;
 

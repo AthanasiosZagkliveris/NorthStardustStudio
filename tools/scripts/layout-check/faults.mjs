@@ -65,6 +65,7 @@ export const FAULTS = [
     { rules: ["line-owner"], size: "phone", pages: IDENTITY, js: unmark("line") + unmark("double-line") },
     { rules: ["field-band-owner"], size: "phone", pages: IDENTITY, js: unmark("field-band") },
     { rules: ["part-tints"], size: "laptop", pages: IDENTITY, css: ":is(" + LAYER + ") [data-part~=\"field-band\"] { background-color: rgba(200, 0, 0, 0.3) !important; }" },
+    { rules: ["foot-band-takes-tap"], size: "phone", pages: STRATEGY, js: force(".carousel-rail.carousel-rail-tab", { "pointer-events": "none" }) },
     // ---- The rhythm table, in every layer. ----
     { rules: ["band-content-top"], size: "phone", pages: IDENTITY, css: ":is(" + LAYER + ") .legal-entity-org-section { padding-top: 32px !important; }" },
     { rules: ["band-content-foot"], size: "phone", pages: IDENTITY, css: ":is(" + LAYER + ") .legal-entity-org-section { padding-bottom: 32px !important; }" },

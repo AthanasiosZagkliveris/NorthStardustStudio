@@ -66,7 +66,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A phone | `phone-layer-under-header` |  |
 | s4 | A phone's page of chapters | `phone-chapter-titles`, `phone-only-tiles-coloured` |  |
 | s4 | A phone's band, arrows and Back | `phone-rail-even`, `phone-one-no-arrows`, `phone-page-rail-even`, `phone-page-one-no-arrows` |  |
-| s4 | The phone rail | `phone-rail-parts`, `phone-rail-line`, `phone-rail-inset`, `phone-rail-spread`, `phone-rail-gaps`, `phone-rail-clear`, `phone-layer-rail-parts`, `phone-layer-rail-line`, `phone-layer-rail-inset`, `phone-layer-rail-spread`, `phone-layer-rail-gaps`, `phone-layer-rail-clear` |  |
+| s4 | The phone rail | `phone-rail-parts`, `phone-rail-line`, `phone-rail-inset`, `phone-rail-spread`, `phone-rail-gaps`, `phone-rail-clear`, `phone-layer-rail-parts`, `phone-layer-rail-line`, `phone-layer-rail-inset`, `phone-layer-rail-spread`, `phone-layer-rail-gaps`, `phone-layer-rail-clear`, `foot-band-takes-tap` |  |
 | s4 | A phone's title row, band and scrolling | `phone-top-band-height`, `phone-top-band-height-page`, `phone-notes-head`, `phone-title-gaps`, `phone-title-button`, `phone-scroll-marker`, `phone-layer-scroll-marker`, `phone-title-place` |  |
 | s4 | A phone's band and pages, upright (round 4) | `phone-band-48` |  |
 | s4 | A phone's pages (round 5) | `phone-layer-no-frame`, `no-empty-band`, `empty-band-no-room`, `first-row-gap`, `chapter-titles-one` |  |
