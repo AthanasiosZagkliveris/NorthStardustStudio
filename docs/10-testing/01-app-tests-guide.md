@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,645 tests in 258 files.**
+**2,647 tests in 259 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,102 | 115 |
+| [Screens](#screens-every-test) | 1,104 | 116 |
 | [Business rules](#business-rules-every-test) | 1,058 | 87 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 181 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-115 files, 1,102 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,104 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1489,7 +1489,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (12 files, 205 tests)
+### src/components/interview/tiles/ (13 files, 207 tests)
 
 #### AllLinks.test.tsx (3)
 
@@ -1652,6 +1652,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - sizes the table's text in three steps of the type scale with the S / M / L toggle, 14px by default below 1900 wide
   - draws the table on an opaque calm surface per theme with a sticky heading, a band of the card's hue
   - keeps the fixed Name column on top and opaque in every row state, its heading fixed to the left too (owner, 2026-11-12 23:54)
+
+#### openChannel.test.ts (2)
+
+- **openChannelCard** (2)
+  - opens the Segment's Channels & Journey dialog, then asks the category's tile for the channel's card
+  - opens Customer Engagement on its page, Foundation & Engagement (the Business System's first section)
 
 #### openField.test.tsx (6)
 
