@@ -346,11 +346,6 @@
 
 /* The share of the working hours (one short muted line under the hours): no margin of its own,
    the card's 12px gap places it. */
-.business-founder-share {
-
-    margin: 0;
-
-}
 
 /* The link symbol beside a chosen name: it takes the place of the × / + of the row (one box wide), and opens the card. */
 .business-link-symbol {

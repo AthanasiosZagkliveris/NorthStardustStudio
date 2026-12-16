@@ -1,8 +1,8 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
-import { foundersWithActivityHours, steadyActivityHours } from "../capability/activityHours.ts";
+import { activityHoursByPerson, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, equipmentLimit, seasonFactors, timeOffShare } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, equipmentLimit, seasonFactors } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
@@ -98,10 +98,8 @@ export function withDemand(
 }
 
 /**
- * Expected sales against deliverable capacity, for the plan: each
- * Offering's volumes month by month (as withDemand gives them) and the
- * founders' delivery hours, compared by capacityCheck. The pages and
- * the documents all read it from here.
+ * The hours the expected sales need, for the plan: each Offering's volumes month by month (as withDemand gives them) through capacityCheck -- each
+ * founder's share, and a Staff, Partner or Supplier's beside their own hours. The pages and the documents all read it from here.
  */
 export function salesCapacity(
     revenuePage: FinancialSustainabilityValue,
@@ -128,11 +126,11 @@ export function salesCapacity(
         ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)
     ];
     const names: Record<string, string> = Object.fromEntries(people.map(person => [person.id, person.name.trim() || "Unnamed professional"]));
-    // (A Staff card's less its Time Off's share (Questions 19 s4.8), and anyone's less their ongoing activities' hours (T5, s4.12).)
+    // (Anyone's less their ongoing activities' hours (T5, s4.12); Staff have no Weeks Off (s4.21).)
     const busy = steadyActivityHours(capability);
     const available: Record<string, number> = Object.fromEntries(people.flatMap(person => {
         const hours = Number.parseFloat(person.hoursAvailable);
-        return Number.isFinite(hours) && hours > 0 ? [[person.id, Math.max(0, hours * (1 - timeOffShare((person as { timeOff?: string }).timeOff)) - (busy[person.id] ?? 0))]] : [];
+        return Number.isFinite(hours) && hours > 0 ? [[person.id, Math.max(0, hours - (busy[person.id] ?? 0))]] : [];
     }));
     // (Each one's start, where it is after the plan's: before it, their part is done by the others who deliver the Offering.)
     const starts: Record<string, number> = Object.fromEntries(people.flatMap(person => {
@@ -144,7 +142,7 @@ export function salesCapacity(
         const at = monthIndexOf((person as { endDate?: string }).endDate ?? "", foundation.planStart);
         return at !== null && at >= 0 ? [[person.id, at]] : [];
     }));
-    const check = capacityCheck(foundersWithActivityHours(capability), volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available, starts, ends);
+    const check = capacityCheck(capability.founders, volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available, starts, ends);
     // (THE EQUIPMENT TOO (K5, 2026-12-16): an Offering whose expected sales pass what its equipment allows at once, named, with the first month over.)
     const equipment = Object.entries(volumesByOffering).flatMap(([offeringId, volumes]) => {
         const delivery = capability.delivery[offeringId];
@@ -158,4 +156,55 @@ export function salesCapacity(
         return [{ name: card?.name.trim() || "The equipment", allows, peak: Math.max(...volumes.slice(0, planLength(foundation))), firstShort }];
     });
     return check && equipment.length > 0 ? { ...check, equipment } : check;
+}
+
+/** One founder's month: their activities' hours and the hours the expected sales need of them. */
+interface FounderMonth {
+    activities: number;
+    delivery: number;
+    total: number;
+}
+
+/**
+ * EACH FOUNDER'S MONTH, FROM THEIR WORK (owner, 2026-12-16 13:44 UTC+2, "Hide the working hours and weeks off on the founders cards"; his pick 14:10 UTC+2,
+ * "From their Activities and sales"; Questions 19 s4.19): month by month, the hours of their activities that month (ongoing and dated) and the delivery
+ * the expected sales need of them (capacityCheck); delivery recorded without a founder's name is shared by the founders equally. Nothing is typed, and
+ * no limit is set: a founder works the hours their work takes. Fair pay, the documents and the Founder card read it.
+ */
+export function founderMonths(
+    capacity: CapacityCheck | null,
+    capability: Pick<BusinessCapabilityValue, "founders" | "activities" | "offering">,
+    planStart: { month: string; year: string },
+    length: number
+): Record<string, FounderMonth[]> {
+    const activities = activityHoursByPerson([...capability.activities.flatMap(category => category.activities), ...capability.offering.activities], planStart, length);
+    const count = Math.max(1, capability.founders.length);
+    return Object.fromEntries(capability.founders.map(founder => {
+        const load = capacity?.founders.find(entry => entry.id === founder.id);
+        return [founder.id, Array.from({ length }, (_, index) => {
+            const busy = activities[founder.id]?.[index] ?? 0;
+            const delivery = (load?.recurring[index] ?? 0) + (load?.other[index] ?? 0) + (capacity?.unassigned[index] ?? 0) / count;
+            return { activities: busy, delivery, total: busy + delivery };
+        })];
+    }));
+}
+
+/** Each founder's months from the plan's own answers (`founderMonths` over `salesCapacity`). */
+export function foundersMonthsOf(
+    revenuePage: FinancialSustainabilityValue,
+    foundation: FinancialFoundationValue,
+    capability: BusinessCapabilityValue
+): Record<string, FounderMonth[]> {
+    return founderMonths(salesCapacity(revenuePage, foundation, capability), capability, foundation.planStart, planLength(foundation));
+}
+
+/** The month a founder works the most hours in, from `founderMonths`; null where they have no hours at all. */
+export function busiestFounderMonth(months: readonly FounderMonth[]): { index: number; month: FounderMonth } | null {
+    let best: { index: number; month: FounderMonth } | null = null;
+    months.forEach((month, index) => {
+        if (month.total > 0.005 && (!best || month.total > best.month.total + 1e-9)) {
+            best = { index, month };
+        }
+    });
+    return best;
 }

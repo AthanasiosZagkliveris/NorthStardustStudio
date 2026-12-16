@@ -42,20 +42,17 @@ describe("BusinessCapabilityEditor founders' roles", () => {
         return () => asBusinessCapabilityValue(saved);
     }
 
-    it("asks one Frequency for the salary and the working hours", () => {
+    it("asks one Frequency for the salary, and no hours (Questions 19 s4.19)", () => {
 
         const saved = renderWith();
 
         const labels = [...document.querySelectorAll(".business-founder-grid .field-label")].map(label => label.textContent?.replace(/i$/, "").trim());
-        expect(labels.slice(1)).toEqual(["Frequency", "Working Hours", "Weeks Off"]);
-        // (Short enough for one line beside Working Hours on a phone: owner, 2026-12-16 07:49 UTC+2, "Time Off (weeks a year)" took two lines, its "i" cut and its
-        // cell lower than Working Hours'.)
-        const frequency = screen.getByRole("button", { name: /^Ann frequency of salary and hours/ });
+        expect(labels.slice(1)).toEqual(["Frequency"]);
+        const frequency = screen.getByRole("button", { name: /^Ann frequency of salary/ });
         fireEvent.click(frequency);
         expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Weekly", "Monthly", "Annually"]);
         fireEvent.click(screen.getByRole("option", { name: "Annually" }));
         expect(saved().founders[0].period).toBe("year");
-        expect(screen.getByLabelText(/^Ann working hours a year/)).toBeTruthy();
         expect(screen.getByLabelText(/^Ann salary a year/)).toBeTruthy();
 
     });
@@ -365,11 +362,11 @@ describe("the Responsible tick on a Capability card", () => {
 
 });
 
-describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)", () => {
+describe("BusinessCapabilityEditor a founder's month, from their work (Questions 19 s4.19)", () => {
 
-    function renderAnn() {
+    function renderAnn(start: unknown = undefined) {
         function ShareHarness() {
-            const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
+            const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(start));
             return (
                 <BusinessCapabilityEditor
                     value={value}
@@ -382,18 +379,22 @@ describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questio
         openTile("Founders");
     }
 
-    const note = () => document.querySelector(".business-founder-share");
-
-    it("says the delivery hours a month: the working hours less the Time Off's share", () => {
+    it("asks no hours, and shows no month while their work takes none", () => {
         renderAnn();
-        fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "156" } });
-        expect(note()?.textContent).toBe("About 156 hours a month for delivery.");
-        fireEvent.change(screen.getByLabelText(/^Ann time off, weeks a year/), { target: { value: "4" } });
-        expect(note()?.textContent).toBe("About 144 hours a month for delivery: 156 working, less 12 for weeks off.");
-        expect(note()!.getAttribute("data-part")).toBe("source-note");
+        expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
+        expect(screen.queryByLabelText(/^Ann time off, weeks a year/)).toBeNull();
+        expect(document.querySelector(".business-founder-share")).toBeNull();
+        expect(screen.queryByText(/busiest month/)).toBeNull();
     });
 
-    it("keeps Dates Away under the Weeks Off: each row a kind, From and To, today to begin with, and every row can go (holidays 4, Questions 19 s4.17)", () => {
+    it("shows the busiest month as a sum in words: the activities' hours and the month's total", () => {
+        renderAnn({ activities: [{ id: "operational", name: "", activities: [{ id: "a1", name: "Bookkeeping", startDate: "", performerIds: ["f1"], hours: { f1: "10" } }] }] });
+        expect(screen.getByText(/^Ann's busiest month/)).toBeTruthy();
+        const sum = screen.getByText(/^Ann's busiest month/).closest("div")?.parentElement?.textContent ?? "";
+        expect(sum).toMatch(/Activities take.*10 hours.*Hours that month10 hours/);
+    });
+
+    it("keeps Dates Away on the card: each row a kind, From and To, today to begin with, and every row can go (holidays 4, Questions 19 s4.17)", () => {
         renderAnn();
         expect(screen.queryByLabelText(/^Ann date away 1 from/)).toBeNull();
         fireEvent.click(screen.getByText("+ Add Dates Away"));
@@ -403,21 +404,6 @@ describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questio
         fireEvent.click(screen.getByLabelText(/^Remove Ann date away 1/));
         expect(screen.queryByLabelText(/^Ann date away 1 from/)).toBeNull();
         expect(screen.getByText("+ Add Dates Away")).toBeTruthy();
-    });
-
-    it("shows nothing while the working hours are blank or 0", () => {
-        renderAnn();
-        expect(note()).toBeNull();
-        fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "0" } });
-        expect(note()).toBeNull();
-    });
-
-    it("counts a weekly Frequency's hours as a month's", () => {
-        renderAnn();
-        fireEvent.click(screen.getByRole("button", { name: /Ann frequency of salary and hours/ }));
-        fireEvent.click(screen.getByRole("option", { name: "Weekly" }));
-        fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "40" } });
-        expect(note()?.textContent).toMatch(/^About 173 hours a month for delivery\./);
     });
 
     it("ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)", () => {
