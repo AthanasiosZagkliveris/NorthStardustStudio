@@ -3269,7 +3269,7 @@
                 "madeBy": "",
                 "startDate": "2027-01-01",
                 "endDate": "",
-                "name": "Accountant (CPA)",
+                "name": "Accountant",
                 "description": "Brooklyn CPA practice: monthly bookkeeping review, quarterly estimated taxes and the annual returns.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
@@ -3333,7 +3333,7 @@
                 "madeBy": "",
                 "startDate": "2027-01-04",
                 "endDate": "",
-                "name": "Launch web design",
+                "name": "Web designer",
                 "description": "Freelance copywriter and designer for the website, case study layout and proposal templates.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
@@ -3365,7 +3365,7 @@
                 "madeBy": "",
                 "startDate": "2027-01-01",
                 "endDate": "",
-                "name": "Brooklyn coworking",
+                "name": "Coworking desk",
                 "description": "Hot desk membership in Downtown Brooklyn; electricity, Wi-Fi and air conditioning included. Provides the Workspace.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
@@ -4242,7 +4242,7 @@
                   "madeBy": "",
                   "startDate": "2027-01-01",
                   "endDate": "",
-                  "name": "Freelance developer",
+                  "name": "Developer",
                   "description": "An external developer brought in for custom code and overflow work on larger builds: about 20 hours of each build, at about $75 an hour ($1,500 a project on average).",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
@@ -4281,8 +4281,8 @@
                   "madeBy": "",
                   "startDate": "2027-01-01",
                   "endDate": "",
-                  "name": "QuickBooks Payments",
-                  "description": "Card and ACH processing: ACH bank transfer 1% (the cap depends on the account), an invoiced card 2.99%. Most clients pay by ACH, so about 0.7% of the revenue on average.",
+                  "name": "Card fees – QuickBooks",
+                  "description": "QuickBooks Payments, card and ACH processing: ACH bank transfer 1% (the cap depends on the account), an invoiced card 2.99%. Most clients pay by ACH, so about 0.7% of the revenue on average.",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
                     "price": "0.7",
