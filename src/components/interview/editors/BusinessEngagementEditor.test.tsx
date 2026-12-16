@@ -292,6 +292,39 @@ describe("BusinessEngagementEditor formula references", () => {
 
 });
 
+describe("BusinessEngagementEditor what if (Questions 18, section 3, C11)", () => {
+
+    it("links the Assumptions' \"i\" to the Funding dialog, where what it would take is worked out", () => {
+
+        const opened: (readonly string[] | undefined)[] = [];
+        function DemandHarness() {
+            const [{ foundation, engagement }] = useState(() => {
+                const scenario = engagementScenario();
+                const audit = scenario.foundation.segments[0].offerings[0];
+                return {
+                    ...scenario,
+                    engagement: {
+                        ...scenario.engagement,
+                        demand: { [audit.id]: { sources: [{ id: "s1", type: "referrals", calculate: true, estimate: "", inputs: {}, basis: "" }] } }
+                    }
+                };
+            });
+            const [value, setValue] = useState<unknown>(engagement);
+            return <BusinessEngagementEditor value={value} onChange={setValue} foundation={foundation} onOpenFinancialFoundation={(path) => opened.push(path)} />;
+        }
+
+        render(<DemandHarness />);
+        expandAll("Expand all offerings");
+
+        fireEvent.click(screen.getAllByRole("button", { name: /Assumptions/ })[0]);
+        fireEvent.click(screen.getByRole("button", { name: /What it would take/ }));
+
+        expect(opened).toEqual([["financial-need"]]);
+
+    });
+
+});
+
 describe("BusinessEngagementEditor offering picker", () => {
 
     // Two Offerings may share a name. Each gets its own label, as
