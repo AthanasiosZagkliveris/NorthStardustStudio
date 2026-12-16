@@ -132,7 +132,7 @@ Asked: "Staff hrs is part of the resources. Are they related with any of the off
 
 From the Five-Step Proposal "Time budget for each person" (https://claude.ai/artifact/CkKSv4rsUKLodp9WxGZJ8i), change T1.
 
-- **Where:** on every Activity card, after its Team, one row a person of the Team, the Delivery card's "Working Hours per Unit, by person" layout (`delivery-person`): **Working Hours a Month, by person** while it has no End date, **Working Hours in All, by person** when it has one. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
+- **Where:** on every Activity card, in its Team: each person's hours in a box beside their dropdown, on the same row (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each other"; until then a band of its own under the Team). The label says the period: **Team & Hours a Month** while it has no End date (ongoing, routine work), **Team & Hours in All** when it has one (work for that period). On an upright phone the hours stand under the dropdown, from the same x. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
 - **How it is read:** `activityHoursByPerson` (`src/framework/engine/capability/activityHours.ts`): a month's hours every month from its Start; hours in all spread evenly over the months from its Start to its End.
 - **What reads it:** the time budget (T3) takes them out of each person's working hours before the hours left for delivery.
 - Checks: `activityHours.test.ts`, `ActivityPeriodAndResources.test.tsx`.
@@ -141,7 +141,8 @@ From the Five-Step Proposal "Time budget for each person" (https://claude.ai/art
 
 From the Five-Step Proposal "Time budget for each person", change T2.
 
-- **Where:** **Time Off (weeks a year)** on each Founder card (after Working Hours) and on each Staff card of an Offering (after "Hours a month they can give"). Stored as `timeOff` (`BusinessFounderValue`, `BusinessResourceSlotValue`), the key left out when none is given; up to 52, one decimal (`NUMBER_LIMITS.weeksYear`).
+- **Where:** **Weeks Off** on each Founder card (named "Time Off (weeks a year)" until 2026-12-16, when the owner's phone showed it on two lines, its "i" cut and its cell lower than Working Hours') (after Working Hours) and on each Staff card of an Offering (after "Hours a month they can give"). Stored as `timeOff` (`BusinessFounderValue`, `BusinessResourceSlotValue`), the key left out when none is given; up to 52, one decimal (`NUMBER_LIMITS.weeksYear`).
+- **Public holidays** (owner, 2026-12-16 07:49 UTC+2, "Did you add also public holidays?"): the weeks are all the time away, public holidays included, and both "i" say so. Whether the country's legal least already holds them is said in each country's note of `annual-leave-least`: GB, bank holidays can be counted in the 5.6 weeks; IE, CA (Ontario), AU and NZ, the public holidays are on top; US, no federal paid vacation or paid public holidays.
 - **The legal least:** a Staff card's Time Off is raised to the country's least paid leave when the cell is left; its placeholder shows that least, and its "i" names the law and links the source. A founder is not an employee and types their own. Read from the figures register, `annual-leave-least` (`leastTimeOffWeeks`), checked 2026-12-15:
 
 | Country | Least paid leave | Source |
@@ -163,7 +164,7 @@ From the Five-Step Proposal "Time budget for each person", change T7.
 - **Working Hours stays the one hours figure typed** on a Founder card. The **Delivery Hours** box and the older "Delivering (%)" are gone; a saved value of either is dropped when the answer is read.
 - **The delivery hours a month** = the working hours a month, less the Time Off's share of them (weeks ÷ 52), less the person's **ongoing** activities' hours a month (activities with no End date, Infrastructure's and the Offerings', and the hours typed on a channel card, Questions 18 s1.5; `steadyActivityHours`). Never under 0 (`founderDeliveryHours`, `foundersWithActivityHours`). A dated activity's hours show month by month in the time budget (T3), not here.
 - **A Staff card's** hours a month they can give are counted less its Time Off's share (`staffWithHours`, the capacity check).
-- **Shown** as one muted line under the founder's hours: "About 129 hours a month for delivery: 160 working, less 17 Time Off, less 14 for activities."
+- **Shown** as one muted line under the founder's hours: "About 129 hours a month for delivery: 160 working, less 17 for weeks off, less 14 for activities."
 - **What reads it:** the capacity bars and limits (Capacity & Delivery), the cost of an hour (`offeringEconomicsOf`, TDABC: the running costs over the hours left for delivery), what the founders' hours allow (Expected Sales), the Business documents' founders table.
 - **The examples:** Lumen, Time Off 5.6 weeks each; Maya 14 activity hours (Yarns, samples and photography), Oliver 74 (Instagram 20, on its channel card; Website, fairs, stockists and market days 54), Priya 20 (Monthly bookkeeping 8; Studio admin and loom repairs 12): about 129, 69 and 123 delivery hours; the Studio weaver 52 hours less 5.6 weeks, about 46. Quillfield: Jordan 2 weeks off, 49 activity hours (LinkedIn 10 and Newsletter 6, on their channel cards; Discovery calls, proposals and admin 33): about 105.
 - Checks: `DemandCapacity.test.ts`, `founders.test.tsx`, `BusinessCapabilityEditor.test.tsx`, the golden figures (`FounderPeriod.test.ts`), the example page snapshots.
@@ -173,7 +174,7 @@ From the Five-Step Proposal "Time budget for each person", change T7.
 From the Five-Step Proposal "Time budget for each person", change T3.
 
 - **What:** each founder's month, month by month over the plan (`timeBudget`, `src/framework/engine/capability/timeBudget.ts`): working hours, less the Time Off's share, less that month's activity hours (dated ones only in their months, `activityHoursByPerson`), leave the hours for delivery; the expected sales use some (the capacity check's load); the rest is free, or short.
-- **Shown** under the delivery hours line, as a sum in words (`SumSteps`, Interface 9 s5): "<Name>'s busiest month, <Month Year>": Working hours; Time Off takes; Activities take (its "i" lists each activity's hours that month); The expected sales use; **Free** or **Short by** (in the risk ink). One sentence under it: the share used, and the first month above 85% (the planning ceiling, s4.1) or above 100%. Nothing before the expected sales use any of the founder's hours.
+- **Shown** under the delivery hours line, as a sum in words (`SumSteps`, Interface 9 s5): "<Name>'s busiest month, <Month Year>": Working hours; Weeks off take; Activities take (its "i" lists each activity's hours that month); The expected sales use; **Free** or **Short by** (in the risk ink). One sentence under it: the share used, and the first month above 85% (the planning ceiling, s4.1) or above 100%. Nothing before the expected sales use any of the founder's hours.
 - **The busiest month** is the one with the highest share of the hours for delivery used.
 - Quillfield: Jordan's busiest month, April 2029: 160 working, 6.15 Time Off, 49 activities, 77 used, 28 free (73%).
 - Checks: `timeBudget.test.ts`, the example page snapshots.

@@ -79,3 +79,15 @@ describe("one option is a record, not a dropdown (owner, 2026-11-14 14:21 and 14
     });
 
 });
+
+describe("a picker's options are never words of the page (Design 2 s6, \"Cells are not login fields\")", () => {
+
+    it("keeps every option out of its text, so a cell beside it never reads them as its label", () => {
+        // (Owner, 2026-12-16: Bitwarden's icon in an activity's Resources units cell; the dropdown before it held "Klaviyo email marketing".)
+        const { container } = render(<OptionPicker label="Resource" placeholder="Select" options={["Yarn", "Klaviyo email marketing"]} value="Yarn" onChange={() => undefined} />);
+        const picker = container.querySelector(".option-picker")!;
+        expect(picker.textContent).not.toContain("email");
+        expect([...picker.querySelectorAll(".option-picker-sizer")].map(span => span.getAttribute("data-option"))).toContain("Klaviyo email marketing");
+    });
+
+});

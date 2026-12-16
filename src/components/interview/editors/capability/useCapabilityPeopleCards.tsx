@@ -344,7 +344,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
 
-                    <CardBody parts={[{ field: "Time Off (weeks a year)", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
+                    <CardBody parts={[{ field: "Weeks Off", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
                             limits={NUMBER_LIMITS.weeksYear}
@@ -392,7 +392,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             caption={founderLabel + "'s busiest month, " + monthName(month.index)}
                             start={{ words: "Working hours", value: shown(month.working) }}
                             steps={[
-                                ...(month.timeOff > 0 ? [{ words: "Time Off takes", value: shown(month.timeOff) }] : []),
+                                ...(month.timeOff > 0 ? [{ words: "Weeks off take", value: shown(month.timeOff) }] : []),
                                 ...(month.activities > 0 ? [{ words: "Activities take", value: shown(month.activities), info: onMonth }] : []),
                                 { words: "The expected sales use", value: shown(month.used) }
                             ]}
