@@ -82,14 +82,17 @@ describe("the staff's hours in the rate, a partner's not (Questions 19 s4.6)", (
 
     it("adds a Staff card's hours a month and its hours a sale to the founders'; a partner's hours stay out", () => {
         const outlook = { inputs: { fixed: 2000 }, streams: [analysis("product", 160, 90, 10)] };
-        const founder = { id: "f", name: "Founder", hours: "160", activityHours: 100 };
+        const founder = { id: "f", name: "Founder" };
         const delivery = { product: { ...createDelivery(), hours: { f: "2", staff: "2", partner: "1" } } };
         const result = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], {
             founders: [founder], delivery,
             offering: { resources: [{ id: "staff", category: "hr", hoursAvailable: "40", startDate: "" }] }
         });
-        // 60 founder hours and 40 staff hours: $2,000 over 100 hours, $20 an hour; a sale takes 2 + 2 of them (the partner's hour is its own cost).
-        expect(result).toMatchObject({ hoursAvailable: 100, rate: 20 });
-        expect(result.rows[0]).toMatchObject({ hours: 4, runningOfOne: 80 });
+        // The founder's hours are the hours their work takes (Questions 19 s4.19): 10 sales x 2 = 20; with the staff's 40: $2,000 over 60 hours, $33.33
+        // an hour; a sale takes 2 + 2 of them (the partner's hour is its own cost).
+        expect(result.hoursAvailable).toBe(60);
+        expect(result.rate).toBeCloseTo(33.33, 2);
+        expect(result.rows[0].hours).toBe(4);
+        expect(result.rows[0].runningOfOne).toBeCloseTo(133.33, 2);
     });
 });

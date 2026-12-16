@@ -3,8 +3,9 @@
 import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
-import { BUSINESS_EXTRAS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
+import { BUSINESS_EXTRAS, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
 import { founderMonthlySalary } from "../DemandCapacity.ts";
+import { overtimeOf } from "../legal/LegalFigures.ts";
 
 import { survivalMinimum } from "../answers/AnswerLegal.ts";
 import { survivalDay, survivalResult } from "./survivalBudget.ts";
@@ -378,6 +379,23 @@ export function consolidateCosts(
         );
     });
 
+    /* A STAFF CARD'S OVERTIME (holidays 9; Questions 19 s4.20): its Working Hours past the country's overtime week cost more than its pay at the regular rate,
+       each such hour `times` it; the extra is a line of its own a month, the card's (its dates, its group: employer's on-costs read it as pay). */
+    const overtimeLine = (slot: BusinessResourceSlotValue, groupId: string, origin: CostOrigin, sourceLabel: string, defaultGroup: CostGroup, offeringIds: string[], sourcePath: string[], shares: Record<string, string> = {}) => {
+        if (!(BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId)) {
+            return;
+        }
+        const over = overtimeOf(slot.cost, slot.hoursAvailable, sources.legalEntity.organisation.country, slot.startDate || new Date());
+        if (!over || over.extra <= 0) {
+            return;
+        }
+        fromCost(
+            slot.id + ":overtime", (slot.name.trim() || "Staff") + ": overtime", origin, sourceLabel,
+            { price: String(over.extra), frequency: "monthly", frequencyOther: "", unit: "", currency: slot.cost.currency },
+            defaultGroup, offeringIds, "", sourcePath, false, shares
+        );
+    };
+
     const capability = sources.capability;
 
     /* Founders' salaries -- given for the founder's Frequency (a week,
@@ -510,6 +528,8 @@ export function consolidateCosts(
                     slot.extras, slotExtraKeys(subsection.id, slot.status), slot.cost.currency, "operating", [],
                     [slot.id, "subsection-" + groupId + "-" + subsection.id, "resource-group-" + groupId, "contains-" + groupId, "section-infrastructure-resources", "capability-infrastructure"]
                 );
+                overtimeLine(slot, subsection.id, "infrastructure", "Infrastructure → " + (sources.resourceGroupLabels[groupId] ?? groupId) + " → " + subsectionName, "operating", [],
+                    [slot.id, "subsection-" + groupId + "-" + subsection.id, "resource-group-" + groupId, "contains-" + groupId, "section-infrastructure-resources", "capability-infrastructure"]);
             });
 
         });
@@ -544,6 +564,8 @@ export function consolidateCosts(
             slot.extras, slotExtraKeys(slot.group, slot.status), slot.cost.currency, "offering", slot.offeringIds,
             [slot.id, "section-offering-resources", "capability-offering-capability"], slot.offeringShares
         );
+        overtimeLine(slot, slot.group, "offering-capability", "Offering's Capability → Resources", "offering", slot.offeringIds,
+            [slot.id, "section-offering-resources", "capability-offering-capability"], slot.offeringShares);
     });
 
     (["professionals", "providers"] as const)
