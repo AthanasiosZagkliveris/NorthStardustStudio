@@ -35,13 +35,15 @@ export const ORDERS_HELP: InfoPoint[] = [
     to cite: it is added up from the Offerings' own prices and sales,
     not read from outside the plan. */
 
+/** The "i" of a revenue stream's Assumptions (moved from the Revenue Streams tile's "i", owner, 2026-12-16; Interface 9 s3.7). */
+export const ASSUMPTIONS_HELP = ["Write down what each figure rests on: lenders read those first."];
+
 export const SECTIONS = {
     revenue: {
         title: "Revenue",
         instructions: [
-            "Each Offering has its revenue stream below. For each, say how it is priced, how much sells, and when the money arrives.",
-            "Expected sales come from Sales Forecast on Foundation & Engagement where it is filled in; otherwise enter them here. Not sure of a figure? The \"i\" beside Price, Sales Volume, and Begins and Payment says how to estimate it.",
-            "Write down what each figure rests on under Assumptions: lenders read those first."
+            // (The card's fields say the rest, each in its own "i": Price, Expected Sales, Begins and Payment, Assumptions; owner, 2026-12-16; Interface 9 s3.7.)
+            "Each Offering has its revenue stream below."
         ],
         info: [
             { title: "Revenue", text: "Money generated through the organisation's Offerings." },

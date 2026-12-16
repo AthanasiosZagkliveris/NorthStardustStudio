@@ -39,9 +39,8 @@ export const SECTIONS = {
 
     channels: {
         instructions: [
-            "Decide which channels are relevant, and which offerings each one supports.",
-            "Record where in the customer journey each channel is used.",
-            "Describe what is done through the channel at each of those stages, and what it is for."
+            // (Where in the journey and what is done there are the Journey Stage's and the Actions' own "i"; owner, 2026-12-16; Interface 9 s3.7.)
+            "Decide which channels are relevant."
         ],
         // "Help text for the top information icon."
         /* The three "Relative Information" lists, verbatim, each
@@ -99,9 +98,8 @@ export const SECTIONS = {
 
     relationships: {
         instructions: [
-            "Choose the kind of relationship you maintain with each Customer Profile, and say why you maintain it.",
-            "For each Offering, record when in the journey you interact and through which of your channels.",
-            "Describe how you conduct that interaction, and what it should achieve.",
+            // (Why, when in the journey, how and what for are the Purpose's, Journey's, Approach's and Goals' own "i"; owner, 2026-12-16; Interface 9 s3.7.)
+            "Choose the kind of relationship you maintain with each Customer Profile.",
             "For each Offering, estimate under Sales Forecast where its customers come from and how many buy."
         ],
         // "The ⓘ should explain the available options."
