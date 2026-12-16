@@ -3137,36 +3137,6 @@
    ]
   },
   {
-   "label": "Working Hours a Month",
-   "place": "floating card",
-   "text": "The hours each founder or member of staff gives this channel a month: posting, answering messages, running the stall.\nThey come out of that person's working hours, before the hours left for delivering Offerings, and count in the full cost of the Offerings it serves.\n\nLeave it empty where an activity in Infrastructure & Capability already holds this time, so it is counted once.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The hours each founder or member of staff gives this channel a month: posting, answering messages, running the stall.",
-      "They come out of that person's working hours, before the hours left for delivering Offerings, and count in the full cost of the Offerings it serves."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Leave it empty where an activity in Infrastructure & Capability already holds this time, so it is counted once."
-     ]
-    }
-   ],
-   "lines": 17,
-   "points": 3,
-   "w": 360,
-   "chars": 379,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
-   ]
-  },
-  {
    "label": "Direct Payment",
    "place": "floating card",
    "text": "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
