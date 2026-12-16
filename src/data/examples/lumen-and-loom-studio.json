@@ -3761,8 +3761,7 @@
                 "salary": "2034",
                 "period": "",
                 "hours": "160",
-                "deliveryHours": "128",
-                "deliveryShare": "",
+                "timeOff": "5.6",
                 "startDate": "2025-04-01",
                 "extras": {}
               },
@@ -3776,8 +3775,7 @@
                 "salary": "2034",
                 "period": "",
                 "hours": "160",
-                "deliveryHours": "48",
-                "deliveryShare": "",
+                "timeOff": "5.6",
                 "startDate": "2025-04-01",
                 "extras": {}
               },
@@ -3791,8 +3789,7 @@
                 "salary": "2034",
                 "period": "",
                 "hours": "160",
-                "deliveryHours": "40",
-                "deliveryShare": "",
+                "timeOff": "5.6",
                 "startDate": "2025-04-01",
                 "extras": {}
               }
@@ -4678,7 +4675,10 @@
                     "endDate": "2025-02-20",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3fhkh0cm": "4"
+                    }
                   },
                   {
                     "id": "activity-mo6e4wzz",
@@ -4703,7 +4703,10 @@
                         "units": ""
                       }
                     ],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3fhkh0cm": "8"
+                    }
                   },
                   {
                     "id": "activity-lm-bookkeeping",
@@ -4723,7 +4726,10 @@
                     "endDate": "",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3fhkh0cm": "8"
+                    }
                   },
                   {
                     "id": "activity-1t2mxo8g",
@@ -4748,7 +4754,33 @@
                         "units": "1"
                       }
                     ],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "6",
+                      "founder-z2jgpf8v": "10"
+                    }
+                  },
+                  {
+                    "id": "activity-lm-studio-admin",
+                    "category": "operational",
+                    "name": "Studio admin and loom repairs",
+                    "description": "Orders, emails and stock in; keeping the looms and the warping mill running.",
+                    "performerIds": [
+                      "founder-3fhkh0cm"
+                    ],
+                    "responsibleId": "founder-3fhkh0cm",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "startDate": "2025-08-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3fhkh0cm": "12"
+                    }
                   }
                 ]
               }
@@ -5972,6 +6004,7 @@
                   "name": "Studio weaver",
                   "quantity": "1",
                   "hoursAvailable": "52",
+                  "timeOff": "5.6",
                   "description": "One local part-time weaver from January 2027: the Hackney grant's condition, one local job by 2027, and the Make more by hand Theme. About 12 hours a week (52 hours a month) weaving the Trade range and plain Homeware pieces, so Maya keeps her hours for design, commissions and workshops. Paid the London Living Wage, £14.80 an hour (Living Wage Foundation, October 2025): £770 a month.",
                   "status": "costs",
                   "cost": {
@@ -6033,7 +6066,10 @@
                   "endDate": "2025-04-16",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "6"
+                  }
                 },
                 {
                   "id": "activity-3ukis4h4",
@@ -6063,7 +6099,10 @@
                       "units": "1"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "12"
+                  }
                 },
                 {
                   "id": "activity-l7ai37v1",
@@ -6094,7 +6133,11 @@
                       "units": "1"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "120",
+                    "founder-3fhkh0cm": "40"
+                  }
                 },
                 {
                   "id": "activity-qog9c2zr",
@@ -6123,6 +6166,9 @@
                   ],
                   "performerPeople": {
                     "partner-3w37yf3a": "1"
+                  },
+                  "hours": {
+                    "founder-3aux8uyh": "10"
                   }
                 },
                 {
@@ -6144,7 +6190,10 @@
                   "endDate": "2025-06-18",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "24"
+                  }
                 },
                 {
                   "id": "activity-4etvpuzs",
@@ -6170,7 +6219,10 @@
                     "~basis": "own"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "40"
+                  }
                 },
                 {
                   "id": "activity-l76pgijh",
@@ -6201,7 +6253,11 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "30",
+                    "founder-3aux8uyh": "10"
+                  }
                 },
                 {
                   "id": "activity-ejrjabpw",
@@ -6227,7 +6283,10 @@
                     "~basis": "own"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "20"
+                  }
                 },
                 {
                   "id": "activity-n8jupram",
@@ -6254,7 +6313,11 @@
                       "units": "25"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "8",
+                    "founder-3fhkh0cm": "6"
+                  }
                 },
                 {
                   "id": "activity-1p999t4p",
@@ -6286,7 +6349,11 @@
                       "units": "1"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "24",
+                    "founder-3fhkh0cm": "12"
+                  }
                 },
                 {
                   "id": "activity-gaw5cbvf",
@@ -6311,7 +6378,72 @@
                     "offering-vhtapa3v": "50"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3fhkh0cm": "16"
+                  }
+                },
+                {
+                  "id": "activity-lm-yarns-samples",
+                  "category": "production",
+                  "name": "Yarns, samples and photography",
+                  "description": "Ordering yarn, weaving samples for new pieces and photographing the finished ones.",
+                  "performerIds": [
+                    "founder-3aux8uyh"
+                  ],
+                  "responsibleId": "founder-3aux8uyh",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-kfyakcw5",
+                    "offering-vhtapa3v"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "startDate": "2025-08-01",
+                  "endDate": "",
+                  "offeringShares": {
+                    "offering-nvfuu2km": "50",
+                    "offering-kfyakcw5": "25",
+                    "offering-vhtapa3v": "25",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "14"
+                  }
+                },
+                {
+                  "id": "activity-lm-selling",
+                  "category": "sales",
+                  "name": "Website, fairs, stockists and market days",
+                  "description": "The website and journal (12 hours), trade fairs (10), stockists (16) and market days (16) a month.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-kfyakcw5",
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "startDate": "2025-08-01",
+                  "endDate": "",
+                  "offeringShares": {
+                    "offering-nvfuu2km": "50",
+                    "offering-kfyakcw5": "30",
+                    "offering-8e935f0e": "20",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "54"
+                  }
                 }
               ],
               "professionals": [],
@@ -7103,7 +7235,7 @@
                 "offeringId": "offering-kfyakcw5",
                 "model": "Product Sale",
                 "modelOther": "",
-                "price": "90",
+                "price": "115",
                 "unit": "Product",
                 "unitOther": "",
                 "frequency": "per-sale",
@@ -7179,7 +7311,7 @@
                 "paymentTiming": "completion",
                 "paymentDelay": "1",
                 "firstPercent": "",
-                "description": "Trade price before VAT: half the RRP, the trade discount makers of handmade homeware give (a piece the shop sells at £180 is £90 to it), never lower than a piece's full cost; the core range only; 30-day payment terms. From January 2027, with the part-time weaver, about 6 orders a month from more stockists."
+                "description": "Trade price before VAT: about half the RRP, the trade discount makers of handmade homeware give (a piece the shop sells at £225 is £115 to it), never lower than a piece's full cost; the core range only; 30-day payment terms. From January 2027, with the part-time weaver, about 6 orders a month from more stockists."
               }
             ]
           }

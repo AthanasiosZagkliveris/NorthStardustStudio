@@ -61,7 +61,7 @@ function collect() {
     }
     // any text label that names an amount, a period or hours, wherever it stands (other editors build their own rows)
     const words = [];
-    const re = /^(salary|cost|price|expense|amount|frequency|payment frequency|repayment frequency|working hours|delivery hours|qty|quantity|currency|fee|budget)\b/i;
+    const re = /^(salary|cost|price|expense|amount|frequency|payment frequency|repayment frequency|working hours|time off|qty|quantity|currency|fee|budget)\b/i;
     for (const el of document.querySelectorAll("label, span, div, th, legend, p")) {
         if (el.children.length > 1) continue;
         const t = el.textContent.trim().replace(/\s+/g, " ");
