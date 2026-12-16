@@ -162,7 +162,7 @@ describe("an activity's Team", () => {
     it("heads its choices Founders, Staff, Partners and Suppliers, the last three ending in a new card", () => {
         render(<Harness initial={start()} />);
         openTile("Operational", undefined, "Weave");
-        expect(screen.getAllByText("Team").length).toBeGreaterThan(0);
+        expect(topDialog().textContent).toContain("Team & Hours a Month");
         fireEvent.click(screen.getByRole("button", { name: /^Activity 1 team 1/ }));
         const list = document.querySelector(".option-picker-list")!;
         expect([...list.querySelectorAll(".option-picker-heading")].map(heading => heading.textContent)).toEqual(["Founders", "Staff", "Partners", "Suppliers"]);
@@ -202,19 +202,22 @@ describe("the cards on a Team link back", () => {
 
 describe("the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)", () => {
 
-    it("asks each person of its Team for their hours a month, in all once it has an end date, and keeps them as typed", () => {
+    it("asks each person of its Team for their hours beside their dropdown, a month or in all once it has an end date, and keeps them as typed", () => {
         let latest: Value | undefined;
         const { rerender } = render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity()] }] }} onValue={(next) => { latest = next; }} />);
         openTile("Operational", undefined, "Weave");
-        expect(topDialog().textContent).toContain("Working Hours a Month, by person");
+        expect(topDialog().textContent).toContain("Team & Hours a Month");
+        expect(topDialog().textContent).not.toContain("by person");
         const cell = screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement;
+        // (On the Team row itself, beside the person's dropdown: owner, 2026-12-16 07:36 UTC+2, "place the team and their hours next to each other".)
+        expect(cell.closest(".business-capability-performer")!.querySelector(".option-picker")).not.toBeNull();
         fireEvent.change(cell, { target: { value: "12" } });
         expect(latest?.activities[0].activities[0].hours).toEqual({ f1: "12" });
         rerender(<></>);
         cleanup();
         render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ endDate: "2027-05-31", hours: { f1: "30" } })] }] }} />);
         openTile("Operational", undefined, "Weave");
-        expect(topDialog().textContent).toContain("Working Hours in All, by person");
+        expect(topDialog().textContent).toContain("Team & Hours in All");
         expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).value).toBe("30");
     });
 

@@ -292,15 +292,15 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     // States has no federal paid leave (0, the "i" says so). Canada's is Ontario's, as the provinces set their own. Each read from its page on the day.
     { id: "annual-leave-least", country: "GB", label: "Statutory holiday entitlement", unit: "weeks a year", note: "Bank holidays can be counted in it.",
         values: [{ from: "2026-12-15", startKnown: false, value: 5.6 }], source: SOURCES.ukHolidayEntitlement, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "IE", label: "Statutory annual leave", unit: "weeks a year", note: "Public holidays are on top.",
+    { id: "annual-leave-least", country: "IE", label: "Statutory annual leave", unit: "weeks a year", note: "The public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "US", label: "Federal paid leave", unit: "weeks a year", note: "No federal law requires paid vacation: it is agreed with each employee.",
+    { id: "annual-leave-least", country: "US", label: "Federal paid leave", unit: "weeks a year", note: "No federal law requires paid vacation or paid public holidays: they are agreed with each employee.",
         values: [{ from: "2026-12-15", startKnown: false, value: 0 }], source: SOURCES.usVacationLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "CA", label: "Vacation time (Ontario)", unit: "weeks a year", note: "Three weeks after five years; other provinces set their own.",
+    { id: "annual-leave-least", country: "CA", label: "Vacation time (Ontario)", unit: "weeks a year", note: "Three weeks after five years; the public holidays are on top. Other provinces set their own.",
         values: [{ from: "2026-12-15", startKnown: false, value: 2 }], source: SOURCES.onVacation, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "AU", label: "Annual leave (National Employment Standards)", unit: "weeks a year",
+    { id: "annual-leave-least", country: "AU", label: "Annual leave (National Employment Standards)", unit: "weeks a year", note: "The public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.auAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer.",
+    { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer; the public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.nzAnnualHolidays, checked: "2026-12-15", review: { months: 12 } },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
     // filing (the confirmation statement, the annual return or review). Ireland's wait for their official pages (Questions 10, section 5).

@@ -726,7 +726,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the cards on a Team link back** (1)
   - a founder's card lists the activities it works on, in its one Responsibilities list
 - **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (2)
-  - asks each person of its Team for their hours a month, in all once it has an end date, and keeps them as typed
+  - asks each person of its Team for their hours beside their dropdown, a month or in all once it has an end date, and keeps them as typed
   - keeps only numbers when an activity is read
 
 #### ActivityStatus.test.tsx (8)
@@ -797,7 +797,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the 'i' of a coloured card** (1)
   - is the ground of its surface with a 1.5px stroke and its letter in the darker tint; under the pointer they swap and the stroke goes
 - **the Activity card's rows** (2)
-  - sets the Team label beside its dropdown, which runs on to the + box in the x's own column; Completed is the last tick on the left
+  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left
   - adds a performer's row with the +, repeating the dropdown and the x's column with an x; the + stays on the first row
 - **a finished activity is frozen** (1)
   - puts every field in a disabled fieldset and leaves the Completed tick outside it

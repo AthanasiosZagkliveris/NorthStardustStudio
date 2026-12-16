@@ -31,7 +31,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { CAPACITY_UTILISATION_HELP } from "../FinancialParts.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, fullMonthLabel, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { ACTIVITY_HOURS_HELP, DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, fullMonthLabel, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -179,7 +179,10 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         /** A partner or supplier performer's card, by its id: the link symbol beside it opens that card (a founder has none). */
         links: Record<string, { noun: string; open: () => void }> = {},
         /** "+ New … card" at the end of the Staff, Partners and Suppliers groups: the card made, put in this row, and opened (newTeamCard). */
-        onNew?: (kind: TeamKind, rows: string[], position: number) => void
+        onNew?: (kind: TeamKind, rows: string[], position: number) => void,
+        /** The hours each person gives it, in a box beside their dropdown (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each
+            other"): in all when it has an end date, a month when it has none (the time budget, T1; Questions 19 s4.7). */
+        hours?: { values: Record<string, string>; inAll: boolean; onChange: (next: Record<string, string>) => void }
     ) {
 
         // Always one picker, even before anybody is chosen.
@@ -208,7 +211,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
            this one away (every row after the first). A further performer's row repeats the picker and that place. */
         return (
             <>
-            <CardBody parts={[{ field: "Team", info: TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
+            <CardBody parts={[{ field: hours ? (hours.inAll ? "Team & Hours in All" : "Team & Hours a Month") : "Team", info: hours ? [...TEAM_HELP, ...ACTIVITY_HOURS_HELP] : TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
                 {who.length === 0 && !onNew
                     ? (
                         <BusinessEmpty>
@@ -262,6 +265,27 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                             }}
                                         />
                                     )}
+
+                                    {/* (The person's hours, beside their dropdown at the row's end; a row with nobody chosen keeps the place, so the dropdowns end at one x.) */}
+                                    {hours && (id !== ""
+                                        ? (() => {
+                                            const label = who.find(choice => choice.id === id)?.label ?? "Unnamed";
+                                            const limits = hours.inAll ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
+                                            const value = hours.values[id] ?? "";
+                                            return (
+                                                <NumberCell
+                                                    limits={limits}
+                                                    className="business-capability-performer-hours"
+                                                    aria-label={what + " hours of " + label}
+                                                    title={hours.inAll ? "Hours in all" : "Hours a month"}
+                                                    placeholder="0"
+                                                    disabled={disabled}
+                                                    value={value}
+                                                    onChange={(event) => hours.onChange({ ...hours.values, [id]: limitedNumberText(event.target.value, value, limits) })}
+                                                />
+                                            );
+                                        })()
+                                        : <span className="business-capability-row-spacer business-capability-row-spacer-hours" aria-hidden="true" />)}
 
                                     {/* (A partner or supplier: the link symbol; every row keeps its place, so the dropdowns end at one x.) */}
                                     {rows.some(entry => links[entry]) && (links[id]
@@ -1661,7 +1685,7 @@ batches && (
                                     caption={name + "'s month at the expected sales"}
                                     start={{ words: "Hours available", value: month(given) }}
                                     steps={[
-                                        ...(away > 0 ? [{ words: "Time Off takes", value: month(away) }] : []),
+                                        ...(away > 0 ? [{ words: "Weeks off take", value: month(away) }] : []),
                                         ...(busy > 0 ? [{ words: "Activities take", value: month(busy) }] : []),
                                         ...uses.map(use => ({ words: use.label + " uses", value: month(use.hours) }))
                                     ]}
