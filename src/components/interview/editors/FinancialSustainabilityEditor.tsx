@@ -787,22 +787,15 @@ export default function FinancialSustainabilityEditor({
 
                     {/* (BEGINS IS A RECORD (Questions 20, 15.7; owner, 2026-12-16 17:30 UTC, his card "Record, Ready From sets later starts"): the plan's first month
                         for an Offering on sale now, else its Ready From on Sales Forecast, changed there.) */}
-                    <CardBody parts={[{ field: "Begins", info: [
-                        "The month its sales begin, never typed here: the plan's first month for an Offering on sale now (Can your customers buy it today?, on its Offering card), else the month it is ready, its Ready From on Sales Forecast."
-                    ], inline: true, by: "business", control: <>
-                        <span className="financial-derived">
-                            {(() => { const begins = effective.streams.find(other => other.id === stream.id)?.start; const at = begins && begins.month && begins.year ? begins : start; return BEGINS_MONTHS[Number(at.month) - 1] + " " + at.year; })()}
-                            {offeringSays.notReady && onOpenEngagement && (
-                                <TextLink
-                                    type="button"
-                                    className="business-engagement-link financial-cost-link"
-                                    onClick={() => onOpenEngagement(demandPath(stream.offeringId))}
-                                >
-                                    from Sales Forecast
-                                </TextLink>
-                            )}
-                        </span>
-                    </> }]} />
+                    {(() => {
+                        const begins = effective.streams.find(other => other.id === stream.id)?.start;
+                        const at = begins && begins.month && begins.year ? begins : start;
+                        const shown = BEGINS_MONTHS[Number(at.month) - 1] + " " + at.year;
+                        // (A record as Customer Pays is: the one option, read only.)
+                        return listPicker("Begins", what + " begins", [shown], shown, () => undefined, "", [
+                            "The month its sales begin, never typed here: the Opening Date's month for an Offering on sale now (Can your customers buy it today?, on its Offering card), else the month it is ready, its Ready From on Sales Forecast" + (offeringSays.notReady ? " (Foundation & Engagement)." : ".")
+                        ], true);
+                    })()}
 
                     {/* (WHEN THEY PAY HAS ONE OWNER, the Offering's O3t: where it is answered this is its record, one option, read only; owner, 2026-11-16.) */}
                     {listPicker("Customer Pays", what + " payment timing",
