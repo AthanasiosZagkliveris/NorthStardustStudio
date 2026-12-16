@@ -3,6 +3,54 @@
   {
    "tag": "button",
    "cls": "text-link.business-engagement-link",
+   "text": "Brooklyn coworking",
+   "colour": "rgb(80, 62, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "tile dialog",
+   "scenes": [
+    "Business System / Financials / tile Costs",
+    "Business System / Financials / tile Costs / card 1",
+    "Business System / Financials / tile Costs / card 2"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.business-engagement-link",
+   "text": "Accountant (CPA)",
+   "colour": "rgb(80, 62, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "tile dialog",
+   "scenes": [
+    "Business System / Financials / tile Costs",
+    "Business System / Financials / tile Costs / card 1",
+    "Business System / Financials / tile Costs / card 2"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.business-engagement-link",
+   "text": "Tech E&O and cyber insurance",
+   "colour": "rgb(80, 62, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "tile dialog",
+   "scenes": [
+    "Business System / Financials / tile Costs",
+    "Business System / Financials / tile Costs / card 1",
+    "Business System / Financials / tile Costs / card 2"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.business-engagement-link",
    "text": "1. Identity System → Definition & Purpose → Founders & Owner",
    "colour": "rgb(80, 62, 111)",
    "weight": "400",
@@ -424,14 +472,15 @@
     "Business System / Infrastructure / tile Completed / card 1",
     "Business System / Infrastructure / tile Completed / card 2",
     "Business System / Financials / page",
+    "Business System / Financials / tile Costs",
+    "Business System / Financials / tile Costs / card 1",
+    "Business System / Financials / tile Costs / card 2",
     "Business System / Financials / tile Revenue Streams",
     "Business System / Financials / tile Revenue Streams / card 1",
     "Business System / Financials / tile Revenue Streams / card 2",
-    "Business System / Financials / tile Cost of each Offering",
-    "Business System / Financials / tile Cost of each Offering / card 1",
-    "Business System / Financials / tile Cost of each Offering / card 2",
     "Business System / Financials / tile Funding",
     "Business System / Financials / tile Funding / card 1",
+    "Business System / Financials / tile Personal Budget",
     "Strategy System / main / page",
     "Strategy System / main / tile Current Situation",
     "Strategy System / main / tile SWOT Analysis",
@@ -487,8 +536,8 @@
     "Business System / Infrastructure / tile Capacity & Delivery",
     "Business System / Infrastructure / tile Inventory",
     "Business System / Infrastructure / tile Completed",
+    "Business System / Financials / tile Costs",
     "Business System / Financials / tile Revenue Streams",
-    "Business System / Financials / tile Cost of each Offering",
     "Business System / Financials / tile Funding",
     "Strategy System / main / tile Current Situation",
     "Strategy System / main / tile SWOT Analysis",
