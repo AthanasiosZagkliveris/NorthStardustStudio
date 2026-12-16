@@ -10,6 +10,7 @@ import { planLength } from "./period.ts";
 import { businessFoundationSegments } from "../answers/AnswerBusinessFoundation.ts";
 import { offeringStartsById } from "../answers/EffectiveAnswers.ts";
 import { monthOrdinal } from "./period.ts";
+import { monthIndexOf } from "./CalculatedLines.ts";
 
 /* ==========================================================
    Expected sales from Sales Forecast
@@ -130,5 +131,10 @@ export function salesCapacity(
         const hours = Number.parseFloat(person.hoursAvailable);
         return Number.isFinite(hours) && hours > 0 ? [[person.id, hours]] : [];
     }));
-    return capacityCheck(capability.founders, volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available);
+    // (Each one's start, where it is after the plan's: before it, their part is done by the others who deliver the Offering.)
+    const starts: Record<string, number> = Object.fromEntries(people.flatMap(person => {
+        const at = monthIndexOf((person as { startDate?: string }).startDate ?? "", foundation.planStart);
+        return at !== null && at > 0 ? [[person.id, at]] : [];
+    }));
+    return capacityCheck(capability.founders, volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available, starts);
 }

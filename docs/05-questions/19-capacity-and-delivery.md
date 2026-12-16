@@ -115,6 +115,19 @@ No new question: the Delivery card's Results read what is already given.
 - **One note** when the expected sales pass the limit: give the limiting resource to the Offerings that earn most an hour first, then add to it in step with confirmed sales.
 - **Based on:** ACCA (2018) *Throughput accounting and the theory of constraints, part 2*: exploit the bottleneck first, elevate it only after.
 
+### 4.6 Staff and partners: their hours and their start (owner, 2026-12-15 11:58 UTC+2; the staff proposal, his pick 13:10 UTC+2; built)
+
+Asked: "Staff hrs is part of the resources. Are they related with any of the offering's capacity and delivery? Suppose similarly should behave for the partners."
+
+- **Named on the Delivery card** (DV3), a Staff, Partner or Supplier card carries its hours a unit, checked against its own hours a month (DV11, its own bar) and its own "Limited by" line (4.5), as before.
+- **From its start date:** in the months before a person's start date (their card's Start), their part of each sale is done by the others who deliver the Offering, each by their own share; with nobody else named, by the founders together (`capacityCheck`, `starts`, from `salesCapacity`). Their own bar counts only the months from their start.
+- **Staff join the delivery hours:** a Staff (Human Resources) card is paid for its time as a founder is, so its hours a month join the founders' delivery hours that the shared running costs are spread over, and its hours a sale join theirs (`staffWithHours`, `offeringEconomicsOf`; Cost of each Offering, Questions 20 s15.2). At the plan's normal level, once all have started.
+- **Partners and Suppliers stay out of that rate:** their time is bought by the job, a cost of its own on their card, so they never carry the shared running costs.
+- **Only those named on a Delivery card:** a Staff card whose person delivers no Offering (a receptionist) keeps its hours out of the delivery hours (`staffWithHours` with the Delivery cards).
+- **Its "i"** (Hours a Month They Can Give): the hours for delivering Offerings, holidays and an apprentice's off-the-job training left out (GOV.UK, `ukApprenticeOffTheJob`).
+- Lumen: the Studio weaver (from January 2027, 52 hours a month) weaves 1.25 hours of each Homeware piece and 0.35 hours of each Trade piece, with Maya 1.25 and 0.4; before January 2027 the founders weave those parts, as before.
+- Checks: `DemandCapacity.test.ts` (a part done by the others before the start; only staff named on a Delivery card), `offeringEconomics.test.ts` (staff hours in the rate).
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

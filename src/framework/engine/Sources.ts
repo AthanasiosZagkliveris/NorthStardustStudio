@@ -288,6 +288,15 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    ukApprenticeOffTheJob: {
+        authors: ["Department for Education"],
+        year: "2025",
+        title: "Apprenticeship off-the-job training guidance",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/apprenticeships-off-the-job-training/apprenticeship-off-the-job-training-guidance--2",
+        checked: "2026-12-15"
+    },
+
     ieLowPayCommission2026: {
         authors: ["Low Pay Commission"],
         year: "2026",
