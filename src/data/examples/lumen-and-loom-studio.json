@@ -4934,7 +4934,7 @@
               "resources": [
                 {
                   "id": "resource-c1ehnp3b",
-                  "name": "Yarn",
+                  "name": "Yarn – Homeware",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "About 0.73 kg of yarn per piece of the collection on average (a cushion or runner about 0.35 kg, a throw about 1.1 kg, about half the pieces throws) at £56 a kg (British Wool's own DK cones: £28 for 500 g), with a tenth more for loom waste: about £45 a piece. Bought in cones as needed.",
@@ -4980,7 +4980,7 @@
                 },
                 {
                   "id": "resource-lntradeyarn",
-                  "name": "Trade yarn",
+                  "name": "Yarn – Trade",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "About 0.37 kg of yarn per cushion or runner of the core range at £56 a kg (British Wool's DK cones, £28 for 500 g), with a tenth more for loom waste: about £23; bought by the cone with the collection's yarn.",
@@ -5118,7 +5118,7 @@
                 },
                 {
                   "id": "resource-commission-materials",
-                  "name": "Commission yarn",
+                  "name": "Yarn – Commission",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "5.1 kg of wool yarn for one suite set (two throws, six cushion fronts and a bed runner), loom waste included, at £56 a kg: British Wool's DK cones, £28 for 500 g (britishwool.org.uk shop). 5.1 kg × £56 = £285.60.",
