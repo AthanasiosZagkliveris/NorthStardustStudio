@@ -49,7 +49,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { capacityRamp, hoursCapability, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { capacityRamp, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -848,15 +848,15 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      */
     /** The founders, under a name the pace's own founders' hours do not hide. */
     // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
-    const capabilityFounders = foundersWithActivityHours({ ...hoursCapability, founders });
+    const capabilityFounders = foundersWithActivityHours({ ...capability, founders });
     // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
     // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
-    const steadyHours = steadyActivityHours(hoursCapability);
+    const steadyHours = steadyActivityHours(capability);
     const teamStaff = staffWithHours(capability);
     const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
     const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
         .filter(([personId]) => personId === "" || teamIds.has(personId)).reduce((sum, [, hours]) => sum + hours, 0);
-    const offeringActivity = activityHoursByOffering(hoursCapability, teamIds, offeringChoices.map(choice => choice.id),
+    const offeringActivity = activityHoursByOffering(capability, teamIds, offeringChoices.map(choice => choice.id),
         Object.fromEntries(offeringChoices.map(choice => [choice.id, teamDeliveryOf(choice.id) * (expectedFor(choice.id)?.volume ?? 0)])));
     const personName = (personId: string) => founderChoices.find(choice => choice.id === personId)?.label
         ?? (staffOf("offering").find(card => card.id === personId)?.name.trim() || "Staff");

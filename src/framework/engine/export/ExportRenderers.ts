@@ -31,7 +31,7 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
-import { foundersWithActivityHours, withChannelHours } from "../capability/activityHours.ts";
+import { foundersWithActivityHours } from "../capability/activityHours.ts";
 import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
 import {
@@ -255,10 +255,9 @@ export function offeringSplitText(foundation: unknown, ids: readonly string[], f
 export function capabilityOf(value: unknown, context: ExportContext): BusinessCapabilityValue {
     const capability = asBusinessCapabilityValue(value);
     // (As every calculation, count, export and document reads it: the incomplete cards left out -- see CardCompleteness.ts.)
-    // (With the channels' hours beside the activities (B8): they come out of the founders' hours and stand in the Offerings' full cost.)
-    return withChannelHours(countedCapability(context.legalEntity
+    return countedCapability(context.legalEntity
         ? withLegalEntityFounders(capability, context.legalEntity.founders, context.foundersProfile)
-        : capability), asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement)));
+        : capability);
 }
 
 /** "£1,250 monthly", in the price's own currency. */

@@ -396,7 +396,6 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Samples & Trials | floating card | 78 | 16 | 1697 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
 | Social Media | tile dialog | 78 | 16 | 1697 | Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected. Community: Spaces where people gather t... |
 | Website | tile dialog | 78 | 16 | 1697 | Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support. Social Media: Social platforms wh... |
-| Working Hours a Month | floating card | 17 | 3 | 379 | The hours each founder or member of staff gives this channel a month: posting, answering messages, running the stall. They come out of that person's working hou... |
 
 **segment-qf3n8d2w:competitors**
 

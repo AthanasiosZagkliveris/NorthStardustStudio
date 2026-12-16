@@ -1,5 +1,4 @@
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
-import { withChannelHours } from "../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
@@ -338,7 +337,7 @@ export default function FinancialFoundationEditor({
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
     function offeringEconomicsHere() {
-        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, withChannelHours(capability, asBusinessEngagementValue(engagementValue)));
+        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, capability);
     }
 
     /** The id of an Offering's tile in Cost of each Offering (its Revenue Stream's). */
