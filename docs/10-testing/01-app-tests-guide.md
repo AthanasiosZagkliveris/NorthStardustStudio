@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,666 tests in 261 files.**
+**2,667 tests in 261 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,107 | 116 |
+| [Screens](#screens-every-test) | 1,108 | 116 |
 | [Business rules](#business-rules-every-test) | 1,076 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,107 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,108 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1493,7 +1493,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (13 files, 207 tests)
+### src/components/interview/tiles/ (13 files, 208 tests)
 
 #### AllLinks.test.tsx (3)
 
@@ -1530,10 +1530,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Inventory's smart options (owner, 2026-11-14 20:08)** (1)
   - offers a journey stage only where, with the Offering chosen, a card is used at it; a ticked one stays
 
-#### capabilityFloor.test.ts (22)
+#### capabilityFloor.test.ts (23)
 
-- **the floor** (12)
+- **the floor** (13)
   - a row says where it belongs and what it is connected to
+  - a Per unit price says its card's unit ("Per order", "Per piece"); one multiplied by a Qty stays a sale's "Per unit"
   - the Founders can be left out; a Workspace is a resource card, so it goes with the Resources
   - a row's place and type: a channel-toned row is the Offering's 'channel' type, and there is no Channel place
   - the categories of the channel type are those of the channel-made cards (and never the Founders)

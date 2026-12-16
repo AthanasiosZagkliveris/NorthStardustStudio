@@ -130,7 +130,10 @@ function cost(value: BusinessCostValue, quantity = "", purchase = false, multipl
     const amount = unit !== null && count !== null ? Math.round(unit * count * 100) / 100 : unit;
     // (A purchase priced Per unit is paid once, for its quantity: One-time, as the Financial Foundation counts it -- fromCapabilityFrequency.)
     const frequency = purchase && value.frequency === "per-unit" ? "one-time" : value.frequency;
-    const known = BUSINESS_COST_FREQUENCIES.find(entry => entry.id === frequency)?.label ?? "";
+    // (A Per unit price at the card's own price says its unit as the card does, "Per order", "Per hour"; one multiplied by a Qty stays a sale's, "Per unit".)
+    const known = frequency === "per-unit" && value.unit.trim() && (count === null || count === 1)
+        ? "Per " + value.unit.trim()
+        : BUSINESS_COST_FREQUENCIES.find(entry => entry.id === frequency)?.label ?? "";
     return {
         frequency,
         frequencyLabel: value.frequency === "other" && value.frequencyOther.trim() ? value.frequencyOther.trim() : known,
