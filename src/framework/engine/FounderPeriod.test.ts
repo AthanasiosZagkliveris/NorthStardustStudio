@@ -255,6 +255,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     Hashes and those two figures moved: written again.
     2026-12-16, Lumen's Weaving Workshops priced by three options (Half day £67 for 90%, Full day £117 for 7%, Four-evening course £217 for 3%: £75 a place,
     as before). Only the plan's words and its hash moved: written again.
+    2026-12-16, other long card names shortened (owner, 08:38 UTC+2): Broadband, Domain, Start Up Loans, Kiln Collective, Selling, Worktables,
+    Trade yarn; AI usage (Audit), Sales calls & admin, Cyber insurance, LinkedIn Premium, SBA Microloan. Only names and hashes moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
