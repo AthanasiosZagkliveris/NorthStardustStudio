@@ -265,6 +265,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     materials £828 -> £420 (no hired weaving), flame-proofing £3.95 a metre, van day £89, pitches £64, licences £125, fairs Handmade Chelsea and Selvedge £685 each,
     couriers, insurance £431, Adobe two single apps, Design software removed, on-cost 0% (Employment Allowance); Quillfield's desk $270, QuickBooks $38, Zoom
     $14.16. WRITE_GOLDEN=all: written again.
+    2026-12-16, Lumen's commission materials itemised (owner: "Where do you get from? In what amount?"): yarn 5.1 kg £285.60, six pads £60, linen backing
+    1.5 m £23.64, six zips £21 (£390.24 a commission, was £420). WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
