@@ -1,9 +1,12 @@
 import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
-import { figureOn } from "../../../framework/engine/legal/LegalFigures.ts";
+import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
+import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
+import { costGroups } from "../../../framework/engine/financial/costShares.ts";
+import { withChannelHours } from "../../../framework/engine/capability/activityHours.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
 import { priceRange, raisedPrice } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
-import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { founderWorkingHours, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
@@ -19,11 +22,11 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
-import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
-import { type FinancialSection, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
+import { type FinancialSection, FigureTiles, PlanMonthField, ShareTable } from "./FinancialParts.tsx";
 import { summaryText } from "../cards/cardSummary.ts";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
@@ -156,7 +159,7 @@ export default function FinancialSustainabilityEditor({
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)
-    const economics = offeringEconomicsOf(result, lines, capability);
+    const economics = offeringEconomicsOf(result, lines, withChannelHours(capability, asBusinessEngagementValue(engagement)));
 
 
     const offerings = uniqueChoices(
@@ -893,6 +896,15 @@ export default function FinancialSustainabilityEditor({
                                 ...(short > 0 || (hourly !== null && economics.rate !== null && hourly < economics.rate) ? { tone: "risk" as const } : {}),
                                 detail: pricingLines
                             },
+                            // (WHAT IS LEFT OF ONE SALE (A5, owner's yes 2026-12-15 10:03 UTC): the price less its full cost, and its share of the price; moved here from the Costs
+                            // tile's Offering card, which now gives what one sale costs only.)
+                            ((left: number) => ({
+                                label: left < 0 ? "Lost on each sale" : "Left from one sale",
+                                value: format(Math.abs(left)),
+                                detail: own.margin !== null ? Math.round(own.margin * 100) + "% of the price" : undefined,
+                                ...(left < 0 ? { tone: "risk" as const } : {}),
+                                info: ["The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering)."] as InfoPoint[]
+                            }))(Math.round(own.price) - Math.round(own.full)),
                             {
                                 label: "Suggested price",
                                 value: range.high !== null ? format(range.low) + (range.high > range.low + 0.005 ? " to " + format(range.high) : "") : "From " + format(range.low),
@@ -1096,6 +1108,71 @@ export default function FinancialSustainabilityEditor({
 
     // (REVENUE STREAMS (owner, 2026-11-18 10:38: "Revenue streams should be tiles"): its tile opens a dialog of a tile for each stream (the dialog's card list,
     // three in a row, each opening its stream's card floating). No settings box: the plan's months are in the page title, and the currency beside every amount.)
+    /*
+        THE WHOLE OF THE REVENUE STREAMS (A3 and A4 of the Financials proposal, approved 2026-12-15 10:03 UTC: a dialog carries the whole of its subject; break even
+        compares revenue with costs, so it stands where the revenue is): under the streams' tiles, the revenue a month at the normal level, the planned break even
+        and the break even with a fair pay (Questions 20 s20; it stood in the Costs dialog), then each stream's share of the revenue. With one Offering its card is
+        the whole, so none of it shows (R4).
+    */
+    function fairBreakEven(): { fair: number | null; rate: number | null } | null {
+        const organisation = legalEntity.organisation;
+        const region = subdivisionOption(organisation.country, organisation.subdivision)?.code;
+        if (!capability.founders.some(founder => (founderWorkingHours(founder) ?? 0) > 0)) {
+            return null;
+        }
+        const topUp = fairPayTopUp(capability.founders, lines, organisation.country, financial.planStart, region);
+        const fair = sustainability(effective, financial, lines, legalEntity, format, calculated, topUp);
+        return { fair: fair.fairBreakEvenMonth, rate: minimumWageRange(organisation.country, new Date(), region)?.adult ?? null };
+    }
+
+    function revenueWhole(): ReactNode {
+        const counted = result.streams.filter(entry => entry.revenue > 0.005);
+        if (shownStreams.length < 2 || counted.length === 0) {
+            return null;
+        }
+        const monthText = (month: number | null) => month === null ? "Not in the plan" : planMonthLabel(financial.planStart, month);
+        const fair = fairBreakEven();
+        const country = legalEntity.organisation.country;
+        const source = legalFigure("minimum-wage", country);
+        const shares = costGroups(counted.map(entry => ({ name: offeringName(entry.stream), group: offeringName(entry.stream), amount: entry.revenue })));
+        return (
+            <>
+                <FigureTiles tiles={[
+                    {
+                        label: "Revenue a month",
+                        value: format(result.expectedRevenue),
+                        info: ["Every stream's revenue a month once its sales reach their normal level, as each Revenue Stream gives it."]
+                    },
+                    {
+                        label: "Break even",
+                        value: monthText(result.breakEvenMonth),
+                        info: ["The first month the revenue pays for all the costs, the founders' pay as typed."]
+                    },
+                    ...(fair ? [{
+                        label: "Break even with a fair pay",
+                        value: monthText(fair.fair),
+                        ...(fair.fair !== result.breakEvenMonth ? { tone: "risk" as const } : {}),
+                        info: [
+                            "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. Break even counts the pay as typed.",
+                            ...(fair.rate !== null ? ["The adult minimum wage today: " + format(fair.rate) + " an hour."] : []),
+                            ...[figureNote<Record<string, number>>("minimum-wage", country, new Date(), bands => format(Math.max(...Object.values(bands))))].filter(text => text !== ""),
+                            ...(source ? [{ title: "Source", source: source.source }] : [])
+                        ] as InfoPoint[]
+                    }] : [])
+                ]} />
+                <ShareTable
+                    anchor="financial-revenue-shares"
+                    title="Revenue by stream"
+                    info={["Each stream's revenue a month at its normal level, as a share of the whole. The largest first.", "Based on: each figure as a share of the total, as a common-size statement reads {commonSizeStatements}."]}
+                    nameHeading="Revenue Stream"
+                    amountHeading="A month"
+                    table={shares}
+                    format={format}
+                />
+            </>
+        );
+    }
+
     const revenue = revenueParts();
     const streamCardId = (stream: RevenueStreamValue) => "revenue-stream:" + stream.id;
     const revenueTile: SectionTile = {
@@ -1116,11 +1193,13 @@ export default function FinancialSustainabilityEditor({
                                     name: entry.orphan ? "Offering removed from the Foundation page" : offeringName(entry.stream),
                                     unnamed: "Revenue Stream " + (at + 1),
                                     own: true,
-                                    lines: [summaryPrice(entry.stream), REVENUE_CHARGES.find(item => item.id === entry.stream.frequency)?.label ?? ""].filter(Boolean),
+                                    // (Its price, how it is charged and its margin (A5): the Costs tile's Offering tiles give the full cost only.)
+                                    lines: [summaryPrice(entry.stream), REVENUE_CHARGES.find(item => item.id === entry.stream.frequency)?.label ?? "", ((margin) => margin !== null && margin !== undefined ? "Margin " + Math.round(margin * 100) + "%" : "")(economics.rows.find(row => row.streamId === entry.stream.id)?.margin)].filter(Boolean),
                                     content: () => null
                                 }))}
                             />
                         )}
+                    {revenueWhole()}
                 </>
             )
         }])[0],

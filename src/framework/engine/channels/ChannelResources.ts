@@ -210,6 +210,13 @@ export function channelsMonthlyCost(engagement: BusinessEngagementValue, segment
     return seen.size > 0 ? Math.round(total * 100) / 100 : null;
 }
 
+/** THE TEAM'S HOURS ON THESE CHANNELS A MONTH (Questions 18 s3, C9, with B8): every person's hours on each channel (its card's Working Hours a Month), added up; null where none is given. */
+export function channelsMonthlyHours(engagement: BusinessEngagementValue, segmentId: string, channelIds: readonly string[]): number | null {
+    const channels = engagement.segments.find(segment => segment.segmentId === segmentId)?.channels.filter(channel => channelIds.includes(channel.id)) ?? [];
+    const total = channels.reduce((sum, channel) => sum + Object.values(channel.hours ?? {}).reduce((each, text) => each + (Number.parseFloat(text) || 0), 0), 0);
+    return total > 0 ? Math.round(total * 100) / 100 : null;
+}
+
 /** A channel's resources whose card is there (a deleted card's are not shown). */
 export function channelResourceLinks(
     engagement: BusinessEngagementValue,

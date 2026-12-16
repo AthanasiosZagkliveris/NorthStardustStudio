@@ -1278,6 +1278,9 @@
                       "support": [
                         "Share tips for clients' teams on getting more from their automations"
                       ]
+                    },
+                    "hours": {
+                      "founder-q7m2x4ke": "10"
                     }
                   },
                   {
@@ -1374,6 +1377,9 @@
                       "support": [
                         "Invite past clients to new offers, so a finished audit or build leads to the next one"
                       ]
+                    },
+                    "hours": {
+                      "founder-q7m2x4ke": "6"
                     }
                   },
                   {
@@ -3101,7 +3107,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "8"
+                      "founder-q7m2x4ke": "8",
+                      "professional-lawyer": "4"
                     }
                   },
                   {
@@ -3124,7 +3131,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "4"
+                      "founder-q7m2x4ke": "4",
+                      "professional-lawyer": "2"
                     }
                   },
                   {
@@ -3152,7 +3160,8 @@
                     ],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "20"
+                      "founder-q7m2x4ke": "20",
+                      "professional-copywriter-designer": "20"
                     }
                   },
                   {
@@ -3180,7 +3189,8 @@
                     ],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "6"
+                      "founder-q7m2x4ke": "6",
+                      "professional-accountant": "3"
                     }
                   }
                 ]
@@ -3259,7 +3269,7 @@
                 "madeBy": "",
                 "startDate": "2027-01-01",
                 "endDate": "",
-                "name": "Accountant (CPA)",
+                "name": "Accountant",
                 "description": "Brooklyn CPA practice: monthly bookkeeping review, quarterly estimated taxes and the annual returns.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
@@ -3323,7 +3333,7 @@
                 "madeBy": "",
                 "startDate": "2027-01-04",
                 "endDate": "",
-                "name": "Launch web design",
+                "name": "Web designer",
                 "description": "Freelance copywriter and designer for the website, case study layout and proposal templates.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
@@ -3355,7 +3365,7 @@
                 "madeBy": "",
                 "startDate": "2027-01-01",
                 "endDate": "",
-                "name": "Brooklyn coworking",
+                "name": "Coworking desk",
                 "description": "Hot desk membership in Downtown Brooklyn; electricity, Wi-Fi and air conditioning included. Provides the Workspace.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
@@ -3951,7 +3961,8 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-q7m2x4ke": "60"
+                    "founder-q7m2x4ke": "60",
+                    "partner-d8f3v6ls": "30"
                   }
                 },
                 {
@@ -4062,10 +4073,7 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-q7m2x4ke": "10"
-                  }
+                  "performerPeople": {}
                 },
                 {
                   "id": "activity-n4e1w7zo",
@@ -4098,10 +4106,7 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-q7m2x4ke": "6"
-                  }
+                  "performerPeople": {}
                 },
                 {
                   "id": "activity-c1s4e7yb",
@@ -4237,7 +4242,7 @@
                   "madeBy": "",
                   "startDate": "2027-01-01",
                   "endDate": "",
-                  "name": "Freelance developer",
+                  "name": "Developer",
                   "description": "An external developer brought in for custom code and overflow work on larger builds: about 20 hours of each build, at about $75 an hour ($1,500 a project on average).",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
@@ -4276,8 +4281,8 @@
                   "madeBy": "",
                   "startDate": "2027-01-01",
                   "endDate": "",
-                  "name": "QuickBooks Payments",
-                  "description": "Card and ACH processing: ACH bank transfer 1% (the cap depends on the account), an invoiced card 2.99%. Most clients pay by ACH, so about 0.7% of the revenue on average.",
+                  "name": "Card fees – QuickBooks",
+                  "description": "QuickBooks Payments, card and ACH processing: ACH bank transfer 1% (the cap depends on the account), an invoiced card 2.99%. Most clients pay by ACH, so about 0.7% of the revenue on average.",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
                     "price": "0.7",

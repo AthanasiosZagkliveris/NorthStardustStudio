@@ -1,4 +1,5 @@
-import { founderWorkingHours, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { withChannelHours } from "../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
@@ -13,12 +14,11 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, fairPayTopUp, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
-import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
-import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
+import { FigureTable, FigureTiles, PlanMonthField, ShareTable } from "./FinancialParts.tsx";
 import CardShell from "../cards/CardShell.tsx";
 import MilestoneRows, { MilestoneValues } from "../cards/MilestoneRows.tsx";
 import { PlanCount, PlanPercentCell, PlanTotalRow } from "../cards/PlanParts.tsx";
@@ -36,12 +36,10 @@ import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/nu
 import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 
 import OptionPicker from "../fields/OptionPicker.tsx";
-import { focusCard, type OpenPage } from "../tiles/jumpTo.ts";
+import { focusCard, jumpTo, type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
 import { SurvivalCard, SurvivalSection, minimumPayOf, type SurvivalOwner } from "./SurvivalBudget.tsx";
 import { periodMonths } from "../../../framework/engine/financial/lists.ts";
-import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
-import { figureNote, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
@@ -195,8 +193,6 @@ export default function FinancialFoundationEditor({
     /* The Costs table's filters (by group, by Offering, by nature) and its order. */
 
     const [schedulesOpen, setSchedulesOpen] = useState<ReadonlySet<string>>(new Set());
-    // (The cost groups unfolded in the Costs dialog, by "launch:" or "running:" and the group's name; all folded at first.)
-    const [costGroupsOpen, setCostGroupsOpen] = useState<ReadonlySet<string>>(new Set());
     // (A funding payment's percent while it is typed: its amount is the figure kept, the percent shown from it.)
     const [percentDraft, setPercentDraft] = useState<{ id: string; text: string } | null>(null);
 
@@ -341,7 +337,7 @@ export default function FinancialFoundationEditor({
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
     function offeringEconomicsHere() {
-        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, capability);
+        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, withChannelHours(capability, asBusinessEngagementValue(engagementValue)));
     }
 
     /** The id of an Offering's tile in Cost of each Offering (its Revenue Stream's). */
@@ -357,7 +353,6 @@ export default function FinancialFoundationEditor({
         if (!row) {
             return null;
         }
-        const percent = (share: number | null) => share === null ? "—" : Math.round(share * 100) + "%";
         return (
             <div className="column-tile-content financial-page financial-funding-floating">
                 <BusinessCard
@@ -369,44 +364,34 @@ export default function FinancialFoundationEditor({
                     open
                     disabled={disabled}
                 >
-                    {/* (ONE SALE AS A SUM IN WORDS (Interface 9 s5; Design 2 s16, "Reading for everyone"; owner, 2026-12-14: "They are in a mess, optimise them"): the
-                        price, then what is taken away, one step a line, and what is left as the one result; its share of the price one sentence under it. It was five
-                        tiles -- Price, Direct cost, Contribution, Full cost and Margin -- that the reader had to add up, and the Revenue Stream said them again.) */}
-                    <CardBody parts={[{ shared: row.price === null
-                        ? <p className="financial-muted">Not priced yet: give its price on Revenue Streams.</p>
-                        : (() => {
-                            const whole = (amount: number) => Math.round(amount);
-                            const price = whole(row.price);
-                            const direct = whole(row.direct);
-                            const running = whole(row.runningOfOne);
-                            const left = price - direct - running;
-                            return (
-                                <SumSteps
-                                    caption="One sale"
-                                    start={{ words: row.delivery > 0.005 ? "Price: " + format(row.price - row.delivery) + " and " + format(row.delivery) + " for delivery" : "Price", value: format(price) }}
-                                    steps={[
-                                        ...(direct > 0 ? [{ words: "Take away its own costs", value: format(direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] as InfoPoint[] }] : []),
-                                        ...(running > 0 ? [{
-                                            words: "Take away its share of the running costs",
-                                            value: format(running),
-                                            info: [
-                                                row.sharedBy === "hours" && row.hours !== null
-                                                    ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate above" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
-                                                    : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
-                                                "How they are shared changes each Offering's cost, never the total profit."
-                                            ] as InfoPoint[]
-                                        }] : [])
-                                    ]}
-                                    result={left < 0
-                                        ? { words: "Lost on each sale", value: format(-left) }
-                                        : { words: "Left from one sale", value: format(left) }}
-                                    short={left < 0}
-                                    note={left < 0
-                                        ? (price - direct < 0 ? "Each sale costs more than its price, before the running costs." : "Each sale still gives " + format(price - direct) + " towards the running costs.")
-                                        : "That is " + percent(price > 0 ? left / price : null) + " of the price."}
-                                />
-                            );
-                        })()
+                    {/* (WHAT ONE SALE COSTS, AND ONLY THAT (A5, owner's yes 2026-12-15 10:03 UTC: a dialog carries the whole, a floated card one item, each figure in its
+                        subject's place): its own costs, then its share of the running costs, one step a line, and the full cost as the one result (Interface 9 s5;
+                        Design 2 s16). The price and what is left of it stand on its Revenue Stream's Economics, never here as well.) */}
+                    <CardBody parts={[{ shared: (() => {
+                        const whole = (amount: number) => Math.round(amount);
+                        const direct = whole(row.direct);
+                        const running = whole(row.runningOfOne);
+                        return (
+                            <SumSteps
+                                caption="One sale costs"
+                                start={{ words: "Its own costs", value: format(direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] as InfoPoint[] }}
+                                steps={running > 0 ? [{
+                                    words: "Add its share of the running costs",
+                                    value: format(running),
+                                    info: [
+                                        row.sharedBy === "hours" && row.hours !== null
+                                            ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate of Running costs shared" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
+                                            : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
+                                        // (A6: the rate it is shared at, one link away in the same dialog.)
+                                        { title: "Running costs shared", text: "(Cost of each Offering)", onOpen: () => jumpTo(["financial-offering-rate"]) },
+                                        "How they are shared changes each Offering's cost, never the total profit."
+                                    ] as InfoPoint[]
+                                }] : []}
+                                result={{ words: "Full cost of one sale", value: format(direct + running) }}
+                                note={row.price === null ? "Not priced yet: give its price on Revenue Streams." : undefined}
+                            />
+                        );
+                    })()
                     }]} />
                 </BusinessCard>
             </div>
@@ -427,105 +412,14 @@ export default function FinancialFoundationEditor({
      * its own costs under it, each with its share of the same total; then the Total at 100%. Nothing to show: nothing drawn.
      */
     function costGroupTable(kind: "launch" | "running", title: string, amountHeading: string, table: { groups: CostGroupShare[]; total: number }, info: InfoPoint[]) {
-        if (table.groups.length === 0) {
-            return null;
-        }
-        return (
-            <div className="financial-table-scroll" data-anchor={"financial-" + kind + "-groups"}>
-                <p className="financial-total">
-                    <strong>
-                        <InfoText text={title}>
-                            <InfoNote
-                                label={title}
-                                points={info}
-                                fullList
-                            />
-                        </InfoText>
-                    </strong>
-                </p>
-                <FigureTable className="financial-cost-groups">
-                    <thead>
-                        <tr>
-                            <th scope="col">Cost</th>
-                            <th scope="col">{amountHeading}</th>
-                            <th scope="col">Share</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {table.groups.map(group => {
-                            const key = kind + ":" + group.name;
-                            const open = costGroupsOpen.has(key);
-                            return [
-                                <tr key={key} className="financial-cost-group">
-                                    <th scope="row">
-                                        <FoldArrow variant="label" open={open} label={group.name} onToggle={() => setCostGroupsOpen(current => toggledIn(current, key))} />
-                                        {group.name}
-                                    </th>
-                                    <td>{format(group.amount)}</td>
-                                    <td>{shareText(group.share)}</td>
-                                </tr>,
-                                ...(open ? group.lines.map((line, at) => (
-                                    <tr key={key + ":" + at} className="financial-cost-group-line">
-                                        <th scope="row">{line.name}</th>
-                                        <td>{format(line.amount)}</td>
-                                        <td>{shareText(line.share)}</td>
-                                    </tr>
-                                )) : [])
-                            ];
-                        })}
-                        <tr>
-                            <th scope="row">Total</th>
-                            <td>{format(table.total)}</td>
-                            <td>100%</td>
-                        </tr>
-                    </tbody>
-                </FigureTable>
-            </div>
-        );
+        return <ShareTable anchor={"financial-" + kind + "-groups"} title={title} info={info} nameHeading="Cost" amountHeading={amountHeading} table={table} format={format} />;
     }
 
     /** The month the business's cash stops falling: the last month of the running costs' need (its span "Apr 2025 – Jan 2026" ends there); "" when revenue covers the costs from the start. */
-    /**
-     * BREAK EVEN WITH A FAIR PAY (Questions 20 s20; owner, 2026-12-13 21:23 UTC+2): the planned break even beside the one where each founder is paid at least the
-     * adult minimum wage for their working hours (fairPayTopUp). Null where no founder gives hours, so there is nothing to compare.
-     */
-    function fairBreakEven(): { planned: number | null; fair: number | null; rate: number | null } | null {
-        const organisation = legalEntity.organisation;
-        const region = subdivisionOption(organisation.country, organisation.subdivision)?.code;
-        if (!capability.founders.some(founder => (founderWorkingHours(founder) ?? 0) > 0)) {
-            return null;
-        }
-        const topUp = fairPayTopUp(capability.founders, lines, organisation.country, page.planStart, region);
-        const result = sustainability(revenuePage, page, lines, legalEntity, format, calculated, topUp);
-        return { planned: result.breakEvenMonth, fair: result.fairBreakEvenMonth, rate: minimumWageRange(organisation.country, new Date(), region)?.adult ?? null };
-    }
-
     function cashBreakEvenUntil(): string {
         const operating = position.needs.find(need => need.id === "initial-operating");
         const when = operating && operating.amount > 0.005 ? operating.when : "";
         return when.split(" \u2013 ").pop() ?? "";
-    }
-
-    /** The tile "Break even with a fair pay": its month, the planned one beside it where they differ, the rate and its source in its "i". */
-    function fairTile() {
-        const fair = fairBreakEven();
-        if (!fair) {
-            return [];
-        }
-        const country = legalEntity.organisation.country;
-        const monthText = (month: number | null) => month === null ? "Not in the plan" : planMonthLabel(page.planStart, month);
-        const source = legalFigure("minimum-wage", country);
-        return [{
-            label: "Break even with a fair pay",
-            value: monthText(fair.fair),
-            ...(fair.fair !== fair.planned ? { tone: "risk" as const, detail: ["Planned: " + monthText(fair.planned)] } : {}),
-            info: [
-                "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. The planned break even counts the pay as typed.",
-                ...(fair.rate !== null ? ["The adult minimum wage today: " + format(fair.rate) + " an hour."] : []),
-                ...[figureNote<Record<string, number>>("minimum-wage", country, new Date(), bands => format(Math.max(...Object.values(bands))))].filter(text => text !== ""),
-                ...(source ? [{ title: "Source", source: source.source }] : [])
-            ] as InfoPoint[]
-        }];
     }
 
     /**
@@ -548,7 +442,7 @@ export default function FinancialFoundationEditor({
             // (The shortfall itself is the Cash to break even tile's line; the note says what to do, not the figure again: Design 2 s16, "Reading for everyone", item 2.)
             take.holds && take.sought > 0.005
                 ? "The funding you are seeking covers what is not covered yet, once it is confirmed."
-                : "Ask for at least the amount not covered yet, and record it on the Funding tile.",
+                : "Ask for at least the amount not covered yet, and record it below.",
             ...(levers.length > 0 ? ["Or any one of these keeps the cash above zero: " + levers.join(", ") + "."] : []),
             // (ONE COMBINED CHANGE (the funding doc, section 6): where no single change is enough, the same step on prices, sales and costs together.)
             ...(levers.length === 0 && take.together !== null ? ["No single change is enough. Together these keep the cash above zero: prices up " + take.together + "%, sales up " + take.together + "% and costs down " + take.together + "%."] : []),
@@ -579,15 +473,12 @@ export default function FinancialFoundationEditor({
         const largestBought = rows.filter(row => row.bucket === "launch" && row.nature === "capex" && row.amount > 0.005)
             .sort((a, b) => b.amount - a.amount)[0];
         const stockMonths = openingStockMonths(calculated.inventory);
-        const largestLaunch = rows.filter(row => row.bucket === "launch" && row.nature !== "inventory" && row.amount > 0.005 && !founderPay(row))
-            .sort((a, b) => b.amount - a.amount)[0];
 
         // THE COST OF EACH OFFERING (Questions 20, 15.2; owner, 2026-11-21 00:56 UTC+2: "I do not want the cost to present the same information with the inventory. It
         // would have been better to define the costs of each offering"): a row for each Offering sold, its direct cost, its share of the running costs and its full cost
         // against its price; the full list of costs is the Inventory's and the Financial Plan's (Costs in Full).
         const economics = offeringEconomicsHere();
         const nameOfStream = (offeringId: string) => offerings.find(entry => entry.id === offeringId)?.label ?? "Unnamed Offering";
-        const percent = (share: number | null) => share === null ? "\u2014" : Math.round(share * 100) + "%";
 
         return (
             <div className="financial-section-body">
@@ -624,27 +515,7 @@ export default function FinancialFoundationEditor({
                         value: format(funds.monthlyOpEx),
                         info: ["The fixed costs of a month of operation, from the opening (OpEx). They set the cash buffer: the launch budget plus months of running costs."]
                     },
-                    // (CASH TO BREAK EVEN (owner, 2026-12-13 22:35 UTC+2: "show the money an organisation needs to be sustainable", to survive until profit without
-                    // extra money; 22:55 UTC+2: a short label, the detail in its "i"): the Total Funding Need, the same figure as the Funding tile's, its parts named.)
-                    ...(position.need > 0.005 ? [{
-                        label: "Cash to break even",
-                        value: format(position.need),
-                        // (CASH RUNS OUT (owner, 2026-12-14 07:59 UTC+2, "what can I do for the last 2 warnings"): the money recorded falls short of it -- the risk tone and
-                        // the shortfall beside the figure, the levers under the tiles.)
-                        ...(position.gap > 0.005 ? { tone: "risk" as const } : {}),
-                        ...(cashBreakEvenUntil() || position.gap > 0.005 ? { detail: [
-                            ...(cashBreakEvenUntil() ? ["Until " + cashBreakEvenUntil()] : []),
-                            ...(position.gap > 0.005 ? [format(position.gap) + " not covered yet"] : [])
-                        ] } : {}),
-                        info: [
-                            "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
-                            ...position.needs.filter(need => need.amount > 0.005).map(need => need.label + ": " + format(need.amount) + (need.when ? ", " + need.when : "") + "."),
-                            "The same figure is the Total Funding Need on the Funding tile, where the money that covers it is recorded."
-                        ]
-                    }] : []),
-                    ...fairTile()
                 ]} />
-                {cashLevers(largestLaunch ? { name: largestLaunch.line.name.trim() || "A cost", amount: largestLaunch.amount } : undefined)}
 
                 {/* THE COSTS BY GROUP (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; 23:29 UTC+2: grouped as Brixx groups them, a group drilled to
                     its lines, each line a % of the total; Questions 20, s1): what launching takes, then what a month costs, each by the group where it was recorded,
@@ -742,7 +613,8 @@ export default function FinancialFoundationEditor({
                                     name: nameOfStream(row.offeringId),
                                     unnamed: "Offering " + (at + 1),
                                     own: true,
-                                    lines: ["Full cost " + format(row.full), row.price === null ? "Not priced yet" : "Price " + format(row.price), "Margin " + percent(row.margin)],
+                                    // (Its cost only (A5): the price and margin are its Revenue Stream's tile's.)
+                                    lines: ["Full cost " + format(row.full)],
                                     content: () => null
                                 }))}
                             />
@@ -1061,6 +933,8 @@ export default function FinancialFoundationEditor({
         const schedule = loanSchedule(source, start);
         const showing = schedulesOpen.has(source.id);
         const frequency = PERIOD_FREQUENCIES.find(entry => entry.id === loan.frequency)?.label.toLowerCase() ?? "";
+        // (A repayment to the penny, as the lender's schedule and the Survival Budget's Loan repayments give it: one figure, one form; A7, approved 2026-12-15.)
+        const pence = moneyFormatter(currency);
 
         return (
             <>
@@ -1068,15 +942,15 @@ export default function FinancialFoundationEditor({
                     ? (
                         <div className="financial-loan-summary">
                             <p>
-                                <strong>{format(schedule.firstPayment)}</strong>{" "}
+                                <strong>{pence(schedule.firstPayment)}</strong>{" "}
                                 <InfoText text={frequency}>
                                     <InfoNote label="Loan repayment" points={LOAN_PAYMENT_HELP} />
                                 </InfoText>
                             </p>
                             {/* One fact a line, signs in words (Design 2 s16, "Reading for everyone", items 3 and 4). */}
                             <ul className="financial-list">
-                                <li>Pays back {format((schedule.firstRepayment ?? schedule.payments[0]).principal)} of the loan and {format((schedule.firstRepayment ?? schedule.payments[0]).interest)} of interest</li>
-                                <li>Total interest: {format(schedule.totalInterest)}</li>
+                                <li>Pays back {pence((schedule.firstRepayment ?? schedule.payments[0]).principal)} of the loan and {pence((schedule.firstRepayment ?? schedule.payments[0]).interest)} of interest</li>
+                                <li>Total interest: {pence(schedule.totalInterest)}</li>
                                 <li>Last payment: {planMonthLabel(start, schedule.payments[schedule.payments.length - 1].month)}</li>
                             </ul>
                             <p className="financial-muted">
@@ -1113,10 +987,10 @@ export default function FinancialFoundationEditor({
                                             {schedule.payments.map(payment => (
                                                 <tr key={payment.month}>
                                                     <th scope="row">{planMonthLabel(start, payment.month)}</th>
-                                                    <td>{format(payment.payment)}</td>
-                                                    <td>{format(payment.principal)}</td>
-                                                    <td>{format(payment.interest)}</td>
-                                                    <td>{format(payment.remaining)}</td>
+                                                    <td>{pence(payment.payment)}</td>
+                                                    <td>{pence(payment.principal)}</td>
+                                                    <td>{pence(payment.interest)}</td>
+                                                    <td>{pence(payment.remaining)}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
@@ -1268,7 +1142,8 @@ export default function FinancialFoundationEditor({
                                                         name={what + " funding needs"}
                                                         options={calculatedNeeds
                                                             .filter(need => need.amount > 0.005 || source.needIds.includes(need.id))
-                                                            .map(need => ({ id: need.id, label: need.label, meaning: format(need.amount) }))}
+                                                            // (Which need this source pays for, its name only: the needs' amounts stand once, in the Total Funding Need at the dialog's head; A2, approved 2026-12-15.)
+                                                            .map(need => ({ id: need.id, label: need.label }))}
                                                         chosen={source.needIds}
                                                         disabled={disabled}
                                                         onChange={(next) => changeSource(source.id, { needIds: next })}
@@ -1332,12 +1207,53 @@ export default function FinancialFoundationEditor({
      * sources, Internal, External and Other, a titled section of tiles each (DialogSectionBand, the Registrations' and the Themes' pattern), each tile opening its
      * card floating. The ids stay: a jump to "founders-capital" lands on its section.
      */
+    /*
+        THE FUNDING DIALOG'S HEAD (A1 of the Financials proposal, approved 2026-12-15 10:03 UTC: a dialog carries the whole of its subject, and what is missing and how
+        it is covered is Funding's): the Total Funding Need -- the cash to break even, until its month --, what of it is not covered yet, then what to do about it
+        (cashLevers). They stood in the Costs dialog until then.
+    */
+    function fundingHead() {
+        if (position.need <= 0.005) {
+            return null;
+        }
+        const { rows } = costRows();
+        const founderPay = (row: CostRow) => row.line.sourcePath.includes("resource-group-founders") || row.line.id.startsWith("owner-pay-");
+        const largestLaunch = rows.filter(row => row.bucket === "launch" && row.nature !== "inventory" && row.amount > 0.005 && !founderPay(row))
+            .sort((a, b) => b.amount - a.amount)[0];
+        return (
+            <>
+                <FigureTiles tiles={[
+                    // (CASH TO BREAK EVEN (owner, 2026-12-13 22:35 UTC+2: "show the money an organisation needs to be sustainable", to survive until profit without
+                    // extra money; 22:55 UTC+2: a short label, the detail in its "i"): the Total Funding Need, the same figure as the Funding tile's, its parts named.)
+                    ...(position.need > 0.005 ? [{
+                        label: "Total Funding Need",
+                        value: format(position.need),
+                        // (CASH RUNS OUT (owner, 2026-12-14 07:59 UTC+2, "what can I do for the last 2 warnings"): the money recorded falls short of it -- the risk tone and
+                        // the shortfall beside the figure, the levers under the tiles.)
+                        ...(position.gap > 0.005 ? { tone: "risk" as const } : {}),
+                        ...(cashBreakEvenUntil() || position.gap > 0.005 ? { detail: [
+                            ...(cashBreakEvenUntil() ? ["Until " + cashBreakEvenUntil()] : []),
+                            ...(position.gap > 0.005 ? [format(position.gap) + " not covered yet"] : [])
+                        ] } : {}),
+                        info: [
+                            "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
+                            ...position.needs.filter(need => need.amount > 0.005).map(need => need.label + ": " + format(need.amount) + (need.when ? ", " + need.when : "") + "."),
+                            "The money that covers it is recorded below, by where it comes from."
+                        ]
+                    }] : []),
+                ]} />
+                {cashLevers(largestLaunch ? { name: largestLaunch.line.name.trim() || "A cost", amount: largestLaunch.amount } : undefined)}
+            </>
+        );
+    }
+
     function fundingSection() {
 
         const capital = founderCapitalSources(stored, legalEntity);
 
         return (
             <div className="financial-section-body">
+                {fundingHead()}
                 {capital.length > 0 && (
                     <div data-anchor="founders-capital">
                         <DialogSectionBand title="Founders' Capital" info={["Each founder's capital, as written on Founders & Ownership: the business's first internal funding."]}>
@@ -1431,7 +1347,7 @@ export default function FinancialFoundationEditor({
                         } : {}),
                         info: [
                             "A lender checks that the business's own cash can repay the loan. This counts a year at a time from the break even month: the year's revenue, less its costs, against the repayments that year, every loan counted.",
-                            "The repayments before break even come from the money raised, which Cash to break even counts.",
+                            "The repayments before break even come from the money raised, which the Total Funding Need counts.",
                             "To cover them: more sales or a higher price, lower running costs, or a smaller loan over more years.",
                             { title: "Source", source: SOURCES.sbaLendingCriteria },
                             { title: "Source", source: SOURCES.startUpLoansApplication }

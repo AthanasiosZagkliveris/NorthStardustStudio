@@ -173,7 +173,7 @@ describe("fundingNeeds and financialPosition with a launch", () => {
 
 describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", () => {
 
-    it("draws a tile for each Offering, its full cost, price and margin, and floats its card: one sale as a sum in words, the price, each cost taken away, what is left", async () => {
+    it("draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its own costs, its share of the running costs, the full cost (A5)", async () => {
         const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
         const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
         const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
@@ -190,21 +190,21 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
             />
         );
         openTile("Costs");
-        // (A tile for each Offering (owner, 2026-11-22): its number and name, its full cost, price and margin.)
+        // (A tile for each Offering (owner, 2026-11-22): its number and name and its full cost; its price and margin are its Revenue Stream's (A5).)
         const tiles = [...document.querySelectorAll<HTMLElement>(".financial-offering-costs button[aria-label^='Offering ']")];
         expect(tiles.map(tile => tile.getAttribute("aria-label")?.split(",")[0])).toEqual(["Offering 1: Homeware Collection", "Offering 2: Weaving Workshops", "Offering 3: Bespoke Commissions", "Offering 4: Trade Collection"]);
-        expect(tiles[0].textContent).toMatch(/Full cost £.*Price £.*Margin \d+%/);
+        expect(tiles[0].textContent).toMatch(/Full cost £/);
+        expect(tiles[0].textContent).not.toMatch(/Price|Margin/);
         // (Pressed, its card floats with the figures of one sale.)
         fireEvent.click(tiles[0]);
         const card = await screen.findByText("Homeware Collection", { selector: ".floating-card-body *" });
         const body = card.closest<HTMLElement>(".floating-card-body")!;
-        // (One sale as a sum in words (Interface 9 s5; Design 2 s16, "Reading for everyone"): one step a line, no sign, one result, its share of the price under it.)
+        // (What one sale costs as a sum in words (Interface 9 s5; Design 2 s16, "Reading for everyone"): one step a line, no sign, one result; no price (A5).)
         const rows = [...body.querySelectorAll(".sum-steps-table tr")].map(row => [row.querySelector("th")?.textContent?.replace(/i$/, ""), row.querySelector("td")?.textContent]);
-        expect(rows.map(row => row[0])).toEqual(["Price: £225 and £4 for delivery", "Take away its own costs", "Take away its share of the running costs", "Left from one sale"]);
+        expect(rows.map(row => row[0])).toEqual(["Its own costs", "Add its share of the running costs", "Full cost of one sale"]);
         const pounds = rows.map(row => Number((row[1] ?? "").replace(/[£,]/g, "")));
-        expect(pounds[0] - pounds[1] - pounds[2]).toBe(pounds[3]);
-        expect(body.textContent).not.toMatch(/[+−]/);
-        expect(body.querySelector(".sum-steps-note")?.textContent).toMatch(/^That is \d+% of the price\.$/);
+        expect(pounds[0] + pounds[1]).toBe(pounds[2]);
+        expect(body.textContent).not.toMatch(/[+−]|Price|of the price/);
         expect(document.querySelector("[data-anchor=financial-offering-rate]")?.textContent).toMatch(/a delivery hour/);
     });
 
@@ -295,8 +295,8 @@ describe("Costs by group (Questions 20, s1)", () => {
                 openingDate="2025-04-01"
             />
         );
-        openTile("Costs");
-        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Cash to break even"));
+        openTile("Funding");
+        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Total Funding Need"));
         expect(tile?.querySelector(".financial-tile-value")?.textContent).toMatch(/^£[\d,]+$/);
         expect(tile?.querySelector(".financial-tile-detail")?.textContent).toMatch(/^Until [A-Z][a-z]{2} \d{4}$/);
     });
@@ -318,8 +318,8 @@ describe("Costs by group (Questions 20, s1)", () => {
                 openingDate="2025-04-01"
             />
         );
-        openTile("Costs");
-        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Cash to break even"));
+        openTile("Funding");
+        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Total Funding Need"));
         expect(tile?.className).toContain("financial-tile-risk");
         expect(tile?.textContent).toMatch(/£[\d,]+ not covered yet/);
         const notes = [...document.querySelectorAll(".financial-section-body > .financial-inline-note")].map(note => note.textContent);
@@ -360,4 +360,36 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
         // (A price over its full cost stands: the Trade Collection's £115 is not written.)
         expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("115");
     });
+});
+
+describe("the Revenue Streams dialog carries the whole of the revenue (A3 and A4, approved 2026-12-15; Questions 20 s20)", () => {
+
+    it("gives the revenue a month, break even, break even with a fair pay and each stream's share", async () => {
+        const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
+        const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
+        const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
+        const identity = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["1"].responses;
+        const legalEntity = asLegalEntityValue(identity.find(response => response.sectionNumber === 3)?.value);
+        render(
+            <FinancialSustainabilityEditor
+                value={valueOf(4)}
+                onChange={() => undefined}
+                foundation={valueOf(1)}
+                engagement={valueOf(2)}
+                capability={valueOf(3)}
+                financialFoundation={valueOf(5)}
+                legalEntity={legalEntity}
+                currency="GBP"
+                openingDate="2025-04-01"
+            />
+        );
+        openTile("Revenue Streams");
+        const labels = [...document.querySelectorAll(".financial-tile-label")].map(label => label.textContent ?? "");
+        expect(labels.some(label => label.startsWith("Revenue a month"))).toBe(true);
+        expect(labels.some(label => label.startsWith("Break even with a fair pay"))).toBe(true);
+        const rows = [...document.querySelectorAll("[data-anchor='financial-revenue-shares'] tbody tr")].map(row => row.textContent ?? "");
+        expect(rows[rows.length - 1]).toMatch(/^Total£[\d,]+100%$/);
+        expect(rows.length).toBeGreaterThan(2);
+    });
+
 });

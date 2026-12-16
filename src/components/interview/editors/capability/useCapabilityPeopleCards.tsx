@@ -11,7 +11,7 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { WEEKS_PER_MONTH, founderDeliveryHours, founderMonthlySalary, founderWorkingHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
 import { activityHoursByPerson, activityHoursOf, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
@@ -39,7 +39,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { capability, hoursCapability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -183,7 +183,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         // delivery, which the expected sales use; the card shows the busiest month as a sum in words, and when the sales pass 85% and 100% of those hours.)
         const load = capacityRamp?.founders.find(entry => entry.id === founder.id);
         const planMonths = capacityRamp?.needed.length ?? 0;
-        const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+        const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities, ...hoursCapability.channelActivities];
         const budgetWorking = founderWorkingHours(founder);
         const hoursBudget = load && budgetWorking !== null && budgetWorking > 0 ? timeBudget({
             working: budgetWorking,
@@ -193,7 +193,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             length: planMonths
         }) : null;
         // (THE DELIVERY HOURS, WORKED OUT (the time budget, T7; Questions 19 s4.9): working, less Time Off, less the ongoing activities' hours; never typed.)
-        const activityHours = steadyActivityHours(capability)[founder.id] ?? 0;
+        const activityHours = steadyActivityHours(hoursCapability)[founder.id] ?? 0;
         const founderDelivery = founderDeliveryHours({ ...founder, activityHours });
 
         const workingHours = founderWorkingHours(founder);
@@ -344,7 +344,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
 
-                    <CardBody parts={[{ field: "Time Off (weeks a year)", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
+                    <CardBody parts={[{ field: "Weeks Off", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
                             limits={NUMBER_LIMITS.weeksYear}
@@ -392,7 +392,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             caption={founderLabel + "'s busiest month, " + monthName(month.index)}
                             start={{ words: "Working hours", value: shown(month.working) }}
                             steps={[
-                                ...(month.timeOff > 0 ? [{ words: "Time Off takes", value: shown(month.timeOff) }] : []),
+                                ...(month.timeOff > 0 ? [{ words: "Weeks off take", value: shown(month.timeOff) }] : []),
                                 ...(month.activities > 0 ? [{ words: "Activities take", value: shown(month.activities), info: onMonth }] : []),
                                 { words: "The expected sales use", value: shown(month.used) }
                             ]}
@@ -655,7 +655,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         // A card a Customer Channel made files itself: its Group is text where it is known.
         if (channelMade(scope, partner.id) && current) {
             return (
-                <CardBody parts={[{ field: "Group", side: true, info: partnerGroupHelp(scope, partner.category, partner.group) ? [partnerGroupHelp(scope, partner.category, partner.group)] : undefined, by: "business", control: <>
+                <CardBody parts={[{ field: "Group", side: true, info: partnerGroupInfo(scope, partner.category, partner.group, organisation.country), by: "business", control: <>
                     <span className="business-capability-static-value" title={current.label}>{current.label}</span>
                 </> }]} />
             );
@@ -664,7 +664,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             owner,
             label: "Group",
             allowNew: false,
-            info: partnerGroupHelp(scope, partner.category, partner.group) || undefined,
+            info: partnerGroupInfo(scope, partner.category, partner.group, organisation.country),
             key: partner.id + ":partner-group",
             options,
             value: current?.label ?? "",

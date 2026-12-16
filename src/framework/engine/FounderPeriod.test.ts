@@ -241,6 +241,12 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     of an hour fell, every full cost and price floor moved: written again. The weekly fixture's typed 26 delivery hours a week are dropped with the field.    2026-12-15, the hours one sale carries (Questions 19 s4.11; T8): each Offering's ongoing activities' hours (its own, and its share of the shared ones
     by delivery hours) join the hours of a sale, and the rate is shared over the working hours less Time Off. Lumen's Trade Collection's full cost rose
     over £90, so its price is about half the Homeware's £225, £115 (the trade discount it already used, a whole pound as the documents print): written again.
+    2026-12-16, the team's hours on a channel (channel cards, B8; Questions 18 s1.5): the examples' channel time moved from activities to channel cards
+    (Lumen's Instagram, Oliver 20; Quillfield's LinkedIn 10 and Newsletter 6, Jordan), and the frozen engagement page above carries the same hours: every
+    person's hours as before. No figure changed.
+    2026-12-16, supplier cards named by their work first, then the firm (owner, 07:42 UTC+2): "Accountant – Hale & Co", "Copywriter & designer",
+    "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
+    "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

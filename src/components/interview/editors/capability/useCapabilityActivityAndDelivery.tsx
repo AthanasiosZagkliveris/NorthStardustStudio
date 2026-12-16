@@ -31,7 +31,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { CAPACITY_UTILISATION_HELP } from "../FinancialParts.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, fullMonthLabel, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { ACTIVITY_HOURS_HELP, DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, fullMonthLabel, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -48,7 +48,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { capacityRamp, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { capacityRamp, hoursCapability, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -179,7 +179,10 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         /** A partner or supplier performer's card, by its id: the link symbol beside it opens that card (a founder has none). */
         links: Record<string, { noun: string; open: () => void }> = {},
         /** "+ New … card" at the end of the Staff, Partners and Suppliers groups: the card made, put in this row, and opened (newTeamCard). */
-        onNew?: (kind: TeamKind, rows: string[], position: number) => void
+        onNew?: (kind: TeamKind, rows: string[], position: number) => void,
+        /** The hours each person gives it, in a box beside their dropdown (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each
+            other"): in all when it has an end date, a month when it has none (the time budget, T1; Questions 19 s4.7). */
+        hours?: { values: Record<string, string>; inAll: boolean; onChange: (next: Record<string, string>) => void }
     ) {
 
         // Always one picker, even before anybody is chosen.
@@ -208,7 +211,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
            this one away (every row after the first). A further performer's row repeats the picker and that place. */
         return (
             <>
-            <CardBody parts={[{ field: "Team", info: TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
+            <CardBody parts={[{ field: hours ? (hours.inAll ? "Team & Hours in All" : "Team & Hours a Month") : "Team", info: hours ? [...TEAM_HELP, ...ACTIVITY_HOURS_HELP] : TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
                 {who.length === 0 && !onNew
                     ? (
                         <BusinessEmpty>
@@ -262,6 +265,27 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                             }}
                                         />
                                     )}
+
+                                    {/* (The person's hours, beside their dropdown at the row's end; a row with nobody chosen keeps the place, so the dropdowns end at one x.) */}
+                                    {hours && (id !== ""
+                                        ? (() => {
+                                            const label = who.find(choice => choice.id === id)?.label ?? "Unnamed";
+                                            const limits = hours.inAll ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
+                                            const value = hours.values[id] ?? "";
+                                            return (
+                                                <NumberCell
+                                                    limits={limits}
+                                                    className="business-capability-performer-hours"
+                                                    aria-label={what + " hours of " + label}
+                                                    title={hours.inAll ? "Hours in all" : "Hours a month"}
+                                                    placeholder="0"
+                                                    disabled={disabled}
+                                                    value={value}
+                                                    onChange={(event) => hours.onChange({ ...hours.values, [id]: limitedNumberText(event.target.value, value, limits) })}
+                                                />
+                                            );
+                                        })()
+                                        : <span className="business-capability-row-spacer business-capability-row-spacer-hours" aria-hidden="true" />)}
 
                                     {/* (A partner or supplier: the link symbol; every row keeps its place, so the dropdowns end at one x.) */}
                                     {rows.some(entry => links[entry]) && (links[id]
@@ -822,22 +846,22 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      */
     /** The founders, under a name the pace's own founders' hours do not hide. */
     // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
-    const capabilityFounders = foundersWithActivityHours({ ...capability, founders });
+    const capabilityFounders = foundersWithActivityHours({ ...hoursCapability, founders });
     // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
     // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
-    const steadyHours = steadyActivityHours(capability);
+    const steadyHours = steadyActivityHours(hoursCapability);
     const teamStaff = staffWithHours(capability);
     const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
     const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
         .filter(([personId]) => personId === "" || teamIds.has(personId)).reduce((sum, [, hours]) => sum + hours, 0);
-    const offeringActivity = activityHoursByOffering(capability, teamIds, offeringChoices.map(choice => choice.id),
+    const offeringActivity = activityHoursByOffering(hoursCapability, teamIds, offeringChoices.map(choice => choice.id),
         Object.fromEntries(offeringChoices.map(choice => [choice.id, teamDeliveryOf(choice.id) * (expectedFor(choice.id)?.volume ?? 0)])));
     const personName = (personId: string) => founderChoices.find(choice => choice.id === personId)?.label
         ?? (staffOf("offering").find(card => card.id === personId)?.name.trim() || "Staff");
 
     function deliveryPace(
         offeringId: string,
-        rows: { id: string; label: string; external: boolean }[],
+        rows: { id: string; label: string; external: boolean; staff: boolean }[],
         hours: Record<string, string>,
         recurring: boolean
     ) {
@@ -862,7 +886,9 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         // Hours a month for one unit or client, as the capacity counts them (deliveryAllocation: a session's hours shared, a batch's set-up spread).
         const allocation = deliveryAllocation(delivery ? { ...delivery, hours } : undefined);
         const founders = perPerson.filter(row => !row.external).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
-        const external = perPerson.filter(row => row.external).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
+        // (Staff are the business's own people, not outside help: their hours stand on a line of their own (the staff proposal; owner, 2026-12-15 13:10 UTC+2).)
+        const staffHours = perPerson.filter(row => row.staff).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
+        const external = perPerson.filter(row => row.external && !row.staff).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
         // (Units running at once, Little's Law: what starts a month x the weeks each takes; a session serves several customers.)
         const running = expected ? Math.max(0.1, Math.round(expected.volume / perSession * weeks / WEEKS_PER_MONTH * 10) / 10) : 0;
         const equipment = delivery && delivery.holdUps.includes("equipment") ? soleOr(capability.offering.resources, delivery.equipmentId) : undefined;
@@ -901,6 +927,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     <ul className="financial-list">
                         {[
                             founders > 0 ? "Founders " + inFounderUnit(founders * expected.volume) : "No founders' time",
+                            ...(staffHours > 0 ? ["Staff " + hoursText(staffHours * expected.volume) + " a month"] : []),
                             ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
                             ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
                             ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "The equipment") + " holds " + formatHours(holds)] : [])
@@ -1033,6 +1060,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         /* WHO WORKS ON IT (owner, 2026-11-16 20:22: the Team's list): every founder, and the Offering's Staff, Partners and Suppliers linked to this Offering.
            Their hours are shown, and kept out of the founders' capacity (as a partner's always were) until capacity asks them. */
         // (Only the people who give working hours: a courier's or a payment service's card is a cost, not a person -- givesWorkingHours; owner, 2026-11-18 02:31.)
+        const staffIds = new Set(staffOf("offering").map(card => card.id));
         const linkedTeam = uniqueChoices(
             [...staffOf("offering"), ...[...capability.offering.professionals, ...capability.offering.providers].filter(card => givesWorkingHours(card, Number.parseFloat(delivery.hours[card.id] ?? "") > 0))].filter(
                 card => card.offeringIds.includes(offering.id)
@@ -1044,8 +1072,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const makers = productionTeam(offering.id);
         const rank = (id: string) => makers.includes(id) ? makers.indexOf(id) : makers.length;
         const rows = [
-            ...founderChoices.map(choice => ({ ...choice, external: false })),
-            ...linkedTeam.map(choice => ({ ...choice, external: true }))
+            ...founderChoices.map(choice => ({ ...choice, external: false, staff: false })),
+            ...linkedTeam.map(choice => ({ ...choice, external: true, staff: staffIds.has(choice.id) }))
         ].map((row, at) => ({ row, at })).sort((a, b) => rank(a.row.id) - rank(b.row.id) || a.at - b.at).map(entry => entry.row);
 
         /* SAVED BEFORE EFFORT WAS SPLIT: one total and who delivered
@@ -1085,6 +1113,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
         const foundersTotal = sumOf(false);
         const externalTotal = sumOf(true);
+        const staffTotal = rows.filter(row => row.staff).reduce((sum, row) => sum + (readHours(shownHours[row.id]) ?? 0), 0);
         const total = foundersTotal + externalTotal;
 
         /* THE FOUNDER CHOOSES how it is delivered: once per unit, over
@@ -1165,7 +1194,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         ? (
                             <BusinessEmpty>
                                 Nobody yet. Add founders under 1. Identity System → Definition &amp; Purpose → Founders &amp; Ownership,
-                                or an external professional under Partners &amp; Providers.
+                                or a partner or supplier under Partners &amp; Suppliers.
                             </BusinessEmpty>
                         )
                         : (
@@ -1176,13 +1205,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 {rows.map(row => (
                                     <div className="delivery-person" key={row.id}>
                                         {/* (Whether a person is a founder or external is said to assistive technology and in the tooltip, not drawn.) */}
-                                        <span className="delivery-person-name" title={row.label + (row.external ? " (external)" : " (founder)")}>
+                                        <span className="delivery-person-name" title={row.label + (row.staff ? " (staff)" : row.external ? " (external)" : " (founder)")}>
                                             {row.label}
                                         </span>
                                         <NumberCell
                                             limits={NUMBER_LIMITS.unitHours}
                                             className="delivery-number delivery-person-hours"
-                                            aria-label={row.label + " hours" + perUnit + " of " + offering.label + (row.external ? " (external)" : " (founder)")}
+                                            aria-label={row.label + " hours" + perUnit + " of " + offering.label + (row.staff ? " (staff)" : row.external ? " (external)" : " (founder)")}
                                             placeholder="0"
                                             disabled={disabled}
                                             value={shownHours[row.id] ?? ""}
@@ -1215,7 +1244,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             {(externalTotal > 0 || weekly || perSession > 1 || setup > 0) && (
                                 <ul className="delivery-capacity-breakdown">
                                     {externalTotal > 0 && <li>{"Founders: " + hoursText(foundersTotal)}</li>}
-                                    {externalTotal > 0 && <li>{"External: " + hoursText(externalTotal)}</li>}
+                                    {staffTotal > 0 && <li>{"Staff: " + hoursText(staffTotal)}</li>}
+                                    {externalTotal - staffTotal > 0 && <li>{"External: " + hoursText(externalTotal - staffTotal)}</li>}
                                     {weekly && <li>{"About " + hoursText(total * WEEKS_PER_MONTH) + " a month"}</li>}
                                     {perSession > 1 && <li>{"About " + hoursText(Math.round(total / perSession * 100) / 100) + " a customer"}</li>}
                                     {setup > 0 && <li>{"Set-up adds " + hoursText(Math.round(setup * 100) / 100) + " a unit"}</li>}
@@ -1655,7 +1685,7 @@ batches && (
                                     caption={name + "'s month at the expected sales"}
                                     start={{ words: "Hours available", value: month(given) }}
                                     steps={[
-                                        ...(away > 0 ? [{ words: "Time Off takes", value: month(away) }] : []),
+                                        ...(away > 0 ? [{ words: "Weeks off take", value: month(away) }] : []),
                                         ...(busy > 0 ? [{ words: "Activities take", value: month(busy) }] : []),
                                         ...uses.map(use => ({ words: use.label + " uses", value: month(use.hours) }))
                                     ]}

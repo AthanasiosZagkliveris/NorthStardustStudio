@@ -51,7 +51,7 @@ describe("business documents", () => {
         }
         expect(data.blocks.segments[0]).toContain("London Homemakers");
         // (The partners it can't do without: the landlord and those whose work goes into an Offering; not the accountant, not a payment service.)
-        expect(data.blocks.partners.join(" ")).toContain("Hackney Wick Maker Yard");
+        expect(data.blocks.partners.join(" ")).toContain("Landlord – Maker Yard");
         expect(data.blocks.partners.join(" ")).not.toMatch(/Accountant|Shopify Payments|SumUp/);
         // Every bracket closed: "Name (Category)".
         data.blocks.activities.forEach(entry => expect(entry.split("(").length).toBe(entry.split(")").length));

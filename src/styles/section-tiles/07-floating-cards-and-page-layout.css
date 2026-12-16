@@ -3119,6 +3119,36 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 600px) and (orientation: portrait) {
 
+        /* (On an upright phone a Team row's hours stand under its dropdown, from the same x, as a resource's units do: beside it the dropdown would keep
+           a few letters.) */
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours, > .business-capability-row-spacer-hours) {
+
+        flex-wrap: wrap;
+        row-gap: var(--gap-12);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-performer-hours {
+
+        order: 10;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-row-spacer-hours {
+
+        display: none;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours, > .business-capability-row-spacer-hours) > .option-picker {
+
+        flex: 0 0 calc(100% - var(--card-x-column, 44px));
+
+        width: auto;
+        max-width: none;
+
+    }
+
         :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row):has(> .business-capability-people) > .option-picker {
 
         flex: 0 0 calc(100% - var(--card-x-column, 44px));

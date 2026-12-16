@@ -101,6 +101,15 @@
 
 }
 
+/* Its words drawn here, never written in the page: a password manager reads
+   the words before a cell as its label (Design 2 s6, "Cells are not login
+   fields"). */
+.option-picker-sizer::before{
+
+    content:attr(data-option);
+
+}
+
 /* Floated over the page rather than pushing it around, for the
    same reason the month picker's panel is (see
    `.month-picker-panel`): the Metric box is already laid out, and

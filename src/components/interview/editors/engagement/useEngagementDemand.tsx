@@ -3,7 +3,7 @@ import SourceNote from "../../fields/SourceNote.tsx";
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
-import { foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { foundersWithActivityHours, withChannelHours } from "../../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import { AutoDraft } from "../../fields/useAutoDraft.ts";
@@ -32,9 +32,10 @@ import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx"
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
 import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES, placeKey } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
-import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { effectiveProfileAnswers, effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
-import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { channelsMonthlyCost, channelsMonthlyHours } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { hoursText } from "../BusinessCapabilityModel.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
@@ -442,12 +443,16 @@ export function useEngagementDemand(earlier: Earlier) {
             // (Two lines, one figure each: Design 2 s16, "Reading for everyone".)
             const costText = channelCost !== null && channelCost > 0 ? "Its channels cost about " + money(channelCost) + " a month." : "";
             const perCustomerText = costText ? "About " + money(channelCost! / part!.expected!) + " to win each customer." : "";
-            const noteLine = (note || closeText || costText) && (
+            // (And the team's time on those channels (B8): their cards' Working Hours a Month, added up.)
+            const channelHoursTotal = counted && part!.expected! > 0 ? channelsMonthlyHours(engagement, segment.id, demandChannelIds({ ...demand, sources: [source] })) : null;
+            const teamHoursText = channelHoursTotal !== null ? "Its channels take about " + hoursText(channelHoursTotal) + " of the team's time a month." : "";
+            const noteLine = (note || closeText || costText || teamHoursText) && (
                 <>
                     {note && <SourceNote>{note}</SourceNote>}
                     {closeText && <SourceNote className="business-demand-close">{closeText}</SourceNote>}
                     {costText && <SourceNote>{costText}</SourceNote>}
                     {perCustomerText && <SourceNote>{perCustomerText}</SourceNote>}
+                    {teamHoursText && <SourceNote>{teamHoursText}</SourceNote>}
                 </>
             );
             const basis = type && !excluded && (
@@ -693,7 +698,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                 </p>
                                 {/* (WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01): a ceiling to check against, read from Capacity & Delivery, never a start.) */}
                                 {(() => {
-                                    const ceiling = result.recurring ? null : capacityCeiling(foundersWithActivityHours(capabilityValue), capabilityValue.delivery[offeringId]);
+                                    const ceiling = result.recurring ? null : capacityCeiling(foundersWithActivityHours(withChannelHours(capabilityValue, engagement)), capabilityValue.delivery[offeringId]);
                                     return ceiling !== null ? <SourceNote>{"The founders' delivery hours allow about " + ceiling + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
                                 })()}
                                 <ul className="business-demand-working">
@@ -728,6 +733,16 @@ export function useEngagementDemand(earlier: Earlier) {
             NUMBER_LIMITS.seasonPercent,
             true
         ));
+        // (READ FROM THE PROFILES (Questions 18, section 3, C10 and D3): where a Profile buys "Around seasons / holidays", Seasons starts open, and while no
+        // month is typed one line says why. Nothing is typed for the founder: D3 names no month.)
+        const seasonal = segment.profiles.some(profile => (effectiveProfileAnswers(profile, segment, undefined).d3 ?? []).includes("around-seasons-holidays"));
+        const seasonsBlank = !(demand.seasons ?? []).some(cell => cell.trim() !== "");
+        const seasonNote = seasonal && seasonsBlank
+            ? <SourceNote>{"Its customers buy around seasons and holidays (Profiles): give the busy and the quiet months."}</SourceNote>
+            : null;
+        const seasonBands = seasonNote ? [seasonNote, ...seasonRows] : seasonRows;
+        // (Open from the start for seasonal customers, typed or not, so it never folds under the founder's hand.)
+        const seasonsFolded = !seasonal;
         const assumptions = (
             <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
@@ -779,7 +794,7 @@ export function useEngagementDemand(earlier: Earlier) {
             // (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.)
             return <CardBody parts={[{ column: true, boxes: [
                 { key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands },
-                { key: "seasons", title: "Seasons", fold: sectionFold("seasons-" + offeringId, "Seasons", true), bands: seasonRows }
+                { key: "seasons", title: "Seasons", fold: sectionFold("seasons-" + offeringId, "Seasons", seasonsFolded), bands: seasonBands }
             ] }]} />;
         }
         if (asCard) {
@@ -803,8 +818,8 @@ export function useEngagementDemand(earlier: Earlier) {
                         {[cancelField, resultBlock].filter(Boolean).map((band, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: band }], key: String(at) }]} />)}
                         <CardBody parts={[{ note: true, tint: [cancelField, resultBlock].filter(Boolean).length % 2 === 1, band: [{ shared: assumptions }], key: "band" }]} />
                     </EngagementSection>
-                    <EngagementSection title="Seasons" fold={sectionFold(offeringId + " seasons", whose + " → Seasons", true)}>
-                        {seasonRows.map((row, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: row }], key: String(at) }]} />)}
+                    <EngagementSection title="Seasons" fold={sectionFold(offeringId + " seasons", whose + " → Seasons", seasonsFolded)}>
+                        {seasonBands.map((row, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: row }], key: String(at) }]} />)}
                     </EngagementSection>
                     <EngagementSection title="Channels That Bring Them" fold={sectionFold(offeringId + " channels", whose + " → Channels That Bring Them")}>
                         <CardBody parts={[{ band: [{ shared: channelsBringing }], key: "band" }]} />

@@ -297,3 +297,9 @@ The label and cell rules gathered into one table, AI 9 s5, "Labels and cells" (o
 ### s8, "The type scale" on Infrastructure & Capability (a master tile's list back to the body step)
 
 > `--font-small` (captions, list text, a title that dropped a size), `--font-body` (labels, fields)
+
+## 2026-12-16: each "i" once (owner: "No need to repeat the same information. Check where is the best place for each information.")
+
+Replaced in Design 2 section 8, "Floating cards": *with the box's "i" after it where the box has a note (the same note its dialog's header carries; the Workspace's, which has no dialog header, is only here).*
+
+Replaced in Design 2 section 8, "The column title's "i"": *the dialogs' headers (the tile's, then each subcategory's), the fields' labels; the Workspace's, which has no dialog header, and the other boxes' are said after the box name above a floating card.*
