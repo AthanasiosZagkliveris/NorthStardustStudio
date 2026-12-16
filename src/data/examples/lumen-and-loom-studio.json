@@ -3475,6 +3475,13 @@
                     },
                     "basis": "About one buyer in four comes back within the year for a second piece, often a gift.",
                     "channelId": "",
+                    "group": "Repeat customers",
+                    "channelIds": [
+                      "segment-8lu427u5-channel",
+                      "channel-xrenzwzk",
+                      "channel-qpjm4v72",
+                      "channel-lnzoom01"
+                    ],
                     "fromAnswers": true
                   }
                 ],
@@ -3583,6 +3590,12 @@
                     },
                     "basis": "About one designer in five commissions again within the year, for the next project.",
                     "channelId": "",
+                    "group": "Repeat customers",
+                    "channelIds": [
+                      "channel-hyjk89p3",
+                      "channel-lnzoom02",
+                      "channel-campaign1"
+                    ],
                     "fromAnswers": true
                   }
                 ],
