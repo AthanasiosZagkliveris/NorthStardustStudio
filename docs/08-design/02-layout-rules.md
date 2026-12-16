@@ -670,7 +670,8 @@ and Business Foundation's lower sections keep their own page layouts.
   hanging below, never the label's block centred on the cell (owner, 2026-12-12, "Service charge (£)"; check `tick-row-first-line`).
 - **An "i"** follows its words' last word at 6px (`--info-gap`, one rule for every "i"), on that line's centre
   (glued to the last word, `.info-note-glue`); after a badge, on the
-  badge's centre.
+  badge's centre. A label that ends in a colon keeps its "i" before the colon, "Limited by (i):" (owner, 2026-12-15, Delivery's Results: "The i before
+  the colon"; InfoText, test "keeps a label's i before its colon").
 - **A warning is a red "!" in the "i"'s place** (owner, 2026-12-14): the same control, size and press area as the "i", drawn in the danger tokens; it opens its note as an "i" does (Interface 9 s7). `.info-note-warning` in 12-info-note.css.
 - **An "i" is one size on every screen, as the other marks are** (owner, 2026-12-13: "make them smaller to fit the body text, but keep the reaction space
   as it is", then "If the other controls do not change size per device, then, just adjust the i, and use that one everywhere"): a 16px circle (`--info-disc`,
