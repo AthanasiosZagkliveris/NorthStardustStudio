@@ -934,7 +934,9 @@
    longest option would pick (the "column" width variant). */
 /* (Not the currency of a cost row in a card of bands: it keeps its own size, its code and the arrow; owner, 2026-11-18 20:20 UTC+2, the bands of page 3's cards.) */
 .legal-entity-where .option-picker,
-.legal-entity-grid-organization > .legal-entity-field .option-picker:not(.business-capability-cost-currency .option-picker){
+/* (Nor a Survival Budget row's type: the card stands on this grid but its dropdowns keep the step of their longest option, the debt's L, beside the + or x;
+   stretched to the row it stood 424px wide -- layout probe "a picker in an opened card is not stretched across it", 2026-12-15.) */
+.legal-entity-grid-organization > .legal-entity-field .option-picker:not(.business-capability-cost-currency .option-picker, .survival-row .option-picker){
 
     width:100%;
 
