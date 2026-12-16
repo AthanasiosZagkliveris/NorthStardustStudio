@@ -249,6 +249,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
     2026-12-16, Working Hours on every Staff card (Questions 19 s4.13; D2, D3): Lumen's Priya gains "Payroll and HR for the studio weaver", 4 hours a
     month from January 2027, so her delivery hours fall from 123 to 119 and each full cost moves a little (Bespoke Commissions £1,747 to £1,758): written again.
+    2026-12-16, the Weeks Off month by month and the public holidays (Questions 19 s4.18; holidays 5): outside GB public holidays come on top of the Weeks
+    Off. Quillfield's Jordan, New York, 2 weeks and the twelve federal weekdays of 2027: his delivery hours fall from 105 to 97 a month: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

@@ -485,13 +485,22 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                         return null;
                     }
                     const place = holidayPlaceOfOrganisation(entity.organisation);
-                    return labelled(
-                        "Public Holidays",
-                        <span className="strategy-name-static">{place ? place.label : "Read from the postcode once the address has one"}</span>,
-                        false,
-                        undefined,
-                        INFO.publicHolidays
-                    );
+                    return <>
+                        {labelled(
+                            "Public Holidays",
+                            <span className="strategy-name-static">{place ? place.label : "Read from the postcode once the address has one"}</span>,
+                            false,
+                            undefined,
+                            INFO.publicHolidays
+                        )}
+                        {/* OPEN ON PUBLIC HOLIDAYS (holidays 5; Questions 19 s4.18): one tick, unticked to begin with -- everyone off on the public holidays. */}
+                        <div className="legal-entity-switch-row">
+                            <TickField className="legal-entity-switch" disabled={disabled} checked={entity.organisation.openOnPublicHolidays === true} onChange={(event) => updateOrganisation({ openOnPublicHolidays: event.target.checked })}>
+                                <span className="legal-entity-switch-label">Open on Public Holidays</span>
+                            </TickField>
+                            <InfoNote label="Open on Public Holidays" points={INFO.openOnPublicHolidays} />
+                        </div>
+                    </>;
                 })()}
                 </FrozenUntil>
                 </> }], key: "legal-entity-org-address", className: "legal-entity-org-address" },

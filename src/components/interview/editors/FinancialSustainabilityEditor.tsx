@@ -1,3 +1,4 @@
+import { withPublicHolidayWeeks } from "../../../framework/engine/capability/yearOff.ts";
 import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
 import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
@@ -159,7 +160,7 @@ export default function FinancialSustainabilityEditor({
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)
-    const economics = offeringEconomicsOf(result, lines, withChannelHours(capability, asBusinessEngagementValue(engagement)));
+    const economics = offeringEconomicsOf(result, lines, withPublicHolidayWeeks(withChannelHours(capability, asBusinessEngagementValue(engagement)), legalEntity.organisation, Number(financial.planStart.year) || new Date().getFullYear()));
 
 
     const offerings = uniqueChoices(

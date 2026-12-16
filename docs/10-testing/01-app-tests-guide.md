@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,667 tests in 259 files.**
+**2,672 tests in 260 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,100 | 114 |
-| [Business rules](#business-rules-every-test) | 1,083 | 89 |
+| [Business rules](#business-rules-every-test) | 1,088 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1978,7 +1978,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-89 files, 1,083 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,088 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 492 tests)
 
@@ -2823,7 +2823,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (5 files, 25 tests)
+### src/framework/engine/capability/ (6 files, 30 tests)
 
 #### activityHours.test.ts (9)
 
@@ -2872,6 +2872,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a person's time budget** (2)
   - takes Time Off and the month's activities from the working hours, then the expected sales; marks the busiest month and the first above 85% and 100%
   - starts at the person's own start, and reads a dated activity only in its months
+
+#### yearOff.test.ts (5)
+
+- **the weeks off with the public holidays** (3)
+  - keeps GB's weeks, which hold the bank holidays, and never fewer days off than the bank holidays closed
+  - adds the public holidays on top elsewhere, unless the business is open on them
+  - raises the founders' and Staff cards' weeks, never a partner's
+- **each month's share** (2)
+  - lays each month's public holidays and dated Holidays in it, and spreads the rest evenly
+  - averages the weeks with the holidays on top over a year
 
 ### src/framework/engine/cards/ (2 files, 17 tests)
 

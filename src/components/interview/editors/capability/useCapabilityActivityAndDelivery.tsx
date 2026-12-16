@@ -48,7 +48,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { capacityRamp, hoursCapability, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { capacityRamp, hoursCapability, weeksOff, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -847,11 +847,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      */
     /** The founders, under a name the pace's own founders' hours do not hide. */
     // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
-    const capabilityFounders = foundersWithActivityHours({ ...hoursCapability, founders });
+    // (A Staff card's Weeks Off with the public holidays on top (holidays 5); a Partner's or Supplier's own leave is theirs, never raised.)
+    const staffWeeksOff = (card: unknown) => {
+        const timeOff = (card as { timeOff?: string } | undefined)?.timeOff;
+        return (card as { category?: string } | undefined)?.category === "hr" ? weeksOff(timeOff) : timeOff;
+    };
+    const capabilityFounders = foundersWithActivityHours({ ...hoursCapability, founders: founders.map(founder => ({ ...founder, timeOff: weeksOff(founder.timeOff) })) });
     // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
     // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
     const steadyHours = steadyActivityHours(hoursCapability);
-    const teamStaff = staffWithHours(capability);
+    const teamStaff = staffWithHours(hoursCapability);
     const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
     const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
         .filter(([personId]) => personId === "" || teamIds.has(personId)).reduce((sum, [, hours]) => sum + hours, 0);
@@ -989,7 +994,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             // (Less a Staff card's Time Off and their ongoing activities: T5, Questions 19 s4.12.)
                             const card = people.find(entry => entry.id === row.id);
                             const given = readHours(card?.hoursAvailable);
-                            return { id: row.id, name: row.label, hoursAvailable: given === null ? null : Math.max(0, given * (1 - timeOffShare((card as { timeOff?: string } | undefined)?.timeOff)) - (steadyHours[row.id] ?? 0)) };
+                            return { id: row.id, name: row.label, hoursAvailable: given === null ? null : Math.max(0, given * (1 - timeOffShare(staffWeeksOff(card))) - (steadyHours[row.id] ?? 0)) };
                         }),
                         equipment?.name.trim() ?? ""
                     );
@@ -1664,7 +1669,7 @@ batches && (
                     {[...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers].map(card => {
                         // (THEIR ACTIVITIES AND TIME OFF TOO (the time budget, T5; Questions 19 s4.12): a Staff card's Working Hours less its Time Off, or the hours a month
                         // a partner can give, less their ongoing activities' hours, are what the deliveries draw on.)
-                        const offShare = timeOffShare((card as { timeOff?: string }).timeOff);
+                        const offShare = timeOffShare(staffWeeksOff(card));
                         const given = (readHours(card.hoursAvailable) ?? 0);
                         const away = given * offShare;
                         const busy = steadyHours[card.id] ?? 0;

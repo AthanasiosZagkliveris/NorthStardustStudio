@@ -1,3 +1,4 @@
+import { weeksOffWithHolidays, withPublicHolidayWeeks } from "../../../../framework/engine/capability/yearOff.ts";
 import CardBody from "../../cards/CardBody.tsx";
 /**
  * THE EDITOR'S STATE: the writes, the folds, the reads of the other pages and the numbers worked out from them.
@@ -181,13 +182,18 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         Never from a later page.
     */
     const engagementValue = asBusinessEngagementValue(engagement);
-    // (The capability as the hours read it: the channels' hours beside the activities (channel cards, B8), out of each person's working hours.)
-    const hoursCapability = withChannelHours(capability, engagementValue);
     // (What each Offering uses a month -- its delivery hours and its revenue --: a shared cost's split by hours or by revenue; owner, 2026-11-16.)
     const shareWeights = offeringShareWeights(capability.delivery, engagementValue.demand, asFinancialSustainabilityValue(props.financialSustainability).streams);
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
+    // (THE WEEKS OFF WITH THE PUBLIC HOLIDAYS ON TOP (holidays 5; Questions 19 s4.18): outside GB the public holidays the business closes on come on top of each
+    // person's Weeks Off, for every figure that takes an average month; the plan's first year's.)
+    const legalOrganisation = asLegalEntityValue(legalEntity).organisation;
+    const holidayYear = Number(rampPlan.planStart.year) || new Date().getFullYear();
+    const weeksOff = (timeOff: string | undefined) => weeksOffWithHolidays(timeOff, legalOrganisation, holidayYear);
+    // (The capability as the hours read it: the channels' hours beside the activities (channel cards, B8), out of each person's working hours.)
+    const hoursCapability = withPublicHolidayWeeks(withChannelHours(capability, engagementValue), legalOrganisation, holidayYear);
     const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation), rampPlan, hoursCapability);
     /*
         NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
@@ -1009,6 +1015,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return billingOf(place, groupId, optionId) === "percentage" && cost.price.trim() === "" && rate !== "" ? { ...cost, price: rate } : cost;
     }
 
-    return { shareWeights, hoursCapability, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelCategoryText, channelFactsById, foundationOfferings, openEngagementAction, channelMade, channelNamesById, channelTitle, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
+    return { shareWeights, weeksOff, legalOrganisation, hoursCapability, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelCategoryText, channelFactsById, foundationOfferings, openEngagementAction, channelMade, channelNamesById, channelTitle, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
 
 }

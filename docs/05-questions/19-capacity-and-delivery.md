@@ -142,7 +142,7 @@ From the Five-Step Proposal "Time budget for each person" (https://claude.ai/art
 From the Five-Step Proposal "Time budget for each person", change T2.
 
 - **Where:** **Weeks Off** on each Founder card (named "Time Off (weeks a year)" until 2026-12-16, when the owner's phone showed it on two lines, its "i" cut and its cell lower than Working Hours') (after Working Hours) and on each Staff card, the Offering's and the Admin Team's (after Working Hours, s4.13). Stored as `timeOff` (`BusinessFounderValue`, `BusinessResourceSlotValue`), the key left out when none is given; up to 52, one decimal (`NUMBER_LIMITS.weeksYear`).
-- **Public holidays** (owner, 2026-12-16 07:49 UTC+2, "Did you add also public holidays?"): the weeks are all the time away, public holidays included, and both "i" say so. Whether the country's legal least already holds them is said in each country's note of `annual-leave-least`: GB, bank holidays can be counted in the 5.6 weeks; IE, CA (Ontario), AU and NZ, the public holidays are on top; US, no federal paid vacation or paid public holidays.
+- **Public holidays** (owner, 2026-12-16 07:49 UTC+2, "Did you add also public holidays?"; since holidays 5, s4.18): in GB the weeks hold the bank holidays; in the other five countries public holidays come on top, and both "i" say so by country. Whether the country's legal least already holds them is said in each country's note of `annual-leave-least`: GB, bank holidays can be counted in the 5.6 weeks; IE, CA (Ontario), AU and NZ, the public holidays are on top; US, no federal paid vacation or paid public holidays.
 - **The legal least:** a Staff card's Time Off is raised to the country's least paid leave when the cell is left; its placeholder shows that least, and its "i" names the law and links the source. A founder is not an employee and types their own. Read from the figures register, `annual-leave-least` (`leastTimeOffWeeks`), checked 2026-12-15:
 
 | Country | Least paid leave | Source |
@@ -228,7 +228,7 @@ From the merged time and cost plan (https://claude.ai/artifact/37WJKis87wPdUv252
 - **Never asked:** a record on the Legal Entity, **Public Holidays**, under the Address, for the six countries only: GB's nation (England & Wales, Scotland, Northern Ireland) from the postcode's area (BT is Northern Ireland; AB, DD, DG, EH, FK, G, HS, IV, KA, KW, KY, ML, PA, PH, TD and ZE are Scotland, TD15 England); Ireland; the US federal list; the province already chosen (the federal list without one); Australia's state from Australia Post's postcode ranges, with Queensland's show area for its largest areas; New Zealand and its anniversary region from New Zealand Post's postcode ranges (`holidayPlaceOf`).
 - **Without a postcode** (GB, AU, NZ) it reads "Read from the postcode once the address has one".
 - **Its "i":** "The public holidays the organisation keeps, read from its place: the nation, state or region from the postcode in the address, or the state or province chosen above."
-- **What reads it:** the Organisation Calendar (s4.16) and the monthly Weeks Off (holidays 5).
+- **What reads it:** the Organisation Calendar (s4.16) and the monthly Weeks Off (s4.18).
 - **The examples:** Lumen (E9 5LN) England & Wales; Quillfield (New York) United States (federal).
 - Checks: `PublicHolidays.test.ts` (each country's place), `earlyPositioning.test.tsx` (the record under the Address), the example page snapshots.
 
@@ -248,6 +248,18 @@ From the merged time and cost plan (https://claude.ai/artifact/37WJKis87wPdUv252
 - **On the Calendar:** each day away, a kind of date of its own, **Dates away** (recommended): "Away (Training)", from the Founders or Resources cards; it opens the card at its Dates Away.
 - **The examples:** Lumen's Maya Chen, Holiday 9 to 20 August 2027 and Training 11 and 12 March 2027 (10 of 20 days dated); the Studio weaver, Holiday 26 July to 6 August 2027. Quillfield's Jordan Ellis, Holiday 5 to 9 July 2027 (4 of 10 dated: 5 July is the observed Independence Day) and Training 14 to 16 April 2027. No figure moves until holidays 5.
 - Checks: `datesAway.test.ts` (kinds, weekdays, the line, the Calendar's days), `founders.test.tsx` (add and remove a row), the example page snapshots.
+
+### 4.18 The Weeks Off, month by month, and the public holidays (the merged time plan, holidays 5; owner's go 2026-12-16 11:00 UTC+2; built)
+
+- **Each month's days off** (`yearOff.ts`): the public holidays that fall in it (weekdays of the organisation's place, s4.15), its dated Holidays (s4.17, not counted twice), and a twelfth of the rest of the year's Weeks Off. Five working days a week: 260 a year, 21.67 a month; a month's time off is its days off over 21.67 of its working hours.
+- **GB** (GOV.UK, "Holiday entitlement": the 5.6 weeks can include bank holidays): the Weeks Off hold the bank holidays, never fewer days off than the bank holidays closed. **Ireland, the US, Canada, Australia, New Zealand:** public holidays come on top of the Weeks Off. Any other country: the Weeks Off alone.
+- **Open on Public Holidays:** one tick on the Legal Entity, under Public Holidays, unticked to begin with. Ticked, public holidays are working days and add nothing. Its "i": "Tick it if the business opens on public holidays. Unticked, everyone is off on them, and each month's working hours leave them out." and "In the UK, bank holidays count towards the 5.6 weeks of paid leave; in the other countries, public holidays come on top of it."
+- **Founders follow the list:** a founder with no Weeks Off typed is still off on the public holidays the business closes on.
+- **Where it counts:** a Founder card's busiest month takes that month's own time off ("Weeks off take"). Every figure that takes an average month -- a founder's delivery hours, a Staff card's hours, Capacity & Delivery, each Offering's cost of an hour, the documents -- takes the year's Weeks Off with the public holidays on top (`withPublicHolidayWeeks`, the plan's first year); the card keeps what was typed. A Partner's or Supplier's leave is theirs, never raised. The Expected Sales ceiling note (Foundation & Engagement) still reads the weeks as typed.
+- **The founder's line:** outside GB, "less 13 for weeks off and public holidays".
+- **The Weeks Off "i", by country** (`weeksOffInfo`): GB "The weeks a year you are away from work, bank holidays included."; IE, US, CA, AU, NZ "The weeks a year you are away from work. Public holidays come on top."; then "Each month takes its own public holidays and dated Holidays; the rest of the weeks spread over the year. They come out of your working hours before anything else." ("they" and "their" on a Staff card).
+- **The examples:** Lumen (GB) moves no average figure; Maya's months follow her dated August Holiday and the bank holidays. Quillfield (US, 12 federal weekdays in 2027): Jordan's 2 Weeks Off become 4.4 for the averages, his delivery hours fall from about 105 to 97 a month, his busiest month is January 2029 (21 hours off).
+- Checks: `yearOff.test.ts` (GB inside, on top elsewhere, the open tick, partners never raised, each month's share), the golden figures (`FounderPeriod.test.ts`), the example page snapshots.
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

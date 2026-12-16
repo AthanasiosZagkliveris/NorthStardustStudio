@@ -26,7 +26,7 @@ import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { Scope, WARRANTY_GROUPS } from "../BusinessCapabilityModel.ts";
+import { Scope, WARRANTY_GROUPS, weeksOffInfo } from "../BusinessCapabilityModel.ts";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import MilestoneRows from "../../cards/MilestoneRows.tsx";
@@ -968,7 +968,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         return {
                             field: "Weeks Off", by: "business", keyLabel: "Time Off (weeks a year)", side: true,
                             info: [
-                                "The weeks a year they are away from work, public holidays included. They come out of their working hours before anything else.",
+                                ...weeksOffInfo(asLegalEntityValue(legalEntity).organisation.country, "they"),
                                 ...(figure && least !== null ? [
                                     least > 0
                                         ? figure.label + ": at least " + least + " weeks a year, so the cell never goes under it." + (figure.note ? " " + figure.note : "")

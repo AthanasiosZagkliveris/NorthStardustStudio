@@ -85,9 +85,8 @@ export const DELIVERY_HELP = {
         "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere.",
         "The hours for delivering Offerings are worked out from them: less your Weeks Off, less the hours your ongoing activities take."
     ],
-    // (The time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8.)
+    // (The time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8. Its first line by country: weeksOffInfo, holidays 5.)
     timeOff: [
-        "The weeks a year you are away from work, public holidays included. They come out of your working hours before anything else.",
         "An employee's paid leave has a legal least, so a staff member's Weeks Off never go under it; a founder sets their own."
     ],
     period: ["The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."],
@@ -165,14 +164,26 @@ export function fullMonthLabel(label: string): string {
 }
 
 /**
+ * THE WEEKS OFF "i", BY COUNTRY (the merged time plan, holidays 5; Questions 19 s4.18): in GB the leave holds the bank holidays (GOV.UK, "Holiday entitlement");
+ * in the other five countries public holidays come on top. Then how the weeks fall in the months. `who`: "you" on a Founder card, "they" on a Staff card.
+ */
+export function weeksOffInfo(country: string, who: "you" | "they"): string[] {
+    const away = "The weeks a year " + who + " are away from work";
+    const first = country === "GB"
+        ? away + ", bank holidays included."
+        : ["IE", "US", "CA", "AU", "NZ"].includes(country) ? away + ". Public holidays come on top." : away + ".";
+    return [first, "Each month takes its own public holidays and dated Holidays; the rest of the weeks spread over the year. They come out of " + (who === "you" ? "your" : "their") + " working hours before anything else."];
+}
+
+/**
  * THE DELIVERY HOURS LINE (the time budget, T7; Questions 19 s4.9), under a Founder card's hours: "About 129 hours a month for delivery: 160 working, less
  * 17 for weeks off, less 14 for activities." Only the parts there are.
  */
-export function deliveryHoursLine(working: number, timeOff: string | undefined, activities: number, delivery: number): string {
+export function deliveryHoursLine(working: number, timeOff: string | undefined, activities: number, delivery: number, publicHolidays = false): string {
     const weeks = Number.parseFloat(timeOff ?? "");
     const off = Number.isFinite(weeks) && weeks > 0 ? working * Math.min(52, weeks) / 52 : 0;
     const parts = [
-        ...(off > 0 ? ["less " + formatHours(off) + " for weeks off"] : []),
+        ...(off > 0 ? ["less " + formatHours(off) + (publicHolidays ? " for weeks off and public holidays" : " for weeks off")] : []),
         ...(activities > 0 ? ["less " + formatHours(activities) + " for activities"] : [])
     ];
     return "About " + formatHours(delivery) + " hours a month for delivery" + (parts.length > 0 ? ": " + formatHours(working) + " working, " + parts.join(", ") : "") + ".";
