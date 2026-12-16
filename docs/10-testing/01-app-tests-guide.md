@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,640 tests in 258 files.**
+**2,642 tests in 258 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,101 | 115 |
-| [Business rules](#business-rules-every-test) | 1,056 | 87 |
+| [Business rules](#business-rules-every-test) | 1,058 | 87 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1983,7 +1983,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-87 files, 1,056 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+87 files, 1,058 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 491 tests)
 
@@ -3250,7 +3250,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 185 tests)
+### src/framework/engine/financial/ (13 files, 187 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3508,7 +3508,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
 
-#### priceRange.test.ts (4)
+#### priceRange.test.ts (6)
 
 - **priceRange** (3)
   - never suggests under the full cost, and counts the sustainable price at the expected sales
@@ -3516,6 +3516,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says when the sustainable price is above what the market pays
 - **a price never under its full cost (Questions 20 s12.5)** (1)
   - a price under the floor is raised to it, to the penny above; at or over it, it stands
+- **the floor** (2)
+  - covers its own fees: a price raised to it pays the fee on itself
+  - counts a dated project cost of the Offerings as a year's, a month at a time; a launch cost linked to none stays a one-off
 
 #### survivalBudget.test.ts (7)
 

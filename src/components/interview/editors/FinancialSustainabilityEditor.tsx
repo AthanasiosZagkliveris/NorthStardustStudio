@@ -3,7 +3,7 @@ import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../fr
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { costGroups } from "../../../framework/engine/financial/costShares.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
-import { priceRange, raisedPrice } from "../../../framework/engine/financial/priceRange.ts";
+import { floorOf, priceRange, raisedPrice } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { founderWorkingHours, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
@@ -197,10 +197,15 @@ export default function FinancialSustainabilityEditor({
             .map(stream => ({ stream, orphan: true }))
     ];
 
-    /** A stream's floor: the full cost of one sale, less the delivery charge its price counts (Questions 20 s12.5); null while its economics are not known. */
+    /** A stream's floor: the full cost of one sale, its fees taken on the floor itself (floorOf, P5), less the delivery charge its price counts (Questions 20 s12.5); null while its economics are not known. */
     function priceFloor(streamId: string): number | null {
         const row = economics.rows.find(entry => entry.streamId === streamId);
-        return row && row.price !== null && row.sales > 0 ? row.full - row.delivery : null;
+        return row && row.price !== null && row.sales > 0 ? floorOf(row) - row.delivery : null;
+    }
+
+    /** The costs the full cost of an Offering leaves out (P4, Questions 20 s12.5): its own and the shared ones with no amount yet, or in another currency. */
+    function costsLeftOut(offeringId: string): number {
+        return lines.filter(line => (!line.counted || line.amount === null) && (line.offeringIds.length === 0 || line.offeringIds.includes(offeringId))).length;
     }
 
     /** A stream's price, or each of its price options, raised to its floor where typed under it; null where every price stands. */
@@ -873,7 +878,10 @@ export default function FinancialSustainabilityEditor({
                     const stream = result.streams.find(item => item.stream.id === entry.streamId)?.stream;
                     return format(entry.perHour) + " on " + (stream ? offeringName(stream) : "an Offering");
                 });
+                const leftOut = costsLeftOut(stream.offeringId);
                 const advice = [
+                    // (THE FLOOR SAYS WHEN IT IS INCOMPLETE (P4): first, as every figure above reads it.)
+                    ...(leftOut > 0 ? ["The full cost leaves out " + leftOut + " cost" + (leftOut === 1 ? "" : "s") + " not counted yet: give " + (leftOut === 1 ? "it" : "each") + " a price in the Costs tile."] : []),
                     ...(bookedUp && ranked.length > 1 ? ["The delivery hours are full. One delivery hour earns " + ranked.join(", ") + ": give the hours to the first, and add hours as its sales are confirmed."] : []),
                     ...(range.hoursShort > 0.5 ? ["The expected sales of every Offering need " + formatUnits(Math.ceil(range.hoursShort)) + " more delivery hours a month than the founders have: add hours, someone paid by the hour, or raise the price so fewer sales are needed."] : []),
                     ...(range.salesNeeded !== null && range.salesNeeded > own.sales + 0.005 && range.sustainable !== null ? ["At " + format(own.price) + " this Offering needs " + formatUnits(Math.ceil(range.salesNeeded)) + " sales a month and expects " + formatUnits(Math.round(own.sales * 10) / 10) + ": a price of " + format(range.sustainable) + " carries its costs at those sales, or lower the largest costs on Costs."] : []),

@@ -2,7 +2,7 @@
 
 import { type CostFrequency } from "./lists.ts";
 import { isPerUnit, isScheduled, type CostLine } from "./costs.ts";
-import { monthlyEquivalent } from "./natures.ts";
+import { lineMonthly } from "./natures.ts";
 import { parseDecimal } from "./Amounts.ts";
 
 /* ==========================================================
@@ -72,7 +72,7 @@ export function offeringCosts(lines: CostLine[], offeringId: string): OfferingCo
         const fixedAmount = separated ? line.fixedPart ?? 0 : line.amount;
 
         if (fixedAmount > 0) {
-            const monthly = monthlyEquivalent(fixedAmount, line.frequency) * share;
+            const monthly = lineMonthly(line, fixedAmount) * share;
             result.recurring.push({ name: line.name + shared, monthly, frequency: line.frequency, amount: fixedAmount * share });
             result.fixedMonthly += monthly;
         }
