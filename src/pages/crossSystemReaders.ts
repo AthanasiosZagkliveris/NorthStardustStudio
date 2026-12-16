@@ -4,6 +4,7 @@
     pages. Moved out of Conversation.tsx as it was (2026-11-11, the owner: "optimise the app and the folders"): the same code, run in the same
     place on every draw; Conversation.tsx calls readCrossSystem and uses what it returns.
 */
+import { primaryOf } from "../framework/engine/PageGroups";
 import type { NavigateFunction } from "react-router-dom";
 import type { InterviewSession } from "../framework/interview";
 import { frameworkRegistry } from "../framework/engine/FrameworkRegistry";
@@ -294,7 +295,10 @@ export function readCrossSystem({ session, organizationId, systemNumber, navigat
         }
 
         return (path) => {
-            session.goToSection(target.number - 1);
+            // (A section drawn beside another on one page (Foundation & Engagement: PageGroups.ts) opens that page, never alone: drawn alone, Customer
+            // Engagement had no Foundation to read, showed blank Segments and saved them over the answers -- owner, 2026-12-16, "The links to channels do
+            // not work properly".)
+            session.goToSection(primaryOf(systemNumber, target.number) - 1);
             persistAndRedraw(session);
             if (path && path.length > 0) {
                 jumpTo(path);

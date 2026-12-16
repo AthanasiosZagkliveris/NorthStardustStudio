@@ -1,3 +1,4 @@
+import { openChannelCard } from "../../tiles/openChannel.ts";
 import SourceNote from "../../fields/SourceNote.tsx";
 /**
  * THE DEMAND AND CONVERSION of each Offering.
@@ -13,7 +14,6 @@ import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessCustomerSegmentValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, demandBasisDraft, limitWords } from "../../../../framework/engine/DemandCapacity.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberStep } from "../../fields/numberInput.ts";
@@ -41,7 +41,7 @@ type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEnga
 
 export function useEngagementDemand(earlier: Earlier) {
 
-    const { cards, currency, capabilityValue, channelTileId, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
+    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
     // (The folds of the floating card's sections: open until folded.)
     const sectionFold = useSectionFolds();
 
@@ -922,9 +922,8 @@ export function useEngagementDemand(earlier: Earlier) {
         const channel = channels.find(entry => entry.id === channelId);
         if (channel) {
             const first = channels.find(entry => entry.category === channel.category) ?? channel;
-            // (Its channel's tile stands in the Channels & Journey dialog: that opens first, then the card.)
-            document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: segment.id + ":channels", box: "open" } }));
-            window.setTimeout(() => document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: channelTileId(segment.id, first.id), card: channel.id } })), 300);
+            // (Its channel's tile stands in the Channels & Journey dialog: that opens first, then the card; openChannelCard.)
+            openChannelCard(segment.id, channel.id, first.id);
         }
     }
     /** The sources the Foundation suggests for an Offering, each with its words (the faded lines of its tile in Sales Forecast). */

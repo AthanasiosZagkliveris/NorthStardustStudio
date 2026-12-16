@@ -1746,9 +1746,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 }
 
 /* A FOLDED LIST'S LINES (FoldList): a line that keeps its whole words (a fee's note) wraps; a nested line (a subchannel under its channel) stands in by the kind's
-   column, 1.5em, so its words start where its channel's do after the letter. */
+   column, 1.5em, so its words start where its channel's do after the letter. A wrapping line flows as text, not as the one-row flex line: the space before its
+   link (Restore) stays a space (owner, 2026-12-16: "Repeat customersRestore" ran together). */
 .business-capability-card-link.fold-list-line-wrap {
 
+    display: block;
     white-space: normal;
 
 }
