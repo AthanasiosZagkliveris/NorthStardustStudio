@@ -7,7 +7,8 @@ import { withChannelHours } from "../../../../framework/engine/capability/activi
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGoneOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, PHYSICAL_PARTNER_GROUP_IDS, PHYSICAL_RESOURCE_CATEGORY_IDS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, PHYSICAL_PARTNER_GROUP_IDS, PHYSICAL_RESOURCE_CATEGORY_IDS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { type InfoPoint } from "../../fields/InfoNote.tsx";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpenseDates, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
@@ -359,8 +360,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         label?: string;
         /** Whether "Other…" (a new one) is offered (default yes). */
         allowNew?: boolean;
-        /** The help text of the chosen option (a partner or supplier group's), in the label's "i". */
-        info?: string;
+        /** The help text of the chosen option (a partner or supplier group's), in the label's "i": one text, or its points. */
+        info?: string | InfoPoint[];
         key: string;
         options: readonly { id: string; label: string }[];
         value: string;
@@ -373,7 +374,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         const onlyOne = args.allowNew === false && args.options.length === 1;
         return (
             <>
-                <CardBody parts={[{ field: args.label ?? "Category", side: true, info: args.info ? [args.info] : undefined, by: "business", control: <>
+                <CardBody parts={[{ field: args.label ?? "Category", side: true, info: !args.info || args.info.length === 0 ? undefined : typeof args.info === "string" ? [args.info] : args.info, by: "business", control: <>
                     <OptionPicker
                         label={args.owner + " " + (args.label ?? "Category").toLowerCase()}
                         placeholder="Select"
@@ -779,7 +780,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                     owner,
                     label: "Group",
                     allowNew: false,
-                    info: type ? partnerGroupHelp(scope, type, group) : undefined,
+                    info: partnerGroupInfo(scope, type, group, asLegalEntityValue(legalEntity).organisation.country),
                     key: key + ":supplier-group",
                     options: groupOptions,
                     value: groupOptions.find(entry => entry.id === group && (entry.id !== NO_GROUP || entry.type === type))?.label ?? "",

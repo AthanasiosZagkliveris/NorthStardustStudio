@@ -1165,7 +1165,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         ? (
                             <BusinessEmpty>
                                 Nobody yet. Add founders under 1. Identity System → Definition &amp; Purpose → Founders &amp; Ownership,
-                                or an external professional under Partners &amp; Providers.
+                                or a partner or supplier under Partners &amp; Suppliers.
                             </BusinessEmpty>
                         )
                         : (
