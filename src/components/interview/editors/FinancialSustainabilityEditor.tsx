@@ -586,7 +586,10 @@ export default function FinancialSustainabilityEditor({
                         />
                     )}
 
-                {competitorsRange && (
+                {/* (SAID ONCE (owner, 2026-12-15: "Review the revenue floated cards, their price part. Already existing information should not be repeated."; Design 2
+                    s16, "Reading for everyone"): the competitors' prices stand here only while This Offering's Economics is not shown (no price yet); with a price,
+                    its Price figure's "Market" line says them, their names in its "i".) */}
+                {competitorsRange && economics.rows.find(row => row.streamId === stream.id)?.price == null && (
                     <p className="financial-muted financial-inline-note">
                         <InfoText text={(competitorsRange.byNeeds ? "Competitors meeting the same needs charge about " : "Your competitors charge about ") + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") + " for a similar offer."}>
                             <InfoNote label="The price customers already pay" points={[
@@ -885,7 +888,7 @@ export default function FinancialSustainabilityEditor({
                     ...(leftOut > 0 ? ["The full cost leaves out " + leftOut + " cost" + (leftOut === 1 ? "" : "s") + " not counted yet: give " + (leftOut === 1 ? "it" : "each") + " a price in the Costs tile."] : []),
                     ...(bookedUp && ranked.length > 1 ? ["The delivery hours are full. One delivery hour earns " + ranked.join(", ") + ": give the hours to the first, and add hours as its sales are confirmed."] : []),
                     ...(range.hoursShort > 0.5 ? ["The expected sales of every Offering need " + formatUnits(Math.ceil(range.hoursShort)) + " more delivery hours a month than the founders have: add hours, someone paid by the hour, or raise the price so fewer sales are needed."] : []),
-                    ...(range.salesNeeded !== null && range.salesNeeded > own.sales + 0.005 && range.sustainable !== null ? ["At " + format(own.price) + " this Offering needs " + formatUnits(Math.ceil(range.salesNeeded)) + " sales a month and expects " + formatUnits(Math.round(own.sales * 10) / 10) + ": a price of " + format(range.sustainable) + " carries its costs at those sales, or lower the largest costs on Costs."] : []),
+                    ...(range.salesNeeded !== null && range.salesNeeded > own.sales + 0.005 && range.sustainable !== null ? ["It expects fewer sales than it needs: a price of " + format(range.sustainable) + " carries its costs at the Expected Sales, or lower the largest costs on Costs."] : []),
                     ...(range.aboveMarket && competitorsRange ? ["Its sustainable price, " + format(range.sustainable ?? 0) + ", is above what its competitors charge, up to " + format(competitorsRange.high) + ": lower the largest costs on Costs, sell more, or set it apart so customers pay more."] : [])
                 ].slice(0, 3);
                 const positionWords = position.position === "lower" ? "Lower part of the market" : position.position === "upper" ? "Upper part of the market" : "Middle of the market";
@@ -899,7 +902,9 @@ export default function FinancialSustainabilityEditor({
                                 label: "Price", value: priceShown(own.price, own.delivery, format),
                                 info: [
                                     "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.",
-                                    "Market: what the competitors charge for a like offering, from their prices on Competitors.",
+                                    competitorsRange
+                                        ? "Market: what " + (competitorsRange.byNeeds ? "the competitors meeting the same needs" : "the Segment's competitors") + " charge for a similar offer (" + competitorsRange.names.join(", ") + "), from their prices on Competitors: a guide, never a price the app sets."
+                                        : "Market: what the competitors charge for a like offering, from their prices on Competitors.",
                                     "Earns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings."
                                 ],
                                 ...(short > 0 || (hourly !== null && economics.rate !== null && hourly < economics.rate) ? { tone: "risk" as const } : {}),
@@ -935,7 +940,6 @@ export default function FinancialSustainabilityEditor({
                             ...(range.salesNeeded !== null ? [{
                                 label: "Sales needed",
                                 value: formatUnits(Math.ceil(range.salesNeeded)) + " a month",
-                                detail: "Expects " + formatUnits(Math.round(own.sales * 10) / 10),
                                 ...(range.salesNeeded > own.sales + 0.005 ? { tone: "risk" as const } : {}),
                                 info: ["The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-even quantity).", "Based on: the breakeven concept {breakevenPricing}."]
                             }] : []),

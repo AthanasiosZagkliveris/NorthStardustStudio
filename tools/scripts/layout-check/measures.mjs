@@ -1003,6 +1003,30 @@ export function measureCardFigures() {
     return out;
 }
 
+/** A CARD'S FIGURES ARE PART OF ITS CARD (owner, 2026-12-15: "I do not like these windows in the dialogue and floating cards, they should integrate organically
+ *  in the card's part"; Design 2 s4, "A card's figures are rows of the card"): in the topmost layer, no figure (FigureTiles) is drawn as a box of its own -- no
+ *  ground of its own, no rounded corner, no shadow, no side edge. */
+export function measureFiguresInCard() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const rule = "a card's figures are rows of the card, never boxes of their own";
+    const out = [];
+    for (const tile of [...layer.querySelectorAll(".financial-tile, .financial-stream-result")].filter(node => node.getClientRects().length)) {
+        const style = getComputedStyle(tile);
+        const ground = style.backgroundColor !== "rgba(0, 0, 0, 0)" && !/\/ 0\)$/.test(style.backgroundColor);
+        const round = parseFloat(style.borderTopLeftRadius) > 0;
+        const shadow = style.boxShadow !== "none";
+        const sides = parseFloat(style.borderLeftWidth) > 0 || parseFloat(style.borderRightWidth) > 0;
+        if (ground || round || shadow || sides) {
+            const name = (tile.querySelector(".financial-tile-label")?.textContent || tile.textContent || "").trim().slice(0, 40);
+            out.push({ rule, detail: name + ": " + [ground && "ground", round && "rounded", shadow && "shadow", sides && "side edges"].filter(Boolean).join(", ") });
+        }
+    }
+    return out;
+}
+
 /** A TITLE BAND IS NEVER RUN INTO BY A BAND OF ITS COLOUR (owner, 2026-12-09, item 10: "Apply the coloured-bands design system to every card", the Revenue
  *  Streams title band running into the Price band; Design 2 s8, "A card's parts, their use and their tint": the first band under a title band stands on the ground,
  *  and two bands of one tint never touch): in the topmost layer, whatever stands right under a card's or dialog's title band, side to side, is not painted
