@@ -247,6 +247,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, supplier cards named by their work first, then the firm (owner, 07:42 UTC+2): "Accountant – Hale & Co", "Copywriter & designer",
     "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
     "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
+    2026-12-16, other long card names shortened (owner, 08:38 UTC+2): Broadband, Domain, Start Up Loans, Kiln Collective, Selling, Worktables,
+    Trade yarn; AI usage (Audit), Sales calls & admin, Cyber insurance, LinkedIn Premium, SBA Microloan. Only names and hashes moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

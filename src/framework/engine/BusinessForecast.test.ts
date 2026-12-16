@@ -125,7 +125,7 @@ describe("Quillfield: an unresolved funding gap", () => {
         expect(lines[0]).toContain("We sell AI Workflow Audit ($2,500 a project)");
         expect(lines[0]).toContain("Automation Care Retainer ($1,200 a month)");
         expect(draft).toContain("Customers find and reach us through");
-        expect(draft).toContain("are seeking $15,000 (SBA Microloan intermediary)");
+        expect(draft).toContain("are seeking $15,000 (SBA Microloan)");
         expect(draft).toContain("breaking even in");
         expect(draft).not.toMatch(/undefined|NaN/);
     });
@@ -152,14 +152,14 @@ describe("Quillfield: an unresolved funding gap", () => {
     });
 
     test("the loan's repayments are scheduled", () => {
-        const loan = f.position.loans.find(entry => entry.source.name === "SBA Microloan intermediary")!;
+        const loan = f.position.loans.find(entry => entry.source.name === "SBA Microloan")!;
         expect(loan.schedule.firstPayment).toBeCloseTo(470.05, 2);
         expect(loan.schedule.totalInterest).toBeCloseTo(1921.64, 1);
     });
 
     test("the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted", () => {
         const notes = businessForecast(quillSessions).loanNotes;
-        expect(notes.some(note => note.startsWith("SBA Microloan intermediary ("))).toBe(true);
+        expect(notes.some(note => note.startsWith("SBA Microloan ("))).toBe(true);
         expect(notes[notes.length - 1]).toMatch(/^Only loans that are Approved/);
         const exported = businessForecastContent(quillSessions, "annual", 1);
         expect(exported.sections.map(entry => entry.title)).toContain("Loan Repayments");
@@ -212,7 +212,7 @@ describe("Quillfield: an unresolved funding gap", () => {
 
         const bigger = {
             ...f.financial,
-            funding: f.financial.funding.map(source => source.name === "SBA Microloan intermediary" ? { ...source, amount: "16000" } : source)
+            funding: f.financial.funding.map(source => source.name === "SBA Microloan" ? { ...source, amount: "16000" } : source)
         };
         const borrowed = financialPosition(bigger, f.lines, f.legalEntity, f.currency, f.format, f.revenuePage);
         expect(borrowed.sought!.shortfall).toBeCloseTo(2617.06, 1);
@@ -298,7 +298,7 @@ describe("Quillfield: the documents tie together", () => {
         expect(request).toContain("Funding need: $26,681");
         expect(request).toContain("Available now: $10,700");
         expect(request).toContain("Funding gap: $15,981");
-        expect(request).toContain("Amount sought: $15,000 (SBA Microloan intermediary)");
+        expect(request).toContain("Amount sought: $15,000 (SBA Microloan)");
         expect(request).toContain("Still short after repayments: $3,429 at the lowest point, in Aug 2027");
         expect(request).toContain("| Total | $26,681 |");
     });
@@ -378,10 +378,10 @@ describe("Quillfield: the documents tie together", () => {
     test("the funding request states its terms, debt and equity, period and repayment", () => {
         const request = planMd.slice(planMd.indexOf("## 12. Financial Appendix A: Funding Request"), planMd.indexOf("## 13. "));
         expect(request).toContain("| Source | Type | Amount | Status | Received | Terms |");
-        expect(request).toContain("| SBA Microloan intermediary | Microloan | $15,000 | Requested / Applied | $0 | 8% a year, fixed; 36 monthly repayments of $470 from Mar 2027 |");
+        expect(request).toContain("| SBA Microloan | Microloan | $15,000 | Requested / Applied | $0 | 8% a year, fixed; 36 monthly repayments of $470 from Mar 2027 |");
         expect(request).toContain("**Debt and equity:** Debt: $15,000; equity and owner's capital: $10,700");
         expect(request).toContain("**Period covered:** The plan's 36 months, Aug 2026 – Jul 2029.");
-        expect(request).toContain("**Repayment:** SBA Microloan intermediary: repaid from the business's cash over 36 repayments, the last in Feb 2030.");
+        expect(request).toContain("**Repayment:** SBA Microloan: repaid from the business's cash over 36 repayments, the last in Feb 2030.");
     });
 
     test("the projections: Year 1 by quarter, the later years by year, capital expenditure and assumptions", () => {
@@ -475,8 +475,8 @@ describe("Quillfield: the documents tie together", () => {
         expect(resources).toContain("Physical: Laptop; 27-inch monitor; Webcam and headset; Video kit");
         expect(resources).toContain("Physical (systems): Squarespace Core; Calendly Standard; Mailchimp Standard and 10 more");
         expect(resources).toContain("Intellectual: the Quillfield Automation brand; the website quillfieldautomation.com");
-        expect(resources).toContain("Financial: $10,700 in hand; $15,000 sought (SBA Microloan intermediary)");
-        expect(resources).not.toMatch(/Electricity|AI model and API usage|Coworking Space/);
+        expect(resources).toContain("Financial: $10,700 in hand; $15,000 sought (SBA Microloan)");
+        expect(resources).not.toMatch(/Electricity|AI usage|Coworking Space/);
         expect(blocks.costs).toContain("Founder pay (owner's drawings): Jordan Ellis ($4,500 a month)");
         // $45 of running costs on each month’s retainer (the card or ACH fee is a calculated percent of revenue now, not a cost per unit).
         expect(blocks.costs.filter(entry => entry.startsWith("Costs of each sale: "))).toHaveLength(1);

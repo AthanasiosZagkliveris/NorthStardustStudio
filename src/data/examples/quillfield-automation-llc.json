@@ -3224,7 +3224,7 @@
                   {
                     "id": "activity-qf-calls-admin",
                     "category": "operational",
-                    "name": "Discovery calls, proposals and admin",
+                    "name": "Sales calls & admin",
                     "description": "Discovery calls and proposals (25 hours a month), invoices, email and bookkeeping with the accountant (8).",
                     "performerIds": [
                       "founder-q7m2x4ke"
@@ -3383,7 +3383,7 @@
               "resources": [
                 {
                   "id": "resource-u3a9p6ib",
-                  "name": "AI model and API usage (Build)",
+                  "name": "AI usage (Build)",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "AI model API calls and premium connector usage while building and testing, about $120 per project. Approximate.",
@@ -3427,7 +3427,7 @@
                 },
                 {
                   "id": "resource-y7r2c5mt",
-                  "name": "AI model and API usage (Retainer)",
+                  "name": "AI usage (Retainer)",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Running and monitoring costs per retainer client per month: AI model calls, operations and a monitoring tool seat. About $45 per client a month. Approximate.",
@@ -3471,7 +3471,7 @@
                 },
                 {
                   "id": "resource-audit-tools",
-                  "name": "AI model and API usage (Audit)",
+                  "name": "AI usage (Audit)",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Transcription and analysis of recorded process walkthroughs; approximate.",
@@ -3716,7 +3716,7 @@
                 },
                 {
                   "id": "resource-qflinkedin",
-                  "name": "LinkedIn Premium Business",
+                  "name": "LinkedIn Premium",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Profile insights and InMail to reach firm owners and operations managers directly. Approximate price.",
@@ -3884,7 +3884,7 @@
                 },
                 {
                   "id": "resource-qfinsure1",
-                  "name": "Tech E&O and cyber insurance",
+                  "name": "Cyber insurance",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Technology errors & omissions and cyber liability in one policy, which most client contracts ask for; a one-person firm with modest revenue pays about $1,500 a year (Insureon's medians for IT consultants: E&O $899, cyber $1,540).",
@@ -4401,7 +4401,7 @@
             "funding": [
               {
                 "id": "funding-s8b3a6mq",
-                "name": "SBA Microloan intermediary",
+                "name": "SBA Microloan",
                 "category": "external",
                 "type": "microloan",
                 "provider": "",
@@ -4565,7 +4565,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411.",
+            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,981.",
             "situationSource": "auto",
             "swot": {
               "strengths": [

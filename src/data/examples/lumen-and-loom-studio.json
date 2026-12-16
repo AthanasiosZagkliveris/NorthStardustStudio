@@ -3981,7 +3981,7 @@
                     },
                     {
                       "id": "resource-wj180jar",
-                      "name": "Fibre broadband (500 Mb)",
+                      "name": "Broadband",
                       "quantity": "1",
                       "hoursAvailable": "",
                       "description": "Business line with static IP for the card reader and bookings.",
@@ -4031,7 +4031,7 @@
                   "slots": [
                     {
                       "id": "resource-esl6ij6a",
-                      "name": "Worktables & open shelving",
+                      "name": "Worktables",
                       "quantity": "1",
                       "hoursAvailable": "",
                       "description": "3 second-hand trestle tables and 6 industrial shelving units for yarn.",
@@ -4516,7 +4516,7 @@
                     },
                     {
                       "id": "resource-08t1klbz",
-                      "name": "Domain lumenandloom.co.uk",
+                      "name": "Domain",
                       "quantity": "1",
                       "hoursAvailable": "",
                       "description": "",
@@ -4977,7 +4977,7 @@
                 },
                 {
                   "id": "resource-lntradeyarn",
-                  "name": "Yarn for the trade range",
+                  "name": "Trade yarn",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "About 0.37 kg of yarn per cushion or runner of the core range at about £40 per kg, with loom waste; bought by the cone with the collection's yarn.",
@@ -6422,7 +6422,7 @@
                 {
                   "id": "activity-lm-selling",
                   "category": "sales",
-                  "name": "Website, fairs, stockists and market days",
+                  "name": "Selling",
                   "description": "The website and journal (12 hours), trade fairs (10), stockists (16) and market days (16) a month.",
                   "performerIds": [
                     "founder-z2jgpf8v"
@@ -6861,7 +6861,7 @@
               },
               {
                 "id": "funding-gzgkghcx",
-                "name": "British Business Bank (Start Up Loans)",
+                "name": "Start Up Loans",
                 "category": "external",
                 "type": "business-loan",
                 "provider": "",
@@ -6904,7 +6904,7 @@
               },
               {
                 "id": "funding-s1bvmlvv",
-                "name": "Kiln Collective (angel syndicate)",
+                "name": "Kiln Collective",
                 "category": "external",
                 "type": "angel",
                 "provider": "",
@@ -6988,7 +6988,7 @@
               },
               {
                 "id": "funding-d06skip4",
-                "name": "Retiring weaver (Margaret Ellis, Norfolk)",
+                "name": "Retiring weaver",
                 "category": "other",
                 "type": "in-kind",
                 "provider": "",
