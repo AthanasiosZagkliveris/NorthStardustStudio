@@ -1040,6 +1040,8 @@ export default function FinancialFoundationEditor({
         const schedule = loanSchedule(source, start);
         const showing = schedulesOpen.has(source.id);
         const frequency = PERIOD_FREQUENCIES.find(entry => entry.id === loan.frequency)?.label.toLowerCase() ?? "";
+        // (A repayment to the penny, as the lender's schedule and the Survival Budget's Loan repayments give it: one figure, one form; A7, approved 2026-12-15.)
+        const pence = moneyFormatter(currency);
 
         return (
             <>
@@ -1047,15 +1049,15 @@ export default function FinancialFoundationEditor({
                     ? (
                         <div className="financial-loan-summary">
                             <p>
-                                <strong>{format(schedule.firstPayment)}</strong>{" "}
+                                <strong>{pence(schedule.firstPayment)}</strong>{" "}
                                 <InfoText text={frequency}>
                                     <InfoNote label="Loan repayment" points={LOAN_PAYMENT_HELP} />
                                 </InfoText>
                             </p>
                             {/* One fact a line, signs in words (Design 2 s16, "Reading for everyone", items 3 and 4). */}
                             <ul className="financial-list">
-                                <li>Pays back {format((schedule.firstRepayment ?? schedule.payments[0]).principal)} of the loan and {format((schedule.firstRepayment ?? schedule.payments[0]).interest)} of interest</li>
-                                <li>Total interest: {format(schedule.totalInterest)}</li>
+                                <li>Pays back {pence((schedule.firstRepayment ?? schedule.payments[0]).principal)} of the loan and {pence((schedule.firstRepayment ?? schedule.payments[0]).interest)} of interest</li>
+                                <li>Total interest: {pence(schedule.totalInterest)}</li>
                                 <li>Last payment: {planMonthLabel(start, schedule.payments[schedule.payments.length - 1].month)}</li>
                             </ul>
                             <p className="financial-muted">
@@ -1092,10 +1094,10 @@ export default function FinancialFoundationEditor({
                                             {schedule.payments.map(payment => (
                                                 <tr key={payment.month}>
                                                     <th scope="row">{planMonthLabel(start, payment.month)}</th>
-                                                    <td>{format(payment.payment)}</td>
-                                                    <td>{format(payment.principal)}</td>
-                                                    <td>{format(payment.interest)}</td>
-                                                    <td>{format(payment.remaining)}</td>
+                                                    <td>{pence(payment.payment)}</td>
+                                                    <td>{pence(payment.principal)}</td>
+                                                    <td>{pence(payment.interest)}</td>
+                                                    <td>{pence(payment.remaining)}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
