@@ -1978,7 +1978,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **the Workbook's Financial Documents** (4)
   - draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test
-  - choose the Forecast's period and years with radios in the title row, as the text size, never pickers on the sheet
+  - choose the Forecast's period and years with radios inside the funnel in the title row, never pickers on the sheet
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
