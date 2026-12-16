@@ -14,13 +14,13 @@ export const ARROW_SIZE = 12;
 /** Half its diagonal, rounded up: how far it reaches either way from its centre along the edge. */
 export const ARROW_REACH = Math.ceil(ARROW_SIZE * Math.SQRT2 / 2);
 /** The card's round corner (--radius-lg). */
-export const CARD_CORNER = 8;
+const CARD_CORNER = 8;
 /** The nearest the arrow's centre stands to the card's corner: the corner, then the arrow's reach, clear of it. */
 export const ARROW_FROM_CORNER = CARD_CORNER + ARROW_REACH + 1;
 /** The room kept round the card inside the window (place's 16px). */
 const EDGE = 16;
 
-export interface Aimed {
+interface Aimed {
     left: number;
     top: number;
     /** Where the arrow's box starts along the card's edge (its centre less half its size). */
