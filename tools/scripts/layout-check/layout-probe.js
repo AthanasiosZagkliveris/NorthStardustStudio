@@ -27,6 +27,24 @@
         return value || null;
     };
 
+    /* The width of a picker's option words: a sizer holds its option in data-option, drawn by CSS and never written in the page (Design 2 s6, "Cells are
+       not login fields"), so its words are set in it for the measure and taken out at once; the shown value is measured as written (OptionPicker's
+       optionTextWidth). */
+    const optionWords = span => {
+        const option = span.getAttribute("data-option");
+        const range = document.createRange();
+        if (option === null) {
+            range.selectNodeContents(span);
+            return range.getBoundingClientRect().width;
+        }
+        const words = document.createTextNode(option);
+        span.appendChild(words);
+        range.selectNodeContents(words);
+        const width = range.getBoundingClientRect().width;
+        words.remove();
+        return width;
+    };
+
     /* ---------- Pure helpers (tested) ---------- */
 
     const rules = {
@@ -755,7 +773,7 @@
             const hugs = holder.matches(".option-picker[data-size=\"hug\"], .option-picker[data-size=\"full\"]") && (() => {
                 const style = getComputedStyle(control);
                 const chrome = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
-                const widest = Math.max(0, ...[...control.querySelectorAll(".option-picker-sizer, .option-picker-value")].map(span => { const range = document.createRange(); range.selectNodeContents(span); return range.getBoundingClientRect().width; }));
+                const widest = Math.max(0, ...[...control.querySelectorAll(".option-picker-sizer, .option-picker-value")].map(optionWords));
                 return rules.near(width, Math.ceil(widest + chrome), 1);
             })();
             // THE WORKSPACE FORM: its pickers and boxes fill the control column (the form's second track).
@@ -2965,8 +2983,11 @@
                 const picker = rows[0].querySelector(".option-picker");
                 // (Where a performer is a partner or a supplier, the row holds the link symbol's place, 8px after the dropdown: the dropdown ends that much earlier, in every row.)
                 // (The link symbol stands BEFORE the dropdown now, between the label and it: only a symbol or spacer AFTER the dropdown takes room from it.)
-                const linkPlace = rows.map(row => row.querySelector(":scope > .business-link-symbol, :scope > .business-capability-row-spacer")).filter(node => node && picker && rect(node).left >= rect(picker).right - 1).find(Boolean);
-                const wanted = rect(name).right - (linkPlace ? rect(linkPlace).width + 8 : 0);
+                // (A Team row with hours holds the hours cell, or its spacer, after the dropdown too, 8px apart: the dropdown ends before both, in every row.)
+                const after = rows.map(row => [...row.querySelectorAll(":scope > .business-link-symbol, :scope > .business-capability-row-spacer, :scope > .business-capability-performer-hours")]
+                    .filter(node => picker && rect(node).width > 0 && rect(node).left >= rect(picker).right - 1)
+                    .reduce((sum, node) => sum + rect(node).width + 8, 0));
+                const wanted = rect(name).right - Math.max(0, ...after);
                 if (picker && !rules.near(rect(picker).right, wanted, tolerance + 0.5)) {
                     fail("the Performer's dropdown ends where the name cell ends", picker, { picker: rect(picker).right, name: wanted });
                 }
@@ -3179,7 +3200,7 @@
             if (!trigger.closest(".business-field-side")?.textContent.startsWith("Status") && !cascadeText(trigger)) {
                 const style = getComputedStyle(trigger);
                 const chrome = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
-                const widest = Math.max(0, ...[...trigger.querySelectorAll(".option-picker-sizer, .option-picker-value")].filter(span => !span.hasAttribute("data-empty")).map(span => { const range = document.createRange(); range.selectNodeContents(span); return range.getBoundingClientRect().width; }));
+                const widest = Math.max(0, ...[...trigger.querySelectorAll(".option-picker-sizer, .option-picker-value")].filter(span => !span.hasAttribute("data-empty")).map(optionWords));
                 // (The plan's type picker shares its row with the instalments box: it is as wide as its widest option when that box is not there, which is when another type is chosen.)
                 if (rect(trigger).width + 1 < widest + chrome && trigger.closest(".business-capability-slot") && !trigger.closest(".business-capability-plan-type") && !/ payment frequency:/.test(trigger.getAttribute("aria-label") || "")) {
                     fail("a picker is as wide as its widest option", trigger, { width: rect(trigger).width, need: widest + chrome });

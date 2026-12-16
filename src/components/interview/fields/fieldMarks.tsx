@@ -14,6 +14,7 @@ import { fieldKey, isYesNoPair, registerField, slug, type FieldKey, type FieldKi
 import { fieldKindOf } from "../../../framework/engine/fields/FieldKinds";
 
 import FieldStatusLine from "./FieldStatusLine.tsx";
+import { sizerOption } from "./OptionPicker.tsx";
 import { NotepadService } from "../../../services/NotepadService";
 import { useRemovalMarks } from "../cards/removalMarks";
 import { NotedHover } from "../../notepad/NotedHover";
@@ -460,7 +461,7 @@ function markupKind(holder: HTMLElement): NoneReason | null {
     }
 
     const choices = only?.matches(".option-picker")
-        ? [...only.querySelectorAll(".option-picker-sizer")].map(option => option.textContent ?? "")
+        ? [...only.querySelectorAll(".option-picker-sizer")].map(sizerOption)
         : only?.matches("select")
             ? [...(only as HTMLSelectElement).options].filter(option => option.value !== "").map(option => option.text)
             : null;

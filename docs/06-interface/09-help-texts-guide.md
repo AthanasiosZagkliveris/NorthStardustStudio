@@ -121,6 +121,16 @@ Words to avoid in an "i": *tile, card, locked, frozen, driver, check, Segment fr
 2. **The walk of Interface 8 is the check.** It already measures each text. Flag, in the generated list: a text over its budget, a text with more points than its place allows, two labels with identical text, a text with a word of the avoid list. The list of warnings is in Interface 8.
 3. **A stale prompt is a defect.** The owner's texts are changed only with the owner; the review lists the ones that no longer match what is asked.
 
+### 3.7 Each "i" once, on the part it explains (owner, 2026-12-16)
+
+The owner's words: *"No need to repeat the same information. Check where is the best place for each information."*
+
+1. **One place per piece of information.** A point stands in the "i" of the part it explains, and only there: a dialog's, a view's, a field's. A layer opened from it (a category of the dialog, a card floating over it) does not repeat it; the "i" one step back on the same screen already says it.
+2. **A view inside a dialog** (Activities / Sales & Customer) carries an "i" after its name only when it has one of its own; one with none shows no "i" (`HeadingWords` in `DialogLevels.tsx`).
+3. **A card floating over its own open dialog** carries its box name without the dialog's "i"; opened where that dialog is closed (from a page tile's line, a link), the name keeps it (`SectionTiles.tsx`, `noteOf`).
+4. **A point said by both a page and a part of it** stays where the owner wrote it first: the page's instructions (an activity's one Responsible is in the Infrastructure title's "i", not again in the Activities').
+5. **The check**: `src/components/interview/editors/capability/BusinessCapabilityEditor.test.tsx` (a category's row has no "i") and `src/components/interview/editors/capability/BoxesAndCards.test.tsx` (a card over its own dialog has none); the walk of Interface 8 lists any text left under two labels.
+
 ## 4. Decided (owner, 2026-11-01), and what was built
 
 1. **The size budget** is a point of **at most 160 characters**, for every place.

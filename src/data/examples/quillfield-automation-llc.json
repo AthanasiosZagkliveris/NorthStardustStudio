@@ -3107,7 +3107,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "8"
+                      "founder-q7m2x4ke": "8",
+                      "professional-lawyer": "4"
                     }
                   },
                   {
@@ -3130,7 +3131,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "4"
+                      "founder-q7m2x4ke": "4",
+                      "professional-lawyer": "2"
                     }
                   },
                   {
@@ -3158,7 +3160,8 @@
                     ],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "20"
+                      "founder-q7m2x4ke": "20",
+                      "professional-copywriter-designer": "20"
                     }
                   },
                   {
@@ -3186,7 +3189,8 @@
                     ],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "6"
+                      "founder-q7m2x4ke": "6",
+                      "professional-accountant": "3"
                     }
                   }
                 ]
@@ -3957,7 +3961,8 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-q7m2x4ke": "60"
+                    "founder-q7m2x4ke": "60",
+                    "partner-d8f3v6ls": "30"
                   }
                 },
                 {

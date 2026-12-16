@@ -35,10 +35,14 @@ function measureInPage() {
         };
         // The width a hugging picker needs: its widest option and the trigger's padding and border (as OptionPicker's controlNeed).
         let widest = 0;
+        // (A sizer's option is in data-option, drawn by CSS, never written in the page: set in it as text for the measure and taken out at once.)
         trigger.querySelectorAll(".option-picker-sizer, .option-picker-value:not([data-empty])").forEach(span => {
             const range = document.createRange();
-            range.selectNodeContents(span);
+            const option = span.getAttribute("data-option");
+            const words = option === null ? null : span.appendChild(document.createTextNode(option));
+            range.selectNodeContents(words ?? span);
             widest = Math.max(widest, range.getBoundingClientRect().width);
+            words?.remove();
         });
         const need = widest + px(style.paddingLeft) + px(style.paddingRight) + px(style.borderLeftWidth) + px(style.borderRightWidth);
         const value = trigger.querySelector(".option-picker-value").textContent;

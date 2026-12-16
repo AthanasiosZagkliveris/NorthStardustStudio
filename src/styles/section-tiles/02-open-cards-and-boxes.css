@@ -519,6 +519,21 @@
 
 }
 
+/* AN ACTIVITY'S TEAM, A PERSON AND THEIR HOURS ON ONE ROW (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each other"): the hours in
+   the XS cell at the row's end, 344 to 424 on a floated card's grid; the dropdown runs to 8px before it. A row with nobody chosen keeps the place, so the
+   dropdowns end at one x (Design 2 s4, "One grid in a floated card", "A Team row with hours"). */
+.business-capability-performer > :is(.business-capability-performer-hours, .business-capability-row-spacer-hours) {
+
+    flex: 0 0 var(--control-xs);
+
+    width: var(--control-xs);
+
+    max-width: none;
+
+    text-align: right;
+
+}
+
 /* A dropdown with ONE option shown as text (a single Group, the one Status a further status row can have): the letters start where the letters of a picker start. */
 .business-capability-static-value {
 

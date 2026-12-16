@@ -962,9 +962,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         const least = leastTimeOffWeeks(asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate());
                         const figure = legalFigure("annual-leave-least", asLegalEntityValue(legalEntity).organisation.country);
                         return {
-                            field: "Time Off (weeks a year)", by: "business", keyLabel: "Time Off (weeks a year)", side: true,
+                            field: "Weeks Off", by: "business", keyLabel: "Time Off (weeks a year)", side: true,
                             info: [
-                                "The weeks a year they are away from work: holidays and public holidays. They come out of their working hours before anything else.",
+                                "The weeks a year they are away from work, public holidays included. They come out of their working hours before anything else.",
                                 ...(figure && least !== null ? [
                                     least > 0
                                         ? figure.label + ": at least " + least + " weeks a year, so the cell never goes under it." + (figure.note ? " " + figure.note : "")
