@@ -3,6 +3,7 @@ import CardBody from "../../cards/CardBody.tsx";
  * THE EDITOR'S STATE: the writes, the folds, the reads of the other pages and the numbers worked out from them.
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
  */
+import { withChannelHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGoneOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { useEffect, useRef, useState } from "react";
@@ -179,12 +180,14 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         Never from a later page.
     */
     const engagementValue = asBusinessEngagementValue(engagement);
+    // (The capability as the hours read it: the channels' hours beside the activities (channel cards, B8), out of each person's working hours.)
+    const hoursCapability = withChannelHours(capability, engagementValue);
     // (What each Offering uses a month -- its delivery hours and its revenue --: a shared cost's split by hours or by revenue; owner, 2026-11-16.)
     const shareWeights = offeringShareWeights(capability.delivery, engagementValue.demand, asFinancialSustainabilityValue(props.financialSustainability).streams);
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
-    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation), rampPlan, capability);
+    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation), rampPlan, hoursCapability);
     /*
         NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
         Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group are hidden where they hold no card: never deleted, back when a Type or form changes.
@@ -1005,6 +1008,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return billingOf(place, groupId, optionId) === "percentage" && cost.price.trim() === "" && rate !== "" ? { ...cost, price: rate } : cost;
     }
 
-    return { shareWeights, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelCategoryText, channelFactsById, foundationOfferings, openEngagementAction, channelMade, channelNamesById, channelTitle, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
+    return { shareWeights, hoursCapability, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelCategoryText, channelFactsById, foundationOfferings, openEngagementAction, channelMade, channelNamesById, channelTitle, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
 
 }
