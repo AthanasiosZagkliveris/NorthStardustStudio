@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,637 tests in 256 files.**
+**2,638 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,096 | 114 |
-| [Business rules](#business-rules-every-test) | 1,057 | 86 |
+| [Business rules](#business-rules-every-test) | 1,058 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1973,9 +1973,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-86 files, 1,057 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+86 files, 1,058 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 491 tests)
+### src/framework/engine/ (42 files, 492 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2502,7 +2502,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
 
-#### offeringEconomics.test.ts (6)
+#### offeringEconomics.test.ts (7)
 
 - **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (5)
   - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
@@ -2510,8 +2510,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shares by revenue where the founders have no delivery hours available, with no division by nothing
   - says what a sale gives where its price is below its direct cost
   - ranks the Offerings by what a delivery hour of each earns, the most first (CIMA limiting factor)
-- **the staff's hours in the rate, a partner's not (Questions 19 s4.6)** (1)
+- **the staff's hours in the rate, a partner's not (Questions 19 s4.6)** (2)
   - adds a Staff card's hours a month and its hours a sale to the founders'; a partner's hours stay out
+  - charges a channel's hours to the Offerings it serves, as an ongoing activity (channel cards, B8)
 
 #### offeringRemoval.test.ts (4)
 

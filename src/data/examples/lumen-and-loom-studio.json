@@ -1867,6 +1867,9 @@
                         "Answer DMs within one working day",
                         "Repost customers’ photos with permission"
                       ]
+                    },
+                    "hours": {
+                      "founder-z2jgpf8v": "20"
                     }
                   },
                   {
@@ -6283,10 +6286,7 @@
                     "~basis": "own"
                   },
                   "resources": [],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-z2jgpf8v": "20"
-                  }
+                  "performerPeople": {}
                 },
                 {
                   "id": "activity-n8jupram",

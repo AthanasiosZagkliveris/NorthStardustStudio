@@ -60,8 +60,8 @@ Option A, read only. A subchannel the founder sells through is where the fee is 
 - **Stored** on the channel as `hours`, by person id, numbers only (`asBusinessChannel`).
 - **Counted as one more ongoing activity** (`channelActivities`, `withChannelHours` in `activityHours.ts`): out of that person's working hours before delivery (Questions 19 s4.9), in their time budget (s4.10), and in the full cost of the Offerings the channel serves (s4.11); "All Offerings" is shared by every Offering by the delivery hours each uses.
 - **On the Sales Forecast's source** that names the channel (C9 below): "Its channels take about 12 hours of the team's time a month." (`channelsMonthlyHours`).
-- **The examples** keep their channel time as activities (Lumen's Instagram, 20 hours, Oliver), so nothing is typed twice.
-- Checks: `activityHours.test.ts`, `ChannelResources.test.ts`, the Lumen card test in `examplePages.lumen.test.tsx`.
+- **The examples** (his order 2026-12-16 07:46 UTC+2, examples follow every change): the channel time moved from activities to the channel cards, so nothing is counted twice. Lumen: Instagram (the homeware Segment), Oliver 20 hours; the "Instagram content calendar" activity keeps its plan, no hours. Quillfield: LinkedIn, Jordan 10; Newsletter, Jordan 6; their activities keep no hours. Each person's hours are as before; the Instagram hours are now shared by every Offering, as the channel serves them all.
+- Checks: `activityHours.test.ts`, `ChannelResources.test.ts`, the Lumen card test in `examplePages.lumen.test.tsx`, `offeringEconomics.test.ts` (the hours in the full cost), the golden figures (`FounderPeriod.test.ts`, its frozen engagement page given the same channel hours).
 
 ## 2. Sales Forecast: what the sources measure, and what the app asks
 
