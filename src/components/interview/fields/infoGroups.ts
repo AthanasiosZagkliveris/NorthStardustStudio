@@ -20,7 +20,7 @@ const REFERENCE = /^(Based on|Source|Sources)\s*:/;
  */
 const INSTRUCTION = new RegExp(
     "^(?:1 = |Optional\\b|(?:If|For|With|Where|When) (?:it|they|you|the|a|an|another|this|one|there|seasons|each)\\b[^.]*?,\\s*(?:choose|select|tick|type|add|pick|make|leave|use|name|list|give|keep|set|put|enter|write|rate|upload|press|click|tap|open|change)\\b|" +
-    "(?:Choose|Select|Tick|Untick|Type|Add|Pick|Press|Click|Tap|Upload|Leave|Use|Enter|Write|Rate|Drag|Name|List|Give|Keep|Fill in|Open|Make|Start with|Start from|Start each|Put|Include|Link|Move|Remove|Delete|Change|Count|Say|Think about)\\b)|" +
+    "(?:Choose|Select|Tick|Untick|Type|Add|Pick|Press|Click|Tap|Upload|Leave|Use|Enter|Write|Rate|Drag|Name|List|Give|Keep|Fill in|Open|Make|Start with|Start from|Start each|Put|Include|Link|Move|Remove|Delete|Change|Count|Say|Think about|Focus on)\\b)|" +
     "^[^.]*\\bgo(?:es)? in (?:the|its|their) (?:text|Notes|note)\\b"
 );
 

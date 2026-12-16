@@ -23,6 +23,7 @@ import { railId } from "../rails/railItems.ts";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
 
 import InfoNote, { InfoPoint } from "../fields/InfoNote.tsx";
+import { inGroup } from "../fields/infoGroups.ts";
 import SectionTiles, { DialogHeading, OPEN_EVENT, type OpenRequest, type SectionTile, type TileAdd } from "../tiles/SectionTiles.tsx";
 import AddThemeMenu from "./AddThemeMenu.tsx";
 import { AnswerType } from "../../../framework/enums/AnswerType.ts";
@@ -302,10 +303,15 @@ export default function StrategyFoundationEditor({
             "Opportunities and Threats: outside, in your market.",
             "Think of resources, skills, customers, competition and technology."
         ],
+        // (What the Compass holds, and nothing it does not (owner, 2026-12-16: "be careful with the help text"): the Vision's own question and the period's
+        // length are the Vision's and the Strategic Period's "i"s, one owner per fact.)
         [
-            "Where do you want your organisation to be heading, and what do you want it to build, become, or achieve over the long term?",
-            "Choose a time horizon far enough ahead to give your strategy direction, yet close enough for your organisation to make meaningful decisions about.",
-            { title: "The Vision is the goal; the Compass is the route.", text: vision.trim() ? vision.trim() : "Your Vision is not written yet. Write it under 1. Identity System → Definition & Purpose → Mission & Vision." }
+            "The route towards your Vision for this Strategic Period: where growth comes from, what the strategy mainly does, and the Direction it sets.",
+            vision.trim()
+                ? inGroup("before", "Your Vision, from Mission & Vision: " + vision.trim())
+                : inGroup("before", "Write your Vision under 1. Identity System → Definition & Purpose → Mission & Vision."),
+            ...(choices?.segments.some(segment => segment.differentiation.length > 0) ? [inGroup("before", "The Points of difference come from each Segment's Differentiation, under its Competitors.")] : []),
+            inGroup("before", "The Direction is drafted from your answers while it is empty. It is yours: change it freely.")
         ],
         [
             "Choose a start and an end: three to five years.",

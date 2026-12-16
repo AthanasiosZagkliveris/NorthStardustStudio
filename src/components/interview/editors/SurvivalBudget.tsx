@@ -226,7 +226,7 @@ function budgetParts(id: string, what: string, props: SurvivalProps) {
         { note: "Notes", fieldId: "Notes", ariaLabel: what + " notes", disabled, value: b.notes, onChange: (next: string) => set({ notes: next }), bare: true },
         /* MINIMUM PAY, the card's result, last (owner, 2026-12-14 13:38 UTC+2, "Keep only the result line"): one result in bold, and where the income covers it, what is
            left over as a plain sentence (Interface 9 s5 item 8, a sum reads in words). */
-        { field: "Minimum Pay", by: "business" as const, className: WIDE, info: ["What you need from the business a month to live on: the living costs (with a partner, your half), and the debt repayments, less your income. Never below £0."], control:
+        { field: "Minimum Pay", by: "business" as const, className: WIDE, info: ["What you need from the business a month to live on: the living costs (with a partner, your half), and the debt repayments, less your income. Never below " + format(0) + "."], control:
             whole(<>
                 <SumLine name="Minimum pay a month" value={format(result.minimumPay)} />
                 {result.spare > 0 && <p className="survival-spare">{"The income covers it, with " + format(result.spare) + " to spare."}</p>}

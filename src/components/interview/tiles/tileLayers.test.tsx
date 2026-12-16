@@ -134,7 +134,7 @@ describe("the page's cards and titles", () => {
         expect(first.getAttribute("aria-expanded")).toBe("true");
         const help = screen.getByRole("dialog", { name: "Infrastructure" });
         expect(help.classList.contains("info-note-panel")).toBe(true);
-        expect(help.textContent).toMatch(/Record the resources, activities, partners and suppliers/);
+        expect(help.textContent).toMatch(/Record the founders, and the resources, activities, partners and suppliers/);
         // (Only the page's own point since 2026-12-16: each field's instruction is that field's "i", Interface 9 s3.7.)
         expect(help.textContent).not.toMatch(/Mark what each resource needs|one person who is responsible/);
 

@@ -28,7 +28,7 @@ import { MarkIcon } from "../ActionMarkers.tsx";
 import { actionPlacements, orderIn } from "../../../../framework/engine/ActionOrder.ts";
 import { actionResourceLinks, costCardAmountText, costCardName } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { TABLE_SIZES } from "../../tiles/CapabilityOverview.tsx";
-import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryHelp, channelCategoryHidden, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryOwnHelp, channelCategoryHidden, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessEmpty, BusinessNote, BusinessRemove, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import { EngagementCard } from "./EngagementCard.tsx";
 import { autoRelationshipTypes, channelKey, journeySuggestions, startGoals, suggestionCovered, type ChannelSuggestion } from "../../../../framework/engine/JourneySuggestions.ts";
@@ -168,7 +168,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                 holds: group.channels.map(channel => channel.id),
                 // (Its dialog shows its subchannels alone where nothing is suggested and All is not chosen: one subchannel then opens at once.)
                 lone: extra.length === 0,
-                note: [...channelCategoryHelp(group.label), ...suggestionNote(group.label)],
+                note: [...channelCategoryOwnHelp(group.label), ...suggestionNote(group.label)],
                 cardFor: (id: string) => answers.channels.some(channel => channel.id === id)
                     ? <div className="column-tile-content" style={{ "--strategy-theme-hue": segmentHue(segment) } as CSSProperties}><CardShell engagement={false} className="business-subchannel-card">{channelsFor(segment, group.key, id)}</CardShell></div>
                     : null,
@@ -243,7 +243,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                         .filter(entry => entry.lines !== undefined);
                     return (
                         <div className="column-tile-content">
-                            <DialogHeading title={group.label.trim() || "New channel"} info={channelCategoryHelp(group.label)} band />
+                            <DialogHeading title={group.label.trim() || "New channel"} info={channelCategoryOwnHelp(group.label)} band />
                             <CardBoxes
                                 label={"Subchannels of " + (group.label.trim() || "this channel")}
                                 className="subchannel-tiles"

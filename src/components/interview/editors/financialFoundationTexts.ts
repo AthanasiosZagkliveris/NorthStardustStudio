@@ -49,7 +49,8 @@ export const SECTIONS = {
     costs: {
         title: "Costs",
         instructions: [
-            "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.",
+            // (It names every part of the dialog (owner, 2026-12-16: "be careful with the help text"): the launch budget, the running costs, the largest, how they are shared, each Offering's cost.)
+            "See the launch budget, the running costs a month by group and the largest of them, how they are shared, and what each Offering costs to sell.",
             "The costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan."
         ],
         info: [
@@ -82,7 +83,7 @@ export const SECTIONS = {
         title: "Capital & Funding",
         instructions: [
             // (How certain, when it arrives and what it obliges are the card's Status, When It Arrives and Loan Terms or Equity, each with its own "i": owner, 2026-12-16; Interface 9 s3.7.)
-            "Identify where the money will come from."
+            "See the money the business needs and record where it will come from; where they apply, see what funders check and the funding you can apply for."
         ],
         info: [
             DEFINITIONS.capital,

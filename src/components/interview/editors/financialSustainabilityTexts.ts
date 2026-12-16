@@ -7,7 +7,7 @@ import { type InfoPoint } from "../fields/InfoNote.tsx";
 export const STREAM_HELP: Record<"price" | "volume" | "timing", InfoPoint[]> = {
     price: [
         "Start from what competitors publish (listed on Foundation) and what clients pay today to solve the same problem.",
-        "Check it covers the costs of each sale and leaves enough towards the running costs: the card shows what is left from each sale.",
+        "Check it covers the costs of each sale and leaves enough towards the running costs: This Offering's Economics shows what is left from each sale.",
         "Enter prices on the basis chosen under Amounts in Settings. If you are registered, the tax you collect is not revenue.",
         "Allow for discounts: launch offers and first-client prices are common."
     ],
@@ -43,7 +43,7 @@ export const SECTIONS = {
         title: "Revenue",
         instructions: [
             // (The card's fields say the rest, each in its own "i": Price, Expected Sales, Begins and Payment, Assumptions; owner, 2026-12-16; Interface 9 s3.7.)
-            "Each Offering has its revenue stream below."
+            "Each Offering's revenue stream; once their figures are in, the revenue a month, when the business breaks even and each stream's share of the revenue."
         ],
         info: [
             { title: "Revenue", text: "Money generated through the organisation's Offerings." },

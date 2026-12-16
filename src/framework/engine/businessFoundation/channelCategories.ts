@@ -340,6 +340,16 @@ export function channelCategoryHelp(chosen: string): ChannelHelpPoint[] {
 }
 
 /**
+ * The "i" of one channel's own dialog: what that category is, and nothing
+ * of the others (each "i" answers for its own part: Interface 9 s3.7). None
+ * for a category of the founder's own, which has no description.
+ */
+export function channelCategoryOwnHelp(label: string): ChannelHelpPoint[] {
+    const known = BUSINESS_CHANNEL_CATEGORIES.find(category => category.label === label.trim());
+    return known ? [{ title: known.label, text: known.description }] : [];
+}
+
+/**
  * The "i" beside a channel's picker: its category's channels and what
  * each is, "Other" last, the one chosen first. None for a category of
  * the founder's own, which has no list.

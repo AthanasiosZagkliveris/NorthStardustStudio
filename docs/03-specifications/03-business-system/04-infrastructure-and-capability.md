@@ -4,12 +4,12 @@ Status: **specification**, written 2026-09-27. It says what the page asks and sh
 
 > **3. Business System — Section 3, the page Infrastructure & Capability (the second of three pages).** It reads Customer Engagement (Section 2); the Financials' Costs (Section 5) read its costs.
 
-The page records the resources, activities, partners and suppliers the organisation needs to **establish, operate and deliver**. It has two cards of four tiles each.
+The page records the founders, and the resources, activities, partners and suppliers the organisation needs to **establish, operate and deliver**. It has two cards of four tiles each; each card's "i" names every one of its tiles (owner, 2026-12-16: "be careful with the help text"; checked by `src/pages/Conversation.test.tsx`).
 
 | Card | Tiles |
 |---|---|
-| **1. Infrastructure** — the resources, activities, partners and suppliers the organisation needs to establish and operate | Founders, Resources, Activities, Partners & Suppliers |
-| **2. Offering's Capability** — what each offering additionally needs, linked to the offering | Resources, Activities, Partners & Suppliers, Capacity & Delivery |
+| **1. Infrastructure** — the founders, and the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver | Founders, Resources, Activities, Partners & Suppliers |
+| **2. Offering's Capability** — what each offering additionally needs, linked to the offering, and how each is delivered | Resources, Activities, Partners & Suppliers, Capacity & Delivery |
 
 Offering's Capability exists to record the additional resources, activities, partners and suppliers each offering requires and link them to the Offering; to identify opportunities to eliminate, share, obtain for free or source their best value; and to use the results to compare offering options.
 

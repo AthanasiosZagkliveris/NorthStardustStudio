@@ -21,6 +21,7 @@ import {
     asBusinessEngagementValue,
     asBusinessFoundationValue,
     channelCategoryHelp,
+    channelCategoryOwnHelp,
     channelOptionHelp,
     asBusinessCapabilityValue,
     createBusinessChannel,
@@ -126,6 +127,11 @@ describe("the channel help", () => {
         expect(help.map(point => point.title)).toEqual(["Local Delivery", "Courier", "Postal Service", "Third-party Fulfilment", "Other"]);
         expect(help[help.length - 1].text).toBe("Another physical delivery method.");
         expect(channelOptionHelp("A category of my own", "")).toEqual([]);
+    });
+
+    it("gives a channel's own dialog its own category alone (Interface 9 s3.7: each \"i\" answers for its own part)", () => {
+        expect(channelCategoryOwnHelp("File Delivery")).toEqual([{ title: "File Delivery", text: "Services or methods used to deliver digital files or downloadable products to customers." }]);
+        expect(channelCategoryOwnHelp("A category of my own")).toEqual([]);
     });
 
 });

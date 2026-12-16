@@ -100,7 +100,7 @@ export const SECTIONS = {
         instructions: [
             // (Why, when in the journey, how and what for are the Purpose's, Journey's, Approach's and Goals' own "i"; owner, 2026-12-16; Interface 9 s3.7.)
             "Choose the kind of relationship you maintain with each Customer Profile.",
-            "For each Offering, estimate under Sales Forecast where its customers come from and how many buy."
+            "For each Offering, estimate where its customers come from and how many buy."
         ],
         // "The ⓘ should explain the available options."
         types: BUSINESS_RELATIONSHIP_TYPES.map(type => ({

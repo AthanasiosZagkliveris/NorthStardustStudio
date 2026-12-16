@@ -104,7 +104,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
     if (organizationOnly) {
         return (
             <div className="column-tile-content legal-entity legal-entity-unframed" data-rail={railId(LEGAL_ENTITY_SECTIONS[0])}>
-                <DialogHeading title="Organisation" info={["Choose the country first: the legal forms, the registry and the activity codes follow it."]} band />
+                <DialogHeading title="Organisation" info={INFO.organisation} band />
                 <div className="legal-entity-body">{section0}</div>
             </div>
         );
@@ -113,7 +113,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
         const rail = (section: number) => railId(LEGAL_ENTITY_SECTIONS[section]);
         // (Every dialog of the page opens with the one heading the Business System's do: the title, then its "i".)
         const SECTION_INFO: Record<number, InfoPoint[]> = {
-            0: ["What the organisation is in law: its name, what it does, its legal form and where it is."],
+            0: INFO.organisation,
             1: ["Who the founders are, how much of the organisation each owns, and what each brings to it."]
         };
         const plain = (section: number, body: ReactNode) => (
@@ -280,7 +280,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                 content: () => (
                     <div className="column-tile-content legal-entity legal-entity-unframed" data-rail={rail(2)}>
                         {/* (The Expenses' help, which their own tile's "i" carried, is the dialog's: a sub tile has no "i" of its own.) */}
-                        <DialogHeading title="Registrations & Expenses" info={INFO.expenses} band />
+                        <DialogHeading title="Registrations & Expenses" info={INFO.registrationsAndExpenses} band />
                         <SubTiles
                             label="Registrations & Expenses"
                             tiles={[

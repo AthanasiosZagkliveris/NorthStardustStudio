@@ -336,14 +336,12 @@ export default function BusinessCapabilityEditor(props: BusinessCapabilityEditor
         {
             number: 1,
             title: "Infrastructure",
-            instructions: SECTIONS.infrastructure.instructions,
-            note: SECTIONS.infrastructure.note
+            instructions: SECTIONS.infrastructure.instructions
         },
         {
             number: 2,
             title: "Offering's Capability",
-            instructions: SECTIONS.offering.instructions,
-            note: SECTIONS.offering.note
+            instructions: SECTIONS.offering.instructions
         }
     ];
     const completed = completedTile();

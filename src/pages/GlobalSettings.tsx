@@ -365,9 +365,9 @@ export default function GlobalSettings() {
                             label="Business stages"
                             fullList
                             points={[
-                                "Today: " + (STAGES.find(entry => entry.id === todayStage)?.label ?? "") + ". " + (settings.openingDate === "" ? "No Opening Date yet: set it on the Organisation tile." : stageMessages(settings.openingDate, "", new Date(), stageDurations)[0]),
-                                ...LEGAL_INFO.businessStage,
-                                ...STAGE_ROWS.map(row => row.label + ": " + row.meaning)
+                                "Today: " + (STAGES.find(entry => entry.id === todayStage)?.label ?? "") + ". " + (settings.openingDate === "" ? "No Opening Date yet: set it on Organisation." : stageMessages(settings.openingDate, "", new Date(), stageDurations)[0]),
+                                // (Each stage's meaning is its own row's "i", said there once: Interface 9 s3.7.)
+                                ...LEGAL_INFO.businessStage
                             ]}
                         />
                     </h2>

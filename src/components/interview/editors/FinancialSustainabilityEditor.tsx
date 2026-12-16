@@ -674,7 +674,7 @@ export default function FinancialSustainabilityEditor({
                     {/* (ONE OWNER FOR THE BUILD-UP (Questions 20, 15.1): where Sales Forecast works it out -- a recurring Offering's clients joining and
                         cancelling --, it is shown here and changed there; the stream's own Build-up is asked only where it is silent.) */}
                     {fromDemand.monthsToNormal !== null && fromDemand.joining !== null && fromDemand.expected !== null && stream.development !== "detailed" ? (
-                        <CardBody parts={[{ field: "Build-up", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working], inline: true, by: "business", control: <>
+                        <CardBody parts={[{ field: "Build-up", info: ["From this Offering's Sales Forecast on Foundation & Engagement: new " + plural(unit, 2) + " join each month and a share cancel, so the active " + plural(unit, 2) + " grow to their normal level in about " + fromDemand.monthsToNormal + " months."], inline: true, by: "business", control: <>
                             <span className="financial-derived">
                                 From <strong className="business-demand-pill">{formatUnits(Math.min(fromDemand.joining, fromDemand.expected))}</strong> in the first month
                                 to <strong className="business-demand-pill">{formatUnits(fromDemand.expected)}</strong> in about {fromDemand.monthsToNormal} months
@@ -893,7 +893,7 @@ export default function FinancialSustainabilityEditor({
                 const positionWords = position.position === "lower" ? "Lower part of the market" : position.position === "upper" ? "Upper part of the market" : "Middle of the market";
                 return [{
                     key: "economics", title: "This Offering's Economics",
-                    info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}; value-based pricing {icaewValuePricing}."] as InfoPoint[],
+                    info: ["One sale of this Offering, as Costs on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}; value-based pricing {icaewValuePricing}."] as InfoPoint[],
                     body: (
                         <>
                         <FigureTiles tiles={[
@@ -916,7 +916,7 @@ export default function FinancialSustainabilityEditor({
                                 value: format(Math.abs(left)),
                                 detail: own.margin !== null ? Math.round(own.margin * 100) + "% of the price" : undefined,
                                 ...(left < 0 ? { tone: "risk" as const } : {}),
-                                info: ["The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering)."] as InfoPoint[]
+                                info: ["The price less the full cost of one sale: its own costs and its share of the running costs, as Costs counts them (Cost of each Offering)."] as InfoPoint[]
                             }))(Math.round(own.price) - Math.round(own.full)),
                             {
                                 label: "Suggested price",

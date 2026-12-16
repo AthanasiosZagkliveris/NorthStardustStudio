@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,666 tests in 261 files.**
+**2,667 tests in 261 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,107 | 116 |
+| [Screens](#screens-every-test) | 1,108 | 116 |
 | [Business rules](#business-rules-every-test) | 1,076 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,107 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,108 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1128,18 +1128,19 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks an Admin Team card its Working Hours, the saved hours read as Working Hours
   - says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain
 
-### src/components/interview/editors/engagement/ (2 files, 25 tests)
+### src/components/interview/editors/engagement/ (2 files, 26 tests)
 
-#### customerChannels.test.tsx (24)
+#### customerChannels.test.tsx (25)
 
 - **the customer channel categories** (4)
   - are the specification's, in its order, each with its channels and its journey stages
   - offers each category's channels, then Other, which lets the name be typed
   - offers a channel only its category's journey stages
   - loses nothing saved before: a channel named outside the list keeps its name, and a stage its category does not take is kept, marked as not usual
-- **the channel help** (2)
+- **the channel help** (3)
   - explains every category, the chosen one first
   - explains a category's channels and its Other, the chosen one first, and nothing for a category of one's own
+  - gives a channel's own dialog its own category alone (Interface 9 s3.7: each "i" answers for its own part)
 - **the examples, on the new categories** (3)
   - lumen-and-loom-studio.json loads with every channel, stage and action kept
   - quillfield-automation-llc.json loads with every channel, stage and action kept

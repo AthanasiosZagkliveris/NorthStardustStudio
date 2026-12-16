@@ -30,6 +30,8 @@ describe("the order of an \"i\" (Interface 9, section 8)", () => {
         expect(groupOf("Colours, grooming and scent go in the text below.")).toBe("how");
         expect(groupOf("For another place, tick Other and write it.")).toBe("how");
         expect(groupOf("Example: \"We believe a thing made slowly is used for longer.\"")).toBe("app");
+        // (2026-12-16, the audit of every "i": an instruction that starts "Focus on" stands with the instructions, after what the place is.)
+        expect(groupOf("Focus on a relevant product line, pricing tier, or geography.")).toBe("how");
     });
 
     it("keeps each group's points in their written order, the groups in theirs", () => {
