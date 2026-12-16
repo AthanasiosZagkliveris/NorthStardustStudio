@@ -132,6 +132,14 @@ const O3_CHARGED: Readonly<Record<string, "per-sale" | "per-project" | "monthly"
     once: "per-sale", session: "per-sale", rent: "per-sale", commission: "per-sale", project: "per-project",
     subscription: "monthly", retainer: "monthly", payg: "monthly", licence: "annually"
 };
+/** The units one sale can be per, by the Offering's terms (O3); one purchase by its form (O1). The first is the start. */
+const UNITS_BY_TERMS: Readonly<Record<string, readonly string[]>> = {
+    session: ["Session", "Participant", "Hour"], project: ["Project", "Day", "Hour"], rent: ["Day", "Hour"], commission: ["Order", "Product"],
+    subscription: ["Client", "User"], payg: ["Client", "User"], licence: ["Client", "User"], retainer: ["Client"]
+};
+const UNITS_BY_FORM: Readonly<Record<string, readonly string[]>> = {
+    physical: ["Product"], digital: ["Product"], app: ["Product"], access: ["Product"], live: ["Participant", "Session"], inperson: ["Participant", "Session"], project: ["Project"]
+};
 /** Page 3's Calendar Time in weeks for each O15 band: the band's upper end (Straight away and Longer start nothing). */
 const O15_WEEKS: Readonly<Record<string, string>> = { week: "1", weeks: "4", months: "13" };
 
@@ -146,7 +154,7 @@ export interface OfferingStarts {
     /** Page 5, the revenue stream's Charged. */
     charged?: "per-sale" | "per-project" | "monthly" | "annually";
     /** Page 5, the revenue stream's Per (REVENUE_UNITS), from the Offering's terms (O3) and form (O1): what one sale is (owner, 2026-11-19 21:44 UTC+2: "Check which parts can be auto-filled by previous answers"). */
-    unit?: "Product" | "Project" | "Session" | "Participant" | "Hour" | "Client";
+    unit?: string;
     /** Page 5, the revenue stream's Payment Timing (PAYMENT_TIMINGS' ids; When earned, "", is the default and starts nothing). */
     paymentTiming?: "upfront" | "completion" | "split" | "milestone";
     /** Page 5, the revenue stream's Paid After / Rest After (months): one month where the Offering is paid on invoice terms (O3t; owner, 2026-11-22 20:35 UTC+2, the Revenue Streams analysis). */
@@ -157,8 +165,11 @@ export interface OfferingStarts {
     sessions?: boolean;
     /** Made in batches (a Product or Hybrid, not made to order: Type, O14): the Delivery card asks DV9 and DV10. */
     batches?: boolean;
-    /** Not ready to sell (O2: Just an idea, Still being built): Sales Forecast asks Ready from, and its sales start then (owner, 2026-11-17). */
-    notReady?: "idea" | "building";
+    /** Not ready to sell (O2: Almost ready, Still being built, Just an idea): Sales Forecast asks Ready From, and its sales start then (owner, 2026-11-17; Almost
+     *  ready since 2026-12-16, his card "Record, Ready From sets later starts"). */
+    notReady?: "almost" | "idea" | "building";
+    /** The units one sale can be per, by the terms (O3) and the form (O1): one is the stream's Per as a record, more a choice among them (owner, 2026-12-16 17:12 UTC). */
+    units?: string[];
 }
 
 /**
@@ -193,6 +204,14 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
     if (unit) {
         starts.unit = unit;
     }
+    // (WHAT THE ANSWERS LEAVE FOR PER (owner, 2026-12-16 17:12 UTC: "the revenue stream cards requires already given information"): one purchase of a physical item, a
+    // digital file, an app or online access is per Product, project work per Project; per session a Session, a Participant or an Hour; a project a Project, a Day or an
+    // Hour; rent a Day or an Hour; a commission an Order or a Product; a subscription, pay as they go or a licence a Client or a User; a retainer a Client.)
+    const units = UNITS_BY_TERMS[terms] ?? (terms === "once" ? UNITS_BY_FORM[form] : undefined);
+    if (units) {
+        starts.units = [...units];
+        starts.unit = units[0];
+    }
     // When they pay (O3t): paid in instalments is Milestones on a charge paid once, and When earned (no start) on a monthly one.
     const when = answers.o3t?.[0] ?? "";
     const timing = when === "before" ? "upfront" : when === "deposit" ? "split" : when === "after" || when === "invoice" ? "completion"
@@ -217,7 +236,7 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
     }
     // (Not ready to sell: O2's Just an idea or Still being built; owner, 2026-11-17.)
     const ready = answers.o2?.[0];
-    if (ready === "idea" || ready === "building") {
+    if (ready === "almost" || ready === "idea" || ready === "building") {
         starts.notReady = ready;
     }
     return starts;

@@ -194,7 +194,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     const weeksOff = (timeOff: string | undefined) => weeksOffWithHolidays(timeOff, legalOrganisation, holidayYear);
     // (The capability as the hours read it: each person's Weeks Off with the public holidays on top.)
     const hoursCapability = withPublicHolidayWeeks(capability, legalOrganisation, holidayYear);
-    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation), rampPlan, hoursCapability);
+    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate), rampPlan, hoursCapability);
     /*
         NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
         Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group are hidden where they hold no card: never deleted, back when a Type or form changes.

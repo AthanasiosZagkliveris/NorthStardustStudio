@@ -22,11 +22,11 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
-import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
-import { type FinancialSection, FigureTiles, PlanMonthField, ShareTable } from "./FinancialParts.tsx";
+import { type FinancialSection, FigureTiles, ShareTable } from "./FinancialParts.tsx";
 import { summaryText } from "../cards/cardSummary.ts";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
@@ -47,6 +47,8 @@ import TextLink from "../fields/TextLink.tsx";
 import { ASSUMPTIONS_HELP, ORDERS_HELP, SECTIONS, SECTION_HUES, STREAM_HELP } from "./financialSustainabilityTexts.ts";
 
 /** A Revenue Stream card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
+/** A month's short name, for Begins: "Apr 2025". */
+const BEGINS_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 const STREAM_LABELS = ".financial-stream-grid .business-field-inline > :first-child";
 
 /* The "i" of the blocks that are a Break Even or Revenue tile's whole subject: the tile's dialog heading carries it (Questions 20, section 2). */
@@ -138,7 +140,6 @@ export default function FinancialSustainabilityEditor({
     const stored = asFinancialFoundationValue(financialFoundation);
     const financial = withPlanStart(stored, undefined, derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(legalEntity)], withPlanStart(stored).planStart));
     const start = financial.planStart;
-    const months = planLength(financial);
 
     // (A shared cost split by hours or by revenue: what each Offering uses a month.)
     const lines = consolidateCosts(financial, costSourcesFor(legalEntity, countedCapability(capability), currency, offeringShareWeights(capability.delivery, asBusinessEngagementValue(engagement).demand, page.streams)));
@@ -152,7 +153,7 @@ export default function FinancialSustainabilityEditor({
        every figure uses them (withDemand); the page shows them, and
        keeps asking only where there is none. */
     const demand = asBusinessEngagementValue(engagement).demand;
-    const effective = withDemand(page, demand, foundation);
+    const effective = withDemand(page, demand, foundation, openingDate);
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings
@@ -418,10 +419,12 @@ export default function FinancialSustainabilityEditor({
         const stream: RevenueStreamValue = {
             ...entry.stream,
             frequency: chargeOf(entry.stream.frequency, offeringSays.charged) as RevenueStreamValue["frequency"],
-            unit: entry.stream.unit || offeringSays.unit || "",
+            // (Per: one the Offering's answers leave (O3, O1), the saved one where it is among them, else their first: withDemand reads it so.)
+            unit: offeringSays.units && !offeringSays.units.includes(entry.stream.unit) ? offeringSays.units[0] : entry.stream.unit || offeringSays.unit || "",
             paymentDelay: entry.stream.paymentDelay || offeringSays.paymentDelay || ""
         };
         const charges = chargesAllowed(offeringSays.charged);
+        const unitsFor = offeringSays.units ?? revenueUnitsFor(stream.frequency);
         const fromDemand = demandResult(demand[stream.offeringId], demand);
         const allocation = deliveryAllocation(capability.delivery[stream.offeringId]);
         const founderIds = new Set(capability.founders.map(founder => founder.id));
@@ -529,8 +532,9 @@ export default function FinancialSustainabilityEditor({
                         ],
                         options.length > 0,
                         () => { const patch = raisedStream(stream); if (patch) changeStream(stream.id, patch); })}
-                    {/* (PER FOLLOWS CHARGED, U1: only the units a price charged this way can be per.) */}
-                    {listPicker("Per", what + " unit", revenueUnitsFor(stream.frequency), revenueUnitsFor(stream.frequency).includes(stream.unit) ? stream.unit : "",
+                    {/* (PER FOLLOWS CHARGED, U1: only the units a price charged this way can be per; and FOLLOWS THE OFFERING (owner, 2026-12-16 17:12 UTC: "the revenue
+                        stream cards requires already given information"): only those its terms and form leave, one a record.) */}
+                    {listPicker("Per", what + " unit", unitsFor, unitsFor.includes(stream.unit) ? stream.unit : "",
                         (next) => changeStream(stream.id, { unit: next }), "Unit", undefined, true)}
 
                     {stream.unit === "Other" && textInput("Unit Name", what + " unit, named", stream.unitOther,
@@ -782,15 +786,24 @@ export default function FinancialSustainabilityEditor({
                     <>
                 <div className="financial-inline-grid financial-stream-grid">
 
-                    <PlanMonthField
-                        label="Begins"
-                        value={stream.start}
-                        planStart={start}
-                        planMonths={months}
-                        disabled={disabled || stream.development === "detailed"}
-                        onChange={(next) => changeStream(stream.id, { start: next })}
-                        inline
-                    />
+                    {/* (BEGINS IS A RECORD (Questions 20, 15.7; owner, 2026-12-16 17:30 UTC, his card "Record, Ready From sets later starts"): the plan's first month
+                        for an Offering on sale now, else its Ready From on Sales Forecast, changed there.) */}
+                    <CardBody parts={[{ field: "Begins", info: [
+                        "The month its sales begin, never typed here: the plan's first month for an Offering on sale now (Can your customers buy it today?, on its Offering card), else the month it is ready, its Ready From on Sales Forecast."
+                    ], inline: true, by: "business", control: <>
+                        <span className="financial-derived">
+                            {(() => { const begins = effective.streams.find(other => other.id === stream.id)?.start; const at = begins && begins.month && begins.year ? begins : start; return BEGINS_MONTHS[Number(at.month) - 1] + " " + at.year; })()}
+                            {offeringSays.notReady && onOpenEngagement && (
+                                <TextLink
+                                    type="button"
+                                    className="business-engagement-link financial-cost-link"
+                                    onClick={() => onOpenEngagement(demandPath(stream.offeringId))}
+                                >
+                                    from Sales Forecast
+                                </TextLink>
+                            )}
+                        </span>
+                    </> }]} />
 
                     {/* (WHEN THEY PAY HAS ONE OWNER, the Offering's O3t: where it is answered this is its record, one option, read only; owner, 2026-11-16.) */}
                     {listPicker("Customer Pays", what + " payment timing",
