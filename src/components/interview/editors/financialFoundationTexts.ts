@@ -49,8 +49,8 @@ export const SECTIONS = {
     costs: {
         title: "Costs",
         instructions: [
-            // (It names every part of the dialog (owner, 2026-12-16: "be careful with the help text"): the launch budget, the running costs, the largest, how they are shared, each Offering's cost.)
-            "Read the Launch budget, the Running costs a month and both by group, the Largest expenses, how the running costs are shared, and the Cost of each Offering.",
+            // (Its purpose only, no list of what the dialog shows (owner, 2026-12-16 20:03 UTC+2; Interface 9 s3.7 item 5).)
+            "See what launching and running the organisation costs, and where it could cost less.",
             "The costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan."
         ],
         info: [
@@ -83,8 +83,7 @@ export const SECTIONS = {
         title: "Capital & Funding",
         instructions: [
             // (How certain, when it arrives and what it obliges are the card's Status, When It Arrives and Loan Terms or Equity, each with its own "i": owner, 2026-12-16; Interface 9 s3.7.)
-            "Read the Total Funding Need, and record the money that covers it under Founders' Capital, External and Other.",
-            "Where they apply, What Funders Check and Funding You Can Apply For follow."
+            "Identify where the money will come from."
         ],
         info: [
             DEFINITIONS.capital,

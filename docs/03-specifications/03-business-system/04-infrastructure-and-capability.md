@@ -4,7 +4,7 @@ Status: **specification**, written 2026-09-27. It says what the page asks and sh
 
 > **3. Business System — Section 3, the page Infrastructure & Capability (the second of three pages).** It reads Customer Engagement (Section 2); the Financials' Costs (Section 5) read its costs.
 
-The page records the founders, and the resources, activities, partners and suppliers the organisation needs to **establish, operate and deliver**. It has two cards of four tiles each; each card's "i" names every one of its tiles (owner, 2026-12-16: "be careful with the help text"; checked by `src/pages/Conversation.test.tsx`).
+The page records the founders, and the resources, activities, partners and suppliers the organisation needs to **establish, operate and deliver**. It has two cards of four tiles each; each card's "i" gives its purpose and lists none of its tiles (owner, 2026-12-16 20:03 UTC+2; Interface 9 s3.7 item 5; checked by `src/pages/Conversation.test.tsx`).
 
 | Card | Tiles |
 |---|---|

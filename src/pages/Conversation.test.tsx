@@ -426,21 +426,18 @@ describe("3. Infrastructure & Capability: each title's guidance is its 'i'", () 
         expect(document.querySelector(".card-title-row .label-arrow")).toBeNull();
         fireEvent.click(note);
         // (One point since 2026-12-16 (Interface 9 s3.7): the page's own, what it records.)
-        expect(screen.getByRole("dialog", { name: "Infrastructure" }).textContent).toMatch(/Record the founders, and the resources/);
-        // (Each card's "i" names every tile the card holds, Founders first (owner, 2026-12-16: "be careful with the help text"; Interface 9 s3.7): a tile added
-        // or renamed fails here until its card's "i" says it.)
+        expect(screen.getByRole("dialog", { name: "Infrastructure" }).textContent).toMatch(/Record what the organisation itself needs to set up and run/);
+        // (Each card's "i" gives its purpose and lists none of its tiles, which are on screen (owner, 2026-12-16 20:03 UTC+2: "No need to repeat the same
+        // information ... you should never do that!"; Interface 9 s3.7 item 5): a list of tile names fails here.)
         for (const [card, name] of [["capability-infrastructure", "Infrastructure"], ["capability-offering-capability", "Offering's Capability"]] as const) {
             const tiles = [...document.querySelectorAll(`[data-anchor="${card}"] .section-tile-slot .section-tile-title`)].map(node => (node.textContent ?? "").trim()).filter(Boolean);
-            expect(tiles.length).toBeGreaterThan(0);
+            expect(tiles.length).toBeGreaterThan(1);
             if (!screen.queryByRole("dialog", { name })) {
                 fireEvent.click(screen.getByRole("button", { name: name + ": what this means" }));
             }
             const words = (screen.getByRole("dialog", { name }).textContent ?? "").toLowerCase();
-            for (const tile of tiles) {
-                for (const word of tile.toLowerCase().split(/[^a-z']+/).filter(word => word.length > 3)) {
-                    expect(words, name + " names " + tile).toContain(word);
-                }
-            }
+            const named = tiles.filter(tile => words.includes(tile.toLowerCase()));
+            expect(named, name + " lists its tiles").toEqual([]);
             fireEvent.keyDown(document, { key: "Escape" });
         }
         page.unmount();

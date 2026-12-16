@@ -23,10 +23,10 @@ export const SECTIONS = {
     infrastructure: {
         instructions: [
             // (Each "i" on the part it explains (owner, 2026-12-16; Interface 9 s3.7): what each resource needs is its Status's "i", an activity's Responsible explains itself.)
-            // (It names every tile of the card, Founders first, as the card shows them (owner, 2026-12-16 18:26 UTC+2: "be careful with the help text"); checked by BusinessCapabilityEditor.test.tsx.)
-            "Record the founders, and the resources, activities, partners and suppliers the organisation needs to establish and operate."
+            // (Its purpose only: the tiles are on screen, so the "i" does not list them (owner, 2026-12-16 20:03 UTC+2; Interface 9 s3.7 item 5).)
+            "Record what the organisation itself needs to set up and run, whatever it sells."
         ],
-        resources: ["Record what the organisation needs to operate, by category: Workspace, Utilities, Workstation, Equipment, Vehicles, Digital Infrastructure, Materials & Inventory, Documents & Rights and Human Resources."],
+        resources: ["Record what the organisation needs to operate, by category."],
         responsibilities: ["Every card this founder works on, as a Team member, or answers for, as its Responsible (marked). The list builds itself from those cards."],
         activities: [
             "Add activities directly or create them from resources marked Activity."
@@ -38,8 +38,7 @@ export const SECTIONS = {
 
     offering: {
         instructions: [
-            "Record the resources, activities, partners and suppliers each Offering needs on top of the organisation's own infrastructure, and link them to that Offering.",
-            "Set how each Offering is delivered under Capacity & Delivery.",
+            "Record what each Offering needs on top of the organisation's own infrastructure, and link it to that Offering.",
             "Identify opportunities to eliminate, share, obtain for free, or source them at the best value.",
             "Use the results to compare offering options and make better decisions."
         ]

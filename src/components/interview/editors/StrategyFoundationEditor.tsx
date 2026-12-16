@@ -303,14 +303,13 @@ export default function StrategyFoundationEditor({
             "Opportunities and Threats: outside, in your market.",
             "Think of resources, skills, customers, competition and technology."
         ],
-        // (What the Compass holds, and nothing it does not (owner, 2026-12-16: "be careful with the help text"): the Vision's own question and the period's
-        // length are the Vision's and the Strategic Period's "i"s, one owner per fact.)
+        // (Its purpose only (owner, 2026-12-16 20:03 UTC+2; Interface 9 s3.7 item 5): the Vision's own question and the period's length are the Vision's
+        // and the Strategic Period's "i"s, one owner per fact.)
         [
-            "Choose where growth comes from in this period and what its strategy mainly does, then write the Direction: the route towards your Vision.",
+            "Set the route from where the organisation is today towards your Vision.",
             vision.trim()
                 ? inGroup("before", "Your Vision, from Mission & Vision: " + vision.trim())
                 : inGroup("before", "Write your Vision under 1. Identity System → Definition & Purpose → Mission & Vision."),
-            ...(choices?.segments.some(segment => segment.differentiation.length > 0) ? [inGroup("before", "The Points of difference come from each Segment's Differentiation, under its Competitors.")] : []),
             inGroup("before", "The Direction is drafted from your answers while it is empty. It is yours: change it freely.")
         ],
         [

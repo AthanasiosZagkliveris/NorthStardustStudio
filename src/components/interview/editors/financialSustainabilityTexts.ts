@@ -43,7 +43,7 @@ export const SECTIONS = {
         title: "Revenue",
         instructions: [
             // (The card's fields say the rest, each in its own "i": Price, Expected Sales, Begins and Payment, Assumptions; owner, 2026-12-16; Interface 9 s3.7.)
-            "Fill in each Offering's revenue stream; once their figures are in, read the Revenue a month, Break even and Revenue by stream."
+            "Estimate what each Offering will earn and when the organisation breaks even."
         ],
         info: [
             { title: "Revenue", text: "Money generated through the organisation's Offerings." },
