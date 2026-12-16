@@ -1658,10 +1658,11 @@ batches && (
                         );
                     })}
 
-                    {/* PEOPLE WHO SAY THE HOURS THEY CAN GIVE (Questions 19, 14): Staff, Partners and Suppliers on a Delivery card, each a row and bar of their own. */}
+                    {/* PEOPLE WHO SAY THEIR HOURS (Questions 19, 14): Staff (their Working Hours, s4.13), Partners and Suppliers (the hours a month they can give) on a
+                        Delivery card, each a row and bar of their own. */}
                     {[...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers].map(card => {
-                        // (THEIR ACTIVITIES AND TIME OFF TOO (the time budget, T5; Questions 19 s4.12): the hours a month they can give, less a Staff card's Time Off,
-                        // less their ongoing activities' hours, are what the deliveries draw on.)
+                        // (THEIR ACTIVITIES AND TIME OFF TOO (the time budget, T5; Questions 19 s4.12): a Staff card's Working Hours less its Time Off, or the hours a month
+                        // a partner can give, less their ongoing activities' hours, are what the deliveries draw on.)
                         const offShare = timeOffShare((card as { timeOff?: string }).timeOff);
                         const given = (readHours(card.hoursAvailable) ?? 0);
                         const away = given * offShare;
@@ -1683,7 +1684,7 @@ batches && (
                             <div className="delivery-budget" key={card.id}>
                                 <SumSteps
                                     caption={name + "'s month at the expected sales"}
-                                    start={{ words: "Hours available", value: month(given) }}
+                                    start={{ words: "category" in card && card.category === "hr" ? "Working hours" : "Hours available", value: month(given) }}
                                     steps={[
                                         ...(away > 0 ? [{ words: "Weeks off take", value: month(away) }] : []),
                                         ...(busy > 0 ? [{ words: "Activities take", value: month(busy) }] : []),

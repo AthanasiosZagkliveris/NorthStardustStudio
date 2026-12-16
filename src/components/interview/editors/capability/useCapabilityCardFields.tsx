@@ -918,8 +918,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     { shared: extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next })) }
                 ] },
 
-                /* (A Staff card's hours a month they can give: their own row and bar in Capacity & Delivery; Questions 19, 14; owner, 2026-11-17. In the Team section, before the Notes:
-                   owner, 2026-11-19 16:52, 3.5.) */
+                /* (A Staff card's Working Hours and Weeks Off: their own row and bar in Capacity & Delivery; Questions 19, 14 and s4.13; owner, 2026-11-17. In the Team section,
+                   before the Notes: owner, 2026-11-19 16:52, 3.5.) */
                 { section: "team", parts: [
                     /* (LF3, A CLOSE RELATIVE (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: only what no earlier answer says): on a paid Staff card of a business that is not
                        a company -- HSE40: the close relatives' exemption from employers' liability insurance "does not apply to family businesses which are incorporated as
@@ -937,18 +937,21 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         )
                     },
-                    scope === "offering" && slot.category === "hr" && {
-                        field: "Hours a month they can give", by: "business", keyLabel: "Hours a month they can give", side: true,
-                        // (The staff proposal, change 4 (owner, 2026-12-15 13:10 UTC+2): the hours that deliver, so holidays and an apprentice's training stay out.)
+                    /* (WORKING HOURS (the merged time plan, D2 and D3; owner, 2026-12-16 11:00 UTC+2, "Do what is the best"; Questions 19 s4.13): every Staff card,
+                       the Delivery Team's and the Admin Team's, says the hours a month the person is paid to work. Weeks Off and their ongoing activities come
+                       out of them first; what is left delivers their part of each sale. Stored as `hoursAvailable`, so a saved "Hours a month they can give" reads
+                       as Working Hours and no figure moves. A Partner's or Supplier's card keeps "Hours a month they can give": their time is bought by the job.) */
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && {
+                        field: "Working Hours", by: "business", keyLabel: "Working Hours", side: true,
                         info: [
-                            "The hours they can give to delivering Offerings a month. Their part of each sale, on the Delivery card, is counted against them from their start date, and their hours share the running costs with the founders'.",
-                            "Leave out an apprentice's off-the-job training: paid working time, at least 187 hours over an apprenticeship, that delivers no sales. Their holidays go under Time Off, below.",
+                            "The hours a month they are paid to work. Their Weeks Off and activities come out first; the rest delivers their part of each sale, from their start date.",
+                            "Add an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.",
                             "Based on: the apprenticeship off-the-job training guidance {ukApprenticeOffTheJob}."
                         ],
                         control: (
                             <NumberCell
  limits={NUMBER_LIMITS.hoursMonth} kind="decimal"
-                                aria-label={"Resource " + number + " hours a month they can give"}
+                                aria-label={"Resource " + number + " working hours a month"}
                                 placeholder="hours"
                                 disabled={disabled}
                                 value={slot.hoursAvailable}
@@ -957,8 +960,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         )
                     },
                     // (TIME OFF (the time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8): the weeks a year away, raised to the country's least paid leave
-                    // when the cell is left -- a Staff card only; a Partner's or Supplier's own leave is theirs.)
-                    scope === "offering" && slot.category === "hr" && (() => {
+                    // when the cell is left -- every Staff card, the Admin Team's too (D3); a Partner's or Supplier's own leave is theirs.)
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && (() => {
                         const least = leastTimeOffWeeks(asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate());
                         const figure = legalFigure("annual-leave-least", asLegalEntityValue(legalEntity).organisation.country);
                         return {

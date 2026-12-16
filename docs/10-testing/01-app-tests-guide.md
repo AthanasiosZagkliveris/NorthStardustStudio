@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,640 tests in 256 files.**
+**2,641 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,098 | 114 |
+| [Screens](#screens-every-test) | 1,099 | 114 |
 | [Business rules](#business-rules-every-test) | 1,058 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,098 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+114 files, 1,099 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -685,7 +685,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 268 tests)
+### src/components/interview/editors/capability/ (23 files, 269 tests)
 
 #### activities.test.tsx (12)
 
@@ -1111,11 +1111,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-#### timeOff.test.tsx (2)
+#### timeOff.test.tsx (3)
 
-- **Time Off, weeks a year** (2)
+- **Time Off, weeks a year** (3)
   - keeps what a founder types, even under an employee's least
   - raises a Staff card's to the country's least when the cell is left, and keeps one above it
+  - asks an Admin Team card its Working Hours and Weeks Off, the saved hours read as Working Hours
 
 ### src/components/interview/editors/engagement/ (2 files, 25 tests)
 

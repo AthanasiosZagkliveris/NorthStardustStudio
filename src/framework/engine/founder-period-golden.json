@@ -1,10 +1,10 @@
 {
   "lumen": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 160 | 123 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 160 | 119 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Payroll and HR for the studio weaver; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecast": "c362f20a26953:15026",
-    "plan": "17af5b9e8f1c07:151382",
-    "exported": "57d6c1262f0ad:54004",
-    "planSettings": "d86fad11e7512:151378",
+    "plan": "15475f56175f80:151447",
+    "exported": "dbb8688027e10:54132",
+    "planSettings": "18dbf64392634f:151443",
     "forecastSettings": "22518f6c3791f:16371"
   },
   "quillfield": {
@@ -16,7 +16,7 @@
     "forecastSettings": "152f47efc174e0:11165"
   },
   "lumen-weekly": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 38 | 19 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 38 | 0 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 38 | 13 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 38 | 19 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 38 | 0 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 38 | 9 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Payroll and HR for the studio weaver; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecastShape": "7f6ce129b3ecc:6268",
     "forecastNumbers": [
       0,
@@ -2254,7 +2254,7 @@
       0,
       0
     ],
-    "planShape": "1e805852fd640f:148098",
+    "planShape": "c7ad7b12792a9:148171",
     "planNumbers": [
       64,
       2,
@@ -2499,7 +2499,7 @@
       30,
       712345,
       360,
-      33,
+      29,
       19,
       0,
       19,
@@ -2510,9 +2510,9 @@
       0,
       24,
       2027,
-      13,
+      9,
       0,
-      13,
+      9,
       12,
       2027,
       2025,
@@ -15665,7 +15665,7 @@
       4,
       5
     ],
-    "exportedShape": "44c3e2a9435e7:52741",
+    "exportedShape": "1d41ab11637f00:52877",
     "exportedNumbers": [
       3,
       1,
@@ -15888,7 +15888,7 @@
       0,
       2034,
       38,
-      13,
+      9,
       500,
       1,
       38,
@@ -16013,7 +16013,7 @@
       1.69,
       2.1,
       125,
-      33,
+      29,
       1.25,
       0.5,
       1.25,
@@ -16109,7 +16109,7 @@
       66187,
       2025,
       2025,
-      33,
+      29,
       19,
       0,
       19,
@@ -16120,9 +16120,9 @@
       0,
       24,
       2027,
-      13,
+      9,
       0,
-      13,
+      9,
       12,
       2027,
       2025,

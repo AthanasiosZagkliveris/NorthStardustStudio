@@ -4738,6 +4738,28 @@
                     }
                   },
                   {
+                    "id": "activity-lm-payroll-hr",
+                    "category": "operational",
+                    "name": "Payroll and HR for the studio weaver",
+                    "description": "Monthly payroll through Xero, holiday records and the weaver's check-ins.",
+                    "performerIds": [
+                      "founder-3fhkh0cm"
+                    ],
+                    "responsibleId": "founder-3fhkh0cm",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "startDate": "2027-01-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3fhkh0cm": "4"
+                    }
+                  },
+                  {
                     "id": "activity-1t2mxo8g",
                     "category": "operational",
                     "name": "Set up Product photography",

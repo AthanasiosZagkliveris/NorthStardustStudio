@@ -129,7 +129,7 @@ export const DELIVERY_HELP = {
     /** What one sale uses, and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2). */
     limit: [
         { title: "Formula", text: "Sales a month it allows = What it can give a month ÷ What one sale uses" },
-        "Each resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.",
+        "Each resource one sale uses, on its own: the founders' delivery hours, a staff member's working hours or a partner's hours a month, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.",
         "Use the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.",
         { title: "Based on", source: SOURCES.throughputConstraints }
     ] as InfoPoint[]
