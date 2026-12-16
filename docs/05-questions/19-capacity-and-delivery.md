@@ -195,6 +195,7 @@ From the Five-Step Proposal "Time budget for each person", changes T4 and T5.
 - **T4, the Links list:** each activity line of a founder's Links (their Responsibilities) ends with that founder's hours on it, in the muted ink: "20 hours a month", or "30 hours in all" for one with an End date.
 - **T5, partners and staff:** the hours a month a Staff, Partner or Supplier card can give are counted less a Staff card's Time Off and less their ongoing activities' hours, wherever the deliveries draw on them: their month in Capacity & Delivery (the sum gains "Time Off takes" and "Activities take"), "Limited by <name>" on a Delivery card, and the capacity check behind Expected Sales.
 - Checks: `founders.test.tsx` (the hours' style), the example page snapshots.
+- **The examples' dated activities** carry their hours in all (T6): Lumen, e.g. Weave the first collection, Maya 120 and Priya 40; Run first workshops, Maya 24 and Priya 12. Quillfield, e.g. Build component library, Jordan 60; Launch the website with booking, 20. They show month by month in the time budget.
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

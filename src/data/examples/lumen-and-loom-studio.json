@@ -4763,7 +4763,10 @@
                     "endDate": "2025-02-20",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3fhkh0cm": "4"
+                    }
                   },
                   {
                     "id": "activity-mo6e4wzz",
@@ -4788,7 +4791,10 @@
                         "units": ""
                       }
                     ],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3fhkh0cm": "8"
+                    }
                   },
                   {
                     "id": "activity-lm-bookkeeping",
@@ -4836,7 +4842,11 @@
                         "units": "1"
                       }
                     ],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "6",
+                      "founder-z2jgpf8v": "10"
+                    }
                   },
                   {
                     "id": "activity-lm-studio-admin",
@@ -6144,7 +6154,10 @@
                   "endDate": "2025-04-16",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "6"
+                  }
                 },
                 {
                   "id": "activity-3ukis4h4",
@@ -6174,7 +6187,10 @@
                       "units": "1"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "12"
+                  }
                 },
                 {
                   "id": "activity-l7ai37v1",
@@ -6205,7 +6221,11 @@
                       "units": "1"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "120",
+                    "founder-3fhkh0cm": "40"
+                  }
                 },
                 {
                   "id": "activity-qog9c2zr",
@@ -6234,6 +6254,9 @@
                   ],
                   "performerPeople": {
                     "partner-3w37yf3a": "1"
+                  },
+                  "hours": {
+                    "founder-3aux8uyh": "10"
                   }
                 },
                 {
@@ -6255,7 +6278,10 @@
                   "endDate": "2025-06-18",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "24"
+                  }
                 },
                 {
                   "id": "activity-4etvpuzs",
@@ -6281,7 +6307,10 @@
                     "~basis": "own"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "40"
+                  }
                 },
                 {
                   "id": "activity-l76pgijh",
@@ -6312,7 +6341,11 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "30",
+                    "founder-3aux8uyh": "10"
+                  }
                 },
                 {
                   "id": "activity-ejrjabpw",
@@ -6368,7 +6401,11 @@
                       "units": "25"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "8",
+                    "founder-3fhkh0cm": "6"
+                  }
                 },
                 {
                   "id": "activity-1p999t4p",
@@ -6400,7 +6437,11 @@
                       "units": "1"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3aux8uyh": "24",
+                    "founder-3fhkh0cm": "12"
+                  }
                 },
                 {
                   "id": "activity-gaw5cbvf",
@@ -6425,7 +6466,10 @@
                     "offering-vhtapa3v": "50"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-3fhkh0cm": "16"
+                  }
                 },
                 {
                   "id": "activity-lm-yarns-samples",
