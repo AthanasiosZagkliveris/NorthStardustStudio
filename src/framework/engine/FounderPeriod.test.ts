@@ -254,6 +254,7 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, the Plan's capacity verdict reads every limit (K5): Lumen's names its 8-shaft floor looms, about 6 a month against 22. Words only: written again.
     2026-12-16, equipment wear in the full cost (P2): depreciation and amortisation join the running costs, an asset of one Offering carried by it (Lumen +£136 a
     month). WRITE_GOLDEN=all: written again.
+    2026-12-16, Per follows Charged (U1, U2): Subscription and Licence read as Client, so Quillfield's competitor range reads "per client a year" (words only).
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
