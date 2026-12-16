@@ -17,6 +17,9 @@ import ChannelResourceTable from "../ChannelResourceTable.tsx";
 import { buildChannelResourceTable } from "../../../../framework/engine/channels/ChannelResourceTable.ts";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import TextLink from "../../fields/TextLink.tsx";
+import SourceNote from "../../fields/SourceNote.tsx";
+import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
+import { DEMAND_SOURCES } from "../../../../framework/engine/DemandCapacity.ts";
 import { SECTIONS, ALL_OFFERINGS_LABEL, STAGE_LABELS, NOTHING_RECORDED, RelativeQuestion, relativeInformation, relativeInformationFor, channelNameOptions, stageOptionsFor, stageIsUsual } from "../BusinessEngagementModel.ts";
 
 import type { useEngagementState } from "./useEngagementState.tsx";
@@ -27,6 +30,31 @@ type Earlier = ReturnType<typeof useEngagementState>;
 export function useEngagementChannelBoxes(earlier: Earlier) {
 
     const { identity, feeBand, cards, channelActions, channelCategoryFoldKey, channelResources, collapsed, currency, disabled, engagement, folds, isolatingSegment, noPhysical, offeringsOfMadeCards, onOpenCapability, onOpenFoundation, openAction, relatedStages, segmentOf, segments, setLit, toggle, updateChannel, updateSegment } = earlier;
+
+    /*
+        WHERE A CHANNEL'S CUSTOMERS ARE COUNTED (B1, approved 2026-12-15; Questions 17 s7.5): under a subchannel card's Offerings, each Customer Source of the Sales
+        Forecast that names it, "Homeware Collection, Visitors", a link that opens that source's card; a channel no source names says it brings no counted sales.
+    */
+    function countedIn(segmentId: string, channelId: string, offerings: readonly { id: string; label: string }[]): ReactNode {
+        const places = offerings.flatMap(offering => (engagement.demand[offering.id]?.sources ?? [])
+            .filter(source => source.channelId === channelId || (source.channelIds ?? []).includes(channelId))
+            .map(source => ({ offering, source, kind: (source.type === "other" && source.name) || source.group || (DEMAND_SOURCES.find(entry => entry.id === source.type)?.label ?? "Customer Source") })));
+        const open = (offeringId: string, sourceId: string) => {
+            document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: segmentId + ":demand", box: "open" } }));
+            window.setTimeout(() => document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: segmentId + ":dem:" + offeringId, card: "dems:" + offeringId + "|" + sourceId } })), 300);
+        };
+        if (places.length === 0) {
+            return <SourceNote>Not counted in any Sales Forecast.</SourceNote>;
+        }
+        // (A line each, as a sum reads one step a line: Design 2 s16, "Reading for everyone".)
+        return places.map(({ offering, source, kind }) => (
+            <SourceNote key={offering.id + source.id}>
+                {"Counted in "}
+                <TextLink className="business-engagement-link" onClick={() => open(offering.id, source.id)}>{offering.label + ", " + kind}</TextLink>
+                {"."}
+            </SourceNote>
+        ));
+    }
 
     /** The card on Page 1 with this id, and the Segment it is in. */
     function foundationPath(id: string): string[] {
@@ -991,6 +1019,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                     : sub !== undefined
                                                         // A channel's CARD lists its Offerings as tick boxes (a set, not one value): "All Offerings" first -- one choice for the lot --, then each Offering; at least one stays ticked.
                                                         ? (
+                                                            <>
                                                             <BusinessTicks
                                                                 name={"Offerings of Subchannel " + number}
                                                                 disabled={disabled}
@@ -1040,6 +1069,8 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                     }
                                                                 }}
                                                             />
+                                                            {countedIn(segment.id, channel.id, offeringOptions)}
+                                                            </>
                                                         )
                                                         : offeringRows.map((offeringId, index) => (
 
@@ -1256,7 +1287,12 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                    for, then by what
                                                                    this channel already
                                                                    uses. */
-                                                                options={stageOptionsFor(
+                                                                /* (THE SAME LOOK ON EVERY CARD (B7, approved 2026-12-15): in a subchannel's card a stage
+                                                                   that holds actions is a plain record with its x, as a stage with no other to take
+                                                                   already is; a stage just added, still empty, keeps its picker until it is used.) */
+                                                                options={sub !== undefined && stageId !== "" && ((channel.actionIds[stageId]?.length ?? 0) > 0 || (channel.actions[stageId]?.length ?? 0) > 0)
+                                                                    ? [STAGE_LABELS[stageId] ?? stageId]
+                                                                    : stageOptionsFor(
                                                                     channel.category, channel
                                                                 )
                                                                     .filter(stage =>
