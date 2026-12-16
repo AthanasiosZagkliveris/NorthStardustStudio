@@ -43,6 +43,7 @@ import { effectiveProfileAnswers } from "../../../../framework/engine/answers/Ef
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
+import { OfferingInfo } from "../OfferingInfo.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
@@ -1137,6 +1138,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 kind="Offering"
                 number={index + 1}
                 name={offering.label}
+                nameInfo={<OfferingInfo name={offering.label} offering={businessFoundationSegments(foundation).flatMap(segment => segment.offerings).find(entry => entry.id === offering.id)} />}
                 ariaPrefix="Delivery"
                 open
                 disabled={disabled}

@@ -671,7 +671,10 @@ and Business Foundation's lower sections keep their own page layouts.
 - **An "i"** follows its words' last word at 6px (`--info-gap`, one rule for every "i"), on that line's centre
   (glued to the last word, `.info-note-glue`); after a badge, on the
   badge's centre. A label that ends in a colon keeps its "i" before the colon, "Limited by (i):" (owner, 2026-12-15, Delivery's Results: "The i before
-  the colon"; InfoText, test "keeps a label's i before its colon").
+  the colon"; InfoText, test "keeps a label's i before its colon"). **An Offering's floated card names what the Offering is** (owner, 2026-12-15: "All the offering floated cards, in the delivery, cost and
+  revenue, should have an i next to their names"): its name carries an "i" (BusinessCard `nameInfo`, NameCell `info`, OfferingInfo) opening what Foundation &
+  Engagement records of it, Content & Scope, Purchase & Delivery and Support & Communication, as the Journey table's Offering does; with nothing recorded, no
+  "i" (test OfferingInfo.test.tsx).
 - **A warning is a red "!" in the "i"'s place** (owner, 2026-12-14): the same control, size and press area as the "i", drawn in the danger tokens; it opens its note as an "i" does (Interface 9 s7). `.info-note-warning` in 12-info-note.css.
 - **An "i" is one size on every screen, as the other marks are** (owner, 2026-12-13: "make them smaller to fit the body text, but keep the reaction space
   as it is", then "If the other controls do not change size per device, then, just adjust the i, and use that one everywhere"): a 16px circle (`--info-disc`,

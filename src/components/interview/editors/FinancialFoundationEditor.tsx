@@ -44,6 +44,7 @@ import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, FUNDING_STATUS_NOTE, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
+import { OfferingInfo } from "./OfferingInfo.tsx";
 
 /** A funding source card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 const FUNDING_LABELS = ".business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child";
@@ -361,6 +362,7 @@ export default function FinancialFoundationEditor({
                     anchor={id}
                     number={at + 1}
                     name={offerings.find(entry => entry.id === row.offeringId)?.label ?? "Unnamed Offering"}
+                    nameInfo={<OfferingInfo name={offerings.find(entry => entry.id === row.offeringId)?.label ?? "Unnamed Offering"} offering={businessFoundationSegments(foundation).flatMap(segment => segment.offerings).find(entry => entry.id === row.offeringId)} />}
                     open
                     disabled={disabled}
                 >

@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,645 tests in 257 files.**
+**2,647 tests in 258 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,099 | 114 |
+| [Screens](#screens-every-test) | 1,101 | 115 |
 | [Business rules](#business-rules-every-test) | 1,062 | 87 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,099 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+115 files, 1,101 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 254 tests)
+### src/components/interview/editors/ (21 files, 256 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -605,6 +605,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the founders' ownership as the person reads it (owner, 2026-12-08: three equal owners show 33.33% and make 100%)** (2)
   - reads equal shares typed to 2 decimals as the whole
   - keeps a total that is really short or over
+
+#### OfferingInfo.test.tsx (2)
+
+- **An Offering's "i" beside its name (owner, 2026-12-15)** (2)
+  - glues the i to the shown name and opens what Foundation & Engagement records of the Offering
+  - draws no i for an Offering with nothing recorded
 
 #### OpeningDate.test.tsx (11)
 
