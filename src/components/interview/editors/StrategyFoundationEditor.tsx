@@ -306,7 +306,7 @@ export default function StrategyFoundationEditor({
         // (What the Compass holds, and nothing it does not (owner, 2026-12-16: "be careful with the help text"): the Vision's own question and the period's
         // length are the Vision's and the Strategic Period's "i"s, one owner per fact.)
         [
-            "The route towards your Vision for this Strategic Period: where growth comes from, what the strategy mainly does, and the Direction it sets.",
+            "Choose where growth comes from in this period and what its strategy mainly does, then write the Direction: the route towards your Vision.",
             vision.trim()
                 ? inGroup("before", "Your Vision, from Mission & Vision: " + vision.trim())
                 : inGroup("before", "Write your Vision under 1. Identity System → Definition & Purpose → Mission & Vision."),

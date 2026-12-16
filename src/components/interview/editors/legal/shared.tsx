@@ -329,7 +329,7 @@ export const INFO = {
 
     /** The Registrations & Expenses dialog's own "i": both its sub tiles, then the expenses' points (owner, 2026-12-16: "be careful with the help text"). */
     registrationsAndExpenses: [
-        "The registration and tax numbers, any other requirement the law sets, and what it costs to register and keep registered: filing, renewal and agent fees.",
+        "Under Registrations, record the registration and tax numbers and any other legal requirement; under Expenses, what they cost: filing, renewal and agent fees.",
         "Each expense is linked to one registration or requirement.",
         // (A part further on: Infrastructure & Capability is the page after this one; Interface 9 s8.)
         inGroup("after", "Licences, insurance and certificates for an offering are recorded in Documents & Rights, on Infrastructure & Capability.")
@@ -337,7 +337,7 @@ export const INFO = {
 
     /** The organisation's own "i": what its dialog holds, then where to begin. */
     organisation: [
-        "What the organisation is: its name, where it is and the public holidays it keeps, its legal form, its dates and what it does.",
+        "Record the organisation's name, country and address, its Public Holidays, Legal Form, Opening Date, Registration Date where it has one, and Activities.",
         "Choose the country first: the legal forms, the registry and the activity codes follow it."
     ],
 
