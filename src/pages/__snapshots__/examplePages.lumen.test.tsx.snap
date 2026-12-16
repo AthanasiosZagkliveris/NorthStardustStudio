@@ -106,7 +106,7 @@ exports[`Lumen & Loom Studio > Business System › 1. Foundation > tile segment-
 `;
 
 exports[`Lumen & Loom Studio > Business System › 1. Foundation > tile segment-8lu427u5:demand 1`] = `
-"Sales ForecastSales ForecastiBack1. Homeware Collection10 a monthVisitors2. Weaving Workshops32 a monthSales funnelReferralsBack‹›
+"Sales ForecastSales ForecastiBack1. Homeware Collection10 a monthVisitorsRepeat customers2. Weaving Workshops32 a monthSales funnelReferralsBack‹›
 [fields] "
 `;
 
@@ -141,7 +141,7 @@ exports[`Lumen & Loom Studio > Business System › 1. Foundation > tile segment-
 `;
 
 exports[`Lumen & Loom Studio > Business System › 1. Foundation > tile segment-majxtl1u:demand 1`] = `
-"Sales ForecastSales ForecastiBack1. Bespoke Commissions3 a monthContracts or tendersReferrals2. Trade Collection3 a monthSales funnelVisitorsBack‹›
+"Sales ForecastSales ForecastiBack1. Bespoke Commissions3 a monthContracts or tendersReferralsRepeat customers2. Trade Collection3 a monthSales funnelVisitorsBack‹›
 [fields] "
 `;
 
@@ -181,7 +181,7 @@ exports[`Lumen & Loom Studio > Business System › 2. Customer Engagement > tile
 `;
 
 exports[`Lumen & Loom Studio > Business System › 2. Customer Engagement > tile segment-8lu427u5:demand 1`] = `
-"Sales ForecastSales ForecastiBack1. Homeware Collection10 a monthVisitors2. Weaving Workshops32 a monthSales funnelReferralsBack‹›
+"Sales ForecastSales ForecastiBack1. Homeware Collection10 a monthVisitorsRepeat customers2. Weaving Workshops32 a monthSales funnelReferralsBack‹›
 [fields] "
 `;
 
@@ -216,7 +216,7 @@ exports[`Lumen & Loom Studio > Business System › 2. Customer Engagement > tile
 `;
 
 exports[`Lumen & Loom Studio > Business System › 2. Customer Engagement > tile segment-majxtl1u:demand 1`] = `
-"Sales ForecastSales ForecastiBack1. Bespoke Commissions3 a monthContracts or tendersReferrals2. Trade Collection3 a monthSales funnelVisitorsBack‹›
+"Sales ForecastSales ForecastiBack1. Bespoke Commissions3 a monthContracts or tendersReferralsRepeat customers2. Trade Collection3 a monthSales funnelVisitorsBack‹›
 [fields] "
 `;
 
@@ -296,7 +296,7 @@ exports[`Lumen & Loom Studio > Business System › 3. Infrastructure & Capabilit
 `;
 
 exports[`Lumen & Loom Studio > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile financial-costs 1`] = `
-"CostsCostsiBackA summary of the costs recorded on the Legal Entity, the Founders and Infrastructure & Capability. Nothing is typed here: a cost is changed where it was recorded.Launch budgeti£279£307 to raise before the opening, with the contingencyRunning costs a monthi£7,963Launch costs by groupiCostAmountShareStartup Expense£27097%Pre-Operating Expense£93%Total£279100%Running costs by groupiCostA monthShareStaff and subcontractors£6,10277%Premises, power and insurance£1,46018%Phone, office and software£2263%Professional fees£1502%Advertising and marketing£16under 1%Other business expenses£9under 1%Total£7,963100%Largest expensesiLandlord – Maker Yard: £1,250 a monthLandlord – Maker Yard: service charge: £180 a monthAccountant – Hale & Co: £150 a monthCost of each OfferingRunning costs sharedi: £17 a delivery hour1. Homeware CollectionFull cost £1642. Weaving WorkshopsFull cost £363. Bespoke CommissionsFull cost £1,7414. Trade CollectionFull cost £130From Settings:Opening Date: 01/04/2025Capitalisation limit: £500Startup contingency: 10%Operational contingency: 4%Target reserve: 3 monthsBack‹›
+"CostsCostsiBackA summary of the costs recorded on the Legal Entity, the Founders and Infrastructure & Capability. Nothing is typed here: a cost is changed where it was recorded.Launch budgeti£279£307 to raise before the opening, with the contingencyRunning costs a monthi£7,963Launch costs by groupiCostAmountShareStartup Expense£27097%Pre-Operating Expense£93%Total£279100%Running costs by groupiCostA monthShareStaff and subcontractors£6,10277%Premises, power and insurance£1,46018%Phone, office and software£2263%Professional fees£1502%Advertising and marketing£16under 1%Other business expenses£9under 1%Total£7,963100%Largest expensesiLandlord – Maker Yard: £1,250 a monthLandlord – Maker Yard: service charge: £180 a monthAccountant – Hale & Co: £150 a monthCost of each OfferingRunning costs sharedi: £17 a delivery hour1. Homeware CollectionFull cost £1662. Weaving WorkshopsFull cost £363. Bespoke CommissionsFull cost £1,7614. Trade CollectionFull cost £130From Settings:Opening Date: 01/04/2025Capitalisation limit: £500Startup contingency: 10%Operational contingency: 4%Target reserve: 3 monthsBack‹›
 [fields] "
 `;
 
@@ -311,17 +311,17 @@ exports[`Lumen & Loom Studio > Business System › 4. Revenue & Pricing MM/YY - 
 `;
 
 exports[`Lumen & Loom Studio > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
-"Revenue StreamsRevenue StreamsiBack1. Homeware Collection£225 / ProductPer saleMargin 28%2. Weaving Workshops£75 / ParticipantPer saleMargin 52%3. Bespoke Commissions£2,800 / ProjectPer projectMargin 38%4. Trade Collection£132 / ProductPer saleMargin 2%Revenue a monthi£16,620Break eveniDec 2025Break even with a fair payiDec 2025Revenue by streamiRevenue StreamA monthShareBespoke Commissions£8,40051%Homeware Collection£5,02830%Weaving Workshops£2,40014%Trade Collection£7925%Total£16,620100%Back‹›
+"Revenue StreamsRevenue StreamsiBack1. Homeware Collection£225 / ProductPer saleMargin 27%2. Weaving Workshops£75 / ParticipantPer saleMargin 52%3. Bespoke Commissions£2,800 / ProjectPer projectMargin 37%4. Trade Collection£132 / ProductPer saleMargin 2%Revenue a monthi£16,620Break eveniDec 2025Break even with a fair payiDec 2025Revenue by streamiRevenue StreamA monthShareBespoke Commissions£8,40051%Homeware Collection£5,02830%Weaving Workshops£2,40014%Trade Collection£7925%Total£16,620100%Back‹›
 [fields] "
 `;
 
 exports[`Lumen & Loom Studio > Business System › 4. Revenue & Pricing MM/YY - MM/YY 1`] = `
-"TilesLumen & Loom Studio…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsHomeware Collection £164Weaving Workshops £36Bespoke Commissions £1,741Trade Collection £130Revenue StreamsHomeware Collection £225 / ProductWeaving Workshops £75 / ParticipantBespoke Commissions £2,800 / ProjectTrade Collection £132 / ProductFundingFunding Gap £17,711Total Funding Need £63,711Survival BudgetMaya Chen £1,275 a monthOliver Grant £1,003 a monthPriya Shah £550 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesLumen & Loom Studio…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsHomeware Collection £166Weaving Workshops £36Bespoke Commissions £1,761Trade Collection £130Revenue StreamsHomeware Collection £225 / ProductWeaving Workshops £75 / ParticipantBespoke Commissions £2,800 / ProjectTrade Collection £132 / ProductFundingFunding Gap £17,711Total Funding Need £63,711Survival BudgetMaya Chen £1,275 a monthOliver Grant £1,003 a monthPriya Shah £550 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 
 exports[`Lumen & Loom Studio > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile financial-costs 1`] = `
-"CostsCostsiBackA summary of the costs recorded on the Legal Entity, the Founders and Infrastructure & Capability. Nothing is typed here: a cost is changed where it was recorded.Launch budgeti£279£307 to raise before the opening, with the contingencyRunning costs a monthi£7,963Launch costs by groupiCostAmountShareStartup Expense£27097%Pre-Operating Expense£93%Total£279100%Running costs by groupiCostA monthShareStaff and subcontractors£6,10277%Premises, power and insurance£1,46018%Phone, office and software£2263%Professional fees£1502%Advertising and marketing£16under 1%Other business expenses£9under 1%Total£7,963100%Largest expensesiLandlord – Maker Yard: £1,250 a monthLandlord – Maker Yard: service charge: £180 a monthAccountant – Hale & Co: £150 a monthCost of each OfferingRunning costs sharedi: £17 a delivery hour1. Homeware CollectionFull cost £1642. Weaving WorkshopsFull cost £363. Bespoke CommissionsFull cost £1,7414. Trade CollectionFull cost £130From Settings:Opening Date: 01/04/2025Capitalisation limit: £500Startup contingency: 10%Operational contingency: 4%Target reserve: 3 monthsBack‹›
+"CostsCostsiBackA summary of the costs recorded on the Legal Entity, the Founders and Infrastructure & Capability. Nothing is typed here: a cost is changed where it was recorded.Launch budgeti£279£307 to raise before the opening, with the contingencyRunning costs a monthi£7,963Launch costs by groupiCostAmountShareStartup Expense£27097%Pre-Operating Expense£93%Total£279100%Running costs by groupiCostA monthShareStaff and subcontractors£6,10277%Premises, power and insurance£1,46018%Phone, office and software£2263%Professional fees£1502%Advertising and marketing£16under 1%Other business expenses£9under 1%Total£7,963100%Largest expensesiLandlord – Maker Yard: £1,250 a monthLandlord – Maker Yard: service charge: £180 a monthAccountant – Hale & Co: £150 a monthCost of each OfferingRunning costs sharedi: £17 a delivery hour1. Homeware CollectionFull cost £1662. Weaving WorkshopsFull cost £363. Bespoke CommissionsFull cost £1,7614. Trade CollectionFull cost £130From Settings:Opening Date: 01/04/2025Capitalisation limit: £500Startup contingency: 10%Operational contingency: 4%Target reserve: 3 monthsBack‹›
 [fields] "
 `;
 
@@ -336,12 +336,12 @@ exports[`Lumen & Loom Studio > Business System › 5. Costs, Funding & Position 
 `;
 
 exports[`Lumen & Loom Studio > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
-"Revenue StreamsRevenue StreamsiBack1. Homeware Collection£225 / ProductPer saleMargin 28%2. Weaving Workshops£75 / ParticipantPer saleMargin 52%3. Bespoke Commissions£2,800 / ProjectPer projectMargin 38%4. Trade Collection£132 / ProductPer saleMargin 2%Revenue a monthi£16,620Break eveniDec 2025Break even with a fair payiDec 2025Revenue by streamiRevenue StreamA monthShareBespoke Commissions£8,40051%Homeware Collection£5,02830%Weaving Workshops£2,40014%Trade Collection£7925%Total£16,620100%Back‹›
+"Revenue StreamsRevenue StreamsiBack1. Homeware Collection£225 / ProductPer saleMargin 27%2. Weaving Workshops£75 / ParticipantPer saleMargin 52%3. Bespoke Commissions£2,800 / ProjectPer projectMargin 37%4. Trade Collection£132 / ProductPer saleMargin 2%Revenue a monthi£16,620Break eveniDec 2025Break even with a fair payiDec 2025Revenue by streamiRevenue StreamA monthShareBespoke Commissions£8,40051%Homeware Collection£5,02830%Weaving Workshops£2,40014%Trade Collection£7925%Total£16,620100%Back‹›
 [fields] "
 `;
 
 exports[`Lumen & Loom Studio > Business System › 5. Costs, Funding & Position MM/YY - MM/YY 1`] = `
-"TilesLumen & Loom Studio…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsHomeware Collection £164Weaving Workshops £36Bespoke Commissions £1,741Trade Collection £130Revenue StreamsHomeware Collection £225 / ProductWeaving Workshops £75 / ParticipantBespoke Commissions £2,800 / ProjectTrade Collection £132 / ProductFundingFunding Gap £17,711Total Funding Need £63,711Survival BudgetMaya Chen £1,275 a monthOliver Grant £1,003 a monthPriya Shah £550 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesLumen & Loom Studio…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsHomeware Collection £166Weaving Workshops £36Bespoke Commissions £1,761Trade Collection £130Revenue StreamsHomeware Collection £225 / ProductWeaving Workshops £75 / ParticipantBespoke Commissions £2,800 / ProjectTrade Collection £132 / ProductFundingFunding Gap £17,711Total Funding Need £63,711Survival BudgetMaya Chen £1,275 a monthOliver Grant £1,003 a monthPriya Shah £550 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 
