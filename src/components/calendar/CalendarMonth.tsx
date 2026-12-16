@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { DatePopupHead, useDatePopup } from "../interview/fields/DatePopup.tsx";
+import { MONTH_LABELS as SHORT_MONTHS } from "../interview/fields/MonthYearPicker.tsx";
 import DayButton from "../controls/DayButton.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
 import type { CalendarTask } from "../../services/CalendarTaskService";
@@ -24,7 +26,7 @@ interface CalendarMonthProps {
     tasks: readonly CalendarTask[];
     /** A day pressed, or reached by the keys: its holder chooses it and brings its month into view. */
     onSelect: (iso: string) => void;
-    /** The month before (-1) or after (1). */
+    /** The months to move by: the month before (-1) or after (1), or any number, from the month and year chooser. */
     onMonth: (delta: number) => void;
 }
 
@@ -78,6 +80,12 @@ export default function CalendarMonth({ year, month, weekStart, today, selected,
         }
     }
 
+    // (MONTH AND YEAR (owner, 2026-12-16 18:59 UTC+2, "I need a way to navigate per month and year"): the month's name opens the date cell's month list
+    // (MonthYearPicker's card: the year's months, the arrows stepping a year, the double arrows ten years); a month chosen comes into view.)
+    const [shownYear, setShownYear] = useState(year);
+    const pickRef = useRef<HTMLButtonElement | null>(null);
+    const picker = useDatePopup(pickRef);
+
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     // (From the week's first day: how many days of the month before stand in the first row.)
     const lead = (new Date(year, month, 1).getDay() - (weekStart === "monday" ? 1 : 0) + 7) % 7;
@@ -102,7 +110,32 @@ export default function CalendarMonth({ year, month, weekStart, today, selected,
 
             <div className="org-calendar-month-nav">
                 <NavArrow className="page-arrow org-calendar-month-arrow" direction="previous" label="Previous month" onClick={() => onMonth(-1)} />
-                <span className="org-calendar-month-label">{MONTH_LABELS[month]} {year}</span>
+                <div className="org-calendar-month-pick" ref={picker.containerRef}>
+                    <button ref={pickRef} type="button" className="org-calendar-month-label" aria-haspopup="dialog" aria-expanded={picker.open}
+                        aria-label={"Choose the month and year: " + MONTH_LABELS[month] + " " + year} onClick={() => picker.toggle(() => setShownYear(year))}>
+                        {MONTH_LABELS[month]} {year}
+                    </button>
+                    {picker.open && (
+                        <div ref={picker.panelRef} className="date-cell-popup" style={picker.panelStyle} role="dialog" aria-label="Month and year">
+                            <DatePopupHead
+                                title={shownYear}
+                                backLong={{ label: "Previous 10 years", onClick: () => setShownYear(at => at - 10) }}
+                                back={{ label: "Previous year", onClick: () => setShownYear(at => at - 1) }}
+                                forward={{ label: "Next year", onClick: () => setShownYear(at => at + 1) }}
+                                forwardLong={{ label: "Next 10 years", onClick: () => setShownYear(at => at + 10) }}
+                            />
+                            <div className="date-cell-popup-grid date-cell-popup-months" role="grid">
+                                {SHORT_MONTHS.map((short, index) => (
+                                    <DayButton key={short} className="date-cell-popup-day" selected={index === month && shownYear === year}
+                                        aria-label={MONTH_LABELS[index] + " " + shownYear}
+                                        onClick={() => { picker.close(); onMonth((shownYear - year) * 12 + index - month); }}>
+                                        {short}
+                                    </DayButton>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </div>
                 <NavArrow className="page-arrow org-calendar-month-arrow" direction="next" label="Next month" onClick={() => onMonth(1)} />
             </div>
 

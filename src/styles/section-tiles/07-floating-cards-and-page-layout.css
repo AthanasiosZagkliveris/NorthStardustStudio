@@ -1388,7 +1388,8 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 }
 
 /* The page's own arrows give way to the carousel's: while a dialog or a card with arrows of its own is open, the page's are not drawn under them. (The Notes' closing arrow is no page arrow: it stays, owner 2026-11-10.) */
-body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
+/* (The Calendar's month arrows are the Calendar's own, beside the card, not under it: they stay; owner, 2026-12-16 18:59 UTC+2, "I need a way to navigate per month and year".) */
+body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, .org-calendar-month-arrow) {
 
     visibility: hidden;
 

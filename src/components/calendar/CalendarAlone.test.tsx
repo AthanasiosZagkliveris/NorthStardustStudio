@@ -129,4 +129,17 @@ describe("the Calendar opened from the Menu, on the page it is pressed on", () =
         expect(new Set(Array.from({ length: 12 }, (_, index) => organizationColor(index))).size).toBe(12);
     });
 
+    it("goes to any month and year from the month's name (owner, 2026-12-16 18:59 UTC+2, \"I need a way to navigate per month and year\")", () => {
+        renderAlone();
+        act(() => openCalendar());
+        const label = () => document.querySelector<HTMLElement>(".org-calendar-month-label")!;
+        const before = label().textContent ?? "";
+        const year = Number(before.trim().split(" ").pop());
+        fireEvent.click(label());
+        fireEvent.click(document.querySelector<HTMLElement>("[aria-label='Next year']")!);
+        fireEvent.click(document.querySelector<HTMLElement>("[aria-label='March " + (year + 1) + "']")!);
+        expect(label().textContent?.trim()).toBe("March " + (year + 1));
+        expect(document.querySelector(".org-calendar-month-pick .date-cell-popup")).toBeNull();
+    });
+
 });

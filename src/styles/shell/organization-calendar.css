@@ -356,9 +356,31 @@
 
 }
 
+/* The month's name is a button: it opens the month and year chooser (the date cell's month list, its card placed by useDatePopup). */
+.org-calendar-month-pick{
+
+    position:relative;
+
+    /* (The chooser's card on the Calendar's own ground, its menu shadow setting it apart.) */
+    --plus-ground:var(--bg-surface);
+
+}
+
 .org-calendar-month-label{
 
     min-width:120px;
+
+    padding:0;
+
+    border:0;
+
+    border-radius:var(--radius-md);
+
+    background:none;
+
+    font-family:inherit;
+
+    cursor:pointer;
 
     text-align:center;
 

@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,666 tests in 261 files.**
+**2,667 tests in 261 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,107 | 116 |
+| [Screens](#screens-every-test) | 1,108 | 116 |
 | [Business rules](#business-rules-every-test) | 1,076 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,13 +129,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,107 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,108 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
-### src/components/calendar/ (1 file, 8 tests)
+### src/components/calendar/ (1 file, 9 tests)
 
-#### CalendarAlone.test.tsx (8)
+#### CalendarAlone.test.tsx (9)
 
-- **the Calendar opened from the Menu, on the page it is pressed on** (8)
+- **the Calendar opened from the Menu, on the page it is pressed on** (9)
   - draws nothing until it is asked for, then a side panel as the Notes panel: its title on top with the closing arrow, no handles (owner, 2026-11-22)
   - closes on Escape, and the key goes no further: the page never takes it as Back (the Notes panel's own Escape, useEscapeCloses)
   - stays open on a press outside it, as the Notes panel does
@@ -144,6 +144,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - moves the chosen day with the arrow keys, and names each day in full (Research 21 C6)
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)
+  - goes to any month and year from the month's name (owner, 2026-12-16 18:59 UTC+2, "I need a way to navigate per month and year")
 
 ### src/components/controls/ (8 files, 40 tests)
 

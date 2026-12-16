@@ -509,16 +509,10 @@ export default function OrganizationCalendarPanel({
 
     function goToMonth(delta: number) {
 
-        let nextMonth = viewMonth + delta;
-        let nextYear = viewYear;
-
-        if (nextMonth < 0) {
-            nextMonth = 11;
-            nextYear -= 1;
-        } else if (nextMonth > 11) {
-            nextMonth = 0;
-            nextYear += 1;
-        }
+        // (Any number of months: the arrows step one, the month and year chooser jumps.)
+        const reached = viewYear * 12 + viewMonth + delta;
+        const nextMonth = ((reached % 12) + 12) % 12;
+        const nextYear = Math.floor(reached / 12);
 
         setViewMonth(nextMonth);
         setViewYear(nextYear);
