@@ -42,7 +42,7 @@ import { SurvivalCard, SurvivalSection, minimumPayOf, type SurvivalOwner } from 
 import { periodMonths } from "../../../framework/engine/financial/lists.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
-import { CATEGORY_INFO, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
+import { CATEGORY_INFO, FUNDING_STATUS_NOTE, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
 
 /** A funding source card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
@@ -1079,7 +1079,7 @@ export default function FinancialFoundationEditor({
                                                 undefined, NUMBER_LIMITS.cardMoney)}
                                             {picker("Status", what + " status", FUNDING_STATUSES, source.status,
                                                 (next) => changeSource(source.id, { status: next as FundingSourceValue["status"] }),
-                                                "Select a status", explain(FUNDING_STATUSES))}
+                                                "Select a status", [...explain(FUNDING_STATUSES), FUNDING_STATUS_NOTE])}
                                             {confirmedStatus && textInput(
                                                 labelWithCurrency("Received So Far", currency), what + " received so far", source.received,
                                                 (next) => changeSource(source.id, { received: next }),

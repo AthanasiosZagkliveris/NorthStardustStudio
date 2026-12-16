@@ -119,7 +119,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     },
                     // (Expected Sales a section of the dialog itself -- how its customers buy, the result --, the sources its tiles under it: owner, 2026-11-13 16:35. The
                     // Channels That Bring Them are each source's, on its tile and in its card: owner, 2026-11-18 12:41.)
-                    content: () => dialog(name, [SECTIONS.relationships.instructions[3], ...DEMAND_BLOCK_HELP.map(point => typeof point === "string" ? point : "")].filter(Boolean) as string[], (
+                    content: () => dialog(name, [...DEMAND_BLOCK_HELP.map(point => typeof point === "string" ? point : "")].filter(Boolean) as string[], (
                         <>
                         {demandFor(segment, offeringId, name, true, "expected")}
                         <CardBoxes
@@ -177,7 +177,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                         const typeId = id.startsWith("relt:" + offeringId + "|") ? id.slice(("relt:" + offeringId + "|").length) : "";
                         return types.includes(typeId) ? floatingOf(relationshipsFor(segment, offeringId, true, typeId)) : null;
                     },
-                    content: () => dialog(name, SECTIONS.relationships.instructions.slice(0, 3), (
+                    content: () => dialog(name, undefined, (
                         <>
                         <CardBoxes
                             label={"Relationship types of " + name}
@@ -233,7 +233,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     // (Each Offering a link to its tile in the dialog; the lines between them none.)
                     links: offeringIds.flatMap((offeringId, at) => [...(at > 0 ? [undefined] : []), { box: segment.id + ":rel:" + offeringId }]),
                     group: "Customer's Relationship",
-                    content: () => dialog("Customer's Relationship", SECTIONS.relationships.instructions.slice(0, 3), offeringIds.length > 0
+                    content: () => dialog("Customer's Relationship", SECTIONS.relationships.instructions.slice(0, 1), offeringIds.length > 0
                         ? <SectionTiles label={"Customer's Relationship of " + (segment.name.trim() || "this Segment")} hue={segmentHue(segment)} tiles={relTiles()} />
                         : relationshipsFor(segment))
                 },
@@ -252,7 +252,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     // (Each Offering a link to its tile in the dialog; the lines between them none.)
                     links: offeringIds.flatMap((offeringId, at) => [...(at > 0 ? [undefined] : []), { box: segment.id + ":dem:" + offeringId }]),
                     group: "Sales Forecast",
-                    content: () => dialog("Sales Forecast", [SECTIONS.relationships.instructions[3], ...DEMAND_BLOCK_HELP.map(point => typeof point === "string" ? point : "")].filter(Boolean) as string[], offeringIds.length > 0
+                    content: () => dialog("Sales Forecast", [SECTIONS.relationships.instructions[1]], offeringIds.length > 0
                         ? <SectionTiles label={"Sales Forecast of " + (segment.name.trim() || "this Segment")} hue={segmentHue(segment)} tiles={demTiles()} />
                         : null)
                 }

@@ -425,7 +425,8 @@ describe("3. Infrastructure & Capability: each title's guidance is its 'i'", () 
         expect(screen.getByRole("button", { name: "Offering's Capability: what this means" })).toBeTruthy();
         expect(document.querySelector(".card-title-row .label-arrow")).toBeNull();
         fireEvent.click(note);
-        expect(screen.getByRole("dialog", { name: "Infrastructure" }).querySelectorAll("li").length).toBeGreaterThan(0);
+        // (One point since 2026-12-16 (Interface 9 s3.7): the page's own, what it records.)
+        expect(screen.getByRole("dialog", { name: "Infrastructure" }).textContent).toMatch(/Record the resources/);
         page.unmount();
 
         // Page 2 (Customer Engagement) has none either: the guidance of each section title is its "i".
