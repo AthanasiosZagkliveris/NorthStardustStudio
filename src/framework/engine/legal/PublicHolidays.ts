@@ -144,8 +144,8 @@ const nzRegion = (code: string, label: string, rule: HolidayRule["on"], note?: s
     ({ id: "NZ-" + code, country: "NZ", label, holidays: [{ name: label + " Anniversary Day", on: rule }], note, source: SOURCES.nzPublicHolidays, checked: "2026-12-16", reviewOn: "11-01" });
 
 // Queensland's local show holidays, set each year by the Minister (qld.gov.au "Show holiday dates"); the City of Brisbane's by its rule.
-const qldShow = (code: string, label: string, dates: Readonly<Record<number, string>>): HolidayList =>
-    ({ id: "AU-QLD-" + code, country: "AU", label, holidays: [{ name: label + " show holiday", on: dated(dates) }], source: SOURCES.qldShowHolidays, checked: "2026-12-16", reviewOn: "12-01" });
+const qldShow = (code: string, label: string, dates: Readonly<Record<number, string>>, name = label + " show holiday"): HolidayList =>
+    ({ id: "AU-QLD-" + code, country: "AU", label, holidays: [{ name, on: dated(dates) }], source: SOURCES.qldShowHolidays, checked: "2026-12-16", reviewOn: "12-01" });
 /** The Royal Queensland Show's Wednesday: the show starts on the first Friday in August, or the second where the first is before 5 August. */
 const ekkaWednesday = (year: number) => {
     const firstFriday = nth(1, FRI, 8)(year)!;
@@ -287,7 +287,7 @@ export const HOLIDAY_LISTS: readonly HolidayList[] = [
 
     // Queensland's show holidays: the City of Brisbane's by its rule, the largest other areas by the year's published dates.
     { id: "AU-QLD-BNE", country: "AU", label: "City of Brisbane", holidays: [{ name: "Royal Queensland Show (Ekka)", on: ekkaWednesday }], source: SOURCES.qldPublicHolidays, checked: "2026-12-16", reviewOn: "12-01" },
-    qldShow("RQS", "Royal Queensland Show (Logan, Moreton Bay, Redland, Gladstone and nearby)", { 2026: "08-10", 2027: "08-09" }),
+    qldShow("RQS", "Logan, Moreton Bay, Redland & Gladstone", { 2026: "08-10", 2027: "08-09" }, "Royal Queensland Show holiday"),
     qldShow("GCT", "Gold Coast", { 2026: "08-28", 2027: "08-27" }),
     qldShow("TWB", "Toowoomba", { 2026: "03-27", 2027: "04-16" }),
     qldShow("IPS", "Ipswich", { 2026: "05-15", 2027: "05-14" }),
@@ -412,4 +412,76 @@ export function holidayListReview(list: HolidayList): string {
 export function holidayListsDue(today: Date | string, lists: readonly HolidayList[] = HOLIDAY_LISTS): HolidayList[] {
     const day = typeof today === "string" ? today : today.toISOString().slice(0, 10);
     return lists.filter(list => holidayListReview(list) <= day);
+}
+
+/* ---------- Whose holidays: the place read from the Legal Entity (holidays 2; Questions 19 s4.15) ---------- */
+
+// (GOV.UK and Royal Mail's postcode areas: BT is Northern Ireland; these areas are Scotland. TD15, Berwick-upon-Tweed, is England.)
+const SCOTTISH_AREAS = ["AB", "DD", "DG", "EH", "FK", "G", "HS", "IV", "KA", "KW", "KY", "ML", "PA", "PH", "TD", "ZE"];
+
+/** Australia Post's postcode ranges of each state and territory, the first that holds the postcode. */
+const AU_RANGES: readonly [string, number, number][] = [
+    ["ACT", 200, 299], ["ACT", 2600, 2618], ["ACT", 2900, 2920], ["NT", 800, 999], ["NSW", 1000, 2999],
+    ["VIC", 3000, 3999], ["VIC", 8000, 8999], ["QLD", 4000, 4999], ["QLD", 9000, 9999], ["SA", 5000, 5999], ["WA", 6000, 6999], ["TAS", 7000, 7999]
+];
+
+/** Queensland's show areas by postcode: the largest areas only, as near as a postcode tells (a postcode can cross a council's edge). */
+const QLD_SHOW_RANGES: readonly [string, number, number][] = [
+    ["RQS", 4114, 4114], ["RQS", 4123, 4133], ["RQS", 4157, 4165], ["RQS", 4019, 4022], ["RQS", 4500, 4521], ["RQS", 4680, 4680],
+    ["BNE", 4000, 4179], ["GCT", 4208, 4230], ["IPS", 4300, 4306], ["TWB", 4350, 4350], ["NSA", 4565, 4567], ["FRC", 4650, 4659], ["BDB", 4670, 4670],
+    ["ROK", 4700, 4702], ["MKY", 4737, 4740], ["TSV", 4810, 4818], ["CNS", 4865, 4879]
+];
+
+/** New Zealand Post's postcode ranges by the anniversary day kept there. */
+const NZ_RANGES: readonly [string, number, number][] = [
+    ["CIT", 8942, 8942], ["AUK", 110, 4099], ["HKB", 4100, 4299], ["TKI", 4300, 4399], ["WGN", 4400, 6999], ["NSN", 7000, 7199], ["MBH", 7200, 7299],
+    ["WTL", 7800, 7819], ["NSN", 7820, 7899], ["STC", 7900, 7999], ["CAN", 7300, 8999], ["OTA", 9000, 9599], ["STL", 9600, 9899]
+];
+
+const inRanges = (ranges: readonly [string, number, number][], code: number) => ranges.find(([, from, to]) => code >= from && code <= to)?.[0];
+
+/** The last four-digit number in an address: an Australian or New Zealand postcode. */
+const fourDigits = (address: string) => [...address.matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map(match => Number(match[1])).pop();
+
+/**
+ * Whose public holidays an organisation keeps: the lists of its place, read from answers already given (the merged time plan, holidays 2; owner, 2026-12-16
+ * 10:49 UTC+2, "check what could be automatically be answered"). GB's nation, Australia's state and Queensland's show area, and New Zealand's anniversary
+ * region come from the postcode in the address; the US state and the Canadian province are already asked. null where the postcode is needed and missing,
+ * or the country is not one of the six.
+ */
+export function holidayPlaceOf(country: string, subdivisionCode: string, address: string): { lists: string[]; label: string } | null {
+    const label = (ids: string[]) => ids.map(id => holidayList(id)?.label ?? id).join(", ");
+    const place = (ids: string[]) => ({ lists: ids, label: label(ids) });
+    switch (country) {
+        case "GB": {
+            const area = /\b([A-Z]{1,2})(\d[A-Z\d]?)\s*\d[A-Z]{2}\b/i.exec(address);
+            if (!area) {
+                return null;
+            }
+            const letters = area[1].toUpperCase();
+            const nation = letters === "BT" ? "GB-NIR" : SCOTTISH_AREAS.includes(letters) && !(letters === "TD" && area[2] === "15") ? "GB-SCT" : "GB-ENG";
+            return place([nation]);
+        }
+        case "IE":
+        case "US":
+            return place([country]);
+        case "CA":
+            return place([holidayList("CA-" + subdivisionCode) ? "CA-" + subdivisionCode : "CA"]);
+        case "AU": {
+            const code = fourDigits(address);
+            const state = code === undefined ? undefined : inRanges(AU_RANGES, code);
+            if (code === undefined || !state) {
+                return null;
+            }
+            const show = state === "QLD" ? inRanges(QLD_SHOW_RANGES, code) : undefined;
+            return place(["AU-" + state, ...(show ? ["AU-QLD-" + show] : [])]);
+        }
+        case "NZ": {
+            const code = fourDigits(address);
+            const region = code === undefined ? undefined : inRanges(NZ_RANGES, code);
+            return region ? place(["NZ", "NZ-" + region]) : null;
+        }
+        default:
+            return null;
+    }
 }

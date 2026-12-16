@@ -210,6 +210,15 @@ From the merged time and cost plan (https://claude.ai/artifact/37WJKis87wPdUv252
 - **What it gives:** `publicHolidaysBetween` (each holiday of the given lists between two days, a day two lists share given once) and `holidayWeekdays` (the weekdays they take).
 - Checks: `PublicHolidays.test.ts` (each list against its official 2026 or 2027 dates; a failing row means a rule or a page changed).
 
+### 4.15 Whose public holidays, read from the Legal Entity (the merged time plan, holidays 2; owner, 2026-12-16 10:49 UTC+2, "check what could be automatically be answered"; built)
+
+- **Never asked:** a record on the Legal Entity, **Public Holidays**, under the Address, for the six countries only: GB's nation (England & Wales, Scotland, Northern Ireland) from the postcode's area (BT is Northern Ireland; AB, DD, DG, EH, FK, G, HS, IV, KA, KW, KY, ML, PA, PH, TD and ZE are Scotland, TD15 England); Ireland; the US federal list; the province already chosen (the federal list without one); Australia's state from Australia Post's postcode ranges, with Queensland's show area for its largest areas; New Zealand and its anniversary region from New Zealand Post's postcode ranges (`holidayPlaceOf`).
+- **Without a postcode** (GB, AU, NZ) it reads "Read from the postcode once the address has one".
+- **Its "i":** "The public holidays the organisation keeps, read from its place: the nation, state or region from the postcode in the address, or the state or province chosen above."
+- **What reads it:** the Organisation Calendar (holidays 3) and the monthly Weeks Off (holidays 5).
+- **The examples:** Lumen (E9 5LN) England & Wales; Quillfield (New York) United States (federal).
+- Checks: `PublicHolidays.test.ts` (each country's place), `earlyPositioning.test.tsx` (the record under the Address), the example page snapshots.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

@@ -4,6 +4,7 @@ import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
  * One part of LegalEntityEditor (see LegalEntityEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
 import { currentBrowserCountryHint } from "../../../../framework/engine/BrowserRegion.ts";
+import { holidayPlaceOf } from "../../../../framework/engine/legal/PublicHolidays.ts";
 import { professionFromCode } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { registrationDateApplies } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { ReactNode, useState } from "react";
@@ -14,7 +15,7 @@ import RemoveButton from "../../../controls/RemoveButton.tsx";
 import { type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BusinessTicks, LinkSymbol } from "../../cards/BusinessCardFields.tsx";
 import { LEGAL_ENTITY_SECTIONS, LegalEntityNumberValue, createLegalEntityFounder } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { COUNTRIES, FIRST_VERSION_COUNTRIES, countrySearchAliases, subdivisionSearchAliases } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
+import { COUNTRIES, FIRST_VERSION_COUNTRIES, countrySearchAliases, subdivisionOption, subdivisionSearchAliases } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { InfoText, type InfoPoint } from "../../fields/InfoNote.tsx";
 import CardNameInput from "../../cards/CardNameInput.tsx";
 import { FrozenUntil } from "../../fields/fieldMarks.tsx";
@@ -475,6 +476,23 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     />,
                     false
                 )}
+
+                {/* WHOSE PUBLIC HOLIDAYS (the merged time plan, holidays 2; Questions 19 s4.15): a record, never asked: GB's nation, Australia's state and New
+                    Zealand's region read from the postcode in the address; the US state and the province already asked. Nothing for the other countries. */}
+                {(() => {
+                    const country = entity.organisation.country;
+                    if (!["GB", "IE", "US", "CA", "AU", "NZ"].includes(country)) {
+                        return null;
+                    }
+                    const place = holidayPlaceOf(country, subdivisionOption(country, entity.organisation.subdivision)?.code ?? "", entity.organisation.addressLine1);
+                    return labelled(
+                        "Public Holidays",
+                        <span className="strategy-name-static">{place ? place.label : "Read from the postcode once the address has one"}</span>,
+                        false,
+                        undefined,
+                        INFO.publicHolidays
+                    );
+                })()}
                 </FrozenUntil>
                 </> }], key: "legal-entity-org-address", className: "legal-entity-org-address" },
             ] },

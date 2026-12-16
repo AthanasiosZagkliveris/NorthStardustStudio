@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { HOLIDAY_LISTS, easterSunday, holidayListsDue, holidayWeekdays, publicHolidaysBetween } from "./PublicHolidays";
+import { HOLIDAY_LISTS, easterSunday, holidayListsDue, holidayPlaceOf, holidayWeekdays, publicHolidaysBetween } from "./PublicHolidays";
 
 /* THE PUBLIC HOLIDAYS REGISTER (the merged time plan, holidays 1; Questions 19 s4.14): each list's rules give the dates its official page lists, read
    2026-12-16. A failing row here means a rule or a page changed: read the source again (the list's `source`). */
@@ -82,5 +82,31 @@ describe("the public holidays register", () => {
         }
         expect(holidayListsDue("2026-12-16")).toEqual([]);
         expect(holidayListsDue("2027-12-02").length).toBe(HOLIDAY_LISTS.length);
+    });
+});
+
+describe("whose holidays, read from the Legal Entity", () => {
+
+    it("reads GB's nation from the postcode's area, and needs one", () => {
+        expect(holidayPlaceOf("GB", "", "Unit 4, Hackney Wick Maker Yard, 92 Wallis Road\nLondon\nE9 5LN")).toEqual({ lists: ["GB-ENG"], label: "England & Wales" });
+        expect(holidayPlaceOf("GB", "", "1 High St\nEdinburgh\nEH1 1AA")?.lists).toEqual(["GB-SCT"]);
+        expect(holidayPlaceOf("GB", "", "Belfast BT1 5GS")?.lists).toEqual(["GB-NIR"]);
+        expect(holidayPlaceOf("GB", "", "Berwick-upon-Tweed TD15 1BN")?.lists).toEqual(["GB-ENG"]);
+        expect(holidayPlaceOf("GB", "", "London")).toBeNull();
+    });
+
+    it("takes the US federal list and the Canadian province already asked", () => {
+        expect(holidayPlaceOf("US", "NY", "")?.label).toBe("United States (federal)");
+        expect(holidayPlaceOf("CA", "ON", "")?.lists).toEqual(["CA-ON"]);
+        expect(holidayPlaceOf("CA", "", "")?.lists).toEqual(["CA"]);
+    });
+
+    it("reads Australia's state, with Queensland's show area, and New Zealand's region from the postcode", () => {
+        expect(holidayPlaceOf("AU", "", "12 Eagle St\nBrisbane QLD 4000")?.lists).toEqual(["AU-QLD", "AU-QLD-BNE"]);
+        expect(holidayPlaceOf("AU", "", "Canberra ACT 2601")?.lists).toEqual(["AU-ACT"]);
+        expect(holidayPlaceOf("AU", "", "Darwin NT 0800")?.lists).toEqual(["AU-NT"]);
+        expect(holidayPlaceOf("NZ", "", "Wellington 6011")).toEqual({ lists: ["NZ", "NZ-WGN"], label: "New Zealand, Wellington" });
+        expect(holidayPlaceOf("NZ", "", "Christchurch 8011")?.lists).toEqual(["NZ", "NZ-CAN"]);
+        expect(holidayPlaceOf("NZ", "", "Timaru 7910")?.lists).toEqual(["NZ", "NZ-STC"]);
     });
 });

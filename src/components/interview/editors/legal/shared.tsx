@@ -447,6 +447,11 @@ export const INFO = {
         { title: "Also", source: SOURCES.positioningTemplate }
     ],
 
+    // (Whose public holidays: the merged time plan, holidays 2; Questions 19 s4.15.)
+    publicHolidays: [
+        "The public holidays the organisation keeps, read from its place: the nation, state or region from the postcode in the address, or the state or province chosen above."
+    ],
+
     legalForm: [
         "Decides who is liable for the organisation's debts: the organisation, or you personally.",
         "Decides how it is taxed, and whether it must hold share capital."
