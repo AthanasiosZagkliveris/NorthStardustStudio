@@ -169,6 +169,13 @@ describe("capacity: the founders' hours", () => {
         expect(check.external).toEqual([{ id: "apprentice", name: "Apprentice", hours: [0, 0, 30], peak: 30, available: 130 }]);
     });
 
+    it("after a person's End date, the others who deliver the Offering do their part again (K1)", () => {
+        const delivery = { build: { ...createDelivery(), hours: { f: "2", apprentice: "3" } } };
+        const check = capacityCheck([founder], { build: [10, 10, 10] }, delivery, 3, new Set(), { apprentice: "Apprentice" }, { apprentice: 130 }, {}, { apprentice: 0 })!;
+        expect(check.founders[0].other).toEqual([20, 50, 50]);
+        expect(check.external[0].hours).toEqual([30, 0, 0]);
+    });
+
     it("the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards", () => {
         expect(staffWithHours({
             offering: { resources: [{ id: "a", category: "hr", hoursAvailable: "130", startDate: "2027-01-01" }, { id: "b", category: "materials", hoursAvailable: "", startDate: "" }] },
