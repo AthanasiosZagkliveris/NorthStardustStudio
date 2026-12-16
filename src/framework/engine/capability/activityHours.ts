@@ -3,7 +3,8 @@
  * An activity with no end date takes its hours every month from its start; one with an end date takes its hours in all, spread evenly over the months from
  * its start to its end. A month before the plan's first counts nothing: the plan begins at month 0.
  */
-import { type BusinessActivityValue } from "./types.ts";
+import { type BusinessActivityValue, type BusinessCapabilityValue } from "./types.ts";
+import { offeringLimits, timeOffShare } from "../DemandCapacity.ts";
 import { offeringFractions } from "./offeringShares.ts";
 
 type PlanMonth = { month: string; year: string };
@@ -152,4 +153,31 @@ export function activityHoursByOffering(
         }
     }
     return result;
+}
+
+/**
+ * WHAT LIMITS AN OFFERING'S SALES, FROM THE ANSWER AS IT IS HELD (K7 of the merged time & cost plan, 2026-12-16): `offeringLimits` with what Capacity &
+ * Delivery reads -- each founder's delivery hours (less their activities), each Staff, Partner or Supplier's hours a month (less a Staff card's Time Off
+ * and their activities), and the equipment the Delivery card names. Expected Sales' Capacity source and its note read it, so they say the same limit as
+ * the Delivery card. Smallest first.
+ */
+export function offeringLimitsOf(capability: BusinessCapabilityValue & { channelActivities?: HoursActivity[] }, offeringId: string): ReturnType<typeof offeringLimits> {
+    const delivery = capability.delivery[offeringId];
+    const steady = steadyActivityHours(capability);
+    const people = [
+        ...capability.offering.resources.filter(slot => slot.category === "hr"),
+        ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots),
+        ...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers
+    ];
+    const external = people.map(person => {
+        const given = Number.parseFloat(person.hoursAvailable);
+        return {
+            id: person.id,
+            name: person.name.trim() || "Unnamed professional",
+            hoursAvailable: Number.isFinite(given) && given > 0 ? Math.max(0, given * (1 - timeOffShare((person as { timeOff?: string }).timeOff)) - (steady[person.id] ?? 0)) : null
+        };
+    });
+    const linked = capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && (card.category === "equipment" || card.category === "workspace"));
+    const equipment = linked.find(card => card.id === delivery?.equipmentId) ?? (linked.length === 1 ? linked[0] : undefined);
+    return offeringLimits(foundersWithActivityHours(capability), delivery, external, equipment?.name.trim() ?? "");
 }

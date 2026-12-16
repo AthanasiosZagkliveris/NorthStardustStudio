@@ -926,14 +926,36 @@ export function founderWorkingHours(founder: FounderHours): number | null {
 }
 
 /**
- * WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01, "All, P1 to P9"): the founders' delivery hours a month over the founders' hours one unit of an Offering takes -- how many a month
- * they could deliver of it alone, a ceiling to check the expected sales against, never a start. Null where either is not said.
+ * WHAT EACH FOUNDER'S HOURS ALLOW (K1 of the merged time & cost plan, 2026-12-16): one sale's hours fall on the founders named on its Delivery card, each
+ * by their own hours a unit, so each founder allows their own delivery hours over their own hours a unit -- Maya's five Commissions, not the founders' ten
+ * together. Hours given to no one founder ("" on the card) are done by the founders together: their pooled hours over everything a unit takes from them.
+ */
+function founderLimits(founders: readonly (FounderHours & { id: string })[], delivery: DeliveryValue | undefined): { name: string; sales: number }[] {
+    const allocation = deliveryAllocation(delivery);
+    const limits: { name: string; sales: number }[] = [];
+    for (const founder of founders) {
+        const perUnit = allocation[founder.id] ?? 0;
+        const hours = founderDeliveryHours(founder);
+        if (perUnit > 0 && hours !== null) {
+            limits.push({ name: founder.name.trim() || "A founder", sales: Math.max(0, Math.floor(hours / perUnit)) });
+        }
+    }
+    const shared = allocation[""] ?? 0;
+    const available = deliveryHours(founders);
+    if (shared > 0 && available !== null && available > 0) {
+        const all = shared + founders.reduce((sum, founder) => sum + (allocation[founder.id] ?? 0), 0);
+        limits.push({ name: "Founders' hours", sales: Math.floor(available / all) });
+    }
+    return limits;
+}
+
+/**
+ * WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01, "All, P1 to P9"; each founder apart since K1, 2026-12-16): the fewest sales a month any
+ * founder's delivery hours allow of an Offering alone (founderLimits) -- a ceiling to check the expected sales against, never a start. Null where none is said.
  */
 export function capacityCeiling(founders: readonly (FounderHours & { id: string })[], delivery: DeliveryValue | undefined): number | null {
-    const available = deliveryHours(founders);
-    const ids = new Set(founders.map(founder => founder.id));
-    const perUnit = Object.entries(deliveryAllocation(delivery)).filter(([id]) => ids.has(id) || id === "").reduce((sum, [, hours]) => sum + hours, 0);
-    return available !== null && available > 0 && perUnit > 0 ? Math.floor(available / perUnit) : null;
+    const limits = founderLimits(founders, delivery);
+    return limits.length > 0 ? Math.min(...limits.map(limit => limit.sales)) : null;
 }
 
 /** One thing an Offering's sales a month are limited by, and how many it allows. */
@@ -943,6 +965,13 @@ interface OfferingLimit {
     name: string;
     /** Sales a month it allows, were this the only Offering. */
     sales: number;
+}
+
+/** A limit in words, before "about N a month": "Maya Chen's delivery hours allow", "the founders' delivery hours allow", "the looms allow". */
+export function limitWords(limit: OfferingLimit): string {
+    return limit.kind === "founders"
+        ? (limit.name === "Founders' hours" ? "the founders' delivery hours allow" : limit.name + "'s delivery hours allow")
+        : limit.kind === "person" ? limit.name + "'s hours allow" : limit.name + " allows";
 }
 
 /**
@@ -957,11 +986,8 @@ export function offeringLimits(
     external: readonly { id: string; name: string; hoursAvailable: number | null }[],
     equipmentName: string
 ): OfferingLimit[] {
-    const limits: OfferingLimit[] = [];
-    const ceiling = capacityCeiling(founders, delivery);
-    if (ceiling !== null) {
-        limits.push({ kind: "founders", name: "Founders' hours", sales: ceiling });
-    }
+    // (Each founder apart, by name (K1): the one whose hours run out first is the limit.)
+    const limits: OfferingLimit[] = founderLimits(founders, delivery).map(limit => ({ kind: "founders" as const, ...limit }));
     const allocation = deliveryAllocation(delivery);
     for (const person of external) {
         const perUnit = allocation[person.id] ?? 0;
@@ -969,12 +995,20 @@ export function offeringLimits(
             limits.push({ kind: "person", name: person.name, sales: Math.floor(person.hoursAvailable / perUnit) });
         }
     }
-    const holds = readNumber(delivery?.holdsAtOnce ?? "");
-    const weeks = readNumber(delivery?.duration ?? "");
-    if (delivery && delivery.mode !== "monthly" && delivery.holdUps.includes("equipment") && holds !== null && holds > 0 && weeks !== null && weeks > 0) {
-        limits.push({ kind: "equipment", name: equipmentName || "The equipment", sales: Math.floor(holds * customersPerSession(delivery) * WEEKS_PER_MONTH / weeks) });
+    const equipment = equipmentLimit(delivery);
+    if (equipment !== null) {
+        limits.push({ kind: "equipment", name: equipmentName || "The equipment", sales: equipment });
     }
     return limits.sort((a, b) => a.sales - b.sales);
+}
+
+/** The sales a month the equipment allows (DV7, DV8, Calendar Time): its units at once over the weeks each takes, a session serving several; null where not said. */
+export function equipmentLimit(delivery: DeliveryValue | undefined): number | null {
+    const holds = readNumber(delivery?.holdsAtOnce ?? "");
+    const weeks = readNumber(delivery?.duration ?? "");
+    return delivery && delivery.mode !== "monthly" && delivery.holdUps.includes("equipment") && holds !== null && holds > 0 && weeks !== null && weeks > 0
+        ? Math.floor(holds * customersPerSession(delivery) * WEEKS_PER_MONTH / weeks)
+        : null;
 }
 
 /**
@@ -1062,6 +1096,8 @@ export interface CapacityCheck {
     external: ExternalLoad[];
     /** Offerings with sales but no effort recorded: left out. */
     unmeasured: string[];
+    /** Equipment whose units at once allow fewer sales than the expected sales need (K5): the first month over, by its name. */
+    equipment?: { name: string; allows: number; peak: number; firstShort: number }[];
 }
 
 /**
@@ -1081,7 +1117,9 @@ export function capacityCheck(
     /** The hours a month a Staff, Partner or Supplier card can give, by its id. */
     externalAvailable: Readonly<Record<string, number>> = {},
     /** The month (from the plan's start) a Staff, Partner or Supplier card starts, by its id, where it starts after the plan does. */
-    starts: Readonly<Record<string, number>> = {}
+    starts: Readonly<Record<string, number>> = {},
+    /** The last month (from the plan's start) a Staff, Partner or Supplier card works, by its id, where it ends within the plan (K1). */
+    ends: Readonly<Record<string, number>> = {}
 ): CapacityCheck | null {
 
     const withHours = founders
@@ -1124,11 +1162,13 @@ export function capacityCheck(
         // (BEFORE A PERSON STARTS (owner, 2026-12-15 11:58 UTC+2: "Staff hrs is part of the resources. Are they related with any of the offering's capacity and
         // delivery?"; Questions 19 s4.6): a Staff, Partner or Supplier's part of a sale, in the months before their start date, is done by the others who
         // deliver it, each by their own share; with nobody else named, by the founders together.)
-        const present = (index: number) => Object.entries(allocation).filter(([personId]) => (starts[personId] ?? 0) <= index);
+        // (AFTER THEY LEAVE (K1, 2026-12-16): the same from the month after a card's End date.)
+        const working = (personId: string, index: number) => (starts[personId] ?? 0) <= index && (ends[personId] === undefined || index <= ends[personId]);
+        const present = (index: number) => Object.entries(allocation).filter(([personId]) => working(personId, index));
         for (const [personId, perUnit] of Object.entries(allocation)) {
             const target = targetOf(personId);
             volumes.slice(0, length).forEach((volume, index) => {
-                if ((starts[personId] ?? 0) <= index) {
+                if (working(personId, index)) {
                     target[index] += volume * perUnit;
                     return;
                 }

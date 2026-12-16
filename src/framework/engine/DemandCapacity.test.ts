@@ -169,6 +169,13 @@ describe("capacity: the founders' hours", () => {
         expect(check.external).toEqual([{ id: "apprentice", name: "Apprentice", hours: [0, 0, 30], peak: 30, available: 130 }]);
     });
 
+    it("after a person's End date, the others who deliver the Offering do their part again (K1)", () => {
+        const delivery = { build: { ...createDelivery(), hours: { f: "2", apprentice: "3" } } };
+        const check = capacityCheck([founder], { build: [10, 10, 10] }, delivery, 3, new Set(), { apprentice: "Apprentice" }, { apprentice: 130 }, {}, { apprentice: 0 })!;
+        expect(check.founders[0].other).toEqual([20, 50, 50]);
+        expect(check.external[0].hours).toEqual([30, 0, 0]);
+    });
+
     it("the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards", () => {
         expect(staffWithHours({
             offering: { resources: [{ id: "a", category: "hr", hoursAvailable: "130", startDate: "2027-01-01" }, { id: "b", category: "materials", hoursAvailable: "", startDate: "" }] },
@@ -388,9 +395,17 @@ describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () =
         const limits = offeringLimits([founder], delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: 40 }], "Loom");
         expect(limits.map(entry => [entry.kind, entry.name, entry.sales])).toEqual([
             ["equipment", "Loom", 2],
-            ["founders", "Founders' hours", 20],
+            ["founders", "Ana", 20],
             ["person", "Maker Yard", 20]
         ]);
+    });
+
+    it("counts each founder apart, by their own hours a unit, and the hours given to no one founder by the founders together (K1)", () => {
+        const ben = { id: "f2", name: "Ben", hours: "160", activityHours: 60 };
+        // (Ana gives 10 hours a sale of her 100: 10 a month, though the two together have 200.)
+        expect(offeringLimits([founder, ben], { ...createDelivery(), hours: { f1: "10" } }, [], "").map(entry => [entry.name, entry.sales])).toEqual([["Ana", 10]]);
+        // (5 hours a sale by anyone: 200 / 5 = 40 together; Ben's own 2 hours allow 50.)
+        expect(offeringLimits([founder, ben], { ...createDelivery(), hours: { f2: "2", "": "3" } }, [], "").map(entry => [entry.name, entry.sales])).toEqual([["Founders' hours", 40], ["Ben", 50]]);
     });
 
     it("leaves out a resource whose figures are not given", () => {

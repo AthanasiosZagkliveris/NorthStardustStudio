@@ -1027,7 +1027,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                 {short && (
                     <p className="delivery-muted" role="note">
-                        {"The expected sales pass what " + (limit.kind === "founders" ? "the founders' hours allow" : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : "the time of " + limit.name) + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
+                        {"The expected sales pass what " + (limit.kind === "founders" ? (limit.name === "Founders' hours" ? "the founders' hours allow" : limit.name + "'s hours allow") : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : "the time of " + limit.name) + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
                     </p>
                 )}
 

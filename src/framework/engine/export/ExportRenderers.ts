@@ -32,7 +32,7 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
 import { foundersWithActivityHours, withChannelHours } from "../capability/activityHours.ts";
-import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandResult, PLANNING_CEILING, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
 import {
     BRAND_COLOUR_SLOTS,
@@ -1172,11 +1172,29 @@ export function capacityBlocks(capacity: CapacityCheck | null, start: StrategyMo
                     month(founder.peakIndex) + (founder.firstShortfall !== null ? " (short)" : "")
                 ];
             })),
-        ...paragraph(capacity.firstShortfall !== null
-            ? "From " + month(capacity.firstShortfall) + ", the expected sales need more founders' hours than are available. " +
-                "More delivery capacity may be needed: more founder hours, an external professional for part of the work, or a hire."
-            : "The expected sales fit the founders' capacity: at the busiest (" + month(capacity.peakIndex) + "), about " +
-                hours(capacity.peak) + " of " + hours(capacity.available) + " a month."),
+        // (THE VERDICT READS EVERY LIMIT (K5 of the merged time & cost plan, 2026-12-16): a founder over 85% of their hours (PLANNING_CEILING), a Staff,
+        // Partner or Supplier needed for more hours than they can give, and equipment that holds fewer than the sales need -- "fit" only where none is.)
+        ...(() => {
+            const pressed = capacity.founders.filter(founder => founder.firstShortfall === null && founder.firstAboveCeiling !== null);
+            const overGiven = capacity.external.filter(entry => entry.available !== null && entry.peak > entry.available + 0.05);
+            const equipment = capacity.equipment ?? [];
+            const notes = [
+                ...pressed.map(founder => "From " + month(founder.firstAboveCeiling!) + ", " + founder.name + "'s work passes " + Math.round(PLANNING_CEILING * 100) +
+                    "% of their delivery hours, the most a plan counts on: about " + hours(founder.peak) + " of " + hours(founder.available) + " at the busiest (" + month(founder.peakIndex) + ")."),
+                ...overGiven.map(entry => entry.name + " is needed for about " + hours(entry.peak) + " a month at the busiest, more than the " + hours(entry.available ?? 0) + " they can give."),
+                ...equipment.map(entry => "From " + month(entry.firstShort) + ", the expected sales need more than the equipment allows (" + entry.name + "): about " + entry.allows + " a month, against " + Math.round(entry.peak) + " at the busiest.")
+            ];
+            return [
+                ...paragraph(capacity.firstShortfall !== null
+                    ? "From " + month(capacity.firstShortfall) + ", the expected sales need more founders' hours than are available. " +
+                        "More delivery capacity may be needed: more founder hours, an external professional for part of the work, or a hire."
+                    : notes.length > 0
+                        ? "The founders' hours carry the expected sales, about " + hours(capacity.peak) + " of " + hours(capacity.available) + " a month at the busiest (" + month(capacity.peakIndex) + "), but other limits are reached:"
+                        : "The expected sales fit the founders' capacity: at the busiest (" + month(capacity.peakIndex) + "), about " +
+                            hours(capacity.peak) + " of " + hours(capacity.available) + " a month."),
+                ...list(notes)
+            ];
+        })(),
         ...(capacity.external.length > 0
             ? paragraph("Delivered outside the founders' capacity: " + capacity.external
                 .map(entry => entry.name + " about " + hours(entry.peak) + " a month at the busiest").join("; ") +
