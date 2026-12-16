@@ -231,7 +231,7 @@ Age is not used to pick a channel by rule (section 11.4). The channel categories
 
 - **One source per kind, never one per channel** (owner, 2026-11-16 20:22): every channel that serves the Offering and leads to the same kind is listed in that one source, so a customer is counted once. A channel's category gives the kind (`demandSourceOf`): Referral & Affiliates → **Referrals**; Website, Social Media, Email, Community, Online / Live, Advertising, Print & Mail, Samples & Trials → **Sales funnel**; Marketplace, In Person, Retail & Wholesale, and a Website's Online Store → **Visitors** (formerly "Marketplace or walk-in", its id `marketplace` kept; 2026-11-14). A channel of a category the founder named gets an **Other** source of its own, carrying its name.
 - **Which channels count:** those at the Discover stage, and those at Purchase that bring Visitors (where people come and buy: a marketplace, an Online Store, a Studio / Shop, a stockist; owner, 2026-11-17 08:38).
-- **Repeat customers** for a one-off Offering where the Segment buys out of habit (`path`) or the Offering is kept up after the sale (O17: repairs, replacements); never for a recurring Offering, whose clients stay rather than buy again (`oneOffOnly`).
+- **Repeat customers** for a one-off Offering where the Segment buys out of habit (`path`) or the Offering is kept up after the sale (O17: repairs, replacements); never for a recurring Offering, whose clients stay rather than buy again (`oneOffOnly`). Its channels are the Support & Follow Up channels that serve the Offering, how the founder keeps in touch and helps after the sale, read and never picked; a Referral & Affiliates channel there brings new customers and is left out (owner's screenshot 2026-12-16 16:32 UTC, a Repeat customers card asking for a Channel).
 - **Contracts or tenders** where the Segment's buyer decides by formal tender (`authorise`) or the organisation sells to government (Identity, I3 B2G).
 
 | Field | Component | Status | Options |
@@ -240,7 +240,7 @@ Age is not used to pick a channel by rule (section 11.4). The channel categories
 | Cancel / Month (%) | Number | keep, recurring only | |
 | Customer Source | Dropdown | keep, **made by the answers** (above) | Referrals; Sales funnel; Repeat customers; Contracts or tenders; Visitors; Other |
 | Estimated | Dropdown | keep | Enter a figure; Calculate |
-| The source's figures | Number | keep | by kind (`DEMAND_SOURCES` in `DemandCapacity.ts`): Visitors / Month and Buy (%); Prospects / Month, Qualified (%) (Tried it (%) where the Profiles compare by a trial, Questions 18 s2.5) and Buy (%); Introductions / Month and Buy (%); Buy Again (%) and Repeat Purchases Each; Bids, Won (%) and Units; Other a figure |
+| The source's figures | Number | keep | by kind (`DEMAND_SOURCES` in `DemandCapacity.ts`): Visitors / Month and Buy (%); Prospects / Month, Qualified (%) (Tried it (%) where the Profiles compare by a trial, Questions 18 s2.5) and Buy (%); Introductions / Month and Buy (%); Buy Again (%) and Comes Back (Weekly, Monthly, Quarterly, Semiannually, Annually; Questions 18, section 3, R1); Bids, Won (%) and Units; Other a figure |
 | Basis, Assumptions | Text | keep (notes) | |
 | Channels That Bring Them | read-only list | the source's channels, each a link to its card | |
 | Expected Sales | read-only | keep | the sum of the sources, with the capacity and market-size checks (Questions 18 s2.6) |
