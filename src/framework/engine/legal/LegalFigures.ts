@@ -302,6 +302,14 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.auAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
     { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer; the public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.nzAnnualHolidays, checked: "2026-12-15", review: { months: 12 } },
+    // THE WEEK OVERTIME STARTS AFTER (holidays 9, the merged time plan; owner, 2026-12-16 11:00 UTC+2, "Do what is the best"; Questions 19 s4.20): the hours a
+    // week an employee works before each further hour is paid at `times` their regular rate. The United States' federal week (the Fair Labor Standards Act)
+    // and Ontario's (Canada's rows are Ontario's, as the provinces set their own). Great Britain, Ireland, Australia and New Zealand set no overtime rate in law
+    // (an Australian award may): no row, so no Staff card there pays more for its Working Hours.
+    { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt; some states also count a day's hours.",
+        values: [{ from: "2026-12-16", startKnown: false, value: { hours: 40, times: 1.5 } }], source: SOURCES.usOvertime, checked: "2026-12-16", review: { months: 12 } },
+    { id: "overtime-week", country: "CA", label: "Overtime pay (Ontario)", unit: "hours a week", note: "Other provinces set their own week.",
+        values: [{ from: "2026-12-16", startKnown: false, value: { hours: 44, times: 1.5 } }], source: SOURCES.onOvertime, checked: "2026-12-16", review: { months: 12 } },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
     // filing (the confirmation statement, the annual return or review). Ireland's wait for their official pages (Questions 10, section 5).
     companyFees("GB", { from: "2026-11-19", startKnown: false, value: { formation: 100, annual: 50 } }, SOURCES.ukCompaniesHouseFees, { months: 12 }),
@@ -579,6 +587,27 @@ export function payAgainstMinimum(hourly: number | null, range: { lowest: number
     // (To the penny: £12.705 typed is not under £12.71.)
     const pence = Math.round(hourly * 100);
     return pence < Math.round(range.lowest * 100) ? "below" : pence < Math.round(range.adult * 100) ? "under-adult" : "ok";
+}
+
+/**
+ * WORKING HOURS OVER THE LAW'S WEEK (holidays 9; Questions 19 s4.20): a Staff card's Working Hours a month as a week (52 weeks over 12 months), the hours of
+ * it past the country's overtime week, and what those hours add a month: each paid at `times` the regular rate, of which the pay already holds one time.
+ * null where the country sets no overtime week, the hours stay within it or the pay an hour is not known.
+ */
+export function overtimeOf(cost: { price: string; frequency: string; unit: string }, hoursAMonth: string, country: string, date: Date | string): { weekly: number; limit: number; times: number; overMonth: number; extra: number } | null {
+    const week = figureOn<{ hours: number; times: number }>("overtime-week", country, date)?.value
+        ?? (legalFigure("overtime-week", country)?.values[0].value as { hours: number; times: number } | undefined);
+    const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
+    if (!week || !(hours > 0)) {
+        return null;
+    }
+    const weekly = hours * 12 / 52;
+    const hourly = hourlyPayOf(cost, hoursAMonth);
+    if (weekly <= week.hours + 0.005 || hourly === null) {
+        return null;
+    }
+    const overMonth = (weekly - week.hours) * 52 / 12;
+    return { weekly, limit: week.hours, times: week.times, overMonth, extra: Math.round(overMonth * hourly * (week.times - 1) * 100) / 100 };
 }
 
 /** A day as the app shows it: "1 Apr 2026". */

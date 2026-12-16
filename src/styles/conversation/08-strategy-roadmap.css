@@ -327,6 +327,8 @@
     font:inherit;
     font-size:var(--font-body);
     font-weight:600;
+    /* (A bar's name is words as typed: its button rests at none, so it carries the bold's 0.05em only; Design 2 s6, check button-words-tracking.) */
+    --rest-tracking: 0em;
     letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
     text-align:left;
 

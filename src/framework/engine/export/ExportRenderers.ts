@@ -31,9 +31,7 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
-import { foundersWithActivityHours } from "../capability/activityHours.ts";
-import { withPublicHolidayWeeks } from "../capability/yearOff.ts";
-import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, demandResult, founderMonthlySalary, hasDemand } from "../DemandCapacity.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
 import {
     BRAND_COLOUR_SLOTS,
@@ -256,12 +254,9 @@ export function offeringSplitText(foundation: unknown, ids: readonly string[], f
 export function capabilityOf(value: unknown, context: ExportContext): BusinessCapabilityValue {
     const capability = asBusinessCapabilityValue(value);
     // (As every calculation, count, export and document reads it: the incomplete cards left out -- see CardCompleteness.ts.)
-    // (With each person's Weeks Off raised by the public holidays that come on top of them, outside GB, the plan's first year's: holidays 5, Questions 19 s4.18.)
-    return withPublicHolidayWeeks(countedCapability(context.legalEntity
+    return countedCapability(context.legalEntity
         ? withLegalEntityFounders(capability, context.legalEntity.founders, context.foundersProfile)
-        : capability),
-        context.legalEntity?.organisation,
-        Number(withPlanStart(asFinancialFoundationValue(context.responseOf?.(AnswerType.FinancialFoundation))).planStart.year) || new Date().getFullYear());
+        : capability);
 }
 
 /** "£1,250 monthly", in the price's own currency. */
@@ -761,11 +756,6 @@ function activityRows(
     ]);
 }
 
-/** "a week" or "a year" for a founder whose Frequency is not a month; "" for a month. */
-function founderPer(founder: { period: string }): string {
-    return founder.period === "week" ? "a week" : founder.period === "year" ? "a year" : "";
-}
-
 function slotRow(
     slot: BusinessResourceSlotValue,
     place: string,
@@ -809,18 +799,14 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
         heading("1. Infrastructure"),
 
         heading("Founders", 2),
-        ...table(["Founder", "Roles", "Salary / month", "Working Hours / month", "Delivery Hours / month", "Responsibilities"], foundersWithActivityHours(capability).map(founder => [
+        // (No hours column: a founder's hours are the hours their work takes, in the Capacity part (Questions 19 s4.19).)
+        ...table(["Founder", "Roles", "Salary / month", "Responsibilities"], capability.founders.map(founder => [
             founder.name,
             founder.roles.filter(Boolean).join(", "),
             // A month's, whatever the founder's Frequency.
             founder.period === "week" || founder.period === "year"
                 ? moneyText(founderMonthlySalary(founder) === null ? "" : String(founderMonthlySalary(founder)), currency)
                 : moneyText(founder.salary, currency),
-            // A month, as the capacity is counted; the week or year as given, beside it.
-            founderWorkingHours(founder) === null ? "" : String(Math.round(founderWorkingHours(founder) ?? 0)) +
-                (founderPer(founder) ? " (" + founder.hours + " " + founderPer(founder) + ")" : ""),
-            // (Worked out: working, less Time Off, less the ongoing activities; Questions 19 s4.9.)
-            founderDeliveryHours(founder) === null ? "" : String(Math.round(founderDeliveryHours(founder) ?? 0)),
             businessFounderResponsibilities(capability, founder.id)
                 .map(entry => entry.name + (entry.completed ? " (completed)" : "")).join("; ")
         ])),
@@ -864,9 +850,6 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
         ]),
 
         heading("Delivery", 2),
-        ...paragraph(deliveryHours(foundersWithActivityHours(capability)) === null
-            ? "No founder working hours recorded."
-            : "Founders' delivery capacity: about " + Math.round(deliveryHours(foundersWithActivityHours(capability)) ?? 0) + " hours a month."),
         ...table(["Offering", "Effort per Unit, by Person", "Total", "Duration (weeks)", "What Can Hold Up Delivery"],
             Object.entries(capability.delivery).map(([offeringId, entry]) => {
                 const allocation = deliveryAllocation(entry);
@@ -1161,22 +1144,17 @@ export function capacityBlocks(capacity: CapacityCheck | null, start: StrategyMo
     const month = (index: number) => planMonthLabel(start, index + 1);
     return [
         heading("Capacity", level),
-        ...paragraph("Capacity is the founders' delivery hours: " + hours(capacity.available) + " a month. " +
-            "Recurring work is served first; what remains is flexible capacity for the other Offerings."),
-        ...table(["Founder", "Delivery Hours", "Recurring Work", "Remaining", "Other Offerings", "Busiest Month"],
-            capacity.founders.map(founder => {
-                const recurring = founder.recurring[founder.peakIndex] ?? 0;
-                return [
-                    founder.name,
-                    hours(founder.available),
-                    hours(recurring),
-                    hours(founder.available - recurring),
-                    hours(founder.other[founder.peakIndex] ?? 0),
-                    month(founder.peakIndex) + (founder.firstShortfall !== null ? " (short)" : "")
-                ];
-            })),
+        // (A founder has no limit: their month is the hours their work takes, the busiest shown (Questions 19 s4.19).)
+        ...paragraph("The founders' hours the expected sales need. Recurring work is served first, then the other Offerings."),
+        ...table(["Founder", "Recurring Work", "Other Offerings", "Busiest Month"],
+            capacity.founders.map(founder => [
+                founder.name,
+                hours(founder.recurring[founder.peakIndex] ?? 0),
+                hours(founder.other[founder.peakIndex] ?? 0),
+                month(founder.peakIndex) + ", " + hours(founder.peak)
+            ])),
         // (THE VERDICT READS EVERY LIMIT (K5 of the merged time & cost plan, 2026-12-16): a Staff, Partner or Supplier needed for more hours than they can
-        // give, and equipment that holds fewer than the sales need -- "fit" only where none is. Founders have no ceiling of their own (owner, 2026-12-16).)
+        // give, and equipment that holds fewer than the sales need. Founders have no limit (Questions 19 s4.19).)
         ...(() => {
             const overGiven = capacity.external.filter(entry => entry.available !== null && entry.peak > entry.available + 0.05);
             const equipment = capacity.equipment ?? [];
@@ -1184,16 +1162,7 @@ export function capacityBlocks(capacity: CapacityCheck | null, start: StrategyMo
                 ...overGiven.map(entry => entry.name + " is needed for about " + hours(entry.peak) + " a month at the busiest, more than the " + hours(entry.available ?? 0) + " they can give."),
                 ...equipment.map(entry => "From " + month(entry.firstShort) + ", the expected sales need more than the equipment allows (" + entry.name + "): about " + entry.allows + " a month, against " + Math.round(entry.peak) + " at the busiest.")
             ];
-            return [
-                ...paragraph(capacity.firstShortfall !== null
-                    ? "From " + month(capacity.firstShortfall) + ", the expected sales need more founders' hours than are available. " +
-                        "More delivery capacity may be needed: more founder hours, an external professional for part of the work, or a hire."
-                    : notes.length > 0
-                        ? "The founders' hours carry the expected sales, about " + hours(capacity.peak) + " of " + hours(capacity.available) + " a month at the busiest (" + month(capacity.peakIndex) + "), but other limits are reached:"
-                        : "The expected sales fit the founders' capacity: at the busiest (" + month(capacity.peakIndex) + "), about " +
-                            hours(capacity.peak) + " of " + hours(capacity.available) + " a month."),
-                ...list(notes)
-            ];
+            return notes.length > 0 ? [...paragraph("Limits the expected sales reach:"), ...list(notes)] : [];
         })(),
         ...(capacity.external.length > 0
             ? paragraph("Delivered outside the founders' capacity: " + capacity.external

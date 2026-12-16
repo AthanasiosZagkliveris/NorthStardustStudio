@@ -2,11 +2,12 @@
     BREAK EVEN WITH A FAIR PAY (Questions 20 s20; owner, 2026-12-13 21:23 UTC+2: "Break even with a fair pay" beside the planned break even).
 
     A founder may plan to take little or nothing at first. The planned break even counts the pay as typed; this one counts each founder paid at least the
-    adult minimum wage for the hours they give, from the month their pay starts (the plan's first month where none is set). What a founder's pay falls short
+    adult minimum wage for the hours their work takes that month (their activities and the delivery the expected sales need: founderMonths, Questions 19
+    s4.19), from the month their pay starts (the plan's first month where none is set). What a founder's pay falls short
     of that is added to the month's costs: the top-up. The rates come from the figures register (LegalFigures.ts), dated to each month.
 */
 
-import { founderMonthlySalary, founderWorkingHours } from "../DemandCapacity.ts";
+import { founderMonthlySalary } from "../DemandCapacity.ts";
 import { minimumWageRange } from "../legal/LegalFigures.ts";
 import { type CostLine } from "./costs.ts";
 import { MODEL_MONTHS, monthOrdinal } from "./period.ts";
@@ -30,14 +31,15 @@ function monthOf(start: StrategyMonthValue, date: string): number {
 }
 
 /**
- * The top-up a month: for each founder with working hours, what their pay a month falls short of the adult minimum wage for those hours, from the month their
- * pay starts. Their pay is the salary typed, or else the owner's minimum pay counted in Costs (the line "owner-pay-<id>"), or nothing.
+ * The top-up a month: for each founder, what their pay a month falls short of the adult minimum wage for the hours their work takes that month
+ * (`hoursByFounder`, a plan month each), from the month their pay starts. Their pay is the salary typed, or else the owner's minimum pay counted in Costs
+ * (the line "owner-pay-<id>"), or nothing.
  */
-export function fairPayTopUp(founders: readonly BusinessFounderValue[], lines: readonly CostLine[], country: string, start: StrategyMonthValue, region?: string): number[] {
+export function fairPayTopUp(founders: readonly BusinessFounderValue[], hoursByFounder: Readonly<Record<string, readonly { total: number }[]>>, lines: readonly CostLine[], country: string, start: StrategyMonthValue, region?: string): number[] {
     const topUp = new Array<number>(MODEL_MONTHS).fill(0);
     founders.forEach(founder => {
-        const hours = founderWorkingHours(founder);
-        if (hours === null || hours <= 0) {
+        const months = hoursByFounder[founder.id] ?? [];
+        if (!months.some(month => month.total > 0)) {
             return;
         }
         const ownerPay = lines.find(line => line.id === "owner-pay-" + founder.id);
@@ -46,7 +48,9 @@ export function fairPayTopUp(founders: readonly BusinessFounderValue[], lines: r
         for (let month = from; month <= MODEL_MONTHS; month++) {
             const day = monthDay(start, month);
             const rate = day ? minimumWageRange(country, day, region)?.adult ?? null : null;
-            if (rate !== null) {
+            // (After the plan's months the hours are read no further: the plan's last month stands for them.)
+            const hours = months[Math.min(month, months.length) - 1]?.total ?? 0;
+            if (rate !== null && hours > 0) {
                 topUp[month - 1] += Math.max(0, rate * hours - paid);
             }
         }

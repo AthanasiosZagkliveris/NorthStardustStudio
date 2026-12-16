@@ -348,8 +348,8 @@ export function useEngagementDemand(earlier: Earlier) {
                     </> }]} />
                 );
             };
-            // (A CAPACITY's figure, where Capacity & Delivery gives one: what limits the Offering first -- a founder's hours, a Staff or Partner's, or the
-            // equipment (offeringLimitsOf, K7 of the merged time & cost plan) --, in its "i" and as its example; places, seats or tables the founder types, as
+            // (A CAPACITY's figure, where Capacity & Delivery gives one: what limits the Offering first -- a Staff or Partner's hours, or the equipment;
+            // never a founder's (Questions 19 s4.19) (offeringLimitsOf, K7 of the merged time & cost plan) --, in its "i" and as its example; places, seats or tables the founder types, as
             // Capacity & Delivery does not count them. Questions 18, section 3, R7.)
             const ceiling = type?.id === "capacity" ? offeringLimitsOf(capabilityValue, offeringId)[0] ?? null : null;
             const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
@@ -503,7 +503,8 @@ export function useEngagementDemand(earlier: Earlier) {
                                             {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
                                         </SourceNote>
                                     ))
-                                    : [<BusinessEmpty key="none">Choose the source's channel to list it here.</BusinessEmpty>]
+                                    // (Repeat customers list the Support & Follow Up channels that serve the Offering, made by the answers: Questions 17, 7.5.)
+                                    : [<BusinessEmpty key="none">{type?.id === "repeat" ? "The channels you keep in touch through after the sale (Support & Follow Up) are listed here." : "Choose the source's channel to list it here."}</BusinessEmpty>]
                             }
                         ] }]} />
                     </EngagementCard>
@@ -679,7 +680,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                         )
                                         : "Expected Sales: about " + result.expected + " a month"}
                                 </p>
-                                {/* (WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01): a ceiling to check against, read from Capacity & Delivery, never a start.) */}
+                                {/* (WHAT LIMITS IT (P2, K7): a ceiling to check against, read from Capacity & Delivery, never a start; founders have none, s4.19.) */}
                                 {(() => {
                                     const ceiling = result.recurring ? null : offeringLimitsOf(capabilityValue, offeringId)[0] ?? null;
                                     return ceiling ? <SourceNote>{limitWords(ceiling).charAt(0).toUpperCase() + limitWords(ceiling).slice(1) + " about " + ceiling.sales + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;

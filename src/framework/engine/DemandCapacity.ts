@@ -887,84 +887,39 @@ export function deliveryEffort(delivery: DeliveryValue | undefined): number | nu
     return total > 0 ? total : null;
 }
 
-/** What a founder gives to delivery. */
+/** A founder as the delivery reads them: who they are; their month comes from their work (`founderMonths`), never typed. */
 interface FounderHours {
     id?: string;
     name: string;
-    /** Working hours, for the founder's period: the one hours figure typed. */
-    hours: string;
-    /** Time Off, weeks a year (Questions 19 s4.8). */
-    timeOff?: string;
-    /** Their ongoing activities' hours a month (`foundersWithActivityHours`, Questions 19 s4.9); none where not given. */
-    activityHours?: number;
-    /** The period the working hours (and the salary) are given for; "" is a month. */
-    period?: FounderPeriod;
-}
-
-/** Time Off, weeks a year, as a share of the year (0 to 1). */
-export function timeOffShare(timeOff: string | undefined): number {
-    const weeks = readNumber(timeOff ?? "");
-    return weeks === null ? 0 : Math.min(52, Math.max(0, weeks)) / 52;
-}
-
-/**
- * A FOUNDER'S DELIVERY HOURS A MONTH, WORKED OUT (the time budget, T7; owner, 2026-12-15 12:30 UTC+2: "instead of typing the working hours, and how many of them
- * are delivery, they should be counted by existed activities, or other parts"; his pick 13:10 UTC+2; Questions 19 s4.9): the working hours a month, less
- * the Time Off's share of them, less the ongoing activities' hours. Never typed; never under 0. Null without working hours.
- */
-export function founderDeliveryHours(founder: FounderHours): number | null {
-    const working = founderWorkingHours(founder);
-    return working === null ? null : Math.max(0, working * (1 - timeOffShare(founder.timeOff)) - (founder.activityHours ?? 0));
-}
-
-/** A founder's working hours a month, converted from a week or a year if given so. */
-export function founderWorkingHours(founder: FounderHours): number | null {
-    const hours = readNumber(founder.hours);
-    return hours === null ? null : monthlyFromFounderPeriod(hours, founder.period ?? "");
-}
-
-/**
- * WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01, "All, P1 to P9"): the founders' delivery hours a month over the founders' hours one unit of an Offering takes -- how many a month
- * they could deliver of it alone, a ceiling to check the expected sales against, never a start. Null where either is not said.
- */
-export function capacityCeiling(founders: readonly (FounderHours & { id: string })[], delivery: DeliveryValue | undefined): number | null {
-    const available = deliveryHours(founders);
-    const ids = new Set(founders.map(founder => founder.id));
-    const perUnit = Object.entries(deliveryAllocation(delivery)).filter(([id]) => ids.has(id) || id === "").reduce((sum, [, hours]) => sum + hours, 0);
-    return available !== null && available > 0 && perUnit > 0 ? Math.floor(available / perUnit) : null;
 }
 
 /** One thing an Offering's sales a month are limited by, and how many it allows. */
 interface OfferingLimit {
-    kind: "founders" | "person" | "equipment";
-    /** The founders' hours, a person's name, or the equipment's name. */
+    kind: "person" | "equipment";
+    /** A person's name, or the equipment's name. */
     name: string;
     /** Sales a month it allows, were this the only Offering. */
     sales: number;
 }
 
-/** A limit in words, before "about N a month": "the founders' delivery hours allow", "Studio weaver's hours allow", "the looms allow". */
+/** A limit in words, before "about N a month": "Studio weaver's hours allow", "the looms allow". */
 export function limitWords(limit: OfferingLimit): string {
-    return limit.kind === "founders" ? "the founders' delivery hours allow" : limit.kind === "person" ? limit.name + "'s hours allow" : limit.name + " allows";
+    return limit.kind === "person" ? limit.name + "'s hours allow" : limit.name + " allows";
 }
 
 /**
  * WHAT LIMITS AN OFFERING'S SALES (the limiting factor: CIMA, "Limiting factor analysis"; owner, 2026-12-14 07:40 UTC+2): each resource one sale uses, and
- * the sales a month it allows on its own -- the founders' delivery hours over their hours a unit (capacityCeiling); a Staff, Partner or Supplier's hours
+ * the sales a month it allows on its own -- a Staff, Partner or Supplier's hours
  * a month they can give over their hours a unit; the equipment's units at once over the weeks each takes (DV7, DV8, Calendar Time; a session serves several).
  * Smallest first: the first is the limit. Nothing here is asked anew; a resource whose figures are not given is left out.
  */
 export function offeringLimits(
-    founders: readonly (FounderHours & { id: string })[],
     delivery: DeliveryValue | undefined,
     external: readonly { id: string; name: string; hoursAvailable: number | null }[],
     equipmentName: string
 ): OfferingLimit[] {
+    // (No founders' limit: a founder's month is the hours their work takes (owner's pick 2026-12-16 14:10 UTC+2, "From their Activities and sales").)
     const limits: OfferingLimit[] = [];
-    const ceiling = capacityCeiling(founders, delivery);
-    if (ceiling !== null) {
-        limits.push({ kind: "founders", name: "Founders' hours", sales: ceiling });
-    }
     const allocation = deliveryAllocation(delivery);
     for (const person of external) {
         const perUnit = allocation[person.id] ?? 0;
@@ -1004,8 +959,8 @@ export function demandBasisDraft(demand: DemandValue | undefined, sourceId: stri
  * hours the running costs are shared over (offeringEconomicsOf); a Partner's or Supplier's time is bought by the job, so it never does.
  */
 export function staffWithHours(capability: {
-    offering?: { resources: readonly { id: string; category: string; hoursAvailable: string; timeOff?: string; startDate?: string }[] };
-    resources?: Readonly<Record<string, readonly { slots: readonly { id: string; hoursAvailable: string; timeOff?: string; startDate?: string }[] }[]>>;
+    offering?: { resources: readonly { id: string; category: string; hoursAvailable: string; startDate?: string }[] };
+    resources?: Readonly<Record<string, readonly { slots: readonly { id: string; hoursAvailable: string; startDate?: string }[] }[]>>;
     delivery?: Readonly<Record<string, DeliveryValue | undefined>>;
 }): { id: string; hours: number; startDate: string }[] {
     const cards = [
@@ -1017,30 +972,18 @@ export function staffWithHours(capability: {
         ? new Set(Object.values(capability.delivery).flatMap(delivery => Object.keys(deliveryAllocation(delivery))))
         : null;
     return cards.filter(card => delivering === null || delivering.has(card.id)).flatMap(card => {
-        // (Less their Time Off's share: Questions 19 s4.8.)
+        // (Their Working Hours as typed: no Weeks Off come out of them (Questions 19 s4.21).)
         const hours = readNumber(card.hoursAvailable);
-        return hours !== null && hours > 0 ? [{ id: card.id, hours: hours * (1 - timeOffShare(card.timeOff)), startDate: card.startDate ?? "" }] : [];
+        return hours !== null && hours > 0 ? [{ id: card.id, hours, startDate: card.startDate ?? "" }] : [];
     });
-}
-
-/** The organization's controlled capacity: every founder's delivery hours. Null when none is known. */
-export function deliveryHours(founders: readonly FounderHours[]): number | null {
-    const known = founders.map(founderDeliveryHours).filter((hours): hours is number => hours !== null);
-    return known.length > 0 ? known.reduce((sum, hours) => sum + hours, 0) : null;
 }
 
 interface FounderLoad {
     id: string;
     name: string;
-    /** Delivery hours a month. */
-    available: number;
     /** Month by month: hours for recurring work, then for the other Offerings. */
     recurring: number[];
     other: number[];
-    /** The first month the founder's work exceeds the hours; null if never. */
-    firstShortfall: number | null;
-    /** The first month the founder's work passes the planning ceiling (85% of the hours); null if never. */
-    firstAboveCeiling: number | null;
     peak: number;
     peakIndex: number;
 }
@@ -1056,16 +999,12 @@ interface ExternalLoad {
 }
 
 export interface CapacityCheck {
-    /** All founders' delivery hours a month: the controlled capacity. */
-    available: number;
     /** Founders' hours the expected sales need, month by month. */
     needed: number[];
     /** Of which recurring work, served first. */
     committed: number[];
     peak: number;
     peakIndex: number;
-    /** The first month any founder, or the founders together, run short; null if never. */
-    firstShortfall: number | null;
     founders: FounderLoad[];
     /** Effort recorded without naming who does it: counted against the founders together. */
     unassigned: number[];
@@ -1078,11 +1017,9 @@ export interface CapacityCheck {
 }
 
 /**
- * Expected sales against the founders' capacity. Each month, every
- * Offering's volume times each person's hours per unit: founders' hours
- * against their own delivery hours (recurring work first), external
- * professionals' hours reported apart. Null when there is nothing to
- * compare: no founder delivery hours, or no effort recorded anywhere.
+ * The hours the expected sales need. Each month, every Offering's volume times each person's hours per unit: each founder's (recurring work first), and
+ * a Staff, Partner or Supplier's beside their own hours a month. A founder has no limit: their month is the hours their work takes (owner's pick
+ * 2026-12-16 14:10 UTC+2, "From their Activities and sales"; Questions 19 s4.19). Null when no effort is recorded anywhere.
  */
 export function capacityCheck(
     founders: readonly FounderHours[],
@@ -1099,17 +1036,10 @@ export function capacityCheck(
     ends: Readonly<Record<string, number>> = {}
 ): CapacityCheck | null {
 
-    const withHours = founders
-        .map((founder, index) => ({
-            id: founder.id ?? "founder-" + index,
-            name: founder.name.trim() || "Founder " + (index + 1),
-            available: founderDeliveryHours(founder)
-        }))
-        .filter((founder): founder is { id: string; name: string; available: number } => founder.available !== null);
-
-    if (withHours.length === 0) {
-        return null;
-    }
+    const withHours = founders.map((founder, index) => ({
+        id: founder.id ?? "founder-" + index,
+        name: founder.name.trim() || "Founder " + (index + 1)
+    }));
 
     const zeros = () => new Array<number>(length).fill(0);
     const loads = new Map(withHours.map(founder => [founder.id, { recurring: zeros(), other: zeros() }]));
@@ -1166,10 +1096,6 @@ export function capacityCheck(
         return null;
     }
 
-    const shortfallOf = (need: number[], available: number) => {
-        const index = need.findIndex(hours => hours > available + 0.05);
-        return index < 0 ? null : index;
-    };
     const peakOf = (values: number[]) => {
         const peak = Math.max(0, ...values);
         return { peak, peakIndex: values.indexOf(peak) };
@@ -1178,31 +1104,18 @@ export function capacityCheck(
     const founderLoads: FounderLoad[] = withHours.map(founder => {
         const load = loads.get(founder.id)!;
         const total = load.recurring.map((hours, index) => hours + load.other[index]);
-        return {
-            ...founder,
-            recurring: load.recurring,
-            other: load.other,
-            firstShortfall: shortfallOf(total, founder.available),
-            firstAboveCeiling: shortfallOf(total, founder.available * PLANNING_CEILING),
-            ...peakOf(total)
-        };
+        return { ...founder, recurring: load.recurring, other: load.other, ...peakOf(total) };
     });
 
-    const available = withHours.reduce((sum, founder) => sum + founder.available, 0);
     const committed = founderLoads.reduce((sum, founder) => sum.map((hours, index) => hours + founder.recurring[index]), zeros());
     const needed = founderLoads.reduce(
         (sum, founder) => sum.map((hours, index) => hours + founder.recurring[index] + founder.other[index]),
         unassigned.slice()
     );
-    const shortfalls = [shortfallOf(needed, available), ...founderLoads.map(founder => founder.firstShortfall)]
-        .filter((index): index is number => index !== null);
-
     return {
-        available,
         needed,
         committed,
         ...peakOf(needed),
-        firstShortfall: shortfalls.length > 0 ? Math.min(...shortfalls) : null,
         founders: founderLoads,
         unassigned,
         external: [...external.entries()].map(([id, hours]) => ({

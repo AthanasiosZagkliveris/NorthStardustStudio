@@ -6,7 +6,7 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { figureNote, hourlyPayOf, leastTimeOffWeeks, legalFigure, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { figureNote, hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import type { InfoPoint } from "../../fields/InfoNote.tsx";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -26,7 +26,7 @@ import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { Scope, WARRANTY_GROUPS, weeksOffInfo } from "../BusinessCapabilityModel.ts";
+import { Scope, WARRANTY_GROUPS, paidLeaveInfo } from "../BusinessCapabilityModel.ts";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import MilestoneRows from "../../cards/MilestoneRows.tsx";
@@ -919,7 +919,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     { shared: extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next })) }
                 ] },
 
-                /* (A Staff card's Working Hours and Weeks Off: their own row and bar in Capacity & Delivery; Questions 19, 14 and s4.13; owner, 2026-11-17. In the Team section,
+                /* (A Staff card's Working Hours: their own row and bar in Capacity & Delivery; Questions 19, 14 and s4.13; owner, 2026-11-17. In the Team section,
                    before the Notes: owner, 2026-11-19 16:52, 3.5.) */
                 { section: "team", parts: [
                     /* (LF3, A CLOSE RELATIVE (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: only what no earlier answer says): on a paid Staff card of a business that is not
@@ -939,13 +939,14 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         )
                     },
                     /* (WORKING HOURS (the merged time plan, D2 and D3; owner, 2026-12-16 11:00 UTC+2, "Do what is the best"; Questions 19 s4.13): every Staff card,
-                       the Delivery Team's and the Admin Team's, says the hours a month the person is paid to work. Weeks Off and their ongoing activities come
+                       the Delivery Team's and the Admin Team's, says the hours a month the person is paid to work. Their ongoing activities come
                        out of them first; what is left delivers their part of each sale. Stored as `hoursAvailable`, so a saved "Hours a month they can give" reads
                        as Working Hours and no figure moves. A Partner's or Supplier's card keeps "Hours a month they can give": their time is bought by the job.) */
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && {
                         field: "Working Hours", by: "business", keyLabel: "Working Hours", side: true,
                         info: [
-                            "The hours a month they are paid to work. Their Weeks Off and activities come out first; the rest delivers their part of each sale, from their start date.",
+                            "The hours a month they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.",
+                            ...paidLeaveInfo(asLegalEntityValue(legalEntity).organisation.country),
                             "Add an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.",
                             "Based on: the apprenticeship off-the-job training guidance {ukApprenticeOffTheJob}."
                         ],
@@ -960,47 +961,26 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         )
                     },
-                    // (TIME OFF (the time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8): the weeks a year away, raised to the country's least paid leave
-                    // when the cell is left -- every Staff card, the Admin Team's too (D3); a Partner's or Supplier's own leave is theirs.)
-                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && (() => {
-                        const least = leastTimeOffWeeks(asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate());
-                        const figure = legalFigure("annual-leave-least", asLegalEntityValue(legalEntity).organisation.country);
-                        return {
-                            field: "Weeks Off", by: "business", keyLabel: "Time Off (weeks a year)", side: true,
-                            info: [
-                                ...weeksOffInfo(asLegalEntityValue(legalEntity).organisation.country, "they"),
-                                ...(figure && least !== null ? [
-                                    least > 0
-                                        ? figure.label + ": at least " + least + " weeks a year, so the cell never goes under it." + (figure.note ? " " + figure.note : "")
-                                        : figure.note ?? "",
-                                    { title: "Source", source: figure.source }
-                                ] : [])
-                            ].filter(point => point !== ""),
-                            control: (
-                                <NumberCell
-                                    limits={NUMBER_LIMITS.weeksYear} kind="decimal"
-                                    aria-label={"Resource " + number + " time off, weeks a year"}
-                                    placeholder={least ? String(least) : "weeks"}
-                                    disabled={disabled}
-                                    value={slot.timeOff ?? ""}
-                                    onChange={(event) => onSlot({ timeOff: limitedNumberText(event.target.value, slot.timeOff ?? "", NUMBER_LIMITS.weeksYear) })}
-                                    onBlur={() => {
-                                        const typed = Number.parseFloat(slot.timeOff ?? "");
-                                        if (least && Number.isFinite(typed) && typed < least) {
-                                            onSlot({ timeOff: String(least) });
-                                        }
-                                    }}
-                                />
-                            )
-                        };
+                    // (OVERTIME (holidays 9; Questions 19 s4.20): Working Hours past the country's overtime week, each such hour paid at the law's rate; the extra is a
+                    // cost line of the card's own a month. No field: a line under the Working Hours where there is overtime.)
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (() => {
+                        const over = overtimeOf(slot.cost, slot.hoursAvailable, asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate());
+                        if (!over || over.extra <= 0) {
+                            return false;
+                        }
+                        const two = (hours: number) => (Math.round(hours * 100) / 100).toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(Math.round(hours * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 });
+                        return { shared: (
+                            <p className="business-capability-total">
+                                {"About " + two(over.weekly) + " hours a week: " + two(over.weekly - over.limit) + " over the " + over.limit + "-hour week, each paid at " + over.times + " times, so "
+                                    + moneyFormatter(organisationCurrency)(over.extra) + " a month more."}
+                            </p>
+                        ) };
                     })(),
-                    // (DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, under the Weeks Off.)
+                    // (DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, on the Calendars only (s4.21).)
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && { shared: (
                         <DatesAway
                             what={"Resource " + number}
                             rows={slot.datesAway}
-                            weeksOff={slot.timeOff}
-                            organisation={asLegalEntityValue(legalEntity).organisation}
                             disabled={disabled}
                             onChange={(datesAway) => onSlot({ datesAway })}
                         />
