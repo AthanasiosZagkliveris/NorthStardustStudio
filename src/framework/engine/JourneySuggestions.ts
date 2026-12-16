@@ -537,25 +537,30 @@ interface DemandSuggestion {
 /** A Demand row's key, so a source the founder removed is not made again: its kind and its channel. */
 export const demandSourceKey = (row: { type: string; channelId: string; group?: string }) => row.type + "|" + (row.group ? "group:" + row.group : row.channelId);
 
-/** The kinds of source made ONE PER KIND (owner, 2026-11-16 20:22: "it should be per source"): a Sales funnel, Referrals and Visitors, each listing all its channels; an Other one per name. */
-const GROUPED_KINDS: readonly string[] = ["funnel", "referrals", "marketplace"];
+/** A made source the founder has not touched: no figure, no input, no basis. Only such a one goes when its rule no longer applies (Questions 17, 7.5). */
+const untouched = (source: DemandValue["sources"][number]) =>
+    source.fromAnswers === true && source.estimate.trim() === "" && source.basis.trim() === "" && Object.values(source.inputs).every(value => value.trim() === "");
 
 /**
  * THE CUSTOMER SOURCES THE ANSWERS MAKE (owner, 2026-11-16 19:18: "the same as channels"): each Demand row the Foundation proposes for an Offering
  * (demandSuggestions) becomes a source of its own, blank, marked as made by the answers -- an Other channel's carrying its name --, unless the founder removed it
- * (`dismissed`, restored from the dialog's Removed list). A source saved before stays as it is. The same value when nothing is new.
+ * (`dismissed`, restored from the dialog's Removed list). A source saved before stays as it is. A made source whose rule no longer applies goes while untouched
+ * (Questions 17, 7.5, approved 2026-12-15), as a made channel does. The same value when nothing is new.
  */
 export function withAnswerSources(demand: DemandValue | undefined, segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], recurring: boolean, identity?: SegmentIdentity): DemandValue | undefined {
-    const base = demand ?? { ...createDemand(), recurring };
+    const start = demand ?? { ...createDemand(), recurring };
+    const kinds = madeKinds(segment, offeringId, channels, identity);
+    const kept = start.sources.filter(source => !untouched(source) || kinds.includes(source.type));
+    const base = kept.length === start.sources.length ? start : { ...start, sources: kept };
+    let changed = base !== start;
     const dismissed = base.dismissed ?? [];
     const rows = demandSuggestions(segment, offeringId, channels, base, identity).filter(row => !dismissed.includes(demandSourceKey(row)));
     if (rows.length === 0) {
-        return demand;
+        return changed ? base : demand;
     }
     // (A KIND NEVER TWICE (owner, 2026-11-16 20:29): where the Offering has one source of the kind -- saved by the founder or made before --, that source takes the
     // kind's channels, its own figures kept; where it has two or more (older answers), they stay apart and none is made. Only a kind it has none of is made.)
     let sources = [...base.sources];
-    let changed = false;
     for (const row of rows) {
         const same = row.group ? sources.map((source, at) => ({ source, at })).filter(entry => entry.source.type === row.type) : [];
         if (same.length > 1) {
@@ -565,13 +570,62 @@ export function withAnswerSources(demand: DemandValue | undefined, segment: Busi
             const { source, at } = same[0];
             const own = source.channelId ? [source.channelId] : [];
             changed = true;
-            sources[at] = { ...source, channelId: "", group: row.group, channelIds: [...new Set([...own, ...(source.channelIds ?? []), ...(row.channelIds ?? [])])] };
+            sources[at] = { ...source, channelId: "", group: source.group ?? row.group, channelIds: [...new Set([...own, ...(source.channelIds ?? []), ...(row.channelIds ?? [])])] };
         } else {
             changed = true;
             sources = [...sources, { ...createDemandSource(row.type, row.channelId), ...(row.name ? { name: row.name } : {}), ...(row.group ? { group: row.group, channelIds: row.channelIds ?? [] } : {}), fromAnswers: true }];
         }
     }
     return changed ? { ...base, sources } : demand;
+}
+
+/**
+ * HOW AN OFFERING IS BOUGHT (Questions 17, 7.5, approved 2026-12-15): by tender (a buyer deciding by formal procurement, or selling to government, I3 B2G),
+ * by enquiry (paid per project, O3, or a purchase a manager or several departments sign off), or where people come (a shop, a stall, a marketplace, an online store).
+ */
+type SaleRoute = "tender" | "enquiry" | "visit";
+
+export function offeringRoute(segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): SaleRoute {
+    const decides = effectiveSegmentAnswers(segment, identity).authorise ?? [];
+    if (decides.includes("procurement") || (identity?.relationships ?? []).includes("b2g")) {
+        return "tender";
+    }
+    const offering = segment.offerings.find(entry => entry.id === offeringId);
+    const terms = offering ? effectiveOfferingAnswers(offering, segment, identity).o3 ?? [] : [];
+    return terms.includes("project") || decides.includes("executive") || decides.includes("multi") ? "enquiry" : "visit";
+}
+
+/** The kinds of source that WIN an Offering's customers first; an Offering has one, the other channels feed it (the founder may add After another Offering or Capacity). */
+const FIRST_SOURCE_KINDS: readonly string[] = ["marketplace", "funnel", "contracts", "crosssell", "capacity"];
+
+/** An Offering's first source, by its route: Contracts or tenders, a Sales funnel, or Visitors -- a Sales funnel with its Tried it step where its Profiles try first (R3). */
+export function firstSourceKind(segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): string {
+    const route = offeringRoute(segment, offeringId, identity);
+    return route === "tender" ? "contracts" : route === "enquiry" || funnelIsTrial(segment, identity) ? "funnel" : "marketplace";
+}
+
+/** The channels that serve an Offering and bring its customers: its Discover channels, and the places it is bought at Purchase. */
+function servingChannels(channels: readonly BusinessChannelValue[], offeringId: string): BusinessChannelValue[] {
+    const visited = (channel: BusinessChannelValue) => channel.stages.includes("purchase") && demandSourceOf(channel.category, channel.name) === "marketplace";
+    return channels.filter(channel => (channel.stages.includes("discovery") || visited(channel)) && (channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) || channel.offerings.includes(offeringId)));
+}
+
+/** Referrals is a source of its own only for an Offering bought by enquiry or by tender, with a Referral & Affiliates channel serving it. */
+function referralsOwn(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], identity?: SegmentIdentity): boolean {
+    return offeringRoute(segment, offeringId, identity) !== "visit" && servingChannels(channels, offeringId).some(channel => demandSourceOf(channel.category, channel.name) === "referrals");
+}
+
+/** Repeat customers, where the answers say they come back: bought out of habit (the Segment's `path`), or kept up after the sale (O17 repairs, replacements). */
+function repeatMade(segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): boolean {
+    const offering = segment.offerings.find(entry => entry.id === offeringId);
+    const after = offering ? effectiveOfferingAnswers(offering, segment, identity).o17 ?? [] : [];
+    return (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit") || after.includes("repairs") || after.includes("replacements");
+}
+
+/** The kinds of source the answers make for an Offering today: its first source, Referrals, Contracts and Repeat where their rules apply. */
+function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], identity?: SegmentIdentity): string[] {
+    const first = firstSourceKind(segment, offeringId, identity);
+    return [first, ...(referralsOwn(segment, offeringId, channels, identity) ? ["referrals"] : []), ...(repeatMade(segment, offeringId, identity) ? ["repeat"] : [])];
 }
 
 /** A Discover channel's category → the Customer Source its customers come by (Questions 2, 7.5). */
@@ -595,59 +649,41 @@ export const demandSourceOf = (category: string, name = "") =>
     (VISITED[category] ?? []).includes(name.trim()) ? "marketplace" : SOURCE_OF[category] ?? "other";
 
 /**
- * The Demand rows the Foundation proposes for one Offering (Questions 2, 7.5): one for each Discover channel that serves it and is not yet among the channels that
- * bring its customers (the channels its sources name), and Contracts or tenders where the Segment's buyer decides by a formal tender and no such row exists yet.
+ * The Demand rows the Foundation proposes for one Offering (Questions 17, 7.5, approved 2026-12-15: sources by route to a sale). ONE FIRST SOURCE, by how the
+ * Offering is bought (firstSourceKind), listing every channel that serves it and no source names yet -- or, where the Offering already holds a first source,
+ * those channels join it (never a second first source). Referrals of its own only for an Offering bought by enquiry or tender; Repeat customers where they come back.
  */
-export function demandSuggestions(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], demand: { sources: readonly { type: string; channelId: string }[] }, identity?: SegmentIdentity): DemandSuggestion[] {
+export function demandSuggestions(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], demand: { sources: readonly { type: string; channelId: string; group?: string }[]; recurring?: boolean }, identity?: SegmentIdentity): DemandSuggestion[] {
     const out: DemandSuggestion[] = [];
     // (The channels that already bring its customers: those its sources name, demandChannelIds.)
-    const used = demandChannelIds(demand);
-    // (And WHERE THEY BUY, at Purchase: a marketplace, an online store, a shop or studio, a stockist bring Visitors -- the people who come to you and buy (3.2; owner,
-    // 2026-11-17 08:38).)
-    const visited = (channel: BusinessChannelValue) => channel.stages.includes("purchase") && demandSourceOf(channel.category, channel.name) === "marketplace";
-    const open = channels
-        .filter(channel => (channel.stages.includes("discovery") || visited(channel)) && (channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) || channel.offerings.includes(offeringId)))
-        .filter(channel => !used.includes(channel.id));
-    // (ONE ROW PER KIND -- a Sales funnel, Referrals, Visitors --, all its channels listed, so a customer is counted once; an Other one per channel: owner, 2026-11-16 20:22.)
-    const groups = new Map<string, DemandSuggestion>();
-    open.filter(channel => GROUPED_KINDS.includes(demandSourceOf(channel.category, channel.name))).forEach(channel => {
-        const type = demandSourceOf(channel.category, channel.name);
-        const key = type;
-        const row = groups.get(key);
-        if (row) {
-            row.channelIds!.push(channel.id);
-        } else {
-            const kind = DEMAND_SOURCES.find(entry => entry.id === type)?.label ?? type;
-            const made: DemandSuggestion = { type, channelId: "", label: kind, source: "the Discover channels that serve it", group: kind, channelIds: [channel.id] };
-            groups.set(key, made);
-            out.push(made);
-        }
-    });
-    open.filter(channel => !GROUPED_KINDS.includes(demandSourceOf(channel.category, channel.name)))
-        .forEach(channel => out.push({
-            type: demandSourceOf(channel.category, channel.name),
-            channelId: channel.id,
-            label: channel.name.trim() || channel.category,
-            source: "a Discover channel that serves it",
-            // (An Other channel's source carries its name: owner, 2026-11-16 19:18.)
-            ...(demandSourceOf(channel.category, channel.name) === "other" && channel.name.trim() ? { name: channel.name.trim() } : {})
-        }));
-    // (THE IDENTITY ANSWERS TOO (owner, 2026-11-17): selling to government (I3, B2G) is won by tender, as a buyer deciding by formal procurement is.)
-    const government = (identity?.relationships ?? []).includes("b2g");
-    if (((effectiveSegmentAnswers(segment, identity).authorise ?? []).includes("procurement") || government) && !demand.sources.some(source => source.type === "contracts")) {
-        out.push({ type: "contracts", channelId: "", label: "Contracts or tenders", source: government ? "you sell to government" : "how they decide to buy" });
+    const used = demandChannelIds(demand as never);
+    const open = servingChannels(channels, offeringId).filter(channel => !used.includes(channel.id));
+    const ownReferrals = referralsOwn(segment, offeringId, channels, identity);
+    const referral = (channel: BusinessChannelValue) => ownReferrals && demandSourceOf(channel.category, channel.name) === "referrals";
+    // (THE FIRST SOURCE: the one the Offering holds -- its route's kind first --, else its route's kind, made.)
+    const route = firstSourceKind(segment, offeringId, identity);
+    const held = demand.sources.find(source => source.type === route) ?? demand.sources.find(source => FIRST_SOURCE_KINDS.includes(source.type));
+    const kind = held?.type ?? route;
+    const label = DEMAND_SOURCES.find(entry => entry.id === kind)?.label ?? kind;
+    const feeders = open.filter(channel => !referral(channel)).map(channel => channel.id);
+    if (feeders.length > 0 || (kind === "contracts" && !held)) {
+        out.push({ type: kind, channelId: "", label, source: feeders.length > 0 ? "the channels that serve it" : (identity?.relationships ?? []).includes("b2g") ? "you sell to government" : "how they decide to buy",
+            // (A contracts row with no channel stays ungrouped, so a removed one keeps its key.)
+            ...(feeders.length > 0 || held?.group ? { group: held?.group ?? label, channelIds: feeders } : {}) });
     }
-    // REPEAT CUSTOMERS, where the answers say they come back (Questions 2, 7.5): customers who buy out of habit (the Segment's `path`), or an Offering kept up after the
-    // sale -- repairs and maintenance, replacements and refills (O17). A subscription keeps its clients and is never offered it (DEMAND_SOURCES, oneOffOnly).
-    const offering = segment.offerings.find(entry => entry.id === offeringId);
-    const after = offering ? effectiveOfferingAnswers(offering, segment, identity).o17 ?? [] : [];
-    const habit = (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
-    if ((habit || after.includes("repairs") || after.includes("replacements")) && !(demand as { recurring?: boolean }).recurring && !demand.sources.some(source => source.type === "repeat")) {
+    const referrals = open.filter(referral).map(channel => channel.id);
+    if (referrals.length > 0) {
+        const named = DEMAND_SOURCES.find(entry => entry.id === "referrals")?.label ?? "Referrals";
+        out.push({ type: "referrals", channelId: "", label: named, source: "the referral channels that serve it", group: named, channelIds: referrals });
+    }
+    // REPEAT CUSTOMERS, where the answers say they come back: customers who buy out of habit (the Segment's `path`), or an Offering kept up after the sale --
+    // repairs and maintenance, replacements and refills (O17). A subscription keeps its clients and is never offered it (DEMAND_SOURCES, oneOffOnly).
+    if (repeatMade(segment, offeringId, identity) && !demand.recurring && !demand.sources.some(source => source.type === "repeat")) {
+        const habit = (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
         out.push({ type: "repeat", channelId: "", label: "Repeat customers", source: habit ? "they buy out of habit" : "what comes after the sale" });
     }
     return out;
 }
-
 
 /**
  * THE FUNNEL'S MIDDLE STEP IS A TRIAL (Questions 18, section 2.5; owner, 2026-11-14 12:00): where a Profile of the Segment compares options by "A demo, trial or

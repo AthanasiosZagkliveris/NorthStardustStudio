@@ -199,9 +199,13 @@ export function useEngagementDemand(earlier: Earlier) {
 
             const counted = !excluded && part?.expected !== null && part?.expected !== undefined;
 
+            // (A SOURCE AT 0 says so, and keeps its x even where the answers made it: Questions 17, 7.5, approved 2026-12-15, C6.)
+            const none = counted && part!.expected === 0;
             /* Why a source is not counted, when it needs saying. */
             const note = excluded
                 ? "Not counted: a client who buys every month keeps buying as a staying client."
+                : none
+                    ? "Adds no sales."
                 : !counted && type?.id === "repeat" && calculated
                     ? "Repeat purchases come from the customers the other sources bring: complete one of them first."
                     : "";
@@ -382,7 +386,7 @@ export function useEngagementDemand(earlier: Earlier) {
                         actions={remove}
                         // (A source the answers made -- or one that took their channels, a kind never twice -- has no x: its room goes to the cells; one the founder added on its own keeps it.
                         // Owner, 2026-11-20 18:35 UTC+2.)
-                        madeByApp={source.fromAnswers === true || source.channelId !== "" || (source.channelIds?.length ?? 0) > 0}
+                        madeByApp={!none && (source.fromAnswers === true || source.channelId !== "" || (source.channelIds?.length ?? 0) > 0)}
                     >
                         <CardBody parts={[{ column: true, boxes: [
                             {

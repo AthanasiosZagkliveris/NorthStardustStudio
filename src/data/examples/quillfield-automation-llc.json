@@ -2070,7 +2070,8 @@
                       "channel-w8e2b5sq",
                       "channel-qf-slack",
                       "channel-segment-qf3n8d2w-social-media-x-twitter",
-                      "channel-agencyfc1"
+                      "channel-agencyfc1",
+                      "channel-m2u5e8gv"
                     ]
                   },
                   {
@@ -2088,20 +2089,6 @@
                     "channelIds": [
                       "channel-r4f7p1xk",
                       "channel-segment-qf3n8d2w-referral-affiliates-customer-referral"
-                    ]
-                  },
-                  {
-                    "id": "source-z25y1lgp",
-                    "type": "marketplace",
-                    "calculate": false,
-                    "estimate": "0",
-                    "inputs": {},
-                    "basis": "Counted with the sales funnel: the people met at events and talks are the prospects reached there.",
-                    "channelId": "",
-                    "fromAnswers": true,
-                    "group": "Visitors",
-                    "channelIds": [
-                      "channel-m2u5e8gv"
                     ]
                   }
                 ],

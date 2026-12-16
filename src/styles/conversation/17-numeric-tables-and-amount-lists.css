@@ -977,7 +977,8 @@
     .survival-count { justify-self: end; }
 
     /* (A list's names above its amounts: the caption size, the row's gap less.) */
-    .survival-head { margin-bottom: calc(var(--space-field) * -1 + var(--gap-4)); }
+    /* (6px over the cells, as a label over its cell (Design 2 s3, "Gaps are 12px or 6px"; owner, 2026-12-15, "Check the gaps, use the design system").) */
+    .survival-head { margin-bottom: calc(var(--space-field) * -1 + var(--gap-6)); }
     .survival-head-text { font-size: var(--font-small); }
 
     .survival-sum { min-height: var(--size-box-button); }
@@ -987,7 +988,9 @@
 
     /* (A ticked list's rows stand under its tick and label at every width, as on a phone: a field with a tick is otherwise one row (13-business-foundation.css),
        which leaves the rows a narrow column beside the label in a floated card.) */
-    .business-foundation-field.financial-funding-wide:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline):has(.survival-whole) {
+    /* (Living Costs and Minimum Pay, which have no tick, too: their rows 6px under the label, a label and its cells being one part (owner, 2026-12-15, "Check
+       the gaps, use the design system"; they stood 10px under it). Walk row "survival-gaps".) */
+    .business-foundation-field.financial-funding-wide:not(.optional-field):has(.survival-whole) {
 
         display: flex;
         flex-direction: column;

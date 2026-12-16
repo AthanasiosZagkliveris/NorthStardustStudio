@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,613 tests in 256 files.**
+**2,620 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,095 | 114 |
-| [Business rules](#business-rules-every-test) | 1,035 | 86 |
+| [Business rules](#business-rules-every-test) | 1,042 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -372,7 +372,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a Customer Source's choices narrowed by the earlier answers (owner, 2026-11-13 13:56)** (1)
   - lists the channels serving the Offering and the source kind its channel's customers come by; All lists every one; a chosen channel fills an empty kind
 - **a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15)** (1)
-  - lists the channels whose customers come by the source's kind; All lists every one
+  - lists every channel that serves the Offering on its first source
 - **the Removed lists of Customer's Relationship and Sales Forecast** (2)
   - opens a lone type's card at once from its Offering's tile while nothing is removed (owner, 2026-11-14 13:54; kept 2026-11-16 19:18)
   - lists a removed source, and Restore brings it back; a relationship dialog lists no removed type
@@ -1971,9 +1971,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-86 files, 1,035 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+86 files, 1,042 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 476 tests)
+### src/framework/engine/ (42 files, 483 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2413,7 +2413,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (28)
+#### JourneySuggestions.test.ts (35)
 
 - **the channels the Foundation suggests, stage by stage** (5)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2449,7 +2449,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a Free Sample is hidden from its picker while no Offering is physical
 - **relationship types and Customer Sources from the answers** (2)
   - an Other written under O7 is a named relationship type; its label is its name
-  - the new categories bring prospects; an Other channel's source carries its name; a removed source stays removed; a saved one takes its kind's channels
+  - the new categories bring prospects; every channel feeds the one first source; a removed source stays removed; a saved one takes its kind's channels
 - **one source of a kind** (1)
   - a saved source of a kind takes the kind's channels, its figures kept; two saved of a kind stay apart and none is made
 - **1.12: O10 says where an in-person Offering is given** (1)
@@ -2458,6 +2458,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - serves the Offerings received that way, and every Offering where the Segment's own answer made it
 - **3.2: Visitors from where they buy** (1)
   - makes a Visitors row from a Purchase channel of a marketplace, a shop or an online store
+- **sources by route to a sale** (6)
+  - the route: where people come, by enquiry, by tender
+  - bought where people come: one Visitors source, social and referral channels feed it, no Sales funnel or Referrals made
+  - bought by enquiry: a Sales funnel, and Referrals of its own
+  - never a second first source: a held one takes the new channels, whatever its kind
+  - a made source no longer made goes while untouched; one with a figure stays
+  - Repeat customers where they come back, as before
+- **both examples hold their sources as the rules make them** (1)
+  - no made source is added or taken away, every channel that serves an Offering already brings its customers
 
 #### KeyDates.test.ts (2)
 

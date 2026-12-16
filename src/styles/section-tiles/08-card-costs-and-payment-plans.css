@@ -672,3 +672,20 @@
 }
 
 }
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        /* (A FLOATED CARD'S DATES UNDER ITS PLAN TYPE ON A PHONE (owner, 2026-12-15, the phone audit: "many things have broken"; 2026-12-09: "the instalment
+           dropdown cell with the dates below"): where the type stands on the card's dropdowns' column (2026-12-13, above), each payment's date stands under it,
+           on the same left edge, never back at the labels' edge; the amount and its percent keep the row from the labels' edge. Walk rows payment-plan-columns,
+           payment-plan-rows.) */
+        .floating-card-body:has(.business-capability-plan-type):not(:has(.business-capability-plan-count, .business-field-side[data-control-under] .option-picker)) .business-capability-plan-row:not(.business-capability-plan-stage):not(.business-capability-plan-total-row) > :is(.date-cell, .month-picker) {
+
+        margin-left: calc(var(--card-label-col) + var(--gap-12));
+
+    }
+
+    }
+}
