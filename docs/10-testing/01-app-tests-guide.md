@@ -375,9 +375,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the channels serving the Offering and the source kind its channel's customers come by; All lists every one; a chosen channel fills an empty kind
 - **a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15)** (1)
   - lists every channel that serves the Offering on its first source
-- **the Removed lists of Customer's Relationship and Sales Forecast** (2)
+- **no Removed lists on Customer's Relationship and Sales Forecast** (2)
   - opens a lone type's card at once from its Offering's tile while nothing is removed (owner, 2026-11-14 13:54; kept 2026-11-16 19:18)
-  - lists a removed source, and Restore brings it back; a relationship dialog lists no removed type
+  - makes a source again while its answer stands, with no Removed list or x; a relationship dialog lists no removed type
 
 #### BusinessFoundationEditor.test.tsx (26)
 
