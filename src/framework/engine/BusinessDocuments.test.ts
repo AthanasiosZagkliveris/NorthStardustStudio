@@ -187,7 +187,7 @@ describe("the optional answers in the documents", () => {
         const given = partOf(planOf(base()), "## 7. Management and Organisation");
         expect(given).not.toContain("Not covered by the Foundation answers.");
         expect(given).toContain("| Founder | Ownership | Capital | Roles | Commitment | Pay |");
-        expect(given).toContain("| Founder & Automation Consultant, Solutions Architect | Full-time (about 37 hours a week) |");
+        expect(given).toContain("| Founder & Automation Consultant, Solutions Architect | Part-time (about 29 hours a week) |");
         expect(given).toContain("Founder & Automation Consultant, Solutions Architect");
         expect(given).toContain("### Founder Profiles\n\n#### Jordan Ellis");
         expect(given).not.toContain("Years in the industry");

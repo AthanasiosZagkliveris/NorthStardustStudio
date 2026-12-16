@@ -48,20 +48,21 @@ describe("incomplete cards", () => {
     });
 
     test("an untouched Workspace or founder is not an error; a half-filled one is", () => {
-        const untouched = asBusinessCapabilityValue({ founders: [{ ...founder, salary: "", hours: "", deliveryHours: "" }] });
+        const untouched = asBusinessCapabilityValue({ founders: [{ ...founder, salary: "" }] });
         expect(incompleteCards(untouched).size).toBe(0);
         const half = asBusinessCapabilityValue({
-            founders: [{ ...founder, hours: "" }],
+            founders: [{ ...founder, startDate: "" }],
             resources: { workspace: [{ id: "premises", name: "", slots: [slot({ id: "workspace", name: "Dedicated Workspace", workspaceKind: "dedicated", status: "costs", cost: cost("", "") })] }] }
         });
         const missing = incompleteCards(half);
-        expect(missing.get("f1")).toEqual(["Working Hours"]);
+        // (A founder asks no hours: their month is the hours their work takes; Questions 19 s4.19.)
+        expect(missing.get("f1")).toEqual(["Start date"]);
         expect(missing.get("workspace")).toEqual(["Price", "Payment Frequency"]);
     });
 
     test("the counted capability leaves incomplete cards out and strips the Workspace and the founder; the stored answer is untouched", () => {
         const value = asBusinessCapabilityValue({
-            founders: [{ ...founder, hours: "" }],
+            founders: [{ ...founder, startDate: "" }],
             // (A Workspace bought has the one frequency, One-time: its Price is what it lacks.)
             resources: { workspace: [{ id: "premises", name: "", slots: [slot({ id: "workspace", name: "Dedicated Workspace", workspaceKind: "dedicated", status: "costs", cost: cost("", ""), deposit: "3750" })] }], equipment: [{ id: "computing", name: "", slots: [slot({ id: "a", status: "costs" }), slot({ id: "c", status: "costs", cost: cost("12", "monthly") })] }] },
             providers: [partner({ id: "p1", cost: cost("", "") }), partner({ id: "p2" })]

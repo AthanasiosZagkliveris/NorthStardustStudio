@@ -5,7 +5,7 @@ import { offeringCosts } from "./offeringCosts.ts";
 import { type StreamAnalysis } from "./breakEven.ts";
 import { deliveryShare } from "./revenue.ts";
 import { activityHoursByOffering, steadyActivityHours } from "../capability/activityHours.ts";
-import { deliveryAllocation, deliveryHours, type DeliveryValue, staffWithHours } from "../DemandCapacity.ts";
+import { deliveryAllocation, type DeliveryValue, staffWithHours } from "../DemandCapacity.ts";
 
 /* ==========================================================
    The cost of each Offering (Questions 20, 15.2)
@@ -47,9 +47,9 @@ interface OfferingEconomics {
     own: number;
     /** The rest, shared among the Offerings. */
     shared: number;
-    /** The founders' delivery hours available a month (the hours they can give, not the hours sold). */
+    /** The hours the running costs are shared over a month: the founders' hours their work takes at the expected sales, and the staff's Working Hours. */
     hoursAvailable: number | null;
-    /** The shared running costs for each delivery hour available. */
+    /** The shared running costs for each of those hours. */
     rate: number | null;
     rows: OfferingEconomicsRow[];
 }
@@ -120,7 +120,7 @@ export function offeringEconomics(
 export function offeringEconomicsOf(
     outlook: { inputs: { fixed: number; ownWear?: Record<string, number> }; streams: readonly StreamAnalysis[] },
     lines: CostLine[],
-    capability: { founders: readonly (Parameters<typeof deliveryHours>[0][number] & { id: string })[]; delivery: Record<string, DeliveryValue | undefined> } & Parameters<typeof staffWithHours>[0] & { activities?: Parameters<typeof steadyActivityHours>[0]["activities"]; offering?: { activities?: Parameters<typeof steadyActivityHours>[0]["offering"]["activities"] } }
+    capability: { founders: readonly { id: string }[]; delivery: Record<string, DeliveryValue | undefined> } & Parameters<typeof staffWithHours>[0] & { activities?: Parameters<typeof steadyActivityHours>[0]["activities"]; offering?: { activities?: Parameters<typeof steadyActivityHours>[0]["offering"]["activities"] } }
 ): OfferingEconomics {
     // (THE STAFF'S HOURS TOO (owner, 2026-12-15 11:58 UTC+2; Questions 19 s4.6): a Staff card's hours a month join the founders', and its hours a sale join
     // theirs, at the plan's normal level -- once all have started. A Partner's or Supplier's hours stay a cost of their own, on their card.)
@@ -150,10 +150,20 @@ export function offeringEconomicsOf(
         const perSale = (deliveryOfSale[id] ?? 0) + (salesOf[id] > 0 ? activityOf(id) / salesOf[id] : 0);
         return [id, perSale > 0 ? perSale : null];
     }));
-    // (The founders' working hours less Time Off -- read without their activities' hours taken away, as those are now charged with each sale.)
-    const founders = deliveryHours(capability.founders);
+    // (THE FOUNDERS' HOURS ARE THE HOURS THEIR WORK TAKES (owner's pick 2026-12-16 14:10 UTC+2, "From their Activities and sales"; Questions 19 s4.19): the
+    // delivery the expected sales need of them -- their own and the unnamed -- and their ongoing activities' hours, at the plan's normal level; nothing typed.
+    // A Staff card's hours stay what they are paid for (no Weeks Off, s4.21), so a staff hour no sale uses stays free.)
+    const founderIds = new Set(capability.founders.map(founder => founder.id));
+    const founderDelivery = outlook.streams.reduce((sum, entry) => sum + entry.volume * Object.entries(deliveryAllocation(capability.delivery[entry.stream.offeringId]))
+        .filter(([personId]) => personId === "" || founderIds.has(personId))
+        .reduce((total, [, hours]) => total + hours, 0), 0);
+    const steady = capability.activities && capability.offering?.activities
+        ? steadyActivityHours({ activities: capability.activities, offering: { activities: capability.offering.activities } })
+        : {};
+    const founderActivities = [...founderIds].reduce((sum, id) => sum + (steady[id] ?? 0), 0);
+    const founders = founderDelivery + founderActivities;
     const staffHours = staff.reduce((sum, person) => sum + person.hours, 0);
-    return offeringEconomics(outlook, lines, founders === null && staffHours === 0 ? null : (founders ?? 0) + staffHours, hoursPerSale);
+    return offeringEconomics(outlook, lines, founders + staffHours > 0 ? founders + staffHours : null, hoursPerSale);
 }
 
 /**

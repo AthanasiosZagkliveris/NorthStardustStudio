@@ -441,7 +441,8 @@ describe("migrating one founder", () => {
         // A week's, kept to the cent, as every amount is.
         expect(migrated.salary).toBe("415.38");
         expect(Math.abs((founderMonthlySalary(migrated) ?? 0) - 1800)).toBeLessThan(0.03);
-        expect(migrated.hours).toBe("40");
+        // (The hours are left behind: a founder's month is the hours their work takes; Questions 19 s4.19.)
+        expect(migrated).not.toHaveProperty("hours");
     });
 
     test("hours given a month (or before any choice) leave the salary as it was", () => {

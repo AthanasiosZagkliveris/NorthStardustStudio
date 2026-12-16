@@ -1,4 +1,3 @@
-import { withPublicHolidayWeeks } from "../../../framework/engine/capability/yearOff.ts";
 import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
 import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
@@ -6,7 +5,7 @@ import { costGroups } from "../../../framework/engine/financial/costShares.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
 import { floorOf, priceRange, raisedPrice } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
-import { founderWorkingHours, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
@@ -22,7 +21,7 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
-import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, foundersMonthsOf, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
@@ -160,7 +159,7 @@ export default function FinancialSustainabilityEditor({
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)
-    const economics = offeringEconomicsOf(result, lines, withPublicHolidayWeeks(capability, legalEntity.organisation, Number(financial.planStart.year) || new Date().getFullYear()));
+    const economics = offeringEconomicsOf(result, lines, capability);
 
 
     const offerings = uniqueChoices(
@@ -1134,10 +1133,12 @@ export default function FinancialSustainabilityEditor({
     function fairBreakEven(): { fair: number | null; rate: number | null } | null {
         const organisation = legalEntity.organisation;
         const region = subdivisionOption(organisation.country, organisation.subdivision)?.code;
-        if (!capability.founders.some(founder => (founderWorkingHours(founder) ?? 0) > 0)) {
+        // (Each founder's hours, from their work: Questions 19 s4.19.)
+        const months = foundersMonthsOf(effective, financial, capability);
+        if (!Object.values(months).some(entries => entries.some(month => month.total > 0))) {
             return null;
         }
-        const topUp = fairPayTopUp(capability.founders, lines, organisation.country, financial.planStart, region);
+        const topUp = fairPayTopUp(capability.founders, months, lines, organisation.country, financial.planStart, region);
         const fair = sustainability(effective, financial, lines, legalEntity, format, calculated, topUp);
         return { fair: fair.fairBreakEvenMonth, rate: minimumWageRange(organisation.country, new Date(), region)?.adult ?? null };
     }

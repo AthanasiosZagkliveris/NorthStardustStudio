@@ -585,6 +585,28 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
         expect(slot("Pinterest").querySelectorAll(".section-tile-link")).toHaveLength(2);
     });
 
+    it("says \"Not counted in any Sales Forecast.\" only on a channel that could bring customers (Discover or Purchase; owner's screenshot 2026-12-16 15:14 UTC)", async () => {
+        const segment = { ...createBusinessCustomerSegment([]), name: "Designers", offerings: [{ ...createBusinessOffering(), name: "Commissions" }] };
+        const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
+        const engagement = {
+            ...asBusinessEngagementValue(undefined),
+            segments: [{ ...createBusinessSegmentEngagement(segment.id), channels: [
+                { ...createBusinessChannel(), id: "fair", category: "In Person", name: "Trade Fair / Exhibition", offerings: ["*"], stages: ["discovery"] },
+                { ...createBusinessChannel(), id: "site", category: "In Person", name: "Customer Location", offerings: ["*"], stages: ["delivery"] }
+            ] }]
+        };
+        render(<BusinessEngagementEditor value={engagement} onChange={() => undefined} foundation={foundation} asTiles />);
+        openTile("Channels & Journey");
+        fireEvent.click([...document.querySelectorAll<HTMLElement>(".section-tile")].find(tile => (tile.textContent ?? "").startsWith("In Person"))!);
+        const cardText = async (name: string) => {
+            fireEvent.click([...document.querySelectorAll<HTMLElement>(".section-tile-overlay .section-tile-link, .section-tile-overlay .card-tile-slot .section-tile")].find(entry => (entry.textContent ?? "").includes(name))!);
+            await act(() => new Promise(resolve => setTimeout(resolve, 100)));
+            return [...document.querySelectorAll(".floating-card-host")].pop()?.textContent ?? "";
+        };
+        expect(await cardText("Trade Fair")).toContain("Not counted in any Sales Forecast.");
+        expect(await cardText("Customer Location")).not.toContain("Not counted in any Sales Forecast.");
+    });
+
     it("lists an answer-made channel the founder removed under Removed, and Restore brings it back (owner, 2026-11-16 16:36)", () => {
         const base = asBusinessFoundationValue(undefined).segments[0];
         const segment = { ...base, name: "Makers", profiles: [{ ...base.profiles[0], questions: { c2: ["instagram", "facebook"] } }] };

@@ -34,7 +34,7 @@ import {
       the Team) or there is no founder to name.
     - Partner / Provider: Name; Price and Payment Frequency; the Responsible, as for an Activity.
     - Workspace: a Resource like the others (the Workspace form is the common card).
-    - Founder: Salary and Working Hours (the delivery hours are worked out: Questions 19 s4.9).
+    - Founder: Salary (their hours are the hours their work takes: Questions 19 s4.19).
 */
 
 const filled = (text: string) => text.trim().length > 0;
@@ -115,8 +115,7 @@ function founderMissing(founder: BusinessFounderValue): string[] {
     return [
         // (When the pay starts: a founder has a Start date and no End date.)
         ...(filled(founder.startDate) ? [] : ["Start date"]),
-        ...(parseAmount(founder.salary) === null ? ["Salary"] : []),
-        ...(parseAmount(founder.hours) === null ? ["Working Hours"] : [])
+        ...(parseAmount(founder.salary) === null ? ["Salary"] : [])
     ];
 }
 
@@ -144,7 +143,7 @@ export function incompleteCards(capability: BusinessCapabilityValue): Map<string
     [...capability.offering.professionals, ...capability.offering.providers]
         .forEach(partner => add(partner.id, [...partnerMissing(partner, capability), ...offeringLinksMissing(partner, costIsShared(partner.cost.frequency))]));
     capability.founders
-        .filter(founder => filled(founder.name) && [founder.salary, founder.hours].some(filled))
+        .filter(founder => filled(founder.name) && filled(founder.salary))
         .forEach(founder => add(founder.id, founderMissing(founder)));
     return missing;
 }
@@ -161,7 +160,7 @@ export function countedCapability(capability: BusinessCapabilityValue): Business
     const keep = <T extends { id: string }>(list: T[]) => list.filter(entry => !missing.has(entry.id));
     return {
         ...capability,
-        founders: capability.founders.map(founder => missing.has(founder.id) ? { ...founder, salary: "", hours: "", deliveryHours: "", deliveryShare: "" } : founder),
+        founders: capability.founders.map(founder => missing.has(founder.id) ? { ...founder, salary: "" } : founder),
         resources: Object.fromEntries(Object.entries(capability.resources).map(([group, subsections]) => [
             group, subsections.map(subsection => ({
                 ...subsection,
