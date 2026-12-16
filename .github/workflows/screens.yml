@@ -14,14 +14,19 @@ name: Screens
     branches: [main]
   workflow_dispatch:
 
-# (checks: read, for the last run of each part on the heads before: tools/scripts/ci/plan.mjs.)
+# (checks: read, for the last run of each part on the heads before; pull-requests: read, to see whether this run is still the newest one:
+# tools/scripts/ci/plan.mjs.)
 permissions:
   contents: read
   checks: read
+  pull-requests: read
 
+# ONE RUN AT A TIME, IN TURN (owner, 2026-12-16: "Do whatever is required to make it faster"): as the layout check (layout.yml, its head), runs of this
+# workflow, main's snapshots among them, wait in one line and run one after another, so each has the machines to itself. A run replaced while it waited
+# (a newer push, a newer description, the pull request closed; main moved on, for main's snapshots) stops at its start.
 concurrency:
-  group: screens-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: screens-checks
+  queue: max
 
 # Fourteen parts side by side (2026-12-09: one job took 55 minutes once the tablets joined): each screen size its own part, the laptop one part per
 # reading mode; main, then the change, in each part. Each part fails on its own size only. Each of those in two halves (owner, 2026-12-11: "Is there any
@@ -38,6 +43,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
+      stale: ${{ steps.plan.outputs.stale }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,6 +64,8 @@ jobs:
           BEFORE: ${{ github.event.before }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_REF: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/scripts/ci/plan.mjs screens
 
@@ -159,22 +167,34 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # (Main moved on while this run waited its turn: the pull requests read the newer commit's snapshots, so these are not drawn.)
+      - name: Still main's last commit
+        id: last
+        run: |
+          now=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$now" = "$GITHUB_SHA" ]; then echo "draw=1" >> "$GITHUB_OUTPUT"; else echo "Main is at $now now: nothing to draw."; fi
+
       - uses: actions/setup-node@v7
+        if: steps.last.outputs.draw == '1'
         with:
           node-version: 22
           cache: npm
 
       - run: npm ci
+        if: steps.last.outputs.draw == '1'
 
       - run: npx playwright install --with-deps chromium
+        if: steps.last.outputs.draw == '1'
 
       - name: Draw main
+        if: steps.last.outputs.draw == '1'
         run: |
           nohup npx vite --port 1420 --strictPort > /tmp/main.log 2>&1 &
           for i in $(seq 1 60); do curl -sf "http://localhost:1420/" > /dev/null && break; sleep 2; done
           node tools/scripts/layout-check/screens.mjs --before http://localhost:1420 --before-snapshots exports/screens-main --snapshot-only --sizes "${{ matrix.screen.size }}" --themes "${{ matrix.screen.themes }}" --shard ${{ matrix.shard }}/2
 
       - name: Keep main's snapshots
+        if: steps.last.outputs.draw == '1'
         uses: actions/cache/save@v6
         with:
           path: exports/screens-main
@@ -192,6 +212,8 @@ jobs:
       - name: Every part green or not needed
         env:
           RESULTS: ${{ needs.plan.result }} ${{ needs.screens.result }}
+          STALE: ${{ needs.plan.outputs.stale }}
         run: |
           echo "plan and parts: $RESULTS"
+          if [ "$STALE" = "1" ]; then echo "A newer run replaces this one."; exit 1; fi
           case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
