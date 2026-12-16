@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,666 tests in 261 files.**
+**2,667 tests in 261 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,107 | 116 |
+| [Screens](#screens-every-test) | 1,108 | 116 |
 | [Business rules](#business-rules-every-test) | 1,076 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,107 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,108 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (21 files, 258 tests)
+### src/components/interview/editors/ (21 files, 259 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -336,7 +336,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
   - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 
-#### BusinessEngagementEditor.test.tsx (27)
+#### BusinessEngagementEditor.test.tsx (28)
 
 - **BusinessEngagementEditor folding** (6)
   - starts the per-Offering blocks and the page sections open (they are content)
@@ -363,9 +363,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **BusinessEngagementEditor without a physical item (Questions 2, 11.7)** (2)
   - hides the Physical Delivery and Retail & Wholesale channels while no Offering is physical, as Page 3 hides its physical categories
   - says which channel categories are hidden: only the two physical ones, only with no physical item, only while unused
-- **Customer Engagement follows the Foundation (Questions 17, section 3)** (4)
+- **Customer Engagement follows the Foundation (Questions 17, section 3)** (5)
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
+  - says "Not counted in any Sales Forecast." only on a channel that could bring customers (Discover or Purchase; owner's screenshot 2026-12-16 15:14 UTC)
   - lists an answer-made channel the founder removed under Removed, and Restore brings it back (owner, 2026-11-16 16:36)
   - makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)
 - **every Offering has at least one relationship type (owner, 2026-11-13 00:29)** (2)
