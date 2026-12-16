@@ -1,4 +1,4 @@
-import { founderWorkingHours, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
@@ -13,12 +13,11 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, fairPayTopUp, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
-import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
-import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
+import { FigureTable, FigureTiles, PlanMonthField, ShareTable } from "./FinancialParts.tsx";
 import CardShell from "../cards/CardShell.tsx";
 import MilestoneRows, { MilestoneValues } from "../cards/MilestoneRows.tsx";
 import { PlanCount, PlanPercentCell, PlanTotalRow } from "../cards/PlanParts.tsx";
@@ -40,8 +39,6 @@ import { focusCard, type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
 import { SurvivalCard, SurvivalSection, minimumPayOf, type SurvivalOwner } from "./SurvivalBudget.tsx";
 import { periodMonths } from "../../../framework/engine/financial/lists.ts";
-import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
-import { figureNote, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
@@ -195,8 +192,6 @@ export default function FinancialFoundationEditor({
     /* The Costs table's filters (by group, by Offering, by nature) and its order. */
 
     const [schedulesOpen, setSchedulesOpen] = useState<ReadonlySet<string>>(new Set());
-    // (The cost groups unfolded in the Costs dialog, by "launch:" or "running:" and the group's name; all folded at first.)
-    const [costGroupsOpen, setCostGroupsOpen] = useState<ReadonlySet<string>>(new Set());
     // (A funding payment's percent while it is typed: its amount is the figure kept, the percent shown from it.)
     const [percentDraft, setPercentDraft] = useState<{ id: string; text: string } | null>(null);
 
@@ -427,105 +422,14 @@ export default function FinancialFoundationEditor({
      * its own costs under it, each with its share of the same total; then the Total at 100%. Nothing to show: nothing drawn.
      */
     function costGroupTable(kind: "launch" | "running", title: string, amountHeading: string, table: { groups: CostGroupShare[]; total: number }, info: InfoPoint[]) {
-        if (table.groups.length === 0) {
-            return null;
-        }
-        return (
-            <div className="financial-table-scroll" data-anchor={"financial-" + kind + "-groups"}>
-                <p className="financial-total">
-                    <strong>
-                        <InfoText text={title}>
-                            <InfoNote
-                                label={title}
-                                points={info}
-                                fullList
-                            />
-                        </InfoText>
-                    </strong>
-                </p>
-                <FigureTable className="financial-cost-groups">
-                    <thead>
-                        <tr>
-                            <th scope="col">Cost</th>
-                            <th scope="col">{amountHeading}</th>
-                            <th scope="col">Share</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {table.groups.map(group => {
-                            const key = kind + ":" + group.name;
-                            const open = costGroupsOpen.has(key);
-                            return [
-                                <tr key={key} className="financial-cost-group">
-                                    <th scope="row">
-                                        <FoldArrow variant="label" open={open} label={group.name} onToggle={() => setCostGroupsOpen(current => toggledIn(current, key))} />
-                                        {group.name}
-                                    </th>
-                                    <td>{format(group.amount)}</td>
-                                    <td>{shareText(group.share)}</td>
-                                </tr>,
-                                ...(open ? group.lines.map((line, at) => (
-                                    <tr key={key + ":" + at} className="financial-cost-group-line">
-                                        <th scope="row">{line.name}</th>
-                                        <td>{format(line.amount)}</td>
-                                        <td>{shareText(line.share)}</td>
-                                    </tr>
-                                )) : [])
-                            ];
-                        })}
-                        <tr>
-                            <th scope="row">Total</th>
-                            <td>{format(table.total)}</td>
-                            <td>100%</td>
-                        </tr>
-                    </tbody>
-                </FigureTable>
-            </div>
-        );
+        return <ShareTable anchor={"financial-" + kind + "-groups"} title={title} info={info} nameHeading="Cost" amountHeading={amountHeading} table={table} format={format} />;
     }
 
     /** The month the business's cash stops falling: the last month of the running costs' need (its span "Apr 2025 – Jan 2026" ends there); "" when revenue covers the costs from the start. */
-    /**
-     * BREAK EVEN WITH A FAIR PAY (Questions 20 s20; owner, 2026-12-13 21:23 UTC+2): the planned break even beside the one where each founder is paid at least the
-     * adult minimum wage for their working hours (fairPayTopUp). Null where no founder gives hours, so there is nothing to compare.
-     */
-    function fairBreakEven(): { planned: number | null; fair: number | null; rate: number | null } | null {
-        const organisation = legalEntity.organisation;
-        const region = subdivisionOption(organisation.country, organisation.subdivision)?.code;
-        if (!capability.founders.some(founder => (founderWorkingHours(founder) ?? 0) > 0)) {
-            return null;
-        }
-        const topUp = fairPayTopUp(capability.founders, lines, organisation.country, page.planStart, region);
-        const result = sustainability(revenuePage, page, lines, legalEntity, format, calculated, topUp);
-        return { planned: result.breakEvenMonth, fair: result.fairBreakEvenMonth, rate: minimumWageRange(organisation.country, new Date(), region)?.adult ?? null };
-    }
-
     function cashBreakEvenUntil(): string {
         const operating = position.needs.find(need => need.id === "initial-operating");
         const when = operating && operating.amount > 0.005 ? operating.when : "";
         return when.split(" \u2013 ").pop() ?? "";
-    }
-
-    /** The tile "Break even with a fair pay": its month, the planned one beside it where they differ, the rate and its source in its "i". */
-    function fairTile() {
-        const fair = fairBreakEven();
-        if (!fair) {
-            return [];
-        }
-        const country = legalEntity.organisation.country;
-        const monthText = (month: number | null) => month === null ? "Not in the plan" : planMonthLabel(page.planStart, month);
-        const source = legalFigure("minimum-wage", country);
-        return [{
-            label: "Break even with a fair pay",
-            value: monthText(fair.fair),
-            ...(fair.fair !== fair.planned ? { tone: "risk" as const, detail: ["Planned: " + monthText(fair.planned)] } : {}),
-            info: [
-                "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. The planned break even counts the pay as typed.",
-                ...(fair.rate !== null ? ["The adult minimum wage today: " + format(fair.rate) + " an hour."] : []),
-                ...[figureNote<Record<string, number>>("minimum-wage", country, new Date(), bands => format(Math.max(...Object.values(bands))))].filter(text => text !== ""),
-                ...(source ? [{ title: "Source", source: source.source }] : [])
-            ] as InfoPoint[]
-        }];
     }
 
     /**
@@ -622,7 +526,6 @@ export default function FinancialFoundationEditor({
                         value: format(funds.monthlyOpEx),
                         info: ["The fixed costs of a month of operation, from the opening (OpEx). They set the cash buffer: the launch budget plus months of running costs."]
                     },
-                    ...fairTile()
                 ]} />
 
                 {/* THE COSTS BY GROUP (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; 23:29 UTC+2: grouped as Brixx groups them, a group drilled to

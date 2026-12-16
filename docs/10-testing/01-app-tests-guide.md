@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 253 tests)
+### src/components/interview/editors/ (20 files, 254 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -534,7 +534,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
 
-#### FundsBlock.test.tsx (15)
+#### FundsBlock.test.tsx (16)
 
 - **the funds before and after the opening** (3)
   - the Costs tile asks for the Opening Date while there is none
@@ -557,6 +557,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
 - **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
   - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)
+- **the Revenue Streams dialog carries the whole of the revenue (A3 and A4, approved 2026-12-15; Questions 20 s20)** (1)
+  - gives the revenue a month, break even, break even with a fair pay and each stream's share
 
 #### LegalEntityEditor.test.tsx (33)
 

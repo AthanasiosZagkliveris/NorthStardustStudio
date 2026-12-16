@@ -361,3 +361,35 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
         expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("115");
     });
 });
+
+describe("the Revenue Streams dialog carries the whole of the revenue (A3 and A4, approved 2026-12-15; Questions 20 s20)", () => {
+
+    it("gives the revenue a month, break even, break even with a fair pay and each stream's share", async () => {
+        const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
+        const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
+        const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
+        const identity = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["1"].responses;
+        const legalEntity = asLegalEntityValue(identity.find(response => response.sectionNumber === 3)?.value);
+        render(
+            <FinancialSustainabilityEditor
+                value={valueOf(4)}
+                onChange={() => undefined}
+                foundation={valueOf(1)}
+                engagement={valueOf(2)}
+                capability={valueOf(3)}
+                financialFoundation={valueOf(5)}
+                legalEntity={legalEntity}
+                currency="GBP"
+                openingDate="2025-04-01"
+            />
+        );
+        openTile("Revenue Streams");
+        const labels = [...document.querySelectorAll(".financial-tile-label")].map(label => label.textContent ?? "");
+        expect(labels.some(label => label.startsWith("Revenue a month"))).toBe(true);
+        expect(labels.some(label => label.startsWith("Break even with a fair pay"))).toBe(true);
+        const rows = [...document.querySelectorAll("[data-anchor='financial-revenue-shares'] tbody tr")].map(row => row.textContent ?? "");
+        expect(rows[rows.length - 1]).toMatch(/^Total£[\d,]+100%$/);
+        expect(rows.length).toBeGreaterThan(2);
+    });
+
+});
