@@ -28,18 +28,22 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, deliveryHoursLine, fullMonthLabel, hoursText, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
+import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, deliveryHoursLine, weeksOffInfo, fullMonthLabel, hoursText, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import SourceNote from "../../fields/SourceNote.tsx";
+import DatesAway from "../../cards/DatesAway.tsx";
+import { monthlyOffShares } from "../../../../framework/engine/capability/yearOff.ts";
+import { publicHolidaysInsideLeave } from "../../../../framework/engine/capability/datesAway.ts";
+import { monthOrdinal } from "../../../../framework/engine/financial/period.ts";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { capability, hoursCapability, weeksOff, legalOrganisation, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -187,14 +191,16 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         const budgetWorking = founderWorkingHours(founder);
         const hoursBudget = load && budgetWorking !== null && budgetWorking > 0 ? timeBudget({
             working: budgetWorking,
-            timeOffShare: timeOffShare(founder.timeOff),
+            // (The Weeks Off month by month: each month's public holidays, dated Holidays and a twelfth of the rest; holidays 5, Questions 19 s4.18.)
+            timeOffShares: monthlyOffShares(founder, legalOrganisation, (monthOrdinal(rampPlan.planStart) ?? 0), planMonths),
+            timeOffShare: timeOffShare(weeksOff(founder.timeOff)),
             activities: activityHoursByPerson(everyActivity, rampPlan.planStart, planMonths)[founder.id] ?? [],
             used: load.recurring.map((hours, month) => hours + (load.other[month] ?? 0)),
             length: planMonths
         }) : null;
         // (THE DELIVERY HOURS, WORKED OUT (the time budget, T7; Questions 19 s4.9): working, less Time Off, less the ongoing activities' hours; never typed.)
-        const activityHours = steadyActivityHours(capability)[founder.id] ?? 0;
-        const founderDelivery = founderDeliveryHours({ ...founder, activityHours });
+        const activityHours = steadyActivityHours(hoursCapability)[founder.id] ?? 0;
+        const founderDelivery = founderDeliveryHours({ ...founder, timeOff: weeksOff(founder.timeOff), activityHours });
 
         const workingHours = founderWorkingHours(founder);
 
@@ -344,7 +350,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
 
-                    <CardBody parts={[{ field: "Weeks Off", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
+                    <CardBody parts={[{ field: "Weeks Off", info: [...weeksOffInfo(organisation.country, "you"), ...DELIVERY_HELP.timeOff], keyLabel: "time-off", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
                             limits={NUMBER_LIMITS.weeksYear}
@@ -362,11 +368,22 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 </div>
                 </div>
 
+                {/* DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, under the Weeks Off. */}
+                <DatesAway
+                    what={founderLabel}
+                    rows={founder.datesAway}
+                    weeksOff={founder.timeOff}
+                    organisation={organisation}
+                    disabled={disabled}
+                    ownEdge
+                    onChange={(datesAway) => change({ datesAway })}
+                />
+
                 {/* One short muted line, the delivery hours a month worked out (the time budget, T7; Questions 19 s4.9): the working hours, less the Time
                     Off's share, less the ongoing activities' hours. A weekly Frequency adds how a week becomes a month. Nothing without working hours. */}
                 {founderDelivery !== null && workingHours !== null && workingHours > 0 && (
                     <SourceNote className="business-founder-share">
-                        <InfoText text={deliveryHoursLine(workingHours, founder.timeOff, activityHours, founderDelivery)}>
+                        <InfoText text={deliveryHoursLine(workingHours, weeksOff(founder.timeOff), activityHours, founderDelivery, weeksOff(founder.timeOff) !== founder.timeOff && !publicHolidaysInsideLeave(organisation.country))}>
                             {weekly && <InfoNote label="Hours a month" points={HOURS_PER_MONTH_HELP} />}
                         </InfoText>
                     </SourceNote>

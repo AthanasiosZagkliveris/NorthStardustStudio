@@ -32,10 +32,11 @@ interface TimeBudget {
 }
 
 /** The budget from the person's start (a month index, 0 at the plan's start) to the plan's end. */
-export function timeBudget(person: { working: number; timeOffShare: number; activities: readonly number[]; used: readonly number[]; start?: number; length: number }): TimeBudget {
+export function timeBudget(person: { working: number; timeOffShare: number; timeOffShares?: readonly number[]; activities: readonly number[]; used: readonly number[]; start?: number; length: number }): TimeBudget {
     const months: BudgetMonth[] = [];
     for (let index = Math.max(0, person.start ?? 0); index < person.length; index++) {
-        const timeOff = person.working * person.timeOffShare;
+        // (Each month's own share where given (holidays 5: its public holidays, dated Holidays and a twelfth of the rest), else the year's.)
+        const timeOff = person.working * (person.timeOffShares?.[index] ?? person.timeOffShare);
         const activities = person.activities[index] ?? 0;
         const delivery = Math.max(0, person.working - timeOff - activities);
         const used = person.used[index] ?? 0;

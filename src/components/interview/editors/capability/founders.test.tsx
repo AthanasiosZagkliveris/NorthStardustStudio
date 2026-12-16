@@ -393,6 +393,18 @@ describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questio
         expect(note()!.getAttribute("data-part")).toBe("source-note");
     });
 
+    it("keeps Dates Away under the Weeks Off: each row a kind, From and To, today to begin with, and every row can go (holidays 4, Questions 19 s4.17)", () => {
+        renderAnn();
+        expect(screen.queryByLabelText(/^Ann date away 1 from/)).toBeNull();
+        fireEvent.click(screen.getByText("+ Add Dates Away"));
+        expect(screen.getByLabelText(/^Ann date away 1 kind/).textContent).toContain("Holiday");
+        expect(screen.getByLabelText(/^Ann date away 1 from/)).toBeTruthy();
+        expect(screen.getByLabelText(/^Ann date away 1 to/)).toBeTruthy();
+        fireEvent.click(screen.getByLabelText(/^Remove Ann date away 1/));
+        expect(screen.queryByLabelText(/^Ann date away 1 from/)).toBeNull();
+        expect(screen.getByText("+ Add Dates Away")).toBeTruthy();
+    });
+
     it("shows nothing while the working hours are blank or 0", () => {
         renderAnn();
         expect(note()).toBeNull();
