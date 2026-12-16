@@ -261,6 +261,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     as before). Only the plan's words and its hash moved: written again.
     2026-12-16, other long card names shortened (owner, 08:38 UTC+2): Broadband, Domain, Start Up Loans, Kiln Collective, Selling, Worktables,
     Trade yarn; AI usage (Audit), Sales calls & admin, Cyber insurance, LinkedIn Premium, SBA Microloan. Only names and hashes moved: written again.
+    2026-12-16, the examples' costs backed by published prices (owner: "find real expenses to back up them"): Lumen's yarn at British Wool's £56 a kg, commission
+    materials £828 -> £420 (no hired weaving), flame-proofing £3.95 a metre, van day £89, pitches £64, licences £125, fairs Handmade Chelsea and Selvedge £685 each,
+    couriers, insurance £431, Adobe two single apps, Design software removed, on-cost 0% (Employment Allowance); Quillfield's desk $270, QuickBooks $38, Zoom
+    $14.16. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

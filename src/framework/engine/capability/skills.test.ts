@@ -47,7 +47,7 @@ describe("LC1, the skills the business still needs (Capacity & Delivery; owner, 
         const capability = capabilityOf(lumen);
         const names = teamNames(capability, LUMEN_FOUNDERS);
         expect(skillCover(capability, "marketing", names).map(entry => entry.name)).toEqual(["Oliver Grant", "Maya Chen"]);
-        expect(skillCover(capability, "making", names).map(entry => entry.name)).toEqual(["Maya Chen", "Priya Shah", "Finisher – FlameGuard"]);
+        expect(skillCover(capability, "making", names).map(entry => entry.name)).toEqual(["Maya Chen", "Priya Shah", "Flame-proofing finisher"]);
         expect(skillCover(capability, "bookkeeping", names).map(entry => entry.name)).toContain("Accountant – Hale & Co");
         expect(skillCover(capability, "bookkeeping", names).map(entry => entry.name)).not.toContain("Lawyer");
         expect(skillCover(capability, "legal", names).map(entry => entry.name)).toContain("Lawyer");
@@ -59,7 +59,7 @@ describe("LC1, the skills the business still needs (Capacity & Delivery; owner, 
             "Marketing & social media: covered by Oliver Grant, Maya Chen",
             // (By the activities whose name says it -- "Launch website and journal" --, not every Infrastructure performer: owner, 2026-11-18 02:31.)
             "Website & technology: covered by Oliver Grant",
-            "Making or producing: covered by Maya Chen, Priya Shah, Finisher – FlameGuard"
+            "Making or producing: covered by Maya Chen, Priya Shah, Flame-proofing finisher"
         ]);
         expect(neededSkills(capabilityOf(quill), undefined, { "founder-q7m2x4ke": "Jordan Ellis" }).map(skill => skill.label)).toEqual([
             "Bookkeeping & tax", "Legal & contracts", "Marketing & social media", "Selling", "Cover for holidays or illness"
