@@ -250,30 +250,23 @@ describe("the box name above a floating card", () => {
         expect(card.querySelector(".workspace-card")).toBeNull();
     });
 
-    it("says the box's own 'i' after its name where the box has a note (what the dialog's header says), and none where it has none", () => {
+    it("leaves out the box's 'i' over a card opened from its own open dialog, whose header already says it (Interface 9 s3.7)", () => {
         render(<Harness initial={{ ...asBusinessCapabilityValue(undefined), activities: [{ id: "operational", name: "", activities: [{ ...createBusinessActivity(), name: "First" }] }] }} />);
         openTile("Operational", undefined, "First");
-        const note = topDialog().querySelector(".floating-card-caption .info-note-button") as HTMLElement;
-        expect(note.getAttribute("aria-label")).toBe("Activities: what this means");
-        fireEvent.click(note);
-        // (The note opens as a dialog of its own over the floating card; Escape closes it first.)
-        expect(screen.getAllByRole("dialog", { name: "Activities" })).toHaveLength(2);
-        fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
-        expect(screen.getAllByRole("dialog", { name: "Activities" })).toHaveLength(1);
-        fireEvent.keyDown(document, { key: "Escape" });
-        expect(screen.queryByRole("dialog")).toBeNull();
-        // A Workspace card's too: it floats under the Resources note.
+        expect(captionText(topDialog().querySelector(".floating-card-caption")!)).toBe("Activities");
+        expect(topDialog().querySelector(".floating-card-caption .info-note-button")).toBeNull();
+        // A Workspace card's too: it floats under the Resources name over the open Resources dialog.
         cleanup();
         render(<Harness initial={workspaceSeed()} />);
         openTile("Workspace", undefined, "Resource 1");
-        expect(floatingCardHost()!.querySelector(".floating-card-caption .info-note-button")).toBeTruthy();
+        expect(floatingCardHost()!.querySelector(".floating-card-caption .info-note-button")).toBeNull();
     });
 
 });
 
 describe("the box name above a card opened from a subcategory", () => {
 
-    it("leaves the subcategory's own note to the dialog's header, and says the section's note after the name of a card opened from it", () => {
+    it("leaves the subcategory's own note to the dialog's header, and no note after the name of a card opened from it", () => {
         const base = asBusinessCapabilityValue(undefined);
         render(<Harness initial={{
             ...base,
@@ -292,8 +285,8 @@ describe("the box name above a card opened from a subcategory", () => {
         openCard("Domain");
         const host = screen.getByRole("dialog", { name: "Resources" });
         expect(captionText(host.querySelector(".floating-card-caption")!)).toBe("Resources");
-        fireEvent.click(host.querySelector(".floating-card-caption .info-note-button") as HTMLElement);
-        expect(document.querySelector(".info-note-panel")!.textContent).toContain("Physical and digital resources");
+        // (The Resources dialog stands open behind it with that note, so the caption repeats none: Interface 9 s3.7.)
+        expect(host.querySelector(".floating-card-caption .info-note-button")).toBeNull();
     });
 
 });

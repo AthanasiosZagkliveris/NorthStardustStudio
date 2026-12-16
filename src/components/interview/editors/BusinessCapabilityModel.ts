@@ -33,8 +33,7 @@ export const SECTIONS = {
         responsibilities: ["Every card this founder works on, as a Team member, or answers for, as its Responsible (marked). The list builds itself from those cards."],
         activities: [
             "Add activities directly or create them from resources marked Activity.",
-            "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.",
-            "Assign one responsible person to each activity."
+            "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier."
         ],
         partnerships: [
             "Add Partners & Suppliers directly or create them from Resources or Activities."

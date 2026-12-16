@@ -257,7 +257,10 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
             : <span className="field-group-title business-foundation-subhead">{drawnTitle(title)}</span>;
     }
     const views = crumbs ?? [];
-    const note = [...views].reverse().find(crumb => crumb.note)?.note ?? (info ? { label: title, points: info } : null);
+    // (EACH "i" ONCE, ON THE PART IT EXPLAINS (owner, 2026-12-16: "No need to repeat the same information. Check where is the best place for each information.";
+    // Interface 9 s3.7): the "i" stands after the part shown now only when that part has its own; a view opened inside the dialog with none (a category of
+    // Activities) shows no "i", since the dialog's or an earlier view's is one step back on the same row.)
+    const note = views.length > 0 ? views[views.length - 1].note ?? null : (info ? { label: title, points: info } : null);
     const trailing = note ? <InfoNote label={note.label} points={note.points} fullList size={noteSize} /> : null;
     // (THE PATH, ON ONE ROW (owner, 2026-12-11: "All the dialogue titles, should be in the same row. The last (current) one has to be fully visible by default.
     // Hovering on another, would make that one fully visible. The last (current) one should covered as the last option."; Design 2, "The dialog header"): the

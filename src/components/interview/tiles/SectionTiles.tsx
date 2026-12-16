@@ -734,7 +734,12 @@ export default function SectionTiles({
                         const pair = floating.linked ? floatingTile.pairOf?.(floating.id) : null;
                         // (A tile marked `bareCards`: a card opened from its own dialog carries no box name above it -- the dialog's heading already says it, with its "i"; owner, 2026-11-12 17:33.)
                         const repeats = (caption: string) => !!floatingTile.bareCards && openId === floatingTile.id && caption === (floatingTile.groupFor?.(floating.id) ?? floatingTile.group ?? floatingTile.title);
-                        const one = (id: string, caption: string, node: ReactNode) => ({ key: id, caption: repeats(caption) ? "" : caption, kind: floatingTile.kindFor?.(id) ?? floatingTile.cardKind ?? "card" as const, node, note: floatingTile.noteFor?.(id) ?? floatingTile.note });
+                        // (A card floating over its own open dialog leaves out the dialog's "i": the dialog's heading already carries it (Interface 9 s3.7).)
+                        const noteOf = (id: string) => {
+                            const note = floatingTile.noteFor?.(id) ?? floatingTile.note;
+                            return openId === floatingTile.id && note === floatingTile.note ? undefined : note;
+                        };
+                        const one = (id: string, caption: string, node: ReactNode) => ({ key: id, caption: repeats(caption) ? "" : caption, kind: floatingTile.kindFor?.(id) ?? floatingTile.cardKind ?? "card" as const, node, note: noteOf(id) });
                         if (floating.under && stackUnder) {
                             return [stackUnder.item, one(floating.id, floatingTile.captionFor?.(floating.id) ?? floating.caption ?? floatingTile.groupFor?.(floating.id) ?? floatingTile.group ?? floatingTile.title, floatingCard)];
                         }
