@@ -383,7 +383,7 @@ export default function FinancialFoundationEditor({
                                             ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate of Running costs shared" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
                                             : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
                                         // (A6: the rate it is shared at, one link away in the same dialog.)
-                                        { title: "Running costs shared", text: "How the running costs are shared among the Offerings, in this dialog.", onOpen: () => jumpTo(["financial-offering-rate"]) },
+                                        { title: "Running costs shared", text: "(Cost of each Offering)", onOpen: () => jumpTo(["financial-offering-rate"]) },
                                         "How they are shared changes each Offering's cost, never the total profit."
                                     ] as InfoPoint[]
                                 }] : []}
