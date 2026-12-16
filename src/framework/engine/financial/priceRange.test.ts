@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { raisedPrice, priceRange } from "./priceRange.ts";
+import { floorOf, raisedPrice, priceRange } from "./priceRange.ts";
+import { isOfferingProjectCost, type CostLine } from "./costs.ts";
+import { lineMonthly } from "./natures.ts";
 
 const row = (over: Partial<Parameters<typeof priceRange>[0]> = {}) => ({ offeringId: "a", price: 100, sales: 20, direct: 30, hours: 2, ownMonthly: 0, full: 60, contribution: 70, ...over });
 
@@ -37,5 +39,25 @@ describe("a price never under its full cost (Questions 20 s12.5)", () => {
         expect(raisedPrice("220.90", 220.9)).toBeNull();
         expect(raisedPrice("", 220.9)).toBeNull();
         expect(raisedPrice("180", null)).toBeNull();
+    });
+});
+
+/* P5 and P1 of the merged time & cost plan (2026-12-16; Questions 20 s12.5 and s15.2). */
+describe("the floor", () => {
+    it("covers its own fees: a price raised to it pays the fee on itself", () => {
+        // (Full cost £152.16 at a £100 price with a 2% fee (£2 of it): the floor is £150.16 / 0.98 = £153.22, and 2% of that is the fee it carries.)
+        const floor = floorOf({ price: 100, full: 152.16, feeShare: 0.02 });
+        expect(floor).toBeCloseTo(153.22, 2);
+        expect(floor - floor * 0.02).toBeCloseTo(152.16 - 2, 2);
+        expect(floorOf({ price: 100, full: 60 })).toBe(60);
+    });
+
+    it("counts a dated project cost of the Offerings as a year's, a month at a time; a launch cost linked to none stays a one-off", () => {
+        const fair = { frequency: "per-project", place: "offering", startDate: "2025-09-01", amount: 1500, cardQuantity: "2", offeringIds: ["trade"] } as unknown as CostLine;
+        expect(isOfferingProjectCost(fair)).toBe(true);
+        expect(lineMonthly(fair, 1500)).toBe(250);
+        const lawyer = { ...fair, cardQuantity: "", offeringIds: [] } as CostLine;
+        expect(isOfferingProjectCost(lawyer)).toBe(false);
+        expect(lineMonthly(lawyer, 1500)).toBe(0);
     });
 });

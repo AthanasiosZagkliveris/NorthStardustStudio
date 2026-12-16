@@ -1194,6 +1194,17 @@
 
 }
 
+/* A STAGE'S TABLE NO WIDER THAN ITS LONGEST WORDS (owner, 2026-12-15, "Check the columns' width in the Journey table, and adjust it so could shorten the
+   tables"): the Channel, Subchannel and Offerings columns as wide as their longest word (their names wrap between words), the Actions the rest. Every row is two
+   lines at least (an action's order over its number), so a name on two lines adds no height, and the wider Actions wrap less. Layout check
+   "journey-table-columns". */
+.capability-overview-table[data-wrap][data-record] tbody :is(th, td)[data-col]:not([data-col="actions"]) > * {
+
+    width: min-content;
+    max-width: none;
+
+}
+
 /* A STAGE'S TABLE AS A RECORD (owner, 2026-11-14 17:44): an action's symbols at the words' size, muted. */
 .stage-record-mark{
 

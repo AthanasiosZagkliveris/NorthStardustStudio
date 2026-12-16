@@ -1867,9 +1867,6 @@
                         "Answer DMs within one working day",
                         "Repost customers’ photos with permission"
                       ]
-                    },
-                    "hours": {
-                      "founder-z2jgpf8v": "20"
                     }
                   },
                   {
@@ -6312,7 +6309,10 @@
                     "~basis": "own"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "20"
+                  }
                 },
                 {
                   "id": "activity-n8jupram",
@@ -7262,7 +7262,7 @@
                 "offeringId": "offering-kfyakcw5",
                 "model": "Product Sale",
                 "modelOther": "",
-                "price": "115",
+                "price": "132",
                 "unit": "Product",
                 "unitOther": "",
                 "frequency": "per-sale",
@@ -7338,7 +7338,7 @@
                 "paymentTiming": "completion",
                 "paymentDelay": "1",
                 "firstPercent": "",
-                "description": "Trade price before VAT: about half the RRP, the trade discount makers of handmade homeware give (a piece the shop sells at £225 is £115 to it), never lower than a piece's full cost; the core range only; 30-day payment terms. From January 2027, with the part-time weaver, about 6 orders a month from more stockists."
+                "description": "Trade price before VAT: about half the RRP, the trade discount makers of handmade homeware give (a piece the shop sells at £225 would be £115 to it), raised to £132 to stay over a piece's full cost once the two trade fairs are counted; the core range only; 30-day payment terms. From January 2027, with the part-time weaver, about 6 orders a month from more stockists."
               }
             ]
           }

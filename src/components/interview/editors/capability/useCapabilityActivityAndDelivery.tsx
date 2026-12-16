@@ -43,12 +43,13 @@ import { effectiveProfileAnswers } from "../../../../framework/engine/answers/Ef
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
+import { OfferingInfo } from "../OfferingInfo.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { capacityRamp, hoursCapability, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { capacityRamp, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -847,15 +848,15 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      */
     /** The founders, under a name the pace's own founders' hours do not hide. */
     // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
-    const capabilityFounders = foundersWithActivityHours({ ...hoursCapability, founders });
+    const capabilityFounders = foundersWithActivityHours({ ...capability, founders });
     // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
     // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
-    const steadyHours = steadyActivityHours(hoursCapability);
+    const steadyHours = steadyActivityHours(capability);
     const teamStaff = staffWithHours(capability);
     const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
     const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
         .filter(([personId]) => personId === "" || teamIds.has(personId)).reduce((sum, [, hours]) => sum + hours, 0);
-    const offeringActivity = activityHoursByOffering(hoursCapability, teamIds, offeringChoices.map(choice => choice.id),
+    const offeringActivity = activityHoursByOffering(capability, teamIds, offeringChoices.map(choice => choice.id),
         Object.fromEntries(offeringChoices.map(choice => [choice.id, teamDeliveryOf(choice.id) * (expectedFor(choice.id)?.volume ?? 0)])));
     const personName = (personId: string) => founderChoices.find(choice => choice.id === personId)?.label
         ?? (staffOf("offering").find(card => card.id === personId)?.name.trim() || "Staff");
@@ -895,46 +896,93 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const equipment = delivery && delivery.holdUps.includes("equipment") ? soleOr(capability.offering.resources, delivery.equipmentId) : undefined;
         const holds = readHours(delivery?.holdsAtOnce) ?? 0;
 
-        /* Compact labelled lines, one fact each: the pace while one runs, the
-           load at the expected sales. */
+        // (WHAT ONE SALE USES AND WHAT LIMITS THE SALES (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product"): each resource one sale
+        // draws on, and the one that allows the fewest sales a month; Questions 19 s4.4. No new question: read from the hours, the people's hours a month and
+        // DV7/DV8.)
+        const uses = [
+            ...(founders > 0 ? ["Founders " + hoursText(Math.round(founders * 100) / 100)] : []),
+            ...perPerson.filter(row => row.external).map(row => row.label + " " + hoursText(Math.round((allocation[row.id] ?? 0) * 100) / 100)),
+            ...(!recurring && equipment && weeks > 0 ? [(equipment.name.trim() || "the equipment") + " for " + formatHours(readHours(delivery?.duration) ?? 0) + " weeks"] : [])
+        ];
+        const pays = oneSaleUses([
+            ...capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && isCostingStatus(card.status))
+                .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, purchase: isPurchaseGroup(card.group), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true })),
+            ...[...capability.offering.professionals, ...capability.offering.providers].filter(card => card.offeringIds.includes(offeringId))
+                .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, quantity: card.quantity, multiply: partnerHasQuantity(supplierConnections(capability, card.id), card.cost), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true }))
+        ]).map(use => saleUseText(use, formatMoney));
+        const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
+        const limits = offeringLimits(
+            capabilityFounders,
+            delivery ? { ...delivery, hours } : undefined,
+            perPerson.filter(row => row.external).map(row => {
+                // (Less a Staff card's Time Off and their ongoing activities: T5, Questions 19 s4.12.)
+                const card = people.find(entry => entry.id === row.id);
+                const given = readHours(card?.hoursAvailable);
+                return { id: row.id, name: row.label, hoursAvailable: given === null ? null : Math.max(0, given * (1 - timeOffShare((card as { timeOff?: string } | undefined)?.timeOff)) - (steadyHours[row.id] ?? 0)) };
+            }),
+            equipment?.name.trim() ?? ""
+        );
+        const limit = limits[0];
+        const unit = recurring ? " clients" : " a month";
+        const crowded = Boolean(expected && !recurring && weeks > 0 && equipment && holds > 0 && running > holds);
+        // (Where the equipment limits and DV7/DV8's own note below already says so, that note stands alone.)
+        const short = limit && expected && expected.volume > limit.sales && !(limit.kind === "equipment" && running > holds);
+        const equipmentName = equipment?.name.trim() || "the equipment";
+
+        /* THE RESULTS IN THE ORDER A FOUNDER READS THEM (owner, 2026-12-15, "review the content optimise, organise, and restructure it"; Questions 19 s4.4):
+           first ONE SALE -- what it uses, its pace while it runs, what it pays for --, then THE MONTH at the expected sales (and the hours the Offering carries),
+           then what LIMITS the sales, then the advice. Each label a line of its own with its list under it, one figure a line (Design 2 s16, "Reading for
+           everyone", item 3: never joined by "·"), each fact once: the advice no longer repeats the figures listed above it. */
         return (
             <div className="delivery-pace">
 
+                {uses.length > 0 && (
+                    <>
+                        <p><span className="delivery-pace-label">One sale uses:</span></p>
+                        <ul className="financial-list">{uses.map(line => <li key={line}>{line}</li>)}</ul>
+                    </>
+                )}
+
                 {!recurring && weeks > 0 && (
-                    <p>
-                        <span className="delivery-pace-label">While one runs:</span>{" "}
-                        {perPerson.map(row => row.label + " " + hoursText(row.hours / weeks) + " a week").join(", ")}
-                        {" for " + formatHours(weeks) + (weeks === 1 ? " week" : " weeks")}
-                    </p>
+                    <>
+                        <p><span className="delivery-pace-label">{"While one runs, for " + formatHours(weeks) + (weeks === 1 ? " week:" : " weeks:")}</span></p>
+                        <ul className="financial-list">{perPerson.map(row => <li key={row.id}>{row.label + " " + hoursText(row.hours / weeks) + " a week"}</li>)}</ul>
+                    </>
+                )}
+
+                {pays.length > 0 && (
+                    <>
+                        <p><span className="delivery-pace-label">Each sale pays for:</span></p>
+                        <ul className="financial-list">{pays.map(line => <li key={line}>{line}</li>)}</ul>
+                    </>
                 )}
 
                 {expected
                     ? (
-                        <p>
-                            <span className="delivery-pace-label">
-                                <InfoText text="At expected sales:">
-                                    <InfoNote label="Expected sales" points={["Expected: " + formatHours(expected.volume) + (recurring ? " active clients" : " a month") + ".", ...DELIVERY_HELP.expected]} fullList />
-                                </InfoText>
-                            </span>
-                        </p>
+                        <>
+                            <p>
+                                <span className="delivery-pace-label">
+                                    <InfoText text={"At the expected " + formatHours(expected.volume) + (recurring ? " clients:" : " a month:")}>
+                                        <InfoNote label="Expected sales" points={DELIVERY_HELP.expected} fullList />
+                                    </InfoText>
+                                </span>
+                            </p>
+                            <ul className="financial-list">
+                                {[
+                                    founders > 0 ? "Founders " + inFounderUnit(founders * expected.volume) : "No founders' time",
+                                    ...(staffHours > 0 ? ["Staff " + hoursText(staffHours * expected.volume) + " a month"] : []),
+                                    ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
+                                    ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
+                                    ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "The equipment") + ": room for " + formatHours(holds) + " at once"] : [])
+                                ].map(line => <li key={line}>{line}</li>)}
+                            </ul>
+                        </>
                     )
                     : (
                         <p className="delivery-muted">
                             Add this Offering's expected sales under Sales Forecast on Foundation & Engagement to see the hours it takes a month.
                         </p>
                     )}
-                {expected && (
-                    /* (One figure a line, never joined by "·": Design 2 s16, "Reading for everyone", item 3.) */
-                    <ul className="financial-list">
-                        {[
-                            founders > 0 ? "Founders " + inFounderUnit(founders * expected.volume) : "No founders' time",
-                            ...(staffHours > 0 ? ["Staff " + hoursText(staffHours * expected.volume) + " a month"] : []),
-                            ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
-                            ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
-                            ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "The equipment") + " holds " + formatHours(holds)] : [])
-                        ].map(line => <li key={line}>{line}</li>)}
-                    </ul>
-                )}
 
                 {/* (HOURS FOR THIS OFFERING (T8; Questions 19 s4.11): a month at the expected sales, as a sum in words -- delivering it, its own activities,
                     its share of the shared ones -- each step's "i" by person; one sentence: the hours one sale carries.) */}
@@ -966,78 +1014,27 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     );
                 })()}
 
-                {/* (WHAT ONE SALE USES AND WHAT LIMITS THE SALES (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product"): each resource
-                    one sale draws on, and the one that allows the fewest sales a month; Questions 19 s4.4. No new question: read from the hours, the
-                    people's hours a month and DV7/DV8.) */}
-                {(() => {
-                    const uses = [
-                        ...(founders > 0 ? ["Founders " + hoursText(Math.round(founders * 100) / 100)] : []),
-                        ...perPerson.filter(row => row.external).map(row => row.label + " " + hoursText(Math.round((allocation[row.id] ?? 0) * 100) / 100)),
-                        ...(!recurring && equipment && weeks > 0 ? [(equipment.name.trim() || "the equipment") + " for " + formatHours(readHours(delivery?.duration) ?? 0) + " weeks"] : [])
-                    ];
-                    const pays = oneSaleUses([
-                        ...capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && isCostingStatus(card.status))
-                            .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, purchase: isPurchaseGroup(card.group), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true })),
-                        ...[...capability.offering.professionals, ...capability.offering.providers].filter(card => card.offeringIds.includes(offeringId))
-                            .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, quantity: card.quantity, multiply: partnerHasQuantity(supplierConnections(capability, card.id), card.cost), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true }))
-                    ]).map(use => saleUseText(use, formatMoney));
-                    const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
-                    const limits = offeringLimits(
-                        capabilityFounders,
-                        delivery ? { ...delivery, hours } : undefined,
-                        perPerson.filter(row => row.external).map(row => {
-                            // (Less a Staff card's Time Off and their ongoing activities: T5, Questions 19 s4.12.)
-                            const card = people.find(entry => entry.id === row.id);
-                            const given = readHours(card?.hoursAvailable);
-                            return { id: row.id, name: row.label, hoursAvailable: given === null ? null : Math.max(0, given * (1 - timeOffShare((card as { timeOff?: string } | undefined)?.timeOff)) - (steadyHours[row.id] ?? 0)) };
-                        }),
-                        equipment?.name.trim() ?? ""
-                    );
-                    const limit = limits[0];
-                    const unit = recurring ? " clients" : " a month";
-                    // (Where the equipment limits and DV7/DV8's own note below already says so, that note stands alone.)
-                    const short = limit && expected && expected.volume > limit.sales && !(limit.kind === "equipment" && running > holds);
-                    return (
-                        <>
-                            {uses.length > 0 && (
-                                <p>
-                                    <span className="delivery-pace-label">One sale uses:</span>
-                                </p>
-                            )}
-                            {uses.length > 0 && (
-                                <ul className="financial-list">{uses.map(line => <li key={line}>{line}</li>)}</ul>
-                            )}
-                            {pays.length > 0 && (
-                                <p>
-                                    <span className="delivery-pace-label">Each sale pays for:</span>
-                                </p>
-                            )}
-                            {pays.length > 0 && (
-                                <ul className="financial-list">{pays.map(line => <li key={line}>{line}</li>)}</ul>
-                            )}
-                            {limit && (
-                                <p>
-                                    <span className="delivery-pace-label">
-                                        <InfoText text="Limited by:">
-                                            <InfoNote label="Limited by" points={[...limits.map(entry => entry.name + ": about " + formatHours(entry.sales) + unit + "."), ...DELIVERY_HELP.limit]} fullList />
-                                        </InfoText>
-                                    </span>{" "}
-                                    {limit.name + ", about " + formatHours(limit.sales) + unit + (expected ? " · expects " + formatHours(expected.volume) : "")}
-                                </p>
-                            )}
-                            {short && (
-                                <p className="delivery-muted" role="note">
-                                    {"The expected sales pass what " + (limit.kind === "founders" ? "the founders' hours allow" : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : "the time of " + limit.name) + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
-                                </p>
-                            )}
-                        </>
-                    );
-                })()}
+                {limit && (
+                    <p>
+                        <span className="delivery-pace-label">
+                            <InfoText text="Limited by:">
+                                <InfoNote label="Limited by" points={[...limits.map(entry => entry.name + ": about " + formatHours(entry.sales) + unit + "."), ...DELIVERY_HELP.limit]} fullList />
+                            </InfoText>
+                        </span>{" "}
+                        {limit.name + ", about " + formatHours(limit.sales) + unit}
+                    </p>
+                )}
 
-                {/* (DV7 and DV8: more running at once than the equipment holds; owner, 2026-11-17.) */}
-                {expected && !recurring && weeks > 0 && equipment && holds > 0 && running > holds && (
+                {short && (
                     <p className="delivery-muted" role="note">
-                        {"About " + formatHours(running) + " running at once: " + (equipment.name.trim() || "the equipment") + " holds " + formatHours(holds) + ". Plan for a longer Calendar Time, or add to " + (equipment.name.trim() || "the equipment") + "."}
+                        {"The expected sales pass what " + (limit.kind === "founders" ? "the founders' hours allow" : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : "the time of " + limit.name) + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
+                    </p>
+                )}
+
+                {/* (DV7 and DV8: more running at once than the equipment holds; owner, 2026-11-17. The figures stand in the list above.) */}
+                {crowded && (
+                    <p className="delivery-muted" role="note">
+                        {"More run at once than there is room for on " + equipmentName + ". Plan for a longer Calendar Time, or add to " + equipmentName + "."}
                     </p>
                 )}
 
@@ -1141,6 +1138,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 kind="Offering"
                 number={index + 1}
                 name={offering.label}
+                nameInfo={<OfferingInfo name={offering.label} offering={businessFoundationSegments(foundation).flatMap(segment => segment.offerings).find(entry => entry.id === offering.id)} />}
                 ariaPrefix="Delivery"
                 open
                 disabled={disabled}
