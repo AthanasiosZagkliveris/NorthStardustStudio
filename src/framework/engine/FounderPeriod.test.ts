@@ -247,6 +247,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, supplier cards named by their work first, then the firm (owner, 07:42 UTC+2): "Accountant – Hale & Co", "Copywriter & designer",
     "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
     "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
+    2026-12-16, Lumen's Weaving Workshops priced by three options (Half day £67 for 90%, Full day £117 for 7%, Four-evening course £217 for 3%: £75 a place,
+    as before). Only the plan's words and its hash moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

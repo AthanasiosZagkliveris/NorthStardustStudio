@@ -7207,7 +7207,27 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "Four workshops a month of eight places: mostly half-days at £80, some full days at £140 and the evening course at £260 for four sessions (London classes run £60 for 3 hours to £145 for a day); about £90 a place with VAT, £75 without."
+                "description": "Four workshops a month of eight places: mostly half-days, some full days and the four-evening course (£80, £140 and £260 with VAT; London classes run £60 for 3 hours to £145 for a day); about £90 a place with VAT, £75 without.",
+                "options": [
+                  {
+                    "id": "option-lmhalfday",
+                    "name": "Half day",
+                    "price": "67",
+                    "share": "90"
+                  },
+                  {
+                    "id": "option-lmfullday",
+                    "name": "Full day",
+                    "price": "117",
+                    "share": "7"
+                  },
+                  {
+                    "id": "option-lmevening",
+                    "name": "Four-evening course",
+                    "price": "217",
+                    "share": "3"
+                  }
+                ]
               },
               {
                 "id": "stream-g779eac5",
