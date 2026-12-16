@@ -248,6 +248,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
     "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
     2026-12-16, the Plan's capacity verdict reads every limit (K5): Lumen's names its 8-shaft floor looms, about 6 a month against 22. Words only: written again.
+    2026-12-16, equipment wear in the full cost (P2): depreciation and amortisation join the running costs, an asset of one Offering carried by it (Lumen +£136 a
+    month). WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
