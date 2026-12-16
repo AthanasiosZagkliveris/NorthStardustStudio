@@ -326,7 +326,7 @@ function marketingBlocks(f: Foundation): ExportBlock[] {
     // promotional activity with its expected results): each Offering's customer sources that bring sales, the sales a month each brings, and what it is
     // based on (the founder's note, else the working); the Offering's own assumptions under the table.
     const sourceRows = Object.entries(f.engagement.demand).filter(([, entry]) => hasDemand(entry)).flatMap(([offeringId, entry]) => {
-        const result = demandResult(entry);
+        const result = demandResult(entry, f.engagement.demand);
         const name = offeringName(f.foundationValue, offeringId) || "An Offering";
         return result.expected === null
             ? [[name, "Not yet estimated", "", ""]]

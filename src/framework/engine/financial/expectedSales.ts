@@ -1,7 +1,7 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
 import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, seasonFactors } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
@@ -74,10 +74,15 @@ export function withDemand(
     return {
         ...page,
         streams: page.streams.map(entry => {
-            const stream = timed(entry);
-            const result = demand ? demandResult(demand[stream.offeringId]) : null;
+            let stream = timed(entry);
+            const result = demand ? demandResult(demand[stream.offeringId], demand) : null;
             if (!result || result.expected === null) {
                 return stream;
+            }
+            // (Its seasons, where Sales Forecast gives them: C10.)
+            const seasons = seasonFactors(demand?.[stream.offeringId]);
+            if (seasons) {
+                stream = { ...stream, seasons };
             }
             // (ONE OWNER FOR THE BUILD-UP (Questions 20, 15.1; owner, 2026-11-21 00:56 UTC+2, "which parts could be covered by existing answers"): where the Sales Forecast
             // works out how long the sales take to reach their level -- a recurring Offering's clients joining and cancelling --, the stream builds up from the clients

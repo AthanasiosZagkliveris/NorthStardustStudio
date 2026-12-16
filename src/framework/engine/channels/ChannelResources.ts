@@ -223,6 +223,29 @@ export function channelCostSummary(cards: readonly CostCard[], currency: string,
 
 }
 
+/**
+ * WHAT A CUSTOMER SOURCE'S CHANNELS COST A MONTH (Questions 18, section 3, C9, approved 2026-12-15): the running costs of the channels that bring its customers --
+ * a month, a quarter over 3, a year over 12, every two years over 24 --, each card once; a one-time cost, a cost per sale or a share of revenue is not the cost of
+ * winning a customer. Null where none is priced in the currency.
+ */
+export function channelsMonthlyCost(engagement: BusinessEngagementValue, segmentId: string, channelIds: readonly string[], cards: readonly CostCard[], currency: string): number | null {
+    const months: Readonly<Record<string, number>> = { monthly: 1, quarterly: 3, annually: 12, biennially: 24 };
+    const seen = new Set<string>();
+    let total = 0;
+    for (const channelId of channelIds) {
+        for (const { card } of [...channelResourceLinks(engagement, segmentId, channelId, cards), ...sharedResourceLinks(engagement, segmentId, channelId, cards)]) {
+            const amount = costCardAmount(card);
+            const over = months[card.cost.frequency];
+            if (seen.has(card.id) || amount === null || !over || (card.cost.currency && card.cost.currency !== currency)) {
+                continue;
+            }
+            seen.add(card.id);
+            total += amount / over;
+        }
+    }
+    return seen.size > 0 ? Math.round(total * 100) / 100 : null;
+}
+
 /** A channel's resources whose card is there (a deleted card's are not shown). */
 export function channelResourceLinks(
     engagement: BusinessEngagementValue,
