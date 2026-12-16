@@ -1,0 +1,123 @@
+# THE LAYOUT CHECK on pull requests to main and runs started by hand (in ci.yml until 2026-12-16): a small plan job, the parts with work side by side,
+# and one result for the branch rule. See docs/11-ai/03-toolchain-and-verification-playbook.md, "Continuous integration".
+name: Layout
+
+"on":
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# (checks: read, for the last run of each part on the heads before; pull-requests: read, to see whether this run is still the newest one:
+# tools/scripts/ci/plan.mjs.)
+permissions:
+  contents: read
+  checks: read
+  pull-requests: read
+
+# ONE PULL REQUEST AT A TIME, IN TURN (owner, 2026-12-16: "Do whatever is required to make it faster"): the owner's plan runs 20 jobs at once and a pull
+# request asks for up to nine layout parts and fourteen screen parts, so with several pull requests pushed together every part waited behind every other
+# and each pull request finished last (runs of 2026-12-16: up to 22 minutes queued for about 4 of work). Runs of this workflow now wait in one line and run
+# one after another, first come first served (queue: max; docs.github.com, "Control the concurrency of workflows and jobs"), so each one has the machines
+# to itself and finishes in the time of its own parts. A run replaced while it waited (a newer push, the pull request closed) finds that in its plan job
+# and stops there, its result red, as a cancelled run's was (plan.mjs, "stale").
+concurrency:
+  group: layout-checks
+  queue: max
+
+jobs:
+  # ONLY THE PARTS WITH WORK (owner, 2026-12-12: "do also online research regarding other smart and efficient ways to optimise and speed up the checks"):
+  # 20 jobs run at once on the owner's plan, so a part with nothing to check is not started (tools/scripts/ci/plan.mjs; AI 3, "Continuous integration",
+  # "Only the parts with work"); after main moves, a part green before re-checks only what both sides reach ("After main moves").
+  plan:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      stale: ${{ steps.plan.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Plan the parts
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/scripts/ci/plan.mjs layout
+
+  # THE LAYOUT CHECK needs a browser, so it is its own job: on pull requests to main and when started by hand, alone on its machine (it starts the dev server itself).
+  # In parts side by side (Research 20, step 2, 2026-12-03): the probe's desktop pages, and the rule table's walk (tools/scripts/layout-check/rules.mjs) in
+  # each screen group on its own: the phone, held sideways, the tablet upright and sideways, the laptop and the wide windows (one group a part since
+  # 2026-12-11, the tests review: the laptop and the sideways parts, two or three groups each, took about 16 minutes). Each part fails on its own findings;
+  # the others still run.
+  # On a pull request only the rows of the parts its files change run, once in each screen group (CHECK_CHANGED, parts.mjs; Design 2 s18, "The rule table";
+  # owner, 2026-12-10); the nightly run (nightly.yml) walks every row at every size. Started by hand, the whole check runs.
+  layout:
+    runs-on: ubuntu-latest
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    strategy:
+      fail-fast: false
+      # (The parts, from the plan: desktop; phone, pages and places; sideways; tablet-upright; tablet; laptop, pages and places; window. The phone and the
+      # laptop, the sizes with the most rows, walk their places and their pages in two jobs each: CHECK_WALK, walk.mjs. On the first run of 2026-12-11 the
+      # phone, in one job, took 12.5 minutes, every other part 9 or less.)
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: layout (${{ matrix.part }}${{ matrix.walk && format(', {0}', matrix.walk) || '' }})
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # (The pull request's merge commit and main under it: its first parent is the base, so HEAD^1...HEAD is the pull request's change. The whole
+          # history, for the green head of an earlier push: plan.mjs, parts.mjs mainSince.)
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Layout check
+        run: npm run check:layout
+        env:
+          CHECK_PART: ${{ matrix.part }}
+          CHECK_WALK: ${{ matrix.walk }}
+          CHECK_CHANGED: ${{ github.event_name == 'pull_request' && '1' || '' }}
+          CHECK_BASE: HEAD^1
+          CHECK_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          CHECK_SINCE_GREEN: ${{ matrix.since }}
+
+  # ONE RESULT FOR THE BRANCH RULE (owner, 2026-12-13: "Make all the changes and updates to GitHub and the doc"): main's branch rule requires this check,
+  # which always reports on a pull request, whether the plan started no part, some or all; it fails when the plan or any part failed or was cancelled
+  # (AI 9, 4.1; AI 3, "Continuous integration").
+  layout-result:
+    needs: [plan, layout]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    name: layout result
+    steps:
+      - name: Every part green or not needed
+        env:
+          RESULTS: ${{ needs.plan.result }} ${{ needs.layout.result }}
+          STALE: ${{ needs.plan.outputs.stale }}
+        run: |
+          echo "plan and parts: $RESULTS"
+          if [ "$STALE" = "1" ]; then echo "A newer run replaces this one."; exit 1; fi
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac

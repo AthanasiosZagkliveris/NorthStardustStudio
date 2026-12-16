@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1857,5 +1857,35 @@ export async function stageOfferingsBeside(page, ctx) {
         }
         return out;
     }, STAGE_OFFERINGS);
+    return found.map(item => ({ page: where, ...item }));
+}
+
+const JOURNEY_COLUMNS = "a journey stage's table: its name columns as wide as their longest word, the Actions the rest";
+
+/** A journey stage's table no wider than its words (owner, 2026-12-15, "Check the columns' width in the Journey table, and adjust it so could shorten the
+ *  tables"): Channels & Journey by Journey, its first stage, measured by measureJourneyTableColumns. */
+export async function journeyTableColumns(page, ctx) {
+    const where = "Business System › Channels & Journey › Journey";
+    if (!(await openPage(page, ctx.base, "Business System", "Foundation & Engagement"))) {
+        return [{ page: where, rule: JOURNEY_COLUMNS, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const opened = await page.evaluate(async () => {
+        const wait = ms => new Promise(done => setTimeout(done, ms));
+        const tile = [...document.querySelectorAll("button.section-tile")].find(node => /^Channels & Journey/.test(node.getAttribute("aria-label") ?? ""));
+        if (!tile) return false;
+        tile.click();
+        await wait(900);
+        [...document.querySelectorAll(".section-tile-overlay label, .section-tile-overlay input")].find(node => /journey/i.test(node.textContent || node.value || ""))?.click();
+        await wait(900);
+        const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
+        [...layer.querySelectorAll("button.section-tile")].find(node => node.getClientRects().length)?.click();
+        await wait(1200);
+        return document.querySelectorAll("table.capability-overview-table[data-record]").length > 0;
+    });
+    if (!opened) {
+        return [{ page: where, rule: JOURNEY_COLUMNS, detail: "no stage table" }];
+    }
+    const found = await page.evaluate(measureJourneyTableColumns);
     return found.map(item => ({ page: where, ...item }));
 }

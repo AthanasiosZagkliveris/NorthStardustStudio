@@ -187,7 +187,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         // delivery, which the expected sales use; the card shows the busiest month as a sum in words, and when the sales pass 85% and 100% of those hours.)
         const load = capacityRamp?.founders.find(entry => entry.id === founder.id);
         const planMonths = capacityRamp?.needed.length ?? 0;
-        const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities, ...hoursCapability.channelActivities];
+        const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
         const budgetWorking = founderWorkingHours(founder);
         const hoursBudget = load && budgetWorking !== null && budgetWorking > 0 ? timeBudget({
             working: budgetWorking,

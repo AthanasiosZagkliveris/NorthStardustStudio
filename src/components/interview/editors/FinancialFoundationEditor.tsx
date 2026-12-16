@@ -1,6 +1,5 @@
 import { withPublicHolidayWeeks } from "../../../framework/engine/capability/yearOff.ts";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
-import { withChannelHours } from "../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
@@ -45,6 +44,7 @@ import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, FUNDING_STATUS_NOTE, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
+import { OfferingInfo } from "./OfferingInfo.tsx";
 
 /** A funding source card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 const FUNDING_LABELS = ".business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child";
@@ -338,7 +338,7 @@ export default function FinancialFoundationEditor({
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
     function offeringEconomicsHere() {
-        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, withPublicHolidayWeeks(withChannelHours(capability, asBusinessEngagementValue(engagementValue)), legalEntity.organisation, Number(page.planStart.year) || new Date().getFullYear()));
+        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, withPublicHolidayWeeks(capability, legalEntity.organisation, Number(page.planStart.year) || new Date().getFullYear()));
     }
 
     /** The id of an Offering's tile in Cost of each Offering (its Revenue Stream's). */
@@ -362,6 +362,7 @@ export default function FinancialFoundationEditor({
                     anchor={id}
                     number={at + 1}
                     name={offerings.find(entry => entry.id === row.offeringId)?.label ?? "Unnamed Offering"}
+                    nameInfo={<OfferingInfo name={offerings.find(entry => entry.id === row.offeringId)?.label ?? "Unnamed Offering"} offering={businessFoundationSegments(foundation).flatMap(segment => segment.offerings).find(entry => entry.id === row.offeringId)} />}
                     open
                     disabled={disabled}
                 >

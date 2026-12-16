@@ -152,12 +152,6 @@ export interface BusinessChannelValue {
     actions: Record<string, string[]>;
     /** Made by the Foundation's answers (autoChannels): while untouched, it goes when its answer does. */
     fromAnswers?: boolean;
-    /**
-     * THE HOURS THE TEAM GIVES IT A MONTH, by person id (a founder or a staff card; channel cards, B8; owner, 2026-12-15 10:03 UTC "Yes"): posting,
-     * answering messages, running the stall. Counted as one more ongoing activity (channelActivities), so they come out of that person's working hours
-     * before delivery and stand in the full cost of the Offerings it serves. Absent when none is given.
-     */
-    hours?: Record<string, string>;
 }
 
 /**
@@ -440,14 +434,7 @@ export function asBusinessChannel(entry: unknown): BusinessChannelValue {
             ? actionIds
             : (null as unknown as Record<string, string[]>),
         actions,
-        ...(channel.fromAnswers === true ? { fromAnswers: true } : {}),
-        // (The team's hours a month (B8): kept as typed, a number only, as an activity's; the key is left out when none is given.)
-        ...(() => {
-            const hours = Object.fromEntries(Object.entries(asObject(channel.hours))
-                .map(([id, text]) => [id, asText(text).trim()])
-                .filter(([, text]) => /^\d*\.?\d+$|^\d+\.?$/.test(text)));
-            return Object.keys(hours).length > 0 ? { hours } : {};
-        })()
+        ...(channel.fromAnswers === true ? { fromAnswers: true } : {})
     };
 
 }

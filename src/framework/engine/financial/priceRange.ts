@@ -10,10 +10,21 @@ interface PricedRow {
     ownMonthly: number;
     full: number;
     contribution: number | null;
+    /** The share of the price its fees take, inside its direct cost. */
+    feeShare?: number;
+}
+
+/**
+ * THE FLOOR WITH ITS OWN FEES (P5 of the merged time & cost plan, 2026-12-16; Questions 20 s12.5): a fee taken as a share of the price grows with the price,
+ * so the floor is the price that covers the full cost with the fee taken on itself: (the full cost less the fee at today's price) / (1 - the fee's share).
+ */
+export function floorOf(row: Pick<PricedRow, "price" | "full" | "feeShare">): number {
+    const share = row.feeShare ?? 0;
+    return share > 0 && share < 1 && row.price !== null ? (row.full - row.price * share) / (1 - share) : row.full;
 }
 
 interface PriceRange {
-    /** The full cost of one sale: never price below it. */
+    /** The full cost of one sale, its fees taken on the floor itself (floorOf): never price below it. */
     floor: number;
     /** The price at which the expected sales cover this Offering's own costs and its share of ALL the shared running costs, hours left over included. */
     sustainable: number | null;
@@ -58,15 +69,16 @@ export function priceRange(
     const hoursShort = hoursAvailable !== null ? Math.max(0, used - hoursAvailable) : 0;
     const steps = ["lower", "middle", "upper"] as const;
     const at = Math.min(2, steps.indexOf(position) + (hoursAvailable !== null && used >= hoursAvailable - 0.005 && used > 0 ? 1 : 0));
-    const least = Math.max(row.full, sustainable ?? 0);
+    const floor = floorOf(row);
+    const least = Math.max(floor, sustainable ?? 0);
     if (!market) {
-        return { floor: row.full, sustainable, salesNeeded, low: least, high: null, hoursShort, aboveMarket: false };
+        return { floor, sustainable, salesNeeded, low: least, high: null, hoursShort, aboveMarket: false };
     }
     const third = (market.high - market.low) / 3;
     const bandLow = market.low + third * at;
     const bandHigh = at === 2 ? market.high : market.low + third * (at + 1);
     const low = Math.max(bandLow, least);
-    return { floor: row.full, sustainable, salesNeeded, low, high: Math.max(bandHigh, low), hoursShort, aboveMarket: (sustainable ?? 0) > market.high + 0.005 };
+    return { floor, sustainable, salesNeeded, low, high: Math.max(bandHigh, low), hoursShort, aboveMarket: (sustainable ?? 0) > market.high + 0.005 };
 }
 
 /**

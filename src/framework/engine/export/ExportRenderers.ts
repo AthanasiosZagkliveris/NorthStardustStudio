@@ -31,7 +31,7 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
-import { foundersWithActivityHours, withChannelHours } from "../capability/activityHours.ts";
+import { foundersWithActivityHours } from "../capability/activityHours.ts";
 import { withPublicHolidayWeeks } from "../capability/yearOff.ts";
 import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
@@ -256,11 +256,10 @@ export function offeringSplitText(foundation: unknown, ids: readonly string[], f
 export function capabilityOf(value: unknown, context: ExportContext): BusinessCapabilityValue {
     const capability = asBusinessCapabilityValue(value);
     // (As every calculation, count, export and document reads it: the incomplete cards left out -- see CardCompleteness.ts.)
-    // (With the channels' hours beside the activities (B8): they come out of the founders' hours and stand in the Offerings' full cost.)
     // (With each person's Weeks Off raised by the public holidays that come on top of them, outside GB, the plan's first year's: holidays 5, Questions 19 s4.18.)
-    return withPublicHolidayWeeks(withChannelHours(countedCapability(context.legalEntity
+    return withPublicHolidayWeeks(countedCapability(context.legalEntity
         ? withLegalEntityFounders(capability, context.legalEntity.founders, context.foundersProfile)
-        : capability), asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement))),
+        : capability),
         context.legalEntity?.organisation,
         Number(withPlanStart(asFinancialFoundationValue(context.responseOf?.(AnswerType.FinancialFoundation))).planStart.year) || new Date().getFullYear());
 }

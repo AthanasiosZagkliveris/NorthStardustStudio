@@ -184,7 +184,7 @@ describe("each figure says what it counts", () => {
         expect(documents).toMatch(/^\| Establishment \| £7,717 \| 12% \| By Apr 2025 \|/m);
         expect(documents).toMatch(/^\| Total \| £63,711 \| 100% \|/m);
         expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(documents).toMatch(/^\| Break even \| Dec 2025 \|/m);
     });
 
 
@@ -218,7 +218,7 @@ describe("each figure says what it counts", () => {
         expect(part).toMatch(/^\| Figure \| Amount \|/m);
         expect(part).toMatch(/^\| Funding need \| £63,711 \|/m);
         expect(part).toMatch(/^\| Funding gap \| £17,711 \|/m);
-        expect(part).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(part).toMatch(/^\| Break even \| Dec 2025 \|/m);
         expect(documents).toContain("- Funding need: £63,711");
     });
 
@@ -242,7 +242,7 @@ describe("each figure says what it counts", () => {
         expect([...order].sort((a, b) => a - b)).toEqual(order);
         // The same figures as the Business Plan and the Funding Request.
         expect(summary).toMatch(/^\| Funding need \| £63,711 \|/m);
-        expect(summary).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(summary).toMatch(/^\| Break even \| Dec 2025 \|/m);
         expect(summary).toContain("is seeking £27,000 of additional funding towards a funding gap of £17,711.");
         expect(summary).toContain("### Use of Funds");
         expect(summary).toMatch(/^\| Founder \| Ownership \|/m);
@@ -266,7 +266,7 @@ describe("each figure says what it counts", () => {
         expect(plan).toContain("- Liability insurance: £360 annually");
         expect(plan).toMatch(/^\| 1\.1\.1 Close the funding gap \| Apr 2025 – Oct 2025, Short term \|/m);
         expect(plan).toContain("### Back-up Plan");
-        expect(plan).toContain("- The cash stays above zero with sales up to 12% lower.");
+        expect(plan).toContain("- The cash stays above zero with sales up to 13% lower.");
         expect(plan).toContain("lowest point £17,726 below zero");
         expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });

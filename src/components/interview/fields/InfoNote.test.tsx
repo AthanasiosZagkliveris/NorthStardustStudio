@@ -133,6 +133,24 @@ describe("InfoNote", () => {
 
     });
 
+    it("keeps a label's i before its colon (owner, 2026-12-15)", () => {
+
+        const { container } = render(
+            <span>
+                <InfoText text="Limited by:">
+                    <InfoNote label="Limited by" points={["The fewest sales a month."]} />
+                </InfoText>
+            </span>
+        );
+
+        const glue = container.querySelector(".info-note-glue")!;
+
+        expect(glue.firstChild!.textContent).toBe("by");
+        expect(glue.lastChild!.textContent).toBe(":");
+        expect(glue.lastChild!.previousSibling).toBe(glue.querySelector(".info-note"));
+
+    });
+
     it("leaves a label without a note as plain text", () => {
 
         const { container } = render(

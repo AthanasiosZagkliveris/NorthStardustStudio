@@ -4,7 +4,6 @@ import CardBody from "../../cards/CardBody.tsx";
  * THE EDITOR'S STATE: the writes, the folds, the reads of the other pages and the numbers worked out from them.
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
  */
-import { withChannelHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGoneOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { useEffect, useRef, useState } from "react";
@@ -192,8 +191,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     const legalOrganisation = asLegalEntityValue(legalEntity).organisation;
     const holidayYear = Number(rampPlan.planStart.year) || new Date().getFullYear();
     const weeksOff = (timeOff: string | undefined) => weeksOffWithHolidays(timeOff, legalOrganisation, holidayYear);
-    // (The capability as the hours read it: the channels' hours beside the activities (channel cards, B8), out of each person's working hours.)
-    const hoursCapability = withPublicHolidayWeeks(withChannelHours(capability, engagementValue), legalOrganisation, holidayYear);
+    // (The capability as the hours read it: each person's Weeks Off with the public holidays on top.)
+    const hoursCapability = withPublicHolidayWeeks(capability, legalOrganisation, holidayYear);
     const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation), rampPlan, hoursCapability);
     /*
         NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
