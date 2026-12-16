@@ -5678,6 +5678,40 @@ export function measureBoldTracking() {
     return out;
 }
 
+/** AN ACTION'S MARKS ARE SEEN (owner's screenshot 2026-12-16 16:04 UTC, the Journey table's $ almost invisible beside its link marks; Foundation 1, "The mark
+ *  icons"; WCAG 1.4.11): every action mark shown -- the link and the $ -- stands at least 3:1 on the ground behind it, and the $ is solid, at least the link's weight (16:13 UTC, Make it solid). */
+export function measureActionMarkContrast() {
+    const RULE = "an action's link and $ marks stand at least 3:1 on their ground, the $ solid";
+    const parse = value => {
+        const m = /rgba?\(([^)]+)\)/.exec(value);
+        if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+        const c = /color\(srgb ([^)]+)\)/.exec(value);
+        if (c) { const p = c[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0] * 255, p[1] * 255, p[2] * 255, p.length > 3 ? p[3] : 1]; }
+        return null;
+    };
+    const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const out = [];
+    const seen = new Set();
+    for (const mark of document.querySelectorAll(".action-symbol")) {
+        if (!mark.getClientRects().length || getComputedStyle(mark).visibility === "hidden") continue;
+        const ink = parse(getComputedStyle(mark).color);
+        let node = mark, ground = null;
+        while (node && node.nodeType === 1) { const g = parse(getComputedStyle(node).backgroundColor); if (g && g[3] > 0.99) { ground = g; break; } node = node.parentElement; }
+        if (!ink || !ground) continue;
+        const key = mark.className;
+        const r = ratio(ink, ground);
+        if (r < 3 && !seen.has(key)) { seen.add(key); out.push({ rule: RULE, detail: mark.className + " at " + r.toFixed(2) + ":1" }); }
+        const path = mark.matches(".action-symbol-resource") ? mark.querySelector(".action-mark-icon path") : null;
+        if (path) {
+            const scale = Number(/scale\(([\d.]+)\)/.exec(path.getAttribute("transform") ?? "")?.[1] ?? 1);
+            const added = path.getAttribute("stroke") === "currentColor" ? Number(path.getAttribute("stroke-width") ?? 0) * scale : 0;
+            if (added < 1.5 && !seen.has("weight")) { seen.add("weight"); out.push({ rule: RULE, detail: "the $ adds " + added.toFixed(2) + " units of line (solid needs at least 1.5)" }); }
+        }
+    }
+    return out;
+}
+
 /** AN EMPTY TILE'S "+" IS QUIET (owner, 2026-12-12: "The + button at the unused tiles looks still strong"; Design 2 s9, "A tile not used yet"; Design 5 s3, "An
  *  empty tile's +"): in the topmost layer (or the page), every "+" of a tile with no card in it, at rest, draws its stroke and its cross in the rule grey
  *  (--line-rule), holds 3:1 on its tile's ground (WCAG 1.4.11) and stands softer on it than a full tile's "+" on its own. */

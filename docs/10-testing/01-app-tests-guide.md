@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,667 tests in 261 files.**
+**2,668 tests in 261 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,107 | 116 |
+| [Screens](#screens-every-test) | 1,108 | 116 |
 | [Business rules](#business-rules-every-test) | 1,077 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,107 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,108 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,12 +279,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (21 files, 258 tests)
+### src/components/interview/editors/ (21 files, 259 tests)
 
-#### ActionMarkers.test.tsx (1)
+#### ActionMarkers.test.tsx (2)
 
-- **MarkIcon** (1)
+- **MarkIcon** (2)
   - marks an action linked to a resource with the Finance System's $, filled, never the old tag
+  - draws the $ solid: its outline stroked in the same ink, at least the link's line weight (owner, 2026-12-16 16:13 UTC: Make it solid)
 
 #### AssetPreviewImage.test.tsx (2)
 
