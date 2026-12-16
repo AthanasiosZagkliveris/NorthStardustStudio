@@ -2,7 +2,7 @@
 
 import { type LegalEntityValue } from "../answers/AnswerUtils.ts";
 import { type FinancialFoundationValue, type FundingSourceValue } from "./stored.ts";
-import { isPerUnit, isScheduled, type CostLine } from "./costs.ts";
+import { isOfferingProjectCost, isPerUnit, isScheduled, projectTotal, type CostLine } from "./costs.ts";
 import { MODEL_MONTHS, monthOrdinal, planLength, planMonthLabel } from "./period.ts";
 import { monthlyEquivalent } from "./natures.ts";
 import { fundingType, periodMonths, statusStanding } from "./lists.ts";
@@ -63,6 +63,7 @@ export function breakEvenInputs(
     let semiFixed = 0;
     let variableAsFixed = 0;
     let interest = 0;
+    let projects = 0;
     const variableByOffering: Record<string, number> = {};
     const perOrderByOffering: Record<string, number> = {};
     /* A per-order cost is counted per order; a stream shares it out. */
@@ -136,6 +137,14 @@ export function breakEvenInputs(
             return;
         }
 
+        // (A DATED PROJECT COST OF THE OFFERINGS (P1, Questions 20 s15.2): its total, a year's projects, spread over 12 months from the plan's first.)
+        if (isOfferingProjectCost(line)) {
+            const perMonth = projectTotal(line) / 12;
+            projects += perMonth;
+            timeline.push({ from: 1, to: null, amount: perMonth });
+            return;
+        }
+
         const monthly = monthlyEquivalent(line.amount, line.frequency);
 
         running(line, monthly);
@@ -184,11 +193,12 @@ export function breakEvenInputs(
         { label: "Recurring fixed costs", amount: fixedCosts },
         { label: "Fixed part of semi-variable costs", amount: semiFixed },
         { label: "Variable costs entered as periodic amounts", amount: variableAsFixed },
+        { label: "Dated project costs, a year's by the month", amount: projects },
         { label: "Loan interest", amount: interest }
     ].filter(part => part.amount > 0.005);
 
     return {
-        fixed: fixedCosts + semiFixed + variableAsFixed + interest,
+        fixed: fixedCosts + semiFixed + variableAsFixed + projects + interest,
         timeline,
         parts,
         variableByOffering,
@@ -211,6 +221,8 @@ export interface StreamAnalysis {
     revenue: number;
     /** Units this Offering alone would need to cover the fixed costs. */
     breakEvenAlone: number | null;
+    /** The share of the price the fees take (channel fees, royalties, commissions), inside `variable`: the floor grosses it up (P5). */
+    feeShare?: number;
 }
 
 interface SustainabilityResult {
@@ -304,7 +316,8 @@ export function sustainability(
             revenue: (price ?? 0) * volume,
             breakEvenAlone: contribution !== null && contribution > 0
                 ? inputs.fixed / contribution
-                : null
+                : null,
+            feeShare
         };
 
     });
