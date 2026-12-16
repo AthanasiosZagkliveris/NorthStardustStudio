@@ -47,7 +47,9 @@ describe("BusinessCapabilityEditor founders' roles", () => {
         const saved = renderWith();
 
         const labels = [...document.querySelectorAll(".business-founder-grid .field-label")].map(label => label.textContent?.replace(/i$/, "").trim());
-        expect(labels.slice(1)).toEqual(["Frequency", "Working Hours", "Time Off (weeks a year)"]);
+        expect(labels.slice(1)).toEqual(["Frequency", "Working Hours", "Weeks Off"]);
+        // (Short enough for one line beside Working Hours on a phone: owner, 2026-12-16 07:49 UTC+2, "Time Off (weeks a year)" took two lines, its "i" cut and its
+        // cell lower than Working Hours'.)
         const frequency = screen.getByRole("button", { name: /^Ann frequency of salary and hours/ });
         fireEvent.click(frequency);
         expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Weekly", "Monthly", "Annually"]);
@@ -387,7 +389,7 @@ describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questio
         fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "156" } });
         expect(note()?.textContent).toBe("About 156 hours a month for delivery.");
         fireEvent.change(screen.getByLabelText(/^Ann time off, weeks a year/), { target: { value: "4" } });
-        expect(note()?.textContent).toBe("About 144 hours a month for delivery: 156 working, less 12 Time Off.");
+        expect(note()?.textContent).toBe("About 144 hours a month for delivery: 156 working, less 12 for weeks off.");
         expect(note()!.getAttribute("data-part")).toBe("source-note");
     });
 

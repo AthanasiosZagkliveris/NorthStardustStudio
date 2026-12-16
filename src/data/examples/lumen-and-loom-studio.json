@@ -1867,6 +1867,9 @@
                         "Answer DMs within one working day",
                         "Repost customers’ photos with permission"
                       ]
+                    },
+                    "hours": {
+                      "founder-z2jgpf8v": "20"
                     }
                   },
                   {
@@ -4677,7 +4680,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-3fhkh0cm": "4"
+                      "founder-3fhkh0cm": "4",
+                      "professional-lawyer": "3"
                     }
                   },
                   {
@@ -4705,7 +4709,8 @@
                     ],
                     "performerPeople": {},
                     "hours": {
-                      "founder-3fhkh0cm": "8"
+                      "founder-3fhkh0cm": "8",
+                      "professional-accountant": "4"
                     }
                   },
                   {
@@ -4728,7 +4733,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-3fhkh0cm": "8"
+                      "founder-3fhkh0cm": "8",
+                      "professional-accountant": "5"
                     }
                   },
                   {
@@ -6168,7 +6174,8 @@
                     "partner-3w37yf3a": "1"
                   },
                   "hours": {
-                    "founder-3aux8uyh": "10"
+                    "founder-3aux8uyh": "10",
+                    "partner-3w37yf3a": "4"
                   }
                 },
                 {
@@ -6283,10 +6290,7 @@
                     "~basis": "own"
                   },
                   "resources": [],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-z2jgpf8v": "20"
-                  }
+                  "performerPeople": {}
                 },
                 {
                   "id": "activity-n8jupram",
@@ -6352,7 +6356,8 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "24",
-                    "founder-3fhkh0cm": "12"
+                    "founder-3fhkh0cm": "12",
+                    "partner-agzed3mh": "12"
                   }
                 },
                 {

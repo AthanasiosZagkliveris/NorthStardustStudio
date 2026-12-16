@@ -1,4 +1,5 @@
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { withChannelHours } from "../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
@@ -35,7 +36,7 @@ import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/nu
 import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 
 import OptionPicker from "../fields/OptionPicker.tsx";
-import { focusCard, type OpenPage } from "../tiles/jumpTo.ts";
+import { focusCard, jumpTo, type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
 import { SurvivalCard, SurvivalSection, minimumPayOf, type SurvivalOwner } from "./SurvivalBudget.tsx";
 import { periodMonths } from "../../../framework/engine/financial/lists.ts";
@@ -336,7 +337,7 @@ export default function FinancialFoundationEditor({
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
     function offeringEconomicsHere() {
-        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, capability);
+        return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, withChannelHours(capability, asBusinessEngagementValue(engagementValue)));
     }
 
     /** The id of an Offering's tile in Cost of each Offering (its Revenue Stream's). */
@@ -352,7 +353,6 @@ export default function FinancialFoundationEditor({
         if (!row) {
             return null;
         }
-        const percent = (share: number | null) => share === null ? "—" : Math.round(share * 100) + "%";
         return (
             <div className="column-tile-content financial-page financial-funding-floating">
                 <BusinessCard
@@ -364,44 +364,34 @@ export default function FinancialFoundationEditor({
                     open
                     disabled={disabled}
                 >
-                    {/* (ONE SALE AS A SUM IN WORDS (Interface 9 s5; Design 2 s16, "Reading for everyone"; owner, 2026-12-14: "They are in a mess, optimise them"): the
-                        price, then what is taken away, one step a line, and what is left as the one result; its share of the price one sentence under it. It was five
-                        tiles -- Price, Direct cost, Contribution, Full cost and Margin -- that the reader had to add up, and the Revenue Stream said them again.) */}
-                    <CardBody parts={[{ shared: row.price === null
-                        ? <p className="financial-muted">Not priced yet: give its price on Revenue Streams.</p>
-                        : (() => {
-                            const whole = (amount: number) => Math.round(amount);
-                            const price = whole(row.price);
-                            const direct = whole(row.direct);
-                            const running = whole(row.runningOfOne);
-                            const left = price - direct - running;
-                            return (
-                                <SumSteps
-                                    caption="One sale"
-                                    start={{ words: row.delivery > 0.005 ? "Price: " + format(row.price - row.delivery) + " and " + format(row.delivery) + " for delivery" : "Price", value: format(price) }}
-                                    steps={[
-                                        ...(direct > 0 ? [{ words: "Take away its own costs", value: format(direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] as InfoPoint[] }] : []),
-                                        ...(running > 0 ? [{
-                                            words: "Take away its share of the running costs",
-                                            value: format(running),
-                                            info: [
-                                                row.sharedBy === "hours" && row.hours !== null
-                                                    ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate above" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
-                                                    : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
-                                                "How they are shared changes each Offering's cost, never the total profit."
-                                            ] as InfoPoint[]
-                                        }] : [])
-                                    ]}
-                                    result={left < 0
-                                        ? { words: "Lost on each sale", value: format(-left) }
-                                        : { words: "Left from one sale", value: format(left) }}
-                                    short={left < 0}
-                                    note={left < 0
-                                        ? (price - direct < 0 ? "Each sale costs more than its price, before the running costs." : "Each sale still gives " + format(price - direct) + " towards the running costs.")
-                                        : "That is " + percent(price > 0 ? left / price : null) + " of the price."}
-                                />
-                            );
-                        })()
+                    {/* (WHAT ONE SALE COSTS, AND ONLY THAT (A5, owner's yes 2026-12-15 10:03 UTC: a dialog carries the whole, a floated card one item, each figure in its
+                        subject's place): its own costs, then its share of the running costs, one step a line, and the full cost as the one result (Interface 9 s5;
+                        Design 2 s16). The price and what is left of it stand on its Revenue Stream's Economics, never here as well.) */}
+                    <CardBody parts={[{ shared: (() => {
+                        const whole = (amount: number) => Math.round(amount);
+                        const direct = whole(row.direct);
+                        const running = whole(row.runningOfOne);
+                        return (
+                            <SumSteps
+                                caption="One sale costs"
+                                start={{ words: "Its own costs", value: format(direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] as InfoPoint[] }}
+                                steps={running > 0 ? [{
+                                    words: "Add its share of the running costs",
+                                    value: format(running),
+                                    info: [
+                                        row.sharedBy === "hours" && row.hours !== null
+                                            ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate of Running costs shared" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
+                                            : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
+                                        // (A6: the rate it is shared at, one link away in the same dialog.)
+                                        { title: "Running costs shared", text: "(Cost of each Offering)", onOpen: () => jumpTo(["financial-offering-rate"]) },
+                                        "How they are shared changes each Offering's cost, never the total profit."
+                                    ] as InfoPoint[]
+                                }] : []}
+                                result={{ words: "Full cost of one sale", value: format(direct + running) }}
+                                note={row.price === null ? "Not priced yet: give its price on Revenue Streams." : undefined}
+                            />
+                        );
+                    })()
                     }]} />
                 </BusinessCard>
             </div>
@@ -489,7 +479,6 @@ export default function FinancialFoundationEditor({
         // against its price; the full list of costs is the Inventory's and the Financial Plan's (Costs in Full).
         const economics = offeringEconomicsHere();
         const nameOfStream = (offeringId: string) => offerings.find(entry => entry.id === offeringId)?.label ?? "Unnamed Offering";
-        const percent = (share: number | null) => share === null ? "\u2014" : Math.round(share * 100) + "%";
 
         return (
             <div className="financial-section-body">
@@ -624,7 +613,8 @@ export default function FinancialFoundationEditor({
                                     name: nameOfStream(row.offeringId),
                                     unnamed: "Offering " + (at + 1),
                                     own: true,
-                                    lines: ["Full cost " + format(row.full), row.price === null ? "Not priced yet" : "Price " + format(row.price), "Margin " + percent(row.margin)],
+                                    // (Its cost only (A5): the price and margin are its Revenue Stream's tile's.)
+                                    lines: ["Full cost " + format(row.full)],
                                     content: () => null
                                 }))}
                             />

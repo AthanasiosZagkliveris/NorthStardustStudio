@@ -150,7 +150,7 @@ describe("a hugging picker is as wide as its longest option", () => {
 
     it("leaves its placeholder out of the width when it is told to be tight", () => {
         const { container, rerender } = render(<OptionPicker label="Frequency" placeholder="Select a frequency" hug tight options={["One-time", "Monthly"]} value="" onChange={() => undefined} />);
-        const sizers = () => [...container.querySelectorAll(".option-picker-sizer")].map(span => span.textContent);
+        const sizers = () => [...container.querySelectorAll(".option-picker-sizer")].map(span => span.getAttribute("data-option"));
         expect(sizers()).toEqual(["One-time", "Monthly"]);
         expect(container.querySelector(".option-picker-value")!.hasAttribute("data-empty")).toBe(true);
         rerender(<OptionPicker label="Frequency" placeholder="Select a frequency" hug options={["One-time", "Monthly"]} value="" onChange={() => undefined} />);
@@ -167,7 +167,7 @@ describe("a hugging picker is as wide as its longest option", () => {
         openBox("Devices & Tools");
         openCard("Loom");
         const frequency = screen.getByRole("button", { name: /payment frequency/ }).closest(".option-picker")!;
-        expect([...frequency.querySelectorAll(".option-picker-sizer")].map(span => span.textContent)).not.toContain("Select a frequency");
+        expect([...frequency.querySelectorAll(".option-picker-sizer")].map(span => span.getAttribute("data-option"))).not.toContain("Select a frequency");
     });
 
 });
@@ -361,10 +361,10 @@ describe("the Activity card's rows", () => {
         return topDialog().querySelector(".business-capability-activity") as HTMLElement;
     }
 
-    it("sets the Team label beside its dropdown, which runs on to the + box in the x's own column; Completed is the last tick on the left", () => {
+    it("sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left", () => {
         const card = open();
         const row = card.querySelector(".business-capability-performer")!;
-        expect([...row.children].map(child => child.className.split(" ")[0])).toEqual(["option-picker", "business-link-symbol", "plus-box"]);
+        expect([...row.children].map(child => [...child.classList].find(name => name !== "interview-input" && name !== "number-cell"))).toEqual(["option-picker", "business-capability-performer-hours", "business-link-symbol", "plus-box"]);
         expect(card.querySelector(".business-capability-performer-field")!.classList.contains("business-field-inline")).toBe(true);
         expect(row.querySelector(".option-picker")!.getAttribute("data-size")).toBe("fit");
         const plus = row.querySelector(".plus-box") as HTMLElement;

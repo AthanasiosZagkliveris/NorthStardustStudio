@@ -2779,6 +2779,11 @@ export function measureFloatedCardGrid() {
         // (A link symbol in the picker's own row, its label above (Design 2 s4, "One grid in a floated card": 44 after it, `--link-slot`): the picker starts after it.)
         const row = control.closest(".business-capability-performer");
         const linked = !!row && [...row.children].some(part => part !== control && !part.contains(control) && part.matches(".business-link-symbol, .business-capability-row-spacer") && shown(part) && part.getBoundingClientRect().right <= r.left + 1);
+        // (An Activity's Team row with hours (Design 2 s4, "A Team row with hours"; owner, 2026-12-16 07:36 UTC+2): the hours in the XS cell at the row's end,
+        // 344 to 424, the dropdown ending 8px before it, at 336.)
+        const hoursRow = !!row && [...row.children].some(part => part.matches(".business-capability-performer-hours, .business-capability-row-spacer-hours") && shown(part));
+        if (hoursRow && control.matches(".business-capability-performer-hours") && near(left, [344]) && near(right, [424])) continue;
+        if (hoursRow && control.matches(".option-picker-trigger") && near(left, linked ? [...STARTS, 44] : STARTS) && near(right, [336])) continue;
         if (!near(left, linked ? [...STARTS, 44] : STARTS)) {
             out.push({ rule, detail: what(control) + " starts at " + Math.round(left) });
         } else if (!near(right, ENDS) && !near(r.width, STEPS) && control.getAttribute("data-size") !== "hug" && !control.closest('[data-size="hug"]') && !(control.matches(".option-picker-trigger") && control.closest(".business-founder-grid, .card-field-pairs-grid"))) {
@@ -5941,6 +5946,45 @@ export function measureInfoOneSize() {
 export function measureCellNotLogin() {
     const LOGIN_WORDS = ["username", "userid", "customerid", "loginid", "login", "email", "password", "passwd", "benutzername", "benutzerid"];
     const NOT_TYPED = new Set(["checkbox", "radio", "range", "file", "button", "submit", "reset", "hidden", "color", "image"]);
+    /** The words a password manager reads beside a box as its label (Bitwarden's autofill content collection: its <label>s, the words of the boxes before it until a
+     *  button, a field or a list, and after it until the same). */
+    const nearWords = box => {
+        const SECTION = new Set(["html", "body", "button", "form", "head", "iframe", "input", "option", "script", "select", "table", "textarea"]);
+        const isSection = node => node.nodeType === 1 && SECTION.has(node.tagName.toLowerCase());
+        const hasField = node => node.nodeType === 1 && !!node.querySelector("input, select, textarea");
+        const text = node => (node.textContent || "").replace(/\s+/g, " ").trim();
+        const before = [];
+        let at = box;
+        while (at.previousSibling) {
+            at = at.previousSibling;
+            if (isSection(at) || hasField(at)) {
+                break;
+            }
+            if (text(at)) {
+                before.push(text(at));
+            }
+        }
+        if (!before.length && box.parentElement) {
+            let sibling = box.parentElement.previousElementSibling;
+            while (sibling && sibling.lastChild && !isSection(sibling) && !hasField(sibling)) {
+                sibling = sibling.lastChild;
+            }
+            if (sibling && !isSection(sibling) && !hasField(sibling)) {
+                before.push(text(sibling));
+            }
+        }
+        const after = [];
+        at = box;
+        while (at.nextSibling) {
+            at = at.nextSibling;
+            if (isSection(at) || hasField(at)) {
+                break;
+            }
+            after.push(text(at));
+        }
+        const labels = [...(box.labels ?? [])].map(text);
+        return [...labels, ...before, ...after].join(" ");
+    };
     const found = [];
     for (const box of document.querySelectorAll("input, textarea")) {
         if (!box.getClientRects().length || (box.tagName === "INPUT" && NOT_TYPED.has(box.type)) || box.closest("[data-login-words-allowed]")) {
@@ -5948,9 +5992,14 @@ export function measureCellNotLogin() {
         }
         const words = [box.id, box.name, box.className, box.placeholder, box.title, box.getAttribute("aria-label")].filter(Boolean).join(" ").toLowerCase().replace(/[\s_-]/g, "");
         const hit = LOGIN_WORDS.find(word => words.includes(word));
-        if (hit) {
-            found.push({ rule: "a typed cell's names hold no login word", detail: (box.getAttribute("aria-label") || box.placeholder || box.id || box.tagName.toLowerCase()) + ": \"" + hit + "\"" });
+        // (And the words a manager takes as its label: its <label>s and the words just before and after it, as Bitwarden reads them. A whole "email" there makes
+        // it an email field; owner, 2026-12-16, a dropdown's hidden options, "Klaviyo email marketing", before an activity's Resources units cell.)
+        const near = nearWords(box).toLowerCase();
+        const nearHit = near.split(/[^\p{L}\d]+/u).includes("email") ? "email" : LOGIN_WORDS.filter(word => word !== "email").find(word => near.replace(/[\s_-]/g, "").includes(word));
+        if (hit || nearHit) {
+            found.push({ rule: "a typed cell's names hold no login word", detail: (box.getAttribute("aria-label") || box.placeholder || box.id || box.tagName.toLowerCase()) + ": \"" + (hit ?? nearHit) + "\"" + (hit ? "" : " in the words beside it") });
         }
     }
     return found;
 }
+

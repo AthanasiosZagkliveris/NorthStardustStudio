@@ -2,6 +2,7 @@ import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
 import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { costGroups } from "../../../framework/engine/financial/costShares.ts";
+import { withChannelHours } from "../../../framework/engine/capability/activityHours.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
 import { priceRange, raisedPrice } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
@@ -158,7 +159,7 @@ export default function FinancialSustainabilityEditor({
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)
-    const economics = offeringEconomicsOf(result, lines, capability);
+    const economics = offeringEconomicsOf(result, lines, withChannelHours(capability, asBusinessEngagementValue(engagement)));
 
 
     const offerings = uniqueChoices(
@@ -895,6 +896,15 @@ export default function FinancialSustainabilityEditor({
                                 ...(short > 0 || (hourly !== null && economics.rate !== null && hourly < economics.rate) ? { tone: "risk" as const } : {}),
                                 detail: pricingLines
                             },
+                            // (WHAT IS LEFT OF ONE SALE (A5, owner's yes 2026-12-15 10:03 UTC): the price less its full cost, and its share of the price; moved here from the Costs
+                            // tile's Offering card, which now gives what one sale costs only.)
+                            ((left: number) => ({
+                                label: left < 0 ? "Lost on each sale" : "Left from one sale",
+                                value: format(Math.abs(left)),
+                                detail: own.margin !== null ? Math.round(own.margin * 100) + "% of the price" : undefined,
+                                ...(left < 0 ? { tone: "risk" as const } : {}),
+                                info: ["The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering)."] as InfoPoint[]
+                            }))(Math.round(own.price) - Math.round(own.full)),
                             {
                                 label: "Suggested price",
                                 value: range.high !== null ? format(range.low) + (range.high > range.low + 0.005 ? " to " + format(range.high) : "") : "From " + format(range.low),
@@ -1183,7 +1193,8 @@ export default function FinancialSustainabilityEditor({
                                     name: entry.orphan ? "Offering removed from the Foundation page" : offeringName(entry.stream),
                                     unnamed: "Revenue Stream " + (at + 1),
                                     own: true,
-                                    lines: [summaryPrice(entry.stream), REVENUE_CHARGES.find(item => item.id === entry.stream.frequency)?.label ?? ""].filter(Boolean),
+                                    // (Its price, how it is charged and its margin (A5): the Costs tile's Offering tiles give the full cost only.)
+                                    lines: [summaryPrice(entry.stream), REVENUE_CHARGES.find(item => item.id === entry.stream.frequency)?.label ?? "", ((margin) => margin !== null && margin !== undefined ? "Margin " + Math.round(margin * 100) + "%" : "")(economics.rows.find(row => row.streamId === entry.stream.id)?.margin)].filter(Boolean),
                                     content: () => null
                                 }))}
                             />
