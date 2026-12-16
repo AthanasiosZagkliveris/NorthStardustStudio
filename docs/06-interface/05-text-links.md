@@ -24,6 +24,9 @@ The walk opens every page of the four systems, every master tile and the first t
 
 | Where | Link (text) | Kind | Colour | Weight |
 |---|---|---|---|---|
+| Business System / Financials / tile Costs | Brooklyn coworking | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
+| Business System / Financials / tile Costs | Accountant (CPA) | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
+| Business System / Financials / tile Costs | Tech E&O and cyber insurance | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
 | Business System / Financials / tile Funding | 1. Identity System → Definition & Purpose → Founders & Owner | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
 | Business System / Financials / tile Funding / card 1 | Show repayment schedule | `text-link.business-engagement-link` | rgb(71, 55, 98) | 400 |
 | Business System / Financials / tile Revenue Streams / card 1 | from Sales Forecast | `text-link.business-engagement-link.financial-cost-link` | rgb(80, 62, 111) | 400 |
