@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { activityHoursByOffering, activityHoursByPerson, activityHoursOf } from "./activityHours.ts";
+import { activityHoursByOffering, activityHoursByPerson, activityHoursOf, channelActivities, steadyActivityHours, withChannelHours } from "./activityHours.ts";
+import { asBusinessEngagementValue } from "../answers/AnswerUtils.ts";
 
 const start = { month: "04", year: "2025" };
 
@@ -49,5 +50,44 @@ describe("the activity hours each Offering carries", () => {
         expect(result.b.own).toEqual({ f1: 5 });
         expect(result.a.shared.f1).toBeCloseTo(7.5, 5);
         expect(result.b.shared.f1).toBeCloseTo(2.5, 5);
+    });
+});
+
+describe("the team's hours on a channel (channel cards, B8; Questions 18 s1.5)", () => {
+
+    const engagement: Parameters<typeof channelActivities>[0] = {
+        segments: [{
+            channels: [
+                { name: "Instagram", offerings: ["rug"], hours: { maya: "8", priya: "4" } },
+                { name: "Website", offerings: ["all"], hours: { oliver: "6" } },
+                { name: "Craft fair", offerings: ["rug"] }
+            ]
+        }]
+    };
+
+    it("makes each channel with hours one ongoing activity, its Team the people with hours", () => {
+        expect(channelActivities(engagement)).toEqual([
+            { name: "Instagram", performerIds: ["maya", "priya"], startDate: "", endDate: "", hours: { maya: "8", priya: "4" }, offeringIds: ["rug"], offeringShares: {} },
+            { name: "Website", performerIds: ["oliver"], startDate: "", endDate: "", hours: { oliver: "6" }, offeringIds: ["all"], offeringShares: {} }
+        ]);
+    });
+
+    it("takes the channels' hours out of each person's month beside the activities", () => {
+        const capability = withChannelHours({ activities: [], offering: { activities: [] } }, engagement);
+        expect(steadyActivityHours(capability)).toEqual({ maya: 8, priya: 4, oliver: 6 });
+    });
+
+    it("gives a channel's hours to its Offerings, and one for every Offering shared by delivery hours", () => {
+        const capability = withChannelHours({ activities: [], offering: { activities: [] } }, engagement);
+        const result = activityHoursByOffering(capability, new Set(["maya", "priya", "oliver"]), ["rug", "class"], { rug: 30, class: 10 });
+        expect(result.rug.own).toEqual({ maya: 8, priya: 4 });
+        expect(result.rug.shared.oliver).toBeCloseTo(4.5);
+        expect(result.class.shared.oliver).toBeCloseTo(1.5);
+    });
+
+    it("keeps a channel's hours as typed numbers only, and none when none is given", () => {
+        const read = asBusinessEngagementValue({ segments: [{ segmentId: "s1", channels: [{ id: "c1", name: "Instagram", hours: { maya: "8", priya: "abc", oliver: "" } }, { id: "c2", name: "Fair" }] }] });
+        expect(read.segments[0].channels[0].hours).toEqual({ maya: "8" });
+        expect(read.segments[0].channels[1]).not.toHaveProperty("hours");
     });
 });
