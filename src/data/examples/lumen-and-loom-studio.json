@@ -3765,6 +3765,10 @@
                 "period": "",
                 "hours": "160",
                 "timeOff": "5.6",
+                "datesAway": [
+                  { "id": "away-maya-summer27", "from": "2027-08-09", "to": "2027-08-20", "kind": "holiday" },
+                  { "id": "away-maya-craft27", "from": "2027-03-11", "to": "2027-03-12", "kind": "training" }
+                ],
                 "startDate": "2025-04-01",
                 "extras": {}
               },
@@ -6033,6 +6037,9 @@
                   "quantity": "1",
                   "hoursAvailable": "52",
                   "timeOff": "5.6",
+                  "datesAway": [
+                    { "id": "away-weaver-summer27", "from": "2027-07-26", "to": "2027-08-06", "kind": "holiday" }
+                  ],
                   "description": "One local part-time weaver from January 2027: the Hackney grant's condition, one local job by 2027, and the Make more by hand Theme. About 12 hours a week (52 hours a month) weaving the Trade range and plain Homeware pieces, so Maya keeps her hours for design, commissions and workshops. Paid the London Living Wage, £14.80 an hour (Living Wage Foundation, October 2025): £770 a month.",
                   "status": "costs",
                   "cost": {

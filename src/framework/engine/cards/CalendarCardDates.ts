@@ -1,4 +1,7 @@
 import { publicHolidaysBetween } from "../legal/PublicHolidays.ts";
+import { DATE_AWAY_KINDS, type DateAwayValue } from "../capability/datesAway.ts";
+
+const nextDay = (iso: string) => new Date(Date.parse(iso + "T00:00:00Z") + 86_400_000).toISOString().slice(0, 10);
 import {
     BusinessCapabilityValue,
     LegalEntityValue,
@@ -20,7 +23,8 @@ export type CardDateKind =
     | "activity-start"
     | "activity-end"
     | "founder-start"
-    | "public-holiday";
+    | "public-holiday"
+    | "date-away";
 
 /** The kinds, in the order the funnel lists them, each with the words it is known by and whether it is among the recommended ones. */
 export const CARD_DATE_KINDS: readonly { id: CardDateKind; label: string; recommended: boolean }[] = [
@@ -33,7 +37,8 @@ export const CARD_DATE_KINDS: readonly { id: CardDateKind; label: string; recomm
     { id: "start", label: "Starts (resources, partners, suppliers)", recommended: true },
     { id: "activity-start", label: "Activity starts", recommended: false },
     { id: "founder-start", label: "Founder starts", recommended: false },
-    { id: "public-holiday", label: "Public holidays", recommended: true }
+    { id: "public-holiday", label: "Public holidays", recommended: true },
+    { id: "date-away", label: "Dates away", recommended: true }
 ];
 
 export interface CardDate {
@@ -62,7 +67,8 @@ const FIELD_OF: Partial<Record<CardDateKind, string>> = {
     payment: "payment-plan",
     "activity-start": "start-date",
     "activity-end": "end-date",
-    "founder-start": "start-date"
+    "founder-start": "start-date",
+    "date-away": "dates-away"
 };
 
 const named = (name: string, fallback: string) => name.trim() || fallback;
@@ -110,6 +116,17 @@ export function capabilityCardDates(capability: BusinessCapabilityValue, legalEx
     for (const founder of capability.founders) {
         add(founder.id, founder.startDate, "founder-start", "Founder", named(founder.name, "Founder"), "Starts");
     }
+
+    // (DATES AWAY (holidays 4; Questions 19 s4.17): each row's days, From to To, every kind -- Sick, Parental, Training and Other stand here alone.)
+    const away = (id: string, noun: string, name: string, rows: readonly DateAwayValue[] | undefined) => (rows ?? []).forEach(row => {
+        const label = "Away (" + (DATE_AWAY_KINDS.find(entry => entry.id === row.kind)?.label ?? "Holiday") + ")";
+        const last = row.to && row.to >= row.from ? row.to : row.from;
+        for (let day = row.from, guard = 0; day && day <= last && guard < 366; day = nextDay(day), guard++) {
+            dates.push({ key: id + ":date-away:" + row.id + ":" + day, date: day, kind: "date-away", noun, name, label, card: id, field: FIELD_OF["date-away"] });
+        }
+    });
+    capability.founders.forEach(founder => away(founder.id, "Founder", named(founder.name, "Founder"), founder.datesAway));
+    resources.forEach(slot => away(slot.id, "Resource", named(slot.name, "Unnamed resource"), slot.datesAway));
 
     for (const expense of legalExpenses) {
         add(expense.id, expense.date, "legal-expense", "Expense", named(expense.name, "Unnamed expense"), "Fee due");

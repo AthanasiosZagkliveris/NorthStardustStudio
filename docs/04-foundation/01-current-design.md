@@ -281,7 +281,7 @@ Tile dialogs (`SectionTiles.tsx`): header with a trail and Back (`DialogHeading`
 |---|---|
 | Business Plan, Business Model Canvas, Financial Forecast (annual, quarterly, monthly), with CSV and PDF | `components/workbook/BusinessDocumentsView.tsx`, `engine/BusinessDocuments.ts`, `FinancialForecast.ts` |
 | Export (Markdown and PDF) | `ExportContentBuilder.ts`, `MarkdownExporter.ts`, `PdfExporter.ts`, `ExportRenderers.ts` |
-| Calendar items from card dates (Key dates: plan start, registration, opening, the end of each stage's window; Warranty ends, Payment due, Contract or supply ends, Activity deadline, Legal fee, Starts, Activity starts, Founder starts; Public holidays of the place, holidays 3) | `CalendarCardDates.ts`, `CalendarTaskService.ts` |
+| Calendar items from card dates (Key dates: plan start, registration, opening, the end of each stage's window; Warranty ends, Payment due, Contract or supply ends, Activity deadline, Legal fee, Starts, Activity starts, Founder starts; Public holidays of the place, holidays 3; Dates away, holidays 4) | `CalendarCardDates.ts`, `CalendarTaskService.ts` |
 | Charts | `FinancialChart` and its `CashTimelineChart` (`FinancialChart.tsx`); Strategic Roadmap (`StrategicRoadmapEditor`, `roadmapZoom.ts`, `roadmapTooltip.ts`) |
 | Review list | `ReviewService.ts` |
 | Palette | `Palette.ts` |

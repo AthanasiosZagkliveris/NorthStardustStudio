@@ -33,6 +33,7 @@ import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import SourceNote from "../../fields/SourceNote.tsx";
+import DatesAway from "../../cards/DatesAway.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
@@ -361,6 +362,17 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 </div>
                 </div>
+
+                {/* DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, under the Weeks Off. */}
+                <DatesAway
+                    what={founderLabel}
+                    rows={founder.datesAway}
+                    weeksOff={founder.timeOff}
+                    organisation={organisation}
+                    disabled={disabled}
+                    ownEdge
+                    onChange={(datesAway) => change({ datesAway })}
+                />
 
                 {/* One short muted line, the delivery hours a month worked out (the time budget, T7; Questions 19 s4.9): the working hours, less the Time
                     Off's share, less the ongoing activities' hours. A weekly Frequency adds how a week becomes a month. Nothing without working hours. */}

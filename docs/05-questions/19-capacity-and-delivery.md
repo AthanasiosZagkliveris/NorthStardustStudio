@@ -239,6 +239,16 @@ From the merged time and cost plan (https://claude.ai/artifact/37WJKis87wPdUv252
 - **The examples:** Lumen's Calendar shows England & Wales (Christmas Day 2027 on Saturday, its substitute day Monday 27 December); Quillfield's the US federal list.
 - Checks: `PublicHolidays.test.ts` (the device's place, the Calendar's dates and substitute days), `GlobalSettings.test.ts` (the country a time zone suggests).
 
+### 4.17 Dates Away on a person's card (the merged time plan, holidays 4; owner, 2026-12-16 10:49 UTC+2, "Create but do not use the extra leaves (sick etc)"; built)
+
+- **Where:** every Founder card, under its Weeks Off, and every Staff card (the Delivery Team's and the Admin Team's), under its Weeks Off. "+ Add Dates Away" alone with none yet; then a row each on the Payment Plan's milestone rows (`MilestoneRows`, Layout rules "Milestones"): its number and its **Kind** (Holiday, Sick, Parental, Training, Other; Holiday to begin with) with its x, then its **From** and **To** on the plan's last two columns, each today when it appears, as every date field; "+ Add Dates Away" under the rows. Saved as `datesAway` (`datesAway.ts`).
+- **Only a Holiday counts** against the Weeks Off (holidays 5 places its days in their months). Sick, Parental, Training and Other stand on the Calendar alone, never in a plan, a cost or a price (the owner's words).
+- **The muted line** under the rows, for the year of the first dated Holiday: "In 2027, 10 of 20 holiday days dated; 10 spread over the year." The days to date are the Weeks Off at five working days a week, less the year's public-holiday weekdays where the leave holds them (GB: GOV.UK, "Holiday entitlement", the 5.6 weeks can include bank holidays); elsewhere public holidays come on top. A dated day that is a public holiday is not counted twice. More dated than given: "In 2027, 10 holiday days dated, more than the 5 the Weeks Off give."
+- **The "i":** "The days they are away, with what for. A Holiday comes out of their Weeks Off on its own dates; the rest of the Weeks Off spread over the year." and "Sick, Parental, Training and Other days stand on the Calendar only."
+- **On the Calendar:** each day away, a kind of date of its own, **Dates away** (recommended): "Away (Training)", from the Founders or Resources cards; it opens the card at its Dates Away.
+- **The examples:** Lumen's Maya Chen, Holiday 9 to 20 August 2027 and Training 11 and 12 March 2027 (10 of 20 days dated); the Studio weaver, Holiday 26 July to 6 August 2027. Quillfield's Jordan Ellis, Holiday 5 to 9 July 2027 (4 of 10 dated: 5 July is the observed Independence Day) and Training 14 to 16 April 2027. No figure moves until holidays 5.
+- Checks: `datesAway.test.ts` (kinds, weekdays, the line, the Calendar's days), `founders.test.tsx` (add and remove a row), the example page snapshots.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

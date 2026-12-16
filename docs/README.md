@@ -86,7 +86,7 @@ The single description of the Foundation capability (1) and its Part F, the card
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-16 |
-| [04-foundation/02-card-structure.md](04-foundation/02-card-structure.md) | current design | Card structure: what the user can reach in each card, row by row, and why. The structure tables and the catalogue record are generated from it. | 2026-12-14 |
+| [04-foundation/02-card-structure.md](04-foundation/02-card-structure.md) | current design | Card structure: what the user can reach in each card, row by row, and why. The structure tables and the catalogue record are generated from it. | 2026-12-16 |
 
 ## 6. The questions (`05-questions/`, Questions 1 to 21)
 

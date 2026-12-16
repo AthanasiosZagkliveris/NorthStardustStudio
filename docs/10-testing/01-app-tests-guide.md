@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,662 tests in 258 files.**
+**2,667 tests in 259 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,099 | 114 |
-| [Business rules](#business-rules-every-test) | 1,079 | 88 |
+| [Screens](#screens-every-test) | 1,100 | 114 |
+| [Business rules](#business-rules-every-test) | 1,083 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,099 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+114 files, 1,100 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -685,7 +685,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 269 tests)
+### src/components/interview/editors/capability/ (23 files, 270 tests)
 
 #### activities.test.tsx (12)
 
@@ -956,7 +956,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
   - a founder card offers Allowance, Commission and Bonus
 
-#### founders.test.tsx (25)
+#### founders.test.tsx (26)
 
 - **BusinessCapabilityEditor founders' roles** (4)
   - asks one Frequency for the salary and the working hours
@@ -982,8 +982,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts unticked from a stored responsibleOff, and a card without the key is ticked
   - an unticked activity is not given the founder its single Performer would make responsible
   - shows no tick, no label and no dropdown with ONE founder
-- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (5)
+- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (6)
   - says the delivery hours a month: the working hours less the Time Off's share
+  - keeps Dates Away under the Weeks Off: each row a kind, From and To, today to begin with, and every row can go (holidays 4, Questions 19 s4.17)
   - shows nothing while the working hours are blank or 0
   - counts a weekly Frequency's hours as a month's
   - ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)
@@ -1977,7 +1978,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-88 files, 1,079 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+89 files, 1,083 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 492 tests)
 
@@ -2822,7 +2823,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (4 files, 21 tests)
+### src/framework/engine/capability/ (5 files, 25 tests)
 
 #### activityHours.test.ts (9)
 
@@ -2838,6 +2839,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the channels' hours out of each person's month beside the activities
   - gives a channel's hours to its Offerings, and one for every Offering shared by delivery hours
   - keeps a channel's hours as typed numbers only, and none when none is given
+
+#### datesAway.test.ts (4)
+
+- **dates away** (4)
+  - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
+  - counts the weekdays of one kind, each once, To before From being the From day alone
+  - says how many holiday days are dated and how many spread, GB's bank holidays inside the leave
+  - lays every day away on the Calendar, each kind named
 
 #### partnerGroups.test.ts (4)
 

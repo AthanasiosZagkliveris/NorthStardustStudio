@@ -30,6 +30,7 @@ import { Scope, WARRANTY_GROUPS } from "../BusinessCapabilityModel.ts";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import MilestoneRows from "../../cards/MilestoneRows.tsx";
+import DatesAway from "../../cards/DatesAway.tsx";
 import { PlanCount, PlanPercentCell, PlanTotalRow } from "../../cards/PlanParts.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 
@@ -992,7 +993,18 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                 />
                             )
                         };
-                    })()
+                    })(),
+                    // (DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, under the Weeks Off.)
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && { shared: (
+                        <DatesAway
+                            what={"Resource " + number}
+                            rows={slot.datesAway}
+                            weeksOff={slot.timeOff}
+                            organisation={asLegalEntityValue(legalEntity).organisation}
+                            disabled={disabled}
+                            onChange={(datesAway) => onSlot({ datesAway })}
+                        />
+                    ) }
                 ] },
                 { section: "notes", parts: [{ shared: (
                     <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Resource " + number + " description", placeholder: noteHint(groupId), disabled: disabled, value: slot.description, onChange: (next) => onSlot({ description: next }), bare: true }]} />
