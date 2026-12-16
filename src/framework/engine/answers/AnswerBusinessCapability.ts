@@ -750,7 +750,7 @@ function createBusinessCost(): BusinessCostValue {
 }
 
 function createBusinessFounder(): BusinessFounderValue {
-    return { id: randomId("founder"), name: "", roles: [""], salary: "", hours: "", period: "", startDate: "", extras: {} };
+    return { id: randomId("founder"), name: "", roles: [""], salary: "", period: "", startDate: "", extras: {} };
 }
 
 export function createBusinessResourceSlot(): BusinessResourceSlotValue {
@@ -1471,9 +1471,7 @@ export function withLegalEntityFounders(
             // The Founders Profile's roles, as answered there.
             roles: founderProfileOf(legal, profile).roles.filter(role => role.trim().length > 0),
             salary: match?.salary ?? "",
-            hours: match?.hours ?? "",
             period: match?.period ?? "",
-            ...(match?.timeOff ? { timeOff: match.timeOff } : {}),
             ...(match?.datesAway?.length ? { datesAway: match.datesAway } : {}),
             startDate: match?.startDate ?? "",
             extras: match?.extras ?? {}

@@ -168,7 +168,7 @@ describe("BusinessCapabilityEditor lists of cards as boxes", () => {
 
 describe("BusinessCapabilityEditor number limits", () => {
 
-    it("keeps Working Hours and Time Off within their limits (Time Off up to 52 weeks)", () => {
+    it("a Founder card asks no hours: no Working Hours, Delivery Hours or Weeks Off (Questions 19 s4.19)", () => {
 
         function FounderHarness() {
             const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
@@ -187,15 +187,9 @@ describe("BusinessCapabilityEditor number limits", () => {
         // The founders' cards are open in the dialog and cannot fold (no arrow on them).
         expect(screen.queryAllByRole("button", { name: /^(Maximise|Minimise) Founder 1$/ })).toHaveLength(0);
 
-        const working = screen.getByLabelText(/^Ann working hours/) as HTMLInputElement;
-        ["1", "16", "160", "1600"].forEach(value => fireEvent.change(working, { target: { value } }));
-        expect(working.value).toBe("160");
-
-        // (The delivery hours are worked out, never typed: Questions 19 s4.9.)
+        expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
         expect(screen.queryByLabelText(/^Ann delivery hours/)).toBeNull();
-        const timeOff = screen.getByLabelText(/^Ann time off, weeks a year/) as HTMLInputElement;
-        ["5", "52", "520"].forEach(value => fireEvent.change(timeOff, { target: { value } }));
-        expect(timeOff.value).toBe("52");
+        expect(screen.queryByLabelText(/^Ann time off, weeks a year/)).toBeNull();
 
     });
 

@@ -160,7 +160,7 @@ export function countedCapability(capability: BusinessCapabilityValue): Business
     const keep = <T extends { id: string }>(list: T[]) => list.filter(entry => !missing.has(entry.id));
     return {
         ...capability,
-        founders: capability.founders.map(founder => missing.has(founder.id) ? { ...founder, salary: "", hours: "", deliveryHours: "", deliveryShare: "" } : founder),
+        founders: capability.founders.map(founder => missing.has(founder.id) ? { ...founder, salary: "" } : founder),
         resources: Object.fromEntries(Object.entries(capability.resources).map(([group, subsections]) => [
             group, subsections.map(subsection => ({
                 ...subsection,

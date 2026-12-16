@@ -7,26 +7,19 @@ import { infrastructureCard, openBox, openCard, openTile, tileButton } from "../
 import { asBusinessCapabilityValue, createBusinessResourceSlot } from "../../../../framework/engine/answers/AnswerUtils";
 
 /* THE TIME BUDGET, T2 (owner, 2026-12-15 13:10 UTC+2, "Build both, staff first"; Questions 19 s4.8): Time Off in weeks a year on the Founder and Staff
-   cards; a Staff card's never under the country's least paid leave, a founder's their own. */
+   cards; a Staff card's never under the country's least paid leave. A founder's card has none since 2026-12-16 (Questions 19 s4.19). */
 
 afterEach(cleanup);
 
 describe("Time Off, weeks a year", () => {
 
-    it("keeps what a founder types, even under an employee's least", () => {
-        let saved: unknown;
-        function Harness() {
-            const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
-            return <BusinessCapabilityEditor value={value} onChange={(next) => { saved = next; setValue(next); }}
-                legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
-                legalEntity={{ organisation: { country: "GB" } }} />;
-        }
-        render(<Harness />);
+    it("a Founder card asks no Weeks Off: a founder's month is the hours their work takes (Questions 19 s4.19)", () => {
+        render(<BusinessCapabilityEditor value={asBusinessCapabilityValue(undefined)} onChange={() => undefined}
+            legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
+            legalEntity={{ organisation: { country: "GB" } }} />);
         openTile("Founders");
-        const cell = () => screen.getByLabelText(/^Ann time off, weeks a year/);
-        fireEvent.change(cell(), { target: { value: "2" } });
-        fireEvent.blur(cell());
-        expect(asBusinessCapabilityValue(saved).founders[0].timeOff).toBe("2");
+        expect(screen.queryByLabelText(/^Ann time off, weeks a year/)).toBeNull();
+        expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
     });
 
     it("raises a Staff card's to the country's least when the cell is left, and keeps one above it", () => {

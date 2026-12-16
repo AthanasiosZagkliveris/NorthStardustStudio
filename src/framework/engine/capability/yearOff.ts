@@ -60,11 +60,10 @@ export function monthlyOffShares(person: { timeOff?: string; datesAway?: readonl
 }
 
 /**
- * A capability with every founder's and Staff card's Weeks Off raised by the public holidays that come on top of them (holidays 5): what the figures that
- * take an average month read (delivery hours, cost per hour, capacity). The card itself keeps what was typed.
+ * A capability with every Staff card's Weeks Off raised by the public holidays that come on top of them (holidays 5): what the figures that take an
+ * average month read (delivery hours, cost per hour, capacity). The card itself keeps what was typed. A founder has no Weeks Off (Questions 19 s4.19).
  */
 export function withPublicHolidayWeeks<C extends {
-    founders: readonly { timeOff?: string }[];
     resources?: Readonly<Record<string, readonly { slots: readonly { timeOff?: string }[] }[]>>;
     offering?: { resources: readonly { category: string; timeOff?: string }[] };
 }>(capability: C, organisation: OrganisationPlace | undefined, year: number): C {
@@ -77,7 +76,6 @@ export function withPublicHolidayWeeks<C extends {
     };
     return {
         ...capability,
-        founders: capability.founders.map(raise),
         ...(capability.resources ? { resources: Object.fromEntries(Object.entries(capability.resources).map(([group, subsections]) => [group, group === "hr" ? subsections.map(subsection => ({ ...subsection, slots: subsection.slots.map(raise) })) : subsections])) } : {}),
         ...(capability.offering ? { offering: { ...capability.offering, resources: capability.offering.resources.map(slot => slot.category === "hr" ? raise(slot) : slot) } } : {})
     };

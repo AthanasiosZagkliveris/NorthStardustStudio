@@ -291,7 +291,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                     <CardBody parts={[{ field: "Frequency", info: DELIVERY_HELP.period, keyLabel: "frequency", by: "business", control: <>
                         <OptionPicker
-                            label={founderLabel + " frequency of salary and hours"}
+                            label={founderLabel + " frequency of salary"}
                             /* The Salary's Code step, which holds "Annually" (owner, 2026-12-11: "Make the cells equal size"; Design 2 s4, "Cells paired in one step"). */
                             cellStep="code"
                             stepShared="salary-frequency"

@@ -22,13 +22,11 @@ describe("the weeks off with the public holidays", () => {
         expect(weeksOffWithHolidays("2", { country: "FR", subdivision: "", addressLine1: "" }, 2027)).toBe("2");
     });
 
-    it("raises the founders' and Staff cards' weeks, never a partner's", () => {
+    it("raises the Staff cards' weeks, never a partner's (a founder has none: Questions 19 s4.19)", () => {
         const raised = withPublicHolidayWeeks({
-            founders: [{ timeOff: "2" }],
             resources: { hr: [{ slots: [{ timeOff: "4" }] }], equipment: [{ slots: [{ timeOff: "1" }] }] },
             offering: { resources: [{ category: "hr", timeOff: "" }, { category: "equipment" }] }
         }, newYork, 2027);
-        expect(raised.founders[0].timeOff).toBe("4.4");
         expect(raised.resources.hr[0].slots[0].timeOff).toBe("6.4");
         expect(raised.resources.equipment[0].slots[0].timeOff).toBe("1");
         expect(raised.offering.resources.map(slot => slot.timeOff)).toEqual(["2.4", undefined]);
