@@ -295,8 +295,8 @@ describe("Costs by group (Questions 20, s1)", () => {
                 openingDate="2025-04-01"
             />
         );
-        openTile("Costs");
-        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Cash to break even"));
+        openTile("Funding");
+        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Total Funding Need"));
         expect(tile?.querySelector(".financial-tile-value")?.textContent).toMatch(/^£[\d,]+$/);
         expect(tile?.querySelector(".financial-tile-detail")?.textContent).toMatch(/^Until [A-Z][a-z]{2} \d{4}$/);
     });
@@ -318,8 +318,8 @@ describe("Costs by group (Questions 20, s1)", () => {
                 openingDate="2025-04-01"
             />
         );
-        openTile("Costs");
-        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Cash to break even"));
+        openTile("Funding");
+        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Total Funding Need"));
         expect(tile?.className).toContain("financial-tile-risk");
         expect(tile?.textContent).toMatch(/£[\d,]+ not covered yet/);
         const notes = [...document.querySelectorAll(".financial-section-body > .financial-inline-note")].map(note => note.textContent);
