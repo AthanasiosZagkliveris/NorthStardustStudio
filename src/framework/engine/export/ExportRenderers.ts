@@ -31,6 +31,7 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
+import { foundersWithActivityHours } from "../capability/activityHours.ts";
 import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, deliveryHours, demandResult, founderDeliveryHours, founderMonthlySalary, hasDemand, founderWorkingHours } from "../DemandCapacity.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
 import {
@@ -804,7 +805,7 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
         heading("1. Infrastructure"),
 
         heading("Founders", 2),
-        ...table(["Founder", "Roles", "Salary / month", "Working Hours / month", "Delivery Hours / month", "Responsibilities"], capability.founders.map(founder => [
+        ...table(["Founder", "Roles", "Salary / month", "Working Hours / month", "Delivery Hours / month", "Responsibilities"], foundersWithActivityHours(capability).map(founder => [
             founder.name,
             founder.roles.filter(Boolean).join(", "),
             // A month's, whatever the founder's Frequency.
@@ -814,8 +815,8 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
             // A month, as the capacity is counted; the week or year as given, beside it.
             founderWorkingHours(founder) === null ? "" : String(Math.round(founderWorkingHours(founder) ?? 0)) +
                 (founderPer(founder) ? " (" + founder.hours + " " + founderPer(founder) + ")" : ""),
-            founderDeliveryHours(founder) === null ? "" : String(Math.round(founderDeliveryHours(founder) ?? 0)) +
-                (founderPer(founder) && founder.deliveryHours ? " (" + founder.deliveryHours + " " + founderPer(founder) + ")" : ""),
+            // (Worked out: working, less Time Off, less the ongoing activities; Questions 19 s4.9.)
+            founderDeliveryHours(founder) === null ? "" : String(Math.round(founderDeliveryHours(founder) ?? 0)),
             businessFounderResponsibilities(capability, founder.id)
                 .map(entry => entry.name + (entry.completed ? " (completed)" : "")).join("; ")
         ])),
@@ -859,9 +860,9 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
         ]),
 
         heading("Delivery", 2),
-        ...paragraph(deliveryHours(capability.founders) === null
-            ? "No founder delivery hours recorded."
-            : "Founders' delivery capacity: about " + Math.round(deliveryHours(capability.founders) ?? 0) + " hours a month."),
+        ...paragraph(deliveryHours(foundersWithActivityHours(capability)) === null
+            ? "No founder working hours recorded."
+            : "Founders' delivery capacity: about " + Math.round(deliveryHours(foundersWithActivityHours(capability)) ?? 0) + " hours a month."),
         ...table(["Offering", "Effort per Unit, by Person", "Total", "Duration (weeks)", "What Can Hold Up Delivery"],
             Object.entries(capability.delivery).map(([offeringId, entry]) => {
                 const allocation = deliveryAllocation(entry);

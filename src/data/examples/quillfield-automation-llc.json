@@ -2265,8 +2265,7 @@
                 "salary": "4500",
                 "period": "",
                 "hours": "160",
-                "deliveryHours": "96",
-                "deliveryShare": "",
+                "timeOff": "2",
                 "startDate": "2027-01-01",
                 "extras": {}
               }
@@ -3055,7 +3054,10 @@
                     "endDate": "2026-08-17",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "2"
+                    }
                   },
                   {
                     "id": "activity-b6k1a9nt",
@@ -3074,7 +3076,10 @@
                     "endDate": "2026-08-28",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "3"
+                    }
                   },
                   {
                     "id": "activity-g3c7t4nl",
@@ -3094,7 +3099,10 @@
                     "endDate": "2027-01-22",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "8"
+                    }
                   },
                   {
                     "id": "activity-t5d8w1hs",
@@ -3114,7 +3122,10 @@
                     "endDate": "2027-01-29",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "4"
+                    }
                   },
                   {
                     "id": "activity-w2b9s5ju",
@@ -3139,7 +3150,10 @@
                         "units": ""
                       }
                     ],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "20"
+                    }
                   },
                   {
                     "id": "activity-q3a5x8me",
@@ -3164,7 +3178,10 @@
                         "units": ""
                       }
                     ],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "6"
+                    }
                   }
                 ]
               },
@@ -3189,7 +3206,32 @@
                     "endDate": "2027-02-19",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "4"
+                    }
+                  },
+                  {
+                    "id": "activity-qf-calls-admin",
+                    "category": "operational",
+                    "name": "Discovery calls, proposals and admin",
+                    "description": "Discovery calls and proposals (25 hours a month), invoices, email and bookkeeping with the accountant (8).",
+                    "performerIds": [
+                      "founder-q7m2x4ke"
+                    ],
+                    "responsibleId": "founder-q7m2x4ke",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "startDate": "2027-02-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "33"
+                    }
                   }
                 ]
               }
@@ -3907,7 +3949,10 @@
                     "offering-c2p8j6nv": "50"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "60"
+                  }
                 },
                 {
                   "id": "activity-a8u2d5kx",
@@ -3928,7 +3973,10 @@
                   "endDate": "2027-01-29",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "16"
+                  }
                 },
                 {
                   "id": "activity-b1h6q3zr",
@@ -3949,7 +3997,10 @@
                   "endDate": "2027-02-26",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "12"
+                  }
                 },
                 {
                   "id": "activity-c5m9r7wj",
@@ -3975,7 +4026,10 @@
                       "units": "1"
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "24"
+                  }
                 },
                 {
                   "id": "activity-l8i3n6kd",
@@ -4008,7 +4062,10 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "10"
+                  }
                 },
                 {
                   "id": "activity-n4e1w7zo",
@@ -4041,7 +4098,10 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "6"
+                  }
                 },
                 {
                   "id": "activity-c1s4e7yb",
@@ -4062,7 +4122,10 @@
                   "endDate": "2027-05-28",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "18"
+                  }
                 },
                 {
                   "id": "activity-o6p3t8qa",
@@ -4087,7 +4150,10 @@
                     "offering-b7w3m5qx": "50"
                   },
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "10"
+                  }
                 },
                 {
                   "id": "activity-k9r5f2vm",
@@ -4108,7 +4174,10 @@
                   "endDate": "2027-04-30",
                   "offeringShares": {},
                   "resources": [],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "12"
+                  }
                 }
               ],
               "professionals": [

@@ -1,7 +1,8 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
+import { foundersWithActivityHours, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, seasonFactors } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, seasonFactors, timeOffShare } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
@@ -10,6 +11,7 @@ import { planLength } from "./period.ts";
 import { businessFoundationSegments } from "../answers/AnswerBusinessFoundation.ts";
 import { offeringStartsById } from "../answers/EffectiveAnswers.ts";
 import { monthOrdinal } from "./period.ts";
+import { monthIndexOf } from "./CalculatedLines.ts";
 
 /* ==========================================================
    Expected sales from Sales Forecast
@@ -126,9 +128,16 @@ export function salesCapacity(
         ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)
     ];
     const names: Record<string, string> = Object.fromEntries(people.map(person => [person.id, person.name.trim() || "Unnamed professional"]));
+    // (A Staff card's less its Time Off's share (Questions 19 s4.8), and anyone's less their ongoing activities' hours (T5, s4.12).)
+    const busy = steadyActivityHours(capability);
     const available: Record<string, number> = Object.fromEntries(people.flatMap(person => {
         const hours = Number.parseFloat(person.hoursAvailable);
-        return Number.isFinite(hours) && hours > 0 ? [[person.id, hours]] : [];
+        return Number.isFinite(hours) && hours > 0 ? [[person.id, Math.max(0, hours * (1 - timeOffShare((person as { timeOff?: string }).timeOff)) - (busy[person.id] ?? 0))]] : [];
     }));
-    return capacityCheck(capability.founders, volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available);
+    // (Each one's start, where it is after the plan's: before it, their part is done by the others who deliver the Offering.)
+    const starts: Record<string, number> = Object.fromEntries(people.flatMap(person => {
+        const at = monthIndexOf((person as { startDate?: string }).startDate ?? "", foundation.planStart);
+        return at !== null && at > 0 ? [[person.id, at]] : [];
+    }));
+    return capacityCheck(foundersWithActivityHours(capability), volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available, starts);
 }

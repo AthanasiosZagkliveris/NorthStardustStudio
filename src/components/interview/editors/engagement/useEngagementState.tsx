@@ -831,8 +831,11 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         const foreign = found ? foreignFeeNote(found.row, currency) : null;
         // (The VAT or GST a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
         const tax = found ? feeTaxNote(found.row, notTaxRegistered) : null;
+        // (FEES ONCE (B2, approved 2026-12-15): where an expense card of the subchannel is the fee -- it already reads "1.69% of revenue" --, the fold gives only
+        // what it takes from one sale, never the rate a second time.)
+        const feeCard = Boolean(found) && cardNames.length > 0 && channelFeeFor(cardNames, feeTable, identity?.country ?? "")?.row.id === found?.row.id;
         const lines = found
-            ? [rate + " (" + found.row.channel + ")", ...(found.row.note.trim() ? [found.row.note.trim()] : []), ...(foreign ? [foreign] : []), ...(tax ? [tax] : []), ...sales.map(sale => "On a " + money(sale.sale) + " " + sale.name + " sale: about " + money(chargedFeeOf(found.row, sale.sale, 1, currency) * feeTaxFactor(found.row, notTaxRegistered)))]
+            ? [...(feeCard ? [] : [rate + " (" + found.row.channel + ")", ...(found.row.note.trim() ? [found.row.note.trim()] : [])]), ...(foreign ? [foreign] : []), ...(tax ? [tax] : []), ...sales.map(sale => "On a " + money(sale.sale) + " " + sale.name + " sale: about " + money(chargedFeeOf(found.row, sale.sale, 1, currency) * feeTaxFactor(found.row, notTaxRegistered)))]
             : ["No fee is set for " + (channel.name.trim() || "this subchannel") + " yet: add its row to the Channel Fee Table."];
         return (
             <FoldList

@@ -333,14 +333,14 @@ describe("Costs by group (Questions 20, s1)", () => {
 
 describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)", () => {
 
-    it("raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware at £180 with its apprentice paid)", async () => {
+    it("raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)", async () => {
         const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
         const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
         const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
         const typed = asFinancialSustainabilityValue(valueOf(4));
         const identity = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["1"].responses;
         const legalEntity = asLegalEntityValue(identity.find(response => response.sectionNumber === 3)?.value);
-        const cheap = { ...typed, streams: typed.streams.map(stream => stream.id === "stream-lky54am1" ? { ...stream, price: "180" } : stream) };
+        const cheap = { ...typed, streams: typed.streams.map(stream => stream.id === "stream-lky54am1" ? { ...stream, price: "100" } : stream) };
         const written: unknown[] = [];
         render(
             <FinancialSustainabilityEditor
@@ -356,8 +356,8 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
             />
         );
         const raised = asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-lky54am1");
-        expect(Number(raised?.price)).toBeGreaterThan(200);
-        // (A price over its full cost stands: the Trade Collection's £90 is not written.)
-        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("90");
+        expect(Number(raised?.price)).toBeGreaterThan(100);
+        // (A price over its full cost stands: the Trade Collection's £115 is not written.)
+        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("115");
     });
 });

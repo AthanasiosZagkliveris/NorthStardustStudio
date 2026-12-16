@@ -16,7 +16,7 @@ export default function ChipOpen({ tag, description, className, tip, ...rest }: 
         <>
             <button type="button" {...rest} {...(tip ? above.props : {})} className={"notepad-chip-open" + (className ? " " + className : "")}>
                 <span className="notepad-chip-tag">{tag}</span>
-                <span className="notepad-chip-description">{description}</span>
+                {description !== undefined && <span className="notepad-chip-description">{description}</span>}
             </button>
             {tip ? above.node : null}
         </>

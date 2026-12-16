@@ -1,5 +1,4 @@
 import ChipOpen from "../../controls/ChipOpen.tsx";
-import InfoNote, { InfoText } from "../fields/InfoNote.tsx";
 import SuggestionOption from "../../controls/SuggestionOption.tsx";
 import FieldLabel from "../../controls/FieldLabel.tsx";
 import TextBox from "../../controls/TextBox.tsx";
@@ -12,7 +11,6 @@ import { useAboveTip } from "../../controls/Tooltip.tsx";
 import {
     type CostCard,
     actionsServing,
-    channelCostSummary,
     channelResourceLinks,
     costCardAmountText,
     sharedResourceLinks,
@@ -222,7 +220,6 @@ export default function ChannelResources(props: ChannelResourcesProps) {
     const linked = channelResourceLinks(engagement, segment.segmentId, channelId, cards);
     // Made on other channels, serving this one through an action it shares.
     const shared = sharedResourceLinks(engagement, segment.segmentId, channelId, cards);
-    const summary = channelCostSummary([...linked, ...shared].map(entry => entry.card), currency, shared.length > 0);
     const colours = resourceColours(engagement, segment.segmentId);
     // Isolating (a symbol's click): only the resources involved stay; no summary, no add.
     const isolating = props.isolated != null && props.isolated.segmentId === segment.segmentId ? props.isolated : null;
@@ -351,13 +348,7 @@ export default function ChannelResources(props: ChannelResourcesProps) {
                 </ul>
             )}
 
-            {summary && !isolating && (
-                <p className="business-channel-cost-summary">
-                    {shared.length > 0
-                        ? <InfoText text={summary}><InfoNote label="Costs" points={["Part of it is shared with other channels: each shares the card's cost."]} /></InfoText>
-                        : summary}
-                </p>
-            )}
+            {/* (No "Costs:" line under the expenses: it repeated the lines above it; B3, approved 2026-12-15.) */}
 
             {/* ONE BUTTON for every way of adding an expense: a blank one, every typical cost of the channel at once, one typical cost, or a card the company already has
                 (Link existing). The menu stays open for the next, and closes with its own "Done". */}
@@ -613,10 +604,10 @@ function ChannelResourceCard({
                             title={only ? "Show every action again" : "Show only the actions of this resource"}
                             onClick={(event) => toggleOnly(event.currentTarget)}
                         >
-                            {linkedActions.length === 1 ? "action" : linkedActions.length + " actions"}
+                            {linkedActions.length === 1 ? "Action" : linkedActions.length + " Actions"}
                         </button>
                     )
-                    : <span>no actions</span>}
+                    : <span>No actions</span>}
             </div>
 
             {linkedActions.length > 0 && (
@@ -630,8 +621,8 @@ function ChannelResourceCard({
                                     aria-label={"#" + (actionOrder(actionId, channelId) ?? "") + " " + text(actionId)}
                                     tip={"#" + (actionOrder(actionId, channelId) ?? "") + " " + text(actionId)}
                                     onClick={() => onOpenAction?.(actionId)}
+                                    // (The number only, its words in the tooltip: they stand under the channel's stage already; B4, approved 2026-12-15.)
                                     tag={<span className="notepad-chip-number">{"#" + (actionOrder(actionId, channelId) ?? "")}</span>}
-                                    description={text(actionId)}
                                 />
                                 <CellRemoveButton
                                     aria-label={"Unlink action " + text(actionId) + " from " + label}
