@@ -543,8 +543,8 @@ const untouched = (source: DemandValue["sources"][number]) =>
 
 /**
  * THE CUSTOMER SOURCES THE ANSWERS MAKE (owner, 2026-11-16 19:18: "the same as channels"): each Demand row the Foundation proposes for an Offering
- * (demandSuggestions) becomes a source of its own, blank, marked as made by the answers -- an Other channel's carrying its name --, unless the founder removed it
- * (`dismissed`, restored from the dialog's Removed list). A source saved before stays as it is. A made source whose rule no longer applies goes while untouched
+ * (demandSuggestions) becomes a source of its own, blank, marked as made by the answers -- an Other channel's carrying its name --; no source is removed
+ * by hand (owner, 2026-12-16 14:02 UTC: sources follow the answers; a removal saved before is not read). A source saved before stays as it is. A made source whose rule no longer applies goes while untouched
  * (Questions 17, 7.5, approved 2026-12-15), as a made channel does. The same value when nothing is new.
  */
 export function withAnswerSources(demand: DemandValue | undefined, segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], recurring: boolean, identity?: SegmentIdentity): DemandValue | undefined {
@@ -553,8 +553,7 @@ export function withAnswerSources(demand: DemandValue | undefined, segment: Busi
     const kept = start.sources.filter(source => !untouched(source) || kinds.includes(source.type));
     const base = kept.length === start.sources.length ? start : { ...start, sources: kept };
     let changed = base !== start;
-    const dismissed = base.dismissed ?? [];
-    const rows = demandSuggestions(segment, offeringId, channels, base, identity).filter(row => !dismissed.includes(demandSourceKey(row)));
+    const rows = demandSuggestions(segment, offeringId, channels, base, identity);
     if (rows.length === 0) {
         return changed ? base : demand;
     }
