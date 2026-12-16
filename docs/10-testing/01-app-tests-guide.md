@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,645 tests in 259 files.**
+**2,646 tests in 259 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,104 | 116 |
-| [Business rules](#business-rules-every-test) | 1,058 | 87 |
+| [Business rules](#business-rules-every-test) | 1,059 | 87 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1990,9 +1990,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-87 files, 1,058 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+87 files, 1,059 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 491 tests)
+### src/framework/engine/ (42 files, 492 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2246,7 +2246,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (54)
+#### DemandCapacity.test.ts (55)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2269,9 +2269,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - repeat customers need another source to count
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
-- **capacity: the founders' hours** (8)
+- **capacity: the founders' hours** (9)
   - works the delivery hours out: working, less Time Off's share, less the ongoing activities (Questions 19 s4.9)
   - before a person starts, the others who deliver the Offering do their part (Questions 19 s4.6)
+  - after a person's End date, the others who deliver the Offering do their part again (K1)
   - the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards
   - counts only the staff named on a Delivery card when the Delivery cards are given (a receptionist delivers no Offering)
   - recurring work comes first; external hours are not capacity

@@ -4,7 +4,7 @@ import SourceNote from "../../fields/SourceNote.tsx";
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
-import { foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { offeringLimitsOf } from "../../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import { AutoDraft } from "../../fields/useAutoDraft.ts";
@@ -12,7 +12,7 @@ import type { ReactNode } from "react";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessCustomerSegmentValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCeiling, demandBasisDraft } from "../../../../framework/engine/DemandCapacity.ts";
+import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, demandBasisDraft, limitWords } from "../../../../framework/engine/DemandCapacity.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
@@ -359,11 +359,12 @@ export function useEngagementDemand(earlier: Earlier) {
                     </> }]} />
                 );
             };
-            // (A CAPACITY's figure, where Capacity & Delivery gives one: the founders' delivery hours over the hours a sale takes, in its "i" and as its example;
-            // places, seats or tables the founder types, as Capacity & Delivery does not count them. Questions 18, section 3, R7.)
-            const ceiling = type?.id === "capacity" ? capacityCeiling(capabilityValue.founders, capabilityValue.delivery[offeringId]) : null;
+            // (A CAPACITY's figure, where Capacity & Delivery gives one: what limits the Offering first -- a founder's hours, a Staff or Partner's, or the
+            // equipment (offeringLimitsOf, K7 of the merged time & cost plan) --, in its "i" and as its example; places, seats or tables the founder types, as
+            // Capacity & Delivery does not count them. Questions 18, section 3, R7.)
+            const ceiling = type?.id === "capacity" ? offeringLimitsOf(capabilityValue, offeringId)[0] ?? null : null;
             const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
-                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: the founders' delivery hours allow about " + ceiling + " a month of this Offering alone."], placeholder: "e.g. " + ceiling }
+                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: " + limitWords(ceiling) + " about " + ceiling.sales + " a month of this Offering alone."], placeholder: "e.g. " + ceiling.sales }
                 : typical;
             // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
             const changePlace = (figure: string, channelId: string, next: string) => {
@@ -693,8 +694,8 @@ export function useEngagementDemand(earlier: Earlier) {
                                 </p>
                                 {/* (WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01): a ceiling to check against, read from Capacity & Delivery, never a start.) */}
                                 {(() => {
-                                    const ceiling = result.recurring ? null : capacityCeiling(foundersWithActivityHours(capabilityValue), capabilityValue.delivery[offeringId]);
-                                    return ceiling !== null ? <SourceNote>{"The founders' delivery hours allow about " + ceiling + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
+                                    const ceiling = result.recurring ? null : offeringLimitsOf(capabilityValue, offeringId)[0] ?? null;
+                                    return ceiling ? <SourceNote>{limitWords(ceiling).charAt(0).toUpperCase() + limitWords(ceiling).slice(1) + " about " + ceiling.sales + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
                                 })()}
                                 <ul className="business-demand-working">
                                     {result.sources.filter(part => part.expected !== null).map(part => (
