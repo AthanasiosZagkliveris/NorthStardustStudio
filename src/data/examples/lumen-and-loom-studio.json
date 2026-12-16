@@ -4878,8 +4878,8 @@
                 "madeBy": "",
                 "startDate": "2025-04-01",
                 "endDate": "",
-                "name": "Landlord – Hackney Wick Maker Yard",
-                "description": "The unit: about 450 sq ft at about £33 a sq ft a year (Hackney Wick asks £31–£53), £1,250 a month, with the service charge for the shared yard and a deposit of three months' rent.",
+                "name": "Landlord – Maker Yard",
+                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year (Hackney Wick asks £31–£53), £1,250 a month, with the service charge for the shared yard and a deposit of three months' rent.",
                 "responsibleId": "founder-3fhkh0cm",
                 "cost": {
                   "price": "1250",
@@ -4910,8 +4910,8 @@
                 "madeBy": "resource-lm-fitout",
                 "startDate": "2025-04-01",
                 "endDate": "",
-                "name": "Electrician – Hackney Sparks",
-                "description": "Wiring for the shop-front lighting and the sockets at the looms, installed with the studio fit-out.",
+                "name": "Electrician – Sparks",
+                "description": "Hackney Sparks: wiring for the shop-front lighting and the sockets at the looms, installed with the studio fit-out.",
                 "responsibleId": "founder-3fhkh0cm",
                 "cost": {
                   "price": "300",
@@ -6468,8 +6468,8 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Freelance weaving tutor",
-                  "description": "Covers the 4-week evening course when Maya is on commissions. £23.50 an hour; a three-hour workshop for eight takes about 0.8 of an hour of the tutor's time (the Delivery card), 0.1 of an hour, £2.35, each participant.",
+                  "name": "Weaving tutor",
+                  "description": "A freelance tutor: covers the 4-week evening course when Maya is on commissions. £23.50 an hour; a three-hour workshop for eight takes about 0.8 of an hour of the tutor's time (the Delivery card), 0.1 of an hour, £2.35, each participant.",
                   "responsibleId": "founder-3aux8uyh",
                   "cost": {
                     "price": "23.5",
@@ -6502,8 +6502,8 @@
                   "madeBy": "resource-etzbztap",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Fabric finisher – FlameGuard Finishing",
-                  "description": "Flame-retardant treatment to BS 5852 Crib 5, with the water-soak, and its certificate for hospitality orders: about £11.30 a metre treated, £121 at least; a typical commission needs about 12 metres.\nTottenham.",
+                  "name": "Finisher – FlameGuard",
+                  "description": "FlameGuard Finishing: flame-retardant treatment to BS 5852 Crib 5, with the water-soak, and its certificate for hospitality orders: about £11.30 a metre treated, £121 at least; a typical commission needs about 12 metres.\nTottenham.",
                   "responsibleId": "founder-3fhkh0cm",
                   "cost": {
                     "price": "11.3",
@@ -6570,8 +6570,8 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Courier – Royal Mail Tracked 48",
-                  "description": "Tracked delivery for trade re-orders and swatch sample boxes; one parcel per order.",
+                  "name": "Courier – Royal Mail",
+                  "description": "Royal Mail Tracked 48: tracked delivery for trade re-orders and swatch sample boxes; one parcel per order.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "6.2",
@@ -6608,7 +6608,7 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Online card payments – Shopify Payments",
+                  "name": "Card fees – Shopify Payments",
                   "description": "Card payments online: Shopify Payments charges 2.0% + 25p an order, about £2.15 on a £95 order. The rates come from the Channel Fee Table.",
                   "responsibleId": "founder-3fhkh0cm",
                   "cost": {
@@ -6647,7 +6647,7 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "In-person card payments – SumUp",
+                  "name": "Card fees – SumUp",
                   "description": "SumUp’s in-person rate of 1.69%: about £2.10 on a £125 market or open-day sale.",
                   "responsibleId": "founder-3fhkh0cm",
                   "cost": {

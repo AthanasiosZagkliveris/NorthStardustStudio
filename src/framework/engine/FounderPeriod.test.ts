@@ -245,7 +245,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     (Lumen's Instagram, Oliver 20; Quillfield's LinkedIn 10 and Newsletter 6, Jordan), and the frozen engagement page above carries the same hours: every
     person's hours as before. No figure changed.
     2026-12-16, supplier cards named by their work first, then the firm (owner, 07:42 UTC+2): "Accountant – Hale & Co", "Copywriter & designer",
-    "Coworking hot desk". Only names and hashes moved, no amount: written again.
+    "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
+    "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

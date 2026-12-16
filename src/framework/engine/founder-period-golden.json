@@ -1,22 +1,22 @@
 {
   "lumen": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Freelance weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail Tracked 48 |\n| Priya Shah |  | £2,034 | 160 | 123 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Hackney Wick Maker Yard; Electrician – Hackney Sparks; Fabric finisher – FlameGuard Finishing; Online card payments – Shopify Payments; In-person card payments – SumUp |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 160 | 123 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecast": "c362f20a26953:15026",
-    "plan": "1b7a7b398bd07d:151388",
-    "exported": "7d49a2d92644e:54340",
-    "planSettings": "d8383dfda2d30:151384",
+    "plan": "17af5b9e8f1c07:151382",
+    "exported": "57d6c1262f0ad:54004",
+    "planSettings": "d86fad11e7512:151378",
     "forecastSettings": "22518f6c3791f:16371"
   },
   "quillfield": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | 160 | 105 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Discovery calls, proposals and admin; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant (CPA); Lawyer; Copywriter & designer; Coworking hot desk; Referral partners; Freelance developer; Card & ACH payments – QuickBooks Payments |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | 160 | 105 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Discovery calls, proposals and admin; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant; Lawyer; Web designer; Coworking desk; Referral partners; Developer; Card fees – QuickBooks |\n\n",
     "forecast": "c723bd560b486:11334",
-    "plan": "1877bb6e765c32:73806",
-    "exported": "a8dff9504eeb6:40567",
-    "planSettings": "a59094fbd2c6a:73806",
+    "plan": "1925f4da3d469f:73748",
+    "exported": "205bdf085e10f:40362",
+    "planSettings": "17ef06dac294f7:73748",
     "forecastSettings": "152f47efc174e0:11165"
   },
   "lumen-weekly": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 38 | 19 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Freelance weaving tutor |\n| Oliver Grant |  | £2,034 | 38 | 0 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail Tracked 48 |\n| Priya Shah |  | £2,034 | 38 | 13 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Hackney Wick Maker Yard; Electrician – Hackney Sparks; Fabric finisher – FlameGuard Finishing; Online card payments – Shopify Payments; In-person card payments – SumUp |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 38 | 19 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 38 | 0 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 38 | 13 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecastShape": "7f6ce129b3ecc:6268",
     "forecastNumbers": [
       0,
@@ -2254,7 +2254,7 @@
       0,
       0
     ],
-    "planShape": "104fa4fb0c07b:148104",
+    "planShape": "1e805852fd640f:148098",
     "planNumbers": [
       64,
       2,
@@ -15665,7 +15665,7 @@
       4,
       5
     ],
-    "exportedShape": "104bfa46e63cb6:53075",
+    "exportedShape": "44c3e2a9435e7:52741",
     "exportedNumbers": [
       3,
       1,
@@ -15886,7 +15886,6 @@
       2034,
       38,
       0,
-      48,
       2034,
       38,
       13,
@@ -16003,8 +16002,8 @@
       121,
       12,
       7.5,
-      48,
       6.2,
+      48,
       2,
       2,
       25,
@@ -16211,7 +16210,6 @@
       2.35,
       135.6,
       7.5,
-      48,
       6.2,
       2,
       1.69,
