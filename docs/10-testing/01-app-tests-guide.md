@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,647 tests in 259 files.**
+**2,649 tests in 260 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,105 | 116 |
-| [Business rules](#business-rules-every-test) | 1,059 | 87 |
+| [Business rules](#business-rules-every-test) | 1,061 | 88 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1992,7 +1992,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-87 files, 1,059 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+88 files, 1,061 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 492 tests)
 
@@ -3260,7 +3260,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 187 tests)
+### src/framework/engine/financial/ (14 files, 189 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3529,6 +3529,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the floor** (2)
   - covers its own fees: a price raised to it pays the fee on itself
   - counts a dated project cost of the Offerings as a year's, a month at a time; a launch cost linked to none stays a one-off
+
+#### revenueUnits.test.ts (2)
+
+- **a stream's Per, by how it is charged** (2)
+  - each charge lists only the units its price can be per, Other last
+  - an earlier Subscription or Licence reads as Client, on a stream and on a competitor's range
 
 #### survivalBudget.test.ts (7)
 

@@ -21,7 +21,7 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
-import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
@@ -501,9 +501,11 @@ export default function FinancialSustainabilityEditor({
 
                     {listPicker("Charged", what + " charged", REVENUE_CHARGES.filter(item => !charges || charges.includes(item.id)).map(item => item.label),
                         REVENUE_CHARGES.find(item => item.id === stream.frequency)?.label ?? "",
-                        (next) => changeStream(stream.id, {
-                            frequency: REVENUE_CHARGES.find(item => item.label === next)?.id ?? ""
-                        }),
+                        (next) => {
+                            // (A Per the new charge has no place for is cleared, U1.)
+                            const frequency = REVENUE_CHARGES.find(item => item.label === next)?.id ?? "";
+                            changeStream(stream.id, { frequency, ...(stream.unit && !revenueUnitsFor(frequency).includes(stream.unit) ? { unit: "" } : {}) });
+                        },
                         "Select",
                         [
                             "Per sale: paid once for each unit sold (a product, a session, an hour).",
@@ -526,7 +528,8 @@ export default function FinancialSustainabilityEditor({
                         ],
                         options.length > 0,
                         () => { const patch = raisedStream(stream); if (patch) changeStream(stream.id, patch); })}
-                    {listPicker("Per", what + " unit", REVENUE_UNITS, stream.unit,
+                    {/* (PER FOLLOWS CHARGED, U1: only the units a price charged this way can be per.) */}
+                    {listPicker("Per", what + " unit", revenueUnitsFor(stream.frequency), revenueUnitsFor(stream.frequency).includes(stream.unit) ? stream.unit : "",
                         (next) => changeStream(stream.id, { unit: next }), "Unit", undefined, true)}
 
                     {stream.unit === "Other" && textInput("Unit Name", what + " unit, named", stream.unitOther,
