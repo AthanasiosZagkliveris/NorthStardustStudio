@@ -135,6 +135,8 @@ describe("BusinessCapabilityEditor lists of cards as boxes", () => {
         // (The overall number of active cards stands next to the title, here 2; no separate "Active" line under it.)
         expect(head.querySelector(".dialog-heading-count")!.textContent).toBe("Active 2");
         expect(document.querySelectorAll(".business-capability-active")).toHaveLength(0);
+        // (Each "i" once (Interface 9 s3.7): the category has no "i" of its own, so the row repeats none of the Activities' one.)
+        expect(head.querySelector(".info-note")).toBeNull();
     });
 
     it("shows the cards as closed boxes again on reload: nothing is open", () => {
