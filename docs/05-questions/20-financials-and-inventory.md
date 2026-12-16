@@ -390,6 +390,8 @@ The **Costs** tile became **Cost of each Offering** (since 2026-12-14 the tile i
 
 **Each Offering is a tile** of the dialog (owner, 2026-11-22 18:58 UTC+2: "For the Offerings Costs make a tile for each offering with its cost"): its number and name, its full cost of one sale, its price and its margin, as Revenue Streams' tiles are; pressed, its card floats over the dialog with the figures below (`offeringCostCard`, the master tile's `cardFor`).
 
+**What one sale costs, and only that (A5 and A6 of the Financials proposal, owner's yes 2026-12-15 10:03 UTC: a dialog carries the whole, a floated card one item, each figure in its subject's place):** an Offering's tile gives its full cost only; its floated card is one sum in words, "One sale costs": Its own costs, Add its share of the running costs, and the result, Full cost of one sale (`SumSteps`). The share's "i" links to **Running costs shared** in the same dialog (A6). The price and what is left of it are the Revenue Stream's: its tile adds "Margin 30%", and This Offering's Economics adds **Left from one sale** (or Lost on each sale, in the risk tone), its share of the price under it. This supersedes the tile's price and margin above and the card's price-first sum of 2026-12-14.
+
 Each Offering's card (time-driven activity-based costing with the founders' delivery hours as the one driver: Kaplan and Anderson, 2004; HBS Working Knowledge, 2004; Garrett, n.d.):
 
 ```
