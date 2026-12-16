@@ -157,13 +157,13 @@ export function costCardAmount(card: CostCard): number | null {
     return count !== null && count > 0 ? Math.round(price * count * 100) / 100 : price;
 }
 
-/** How often, as a line says it: "a month", "a year", "one-time". */
+/** How often, as a line says it: "a month", "a year", "once" (B3, approved 2026-12-15: a one-off purchase never reads as a running cost). */
 export function costPeriodWords(cost: BusinessCostValue): string {
     switch (cost.frequency) {
         case "monthly": return "a month";
         case "annually": return "a year";
         case "biennially": return "every two years";
-        case "one-time": return "one-time";
+        case "one-time": return "once";
         case "quarterly": return "a quarter";
         case "per-unit": return cost.unit.trim() && cost.unit.trim() !== "unit" ? "per " + cost.unit.trim() : "per unit";
         case "per-order": return "per order";
@@ -185,42 +185,6 @@ export function costCardAmountText(card: CostCard, currency: string): string {
         return amount + "% of revenue";
     }
     return [moneyFormatter(card.cost.currency || currency)(amount), costPeriodWords(card.cost)].filter(Boolean).join(" ");
-}
-
-/**
- * "Costs: £180 a month and £400 one-time": what a channel's resources
- * cost, by how often -- a yearly one as a twelfth a month. Null with
- * none priced.
- */
-export function channelCostSummary(cards: readonly CostCard[], currency: string, shared = false): string | null {
-
-    const format = moneyFormatter(currency);
-    const totals = new Map<string, number>();
-    const add = (words: string, amount: number) => totals.set(words, (totals.get(words) ?? 0) + amount);
-
-    for (const card of cards) {
-        const amount = costCardAmount(card);
-        if (amount === null || (card.cost.currency && card.cost.currency !== currency)) {
-            continue;
-        }
-        if (card.cost.frequency === "annually" || card.cost.frequency === "biennially") {
-            add("a month", amount / (card.cost.frequency === "annually" ? 12 : 24));
-        } else {
-            add(costPeriodWords(card.cost) || "each time", amount);
-        }
-    }
-
-    const order = ["a month", "one-time"];
-    const parts = [...totals.entries()]
-        .sort(([one], [other]) => (order.indexOf(one) + 99) % 99 - (order.indexOf(other) + 99) % 99)
-        // (A share of revenue is a percentage, never an amount: "1.69% of revenue" -- round 16, it read "£1.69 of revenue"; as ChannelResourceTable says it.)
-        .map(([words, amount]) => words === "of revenue" ? Math.round(amount * 100) / 100 + "% of revenue" : format(Math.round(amount * 100) / 100) + " " + words);
-
-    // (Whether part of it is shared is said in the line's "i", never in brackets: owner, 2026-11-20 18:35 UTC+2; ChannelResources.tsx.)
-    void shared;
-    // (Said as a sentence, never joined by "·": Design 2 s16, "Reading for everyone", item 3.)
-    return parts.length > 0 ? "Costs: " + (parts.length === 1 ? parts[0] : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1]) : null;
-
 }
 
 /**
