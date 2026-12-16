@@ -2965,8 +2965,11 @@
                 const picker = rows[0].querySelector(".option-picker");
                 // (Where a performer is a partner or a supplier, the row holds the link symbol's place, 8px after the dropdown: the dropdown ends that much earlier, in every row.)
                 // (The link symbol stands BEFORE the dropdown now, between the label and it: only a symbol or spacer AFTER the dropdown takes room from it.)
-                const linkPlace = rows.map(row => row.querySelector(":scope > .business-link-symbol, :scope > .business-capability-row-spacer")).filter(node => node && picker && rect(node).left >= rect(picker).right - 1).find(Boolean);
-                const wanted = rect(name).right - (linkPlace ? rect(linkPlace).width + 8 : 0);
+                // (A Team row with hours holds the hours cell, or its spacer, after the dropdown too, 8px apart: the dropdown ends before both, in every row.)
+                const after = rows.map(row => [...row.querySelectorAll(":scope > .business-link-symbol, :scope > .business-capability-row-spacer, :scope > .business-capability-performer-hours")]
+                    .filter(node => picker && rect(node).width > 0 && rect(node).left >= rect(picker).right - 1)
+                    .reduce((sum, node) => sum + rect(node).width + 8, 0));
+                const wanted = rect(name).right - Math.max(0, ...after);
                 if (picker && !rules.near(rect(picker).right, wanted, tolerance + 0.5)) {
                     fail("the Performer's dropdown ends where the name cell ends", picker, { picker: rect(picker).right, name: wanted });
                 }

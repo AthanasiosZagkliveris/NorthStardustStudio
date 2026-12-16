@@ -326,7 +326,8 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
 - **A Team row with hours** (an Activity's "Team & Hours a Month" or "Team & Hours in All"; owner, 2026-12-16 07:36 UTC+2: "place the team and their
   hours next to each other"): the person's dropdown from 172 (or 44 after its link symbol) to 336, their hours in the XS cell from 344 to 424, then the + or
   x in the x column; a row with nobody chosen keeps the hours' place. On an upright phone the hours stand under the dropdown, from the same x, as a
-  resource's units do. Walk row `floated-card-grid`.
+  resource's units do; in a dialog the dropdown ends 8px before the hours cell, which ends where the name cell ends. Walk rows `floated-card-grid` and the
+  Activity card check (layout-probe 18).
 - **A Payment Plan's type** without the Instalments' number fills its control cell, the left line and width of the dropdowns above it (Group, Frequency;
   owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width cell as their above. The installments should stay as it is."); with the
   number, the Instalments keep their columns. On an upright phone, where the Payment Plan's tick stands alone on its row, the type starts on the dropdowns'
