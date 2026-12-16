@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (21 files, 256 tests)
+### src/components/interview/editors/ (21 files, 257 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -489,7 +489,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the break-even from the Profit & Loss: revenue against the costs, the first month revenue covers them
   - says the deepest loss and the month the profit holds from
 
-#### FinancialEditors.test.tsx (19)
+#### FinancialEditors.test.tsx (20)
 
 - **FinancialFoundationEditor folding** (1)
   - draws each funding source as a tile whose card opens from it (owner, 2026-11-18 12:41: "make the Funding Sources into tiles")
@@ -516,8 +516,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Financials' chapters** (2)
   - draws Revenue & Pricing as Financial Foundation, writing nothing until a field is changed
   - draws Costs, Funding & Position as Financial Foundation alone
-- **a revenue stream's card, 2026-11-20** (3)
+- **a revenue stream's card, 2026-11-20** (4)
   - says what the competitors charge under the price, writing nothing into it
+  - says the competitors' prices once: with a price, as the Economics' Market line, not under the price
   - folds Volume from Each Month, open while it holds no month, with its count
   - charges a stream as its customers buy, in one click
 
@@ -1978,7 +1979,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **the Workbook's Financial Documents** (4)
   - draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test
-  - choose the Forecast's period and years with radios in the title row, as the text size, never pickers on the sheet
+  - choose the Forecast's period and years with radios inside the funnel in the title row, never pickers on the sheet
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
