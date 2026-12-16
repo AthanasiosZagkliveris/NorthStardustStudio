@@ -1278,9 +1278,6 @@
                       "support": [
                         "Share tips for clients' teams on getting more from their automations"
                       ]
-                    },
-                    "hours": {
-                      "founder-q7m2x4ke": "10"
                     }
                   },
                   {
@@ -1377,9 +1374,6 @@
                       "support": [
                         "Invite past clients to new offers, so a finished audit or build leads to the next one"
                       ]
-                    },
-                    "hours": {
-                      "founder-q7m2x4ke": "6"
                     }
                   },
                   {
@@ -4087,7 +4081,10 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "10"
+                  }
                 },
                 {
                   "id": "activity-n4e1w7zo",
@@ -4120,7 +4117,10 @@
                       "units": ""
                     }
                   ],
-                  "performerPeople": {}
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "6"
+                  }
                 },
                 {
                   "id": "activity-c1s4e7yb",

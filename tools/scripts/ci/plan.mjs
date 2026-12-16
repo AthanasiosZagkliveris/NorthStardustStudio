@@ -11,18 +11,22 @@
 
         node tools/scripts/ci/plan.mjs layout     the layout parts, as a matrix
         node tools/scripts/ci/plan.mjs screens    the screen parts, as a matrix
-    (env: EVENT_NAME, EVENT_ACTION, BEFORE, PR_HEAD, BASE_REF, GITHUB_REPOSITORY, GITHUB_TOKEN; writes matrix= and count= to GITHUB_OUTPUT)
+    (env: EVENT_NAME, EVENT_ACTION, BEFORE, PR_HEAD, PR_NUMBER, PR_BODY, BASE_REF, GITHUB_REPOSITORY, GITHUB_TOKEN; writes matrix=, count= and stale= to
+    GITHUB_OUTPUT)
+
+    A run replaced while it waited its turn (layout.yml and screens.yml run one at a time, queue: max; owner, 2026-12-16): the pull request closed, its
+    head moved on, or (screens) its description changed. It starts no part and writes stale=1, and its result job fails: the newer run gives the result.
 */
 
 import { execSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 
 const kind = process.argv[2];
-const { EVENT_NAME, EVENT_ACTION, BEFORE, PR_HEAD, BASE_REF = "main", GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_OUTPUT, GITHUB_STEP_SUMMARY } = process.env;
+const { EVENT_NAME, EVENT_ACTION, BEFORE, PR_HEAD, PR_NUMBER, PR_BODY, BASE_REF = "main", GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_OUTPUT, GITHUB_STEP_SUMMARY } = process.env;
 process.env.CHECK_BASE ??= "HEAD^1";
 if (PR_HEAD) process.env.CHECK_PR_HEAD ??= PR_HEAD;
 
-/** Every part, in the workflows' order (ci.yml's layout, screens.yml's screens). */
+/** Every part, in the workflows' order (layout.yml's layout, screens.yml's screens). */
 const LAYOUT = [
     { part: "desktop" },
     { part: "phone", walk: "pages" },
@@ -52,14 +56,29 @@ const say = line => {
     console.error(line);
     if (GITHUB_STEP_SUMMARY) appendFileSync(GITHUB_STEP_SUMMARY, line + "\n\n");
 };
-const done = (entries, reason) => {
+const done = (entries, reason, stale = false) => {
     say(reason);
     say(entries.length + " of " + all.length + " parts start: " + (entries.map(nameOf).join("; ") || "none") + ".");
-    const line = "matrix=" + JSON.stringify({ include: entries }) + "\ncount=" + entries.length + "\n";
+    const line = "matrix=" + JSON.stringify({ include: entries }) + "\ncount=" + entries.length + "\nstale=" + (stale ? "1" : "") + "\n";
     if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, line);
     else process.stdout.write(line);
     process.exit(0);
 };
+
+// STILL THE NEWEST RUN? (Read live; when the API does not answer, the run goes on.)
+if (EVENT_NAME === "pull_request" && PR_NUMBER && GITHUB_TOKEN) {
+    const response = await fetch("https://api.github.com/repos/" + GITHUB_REPOSITORY + "/pulls/" + PR_NUMBER, {
+        headers: { Authorization: "Bearer " + GITHUB_TOKEN, Accept: "application/vnd.github+json" },
+    }).catch(() => null);
+    const pull = response?.ok ? await response.json() : null;
+    if (pull) {
+        const why = pull.state !== "open" ? "the pull request is " + pull.state
+            : PR_HEAD && pull.head?.sha !== PR_HEAD ? "its head moved on to " + String(pull.head?.sha).slice(0, 7)
+            : kind === "screens" && PR_BODY !== undefined && (pull.body ?? "") !== PR_BODY ? "its description changed"
+            : "";
+        if (why) done([], "A newer run replaces this one: " + why + ".", true);
+    }
+}
 
 if (EVENT_NAME !== "pull_request") done(all.map(entry => ({ ...entry, since: "" })), "Started by hand: every part.");
 

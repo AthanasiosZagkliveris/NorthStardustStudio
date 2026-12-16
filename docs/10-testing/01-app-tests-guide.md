@@ -116,20 +116,20 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,667 tests in 259 files.**
+**2,665 tests in 260 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,100 | 114 |
-| [Business rules](#business-rules-every-test) | 1,083 | 89 |
+| [Screens](#screens-every-test) | 1,103 | 115 |
+| [Business rules](#business-rules-every-test) | 1,079 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
-| [Whole pages](#whole-pages-every-test) | 112 | 10 |
+| [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
 
 ## Screens: every test
 
-114 files, 1,100 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+115 files, 1,103 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 254 tests)
+### src/components/interview/editors/ (21 files, 256 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -605,6 +605,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the founders' ownership as the person reads it (owner, 2026-12-08: three equal owners show 33.33% and make 100%)** (2)
   - reads equal shares typed to 2 decimals as the whole
   - keeps a total that is really short or over
+
+#### OfferingInfo.test.tsx (2)
+
+- **An Offering's "i" beside its name (owner, 2026-12-15)** (2)
+  - glues the i to the shown name and opens what Foundation & Engagement records of the Offering
+  - draws no i for an Offering with nothing recorded
 
 #### OpeningDate.test.tsx (11)
 
@@ -1284,7 +1290,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (14 files, 71 tests)
+### src/components/interview/fields/ (14 files, 72 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1328,15 +1334,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps each group's points in their written order, the groups in theirs
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (9)
+#### InfoNote.test.tsx (10)
 
-- **InfoNote** (9)
+- **InfoNote** (10)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws an option's name before its colon bold
   - opens the reference in the Handbook from its citation
   - never links a source whose domain is not accepted
   - glues the i to the last word of its label
+  - keeps a label's i before its colon (owner, 2026-12-15)
   - leaves a label without a note as plain text
   - opens inside a locked card's disabled fieldset, by tap and by key (owner, 2026-12-03)
   - draws a warning as a red "!" that opens its note as an "i" does (owner, 2026-12-14)
@@ -1978,9 +1985,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-89 files, 1,083 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+89 files, 1,079 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 492 tests)
+### src/framework/engine/ (42 files, 491 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2507,7 +2514,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
 
-#### offeringEconomics.test.ts (7)
+#### offeringEconomics.test.ts (6)
 
 - **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (5)
   - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
@@ -2515,9 +2522,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shares by revenue where the founders have no delivery hours available, with no division by nothing
   - says what a sale gives where its price is below its direct cost
   - ranks the Offerings by what a delivery hour of each earns, the most first (CIMA limiting factor)
-- **the staff's hours in the rate, a partner's not (Questions 19 s4.6)** (2)
+- **the staff's hours in the rate, a partner's not (Questions 19 s4.6)** (1)
   - adds a Staff card's hours a month and its hours a sale to the founders'; a partner's hours stay out
-  - charges a channel's hours to the Offerings it serves, as an ongoing activity (channel cards, B8)
 
 #### offeringRemoval.test.ts (4)
 
@@ -2823,9 +2829,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (5 files, 25 tests)
+### src/framework/engine/capability/ (5 files, 21 tests)
 
-#### activityHours.test.ts (9)
+#### activityHours.test.ts (5)
 
 - **the hours the activities take (the time budget, T1; Questions 19 s4.7)** (4)
   - takes an ongoing activity's hours every month from its start
@@ -2834,11 +2840,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds every activity up by person
 - **the activity hours each Offering carries** (1)
   - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
-- **the team's hours on a channel (channel cards, B8; Questions 18 s1.5)** (4)
-  - makes each channel with hours one ongoing activity, its Team the people with hours
-  - takes the channels' hours out of each person's month beside the activities
-  - gives a channel's hours to its Offerings, and one for every Offering shared by delivery hours
-  - keeps a channel's hours as typed numbers only, and none when none is given
 
 #### datesAway.test.ts (4)
 
@@ -2904,7 +2905,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a generated card serve the Offerings of its parent
   - adds, never removes: another connected card's Offerings are added, the user's own stay, and the parent's change does not take them off
 
-### src/framework/engine/channels/ (4 files, 41 tests)
+### src/framework/engine/channels/ (4 files, 40 tests)
 
 #### ChannelActions.test.ts (5)
 
@@ -2915,7 +2916,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the markets
 
-#### ChannelResources.test.ts (20)
+#### ChannelResources.test.ts (19)
 
 - **a channel's resources** (12)
   - "+ Add resource" makes a blank Resource in Offering's Capability and links it, not in Infrastructure
@@ -2939,9 +2940,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - an answer gone takes its untouched card away; an edited one stays
 - **one card a payment service for the Organisation (owner, 2026-11-15 16:43)** (1)
   - a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link
-- **a customer source's channels' running cost a month** (2)
+- **a customer source's channels' running cost a month** (1)
   - Lumen's Homeware Visitors: each card once, a month, one-time and per-sale costs left out
-  - the team's hours on those channels (B8, section 1.5): added up, none given is null
 
 #### ChannelResourceTable.test.ts (11)
 
@@ -3260,7 +3260,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 185 tests)
+### src/framework/engine/financial/ (13 files, 187 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3518,7 +3518,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
 
-#### priceRange.test.ts (4)
+#### priceRange.test.ts (6)
 
 - **priceRange** (3)
   - never suggests under the full cost, and counts the sustainable price at the expected sales
@@ -3526,6 +3526,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says when the sustainable price is above what the market pays
 - **a price never under its full cost (Questions 20 s12.5)** (1)
   - a price under the floor is raised to it, to the penny above; at or over it, it stands
+- **the floor** (2)
+  - covers its own fees: a price raised to it pays the fee on itself
+  - counts a dated project cost of the Offerings as a year's, a month at a time; a launch cost linked to none stays a one-off
 
 #### survivalBudget.test.ts (7)
 
@@ -3994,9 +3997,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Whole pages: every test
 
-10 files, 112 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
+10 files, 111 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
 
-### src/pages/ (10 files, 112 tests)
+### src/pages/ (10 files, 111 tests)
 
 #### Conversation.test.tsx (16)
 
@@ -4021,7 +4024,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **3. Infrastructure & Capability: each title's guidance is its 'i'** (1)
   - has no Hide Help button: each column title has its own 'i' (owner, 2026-12-03), the guidance closed to begin with
 
-#### examplePages.lumen.test.tsx (20)
+#### examplePages.lumen.test.tsx (19)
 
 - **Lumen & Loom Studio** (18)
   - Identity System › 1. Definition
@@ -4044,8 +4047,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Operations System › 4. Roles & Responsibilities
 - **the Financials page** (1)
   - draws one chapter of Master Tiles that ask, each after what it reads, the Survival Budget last for a UK plan with a loan (Questions 20, sections 14 and 18)
-- **a subchannel card's Working Hours a Month** (1)
-  - lists each founder with a box for their hours on the channel
 
 #### examplePages.quillfield.test.tsx (18)
 

@@ -40,7 +40,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { capability, hoursCapability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -184,7 +184,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         // delivery, which the expected sales use; the card shows the busiest month as a sum in words, and when the sales pass 85% and 100% of those hours.)
         const load = capacityRamp?.founders.find(entry => entry.id === founder.id);
         const planMonths = capacityRamp?.needed.length ?? 0;
-        const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities, ...hoursCapability.channelActivities];
+        const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
         const budgetWorking = founderWorkingHours(founder);
         const hoursBudget = load && budgetWorking !== null && budgetWorking > 0 ? timeBudget({
             working: budgetWorking,
@@ -194,7 +194,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             length: planMonths
         }) : null;
         // (THE DELIVERY HOURS, WORKED OUT (the time budget, T7; Questions 19 s4.9): working, less Time Off, less the ongoing activities' hours; never typed.)
-        const activityHours = steadyActivityHours(hoursCapability)[founder.id] ?? 0;
+        const activityHours = steadyActivityHours(capability)[founder.id] ?? 0;
         const founderDelivery = founderDeliveryHours({ ...founder, activityHours });
 
         const workingHours = founderWorkingHours(founder);

@@ -929,6 +929,8 @@ export function BusinessCard({
 
     head,
 
+    nameInfo,
+
     children
 
 }: {
@@ -950,6 +952,8 @@ export function BusinessCard({
     foldLabel?: string;
     /** The card's whole head, drawn in place of the shared one (a founder's card in a one-owner form: the name a cell and the capital beside it). */
     head?: ReactNode;
+    /** An "i" after a name shown as words (an Offering's floated card in Delivery, Costs and Revenue: what the Offering is, OfferingInfo). */
+    nameInfo?: ReactNode;
     open: boolean;
     /** Absent for a card that is always open: it has no fold arrow. */
     onToggle?: () => void;
@@ -1038,6 +1042,7 @@ export function BusinessCard({
                             onClick: nameLink.onClick
                         }}
                         empty={emptyName ?? "Unnamed " + kind.toLocaleLowerCase()}
+                        info={nameInfo}
                     />
                 )}
                 actions={actions}

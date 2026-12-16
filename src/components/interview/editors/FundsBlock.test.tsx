@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
-import { cleanup, fireEvent, render as renderBase, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render as renderBase, screen, waitFor } from "@testing-library/react";
 import { openFolds } from "../../../test/openFolds.ts";
 import { openTile } from "../../../test/interviewTestUtils.ts";
 
@@ -197,8 +197,12 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
         expect(tiles[0].textContent).not.toMatch(/Price|Margin/);
         // (Pressed, its card floats with the figures of one sale.)
         fireEvent.click(tiles[0]);
-        const card = await screen.findByText("Homeware Collection", { selector: ".floating-card-body *" });
-        const body = card.closest<HTMLElement>(".floating-card-body")!;
+        // (Its name carries the Offering's "i" since 2026-12-15, so the name is read from the card's text.)
+        const body = await waitFor(() => {
+            const shown = document.querySelector<HTMLElement>(".floating-card-body");
+            expect(shown?.textContent).toContain("Homeware Collection");
+            return shown!;
+        });
         // (What one sale costs as a sum in words (Interface 9 s5; Design 2 s16, "Reading for everyone"): one step a line, no sign, one result; no price (A5).)
         const rows = [...body.querySelectorAll(".sum-steps-table tr")].map(row => [row.querySelector("th")?.textContent?.replace(/i$/, ""), row.querySelector("td")?.textContent]);
         expect(rows.map(row => row[0])).toEqual(["Its own costs", "Add its share of the running costs", "Full cost of one sale"]);
@@ -357,8 +361,8 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
         );
         const raised = asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-lky54am1");
         expect(Number(raised?.price)).toBeGreaterThan(100);
-        // (A price over its full cost stands: the Trade Collection's £115 is not written.)
-        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("115");
+        // (A price over its full cost stands: the Trade Collection's £132 is not written.)
+        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("132");
     });
 });
 
