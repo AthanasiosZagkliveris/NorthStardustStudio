@@ -1,7 +1,7 @@
 import AddButton from "../controls/AddButton.tsx";
 import { Component, ErrorInfo, ReactNode } from "react";
 
-import { isStalePartError, reloadForStalePart } from "./staleChunk.ts";
+import { isStalePartError, reloadForStalePart, staleReloadUnderWay } from "./staleChunk.ts";
 
 interface ErrorBoundaryProps {
     children: ReactNode;
@@ -33,12 +33,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
 
     static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-        return { error };
+        // (The page is already reloading for a part from an older release: this error is part of it, and nothing is drawn meanwhile.)
+        return { error, reloading: staleReloadUnderWay() };
     }
 
     componentDidCatch(error: Error, info: ErrorInfo): void {
         // (A part of the app from an older release, after a new one went live: the page reloads itself once, as the new release, instead of the error screen.)
-        if (isStalePartError(error) && reloadForStalePart()) {
+        if (staleReloadUnderWay() || (isStalePartError(error) && reloadForStalePart())) {
             this.setState({ reloading: true });
             return;
         }

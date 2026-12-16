@@ -116,20 +116,20 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,647 tests in 259 files.**
+**2,651 tests in 259 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,105 | 116 |
+| [Screens](#screens-every-test) | 1,108 | 116 |
 | [Business rules](#business-rules-every-test) | 1,059 | 87 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 180 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
 
 ## Screens: every test
 
-116 files, 1,105 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,108 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1905,7 +1905,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (8 files, 27 tests)
+### src/components/shell/ (8 files, 30 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1940,12 +1940,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says Saving… while a save is pending, then ✓ Saved, politely announced
   - names the reason when a save failed, in the warning style, with what to do in its tooltip
 
-#### staleChunk.test.tsx (4)
+#### staleChunk.test.tsx (7)
 
-- **a part of the app from an older release (a tab opened before a new release)** (4)
+- **a part of the app from an older release (a tab opened before a new release)** (7)
   - is told by the browsers' words for a lazily loaded part that could not be fetched
-  - reloads the page once, and not again within the guard's time (no reload loop)
-  - shows no error screen for it: the page reloads itself; a second failure soon after shows the screen
+  - reloads with the app's Reload first, then straight from the server, then shows the screen (no reload loop)
+  - never lets go of the offline files while offline
+  - waits for a reload already under way: a second part failing in the same page reloads nothing more
+  - shows no error screen for it, even when two parts fail together; a failure after both tries shows the screen
+  - keeps the live release's files one release longer: the build reads their names from its service worker
   - leaves any other error to the error screen
 
 #### strayKeyFocus.test.ts (2)
@@ -3653,7 +3656,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 179 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 180 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -3753,14 +3756,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 127 tests)
+### src/services/ (14 files, 128 tests)
 
-#### AppInstallService.test.ts (5)
+#### AppInstallService.test.ts (6)
 
-- **AppInstallService** (5)
+- **AppInstallService** (6)
   - offers Install once the browser fires its install prompt, and opens the browser's dialog
   - looks for a new version when the app comes back to the screen, and every hour while it stays open
   - reloads the page when no new version waits
+  - reloads anyway when the waiting version does not take over in time (it was replaced by a newer one)
   - keeps the fonts for offline use as woff2 only, not their older .woff copies (Research 12, s4)
   - leaves the industry code lists out of the install and stores each the first time it is read (Research 12, s4)
 

@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import hoverOnlyWithMouse from "./tools/scripts/vite/hover-only-with-mouse.mjs";
 import expandSubjectIs from "./tools/scripts/vite/expand-subject-is.mjs";
+import keepPreviousRelease from "./tools/scripts/vite/keep-previous-release.mjs";
 
 /** The industry code lists (src/data/classifications, one chunk each once built), read only when a founder picks an activity. */
 const INDUSTRY_CODE_LISTS = "**/assets/{uk-sic-2007,ie-nace-rev2,us-naics-2022,ca-naics-2022,au-anzsic-2006,nz-bic-2022,isic-rev4}-*.js";
@@ -57,6 +58,8 @@ export default defineConfig(async () => ({
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),
+    // (The live release's files stay one release longer beside the new ones, for pages opened before it: the Cloudflare Pages build of main only.)
+    keepPreviousRelease(),
   ],
 
   // Every :hover selector only where the input can hover (tools/scripts/vite/hover-only-with-mouse.mjs): a tapped control keeps no hover look on a touch screen.
