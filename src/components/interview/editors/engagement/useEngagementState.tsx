@@ -2,6 +2,7 @@
  * THE EDITOR'S STATE: the isolation of one channel, the folds, the reads of the other pages and what is worked out from them.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
+import { channelTileId, openChannelCard } from "../../tiles/openChannel.ts";
 import { CSSProperties, FocusEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import GlobalSettingsLink from "../../fields/GlobalSettingsLink.tsx";
 import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
@@ -25,7 +26,6 @@ import { useChannelColumns } from "../useChannelColumns.ts";
 import { noPhysicalOffering, offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { type CostCard, actionResourceLinks, capabilityCards, costCardName } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { type ActionIsolation, type ActionLit, ResourceSymbol, SharedSymbol } from "../ActionMarkers.tsx";
-import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { asBusinessCapabilityValue, equalOfferingShares } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
 import { toggledIn } from "../../fields/toggledIn.ts";
@@ -165,7 +165,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isolated]);
     /** The id of the tile of one channel (the group of subchannels of a category), for opening it. */
-    const channelTileId = (segmentId: string, groupKey: string) => "channel-tile-" + segmentId + "-" + groupKey;
     /** Goes to an action's first line in the table, and puts the caret in it. */
     function openAction(segmentId: string, actionId: string) {
         const answers = engagement.segments.find(entry => entry.segmentId === segmentId);
@@ -175,9 +174,9 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         }
         const first = answers.channels.find(candidate => candidate.category === channel.category);
         if (asTiles) {
-            // The channel's table is in its tile's dialog: open that first.
-            document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: channelTileId(segmentId, first?.id ?? channel.id), box: "open" } }));
-            window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('textarea[data-field-id="' + actionId + '"]')?.focus(), 700);
+            // (The action is on its channel's card: the card opened as every link to a channel opens it (openChannelCard), then the action focused.)
+            openChannelCard(segmentId, channel.id, first?.id ?? channel.id);
+            window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('textarea[data-field-id="' + actionId + '"]')?.focus(), 900);
             return;
         }
         jumpTo(["channel-" + channel.id, "channel-category-" + (first?.id ?? channel.id), "engagement-segment-" + segmentId]);
