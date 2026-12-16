@@ -794,6 +794,14 @@ main.conversation-content[data-reserve],
 
 }
 
+/* (A named tab's names are words as typed: their button rests at no tracking, so a name inheriting it carries none and the lit one only the bold's 0.05em;
+   Design 2 s6, "A button in words is not letter-spaced", check button-words-tracking.) */
+.carousel-rail.carousel-rail-tab.carousel-rail-named .bullet-rail-item {
+
+    --rest-tracking: 0em;
+
+}
+
 .carousel-rail.carousel-rail-tab.carousel-rail-named .strategy-card-nav-tip {
 
     line-height: 16px;

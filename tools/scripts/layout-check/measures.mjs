@@ -5712,6 +5712,57 @@ export function measureActionMarkContrast() {
     return out;
 }
 
+/** A BUTTON IN WORDS IS NOT LETTER-SPACED (owner's screenshot 2026-12-16 15:14 UTC, a channel card's expense: "£75 per trip", "Action", "#16" stood 10% apart;
+ *  Design 2 s6, "Tracking follows weight"): only a button in capitals carries a button's 0.1em; a button whose words stand as typed (a value, a link, a chip, a
+ *  list line) carries no tracking of its own -- at most the bold's 0.05em, bold or a link keeping it for its hover. */
+export function measureButtonWordsTracking() {
+    const RULE = "a button in words as typed is not letter-spaced (a button's 0.1em is for capitals only)";
+    const out = [];
+    const seen = new Set();
+    const shown = node => node.getClientRects().length > 0 && !node.closest("[hidden], [aria-hidden='true']") && getComputedStyle(node).visibility !== "hidden";
+    // (Every button; the parts in words named, as they first broke it: a tile's list line, a chip, an expense's cost line.)
+    for (const node of document.body.querySelectorAll("button, .section-tile-link, .notepad-chip-open, .business-channel-resource-cost")) {
+        const text = (node.innerText ?? "").trim();
+        if (!/[\p{Ll}\p{N}]/u.test(text) || !shown(node)) continue;
+        for (const part of [node, ...node.querySelectorAll("*")]) {
+            const own = [...part.childNodes].filter(child => child.nodeType === 3).map(child => child.textContent).join("").trim();
+            if (!/[\p{L}\p{N}]/u.test(own)) continue;
+            const style = getComputedStyle(part);
+            if (style.textTransform === "uppercase") continue;
+            const size = parseFloat(style.fontSize);
+            const tracking = style.letterSpacing === "normal" ? 0 : parseFloat(style.letterSpacing);
+            if (tracking > 0.05 * size + 0.05) {
+                const key = (typeof part.className === "string" ? part.className.split(" ")[0] : part.tagName) + ":" + own.slice(0, 24);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                out.push({ rule: RULE, detail: own.slice(0, 32) + " (" + part.tagName.toLowerCase() + (typeof part.className === "string" && part.className ? "." + part.className.trim().split(/\s+/).join(".") : "") + ") " + size + "px at " + tracking + "px" });
+            }
+        }
+    }
+    return out;
+}
+
+/** A JOURNEY STAGE STANDS AT THE CARD'S LEFT EDGE (owner's screenshot 2026-12-16 15:14 UTC; Design 2 s11, "A channel card's Journey Stage and its x"): on every
+ *  channel card shown, a stage's words start where the card's section labels start ("Actions per Journey Stage"), its x in the card's x column. */
+export function measureChannelStageLeft() {
+    const RULE = "a channel card's journey stage starts at the card's left edge";
+    const out = [];
+    for (const card of document.querySelectorAll(".business-subchannel-card")) {
+        if (!card.getClientRects().length) continue;
+        const label = card.querySelector(".business-channel-th-actions-per-stage");
+        if (!label || !label.getClientRects().length) continue;
+        const left = label.getBoundingClientRect().left;
+        for (const value of card.querySelectorAll(".business-channel-pick-stage .option-picker-record-value")) {
+            if (!value.getClientRects().length) continue;
+            const range = document.createRange();
+            range.selectNodeContents(value);
+            const words = range.getBoundingClientRect().left;
+            if (Math.abs(words - left) > 1) out.push({ rule: RULE, detail: value.textContent.trim() + " starts " + Math.round(words - left) + "px from the card's labels" });
+        }
+    }
+    return out;
+}
+
 /** AN EMPTY TILE'S "+" IS QUIET (owner, 2026-12-12: "The + button at the unused tiles looks still strong"; Design 2 s9, "A tile not used yet"; Design 5 s3, "An
  *  empty tile's +"): in the topmost layer (or the page), every "+" of a tile with no card in it, at rest, draws its stroke and its cross in the rule grey
  *  (--line-rule), holds 3:1 on its tile's ground (WCAG 1.4.11) and stands softer on it than a full tile's "+" on its own. */
