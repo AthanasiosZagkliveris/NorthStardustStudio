@@ -28,6 +28,8 @@ export interface BreakEvenInputs {
     perOrderByOffering: Record<string, number>;
     /** Why the result is an estimate. */
     caveats: string[];
+    /** The wear a month (depreciation and amortisation) of the assets linked to an Offering, by its id: that Offering's own running cost (P2). */
+    ownWear?: Record<string, number>;
 }
 
 /**
@@ -285,7 +287,7 @@ export function sustainability(
     }
     const paying = extraFixed.slice(0, planMonths).filter(amount => amount > 0);
     const staffMonthly = paying.length > 0 ? paying.reduce((sum, amount) => sum + amount, 0) / paying.length : 0;
-    const inputs: BreakEvenInputs = staffMonthly > 0.005
+    const staffed: BreakEvenInputs = staffMonthly > 0.005
         ? {
             ...base,
             fixed: base.fixed + staffMonthly,
@@ -293,6 +295,27 @@ export function sustainability(
             timeline: [...base.timeline, ...extraFixed.slice(0, planMonths).map((amount, index) => ({ from: index + 1, to: index + 1, amount })).filter(entry => entry.amount > 0)]
         }
         : base;
+    // (EQUIPMENT WEAR (P2 of the merged time & cost plan, 2026-12-16; Questions 20 s15.2; IAS 2 para 12-13): the depreciation and amortisation the forecast
+    // works out join the running costs, each asset's cost over its life a month; an asset linked to Offerings is theirs, in the card's shares, the rest shared.)
+    const wearOf = (calculated?.assets ?? []).filter(asset => asset.years !== null && asset.years > 0).map(asset => ({ line: lines.find(line => line.id === asset.id), monthly: asset.cost / (asset.years! * 12) }));
+    const wearMonthly = wearOf.reduce((sum, entry) => sum + entry.monthly, 0);
+    const ownWear: Record<string, number> = {};
+    wearOf.forEach(entry => {
+        const ids = entry.line?.offeringIds ?? [];
+        ids.forEach(id => { ownWear[id] = (ownWear[id] ?? 0) + entry.monthly * (entry.line?.offeringShares?.[id] ?? 1 / ids.length); });
+    });
+    const wearByMonth = calculated
+        ? new Array<number>(planMonths).fill(0).map((_, index) => (calculated.depreciation.opex[index] ?? 0) + (calculated.depreciation.cogs[index] ?? 0) + (calculated.amortisation.opex[index] ?? 0) + (calculated.amortisation.cogs[index] ?? 0))
+        : [];
+    const inputs: BreakEvenInputs = wearMonthly > 0.005
+        ? {
+            ...staffed,
+            fixed: staffed.fixed + wearMonthly,
+            parts: [...staffed.parts, { label: "Equipment wear (depreciation & amortisation)", amount: wearMonthly }],
+            timeline: [...staffed.timeline, ...wearByMonth.map((amount, index) => ({ from: index + 1, to: index + 1, amount })).filter(entry => entry.amount > 0)],
+            ownWear
+        }
+        : staffed;
     const taxRate = calculated?.incomeTaxRate ?? 0;
 
     // (The fees as a share of each sale: what the plan's fees come to against its revenue, so the contribution of a sale is net of them.)

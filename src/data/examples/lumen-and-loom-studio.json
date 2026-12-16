@@ -3445,9 +3445,9 @@
                     "estimate": "",
                     "inputs": {
                       "visitors": "625",
-                      "buy": "1.6"
+                      "buy": "1.28"
                     },
-                    "basis": "About 625 visitors a month: some 525 to the online store, most from Instagram and Pinterest, of whom about 1.1% buy (the shop's rate in its first three months), and about 100 at the stall on market days, of whom one in 25 buys a piece. That is about 10 sales, a blended 1.6%.",
+                    "basis": "About 625 visitors a month: some 525 to the online store, most from Instagram and Pinterest, of whom about 0.8% buy for the first time (the shop's rate in its first three months), and about 100 at the stall on market days, of whom one in 25 buys a piece. That is about 8 new buyers, a blended 1.28%.",
                     "channelId": "",
                     "group": "Visitors",
                     "channelIds": [
@@ -3463,15 +3463,25 @@
                       "channel-whatsapp1",
                       "channel-segment-8lu427u5-referral-affiliates-influencer-ambassador"
                     ]
+                  },
+                  {
+                    "id": "source-lumen-store-repeat",
+                    "type": "repeat",
+                    "calculate": true,
+                    "estimate": "",
+                    "inputs": {
+                      "again": "25",
+                      "often": "annually"
+                    },
+                    "basis": "About one buyer in four comes back within the year for a second piece, often a gift.",
+                    "channelId": "",
+                    "fromAnswers": true
                   }
                 ],
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Reached over the first year, as Sustainability's gradual start plans: about 3 pieces a month at the opening. What one weaver makes beside the commissions: about 3.5 hours of weaving and warping a piece, and 1.75 hours of finishing.",
-                "dismissed": [
-                  "repeat|"
-                ]
+                "assumptions": "Reached over the first year, as Sustainability's gradual start plans: about 3 pieces a month at the opening. What one weaver makes beside the commissions: about 3.5 hours of weaving and warping a piece, and 1.75 hours of finishing."
               },
               "offering-8e935f0e": {
                 "sources": [
@@ -3533,11 +3543,11 @@
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "bids": "36",
+                      "bids": "30",
                       "win": "50",
                       "units": "1"
                     },
-                    "basis": "About 36 quotes a year to designers met at trade fairs; half are won, one commission each.",
+                    "basis": "About 30 quotes a year to designers met at trade fairs; half are won, one commission each.",
                     "channelId": "",
                     "channelIds": [
                       "channel-imbnizvs",
@@ -3557,19 +3567,29 @@
                     "estimate": "",
                     "inputs": {
                       "referrals": "5",
-                      "buy": "30"
+                      "buy": "25"
                     },
-                    "basis": "Designers recommend us to other studios: about 5 introductions a month, three in ten commission.",
+                    "basis": "Designers recommend us to other studios: about 5 introductions a month, one in four commissions.",
                     "channelId": "channel-segment-majxtl1u-referral-affiliates-customer-referral"
+                  },
+                  {
+                    "id": "source-lumen-bespoke-repeat",
+                    "type": "repeat",
+                    "calculate": true,
+                    "estimate": "",
+                    "inputs": {
+                      "again": "20",
+                      "often": "annually"
+                    },
+                    "basis": "About one designer in five commissions again within the year, for the next project.",
+                    "channelId": "",
+                    "fromAnswers": true
                   }
                 ],
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Commissions a month, reached over the first year from about one every two months.",
-                "dismissed": [
-                  "repeat|"
-                ]
+                "assumptions": "Commissions a month, reached over the first year from about one every two months."
               },
               "offering-kfyakcw5": {
                 "sources": [
