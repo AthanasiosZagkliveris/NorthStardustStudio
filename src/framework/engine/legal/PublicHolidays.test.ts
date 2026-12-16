@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { HOLIDAY_LISTS, easterSunday, holidayListsDue, holidayPlaceOf, holidayWeekdays, publicHolidaysBetween } from "./PublicHolidays";
+import { HOLIDAY_LISTS, deviceHolidayPlace, easterSunday, holidayListsDue, holidayPlaceOf, holidayWeekdays, publicHolidaysBetween } from "./PublicHolidays";
+import { publicHolidayCardDates } from "../cards/CalendarCardDates";
+import { zonePlace } from "../BrowserRegion";
 
 /* THE PUBLIC HOLIDAYS REGISTER (the merged time plan, holidays 1; Questions 19 s4.14): each list's rules give the dates its official page lists, read
    2026-12-16. A failing row here means a rule or a page changed: read the source again (the list's `source`). */
@@ -108,5 +110,40 @@ describe("whose holidays, read from the Legal Entity", () => {
         expect(holidayPlaceOf("NZ", "", "Wellington 6011")).toEqual({ lists: ["NZ", "NZ-WGN"], label: "New Zealand, Wellington" });
         expect(holidayPlaceOf("NZ", "", "Christchurch 8011")?.lists).toEqual(["NZ", "NZ-CAN"]);
         expect(holidayPlaceOf("NZ", "", "Timaru 7910")?.lists).toEqual(["NZ", "NZ-STC"]);
+    });
+});
+
+describe("whose holidays on the user's own Calendar, read from the device's time zone", () => {
+
+    it("takes the one place a zone is kept in", () => {
+        expect(deviceHolidayPlace(zonePlace("America/Vancouver"))?.lists).toEqual(["CA-BC"]);
+        expect(deviceHolidayPlace(zonePlace("Australia/Perth"))?.lists).toEqual(["AU-WA"]);
+        expect(deviceHolidayPlace(zonePlace("Europe/Dublin"))?.lists).toEqual(["IE"]);
+        expect(deviceHolidayPlace(zonePlace("America/Chicago"))?.lists).toEqual(["US"]);
+        expect(deviceHolidayPlace(zonePlace("Pacific/Chatham"))?.lists).toEqual(["NZ", "NZ-CIT"]);
+    });
+
+    it("where a zone is kept in more than one place, an organisation's place among them, else the national list", () => {
+        const edinburgh = holidayPlaceOf("GB", "", "EH1 1AA");
+        const brisbane = holidayPlaceOf("AU", "", "Brisbane QLD 4000");
+        const wellington = holidayPlaceOf("NZ", "", "Wellington 6011");
+        expect(deviceHolidayPlace(zonePlace("Europe/London"), [brisbane, edinburgh])?.lists).toEqual(["GB-SCT"]);
+        expect(deviceHolidayPlace(zonePlace("Europe/London"))?.label).toBe("England & Wales");
+        expect(deviceHolidayPlace(zonePlace("Australia/Brisbane"), [brisbane])?.lists).toEqual(["AU-QLD", "AU-QLD-BNE"]);
+        expect(deviceHolidayPlace(zonePlace("Pacific/Auckland"), [wellington])?.lists).toEqual(["NZ", "NZ-WGN"]);
+        expect(deviceHolidayPlace(zonePlace("Pacific/Auckland"))?.lists).toEqual(["NZ"]);
+        expect(deviceHolidayPlace(zonePlace("America/Toronto"))?.lists).toEqual(["CA"]);
+        expect(deviceHolidayPlace(zonePlace("America/Toronto"), [holidayPlaceOf("CA", "QC", "")])?.lists).toEqual(["CA-QC"]);
+    });
+
+    it("gives nothing outside the six countries", () => {
+        expect(deviceHolidayPlace(zonePlace("Europe/Berlin"))).toBeNull();
+    });
+
+    it("lays each holiday on the Calendar from last year to three years on, the substitute days named", () => {
+        const dates = publicHolidayCardDates(["GB-ENG"], "2026-12-16");
+        expect(dates[0].date).toBe("2025-01-01");
+        expect(dates[dates.length - 1].date).toBe("2029-12-26");
+        expect(dates.find(entry => entry.date === "2027-12-28")).toMatchObject({ kind: "public-holiday", name: "Boxing Day", label: "Public holiday (substitute day)" });
     });
 });

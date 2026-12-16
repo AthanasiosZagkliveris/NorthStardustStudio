@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,653 tests in 257 files.**
+**2,657 tests in 257 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,098 | 114 |
-| [Business rules](#business-rules-every-test) | 1,071 | 87 |
+| [Business rules](#business-rules-every-test) | 1,075 | 87 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1976,7 +1976,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-87 files, 1,071 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+87 files, 1,075 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 492 tests)
 
@@ -3520,7 +3520,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (8 files, 62 tests)
+### src/framework/engine/legal/ (8 files, 66 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3587,7 +3587,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where Lumen's Market / Pop-up channel holds public gatherings, with no question (GB18)
 
-#### PublicHolidays.test.ts (13)
+#### PublicHolidays.test.ts (17)
 
 - **the public holidays register** (10)
   - works Easter out for any year
@@ -3604,6 +3604,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads GB's nation from the postcode's area, and needs one
   - takes the US federal list and the Canadian province already asked
   - reads Australia's state, with Queensland's show area, and New Zealand's region from the postcode
+- **whose holidays on the user's own Calendar, read from the device's time zone** (4)
+  - takes the one place a zone is kept in
+  - where a zone is kept in more than one place, an organisation's place among them, else the national list
+  - gives nothing outside the six countries
+  - lays each holiday on the Calendar from last year to three years on, the substitute days named
 
 #### UsStates.test.ts (11)
 

@@ -215,9 +215,16 @@ From the merged time and cost plan (https://claude.ai/artifact/37WJKis87wPdUv252
 - **Never asked:** a record on the Legal Entity, **Public Holidays**, under the Address, for the six countries only: GB's nation (England & Wales, Scotland, Northern Ireland) from the postcode's area (BT is Northern Ireland; AB, DD, DG, EH, FK, G, HS, IV, KA, KW, KY, ML, PA, PH, TD and ZE are Scotland, TD15 England); Ireland; the US federal list; the province already chosen (the federal list without one); Australia's state from Australia Post's postcode ranges, with Queensland's show area for its largest areas; New Zealand and its anniversary region from New Zealand Post's postcode ranges (`holidayPlaceOf`).
 - **Without a postcode** (GB, AU, NZ) it reads "Read from the postcode once the address has one".
 - **Its "i":** "The public holidays the organisation keeps, read from its place: the nation, state or region from the postcode in the address, or the state or province chosen above."
-- **What reads it:** the Organisation Calendar (holidays 3) and the monthly Weeks Off (holidays 5).
+- **What reads it:** the Organisation Calendar (s4.16) and the monthly Weeks Off (holidays 5).
 - **The examples:** Lumen (E9 5LN) England & Wales; Quillfield (New York) United States (federal).
 - Checks: `PublicHolidays.test.ts` (each country's place), `earlyPositioning.test.tsx` (the record under the Address), the example page snapshots.
+
+### 4.16 Public holidays on both Calendars (the merged time plan, holidays 3; owner, 2026-12-16 10:40 UTC+2, "Your calendar would define the location from the user's location"; built)
+
+- **The Organisation Calendar:** every holiday of the organisation's place (s4.15), from last year to three years on, each a day of its own: "Christmas Day · Public holiday"; a weekend holiday's weekday off reads "Public holiday (substitute day)", GOV.UK's words. It opens the Legal Entity page. A kind of date of its own in the funnel, **Public holidays** (recommended, so shown), from the Legal & Organisation cards.
+- **The user's own Calendar:** the holidays of where the user is, on the User calendar, from the place the device's time zone tells (`zonePlace`, BrowserRegion.ts, from the IANA time zone database): one state, province or nation where the zone is kept in one (America/Vancouver: British Columbia); where it is kept in more (Europe/London, America/Toronto, Australia/Sydney, America/Halifax), the place of an Organisation in one of them, else the national list (Canada federal), or the zone's first place where the country has none (England & Wales, New South Wales). An Organisation in the same place also gives its show day or anniversary region. Nothing outside the six countries. Never asked.
+- **The examples:** Lumen's Calendar shows England & Wales (Christmas Day 2027 on Saturday, its substitute day Monday 27 December); Quillfield's the US federal list.
+- Checks: `PublicHolidays.test.ts` (the device's place, the Calendar's dates and substitute days), `GlobalSettings.test.ts` (the country a time zone suggests).
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

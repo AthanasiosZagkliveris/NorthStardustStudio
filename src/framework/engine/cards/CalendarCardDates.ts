@@ -1,3 +1,4 @@
+import { publicHolidaysBetween } from "../legal/PublicHolidays.ts";
 import {
     BusinessCapabilityValue,
     LegalEntityValue,
@@ -18,7 +19,8 @@ export type CardDateKind =
     | "payment"
     | "activity-start"
     | "activity-end"
-    | "founder-start";
+    | "founder-start"
+    | "public-holiday";
 
 /** The kinds, in the order the funnel lists them, each with the words it is known by and whether it is among the recommended ones. */
 export const CARD_DATE_KINDS: readonly { id: CardDateKind; label: string; recommended: boolean }[] = [
@@ -30,7 +32,8 @@ export const CARD_DATE_KINDS: readonly { id: CardDateKind; label: string; recomm
     { id: "legal-expense", label: "Legal fee", recommended: true },
     { id: "start", label: "Starts (resources, partners, suppliers)", recommended: true },
     { id: "activity-start", label: "Activity starts", recommended: false },
-    { id: "founder-start", label: "Founder starts", recommended: false }
+    { id: "founder-start", label: "Founder starts", recommended: false },
+    { id: "public-holiday", label: "Public holidays", recommended: true }
 ];
 
 export interface CardDate {
@@ -129,4 +132,20 @@ export function legalEntityCardDates(entity: LegalEntityValue): CardDate[] {
 /** The key dates (KeyDates.ts) as the Calendar's dates: the milestones of the organization, past and to come. */
 export function keyCardDates(entries: readonly { id: string; date: string; label: string; detail: string }[], organisationName: string): CardDate[] {
     return entries.map(entry => ({ key: "key:" + entry.id, date: entry.date, kind: "key-date" as const, noun: "Key date", name: entry.label, label: entry.detail || organisationName }));
+}
+
+/**
+ * THE PUBLIC HOLIDAYS ON THE CALENDAR (the merged time plan, holidays 3; Questions 19 s4.16): every holiday of a place's lists (PublicHolidays.ts) from last
+ * year to three years on, the years a plan runs, each a day of its own; a weekend holiday's weekday off is its substitute day (GOV.UK's words).
+ */
+export function publicHolidayCardDates(lists: readonly string[], today: string): CardDate[] {
+    const year = Number(today.slice(0, 4));
+    return publicHolidaysBetween(lists, (year - 1) + "-01-01", (year + 3) + "-12-31").map(holiday => ({
+        key: "holiday:" + holiday.date + ":" + holiday.name,
+        date: holiday.date,
+        kind: "public-holiday" as const,
+        noun: "Organisation",
+        name: holiday.name,
+        label: holiday.substitute ? "Public holiday (substitute day)" : "Public holiday"
+    }));
 }

@@ -1,4 +1,5 @@
 import { SOURCES, type Source } from "../Sources.ts";
+import { subdivisionOption } from "./LegalEntityJurisdictions.ts";
 
 /*
     THE PUBLIC HOLIDAYS REGISTER (the merged time plan, wave 1, holidays 1; owner's go 2026-12-16 11:00 UTC+2, "Do what is the best"; Questions 19 s4.14):
@@ -484,4 +485,38 @@ export function holidayPlaceOf(country: string, subdivisionCode: string, address
         default:
             return null;
     }
+}
+
+/** The place of a Legal Entity's organisation (its country, the state or province chosen, the address): holidayPlaceOf with the answers as saved. */
+export function holidayPlaceOfOrganisation(organisation: { country: string; subdivision: string; addressLine1: string }): { lists: string[]; label: string } | null {
+    return holidayPlaceOf(organisation.country, subdivisionOption(organisation.country, organisation.subdivision)?.code ?? "", organisation.addressLine1);
+}
+
+/* ---------- Whose holidays on the user's own Calendar: the place the device's time zone tells (holidays 3; Questions 19 s4.16) ---------- */
+
+/**
+ * The public holidays of where the user is, from the place their device's time zone tells (BrowserRegion.ts zonePlace; owner, 2026-12-16 10:40 UTC+2).
+ * Where the zone is kept in one state, province or nation, that one. Where it is kept in more, the place of an organisation in one of them (the first
+ * given), else the country's national list (Canada), or the zone's first place where the country has none (England & Wales; New South Wales). An
+ * organisation in the same place also gives its show day or anniversary region. null for a zone outside the six countries.
+ */
+export function deviceHolidayPlace(zone: { country: string; subdivisions: readonly string[] } | null, organisations: readonly ({ lists: string[]; label: string } | null)[] = []): { lists: string[]; label: string } | null {
+    if (!zone) {
+        return null;
+    }
+    const label = (ids: string[]) => ids.map(id => holidayList(id)?.label ?? id).join(", ");
+    const place = (ids: string[]) => ({ lists: ids, label: label(ids) });
+    const prefix = zone.country === "NZ" ? "NZ-" : zone.country + "-";
+    const candidates = zone.subdivisions.length ? zone.subdivisions.map(code => prefix + code) : [zone.country];
+    const own = organisations.find(entry => entry && (candidates.includes(entry.lists[0]) || (zone.country === "NZ" && candidates.includes(entry.lists[1] ?? ""))));
+    if (own) {
+        return place(own.lists);
+    }
+    if (zone.country === "NZ") {
+        return place(zone.subdivisions.length === 1 ? ["NZ", candidates[0]] : ["NZ"]);
+    }
+    if (candidates.length === 1 || !holidayList(zone.country)) {
+        return place([candidates[0]]);
+    }
+    return place([zone.country]);
 }
