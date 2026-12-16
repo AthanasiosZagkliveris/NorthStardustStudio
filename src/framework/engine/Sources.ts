@@ -290,6 +290,56 @@ export const SOURCES = {
     },
 
     // The least paid leave a year an employee has (the time budget, T2; owner, 2026-12-15 13:10 UTC+2): one page per country, read 2026-12-15.
+    // EMPLOYEE OR IN BUSINESS (owner, 2026-12-16 08:27 UTC+2, F2 of "Freelancers: Partner or Supplier"): each country's official status test, linked from the
+    // "i" of the supplier groups that do part of the job (partnerGroupInfo).
+    ukEmploymentStatus: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "Employment status: self-employed and contractor",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/employment-status/selfemployed-contractor",
+        checked: "2026-12-16"
+    },
+    ieEmploymentStatus: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "Determining the employment status of an individual",
+        publisher: "Revenue",
+        url: "https://www.revenue.ie/en/employing-people/becoming-an-employer-and-ongoing-obligations/guide-to-paye/determining-the-employment-status-of-an-individual.aspx",
+        checked: "2026-12-16"
+    },
+    usContractorStatus: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Independent contractor (self-employed) or employee?",
+        publisher: "Internal Revenue Service",
+        url: "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+        checked: "2026-12-16"
+    },
+    caEmploymentStatus: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Employee or self-employed: contract formed outside of Quebec",
+        publisher: "Canada Revenue Agency",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/employee-self-employed/contract-outside-quebec.html",
+        checked: "2026-12-16"
+    },
+    auContractorStatus: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Difference between employees and independent contractors",
+        publisher: "Australian Taxation Office",
+        url: "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/employee-or-independent-contractor/difference-between-employees-and-independent-contractors",
+        checked: "2026-12-16"
+    },
+    nzContractorStatus: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Difference between a self-employed contractor and an employee",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/starting-employment/who-is-an-employee/difference-between-a-self-employed-contractor-and-an-employee",
+        checked: "2026-12-16"
+    },
     ukHolidayEntitlement: {
         authors: ["GOV.UK"],
         year: "2026",

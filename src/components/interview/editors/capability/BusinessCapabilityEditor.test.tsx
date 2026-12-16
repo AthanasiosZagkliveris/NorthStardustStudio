@@ -94,6 +94,8 @@ describe("BusinessCapabilityEditor lists of cards as boxes", () => {
         expect(screen.queryByRole("textbox", { name: "Activity 1 name" })).toBeNull();
         openCard("Review");
         expect((screen.getByRole("textbox", { name: "Activity 1 name" }) as HTMLTextAreaElement).value).toBe("Review");
+        // (Where an activity's costs are recorded is said on its Resources, the field it explains: Interface 9 s3.7.)
+        expect(screen.getByRole("button", { name: "Resources: what this means" })).toBeTruthy();
     });
 
     it("names a partner kind in the dialog's header, its cards boxes with no Expand all", () => {
