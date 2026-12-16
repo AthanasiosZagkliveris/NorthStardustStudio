@@ -53,6 +53,9 @@ export interface BusinessEngagementEditorProps {
     /** Opens 3. Infrastructure & Capability, at a resource's card. */
     onOpenCapability?: OpenPage;
 
+    /** Opens Financials, at the Funding dialog: what it would take, read from a Sales Forecast's Assumptions (Questions 18, section 3, C11). */
+    onOpenFinancialFoundation?: OpenPage;
+
     /** The organisation's currency, for what a channel's resources cost. */
     currency?: string;
 

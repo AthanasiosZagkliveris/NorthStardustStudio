@@ -288,8 +288,6 @@ export interface DemandValue {
     channelIds: string[];
     /** What the figures rest on, overall. */
     assumptions: string;
-    /** The sources the answers make that the founder removed (demandSourceKey): not made again until restored. */
-    dismissed?: string[];
     /**
      * READY FROM (owner, 2026-11-17): for an Offering that is still an idea or still being built (O2), the month it is ready; its sales start then (withDemand
      * moves Sustainability's Begins to it where Begins is earlier). Read only while O2 says so.
@@ -419,7 +417,6 @@ export function asDemandValue(value: unknown): DemandValue {
             ? [...new Set(source.channelIds.map(asText).filter(Boolean))]
             : [],
         assumptions: asText(source.assumptions),
-        ...(Array.isArray(source.dismissed) && source.dismissed.length > 0 ? { dismissed: [...new Set(source.dismissed.map(asText).filter(Boolean))] } : {}),
         ...(asObject(source.readyFrom).month && asObject(source.readyFrom).year ? { readyFrom: { month: asText(asObject(source.readyFrom).month), year: asText(asObject(source.readyFrom).year) } } : {}),
         ...(Array.isArray(source.seasons) && source.seasons.some(entry => asText(entry) !== "") ? { seasons: Array.from({ length: 12 }, (_, at) => asText((source.seasons as unknown[])[at])) } : {})
     };
@@ -904,6 +901,11 @@ interface OfferingLimit {
     sales: number;
 }
 
+/** A limit in words, before "about N a month": "Studio weaver's hours allow", "the looms allow". */
+export function limitWords(limit: OfferingLimit): string {
+    return limit.kind === "person" ? limit.name + "'s hours allow" : limit.name + " allows";
+}
+
 /**
  * WHAT LIMITS AN OFFERING'S SALES (the limiting factor: CIMA, "Limiting factor analysis"; owner, 2026-12-14 07:40 UTC+2): each resource one sale uses, and
  * the sales a month it allows on its own -- a Staff, Partner or Supplier's hours
@@ -924,12 +926,20 @@ export function offeringLimits(
             limits.push({ kind: "person", name: person.name, sales: Math.floor(person.hoursAvailable / perUnit) });
         }
     }
-    const holds = readNumber(delivery?.holdsAtOnce ?? "");
-    const weeks = readNumber(delivery?.duration ?? "");
-    if (delivery && delivery.mode !== "monthly" && delivery.holdUps.includes("equipment") && holds !== null && holds > 0 && weeks !== null && weeks > 0) {
-        limits.push({ kind: "equipment", name: equipmentName || "The equipment", sales: Math.floor(holds * customersPerSession(delivery) * WEEKS_PER_MONTH / weeks) });
+    const equipment = equipmentLimit(delivery);
+    if (equipment !== null) {
+        limits.push({ kind: "equipment", name: equipmentName || "The equipment", sales: equipment });
     }
     return limits.sort((a, b) => a.sales - b.sales);
+}
+
+/** The sales a month the equipment allows (DV7, DV8, Calendar Time): its units at once over the weeks each takes, a session serving several; null where not said. */
+export function equipmentLimit(delivery: DeliveryValue | undefined): number | null {
+    const holds = readNumber(delivery?.holdsAtOnce ?? "");
+    const weeks = readNumber(delivery?.duration ?? "");
+    return delivery && delivery.mode !== "monthly" && delivery.holdUps.includes("equipment") && holds !== null && holds > 0 && weeks !== null && weeks > 0
+        ? Math.floor(holds * customersPerSession(delivery) * WEEKS_PER_MONTH / weeks)
+        : null;
 }
 
 /**
@@ -1001,6 +1011,8 @@ export interface CapacityCheck {
     external: ExternalLoad[];
     /** Offerings with sales but no effort recorded: left out. */
     unmeasured: string[];
+    /** Equipment whose units at once allow fewer sales than the expected sales need (K5): the first month over, by its name. */
+    equipment?: { name: string; allows: number; peak: number; firstShort: number }[];
 }
 
 /**
@@ -1018,7 +1030,9 @@ export function capacityCheck(
     /** The hours a month a Staff, Partner or Supplier card can give, by its id. */
     externalAvailable: Readonly<Record<string, number>> = {},
     /** The month (from the plan's start) a Staff, Partner or Supplier card starts, by its id, where it starts after the plan does. */
-    starts: Readonly<Record<string, number>> = {}
+    starts: Readonly<Record<string, number>> = {},
+    /** The last month (from the plan's start) a Staff, Partner or Supplier card works, by its id, where it ends within the plan (K1). */
+    ends: Readonly<Record<string, number>> = {}
 ): CapacityCheck | null {
 
     const withHours = founders.map((founder, index) => ({
@@ -1054,11 +1068,13 @@ export function capacityCheck(
         // (BEFORE A PERSON STARTS (owner, 2026-12-15 11:58 UTC+2: "Staff hrs is part of the resources. Are they related with any of the offering's capacity and
         // delivery?"; Questions 19 s4.6): a Staff, Partner or Supplier's part of a sale, in the months before their start date, is done by the others who
         // deliver it, each by their own share; with nobody else named, by the founders together.)
-        const present = (index: number) => Object.entries(allocation).filter(([personId]) => (starts[personId] ?? 0) <= index);
+        // (AFTER THEY LEAVE (K1, 2026-12-16): the same from the month after a card's End date.)
+        const working = (personId: string, index: number) => (starts[personId] ?? 0) <= index && (ends[personId] === undefined || index <= ends[personId]);
+        const present = (index: number) => Object.entries(allocation).filter(([personId]) => working(personId, index));
         for (const [personId, perUnit] of Object.entries(allocation)) {
             const target = targetOf(personId);
             volumes.slice(0, length).forEach((volume, index) => {
-                if ((starts[personId] ?? 0) <= index) {
+                if (working(personId, index)) {
                     target[index] += volume * perUnit;
                     return;
                 }

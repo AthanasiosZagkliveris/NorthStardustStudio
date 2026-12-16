@@ -1153,6 +1153,17 @@ export function capacityBlocks(capacity: CapacityCheck | null, start: StrategyMo
                 hours(founder.other[founder.peakIndex] ?? 0),
                 month(founder.peakIndex) + ", " + hours(founder.peak)
             ])),
+        // (THE VERDICT READS EVERY LIMIT (K5 of the merged time & cost plan, 2026-12-16): a Staff, Partner or Supplier needed for more hours than they can
+        // give, and equipment that holds fewer than the sales need. Founders have no limit (Questions 19 s4.19).)
+        ...(() => {
+            const overGiven = capacity.external.filter(entry => entry.available !== null && entry.peak > entry.available + 0.05);
+            const equipment = capacity.equipment ?? [];
+            const notes = [
+                ...overGiven.map(entry => entry.name + " is needed for about " + hours(entry.peak) + " a month at the busiest, more than the " + hours(entry.available ?? 0) + " they can give."),
+                ...equipment.map(entry => "From " + month(entry.firstShort) + ", the expected sales need more than the equipment allows (" + entry.name + "): about " + entry.allows + " a month, against " + Math.round(entry.peak) + " at the busiest.")
+            ];
+            return notes.length > 0 ? [...paragraph("Limits the expected sales reach:"), ...list(notes)] : [];
+        })(),
         ...(capacity.external.length > 0
             ? paragraph("Delivered outside the founders' capacity: " + capacity.external
                 .map(entry => entry.name + " about " + hours(entry.peak) + " a month at the busiest").join("; ") +
