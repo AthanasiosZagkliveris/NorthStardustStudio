@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,649 tests in 259 files.**
+**2,677 tests in 262 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,105 | 116 |
-| [Business rules](#business-rules-every-test) | 1,059 | 87 |
+| [Screens](#screens-every-test) | 1,107 | 116 |
+| [Business rules](#business-rules-every-test) | 1,085 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 181 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,105 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,107 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -694,7 +694,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 268 tests)
+### src/components/interview/editors/capability/ (23 files, 270 tests)
 
 #### activities.test.tsx (12)
 
@@ -965,7 +965,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
   - a founder card offers Allowance, Commission and Bonus
 
-#### founders.test.tsx (25)
+#### founders.test.tsx (26)
 
 - **BusinessCapabilityEditor founders' roles** (4)
   - asks one Frequency for the salary and the working hours
@@ -991,8 +991,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts unticked from a stored responsibleOff, and a card without the key is ticked
   - an unticked activity is not given the founder its single Performer would make responsible
   - shows no tick, no label and no dropdown with ONE founder
-- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (5)
+- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (6)
   - says the delivery hours a month: the working hours less the Time Off's share
+  - keeps Dates Away under the Weeks Off: each row a kind, From and To, today to begin with, and every row can go (holidays 4, Questions 19 s4.17)
   - shows nothing while the working hours are blank or 0
   - counts a weekly Frequency's hours as a month's
   - ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)
@@ -1120,11 +1121,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-#### timeOff.test.tsx (2)
+#### timeOff.test.tsx (3)
 
-- **Time Off, weeks a year** (2)
+- **Time Off, weeks a year** (3)
   - keeps what a founder types, even under an employee's least
   - raises a Staff card's to the country's least when the cell is left, and keeps one above it
+  - asks an Admin Team card its Working Hours and Weeks Off, the saved hours read as Working Hours
 
 ### src/components/interview/editors/engagement/ (2 files, 25 tests)
 
@@ -1992,7 +1994,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-87 files, 1,059 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,085 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 492 tests)
 
@@ -2837,7 +2839,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (4 files, 17 tests)
+### src/framework/engine/capability/ (6 files, 26 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2848,6 +2850,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds every activity up by person
 - **the activity hours each Offering carries** (1)
   - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
+
+#### datesAway.test.ts (4)
+
+- **dates away** (4)
+  - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
+  - counts the weekdays of one kind, each once, To before From being the From day alone
+  - says how many holiday days are dated and how many spread, GB's bank holidays inside the leave
+  - lays every day away on the Calendar, each kind named
 
 #### partnerGroups.test.ts (4)
 
@@ -2873,6 +2883,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a person's time budget** (2)
   - takes Time Off and the month's activities from the working hours, then the expected sales; marks the busiest month and the first above 85% and 100%
   - starts at the person's own start, and reads a dated activity only in its months
+
+#### yearOff.test.ts (5)
+
+- **the weeks off with the public holidays** (3)
+  - keeps GB's weeks, which hold the bank holidays, and never fewer days off than the bank holidays closed
+  - adds the public holidays on top elsewhere, unless the business is open on them
+  - raises the founders' and Staff cards' weeks, never a partner's
+- **each month's share** (2)
+  - lays each month's public holidays and dated Holidays in it, and spreads the rest evenly
+  - averages the weeks with the holidays on top over a year
 
 ### src/framework/engine/cards/ (2 files, 17 tests)
 
@@ -3541,7 +3561,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (7 files, 49 tests)
+### src/framework/engine/legal/ (8 files, 66 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3607,6 +3627,29 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where Lumen's Market / Pop-up channel holds public gatherings, with no question (GB18)
+
+#### PublicHolidays.test.ts (17)
+
+- **the public holidays register** (10)
+  - works Easter out for any year
+  - gives GOV.UK's bank holidays for 2027, the weekend days moved to the next weekdays
+  - gives Ireland's ten public holidays, St Brigid's Day on the first Monday in February
+  - gives the 11 US federal holidays, a Saturday's on the Friday before (1 January 2028 on 31 December 2027)
+  - gives the provinces' own lists, as their governments list them
+  - gives each Australian state's list as Fair Work does, the extra Monday where the state adds one
+  - adds Queensland's show holidays: Brisbane's by its rule, the other areas by the year's dates
+  - gives New Zealand's holidays, Mondayised, Matariki from its Act, and each region's anniversary day
+  - counts each weekday holiday once, and never a weekend day
+  - cites an official page for every list and lists none as due before its review day
+- **whose holidays, read from the Legal Entity** (3)
+  - reads GB's nation from the postcode's area, and needs one
+  - takes the US federal list and the Canadian province already asked
+  - reads Australia's state, with Queensland's show area, and New Zealand's region from the postcode
+- **whose holidays on the user's own Calendar, read from the device's time zone** (4)
+  - takes the one place a zone is kept in
+  - where a zone is kept in more than one place, an organisation's place among them, else the national list
+  - gives nothing outside the six countries
+  - lays each holiday on the Calendar from last year to three years on, the substitute days named
 
 #### UsStates.test.ts (11)
 

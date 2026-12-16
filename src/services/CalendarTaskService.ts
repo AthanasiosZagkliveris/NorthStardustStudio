@@ -36,7 +36,9 @@ import { organizationColor } from "./UserCalendar";
 import { editionSystems, systems } from "../data/systems";
 import { getCapabilityColor } from "../data/capabilities";
 import { AnswerType } from "../framework/enums/AnswerType.ts";
-import { capabilityCardDates, keyCardDates, legalEntityCardDates, type CardDate, type CardDateKind } from "../framework/engine/cards/CalendarCardDates.ts";
+import { capabilityCardDates, keyCardDates, legalEntityCardDates, publicHolidayCardDates, type CardDate, type CardDateKind } from "../framework/engine/cards/CalendarCardDates.ts";
+import { deviceHolidayPlace, holidayPlaceOfOrganisation } from "../framework/engine/legal/PublicHolidays.ts";
+import { deviceTimeZone, zonePlace } from "../framework/engine/BrowserRegion.ts";
 import { keyDatesOfSessions } from "../framework/engine/KeyDates.ts";
 import {
     OperationalLogAnswerValue,
@@ -456,7 +458,13 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
             if (section.answer.type === AnswerType.BusinessCapability) {
                 capabilityCardDates(asBusinessCapabilityValue(value), []).forEach(entry => tasks.push(cardTask(section, entry)));
             } else if (section.answer.type === AnswerType.LegalEntity) {
-                legalEntityCardDates(asLegalEntityValue(value)).forEach(entry => tasks.push(cardTask(section, entry)));
+                const entity = asLegalEntityValue(value);
+                legalEntityCardDates(entity).forEach(entry => tasks.push(cardTask(section, entry)));
+                // (The public holidays of the organisation's place, read from its country, state or province and postcode: holidays 3, Questions 19 s4.16.)
+                const place = holidayPlaceOfOrganisation(entity.organisation);
+                if (place) {
+                    publicHolidayCardDates(place.lists, todayIsoLocal()).forEach(entry => tasks.push(cardTask(section, entry)));
+                }
             }
         }
 
@@ -647,6 +655,15 @@ export function getUserCalendarTasks(): CalendarTask[] {
         }
     });
 
+    // THE PUBLIC HOLIDAYS OF WHERE THE USER IS (holidays 3; owner, 2026-12-16 10:40 UTC+2, "Your calendar would define the location from the user's location"):
+    // the place the device's time zone tells; where the zone is kept in more than one place, an Organisation's place among them (Questions 19 s4.16).
+    const place = deviceHolidayPlace(zonePlace(deviceTimeZone()), OrganizationService.list().map(organization => organisationHolidayPlace(organization.id)));
+    if (place) {
+        for (const entry of publicHolidayCardDates(place.lists, todayIsoLocal())) {
+            tasks.push({ taskId: "user-" + entry.key, date: entry.date, systemNumber: 0, systemTitle: "Public holidays", sectionNumber: 0, sectionTitle: place.label, originLabel: place.label, description: entry.name + " \u00B7 " + entry.label, color: "var(--bg-primary)", kind: entry.kind, label: entry.label, name: entry.name });
+        }
+    }
+
     // (With no Organisation yet, the general notes alone.)
     for (const note of NotepadService.notes()) {
         if (note.date && note.organizationId === "" && !notes.has(note.id)) {
@@ -657,4 +674,15 @@ export function getUserCalendarTasks(): CalendarTask[] {
 
     return tasks;
 
+}
+
+/** An Organisation's public-holiday place, from its saved Legal Entity (null with none saved, or outside the six countries). */
+function organisationHolidayPlace(organizationId: string): { lists: string[]; label: string } | null {
+    try {
+        const session = StorageService.loadInterview(organizationId, 1);
+        const section = session?.getSections().find(candidate => candidate.answer.type === AnswerType.LegalEntity);
+        return section ? holidayPlaceOfOrganisation(asLegalEntityValue(session!.getResponse(section.number)).organisation) : null;
+    } catch {
+        return null;
+    }
 }

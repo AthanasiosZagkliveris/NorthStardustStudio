@@ -2280,6 +2280,20 @@
                 "period": "",
                 "hours": "160",
                 "timeOff": "2",
+                "datesAway": [
+                  {
+                    "id": "away-jordan-july27",
+                    "from": "2027-07-05",
+                    "to": "2027-07-09",
+                    "kind": "holiday"
+                  },
+                  {
+                    "id": "away-jordan-cert27",
+                    "from": "2027-04-14",
+                    "to": "2027-04-16",
+                    "kind": "training"
+                  }
+                ],
                 "startDate": "2027-01-01",
                 "extras": {}
               }

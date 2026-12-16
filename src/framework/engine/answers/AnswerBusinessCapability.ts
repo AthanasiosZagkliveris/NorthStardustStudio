@@ -2,6 +2,7 @@
  * THE BUSINESS SYSTEM, INFRASTRUCTURE AND CAPABILITY (page 3): resources, activities, partners, costs and responsibilities.
  * Split out of AnswerUtils.ts (still importable from there).
  */
+import { asDatesAway } from "../capability/datesAway.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { asObject, asText, randomId } from "./Readers.ts";
 import { type FounderPeriod, asDeliveryMap, asFounderPeriod, asHoursPeriod } from "../DemandCapacity.ts";
@@ -954,6 +955,7 @@ function asBusinessResourceSlot(
         quantity: moved ? "" : quantity,
         hoursAvailable: businessDecimalText(asText(slot.hoursAvailable)),
         ...(businessDecimalText(asText(slot.timeOff)) ? { timeOff: businessDecimalText(asText(slot.timeOff)) } : {}),
+        ...(Array.isArray(slot.datesAway) && slot.datesAway.length ? { datesAway: asDatesAway(slot.datesAway) } : {}),
         ...(["yes", "no"].includes(asText(slot.family)) ? { family: asText(slot.family) as "yes" | "no" } : {}),
         description: withEarlier(withEarlier(moved
             ? ("Quantity: " + quantity.replace(/\.$/, "") + ". " + description).trim()
@@ -1324,6 +1326,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
                     hours: businessDecimalText(asText(founder.hours)),
                     // (A saved Delivery Hours, or the older percent, is dropped: the delivery hours are worked out now; Questions 19 s4.9.)
                     ...(businessDecimalText(asText(founder.timeOff)) ? { timeOff: businessDecimalText(asText(founder.timeOff)) } : {}),
+                    ...(Array.isArray(founder.datesAway) && founder.datesAway.length ? { datesAway: asDatesAway(founder.datesAway) } : {}),
                     startDate: isoDateText(founder.startDate),
                     extras: asBusinessExtras(founder.extras)
                 };
@@ -1472,6 +1475,7 @@ export function withLegalEntityFounders(
             hours: match?.hours ?? "",
             period: match?.period ?? "",
             ...(match?.timeOff ? { timeOff: match.timeOff } : {}),
+            ...(match?.datesAway?.length ? { datesAway: match.datesAway } : {}),
             startDate: match?.startDate ?? "",
             extras: match?.extras ?? {}
         };
