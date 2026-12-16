@@ -32,13 +32,6 @@
 
 }
 
-.financial-section .financial-tile{
-
-    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
-
-    border-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge-soft));
-
-}
 
 /* The headline's left edge says good or bad; a neutral one takes
    the section's own colour. */
@@ -60,7 +53,6 @@
 
 /* Headings inside a section in its own darker shade, as a
    subsection heading is on Infrastructure & Capability. */
-.financial-section .financial-tile-label,
 .financial-section .financial-table thead th{
 
     color:hsl(var(--strategy-theme-hue, 0) var(--theme-text-ink-deep));
@@ -898,11 +890,8 @@
 
     margin:4px 0 0;
 
-    padding:10px 14px;
-
-    border-radius:var(--radius-lg);
-
-    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-wash)) var(--theme-ground-weight), var(--theme-ground-paper));
+    /* (Part of its card, no box of its own: owner, 2026-12-15, item 6, Design 2 s4 "A card's figures are rows of the card"; walk row "figures-in-card".) */
+    padding:0;
 
     font-size:var(--font-body);
 
