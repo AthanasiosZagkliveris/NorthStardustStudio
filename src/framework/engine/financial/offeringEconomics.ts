@@ -62,7 +62,7 @@ interface OfferingEconomics {
  * shared changes each Offering's cost, never the total profit.
  */
 export function offeringEconomics(
-    outlook: { inputs: { fixed: number }; streams: readonly StreamAnalysis[] },
+    outlook: { inputs: { fixed: number; ownWear?: Record<string, number> }; streams: readonly StreamAnalysis[] },
     lines: CostLine[],
     hoursAvailable: number | null,
     hoursPerSale: Record<string, number | null>
@@ -70,7 +70,8 @@ export function offeringEconomics(
 
     const running = Math.max(0, outlook.inputs.fixed);
     const offeringIds = [...new Set(outlook.streams.map(entry => entry.stream.offeringId).filter(Boolean))];
-    const ownOf = Object.fromEntries(offeringIds.map(id => [id, offeringCosts(lines, id).fixedMonthly]));
+    // (Its own costs a month, the wear of the assets linked to it too: P2.)
+    const ownOf = Object.fromEntries(offeringIds.map(id => [id, offeringCosts(lines, id).fixedMonthly + (outlook.inputs.ownWear?.[id] ?? 0)]));
     const own = Math.min(running, offeringIds.reduce((sum, id) => sum + ownOf[id], 0));
     const shared = Math.max(0, running - own);
     const rate = hoursAvailable !== null && hoursAvailable > 0 ? shared / hoursAvailable : null;
@@ -117,7 +118,7 @@ export function offeringEconomics(
  * each Offering takes (Capacity & Delivery; a Partner's or Supplier's hours are a cost of their own, on their card). Cost of each Offering and each Revenue Stream read this.
  */
 export function offeringEconomicsOf(
-    outlook: { inputs: { fixed: number }; streams: readonly StreamAnalysis[] },
+    outlook: { inputs: { fixed: number; ownWear?: Record<string, number> }; streams: readonly StreamAnalysis[] },
     lines: CostLine[],
     capability: { founders: readonly { id: string }[]; delivery: Record<string, DeliveryValue | undefined> } & Parameters<typeof staffWithHours>[0] & { activities?: Parameters<typeof steadyActivityHours>[0]["activities"]; offering?: { activities?: Parameters<typeof steadyActivityHours>[0]["offering"]["activities"] } }
 ): OfferingEconomics {

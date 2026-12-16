@@ -288,8 +288,6 @@ export interface DemandValue {
     channelIds: string[];
     /** What the figures rest on, overall. */
     assumptions: string;
-    /** The sources the answers make that the founder removed (demandSourceKey): not made again until restored. */
-    dismissed?: string[];
     /**
      * READY FROM (owner, 2026-11-17): for an Offering that is still an idea or still being built (O2), the month it is ready; its sales start then (withDemand
      * moves Sustainability's Begins to it where Begins is earlier). Read only while O2 says so.
@@ -419,7 +417,6 @@ export function asDemandValue(value: unknown): DemandValue {
             ? [...new Set(source.channelIds.map(asText).filter(Boolean))]
             : [],
         assumptions: asText(source.assumptions),
-        ...(Array.isArray(source.dismissed) && source.dismissed.length > 0 ? { dismissed: [...new Set(source.dismissed.map(asText).filter(Boolean))] } : {}),
         ...(asObject(source.readyFrom).month && asObject(source.readyFrom).year ? { readyFrom: { month: asText(asObject(source.readyFrom).month), year: asText(asObject(source.readyFrom).year) } } : {}),
         ...(Array.isArray(source.seasons) && source.seasons.some(entry => asText(entry) !== "") ? { seasons: Array.from({ length: 12 }, (_, at) => asText((source.seasons as unknown[])[at])) } : {})
     };

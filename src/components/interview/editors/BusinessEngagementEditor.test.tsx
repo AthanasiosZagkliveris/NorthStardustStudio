@@ -765,8 +765,8 @@ describe("a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15
 
 });
 
-/* Owner, 2026-11-16 19:18: a relationship type or a Customer Source the answers make and the founder removed comes back from the dialog's folded "Removed" list. */
-describe("the Removed lists of Customer's Relationship and Sales Forecast", () => {
+/* Owner, 2026-11-16 19:18, then 2026-11-18 10:38 (relationship types) and 2026-12-16 14:02 UTC (Customer Sources): no Removed list; sources follow the answers. */
+describe("no Removed lists on Customer's Relationship and Sales Forecast", () => {
 
     it("opens a lone type's card at once from its Offering's tile while nothing is removed (owner, 2026-11-14 13:54; kept 2026-11-16 19:18)", async () => {
         const offering = { ...createBusinessOffering(), name: "Audit", questions: { o7: ["personal"] } };
@@ -781,7 +781,7 @@ describe("the Removed lists of Customer's Relationship and Sales Forecast", () =
         expect(document.querySelector(".floating-card-host")?.textContent).toContain("Personal Assistance");
     });
 
-    it("lists a removed source, and Restore brings it back; a relationship dialog lists no removed type", () => {
+    it("makes a source again while its answer stands, with no Removed list or x; a relationship dialog lists no removed type", () => {
         const offering = { ...createBusinessOffering(), name: "Audit", questions: { o7: ["personal", "dedicated"], o3: ["project"] } };
         const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [offering] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
@@ -789,7 +789,8 @@ describe("the Removed lists of Customer's Relationship and Sales Forecast", () =
         const start = {
             ...asBusinessEngagementValue(undefined),
             segments: [{ ...createBusinessSegmentEngagement(segment.id), channels: [site], offerings: [{ offeringId: offering.id, types: [], typeDetail: {}, dismissed: ["dedicated-support"] }] }],
-            demand: { [offering.id]: { ...createDemand(), dismissed: ["funnel|group:Sales funnel"] } }
+            // (A removal saved before 2026-12-16: not read.)
+            demand: { [offering.id]: { ...createDemand(), dismissed: ["funnel|group:Sales funnel"] } as ReturnType<typeof createDemand> }
         };
         let latest: unknown = start;
         function Harness() {
@@ -802,13 +803,11 @@ describe("the Removed lists of Customer's Relationship and Sales Forecast", () =
         openTile("Customer's Relationship");
         expect(screen.queryByRole("button", { name: "Maximise Removed relationship types" })).toBeNull();
         closeAllTiles();
-        // The source: not made while removed; Restore makes it again.
-        expect(saved().demand[offering.id]?.sources.some(source => (source.channelIds ?? []).includes("site")) ?? false).toBe(false);
+        // The source: made from its answer, the old removal not read; no Removed list and no x.
         openTile("Sales Forecast");
         openTile("1. Audit");
-        fireEvent.click(screen.getByRole("button", { name: "Maximise Removed customer sources" }));
-        fireEvent.click(screen.getByRole("button", { name: "Restore" }));
-        expect(saved().demand[offering.id]?.dismissed ?? []).toEqual([]);
+        expect(screen.queryByRole("button", { name: "Maximise Removed customer sources" })).toBeNull();
+        expect(screen.queryByRole("button", { name: /^Remove/ })).toBeNull();
         expect(saved().demand[offering.id]?.sources.some(source => source.group === "Sales funnel" && (source.channelIds ?? []).includes("site") && source.type === "funnel")).toBe(true);
     });
 
