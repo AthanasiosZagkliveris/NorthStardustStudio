@@ -1,4 +1,5 @@
 import { weeksOffWithHolidays, withPublicHolidayWeeks } from "../../../../framework/engine/capability/yearOff.ts";
+import { openChannelCard } from "../../tiles/openChannel.ts";
 import CardBody from "../../cards/CardBody.tsx";
 /**
  * THE EDITOR'S STATE: the writes, the folds, the reads of the other pages and the numbers worked out from them.
@@ -232,7 +233,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         const channel = segment?.channels.find(candidate => Object.values(candidate.actionIds).some(ids => ids.includes(actionId)));
         if (segment && channel) {
             const first = segment.channels.find(entry => entry.category === channel.category);
-            onOpenEngagement?.(["channel-" + channel.id, "channel-category-" + (first?.id ?? channel.id), "engagement-segment-" + segmentId]);
+            onOpenEngagement?.(["engagement-segment-" + segmentId]);
+            openChannelCard(segmentId, channel.id, first?.id ?? channel.id);
         }
     }
     const formatMoney = moneyFormatter(organisationCurrency ?? "");
@@ -255,7 +257,11 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
             const name = [channel.category, channel.name.trim() || "Unnamed channel"].filter(Boolean).join(" › ");
             return {
                 title: "Channel “" + name + "”" + (also.length > 0 ? ". Also serves: " + also.join(", ") : ""),
-                onClick: () => onOpenEngagement?.(["channel-" + channel.id, "channel-category-" + (first?.id ?? channel.id), "engagement-segment-" + segment.segmentId])
+                onClick: () => {
+                    // (Customer Engagement opened at the Segment, then the channel's card as every link to a channel opens it: openChannelCard.)
+                    onOpenEngagement?.(["engagement-segment-" + segment.segmentId]);
+                    openChannelCard(segment.segmentId, channel.id, first?.id ?? channel.id);
+                }
             };
         }
         return undefined;

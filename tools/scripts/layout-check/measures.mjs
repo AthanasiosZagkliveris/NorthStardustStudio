@@ -4799,15 +4799,26 @@ export function measureJourneyTableColumns() {
         if (!table.getClientRects().length || getComputedStyle(table).display !== "table") {
             continue;
         }
+        // (A column is as wide as its longest word, over all its cells; a name then fills its cell and wraps only where it must -- owner, 2026-12-16:
+        // "Studio / Shop" on three lines when each name was as narrow as its own longest word.)
+        const least = new Map();
+        const cells = [];
         for (const part of table.querySelectorAll("tbody :is(th, td)[data-col]:not([data-col=\"actions\"]) > :not(.stage-record-expenses)")) {
-            const width = part.getBoundingClientRect().width;
             const copy = part.cloneNode(true);
             copy.style.cssText = "position:absolute;visibility:hidden;width:min-content;max-width:none";
             part.parentElement.appendChild(copy);
-            const least = copy.getBoundingClientRect().width;
+            const word = copy.getBoundingClientRect().width;
             copy.remove();
-            if (width > least + 1) {
-                found.push({ rule: RULE, detail: (part.textContent ?? "").trim().slice(0, 40) + ": " + Math.round(width) + "px, its longest word " + Math.round(least) + "px" });
+            const column = part.parentElement.dataset.col;
+            least.set(column, Math.max(least.get(column) ?? 0, word));
+            cells.push({ part, column });
+        }
+        for (const { part, column } of cells) {
+            const cell = part.parentElement;
+            const style = getComputedStyle(cell);
+            const room = cell.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+            if (room > least.get(column) + 1) {
+                found.push({ rule: RULE, detail: (part.textContent ?? "").trim().slice(0, 40) + ": its column " + Math.round(room) + "px, its longest word " + Math.round(least.get(column)) + "px" });
             }
         }
     }
