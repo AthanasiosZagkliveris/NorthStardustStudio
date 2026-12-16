@@ -33,8 +33,7 @@ export const SECTIONS = {
         responsibilities: ["Every card this founder works on, as a Team member, or answers for, as its Responsible (marked). The list builds itself from those cards."],
         activities: [
             "Add activities directly or create them from resources marked Activity.",
-            "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.",
-            "Assign one responsible person to each activity."
+            "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier."
         ],
         partnerships: [
             "Add Partners & Suppliers directly or create them from Resources or Activities."
@@ -83,12 +82,12 @@ export const DELIVERY_HELP = {
     ],
     hours: [
         "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere.",
-        "The hours for delivering Offerings are worked out from them: less your Time Off, less the hours your ongoing activities take."
+        "The hours for delivering Offerings are worked out from them: less your Weeks Off, less the hours your ongoing activities take."
     ],
     // (The time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8.)
     timeOff: [
-        "The weeks a year you are away from work: holidays and public holidays. They come out of your working hours before anything else.",
-        "An employee's paid leave has a legal least, which a Staff card's Time Off never goes under; a founder sets their own."
+        "The weeks a year you are away from work, public holidays included. They come out of your working hours before anything else.",
+        "An employee's paid leave has a legal least, so a staff member's Weeks Off never go under it; a founder sets their own."
     ],
     period: ["The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."],
     mode: [
@@ -166,13 +165,13 @@ export function fullMonthLabel(label: string): string {
 
 /**
  * THE DELIVERY HOURS LINE (the time budget, T7; Questions 19 s4.9), under a Founder card's hours: "About 129 hours a month for delivery: 160 working, less
- * 17 Time Off, less 14 for activities." Only the parts there are.
+ * 17 for weeks off, less 14 for activities." Only the parts there are.
  */
 export function deliveryHoursLine(working: number, timeOff: string | undefined, activities: number, delivery: number): string {
     const weeks = Number.parseFloat(timeOff ?? "");
     const off = Number.isFinite(weeks) && weeks > 0 ? working * Math.min(52, weeks) / 52 : 0;
     const parts = [
-        ...(off > 0 ? ["less " + formatHours(off) + " Time Off"] : []),
+        ...(off > 0 ? ["less " + formatHours(off) + " for weeks off"] : []),
         ...(activities > 0 ? ["less " + formatHours(activities) + " for activities"] : [])
     ];
     return "About " + formatHours(delivery) + " hours a month for delivery" + (parts.length > 0 ? ": " + formatHours(working) + " working, " + parts.join(", ") : "") + ".";

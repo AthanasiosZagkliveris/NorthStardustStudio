@@ -11,7 +11,7 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { WEEKS_PER_MONTH, founderDeliveryHours, founderMonthlySalary, founderWorkingHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
 import { activityHoursByPerson, activityHoursOf, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
@@ -344,7 +344,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
 
-                    <CardBody parts={[{ field: "Time Off (weeks a year)", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
+                    <CardBody parts={[{ field: "Weeks Off", info: DELIVERY_HELP.timeOff, keyLabel: "time-off", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
                             limits={NUMBER_LIMITS.weeksYear}
@@ -392,7 +392,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             caption={founderLabel + "'s busiest month, " + monthName(month.index)}
                             start={{ words: "Working hours", value: shown(month.working) }}
                             steps={[
-                                ...(month.timeOff > 0 ? [{ words: "Time Off takes", value: shown(month.timeOff) }] : []),
+                                ...(month.timeOff > 0 ? [{ words: "Weeks off take", value: shown(month.timeOff) }] : []),
                                 ...(month.activities > 0 ? [{ words: "Activities take", value: shown(month.activities), info: onMonth }] : []),
                                 { words: "The expected sales use", value: shown(month.used) }
                             ]}
@@ -655,7 +655,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         // A card a Customer Channel made files itself: its Group is text where it is known.
         if (channelMade(scope, partner.id) && current) {
             return (
-                <CardBody parts={[{ field: "Group", side: true, info: partnerGroupHelp(scope, partner.category, partner.group) ? [partnerGroupHelp(scope, partner.category, partner.group)] : undefined, by: "business", control: <>
+                <CardBody parts={[{ field: "Group", side: true, info: partnerGroupInfo(scope, partner.category, partner.group, organisation.country), by: "business", control: <>
                     <span className="business-capability-static-value" title={current.label}>{current.label}</span>
                 </> }]} />
             );
@@ -664,7 +664,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             owner,
             label: "Group",
             allowNew: false,
-            info: partnerGroupHelp(scope, partner.category, partner.group) || undefined,
+            info: partnerGroupInfo(scope, partner.category, partner.group, organisation.country),
             key: partner.id + ":partner-group",
             options,
             value: current?.label ?? "",

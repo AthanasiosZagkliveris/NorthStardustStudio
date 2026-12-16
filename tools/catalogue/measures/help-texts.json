@@ -245,7 +245,7 @@
      ]
     }
    ],
-   "lines": 9,
+   "lines": 8,
    "points": 3,
    "w": 360,
    "chars": 126,
@@ -361,7 +361,7 @@
      ]
     }
    ],
-   "lines": 47,
+   "lines": 46,
    "points": 14,
    "w": 480,
    "chars": 1228,
@@ -893,7 +893,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 77,
    "points": 15,
    "w": 360,
    "chars": 1766,
@@ -1168,14 +1168,14 @@
   {
    "label": "Costs",
    "place": "tile dialog",
-   "text": "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.\nCost: Money the organisation needs to spend.\nThe running costs that serve one Offering alone are its own; the rest are shared by the founders' delivery hours each sale takes.\n\nThe costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan.",
+   "text": "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.\nCost: Money the organisation needs to spend.\nThe running costs that serve one Offering alone are its own; the rest are shared by the founders' and staff's delivery hours each sale takes.\n\nThe costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan.",
    "groups": [
     {
      "group": "app",
      "points": [
       "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.",
       "Cost: Money the organisation needs to spend.",
-      "The running costs that serve one Offering alone are its own; the rest are shared by the founders' delivery hours each sale takes."
+      "The running costs that serve one Offering alone are its own; the rest are shared by the founders' and staff's delivery hours each sale takes."
      ]
     },
     {
@@ -1185,10 +1185,10 @@
      ]
     }
    ],
-   "lines": 22,
+   "lines": 23,
    "points": 4,
    "w": 360,
-   "chars": 496,
+   "chars": 508,
    "scenes": [
     "Business System / Financials / tile financial-costs",
     "Business System / Financials / tile financial-costs / card 1",
@@ -1247,63 +1247,6 @@
    ]
   },
   {
-   "label": "Cash to break even",
-   "place": "tile dialog",
-   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,499, By Feb 2027.\nOperating: $16,611, Aug 2026 – Jul 2027.\nThe same figure is the Total Funding Need on the Funding tile, where the money that covers it is recorded.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
-      "Establishment: $9,499, By Feb 2027.",
-      "Operating: $16,611, Aug 2026 – Jul 2027.",
-      "The same figure is the Total Funding Need on the Funding tile, where the money that covers it is recorded."
-     ]
-    }
-   ],
-   "lines": 17,
-   "points": 4,
-   "w": 360,
-   "chars": 306,
-   "scenes": [
-    "Business System / Financials / tile financial-costs",
-    "Business System / Financials / tile financial-costs / card 1",
-    "Business System / Financials / tile financial-costs / card 2",
-    "Business System / Financials / tile financial-costs / card 3"
-   ]
-  },
-  {
-   "label": "Break even with a fair pay",
-   "place": "tile dialog",
-   "text": "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. The planned break even counts the pay as typed.\nThe adult minimum wage today: $16 an hour.\nIn force from 24 Jul 2009. Checked 14 Dec 2026.\nSource: (U.S. Department of Labor, 2026)",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. The planned break even counts the pay as typed.",
-      "The adult minimum wage today: $16 an hour.",
-      "In force from 24 Jul 2009. Checked 14 Dec 2026."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Source: (U.S. Department of Labor, 2026)"
-     ]
-    }
-   ],
-   "lines": 17,
-   "points": 4,
-   "w": 360,
-   "chars": 302,
-   "scenes": [
-    "Business System / Financials / tile financial-costs",
-    "Business System / Financials / tile financial-costs / card 1",
-    "Business System / Financials / tile financial-costs / card 2",
-    "Business System / Financials / tile financial-costs / card 3"
-   ]
-  },
-  {
    "label": "Launch costs by group",
    "place": "tile dialog",
    "text": "What is spent before the opening, by its nature: Startup Expense (one-time, written off), Pre-Operating Expense (time-dependent before the opening, written off) and CapEx (assets kept, depreciated). The largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart.\n\nBased on: each cost as a share of the whole, as a common-size statement reads (Dahlquist and Knight, 2022).",
@@ -1321,7 +1264,7 @@
      ]
     }
    ],
-   "lines": 19,
+   "lines": 18,
    "points": 2,
    "w": 360,
    "chars": 423,
@@ -1396,13 +1339,13 @@
   {
    "label": "Running costs shared",
    "place": "tile dialog",
-   "text": "The running costs a month, $5,347: $270 serve one Offering alone and are its own; the other $5,077 are shared.\nShared at $53 for each of the founders' 96 delivery hours available a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
+   "text": "The running costs a month, $5,347: $270 serve one Offering alone and are its own; the other $5,077 are shared.\nShared at $33 for each of the 154 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
    "groups": [
     {
      "group": "app",
      "points": [
       "The running costs a month, $5,347: $270 serve one Offering alone and are its own; the other $5,077 are shared.",
-      "Shared at $53 for each of the founders' 96 delivery hours available a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.",
+      "Shared at $33 for each of the 154 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1416,7 +1359,7 @@
    "lines": 23,
    "points": 4,
    "w": 360,
-   "chars": 477,
+   "chars": 486,
    "scenes": [
     "Business System / Financials / tile financial-costs",
     "Business System / Financials / tile financial-costs / card 1",
@@ -1449,12 +1392,12 @@
   {
    "label": "Take away its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 15 delivery hours a sale at the rate above, and its own $92 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
+   "text": "Its share: 24.61 delivery hours a sale at the rate above, and its own $92 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 15 delivery hours a sale at the rate above, and its own $92 a month over its sales.",
+      "Its share: 24.61 delivery hours a sale at the rate above, and its own $92 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     }
@@ -1462,7 +1405,7 @@
    "lines": 9,
    "points": 2,
    "w": 360,
-   "chars": 168,
+   "chars": 171,
    "scenes": [
     "Business System / Financials / tile financial-costs / card 1"
    ]
@@ -1470,12 +1413,12 @@
   {
    "label": "Take away its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 40 delivery hours a sale at the rate above, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
+   "text": "Its share: 65.62 delivery hours a sale at the rate above, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 40 delivery hours a sale at the rate above, and its own $93 a month over its sales.",
+      "Its share: 65.62 delivery hours a sale at the rate above, and its own $93 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     }
@@ -1483,7 +1426,7 @@
    "lines": 9,
    "points": 2,
    "w": 360,
-   "chars": 168,
+   "chars": 171,
    "scenes": [
     "Business System / Financials / tile financial-costs / card 2"
    ]
@@ -1491,12 +1434,12 @@
   {
    "label": "Take away its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 6 delivery hours a sale at the rate above, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
+   "text": "Its share: 9.84 delivery hours a sale at the rate above, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 6 delivery hours a sale at the rate above, and its own $85 a month over its sales.",
+      "Its share: 9.84 delivery hours a sale at the rate above, and its own $85 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     }
@@ -1504,7 +1447,7 @@
    "lines": 9,
    "points": 2,
    "w": 360,
-   "chars": 167,
+   "chars": 170,
    "scenes": [
     "Business System / Financials / tile financial-costs / card 3"
    ]
@@ -1531,6 +1474,30 @@
    "points": 7,
    "w": 360,
    "chars": 598,
+   "scenes": [
+    "Business System / Financials / tile financial-funding",
+    "Business System / Financials / tile financial-funding / card 1"
+   ]
+  },
+  {
+   "label": "Total Funding Need",
+   "place": "tile dialog",
+   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,499, By Feb 2027.\nOperating: $16,611, Aug 2026 – Jul 2027.\nThe money that covers it is recorded below, by where it comes from.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
+      "Establishment: $9,499, By Feb 2027.",
+      "Operating: $16,611, Aug 2026 – Jul 2027.",
+      "The money that covers it is recorded below, by where it comes from."
+     ]
+    }
+   ],
+   "lines": 15,
+   "points": 4,
+   "w": 360,
+   "chars": 267,
    "scenes": [
     "Business System / Financials / tile financial-funding",
     "Business System / Financials / tile financial-funding / card 1"
@@ -1604,7 +1571,7 @@
   {
    "label": "Loan repayments",
    "place": "tile dialog",
-   "text": "A lender checks that the business's own cash can repay the loan. This counts a year at a time from the break even month: the year's revenue, less its costs, against the repayments that year, every loan counted.\nTo cover them: more sales or a higher price, lower running costs, or a smaller loan over more years.\n\nThe repayments before break even come from the money raised, which Cash to break even counts.\n\nSource: (U.S. Small Business Administration, n.d.)\nSource: (Start Up Loans, n.d.)",
+   "text": "A lender checks that the business's own cash can repay the loan. This counts a year at a time from the break even month: the year's revenue, less its costs, against the repayments that year, every loan counted.\nTo cover them: more sales or a higher price, lower running costs, or a smaller loan over more years.\n\nThe repayments before break even come from the money raised, which the Total Funding Need counts.\n\nSource: (U.S. Small Business Administration, n.d.)\nSource: (Start Up Loans, n.d.)",
    "groups": [
     {
      "group": "app",
@@ -1616,7 +1583,7 @@
     {
      "group": "before",
      "points": [
-      "The repayments before break even come from the money raised, which Cash to break even counts."
+      "The repayments before break even come from the money raised, which the Total Funding Need counts."
      ]
     },
     {
@@ -1630,7 +1597,7 @@
    "lines": 25,
    "points": 5,
    "w": 360,
-   "chars": 489,
+   "chars": 493,
    "scenes": [
     "Business System / Financials / tile financial-funding",
     "Business System / Financials / tile financial-funding / card 1"
@@ -1841,7 +1808,7 @@
      ]
     }
    ],
-   "lines": 7,
+   "lines": 6,
    "points": 1,
    "w": 360,
    "chars": 140,
@@ -1963,10 +1930,116 @@
      ]
     }
    ],
-   "lines": 33,
+   "lines": 32,
    "points": 6,
    "w": 360,
    "chars": 685,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams",
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "Revenue a month",
+   "place": "tile dialog",
+   "text": "Every stream's revenue a month once its sales reach their normal level, as each Revenue Stream gives it.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Every stream's revenue a month once its sales reach their normal level, as each Revenue Stream gives it."
+     ]
+    }
+   ],
+   "lines": 5,
+   "points": 1,
+   "w": 360,
+   "chars": 104,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams",
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "Break even",
+   "place": "tile dialog",
+   "text": "The first month the revenue pays for all the costs, the founders' pay as typed.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The first month the revenue pays for all the costs, the founders' pay as typed."
+     ]
+    }
+   ],
+   "lines": 5,
+   "points": 1,
+   "w": 360,
+   "chars": 79,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams",
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "Break even with a fair pay",
+   "place": "tile dialog",
+   "text": "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. Break even counts the pay as typed.\nThe adult minimum wage today: $16 an hour.\nIn force from 24 Jul 2009. Checked 14 Dec 2026.\nSource: (U.S. Department of Labor, 2026)",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. Break even counts the pay as typed.",
+      "The adult minimum wage today: $16 an hour.",
+      "In force from 24 Jul 2009. Checked 14 Dec 2026."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Source: (U.S. Department of Labor, 2026)"
+     ]
+    }
+   ],
+   "lines": 16,
+   "points": 4,
+   "w": 360,
+   "chars": 290,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams",
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "Revenue by stream",
+   "place": "tile dialog",
+   "text": "Each stream's revenue a month at its normal level, as a share of the whole. The largest first.\n\nBased on: each figure as a share of the total, as a common-size statement reads (Dahlquist and Knight, 2022).",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Each stream's revenue a month at its normal level, as a share of the whole. The largest first."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Based on: each figure as a share of the total, as a common-size statement reads (Dahlquist and Knight, 2022)."
+     ]
+    }
+   ],
+   "lines": 9,
+   "points": 2,
+   "w": 360,
+   "chars": 205,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams",
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
@@ -2043,12 +2116,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $919: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $938: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $919: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $938: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2321,12 +2394,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $919, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $938, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $919, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $938, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.",
@@ -2379,12 +2452,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $3,962: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $4,013: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $3,962: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $4,013: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2439,12 +2512,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $3,962, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $4,013, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $3,962, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $4,013, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "A guide for the price you type, never a price the app sets."
@@ -2468,12 +2541,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $391: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $399: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $391: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $399: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2488,19 +2561,19 @@
   {
    "label": "Active Clients",
    "place": "floating card",
-   "text": "From this Offering's Sales Forecast on Foundation & Engagement: Other: estimated at 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Sales funnel: estimated at 0 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months.",
+   "text": "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months.",
    "groups": [
     {
      "group": "before",
      "points": [
-      "From this Offering's Sales Forecast on Foundation & Engagement: Other: estimated at 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Sales funnel: estimated at 0 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months."
+      "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months."
      ]
     }
    ],
-   "lines": 13,
+   "lines": 14,
    "points": 1,
    "w": 360,
-   "chars": 339,
+   "chars": 378,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 3"
    ]
@@ -2508,19 +2581,19 @@
   {
    "label": "Build-up",
    "place": "floating card",
-   "text": "From this Offering's Sales Forecast on Foundation & Engagement: Other: estimated at 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Sales funnel: estimated at 0 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months.",
+   "text": "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months.",
    "groups": [
     {
      "group": "before",
      "points": [
-      "From this Offering's Sales Forecast on Foundation & Engagement: Other: estimated at 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Sales funnel: estimated at 0 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months."
+      "From this Offering's Sales Forecast on Foundation & Engagement: After another Offering: of the 0.6 a month who buy the Offering before, 50% go on to this one: about 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months."
      ]
     }
    ],
-   "lines": 13,
+   "lines": 14,
    "points": 1,
    "w": 360,
-   "chars": 339,
+   "chars": 378,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 3"
    ]
@@ -2528,12 +2601,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $391, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nIt is charged again and again: compare it with what competitors charge for the same period.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $399, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nIt is charged again and again: compare it with what competitors charge for the same period.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $391, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $399, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
       "It is charged again and again: compare it with what competitors charge for the same period.",
       "A guide for the price you type, never a price the app sets."
@@ -2602,9 +2675,9 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1 / Customer Source 1: Sales funne",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2 / Customer Source 1: Other",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2 / Customer Source 1: After anoth",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3 / Customer Source 1: Other",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3 / Customer Source 1: After anoth",
     "Business System / Infrastructure / page",
     "Business System / Infrastructure / tile founders",
     "Business System / Infrastructure / tile resources",
@@ -2625,7 +2698,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
@@ -2760,7 +2833,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2795,7 +2868,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2830,7 +2903,7 @@
      ]
     }
    ],
-   "lines": 56,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -2865,7 +2938,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2900,7 +2973,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2935,7 +3008,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2970,7 +3043,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2997,32 +3070,30 @@
    "chars": 188,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
    ]
   },
   {
-   "label": "Action",
+   "label": "Actions per Journey Stage",
    "place": "floating card",
-   "text": "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.\nActions should explain enough to understand both what happens and why it happens.",
+   "text": "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.\nActions should explain enough to understand both what happens and why it happens.\nJourney Stage determines where in the customer journey the channel is relevant.\nDo not combine Purchase and Delivery. Payment and delivery may happen through completely different channels.",
    "groups": [
     {
      "group": "app",
      "points": [
       "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.",
-      "Actions should explain enough to understand both what happens and why it happens."
+      "Actions should explain enough to understand both what happens and why it happens.",
+      "Journey Stage determines where in the customer journey the channel is relevant.",
+      "Do not combine Purchase and Delivery. Payment and delivery may happen through completely different channels."
      ]
     }
    ],
-   "lines": 9,
-   "points": 2,
+   "lines": 18,
+   "points": 4,
    "w": 360,
-   "chars": 182,
+   "chars": 371,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
@@ -3057,12 +3128,42 @@
      ]
     }
    ],
-   "lines": 56,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5"
+   ]
+  },
+  {
+   "label": "Working Hours a Month",
+   "place": "floating card",
+   "text": "The hours each founder or member of staff gives this channel a month: posting, answering messages, running the stall.\nThey come out of that person's working hours, before the hours left for delivering Offerings, and count in the full cost of the Offerings it serves.\n\nLeave it empty where an activity in Infrastructure & Capability already holds this time, so it is counted once.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The hours each founder or member of staff gives this channel a month: posting, answering messages, running the stall.",
+      "They come out of that person's working hours, before the hours left for delivering Offerings, and count in the full cost of the Offerings it serves."
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "Leave it empty where an activity in Infrastructure & Capability already holds this time, so it is counted once."
+     ]
+    }
+   ],
+   "lines": 17,
+   "points": 3,
+   "w": 360,
+   "chars": 379,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
    ]
   },
   {
@@ -3092,7 +3193,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3127,7 +3228,7 @@
      ]
     }
    ],
-   "lines": 56,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -3162,7 +3263,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3197,7 +3298,7 @@
      ]
     }
    ],
-   "lines": 56,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -3232,7 +3333,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3267,7 +3368,7 @@
      ]
     }
    ],
-   "lines": 79,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3784,7 +3885,7 @@
      ]
     }
    ],
-   "lines": 12,
+   "lines": 11,
    "points": 2,
    "w": 360,
    "chars": 251,
@@ -4460,7 +4561,7 @@
      ]
     }
    ],
-   "lines": 12,
+   "lines": 11,
    "points": 3,
    "w": 360,
    "chars": 228,
@@ -5106,7 +5207,7 @@
      ]
     }
    ],
-   "lines": 30,
+   "lines": 31,
    "points": 11,
    "w": 360,
    "chars": 528,
@@ -5155,7 +5256,7 @@
      ]
     }
    ],
-   "lines": 6,
+   "lines": 5,
    "points": 2,
    "w": 360,
    "chars": 70,
@@ -5182,7 +5283,7 @@
      ]
     }
    ],
-   "lines": 7,
+   "lines": 6,
    "points": 2,
    "w": 360,
    "chars": 79,
@@ -5638,7 +5739,7 @@
      ]
     }
    ],
-   "lines": 24,
+   "lines": 23,
    "points": 7,
    "w": 360,
    "chars": 412,
@@ -5673,7 +5774,7 @@
      ]
     }
    ],
-   "lines": 20,
+   "lines": 19,
    "points": 6,
    "w": 360,
    "chars": 365,
@@ -5711,9 +5812,9 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1 / Customer Source 1: Sales funne",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2 / Customer Source 1: Other",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2 / Customer Source 1: After anoth",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3 / Customer Source 1: Other"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3 / Customer Source 1: After anoth"
    ]
   },
   {
@@ -6436,7 +6537,7 @@
      ]
     }
    ],
-   "lines": 9,
+   "lines": 7,
    "points": 3,
    "w": 360,
    "chars": 144,
@@ -6610,7 +6711,7 @@
      ]
     }
    ],
-   "lines": 11,
+   "lines": 10,
    "points": 3,
    "w": 360,
    "chars": 210,
@@ -6689,7 +6790,7 @@
      ]
     }
    ],
-   "lines": 17,
+   "lines": 16,
    "points": 3,
    "w": 360,
    "chars": 343,
@@ -6714,7 +6815,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
@@ -6809,7 +6910,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
@@ -6888,7 +6989,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
     "Business System / Infrastructure / tile activities",
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
@@ -6923,36 +7024,59 @@
    "chars": 241,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
    ]
   },
   {
-   "label": "Team",
+   "label": "Team & Hours in All",
    "place": "floating card",
-   "text": "Who does this work: founders, staff, partners or suppliers.",
+   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nThey come out of that person's working hours, before the hours left for delivering Offerings.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Who does this work: founders, staff, partners or suppliers."
+      "Who does this work: founders, staff, partners or suppliers.",
+      "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
+      "They come out of that person's working hours, before the hours left for delivering Offerings."
      ]
     }
    ],
-   "lines": 3,
-   "points": 1,
+   "lines": 13,
+   "points": 3,
    "w": 360,
-   "chars": 59,
+   "chars": 279,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
     "Business System / Infrastructure / tile completed / card 1",
     "Business System / Infrastructure / tile completed / card 2"
+   ]
+  },
+  {
+   "label": "Team & Hours a Month",
+   "place": "floating card",
+   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nThey come out of that person's working hours, before the hours left for delivering Offerings.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Who does this work: founders, staff, partners or suppliers.",
+      "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
+      "They come out of that person's working hours, before the hours left for delivering Offerings."
+     ]
+    }
+   ],
+   "lines": 13,
+   "points": 3,
+   "w": 360,
+   "chars": 279,
+   "scenes": [
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p"
    ]
   },
   {
@@ -7281,6 +7405,46 @@
    ]
   },
   {
+   "label": "Delivering it",
+   "place": "floating card",
+   "text": "Jordan Ellis: 23 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Jordan Ellis: 23 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 22,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 1"
+   ]
+  },
+  {
+   "label": "Its share of the shared activities adds",
+   "place": "floating card",
+   "text": "Jordan Ellis: 14 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Jordan Ellis: 14 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 22,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 1"
+   ]
+  },
+  {
    "label": "Limited by",
    "place": "floating card",
    "text": "Founders' hours: about 6 a month.\nFormula: Sales a month it allows = What it can give a month ÷ What one sale uses\nEach resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.\n\nUse the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.\n\nBased on: (ACCA, 2018)",
@@ -7352,6 +7516,46 @@
    "points": 2,
    "w": 360,
    "chars": 110,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 2"
+   ]
+  },
+  {
+   "label": "Delivering it",
+   "place": "floating card",
+   "text": "Jordan Ellis: 24 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Jordan Ellis: 24 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 22,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 2"
+   ]
+  },
+  {
+   "label": "Its share of the shared activities adds",
+   "place": "floating card",
+   "text": "Jordan Ellis: 15 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Jordan Ellis: 15 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 22,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 2"
    ]
@@ -7476,14 +7680,54 @@
    ]
   },
   {
-   "label": "Limited by",
+   "label": "Delivering it",
    "place": "floating card",
-   "text": "Founders' hours: about 16 clients.\nFormula: Sales a month it allows = What it can give a month ÷ What one sale uses\nEach resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.\n\nUse the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.\n\nBased on: (ACCA, 2018)",
+   "text": "Jordan Ellis: 30 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Founders' hours: about 16 clients.",
+      "Jordan Ellis: 30 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 22,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 3"
+   ]
+  },
+  {
+   "label": "Its share of the shared activities adds",
+   "place": "floating card",
+   "text": "Jordan Ellis: 19 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Jordan Ellis: 19 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 22,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 3"
+   ]
+  },
+  {
+   "label": "Limited by",
+   "place": "floating card",
+   "text": "Founders' hours: about 17 clients.\nFormula: Sales a month it allows = What it can give a month ÷ What one sale uses\nEach resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.\n\nUse the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.\n\nBased on: (ACCA, 2018)",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Founders' hours: about 17 clients.",
       "Formula: Sales a month it allows = What it can give a month ÷ What one sale uses",
       "Each resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering."
      ]
@@ -7532,19 +7776,19 @@
   {
    "label": "Frequency",
    "place": "tile dialog",
-   "text": "The period of the salary and of both hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12.",
+   "text": "The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The period of the salary and of both hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."
+      "The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."
      ]
     }
    ],
    "lines": 10,
    "points": 1,
    "w": 360,
-   "chars": 236,
+   "chars": 240,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
@@ -7552,39 +7796,68 @@
   {
    "label": "Working Hours",
    "place": "tile dialog",
-   "text": "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere.",
+   "text": "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere.\n\nThe hours for delivering Offerings are worked out from them: less your Weeks Off, less the hours your ongoing activities take.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere."
      ]
+    },
+    {
+     "group": "before",
+     "points": [
+      "The hours for delivering Offerings are worked out from them: less your Weeks Off, less the hours your ongoing activities take."
+     ]
     }
    ],
-   "lines": 5,
-   "points": 1,
+   "lines": 11,
+   "points": 2,
    "w": 360,
-   "chars": 103,
+   "chars": 231,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
   },
   {
-   "label": "Delivery Hours",
+   "label": "Weeks Off",
    "place": "tile dialog",
-   "text": "Of those, the hours you can give to delivering Offerings. Selling, admin, learning and holidays take the rest, often 30 to 50% for a founder.",
+   "text": "The weeks a year you are away from work, public holidays included. They come out of your working hours before anything else.\nAn employee's paid leave has a legal least, so a staff member's Weeks Off never go under it; a founder sets their own.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Of those, the hours you can give to delivering Offerings. Selling, admin, learning and holidays take the rest, often 30 to 50% for a founder."
+      "The weeks a year you are away from work, public holidays included. They come out of your working hours before anything else.",
+      "An employee's paid leave has a legal least, so a staff member's Weeks Off never go under it; a founder sets their own."
      ]
     }
    ],
-   "lines": 6,
-   "points": 1,
+   "lines": 11,
+   "points": 2,
    "w": 360,
-   "chars": 141,
+   "chars": 243,
+   "scenes": [
+    "Business System / Infrastructure / tile founders"
+   ]
+  },
+  {
+   "label": "Activities take",
+   "place": "tile dialog",
+   "text": "Discovery calls, proposals and admin: 33 hours\nLinkedIn: 10 hours\nNewsletter: 6 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Discovery calls, proposals and admin: 33 hours",
+      "LinkedIn: 10 hours",
+      "Newsletter: 6 hours"
+     ]
+    }
+   ],
+   "lines": 7,
+   "points": 3,
+   "w": 360,
+   "chars": 85,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
@@ -7748,7 +8021,7 @@
      ]
     }
    ],
-   "lines": 39,
+   "lines": 37,
    "points": 5,
    "w": 360,
    "chars": 860,
@@ -8252,6 +8525,65 @@
    ]
   },
   {
+   "label": "Hours a month they can give",
+   "place": "floating card",
+   "text": "The hours they can give to delivering Offerings a month. Their part of each sale, on the Delivery card, is counted against them from their start date, and their hours share the running costs with the founders'.\n\nLeave out an apprentice's off-the-job training: paid working time, at least 187 hours over an apprenticeship, that delivers no sales. Their holidays go under Time Off, below.\n\nBased on: the apprenticeship off-the-job training guidance (Department for Education, 2025).",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The hours they can give to delivering Offerings a month. Their part of each sale, on the Delivery card, is counted against them from their start date, and their hours share the running costs with the founders'."
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "Leave out an apprentice's off-the-job training: paid working time, at least 187 hours over an apprenticeship, that delivers no sales. Their holidays go under Time Off, below."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Based on: the apprenticeship off-the-job training guidance (Department for Education, 2025)."
+     ]
+    }
+   ],
+   "lines": 21,
+   "points": 3,
+   "w": 360,
+   "chars": 480,
+   "scenes": [
+    "Business System / Infrastructure / tile resources / card 7"
+   ]
+  },
+  {
+   "label": "Weeks Off",
+   "place": "floating card",
+   "text": "The weeks a year they are away from work, public holidays included. They come out of their working hours before anything else.\nNo federal law requires paid vacation or paid public holidays: they are agreed with each employee.\nSource: (U.S. Department of Labor, 2026)",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The weeks a year they are away from work, public holidays included. They come out of their working hours before anything else.",
+      "No federal law requires paid vacation or paid public holidays: they are agreed with each employee."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Source: (U.S. Department of Labor, 2026)"
+     ]
+    }
+   ],
+   "lines": 15,
+   "points": 3,
+   "w": 360,
+   "chars": 266,
+   "scenes": [
+    "Business System / Infrastructure / tile resources / card 7"
+   ]
+  },
+  {
    "label": "Documents & Rights",
    "place": "tile dialog",
    "text": "Insurances: Policies that cover the company's liability, premises and people, e.g. Public liability, Cyber, Key person, Directors and officers.\nLicences: Paid permissions: the right to use another's work and permits from authorities, e.g. Stock photo licence, Typeface rights, Image library, Staff parking permit.\nCertificates: Certificates and inspections of the premises and the team, e.g. Gas safety certificate, Fire-risk assessment, First-aid award, Energy rating.\nTickets & Trip Costs: The fares and stops of trips that serve the whole company, e.g. Conference train fare, Hotel for a seminar, Airport taxi, Car park.",
@@ -8370,7 +8702,7 @@
      ]
     }
    ],
-   "lines": 14,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 299,
@@ -9671,7 +10003,7 @@
      ]
     }
    ],
-   "lines": 19,
+   "lines": 17,
    "points": 3,
    "w": 360,
    "chars": 344,
@@ -9798,7 +10130,7 @@
      ]
     }
    ],
-   "lines": 35,
+   "lines": 34,
    "points": 3,
    "w": 360,
    "chars": 829,
@@ -9927,7 +10259,7 @@
      ]
     }
    ],
-   "lines": 10,
+   "lines": 8,
    "points": 1,
    "w": 360,
    "chars": 231,

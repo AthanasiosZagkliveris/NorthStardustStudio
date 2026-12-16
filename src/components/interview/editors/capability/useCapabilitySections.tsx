@@ -7,7 +7,7 @@ import TickField from "../../../controls/TickField.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { ReactNode } from "react";
-import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { costText } from "../../../../framework/engine/export/ExportRenderers.ts";
 import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
@@ -22,15 +22,13 @@ import CardNameInput from "../../cards/CardNameInput.tsx";
 import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
-import { hoursText, SECTIONS, DELIVERY_HELP, ACTIVITY_HOURS_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
+import { hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../../cards/CardBody.tsx";
-import NumberCell from "../../../controls/NumberCell.tsx";
-import { NUMBER_LIMITS, limitedNumberText } from "../../../controls/numberInput.ts";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards> & ReturnType<typeof useCapabilityActivityAndDelivery>;
@@ -510,7 +508,8 @@ export function useCapabilitySections(earlier: Earlier) {
                             ...staffOf(scope).map(slot => [slot.id, { noun: "Staff", open: () => openPair(activity.id, slot.id) }] as const),
                             ...[...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(partner => [partner.id, { noun: partnerNoun(partner.category), open: () => openPair(activity.id, partner.id) }] as const)
                         ]),
-                        frozen ? undefined : (kind, rows, position) => newTeamCard(scope, activity.id, activity.offeringIds, kind, rows, position)
+                        frozen ? undefined : (kind, rows, position) => newTeamCard(scope, activity.id, activity.offeringIds, kind, rows, position),
+                        { values: activity.hours ?? {}, inAll: !!activity.endDate, onChange: (next) => onActivity({ hours: next }) }
                     )}
 
                 </div>
@@ -521,35 +520,6 @@ export function useCapabilitySections(earlier: Earlier) {
                 {performerCosts(scope, activity)}
 
                 </> }] },
-                /* (THE HOURS IT TAKES, by person (the time budget, T1; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.7): the Delivery card's "Working Hours per
-                    Unit, by person" layout, one row a person of its Team; a month while it has no end date, in all when it has one.) */
-                activity.performerIds.some(id => id !== "") && { section: "team", parts: [{ shared: (
-                    <CardBody parts={[{ field: activity.endDate ? "Working Hours in All, by person" : "Working Hours a Month, by person", by: "business", info: ACTIVITY_HOURS_HELP, control: (
-                        <div className="delivery-effort">
-                            <div className="delivery-people">
-                                {activity.performerIds.filter(id => id !== "").map(personId => {
-                                    const label = who.find(choice => choice.id === personId)?.label ?? "Unnamed";
-                                    const limits = activity.endDate ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
-                                    const value = activity.hours?.[personId] ?? "";
-                                    return (
-                                        <div className="delivery-person" key={personId}>
-                                            <span className="delivery-person-name" title={label}>{label}</span>
-                                            <NumberCell
-                                                limits={limits}
-                                                className="delivery-number delivery-person-hours"
-                                                aria-label={"Activity " + number + " hours of " + label}
-                                                placeholder="0"
-                                                disabled={frozen || disabled}
-                                                value={value}
-                                                onChange={(event) => onActivity({ hours: { ...(activity.hours ?? {}), [personId]: limitedNumberText(event.target.value, value, limits) } })}
-                                            />
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    ) }]} />
-                ) }] },
                 /* (The Resources stand in the Team & Responsibilities section, one band with the Team and the Responsible: owner, 2026-11-19 00:20
                     UTC+2, "Team, Resources and Responsible should be a section".) */
                 { section: "team", parts: [{ shared: <>
@@ -966,7 +936,7 @@ export function useCapabilitySections(earlier: Earlier) {
                 const add = partnerAddIn(scope, id);
                 const view = categoryView(id, label, boxes(list), () => <CardBoxes label={label} what={partnerNoun(id)} items={boxes(list)} add={add} />, add);
                 // (Partners and Suppliers: the groups of the category in this place, with their texts.)
-                return id === "partners" || id === "suppliers" ? { ...view, info: categoryInfo(label, groupHelpPoints(BUSINESS_PARTNER_GROUPS[scope][id].filter(group => !partnerGroupHidden(group.id)))) } : view;
+                return id === "partners" || id === "suppliers" ? { ...view, info: categoryInfo(label, [PARTNER_KIND_RULE[id], ...groupHelpPoints(BUSINESS_PARTNER_GROUPS[scope][id].filter(group => !partnerGroupHidden(group.id)))]) } : view;
             }),
             ...(scope === "offering" && every.some(made)
                 ? [categoryView("channel", "Channel", boxes(every.filter(made)), () => <CardBoxes label="Channel" what="Partner" items={boxes(every.filter(made))} />, undefined, true)]

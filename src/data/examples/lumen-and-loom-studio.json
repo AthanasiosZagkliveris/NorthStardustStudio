@@ -4680,7 +4680,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-3fhkh0cm": "4"
+                      "founder-3fhkh0cm": "4",
+                      "professional-lawyer": "3"
                     }
                   },
                   {
@@ -4708,7 +4709,8 @@
                     ],
                     "performerPeople": {},
                     "hours": {
-                      "founder-3fhkh0cm": "8"
+                      "founder-3fhkh0cm": "8",
+                      "professional-accountant": "4"
                     }
                   },
                   {
@@ -4731,7 +4733,8 @@
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-3fhkh0cm": "8"
+                      "founder-3fhkh0cm": "8",
+                      "professional-accountant": "5"
                     }
                   },
                   {
@@ -4811,8 +4814,8 @@
                 "madeBy": "",
                 "startDate": "2025-04-01",
                 "endDate": "",
-                "name": "Accountant",
-                "description": "Hale & Co Accountants: the monthly bookkeeping review, VAT returns, payroll for the three directors, and the year-end accounts and Company Tax Return.",
+                "name": "Accountant – Hale & Co",
+                "description": "The monthly bookkeeping review, VAT returns, payroll for the three directors, and the year-end accounts and Company Tax Return.",
                 "responsibleId": "founder-3fhkh0cm",
                 "cost": {
                   "price": "150",
@@ -4878,8 +4881,8 @@
                 "madeBy": "",
                 "startDate": "2025-04-01",
                 "endDate": "",
-                "name": "Hackney Wick Maker Yard",
-                "description": "The landlord of the unit: about 450 sq ft at about £33 a sq ft a year (Hackney Wick asks £31–£53), £1,250 a month, with the service charge for the shared yard and a deposit of three months' rent.\nThe landlord.",
+                "name": "Landlord – Maker Yard",
+                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year (Hackney Wick asks £31–£53), £1,250 a month, with the service charge for the shared yard and a deposit of three months' rent.",
                 "responsibleId": "founder-3fhkh0cm",
                 "cost": {
                   "price": "1250",
@@ -4910,8 +4913,8 @@
                 "madeBy": "resource-lm-fitout",
                 "startDate": "2025-04-01",
                 "endDate": "",
-                "name": "Hackney Sparks",
-                "description": "Electrician: wiring for the shop-front lighting and the sockets at the looms, installed with the studio fit-out.",
+                "name": "Electrician – Sparks",
+                "description": "Hackney Sparks: wiring for the shop-front lighting and the sockets at the looms, installed with the studio fit-out.",
                 "responsibleId": "founder-3fhkh0cm",
                 "cost": {
                   "price": "300",
@@ -6171,7 +6174,8 @@
                     "partner-3w37yf3a": "1"
                   },
                   "hours": {
-                    "founder-3aux8uyh": "10"
+                    "founder-3aux8uyh": "10",
+                    "partner-3w37yf3a": "4"
                   }
                 },
                 {
@@ -6352,7 +6356,8 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "24",
-                    "founder-3fhkh0cm": "12"
+                    "founder-3fhkh0cm": "12",
+                    "partner-agzed3mh": "12"
                   }
                 },
                 {
@@ -6468,8 +6473,8 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Freelance weaving tutor",
-                  "description": "Covers the 4-week evening course when Maya is on commissions. £23.50 an hour; a three-hour workshop for eight takes about 0.8 of an hour of the tutor's time (the Delivery card), 0.1 of an hour, £2.35, each participant.",
+                  "name": "Weaving tutor",
+                  "description": "A freelance tutor: covers the 4-week evening course when Maya is on commissions. £23.50 an hour; a three-hour workshop for eight takes about 0.8 of an hour of the tutor's time (the Delivery card), 0.1 of an hour, £2.35, each participant.",
                   "responsibleId": "founder-3aux8uyh",
                   "cost": {
                     "price": "23.5",
@@ -6502,8 +6507,8 @@
                   "madeBy": "resource-etzbztap",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "FlameGuard Finishing",
-                  "description": "Flame-retardant treatment to BS 5852 Crib 5, with the water-soak, and its certificate for hospitality orders: about £11.30 a metre treated, £121 at least; a typical commission needs about 12 metres.\nTottenham.",
+                  "name": "Finisher – FlameGuard",
+                  "description": "FlameGuard Finishing: flame-retardant treatment to BS 5852 Crib 5, with the water-soak, and its certificate for hospitality orders: about £11.30 a metre treated, £121 at least; a typical commission needs about 12 metres.\nTottenham.",
                   "responsibleId": "founder-3fhkh0cm",
                   "cost": {
                     "price": "11.3",
@@ -6536,7 +6541,7 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "DPD Local (courier)",
+                  "name": "Courier – DPD Local",
                   "description": "Tracked next-day UK delivery for every homeware order. One parcel per order, whatever it holds.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
@@ -6570,8 +6575,8 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Royal Mail Tracked 48",
-                  "description": "Tracked delivery for trade re-orders and swatch sample boxes; one parcel per order.",
+                  "name": "Courier – Royal Mail",
+                  "description": "Royal Mail Tracked 48: tracked delivery for trade re-orders and swatch sample boxes; one parcel per order.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "6.2",
@@ -6608,7 +6613,7 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Shopify Payments",
+                  "name": "Card fees – Shopify Payments",
                   "description": "Card payments online: Shopify Payments charges 2.0% + 25p an order, about £2.15 on a £95 order. The rates come from the Channel Fee Table.",
                   "responsibleId": "founder-3fhkh0cm",
                   "cost": {
@@ -6647,7 +6652,7 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "SumUp in-person card fees",
+                  "name": "Card fees – SumUp",
                   "description": "SumUp’s in-person rate of 1.69%: about £2.10 on a £125 market or open-day sale.",
                   "responsibleId": "founder-3fhkh0cm",
                   "cost": {

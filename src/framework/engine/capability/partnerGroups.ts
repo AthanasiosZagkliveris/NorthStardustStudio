@@ -1,6 +1,7 @@
 /**
  * Split out of AnswerBusinessCapability.ts (2026-11-11, the folder report's item 6); that file re-exports what is exported here.
  */
+import { SOURCES, type Source } from "../Sources.ts";
 import { type BusinessCategoryValue } from "./types.ts";
 
 /** The two types of card in Partners & Suppliers; each type's groups (BUSINESS_PARTNER_GROUPS) play the part of categories. */
@@ -62,6 +63,49 @@ export const FOUNDERS_OWNERS_HELP = "Owners who work in the company and draw pay
 export function groupHelpPoints(groups: readonly { label: string; help: string }[]): (string | { title: string; text: string })[] {
     const usable = groups.filter(group => group.help.length > 0);
     return usable.length === 1 ? [usable[0].help] : usable.map(group => ({ title: group.label, text: group.help }));
+}
+
+/**
+ * WHICH OF THE TWO A CARD IS (owner, 2026-12-16 08:27 UTC+2, F1 of "Freelancers: Partner or Supplier"; Specifications 3.4 s5): how the relationship pays
+ * decides. The first point of the Partners' and the Suppliers' "i", and of a card's Group "i".
+ */
+export const PARTNER_KIND_RULE: Record<"partners" | "suppliers", string> = {
+    partners: "They share the result with you: a cut of the sales they bring or make, or work towards a shared aim with no price.",
+    suppliers: "You pay them a price for goods or work: by the hour, day, job or item. A freelancer you pay for work is a supplier."
+};
+
+/**
+ * THE SUPPLIER GROUPS WHOSE PEOPLE DO PART OF THE JOB (F2): their "i" says when the law may treat such a supplier as staff, and links the official status test
+ * of the Organisation's country (EMPLOYMENT_STATUS_SOURCES).
+ */
+const STATUS_TEST_GROUPS: readonly string[] = ["contractors-advisers", "creative-it-services", "technical-support"];
+
+const STAFF_STATUS_LINE = "If you set their hours, place and way of working, give them the tools and they do the work themselves, the law may treat them as staff: add them as Staff instead.";
+
+/** Each country's official test of employee or in business (Specifications 3.4 s5). */
+const EMPLOYMENT_STATUS_SOURCES: Readonly<Record<string, Source>> = {
+    GB: SOURCES.ukEmploymentStatus,
+    IE: SOURCES.ieEmploymentStatus,
+    US: SOURCES.usContractorStatus,
+    CA: SOURCES.caEmploymentStatus,
+    AU: SOURCES.auContractorStatus,
+    NZ: SOURCES.nzContractorStatus
+};
+
+/**
+ * A partner or supplier card's Group "i" (F1, F2): which of the two it is, the group's own text, and, for a supplier group that does part of the job, when it is
+ * really staff, with the country's status test as its source. Empty with no type.
+ */
+export function partnerGroupInfo(place: "infrastructure" | "offering", type: string | undefined, group: string, country: string): (string | { title: string; source: Source })[] {
+    if (type !== "partners" && type !== "suppliers") return [];
+    const help = partnerGroupHelp(place, type, group);
+    const status = type === "suppliers" && STATUS_TEST_GROUPS.includes(group);
+    const source = status ? EMPLOYMENT_STATUS_SOURCES[country] : undefined;
+    return [
+        PARTNER_KIND_RULE[type],
+        ...(help ? [status ? help + " " + STAFF_STATUS_LINE : help] : status ? [STAFF_STATUS_LINE] : []),
+        ...(source ? [{ title: "Source", source }] : [])
+    ];
 }
 
 /** The help text ("i") of a partner or supplier group, "" for none (no group, or an older answer's). */
