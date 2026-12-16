@@ -675,6 +675,16 @@
 
 }
 
+:is(.business-capability-slot, .business-founder-open) .business-foundation-field.optional-field-inline:has(> .optional-field-body :is(input:not([type="checkbox"], [type="radio"]), .option-picker, .date-cell)) > .optional-field-head > .info-note {
+
+    /* (Its "i" comes down with its words: the words' own line, the "i" centred in it (an activity's Resources "i", 2026-12-16, Interface 9 s3.7; probe "an i on
+       its words' centre line").) */
+    height: 1lh;
+    align-items: center;
+    margin-block: calc((var(--control-square) - 1lh) / 2) 0;
+
+}
+
 /* (The head lays its tick from its top, so that margin is the only thing that brings it down: an activity's Resources head is as tall as its dropdown and
    centred its tick as well, and the two together put the words 5px under the dropdown's centre line (owner, 2026-12-12: "Why the alignment is broken?").) */
 :is(.business-capability-slot, .business-founder-open) .business-foundation-field.optional-field-inline:has(> .optional-field-body :is(input:not([type="checkbox"], [type="radio"]), .option-picker, .date-cell)) > .optional-field-head {
