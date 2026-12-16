@@ -1493,6 +1493,35 @@ export function measurePhoneRails() {
 }
 
 
+/** A FOOT BAND TAKES THE TAP ON ITS GROUND (WCAG 2.2, 2.5.8; Design 2 s4, "The phone rail"): where a layer's rail is the band across the window's foot (an
+ *  upright phone, a tablet held upright), the band is drawn over the layer's foot, so a tap on its ground lands on the band, never on what scrolled under it
+ *  (nightly issues 507 and 513: the SWOT's "i" at 768 hidden under the band took the tap). Read on the band's top strip, clear of its dots and arrows. */
+export function measureFootBandTakesTap() {
+    const out = [];
+    const rule = "a foot band takes the tap on its ground";
+    for (const band of document.querySelectorAll(".carousel-rail.carousel-rail-tab")) {
+        const r = band.getBoundingClientRect();
+        if (!band.getClientRects().length || getComputedStyle(band).position !== "fixed" || r.width < window.innerWidth * 0.9 || r.bottom < window.innerHeight - 2) {
+            continue;
+        }
+        // (A band under a higher layer -- the Roadmap turned over its Strategic Period -- is not the band shown: its own dot takes no tap there.)
+        const dot = band.querySelector(".bullet-rail-dot")?.getBoundingClientRect();
+        if (!dot || !band.contains(document.elementFromPoint((dot.left + dot.right) / 2, (dot.top + dot.bottom) / 2))) {
+            continue;
+        }
+        const y = r.top + 3;
+        for (const share of [0.3, 0.5, 0.7]) {
+            const x = r.left + r.width * share;
+            const hit = document.elementFromPoint(x, y);
+            if (hit && !band.contains(hit) && !hit.closest(".carousel-arrow, .page-arrow, .back-button, .carousel-rail-back")) {
+                out.push({ rule, detail: "a tap at " + Math.round(x) + ", " + Math.round(y) + " on the band lands on " + (hit.getAttribute("aria-label") || hit.className || hit.tagName) });
+                break;
+            }
+        }
+    }
+    return out;
+}
+
 /** THE PHONE RAIL, ONE PART (Design 2 s4, "The phone rail"; owner, 2026-12-08: "It should consist of 2 arrows and at least 2 bullets. The arrows should fit in the mobile,
  *  be in a fixed place, having the proper margins. The bullets should have minimum gap between them and the arrows, and spread equally in the dedicated space. Arrows
  *  and bullets should be align."; "Always, you should check the alignment and intersection between components, and fields."): the rail the person sees -- the

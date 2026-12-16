@@ -1326,6 +1326,11 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         border: 0;
         border-radius: 0;
 
+        /* (THE BAND TAKES THE TAP ON ITS GROUND (WCAG 2.2, 2.5.8): drawn over the layer's foot, it hid a scrolled "i" and a rating under its ground and let the
+           tap through to them -- nightly issues 507 and 513, the SWOT's "How could these changes affect you?" at 768. Only the dots took a tap; the layer under the
+           band still scrolls, the band being inside it. Walk row `foot-band-takes-tap`.) */
+        pointer-events: auto;
+
     }
 
     .carousel-rail .bullet-rail-list,
