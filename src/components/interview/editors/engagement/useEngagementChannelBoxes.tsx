@@ -496,12 +496,9 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                 <th scope="col" className="business-channel-th-action">
                                     {sub !== undefined && (
                                         <span className="business-foundation-label-info business-channel-th-actions-per-stage">
-                                            <InfoText text="Actions">
-                                                <InfoNote label="Action" points={SECTIONS.channels.actions} fullList />
-                                            </InfoText>
-                                            {" per "}
-                                            <InfoText text="Journey Stage">
-                                                <InfoNote label="Journey Stage" points={SECTIONS.channels.stages} fullList />
+                                            {/* (One label, one "i": B6, approved 2026-12-15, Business System spec 02-channels "Channel expenses (as built)"; the actions' help, then the stages'.) */}
+                                            <InfoText text="Actions per Journey Stage">
+                                                <InfoNote label="Actions per Journey Stage" points={[...SECTIONS.channels.actions, ...SECTIONS.channels.stages]} fullList />
                                             </InfoText>
                                         </span>
                                     )}
@@ -997,9 +994,10 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                             <BusinessTicks
                                                                 name={"Offerings of Subchannel " + number}
                                                                 disabled={disabled}
+                                                                // (While "All Offerings" is ticked, the Offerings under it are hidden; unticking it shows them, the first ticked: B5, approved 2026-12-15.)
                                                                 options={[
                                                                     { id: BUSINESS_CHANNEL_ALL_OFFERINGS, label: ALL_OFFERINGS_LABEL, blocked: takenByOthers.size > 0 ? TAKEN_NOTE : undefined },
-                                                                    ...offeringOptions.map(option => ({ id: option.id, label: option.label, blocked: takenByOthers.has(option.id) ? TAKEN_NOTE : undefined }))
+                                                                    ...(carriesAll || (offeringOptions.length > 0 && offeringOptions.every(option => channel.offerings.includes(option.id))) ? [] : offeringOptions.map(option => ({ id: option.id, label: option.label, blocked: takenByOthers.has(option.id) ? TAKEN_NOTE : undefined })))
                                                                 ]}
                                                                 // ("All Offerings" is ticked whenever every Offering is: carried as all, or each one ticked.)
                                                                 chosen={carriesAll || (offeringOptions.length > 0 && offeringOptions.every(option => channel.offerings.includes(option.id))) ? [BUSINESS_CHANNEL_ALL_OFFERINGS, ...offeringOptions.map(option => option.id)] : channel.offerings}

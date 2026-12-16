@@ -89,7 +89,7 @@ describe("a channel's resources, in its cell", () => {
         expect(slot.offeringIds).toEqual([]);
         expect(saved.capability.resources.digital ?? []).toHaveLength(0);
         expect(saved.engagement.channelResources[0].resourceId).toBe(slot.id);
-        expect(document.querySelector(".business-channel-resource-summary")?.textContent).toBe("No cost yetno actions");
+        expect(document.querySelector(".business-channel-resource-summary")?.textContent).toBe("No cost yetNo actions");
     });
 
     it("links an action by \"#\", shows it as a chip, and serves the other channel through it", () => {
@@ -104,7 +104,8 @@ describe("a channel's resources, in its cell", () => {
         // "#" and the action's total order number in the table, then its words.
         expect(chip.textContent).toContain("#1");
         expect(chip.textContent).not.toContain("3.2.1");
-        expect(chip.textContent).toContain("Post reels");
+        // (The number only, its words in the tooltip and name: B4.)
+        expect(chip.textContent).not.toContain("Post reels");
         expect(chip.querySelector("button")?.getAttribute("aria-label")).toBe("#1 Post reels");
         // Pinterest shares the action: the resource serves it too.
         const shared = screen.getByRole("list", { name: "Resources serving Channel 2 through shared actions" });
@@ -191,7 +192,7 @@ describe("a channel's resources, in its cell", () => {
         addBlank("Channel 2");
         const summary = () => document.querySelector(".business-channel-resource-summary")!;
         // No actions linked yet: "no actions", plain text.
-        expect(summary().textContent).toBe("No cost yetno actions");
+        expect(summary().textContent).toBe("No cost yetNo actions");
         expect(summary().querySelectorAll("button")).toHaveLength(1);
         const link = (typed: string) => {
             fireEvent.click(screen.getByRole("button", { name: "Link an action to Resource 1 of Channel 2" }));
@@ -201,16 +202,16 @@ describe("a channel's resources, in its cell", () => {
         };
         link("#reels");
         // One action: the word "action", no number; and no symbol anywhere on the card.
-        expect(summary().textContent).toBe("No cost yetaction");
+        expect(summary().textContent).toBe("No cost yetAction");
         expect(document.querySelector(".business-channel-resource .action-symbol")).toBeNull();
         expect(screen.queryByRole("button", { name: /^Linked to/ })).toBeNull();
-        fireEvent.click(screen.getByRole("button", { name: "action" }));
+        fireEvent.click(screen.getByRole("button", { name: "Action" }));
         expect(isolations).toHaveLength(1);
         expect(isolations[0]).toMatchObject({ kind: "resource", segmentId: "seg-1", resourceIds: [saved.engagement.channelResources[0].resourceId] });
         // Several: the number before the word.
         link("#pin");
-        expect(summary().textContent).toBe("No cost yet2 actions");
-        expect(screen.getByRole("button", { name: "2 actions" })).not.toBeNull();
+        expect(summary().textContent).toBe("No cost yet2 Actions");
+        expect(screen.getByRole("button", { name: "2 Actions" })).not.toBeNull();
     });
 
     it("links an action picked in the table", () => {

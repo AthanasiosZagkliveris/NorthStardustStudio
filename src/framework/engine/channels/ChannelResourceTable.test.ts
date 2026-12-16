@@ -80,7 +80,7 @@ describe("the channel resources table, derived", () => {
         expect(row("card-year").costText).toBe("£120 a year");
         expect(row("card-ads").costText).toBe("£100 a month");
         expect(row("card-ads").costDetail).toBe("2 × £50");
-        expect(row("card-kit").costText).toBe("£400 one-time");
+        expect(row("card-kit").costText).toBe("£400 once");
         expect(row("card-free").costText).toBe("Free");
         expect(row("card-new").costText).toBe("No cost yet");
     });

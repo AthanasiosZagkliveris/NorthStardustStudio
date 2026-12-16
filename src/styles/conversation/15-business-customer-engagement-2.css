@@ -427,20 +427,6 @@ html.action-picking .business-channel-table textarea[data-pick-hover]{
 /* "For channel: Social Media › Instagram" on a Resource card a channel
    holds (Infrastructure & Capability): read only, quiet. */
 
-
-.business-channel-cost-summary{
-
-    margin:0;
-
-    font-size:var(--font-small);
-    font-weight:400;
-
-    color:var(--text-subtle);
-
-    text-align:start;
-
-}
-
 .business-channel-cost-add{
 
     position:relative;

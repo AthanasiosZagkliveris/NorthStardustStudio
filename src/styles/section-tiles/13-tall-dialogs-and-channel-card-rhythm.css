@@ -763,12 +763,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
-.business-subchannel-card .business-channel-fees > .business-channel-cost-summary {
-
-    white-space: normal;
-
-}
-
 }
 @layer screen {
 

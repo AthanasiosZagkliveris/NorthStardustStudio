@@ -213,6 +213,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     the insurance costs and the Back-up Plan's percents came. Where the Sales Come From is a table, a row a customer source with its sales a
     month. No amount changed.
 
+    2026-12-15, channel cards (B3): an expense says how often in words, "£30 once" (it read "one-time"), and Lumen's SumUp card reader is a one-off
+    purchase (it read £30 per item). The export digest and the weekly fixture's words were written again. No amount changed.
+
     2026-12-15, a competitor's price says what it is per (Questions 14 K15): the competitor table and export read "£30 to £80 per product"; Lumen's
     Contract textile mills priced per piece (they were a whole order). The plan and export digests were written again. No amount changed.
     And again for How Often (the price proposal's P1): Quillfield's DIY AI tools read "per subscription a year". No amount changed.
