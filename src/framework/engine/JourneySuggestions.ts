@@ -655,8 +655,8 @@ export const demandSourceOf = (category: string, name = "") =>
  */
 export function demandSuggestions(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], demand: { sources: readonly { type: string; channelId: string; group?: string }[]; recurring?: boolean }, identity?: SegmentIdentity): DemandSuggestion[] {
     const out: DemandSuggestion[] = [];
-    // (The channels that already bring its customers: those its sources name, demandChannelIds.)
-    const used = demandChannelIds(demand as never);
+    // (The channels that already bring its customers: those its sources name, demandChannelIds -- Repeat customers' aside, as they bring back the ones won.)
+    const used = demandChannelIds({ sources: demand.sources.filter(source => source.type !== "repeat") } as never);
     const open = servingChannels(channels, offeringId).filter(channel => !used.includes(channel.id));
     const ownReferrals = referralsOwn(segment, offeringId, channels, demand.sources, identity);
     const referral = (channel: BusinessChannelValue) => ownReferrals && demandSourceOf(channel.category, channel.name) === "referrals";
@@ -678,9 +678,18 @@ export function demandSuggestions(segment: BusinessCustomerSegmentValue, offerin
     }
     // REPEAT CUSTOMERS, where the answers say they come back: customers who buy out of habit (the Segment's `path`), or an Offering kept up after the sale --
     // repairs and maintenance, replacements and refills (O17). A subscription keeps its clients and is never offered it (DEMAND_SOURCES, oneOffOnly).
-    if (repeatMade(segment, offeringId, identity) && !demand.recurring && !demand.sources.some(source => source.type === "repeat")) {
+    // THEIR CHANNELS (owner's screenshot 2026-12-16 16:32 UTC, a Repeat customers card asking for a Channel): the Support & Follow Up channels that serve the
+    // Offering -- how the founder keeps in touch and helps after the sale --, read, never picked; a Referral channel there brings new customers, not these.
+    const repeats = demand.sources.filter(source => source.type === "repeat");
+    if (repeatMade(segment, offeringId, identity) && !demand.recurring && repeats.length <= 1) {
         const habit = (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
-        out.push({ type: "repeat", channelId: "", label: "Repeat customers", source: habit ? "they buy out of habit" : "what comes after the sale" });
+        const listed = repeats[0] ? [repeats[0].channelId, ...((repeats[0] as { channelIds?: readonly string[] }).channelIds ?? [])] : [];
+        const back = channels.filter(channel => channel.stages.includes("support") && demandSourceOf(channel.category, channel.name) !== "referrals"
+            && (channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) || channel.offerings.includes(offeringId))).map(channel => channel.id);
+        const fresh = back.filter(id => !listed.includes(id));
+        if (!repeats[0] || fresh.length > 0 || !repeats[0].group) {
+            out.push({ type: "repeat", channelId: "", label: "Repeat customers", source: habit ? "they buy out of habit" : "what comes after the sale", group: "Repeat customers", channelIds: fresh });
+        }
     }
     return out;
 }

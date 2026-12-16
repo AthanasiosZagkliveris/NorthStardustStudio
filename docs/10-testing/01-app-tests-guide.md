@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,667 tests in 261 files.**
+**2,669 tests in 261 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,108 | 116 |
-| [Business rules](#business-rules-every-test) | 1,076 | 89 |
+| [Screens](#screens-every-test) | 1,109 | 116 |
+| [Business rules](#business-rules-every-test) | 1,077 | 89 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,108 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,109 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,12 +279,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (21 files, 259 tests)
+### src/components/interview/editors/ (21 files, 260 tests)
 
-#### ActionMarkers.test.tsx (1)
+#### ActionMarkers.test.tsx (2)
 
-- **MarkIcon** (1)
+- **MarkIcon** (2)
   - marks an action linked to a resource with the Finance System's $, filled, never the old tag
+  - draws the $ solid: its outline stroked in the same ink, at least the link's line weight (owner, 2026-12-16 16:13 UTC: Make it solid)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -1995,9 +1996,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-89 files, 1,076 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+89 files, 1,077 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 492 tests)
+### src/framework/engine/ (43 files, 493 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2448,7 +2449,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (35)
+#### JourneySuggestions.test.ts (36)
 
 - **the channels the Foundation suggests, stage by stage** (5)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2493,13 +2494,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - serves the Offerings received that way, and every Offering where the Segment's own answer made it
 - **3.2: Visitors from where they buy** (1)
   - makes a Visitors row from a Purchase channel of a marketplace, a shop or an online store
-- **sources by route to a sale** (6)
+- **sources by route to a sale** (7)
   - the route: where people come, by enquiry, by tender
   - bought where people come: one Visitors source, social and referral channels feed it, no Sales funnel or Referrals made
   - bought by enquiry: a Sales funnel, and Referrals of its own
   - never a second first source: a held one takes the new channels, whatever its kind
   - a made source no longer made goes while untouched; one with a figure stays
   - Repeat customers where they come back, as before
+  - Repeat customers list the Support & Follow Up channels that serve the Offering, a referral one left out, and a saved one takes them
 - **both examples hold their sources as the rules make them** (1)
   - no made source is added or taken away, every channel that serves an Offering already brings its customers
 
