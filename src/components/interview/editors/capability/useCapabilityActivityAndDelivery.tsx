@@ -15,8 +15,8 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { activityHoursByOffering, foundersWithActivityHours, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours, staffWithHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
+import { activityHoursByOffering, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -29,16 +29,14 @@ import SumSteps from "../../cards/SumSteps.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
-import { CAPACITY_UTILISATION_HELP } from "../FinancialParts.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { ACTIVITY_HOURS_HELP, ACTIVITY_RESOURCES_HELP, DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, fullMonthLabel, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { ACTIVITY_HOURS_HELP, ACTIVITY_RESOURCES_HELP, DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import { HOLD_UPS, customersPerSession, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
-import { PLANNING_CEILING, offeringCount, offeringLimits } from "../../../../framework/engine/DemandCapacity.ts";
-import { planMonthLabel } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { PLANNING_CEILING, offeringLimits } from "../../../../framework/engine/DemandCapacity.ts";
 import { effectiveProfileAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/choices/OfferingQuestions.ts";
@@ -49,7 +47,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { capacityRamp, hoursCapability, weeksOff, rampPlan, shareWeights, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { hoursCapability, weeksOff, formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -826,7 +824,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             : null;
     }
     /* Hours in the unit the founders think in: a week if any founder
-       gave their hours a week, with the month beside it. */
+       gives their salary a week, with the month beside it. */
     const weeklyView = founders.some(founder => founder.period === "week");
     function inFounderUnit(monthly: number): string {
         // (Whole hours, or a decimal with exactly two digits (Design 2, decimals app-wide: 12.8 reads 12.80); the unit a word, "hours", never "h" (Design 2 s16,
@@ -846,14 +844,11 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      * - the LOAD a month at the expected sales, founders' and external
      *   apart, and how many units run at once.
      */
-    /** The founders, under a name the pace's own founders' hours do not hide. */
-    // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
     // (A Staff card's Weeks Off with the public holidays on top (holidays 5); a Partner's or Supplier's own leave is theirs, never raised.)
     const staffWeeksOff = (card: unknown) => {
         const timeOff = (card as { timeOff?: string } | undefined)?.timeOff;
         return (card as { category?: string } | undefined)?.category === "hr" ? weeksOff(timeOff) : timeOff;
     };
-    const capabilityFounders = foundersWithActivityHours({ ...hoursCapability, founders: founders.map(founder => ({ ...founder, timeOff: weeksOff(founder.timeOff) })) });
     // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
     // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
     const steadyHours = steadyActivityHours(hoursCapability);
@@ -917,7 +912,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         ]).map(use => saleUseText(use, formatMoney));
         const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
         const limits = offeringLimits(
-            capabilityFounders,
             delivery ? { ...delivery, hours } : undefined,
             perPerson.filter(row => row.external).map(row => {
                 // (Less a Staff card's Time Off and their ongoing activities: T5, Questions 19 s4.12.)
@@ -1032,7 +1026,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                 {short && (
                     <p className="delivery-muted" role="note">
-                        {"The expected sales pass what " + (limit.kind === "founders" ? "the founders' hours allow" : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : "the time of " + limit.name) + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
+                        {"The expected sales pass what " + limit.name + " allows. Give the time of " + limit.name + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
                     </p>
                 )}
 
@@ -1436,7 +1430,7 @@ batches && (
         );
 
     }
-    /** One founder's month: delivery hours, what each Offering takes, and what is left. */
+    /** One founder's month: what each Offering takes at the expected sales. */
     function founderBudget(founderId: string) {
         const items = offeringChoices.flatMap(choice => {
             const delivery = capability.delivery[choice.id];
@@ -1459,13 +1453,6 @@ batches && (
         items.sort((a, b) => Number(b.monthly) - Number(a.monthly));
         return items;
     }
-    /* (The planning ceiling's and the hiring lead time's "i" lines, with their sources last.) */
-    // (The figure and its reference as two points, the reference last as its in-text citation: Interface 9 s8.)
-    const CEILING_HELP = ["Above about 85%, waiting and late work grow fast.", "Based on: Choo, Project Production Institute (2016), after Kingman (1961); waiting against the hours used {capacityQueueing}."];
-    const HELP_LEAD_HELP = [
-        "Hiring takes about 5 weeks in the UK, then notice and training: about 8 weeks in all. A first employee also needs PAYE registration and Employers' Liability insurance.",
-        "Based on: Totaljobs, Hiring Trends Index, Q4 2024 (2025); employing someone for the first time {employingFirstTime}."
-    ];
     /** A person's month as a bar: the hours used of the hours they have, with the planning ceiling marked at 85% (Questions 19, 4.1). */
     function budgetBar(label: string, used: number, available: number) {
         return (
@@ -1481,13 +1468,6 @@ batches && (
                 <span className="delivery-budget-ceiling" aria-hidden="true" style={{ left: PLANNING_CEILING * 100 + "%" }} />
             </div>
         );
-    }
-    /** The line under a founder's bar: above the ceiling, what a plan holds best at; at or below it, the room it leaves. */
-    function useLine(label: string, used: number, available: number): string {
-        const percent = Math.round(used / Math.max(1, available) * 100);
-        return percent > PLANNING_CEILING * 100
-            ? percent + "% of " + label + "'s delivery hours at the expected sales. A plan holds best at 85% or less: that leaves room for a busy week or a day off."
-            : percent + "% of " + label + "'s hours: room for a busy week or a day off.";
     }
     /** "Your customers buy in the evenings and at weekends: plan the delivery hours for those times." -- from the Profiles' D3, for an Offering delivered live. */
     function busyLine() {
@@ -1519,15 +1499,6 @@ batches && (
     }
     function deliverySection() {
 
-        const available = deliveryHours(capabilityFounders);
-
-        const perFounder = capabilityFounders
-            .map((founder, position) => ({
-                label: founderChoices[position]?.label ?? founder.name,
-                hours: founderDeliveryHours(founder)
-            }))
-            .filter((entry): entry is { label: string; hours: number } => entry.hours !== null);
-
         // (THE DIALOG IN THE ORDER A FOUNDER THINKS IN (owner, 2026-11-18 10:38): what is delivered -- a tile for each Offering, its card floating from it --, then
         // the capacity it leaves, then the skills, each under its own band.)
         return (
@@ -1553,111 +1524,29 @@ batches && (
                 {/* (EACH PART ITS OWN BAND (owner, 2026-12-02, his phone's Capacity & Delivery: one untinted block under CAPACITY; layout rules, section 8, "One band
                     pattern": tints alternate field by field): the capacity and its breakdown, each founder's month, each person's hours, the busy times. */}
                 <DialogSectionBand title="Capacity" fields>
-                <div className="delivery-capacity">
-                    <p className="delivery-capacity-line">
-                        <InfoText
-                            text={available === null
-                                ? "Add each founder's delivery hours on the Founder cards to see the capacity."
-                                : "Founders' delivery capacity: about " + formatHours(available) + " hours a month."}
-                        >
-                            <InfoNote label="Delivery capacity" points={DELIVERY_HELP.capacity} fullList />
-                        </InfoText>
-                    </p>
-                    {founders.length > 1 && perFounder.length > 0 && (
-                        <ul className="delivery-capacity-breakdown">
-                            {perFounder.map((entry, position) => (
-                                <li key={entry.label + position}>
-                                    {entry.label + ": about " + formatHours(entry.hours) + " hours a month"}
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </div>
-                    {/* EACH FOUNDER'S MONTH, as a budget: what they have,
-                        what each Offering takes at the expected sales,
-                        and what is left. On this page, before
-                        Sustainability, so it can be acted on here. */}
+                    {/* EACH FOUNDER'S MONTH AT THE EXPECTED SALES, as a sum in words (Interface 9 s5; Design 2 s16): their ongoing activities and what each Offering
+                        uses, adding up to their month. No limit and no bar: a founder works the hours their work takes (owner's pick 2026-12-16 14:10 UTC+2,
+                        "From their Activities and sales"; Questions 19 s4.19). */}
                     {founders.map((founder, position) => {
-                        const available = founderDeliveryHours(capabilityFounders[position]);
                         const items = founderBudget(founder.id);
-                        if (available === null || items.length === 0) {
+                        const busy = steadyHours[founder.id] ?? 0;
+                        if (items.length === 0) {
                             return null;
                         }
-                        const used = items.reduce((sum, item) => sum + item.hours, 0);
-                        const left = available - used;
                         const label = founderChoices[position]?.label ?? founder.name;
+                        const parts = [
+                            ...(busy > 0.005 ? [{ words: "Activities take", value: inFounderUnit(busy) }] : []),
+                            ...items.map(item => ({ words: item.label + " uses", value: inFounderUnit(item.hours), info: ["Expected: " + item.volume + "."] }))
+                        ];
+                        const total = busy + items.reduce((sum, item) => sum + item.hours, 0);
                         return (
                             <div className="delivery-budget" key={founder.id}>
-                                {/* (THE MONTH AS A SUM IN WORDS (Interface 9 s5; Design 2 s16, "Reading for everyone"; owner, 2026-12-14: "check ... Capacity and Delivery"):
-                                    each Offering "uses" its hours, never a bare "−25 h"; one result, Left or Short by.) */}
                                 <SumSteps
                                     caption={label + "'s month at the expected sales"}
-                                    start={{ words: "Delivery hours", value: inFounderUnit(available) }}
-                                    steps={items.map(item => ({ words: item.label + " uses", value: inFounderUnit(item.hours), info: ["Expected: " + item.volume + "."] }))}
-                                    result={{ words: left < 0 ? "Short by" : "Left", value: inFounderUnit(Math.abs(left)) }}
-                                    short={left < 0}
+                                    start={parts[0]}
+                                    steps={parts.slice(1)}
+                                    result={{ words: "Hours a month", value: inFounderUnit(total) }}
                                 />
-                                {budgetBar(label, used, available)}
-                                <p className="delivery-muted">
-                                    <InfoText text={useLine(label, used, available)}>
-                                        <InfoNote label="Capacity used" points={[...CAPACITY_UTILISATION_HELP, ...CEILING_HELP]} />
-                                    </InfoText>
-                                </p>
-                                {/* WHAT FITS (Questions 19, 4.2): above the ceiling, the last Offering in the budget gives way; the sales beyond it stay out of the forecast. */}
-                                {(() => {
-                                    // (The last Offering in the budget gives way first; where it cannot take all of the excess, the one before it gives way too.)
-                                    let excess = used - available * PLANNING_CEILING;
-                                    if (excess <= 0.05) {
-                                        return null;
-                                    }
-                                    const giving: { name: string; fit: number; lost: number; revenue: number }[] = [];
-                                    for (const item of [...items].reverse()) {
-                                        const expected = expectedFor(item.id);
-                                        if (excess <= 0.05 || !expected || item.hours <= 0) {
-                                            continue;
-                                        }
-                                        const perUnit = item.hours / expected.volume;
-                                        const lost = Math.min(expected.volume, Math.ceil(excess / perUnit - 0.001));
-                                        excess -= lost * perUnit;
-                                        giving.unshift({
-                                            name: offeringChoices.find(choice => choice.id === item.id)?.label ?? "this Offering",
-                                            fit: Math.max(0, Math.round((expected.volume - lost) * 10) / 10),
-                                            lost,
-                                            revenue: (shareWeights.revenue[item.id] ?? 0) / expected.volume * lost
-                                        });
-                                    }
-                                    if (giving.length === 0) {
-                                        return null;
-                                    }
-                                    const and = (parts: string[]) => parts.length < 2 ? parts.join("") : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
-                                    const revenue = giving.reduce((sum, entry) => sum + entry.revenue, 0);
-                                    const money = revenue > 0 ? ", about " + formatMoney(Math.round(revenue)) : "";
-                                    // (One Offering giving way: what fits and what is left; several: only what needs help, the last in the budget first; coordinator's wording.)
-                                    const text = giving.length === 1
-                                        ? "At 85% of " + label + "'s hours, about " + offeringCount(giving[0].fit, giving[0].name) + " a month fit. The other " + formatHours(giving[0].lost) + " a month" + money + ", need more hours or help."
-                                        : "At 85% of " + label + "'s hours, " + and([...giving].reverse().map(entry => offeringCount(entry.lost, entry.name))) + " a month" + money + ", need more hours or help.";
-                                    return <p className="delivery-muted">{text}</p>;
-                                })()}
-                                {/* WHEN TO ADD HELP (Questions 19, 4.3): the month the plan passes 85%, and 8 weeks before it to start looking (5 to hire, 3 for notice and training). */}
-                                {(() => {
-                                    const load = capacityRamp?.founders.find(entry => entry.id === founder.id);
-                                    if (!load || load.firstAboveCeiling === null) {
-                                        return null;
-                                    }
-                                    // (Months in full: "March 2027".)
-                                    const full = fullMonthLabel;
-                                    const passes = full(planMonthLabel(rampPlan.planStart, load.firstAboveCeiling + 1));
-                                    const looking = load.firstAboveCeiling - 2;
-                                    const lookBy = looking >= 0 ? full(planMonthLabel(rampPlan.planStart, looking + 1)) : "";
-                                    const sameYear = lookBy.slice(-4) === passes.slice(-4);
-                                    return (
-                                        <p className="delivery-muted">
-                                            <InfoText text={label + " passes 85% in " + passes + ". " + (lookBy ? "To have help by then, start looking by " + (sameYear ? lookBy.replace(/ \d{4}$/, "") : lookBy) + "." : "To have help by then, start looking now.")}>
-                                                <InfoNote label="When to add help" points={HELP_LEAD_HELP} />
-                                            </InfoText>
-                                        </p>
-                                    );
-                                })()}
                             </div>
                         );
                     })}

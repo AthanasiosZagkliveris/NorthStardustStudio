@@ -73,37 +73,25 @@ export const NEW_TEAM_CARD: Readonly<Record<TeamKind, string>> = { staff: "+ New
 /** The "i" of an Activity's Working Hours, by person (the time budget, T1; Questions 19 s4.7). */
 export const ACTIVITY_HOURS_HELP = [
     "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
-    "They come out of that person's working hours, before the hours left for delivering Offerings."
+    "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
 ];
 
 export const DELIVERY_HELP = {
     section: [
-        "The capacity the founders have, the skills the business still needs, and how each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it.",
+        "How each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it; then each person's month at the expected sales, and the skills the business still needs.",
         "Every Offering has its card here. Leave a card empty if it does not apply."
     ],
-    hours: [
-        "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere.",
-        "The hours for delivering Offerings are worked out from them: less your Weeks Off, less the hours your ongoing activities take."
-    ],
-    // (The time budget, T2; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.8. Its first line by country: weeksOffInfo, holidays 5.)
-    timeOff: [
-        "An employee's paid leave has a legal least, so a staff member's Weeks Off never go under it; a founder sets their own."
-    ],
-    period: ["The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."],
+    period: ["The period of the salary: a week, a month or a year, whichever you know. Every calculation turns it into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month, a year's divided by 12."],
     mode: [
         { title: "Per unit", text: "Done once for each unit sold (a project, a product, a session), over its Calendar Time in weeks." },
-        { title: "Every month", text: "Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it uses founders' hours first." },
+        { title: "Every month", text: "Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it is served first." },
         "Match how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month."
     ],
     recurring: ["A subscription or retainer is served every period. Give each client's hours a week or a month; weekly hours become monthly at about 4.33 weeks a month."],
     effort: [
         "The working hours one unit of this Offering takes, by each person who works on it.",
-        "Founders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.",
+        "A founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.",
         "To share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering."
-    ],
-    capacity: [
-        "The budgets below compare this with the hours each Offering's expected sales need.",
-        "Recurring work (subscriptions, retainers) uses founders' hours first; what remains is flexible capacity for the other Offerings."
     ],
     expected: ["The expected sales are the Offering's, from Sales Forecast on Foundation & Engagement."],
     unit: [
@@ -123,32 +111,24 @@ export const DELIVERY_HELP = {
     ],
     /** DV7 and DV8. */
     equipment: [
-        "The equipment or room each unit needs while it runs, and how many units it holds at once. A loom, a kiln or a treatment room often sets the pace while the founders still have hours.",
+        "The equipment or room each unit needs while it runs, and how many units it holds at once. A loom, a kiln or a treatment room often sets the pace.",
         "Based on: Little's Law {littlesLaw}; Choo, Project Production Institute (2016)."
     ],
     /** What one sale uses, and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2). */
     limit: [
         { title: "Formula", text: "Sales a month it allows = What it can give a month ÷ What one sale uses" },
-        "Each resource one sale uses, on its own: the founders' delivery hours, a staff member's working hours or a partner's hours a month, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.",
+        "Each resource one sale uses, on its own: a staff member's working hours or a partner's hours a month, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering. A founder sets none: their month is the hours their work takes.",
         "Use the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.",
         { title: "Based on", source: SOURCES.throughputConstraints }
     ] as InfoPoint[]
 };
 
-/** A founder's Frequency: the period of the salary and the hours. */
+/** A founder's Frequency: the period of the salary. */
 export const FOUNDER_FREQUENCIES = [
     { id: "week", label: "Weekly" },
     { id: "month", label: "Monthly" },
     { id: "year", label: "Annually" }
 ] as const;
-
-/** The weekly-to-monthly hours conversion, its "i" beside "a month". */
-export const HOURS_PER_MONTH_HELP: InfoPoint[] = [
-    { title: "Formula", text: "Monthly hours = Weekly hours × 52 ÷ 12" },
-    "A year has 52 weeks and 12 months, so an average month has about 4.33 weeks.",
-    { title: "Source", source: SOURCES.weeksToMonths }
-];
-
 
 /** Hours as the capacity lines give them: whole from 10, under it whole or a decimal with exactly two digits (Design 2, decimals app-wide: 2.5 reads 2.50). */
 export function formatHours(hours: number): string {
@@ -165,28 +145,14 @@ export function fullMonthLabel(label: string): string {
 
 /**
  * THE WEEKS OFF "i", BY COUNTRY (the merged time plan, holidays 5; Questions 19 s4.18): in GB the leave holds the bank holidays (GOV.UK, "Holiday entitlement");
- * in the other five countries public holidays come on top. Then how the weeks fall in the months. `who`: "you" on a Founder card, "they" on a Staff card.
+ * in the other five countries public holidays come on top. Then how the weeks fall in the months. A Staff card's (a founder's month has no Weeks Off: s4.19).
  */
-export function weeksOffInfo(country: string, who: "you" | "they"): string[] {
-    const away = "The weeks a year " + who + " are away from work";
+export function weeksOffInfo(country: string): string[] {
+    const away = "The weeks a year they are away from work";
     const first = country === "GB"
         ? away + ", bank holidays included."
         : ["IE", "US", "CA", "AU", "NZ"].includes(country) ? away + ". Public holidays come on top." : away + ".";
-    return [first, "Each month takes its own public holidays and dated Holidays; the rest of the weeks spread over the year. They come out of " + (who === "you" ? "your" : "their") + " working hours before anything else."];
-}
-
-/**
- * THE DELIVERY HOURS LINE (the time budget, T7; Questions 19 s4.9), under a Founder card's hours: "About 129 hours a month for delivery: 160 working, less
- * 17 for weeks off, less 14 for activities." Only the parts there are.
- */
-export function deliveryHoursLine(working: number, timeOff: string | undefined, activities: number, delivery: number, publicHolidays = false): string {
-    const weeks = Number.parseFloat(timeOff ?? "");
-    const off = Number.isFinite(weeks) && weeks > 0 ? working * Math.min(52, weeks) / 52 : 0;
-    const parts = [
-        ...(off > 0 ? ["less " + formatHours(off) + (publicHolidays ? " for weeks off and public holidays" : " for weeks off")] : []),
-        ...(activities > 0 ? ["less " + formatHours(activities) + " for activities"] : [])
-    ];
-    return "About " + formatHours(delivery) + " hours a month for delivery" + (parts.length > 0 ? ": " + formatHours(working) + " working, " + parts.join(", ") : "") + ".";
+    return [first, "Each month takes its own public holidays and dated Holidays; the rest of the weeks spread over the year. They come out of their working hours before anything else."];
 }
 
 /** Hours said as a word, never "h" (Design 2 s16, "Reading for everyone", item 4): "1 hour", "2.50 hours". */

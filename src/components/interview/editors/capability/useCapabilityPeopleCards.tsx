@@ -13,12 +13,11 @@ import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerL
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
 import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { WEEKS_PER_MONTH, founderDeliveryHours, founderMonthlySalary, founderWorkingHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
-import { activityHoursByPerson, activityHoursOf, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { timeBudget } from "../../../../framework/engine/capability/timeBudget.ts";
+import { WEEKS_PER_MONTH, founderMonthlySalary } from "../../../../framework/engine/DemandCapacity.ts";
+import { activityHoursOf } from "../../../../framework/engine/capability/activityHours.ts";
 import SumSteps from "../../cards/SumSteps.tsx";
 import { planMonthLabel } from "../../../../framework/engine/financial/period.ts";
-import { asFinancialFoundationValue, hasLoan, moneyFormatter, survivalDay, survivalResult } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { asFinancialFoundationValue, busiestFounderMonth, founderMonths, hasLoan, moneyFormatter, planLength, survivalDay, survivalResult } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
 import { TileAdd, OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -28,22 +27,18 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, deliveryHoursLine, weeksOffInfo, fullMonthLabel, hoursText, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
+import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, fullMonthLabel, hoursText, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
-import SourceNote from "../../fields/SourceNote.tsx";
 import DatesAway from "../../cards/DatesAway.tsx";
-import { monthlyOffShares } from "../../../../framework/engine/capability/yearOff.ts";
-import { publicHolidaysInsideLeave } from "../../../../framework/engine/capability/datesAway.ts";
-import { monthOrdinal } from "../../../../framework/engine/financial/period.ts";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { capability, hoursCapability, weeksOff, legalOrganisation, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -183,33 +178,16 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
         const founderLabel = founder.name.trim() || "Founder " + (index + 1);
 
-        // (THE TIME BUDGET (T3; Questions 19 s4.10): the founder's month by month -- working, less Time Off, less that month's activities, leaves the hours for
-        // delivery, which the expected sales use; the card shows the busiest month as a sum in words, and when the sales pass 85% and 100% of those hours.)
-        const load = capacityRamp?.founders.find(entry => entry.id === founder.id);
-        const planMonths = capacityRamp?.needed.length ?? 0;
+        // (A FOUNDER'S MONTH, FROM THEIR WORK (owner, 2026-12-16 13:44 UTC+2, "Hide the working hours and weeks off on the founders cards"; his pick 14:10 UTC+2,
+        // "From their Activities and sales"; Questions 19 s4.19): their activities' hours and the delivery the expected sales need of them, month by month; the
+        // card shows the busiest month as a sum in words. Nothing typed, no limit.)
+        const planMonths = capacityRamp?.needed.length ?? planLength(asFinancialFoundationValue(financialFoundation));
         const everyActivity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
-        const budgetWorking = founderWorkingHours(founder);
-        const hoursBudget = load && budgetWorking !== null && budgetWorking > 0 ? timeBudget({
-            working: budgetWorking,
-            // (The Weeks Off month by month: each month's public holidays, dated Holidays and a twelfth of the rest; holidays 5, Questions 19 s4.18.)
-            timeOffShares: monthlyOffShares(founder, legalOrganisation, (monthOrdinal(rampPlan.planStart) ?? 0), planMonths),
-            timeOffShare: timeOffShare(weeksOff(founder.timeOff)),
-            activities: activityHoursByPerson(everyActivity, rampPlan.planStart, planMonths)[founder.id] ?? [],
-            used: load.recurring.map((hours, month) => hours + (load.other[month] ?? 0)),
-            length: planMonths
-        }) : null;
-        // (THE DELIVERY HOURS, WORKED OUT (the time budget, T7; Questions 19 s4.9): working, less Time Off, less the ongoing activities' hours; never typed.)
-        const activityHours = steadyActivityHours(hoursCapability)[founder.id] ?? 0;
-        const founderDelivery = founderDeliveryHours({ ...founder, timeOff: weeksOff(founder.timeOff), activityHours });
+        const busiest = busiestFounderMonth(founderMonths(capacityRamp, capability, rampPlan.planStart, planMonths)[founder.id] ?? []);
 
-        const workingHours = founderWorkingHours(founder);
-
-        /* The salary and the working hours are for the founder's one
-           Frequency, a week, a month or a year; the capacity and the
-           pay are always counted a month. */
+        /* The salary is for the founder's one Frequency, a week, a month or a year; the pay is always counted a month. */
         const period = founder.period || "month";
-        const weekly = period === "week";
-        const per = weekly ? "a week" : period === "year" ? "a year" : "a month";
+        const per = period === "week" ? "a week" : period === "year" ? "a year" : "a month";
         // THE OWNER'S PAY HELD TO THEIR MINIMUM PAY (owner, 2026-12-14 17:33 UTC+2: "owner's salary turns to the minimum pay, if it is lower than it"; Questions 20
         // s18, "The owner's pay against it"): where the owner's Survival Budget says they need more a month than the salary typed, leaving the cell raises it to
         // that Minimum Pay, given for the card's Frequency. A rule, as the staff's lowest legal wage is: the Salary's plain "i" says so, no warning.
@@ -231,9 +209,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             return (Math.ceil(inPeriod * 100) / 100).toFixed(2);
         };
 
-        /* Hours in the period chosen; delivery hours never more
-           than the working hours typed beside them. */
-        const hoursLimit = weekly ? NUMBER_LIMITS.hoursWeek : period === "year" ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
         /* Named, added and removed on the Legal Entity section -- so
            the name is shown rather than asked, and there is no ×. */
         return (
@@ -282,15 +257,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 </div>
 
                 </> }] },
-                /* Pay and time, in the card's two columns (labels
-                    above, tops level): Salary | Frequency, then
-                    Working Hours | Delivery Hours. The one Frequency is the
-                    period of all three -- a salary and hours a week, a
-                    month or a year -- and every calculation turns them
-                    into a month. The delivery hours are what 4.
-                    Capacity & Delivery under Offering's Capability adds up as the
-                    capacity. A salary is paid in the organization's own
-                    currency, so it is named in the label, not asked. */
+                /* Pay, in the card's two columns (labels above, tops level): Salary | Frequency. The Frequency is the salary's period -- a week, a month or
+                    a year -- and every calculation turns it into a month. No hours: the founder's month is the hours their work takes (Questions 19
+                    s4.19). A salary is paid in the organization's own currency, so it is named in the label, not asked. */
                 { section: "costs", parts: [{ shared: <>
                 <div className="business-founder-fields">
                 {/* (The founder's label column is its widest label and "i", the ticks' words included, so on an upright phone each label stands on one line
@@ -336,86 +305,37 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </> }]} />
 
-                    <CardBody parts={[{ field: "Working Hours", info: DELIVERY_HELP.hours, keyLabel: "working-hours", by: "business", control: <>
-                        <NumberCell
-                            className="delivery-number"
-                            limits={hoursLimit}
-                            aria-label={founderLabel + " working hours " + per}
-                            placeholder={period === "week" ? "40" : period === "year" ? "2080" : "173"}
-                            disabled={disabled}
-                            value={founder.hours}
-                            onChange={(event) => change({
-                                hours: limitedNumberText(event.target.value, founder.hours, hoursLimit)
-                            })}
-                        />
-                    </> }]} />
-
-                    <CardBody parts={[{ field: "Weeks Off", info: [...weeksOffInfo(organisation.country, "you"), ...DELIVERY_HELP.timeOff], keyLabel: "time-off", by: "business", control: <>
-                        <NumberCell
-                            className="delivery-number"
-                            limits={NUMBER_LIMITS.weeksYear}
-                            kind="decimal"
-                            aria-label={founderLabel + " time off, weeks a year"}
-                            placeholder="weeks"
-                            disabled={disabled}
-                            value={founder.timeOff ?? ""}
-                            onChange={(event) => change({
-                                timeOff: limitedNumberText(event.target.value, founder.timeOff ?? "", NUMBER_LIMITS.weeksYear)
-                            })}
-                        />
-                    </> }]} />
-
                 </div>
                 </div>
 
-                {/* DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, under the Weeks Off. */}
+                {/* DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, on the Calendars; a founder has no Weeks Off to count them against (s4.19). */}
                 <DatesAway
                     what={founderLabel}
                     rows={founder.datesAway}
-                    weeksOff={founder.timeOff}
+                    weeksOff={undefined}
                     organisation={organisation}
                     disabled={disabled}
                     ownEdge
                     onChange={(datesAway) => change({ datesAway })}
                 />
 
-                {/* One short muted line, the delivery hours a month worked out (the time budget, T7; Questions 19 s4.9): the working hours, less the Time
-                    Off's share, less the ongoing activities' hours. A weekly Frequency adds how a week becomes a month. Nothing without working hours. */}
-                {founderDelivery !== null && workingHours !== null && workingHours > 0 && (
-                    <SourceNote className="business-founder-share">
-                        <InfoText text={deliveryHoursLine(workingHours, weeksOff(founder.timeOff), activityHours, founderDelivery, weeksOff(founder.timeOff) !== founder.timeOff && !publicHolidaysInsideLeave(organisation.country))}>
-                            {weekly && <InfoNote label="Hours a month" points={HOURS_PER_MONTH_HELP} />}
-                        </InfoText>
-                    </SourceNote>
-                )}
-                {hoursBudget?.busiest && hoursBudget.busiest.used > 0 && (() => {
-                    const month = hoursBudget.busiest;
-                    const monthName = (index: number) => fullMonthLabel(planMonthLabel(rampPlan.planStart, index + 1));
+                {busiest && (() => {
+                    const monthName = fullMonthLabel(planMonthLabel(rampPlan.planStart, busiest.index + 1));
                     const shown = (hours: number) => hoursText(Math.round(hours * 100) / 100);
-                    const percent = month.share === null ? null : Math.round(month.share * 100);
                     const onMonth = everyActivity.flatMap(activity => {
-                        const hours = activityHoursOf(activity, rampPlan.planStart, planMonths)[founder.id]?.[month.index] ?? 0;
+                        const hours = activityHoursOf(activity, rampPlan.planStart, planMonths)[founder.id]?.[busiest.index] ?? 0;
                         return hours > 0 ? [(activity.name.trim() || "An activity") + ": " + shown(hours)] : [];
                     });
-                    const note = percent === null
-                        ? "No hours are left for delivery that month."
-                        : hoursBudget.firstShort !== null
-                            ? "The expected sales need " + percent + "% of the hours left for delivery: short from " + monthName(hoursBudget.firstShort) + "."
-                            : hoursBudget.firstAboveCeiling !== null
-                                ? "The expected sales use " + percent + "% of the hours left for delivery, above the 85% that keeps work on time, from " + monthName(hoursBudget.firstAboveCeiling) + "."
-                                : "The expected sales use " + percent + "% of the hours left for delivery.";
+                    const parts = [
+                        ...(busiest.month.activities > 0.005 ? [{ words: "Activities take", value: shown(busiest.month.activities), info: onMonth }] : []),
+                        ...(busiest.month.delivery > 0.005 ? [{ words: "The expected sales need", value: shown(busiest.month.delivery) }] : [])
+                    ];
                     return (
                         <SumSteps
-                            caption={founderLabel + "'s busiest month, " + monthName(month.index)}
-                            start={{ words: "Working hours", value: shown(month.working) }}
-                            steps={[
-                                ...(month.timeOff > 0 ? [{ words: "Weeks off take", value: shown(month.timeOff) }] : []),
-                                ...(month.activities > 0 ? [{ words: "Activities take", value: shown(month.activities), info: onMonth }] : []),
-                                { words: "The expected sales use", value: shown(month.used) }
-                            ]}
-                            result={{ words: month.free < 0 ? "Short by" : "Free", value: shown(Math.abs(month.free)) }}
-                            short={month.free < 0}
-                            note={note}
+                            caption={founderLabel + "'s busiest month, " + monthName}
+                            start={parts[0]}
+                            steps={parts.slice(1)}
+                            result={{ words: "Hours that month", value: shown(busiest.month.total) }}
                         />
                     );
                 })()}

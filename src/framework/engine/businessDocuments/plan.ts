@@ -12,12 +12,12 @@ import { segmentContextFor, segmentIdentityOf, segmentIsBusiness, settledSegment
 import { effectiveOfferingAnswers, effectiveProfileAnswers, offeringContextOf } from "../answers/EffectiveAnswers.ts";
 import { profilePersona } from "../choices/ProfileQuestions.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
-import { WEEKS_PER_MONTH, demandResult, founderMonthlySalary, founderWorkingHours, hasDemand } from "../DemandCapacity.ts";
+import { WEEKS_PER_MONTH, demandResult, founderMonthlySalary, hasDemand } from "../DemandCapacity.ts";
 import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_JOURNEY_STAGES, BUSINESS_COMPETITOR_TYPES, relationshipTypeLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_RESOURCE_STATUSES, BUSINESS_WORKSPACE_KINDS, isCostingStatus, type BusinessPartnerValue, type ExportBlock, type LegalEntityValue, type StrategyMonthValue, asFoundersProfileValue, type StrategyMetricValue, founderProfileHasText, founderProfileOf, founderProfiles, founderSkillLines, strategyObjectiveOwnerId, workspaceCardName } from "../answers/AnswerUtils.ts";
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
-import { whatItWouldTake, COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare, optionsSentence } from "../financial/FinancialModel.ts";
+import { whatItWouldTake, COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, busiestFounderMonth, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare, optionsSentence } from "../financial/FinancialModel.ts";
 import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
@@ -469,10 +469,9 @@ function teamBlocks(f: Foundation): ExportBlock[] {
 }
 
 /*
- * How much of their working time a founder gives, from the working
- * hours on Business › Infrastructure & Capability › Founders: "Full-time
- * (about 37 hours a week)" from 35 hours a week, "Part-time (about 20
- * hours a week)" below it, or nothing where no hours are given.
+ * How much of their time a founder gives, from the hours their work takes in their busiest month (their activities and the delivery the expected sales
+ * need: Questions 19 s4.19): "Full-time (about 37 hours a week)" from 35 hours a week, "Part-time (about 20 hours a week)" below it, or nothing where
+ * their work takes no hours.
  */
 const FULL_TIME_HOURS_A_WEEK = 35;
 
@@ -497,14 +496,14 @@ function founderTable(f: Foundation): ExportBlock[] {
     return table(["Founder", "Ownership", ...(withCapital ? ["Capital"] : []), "Roles", "Commitment", ...(withPay ? ["Pay"] : [])], f.legalEntity.founders
         .filter(founder => founder.name.trim())
         .map(founder => {
-            const working = capability.founders.find(entry => entry.id === founder.id);
+            const busiest = busiestFounderMonth(f.founderHours[founder.id] ?? []);
             const pay = payOf(founder.id);
             return [
                 founder.name,
                 founder.ownership ? founder.ownership + "%" : "",
                 ...(withCapital ? [parseAmount(founder.capital) !== null ? format(parseAmount(founder.capital) ?? 0) : ""] : []),
                 founderProfileOf(founder, f.foundersProfile).roles.filter(Boolean).join(", "),
-                founderCommitment(working ? founderWorkingHours(working) : null),
+                founderCommitment(busiest ? busiest.month.total : null),
                 // "$4,500 a month (owner's drawings)": the pay, then what the forecast counts it as.
                 ...(withPay ? [pay !== null ? format(pay) + " a month (" + payWord(f).toLowerCase() + ")" : ""] : [])
             ];
@@ -1264,9 +1263,9 @@ export function businessPlanForExport(plan: ExportContent, financialDocuments: r
     };
 }
 
-/** "Break even with a fair pay" as the Costs dialog says it: its month, or "Not in the plan"; nothing where no founder gives working hours (Questions 20 s20). */
+/** "Break even with a fair pay" as the Revenue Streams dialog says it: its month, or "Not in the plan"; nothing where no founder's work takes hours (Questions 20 s20). */
 function fairBreakEvenText(f: Foundation): string {
-    if (!f.capability.founders.some(founder => (founderWorkingHours(founder) ?? 0) > 0)) {
+    if (!Object.values(f.founderHours).some(months => months.some(month => month.total > 0))) {
         return "";
     }
     return f.outlook.fairBreakEvenMonth !== null ? planMonthLabel(f.financial.planStart, f.outlook.fairBreakEvenMonth) : "Not in the plan";

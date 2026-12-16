@@ -114,10 +114,8 @@ export interface BusinessFounderValue {
     roles: string[];
     /** The salary for the founder's period (see founderMonthlySalary). */
     salary: string;
-    /** Working hours for the period: the one hours figure typed; the delivery hours are worked out from it (DemandCapacity.ts, founderDeliveryHours). */
-    hours: string;
-    /** Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work -- holidays and public holidays; absent where not typed. */
-    timeOff?: string;
+    // (No hours and no Weeks Off: a founder's month is the hours their work takes, read from their activities and the expected sales (founderMonths;
+    // owner's pick 2026-12-16 14:10 UTC+2, "From their Activities and sales"; Questions 19 s4.19). Saved ones are left behind on reading.)
     /** Dates Away (holidays 4; Questions 19 s4.17): the days away, each with its kind; absent where none. */
     datesAway?: DateAwayValue[];
     /** The day the founder starts (an ISO date): a founder has a start date only. */

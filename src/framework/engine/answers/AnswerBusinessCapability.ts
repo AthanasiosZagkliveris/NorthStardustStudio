@@ -1323,9 +1323,8 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
                         ? [founder.roles]
                         : businessNeedList(founder.roles, 1),
                     ...founderSalaryAndPeriod(founder),
-                    hours: businessDecimalText(asText(founder.hours)),
-                    // (A saved Delivery Hours, or the older percent, is dropped: the delivery hours are worked out now; Questions 19 s4.9.)
-                    ...(businessDecimalText(asText(founder.timeOff)) ? { timeOff: businessDecimalText(asText(founder.timeOff)) } : {}),
+                    // (A saved Working Hours, Weeks Off, Delivery Hours or the older percent is dropped: a founder's month is the hours their work takes;
+                    // Questions 19 s4.19.)
                     ...(Array.isArray(founder.datesAway) && founder.datesAway.length ? { datesAway: asDatesAway(founder.datesAway) } : {}),
                     startDate: isoDateText(founder.startDate),
                     extras: asBusinessExtras(founder.extras)

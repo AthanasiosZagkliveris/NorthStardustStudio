@@ -968,7 +968,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         return {
                             field: "Weeks Off", by: "business", keyLabel: "Time Off (weeks a year)", side: true,
                             info: [
-                                ...weeksOffInfo(asLegalEntityValue(legalEntity).organisation.country, "they"),
+                                ...weeksOffInfo(asLegalEntityValue(legalEntity).organisation.country),
                                 ...(figure && least !== null ? [
                                     least > 0
                                         ? figure.label + ": at least " + least + " weeks a year, so the cell never goes under it." + (figure.note ? " " + figure.note : "")
