@@ -3562,7 +3562,7 @@ export function measureCardHue() {
 
 /** A NUMBER STANDS 12PX BEFORE WHAT IT NUMBERS (owner, 2026-12-10: "what is the space between the number and the name (general in the app, the number order and
  *  the cards name)"; Design 2 s2, `--list-number-gap`): a card's order number and its name -- typed in the name cell or written as the card's title -- a numbered
- *  list's number and its text, 12px apart (1.5px either way for the figures' own widths); a milestone's or an instalment's number and its name cell, 12px. */
+ *  list's number and its text, 12px apart (1.5px either way for the figures' own widths); a milestone's or an instalment's number and its name cell (or the kind it shows, a Dates Away row), 12px. */
 export function measureNumberGap() {
     const out = [];
     const rule = "a number stands 12px before what it numbers";
@@ -3572,7 +3572,9 @@ export function measureNumberGap() {
     const words = node => { const r = document.createRange(); r.selectNodeContents(node); return r.getBoundingClientRect(); };
     const textStart = node => {
         if (node.matches("input, textarea")) { const cs = getComputedStyle(node); return node.getBoundingClientRect().left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft); }
-        return words(node).left;
+        // (A dropdown in the name's place -- a Dates Away row's kind -- is measured to the value it shows, not to its hidden sizer's words.)
+        const value = node.querySelector(":scope .option-picker-value");
+        return words(value ?? node).left;
     };
     const check = (number, target, what, edge = false) => {
         if (!shown(number) || !shown(target) || !(number.textContent ?? "").trim()) return;
@@ -4797,15 +4799,26 @@ export function measureJourneyTableColumns() {
         if (!table.getClientRects().length || getComputedStyle(table).display !== "table") {
             continue;
         }
+        // (A column is as wide as its longest word, over all its cells; a name then fills its cell and wraps only where it must -- owner, 2026-12-16:
+        // "Studio / Shop" on three lines when each name was as narrow as its own longest word.)
+        const least = new Map();
+        const cells = [];
         for (const part of table.querySelectorAll("tbody :is(th, td)[data-col]:not([data-col=\"actions\"]) > :not(.stage-record-expenses)")) {
-            const width = part.getBoundingClientRect().width;
             const copy = part.cloneNode(true);
             copy.style.cssText = "position:absolute;visibility:hidden;width:min-content;max-width:none";
             part.parentElement.appendChild(copy);
-            const least = copy.getBoundingClientRect().width;
+            const word = copy.getBoundingClientRect().width;
             copy.remove();
-            if (width > least + 1) {
-                found.push({ rule: RULE, detail: (part.textContent ?? "").trim().slice(0, 40) + ": " + Math.round(width) + "px, its longest word " + Math.round(least) + "px" });
+            const column = part.parentElement.dataset.col;
+            least.set(column, Math.max(least.get(column) ?? 0, word));
+            cells.push({ part, column });
+        }
+        for (const { part, column } of cells) {
+            const cell = part.parentElement;
+            const style = getComputedStyle(cell);
+            const room = cell.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+            if (room > least.get(column) + 1) {
+                found.push({ rule: RULE, detail: (part.textContent ?? "").trim().slice(0, 40) + ": its column " + Math.round(room) + "px, its longest word " + Math.round(least.get(column)) + "px" });
             }
         }
     }
