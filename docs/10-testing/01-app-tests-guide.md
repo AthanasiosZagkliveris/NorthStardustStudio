@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,638 tests in 256 files.**
+**2,640 tests in 256 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,096 | 114 |
+| [Screens](#screens-every-test) | 1,098 | 114 |
 | [Business rules](#business-rules-every-test) | 1,058 | 86 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 112 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,096 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+114 files, 1,098 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -685,7 +685,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 267 tests)
+### src/components/interview/editors/capability/ (23 files, 268 tests)
 
 #### activities.test.tsx (12)
 
@@ -726,7 +726,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the cards on a Team link back** (1)
   - a founder's card lists the activities it works on, in its one Responsibilities list
 - **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (2)
-  - asks each person of its Team for their hours a month, in all once it has an end date, and keeps them as typed
+  - asks each person of its Team for their hours beside their dropdown, a month or in all once it has an end date, and keeps them as typed
   - keeps only numbers when an activity is read
 
 #### ActivityStatus.test.tsx (8)
@@ -797,7 +797,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the 'i' of a coloured card** (1)
   - is the ground of its surface with a 1.5px stroke and its letter in the darker tint; under the pointer they swap and the stroke goes
 - **the Activity card's rows** (2)
-  - sets the Team label beside its dropdown, which runs on to the + box in the x's own column; Completed is the last tick on the left
+  - sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left
   - adds a performer's row with the +, repeating the dropdown and the x's column with an x; the + stays on the first row
 - **a finished activity is frozen** (1)
   - puts every field in a disabled fieldset and leaves the Completed tick outside it
@@ -920,11 +920,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a Warranty is a tick on equipment, with its date in a Calendar beside it once ticked
   - a Rate override is a contract's own percent, for a % of Rev price of Royalties and of a Revenue Partner
 
-#### delivery.test.tsx (10)
+#### delivery.test.tsx (11)
 
-- **BusinessCapabilityEditor Delivery** (6)
+- **BusinessCapabilityEditor Delivery** (7)
   - shows a person's hours with no unit after the box (the label names the hours)
   - does not draw '(founder)' or '(external)' after a person: it is in the tooltip and the input's name
+  - names a Staff card on a Delivery card as staff, not external (staff are the business's own people; Partners stay external)
   - lists each Offering on the Delivery tile as a link that opens THAT Offering's Delivery card alone, floating, under the caption 'Delivery'
   - asks LC1 on Capacity & Delivery: the Legal Entity's Gaps and Cover read in once, each ticked skill with its cover, or a link to the Activities
   - sets a Delivery card's order number at the card's padding edge: no box of its own to the left of it
@@ -1281,7 +1282,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (14 files, 70 tests)
+### src/components/interview/fields/ (14 files, 71 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1383,7 +1384,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps a # and up to six hex characters
   - blocks anything else
 
-#### OptionPicker.test.tsx (5)
+#### OptionPicker.test.tsx (6)
 
 - **one control-sizing rule for pickers** (3)
   - takes the smallest standard width that fits its widest option
@@ -1392,6 +1393,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **one option is a record, not a dropdown (owner, 2026-11-14 14:21 and 14:26)** (2)
   - shows the one option read only and saves it; a second option makes a dropdown again
   - keeps a dropdown where none is an answer too (an optional link), and for an option that does something
+- **a picker's options are never words of the page (Design 2 s6, "Cells are not login fields")** (1)
+  - keeps every option out of its text, so a cell beside it never reads them as its label
 
 #### PageArrow.test.tsx (2)
 

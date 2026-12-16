@@ -51,6 +51,24 @@ describe("BusinessCapabilityEditor Delivery", () => {
         expect(person.querySelector("input")!.getAttribute("aria-label")).toMatch(/\(founder\)$/);
     });
 
+    it("names a Staff card on a Delivery card as staff, not external (staff are the business's own people; Partners stay external)", () => {
+        const base = asBusinessCapabilityValue(undefined);
+        const staff = { ...createBusinessResourceSlot(), id: "s1", name: "Maya", category: "hr", offeringIds: ["offering-1"], hoursAvailable: "52" };
+        render(
+            <BusinessCapabilityEditor
+                value={{ ...base, offering: { ...base.offering, resources: [staff] } }}
+                onChange={() => undefined}
+                legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
+                foundation={{ segments: [{ offerings: [{ id: "offering-1", name: "Offering One" }] }] }}
+            />
+        );
+        openTile("Capacity & Delivery");
+        openCard("Offering One");
+        const names = [...document.querySelectorAll(".delivery-card .delivery-person-name")].map(node => node.getAttribute("title"));
+        expect(names).toContain("Maya (staff)");
+        expect(names).not.toContain("Maya (external)");
+    });
+
     it("lists each Offering on the Delivery tile as a link that opens THAT Offering's Delivery card alone, floating, under the caption 'Delivery'", () => {
         const base = asBusinessCapabilityValue(undefined);
         render(
