@@ -274,7 +274,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-button-hover` | Text | #0b57d0 | #e6e8eb | #3a5a78 | 1 |  |
 | `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 9 | 6, 8 |
 | `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 2 | 6 |
-| `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 1 |  |
+| `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 2 |  |
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
 | `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 61 | 6, 7, 8 |
 | `--text-completed-ink` | Text | #3f4249 | #d9dbdd | #5c5448 | 9 | 3 |
@@ -291,7 +291,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 17 | 6 |
 | `--text-short-ink` | Text | #732406 | #f6bc9d | #75201a | 1 | 6 |
 | `--text-soft` | Text | #303339 | #d9dbdd | #494135 | 3 |  |
-| `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 16 | 5, 6 |
+| `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 17 | 5, 6 |
 | `--text-subtle` | Text | #5f6672 | #acafb5 | #75614e | 30 | 5, 6 |
 | `--text-totals-ok` | Text | #0f662f | #76c788 | #2a633a | 1 |  |
 | `--text-warn` | Text | #732406 | #f6bc9d | #6a2f05 | 3 | 6 |
@@ -378,7 +378,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #85b1fc | #043c8f | #91b5d8 | 2 |  |
 | `--line-quiet` | Its tint | #9498a0 | #7a7f87 | #85796a | 4 |  |
 | `--line-retention` | Its tint | #f4e1cc | #3f4348 | #d2c9bb | 1 |  |
-| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 34 | 2, 3, 4, 6 |
+| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 35 | 2, 3, 4, 6 |
 | `--line-short` | Its tint | #b13d10 | #ef675b | #a34a40 | 2 |  |
 | `--line-totals` | Its tint | #c8cbcf | #3f4348 | #b9b0a2 | 1 |  |
 | `--line-warn` | Its tint | #e8c399 | #873d06 | #b9b0a2 | 1 |  |
@@ -409,13 +409,13 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-bg-ground-alt` | Card-tint family | hue 62% 95% | hue 28% 17.8% | hue 62% 95% | 1 | 3 |
 | `--theme-bg-hover` | Card-tint family | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 8 | 3 |
 | `--theme-bg-ink` | Card-tint family | hue 28% 34% | hue 28% 34% | hue 24% 33% | 7 | 3, 4 |
-| `--theme-bg-inner` | Card-tint family | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 24 | 2, 3 |
+| `--theme-bg-inner` | Card-tint family | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 23 | 2, 3 |
 | `--theme-bg-wash` | Card-tint family | hue 62% 98% | hue 28% 16.1% | hue 62% 98% | 2 | 2, 3 |
 | `--theme-line-accent` | Card-tint family | hue 45% 34% | hue 40% 67.6% | hue 34% 34% | 17 | 2, 5 |
 | `--theme-line-accent-deeper` | Card-tint family | hue 45% 26% | hue 40% 72.4% | hue 34% 26% | 1 |  |
 | `--theme-line-bar-open` | Card-tint family | hue 62% 20% | hue 40% 76% | hue 40% 24% | 1 |  |
 | `--theme-line-edge` | Card-tint family | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 21 | 3 |
-| `--theme-line-edge-soft` | Card-tint family | hue 24% 62% | hue 24% 50.8% | hue 20% 58% | 1 |  |
+| `--theme-line-edge-soft` | Card-tint family | hue 24% 62% | hue 24% 50.8% | hue 20% 58% | **never drawn** |  |
 | `--theme-line-ink` | Card-tint family | hue 28% 34% | hue 28% 67.6% | hue 24% 33% | 6 |  |
 | `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 6 | 3, 6, 7 |
 | `--theme-line-meter` | Card-tint family | hue 30% 84% | hue 18% 33.6% | hue 24% 78% | 1 |  |
@@ -612,7 +612,7 @@ The colour families of section 2 are data, not stylesheet colours: the Capabilit
 Each of these meets a ground somewhere, but `tokens.ts` has no pair that measures it, so `npm run tokens` cannot fail it (the walk's `text-contrast` rows still measure the words as drawn):
 
 <!-- colours:unpaired -->
-90 tokens: `--text-add`, `--text-black`, `--text-button-hover`, `--text-danger-deep`, `--text-deep`, `--text-navy`, `--text-primary-ink`, `--text-quiet`, `--text-short-ink`, `--text-soft`, `--text-totals-ok`, `--bg-add-tint`, `--bg-budget`, `--bg-chart`, `--bg-danger-deep`, `--bg-danger-pressed`, `--bg-danger-tint`, `--bg-danger-tint-alt`, `--bg-financial-good`, `--bg-financial-in`, `--bg-financial-out`, `--bg-financial-risk`, `--bg-frost-60`, `--bg-hairline`, `--bg-list-hover`, `--bg-mark-preview`, `--bg-neutral`, `--bg-overlay`, `--bg-panel`, `--bg-primary-a35`, `--bg-primary-hover`, `--bg-primary-hover-alt`, `--bg-primary-selected`, `--bg-primary-selected-hover`, `--bg-primary-tint-head`, `--bg-primary-tint-hover`, `--bg-quiet`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-status-ink`, `--bg-status-ink-hover`, `--bg-rail-hover-ring`, `--bg-short-tint`, `--tooltip-border`, `--bg-table`, `--bg-table-head`, `--bg-total`, `--bg-track`, `--line-card`, `--line-caution`, `--line-chart`, `--glow-noted`, `--line-danger-alt`, `--line-danger-strong`, `--line-financial-balance`, `--line-financial-grid`, `--line-grid`, `--line-met`, `--line-note`, `--line-pace`, `--line-picker`, `--line-primary-a18`, `--line-primary-a22`, `--line-primary-soft`, `--line-quiet`, `--line-retention`, `--line-short`, `--line-totals`, `--line-warn`, `--line-warning-units`, `--shadow-12`, `--shadow-18`, `--shadow-ink-08`, `--shadow-ink-12`, `--shadow-ink-16`, `--shadow-ink-18`, `--theme-ground-paper`, `--capability-ink-base`, `--capability-title-base`, `--capability-list-ink-base`, `--theme-bg-bar-open`, `--theme-bg-ink`, `--theme-line-accent`, `--theme-line-accent-deeper`, `--theme-line-bar-open`, `--theme-line-edge-soft`, `--theme-line-ink`, `--theme-line-meter`, `--theme-line-result-edge`.
+89 tokens: `--text-add`, `--text-black`, `--text-button-hover`, `--text-danger-deep`, `--text-deep`, `--text-navy`, `--text-primary-ink`, `--text-quiet`, `--text-short-ink`, `--text-soft`, `--text-totals-ok`, `--bg-add-tint`, `--bg-budget`, `--bg-chart`, `--bg-danger-deep`, `--bg-danger-pressed`, `--bg-danger-tint`, `--bg-danger-tint-alt`, `--bg-financial-good`, `--bg-financial-in`, `--bg-financial-out`, `--bg-financial-risk`, `--bg-frost-60`, `--bg-hairline`, `--bg-list-hover`, `--bg-mark-preview`, `--bg-neutral`, `--bg-overlay`, `--bg-panel`, `--bg-primary-a35`, `--bg-primary-hover`, `--bg-primary-hover-alt`, `--bg-primary-selected`, `--bg-primary-selected-hover`, `--bg-primary-tint-head`, `--bg-primary-tint-hover`, `--bg-quiet`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-status-ink`, `--bg-status-ink-hover`, `--bg-rail-hover-ring`, `--bg-short-tint`, `--tooltip-border`, `--bg-table`, `--bg-table-head`, `--bg-total`, `--bg-track`, `--line-card`, `--line-caution`, `--line-chart`, `--glow-noted`, `--line-danger-alt`, `--line-danger-strong`, `--line-financial-balance`, `--line-financial-grid`, `--line-grid`, `--line-met`, `--line-note`, `--line-pace`, `--line-picker`, `--line-primary-a18`, `--line-primary-a22`, `--line-primary-soft`, `--line-quiet`, `--line-retention`, `--line-short`, `--line-totals`, `--line-warn`, `--line-warning-units`, `--shadow-12`, `--shadow-18`, `--shadow-ink-08`, `--shadow-ink-12`, `--shadow-ink-16`, `--shadow-ink-18`, `--theme-ground-paper`, `--capability-ink-base`, `--capability-title-base`, `--capability-list-ink-base`, `--theme-bg-bar-open`, `--theme-bg-ink`, `--theme-line-accent`, `--theme-line-accent-deeper`, `--theme-line-bar-open`, `--theme-line-ink`, `--theme-line-meter`, `--theme-line-result-edge`.
 <!-- /colours:unpaired -->
 
 ### 10.6 Where the documents and the code disagree
@@ -682,8 +682,8 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `conversation/14-business-customer-engagement-1.css` | `--line-rule`, `--text-default`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-bg-wash`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
 | `conversation/15-business-customer-engagement-2.css` | `--bg-panel`, `--line-primary`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-ink`, `--theme-text-ink` |
 | `conversation/16-business-infrastructure.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge` |
-| `conversation/17-numeric-tables-and-amount-lists.css` | `--bg-chart`, `--bg-financial-good`, `--bg-financial-in`, `--bg-financial-out`, `--bg-financial-risk`, `--bg-hover`, `--bg-surface`, `--line-card`, `--line-chart`, `--line-financial-balance`, `--line-financial-grid`, `--line-good`, `--line-grid`, `--line-quiet`, `--shadow-12`, `--text-default`, `--text-good`, `--text-muted`, `--text-secondary` |
-| `conversation/18-strategy-metrics-and-side-labels.css` | `--text-primary`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-bg-wash`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-edge-soft`, `--theme-line-rule-light`, `--theme-text-ink-deep` |
+| `conversation/17-numeric-tables-and-amount-lists.css` | `--bg-chart`, `--bg-financial-good`, `--bg-financial-in`, `--bg-financial-out`, `--bg-financial-risk`, `--bg-hover`, `--bg-surface`, `--line-card`, `--line-chart`, `--line-financial-balance`, `--line-financial-grid`, `--line-good`, `--line-grid`, `--line-quiet`, `--line-rule`, `--shadow-12`, `--text-danger-deep`, `--text-default`, `--text-good`, `--text-muted`, `--text-secondary`, `--text-strong` |
+| `conversation/18-strategy-metrics-and-side-labels.css` | `--text-primary`, `--theme-bg-ground`, `--theme-bg-wash`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-rule-light`, `--theme-text-ink-deep` |
 | `conversation/19-strategy-situation-and-financial-notes.css` | `--bg-help`, `--line-caution`, `--text-muted`, `--text-warn` |
 | `conversation/20-costs-summary-and-date-cell.css` | `--line-grid`, `--theme-bg-ground`, `--theme-ground-paper` |
 | `global.css` | `--bg-list-hover`, `--bg-page`, `--bg-primary`, `--bg-primary-tint`, `--bg-surface`, `--line-primary`, `--line-rule`, `--pattern-alt`, `--shadow-ink-16`, `--text-body`, `--text-button-hover`, `--text-default`, `--text-faint`, `--text-muted`, `--text-on-fill`, `--text-primary`, `--text-quiet`, `--text-secondary`, `--text-subtle`, `--theme-bg-hover`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-ink`, `--theme-mark-ink`, `--theme-text-ink`, `--tooltip-bg`, `--tooltip-border`, `--tooltip-text` |
@@ -723,5 +723,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**148 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--line-rule` (32), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
+**147 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->
