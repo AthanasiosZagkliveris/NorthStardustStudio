@@ -3444,12 +3444,12 @@
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "visitors:channel-xrenzwzk": "500",
-                      "buy:channel-xrenzwzk": "1.2",
+                      "visitors:channel-xrenzwzk": "525",
+                      "buy:channel-xrenzwzk": "0.8",
                       "visitors:channel-kuy4u7hj": "100",
                       "buy:channel-kuy4u7hj": "4"
                     },
-                    "basis": "The online store: about 500 visitors a month, most from Instagram and Pinterest, of whom about 1.2% buy (the shop's rate in its first three months). The stall on market days: about 100 visitors, one in 25 buys a piece.",
+                    "basis": "The online store: about 525 visitors a month, most from Instagram and Pinterest, of whom about 0.8% buy for the first time (the shop's rate in its first three months). The stall on market days: about 100 visitors, one in 25 buys a piece. About 8 new buyers a month.",
                     "byPlace": true,
                     "channelId": "",
                     "group": "Visitors",
@@ -3466,15 +3466,25 @@
                       "channel-whatsapp1",
                       "channel-segment-8lu427u5-referral-affiliates-influencer-ambassador"
                     ]
+                  },
+                  {
+                    "id": "source-lumen-store-repeat",
+                    "type": "repeat",
+                    "calculate": true,
+                    "estimate": "",
+                    "inputs": {
+                      "again": "25",
+                      "often": "annually"
+                    },
+                    "basis": "About one buyer in four comes back within the year for a second piece, often a gift.",
+                    "channelId": "",
+                    "fromAnswers": true
                   }
                 ],
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Reached over the first year, as Sustainability's gradual start plans: about 3 pieces a month at the opening. What one weaver makes beside the commissions: about 3.5 hours of weaving and warping a piece, and 1.75 hours of finishing.",
-                "dismissed": [
-                  "repeat|"
-                ]
+                "assumptions": "Reached over the first year, as Sustainability's gradual start plans: about 3 pieces a month at the opening. What one weaver makes beside the commissions: about 3.5 hours of weaving and warping a piece, and 1.75 hours of finishing."
               },
               "offering-8e935f0e": {
                 "sources": [
@@ -3536,11 +3546,11 @@
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "bids": "36",
+                      "bids": "30",
                       "win": "50",
                       "units": "1"
                     },
-                    "basis": "About 36 quotes a year to designers met at trade fairs; half are won, one commission each.",
+                    "basis": "About 30 quotes a year to designers met at trade fairs; half are won, one commission each.",
                     "channelId": "",
                     "channelIds": [
                       "channel-imbnizvs",
@@ -3560,19 +3570,29 @@
                     "estimate": "",
                     "inputs": {
                       "referrals": "5",
-                      "buy": "30"
+                      "buy": "25"
                     },
-                    "basis": "Designers recommend us to other studios: about 5 introductions a month, three in ten commission.",
+                    "basis": "Designers recommend us to other studios: about 5 introductions a month, one in four commissions.",
                     "channelId": "channel-segment-majxtl1u-referral-affiliates-customer-referral"
+                  },
+                  {
+                    "id": "source-lumen-bespoke-repeat",
+                    "type": "repeat",
+                    "calculate": true,
+                    "estimate": "",
+                    "inputs": {
+                      "again": "20",
+                      "often": "annually"
+                    },
+                    "basis": "About one designer in five commissions again within the year, for the next project.",
+                    "channelId": "",
+                    "fromAnswers": true
                   }
                 ],
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Commissions a month, reached over the first year from about one every two months.",
-                "dismissed": [
-                  "repeat|"
-                ]
+                "assumptions": "Commissions a month, reached over the first year from about one every two months."
               },
               "offering-kfyakcw5": {
                 "sources": [
@@ -7341,7 +7361,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £8,000, mostly three director salaries at the National Living Wage and rent; revenue starts small and is expected to cover costs from November 2025. To close a funding gap of about £18,000 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £7,000 on Kickstarter in May 2025.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £8,000, mostly three director salaries at the National Living Wage and rent; revenue starts small and is expected to cover costs from December 2025. To close a funding gap of about £18,000 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £7,000 on Kickstarter in May 2025.",
             "situationSource": "",
             "swot": {
               "strengths": [

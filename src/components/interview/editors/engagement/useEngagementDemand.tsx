@@ -4,17 +4,16 @@ import SourceNote from "../../fields/SourceNote.tsx";
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
-import { foundersWithActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { offeringLimitsOf } from "../../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import { AutoDraft } from "../../fields/useAutoDraft.ts";
-import type { ReactNode } from "react";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessCustomerSegmentValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCeiling, demandBasisDraft } from "../../../../framework/engine/DemandCapacity.ts";
+import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, demandBasisDraft, limitWords } from "../../../../framework/engine/DemandCapacity.ts";
 import TextLink from "../../fields/TextLink.tsx";
-import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessEmpty, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberStep } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
@@ -22,8 +21,7 @@ import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { DEMAND_COUNT_LIMITS, SECTIONS, DEMAND_BUY_ONCE, DEMAND_BUY_MONTHLY, DEMAND_BUYING_HELP, DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, DEMAND_BY_PLACE, DEMAND_CALCULATION_HELP, DEMAND_SOURCE_CHANNEL_HELP, DEMAND_ASSUMPTIONS_PLACEHOLDER, DEMAND_SOURCE_FORMULA_HELP, DEMAND_ACTIVE_CLIENTS_HELP, DEMAND_MONTHS_TO_NORMAL_HELP, capitalized, channelChoices } from "../BusinessEngagementModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
-import { demandSourceKey, demandSourceOf, demandSuggestions, funnelIsTrial, monthsToClose } from "../../../../framework/engine/JourneySuggestions.ts";
-import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
+import { demandSourceOf, demandSuggestions, funnelIsTrial, monthsToClose } from "../../../../framework/engine/JourneySuggestions.ts";
 import { BusinessStep } from "../../cards/BusinessCardFields.tsx";
 import { DEMAND_BLOCK_HELP } from "./shared.tsx";
 import { EngagementCard, EngagementSection, useSectionFolds } from "./EngagementCard.tsx";
@@ -41,7 +39,7 @@ type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEnga
 
 export function useEngagementDemand(earlier: Earlier) {
 
-    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
+    const { cards, currency, capabilityValue, disabled, engagement, folds, identity, onChange, onOpenFinancialFoundation, openFoundationAt, openingDate, segmentOf, segments } = earlier;
     // (The folds of the floating card's sections: open until folded.)
     const sectionFold = useSectionFolds();
 
@@ -239,17 +237,8 @@ export function useEngagementDemand(earlier: Earlier) {
                 </span>
             );
             const resultHelp = type && counted && calculated ? DEMAND_SOURCE_FORMULA_HELP[type.id] : undefined;
-            const remove = (
-                <BusinessRemove
-                    what={capitalized(what)}
-                    disabled={disabled}
-                    // (Removed, a source the answers make stays removed until restored: owner, 2026-11-16 19:18.)
-                    onRemove={() => updateDemand(offeringId, {
-                        sources: demand.sources.filter(other => other.id !== source.id),
-                        dismissed: [...new Set([...(demand.dismissed ?? []), demandSourceKey(source)])]
-                    })}
-                />
-            );
+            // (NO x ON A SOURCE (owner, 2026-12-16 14:02 UTC: "sources follow answers"): the answers make every source, so a source goes only when its answer
+            // changes; one that brings no sales says so under its figure (C6). The Removed list and its Restore are gone with it.)
             const sourcePicker = (
                 <CardBody key="source" parts={[{ side: own, field: "Customer Source", info: availableFor(source).map(entry => ({ title: entry.label, text: entry.explanation })), by: "business", control: <>
                     <OptionPicker
@@ -359,11 +348,12 @@ export function useEngagementDemand(earlier: Earlier) {
                     </> }]} />
                 );
             };
-            // (A CAPACITY's figure, where Capacity & Delivery gives one: the founders' delivery hours over the hours a sale takes, in its "i" and as its example;
-            // places, seats or tables the founder types, as Capacity & Delivery does not count them. Questions 18, section 3, R7.)
-            const ceiling = type?.id === "capacity" ? capacityCeiling(capabilityValue.founders, capabilityValue.delivery[offeringId]) : null;
+            // (A CAPACITY's figure, where Capacity & Delivery gives one: what limits the Offering first -- a founder's hours, a Staff or Partner's, or the
+            // equipment (offeringLimitsOf, K7 of the merged time & cost plan) --, in its "i" and as its example; places, seats or tables the founder types, as
+            // Capacity & Delivery does not count them. Questions 18, section 3, R7.)
+            const ceiling = type?.id === "capacity" ? offeringLimitsOf(capabilityValue, offeringId)[0] ?? null : null;
             const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
-                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: the founders' delivery hours allow about " + ceiling + " a month of this Offering alone."], placeholder: "e.g. " + ceiling }
+                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: " + limitWords(ceiling) + " about " + ceiling.sales + " a month of this Offering alone."], placeholder: "e.g. " + ceiling.sales }
                 : typical;
             // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
             const changePlace = (figure: string, channelId: string, next: string) => {
@@ -477,7 +467,6 @@ export function useEngagementDemand(earlier: Earlier) {
                         name={type?.label ?? ""}
                         emptyName={"Source " + (index + 1)}
                         anchor={"demand-source-" + source.id}
-                        actions={remove}
                         // (A source the answers made -- or one that took their channels, a kind never twice -- has no x: its room goes to the cells; one the founder added on its own keeps it.
                         // Owner, 2026-11-20 18:35 UTC+2.)
                         madeByApp={!none && (source.fromAnswers === true || source.channelId !== "" || (source.channelIds?.length ?? 0) > 0)}
@@ -526,7 +515,7 @@ export function useEngagementDemand(earlier: Earlier) {
                         key: source.id,
                         anchor: "demand-source-" + source.id,
                         title: "Source " + (index + 1),
-                        extra: <>{figure}{remove}</>,
+                        extra: figure,
                         // (Short fields side by side, each as narrow as its content -- the source and its channel; how it is estimated and its figures --, as the
                         // page's source rows; the Basis at the card's width: owner, 2026-11-13 00:27, "their cells are by far too wide".)
                         bands: [
@@ -549,7 +538,6 @@ export function useEngagementDemand(earlier: Earlier) {
                             {"Source " + (index + 1)}
                         </span>
                         {figure}
-                        {remove}
                     </div>
 
                     {/* FOUR COLUMNS, labels above: the source and how it is estimated, then its figure or its calculation. */}
@@ -693,8 +681,8 @@ export function useEngagementDemand(earlier: Earlier) {
                                 </p>
                                 {/* (WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01): a ceiling to check against, read from Capacity & Delivery, never a start.) */}
                                 {(() => {
-                                    const ceiling = result.recurring ? null : capacityCeiling(foundersWithActivityHours(capabilityValue), capabilityValue.delivery[offeringId]);
-                                    return ceiling !== null ? <SourceNote>{"The founders' delivery hours allow about " + ceiling + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
+                                    const ceiling = result.recurring ? null : offeringLimitsOf(capabilityValue, offeringId)[0] ?? null;
+                                    return ceiling ? <SourceNote>{limitWords(ceiling).charAt(0).toUpperCase() + limitWords(ceiling).slice(1) + " about " + ceiling.sales + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
                                 })()}
                                 <ul className="business-demand-working">
                                     {result.sources.filter(part => part.expected !== null).map(part => (
@@ -739,7 +727,12 @@ export function useEngagementDemand(earlier: Earlier) {
         // (Open from the start for seasonal customers, typed or not, so it never folds under the founder's hand.)
         const seasonsFolded = !seasonal;
         const assumptions = (
-            <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
+            // (WHAT IF (Questions 18, section 3, C11): the Assumptions' "i" links to the Funding dialog, where what it would take -- prices, sales or costs, the
+            // amount to ask -- is worked out from these sales once the cash falls short (cashLevers, FinancialFoundationEditor.tsx).)
+            <CardBody parts={[{ note: "Assumptions", info: [
+                "Anything else the figures rest on, beyond each source's basis.",
+                ...(onOpenFinancialFoundation ? [{ title: "What it would take", text: "(Financials: Funding)", onOpen: () => onOpenFinancialFoundation(["financial-need"]) }] : [])
+            ], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
                 }), bare: true }]} />
         );
@@ -946,34 +939,6 @@ export function useEngagementDemand(earlier: Earlier) {
         return made.id;
     }
 
-    /**
-     * THE WAY BACK FOR A SOURCE (owner, 2026-11-16 19:18, as for the channels): a source the answers make and the founder removed, at the foot of its Offering's
-     * Demand dialog in the shared FoldList "Removed", each with Restore, which takes it off the removed list so the answers make it again.
-     */
-    function removedSources(segment: BusinessCustomerSegmentValue, offeringId: string): ReactNode {
-        const demand = engagement.demand[offeringId];
-        const dismissed = demand?.dismissed ?? [];
-        if (dismissed.length === 0) {
-            return null;
-        }
-        const channels = segmentOf(segment.id).channels;
-        const rows = demandSuggestions(segment, offeringId, channels, { sources: [], recurring: demand?.recurring ?? false } as never, identity)
-            .filter(row => dismissed.includes(demandSourceKey(row)));
-        if (rows.length === 0) {
-            return null;
-        }
-        const foldKey = "removed-sources:" + segment.id + ":" + offeringId;
-        return (
-            <FoldList label="Removed" name="Removed customer sources" count={rows.length} open={!folds.isOpen(foldKey)} onToggle={() => folds.toggle(foldKey)}>
-                {rows.map(row => (
-                    <FoldListLine key={demandSourceKey(row)} wrap>
-                        {(DEMAND_SOURCES.find(type => type.id === row.type)?.label ?? "") + (row.channelId ? ", " + row.label : "")}{" "}
-                        <TextLink type="button" disabled={disabled} onClick={() => updateDemand(offeringId, { dismissed: dismissed.filter(key => key !== demandSourceKey(row)) })}>Restore</TextLink>
-                    </FoldListLine>
-                ))}
-            </FoldList>
-        );
-    }
-    return { addCustomerSource, addSuggestedSource, demandFor, heads, removedSources, suggestedSources };
+    return { addCustomerSource, addSuggestedSource, demandFor, heads, suggestedSources };
 
 }

@@ -247,8 +247,11 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, supplier cards named by their work first, then the firm (owner, 07:42 UTC+2): "Accountant – Hale & Co", "Copywriter & designer",
     "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
     "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
-    2026-12-16, the examples in step with the new parts: Lumen's Visitors by place (online store, market stall) and stockists' re-orders, the same sales;
-    Quillfield's audits with seasons (fewer in August and December); Lumen's Current Situation names the £7,000 Kickstarter and the £18,000 gap.
+    2026-12-16, the Plan's capacity verdict reads every limit (K5): Lumen's names its 8-shaft floor looms, about 6 a month against 22. Words only: written again.
+    2026-12-16, equipment wear in the full cost (P2): depreciation and amortisation join the running costs, an asset of one Offering carried by it (Lumen +£136 a
+    month). WRITE_GOLDEN=all: written again.
+    2026-12-16, the examples in step with the new parts: Lumen's Visitors by place (online store 525 at 0.8%, market stall 100 at 4%) and stockists' re-orders, the same sales;
+    Quillfield's audits with seasons (fewer in August and December); Lumen's Current Situation names the £7,000 Kickstarter, the £18,000 gap and break even in December 2025.
     Hashes and those two figures moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
