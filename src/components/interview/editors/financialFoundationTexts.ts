@@ -51,7 +51,7 @@ export const SECTIONS = {
         ],
         info: [
             DEFINITIONS.cost,
-            "The running costs that serve one Offering alone are its own; the rest are shared by the founders' and staff's delivery hours each sale takes."
+            "The running costs that serve one Offering alone are its own; the rest are shared by the founders' delivery hours each sale takes."
         ] as InfoPoint[]
     },
     need: {

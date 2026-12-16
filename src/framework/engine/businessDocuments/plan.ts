@@ -1004,7 +1004,7 @@ function economicsBlocks(f: Foundation): ExportBlock[] {
     const percent = (share: number | null) => share === null ? "" : Math.round(share * 100) + "%";
     return [
         ...paragraph(economics.rate !== null
-            ? "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone (" + f.format(economics.own) + "); the rest are shared at " + f.format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month, by the hours one sale takes."
+            ? "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone (" + f.format(economics.own) + "); the rest are shared at " + f.format(economics.rate) + " for each of the founders' " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours available a month, by the hours one sale takes."
             : "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone; the rest are shared by each Offering's revenue."),
         ...table(["Offering", "Price", "Direct cost", "Contribution", "Full cost", "Margin", "Sales a month"], rows.map(row => [
             offeringName(f.foundationValue, row.offeringId) || "Unnamed Offering",

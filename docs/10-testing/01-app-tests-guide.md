@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,620 tests in 256 files.**
+**2,603 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,095 | 114 |
-| [Business rules](#business-rules-every-test) | 1,042 | 86 |
+| [Screens](#screens-every-test) | 1,090 | 113 |
+| [Business rules](#business-rules-every-test) | 1,030 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-114 files, 1,095 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+113 files, 1,090 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -556,7 +556,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the cash to break even, the Total Funding Need, with the month the cash stops falling
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
 - **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
-  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)
+  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware at £180 with its apprentice paid)
 
 #### LegalEntityEditor.test.tsx (33)
 
@@ -683,7 +683,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 267 tests)
+### src/components/interview/editors/capability/ (22 files, 262 tests)
 
 #### activities.test.tsx (12)
 
@@ -703,7 +703,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not shown at all in an organisation with ONE founder, and he is still the responsible one
   - is unchanged with several founders (a Responsible dropdown)
 
-#### ActivityPeriodAndResources.test.tsx (15)
+#### ActivityPeriodAndResources.test.tsx (13)
 
 - **the period of an activity** (3)
   - Pre-Operational runs from Plan Start to the day before the Opening Date; Operational and Sales from the Opening Date; Production and Marketing from Plan Start
@@ -723,9 +723,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a new card from the picker and puts it in the row; a Staff card's cost stands under the Team; each card lists the activity it works on
 - **the cards on a Team link back** (1)
   - a founder's card lists the activities it works on, in its one Responsibilities list
-- **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (2)
-  - asks each person of its Team for their hours a month, in all once it has an end date, and keeps them as typed
-  - keeps only numbers when an activity is read
 
 #### ActivityStatus.test.tsx (8)
 
@@ -832,7 +829,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - carries only the heading on an activity category's title row (no Expand all)
   - shows the cards as closed boxes again on reload: nothing is open
 - **BusinessCapabilityEditor number limits** (1)
-  - keeps Working Hours and Time Off within their limits (Time Off up to 52 weeks)
+  - refuses Delivery Hours above the founder's Working Hours
 - **BusinessCapabilityEditor legacy numbers** (4)
   - reads a delivery's hours as the engine does
   - reads a resource's price as the engine does for its total
@@ -953,10 +950,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
   - a founder card offers Allowance, Commission and Bonus
 
-#### founders.test.tsx (25)
+#### founders.test.tsx (24)
 
 - **BusinessCapabilityEditor founders' roles** (4)
-  - asks one Frequency for the salary and the working hours
+  - asks one Frequency for the salary and both hours
   - shows each founder's roles from the Founders Profile, read-only
   - reads the roles a Legal Entity saved before the Founders Profile existed
   - points to Founders & Ownership when a founder has none
@@ -979,11 +976,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts unticked from a stored responsibleOff, and a card without the key is ticked
   - an unticked activity is not given the founder its single Performer would make responsible
   - shows no tick, no label and no dropdown with ONE founder
-- **BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)** (5)
-  - says the delivery hours a month: the working hours less the Time Off's share
+- **BusinessCapabilityEditor founders' share of working hours** (4)
+  - says only the share of the working hours, without repeating the delivery hours of the field above
   - shows nothing while the working hours are blank or 0
-  - counts a weekly Frequency's hours as a month's
-  - ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)
+  - adds the month a weekly Frequency counts to (new information), still without the delivery figure
   - lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it
 
 #### GeneratedInsurances.test.tsx (6)
@@ -1107,12 +1103,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - 'Other…' makes a new card in the Category and Group picked, and chooses it
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
-
-#### timeOff.test.tsx (2)
-
-- **Time Off, weeks a year** (2)
-  - keeps what a founder types, even under an employee's least
-  - raises a Staff card's to the country's least when the cell is left, and keeps one above it
 
 ### src/components/interview/editors/engagement/ (2 files, 25 tests)
 
@@ -1971,9 +1961,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-86 files, 1,042 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,030 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 483 tests)
+### src/framework/engine/ (42 files, 479 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2227,7 +2217,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (46)
+#### DemandCapacity.test.ts (43)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2250,11 +2240,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - repeat customers need another source to count
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
-- **capacity: the founders' hours** (8)
-  - works the delivery hours out: working, less Time Off's share, less the ongoing activities (Questions 19 s4.9)
-  - before a person starts, the others who deliver the Offering do their part (Questions 19 s4.6)
-  - the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards
-  - counts only the staff named on a Delivery card when the Delivery cards are given (a receptionist delivers no Offering)
+- **capacity: the founders' hours** (5)
+  - delivery hours are given, or working hours times the share
   - recurring work comes first; external hours are not capacity
   - a founder over their hours is a shortfall, from that month
   - flat monthly sales (no seasons yet, Questions 18, 2.3): the busiest month is the first at the level, with no shortfall and whole figures
@@ -2269,7 +2256,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads a percentage within 0 to 100
   - stops a count at its maximum
   - counts Repeat Purchases Each and Units per Contract of 0 as not entered: 1
-  - never gives fewer than no delivery hours
+  - never gives more delivery hours than working hours
 - **the channels that bring an Offering's customers, from its sources (owner, 2026-11-12: "Fill it from the sources")** (2)
   - are each source's channel, once, in the sources' order; a source with no channel adds none
   - read each source's channel as saved, and keep the ticks saved before readable but not counted
@@ -2487,7 +2474,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
 
-#### offeringEconomics.test.ts (6)
+#### offeringEconomics.test.ts (5)
 
 - **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (5)
   - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
@@ -2495,8 +2482,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shares by revenue where the founders have no delivery hours available, with no division by nothing
   - says what a sale gives where its price is below its direct cost
   - ranks the Offerings by what a delivery hour of each earns, the most first (CIMA limiting factor)
-- **the staff's hours in the rate, a partner's not (Questions 19 s4.6)** (1)
-  - adds a Staff card's hours a month and its hours a sale to the founders'; a partner's hours stay out
 
 #### offeringRemoval.test.ts (4)
 
@@ -2802,17 +2787,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (3 files, 13 tests)
-
-#### activityHours.test.ts (5)
-
-- **the hours the activities take (the time budget, T1; Questions 19 s4.7)** (4)
-  - takes an ongoing activity's hours every month from its start
-  - spreads an activity with an end date over its months, its hours in all
-  - counts only the people who perform it, and only hours given
-  - adds every activity up by person
-- **the activity hours each Offering carries** (1)
-  - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
+### src/framework/engine/capability/ (1 file, 6 tests)
 
 #### skills.test.ts (6)
 
@@ -2824,12 +2799,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Review lists each skill not covered yet, linking to Capacity & Delivery
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
-
-#### timeBudget.test.ts (2)
-
-- **a person's time budget** (2)
-  - takes Time Off and the month's activities from the working hours, then the expected sales; marks the busiest month and the first above 85% and 100%
-  - starts at the person's own start, and reads a dated activity only in its months
 
 ### src/framework/engine/cards/ (2 files, 17 tests)
 
@@ -3492,7 +3461,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (7 files, 49 tests)
+### src/framework/engine/legal/ (7 files, 48 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3521,7 +3490,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (13)
+#### LegalFigures.test.ts (12)
 
 - **the figures register** (11)
   - keeps every row sourced, checked and its values in date order
@@ -3537,8 +3506,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - dates the next review and lists the rows due
 - **the activity-code editions (Research 25 L1 to L5)** (1)
   - holds, for every list the app ships, the edition that list is built from, never projected
-- **the least paid leave a year** (1)
-  - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
 #### LegalStarts.test.ts (5)
 

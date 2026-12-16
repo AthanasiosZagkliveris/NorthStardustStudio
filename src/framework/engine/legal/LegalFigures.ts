@@ -287,21 +287,6 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         values: [{ from: "2026-06-29", value: { "1": 867, "2": 1558, "3": 1857, "4": 2176, extra: 397 } }],
         source: SOURCES.usIrsNationalStandards, checked: "2026-12-14", review: { yearlyOn: "05-01" }
     },
-    // THE LEAST PAID LEAVE A YEAR (the time budget, T2; owner, 2026-12-15 13:10 UTC+2, "Build both, staff first"; Questions 19 s4.8): an employee's weeks of
-    // paid leave a year, which a Staff card's Time Off never goes under; a founder types their own. In weeks of the person's own working week. The United
-    // States has no federal paid leave (0, the "i" says so). Canada's is Ontario's, as the provinces set their own. Each read from its page on the day.
-    { id: "annual-leave-least", country: "GB", label: "Statutory holiday entitlement", unit: "weeks a year", note: "Bank holidays can be counted in it.",
-        values: [{ from: "2026-12-15", startKnown: false, value: 5.6 }], source: SOURCES.ukHolidayEntitlement, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "IE", label: "Statutory annual leave", unit: "weeks a year", note: "Public holidays are on top.",
-        values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "US", label: "Federal paid leave", unit: "weeks a year", note: "No federal law requires paid vacation: it is agreed with each employee.",
-        values: [{ from: "2026-12-15", startKnown: false, value: 0 }], source: SOURCES.usVacationLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "CA", label: "Vacation time (Ontario)", unit: "weeks a year", note: "Three weeks after five years; other provinces set their own.",
-        values: [{ from: "2026-12-15", startKnown: false, value: 2 }], source: SOURCES.onVacation, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "AU", label: "Annual leave (National Employment Standards)", unit: "weeks a year",
-        values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.auAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer.",
-        values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.nzAnnualHolidays, checked: "2026-12-15", review: { months: 12 } },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
     // filing (the confirmation statement, the annual return or review). Ireland's wait for their official pages (Questions 10, section 5).
     companyFees("GB", { from: "2026-11-19", startKnown: false, value: { formation: 100, annual: 50 } }, SOURCES.ukCompaniesHouseFees, { months: 12 }),
@@ -584,18 +569,6 @@ export function payAgainstMinimum(hourly: number | null, range: { lowest: number
 /** A day as the app shows it: "1 Apr 2026". */
 function shownDay(day: string): string {
     return new Date(day + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-}
-
-/**
- * The least paid leave an employee has a year, in weeks (the time budget, T2; Questions 19 s4.8): a Staff card's Time Off never goes under it. The value in
- * force on the day, or the one read on the register's day where the day is earlier (the law held then is not in the register); null where none is held.
- */
-export function leastTimeOffWeeks(country: string, date: Date | string): number | null {
-    const figure = legalFigure("annual-leave-least", country);
-    if (!figure) {
-        return null;
-    }
-    return figureOn<number>("annual-leave-least", country, date)?.value ?? (figure.values[0].value as number);
 }
 
 /**

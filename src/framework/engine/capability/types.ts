@@ -113,10 +113,12 @@ export interface BusinessFounderValue {
     roles: string[];
     /** The salary for the founder's period (see founderMonthlySalary). */
     salary: string;
-    /** Working hours for the period: the one hours figure typed; the delivery hours are worked out from it (DemandCapacity.ts, founderDeliveryHours). */
+    /** Working hours for the period (see DemandCapacity.ts, deliveryHours). */
     hours: string;
-    /** Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work -- holidays and public holidays; absent where not typed. */
-    timeOff?: string;
+    /** Hours for the period available for delivering Offerings: the preferred answer. */
+    deliveryHours: string;
+    /** Or the percent of working hours spent delivering (see founderDeliveryHours). */
+    deliveryShare: string;
     /** The day the founder starts (an ISO date): a founder has a start date only. */
     startDate: string;
     /** The founder's optional Allowance, Commission and Bonus. */
@@ -142,8 +144,6 @@ export interface BusinessResourceSlotValue {
     quantity: string;
     /** A Staff (Human Resources) card's hours a month they can give (Questions 19, 14): their own row and bar in Capacity & Delivery; "" where not said. */
     hoursAvailable: string;
-    /** A Staff card's Time Off (the time budget, T2; Questions 19 s4.8): weeks a year away from work, never under the country's least paid leave; absent where not typed. */
-    timeOff?: string;
     /** LF3 (Questions 10, stage 4): "Is this person part of your family?" -- "yes", "no", or "" unasked; asked on a paid Staff card of a business that is not a company. */
     family?: "" | "yes" | "no";
     description: string;
@@ -279,11 +279,6 @@ export interface BusinessActivityValue {
     resources: BusinessActivityResource[];
     /** How many people each performer is, by performer id ("" is one). */
     performerPeople: Record<string, string>;
-    /**
-     * THE HOURS IT TAKES, by performer id (the time budget, T1; owner, 2026-12-15 13:10 UTC+2): a month while it has no end date, in all when it has one
-     * (spread over its months). Absent or "" is not given. Read by activityHoursByPerson.
-     */
-    hours?: Record<string, string>;
 }
 
 export interface BusinessActivityCategoryValue {

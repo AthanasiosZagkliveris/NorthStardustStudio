@@ -142,7 +142,6 @@ const ACCEPTED_DOMAINS = [
     "cso.ie",             // Central Statistics Office, Ireland's national statistics office (NACE; LegalFigures.ts, Research 25)
     "statcan.gc.ca",      // Statistics Canada, the national statistics office (NAICS Canada; LegalFigures.ts, Research 25)
     "startuploans.co.uk", // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
-    "workplacerelations.ie", // Workplace Relations Commission, Ireland's statutory employment rights body (annual leave; LegalFigures.ts, Questions 19 s4.8)
     "futurpreneur.ca"     // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
 ];
 
@@ -287,64 +286,6 @@ export const SOURCES = {
         publisher: "GOV.UK",
         url: "https://www.gov.uk/national-minimum-wage-rates",
         checked: "2026-12-14"
-    },
-
-    // The least paid leave a year an employee has (the time budget, T2; owner, 2026-12-15 13:10 UTC+2): one page per country, read 2026-12-15.
-    ukHolidayEntitlement: {
-        authors: ["GOV.UK"],
-        year: "2026",
-        title: "Holiday entitlement",
-        publisher: "GOV.UK",
-        url: "https://www.gov.uk/holiday-entitlement-rights",
-        checked: "2026-12-15"
-    },
-    ieAnnualLeave: {
-        authors: ["Workplace Relations Commission"],
-        year: "2026",
-        title: "Annual leave",
-        publisher: "Workplace Relations Commission",
-        url: "https://www.workplacerelations.ie/en/what_you_should_know/leave/annual-leave/",
-        checked: "2026-12-15"
-    },
-    usVacationLeave: {
-        authors: ["U.S. Department of Labor"],
-        year: "2026",
-        title: "Vacation leave",
-        publisher: "U.S. Department of Labor",
-        url: "https://www.dol.gov/general/topic/workhours/vacation_leave",
-        checked: "2026-12-15"
-    },
-    onVacation: {
-        authors: ["Government of Ontario"],
-        year: "2026",
-        title: "Your guide to the Employment Standards Act: vacation",
-        publisher: "Government of Ontario",
-        url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
-        checked: "2026-12-15"
-    },
-    auAnnualLeave: {
-        authors: ["Fair Work Ombudsman"],
-        year: "2026",
-        title: "Annual leave",
-        publisher: "Fair Work Ombudsman",
-        url: "https://www.fairwork.gov.au/leave/annual-leave",
-        checked: "2026-12-15"
-    },
-    nzAnnualHolidays: {
-        authors: ["Employment New Zealand"],
-        year: "2026",
-        title: "Annual holidays",
-        publisher: "Employment New Zealand",
-        url: "https://www.employment.govt.nz/leave-and-holidays/annual-holidays",
-        checked: "2026-12-15"
-    },
-    ukApprenticeOffTheJob: {
-        authors: ["Department for Education"],
-        year: "2025",
-        title: "Apprenticeship off-the-job training guidance",
-        publisher: "GOV.UK",
-        url: "https://www.gov.uk/government/publications/apprenticeships-off-the-job-training/apprenticeship-off-the-job-training-guidance--2",
-        checked: "2026-12-15"
     },
 
     ieLowPayCommission2026: {

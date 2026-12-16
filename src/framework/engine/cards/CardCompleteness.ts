@@ -34,7 +34,7 @@ import {
       the Team) or there is no founder to name.
     - Partner / Provider: Name; Price and Payment Frequency; the Responsible, as for an Activity.
     - Workspace: a Resource like the others (the Workspace form is the common card).
-    - Founder: Salary and Working Hours (the delivery hours are worked out: Questions 19 s4.9).
+    - Founder: Salary, Working Hours, and Delivery Hours (or the percent of working hours).
 */
 
 const filled = (text: string) => text.trim().length > 0;
@@ -116,7 +116,8 @@ function founderMissing(founder: BusinessFounderValue): string[] {
         // (When the pay starts: a founder has a Start date and no End date.)
         ...(filled(founder.startDate) ? [] : ["Start date"]),
         ...(parseAmount(founder.salary) === null ? ["Salary"] : []),
-        ...(parseAmount(founder.hours) === null ? ["Working Hours"] : [])
+        ...(parseAmount(founder.hours) === null ? ["Working Hours"] : []),
+        ...(parseAmount(founder.deliveryHours) === null && parseAmount(founder.deliveryShare) === null ? ["Delivery Hours"] : [])
     ];
 }
 
@@ -144,7 +145,7 @@ export function incompleteCards(capability: BusinessCapabilityValue): Map<string
     [...capability.offering.professionals, ...capability.offering.providers]
         .forEach(partner => add(partner.id, [...partnerMissing(partner, capability), ...offeringLinksMissing(partner, costIsShared(partner.cost.frequency))]));
     capability.founders
-        .filter(founder => filled(founder.name) && [founder.salary, founder.hours].some(filled))
+        .filter(founder => filled(founder.name) && [founder.salary, founder.hours, founder.deliveryHours, founder.deliveryShare].some(filled))
         .forEach(founder => add(founder.id, founderMissing(founder)));
     return missing;
 }

@@ -714,8 +714,8 @@ export default function FinancialFoundationEditor({
                                         points={[
                                             "The running costs a month, " + format(economics.running) + ": " + format(economics.own) + " serve one Offering alone and are its own; the other " + format(economics.shared) + " are shared.",
                                             economics.rate !== null
-                                                ? "Shared at " + format(economics.rate) + " for each of the " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free."
-                                                : "Shared by each Offering's revenue: give the founders' and staff's delivery hours on Infrastructure & Capability to share them by the time each sale takes.",
+                                                ? "Shared at " + format(economics.rate) + " for each of the founders' " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours available a month: each Offering carries the hours one sale takes. Hours left over are capacity still free."
+                                                : "Shared by each Offering's revenue: give the founders' delivery hours on Infrastructure & Capability to share them by the time each sale takes.",
                                             "How they are shared changes each Offering's cost, never the total profit.",
                                             "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}; each cost as a share of the total {commonSizeStatements}."
                                         ]}

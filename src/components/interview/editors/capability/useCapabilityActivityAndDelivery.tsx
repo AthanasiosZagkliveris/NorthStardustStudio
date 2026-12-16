@@ -15,8 +15,7 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { activityHoursByOffering, foundersWithActivityHours, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours, staffWithHours, timeOffShare } from "../../../../framework/engine/DemandCapacity.ts";
+import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -31,7 +30,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { CAPACITY_UTILISATION_HELP } from "../FinancialParts.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, fullMonthLabel, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -821,20 +820,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      *   apart, and how many units run at once.
      */
     /** The founders, under a name the pace's own founders' hours do not hide. */
-    // (The founders with their ongoing activities' hours, which the delivery hours leave out: the time budget, T7, Questions 19 s4.9.)
-    const capabilityFounders = foundersWithActivityHours({ ...capability, founders });
-    // (THE HOURS EACH OFFERING CARRIES (the time budget, T8; Questions 19 s4.11): the founders' and the staff's ongoing activities, each Offering's own and its
-    // share of the shared ones by the delivery hours each uses at the expected sales -- the same hours its full cost reads (offeringEconomicsOf).)
-    const steadyHours = steadyActivityHours(capability);
-    const teamStaff = staffWithHours(capability);
-    const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
-    const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
-        .filter(([personId]) => personId === "" || teamIds.has(personId)).reduce((sum, [, hours]) => sum + hours, 0);
-    const offeringActivity = activityHoursByOffering(capability, teamIds, offeringChoices.map(choice => choice.id),
-        Object.fromEntries(offeringChoices.map(choice => [choice.id, teamDeliveryOf(choice.id) * (expectedFor(choice.id)?.volume ?? 0)])));
-    const personName = (personId: string) => founderChoices.find(choice => choice.id === personId)?.label
-        ?? (staffOf("offering").find(card => card.id === personId)?.name.trim() || "Staff");
-
+    const capabilityFounders = founders;
     function deliveryPace(
         offeringId: string,
         rows: { id: string; label: string; external: boolean }[],
@@ -908,36 +894,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     </ul>
                 )}
 
-                {/* (HOURS FOR THIS OFFERING (T8; Questions 19 s4.11): a month at the expected sales, as a sum in words -- delivering it, its own activities,
-                    its share of the shared ones -- each step's "i" by person; one sentence: the hours one sale carries.) */}
-                {expected && expected.volume > 0 && (() => {
-                    const activity = offeringActivity[offeringId] ?? { own: {}, shared: {} };
-                    const sum = (hours: Record<string, number>) => Object.values(hours).reduce((total, value) => total + value, 0);
-                    const byPerson = (hours: Record<string, number>) => Object.entries(hours).filter(([, value]) => value > 0).map(([personId, value]) => personName(personId) + ": " + hoursText(Math.round(value * 100) / 100));
-                    const own = sum(activity.own);
-                    const shared = sum(activity.shared);
-                    if (own + shared <= 0) {
-                        return null;
-                    }
-                    const deliverPerSale = teamDeliveryOf(offeringId);
-                    const deliveryMonth = deliverPerSale * expected.volume;
-                    const deliveryPeople = Object.fromEntries(Object.entries(allocation).filter(([personId]) => teamIds.has(personId)).map(([personId, perUnit]) => [personId, perUnit * expected.volume]));
-                    const total = deliveryMonth + own + shared;
-                    const shown = (hours: number) => hoursText(Math.round(hours * 100) / 100);
-                    return (
-                        <SumSteps
-                            caption="Hours for this Offering, a month at the expected sales"
-                            start={{ words: "Delivering it", value: shown(deliveryMonth), info: byPerson(deliveryPeople) }}
-                            steps={[
-                                ...(own > 0 ? [{ words: "Its own activities add", value: shown(own), info: byPerson(activity.own) }] : []),
-                                ...(shared > 0 ? [{ words: "Its share of the shared activities adds", value: shown(shared), info: byPerson(activity.shared) }] : [])
-                            ]}
-                            result={{ words: "In all", value: shown(total) }}
-                            note={"One sale carries about " + shown(total / expected.volume) + ": " + shown(deliverPerSale) + " delivering it and " + shown((own + shared) / expected.volume) + " for its activities. Its full cost counts them all."}
-                        />
-                    );
-                })()}
-
                 {/* (WHAT ONE SALE USES AND WHAT LIMITS THE SALES (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product"): each resource
                     one sale draws on, and the one that allows the fewest sales a month; Questions 19 s4.4. No new question: read from the hours, the
                     people's hours a month and DV7/DV8.) */}
@@ -957,12 +913,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     const limits = offeringLimits(
                         capabilityFounders,
                         delivery ? { ...delivery, hours } : undefined,
-                        perPerson.filter(row => row.external).map(row => {
-                            // (Less a Staff card's Time Off and their ongoing activities: T5, Questions 19 s4.12.)
-                            const card = people.find(entry => entry.id === row.id);
-                            const given = readHours(card?.hoursAvailable);
-                            return { id: row.id, name: row.label, hoursAvailable: given === null ? null : Math.max(0, given * (1 - timeOffShare((card as { timeOff?: string } | undefined)?.timeOff)) - (steadyHours[row.id] ?? 0)) };
-                        }),
+                        perPerson.filter(row => row.external).map(row => ({ id: row.id, name: row.label, hoursAvailable: readHours(people.find(card => card.id === row.id)?.hoursAvailable) })),
                         equipment?.name.trim() ?? ""
                     );
                     const limit = limits[0];
@@ -1425,6 +1376,7 @@ batches && (
         items.sort((a, b) => Number(b.monthly) - Number(a.monthly));
         return items;
     }
+    const FULL_MONTHS: Record<string, string> = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", May: "May", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
     /* (The planning ceiling's and the hiring lead time's "i" lines, with their sources last.) */
     // (The figure and its reference as two points, the reference last as its in-text citation: Interface 9 s8.)
     const CEILING_HELP = ["Above about 85%, waiting and late work grow fast.", "Based on: Choo, Project Production Institute (2016), after Kingman (1961); waiting against the hours used {capacityQueueing}."];
@@ -1485,9 +1437,9 @@ batches && (
     }
     function deliverySection() {
 
-        const available = deliveryHours(capabilityFounders);
+        const available = deliveryHours(founders);
 
-        const perFounder = capabilityFounders
+        const perFounder = founders
             .map((founder, position) => ({
                 label: founderChoices[position]?.label ?? founder.name,
                 hours: founderDeliveryHours(founder)
@@ -1544,7 +1496,7 @@ batches && (
                         and what is left. On this page, before
                         Sustainability, so it can be acted on here. */}
                     {founders.map((founder, position) => {
-                        const available = founderDeliveryHours(capabilityFounders[position]);
+                        const available = founderDeliveryHours(founder);
                         const items = founderBudget(founder.id);
                         if (available === null || items.length === 0) {
                             return null;
@@ -1611,7 +1563,7 @@ batches && (
                                         return null;
                                     }
                                     // (Months in full: "March 2027".)
-                                    const full = fullMonthLabel;
+                                    const full = (label: string) => label.replace(/^[A-Z][a-z]{2}/, short => FULL_MONTHS[short] ?? short);
                                     const passes = full(planMonthLabel(rampPlan.planStart, load.firstAboveCeiling + 1));
                                     const looking = load.firstAboveCeiling - 2;
                                     const lookBy = looking >= 0 ? full(planMonthLabel(rampPlan.planStart, looking + 1)) : "";
@@ -1630,12 +1582,7 @@ batches && (
 
                     {/* PEOPLE WHO SAY THE HOURS THEY CAN GIVE (Questions 19, 14): Staff, Partners and Suppliers on a Delivery card, each a row and bar of their own. */}
                     {[...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers].map(card => {
-                        // (THEIR ACTIVITIES AND TIME OFF TOO (the time budget, T5; Questions 19 s4.12): the hours a month they can give, less a Staff card's Time Off,
-                        // less their ongoing activities' hours, are what the deliveries draw on.)
-                        const offShare = timeOffShare((card as { timeOff?: string }).timeOff);
-                        const given = (readHours(card.hoursAvailable) ?? 0);
-                        const away = given * offShare;
-                        const busy = steadyHours[card.id] ?? 0;
+                        const given = readHours(card.hoursAvailable) ?? 0;
                         const uses = offeringChoices.map(choice => {
                             const expected = expectedFor(choice.id);
                             return { label: choice.label, hours: expected ? (deliveryAllocation(capability.delivery[choice.id])[card.id] ?? 0) * expected.volume : 0 };
@@ -1645,8 +1592,7 @@ batches && (
                             return null;
                         }
                         const name = card.name.trim() || "Unnamed card";
-                        const forDelivery = Math.max(0, given - away - busy);
-                        const spare = forDelivery - needed;
+                        const spare = given - needed;
                         const month = (hours: number) => hoursText(Math.round(hours * 100) / 100) + " a month";
                         // (Read as the founders' month is: a named sum, in words, one step a line (Design 2 s16, "Reading for everyone"; Interface 9 s5).)
                         return (
@@ -1654,15 +1600,11 @@ batches && (
                                 <SumSteps
                                     caption={name + "'s month at the expected sales"}
                                     start={{ words: "Hours available", value: month(given) }}
-                                    steps={[
-                                        ...(away > 0 ? [{ words: "Time Off takes", value: month(away) }] : []),
-                                        ...(busy > 0 ? [{ words: "Activities take", value: month(busy) }] : []),
-                                        ...uses.map(use => ({ words: use.label + " uses", value: month(use.hours) }))
-                                    ]}
+                                    steps={uses.map(use => ({ words: use.label + " uses", value: month(use.hours) }))}
                                     result={{ words: spare < 0 ? "Short by" : "Left", value: month(Math.abs(spare)) }}
                                     short={spare < 0}
                                 />
-                                {budgetBar(name, needed, forDelivery)}
+                                {budgetBar(name, needed, given)}
                             </div>
                         );
                     })}

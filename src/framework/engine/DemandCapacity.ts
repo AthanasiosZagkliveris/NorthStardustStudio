@@ -786,30 +786,30 @@ export function deliveryEffort(delivery: DeliveryValue | undefined): number | nu
 interface FounderHours {
     id?: string;
     name: string;
-    /** Working hours, for the founder's period: the one hours figure typed. */
+    /** Working hours, for the founder's period. */
     hours: string;
-    /** Time Off, weeks a year (Questions 19 s4.8). */
-    timeOff?: string;
-    /** Their ongoing activities' hours a month (`foundersWithActivityHours`, Questions 19 s4.9); none where not given. */
-    activityHours?: number;
-    /** The period the working hours (and the salary) are given for; "" is a month. */
+    /** Hours available for delivery, in the same period: the preferred answer. */
+    deliveryHours?: string;
+    /** Or the percent of working hours spent delivering. */
+    deliveryShare: string;
+    /** The period both figures (and the salary) are given for; "" is a month. */
     period?: FounderPeriod;
 }
 
-/** Time Off, weeks a year, as a share of the year (0 to 1). */
-export function timeOffShare(timeOff: string | undefined): number {
-    const weeks = readNumber(timeOff ?? "");
-    return weeks === null ? 0 : Math.min(52, Math.max(0, weeks)) / 52;
-}
-
 /**
- * A FOUNDER'S DELIVERY HOURS A MONTH, WORKED OUT (the time budget, T7; owner, 2026-12-15 12:30 UTC+2: "instead of typing the working hours, and how many of them
- * are delivery, they should be counted by existed activities, or other parts"; his pick 13:10 UTC+2; Questions 19 s4.9): the working hours a month, less
- * the Time Off's share of them, less the ongoing activities' hours. Never typed; never under 0. Null without working hours.
+ * A founder's delivery hours a month: as given, or working hours times
+ * the percent spent delivering. Null when neither is known.
  */
 export function founderDeliveryHours(founder: FounderHours): number | null {
-    const working = founderWorkingHours(founder);
-    return working === null ? null : Math.max(0, working * (1 - timeOffShare(founder.timeOff)) - (founder.activityHours ?? 0));
+    const period = founder.period ?? "";
+    const direct = readNumber(founder.deliveryHours);
+    const hours = readNumber(founder.hours);
+    if (direct !== null) {
+        // Never more than the working hours, if they were lowered after.
+        return monthlyFromFounderPeriod(hours !== null ? Math.min(direct, hours) : direct, period);
+    }
+    const share = readNumber(founder.deliveryShare);
+    return hours !== null && share !== null ? monthlyFromFounderPeriod(hours * Math.min(100, share) / 100, period) : null;
 }
 
 /** A founder's working hours a month, converted from a week or a year if given so. */
@@ -880,31 +880,6 @@ export function demandBasisDraft(demand: DemandValue | undefined, sourceId: stri
     return working ? working.charAt(0).toUpperCase() + working.slice(1).replace(/\.?$/, ".") : "";
 }
 
-/**
- * THE STAFF WHO DELIVER (owner, 2026-12-15 11:58 UTC+2; Questions 19 s4.6): the Staff (Human Resources) cards with the hours a month they can give -- the
- * Offering's own and the organisation's --, each with its start date. They are paid for their time as the founders are, so their hours join the delivery
- * hours the running costs are shared over (offeringEconomicsOf); a Partner's or Supplier's time is bought by the job, so it never does.
- */
-export function staffWithHours(capability: {
-    offering?: { resources: readonly { id: string; category: string; hoursAvailable: string; timeOff?: string; startDate?: string }[] };
-    resources?: Readonly<Record<string, readonly { slots: readonly { id: string; hoursAvailable: string; timeOff?: string; startDate?: string }[] }[]>>;
-    delivery?: Readonly<Record<string, DeliveryValue | undefined>>;
-}): { id: string; hours: number; startDate: string }[] {
-    const cards = [
-        ...(capability.offering?.resources ?? []).filter(slot => slot.category === "hr"),
-        ...(capability.resources?.["hr"] ?? []).flatMap(subsection => subsection.slots)
-    ];
-    // (Only those named on a Delivery card: a receptionist's hours deliver no Offering, so they share no running cost as delivery hours.)
-    const delivering = capability.delivery
-        ? new Set(Object.values(capability.delivery).flatMap(delivery => Object.keys(deliveryAllocation(delivery))))
-        : null;
-    return cards.filter(card => delivering === null || delivering.has(card.id)).flatMap(card => {
-        // (Less their Time Off's share: Questions 19 s4.8.)
-        const hours = readNumber(card.hoursAvailable);
-        return hours !== null && hours > 0 ? [{ id: card.id, hours: hours * (1 - timeOffShare(card.timeOff)), startDate: card.startDate ?? "" }] : [];
-    });
-}
-
 /** The organization's controlled capacity: every founder's delivery hours. Null when none is known. */
 export function deliveryHours(founders: readonly FounderHours[]): number | null {
     const known = founders.map(founderDeliveryHours).filter((hours): hours is number => hours !== null);
@@ -972,9 +947,7 @@ export function capacityCheck(
     recurringOfferings: ReadonlySet<string> = new Set(),
     names: Record<string, string> = {},
     /** The hours a month a Staff, Partner or Supplier card can give, by its id. */
-    externalAvailable: Readonly<Record<string, number>> = {},
-    /** The month (from the plan's start) a Staff, Partner or Supplier card starts, by its id, where it starts after the plan does. */
-    starts: Readonly<Record<string, number>> = {}
+    externalAvailable: Readonly<Record<string, number>> = {}
 ): CapacityCheck | null {
 
     const withHours = founders
@@ -1006,35 +979,14 @@ export function capacityCheck(
         }
         measured = true;
         const recurring = recurringOfferings.has(offeringId);
-        const targetOf = (personId: string) => {
+        for (const [personId, perUnit] of Object.entries(allocation)) {
             const founder = loads.get(personId);
-            return founder
+            const target = founder
                 ? (recurring ? founder.recurring : founder.other)
                 : personId === "" || founders.some(entry => entry.id === personId)
                     ? unassigned
                     : external.get(personId) ?? (external.set(personId, zeros()), external.get(personId)!);
-        };
-        // (BEFORE A PERSON STARTS (owner, 2026-12-15 11:58 UTC+2: "Staff hrs is part of the resources. Are they related with any of the offering's capacity and
-        // delivery?"; Questions 19 s4.6): a Staff, Partner or Supplier's part of a sale, in the months before their start date, is done by the others who
-        // deliver it, each by their own share; with nobody else named, by the founders together.)
-        const present = (index: number) => Object.entries(allocation).filter(([personId]) => (starts[personId] ?? 0) <= index);
-        for (const [personId, perUnit] of Object.entries(allocation)) {
-            const target = targetOf(personId);
-            volumes.slice(0, length).forEach((volume, index) => {
-                if ((starts[personId] ?? 0) <= index) {
-                    target[index] += volume * perUnit;
-                    return;
-                }
-                const others = present(index);
-                const otherHours = others.reduce((sum, [, hours]) => sum + hours, 0);
-                if (otherHours <= 0) {
-                    unassigned[index] += volume * perUnit;
-                    return;
-                }
-                for (const [otherId, hours] of others) {
-                    targetOf(otherId)[index] += volume * perUnit * hours / otherHours;
-                }
-            });
+            volumes.slice(0, length).forEach((volume, index) => { target[index] += volume * perUnit; });
         }
     }
 

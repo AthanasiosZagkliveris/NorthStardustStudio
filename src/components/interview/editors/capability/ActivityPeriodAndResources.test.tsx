@@ -199,28 +199,3 @@ describe("the cards on a Team link back", () => {
         expect(card?.textContent ?? "").not.toMatch(/Linkss*d/);
     });
 });
-
-describe("the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)", () => {
-
-    it("asks each person of its Team for their hours a month, in all once it has an end date, and keeps them as typed", () => {
-        let latest: Value | undefined;
-        const { rerender } = render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity()] }] }} onValue={(next) => { latest = next; }} />);
-        openTile("Operational", undefined, "Weave");
-        expect(topDialog().textContent).toContain("Working Hours a Month, by person");
-        const cell = screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement;
-        fireEvent.change(cell, { target: { value: "12" } });
-        expect(latest?.activities[0].activities[0].hours).toEqual({ f1: "12" });
-        rerender(<></>);
-        cleanup();
-        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ endDate: "2027-05-31", hours: { f1: "30" } })] }] }} />);
-        openTile("Operational", undefined, "Weave");
-        expect(topDialog().textContent).toContain("Working Hours in All, by person");
-        expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).value).toBe("30");
-    });
-
-    it("keeps only numbers when an activity is read", () => {
-        const read = asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [activity({ hours: { f1: "12", f2: "abc", f3: "" } })] }] });
-        expect(read.activities[0].activities[0].hours).toEqual({ f1: "12" });
-        expect(asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [activity()] }] }).activities[0].activities[0]).not.toHaveProperty("hours");
-    });
-});

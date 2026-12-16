@@ -871,7 +871,7 @@ export default function FinancialSustainabilityEditor({
                     return format(entry.perHour) + " on " + (stream ? offeringName(stream) : "an Offering");
                 });
                 const advice = [
-                    ...(bookedUp && ranked.length > 1 ? ["The delivery hours are full. One delivery hour earns " + ranked.join(", ") + ": give the hours to the first, and add hours as its sales are confirmed."] : []),
+                    ...(bookedUp && ranked.length > 1 ? ["The founders' delivery hours are full. One delivery hour earns " + ranked.join(", ") + ": give the hours to the first, and add hours as its sales are confirmed."] : []),
                     ...(range.hoursShort > 0.5 ? ["The expected sales of every Offering need " + formatUnits(Math.ceil(range.hoursShort)) + " more delivery hours a month than the founders have: add hours, someone paid by the hour, or raise the price so fewer sales are needed."] : []),
                     ...(range.salesNeeded !== null && range.salesNeeded > own.sales + 0.005 && range.sustainable !== null ? ["At " + format(own.price) + " this Offering needs " + formatUnits(Math.ceil(range.salesNeeded)) + " sales a month and expects " + formatUnits(Math.round(own.sales * 10) / 10) + ": a price of " + format(range.sustainable) + " carries its costs at those sales, or lower the largest costs on Costs."] : []),
                     ...(range.aboveMarket && competitorsRange ? ["Its sustainable price, " + format(range.sustainable ?? 0) + ", is above what its competitors charge, up to " + format(competitorsRange.high) + ": lower the largest costs on Costs, sell more, or set it apart so customers pay more."] : [])
@@ -904,7 +904,7 @@ export default function FinancialSustainabilityEditor({
                                 info: [
                                     "Never under the full cost, " + format(range.floor) + ", nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
                                     competitorsRange
-                                        ? "Then the " + position.position + " third of what its competitors charge (" + competitorsRange.names.join(", ") + "): " + (position.position === "lower" ? "a lower price sets it apart." : position.position === "upper" ? "it is strong on " + position.criteria.map(valueNoun).join(" and ") + ", where they rate weak (1 or 2 of 5)." : "it is rated much as they are on what it does well.") + (range.hoursShort > 0.005 || bookedUp ? " The delivery hours are fully booked at the expected sales, so it moves up a third." : "")
+                                        ? "Then the " + position.position + " third of what its competitors charge (" + competitorsRange.names.join(", ") + "): " + (position.position === "lower" ? "a lower price sets it apart." : position.position === "upper" ? "it is strong on " + position.criteria.map(valueNoun).join(" and ") + ", where they rate weak (1 or 2 of 5)." : "it is rated much as they are on what it does well.") + (range.hoursShort > 0.005 || bookedUp ? " The founders' hours are fully booked at the expected sales, so it moves up a third." : "")
                                         : "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
                                     ...priceFactors,
                                     "A guide for the price you type, never a price the app sets.",

@@ -749,7 +749,7 @@ function createBusinessCost(): BusinessCostValue {
 }
 
 function createBusinessFounder(): BusinessFounderValue {
-    return { id: randomId("founder"), name: "", roles: [""], salary: "", hours: "", period: "", startDate: "", extras: {} };
+    return { id: randomId("founder"), name: "", roles: [""], salary: "", hours: "", deliveryHours: "", deliveryShare: "", period: "", startDate: "", extras: {} };
 }
 
 export function createBusinessResourceSlot(): BusinessResourceSlotValue {
@@ -953,7 +953,6 @@ function asBusinessResourceSlot(
         name: asText(slot.name),
         quantity: moved ? "" : quantity,
         hoursAvailable: businessDecimalText(asText(slot.hoursAvailable)),
-        ...(businessDecimalText(asText(slot.timeOff)) ? { timeOff: businessDecimalText(asText(slot.timeOff)) } : {}),
         ...(["yes", "no"].includes(asText(slot.family)) ? { family: asText(slot.family) as "yes" | "no" } : {}),
         description: withEarlier(withEarlier(moved
             ? ("Quantity: " + quantity.replace(/\.$/, "") + ". " + description).trim()
@@ -1037,14 +1036,7 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
             .filter((entry, at, all) => entry.id === "" || all.findIndex(other => other.id === entry.id) === at),
         performerPeople: Object.fromEntries(Object.entries(asObject(activity.performerPeople))
             .map(([id, people]) => [id, asText(people).replace(/\D/g, "").slice(0, 4)])
-            .filter(([, people]) => people !== "")),
-        // (The hours it takes, by person (T1): kept as typed, a number only; the key is left out when none is given.)
-        ...(() => {
-            const hours = Object.fromEntries(Object.entries(asObject(activity.hours))
-                .map(([id, text]) => [id, asText(text).trim()])
-                .filter(([, text]) => /^\d*\.?\d+$|^\d+\.?$/.test(text)));
-            return Object.keys(hours).length > 0 ? { hours } : {};
-        })()
+            .filter(([, people]) => people !== ""))
     };
 
 }
@@ -1322,8 +1314,8 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
                         : businessNeedList(founder.roles, 1),
                     ...founderSalaryAndPeriod(founder),
                     hours: businessDecimalText(asText(founder.hours)),
-                    // (A saved Delivery Hours, or the older percent, is dropped: the delivery hours are worked out now; Questions 19 s4.9.)
-                    ...(businessDecimalText(asText(founder.timeOff)) ? { timeOff: businessDecimalText(asText(founder.timeOff)) } : {}),
+                    deliveryHours: businessDecimalText(asText(founder.deliveryHours)),
+                    deliveryShare: businessDecimalText(asText(founder.deliveryShare)),
                     startDate: isoDateText(founder.startDate),
                     extras: asBusinessExtras(founder.extras)
                 };
@@ -1470,8 +1462,9 @@ export function withLegalEntityFounders(
             roles: founderProfileOf(legal, profile).roles.filter(role => role.trim().length > 0),
             salary: match?.salary ?? "",
             hours: match?.hours ?? "",
+            deliveryHours: match?.deliveryHours ?? "",
             period: match?.period ?? "",
-            ...(match?.timeOff ? { timeOff: match.timeOff } : {}),
+            deliveryShare: match?.deliveryShare ?? "",
             startDate: match?.startDate ?? "",
             extras: match?.extras ?? {}
         };

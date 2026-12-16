@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEGAL_FIGURES, figureExpectedOn, figureNote, figureOn, figuresDue, hourlyPayOf, leastTimeOffWeeks, legalFigure, minimumWageOn, minimumWageRange, payAgainstMinimum, nextReview, type LegalFigure } from "./LegalFigures.ts";
+import { LEGAL_FIGURES, figureExpectedOn, figureNote, figureOn, figuresDue, hourlyPayOf, legalFigure, minimumWageOn, minimumWageRange, payAgainstMinimum, nextReview, type LegalFigure } from "./LegalFigures.ts";
 
 /* THE FIGURES THE LAW SETS (Research 25, section 5). */
 describe("the figures register", () => {
@@ -162,19 +162,5 @@ describe("the activity-code editions (Research 25 L1 to L5)", () => {
             expect(list.edition.includes(row!.value) || row!.value.includes(list.edition), list.country + ": " + row!.value + " / " + list.edition).toBe(true);
             expect(figureExpectedOn("activity-codes", list.country, "2030-01-01")?.expected).toBe(false);
         }
-    });
-});
-
-/* THE LEAST PAID LEAVE (the time budget, T2; Questions 19 s4.8). */
-describe("the least paid leave a year", () => {
-    it("holds each country's weeks, the US none, and reads the first value for a day before the register's", () => {
-        expect(leastTimeOffWeeks("GB", "2027-01-01")).toBe(5.6);
-        expect(leastTimeOffWeeks("IE", "2027-01-01")).toBe(4);
-        expect(leastTimeOffWeeks("US", "2027-01-01")).toBe(0);
-        expect(leastTimeOffWeeks("CA", "2027-01-01")).toBe(2);
-        expect(leastTimeOffWeeks("AU", "2027-01-01")).toBe(4);
-        expect(leastTimeOffWeeks("NZ", "2027-01-01")).toBe(4);
-        expect(leastTimeOffWeeks("GB", "2025-03-01")).toBe(5.6);
-        expect(leastTimeOffWeeks("FR", "2027-01-01")).toBeNull();
     });
 });

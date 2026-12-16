@@ -22,15 +22,13 @@ import CardNameInput from "../../cards/CardNameInput.tsx";
 import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
-import { hoursText, SECTIONS, DELIVERY_HELP, ACTIVITY_HOURS_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
+import { hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../../cards/CardBody.tsx";
-import NumberCell from "../../../controls/NumberCell.tsx";
-import { NUMBER_LIMITS, limitedNumberText } from "../../../controls/numberInput.ts";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards> & ReturnType<typeof useCapabilityActivityAndDelivery>;
@@ -521,35 +519,6 @@ export function useCapabilitySections(earlier: Earlier) {
                 {performerCosts(scope, activity)}
 
                 </> }] },
-                /* (THE HOURS IT TAKES, by person (the time budget, T1; owner, 2026-12-15 13:10 UTC+2; Questions 19 s4.7): the Delivery card's "Working Hours per
-                    Unit, by person" layout, one row a person of its Team; a month while it has no end date, in all when it has one.) */
-                activity.performerIds.some(id => id !== "") && { section: "team", parts: [{ shared: (
-                    <CardBody parts={[{ field: activity.endDate ? "Working Hours in All, by person" : "Working Hours a Month, by person", by: "business", info: ACTIVITY_HOURS_HELP, control: (
-                        <div className="delivery-effort">
-                            <div className="delivery-people">
-                                {activity.performerIds.filter(id => id !== "").map(personId => {
-                                    const label = who.find(choice => choice.id === personId)?.label ?? "Unnamed";
-                                    const limits = activity.endDate ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
-                                    const value = activity.hours?.[personId] ?? "";
-                                    return (
-                                        <div className="delivery-person" key={personId}>
-                                            <span className="delivery-person-name" title={label}>{label}</span>
-                                            <NumberCell
-                                                limits={limits}
-                                                className="delivery-number delivery-person-hours"
-                                                aria-label={"Activity " + number + " hours of " + label}
-                                                placeholder="0"
-                                                disabled={frozen || disabled}
-                                                value={value}
-                                                onChange={(event) => onActivity({ hours: { ...(activity.hours ?? {}), [personId]: limitedNumberText(event.target.value, value, limits) } })}
-                                            />
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    ) }]} />
-                ) }] },
                 /* (The Resources stand in the Team & Responsibilities section, one band with the Team and the Responsible: owner, 2026-11-19 00:20
                     UTC+2, "Team, Resources and Responsible should be a section".) */
                 { section: "team", parts: [{ shared: <>

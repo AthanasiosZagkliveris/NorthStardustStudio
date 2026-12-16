@@ -164,7 +164,7 @@ describe("BusinessCapabilityEditor lists of cards as boxes", () => {
 
 describe("BusinessCapabilityEditor number limits", () => {
 
-    it("keeps Working Hours and Time Off within their limits (Time Off up to 52 weeks)", () => {
+    it("refuses Delivery Hours above the founder's Working Hours", () => {
 
         function FounderHarness() {
             const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
@@ -187,11 +187,11 @@ describe("BusinessCapabilityEditor number limits", () => {
         ["1", "16", "160", "1600"].forEach(value => fireEvent.change(working, { target: { value } }));
         expect(working.value).toBe("160");
 
-        // (The delivery hours are worked out, never typed: Questions 19 s4.9.)
-        expect(screen.queryByLabelText(/^Ann delivery hours/)).toBeNull();
-        const timeOff = screen.getByLabelText(/^Ann time off, weeks a year/) as HTMLInputElement;
-        ["5", "52", "520"].forEach(value => fireEvent.change(timeOff, { target: { value } }));
-        expect(timeOff.value).toBe("52");
+        const delivery = screen.getByLabelText(/^Ann delivery hours/) as HTMLInputElement;
+        ["1", "16", "160", "1601"].forEach(value => fireEvent.change(delivery, { target: { value } }));
+        expect(delivery.value).toBe("160");
+        ["16", "161"].forEach(value => fireEvent.change(delivery, { target: { value } }));
+        expect(delivery.value).toBe("16");
 
     });
 

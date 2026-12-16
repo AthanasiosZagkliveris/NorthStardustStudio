@@ -42,12 +42,12 @@ describe("BusinessCapabilityEditor founders' roles", () => {
         return () => asBusinessCapabilityValue(saved);
     }
 
-    it("asks one Frequency for the salary and the working hours", () => {
+    it("asks one Frequency for the salary and both hours", () => {
 
         const saved = renderWith();
 
         const labels = [...document.querySelectorAll(".business-founder-grid .field-label")].map(label => label.textContent?.replace(/i$/, "").trim());
-        expect(labels.slice(1)).toEqual(["Frequency", "Working Hours", "Time Off (weeks a year)"]);
+        expect(labels.slice(1)).toEqual(["Frequency", "Working Hours", "Delivery Hours"]);
         const frequency = screen.getByRole("button", { name: /^Ann frequency of salary and hours/ });
         fireEvent.click(frequency);
         expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Weekly", "Monthly", "Annually"]);
@@ -363,7 +363,7 @@ describe("the Responsible tick on a Capability card", () => {
 
 });
 
-describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questions 19 s4.9)", () => {
+describe("BusinessCapabilityEditor founders' share of working hours", () => {
 
     function renderAnn() {
         function ShareHarness() {
@@ -382,33 +382,30 @@ describe("BusinessCapabilityEditor founders' delivery hours, worked out (Questio
 
     const note = () => document.querySelector(".business-founder-share");
 
-    it("says the delivery hours a month: the working hours less the Time Off's share", () => {
+    it("says only the share of the working hours, without repeating the delivery hours of the field above", () => {
         renderAnn();
-        fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "156" } });
-        expect(note()?.textContent).toBe("About 156 hours a month for delivery.");
-        fireEvent.change(screen.getByLabelText(/^Ann time off, weeks a year/), { target: { value: "4" } });
-        expect(note()?.textContent).toBe("About 144 hours a month for delivery: 156 working, less 12 Time Off.");
+        fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "160" } });
+        fireEvent.change(screen.getByLabelText(/^Ann delivery hours/), { target: { value: "112" } });
+        expect(note()?.textContent).toBe("70% of working hours");
+        expect(document.body.textContent).not.toMatch(/Delivery hours: 112/);
         expect(note()!.getAttribute("data-part")).toBe("source-note");
     });
 
     it("shows nothing while the working hours are blank or 0", () => {
         renderAnn();
+        fireEvent.change(screen.getByLabelText(/^Ann delivery hours/), { target: { value: "40" } });
         expect(note()).toBeNull();
         fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "0" } });
         expect(note()).toBeNull();
     });
 
-    it("counts a weekly Frequency's hours as a month's", () => {
+    it("adds the month a weekly Frequency counts to (new information), still without the delivery figure", () => {
         renderAnn();
         fireEvent.click(screen.getByRole("button", { name: /Ann frequency of salary and hours/ }));
         fireEvent.click(screen.getByRole("option", { name: "Weekly" }));
         fireEvent.change(screen.getByLabelText(/^Ann working hours/), { target: { value: "40" } });
-        expect(note()?.textContent).toMatch(/^About 173 hours a month for delivery\./);
-    });
-
-    it("ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)", () => {
-        const css = stylesheet("conversation.css");
-        expect(css).toMatch(/\.business-capability-responsibility-line > \.business-capability-responsibility-hours\{[^}]*margin-left:auto;[^}]*color:var\(--text-muted\);[^}]*white-space:nowrap;/);
+        fireEvent.change(screen.getByLabelText(/^Ann delivery hours/), { target: { value: "20" } });
+        expect(note()?.textContent).toMatch(/^50% of working hours, about [\d.,]+ a month/);
     });
 
     it("lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it", () => {

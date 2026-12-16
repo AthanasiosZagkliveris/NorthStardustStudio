@@ -6,7 +6,7 @@ import { type BusinessFounderValue } from "../answers/AnswerUtils.ts";
 describe("the founders' top-up to a fair pay", () => {
 
     const founder = (over: Partial<BusinessFounderValue>): BusinessFounderValue => ({
-        id: "f1", name: "Ann", roles: [], salary: "", hours: "100", startDate: "", extras: {} as BusinessFounderValue["extras"], period: "month", ...over
+        id: "f1", name: "Ann", roles: [], salary: "", hours: "100", deliveryHours: "", deliveryShare: "", startDate: "", extras: {} as BusinessFounderValue["extras"], period: "month", ...over
     } as BusinessFounderValue);
     const start = { month: "5", year: "2026" };
 
