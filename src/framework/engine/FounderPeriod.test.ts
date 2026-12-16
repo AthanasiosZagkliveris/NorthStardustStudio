@@ -253,6 +253,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, the examples in step with the new parts: Lumen's Visitors by place (online store 525 at 0.8%, market stall 100 at 4%) and stockists' re-orders, the same sales;
     Quillfield's audits with seasons (fewer in August and December); Lumen's Current Situation names the £7,000 Kickstarter, the £18,000 gap and break even in December 2025.
     Hashes and those two figures moved: written again.
+    2026-12-16, Lumen's Weaving Workshops priced by three options (Half day £67 for 90%, Full day £117 for 7%, Four-evening course £217 for 3%: £75 a place,
+    as before). Only the plan's words and its hash moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
