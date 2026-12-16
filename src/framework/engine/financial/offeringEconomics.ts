@@ -32,6 +32,8 @@ interface OfferingEconomicsRow {
     /** How the shared running costs reached it: by the hours one sale takes, or (no hours given) by its share of the revenue. */
     sharedBy: "hours" | "revenue";
     full: number;
+    /** The share of the price its fees take, inside the direct cost (break even's `feeShare`). */
+    feeShare: number;
     /** Price less the direct cost: what one sale gives towards the running costs. */
     contribution: number | null;
     /** (Price less the full cost) as a share of the price. */
@@ -100,6 +102,7 @@ export function offeringEconomics(
             runningOfOne,
             sharedBy: byHours ? "hours" as const : "revenue" as const,
             full,
+            feeShare: entry.feeShare ?? 0,
             contribution: entry.contribution,
             margin: entry.price !== null && entry.price > 0 ? (entry.price - full) / entry.price : null
         };

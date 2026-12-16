@@ -707,6 +707,15 @@ export function isProjectPayment(line: CostLine): boolean {
     return line.frequency === "per-project" && line.place !== undefined && ((line.startDate ?? "") !== "" || line.paymentPlan?.on === true);
 }
 
+/**
+ * A DATED PROJECT COST OF THE OFFERINGS (P1 of the merged time & cost plan, 2026-12-16; Questions 20 s15.2): a Per project card with dates linked to Offerings
+ * (fairs, market pitches, events) recurs with the selling, so break even and the cost of each Offering spread its total -- price x Qty, a year's projects --
+ * over 12 months; paid in the cash flow on its dates as before. One linked to no Offering (a lawyer, a web designer for the launch) stays a one-off.
+ */
+export function isOfferingProjectCost(line: CostLine): boolean {
+    return isProjectPayment(line) && line.offeringIds.length > 0;
+}
+
 /** What a Per project card costs altogether: its price times the number of projects (its Qty, 1 where it has none). */
 export function projectTotal(line: CostLine): number {
     return Math.round((line.amount ?? 0) * Math.max(1, parseDecimal(line.cardQuantity ?? "") ?? 1) * 100) / 100;
