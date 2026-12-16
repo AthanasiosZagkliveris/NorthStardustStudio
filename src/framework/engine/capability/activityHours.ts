@@ -51,14 +51,44 @@ export function activityHoursByPerson(activities: readonly Pick<BusinessActivity
     return total;
 }
 
+/** What an activity's hours read: its name, its Team, its dates, its hours by person and the Offerings it serves. */
+type HoursActivity = Pick<BusinessActivityValue, "name" | "performerIds" | "startDate" | "endDate" | "hours" | "offeringIds" | "offeringShares">;
+
+/** The capability as the hours read it: Infrastructure's and the Offerings' activities, and the channels' hours (`channelActivities`) where given. */
+type HoursCapability = {
+    activities: readonly { activities: readonly HoursActivity[] }[];
+    offering: { activities: readonly HoursActivity[] };
+    channelActivities?: readonly HoursActivity[];
+};
+
+function everyActivity(capability: HoursCapability): HoursActivity[] {
+    return [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities, ...(capability.channelActivities ?? [])];
+}
+
+/**
+ * THE CHANNELS' HOURS AS ONGOING ACTIVITIES (channel cards, B8; owner, 2026-12-15 10:03 UTC "Yes"): each channel with hours given is one activity with no
+ * end date, its Team the people with hours, serving the channel's Offerings (all of them, an id no Offering has, reads as shared by every Offering). Added to
+ * the capability as `channelActivities`, they come out of each person's working hours before delivery and stand in the Offerings' full cost.
+ */
+export function channelActivities(engagement: { segments: readonly { channels: readonly { name: string; offerings: readonly string[]; hours?: Record<string, string> }[] }[] }): HoursActivity[] {
+    return engagement.segments.flatMap(segment => segment.channels)
+        .filter(channel => Object.keys(channel.hours ?? {}).length > 0)
+        .map(channel => ({ name: channel.name.trim() || "A channel", performerIds: Object.keys(channel.hours ?? {}), startDate: "", endDate: "", hours: channel.hours, offeringIds: [...channel.offerings], offeringShares: {} }));
+}
+
+/** The capability with its channels' hours (`channelActivities`) beside its activities, for everything that counts a person's hours. */
+export function withChannelHours<C extends object>(capability: C, engagement: Parameters<typeof channelActivities>[0]): C & { channelActivities: HoursActivity[] } {
+    return { ...capability, channelActivities: channelActivities(engagement) };
+}
+
 /**
  * A person's activity hours in a steady month (the time budget, T7; Questions 19 s4.9): every ongoing activity's hours a month (one with no End date), by
  * person, across Infrastructure's and the Offerings' activities. What the delivery hours a month leave out; a dated activity's hours show month by month in
  * the time budget (T3), not here.
  */
-export function steadyActivityHours(capability: { activities: readonly { activities: readonly BusinessActivityValue[] }[]; offering: { activities: readonly BusinessActivityValue[] } }): Record<string, number> {
+export function steadyActivityHours(capability: HoursCapability): Record<string, number> {
     const total: Record<string, number> = {};
-    for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
+    for (const activity of everyActivity(capability)) {
         if (activity.endDate) {
             continue;
         }
@@ -99,7 +129,7 @@ export function activityHoursByOffering(
     const result: Record<string, OfferingActivityHours> = Object.fromEntries(offeringIds.map(id => [id, { own: {}, shared: {} }]));
     const weightTotal = offeringIds.reduce((sum, id) => sum + Math.max(0, deliveryWeights[id] ?? 0), 0);
     const sharedFractions = Object.fromEntries(offeringIds.map(id => [id, weightTotal > 0 ? Math.max(0, deliveryWeights[id] ?? 0) / weightTotal : 1 / Math.max(1, offeringIds.length)]));
-    for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
+    for (const activity of everyActivity(capability)) {
         if (activity.endDate) {
             continue;
         }
