@@ -129,7 +129,7 @@ The owner's words: *"No need to repeat the same information. Check where is the 
 2. **A view inside a dialog** (Activities / Sales & Customer) carries an "i" after its name only when it has one of its own; one with none shows no "i" (`HeadingWords` in `DialogLevels.tsx`).
 3. **A card floating over its own open dialog** carries its box name without the dialog's "i"; opened where that dialog is closed (from a page tile's line, a link), the name keeps it (`SectionTiles.tsx`, `noteOf`).
 4. **A point said by both a page and a part of it** stays where the owner wrote it first: the page's instructions (an activity's one Responsible is in the Infrastructure title's "i", not again in the Activities').
-5. **The check**: `BusinessCapabilityEditor.test.tsx` (a category's row has no "i") and `BoxesAndCards.test.tsx` (a card over its own dialog has none); the walk of Interface 8 lists any text left under two labels.
+5. **The check**: `src/components/interview/editors/capability/BusinessCapabilityEditor.test.tsx` (a category's row has no "i") and `src/components/interview/editors/capability/BoxesAndCards.test.tsx` (a card over its own dialog has none); the walk of Interface 8 lists any text left under two labels.
 
 ## 4. Decided (owner, 2026-11-01), and what was built
 
