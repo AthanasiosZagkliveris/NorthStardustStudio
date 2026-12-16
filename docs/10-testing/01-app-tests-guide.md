@@ -549,7 +549,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a launch replaces the one-time costs it counts and the running months before the opening
   - no launch without an Opening Date after the first month
 - **Cost of each Offering, with an Offering sold (Questions 20, 15.2)** (1)
-  - draws a tile for each Offering, its full cost, price and margin, and floats its card: one sale as a sum in words, the price, each cost taken away, what is left
+  - draws a tile for each Offering with its full cost, and floats its card: what one sale costs as a sum in words, its own costs, its share of the running costs, the full cost (A5)
 - **Costs by group (Questions 20, s1)** (4)
   - lists the running costs by the group where each was recorded, the largest first, and a group opens to its own costs, each a share of the whole
   - names the three largest expenses besides the founders' pay, and each opens the card where it was recorded
