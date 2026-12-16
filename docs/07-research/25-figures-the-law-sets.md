@@ -106,6 +106,8 @@ Every card or check that uses a register figure shows, in its "i", three lines a
 
 `npm run figures:due` lists the rows whose `nextReview` has passed; `nightly.yml` runs it and opens (or updates) one GitHub issue, "Figures due for review", listing each row, its source and its last check. Fixing a row means reading the source again, updating `values` and `checked`, and merging. A unit test fails if a row has no source, no checked date, or values out of date order. Built on 2026-12-14: `npm run figures:due` (`tools/scripts/figures/due.mjs`, rows read from one page on one day on one line) and the nightly job `figures-due`, which opens the issue "Figures due for review" or comments on the open one.
 
+- **The public holidays register** (`PublicHolidays.ts`, Questions 19 s4.14, 2026-12-16) is kept the same way: each list has its source, the day it was read and a yearly review day, and the same nightly check lists the lists due.
+
 ### 5.5 The review rhythms
 
 | Row | Rhythm |

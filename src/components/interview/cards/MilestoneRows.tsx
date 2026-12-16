@@ -14,7 +14,7 @@ export interface Milestone {
     title: string;
 }
 
-export default function MilestoneRows<Row extends Milestone>({ what, rows, placeholder, disabled, maxRows = 20, noun = "milestone", onTitle, onAdd, onRemove, values }: {
+export default function MilestoneRows<Row extends Milestone>({ what, rows, placeholder, disabled, maxRows = 20, noun = "milestone", onTitle, onAdd, onRemove, values, head, addBelow = false }: {
     /** Whose milestones, for the cells' names ("Website build", "Hackney Growth Grant"). */
     what: string;
     rows: readonly Row[];
@@ -28,6 +28,10 @@ export default function MilestoneRows<Row extends Milestone>({ what, rows, place
     onRemove: (id: string) => void;
     /** A milestone's second row: `MilestoneValues` holding its cells. */
     values: (row: Row, label: string, position: number) => ReactNode;
+    /** The cell in the name's place where a row is chosen, not typed (a Dates Away row's kind, its dropdown): the title box otherwise. */
+    head?: (row: Row, label: string) => ReactNode;
+    /** Every row with its x, the "+" under the rows the caller's (a list that can be emptied, Dates Away): the first row's "+" otherwise. */
+    addBelow?: boolean;
 }) {
     return (
         <>
@@ -36,15 +40,17 @@ export default function MilestoneRows<Row extends Milestone>({ what, rows, place
                 return [
                     <div className="business-capability-plan-row business-capability-plan-stage business-capability-plan-row-numbered" key={row.id + ":stage"}>
                         <span className="business-capability-plan-order">{(at + 1) + "."}</span>
-                        <TextBox
-                            className="interview-input"
-                            aria-label={label + " title"}
-                            placeholder={placeholder}
-                            disabled={disabled}
-                            value={row.title}
-                            onChange={(event) => onTitle(row.id, event.target.value.slice(0, 80))}
-                        />
-                        {at === 0
+                        {head ? head(row, label) : (
+                            <TextBox
+                                className="interview-input"
+                                aria-label={label + " title"}
+                                placeholder={placeholder}
+                                disabled={disabled}
+                                value={row.title}
+                                onChange={(event) => onTitle(row.id, event.target.value.slice(0, 80))}
+                            />
+                        )}
+                        {at === 0 && !addBelow
                             ? (
                                 <AddButton shape="box" small
                                     aria-label={"Add " + noun + " to " + what}
@@ -69,10 +75,13 @@ export default function MilestoneRows<Row extends Milestone>({ what, rows, place
     );
 }
 
-/** A milestone's values on the plan's columns, under its name: the amount, the percent's column (empty where there is no percent) and the date. */
-export function MilestoneValues({ children }: { children: ReactNode }) {
+/**
+ * A milestone's values on the plan's columns, under its name: the amount, the percent's column (empty where there is no percent) and the date. `dates`: two
+ * dates on the last two columns, From and To (a Dates Away row), each the Date step.
+ */
+export function MilestoneValues({ children, dates = false }: { children: ReactNode; dates?: boolean }) {
     return (
-        <div className="business-capability-plan-row business-capability-plan-row-numbered">
+        <div className={"business-capability-plan-row business-capability-plan-row-numbered" + (dates ? " business-capability-plan-row-dates" : "")}>
             <span aria-hidden="true" />
             {children}
         </div>
