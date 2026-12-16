@@ -2779,6 +2779,11 @@ export function measureFloatedCardGrid() {
         // (A link symbol in the picker's own row, its label above (Design 2 s4, "One grid in a floated card": 44 after it, `--link-slot`): the picker starts after it.)
         const row = control.closest(".business-capability-performer");
         const linked = !!row && [...row.children].some(part => part !== control && !part.contains(control) && part.matches(".business-link-symbol, .business-capability-row-spacer") && shown(part) && part.getBoundingClientRect().right <= r.left + 1);
+        // (An Activity's Team row with hours (Design 2 s4, "A Team row with hours"; owner, 2026-12-16 07:36 UTC+2): the hours in the XS cell at the row's end,
+        // 344 to 424, the dropdown ending 8px before it, at 336.)
+        const hoursRow = !!row && [...row.children].some(part => part.matches(".business-capability-performer-hours, .business-capability-row-spacer-hours") && shown(part));
+        if (hoursRow && control.matches(".business-capability-performer-hours") && near(left, [344]) && near(right, [424])) continue;
+        if (hoursRow && control.matches(".option-picker-trigger") && near(left, linked ? [...STARTS, 44] : STARTS) && near(right, [336])) continue;
         if (!near(left, linked ? [...STARTS, 44] : STARTS)) {
             out.push({ rule, detail: what(control) + " starts at " + Math.round(left) });
         } else if (!near(right, ENDS) && !near(r.width, STEPS) && control.getAttribute("data-size") !== "hug" && !control.closest('[data-size="hug"]') && !(control.matches(".option-picker-trigger") && control.closest(".business-founder-grid, .card-field-pairs-grid"))) {
