@@ -24,7 +24,7 @@ export const SECTIONS = {
         instructions: [
             // (Each "i" on the part it explains (owner, 2026-12-16; Interface 9 s3.7): what each resource needs is its Status's "i", an activity's Responsible explains itself.)
             // (It names every tile of the card, Founders first, as the card shows them (owner, 2026-12-16 18:26 UTC+2: "be careful with the help text"); checked by BusinessCapabilityEditor.test.tsx.)
-            "Record the founders, and the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver."
+            "Record the founders, and the resources, activities, partners and suppliers the organisation needs to establish and operate."
         ],
         resources: ["The workspace, utilities, workstations, equipment, vehicles, digital infrastructure, materials, documents & rights and people the organisation needs to operate."],
         responsibilities: ["Every card this founder works on, as a Team member, or answers for, as its Responsible (marked). The list builds itself from those cards."],

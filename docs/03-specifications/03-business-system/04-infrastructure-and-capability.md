@@ -8,7 +8,7 @@ The page records the founders, and the resources, activities, partners and suppl
 
 | Card | Tiles |
 |---|---|
-| **1. Infrastructure** — the founders, and the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver | Founders, Resources, Activities, Partners & Suppliers |
+| **1. Infrastructure** — the founders, and the resources, activities, partners and suppliers the organisation needs to establish and operate | Founders, Resources, Activities, Partners & Suppliers |
 | **2. Offering's Capability** — what each offering additionally needs, linked to the offering, and how each is delivered | Resources, Activities, Partners & Suppliers, Capacity & Delivery |
 
 Offering's Capability exists to record the additional resources, activities, partners and suppliers each offering requires and link them to the Offering; to identify opportunities to eliminate, share, obtain for free or source their best value; and to use the results to compare offering options.
