@@ -233,6 +233,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     each over its full cost with the apprentice paid. Revenue, break even and the funding gap moved: written again.
     2026-12-15, a part-time weaver in place of the apprentice (the staff proposal, "Lumen's apprentice"; owner, 12:18 UTC+2, "what role is missing"):
     Lumen's Studio weaver from January 2027 works 52 hours a month at the London Living Wage, £770 a month (was £1,924 for 130). Every figure from 2027 moved: written again.
+    2026-12-15, staff on the Delivery cards (Questions 19 s4.6; owner's pick 13:10 UTC+2, "Build both, staff first"): the Studio weaver's 52 hours join the
+    delivery hours the shared running costs are spread over, and weave part of each Homeware and Trade piece from January 2027: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
