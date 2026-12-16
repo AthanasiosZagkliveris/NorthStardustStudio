@@ -247,6 +247,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, supplier cards named by their work first, then the firm (owner, 07:42 UTC+2): "Accountant – Hale & Co", "Copywriter & designer",
     "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
     "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
+    2026-12-16, the examples in step with the new parts: Lumen's Visitors by place (online store, market stall) and stockists' re-orders, the same sales;
+    Quillfield's audits with seasons (fewer in August and December); Lumen's Current Situation names the £7,000 Kickstarter and the £18,000 gap.
+    Hashes and those two figures moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

@@ -2101,7 +2101,21 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Slower in the first months while the first case studies are written."
+                "assumptions": "Slower in the first months while the first case studies are written. Seasons: firms book fewer audits in August and December, when decision-makers are away.",
+                "seasons": [
+                  "105",
+                  "105",
+                  "110",
+                  "105",
+                  "105",
+                  "100",
+                  "90",
+                  "80",
+                  "110",
+                  "110",
+                  "100",
+                  "80"
+                ]
               },
               "offering-b7w3m5qx": {
                 "sources": [
@@ -4565,7 +4579,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411.",
+            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $16,085.",
             "situationSource": "auto",
             "swot": {
               "strengths": [

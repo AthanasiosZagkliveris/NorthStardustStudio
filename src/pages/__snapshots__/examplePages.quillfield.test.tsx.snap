@@ -191,7 +191,7 @@ exports[`Quillfield Automation > Business System › 3. Infrastructure & Capabil
 `;
 
 exports[`Quillfield Automation > Business System › 3. Infrastructure & Capability > tile founders 1`] = `
-"FoundersFoundersBack1.Jordan EllisStart dateFounder & Automation ConsultantSolutions ArchitectSalary ($)iFrequencyiMonthlyWorking HoursiWeeks OffiAbout 105 hours a month for delivery: 160 working, less 6.15 for weeks off, less 49 for activities.Jordan Ellis's busiest month, April 2029Working hours160 hoursWeeks off take6.15 hoursActivities takei49 hoursThe expected sales use77 hoursFree28 hoursThe expected sales use 73% of the hours left for delivery.Allowance ($)CommissionBonus ($)Linksi2/25Back‹›
+"FoundersFoundersBack1.Jordan EllisStart dateFounder & Automation ConsultantSolutions ArchitectSalary ($)iFrequencyiMonthlyWorking HoursiWeeks OffiAbout 105 hours a month for delivery: 160 working, less 6.15 for weeks off, less 49 for activities.Jordan Ellis's busiest month, April 2029Working hours160 hoursWeeks off take6.15 hoursActivities takei49 hoursThe expected sales use78 hoursFree27 hoursThe expected sales use 74% of the hours left for delivery.Allowance ($)CommissionBonus ($)Linksi2/25Back‹›
 [fields] 01/01/2027 | 4,500 | 160 | 2"
 `;
 
@@ -231,7 +231,7 @@ exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY 
 `;
 
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile financial-funding 1`] = `
-"FundingFundingiBackTotal Funding Needi$26,111Until Jul 2027$15,411 not covered yetAsk for at least the amount not covered yet, and record it below.Or any one of these keeps the cash above zero: prices up 22%, sales up 25%, costs down 28%, the first sales 1 month earlier.Founders' CapitaliJordan Ellis$10,700Total$10,700Answered on 1. Identity System → Definition & Purpose → Founders & OwnershipExternali1. SBA Microloan intermediaryMicroloan$15,000Requested / Applied+Add CardOtheri+Add CardWhat Funders CheckLoan repaymentsiCoveredFunding You Can Apply ForSBA MicroloaniYou can applyLoan up to $50,000, repaid within 7 yearsRegulation CrowdfundingiNot yetForm an LLC or a corporationBack‹›
+"FundingFundingiBackTotal Funding Needi$26,215Until Aug 2027$15,515 not covered yetAsk for at least the amount not covered yet, and record it below.Or any one of these keeps the cash above zero: prices up 19%, sales up 21%, costs down 29%, the first sales 1 month earlier.Founders' CapitaliJordan Ellis$10,700Total$10,700Answered on 1. Identity System → Definition & Purpose → Founders & OwnershipExternali1. SBA Microloan intermediaryMicroloan$15,000Requested / Applied+Add CardOtheri+Add CardWhat Funders CheckLoan repaymentsiCoveredFunding You Can Apply ForSBA MicroloaniYou can applyLoan up to $50,000, repaid within 7 yearsRegulation CrowdfundingiNot yetForm an LLC or a corporationBack‹›
 [fields] "
 `;
 
@@ -241,12 +241,12 @@ exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY 
 `;
 
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
-"Revenue StreamsRevenue StreamsiBack1. AI Workflow Audit$2,500 / ProjectPer projectMargin 62%2. Automation Build$7,500 / ProjectPer projectMargin 46%3. Automation Care Retainer$1,200 / ClientMonthlyMargin 67%Revenue a monthi$14,250Break eveniAug 2027Break even with a fair payiAug 2027Revenue by streamiRevenue StreamA monthShareAutomation Care Retainer$6,00042%Automation Build$4,50032%AI Workflow Audit$3,75026%Total$14,250100%Back‹›
+"Revenue StreamsRevenue StreamsiBack1. AI Workflow Audit$2,500 / ProjectPer projectMargin 62%2. Automation Build$7,500 / ProjectPer projectMargin 46%3. Automation Care Retainer$1,200 / ClientMonthlyMargin 67%Revenue a monthi$14,250Break eveniSep 2027Break even with a fair payiSep 2027Revenue by streamiRevenue StreamA monthShareAutomation Care Retainer$6,00042%Automation Build$4,50032%AI Workflow Audit$3,75026%Total$14,250100%Back‹›
 [fields] "
 `;
 
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY 1`] = `
-"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $938Automation Build $4,013Automation Care Retainer $399Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $1,879 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $938Automation Build $4,013Automation Care Retainer $399Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,515Total Funding Need $26,215Personal BudgetJordan Ellis $1,879 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 
@@ -256,7 +256,7 @@ exports[`Quillfield Automation > Business System › 5. Costs, Funding & Positio
 `;
 
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile financial-funding 1`] = `
-"FundingFundingiBackTotal Funding Needi$26,111Until Jul 2027$15,411 not covered yetAsk for at least the amount not covered yet, and record it below.Or any one of these keeps the cash above zero: prices up 22%, sales up 25%, costs down 28%, the first sales 1 month earlier.Founders' CapitaliJordan Ellis$10,700Total$10,700Answered on 1. Identity System → Definition & Purpose → Founders & OwnershipExternali1. SBA Microloan intermediaryMicroloan$15,000Requested / Applied+Add CardOtheri+Add CardWhat Funders CheckLoan repaymentsiCoveredFunding You Can Apply ForSBA MicroloaniYou can applyLoan up to $50,000, repaid within 7 yearsRegulation CrowdfundingiNot yetForm an LLC or a corporationBack‹›
+"FundingFundingiBackTotal Funding Needi$26,215Until Aug 2027$15,515 not covered yetAsk for at least the amount not covered yet, and record it below.Or any one of these keeps the cash above zero: prices up 19%, sales up 21%, costs down 29%, the first sales 1 month earlier.Founders' CapitaliJordan Ellis$10,700Total$10,700Answered on 1. Identity System → Definition & Purpose → Founders & OwnershipExternali1. SBA Microloan intermediaryMicroloan$15,000Requested / Applied+Add CardOtheri+Add CardWhat Funders CheckLoan repaymentsiCoveredFunding You Can Apply ForSBA MicroloaniYou can applyLoan up to $50,000, repaid within 7 yearsRegulation CrowdfundingiNot yetForm an LLC or a corporationBack‹›
 [fields] "
 `;
 
@@ -266,12 +266,12 @@ exports[`Quillfield Automation > Business System › 5. Costs, Funding & Positio
 `;
 
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
-"Revenue StreamsRevenue StreamsiBack1. AI Workflow Audit$2,500 / ProjectPer projectMargin 62%2. Automation Build$7,500 / ProjectPer projectMargin 46%3. Automation Care Retainer$1,200 / ClientMonthlyMargin 67%Revenue a monthi$14,250Break eveniAug 2027Break even with a fair payiAug 2027Revenue by streamiRevenue StreamA monthShareAutomation Care Retainer$6,00042%Automation Build$4,50032%AI Workflow Audit$3,75026%Total$14,250100%Back‹›
+"Revenue StreamsRevenue StreamsiBack1. AI Workflow Audit$2,500 / ProjectPer projectMargin 62%2. Automation Build$7,500 / ProjectPer projectMargin 46%3. Automation Care Retainer$1,200 / ClientMonthlyMargin 67%Revenue a monthi$14,250Break eveniSep 2027Break even with a fair payiSep 2027Revenue by streamiRevenue StreamA monthShareAutomation Care Retainer$6,00042%Automation Build$4,50032%AI Workflow Audit$3,75026%Total$14,250100%Back‹›
 [fields] "
 `;
 
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY 1`] = `
-"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $938Automation Build $4,013Automation Care Retainer $399Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $1,879 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $938Automation Build $4,013Automation Care Retainer $399Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,515Total Funding Need $26,215Personal BudgetJordan Ellis $1,879 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 
@@ -464,12 +464,12 @@ exports[`Quillfield Automation > Operations System › 4. Roles & Responsibiliti
 `;
 
 exports[`Quillfield Automation > Strategy System › 1. Situation & Direction > tile strategy-foundation-0 1`] = `
-"Current SituationCurrent SituationiBackSummaryWe sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms. The market for NYC Service Firms is growing. We have named 5 competitors for NYC Service Firms; we stand out for making things easy. Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo. We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411.RefreshiBack‹›
+"Current SituationCurrent SituationiBackSummaryWe sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms. The market for NYC Service Firms is growing. We have named 5 competitors for NYC Service Firms; we stand out for making things easy. Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo. We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,515.RefreshiBack‹›
 [fields] We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.
 The market for NYC Service Firms is growing.
 We have named 5 competitors for NYC Service Firms; we stand out for making things easy.
 Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.
-We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411."
+We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,515."
 `;
 
 exports[`Quillfield Automation > Strategy System › 1. Situation & Direction > tile strategy-foundation-1 1`] = `
@@ -493,12 +493,12 @@ exports[`Quillfield Automation > Strategy System › 1. Situation & Direction 1`
 `;
 
 exports[`Quillfield Automation > Strategy System › 2. Goals & Objectives MM/YY - MM/YY > tile strategy-foundation-0 1`] = `
-"Current SituationCurrent SituationiBackSummaryWe sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms. The market for NYC Service Firms is growing. We have named 5 competitors for NYC Service Firms; we stand out for making things easy. Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo. We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411.RefreshiBack‹›
+"Current SituationCurrent SituationiBackSummaryWe sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms. The market for NYC Service Firms is growing. We have named 5 competitors for NYC Service Firms; we stand out for making things easy. Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo. We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,515.RefreshiBack‹›
 [fields] We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.
 The market for NYC Service Firms is growing.
 We have named 5 competitors for NYC Service Firms; we stand out for making things easy.
 Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.
-We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411."
+We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,515."
 `;
 
 exports[`Quillfield Automation > Strategy System › 2. Goals & Objectives MM/YY - MM/YY > tile strategy-foundation-1 1`] = `
@@ -522,12 +522,12 @@ exports[`Quillfield Automation > Strategy System › 2. Goals & Objectives MM/YY
 `;
 
 exports[`Quillfield Automation > Strategy System › 3. Roadmap MM/YY - MM/YY > tile strategy-foundation-0 1`] = `
-"Current SituationCurrent SituationiBackSummaryWe sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms. The market for NYC Service Firms is growing. We have named 5 competitors for NYC Service Firms; we stand out for making things easy. Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo. We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411.RefreshiBack‹›
+"Current SituationCurrent SituationiBackSummaryWe sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms. The market for NYC Service Firms is growing. We have named 5 competitors for NYC Service Firms; we stand out for making things easy. Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo. We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,515.RefreshiBack‹›
 [fields] We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.
 The market for NYC Service Firms is growing.
 We have named 5 competitors for NYC Service Firms; we stand out for making things easy.
 Customers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.
-We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411."
+We start with $10,700 in hand and are seeking $15,000 (SBA Microloan intermediary). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,515."
 `;
 
 exports[`Quillfield Automation > Strategy System › 3. Roadmap MM/YY - MM/YY > tile strategy-foundation-1 1`] = `

@@ -3447,10 +3447,13 @@
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "visitors": "625",
-                      "buy": "1.6"
+                      "visitors:channel-xrenzwzk": "500",
+                      "buy:channel-xrenzwzk": "1.2",
+                      "visitors:channel-kuy4u7hj": "100",
+                      "buy:channel-kuy4u7hj": "4"
                     },
-                    "basis": "About 625 visitors a month: some 525 to the online store, most from Instagram and Pinterest, of whom about 1.1% buy (the shop's rate in its first three months), and about 100 at the stall on market days, of whom one in 25 buys a piece. That is about 10 sales, a blended 1.6%.",
+                    "basis": "The online store: about 500 visitors a month, most from Instagram and Pinterest, of whom about 1.2% buy (the shop's rate in its first three months). The stall on market days: about 100 visitors, one in 25 buys a piece.",
+                    "byPlace": true,
                     "channelId": "",
                     "group": "Visitors",
                     "channelIds": [
@@ -3602,10 +3605,15 @@
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "visitors": "15",
-                      "buy": "10"
+                      "stockists:channel-stockist1": "2",
+                      "orders:channel-stockist1": "0.25",
+                      "units:channel-stockist1": "2",
+                      "stockists:channel-wholesale1": "1",
+                      "orders:channel-wholesale1": "0.25",
+                      "units:channel-wholesale1": "2"
                     },
-                    "basis": "About 15 trade visitors a month at the studio and the fairs; one in ten orders.",
+                    "basis": "Re-orders from the shops already stocking the range, met at the studio and the trade fairs: two stockists and one wholesale account, each ordering two pieces about every four months.",
+                    "byPlace": true,
                     "channelId": "",
                     "group": "Visitors",
                     "channelIds": [
@@ -7333,7 +7341,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £8,000, mostly three director salaries at the National Living Wage and rent; revenue starts small and is expected to cover costs from December 2025. To close a funding gap of about £21,000 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £6,000 on Kickstarter in May 2025.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £8,000, mostly three director salaries at the National Living Wage and rent; revenue starts small and is expected to cover costs from November 2025. To close a funding gap of about £18,000 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £7,000 on Kickstarter in May 2025.",
             "situationSource": "",
             "swot": {
               "strengths": [

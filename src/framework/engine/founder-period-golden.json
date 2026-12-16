@@ -2,17 +2,17 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 160 | 123 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecast": "c362f20a26953:15026",
-    "plan": "17af5b9e8f1c07:151382",
+    "plan": "1e9a5d08e8678a:151382",
     "exported": "57d6c1262f0ad:54004",
-    "planSettings": "d86fad11e7512:151378",
+    "planSettings": "1e75064fc82fa0:151378",
     "forecastSettings": "22518f6c3791f:16371"
   },
   "quillfield": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | 160 | 105 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Discovery calls, proposals and admin; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant; Lawyer; Web designer; Coworking desk; Referral partners; Developer; Card fees – QuickBooks |\n\n",
     "forecast": "c723bd560b486:11334",
-    "plan": "1925f4da3d469f:73748",
+    "plan": "153a77867eee0e:73761",
     "exported": "205bdf085e10f:40362",
-    "planSettings": "17ef06dac294f7:73748",
+    "planSettings": "46e171fcbb92e:73761",
     "forecastSettings": "152f47efc174e0:11165"
   },
   "lumen-weekly": {
@@ -2254,7 +2254,7 @@
       0,
       0
     ],
-    "planShape": "1e805852fd640f:148098",
+    "planShape": "1448737bdd85ab:148098",
     "planNumbers": [
       64,
       2,
@@ -2571,10 +2571,10 @@
       8000,
       8000,
       2025,
-      21000,
+      18000,
       20000,
       2025,
-      6000,
+      7000,
       2025,
       2025,
       2028,
