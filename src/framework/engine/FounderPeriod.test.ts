@@ -247,6 +247,7 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, supplier cards named by their work first, then the firm (owner, 07:42 UTC+2): "Accountant – Hale & Co", "Copywriter & designer",
     "Coworking hot desk"; then shorter (owner, 08:38 UTC+2, "give small names"): "Landlord – Maker Yard", "Web designer",
     "Coworking desk", "Card fees – Shopify Payments", the firm in full in the Notes. Only names and hashes moved, no amount: written again.
+    2026-12-16, the Plan's capacity verdict reads every limit (K5): Lumen's names its 8-shaft floor looms, about 6 a month against 22. Words only: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

@@ -2,7 +2,7 @@
 
 import { foundersWithActivityHours, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, seasonFactors, timeOffShare } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, equipmentLimit, seasonFactors, timeOffShare } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
@@ -139,5 +139,23 @@ export function salesCapacity(
         const at = monthIndexOf((person as { startDate?: string }).startDate ?? "", foundation.planStart);
         return at !== null && at > 0 ? [[person.id, at]] : [];
     }));
-    return capacityCheck(foundersWithActivityHours(capability), volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available, starts);
+    // (And each one's End date within the plan (K1): after it, their part is done by the others too.)
+    const ends: Record<string, number> = Object.fromEntries(people.flatMap(person => {
+        const at = monthIndexOf((person as { endDate?: string }).endDate ?? "", foundation.planStart);
+        return at !== null && at >= 0 ? [[person.id, at]] : [];
+    }));
+    const check = capacityCheck(foundersWithActivityHours(capability), volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available, starts, ends);
+    // (THE EQUIPMENT TOO (K5, 2026-12-16): an Offering whose expected sales pass what its equipment allows at once, named, with the first month over.)
+    const equipment = Object.entries(volumesByOffering).flatMap(([offeringId, volumes]) => {
+        const delivery = capability.delivery[offeringId];
+        const allows = equipmentLimit(delivery);
+        const firstShort = allows === null ? -1 : volumes.slice(0, planLength(foundation)).findIndex(volume => volume > allows + 0.05);
+        if (allows === null || firstShort < 0 || !delivery) {
+            return [];
+        }
+        const linked = capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && (card.category === "equipment" || card.category === "workspace"));
+        const card = linked.find(entry => entry.id === delivery.equipmentId) ?? (linked.length === 1 ? linked[0] : undefined);
+        return [{ name: card?.name.trim() || "The equipment", allows, peak: Math.max(...volumes.slice(0, planLength(foundation))), firstShort }];
+    });
+    return check && equipment.length > 0 ? { ...check, equipment } : check;
 }
