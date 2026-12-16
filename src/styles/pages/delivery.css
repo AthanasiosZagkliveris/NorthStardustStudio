@@ -231,6 +231,19 @@
 
 }
 
+/* (HOURS BY PERSON IN A FLOATED CARD, an Activity's as a Delivery's, are side-label rows at every size: the name in the card's label column, the hours
+   in the XS cell 12px after it, on the card's grid (Design 2 s4, "One grid in a floated card", "Hours by person"; 2026-12-16: an Activity's cell stood at
+   the card's right edge on a tablet). The Delivery card's own rules below keep its cell filling its column.) */
+.floating-card-host .delivery-person{
+
+    grid-template-columns:var(--card-label-col) var(--control-xs);
+
+    column-gap:var(--side-label-gap);
+
+    align-items:center;
+
+}
+
 /* (ON THE DELIVERY CARD each person is a side-label row as the card's others: the name in the label column, the hours filling the answer column to the content
    edge; owner, 2026-11-18 12:41, "Fix the fields and their cells properly".) */
 .delivery-card .delivery-person{

@@ -128,6 +128,75 @@ Asked: "Staff hrs is part of the resources. Are they related with any of the off
 - Lumen: the Studio weaver (from January 2027, 52 hours a month) weaves 1.25 hours of each Homeware piece and 0.35 hours of each Trade piece, with Maya 1.25 and 0.4; before January 2027 the founders weave those parts, as before.
 - Checks: `DemandCapacity.test.ts` (a part done by the others before the start; only staff named on a Delivery card), `offeringEconomics.test.ts` (staff hours in the rate).
 
+### 4.7 The hours an activity takes, by person (the time budget, T1; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person" (https://claude.ai/artifact/CkKSv4rsUKLodp9WxGZJ8i), change T1.
+
+- **Where:** on every Activity card, after its Team, one row a person of the Team, the Delivery card's "Working Hours per Unit, by person" layout (`delivery-person`): **Working Hours a Month, by person** while it has no End date, **Working Hours in All, by person** when it has one. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
+- **How it is read:** `activityHoursByPerson` (`src/framework/engine/capability/activityHours.ts`): a month's hours every month from its Start; hours in all spread evenly over the months from its Start to its End.
+- **What reads it:** the time budget (T3) takes them out of each person's working hours before the hours left for delivery.
+- Checks: `activityHours.test.ts`, `ActivityPeriodAndResources.test.tsx`.
+
+### 4.8 Time Off, weeks a year (the time budget, T2; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T2.
+
+- **Where:** **Time Off (weeks a year)** on each Founder card (after Working Hours) and on each Staff card of an Offering (after "Hours a month they can give"). Stored as `timeOff` (`BusinessFounderValue`, `BusinessResourceSlotValue`), the key left out when none is given; up to 52, one decimal (`NUMBER_LIMITS.weeksYear`).
+- **The legal least:** a Staff card's Time Off is raised to the country's least paid leave when the cell is left; its placeholder shows that least, and its "i" names the law and links the source. A founder is not an employee and types their own. Read from the figures register, `annual-leave-least` (`leastTimeOffWeeks`), checked 2026-12-15:
+
+| Country | Least paid leave | Source |
+| --- | --- | --- |
+| GB | 5.6 weeks (bank holidays can be counted in it) | GOV.UK, Holiday entitlement |
+| IE | 4 weeks (public holidays on top) | Workplace Relations Commission, Annual leave |
+| US | none: no federal law requires paid vacation | U.S. Department of Labor, Vacation leave |
+| CA | 2 weeks, Ontario (3 after five years; other provinces set their own) | Government of Ontario, ESA guide: vacation |
+| AU | 4 weeks | Fair Work Ombudsman, Annual leave |
+| NZ | 4 weeks, after 12 months | Employment New Zealand, Annual holidays |
+
+- **What reads it:** the time budget (T3) and the worked-out delivery hours (T7) take it out of each person's working hours first.
+- Checks: `LegalFigures.test.ts` (the least by country), `timeOff.test.tsx` (a founder's kept, a Staff card's raised).
+
+### 4.9 Delivery hours worked out, not typed (the time budget, T7; owner, 2026-12-15 12:30 UTC+2, "they should be counted by existed activities, or other parts"; his pick 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T7.
+
+- **Working Hours stays the one hours figure typed** on a Founder card. The **Delivery Hours** box and the older "Delivering (%)" are gone; a saved value of either is dropped when the answer is read.
+- **The delivery hours a month** = the working hours a month, less the Time Off's share of them (weeks ÷ 52), less the person's **ongoing** activities' hours a month (activities with no End date, Infrastructure's and the Offerings', `steadyActivityHours`). Never under 0 (`founderDeliveryHours`, `foundersWithActivityHours`). A dated activity's hours show month by month in the time budget (T3), not here.
+- **A Staff card's** hours a month they can give are counted less its Time Off's share (`staffWithHours`, the capacity check).
+- **Shown** as one muted line under the founder's hours: "About 129 hours a month for delivery: 160 working, less 17 Time Off, less 14 for activities."
+- **What reads it:** the capacity bars and limits (Capacity & Delivery), the cost of an hour (`offeringEconomicsOf`, TDABC: the running costs over the hours left for delivery), what the founders' hours allow (Expected Sales), the Business documents' founders table.
+- **The examples:** Lumen, Time Off 5.6 weeks each; Maya 14 activity hours (Yarns, samples and photography), Oliver 74 (Instagram 20; Website, fairs, stockists and market days 54), Priya 20 (Monthly bookkeeping 8; Studio admin and loom repairs 12): about 129, 69 and 123 delivery hours; the Studio weaver 52 hours less 5.6 weeks, about 46. Quillfield: Jordan 2 weeks off, 49 activity hours (LinkedIn 10, newsletter 6; Discovery calls, proposals and admin 33): about 105.
+- Checks: `DemandCapacity.test.ts`, `founders.test.tsx`, `BusinessCapabilityEditor.test.tsx`, the golden figures (`FounderPeriod.test.ts`), the example page snapshots.
+
+### 4.10 The time budget on each Founder card (the time budget, T3; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T3.
+
+- **What:** each founder's month, month by month over the plan (`timeBudget`, `src/framework/engine/capability/timeBudget.ts`): working hours, less the Time Off's share, less that month's activity hours (dated ones only in their months, `activityHoursByPerson`), leave the hours for delivery; the expected sales use some (the capacity check's load); the rest is free, or short.
+- **Shown** under the delivery hours line, as a sum in words (`SumSteps`, Interface 9 s5): "<Name>'s busiest month, <Month Year>": Working hours; Time Off takes; Activities take (its "i" lists each activity's hours that month); The expected sales use; **Free** or **Short by** (in the risk ink). One sentence under it: the share used, and the first month above 85% (the planning ceiling, s4.1) or above 100%. Nothing before the expected sales use any of the founder's hours.
+- **The busiest month** is the one with the highest share of the hours for delivery used.
+- Quillfield: Jordan's busiest month, April 2029: 160 working, 6.15 Time Off, 49 activities, 77 used, 28 free (73%).
+- Checks: `timeBudget.test.ts`, the example page snapshots.
+
+### 4.11 The hours each Offering carries (the time budget, T8; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", change T8.
+
+- **What:** each Offering's hours a month at the expected sales: delivering it (its Delivery card), its own ongoing activities (an activity linked to Offerings, split as its card says: `offeringFractions`), and its share of the shared ones (an activity linked to none, such as bookkeeping or admin, shared by the delivery hours each Offering uses, in equal parts where none is known). Only the founders' and the staff's hours: a partner's time is a cost of its own. Dated activities stay out (they show in the time budget, s4.10). `activityHoursByOffering`.
+- **Shown** on each Delivery card, after the load at the expected sales, as a sum in words: "Hours for this Offering, a month at the expected sales": Delivering it; Its own activities add; Its share of the shared activities adds; **In all**; each step's "i" by person. One sentence: "One sale carries about 8.02 hours: 3 hours delivering it and 5.02 hours for its activities. Its full cost counts them all."
+- **The full cost reads the same hours** (`offeringEconomicsOf`): the hours one sale carries are its delivery and its activities over its sales a month at the normal level; the rate is the shared running costs over the working hours less Time Off (founders and staff), so every hour given to the work is charged and only the free hours stay out (Kaplan and Anderson, 2004).
+- **Lumen:** the Trade Collection's full cost rose to about £107, over its £90 price; its price is now about half the Homeware's £225, £115 (a whole pound, as the documents print it), the trade discount its description already used (Questions 20 s12.5, a price never under its full cost).
+- Checks: `activityHours.test.ts`, `FundsBlock.test.tsx`, the golden figures, the example page snapshots.
+
+### 4.12 Hours on the Links list, and partners' and staff's activities (the time budget, T4 and T5; owner's pick 2026-12-15 13:10 UTC+2, built)
+
+From the Five-Step Proposal "Time budget for each person", changes T4 and T5.
+
+- **T4, the Links list:** each activity line of a founder's Links (their Responsibilities) ends with that founder's hours on it, in the muted ink: "20 hours a month", or "30 hours in all" for one with an End date.
+- **T5, partners and staff:** the hours a month a Staff, Partner or Supplier card can give are counted less a Staff card's Time Off and less their ongoing activities' hours, wherever the deliveries draw on them: their month in Capacity & Delivery (the sum gains "Time Off takes" and "Activities take"), "Limited by <name>" on a Delivery card, and the capacity check behind Expected Sales.
+- Checks: `founders.test.tsx` (the hours' style), the example page snapshots.
+- **The examples' dated activities** carry their hours in all (T6): Lumen, e.g. Weave the first collection, Maya 120 and Priya 40; Run first workshops, Maya 24 and Priya 12. Quillfield, e.g. Build component library, Jordan 60; Launch the website with booking, 20. They show month by month in the time budget.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

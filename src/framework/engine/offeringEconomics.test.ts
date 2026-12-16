@@ -82,7 +82,7 @@ describe("the staff's hours in the rate, a partner's not (Questions 19 s4.6)", (
 
     it("adds a Staff card's hours a month and its hours a sale to the founders'; a partner's hours stay out", () => {
         const outlook = { inputs: { fixed: 2000 }, streams: [analysis("product", 160, 90, 10)] };
-        const founder = { id: "f", name: "Founder", hours: "160", deliveryHours: "60", deliveryShare: "" };
+        const founder = { id: "f", name: "Founder", hours: "160", activityHours: 100 };
         const delivery = { product: { ...createDelivery(), hours: { f: "2", staff: "2", partner: "1" } } };
         const result = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], {
             founders: [founder], delivery,
