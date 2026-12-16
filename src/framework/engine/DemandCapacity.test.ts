@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits, seasonFactors } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits, seasonFactors, staffWithHours } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -152,12 +152,37 @@ describe("demandResult: several customer sources", () => {
 
 describe("capacity: the founders' hours", () => {
 
-    const founder = { id: "f", name: "Founder", hours: "160", deliveryHours: "96", deliveryShare: "" };
+    const founder = { id: "f", name: "Founder", hours: "160", activityHours: 64 };
 
-    it("delivery hours are given, or working hours times the share", () => {
+    it("works the delivery hours out: working, less Time Off's share, less the ongoing activities (Questions 19 s4.9)", () => {
         expect(founderDeliveryHours(founder)).toBe(96);
-        expect(founderDeliveryHours({ name: "Old", hours: "160", deliveryShare: "60" })).toBe(96);
-        expect(founderDeliveryHours({ name: "None", hours: "160", deliveryShare: "" })).toBeNull();
+        expect(founderDeliveryHours({ name: "Off", hours: "156", timeOff: "4" })).toBe(144);
+        expect(founderDeliveryHours({ name: "Both", hours: "156", timeOff: "4", activityHours: 44 })).toBe(100);
+        expect(founderDeliveryHours({ name: "None", hours: "" })).toBeNull();
+    });
+
+    it("before a person starts, the others who deliver the Offering do their part (Questions 19 s4.6)", () => {
+        const delivery = { build: { ...createDelivery(), hours: { f: "2", apprentice: "3" } } };
+        const check = capacityCheck([founder], { build: [10, 10, 10] }, delivery, 3, new Set(), { apprentice: "Apprentice" }, { apprentice: 130 }, { apprentice: 2 })!;
+        // Months 1 and 2: the founder weaves the apprentice's 3 hours too, 10 x 5 = 50; month 3: 10 x 2 = 20.
+        expect(check.founders[0].other).toEqual([50, 50, 20]);
+        expect(check.external).toEqual([{ id: "apprentice", name: "Apprentice", hours: [0, 0, 30], peak: 30, available: 130 }]);
+    });
+
+    it("the staff with hours a month they can give, from the Offering's and the organisation's Human Resources cards", () => {
+        expect(staffWithHours({
+            offering: { resources: [{ id: "a", category: "hr", hoursAvailable: "130", startDate: "2027-01-01" }, { id: "b", category: "materials", hoursAvailable: "", startDate: "" }] },
+            resources: { hr: [{ slots: [{ id: "c", hoursAvailable: "", startDate: "" }, { id: "d", hoursAvailable: "40", startDate: "" }] }] }
+        })).toEqual([{ id: "a", hours: 130, startDate: "2027-01-01" }, { id: "d", hours: 40, startDate: "" }]);
+    });
+
+    it("counts only the staff named on a Delivery card when the Delivery cards are given (a receptionist delivers no Offering)", () => {
+        const delivery = { o1: { ...createDelivery(), hours: { a: "1.5" } } };
+        expect(staffWithHours({
+            offering: { resources: [{ id: "a", category: "hr", hoursAvailable: "52", startDate: "2027-01-01" }] },
+            resources: { hr: [{ slots: [{ id: "reception", hoursAvailable: "120", startDate: "" }] }] },
+            delivery
+        })).toEqual([{ id: "a", hours: 52, startDate: "2027-01-01" }]);
     });
 
     it("recurring work comes first; external hours are not capacity", () => {
@@ -210,15 +235,15 @@ describe("hours a week or a month", () => {
 
     it("weekly hours become monthly at 52 / 12 weeks a month", () => {
         expect(WEEKS_PER_MONTH).toBeCloseTo(4.333, 3);
-        const weekly = { name: "F", hours: "40", deliveryHours: "22", deliveryShare: "", period: "week" as const };
+        const weekly = { name: "F", hours: "40", activityHours: 78, period: "week" as const };
         expect(founderWorkingHours(weekly)).toBeCloseTo(173.33, 2);
         expect(founderDeliveryHours(weekly)).toBeCloseTo(95.33, 2);
         // A year's: a twelfth a month.
-        const yearly = { name: "F", hours: "1920", deliveryHours: "1200", deliveryShare: "", period: "year" as const };
+        const yearly = { name: "F", hours: "1920", activityHours: 60, period: "year" as const };
         expect(founderWorkingHours(yearly)).toBe(160);
         expect(founderDeliveryHours(yearly)).toBe(100);
         // Given a month, or before the choice existed: unchanged.
-        expect(founderDeliveryHours({ name: "F", hours: "160", deliveryHours: "96", deliveryShare: "" })).toBe(96);
+        expect(founderDeliveryHours({ name: "F", hours: "160", activityHours: 64 })).toBe(96);
     });
 
     it("a retainer's weekly hours per client count as monthly", () => {
@@ -259,8 +284,8 @@ describe("guards for figures saved before the limits", () => {
         expect(demandResult(demand("contracts", { bids: "12", win: "50", units: "0" })).expected).toBe(0.5);
     });
 
-    it("never gives more delivery hours than working hours", () => {
-        expect(founderDeliveryHours({ name: "F", hours: "100", deliveryHours: "150", deliveryShare: "" })).toBe(100);
+    it("never gives fewer than no delivery hours", () => {
+        expect(founderDeliveryHours({ name: "F", hours: "100", activityHours: 150 })).toBe(0);
     });
 
 });
@@ -305,7 +330,7 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
     it("each founder's first month above the 85% ceiling, and the hours a person beside the founders can give", () => {
         expect(PLANNING_CEILING).toBe(0.85);
         const check = capacityCheck(
-            [{ id: "f1", name: "Ann", hours: "100", deliveryHours: "100", deliveryShare: "" }],
+            [{ id: "f1", name: "Ann", hours: "100" }],
             { o1: [80, 90] },
             { o1: { ...createDelivery(), hours: { f1: "1", ana: "0.25" } } },
             2, new Set(), { ana: "Ana Ruiz" }, { ana: 20 }
@@ -356,7 +381,7 @@ describe("one owner for the build-up (Questions 20, 15.1; 2026-11-21)", () => {
 
 describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () => {
 
-    const founder = { id: "f1", name: "Ana", hours: "160", deliveryHours: "100", deliveryShare: "" };
+    const founder = { id: "f1", name: "Ana", hours: "160", activityHours: 60 };
 
     it("lists each resource one sale uses with the sales a month it allows, the smallest first", () => {
         const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" }, duration: "2", holdUps: ["equipment"], holdsAtOnce: "1" };

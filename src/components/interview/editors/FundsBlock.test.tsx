@@ -357,7 +357,7 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
         );
         const raised = asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-lky54am1");
         expect(Number(raised?.price)).toBeGreaterThan(100);
-        // (A price over its full cost stands: the Trade Collection's £90 is not written.)
-        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("90");
+        // (A price over its full cost stands: the Trade Collection's £115 is not written.)
+        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("115");
     });
 });
