@@ -337,7 +337,7 @@ export const INFO = {
 
     /** The organisation's own "i": what its dialog holds, then where to begin. */
     organisation: [
-        "What the organisation is: its name, where it is, its public holidays, its legal form, its Opening Date and what it does.",
+        "What the organisation is: its name, where it is and the public holidays it keeps, its legal form, its dates and what it does.",
         "Choose the country first: the legal forms, the registry and the activity codes follow it."
     ],
 

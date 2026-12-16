@@ -334,7 +334,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **Asked when:** always. **Held back while Planning (owner, 2026-11-08, P5):** not asked while the business stage is Planning (the stage from the Opening Date; no date is Planning), asked from Launching; a saved answer is kept, not removed (the settling keeps an answer held back only by the stage), and the documents still print it.
 - **Options** (L22): The same day; Within one working day; Within a few days; No set time.
 - **The "i" says:**
-  - How soon your customers hear back. The channels are on the Customer Engagement page.
+  - How soon your customers hear back. The channels are on Channels & Journey.
 - **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** the Offering's relationship block on Customer Engagement, under its band: "Support promise: you reply within one working day." (`supportPromise`); none with No set time.
 - **Connections:** *Read by:* the export.
 

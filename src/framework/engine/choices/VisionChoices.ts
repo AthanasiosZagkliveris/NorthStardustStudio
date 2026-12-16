@@ -38,7 +38,7 @@ export function reachRank(id: string): number {
 
 // (Its second point, "Your choices put the matching Strategic Themes first on the Strategy page.", returns when the Theme order is built: Questions 21, 2.5; owner, 2026-11-26 03:11 UTC+2.)
 export const PB7_INFO = ["The kind of future your Vision describes."];
-export const PB8_INFO = ["Where your customers will be when your Vision comes true.", "The distance from today's reach, shown below, guides the growth choices on the Strategy page."];
+export const PB8_INFO = ["Where your customers will be when your Vision comes true.", "The distance from today's reach, shown below, guides the growth choices on the Strategic Compass."];
 
 /** PB7 as saved: known ids, each once, three at most. */
 export function asVisionAmbitions(value: unknown): string[] {

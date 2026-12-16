@@ -708,7 +708,7 @@ export function useEngagementDemand(earlier: Earlier) {
         const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         const seasonRows = MONTH_NAMES.map((name, at) => numberField(
             name + " (%)",
-            at === 0 ? ["A month's sales against a usual month: 100 is usual, 0 closed, 150 half as busy again.", "Sustainability's sales follow it."] : "",
+            at === 0 ? ["A month's sales against a usual month: 100 is usual, 0 closed, 150 half as busy again.", "This Offering's revenue stream on Financials follows it."] : "",
             name + ", sales against a usual month, " + offeringLabel,
             "100",
             demand.seasons?.[at] ?? "",

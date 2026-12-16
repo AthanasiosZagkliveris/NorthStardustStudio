@@ -180,7 +180,7 @@ Added 2026-11-12 (owner approved, D1). In the Mission & Vision dialog, in the Vi
 - **Shown under it:** a muted line, "Today: [the widest Segment answer] ([Segment])".
 - **"i":**
   - Where your customers will be when your Vision comes true.
-  - The distance from today's reach, shown below, guides the growth choices on the Strategy page.
+  - The distance from today's reach, shown below, guides the growth choices on the Strategic Compass.
 - **Saved as:** `purpose.visionReach: string`.
 - **Read by:**
   - The SWOT Opportunity "Customers beyond your reach today: [PB8 label]". It shows when PB8's rank is above every Segment's rank.
