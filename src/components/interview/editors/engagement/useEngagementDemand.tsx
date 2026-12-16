@@ -19,7 +19,7 @@ import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberStep } from "../..
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
-import { DEMAND_COUNT_LIMITS, SECTIONS, DEMAND_BUY_ONCE, DEMAND_BUY_MONTHLY, DEMAND_BUYING_HELP, DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, DEMAND_CALCULATION_HELP, DEMAND_SOURCE_CHANNEL_HELP, DEMAND_ASSUMPTIONS_PLACEHOLDER, DEMAND_SOURCE_FORMULA_HELP, DEMAND_ACTIVE_CLIENTS_HELP, DEMAND_MONTHS_TO_NORMAL_HELP, capitalized, channelChoices } from "../BusinessEngagementModel.ts";
+import { DEMAND_COUNT_LIMITS, SECTIONS, DEMAND_BUY_ONCE, DEMAND_BUY_MONTHLY, DEMAND_BUYING_HELP, DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, DEMAND_BY_PLACE, DEMAND_CALCULATION_HELP, DEMAND_SOURCE_CHANNEL_HELP, DEMAND_ASSUMPTIONS_PLACEHOLDER, DEMAND_SOURCE_FORMULA_HELP, DEMAND_ACTIVE_CLIENTS_HELP, DEMAND_MONTHS_TO_NORMAL_HELP, capitalized, channelChoices } from "../BusinessEngagementModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { demandSourceKey, demandSourceOf, demandSuggestions, funnelIsTrial, monthsToClose } from "../../../../framework/engine/JourneySuggestions.ts";
 import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
@@ -29,15 +29,18 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, NOT_READY_NOTES } from "../../../../framework/engine/DemandCapacity.ts";
+import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES, placeKey } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
+import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
 
 export function useEngagementDemand(earlier: Earlier) {
 
-    const { capabilityValue, channelTileId, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
+    const { cards, currency, capabilityValue, channelTileId, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
     // (The folds of the floating card's sections: open until folded.)
     const sectionFold = useSectionFolds();
 
@@ -91,7 +94,7 @@ export function useEngagementDemand(earlier: Earlier) {
 
         const demand = demandOf(offeringId);
 
-        const result = demandResult(demand);
+        const result = demandResult(demand, engagement.demand);
 
         /* Folded with the same arrow as the page's sections; folded,
            its head still says what it gives. Unlike the structural
@@ -172,7 +175,7 @@ export function useEngagementDemand(earlier: Earlier) {
             // Visitors card: "Make the cells equal size"; Design 2 s4, "Cells paired in one step").)
             const pairStep = paired && numberStep(limits) === "code";
             return (
-                <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? [help] : [...help], side: side, by: "business", control: <>
+                <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? (help === "" ? undefined : [help]) : [...help], side: side, by: "business", control: <>
                     <NumberCell
                         limits={limits}
                         cellStep={pairStep ? "date" : undefined}
@@ -192,7 +195,7 @@ export function useEngagementDemand(earlier: Earlier) {
 
             const type = DEMAND_SOURCES.find(entry => entry.id === source.type);
             const what = "customer source " + (index + 1) + " for " + offeringLabel;
-            const calculated = source.calculate && (type?.fields.length ?? 0) > 0;
+            const calculated = (source.calculate || type?.alwaysCalculated === true) && (type?.fields.length ?? 0) > 0;
             const part = result.sources.find(entry => entry.id === source.id);
             const excluded = demand.recurring && type?.oneOffOnly === true;
 
@@ -226,10 +229,11 @@ export function useEngagementDemand(earlier: Earlier) {
             );
             // (On the source's own card, the result as a row: its words alone as the value, its formula's "i" beside its label like every row's; owner, 2026-12-06,
             // the "i" stood after the value.)
+            // (Its label says "a Month" (C8, one term): the value is the figure alone.)
             const resultValue = type && (
                 <span className="business-demand-figure">
                     <span className={"business-demand-pill" + (counted ? "" : " business-demand-pill-pending")}>
-                        {counted ? "About " + part!.expected + perMonth : "Not counted yet"}
+                        {counted ? "About " + part!.expected : "Not counted yet"}
                     </span>
                 </span>
             );
@@ -287,7 +291,18 @@ export function useEngagementDemand(earlier: Earlier) {
                     />
                 </> }]} />
             );
-            const estimatedPicker = type && type.fields.length > 0 && (
+            // (THE PLACES PEOPLE BUY AT among its channels -- an online store, a shop, a stall, a marketplace, a stockist --, a line each when worked out by place
+            // (Questions 18, section 3, C1/R8); a stockist serving a business Segment counts stockists, orders and units (R6).)
+            const places = type?.id === "marketplace"
+                ? (source.group ? source.channelIds ?? [] : [source.channelId]).map(id => channelOf(id))
+                    .filter((channel): channel is NonNullable<typeof channel> => !!channel && channel.stages.includes("purchase") && demandSourceOf(channel.category, channel.name) === "marketplace")
+                : [];
+            const stockist = (channel: { category: string }) => channel.category === "Retail & Wholesale" && segmentIsBusiness(segment);
+            const placesTyped = (): Record<string, string> => Object.fromEntries(Object.values(engagement.demand).flatMap(entry => entry?.sources ?? [])
+                .filter(other => other.type === "marketplace" && other.byPlace === true)
+                .flatMap(other => Object.entries(other.inputs))
+                .filter(([key, text]) => text.trim() !== "" && places.some(place => key === placeKey("visitors", place.id) || key === placeKey("stockists", place.id))));
+            const estimatedPicker = type && type.fields.length > 0 && !type.alwaysCalculated && (
                 <CardBody key="estimated" parts={[{ field: "Estimated", info: DEMAND_CALCULATION_HELP, side: own, by: "business", control: <>
                     <OptionPicker
                         label={"How the sales are estimated, " + what}
@@ -296,11 +311,14 @@ export function useEngagementDemand(earlier: Earlier) {
                            equal size"; Design 2 s4, "Cells paired in one step"); it was as wide as its longest option (owner, 2026-12-09, "Cells too large"). */
                         cellStep="date"
                         stepShared="estimated"
-                        options={[DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION]}
+                        options={[DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, ...(places.length > 0 ? [DEMAND_BY_PLACE] : [])]}
                         disabled={disabled}
-                        value={source.calculate ? DEMAND_BY_CALCULATION : DEMAND_BY_FIGURE}
+                        value={source.calculate ? (source.byPlace && places.length > 0 ? DEMAND_BY_PLACE : DEMAND_BY_CALCULATION) : DEMAND_BY_FIGURE}
                         onChange={(next) => changeSource(source.id, {
-                            calculate: next === DEMAND_BY_CALCULATION
+                            calculate: next !== DEMAND_BY_FIGURE,
+                            byPlace: next === DEMAND_BY_PLACE,
+                            // (A place's visitors or stockists already typed for another Offering come with it: typed once for the Segment.)
+                            ...(next === DEMAND_BY_PLACE ? { inputs: { ...placesTyped(), ...source.inputs } } : {})
                         })}
                     />
                 </> }]} />
@@ -310,12 +328,80 @@ export function useEngagementDemand(earlier: Earlier) {
             const trial = type?.id === "funnel" && funnelIsTrial(segment, identity, source.group ? { category: source.group } : segmentOf(segment.id).channels.find(channel => channel.id === source.channelId));
             // (The channels it comes through, for a rate's typical range: demandFieldShown; owner, 2026-11-17.)
             const sourceChannels = (source.group ? source.channelIds ?? [] : [source.channelId]).map(id => channelOf(id)).filter((channel): channel is NonNullable<typeof channel> => !!channel);
+            // (NEW VISITORS where the Offering also has Repeat customers, so the regulars are counted once: Questions 18, section 3, R5.)
+            const regulars = type?.id === "marketplace" && demand.sources.some(other => other.type === "repeat") && !demand.recurring;
             const shown = (field: (typeof DEMAND_SOURCES)[number]["fields"][number]) => trial && field.key === "qualified"
                 ? { ...field, label: "Tried it (%)", help: "The share of the prospects that take the demo, trial or sample (your Profiles compare options that way)." }
-                : field;
+                : regulars && field.key === "visitors"
+                    ? { ...field, label: "New Visitors / Month", help: "People who visit for the first time in a month: your regulars are counted by Repeat customers." }
+                    : field;
+            // (AFTER ANOTHER OFFERING's first figure: the Offering bought before, any of the plan's other Offerings; Questions 17, 7.5, approved 2026-12-15.)
+            const otherOfferings = segments.flatMap(entry => entry.offerings).filter(entry => entry.id !== offeringId);
+            // (A figure chosen from a list: the Offering bought before, or how often a repeat customer comes back (R1); each stored by its id.)
+            const choiceField = (field: (typeof DEMAND_SOURCES)[number]["fields"][number]) => {
+                const choices = field.kind === "offering"
+                    ? otherOfferings.map(entry => ({ id: entry.id, label: entry.name.trim() || "Unnamed Offering" }))
+                    : REPEAT_FREQUENCIES.map(entry => ({ id: entry.id, label: entry.label }));
+                return (
+                    <CardBody key={field.key} parts={[{ field: field.label, info: [field.help], side: own, by: "business", control: <>
+                        <OptionPicker
+                            label={field.label + ", " + what}
+                            placeholder="Select"
+                            hug={!own}
+                            options={choices.map(entry => entry.label)}
+                            disabled={disabled}
+                            value={choices.find(entry => entry.id === source.inputs[field.key])?.label ?? ""}
+                            onChange={(next) => changeSource(source.id, {
+                                inputs: { ...source.inputs, [field.key]: choices.find(entry => entry.label === next)?.id ?? "" }
+                            })}
+                        />
+                    </> }]} />
+                );
+            };
+            // (A CAPACITY's figure, where Capacity & Delivery gives one: the founders' delivery hours over the hours a sale takes, in its "i" and as its example;
+            // places, seats or tables the founder types, as Capacity & Delivery does not count them. Questions 18, section 3, R7.)
+            const ceiling = type?.id === "capacity" ? capacityCeiling(capabilityValue.founders, capabilityValue.delivery[offeringId]) : null;
+            const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
+                ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: the founders' delivery hours allow about " + ceiling + " a month of this Offering alone."], placeholder: "e.g. " + ceiling }
+                : typical;
+            // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
+            const changePlace = (figure: string, channelId: string, next: string) => {
+                const key = placeKey(figure, channelId);
+                const shared = figure === "visitors" || figure === "stockists";
+                const written = (entry: DemandValue): DemandValue => ({
+                    ...entry,
+                    sources: entry.sources.map(other => other.id === source.id || (shared && other.type === "marketplace" && other.byPlace === true && (other.channelIds ?? [other.channelId]).includes(channelId))
+                        ? { ...other, inputs: { ...other.inputs, [key]: next } }
+                        : other)
+                });
+                const all = { ...engagement.demand, [offeringId]: demand };
+                onChange({ ...engagement, demand: Object.fromEntries(Object.entries(all).map(([id, entry]) => [id, entry && (shared || id === offeringId) ? written(entry) : entry])) });
+            };
+            const placeFigures = (channel: NonNullable<ReturnType<typeof channelOf>>) => (stockist(channel)
+                ? [["stockists", "Stockists", "The shops or trade accounts that stock it.", NUMBER_LIMITS.perItem], ["orders", "Orders / Month", "The orders each stockist places in a month.", NUMBER_LIMITS.perItem], ["units", "Units / Order", "The units in each order.", NUMBER_LIMITS.perItem]] as const
+                : [["visitors", "Visitors / Month", "People who visit this place in a month, typed once for every Offering sold there.", NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of this place's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
+            ).map(([figure, label, help, limits]) => numberField(
+                label,
+                help,
+                label + ", " + (channel.name.trim() || channel.category) + ", " + what,
+                "",
+                source.inputs[placeKey(figure, channel.id)] ?? "",
+                (next) => changePlace(figure, channel.id, next),
+                limits,
+                own,
+                true
+            ));
+            const byPlace = calculated && source.byPlace === true && places.length > 0;
             const figures = type && !excluded && (
-                calculated
-                    ? type.fields.map(shown).map(field => ({ field, typical: demandFieldShown(type.id, field, sourceChannels) })).map(({ field, typical }) => numberField(
+                byPlace
+                    ? places.map(channel => (
+                        <div key={channel.id} className="business-demand-place">
+                            <SourceNote>{channel.name.trim() || channel.category}</SourceNote>
+                            {placeFigures(channel)}
+                        </div>
+                    ))
+                    : calculated
+                    ? type.fields.map(shown).map(field => ({ field, typical: withCeiling(field, demandFieldShown(type.id, field, sourceChannels)) })).map(({ field, typical }) => field.kind === "offering" || field.kind === "frequency" ? choiceField(field) : numberField(
                         field.label,
                         typical.help,
                         field.label + ", " + what,
@@ -349,17 +435,25 @@ export function useEngagementDemand(earlier: Earlier) {
             const closeText = close
                 ? "Sales arrive about " + (close.low === close.high ? close.low + (close.low === 1 ? " month" : " months") : close.low + " to " + close.high + " months") + " after first contact, as your buyers decide (Who decides to buy?)."
                 : "";
-            const noteLine = (note || closeText) && (
+            // (WHAT A CUSTOMER COSTS TO WIN (Questions 18, section 3, C9): its channels' running costs a month over the customers it brings a month.)
+            const channelCost = counted && part!.expected! > 0 ? channelsMonthlyCost(engagement, segment.id, demandChannelIds({ ...demand, sources: [source] }), cards, currency) : null;
+            const money = (amount: number) => moneyText(String(Math.round(amount * 100) / 100), currency);
+            // (Two lines, one figure each: Design 2 s16, "Reading for everyone".)
+            const costText = channelCost !== null && channelCost > 0 ? "Its channels cost about " + money(channelCost) + " a month." : "";
+            const perCustomerText = costText ? "About " + money(channelCost! / part!.expected!) + " to win each customer." : "";
+            const noteLine = (note || closeText || costText) && (
                 <>
                     {note && <SourceNote>{note}</SourceNote>}
                     {closeText && <SourceNote className="business-demand-close">{closeText}</SourceNote>}
+                    {costText && <SourceNote>{costText}</SourceNote>}
+                    {perCustomerText && <SourceNote>{perCustomerText}</SourceNote>}
                 </>
             );
             const basis = type && !excluded && (
                 <CardBody parts={[{ field: "Basis", info: ["What this source's figure rests on: a test, an enquiry, a promise, past sales."], by: "business", control: <>
                     {/* (THE DRAFT, WRITTEN IN BY ITSELF (P1; owner, 2026-11-18 03:01 and 2026-11-20 18:35 UTC+2): the source's own working as a sentence while the Basis is
                         empty or still the app's; the details go in its Notes, under it.) */}
-                    <AutoDraft text={source.basis} draft={demandBasisDraft(demand, source.id)} write={(next) => changeSource(source.id, { basis: next })} disabled={disabled} />
+                    <AutoDraft text={source.basis} draft={demandBasisDraft(demand, source.id, engagement.demand)} write={(next) => changeSource(source.id, { basis: next })} disabled={disabled} />
                     <StrategyTextArea
                         className="interview-input business-demand-basis"
                         ariaLabel={"Basis, " + what}
@@ -399,7 +493,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                     // Visitors card's "About 10 a month" under its title: "Text hierarchy". Only a CALCULATED source shows it: an entered figure is
                                     // its own result, so "Sales / Month 0" and "Expected Sales: About 0 a month" said one figure twice (Design 2 s16, "Reading for
                                     // everyone", item 2; owner, 2026-12-14).)
-                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{resultValue && calculated && <CardBody key="result" parts={[{ side: true, field: "Expected Sales", by: "business", control: resultValue, info: resultHelp }]} />}</div>,
+                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{resultValue && calculated && <CardBody key="result" parts={[{ side: true, field: demand.recurring ? "New Clients a Month" : "Sales a Month", by: "business", control: resultValue, info: resultHelp }]} />}</div>,
                                     noteLine,
                                     basis
                                 ]
@@ -620,6 +714,19 @@ export function useEngagementDemand(earlier: Earlier) {
                         )}
                 </div>
             );
+        // SEASONS (Questions 18, section 3, C10, approved 2026-12-15): each calendar month's sales against a usual month -- 100 usual, 0 closed --, folded until
+        // opened; Sustainability's volumes follow it.
+        const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const seasonRows = MONTH_NAMES.map((name, at) => numberField(
+            name + " (%)",
+            at === 0 ? ["A month's sales against a usual month: 100 is usual, 0 closed, 150 half as busy again.", "Sustainability's sales follow it."] : "",
+            name + ", sales against a usual month, " + offeringLabel,
+            "100",
+            demand.seasons?.[at] ?? "",
+            (next) => updateDemand(offeringId, { seasons: MONTH_NAMES.map((_, other) => other === at ? next : demand.seasons?.[other] ?? "") }),
+            NUMBER_LIMITS.seasonPercent,
+            true
+        ));
         const assumptions = (
             <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
@@ -669,7 +776,10 @@ export function useEngagementDemand(earlier: Earlier) {
         if (asCard && part === "expected") {
             const bands = [<CardBody key="buy" parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} />, cancelField, resultBlock, assumptions].filter(Boolean);
             // (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.)
-            return <CardBody parts={[{ column: true, boxes: [{ key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands }] }]} />;
+            return <CardBody parts={[{ column: true, boxes: [
+                { key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands },
+                { key: "seasons", title: "Seasons", fold: sectionFold("seasons-" + offeringId, "Seasons", true), bands: seasonRows }
+            ] }]} />;
         }
         if (asCard) {
             const number = segment.offerings.findIndex(offering => offering.id === offeringId) + 1;
@@ -691,6 +801,9 @@ export function useEngagementDemand(earlier: Earlier) {
                         {/* (Its bands, the tints alternating: the share cancelling a month where it applies, the result, then the Assumptions, the note band.) */}
                         {[cancelField, resultBlock].filter(Boolean).map((band, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: band }], key: String(at) }]} />)}
                         <CardBody parts={[{ note: true, tint: [cancelField, resultBlock].filter(Boolean).length % 2 === 1, band: [{ shared: assumptions }], key: "band" }]} />
+                    </EngagementSection>
+                    <EngagementSection title="Seasons" fold={sectionFold(offeringId + " seasons", whose + " → Seasons", true)}>
+                        {seasonRows.map((row, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: row }], key: String(at) }]} />)}
                     </EngagementSection>
                     <EngagementSection title="Channels That Bring Them" fold={sectionFold(offeringId + " channels", whose + " → Channels That Bring Them")}>
                         <CardBody parts={[{ band: [{ shared: channelsBringing }], key: "band" }]} />

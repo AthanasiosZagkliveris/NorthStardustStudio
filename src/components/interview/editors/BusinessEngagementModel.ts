@@ -14,7 +14,8 @@ export const DEMAND_COUNT_LIMITS: Record<string, NumberLimit> = {
     visitors: NUMBER_LIMITS.perMonth,
     bids: NUMBER_LIMITS.bidsPerYear,
     times: NUMBER_LIMITS.perItem,
-    units: NUMBER_LIMITS.perItem
+    units: NUMBER_LIMITS.perItem,
+    capacity: NUMBER_LIMITS.perMonth
 };
 
 /**
@@ -172,6 +173,8 @@ export const DEMAND_BUYING_HELP: InfoPoint[] = [
 /* How one source's sales are estimated. */
 export const DEMAND_BY_FIGURE = "Enter a figure";
 export const DEMAND_BY_CALCULATION = "Calculate";
+/** A Visitors source worked out by place: a line for each place people buy at (Questions 18, section 3, C1/R8). */
+export const DEMAND_BY_PLACE = "By place";
 
 /** A Customer Source's channel: what it is for (owner, 2026-11-12: "Fill it from the sources"). */
 export const DEMAND_SOURCE_CHANNEL_HELP: InfoPoint[] = [
@@ -181,7 +184,8 @@ export const DEMAND_SOURCE_CHANNEL_HELP: InfoPoint[] = [
 
 export const DEMAND_CALCULATION_HELP: InfoPoint[] = [
     { title: DEMAND_BY_FIGURE, text: "The sales (for an Offering bought every month, the new clients) you expect from this source in a normal month, with its basis." },
-    { title: DEMAND_BY_CALCULATION, text: "Worked out from a few inputs, such as the prospects reached and the share who buy." }
+    { title: DEMAND_BY_CALCULATION, text: "Worked out from a few inputs, such as the prospects reached and the share who buy." },
+    { title: DEMAND_BY_PLACE, text: "Visitors only: a line for each place people buy at, its visitors a month and the share who buy. A place's visitors are typed once and shared by every Offering sold there." }
 ];
 
 export const DEMAND_ASSUMPTIONS_PLACEHOLDER =
@@ -211,9 +215,17 @@ export const DEMAND_SOURCE_FORMULA_HELP: Record<string, InfoPoint[]> = {
         { title: "Formula", text: "Bids per year × Won% × Units per contract ÷ 12" },
         "Win rate is the share of bids you win. Dividing by 12 gives contracts a month."
     ],
+    crosssell: [
+        { title: "Formula", text: "Sales of the Offering before × Cross-sell rate%" },
+        "Cross-sell rate is the share of one Offering's customers who go on to buy another."
+    ],
+    capacity: [
+        { title: "Formula", text: "Capacity a month × Filled%" },
+        "Occupancy is the share of places, seats or appointments sold: 45 of 60 places is 75%."
+    ],
     repeat: [
-        { title: "Formula", text: "Sales from other sources × Buy again% × Times each" },
-        "Repeat rate is the share of customers who buy again; only their extra purchases are counted, never the customers twice.",
+        { title: "Formula", text: "Sales from other sources × Buy again% × Purchases in their first year" },
+        "Repeat rate is the share of customers who buy again; only their extra purchases are counted, never the customers twice. Weekly is 52 purchases a year, Monthly 12, Quarterly 4, Semiannually 2, Annually 1.",
         { title: "Based on", source: SOURCES.repeatCustomers }
     ]
 };

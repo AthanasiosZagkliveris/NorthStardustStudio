@@ -413,7 +413,7 @@ export default function FinancialSustainabilityEditor({
             paymentDelay: entry.stream.paymentDelay || offeringSays.paymentDelay || ""
         };
         const charges = chargesAllowed(offeringSays.charged);
-        const fromDemand = demandResult(demand[stream.offeringId]);
+        const fromDemand = demandResult(demand[stream.offeringId], demand);
         const allocation = deliveryAllocation(capability.delivery[stream.offeringId]);
         const founderIds = new Set(capability.founders.map(founder => founder.id));
         const founderEffort = Object.entries(allocation)

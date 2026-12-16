@@ -58,8 +58,8 @@ function readNumber(text: string | undefined): number | null {
 interface DemandField {
     key: string;
     label: string;
-    /** "number" as typed; "percent" of 100. */
-    kind: "number" | "percent";
+    /** "number" as typed; "percent" of 100; "offering" another Offering of the plan, by its id; "frequency" one of REPEAT_FREQUENCIES, by its id. */
+    kind: "number" | "percent" | "offering" | "frequency";
     placeholder: string;
     help: string;
 }
@@ -73,7 +73,22 @@ interface DemandSourceType {
     fields: DemandField[];
     /** Only for an Offering sold one at a time: repeat purchases. */
     oneOffOnly?: boolean;
+    /** Always worked out from its inputs: no figure entered instead (After another Offering). */
+    alwaysCalculated?: boolean;
 }
+
+/**
+ * HOW OFTEN A REPEAT CUSTOMER COMES BACK (Questions 18, section 3, R1, approved 2026-12-15): the frequency options of a Strategy Metric (Interface 3), each with the
+ * purchases it makes in a year. A regular is counted over the first year: repeat sales a month = customers won a month x Buy Again (%) x purchases in a year,
+ * the flow of each month's new regulars buying through their year.
+ */
+export const REPEAT_FREQUENCIES: readonly { id: string; label: string; perYear: number }[] = [
+    { id: "weekly", label: "Weekly", perYear: 52 },
+    { id: "monthly", label: "Monthly", perYear: 12 },
+    { id: "quarterly", label: "Quarterly", perYear: 4 },
+    { id: "semiannually", label: "Semiannually", perYear: 2 },
+    { id: "annually", label: "Annually", perYear: 1 }
+];
 
 /** Where customers come from, each with the calculation that suits it. */
 export const DEMAND_SOURCES: DemandSourceType[] = [
@@ -103,7 +118,7 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         oneOffOnly: true,
         fields: [
             { key: "again", label: "Buy Again (%)", kind: "percent", placeholder: "e.g. 30", help: "The share of the customers won through the other sources who buy again." },
-            { key: "times", label: "Repeat Purchases Each", kind: "number", placeholder: "1", help: "How many more times each of them buys: 1 if once more." }
+            { key: "often", label: "Comes Back", kind: "frequency", placeholder: "Select", help: "How often they buy again, counted over their first year: Annually is once more." }
         ]
     },
     {
@@ -127,9 +142,32 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         ]
     },
     {
+        // (AFTER ANOTHER OFFERING (Questions 17, 7.5, approved 2026-12-15, C5): customers who move on from another Offering's sales -- an audit before a build,
+        // a build before a retainer. Its sales follow the other Offering's, so they are never typed twice.)
+        id: "crosssell",
+        label: "After another Offering",
+        explanation: "Customers who buy it after buying another of your Offerings: choose that Offering and the share who go on to this one.",
+        alwaysCalculated: true,
+        fields: [
+            { key: "from", label: "After", kind: "offering", placeholder: "Select", help: "The Offering they buy first." },
+            { key: "rate", label: "Cross-sell Rate (%)", kind: "percent", placeholder: "e.g. 40", help: "The share of that Offering's customers who go on to buy this one." }
+        ]
+    },
+    {
+        // (CAPACITY (Questions 18, section 3, R7, approved 2026-12-15): an Offering limited by places, chairs, tables or hours -- a class, a salon, a cafe --
+        // sells the share of its capacity that is filled; the occupancy model of ProjectionHub and IdeaBuddy.)
+        id: "capacity",
+        label: "Capacity",
+        explanation: "Sales limited by the places, chairs, tables or hours you have: the capacity a month and the share of it that is filled.",
+        fields: [
+            { key: "capacity", label: "Capacity / Month", kind: "number", placeholder: "e.g. 120", help: "The most you can sell in a month: places, seats or appointments." },
+            { key: "filled", label: "Filled (%)", kind: "percent", placeholder: "e.g. 60", help: "The share of that capacity sold in a normal month." }
+        ]
+    },
+    {
         id: "other",
         label: "Other",
-        explanation: "Any other source, such as customers moving on from another Offering: enter the figure and say what it rests on.",
+        explanation: "Any other source: enter the figure and say what it rests on.",
         fields: []
     }
 ];
@@ -227,7 +265,15 @@ export interface DemandSource {
      */
     group?: string;
     channelIds?: string[];
+    /**
+     * A VISITORS SOURCE BY PLACE (Questions 18, section 3, C1/R8, approved 2026-12-15): a line for each place people buy at, its figures in `inputs` keyed
+     * "<figure>:<channel id>" -- Visitors / Month and Buy (%), or for a stockist (R6) Stockists, Orders / Month and Units / Order.
+     */
+    byPlace?: boolean;
 }
+
+/** A place's figure in a Visitors source by place: its key in `inputs`. */
+export const placeKey = (figure: string, channelId: string) => figure + ":" + channelId;
 
 export interface DemandValue {
     sources: DemandSource[];
@@ -249,6 +295,23 @@ export interface DemandValue {
      * moves Sustainability's Begins to it where Begins is earlier). Read only while O2 says so.
      */
     readyFrom?: { month: string; year: string };
+    /**
+     * SEASONS (Questions 18, section 3, C10, approved 2026-12-15): each calendar month's sales against a usual month, January first, as typed -- "100" a usual
+     * month, "0" closed, "" a usual month. Sustainability's volumes follow it.
+     */
+    seasons?: string[];
+}
+
+/** A month's share of a usual month's sales, January first, from Sales Forecast's Seasons; null where none is typed. */
+export function seasonFactors(demand: DemandValue | undefined): number[] | null {
+    const typed = (demand?.seasons ?? []).slice(0, 12);
+    if (!typed.some(text => text.trim() !== "")) {
+        return null;
+    }
+    return Array.from({ length: 12 }, (_, at) => {
+        const value = readNumber(typed[at]);
+        return value === null ? 1 : Math.min(999, value) / 100;
+    });
 }
 
 export function createDemand(): DemandValue {
@@ -291,7 +354,8 @@ function asDemandSource(value: unknown, position: number): DemandSource {
         ...(asText(source.name) ? { name: asText(source.name) } : {}),
         ...(source.fromAnswers === true ? { fromAnswers: true } : {}),
         ...(asText(source.group) ? { group: asText(source.group) } : {}),
-        ...(Array.isArray(source.channelIds) && source.channelIds.length > 0 ? { channelIds: [...new Set(source.channelIds.map(asText).filter(Boolean))] } : {})
+        ...(Array.isArray(source.channelIds) && source.channelIds.length > 0 ? { channelIds: [...new Set(source.channelIds.map(asText).filter(Boolean))] } : {}),
+        ...(source.byPlace === true ? { byPlace: true } : {})
     };
 }
 
@@ -356,7 +420,8 @@ export function asDemandValue(value: unknown): DemandValue {
             : [],
         assumptions: asText(source.assumptions),
         ...(Array.isArray(source.dismissed) && source.dismissed.length > 0 ? { dismissed: [...new Set(source.dismissed.map(asText).filter(Boolean))] } : {}),
-        ...(asObject(source.readyFrom).month && asObject(source.readyFrom).year ? { readyFrom: { month: asText(asObject(source.readyFrom).month), year: asText(asObject(source.readyFrom).year) } } : {})
+        ...(asObject(source.readyFrom).month && asObject(source.readyFrom).year ? { readyFrom: { month: asText(asObject(source.readyFrom).month), year: asText(asObject(source.readyFrom).year) } } : {}),
+        ...(Array.isArray(source.seasons) && source.seasons.some(entry => asText(entry) !== "") ? { seasons: Array.from({ length: 12 }, (_, at) => asText((source.seasons as unknown[])[at])) } : {})
     };
 }
 
@@ -407,7 +472,8 @@ const COUNT_LIMITS: Record<string, number> = {
     visitors: 1_000_000,
     bids: 10_000,
     times: 10_000,
-    units: 10_000
+    units: 10_000,
+    capacity: 1_000_000
 };
 
 /* Two decimals: a quarter of a project a month is a real figure. */
@@ -418,7 +484,7 @@ const round = (value: number) => Math.round(value * 100) / 100;
  * the customers the other sources bring ("base"), so they are never
  * counted twice.
  */
-function sourceResult(source: DemandSource, recurring: boolean, base: number | null): DemandSourceResult {
+function sourceResult(source: DemandSource, recurring: boolean, base: number | null, before: number | null = null): DemandSourceResult {
 
     const type = DEMAND_SOURCES.find(entry => entry.id === source.type);
     const label = type?.label ?? "Unnamed source";
@@ -430,7 +496,7 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
         return done(null, "");
     }
 
-    if (!source.calculate || type.fields.length === 0) {
+    if ((!source.calculate && !type.alwaysCalculated) || type.fields.length === 0) {
         const estimate = readNumber(source.estimate);
         return done(estimate, "estimated at " + estimate + per);
     }
@@ -468,11 +534,13 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
         }
         case "repeat": {
             const again = pct("again");
-            const times = atLeastOne("times");
+            // (How often they come back (R1); answers saved before it give Repeat Purchases Each.)
+            const often = REPEAT_FREQUENCIES.find(entry => entry.id === source.inputs.often);
+            const times = often ? often.perYear : atLeastOne("times");
             if (again === null || base === null || base <= 0) return done(null, "");
             const expected = round(base * again * times);
             return done(expected, "of the " + round(base) + " a month won through the other sources, " + round(again * 100) + "% buy again" +
-                (times === 1 ? "" : ", " + times + " times each") + ": about " + expected + " a month");
+                (often ? ", " + often.label.toLowerCase() + " through their first year" : times === 1 ? "" : ", " + times + " times each") + ": about " + expected + " a month");
         }
         case "contracts": {
             const [bids, win] = [n("bids"), pct("win")];
@@ -481,7 +549,36 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
             const expected = round(bids! * win! * units / 12);
             return done(expected, bids + " bids a year, " + round(win! * 100) + "% won, " + units + " per contract: about " + expected + per);
         }
+        case "crosssell": {
+            const rate = pct("rate");
+            if (rate === null || before === null) return done(null, "");
+            const expected = round(before * rate);
+            return done(expected, "of the " + round(before) + " a month who buy the Offering before, " + round(rate * 100) + "% go on to this one: about " + expected + per);
+        }
+        case "capacity": {
+            const [c, f] = [n("capacity"), pct("filled")];
+            if (!all(c, f)) return done(null, "");
+            const expected = round(c! * f!);
+            return done(expected, c + " a month at full capacity, " + round(f! * 100) + "% filled: about " + expected + per);
+        }
         case "marketplace": {
+            if (source.byPlace) {
+                // (A line for each place: visitors x Buy (%), or stockists x orders x units; a place whose figures are not all typed is left out.)
+                const places = [...new Set(Object.keys(source.inputs).filter(key => key.includes(":")).map(key => key.slice(key.indexOf(":") + 1)))];
+                const lines = places.flatMap(place => {
+                    const read = (figure: string) => readNumber(source.inputs[placeKey(figure, place)]);
+                    const [stockists, orders] = [read("stockists"), read("orders")];
+                    if (stockists !== null && orders !== null) {
+                        const units = read("units") ?? 1;
+                        return [{ sales: stockists * orders * Math.max(1, units), words: stockists + " stockists ordering " + orders + " a month, " + Math.max(1, units) + " each" }];
+                    }
+                    const [visitors, buy] = [read("visitors"), read("buy")];
+                    return visitors !== null && buy !== null ? [{ sales: visitors * Math.min(100, buy) / 100, words: visitors + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
+                });
+                if (lines.length === 0) return done(null, "");
+                const expected = round(lines.reduce((sum, line) => sum + line.sales, 0));
+                return done(expected, lines.map(line => line.words).join("; ") + ": about " + expected + per);
+            }
             const [v, b] = [n("visitors"), pct("buy")];
             if (!all(v, b)) return done(null, "");
             const expected = round(v! * b!);
@@ -494,7 +591,7 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
 }
 
 /** What a demand entry gives: expected sales, and how they were worked out. */
-export function demandResult(demand: DemandValue | undefined): DemandResult {
+export function demandResult(demand: DemandValue | undefined, all?: Readonly<Record<string, DemandValue | undefined>>, seen: readonly DemandValue[] = []): DemandResult {
 
     const recurring = demand?.recurring === true;
     const empty: DemandResult = { expected: null, recurring, joining: null, monthsToNormal: null, sources: [], working: "" };
@@ -510,7 +607,17 @@ export function demandResult(demand: DemandValue | undefined): DemandResult {
 
     // Every source but repeat customers first: they are the base repeat purchases come from.
     const isRepeat = (source: DemandSource) => source.type === "repeat";
-    const firstResults = counted.filter(source => !isRepeat(source)).map(source => sourceResult(source, recurring, null));
+    // (After another Offering: that Offering's sales a month -- its new clients a month where it is bought every month --, read from the plan's other entries;
+    // none where it would lead back here.)
+    const before = (source: DemandSource): number | null => {
+        const other = source.type === "crosssell" && source.inputs.from ? all?.[source.inputs.from] : undefined;
+        if (!other || other === demand || seen.includes(other)) {
+            return null;
+        }
+        const result = demandResult(other, all, [...seen, demand]);
+        return result.recurring ? result.joining : result.expected;
+    };
+    const firstResults = counted.filter(source => !isRepeat(source)).map(source => sourceResult(source, recurring, null, before(source)));
     const complete = firstResults.filter(result => result.expected !== null);
     const base = complete.length > 0 ? round(complete.reduce((sum, result) => sum + result.expected!, 0)) : null;
     const byId = new Map(firstResults.map(result => [result.id, result]));
@@ -874,8 +981,8 @@ export function offeringLimits(
  * A SOURCE'S BASIS, DRAFTED FROM ITS OWN FIGURES (P1; owner, 2026-11-18 03:01, "All, P1 to P9"): the working the result shows ("625 visitors a month, 1.6% buy: about 10 a month"), as a
  * sentence; "" while its figures give nothing.
  */
-export function demandBasisDraft(demand: DemandValue | undefined, sourceId: string): string {
-    const part = demandResult(demand).sources.find(entry => entry.id === sourceId);
+export function demandBasisDraft(demand: DemandValue | undefined, sourceId: string, all?: Readonly<Record<string, DemandValue | undefined>>): string {
+    const part = demandResult(demand, all).sources.find(entry => entry.id === sourceId);
     const working = part?.expected !== null && part?.expected !== undefined ? part.working.trim() : "";
     return working ? working.charAt(0).toUpperCase() + working.slice(1).replace(/\.?$/, ".") : "";
 }
@@ -1053,7 +1160,7 @@ export function offeringMonthlyRevenue(
 ): Record<string, number> {
     const out: Record<string, number> = {};
     for (const [offeringId, value] of Object.entries(demand)) {
-        const expected = demandResult(value).expected;
+        const expected = demandResult(value, demand).expected;
         const stream = streams.find(entry => entry.offeringId === offeringId);
         const price = parseDecimal(stream?.price ?? "");
         const items = parseDecimal(stream?.itemsPerOrder ?? "") || 1;
@@ -1076,7 +1183,7 @@ export function offeringShareWeights(
     const hours: Record<string, number> = {};
     for (const [offeringId, entry] of Object.entries(delivery)) {
         const effort = deliveryEffort(entry);
-        const expected = demandResult(demand[offeringId]).expected;
+        const expected = demandResult(demand[offeringId], demand).expected;
         if (effort !== null && expected !== null && expected > 0) {
             hours[offeringId] = effort * expected;
         }
@@ -1103,7 +1210,7 @@ export function offeringChannelRevenue(
         if (!value || price === null || price <= 0) {
             continue;
         }
-        const parts = demandResult(value).sources;
+        const parts = demandResult(value, demand).sources;
         for (const source of value.sources) {
             // (A group's sales shared evenly among its channels: owner, 2026-11-16 20:11.)
             const own = (source.channelIds ?? []).length > 0 ? source.channelIds! : [source.channelId];

@@ -82,6 +82,8 @@ export const PAYMENT_TIMINGS = [
 type PaymentTiming = typeof PAYMENT_TIMINGS[number]["id"];
 
 export interface RevenueStreamValue {
+    /** Each calendar month's share of a usual month, January first, from Sales Forecast's Seasons (C10): set by withDemand, never stored. */
+    seasons?: number[];
     /**
      * Months later than planned that customers pay, on top of the
      * payment timing: set only by the stress test, never stored.

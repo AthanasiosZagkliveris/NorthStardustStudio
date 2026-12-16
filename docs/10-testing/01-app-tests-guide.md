@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,603 tests in 253 files.**
+**2,613 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,090 | 113 |
-| [Business rules](#business-rules-every-test) | 1,030 | 84 |
+| [Business rules](#business-rules-every-test) | 1,040 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1961,9 +1961,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-84 files, 1,030 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,040 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 479 tests)
+### src/framework/engine/ (42 files, 487 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2217,7 +2217,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (43)
+#### DemandCapacity.test.ts (51)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2273,6 +2273,19 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)** (2)
   - lists each resource one sale uses with the sales a month it allows, the smallest first
   - leaves out a resource whose figures are not given
+- **demandResult: After another Offering** (3)
+  - follows the other Offering's sales, its new clients for a retainer
+  - not counted without the plan, without an Offering chosen, or where it leads back
+  - always worked out: an entered figure is not read
+- **demandResult: Capacity** (1)
+  - sells the share of the capacity filled
+- **demandResult: Repeat customers by how often they come back** (2)
+  - buys the purchases of their first year
+  - reads Repeat Purchases Each where saved before
+- **demandResult: Visitors by place** (1)
+  - adds a line for each place: visitors x Buy (%), or stockists x orders x units
+- **seasons** (1)
+  - reads nothing until a month is typed, then blank months count as usual
 
 #### demandReaders.test.ts (7)
 
@@ -2831,7 +2844,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a generated card serve the Offerings of its parent
   - adds, never removes: another connected card's Offerings are added, the user's own stay, and the parent's change does not take them off
 
-### src/framework/engine/channels/ (4 files, 39 tests)
+### src/framework/engine/channels/ (4 files, 40 tests)
 
 #### ChannelActions.test.ts (5)
 
@@ -2842,7 +2855,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the markets
 
-#### ChannelResources.test.ts (18)
+#### ChannelResources.test.ts (19)
 
 - **a channel's resources** (12)
   - "+ Add resource" makes a blank Resource in Offering's Capability and links it, not in Infrastructure
@@ -2866,6 +2879,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - an answer gone takes its untouched card away; an edited one stays
 - **one card a payment service for the Organisation (owner, 2026-11-15 16:43)** (1)
   - a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link
+- **a customer source's channels' running cost a month** (1)
+  - Lumen's Homeware Visitors: each card once, a month, one-time and per-sale costs left out
 
 #### ChannelResourceTable.test.ts (11)
 
@@ -3184,7 +3199,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 184 tests)
+### src/framework/engine/financial/ (13 files, 185 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3364,7 +3379,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a grant paying 70% of the costs: the other 30% against the other money
   - in kind is not money; a grant paying all of them asks nothing
 
-#### fundingAndPosition.test.ts (43)
+#### fundingAndPosition.test.ts (44)
 
 - **funding** (4)
   - Expected ≠ Confirmed ≠ Available: the specification's grant
@@ -3379,8 +3394,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - runway: €6,000 against €1,000 a month lasts six months
   - founders' capital is read from the Legal Entity as available
   - a cost saved with another currency counts in the organisation's (one currency, Research 15)
-- **revenue and break even** (9)
+- **revenue and break even** (10)
   - a gradual build-up reaches the normal volume
+  - seasons scale each calendar month's volume
   - month by month: each entry holds until the next
   - a split payment moves half of each sale to later
   - the specification's break even: ≈2.86 projects on €2,000 fixed
