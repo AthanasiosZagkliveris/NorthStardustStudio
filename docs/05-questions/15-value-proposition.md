@@ -4,8 +4,7 @@ Status: **specification**, written 2026-11-03. The Value Proposition tile (Busin
 
 Related: Questions 12 (the Segment), Questions 13 (the Profile: the needs, goals, frustrations and worries), Questions 8 (Positioning: the purpose; the differentiation and the outcomes it held until 2026-11-08), Questions 14 (K14, the Segment's Differentiation), Questions 14 (the Competitor: K8 and K10), Questions 16 (the Offering: O1, O4, O8 and the needs addressed), Research 3 (the value crosswalk, 5.2a), Questions 2 (6.7 and 8.2, the design this refines).
 
-**What the tile is.** There is one Value Proposition per Segment (built). It is a string on the Segment, `valueProposition`. The tile opens one text, with the instructions as built:
-- "Define a clear, concise Value Proposition for each Customer Segment."
+**What the tile is.** There is one Value Proposition per Segment (built). It is a string on the Segment, `valueProposition`. The tile opens one text. The tile's "i": "Define a clear, concise Value Proposition for each Customer Segment." The text's own "i" starts with the two lines on what it says (moved there 2026-12-16, each "i" on the part it explains, Interface 9 s3.7):
 - "State the specific problem you solve and the key benefits you provide."
 - "Explain what makes your offering different or better than competitors."
 
