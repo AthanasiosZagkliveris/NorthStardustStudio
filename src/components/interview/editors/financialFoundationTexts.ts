@@ -24,6 +24,9 @@ const DEFINITIONS = {
 };
 
 /** The loan payment formula, the "i" beside the repayment figure. */
+/** The funding card's Status, a line after the statuses (moved from the Funding tile's "i", owner, 2026-12-16; Interface 9 s3.7). */
+export const FUNDING_STATUS_NOTE = "Expected, confirmed and available money are different: only money that has arrived counts as money the organisation has.";
+
 export const LOAN_PAYMENT_HELP: InfoPoint[] = [
     {
         title: "Formula",
@@ -78,15 +81,14 @@ export const SECTIONS = {
     funding: {
         title: "Capital & Funding",
         instructions: [
-            "Identify where the money will come from, how certain it is, and when it arrives.",
-            "Record what each source obliges: repayments, equity or conditions."
+            // (How certain, when it arrives and what it obliges are the card's Status, When It Arrives and Loan Terms or Equity, each with its own "i": owner, 2026-12-16; Interface 9 s3.7.)
+            "Identify where the money will come from."
         ],
         info: [
             DEFINITIONS.capital,
             DEFINITIONS.funding,
             DEFINITIONS.loan,
-            DEFINITIONS.revenue,
-            "Expected, confirmed and available money are different: only money that has arrived counts as money the organisation has."
+            DEFINITIONS.revenue
         ] as InfoPoint[]
     },
     position: {

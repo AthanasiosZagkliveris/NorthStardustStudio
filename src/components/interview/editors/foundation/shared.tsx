@@ -19,7 +19,7 @@ export const SUBSECTIONS = {
     segments: {
         instructions: [
             "Divide your Target Audience into segments, starting with the groups worth most or easiest to reach.", "How many follows your stage: one while planning or launching, up to two while managing, any number while growing.",
-            "Define up to 3 customer profiles, including their problems, needs, and the best approach for reaching them."
+            "Define up to 3 customer profiles."
         ],
         segmentDescription: [
             { id: "demographics", title: "Demographics", text: "What are their age group, education, work situation, household income and gender mix?" },
@@ -127,11 +127,12 @@ export const SUBSECTIONS = {
 
     valueProposition: {
         instructions: [
-            "Define a clear, concise Value Proposition for each Customer Segment.",
-            "State the specific problem you solve and the key benefits you provide.",
-            "Explain what makes your offering different or better than competitors."
+            "Define a clear, concise Value Proposition for each Customer Segment."
         ],
+        // (What the statement says, first in its own "i": moved from the Value Proposition tile's, owner, 2026-12-16; Interface 9 s3.7.)
         note: [
+            "State the specific problem you solve and the key benefits you provide.",
+            "Explain what makes your offering different or better than competitors.",
             "Say how it meets the emotional and social needs below: those ticked on the Profiles, strongest first, then the lines of their Notes."
         ]
     },

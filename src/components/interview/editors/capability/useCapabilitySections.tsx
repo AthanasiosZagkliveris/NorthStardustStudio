@@ -7,7 +7,7 @@ import TickField from "../../../controls/TickField.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { ReactNode } from "react";
-import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { costText } from "../../../../framework/engine/export/ExportRenderers.ts";
 import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
@@ -936,7 +936,7 @@ export function useCapabilitySections(earlier: Earlier) {
                 const add = partnerAddIn(scope, id);
                 const view = categoryView(id, label, boxes(list), () => <CardBoxes label={label} what={partnerNoun(id)} items={boxes(list)} add={add} />, add);
                 // (Partners and Suppliers: the groups of the category in this place, with their texts.)
-                return id === "partners" || id === "suppliers" ? { ...view, info: categoryInfo(label, groupHelpPoints(BUSINESS_PARTNER_GROUPS[scope][id].filter(group => !partnerGroupHidden(group.id)))) } : view;
+                return id === "partners" || id === "suppliers" ? { ...view, info: categoryInfo(label, [PARTNER_KIND_RULE[id], ...groupHelpPoints(BUSINESS_PARTNER_GROUPS[scope][id].filter(group => !partnerGroupHidden(group.id)))]) } : view;
             }),
             ...(scope === "offering" && every.some(made)
                 ? [categoryView("channel", "Channel", boxes(every.filter(made)), () => <CardBoxes label="Channel" what="Partner" items={boxes(every.filter(made))} />, undefined, true)]
