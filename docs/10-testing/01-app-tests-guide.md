@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,666 tests in 261 files.**
+**2,673 tests in 262 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,107 | 116 |
-| [Business rules](#business-rules-every-test) | 1,076 | 89 |
+| [Business rules](#business-rules-every-test) | 1,083 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1994,7 +1994,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-89 files, 1,076 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,083 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 492 tests)
 
@@ -3266,7 +3266,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 187 tests)
+### src/framework/engine/financial/ (14 files, 194 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3535,6 +3535,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the floor** (2)
   - covers its own fees: a price raised to it pays the fee on itself
   - counts a dated project cost of the Offerings as a year's, a month at a time; a launch cost linked to none stays a one-off
+
+#### seasonPatterns.test.ts (7)
+
+- **usual months by kind of business (S1)** (3)
+  - reads the activity code in the country's scheme
+  - gives every pattern twelve months
+  - moves weather-led months six months south of the equator, never Christmas-led ones
+- **the month the work is done (S5)** (4)
+  - levels made-ahead work over the year, keeping only what no earlier month can make
+  - keeps a busy first month's work in that month
+  - makes nothing before the first sale
+  - spreads a sale's work over its Calendar Time
 
 #### survivalBudget.test.ts (7)
 

@@ -314,6 +314,24 @@ Supersedes, for Staff cards, the Weeks Off of s4.8, the monthly Weeks Off and th
 - **The examples:** Lumen's studio weaver loses "5.6" Weeks Off; the staff hours the running costs are shared over rise a little, so full costs fall: Homeware £212 to £210, Workshops £45 to £44, Commissions £2,074 to £2,057, Trade £170 to £168 (its price, £170, stays over it). Quillfield has no staff: unchanged but for the tick.
 - Checks: `timeOff.test.tsx`, `datesAway.test.ts`, the example page snapshots (`yearOff.test.ts` and `timeBudget.test.ts` retired with their files).
 
+### 4.22 Usual months by kind of business (the merged time plan, S1; owner's go 2026-12-16 11:00 UTC+2, "Do what is the best"; his review 10:49 UTC+2, "check what could be automatically be answered"; built)
+
+- **Where it applies:** an Offering whose Segment has a Profile that buys "Around seasons / holidays" (D3, as its card shows it), while no Seasons month is typed. Nothing is asked: S2's "Which months?" was dropped in the review.
+- **What fills it:** the Legal Entity's first activity code (SIC, NACE, NAICS, ANZSIC, read in the country's scheme) points to one of ten patterns, each the U.S. Census Bureau's 2026 combined adjustment factors for that kind of retail or food service (`seasonPatterns.ts`, source `censusSeasonalFactors`): clothing, jewellery, sports/hobby/toys/books, furniture and home furnishings, building and garden, food and drink shops, health and personal care, online and mail order, cafés/restaurants/bars, general shops. The makers of the goods match their shops (SIC 13.92 soft furnishings: home furnishings). Weather-led patterns (building and garden) move six months in Australia and New Zealand; Christmas-led ones do not. A code with no pattern (services, software) leaves the row usual.
+- **How it shows:** the 12 Seasons cells show the pattern as whole percentages, with one line "From the usual months of <kind> (U.S. Census Bureau, 2026): change any month." The first month changed saves the row as shown with that change; from then on the row is the founder's own. Sustainability, the hours and the cash read the same row (`seasonFactors` with the start, `withDemand`'s place).
+- **Closed months (S3) not built:** closing a month from public holidays or from dates everyone is away would make Dates Away count, which s4.21 rules out (Dates Away stand on the Calendars only); a closed month is typed as 0 on Seasons.
+- **The examples:** Lumen (SIC 13921) takes the home furnishings pattern (Dec 108%, Jan and Feb 90%) on Homeware Collection and Weaving Workshops, whose Segment has the seasonal Profile: Total Funding Need £63,711 to £63,434, Funding Gap £17,711 to £17,434, the lowest cash point Jan 2026 (was Dec 2025), the stress test 13% to 14%; prices and full costs unchanged. Quillfield (NAICS 541512) has no pattern: unchanged.
+- Checks: `seasonPatterns.test.ts`, the documents tests, the example page snapshots.
+
+### 4.23 The month the work is done (the merged time plan, S5; owner's go 2026-12-16 11:00 UTC+2; built)
+
+- **Made ahead:** an Offering made in batches (a physical Product or Hybrid not made to order, O14) is made at an even rate over each year from its first sale (a level plan: the year's units over 12). A month whose sales the stock made so far cannot cover is made that month; those hours are "kept" (`workVolumes`).
+- **After the sale:** an Offering delivered per unit spreads each sale's work over its Calendar Time from the month sold (13 weeks: three months). Recurring work and anything else is done the month it sells.
+- **Only the hours move:** the sales and the cash stay in the month sold. The founders' months (s4.19), the Staff cards' months, what limits an Offering and the equipment check read the work months (`salesCapacity`).
+- **One line, where it matters:** a made-ahead Offering's Delivery card names the hours that stay in its busiest month: "Made ahead, its making is spread evenly over each year. About N hours in <Month Year> stay in that month: the plan has too few months before it to make them ahead." No field.
+- **The examples:** Lumen's Trade Collection is made ahead and keeps no hours, so no line shows; its making is levelled over each year. Quillfield sells no goods: unchanged.
+- Checks: `seasonPatterns.test.ts` (levelling, first sale, Calendar Time).
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

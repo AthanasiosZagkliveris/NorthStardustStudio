@@ -372,6 +372,14 @@ export const SOURCES = {
         url: "https://www.dol.gov/agencies/whd/overtime",
         checked: "2026-12-16"
     },
+    censusSeasonalFactors: {
+        authors: ["U.S. Census Bureau"],
+        year: "2026",
+        title: "Monthly Retail Trade: adjustment factors (combined seasonal, trading-day and holiday factors)",
+        publisher: "U.S. Census Bureau",
+        url: "https://www.census.gov/retail/mrts/www/nadjusts.txt",
+        checked: "2026-12-16"
+    },
     onOvertime: {
         authors: ["Government of Ontario"],
         year: "2026",

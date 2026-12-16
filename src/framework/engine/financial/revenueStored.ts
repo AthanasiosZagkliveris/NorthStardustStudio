@@ -84,6 +84,8 @@ type PaymentTiming = typeof PAYMENT_TIMINGS[number]["id"];
 export interface RevenueStreamValue {
     /** Each calendar month's share of a usual month, January first, from Sales Forecast's Seasons (C10): set by withDemand, never stored. */
     seasons?: number[];
+    /** Made ahead of its sales (a physical Product or Hybrid not made to order: O14), so its work is levelled over the year (S5): set by withDemand, never stored. */
+    madeAhead?: boolean;
     /**
      * Months later than planned that customers pay, on top of the
      * payment timing: set only by the stress test, never stored.

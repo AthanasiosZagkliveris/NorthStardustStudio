@@ -277,7 +277,8 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const revenuePage = withDemand(
         asFinancialSustainabilityValue(business.responseOf?.(AnswerType.FinancialSustainability)),
         asBusinessEngagementValue(business.responseOf?.(AnswerType.BusinessEngagement)).demand,
-        business.responseOf?.(AnswerType.BusinessFoundation)
+        business.responseOf?.(AnswerType.BusinessFoundation),
+        legalEntity.organisation
     );
     // Where the owners take drawings rather than a salary, as the
     // forecast counts them (see FinancialForecast.ts).

@@ -17,6 +17,7 @@ import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOffering
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { activityHoursByOffering, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
+import { planMonthLabel } from "../../../../framework/engine/financial/period.ts";
 import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -30,7 +31,7 @@ import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { ACTIVITY_HOURS_HELP, ACTIVITY_RESOURCES_HELP, DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { ACTIVITY_HOURS_HELP, ACTIVITY_RESOURCES_HELP, DELIVERY_HELP, NEW_TEAM_CARD, fullMonthLabel, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -47,7 +48,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { formatMoney, capability, capacityRamp, rampPlan, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -1283,6 +1284,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             {"Customers expect it " + band.expect + ", and making and sending it takes about " + formatHours(Math.round(takes)) + (Math.round(takes) === 1 ? " week" : " weeks") + ". Keep some ready-made stock, or tell customers " + band.tell + "."}
                         </p>
                     );
+                })(),
+                            /* (THE HOURS MAKING AHEAD COULD NOT MOVE (S5, Questions 19 s4.23): a made-ahead Offering's making is levelled over each year; where a busy month
+                                comes before enough months to make its stock, the hours that stay in it are named.) */
+!recurring && batches && (() => {
+                    const kept = capacityRamp?.keptInPeak?.find(entry => entry.offeringId === offering.id);
+                    return kept ? (
+                        <p className="delivery-muted" role="note">
+                            {"Made ahead, its making is spread evenly over each year. About " + hoursText(kept.hours) + " in " + fullMonthLabel(planMonthLabel(rampPlan.planStart, kept.month + 1)) + " stay in that month: the plan has too few months before it to make them ahead."}
+                        </p>
+                    ) : null;
                 })()
                         ]},
                         (sessions || batches) && { key: "at-once", title: "How Many at Once", bands: [

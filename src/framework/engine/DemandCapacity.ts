@@ -300,9 +300,13 @@ export interface DemandValue {
     seasons?: string[];
 }
 
-/** A month's share of a usual month's sales, January first, from Sales Forecast's Seasons; null where none is typed. */
-export function seasonFactors(demand: DemandValue | undefined): number[] | null {
-    const typed = (demand?.seasons ?? []).slice(0, 12);
+/**
+ * A month's share of a usual month's sales, January first, from Sales Forecast's Seasons; where none is typed, from the row it starts from (S1: its kind of
+ * business's pattern), else null.
+ */
+export function seasonFactors(demand: DemandValue | undefined, start?: readonly string[] | null): number[] | null {
+    const saved = (demand?.seasons ?? []).slice(0, 12);
+    const typed = saved.some(text => text.trim() !== "") ? saved : (start ?? []).slice(0, 12);
     if (!typed.some(text => text.trim() !== "")) {
         return null;
     }
@@ -1013,6 +1017,56 @@ export interface CapacityCheck {
     unmeasured: string[];
     /** Equipment whose units at once allow fewer sales than the expected sales need (K5): the first month over, by its name. */
     equipment?: { name: string; allows: number; peak: number; firstShort: number }[];
+    /** Made-ahead Offerings whose making could not all move before their busy months (S5): the hours that stay in the month with most, by Offering. */
+    keptInPeak?: { offeringId: string; hours: number; month: number }[];
+}
+
+/** When an Offering's work is done (S5): made ahead of its sales (stock), or over its Calendar Time after each sale; neither is the month it sells. */
+interface WorkTiming {
+    madeAhead?: boolean;
+    /** Calendar Time, weeks: the work of a sale spreads over the months it takes. */
+    weeks?: number;
+}
+
+/**
+ * THE MONTH THE WORK IS DONE (S5 of the merged time and cost plan, 2026-12-16; Questions 19 s4.23): the units of work each month from the units sold. A made-ahead
+ * Offering is made at an even rate over each year from its first sale (a level plan: the year's sales over 12), and a month's sales the stock made so far cannot cover are made
+ * that month: those are "kept". Work done after the sale spreads over its Calendar Time, from the month sold. Anything else is done the month it sells.
+ * The money stays in the month sold: only the hours move.
+ */
+export function workVolumes(sold: readonly number[], timing: WorkTiming | undefined): { work: number[]; kept: number[] } {
+    const work = new Array<number>(sold.length).fill(0);
+    const kept = new Array<number>(sold.length).fill(0);
+    if (timing?.madeAhead) {
+        // (From its first sale: nothing is made before the Offering sells, so an Offering launched in the plan levels from its launch.)
+        const first = sold.findIndex(units => units > 0);
+        for (let start = Math.max(0, first); first >= 0 && start < sold.length; start += 12) {
+            const year = sold.slice(start, start + 12);
+            const total = year.reduce((sum, units) => sum + units, 0);
+            const level = total / year.length;
+            let made = 0;
+            let due = 0;
+            year.forEach((units, at) => {
+                due += units;
+                const even = Math.min(level, Math.max(0, total - made));
+                const needed = Math.max(0, due - made);
+                const making = Math.max(even, needed);
+                work[start + at] = making;
+                kept[start + at] = making - even > 1e-9 ? making - even : 0;
+                made += making;
+            });
+        }
+        return { work, kept };
+    }
+    const months = timing?.weeks && timing.weeks > WEEKS_PER_MONTH ? Math.ceil(timing.weeks / WEEKS_PER_MONTH) : 1;
+    sold.forEach((units, at) => {
+        const last = Math.min(sold.length - 1, at + months - 1);
+        const share = units / months;
+        for (let month = at; month <= last; month++) {
+            work[month] += month === last ? units - share * (last - at) : share;
+        }
+    });
+    return { work, kept };
 }
 
 /**

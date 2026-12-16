@@ -149,7 +149,8 @@ export default function FinancialFoundationEditor({
     const revenuePage = withDemand(
         asFinancialSustainabilityValue(sustainabilityValue),
         asBusinessEngagementValue(engagementValue).demand,
-        foundation
+        foundation,
+        legalEntity.organisation
     );
 
     // (Kept in the answer too, so that the documents and the Sustainability page read the same month.)

@@ -2,7 +2,7 @@
 
 import { activityHoursByPerson, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, equipmentLimit, seasonFactors } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, deliveryAllocation, demandResult, equipmentLimit, seasonFactors, workVolumes } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
@@ -12,6 +12,7 @@ import { businessFoundationSegments } from "../answers/AnswerBusinessFoundation.
 import { offeringStartsById } from "../answers/EffectiveAnswers.ts";
 import { monthOrdinal } from "./period.ts";
 import { monthIndexOf } from "./CalculatedLines.ts";
+import { offeringSeasonStart, type SeasonPlace } from "./seasonPatterns.ts";
 
 /* ==========================================================
    Expected sales from Sales Forecast
@@ -47,7 +48,9 @@ export function chargeOf(saved: string, fromTerms: string | undefined): string {
 export function withDemand(
     page: FinancialSustainabilityValue,
     demand: Record<string, DemandValue> | undefined,
-    foundation?: unknown
+    foundation?: unknown,
+    /** Where the Organisation is and what it does (Legal Entity): an Offering whose customers buy around seasons starts from its kind of business's months (S1). */
+    place?: SeasonPlace
 ): FinancialSustainabilityValue {
     // WHEN THEY PAY HAS ONE OWNER, the Offering's O3t (owner, 2026-11-16): where it is answered, each stream's Payment Timing is its record.
     const segments = foundation === undefined ? [] : businessFoundationSegments(foundation);
@@ -68,7 +71,9 @@ export function withDemand(
         const ready = starts.notReady ? demand?.[stream.offeringId]?.readyFrom : undefined;
         const readyAt = ready ? monthOrdinal(ready) : null;
         const begins = monthOrdinal(paid.start);
-        return readyAt !== null && (begins === null || readyAt > begins) ? { ...paid, start: { month: ready!.month, year: ready!.year } } : paid;
+        // (Made ahead of its sales, where it is a physical Product or Hybrid not made to order: its making is levelled (S5).)
+        const made = starts.batches ? { ...paid, madeAhead: true } : paid;
+        return readyAt !== null && (begins === null || readyAt > begins) ? { ...made, start: { month: ready!.month, year: ready!.year } } : made;
     };
     if (!demand && segments.length === 0) {
         return page;
@@ -82,7 +87,8 @@ export function withDemand(
                 return stream;
             }
             // (Its seasons, where Sales Forecast gives them: C10.)
-            const seasons = seasonFactors(demand?.[stream.offeringId]);
+            // (Typed, or else the months of its kind of business where its customers buy around seasons: S1.)
+            const seasons = seasonFactors(demand?.[stream.offeringId], offeringSeasonStart(segments, stream.offeringId, place)?.cells);
             if (seasons) {
                 stream = { ...stream, seasons };
             }
@@ -106,13 +112,26 @@ export function salesCapacity(
     foundation: FinancialFoundationValue,
     capability: BusinessCapabilityValue
 ): CapacityCheck | null {
-    const volumesByOffering: Record<string, number[]> = {};
+    const soldByOffering: Record<string, number[]> = {};
+    const madeAhead = new Set<string>();
     revenuePage.streams.forEach(stream => {
         const volumes = streamVolumes(stream, foundation.planStart);
-        const into = volumesByOffering[stream.offeringId] ?? new Array<number>(volumes.length).fill(0);
+        const into = soldByOffering[stream.offeringId] ?? new Array<number>(volumes.length).fill(0);
         volumes.forEach((volume, index) => { into[index] += volume; });
-        volumesByOffering[stream.offeringId] = into;
+        soldByOffering[stream.offeringId] = into;
+        if (stream.madeAhead) {
+            madeAhead.add(stream.offeringId);
+        }
     });
+    // (THE MONTH THE WORK IS DONE (S5): made ahead and levelled, or over the Calendar Time after each sale; the hours follow it, the money stays in the month sold.)
+    const kept: Record<string, number[]> = {};
+    const volumesByOffering: Record<string, number[]> = Object.fromEntries(Object.entries(soldByOffering).map(([offeringId, sold]) => {
+        const entry = capability.delivery[offeringId];
+        const weeks = Number.parseFloat(entry?.duration ?? "");
+        const timed = workVolumes(sold, { madeAhead: madeAhead.has(offeringId) && entry?.mode !== "monthly", weeks: Number.isFinite(weeks) && entry?.mode !== "monthly" ? weeks : undefined });
+        kept[offeringId] = timed.kept;
+        return [offeringId, timed.work];
+    }));
     // Subscriptions and retainers are served every month: they use founders' hours first.
     const recurring = new Set([
         ...revenuePage.streams.filter(stream => isRecurringRevenue(stream.frequency)).map(stream => stream.offeringId),
@@ -155,7 +174,15 @@ export function salesCapacity(
         const card = linked.find(entry => entry.id === delivery.equipmentId) ?? (linked.length === 1 ? linked[0] : undefined);
         return [{ name: card?.name.trim() || "The equipment", allows, peak: Math.max(...volumes.slice(0, planLength(foundation))), firstShort }];
     });
-    return check && equipment.length > 0 ? { ...check, equipment } : check;
+    // (The hours of made-ahead work that could not move before their busy months: the month with most, by Offering (S5).)
+    const keptInPeak = Object.entries(kept).flatMap(([offeringId, units]) => {
+        const perUnit = Object.values(deliveryAllocation(capability.delivery[offeringId])).reduce((sum, hours) => sum + hours, 0);
+        const month = units.slice(0, planLength(foundation)).reduce((best, value, index, all) => value > all[best] ? index : best, 0);
+        const hours = Math.round((units[month] ?? 0) * perUnit * 10) / 10;
+        return hours >= 0.5 ? [{ offeringId, hours, month }] : [];
+    });
+    const withEquipment = check && equipment.length > 0 ? { ...check, equipment } : check;
+    return withEquipment && keptInPeak.length > 0 ? { ...withEquipment, keptInPeak } : withEquipment;
 }
 
 /** One founder's month: their activities' hours and the hours the expected sales need of them. */
