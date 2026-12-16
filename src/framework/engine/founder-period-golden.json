@@ -1,22 +1,22 @@
 {
   "lumen": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 160 | 123 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 160 | 129 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 160 | 69 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Selling; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 160 | 123 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecast": "14408aa15b6148:15058",
-    "plan": "912c9d14671f6:151550",
-    "exported": "16d682aebac505:54165",
-    "planSettings": "7272f388417c7:151546",
+    "plan": "affb1e4b514e2:151616",
+    "exported": "1779cf977df05a:53837",
+    "planSettings": "3a855d0e67e3:151612",
     "forecastSettings": "15e6c344bb8c29:16393"
   },
   "quillfield": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | 160 | 105 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Discovery calls, proposals and admin; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant; Lawyer; Web designer; Coworking desk; Referral partners; Developer; Card fees – QuickBooks |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | 160 | 105 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Sales calls & admin; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant; Lawyer; Web designer; Coworking desk; Referral partners; Developer; Card fees – QuickBooks |\n\n",
     "forecast": "c723bd560b486:11334",
-    "plan": "26c0389c08522:73761",
-    "exported": "1d30f7b9987b15:40362",
-    "planSettings": "19507fdb8c4e9a:73761",
+    "plan": "1603b653c43747:73718",
+    "exported": "a1deea25a66e6:40161",
+    "planSettings": "9694154a5f9ad:73718",
     "forecastSettings": "152f47efc174e0:11165"
   },
   "lumen-weekly": {
-    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 38 | 19 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 38 | 0 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 38 | 13 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | 38 | 19 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | 38 | 0 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Selling; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | 38 | 13 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecastShape": "7f6ce129b3ecc:6268",
     "forecastNumbers": [
       0,
@@ -2254,7 +2254,7 @@
       0,
       0
     ],
-    "planShape": "2b41c0e6feba2:148233",
+    "planShape": "11ab130c9b6730:148295",
     "planNumbers": [
       64,
       2,
@@ -2460,8 +2460,13 @@
       6,
       132,
       792,
+      67,
+      90,
+      117,
+      7,
+      217,
+      3,
       6,
-      500,
       6,
       450,
       33,
@@ -15669,7 +15674,7 @@
       4,
       5
     ],
-    "exportedShape": "1caed218c0fcb0:52872",
+    "exportedShape": "1edc4d97ecec11:52548",
     "exportedNumbers": [
       3,
       1,
@@ -15893,7 +15898,6 @@
       2034,
       38,
       13,
-      500,
       1,
       38,
       1,
@@ -16149,7 +16153,6 @@
       2034,
       2034,
       2034,
-      500,
       38,
       900,
       240,
