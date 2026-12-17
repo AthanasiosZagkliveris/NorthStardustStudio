@@ -2207,7 +2207,10 @@ export function measureTitleBandOwner() {
     }
     const transparent = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour);
     const L = layer.getBoundingClientRect();
-    const PART = '[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]';
+    // (A subchannel card's head (its name and its x: `.business-subchannel-head`) is its title band: where a lone subchannel card floats, its channel's name is the
+    // caption's tab above it (Quillfield's LinkedIn under Social Media, tablet upright, 2026-12-17), and the card's head under it draws the band, as PR 614 kept the
+    // channel card's own stage table.)
+    const PART = '[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"], .business-subchannel-head';
     const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".");
     const found = [];
     // (The band's reach upwards: a head carried up over the room above it by its own shadow.)
