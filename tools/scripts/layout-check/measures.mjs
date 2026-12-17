@@ -2808,6 +2808,12 @@ export function measureFloatedCardGrid() {
         const hoursRow = !!row && [...row.children].some(part => part.matches(".business-capability-performer-hours, .business-capability-row-spacer-hours") && shown(part));
         if (hoursRow && control.matches(".business-capability-performer-hours") && near(left, [344]) && near(right, [424])) continue;
         if (hoursRow && control.matches(".option-picker-trigger") && near(left, linked ? [...STARTS, 44] : STARTS) && near(right, [336])) continue;
+        // (A Dates Away row (Design 2 s4, "Milestones": "its Kind's dropdown in the name's place, then its From and To on the last two columns, each the Date
+        // step"): the From from 92 and the To from 264, both 160; the Kind from 30 to the x -- on a card with no x column (a Founder's, `ownEdge`) the x stands
+        // on the content's edge, so the Kind ends 44 before it, at 380. Nightly 2026-12-16.)
+        const away = !!control.closest(".business-dates-away");
+        if (away && control.matches(".date-cell") && near(left, [92, 264]) && near(r.width, [160])) continue;
+        if (away && control.matches(".option-picker-trigger") && near(left, [30]) && near(right, [380, 424])) continue;
         if (!near(left, linked ? [...STARTS, 44] : STARTS)) {
             out.push({ rule, detail: what(control) + " starts at " + Math.round(left) });
         } else if (!near(right, ENDS) && !near(r.width, STEPS) && control.getAttribute("data-size") !== "hug" && !control.closest('[data-size="hug"]') && !(control.matches(".option-picker-trigger") && control.closest(".business-founder-grid, .card-field-pairs-grid"))) {

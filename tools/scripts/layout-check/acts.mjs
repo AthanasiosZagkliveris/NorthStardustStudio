@@ -1146,7 +1146,8 @@ export async function calendarParts(page, ctx) {
  *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
 export const LAYER_REACTIONS = [
     { kind: "date cell", selector: ".date-cell input:not(:disabled):not(:focus)", property: "boxShadow", on: "parent" },
-    { kind: "calendar button", selector: ".date-cell-calendar-button:not(:disabled)", property: "backgroundColor" },
+    // (A month cell's calendar is a span inside its button: it is still when that button is disabled -- a month worked out, as a Revenue Stream's; nightly 2026-12-16.)
+    { kind: "calendar button", selector: ".date-cell-calendar-button:not(:disabled, :disabled *)", property: "backgroundColor" },
     { kind: "text link", selector: ".text-link", property: "textDecorationLine" },
     { kind: "box in a dialog", selector: ".section-tile-dialog .section-tile:not(:disabled)", property: "boxShadow" },
     { kind: "i", selector: ".info-note-button:not(:disabled)", property: "backgroundColor" },

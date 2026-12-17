@@ -36,6 +36,8 @@ import { organizationColor } from "./UserCalendar";
 import { editionSystems, systems } from "../data/systems";
 import { getCapabilityColor } from "../data/capabilities";
 import { AnswerType } from "../framework/enums/AnswerType.ts";
+import { countryCurrency } from "../framework/engine/legal/LegalEntityJurisdictions.ts";
+import { moneyFormatter } from "../framework/engine/financial/FinancialModel.ts";
 import { capabilityCardDates, keyCardDates, legalEntityCardDates, publicHolidayCardDates, type CardDate, type CardDateKind } from "../framework/engine/cards/CalendarCardDates.ts";
 import { deviceHolidayPlace, holidayPlaceOfOrganisation } from "../framework/engine/legal/PublicHolidays.ts";
 import { deviceTimeZone, zonePlace } from "../framework/engine/BrowserRegion.ts";
@@ -335,6 +337,8 @@ function keyDateTarget(key: string): LinkTarget {
 export function getCalendarTasks(organizationId: string): CalendarTask[] {
 
     const tasks: CalendarTask[] = [];
+    // (The amount that falls due, in the organisation's currency: "Payment due £1,250".)
+    const money = organisationMoney(organizationId);
 
     for (const systemNumber of OrganizationService.listSystemNumbers(organizationId)) {
 
@@ -456,10 +460,10 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
         for (const section of sections) {
             const value = session.getResponse(section.number);
             if (section.answer.type === AnswerType.BusinessCapability) {
-                capabilityCardDates(asBusinessCapabilityValue(value), []).forEach(entry => tasks.push(cardTask(section, entry)));
+                capabilityCardDates(asBusinessCapabilityValue(value), [], todayIsoLocal(), money).forEach(entry => tasks.push(cardTask(section, entry)));
             } else if (section.answer.type === AnswerType.LegalEntity) {
                 const entity = asLegalEntityValue(value);
-                legalEntityCardDates(entity).forEach(entry => tasks.push(cardTask(section, entry)));
+                legalEntityCardDates(entity, todayIsoLocal(), money).forEach(entry => tasks.push(cardTask(section, entry)));
                 // (The public holidays of the organisation's place, read from its country, state or province and postcode: holidays 3, Questions 19 s4.16.)
                 const place = holidayPlaceOfOrganisation(entity.organisation);
                 if (place) {
@@ -674,6 +678,18 @@ export function getUserCalendarTasks(): CalendarTask[] {
 
     return tasks;
 
+}
+
+/** The organisation's money as the documents write it, from its Legal Entity's country (undefined with none saved). */
+function organisationMoney(organizationId: string): ((amount: number) => string) | undefined {
+    try {
+        const session = StorageService.loadInterview(organizationId, 1);
+        const section = session?.getSections().find(candidate => candidate.answer.type === AnswerType.LegalEntity);
+        const country = section ? asLegalEntityValue(session!.getResponse(section.number)).organisation.country : "";
+        return country ? moneyFormatter(countryCurrency(country)) : undefined;
+    } catch {
+        return undefined;
+    }
 }
 
 /** An Organisation's public-holiday place, from its saved Legal Entity (null with none saved, or outside the six countries). */

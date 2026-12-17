@@ -922,7 +922,7 @@
 
     /* (A link symbol, drawn in the label's column beside the label, stands in its field's row instead, before the dropdown: the label above has no column.) */
 
-        .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+        .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units, .business-capability-row-spacer-hours)) {
 
         margin-left:0;
 
