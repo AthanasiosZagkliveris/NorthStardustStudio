@@ -441,3 +441,10 @@ The steps only the owner can take, kept here until done (owner, 2026-11-27 21:51
 - **When the Beta is ready: the screenshots** for the stores and the website (Research 16, M3; owner, 2026-12-01 04:00 UTC+2: "Remind me for later, when the beta is ready: M3").
 - **The repository's visibility:** public by the owner's choice (2026-11-27); private when he decides (Research 10, section 5).
 - **Simpler wording for the Delivery card** (proposed in phone round 11, Records 1, 2026-11-29; owner, 2026-11-29 21:11 UTC+2: "leave it for now, but place this change, to the last section, of the to do document"): "Working Hours per Unit, by person" to "Hours each person works on one unit"; "Calendar Time (weeks)" to "Weeks from start to finish"; "Which one?" to "Which item?"; "How many units can it hold at once?" to "Units it can take at once". The codes stay (Questions 19); the owner says when to apply it.
+- **The time and cost plan's items left out for now** (the merged plan of 2026-12-16, https://claude.ai/artifact/37WJKis87wPdUv252tPz3d; owner, 2026-12-17 04:09 UTC+2: "Place them there to remember"). Each adds an input or a line, so none is built before the owner's word:
+  1. **Held For** on an equipment row of the Delivery card: hours or days as well as weeks (a kiln booked for 8 hours) (K2).
+  2. **Open Hours a Month** on an Equipment card, for one machine shared by several Offerings (K3).
+  3. **Room for More Sales:** how many more sales the people and equipment could take (K6).
+  4. **When a Month Is Short:** the options for a busy month past its capacity, made ahead, extra hours or a partner (K10).
+  5. **Cash cycle:** the days between paying for materials and being paid by customers (W1).
+  6. **Lower and higher sales:** the Plan's figures at about 25% fewer and 25% more sales (W3).

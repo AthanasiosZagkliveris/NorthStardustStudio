@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,678 tests in 262 files.**
+**2,680 tests in 262 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,113 | 116 |
-| [Business rules](#business-rules-every-test) | 1,079 | 90 |
+| [Business rules](#business-rules-every-test) | 1,081 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 182 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2000,9 +2000,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,079 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,081 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 493 tests)
+### src/framework/engine/ (43 files, 495 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2327,7 +2327,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **seasons** (1)
   - reads nothing until a month is typed, then blank months count as usual
 
-#### demandReaders.test.ts (7)
+#### demandReaders.test.ts (9)
 
 - **the typical ranges in a rate's i** (3)
   - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
@@ -2337,9 +2337,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the customers a year as a share of the market's band, never changing a figure
 - **the Identity answers in the source suggestions** (1)
   - proposes Contracts or tenders where the business sells to government
-- **Ready from** (2)
+- **Ready from** (3)
   - is asked of an Offering still an idea or being built, with its note
   - moves Begins to the month it is ready, only while O2 says it is not
+  - makes Begins a record: an Offering on sale now from the Opening Date's month, Almost ready from its Ready From
+- **Per from the Offering's answers** (1)
+  - leaves one unit where the answers say it, a choice only where they leave one
 
 #### DemandRecheck.test.ts (5)
 
