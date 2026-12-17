@@ -777,7 +777,8 @@
 
 .brand-style .interview-input,
 .brand-inventory .interview-input,
-.business-foundation .interview-input{
+.business-foundation .interview-input,
+.taskbook .interview-input{
 
     display:block;
 
@@ -804,7 +805,8 @@
    Organisation Name 3px shorter than the cells beside it; the nightly layout check of 2026-12-09, "single-line control height".) */
 .brand-style input.interview-input,
 .brand-inventory input.interview-input,
-.business-foundation input.interview-input{
+.business-foundation input.interview-input,
+.taskbook input.interview-input{
 
     min-height:var(--card-cell-height);
 
@@ -812,7 +814,8 @@
 
 .brand-style .interview-input:focus,
 .brand-inventory .interview-input:focus,
-.business-foundation .interview-input:focus{
+.business-foundation .interview-input:focus,
+.taskbook .interview-input:focus{
 
     outline:none;
 
@@ -829,7 +832,8 @@
    mistakable for an editable one. */
 .brand-style .interview-input:disabled,
 .brand-inventory .interview-input:disabled,
-.business-foundation .interview-input:disabled{
+.business-foundation .interview-input:disabled,
+.taskbook .interview-input:disabled{
 
     background:var(--bg-total);
 
@@ -890,7 +894,8 @@
 
 .brand-style .interview-input:hover:not(:focus):not(:disabled),
 .brand-inventory .interview-input:hover:not(:focus):not(:disabled),
-.business-foundation .interview-input:hover:not(:focus):not(:disabled){
+.business-foundation .interview-input:hover:not(:focus):not(:disabled),
+.taskbook .interview-input:hover:not(:focus):not(:disabled){
 
     box-shadow:var(--cell-inset-recess), 0 0 0 4px color-mix(in srgb, var(--glow-color) 18%, transparent);
 

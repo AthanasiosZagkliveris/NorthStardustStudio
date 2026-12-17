@@ -2,6 +2,7 @@
  * Split out of AnswerBusinessCapability.ts (2026-11-11, the folder report's item 6); that file re-exports what is exported here.
  */
 import type { DateAwayValue } from "./datesAway.ts";
+import type { TaskValue } from "./tasks.ts";
 import { type DeliveryValue, type FounderPeriod } from "../DemandCapacity.ts";
 
 export interface BusinessResourceKind { id: string; label: string; help: string }
@@ -116,8 +117,10 @@ export interface BusinessFounderValue {
     salary: string;
     // (No hours and no Weeks Off: a founder's month is the hours their work takes, read from their activities and the expected sales (founderMonths;
     // owner's pick 2026-12-16 14:10 UTC+2, "From their Activities and sales"; Questions 19 s4.19). Saved ones are left behind on reading.)
-    /** Dates Away (holidays 4; Questions 19 s4.17): the days away, each with its kind; absent where none. */
+    /** Their Leave (holidays 4; Questions 19 s4.17), kept in the Workbook's Taskbook: the days away, each with its kind; absent where none. */
     datesAway?: DateAwayValue[];
+    /** Their tasks (the Taskbook, T3; Workbook spec, "The section: Taskbook"); absent where none. */
+    tasks?: TaskValue[];
     /** The day the founder starts (an ISO date): a founder has a start date only. */
     startDate: string;
     /** The founder's optional Allowance, Commission and Bonus. */
@@ -143,8 +146,10 @@ export interface BusinessResourceSlotValue {
     quantity: string;
     /** A Staff (Human Resources) card's hours a month they can give (Questions 19, 14): their own row and bar in Capacity & Delivery; "" where not said. */
     hoursAvailable: string;
-    /** A Staff card's Dates Away (holidays 4; Questions 19 s4.17); absent where none. */
+    /** A Staff card's Leave (holidays 4; Questions 19 s4.17), kept in the Workbook's Taskbook; absent where none. */
     datesAway?: DateAwayValue[];
+    /** A Staff card's tasks (the Taskbook, T3); absent where none. */
+    tasks?: TaskValue[];
     /** LF3 (Questions 10, stage 4): "Is this person part of your family?" -- "yes", "no", or "" unasked; asked on a paid Staff card of a business that is not a company. */
     family?: "" | "yes" | "no";
     description: string;

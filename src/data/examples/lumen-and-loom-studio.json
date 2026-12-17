@@ -2064,6 +2064,26 @@
                     "kind": "holiday"
                   }
                 ],
+                "tasks": [
+                  {
+                    "id": "task-maya-confirmation-2026",
+                    "name": "File the 2026 confirmation statement",
+                    "due": "2026-03-02",
+                    "done": true
+                  },
+                  {
+                    "id": "task-maya-chelsea-2027",
+                    "name": "Book the Handmade Chelsea stand for 2027",
+                    "due": "2027-01-29",
+                    "done": false
+                  },
+                  {
+                    "id": "task-maya-confirmation-2027",
+                    "name": "File the 2027 confirmation statement",
+                    "due": "2027-03-02",
+                    "done": false
+                  }
+                ],
                 "startDate": "2025-04-01",
                 "extras": {}
               },
@@ -2114,6 +2134,20 @@
                     "from": "2028-01-24",
                     "to": "2028-01-28",
                     "kind": "holiday"
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "task-oliver-workshop-dates",
+                    "name": "Send the spring workshop dates to the mailing list",
+                    "due": "2027-01-08",
+                    "done": false
+                  },
+                  {
+                    "id": "task-oliver-ico-2027",
+                    "name": "Pay the ICO data protection fee",
+                    "due": "2027-02-17",
+                    "done": false
                   }
                 ]
               }

@@ -8,9 +8,11 @@
  * - field: the page, then the tile or card that holds the field, then the field (its key, FieldKeys.ts).
  * - setting: the Settings page at the row of this label (components/menu/settingsIndex.ts).
  * - page: a page alone, only where nothing on it is named (a Process's schedule, a log's row).
+ * - taskbook: the Workbook's Taskbook, at its tab (Tasks or Leave), the person's card and the row (the Taskbook, T4).
  */
 export type LinkTarget =
     | { kind: "card"; organizationId?: string; systemNumber: number; sectionNumber: number; card: string; field?: string }
     | { kind: "field"; organizationId?: string; key: string; anchors?: readonly string[] }
     | { kind: "setting"; organizationId?: string; label: string }
-    | { kind: "page"; organizationId?: string; systemNumber: number; sectionNumber: number };
+    | { kind: "page"; organizationId?: string; systemNumber: number; sectionNumber: number }
+    | { kind: "taskbook"; organizationId?: string; tab: "tasks" | "leave"; person: string; row: string };

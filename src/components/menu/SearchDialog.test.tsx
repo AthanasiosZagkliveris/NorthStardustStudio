@@ -144,7 +144,7 @@ describe("the search box's look", () => {
 
     it("is a cell of the app: the shared cell look and the one ring, with the floating card's edge and shadow round the dialog", () => {
         const cells = stylesheet("cell-focus.css");
-        expect(cells).toContain(":is(.settings-page, .business-documents, .search-dialog) :is(input.interview-input");
+        expect(cells).toContain(":is(.settings-page, .business-documents, .search-dialog, .taskbook) :is(input.interview-input");
         expect(cells).toContain(".search-dialog { background-color: var(--bg-card-tint);");
         const search = stylesheet("search.css");
         expect(search).toContain("border-radius: var(--radius-lg);");

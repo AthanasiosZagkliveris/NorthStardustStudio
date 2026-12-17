@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,689 tests in 263 files.**
+**2,698 tests in 265 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,122 | 117 |
-| [Business rules](#business-rules-every-test) | 1,085 | 90 |
+| [Screens](#screens-every-test) | 1,126 | 118 |
+| [Business rules](#business-rules-every-test) | 1,090 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 178 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-117 files, 1,122 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+118 files, 1,126 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -996,7 +996,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **BusinessCapabilityEditor a founder's month, from their work (Questions 19 s4.19)** (5)
   - asks no hours, and shows no month while their work takes none
   - shows the busiest month as a sum in words: the activities' hours and the month's total
-  - keeps Dates Away on the card: each row a kind, From and To, today to begin with, and every row can go (holidays 4, Questions 19 s4.17)
+  - keeps no Leave on the card: a founder's Leave and tasks are the Workbook's Taskbook's (owner, 2026-12-17; Questions 19 s4.17)
   - ends a Links line with the activity's hours for the founder, in the muted ink, never wrapping (Questions 19 s4.12)
   - lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it
 
@@ -2001,7 +2001,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (1 file, 4 tests)
+### src/components/workbook/ (2 files, 8 tests)
 
 #### FinancialDocuments.test.tsx (4)
 
@@ -2011,9 +2011,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
+#### Taskbook.test.tsx (4)
+
+- **the Taskbook** (4)
+  - lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab
+  - saves a new task on the person, and the Calendar shows it on its Due day
+  - ticks a task Done, and the funnel can leave the done ones out
+  - reads the people where their rows always were: the founders' own card values
+
 ## Business rules: every test
 
-90 files, 1,085 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+91 files, 1,090 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 498 tests)
 
@@ -2870,7 +2878,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (4 files, 17 tests)
+### src/framework/engine/capability/ (5 files, 22 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2886,7 +2894,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **dates away** (2)
   - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
-  - lays every day away on the Calendar, each kind named
+  - lays every day of leave on the Calendar, each kind named, its link the person's Leave in the Taskbook
 
 #### partnerGroups.test.ts (4)
 
@@ -2906,6 +2914,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Review lists each skill not covered yet, linking to Capacity & Delivery
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
+
+#### tasks.test.ts (5)
+
+- **tasks** (5)
+  - keeps each task's words, Due day and Done tick as saved
+  - starts a new task due today, open
+  - orders the rows by Due, a row with no day last
+  - reads a founder's and a Staff card's tasks, and drops an empty list
+  - lays each task on the Calendar on its Due day, whose and done said, its link the row in the Taskbook
 
 ### src/framework/engine/cards/ (2 files, 17 tests)
 

@@ -264,7 +264,7 @@ From the merged time and cost plan (https://claude.ai/artifact/37WJKis87wPdUv252
 - **Only a Holiday counts** against the Weeks Off (holidays 5 places its days in their months). Sick, Parental, Training and Other stand on the Calendar alone, never in a plan, a cost or a price (the owner's words).
 - **The muted line** under the rows, for the year of the first dated Holiday: "In 2027, 10 of 20 holiday days dated; 10 spread over the year." The days to date are the Weeks Off at five working days a week, less the year's public-holiday weekdays where the leave holds them (GB: GOV.UK, "Holiday entitlement", the 5.6 weeks can include bank holidays); elsewhere public holidays come on top. A dated day that is a public holiday is not counted twice. More dated than given: "In 2027, 10 holiday days dated, more than the 5 the Weeks Off give."
 - **The "i":** "The days they are away, with what for. A Holiday comes out of their Weeks Off on its own dates; the rest of the Weeks Off spread over the year." and "Sick, Parental, Training and Other days stand on the Calendar only."
-- **On the Calendar:** each day away, a kind of date of its own, **Dates away** (recommended): "Away (Training)", from the Founders or Resources cards; it opens the card at its Dates Away.
+- **On the Calendar:** each day away, a kind of date of its own, **Dates away** (recommended): "Away (Training)", from the Founders or Resources cards; it opens the card at its Dates Away. (Since 2026-12-17 the rows are in the Workbook's Taskbook and the kind is **Leave**: s4.22.)
 - **The examples:** Lumen's Maya Chen, Holiday 9 to 20 August 2027 and Training 11 and 12 March 2027 (10 of 20 days dated); the Studio weaver, Holiday 26 July to 6 August 2027. Quillfield's Jordan Ellis, Holiday 5 to 9 July 2027 (4 of 10 dated: 5 July is the observed Independence Day) and Training 14 to 16 April 2027. No figure moves until holidays 5.
 - Checks: `datesAway.test.ts` (kinds, weekdays, the line, the Calendar's days), `founders.test.tsx` (add and remove a row), the example page snapshots.
 
@@ -313,6 +313,17 @@ Supersedes, for Staff cards, the Weeks Off of s4.8, the monthly Weeks Off and th
 - **Later:** a worker's hours a year or a month will be worked out from their hours and their contract (the contracts proposal, K1 to K5).
 - **The examples:** Lumen's studio weaver loses "5.6" Weeks Off; the staff hours the running costs are shared over rise a little, so full costs fall: Homeware £212 to £210, Workshops £45 to £44, Commissions £2,074 to £2,057, Trade £170 to £168 (its price, £170, stays over it). Quillfield has no staff: unchanged but for the tick.
 - Checks: `timeOff.test.tsx`, `datesAway.test.ts`, the example page snapshots (`yearOff.test.ts` and `timeBudget.test.ts` retired with their files).
+
+### 4.22 Leave and tasks in the Workbook's Taskbook (owner, 2026-12-17 08:14 UTC+2, "Let's create a Taskbook in the workbook. There could add the leaves, and the tasks. No need to have the holidays in the founders card. The taskbook should be connected with the organization calendar."; 09:50 UTC+2, "Proposal go. Check what is the most common wording"; built)
+
+Supersedes the place of s4.17's rows (Founder and Staff cards) and the Calendar kind "Dates away".
+
+- **One word, Leave:** the law of every country the app serves calls a person's days away leave (NZ employment.govt.nz "Leave and holidays"; Fair Work Australia "leave"; Ontario's ESA "leaves of absence"; US DOL "FMLA leave"; Acas "sick leave", "parental leave"); leave trackers say the same (Timetastic, Leave Dates), where HR suites say "Time Off" (BambooHR, Gusto). "Dates Away" leaves the app.
+- **Where:** the Workbook's Taskbook (Workbook spec, "The section: Taskbook"); no Founder or Staff card holds the rows now. The rows are s4.17's, unchanged (Kind, From, To), "+ Add Leave"; saved as before, `datesAway` on the person.
+- **Tasks:** a row each, its name, its **Due** date (today when it appears) and its **Done** tick, "+ Add Task", rows in Due order; saved as `tasks` on the person (`tasks.ts`). No priority, labels, reminders or repeats.
+- **On the Calendar:** kind **Tasks** (recommended): "Task" or "Task done", "Jordan Ellis: Renew the domain name", on its Due day, with a Done tick ticked in the Taskbook too, and "Open task"; kind **Leave** (was "Dates away"): "Leave (Training)", with "Open leave". Both open the person's row in the Taskbook (`openPlace`, kind `taskbook`).
+- **The examples:** Lumen's Maya Chen 3 tasks (one done), Oliver Grant 2; Quillfield's Jordan Ellis 3 (one done). Leave rows as before. No figure moves.
+- Checks: `tasks.test.ts`, `Taskbook.test.tsx`, `datesAway.test.ts` (the Calendar's leave), `founders.test.tsx` (no Leave on the card), the example page snapshots.
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

@@ -15,9 +15,9 @@ describe("dates away", () => {
         expect(asDatesAway(undefined)).toEqual([]);
     });
 
-    it("lays every day away on the Calendar, each kind named", () => {
+    it("lays every day of leave on the Calendar, each kind named, its link the person's Leave in the Taskbook", () => {
         const capability = asBusinessCapabilityValue({ founders: [{ id: "f1", name: "Maya", datesAway: [{ id: "a", from: "2027-03-11", to: "2027-03-12", kind: "training" }] }] });
-        expect(capabilityCardDates(capability).filter(entry => entry.kind === "date-away").map(entry => [entry.date, entry.noun, entry.label, entry.field]))
-            .toEqual([["2027-03-11", "Founder", "Away (Training)", "dates-away"], ["2027-03-12", "Founder", "Away (Training)", "dates-away"]]);
+        expect(capabilityCardDates(capability).filter(entry => entry.kind === "date-away").map(entry => [entry.date, entry.noun, entry.label, entry.card, entry.taskbook]))
+            .toEqual([["2027-03-11", "Founder", "Leave (Training)", "f1", { tab: "leave", row: "a" }], ["2027-03-12", "Founder", "Leave (Training)", "f1", { tab: "leave", row: "a" }]]);
     });
 });

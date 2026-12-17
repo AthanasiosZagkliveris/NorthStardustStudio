@@ -30,7 +30,6 @@ import { Scope, WARRANTY_GROUPS, paidLeaveInfo } from "../BusinessCapabilityMode
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import MilestoneRows from "../../cards/MilestoneRows.tsx";
-import DatesAway from "../../cards/DatesAway.tsx";
 import { PlanCount, PlanPercentCell, PlanTotalRow } from "../../cards/PlanParts.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 
@@ -976,15 +975,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             </p>
                         ) };
                     })(),
-                    // (DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, on the Calendars only (s4.21).)
-                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && { shared: (
-                        <DatesAway
-                            what={"Resource " + number}
-                            rows={slot.datesAway}
-                            disabled={disabled}
-                            onChange={(datesAway) => onSlot({ datesAway })}
-                        />
-                    ) }
+                    // (A Staff card's Leave and tasks are kept in the Workbook's Taskbook, not on the card: Questions 19 s4.17, owner 2026-12-17.)
                 ] },
                 { section: "notes", parts: [{ shared: (
                     <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Resource " + number + " description", placeholder: noteHint(groupId), disabled: disabled, value: slot.description, onChange: (next) => onSlot({ description: next }), bare: true }]} />

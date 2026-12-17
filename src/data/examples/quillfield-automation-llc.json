@@ -2267,6 +2267,26 @@
                     "kind": "training"
                   }
                 ],
+                "tasks": [
+                  {
+                    "id": "task-jordan-domain",
+                    "name": "Renew the domain name",
+                    "due": "2026-12-20",
+                    "done": true
+                  },
+                  {
+                    "id": "task-jordan-testimonials",
+                    "name": "Ask three past clients for a testimonial",
+                    "due": "2027-01-15",
+                    "done": false
+                  },
+                  {
+                    "id": "task-jordan-accountant",
+                    "name": "Book the accountant's first-quarter check-in",
+                    "due": "2027-03-01",
+                    "done": false
+                  }
+                ],
                 "startDate": "2027-01-01",
                 "extras": {}
               }
