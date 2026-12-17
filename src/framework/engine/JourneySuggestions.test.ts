@@ -1,6 +1,6 @@
 import { describe, expect, test, it } from "vitest";
 import { asBusinessEngagementValue, asBusinessFoundationValue, createBusinessChannel } from "./answers/AnswerUtils.ts";
-import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, demandSourceKey, withAnswerSources, offeringRoute, firstSourceKind } from "./JourneySuggestions.ts";
+import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, demandSourceKey, withAnswerSources, offeringRoute, firstSourceKind, segmentHelpPlaces } from "./JourneySuggestions.ts";
 import { createDemand, createDemandSource } from "./DemandCapacity.ts";
 import { relationshipTypeLabel } from "./businessFoundation/engagementReaders.ts";
 import { effectiveProfileAnswers, segmentTrials } from "./answers/EffectiveAnswers.ts";
@@ -60,6 +60,11 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         expect(support.map(entry => entry.category + (entry.name ? " › " + entry.name : ""))).toEqual(expect.arrayContaining([
             "Phone & Messaging › Phone Call", "Phone & Messaging", "Social Media › Instagram", "Website › Help Centre / FAQ", "Other › Repair café", "Email › Email Campaign"
         ]));
+        // (A tick on one named place makes that place's channel alone.)
+        const placed = { ...segment, questions: { ...segment.questions, help: ["social:Instagram", "community:Slack", "marketplace:Etsy"] } };
+        expect(journeySuggestions(placed).filter(entry => entry.stage === "support" && entry.source === "where they reach you for help").map(entry => entry.category + " › " + entry.name))
+            .toEqual(["Social Media › Instagram", "Community › Slack", "Marketplace › Etsy"]);
+        expect(segmentHelpPlaces(quill.foundation.segments[0]).social).toEqual(["LinkedIn"]);
         // (The Segment's own: each serves every Offering.)
         expect(support.every(entry => entry.offeringIds === undefined)).toBe(true);
         // (A phone call when they compare options, a video call its Online / Live.)
