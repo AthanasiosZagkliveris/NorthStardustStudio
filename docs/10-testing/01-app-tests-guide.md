@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,688 tests in 263 files.**
+**2,689 tests in 263 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,122 | 117 |
-| [Business rules](#business-rules-every-test) | 1,084 | 90 |
+| [Business rules](#business-rules-every-test) | 1,085 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 178 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2013,7 +2013,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,084 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,085 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 498 tests)
 
@@ -2477,7 +2477,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **the channels the Foundation suggests, stage by stage** (5)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
-  - Lumen & Loom's London Homemakers: social media, communities and events from the Profiles; card and wallet from how they pay
+  - Lumen & Loom's London Homemakers: social media and events from the Profiles; card and wallet from how they pay
   - a Segment in one city meets its customers in person first
   - Buy Now, Pay Later at the payment link, media and reviews at the website, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50)
   - a suggestion is met once the channel exists: the same subchannel, or any channel of a category suggested alone
@@ -2965,8 +2965,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - cost links saved before become resources on their channel, on the same card; a category's on its first channel
   - the forecast counts each resource once, whatever channels it serves
 - **the examples' channel resources** (2)
-  - lumen: 6 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
-  - quillfield: 6 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
+  - lumen: 5 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
+  - quillfield: 5 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
 - **the payment services' cards, made from the answers** (3)
   - appears once: each service its card on the Card channel, named after it, and a second pass makes nothing more
   - a card the founder removes stays removed while the answer stays
@@ -3293,7 +3293,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (14 files, 189 tests)
+### src/framework/engine/financial/ (14 files, 190 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3545,11 +3545,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Ireland's microfinance counts people and turnover; Australia lists nothing
   - counts the months traded at the plan's first month
 
-#### oneSaleUses.test.ts (2)
+#### oneSaleUses.test.ts (3)
 
-- **oneSaleUses** (2)
+- **oneSaleUses** (3)
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
+  - reads a fee the Channel Fee Table charges as charged: its rate and its fixed fee an order (owner, 2026-12-17)
 
 #### priceRange.test.ts (6)
 
