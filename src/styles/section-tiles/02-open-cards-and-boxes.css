@@ -397,7 +397,7 @@
    slot -- its own width and the gap -- hangs out to the left of the picker, so every picker still starts at the column's edge. A row with no link keeps the
    empty slot (the spacer) so that all rows are the same. */
 .business-capability-performer > .business-link-symbol,
-.business-capability-performer > .business-capability-row-spacer:not(.business-capability-row-spacer-units) {
+.business-capability-performer > .business-capability-row-spacer:not(.business-capability-row-spacer-units, .business-capability-row-spacer-hours) {
 
     order: -1;
 

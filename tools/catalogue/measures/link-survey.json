@@ -3,7 +3,7 @@
   {
    "tag": "button",
    "cls": "text-link.business-engagement-link",
-   "text": "Brooklyn coworking",
+   "text": "Coworking desk",
    "colour": "rgb(80, 62, 111)",
    "weight": "400",
    "size": 18,
@@ -19,7 +19,7 @@
   {
    "tag": "button",
    "cls": "text-link.business-engagement-link",
-   "text": "Accountant (CPA)",
+   "text": "Accountant",
    "colour": "rgb(80, 62, 111)",
    "weight": "400",
    "size": 18,
@@ -237,7 +237,7 @@
   {
    "tag": "button",
    "cls": "text-link",
-   "text": "Accountant (CPA)",
+   "text": "Accountant",
    "colour": "rgb(111, 74, 62)",
    "weight": "400",
    "size": 18,
@@ -275,7 +275,7 @@
   {
    "tag": "button",
    "cls": "text-link",
-   "text": "Launch web design",
+   "text": "Web designer",
    "colour": "rgb(111, 74, 62)",
    "weight": "400",
    "size": 18,
