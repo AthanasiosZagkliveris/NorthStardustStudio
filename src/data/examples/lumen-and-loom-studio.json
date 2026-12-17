@@ -1697,7 +1697,7 @@
                         "project"
                       ],
                       "o2": [
-                        "now"
+                        "almost"
                       ],
                       "o3": [
                         "project"
@@ -1765,7 +1765,7 @@
                         "physical"
                       ],
                       "o2": [
-                        "now"
+                        "almost"
                       ],
                       "o3": [
                         "once"
@@ -3605,7 +3605,11 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Commissions a month, reached over the first year from about one every two months."
+                "assumptions": "Commissions a month, reached over the first year from about one every two months.",
+                "readyFrom": {
+                  "month": "7",
+                  "year": "2025"
+                }
               },
               "offering-kfyakcw5": {
                 "sources": [
@@ -3657,7 +3661,11 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Pieces a month on trade terms, reached over the first year from about 1 at the opening."
+                "assumptions": "Pieces a month on trade terms, reached over the first year from about 1 at the opening.",
+                "readyFrom": {
+                  "month": "12",
+                  "year": "2025"
+                }
               }
             },
             "channelResources": [
