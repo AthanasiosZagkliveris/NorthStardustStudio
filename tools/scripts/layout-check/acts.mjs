@@ -1442,7 +1442,7 @@ export const STRAY_KEY_RING = "a lone Shift or Print Screen after a pointer pres
 export async function titleMenuCard(page, ctx) {
     const where = "Business System › Foundation & Engagement › the Segments' list";
     // (A Segment's list is there only where the example holds two Segments or more -- one Segment is a plain title. Where the example walked holds one (the
-    // Quillfield example), the list is read on a page of its own seeded with the Lumen & Loom example, which holds several: the walk's other pages keep theirs.)
+    // Quillfield example), the list is read on a page of its own seeded with the Lumen & Loom example and a second Segment: the walk's other pages keep theirs.)
     const open = async (target) => {
         if (!(await openPage(target, ctx.base, "Business System", "Foundation & Engagement"))) {
             return null;
@@ -1459,7 +1459,13 @@ export async function titleMenuCard(page, ctx) {
     }
     if (!(await arrow.count()) && ctx.freshPage) {
         page = await ctx.freshPage();
-        await seedExample(page, ctx.base, readFileSync(new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url), "utf8"));
+        // (Lumen & Loom holds one Segment since 2026-12-17 (PR 609): a second, a copy of the first, is added as segmentPage.test.tsx does.)
+        const lumen = JSON.parse(readFileSync(new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url), "utf8"));
+        for (const number of [1, 2]) {
+            const segments = lumen.systems["3"].responses.find(response => response.sectionNumber === number).value.segments;
+            segments.push(number === 1 ? { ...structuredClone(segments[0]), id: "segment-second" } : { ...structuredClone(segments[0]), segmentId: "segment-second" });
+        }
+        await seedExample(page, ctx.base, JSON.stringify(lumen));
         arrow = await open(page);
         if (arrow === null) {
             return [{ page: where, rule: TITLE_MENU_CARD, detail: "the page did not open (Lumen & Loom)" }];
