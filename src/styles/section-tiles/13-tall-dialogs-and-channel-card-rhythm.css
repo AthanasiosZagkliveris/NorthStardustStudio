@@ -307,16 +307,19 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
-/* THE JOURNEY STAGES ARE ALIGNED TO THE RIGHT: the hugging stage picker stands at the right of its track, 12px from the x beside it. */
-.business-subchannel-card .business-channel-pick {
+/* A JOURNEY STAGE STANDS AT THE CARD'S LEFT EDGE, its x in the card's x column (Design 2 s11, "A channel card's Journey Stage and its x"; owner's screenshot
+   2026-12-16 15:14 UTC: "Delivery" stood at the right, beside its x, away from the card's left edge; alignment is always left inside cards). Check
+   `channel-stage-left`. */
+.business-subchannel-card .business-channel-pick > .option-picker {
 
-    justify-content: flex-end;
+    justify-self: start;
 
 }
 
-.business-subchannel-card .business-channel-pick > .option-picker {
+/* (A stage that is a record is the head of its actions, not a cell among cells: its words start at the card's left edge, as the section labels over it.) */
+.business-subchannel-card .business-channel-pick-stage .option-picker-record-value {
 
-    margin-left: auto;
+    padding-left: 0;
 
 }
 
