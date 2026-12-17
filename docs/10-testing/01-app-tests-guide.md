@@ -703,7 +703,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a part that loads when first needed** (3)
   - hides the page's rails while it waits, and until the rails have followed it
   - draws at once, with no mark, once its code has arrived
-  - the page's rails are not shown while the mark is on the page
+  - the page's rails, bullets and arrows, are not shown while the mark is on the page
 
 ### src/components/interview/editors/capability/ (23 files, 270 tests)
 
