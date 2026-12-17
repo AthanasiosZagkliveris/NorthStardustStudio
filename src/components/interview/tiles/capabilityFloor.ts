@@ -325,8 +325,12 @@ export function floorRows(
     }));
 
     workspacesOf(capability).forEach(workspace => {
+    // (Its dates are its card's: the Workspace slot.)
+    const slotOf = (capability.resources[WORKSPACE_GROUP_ID] ?? []).flatMap(subsection => subsection.slots).find(slot => slot.id === workspace.id);
     rows.push({
-        // (A Workspace is a resource card of the Workspace category: a resource tile like the others.)
+        // (A Workspace is a resource card of the Workspace category: a resource tile like the others, its dates first.)
+        dates: periodLine(slotOf?.startDate ?? "", slotOf?.endDate ?? "", SCHEDULED.has(workspace.cost.frequency) && isCostingStatus(workspace.status)),
+        start: slotOf?.startDate ?? "",
         id: workspace.id, kind: "resource",
         name: workspace.name.trim() || "Unnamed Resource",
         path: [INFRASTRUCTURE, "Workspace", "Premises"],
