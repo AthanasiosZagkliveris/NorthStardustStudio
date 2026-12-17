@@ -132,7 +132,7 @@ The smaller things every screen shares, down to the smallest text: the text hold
 | [06-interface/08-help-texts.md](06-interface/08-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-16 |
 | [06-interface/09-help-texts-guide.md](06-interface/09-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-16 |
 | [06-interface/10-symbols.md](06-interface/10-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-12-14 |
-| [06-interface/11-first-visit-tour.md](06-interface/11-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-14 |
+| [06-interface/11-first-visit-tour.md](06-interface/11-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-17 |
 
 ## 8. The research and the sources (`07-research/`, Research 1 to 25)
 
@@ -192,7 +192,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [09-records/01-log.md](09-records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-17 |
-| [09-records/02-to-do-list.md](09-records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-15 |
+| [09-records/02-to-do-list.md](09-records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-17 |
 | [09-records/03-catalogue-record.md](09-records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-14 |
 | [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-14 |
 

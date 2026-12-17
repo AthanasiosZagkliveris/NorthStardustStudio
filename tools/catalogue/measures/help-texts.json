@@ -245,7 +245,7 @@
      ]
     }
    ],
-   "lines": 8,
+   "lines": 9,
    "points": 3,
    "w": 360,
    "chars": 126,
@@ -361,7 +361,7 @@
      ]
     }
    ],
-   "lines": 46,
+   "lines": 47,
    "points": 14,
    "w": 480,
    "chars": 1228,
@@ -403,44 +403,6 @@
    "chars": 978,
    "scenes": [
     "Brand System / main / tile brand-inventory-1",
-    "Brand System / main / tile brand-inventory-1 / card 1",
-    "Brand System / main / tile brand-inventory-1 / card 2",
-    "Brand System / main / tile brand-inventory-1 / card 3"
-   ]
-  },
-  {
-   "label": "Brand Images",
-   "place": "floating card",
-   "text": "Product: shows what the organisation creates or offers.\nPeople: communicates human connection and relationships.\nEnvironment: establishes place, atmosphere and context.\nProcess: shows making, working or craft.\nLifestyle: shows how the brand fits into people's lives.\nDetail: highlights materials, textures, patterns or distinctive features.\nAbstract: communicates mood, ideas or visual character without a literal subject.\nEditorial: creates a considered and distinctive visual direction.\nImage selection: choose images with a recognisable visual character through subject matter, composition, lighting, colour, texture or atmosphere.\nVariety: use different subjects or perspectives while maintaining enough consistency for the collection to feel like one brand.\nUpload 2–5 images that represent the visual character of your brand, with a maximum file size of 500 KB each.\nChoose images that consistently communicate your brand's visual character, atmosphere and subject matter.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Product: shows what the organisation creates or offers.",
-      "People: communicates human connection and relationships.",
-      "Environment: establishes place, atmosphere and context.",
-      "Process: shows making, working or craft.",
-      "Lifestyle: shows how the brand fits into people's lives.",
-      "Detail: highlights materials, textures, patterns or distinctive features.",
-      "Abstract: communicates mood, ideas or visual character without a literal subject.",
-      "Editorial: creates a considered and distinctive visual direction.",
-      "Image selection: choose images with a recognisable visual character through subject matter, composition, lighting, colour, texture or atmosphere.",
-      "Variety: use different subjects or perspectives while maintaining enough consistency for the collection to feel like one brand."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Upload 2–5 images that represent the visual character of your brand, with a maximum file size of 500 KB each.",
-      "Choose images that consistently communicate your brand's visual character, atmosphere and subject matter."
-     ]
-    }
-   ],
-   "lines": 48,
-   "points": 12,
-   "w": 360,
-   "chars": 978,
-   "scenes": [
     "Brand System / main / tile brand-inventory-1 / card 1",
     "Brand System / main / tile brand-inventory-1 / card 2",
     "Brand System / main / tile brand-inventory-1 / card 3"
@@ -490,56 +452,6 @@
    "chars": 1547,
    "scenes": [
     "Brand System / main / tile brand-style-colours",
-    "Brand System / main / tile brand-style-colours / card 1",
-    "Brand System / main / tile brand-style-colours / card 2",
-    "Brand System / main / tile brand-style-colours / card 3",
-    "Brand System / main / tile brand-style-colours / card 4",
-    "Brand System / main / tile brand-style-colours / card 5"
-   ]
-  },
-  {
-   "label": "Colours",
-   "place": "floating card",
-   "text": "Red: energy, passion, excitement and urgency.\nOrange: enthusiasm, creativity, warmth and playfulness.\nYellow: optimism, happiness, positivity and attention.\nGreen: nature, growth, health and renewal.\nBlue: trust, stability, calm and reliability.\nPurple: creativity, luxury, mystery and sophistication.\nPink: love, care, playfulness and romance.\nBrown: natural, earthy, reliable and comforting.\nBlack: strength, sophistication, authority and elegance.\nWhite: simplicity, purity, cleanliness and openness.\nGrey: neutrality, balance, practicality and formality.\nThese are common associations, and their meaning can change with context, shade and culture.\nAs a starting point, consider a 60 / 30 / 10 distribution guide.\nMonochromatic: variations of one colour create a cohesive and controlled appearance.\nAnalogous: neighbouring colours create harmony and visual continuity.\nComplementary: opposing colours create strong contrast and visual energy.\nTriadic: three evenly spaced colours create balanced variety and visual interest.\nNeutral + Accent: neutral colours with one stronger colour create restrained designs with focused emphasis.\nPrimary + Secondary: a dominant brand colour supported by secondary colours creates recognition with visual flexibility.\nThe 60 / 30 / 10 ratio is a starting point, and the balance can change according to the application.\nAccessibility: check text/background contrast before assigning a colour to text or essential interface elements.\n\nChoose colours that support the character and purpose of your organisation.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Red: energy, passion, excitement and urgency.",
-      "Orange: enthusiasm, creativity, warmth and playfulness.",
-      "Yellow: optimism, happiness, positivity and attention.",
-      "Green: nature, growth, health and renewal.",
-      "Blue: trust, stability, calm and reliability.",
-      "Purple: creativity, luxury, mystery and sophistication.",
-      "Pink: love, care, playfulness and romance.",
-      "Brown: natural, earthy, reliable and comforting.",
-      "Black: strength, sophistication, authority and elegance.",
-      "White: simplicity, purity, cleanliness and openness.",
-      "Grey: neutrality, balance, practicality and formality.",
-      "These are common associations, and their meaning can change with context, shade and culture.",
-      "As a starting point, consider a 60 / 30 / 10 distribution guide.",
-      "Monochromatic: variations of one colour create a cohesive and controlled appearance.",
-      "Analogous: neighbouring colours create harmony and visual continuity.",
-      "Complementary: opposing colours create strong contrast and visual energy.",
-      "Triadic: three evenly spaced colours create balanced variety and visual interest.",
-      "Neutral + Accent: neutral colours with one stronger colour create restrained designs with focused emphasis.",
-      "Primary + Secondary: a dominant brand colour supported by secondary colours creates recognition with visual flexibility.",
-      "The 60 / 30 / 10 ratio is a starting point, and the balance can change according to the application.",
-      "Accessibility: check text/background contrast before assigning a colour to text or essential interface elements."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Choose colours that support the character and purpose of your organisation."
-     ]
-    }
-   ],
-   "lines": 78,
-   "points": 22,
-   "w": 360,
-   "chars": 1547,
-   "scenes": [
     "Brand System / main / tile brand-style-colours / card 1",
     "Brand System / main / tile brand-style-colours / card 2",
     "Brand System / main / tile brand-style-colours / card 3",
@@ -858,46 +770,6 @@
    "chars": 630,
    "scenes": [
     "Brand System / main / tile brand-style-typography",
-    "Brand System / main / tile brand-style-typography / card 1",
-    "Brand System / main / tile brand-style-typography / card 2"
-   ]
-  },
-  {
-   "label": "Typography &\nText Hierarchy",
-   "place": "floating card",
-   "text": "Serif: letters with finishing strokes, often giving a traditional, editorial or refined feel. E.g. Georgia, Garamond, Times New Roman.\nSans-serif: letters without finishing strokes, often giving a modern, clear and straightforward feel. E.g. Inter, Helvetica, Arial.\nSlab serif: serif typefaces with thick, block-like finishing strokes, often giving a strong, solid and distinctive feel. E.g. Rockwell, Roboto Slab.\nScript: typefaces inspired by handwriting or calligraphy, often giving a personal, elegant or expressive feel. E.g. Pacifico, Dancing Script.\nDisplay: typefaces designed for visual impact at larger sizes, often used for headlines, titles and short statements. E.g. Bebas Neue, Abril Fatface.\nThese categories describe common visual characteristics and associations, and context shapes what each one means.\nSerif + Sans-serif: Georgia + Inter creates classic headings with clean, modern body text.\nDisplay + Sans-serif: Abril Fatface + Inter creates expressive headings with clear supporting text.\nSans-serif + Sans-serif: Montserrat + Open Sans creates a clean, contemporary system with subtle contrast.\nSerif + Serif: Garamond + Georgia can create an editorial feel when each has a distinct role.\nSingle typeface family: Inter Regular + Inter Bold creates a simple, consistent system from one typeface, with weight giving the contrast.\nReadability: use highly expressive typefaces selectively and prioritise clear, comfortable reading for body text and interface content.\nRecommended: use 1–2 typefaces for most brands; use 3 only when each has a clearly defined purpose.\nChoose typefaces that support your brand's character while remaining appropriate for their intended use.\nUse complementary typefaces and prioritise readability over personality.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Serif: letters with finishing strokes, often giving a traditional, editorial or refined feel. E.g. Georgia, Garamond, Times New Roman.",
-      "Sans-serif: letters without finishing strokes, often giving a modern, clear and straightforward feel. E.g. Inter, Helvetica, Arial.",
-      "Slab serif: serif typefaces with thick, block-like finishing strokes, often giving a strong, solid and distinctive feel. E.g. Rockwell, Roboto Slab.",
-      "Script: typefaces inspired by handwriting or calligraphy, often giving a personal, elegant or expressive feel. E.g. Pacifico, Dancing Script.",
-      "Display: typefaces designed for visual impact at larger sizes, often used for headlines, titles and short statements. E.g. Bebas Neue, Abril Fatface.",
-      "These categories describe common visual characteristics and associations, and context shapes what each one means.",
-      "Serif + Sans-serif: Georgia + Inter creates classic headings with clean, modern body text.",
-      "Display + Sans-serif: Abril Fatface + Inter creates expressive headings with clear supporting text.",
-      "Sans-serif + Sans-serif: Montserrat + Open Sans creates a clean, contemporary system with subtle contrast.",
-      "Serif + Serif: Garamond + Georgia can create an editorial feel when each has a distinct role.",
-      "Single typeface family: Inter Regular + Inter Bold creates a simple, consistent system from one typeface, with weight giving the contrast.",
-      "Readability: use highly expressive typefaces selectively and prioritise clear, comfortable reading for body text and interface content.",
-      "Recommended: use 1–2 typefaces for most brands; use 3 only when each has a clearly defined purpose."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Choose typefaces that support your brand's character while remaining appropriate for their intended use.",
-      "Use complementary typefaces and prioritise readability over personality."
-     ]
-    }
-   ],
-   "lines": 77,
-   "points": 15,
-   "w": 360,
-   "chars": 1766,
-   "scenes": [
     "Brand System / main / tile brand-style-typography / card 1",
     "Brand System / main / tile brand-style-typography / card 2"
    ]
@@ -1264,7 +1136,7 @@
      ]
     }
    ],
-   "lines": 18,
+   "lines": 19,
    "points": 2,
    "w": 360,
    "chars": 423,
@@ -1339,13 +1211,13 @@
   {
    "label": "Running costs shared",
    "place": "tile dialog",
-   "text": "The running costs a month, $5,347: $270 serve one Offering alone and are its own; the other $5,077 are shared.\nShared at $33 for each of the 154 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
+   "text": "The running costs a month, $5,447: $370 serve one Offering alone and are its own; the other $5,077 are shared.\nShared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The running costs a month, $5,347: $270 serve one Offering alone and are its own; the other $5,077 are shared.",
-      "Shared at $33 for each of the 154 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.",
+      "The running costs a month, $5,447: $370 serve one Offering alone and are its own; the other $5,077 are shared.",
+      "Shared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1368,7 +1240,7 @@
    ]
   },
   {
-   "label": "Take away its own costs",
+   "label": "Its own costs",
    "place": "floating card",
    "text": "Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them.",
    "groups": [
@@ -1390,64 +1262,82 @@
    ]
   },
   {
-   "label": "Take away its share of the running costs",
+   "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 24.61 delivery hours a sale at the rate above, and its own $92 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
+   "text": "Its share: 25.1 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 24.61 delivery hours a sale at the rate above, and its own $92 a month over its sales.",
+      "Its share: 25.1 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
+     ]
+    },
+    {
+     "group": "before",
+     "points": [
+      "Running costs shared (Cost of each Offering)"
      ]
     }
    ],
-   "lines": 9,
-   "points": 2,
+   "lines": 13,
+   "points": 3,
    "w": 360,
-   "chars": 171,
+   "chars": 234,
    "scenes": [
     "Business System / Financials / tile financial-costs / card 1"
    ]
   },
   {
-   "label": "Take away its share of the running costs",
+   "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 65.62 delivery hours a sale at the rate above, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
+   "text": "Its share: 66.05 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 65.62 delivery hours a sale at the rate above, and its own $93 a month over its sales.",
+      "Its share: 66.05 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
+     ]
+    },
+    {
+     "group": "before",
+     "points": [
+      "Running costs shared (Cost of each Offering)"
      ]
     }
    ],
-   "lines": 9,
-   "points": 2,
+   "lines": 13,
+   "points": 3,
    "w": 360,
-   "chars": 171,
+   "chars": 234,
    "scenes": [
     "Business System / Financials / tile financial-costs / card 2"
    ]
   },
   {
-   "label": "Take away its share of the running costs",
+   "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 9.84 delivery hours a sale at the rate above, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.",
+   "text": "Its share: 9.64 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 9.84 delivery hours a sale at the rate above, and its own $85 a month over its sales.",
+      "Its share: 9.64 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
+     ]
+    },
+    {
+     "group": "before",
+     "points": [
+      "Running costs shared (Cost of each Offering)"
      ]
     }
    ],
-   "lines": 9,
-   "points": 2,
+   "lines": 13,
+   "points": 3,
    "w": 360,
-   "chars": 170,
+   "chars": 233,
    "scenes": [
     "Business System / Financials / tile financial-costs / card 3"
    ]
@@ -1455,25 +1345,23 @@
   {
    "label": "Funding",
    "place": "tile dialog",
-   "text": "Identify where the money will come from, how certain it is, and when it arrives.\nRecord what each source obliges: repayments, equity or conditions.\nCapital: Money contributed to the organisation, particularly by founders or investors.\nFunding: Financial resources provided by another source to support the organisation.\nLoan: Borrowed money that creates a repayment obligation.\nRevenue: Money generated through the organisation's Offerings. Capital and funding are not revenue.\nExpected, confirmed and available money are different: only money that has arrived counts as money the organisation has.",
+   "text": "Identify where the money will come from.\nCapital: Money contributed to the organisation, particularly by founders or investors.\nFunding: Financial resources provided by another source to support the organisation.\nLoan: Borrowed money that creates a repayment obligation.\nRevenue: Money generated through the organisation's Offerings. Capital and funding are not revenue.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Identify where the money will come from, how certain it is, and when it arrives.",
-      "Record what each source obliges: repayments, equity or conditions.",
+      "Identify where the money will come from.",
       "Capital: Money contributed to the organisation, particularly by founders or investors.",
       "Funding: Financial resources provided by another source to support the organisation.",
       "Loan: Borrowed money that creates a repayment obligation.",
-      "Revenue: Money generated through the organisation's Offerings. Capital and funding are not revenue.",
-      "Expected, confirmed and available money are different: only money that has arrived counts as money the organisation has."
+      "Revenue: Money generated through the organisation's Offerings. Capital and funding are not revenue."
      ]
     }
    ],
-   "lines": 30,
-   "points": 7,
+   "lines": 19,
+   "points": 5,
    "w": 360,
-   "chars": 598,
+   "chars": 370,
    "scenes": [
     "Business System / Financials / tile financial-funding",
     "Business System / Financials / tile financial-funding / card 1"
@@ -1666,7 +1554,7 @@
   {
    "label": "Status",
    "place": "floating card",
-   "text": "Planned: Identified, waiting to be pursued.\nPreparing: An application or proposal is being prepared.\nRequested / Applied: Asked for; no answer yet.\nApproved / Agreed: Confirmed, but not all of it has arrived.\nReceived / Available: The money has arrived and can be used.\nCompleted / Closed: Fully received; nothing more to come.",
+   "text": "Planned: Identified, waiting to be pursued.\nPreparing: An application or proposal is being prepared.\nRequested / Applied: Asked for; no answer yet.\nApproved / Agreed: Confirmed, but not all of it has arrived.\nReceived / Available: The money has arrived and can be used.\nCompleted / Closed: Fully received; nothing more to come.\nExpected, confirmed and available money are different: only money that has arrived counts as money the organisation has.",
    "groups": [
     {
      "group": "app",
@@ -1676,14 +1564,15 @@
       "Requested / Applied: Asked for; no answer yet.",
       "Approved / Agreed: Confirmed, but not all of it has arrived.",
       "Received / Available: The money has arrived and can be used.",
-      "Completed / Closed: Fully received; nothing more to come."
+      "Completed / Closed: Fully received; nothing more to come.",
+      "Expected, confirmed and available money are different: only money that has arrived counts as money the organisation has."
      ]
     }
    ],
-   "lines": 17,
-   "points": 6,
+   "lines": 23,
+   "points": 7,
    "w": 360,
-   "chars": 327,
+   "chars": 448,
    "scenes": [
     "Business System / Financials / tile financial-funding / card 1"
    ]
@@ -1808,7 +1697,7 @@
      ]
     }
    ],
-   "lines": 6,
+   "lines": 7,
    "points": 1,
    "w": 360,
    "chars": 140,
@@ -1906,34 +1795,22 @@
   {
    "label": "Revenue Streams",
    "place": "tile dialog",
-   "text": "Each Offering has its revenue stream below. For each, say how it is priced, how much sells, and when the money arrives.\nRevenue: Money generated through the organisation's Offerings.\nFunding, loans, founder capital, grants and investment are financing, and this list counts revenue only.\nRevenue may be zero at first. That is a valid model for an organisation under development.\n\nExpected sales come from Sales Forecast on Foundation & Engagement where it is filled in; otherwise enter them here. Not sure of a figure? The \"i\" beside Price, Sales Volume, and Begins and Payment says how to estimate it.\n\nWrite down what each figure rests on under Assumptions: lenders read those first.",
+   "text": "Each Offering has its revenue stream below.\nRevenue: Money generated through the organisation's Offerings.\nFunding, loans, founder capital, grants and investment are financing, and this list counts revenue only.\nRevenue may be zero at first. That is a valid model for an organisation under development.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Each Offering has its revenue stream below. For each, say how it is priced, how much sells, and when the money arrives.",
+      "Each Offering has its revenue stream below.",
       "Revenue: Money generated through the organisation's Offerings.",
       "Funding, loans, founder capital, grants and investment are financing, and this list counts revenue only.",
       "Revenue may be zero at first. That is a valid model for an organisation under development."
      ]
-    },
-    {
-     "group": "before",
-     "points": [
-      "Expected sales come from Sales Forecast on Foundation & Engagement where it is filled in; otherwise enter them here. Not sure of a figure? The \"i\" beside Price, Sales Volume, and Begins and Payment says how to estimate it."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Write down what each figure rests on under Assumptions: lenders read those first."
-     ]
     }
    ],
-   "lines": 32,
-   "points": 6,
+   "lines": 17,
+   "points": 4,
    "w": 360,
-   "chars": 685,
+   "chars": 302,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams",
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
@@ -2116,49 +1993,21 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $938: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $1,195: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $938: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $1,195: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
    "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 103,
+   "chars": 105,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1"
-   ]
-  },
-  {
-   "label": "The price customers already pay",
-   "place": "floating card",
-   "text": "From the competitors that meet at least one need this Offering meets (Automation agencies, AI consultancies): their prices, lowest to highest.\nWhat customers already pay for these needs: a guide for your price, never a price the app sets.\n\nBased on: value-based pricing (ICAEW, 2023); (Osterwalder et al., 2014).",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "From the competitors that meet at least one need this Offering meets (Automation agencies, AI consultancies): their prices, lowest to highest.",
-      "What customers already pay for these needs: a guide for your price, never a price the app sets."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Based on: value-based pricing (ICAEW, 2023); (Osterwalder et al., 2014)."
-     ]
-    }
-   ],
-   "lines": 16,
-   "points": 3,
-   "w": 360,
-   "chars": 312,
-   "scenes": [
-    "Business System / Financials / tile sustainability-revenue-streams / card 1",
-    "Business System / Financials / tile sustainability-revenue-streams / card 2"
    ]
   },
   {
@@ -2370,21 +2219,43 @@
   {
    "label": "Price",
    "place": "floating card",
-   "text": "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.\nMarket: what the competitors charge for a like offering, from their prices on Competitors.\nEarns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings.",
+   "text": "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.\nMarket: what the competitors meeting the same needs charge for a similar offer (Automation agencies, AI consultancies), from their prices on Competitors: a guide, never a price the app sets.\nEarns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.",
-      "Market: what the competitors charge for a like offering, from their prices on Competitors.",
+      "Market: what the competitors meeting the same needs charge for a similar offer (Automation agencies, AI consultancies), from their prices on Competitors: a guide, never a price the app sets.",
       "Earns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings."
      ]
     }
    ],
-   "lines": 19,
+   "lines": 22,
    "points": 3,
    "w": 360,
-   "chars": 434,
+   "chars": 534,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "Left from one sale",
+   "place": "floating card",
+   "text": "The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering).",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The price less the full cost of one sale: its own costs and its share of the running costs, as the Costs tile counts them (Cost of each Offering)."
+     ]
+    }
+   ],
+   "lines": 6,
+   "points": 1,
+   "w": 360,
+   "chars": 146,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -2394,13 +2265,13 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $938, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $1,195, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $938, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
-      "Then the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well.",
+      "Never under the full cost, $1,195, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Then the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.",
       "A guide for the price you type, never a price the app sets."
@@ -2413,10 +2284,10 @@
      ]
     }
    ],
-   "lines": 35,
+   "lines": 37,
    "points": 6,
    "w": 360,
-   "chars": 742,
+   "chars": 827,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1"
    ]
@@ -2450,14 +2321,36 @@
    ]
   },
   {
+   "label": "Assumptions",
+   "place": "floating card",
+   "text": "Write down what each figure rests on: lenders read those first.",
+   "groups": [
+    {
+     "group": "how",
+     "points": [
+      "Write down what each figure rests on: lenders read those first."
+     ]
+    }
+   ],
+   "lines": 3,
+   "points": 1,
+   "w": 360,
+   "chars": 63,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $4,013: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $4,490: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $4,013: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $4,490: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2512,13 +2405,13 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $4,013, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $4,490, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $4,013, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
-      "Then the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well.",
+      "Never under the full cost, $4,490, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Then the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "A guide for the price you type, never a price the app sets."
      ]
@@ -2530,10 +2423,10 @@
      ]
     }
    ],
-   "lines": 29,
+   "lines": 32,
    "points": 5,
    "w": 360,
-   "chars": 623,
+   "chars": 706,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 2"
    ]
@@ -2541,12 +2434,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $399: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $457: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $399: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $457: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2601,12 +2494,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $399, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nIt is charged again and again: compare it with what competitors charge for the same period.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $457, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nIt is charged again and again: compare it with what competitors charge for the same period.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $399, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $457, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
       "It is charged again and again: compare it with what competitors charge for the same period.",
       "A guide for the price you type, never a price the app sets."
@@ -2702,7 +2595,7 @@
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant",
     "Business System / Infrastructure / tile resources",
     "Business System / Infrastructure / tile resources / card 1",
     "Business System / Infrastructure / tile resources / card 2",
@@ -2722,7 +2615,7 @@
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners",
     "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer",
     "Business System / Infrastructure / tile delivery",
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Infrastructure / tile delivery / card 2",
@@ -2764,14 +2657,12 @@
   {
    "label": "Channels & Journey",
    "place": "tile dialog",
-   "text": "Decide which channels are relevant, and which offerings each one supports.\nRecord where in the customer journey each channel is used.\nDescribe what is done through the channel at each of those stages, and what it is for.\nPlace the tiles by Channels, or by Journey to see the subchannels used at each stage.\n\nFaded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.",
+   "text": "Decide which channels are relevant.\nPlace the tiles by Channels, or by Journey to see the subchannels used at each stage.\n\nFaded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Decide which channels are relevant, and which offerings each one supports.",
-      "Record where in the customer journey each channel is used.",
-      "Describe what is done through the channel at each of those stages, and what it is for.",
+      "Decide which channels are relevant.",
       "Place the tiles by Channels, or by Journey to see the subchannels used at each stage."
      ]
     },
@@ -2782,10 +2673,10 @@
      ]
     }
    ],
-   "lines": 23,
-   "points": 5,
+   "lines": 15,
+   "points": 3,
    "w": 360,
-   "chars": 454,
+   "chars": 269,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1",
@@ -2833,7 +2724,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2868,7 +2759,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2903,7 +2794,7 @@
      ]
     }
    ],
-   "lines": 55,
+   "lines": 56,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -2938,7 +2829,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -2973,7 +2864,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3008,7 +2899,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3043,7 +2934,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3128,7 +3019,7 @@
      ]
     }
    ],
-   "lines": 55,
+   "lines": 56,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -3163,7 +3054,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3198,7 +3089,7 @@
      ]
     }
    ],
-   "lines": 55,
+   "lines": 56,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -3233,7 +3124,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3268,7 +3159,7 @@
      ]
     }
    ],
-   "lines": 55,
+   "lines": 56,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -3303,7 +3194,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3338,7 +3229,7 @@
      ]
     }
    ],
-   "lines": 78,
+   "lines": 79,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -3594,37 +3485,6 @@
    ]
   },
   {
-   "label": "Competitor",
-   "place": "floating card",
-   "text": "Focus on a relevant product line, pricing tier, or geography.\nSome questions wait until you launch; an answer given to one of them is kept.\n\nSelect 3–5 competitors and analyse them for each Customer Segment.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Focus on a relevant product line, pricing tier, or geography.",
-      "Some questions wait until you launch; an answer given to one of them is kept."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Select 3–5 competitors and analyse them for each Customer Segment."
-     ]
-    }
-   ],
-   "lines": 11,
-   "points": 3,
-   "w": 360,
-   "chars": 207,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
-   ]
-  },
-  {
    "label": "Type",
    "place": "floating card",
    "text": "Direct competitor: Offers a similar solution to the same need in your area.\nIndirect competitor: Offers a different solution but solves the same customer problem.\nSubstitute: Offers an alternative way to satisfy the exact same customer need.\nInternal solution: The customer meets the need without outside help.\nStatus quo: The customer does nothing and continues with the current situation.",
@@ -3855,7 +3715,7 @@
      ]
     }
    ],
-   "lines": 11,
+   "lines": 12,
    "points": 2,
    "w": 360,
    "chars": 251,
@@ -4484,13 +4344,13 @@
   {
    "label": "Segment Description",
    "place": "tile dialog",
-   "text": "Divide your Target Audience into segments, starting with the groups worth most or easiest to reach.\nDefine up to 3 customer profiles, including their problems, needs, and the best approach for reaching them.\nSome questions wait until you launch; an answer given to one of them is kept.\nHow many follows your stage: one while planning or launching, up to two while managing, any number while growing.\nThe choices in each box follow your Positioning (who buys, their life stage and category) and your stage; a question that leaves a box takes its answer with it.",
+   "text": "Divide your Target Audience into segments, starting with the groups worth most or easiest to reach.\nDefine up to 3 customer profiles.\nSome questions wait until you launch; an answer given to one of them is kept.\nHow many follows your stage: one while planning or launching, up to two while managing, any number while growing.\nThe choices in each box follow your Positioning (who buys, their life stage and category) and your stage; a question that leaves a box takes its answer with it.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Divide your Target Audience into segments, starting with the groups worth most or easiest to reach.",
-      "Define up to 3 customer profiles, including their problems, needs, and the best approach for reaching them.",
+      "Define up to 3 customer profiles.",
       "Some questions wait until you launch; an answer given to one of them is kept."
      ]
     },
@@ -4502,10 +4362,10 @@
      ]
     }
    ],
-   "lines": 26,
+   "lines": 23,
    "points": 5,
    "w": 360,
-   "chars": 560,
+   "chars": 486,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
@@ -4531,7 +4391,7 @@
      ]
     }
    ],
-   "lines": 11,
+   "lines": 12,
    "points": 3,
    "w": 360,
    "chars": 228,
@@ -4990,36 +4850,6 @@
    ]
   },
   {
-   "label": "Profile",
-   "place": "floating card",
-   "text": "Divide your Target Audience into segments, starting with the groups worth most or easiest to reach.\nDefine up to 3 customer profiles, including their problems, needs, and the best approach for reaching them.\nSome questions wait until you launch; an answer given to one of them is kept.\nHow many follows your stage: one while planning or launching, up to two while managing, any number while growing.\nThe choices in each box follow your Positioning (who buys, their life stage and category) and your stage; a question that leaves a box takes its answer with it.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Divide your Target Audience into segments, starting with the groups worth most or easiest to reach.",
-      "Define up to 3 customer profiles, including their problems, needs, and the best approach for reaching them.",
-      "Some questions wait until you launch; an answer given to one of them is kept."
-     ]
-    },
-    {
-     "group": "before",
-     "points": [
-      "How many follows your stage: one while planning or launching, up to two while managing, any number while growing.",
-      "The choices in each box follow your Positioning (who buys, their life stage and category) and your stage; a question that leaves a box takes its answer with it."
-     ]
-    }
-   ],
-   "lines": 26,
-   "points": 5,
-   "w": 360,
-   "chars": 560,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
    "label": "Specific Personal Information",
    "place": "floating card",
    "text": "What are their age, job level and role in buying?\n\nUse Notes for a name, a job title and where they live.",
@@ -5177,7 +5007,7 @@
      ]
     }
    ],
-   "lines": 31,
+   "lines": 30,
    "points": 11,
    "w": 360,
    "chars": 528,
@@ -5226,7 +5056,7 @@
      ]
     }
    ],
-   "lines": 5,
+   "lines": 6,
    "points": 2,
    "w": 360,
    "chars": 70,
@@ -5253,7 +5083,7 @@
      ]
     }
    ],
-   "lines": 6,
+   "lines": 7,
    "points": 2,
    "w": 360,
    "chars": 79,
@@ -5709,7 +5539,7 @@
      ]
     }
    ],
-   "lines": 23,
+   "lines": 24,
    "points": 7,
    "w": 360,
    "chars": 412,
@@ -5744,7 +5574,7 @@
      ]
     }
    ],
-   "lines": 19,
+   "lines": 20,
    "points": 6,
    "w": 360,
    "chars": 365,
@@ -5756,27 +5586,19 @@
   {
    "label": "Sales Forecast",
    "place": "tile dialog",
-   "text": "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.\nWhere this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice.",
+   "text": "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.",
-      "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.",
-      "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Count each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice."
+      "For each Offering, estimate under Sales Forecast where its customers come from and how many buy."
      ]
     }
    ],
-   "lines": 25,
-   "points": 4,
+   "lines": 5,
+   "points": 1,
    "w": 360,
-   "chars": 546,
+   "chars": 96,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1",
@@ -5790,12 +5612,11 @@
   {
    "label": "AI Workflow Audit",
    "place": "tile dialog",
-   "text": "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.\nWhere this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice.",
+   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.",
       "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.",
       "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials."
      ]
@@ -5807,10 +5628,10 @@
      ]
     }
    ],
-   "lines": 25,
-   "points": 4,
+   "lines": 21,
+   "points": 3,
    "w": 360,
-   "chars": 546,
+   "chars": 449,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1"
    ]
@@ -5847,19 +5668,25 @@
   {
    "label": "Assumptions",
    "place": "tile dialog",
-   "text": "Anything else the figures rest on, beyond each source's basis.",
+   "text": "Anything else the figures rest on, beyond each source's basis.\n\nWhat it would take (Financials: Funding)",
    "groups": [
     {
      "group": "app",
      "points": [
       "Anything else the figures rest on, beyond each source's basis."
      ]
+    },
+    {
+     "group": "before",
+     "points": [
+      "What it would take (Financials: Funding)"
+     ]
     }
    ],
-   "lines": 3,
-   "points": 1,
+   "lines": 7,
+   "points": 2,
    "w": 360,
-   "chars": 62,
+   "chars": 104,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2",
@@ -5869,12 +5696,11 @@
   {
    "label": "Automation Build",
    "place": "tile dialog",
-   "text": "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.\nWhere this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice.",
+   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.",
       "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.",
       "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials."
      ]
@@ -5886,10 +5712,10 @@
      ]
     }
    ],
-   "lines": 25,
-   "points": 4,
+   "lines": 21,
+   "points": 3,
    "w": 360,
-   "chars": 546,
+   "chars": 449,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2"
    ]
@@ -5897,12 +5723,11 @@
   {
    "label": "Automation Care Retainer",
    "place": "tile dialog",
-   "text": "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.\nWhere this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice.",
+   "text": "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.\nThe Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials.\n\nCount each new customer once, under the source that brought the sale. Repeat customers are worked out from the others, so they are never counted twice.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "For each Offering, estimate under Sales Forecast where its customers come from and how many buy.",
       "Where this Offering’s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.",
       "The Expected Sales are used for Capacity & Delivery on Infrastructure & Capability and for this Offering’s revenue on Financials."
      ]
@@ -5914,10 +5739,10 @@
      ]
     }
    ],
-   "lines": 25,
-   "points": 4,
+   "lines": 21,
+   "points": 3,
    "w": 360,
-   "chars": 546,
+   "chars": 449,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3"
    ]
@@ -6021,35 +5846,6 @@
    "chars": 218,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
-   ]
-  },
-  {
-   "label": "Offering",
-   "place": "floating card",
-   "text": "Turn customer problems and functional needs into practical product features and solutions.\nSome questions wait until you launch; an answer given to one of them is kept.\n\nMake sure each one answers your Profiles' needs.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Turn customer problems and functional needs into practical product features and solutions.",
-      "Some questions wait until you launch; an answer given to one of them is kept."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Make sure each one answers your Profiles' needs."
-     ]
-    }
-   ],
-   "lines": 12,
-   "points": 3,
-   "w": 360,
-   "chars": 218,
-   "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
@@ -6507,7 +6303,7 @@
      ]
     }
    ],
-   "lines": 7,
+   "lines": 9,
    "points": 3,
    "w": 360,
    "chars": 144,
@@ -6520,26 +6316,19 @@
   {
    "label": "Customer's Relationship",
    "place": "tile dialog",
-   "text": "For each Offering, record when in the journey you interact and through which of your channels.\nDescribe how you conduct that interaction, and what it should achieve.\n\nChoose the kind of relationship you maintain with each Customer Profile, and say why you maintain it.",
+   "text": "Choose the kind of relationship you maintain with each Customer Profile.",
    "groups": [
-    {
-     "group": "app",
-     "points": [
-      "For each Offering, record when in the journey you interact and through which of your channels.",
-      "Describe how you conduct that interaction, and what it should achieve."
-     ]
-    },
     {
      "group": "how",
      "points": [
-      "Choose the kind of relationship you maintain with each Customer Profile, and say why you maintain it."
+      "Choose the kind of relationship you maintain with each Customer Profile."
      ]
     }
    ],
-   "lines": 13,
-   "points": 3,
+   "lines": 3,
+   "points": 1,
    "w": 360,
-   "chars": 268,
+   "chars": 72,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
@@ -6670,21 +6459,19 @@
   {
    "label": "Value Proposition",
    "place": "tile dialog",
-   "text": "Define a clear, concise Value Proposition for each Customer Segment.\nState the specific problem you solve and the key benefits you provide.\nExplain what makes your offering different or better than competitors.",
+   "text": "Define a clear, concise Value Proposition for each Customer Segment.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Define a clear, concise Value Proposition for each Customer Segment.",
-      "State the specific problem you solve and the key benefits you provide.",
-      "Explain what makes your offering different or better than competitors."
+      "Define a clear, concise Value Proposition for each Customer Segment."
      ]
     }
    ],
-   "lines": 10,
-   "points": 3,
+   "lines": 5,
+   "points": 1,
    "w": 360,
-   "chars": 210,
+   "chars": 68,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:value-proposi"
    ]
@@ -6692,8 +6479,15 @@
   {
    "label": "Value Proposition",
    "place": "tile dialog",
-   "text": "A starting sentence made from your answers on this page is written in while the text is empty. It is yours: change it freely.\n\nSay how it meets the emotional and social needs below: those ticked on the Profiles, strongest first, then the lines of their Notes.\n\nBased on: Moore's positioning template (Loy, 2007), and the pains and gains (Osterwalder et al., 2014).",
+   "text": "State the specific problem you solve and the key benefits you provide.\nExplain what makes your offering different or better than competitors.\n\nA starting sentence made from your answers on this page is written in while the text is empty. It is yours: change it freely.\n\nSay how it meets the emotional and social needs below: those ticked on the Profiles, strongest first, then the lines of their Notes.\n\nBased on: Moore's positioning template (Loy, 2007), and the pains and gains (Osterwalder et al., 2014).",
    "groups": [
+    {
+     "group": "app",
+     "points": [
+      "State the specific problem you solve and the key benefits you provide.",
+      "Explain what makes your offering different or better than competitors."
+     ]
+    },
     {
      "group": "before",
      "points": [
@@ -6713,10 +6507,10 @@
      ]
     }
    ],
-   "lines": 17,
-   "points": 3,
+   "lines": 24,
+   "points": 5,
    "w": 360,
-   "chars": 364,
+   "chars": 507,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:value-proposi"
    ]
@@ -6744,26 +6538,19 @@
   {
    "label": "Infrastructure",
    "place": "page",
-   "text": "Record the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver.\nMark what each resource needs: it already exists, it is rented or bought, it comes from a partner or a supplier, it needs work, it needs looking into, or it costs money.\n\nGive every activity one person who is responsible for it.",
+   "text": "Record the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Record the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver.",
-      "Mark what each resource needs: it already exists, it is rented or bought, it comes from a partner or a supplier, it needs work, it needs looking into, or it costs money."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Give every activity one person who is responsible for it."
+      "Record the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver."
      ]
     }
    ],
-   "lines": 16,
-   "points": 3,
+   "lines": 6,
+   "points": 1,
    "w": 360,
-   "chars": 343,
+   "chars": 114,
    "scenes": [
     "Business System / Infrastructure / page",
     "Business System / Infrastructure / tile founders",
@@ -6789,7 +6576,7 @@
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant",
     "Business System / Infrastructure / tile resources",
     "Business System / Infrastructure / tile resources / card 1",
     "Business System / Infrastructure / tile resources / card 2",
@@ -6809,7 +6596,7 @@
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners",
     "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer",
     "Business System / Infrastructure / tile delivery",
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Infrastructure / tile delivery / card 2",
@@ -6884,7 +6671,7 @@
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant",
     "Business System / Infrastructure / tile resources",
     "Business System / Infrastructure / tile resources / card 1",
     "Business System / Infrastructure / tile resources / card 2",
@@ -6904,7 +6691,7 @@
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners",
     "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer",
     "Business System / Infrastructure / tile delivery",
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Infrastructure / tile delivery / card 2",
@@ -6934,15 +6721,8 @@
   {
    "label": "Activities",
    "place": "tile dialog",
-   "text": "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.\nAssign one responsible person to each activity.\n\nAdd activities directly or create them from resources marked Activity.",
+   "text": "Add activities directly or create them from resources marked Activity.",
    "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.",
-      "Assign one responsible person to each activity."
-     ]
-    },
     {
      "group": "how",
      "points": [
@@ -6950,74 +6730,33 @@
      ]
     }
    ],
-   "lines": 12,
-   "points": 3,
+   "lines": 3,
+   "points": 1,
    "w": 360,
-   "chars": 241,
+   "chars": 70,
    "scenes": [
     "Business System / Infrastructure / tile activities",
-    "Business System / Infrastructure / tile activities / card 1",
-    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
-    "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
-    "Business System / Infrastructure / tile activities",
-    "Business System / Infrastructure / tile activities / card 1",
-    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
-    "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
-    "Business System / Infrastructure / tile activities / card 3",
-    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
-   ]
-  },
-  {
-   "label": "Activities",
-   "place": "floating card",
-   "text": "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.\nAssign one responsible person to each activity.\n\nAdd activities directly or create them from resources marked Activity.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.",
-      "Assign one responsible person to each activity."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Add activities directly or create them from resources marked Activity."
-     ]
-    }
-   ],
-   "lines": 12,
-   "points": 3,
-   "w": 360,
-   "chars": 241,
-   "scenes": [
-    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
-    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
-    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
+    "Business System / Infrastructure / tile activities"
    ]
   },
   {
    "label": "Team & Hours in All",
    "place": "floating card",
-   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nThey come out of that person's working hours, before the hours left for delivering Offerings.",
+   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nA founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Who does this work: founders, staff, partners or suppliers.",
       "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
-      "They come out of that person's working hours, before the hours left for delivering Offerings."
+      "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
      ]
     }
    ],
-   "lines": 13,
+   "lines": 14,
    "points": 3,
    "w": 360,
-   "chars": 279,
+   "chars": 321,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
@@ -7027,23 +6766,49 @@
    ]
   },
   {
+   "label": "Resources",
+   "place": "floating card",
+   "text": "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier."
+     ]
+    }
+   ],
+   "lines": 6,
+   "points": 1,
+   "w": 360,
+   "chars": 121,
+   "scenes": [
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
+    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
+    "Business System / Infrastructure / tile completed / card 1",
+    "Business System / Infrastructure / tile completed / card 2"
+   ]
+  },
+  {
    "label": "Team & Hours a Month",
    "place": "floating card",
-   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nThey come out of that person's working hours, before the hours left for delivering Offerings.",
+   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nA founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Who does this work: founders, staff, partners or suppliers.",
       "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
-      "They come out of that person's working hours, before the hours left for delivering Offerings."
+      "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
      ]
     }
    ],
-   "lines": 13,
+   "lines": 14,
    "points": 3,
    "w": 360,
-   "chars": 279,
+   "chars": 321,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p"
@@ -7052,44 +6817,20 @@
   {
    "label": "Capacity & Delivery",
    "place": "tile dialog",
-   "text": "The capacity the founders have, the skills the business still needs, and how each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it.\nEvery Offering has its card here. Leave a card empty if it does not apply.",
+   "text": "How each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it; then each person's month at the expected sales, and the skills the business still needs.\nEvery Offering has its card here. Leave a card empty if it does not apply.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The capacity the founders have, the skills the business still needs, and how each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it.",
+      "How each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it; then each person's month at the expected sales, and the skills the business still needs.",
       "Every Offering has its card here. Leave a card empty if it does not apply."
      ]
     }
    ],
-   "lines": 11,
+   "lines": 12,
    "points": 2,
    "w": 360,
-   "chars": 245,
-   "scenes": [
-    "Business System / Infrastructure / tile delivery",
-    "Business System / Infrastructure / tile delivery / card 1",
-    "Business System / Infrastructure / tile delivery / card 2",
-    "Business System / Infrastructure / tile delivery / card 3"
-   ]
-  },
-  {
-   "label": "Delivery capacity",
-   "place": "tile dialog",
-   "text": "The budgets below compare this with the hours each Offering's expected sales need.\nRecurring work (subscriptions, retainers) uses founders' hours first; what remains is flexible capacity for the other Offerings.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The budgets below compare this with the hours each Offering's expected sales need.",
-      "Recurring work (subscriptions, retainers) uses founders' hours first; what remains is flexible capacity for the other Offerings."
-     ]
-    }
-   ],
-   "lines": 10,
-   "points": 2,
-   "w": 360,
-   "chars": 211,
+   "chars": 261,
    "scenes": [
     "Business System / Infrastructure / tile delivery",
     "Business System / Infrastructure / tile delivery / card 1",
@@ -7167,36 +6908,6 @@
    ]
   },
   {
-   "label": "Capacity used",
-   "place": "tile dialog",
-   "text": "Formula: Utilisation = Demand hours ÷ Available hours\nHow much of the available time the planned work needs. Above 100% means more work than capacity.\nBased on: (Board of Governors of the Federal Reserve System, 2026)",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Formula: Utilisation = Demand hours ÷ Available hours",
-      "How much of the available time the planned work needs. Above 100% means more work than capacity."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Based on: (Board of Governors of the Federal Reserve System, 2026)"
-     ]
-    }
-   ],
-   "lines": 12,
-   "points": 3,
-   "w": 360,
-   "chars": 217,
-   "scenes": [
-    "Business System / Infrastructure / tile delivery",
-    "Business System / Infrastructure / tile delivery / card 1",
-    "Business System / Infrastructure / tile delivery / card 2",
-    "Business System / Infrastructure / tile delivery / card 3"
-   ]
-  },
-  {
    "label": "Which skills does the business still need?",
    "place": "tile dialog",
    "text": "Skills the plan needs that the team lacks today. Each one's cover comes from the Team of its activities: Marketing's and Production's for marketing and making, and for the others the activities whose name says the skill (bookkeeping, a contract, the website).",
@@ -7220,46 +6931,47 @@
    ]
   },
   {
-   "label": "Delivery",
+   "label": "AI Workflow Audit",
    "place": "floating card",
-   "text": "The capacity the founders have, the skills the business still needs, and how each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it.\nEvery Offering has its card here. Leave a card empty if it does not apply.",
+   "text": "Content & Scope\n\nTwo interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\n\nPurchase & Delivery\n\nBooked through the website after a free 30-minute call; a recorded walkthrough and a written report.\n\nSupport & Communication\n\nWeekly email updates during the audit; a follow-up call after 30 days.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The capacity the founders have, the skills the business still needs, and how each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it.",
-      "Every Offering has its card here. Leave a card empty if it does not apply."
+      "Content & Scope\n\nTwo interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.",
+      "Purchase & Delivery\n\nBooked through the website after a free 30-minute call; a recorded walkthrough and a written report.",
+      "Support & Communication\n\nWeekly email updates during the audit; a follow-up call after 30 days."
      ]
     }
    ],
-   "lines": 11,
-   "points": 2,
+   "lines": 18,
+   "points": 6,
    "w": 360,
-   "chars": 245,
+   "chars": 401,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1",
-    "Business System / Infrastructure / tile delivery / card 2",
-    "Business System / Infrastructure / tile delivery / card 3"
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 1"
    ]
   },
   {
    "label": "Delivered",
    "place": "floating card",
-   "text": "Per unit: Done once for each unit sold (a project, a product, a session), over its Calendar Time in weeks.\nEvery month: Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it uses founders' hours first.\nMatch how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month.",
+   "text": "Per unit: Done once for each unit sold (a project, a product, a session), over its Calendar Time in weeks.\nEvery month: Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it is served first.\nMatch how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Per unit: Done once for each unit sold (a project, a product, a session), over its Calendar Time in weeks.",
-      "Every month: Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it uses founders' hours first.",
+      "Every month: Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it is served first.",
       "Match how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month."
      ]
     }
    ],
-   "lines": 19,
+   "lines": 17,
    "points": 3,
    "w": 360,
-   "chars": 387,
+   "chars": 376,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Infrastructure / tile delivery / card 2",
@@ -7269,21 +6981,21 @@
   {
    "label": "Working Hours per Unit, by person",
    "place": "floating card",
-   "text": "The working hours one unit of this Offering takes, by each person who works on it.\nFounders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.\nTo share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering.",
+   "text": "The working hours one unit of this Offering takes, by each person who works on it.\nA founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.\nTo share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering.",
    "groups": [
     {
      "group": "app",
      "points": [
       "The working hours one unit of this Offering takes, by each person who works on it.",
-      "Founders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.",
+      "A founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.",
       "To share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering."
      ]
     }
    ],
-   "lines": 19,
+   "lines": 17,
    "points": 3,
    "w": 360,
-   "chars": 408,
+   "chars": 385,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Infrastructure / tile delivery / card 2"
@@ -7356,22 +7068,23 @@
   {
    "label": "Expected sales",
    "place": "floating card",
-   "text": "Expected: 1.50 a month.\nThe expected sales are the Offering's, from Sales Forecast on Foundation & Engagement.",
+   "text": "The expected sales are the Offering's, from Sales Forecast on Foundation & Engagement.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Expected: 1.50 a month.",
       "The expected sales are the Offering's, from Sales Forecast on Foundation & Engagement."
      ]
     }
    ],
-   "lines": 6,
-   "points": 2,
+   "lines": 5,
+   "points": 1,
    "w": 360,
-   "chars": 110,
+   "chars": 86,
    "scenes": [
-    "Business System / Infrastructure / tile delivery / card 1"
+    "Business System / Infrastructure / tile delivery / card 1",
+    "Business System / Infrastructure / tile delivery / card 2",
+    "Business System / Infrastructure / tile delivery / card 3"
    ]
   },
   {
@@ -7395,57 +7108,67 @@
    ]
   },
   {
-   "label": "Its share of the shared activities adds",
+   "label": "Its own activities add",
    "place": "floating card",
-   "text": "Jordan Ellis: 14 hours",
+   "text": "Jordan Ellis: 5.44 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 14 hours"
+      "Jordan Ellis: 5.44 hours"
      ]
     }
    ],
    "lines": 2,
    "points": 1,
    "w": 360,
-   "chars": 22,
+   "chars": 24,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1"
    ]
   },
   {
-   "label": "Limited by",
+   "label": "Its share of the shared activities adds",
    "place": "floating card",
-   "text": "Founders' hours: about 6 a month.\nFormula: Sales a month it allows = What it can give a month ÷ What one sale uses\nEach resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.\n\nUse the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.\n\nBased on: (ACCA, 2018)",
+   "text": "Jordan Ellis: 9.71 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Founders' hours: about 6 a month.",
-      "Formula: Sales a month it allows = What it can give a month ÷ What one sale uses",
-      "Each resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Use the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Based on: (ACCA, 2018)"
+      "Jordan Ellis: 9.71 hours"
      ]
     }
    ],
-   "lines": 26,
-   "points": 5,
+   "lines": 2,
+   "points": 1,
    "w": 360,
-   "chars": 536,
+   "chars": 24,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1"
+   ]
+  },
+  {
+   "label": "Automation Build",
+   "place": "floating card",
+   "text": "Content & Scope\n\nTwo to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.\n\nPurchase & Delivery\n\nA statement of work; 50% at signing and 50% on handover, about two months later.\n\nSupport & Communication\n\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes after handover.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Content & Scope\n\nTwo to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.",
+      "Purchase & Delivery\n\nA statement of work; 50% at signing and 50% on handover, about two months later.",
+      "Support & Communication\n\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes after handover."
+     ]
+    }
+   ],
+   "lines": 18,
+   "points": 6,
+   "w": 360,
+   "chars": 383,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 2",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2"
    ]
   },
   {
@@ -7465,27 +7188,6 @@
    "points": 2,
    "w": 360,
    "chars": 195,
-   "scenes": [
-    "Business System / Infrastructure / tile delivery / card 2"
-   ]
-  },
-  {
-   "label": "Expected sales",
-   "place": "floating card",
-   "text": "Expected: 0.60 a month.\nThe expected sales are the Offering's, from Sales Forecast on Foundation & Engagement.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Expected: 0.60 a month.",
-      "The expected sales are the Offering's, from Sales Forecast on Foundation & Engagement."
-     ]
-    }
-   ],
-   "lines": 6,
-   "points": 2,
-   "w": 360,
-   "chars": 110,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 2"
    ]
@@ -7511,14 +7213,35 @@
    ]
   },
   {
-   "label": "Its share of the shared activities adds",
+   "label": "Its own activities add",
    "place": "floating card",
-   "text": "Jordan Ellis: 15 hours",
+   "text": "Jordan Ellis: 5.28 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 15 hours"
+      "Jordan Ellis: 5.28 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 24,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 2",
+    "Business System / Infrastructure / tile delivery / card 3"
+   ]
+  },
+  {
+   "label": "Its share of the shared activities adds",
+   "place": "floating card",
+   "text": "Jordan Ellis: 10 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Jordan Ellis: 10 hours"
      ]
     }
    ],
@@ -7533,15 +7256,14 @@
   {
    "label": "Limited by",
    "place": "floating card",
-   "text": "Founders' hours: about 2 a month.\nFreelance developer: about 2 a month.\nFormula: Sales a month it allows = What it can give a month ÷ What one sale uses\nEach resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.\n\nUse the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.\n\nBased on: (ACCA, 2018)",
+   "text": "Developer: about 2 a month.\nFormula: Sales a month it allows = What it can give a month ÷ What one sale uses\nEach resource one sale uses, on its own: a staff member's working hours or a partner's hours a month, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering. A founder sets none: their month is the hours their work takes.\n\nUse the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.\n\nBased on: (ACCA, 2018)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Founders' hours: about 2 a month.",
-      "Freelance developer: about 2 a month.",
+      "Developer: about 2 a month.",
       "Formula: Sales a month it allows = What it can give a month ÷ What one sale uses",
-      "Each resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering."
+      "Each resource one sale uses, on its own: a staff member's working hours or a partner's hours a month, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering. A founder sets none: their month is the hours their work takes."
      ]
     },
     {
@@ -7557,12 +7279,36 @@
      ]
     }
    ],
-   "lines": 28,
-   "points": 6,
+   "lines": 27,
+   "points": 5,
    "w": 360,
-   "chars": 574,
+   "chars": 585,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 2"
+   ]
+  },
+  {
+   "label": "Automation Care Retainer",
+   "place": "floating card",
+   "text": "Content & Scope\n\nError monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month.\n\nPurchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).\n\nSupport & Communication\n\nA shared support channel; a monthly review call; emergency fixes for failed automations.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Content & Scope\n\nError monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month.",
+      "Purchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).",
+      "Support & Communication\n\nA shared support channel; a monthly review call; emergency fixes for failed automations."
+     ]
+    }
+   ],
+   "lines": 17,
+   "points": 6,
+   "w": 360,
+   "chars": 338,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 3",
+    "Business System / Financials / tile financial-costs / card 3",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
    ]
   },
   {
@@ -7588,21 +7334,21 @@
   {
    "label": "Working Hours per Client (a month), by person",
    "place": "floating card",
-   "text": "The working hours one unit of this Offering takes, by each person who works on it.\nFounders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.\nTo share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering.",
+   "text": "The working hours one unit of this Offering takes, by each person who works on it.\nA founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.\nTo share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering.",
    "groups": [
     {
      "group": "app",
      "points": [
       "The working hours one unit of this Offering takes, by each person who works on it.",
-      "Founders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.",
+      "A founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.",
       "To share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering."
      ]
     }
    ],
-   "lines": 19,
+   "lines": 17,
    "points": 3,
    "w": 360,
-   "chars": 408,
+   "chars": 385,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 3"
    ]
@@ -7624,27 +7370,6 @@
    "points": 2,
    "w": 360,
    "chars": 195,
-   "scenes": [
-    "Business System / Infrastructure / tile delivery / card 3"
-   ]
-  },
-  {
-   "label": "Expected sales",
-   "place": "floating card",
-   "text": "Expected: 5 active clients.\nThe expected sales are the Offering's, from Sales Forecast on Foundation & Engagement.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Expected: 5 active clients.",
-      "The expected sales are the Offering's, from Sales Forecast on Foundation & Engagement."
-     ]
-    }
-   ],
-   "lines": 6,
-   "points": 2,
-   "w": 360,
-   "chars": 114,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 3"
    ]
@@ -7672,12 +7397,12 @@
   {
    "label": "Its share of the shared activities adds",
    "place": "floating card",
-   "text": "Jordan Ellis: 19 hours",
+   "text": "Jordan Ellis: 13 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 19 hours"
+      "Jordan Ellis: 13 hours"
      ]
     }
    ],
@@ -7685,40 +7410,6 @@
    "points": 1,
    "w": 360,
    "chars": 22,
-   "scenes": [
-    "Business System / Infrastructure / tile delivery / card 3"
-   ]
-  },
-  {
-   "label": "Limited by",
-   "place": "floating card",
-   "text": "Founders' hours: about 17 clients.\nFormula: Sales a month it allows = What it can give a month ÷ What one sale uses\nEach resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering.\n\nUse the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.\n\nBased on: (ACCA, 2018)",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Founders' hours: about 17 clients.",
-      "Formula: Sales a month it allows = What it can give a month ÷ What one sale uses",
-      "Each resource one sale uses, on its own: the founders' delivery hours, a person's hours a month they can give, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Use the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Based on: (ACCA, 2018)"
-     ]
-    }
-   ],
-   "lines": 25,
-   "points": 5,
-   "w": 360,
-   "chars": 537,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 3"
    ]
@@ -7746,66 +7437,39 @@
   {
    "label": "Frequency",
    "place": "tile dialog",
-   "text": "The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12.",
+   "text": "The period of the salary: a week, a month or a year, whichever you know. Every calculation turns it into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month, a year's divided by 12.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The period of the salary and the working hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12."
+      "The period of the salary: a week, a month or a year, whichever you know. Every calculation turns it into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month, a year's divided by 12."
      ]
     }
    ],
-   "lines": 10,
+   "lines": 7,
    "points": 1,
    "w": 360,
-   "chars": 240,
+   "chars": 179,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
   },
   {
-   "label": "Working Hours",
+   "label": "Dates Away",
    "place": "tile dialog",
-   "text": "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere.\n\nThe hours for delivering Offerings are worked out from them: less your Weeks Off, less the hours your ongoing activities take.",
+   "text": "The days they are away, with what for. They stand on the Calendars only: no hours or costs come out of them.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Working hours available: about 40 a week (about 173 a month) full-time, fewer while employed elsewhere."
-     ]
-    },
-    {
-     "group": "before",
-     "points": [
-      "The hours for delivering Offerings are worked out from them: less your Weeks Off, less the hours your ongoing activities take."
+      "The days they are away, with what for. They stand on the Calendars only: no hours or costs come out of them."
      ]
     }
    ],
-   "lines": 11,
-   "points": 2,
+   "lines": 5,
+   "points": 1,
    "w": 360,
-   "chars": 231,
-   "scenes": [
-    "Business System / Infrastructure / tile founders"
-   ]
-  },
-  {
-   "label": "Weeks Off",
-   "place": "tile dialog",
-   "text": "The weeks a year you are away from work, public holidays included. They come out of your working hours before anything else.\nAn employee's paid leave has a legal least, so a staff member's Weeks Off never go under it; a founder sets their own.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The weeks a year you are away from work, public holidays included. They come out of your working hours before anything else.",
-      "An employee's paid leave has a legal least, so a staff member's Weeks Off never go under it; a founder sets their own."
-     ]
-    }
-   ],
-   "lines": 11,
-   "points": 2,
-   "w": 360,
-   "chars": 243,
+   "chars": 108,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
@@ -7813,21 +7477,21 @@
   {
    "label": "Activities take",
    "place": "tile dialog",
-   "text": "Discovery calls, proposals and admin: 33 hours\nLinkedIn: 10 hours\nNewsletter: 6 hours",
+   "text": "Discovery calls, proposals and admin: 33 hours\nLinkedIn content plan: 10 hours\nStart the monthly newsletter: 6 hours",
    "groups": [
     {
      "group": "app",
      "points": [
       "Discovery calls, proposals and admin: 33 hours",
-      "LinkedIn: 10 hours",
-      "Newsletter: 6 hours"
+      "LinkedIn content plan: 10 hours",
+      "Start the monthly newsletter: 6 hours"
      ]
     }
    ],
-   "lines": 7,
+   "lines": 8,
    "points": 3,
    "w": 360,
-   "chars": 85,
+   "chars": 116,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
@@ -7875,82 +7539,22 @@
   {
    "label": "Partners",
    "place": "tile dialog",
-   "text": "Organisations you join for the benefit of the whole company, e.g. Trade association, Buying group, Start-up accelerator, Producers cooperative.",
+   "text": "They share the result with you: a cut of the sales they bring or make, or work towards a shared aim with no price.\nOrganisations you join for the benefit of the whole company, e.g. Trade association, Buying group, Start-up accelerator, Producers cooperative.",
    "groups": [
     {
      "group": "app",
      "points": [
+      "They share the result with you: a cut of the sales they bring or make, or work towards a shared aim with no price.",
       "Organisations you join for the benefit of the whole company, e.g. Trade association, Buying group, Start-up accelerator, Producers cooperative."
      ]
     }
    ],
-   "lines": 6,
-   "points": 1,
-   "w": 360,
-   "chars": 143,
-   "scenes": [
-    "Business System / Infrastructure / tile partners / card 1"
-   ]
-  },
-  {
-   "label": "Partners & Suppliers",
-   "place": "floating card",
-   "text": "Add Partners & Suppliers directly or create them from Resources or Activities.",
-   "groups": [
-    {
-     "group": "how",
-     "points": [
-      "Add Partners & Suppliers directly or create them from Resources or Activities."
-     ]
-    }
-   ],
-   "lines": 5,
-   "points": 1,
-   "w": 360,
-   "chars": 78,
-   "scenes": [
-    "Business System / Infrastructure / tile partners / card 1",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)"
-   ]
-  },
-  {
-   "label": "Group",
-   "place": "floating card",
-   "text": "Organisations you join for the benefit of the whole company, e.g. Trade association, Buying group, Start-up accelerator, Producers cooperative.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Organisations you join for the benefit of the whole company, e.g. Trade association, Buying group, Start-up accelerator, Producers cooperative."
-     ]
-    }
-   ],
-   "lines": 6,
-   "points": 1,
-   "w": 360,
-   "chars": 143,
-   "scenes": [
-    "Business System / Infrastructure / tile partners / card 1"
-   ]
-  },
-  {
-   "label": "Partners",
-   "place": "tile dialog",
-   "text": "Revenue Partners: Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blogger, Co-teacher.\nAccreditation Bodies: Bodies whose approval gives your work credibility, e.g. Weavers' guild, Craft standards panel, Culinary institute.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Revenue Partners: Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blogger, Co-teacher.",
-      "Accreditation Bodies: Bodies whose approval gives your work credibility, e.g. Weavers' guild, Craft standards panel, Culinary institute."
-     ]
-    }
-   ],
-   "lines": 13,
+   "lines": 12,
    "points": 2,
    "w": 360,
-   "chars": 313,
+   "chars": 258,
    "scenes": [
+    "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners"
    ]
@@ -7958,31 +7562,34 @@
   {
    "label": "Group",
    "place": "floating card",
-   "text": "Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blogger, Co-teacher.",
+   "text": "They share the result with you: a cut of the sales they bring or make, or work towards a shared aim with no price.\nOrganisations you join for the benefit of the whole company, e.g. Trade association, Buying group, Start-up accelerator, Producers cooperative.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blogger, Co-teacher."
+      "They share the result with you: a cut of the sales they bring or make, or work towards a shared aim with no price.",
+      "Organisations you join for the benefit of the whole company, e.g. Trade association, Buying group, Start-up accelerator, Producers cooperative."
      ]
     }
    ],
-   "lines": 7,
-   "points": 1,
+   "lines": 12,
+   "points": 2,
    "w": 360,
-   "chars": 158,
+   "chars": 258,
    "scenes": [
+    "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners"
    ]
   },
   {
    "label": "Suppliers",
    "place": "tile dialog",
-   "text": "Goods & Equipment: Sellers of furniture, devices and consumables for the company, e.g. Furniture dealer, Stationery merchant, Computer reseller, Water-cooler rental.\nBusiness Services: Firms that run the administrative side, e.g. Accountant, Lawyer, Insurance broker, Payroll bureau, Business bank, Web host.\nCreative & IT Services: Freelancers and small agencies for design, branding, content or technology work, e.g. Web builder, Brand identity house, Photographer, IT support, Copywriter.\nProperty, Vehicles & Facilities: Owners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor.\nTechnical Support: Outsourced technicians who maintain, repair and install the company's assets, e.g. Electrical engineer, Plumber, Boiler fitter, Network cabling. An installation is linked to the asset it installs.",
+   "text": "You pay them a price for goods or work: by the hour, day, job or item. A freelancer you pay for work is a supplier.\nGoods & Equipment: Sellers of furniture, devices and consumables for the company, e.g. Furniture dealer, Stationery merchant, Computer reseller, Water-cooler rental.\nBusiness Services: Firms that run the administrative side, e.g. Accountant, Lawyer, Insurance broker, Payroll bureau, Business bank, Web host.\nCreative & IT Services: Freelancers and small agencies for design, branding, content or technology work, e.g. Web builder, Brand identity house, Photographer, IT support, Copywriter.\nProperty, Vehicles & Facilities: Owners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor.\nTechnical Support: Outsourced technicians who maintain, repair and install the company's assets, e.g. Electrical engineer, Plumber, Boiler fitter, Network cabling. An installation is linked to the asset it installs.",
    "groups": [
     {
      "group": "app",
      "points": [
+      "You pay them a price for goods or work: by the hour, day, job or item. A freelancer you pay for work is a supplier.",
       "Goods & Equipment: Sellers of furniture, devices and consumables for the company, e.g. Furniture dealer, Stationery merchant, Computer reseller, Water-cooler rental.",
       "Business Services: Firms that run the administrative side, e.g. Accountant, Lawyer, Insurance broker, Payroll bureau, Business bank, Web host.",
       "Creative & IT Services: Freelancers and small agencies for design, branding, content or technology work, e.g. Web builder, Brand identity house, Photographer, IT support, Copywriter.",
@@ -7991,79 +7598,15 @@
      ]
     }
    ],
-   "lines": 37,
-   "points": 5,
-   "w": 360,
-   "chars": 860,
-   "scenes": [
-    "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)"
-   ]
-  },
-  {
-   "label": "Suppliers",
-   "place": "tile dialog",
-   "text": "Producers & Wholesalers: Producers and wholesalers that sell the materials and parts in the product, e.g. Wool mill, Box maker, Fabric importer, Flour miller.\nContractors & Advisers: Outsourced specialists who do part of an offering's job or guide it, e.g. Dye works, Freelance developer, Product-safety adviser, Electrician.\nAgencies & Influencers: Firms and creators paid to spread the word, e.g. Marketing agency, Instagram creator, Poster press, Podcast sponsor.\nVenues & Organisers: Hosts of the places and events where you sell, e.g. Fair organiser, Exhibition hall, Show promoter.\nLandlords, Leasing & Warehouses: Owners of premises used for making or storing stock, and lessors of vehicles, e.g. Estate owner, Depot firm, Chilled-storage outfit, Van leasing specialist.\nPlatforms & Payments: Intermediaries between you and the customer who charge a fee, e.g. Online marketplace, Payment processor, App store, Reservation portal.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Producers & Wholesalers: Producers and wholesalers that sell the materials and parts in the product, e.g. Wool mill, Box maker, Fabric importer, Flour miller.",
-      "Contractors & Advisers: Outsourced specialists who do part of an offering's job or guide it, e.g. Dye works, Freelance developer, Product-safety adviser, Electrician.",
-      "Agencies & Influencers: Firms and creators paid to spread the word, e.g. Marketing agency, Instagram creator, Poster press, Podcast sponsor.",
-      "Venues & Organisers: Hosts of the places and events where you sell, e.g. Fair organiser, Exhibition hall, Show promoter.",
-      "Landlords, Leasing & Warehouses: Owners of premises used for making or storing stock, and lessors of vehicles, e.g. Estate owner, Depot firm, Chilled-storage outfit, Van leasing specialist.",
-      "Platforms & Payments: Intermediaries between you and the customer who charge a fee, e.g. Online marketplace, Payment processor, App store, Reservation portal."
-     ]
-    }
-   ],
-   "lines": 40,
+   "lines": 44,
    "points": 6,
    "w": 360,
-   "chars": 936,
+   "chars": 976,
    "scenes": [
     "Business System / Infrastructure / tile partners / card 2",
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope"
-   ]
-  },
-  {
-   "label": "Group",
-   "place": "floating card",
-   "text": "Firms that run the administrative side, e.g. Accountant, Lawyer, Insurance broker, Payroll bureau, Business bank, Web host.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Firms that run the administrative side, e.g. Accountant, Lawyer, Insurance broker, Payroll bureau, Business bank, Web host."
-     ]
-    }
-   ],
-   "lines": 6,
-   "points": 1,
-   "w": 360,
-   "chars": 123,
-   "scenes": [
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)"
-   ]
-  },
-  {
-   "label": "Group",
-   "place": "floating card",
-   "text": "Outsourced specialists who do part of an offering's job or guide it, e.g. Dye works, Freelance developer, Product-safety adviser, Electrician.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Outsourced specialists who do part of an offering's job or guide it, e.g. Dye works, Freelance developer, Product-safety adviser, Electrician."
-     ]
-    }
-   ],
-   "lines": 6,
-   "points": 1,
-   "w": 360,
-   "chars": 142,
-   "scenes": [
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope"
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant",
+    "Business System / Infrastructure / tile partners / card 2",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer"
    ]
   },
   {
@@ -8083,7 +7626,7 @@
    "w": 360,
    "chars": 138,
    "scenes": [
-    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope"
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer"
    ]
   },
   {
@@ -8146,31 +7689,6 @@
    "chars": 273,
    "scenes": [
     "Business System / Infrastructure / tile resources / card 1"
-   ]
-  },
-  {
-   "label": "Resources",
-   "place": "floating card",
-   "text": "Physical and digital resources the organisation needs to operate.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Physical and digital resources the organisation needs to operate."
-     ]
-    }
-   ],
-   "lines": 3,
-   "points": 1,
-   "w": 360,
-   "chars": 65,
-   "scenes": [
-    "Business System / Infrastructure / tile resources / card 1 / Resource 1: Coworking Space",
-    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
-    "Business System / Infrastructure / tile resources / card 3 / Resource 1: Laptop stand",
-    "Business System / Infrastructure / tile resources / card 4 / Resource 1: Laptop",
-    "Business System / Infrastructure / tile resources / card 7",
-    "Business System / Infrastructure / tile resources / card 9"
    ]
   },
   {
@@ -8264,21 +7782,24 @@
   {
    "label": "Group",
    "place": "floating card",
-   "text": "Owners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor.",
+   "text": "You pay them a price for goods or work: by the hour, day, job or item. A freelancer you pay for work is a supplier.\nOwners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor.",
    "groups": [
     {
      "group": "app",
      "points": [
+      "You pay them a price for goods or work: by the hour, day, job or item. A freelancer you pay for work is a supplier.",
       "Owners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor."
      ]
     }
    ],
-   "lines": 6,
-   "points": 1,
+   "lines": 11,
+   "points": 2,
    "w": 360,
-   "chars": 119,
+   "chars": 235,
    "scenes": [
     "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Developer",
     "Business System / Infrastructure / tile overview / card 1",
     "Business System / Infrastructure / tile overview / card 2",
     "Business System / Infrastructure / tile overview / card 3"
@@ -8495,65 +8016,6 @@
    ]
   },
   {
-   "label": "Hours a month they can give",
-   "place": "floating card",
-   "text": "The hours they can give to delivering Offerings a month. Their part of each sale, on the Delivery card, is counted against them from their start date, and their hours share the running costs with the founders'.\n\nLeave out an apprentice's off-the-job training: paid working time, at least 187 hours over an apprenticeship, that delivers no sales. Their holidays go under Time Off, below.\n\nBased on: the apprenticeship off-the-job training guidance (Department for Education, 2025).",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The hours they can give to delivering Offerings a month. Their part of each sale, on the Delivery card, is counted against them from their start date, and their hours share the running costs with the founders'."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Leave out an apprentice's off-the-job training: paid working time, at least 187 hours over an apprenticeship, that delivers no sales. Their holidays go under Time Off, below."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Based on: the apprenticeship off-the-job training guidance (Department for Education, 2025)."
-     ]
-    }
-   ],
-   "lines": 21,
-   "points": 3,
-   "w": 360,
-   "chars": 480,
-   "scenes": [
-    "Business System / Infrastructure / tile resources / card 7"
-   ]
-  },
-  {
-   "label": "Weeks Off",
-   "place": "floating card",
-   "text": "The weeks a year they are away from work, public holidays included. They come out of their working hours before anything else.\nNo federal law requires paid vacation or paid public holidays: they are agreed with each employee.\nSource: (U.S. Department of Labor, 2026)",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The weeks a year they are away from work, public holidays included. They come out of their working hours before anything else.",
-      "No federal law requires paid vacation or paid public holidays: they are agreed with each employee."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Source: (U.S. Department of Labor, 2026)"
-     ]
-    }
-   ],
-   "lines": 15,
-   "points": 3,
-   "w": 360,
-   "chars": 266,
-   "scenes": [
-    "Business System / Infrastructure / tile resources / card 7"
-   ]
-  },
-  {
    "label": "Documents & Rights",
    "place": "tile dialog",
    "text": "Insurances: Policies that cover the company's liability, premises and people, e.g. Public liability, Cyber, Key person, Directors and officers.\nLicences: Paid permissions: the right to use another's work and permits from authorities, e.g. Stock photo licence, Typeface rights, Image library, Staff parking permit.\nCertificates: Certificates and inspections of the premises and the team, e.g. Gas safety certificate, Fire-risk assessment, First-aid award, Energy rating.\nTickets & Trip Costs: The fares and stops of trips that serve the whole company, e.g. Conference train fare, Hotel for a seminar, Airport taxi, Car park.",
@@ -8595,6 +8057,41 @@
    "chars": 246,
    "scenes": [
     "Business System / Infrastructure / tile resources / card 9"
+   ]
+  },
+  {
+   "label": "Working Hours",
+   "place": "floating card",
+   "text": "The hours a month they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.\nFederal paid leave: none in law. No federal law requires paid vacation or paid public holidays: they are agreed with each employee. For information: it is not taken out of the hours.\n\nAdd an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.\n\nSource: (U.S. Department of Labor, 2026)\nBased on: the apprenticeship off-the-job training guidance (Department for Education, 2025).",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The hours a month they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.",
+      "Federal paid leave: none in law. No federal law requires paid vacation or paid public holidays: they are agreed with each employee. For information: it is not taken out of the hours."
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "Add an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales."
+     ]
+    },
+    {
+     "group": "references",
+     "points": [
+      "Source: (U.S. Department of Labor, 2026)",
+      "Based on: the apprenticeship off-the-job training guidance (Department for Education, 2025)."
+     ]
+    }
+   ],
+   "lines": 28,
+   "points": 5,
+   "w": 360,
+   "chars": 640,
+   "scenes": [
+    "Business System / Infrastructure / tile resources / card 9",
+    "Business System / Infrastructure / tile resources / card 7"
    ]
   },
   {
@@ -8672,7 +8169,7 @@
      ]
     }
    ],
-   "lines": 13,
+   "lines": 14,
    "points": 3,
    "w": 360,
    "chars": 299,
@@ -9265,11 +8762,7 @@
    "w": 360,
    "chars": 251,
    "scenes": [
-    "Identity System / main / tile legal-entity-registrations",
-    "Identity System / main / tile legal-entity-registrations / card 1",
-    "Identity System / main / tile legal-entity-registrations / card 1 / Requirement 1: Assumed Name",
-    "Identity System / main / tile legal-entity-registrations / card 2",
-    "Identity System / main / tile legal-entity-registrations / card 2 / Expense 1: Assumed Name filing"
+    "Identity System / main / tile legal-entity-registrations"
    ]
   },
   {
@@ -9594,6 +9087,26 @@
    "points": 1,
    "w": 360,
    "chars": 89,
+   "scenes": [
+    "Identity System / main / tile organization"
+   ]
+  },
+  {
+   "label": "Public Holidays",
+   "place": "tile dialog",
+   "text": "The public holidays the organisation keeps, read from its place: the nation, state or region from the postcode in the address, or the state or province chosen above.",
+   "groups": [
+    {
+     "group": "before",
+     "points": [
+      "The public holidays the organisation keeps, read from its place: the nation, state or region from the postcode in the address, or the state or province chosen above."
+     ]
+    }
+   ],
+   "lines": 7,
+   "points": 1,
+   "w": 360,
+   "chars": 165,
    "scenes": [
     "Identity System / main / tile organization"
    ]
@@ -9973,7 +9486,7 @@
      ]
     }
    ],
-   "lines": 17,
+   "lines": 19,
    "points": 3,
    "w": 360,
    "chars": 344,
@@ -10100,7 +9613,7 @@
      ]
     }
    ],
-   "lines": 34,
+   "lines": 35,
    "points": 3,
    "w": 360,
    "chars": 829,
@@ -10229,7 +9742,7 @@
      ]
     }
    ],
-   "lines": 8,
+   "lines": 10,
    "points": 1,
    "w": 360,
    "chars": 231,

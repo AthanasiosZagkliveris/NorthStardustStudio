@@ -2743,7 +2743,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, .org-
 
     /* (A link symbol hangs out into the label's column, as on the desktop, so that a linked dropdown starts at the same x as every other control.) */
 
-        :is(.floating-card-host, .section-tile-overlay) .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+        :is(.floating-card-host, .section-tile-overlay) .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units, .business-capability-row-spacer-hours)) {
 
         margin-left: calc(-1 * var(--link-slot));
 
@@ -2774,7 +2774,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, .org-
 
     /* (Beside a label that carries its own tick (Resources) the label takes its column's room: the link symbol stands after it, before the list.) */
 
-        :is(.floating-card-host, .section-tile-overlay) .business-field-side:has(> .business-foundation-label-info > .business-foundation-tick-inline) .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+        :is(.floating-card-host, .section-tile-overlay) .business-field-side:has(> .business-foundation-label-info > .business-foundation-tick-inline) .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units, .business-capability-row-spacer-hours)) {
 
         margin-left: 0;
 
