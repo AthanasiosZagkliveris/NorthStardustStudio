@@ -3,6 +3,7 @@
  * Split out of AnswerUtils.ts (still importable from there).
  */
 import { asDatesAway } from "../capability/datesAway.ts";
+import { asTasks } from "../capability/tasks.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { asObject, asText, randomId } from "./Readers.ts";
 import { type FounderPeriod, asDeliveryMap, asFounderPeriod, asHoursPeriod } from "../DemandCapacity.ts";
@@ -956,6 +957,7 @@ function asBusinessResourceSlot(
         hoursAvailable: businessDecimalText(asText(slot.hoursAvailable)),
         // (A saved Weeks Off is left behind: Staff cards hold none since 2026-12-16, the law's paid leave being information only (Questions 19 s4.21).)
         ...(Array.isArray(slot.datesAway) && slot.datesAway.length ? { datesAway: asDatesAway(slot.datesAway) } : {}),
+        ...(Array.isArray(slot.tasks) && slot.tasks.length ? { tasks: asTasks(slot.tasks) } : {}),
         ...(["yes", "no"].includes(asText(slot.family)) ? { family: asText(slot.family) as "yes" | "no" } : {}),
         description: withEarlier(withEarlier(moved
             ? ("Quantity: " + quantity.replace(/\.$/, "") + ". " + description).trim()
@@ -1326,6 +1328,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
                     // (A saved Working Hours, Weeks Off, Delivery Hours or the older percent is dropped: a founder's month is the hours their work takes;
                     // Questions 19 s4.19.)
                     ...(Array.isArray(founder.datesAway) && founder.datesAway.length ? { datesAway: asDatesAway(founder.datesAway) } : {}),
+                    ...(Array.isArray(founder.tasks) && founder.tasks.length ? { tasks: asTasks(founder.tasks) } : {}),
                     startDate: isoDateText(founder.startDate),
                     extras: asBusinessExtras(founder.extras)
                 };
@@ -1473,6 +1476,7 @@ export function withLegalEntityFounders(
             salary: match?.salary ?? "",
             period: match?.period ?? "",
             ...(match?.datesAway?.length ? { datesAway: match.datesAway } : {}),
+            ...(match?.tasks?.length ? { tasks: match.tasks } : {}),
             startDate: match?.startDate ?? "",
             extras: match?.extras ?? {}
         };

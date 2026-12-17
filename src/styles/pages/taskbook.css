@@ -1,0 +1,56 @@
+/* ==========================================================
+   THE TASKBOOK (Taskbook.tsx; Workbook spec, "The section: Taskbook";
+   owner, 2026-12-17): the Workbook's section of each person's tasks
+   and leave. Its tabs are the Business Documents' (TabList), its
+   rows the Payment Plan's milestone rows (MilestoneRows), its cells
+   the Systems' cells (06-brand.css, cell-focus.css). What is its
+   own: a card a person, on the Workbook's hue, 12px apart.
+========================================================== */
+
+/* (The cards under the tabs, 12px apart and 12px under the tabs' rule.) */
+.taskbook .taskbook-page{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+
+    padding-top:var(--gap-12);
+
+}
+
+/* A PERSON'S CARD: the card frame (its 12px room, its title band), edged and grounded as the Workbook's rows, in the Workbook's own hue; its x column is a
+   row's (the rows' x stands on the content's edge: DatesAway, TaskRows). */
+.taskbook .taskbook-card{
+
+    --capability-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
+    --card-x-column:44px;
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+
+    border:1px solid var(--box-border);
+    border-radius:var(--radius-lg);
+
+    background-color:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) 35%, var(--bg-surface));
+
+}
+
+/* (The person's name: a card's title, the card and band size.) */
+.taskbook .taskbook-card-name{
+
+    margin:0;
+
+    font-size:var(--font-item);
+    font-weight:600;
+
+}
+
+/* (The rows stand in one column, 12px apart, as a card's fields.) */
+.taskbook .taskbook-rows{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+
+}

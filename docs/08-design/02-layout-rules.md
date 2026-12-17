@@ -340,8 +340,8 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
 - **Cells paired in one step** (owner, 2026-12-11: "Make the cells equal size"): a picker and the number cells it governs, or two cells the owner set side by side as one pair, take one width step, the closed set's smallest that holds both: a Customer Source's Estimated picker and its counts of the Code step take the Date step (160px, which holds "Enter a figure"); a founder's Salary and Frequency take the Code step (128px, which holds "Annually"). The pair is named on its cells (`cellStep`, `stepShared` on `NumberCell` and `OptionPicker`); a percent cell keeps its XS step. Checked by the rule table's `paired-cells-one-width`.
 - **Milestones** (a Payment Plan's and a Funding Source's) are one part, `MilestoneRows`, on the Payment Plan's columns: the order number and the name with
   its "+" or x in the card's x column, then the amount, the percent (empty for funding) and the date.
-  A **Dates Away** row (holidays 4) is one too: its Kind's dropdown in the name's place, then its From and To on the last two columns, each the Date step
-  (on an upright phone, half the row each).
+  A **Leave** row (holidays 4; in the Workbook's Taskbook since 2026-12-17) is one too: its Kind's dropdown in the name's place, then its From and To on the last two columns, each the Date step
+  (on an upright phone, half the row each). A **Task** row (the Taskbook) is one as well: its name in the name's place, then its Due date (the Date step) and its Done tick.
 - **A table card with no x** (a Relationship Type's stages) runs on to its own padding: that edge is a line too.
 - **A Relationship's stages** (owner, 2026-12-11: "Remove the word Stages from these cards, and adjust the headings/titles and the column spacing
   (Customer's Relationship)"): the heads are Journey, Goals and Approach, and the Channels & Journey view choice is Channels / Journey. The Journey

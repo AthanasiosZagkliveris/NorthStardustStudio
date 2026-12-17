@@ -348,7 +348,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--tooltip-text` | Tooltip | #ffffff | #16191c | #fbf5ea | 4 | 2 |
 | `--tooltip-border` | Tooltip | #1d2431 | #ffffff | #3b2f25 | 4 | 2 |
 | `--tooltip-shadow` | Tooltip | 0 4px 14px rgba(17, 24, 39, 0.28) | 0 6px 18px rgba(0, 0, 0, 0.7) | 0 4px 14px rgba(59, 47, 37, 0.32) | 3 |  |
-| `--bg-surface` | Tooltip | #ffffff | #1a1d21 | #fbf5ea | 41 | 2, 8 |
+| `--bg-surface` | Tooltip | #ffffff | #1a1d21 | #fbf5ea | 42 | 2, 8 |
 | `--bg-table` | Tooltip | #d9dbde | #2f3338 | #d2c9bb | 1 |  |
 | `--bg-table-head` | Tooltip | #eff0f1 | #3f4348 | #e3d9cb | 3 |  |
 | `--bg-total` | Tooltip | #eff0f1 | #2f3338 | #f1e4d4 | 2 |  |
@@ -410,9 +410,9 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-bg-ground-alt` | Card-tint family | hue 62% 95% | hue 28% 17.8% | hue 62% 95% | 1 | 3 |
 | `--theme-bg-hover` | Card-tint family | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 8 | 3 |
 | `--theme-bg-ink` | Card-tint family | hue 28% 34% | hue 28% 34% | hue 24% 33% | 7 | 3, 4 |
-| `--theme-bg-inner` | Card-tint family | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 23 | 2, 3 |
+| `--theme-bg-inner` | Card-tint family | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 24 | 2, 3 |
 | `--theme-bg-wash` | Card-tint family | hue 62% 98% | hue 28% 16.1% | hue 62% 98% | 2 | 2, 3 |
-| `--theme-line-accent` | Card-tint family | hue 45% 34% | hue 40% 67.6% | hue 34% 34% | 17 | 2, 5 |
+| `--theme-line-accent` | Card-tint family | hue 45% 34% | hue 40% 67.6% | hue 34% 34% | 18 | 2, 5 |
 | `--theme-line-accent-deeper` | Card-tint family | hue 45% 26% | hue 40% 72.4% | hue 34% 26% | 1 |  |
 | `--theme-line-bar-open` | Card-tint family | hue 62% 20% | hue 40% 76% | hue 40% 24% | 1 |  |
 | `--theme-line-edge` | Card-tint family | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 21 | 3 |
@@ -703,6 +703,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `pages/library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `pages/review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
 | `pages/system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
+| `pages/taskbook.css` | `--bg-surface`, `--theme-bg-inner`, `--theme-line-accent` |
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
@@ -724,5 +725,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
+**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->

@@ -1,5 +1,6 @@
 import { publicHolidaysBetween } from "../legal/PublicHolidays.ts";
 import { DATE_AWAY_KINDS, type DateAwayValue } from "../capability/datesAway.ts";
+import type { TaskValue } from "../capability/tasks.ts";
 
 const nextDay = (iso: string) => new Date(Date.parse(iso + "T00:00:00Z") + 86_400_000).toISOString().slice(0, 10);
 import {
@@ -26,11 +27,13 @@ export type CardDateKind =
     | "activity-end"
     | "founder-start"
     | "public-holiday"
-    | "date-away";
+    | "date-away"
+    | "task";
 
 /** The kinds, in the order the funnel lists them, each with the words it is known by and whether it is among the recommended ones. */
 export const CARD_DATE_KINDS: readonly { id: CardDateKind; label: string; recommended: boolean }[] = [
     { id: "key-date", label: "Key dates", recommended: true },
+    { id: "task", label: "Tasks", recommended: true },
     { id: "warranty", label: "Warranty ends", recommended: true },
     { id: "payment", label: "Payment due", recommended: true },
     { id: "end", label: "Contract or supply ends", recommended: true },
@@ -40,7 +43,7 @@ export const CARD_DATE_KINDS: readonly { id: CardDateKind; label: string; recomm
     { id: "activity-start", label: "Activity starts", recommended: false },
     { id: "founder-start", label: "Founder starts", recommended: false },
     { id: "public-holiday", label: "Public holidays", recommended: true },
-    { id: "date-away", label: "Dates away", recommended: true }
+    { id: "date-away", label: "Leave", recommended: true }
 ];
 
 export interface CardDate {
@@ -58,6 +61,8 @@ export interface CardDate {
     /** The card that holds the date (its id), and the field of the card the date is in (the end of its key: "end-date"); a link opens them (Design 2 s10). */
     card?: string;
     field?: string;
+    /** A task's or a day of leave's row in the Workbook's Taskbook, where its link lands (the Taskbook, T4): the tab and the row's id; `card` is the person. */
+    taskbook?: { tab: "tasks" | "leave"; row: string };
 }
 
 /** The field of a card each kind of date is in. */
@@ -69,8 +74,7 @@ const FIELD_OF: Partial<Record<CardDateKind, string>> = {
     payment: "payment-plan",
     "activity-start": "start-date",
     "activity-end": "end-date",
-    "founder-start": "start-date",
-    "date-away": "dates-away"
+    "founder-start": "start-date"
 };
 
 const named = (name: string, fallback: string) => name.trim() || fallback;
@@ -176,16 +180,26 @@ export function capabilityCardDates(capability: BusinessCapabilityValue, legalEx
         add(founder.id, founder.startDate, "founder-start", "Founder", named(founder.name, "Founder"), "Starts");
     }
 
-    // (DATES AWAY (holidays 4; Questions 19 s4.17): each row's days, From to To, every kind -- Sick, Parental, Training and Other stand here alone.)
+    // (LEAVE (holidays 4; Questions 19 s4.17; kept in the Workbook's Taskbook since 2026-12-17): each row's days, From to To, every kind -- Sick, Parental,
+    // Training and Other stand here alone. Its link opens the person's Leave in the Taskbook.)
     const away = (id: string, noun: string, name: string, rows: readonly DateAwayValue[] | undefined) => (rows ?? []).forEach(row => {
-        const label = "Away (" + (DATE_AWAY_KINDS.find(entry => entry.id === row.kind)?.label ?? "Holiday") + ")";
+        const label = "Leave (" + (DATE_AWAY_KINDS.find(entry => entry.id === row.kind)?.label ?? "Holiday") + ")";
         const last = row.to && row.to >= row.from ? row.to : row.from;
         for (let day = row.from, guard = 0; day && day <= last && guard < 366; day = nextDay(day), guard++) {
-            dates.push({ key: id + ":date-away:" + row.id + ":" + day, date: day, kind: "date-away", noun, name, label, card: id, field: FIELD_OF["date-away"] });
+            dates.push({ key: id + ":date-away:" + row.id + ":" + day, date: day, kind: "date-away", noun, name, label, card: id, taskbook: { tab: "leave", row: row.id } });
+        }
+    });
+    // (TASKS (the Taskbook, T4): each on its Due day, "Task" or "Task done", then whose and the task ("Maya Chen: Order the linen yarn"); its link opens the
+    // row in the Taskbook.)
+    const tasksOf = (id: string, noun: string, person: string, rows: readonly TaskValue[] | undefined) => (rows ?? []).forEach(row => {
+        if (row.due) {
+            dates.push({ key: id + ":task:" + row.id, date: row.due, kind: "task", noun, name: person + ": " + named(row.name, "Unnamed task"), label: row.done ? "Task done" : "Task", card: id, taskbook: { tab: "tasks", row: row.id } });
         }
     });
     capability.founders.forEach(founder => away(founder.id, "Founder", named(founder.name, "Founder"), founder.datesAway));
     resources.forEach(slot => away(slot.id, "Resource", named(slot.name, "Unnamed resource"), slot.datesAway));
+    capability.founders.forEach(founder => tasksOf(founder.id, "Founder", named(founder.name, "Founder"), founder.tasks));
+    resources.forEach(slot => tasksOf(slot.id, "Resource", named(slot.name, "Unnamed resource"), slot.tasks));
 
     for (const expense of legalExpenses) {
         add(expense.id, expense.date, "legal-expense", "Expense", named(expense.name, "Unnamed expense"), "Fee due");
