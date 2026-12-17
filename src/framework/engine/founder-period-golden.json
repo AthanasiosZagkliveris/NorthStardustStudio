@@ -2,9 +2,9 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £2,034 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Yarns, samples and photography; Weaving tutor |\n| Oliver Grant |  | £2,034 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; Website, fairs, stockists and market days; Courier – DPD Local; Courier – Royal Mail |\n| Priya Shah |  | £2,034 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Payroll and HR for the studio weaver; Studio admin and loom repairs; Set up repair service; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Finisher – FlameGuard; Card fees – Shopify Payments; Card fees – SumUp |\n\n",
     "forecast": "1ec3013d6b9182:15019",
-    "plan": "1da61c51b37722:151380",
-    "exported": "1115dc45fc8125:53922",
-    "planSettings": "1c0fa89b695eab:151376",
+    "plan": "12e766d1ed3f86:151206",
+    "exported": "1d11205a6349c:53749",
+    "planSettings": "1ba3e3d516c358:151202",
     "forecastSettings": "120e4b90fc1ae2:16376"
   },
   "quillfield": {
@@ -2254,7 +2254,7 @@
       0,
       0
     ],
-    "planShape": "895bc92d36b25:147999",
+    "planShape": "49e0381041184:147830",
     "planNumbers": [
       64,
       2,
@@ -2511,10 +2511,6 @@
       12,
       2027,
       12,
-      2025,
-      8,
-      6,
-      22,
       30,
       3,
       7,
@@ -15664,7 +15660,7 @@
       4,
       5
     ],
-    "exportedShape": "10087863ad89e3:52575",
+    "exportedShape": "176337377e9c91:52406",
     "exportedNumbers": [
       3,
       1,
@@ -16012,7 +16008,7 @@
       3,
       2,
       8,
-      3,
+      12,
       2027,
       0.4,
       0.1,
@@ -16113,10 +16109,6 @@
       12,
       2027,
       12,
-      2025,
-      8,
-      6,
-      22,
       30,
       3,
       5,
