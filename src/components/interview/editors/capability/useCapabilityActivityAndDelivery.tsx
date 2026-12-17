@@ -18,7 +18,9 @@ import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove,
 import { activityHoursByOffering, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
-import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { chargedFeeFor } from "../../../../framework/engine/financial/CalculatedLines.ts";
+import { createGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import DialogSectionBand from "../../tiles/DialogSectionBand.tsx";
@@ -47,7 +49,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { formatMoney, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { formatMoney, globalSettings, legalEntity, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -903,7 +905,9 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             ...capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && isCostingStatus(card.status))
                 .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, purchase: isPurchaseGroup(card.group), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true })),
             ...[...capability.offering.professionals, ...capability.offering.providers].filter(card => card.offeringIds.includes(offeringId))
-                .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, quantity: card.quantity, multiply: partnerHasQuantity(supplierConnections(capability, card.id), card.cost), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true }))
+                .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, quantity: card.quantity, multiply: partnerHasQuantity(supplierConnections(capability, card.id), card.cost), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true,
+                    // (A fee as the forecast charges it: the Channel Fee Table's rate and fixed fee an order, where its name takes a row.)
+                    charged: card.cost.frequency === "percent-revenue" ? chargedFeeFor(card.name, globalSettings ?? createGlobalSettings(), asLegalEntityValue(legalEntity).organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes") ?? undefined : undefined }))
         ]).map(use => saleUseText(use, formatMoney));
         const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
         const limits = offeringLimits(

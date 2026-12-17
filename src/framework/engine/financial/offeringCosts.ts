@@ -94,6 +94,8 @@ interface SaleUse {
     /** The amount, or for a share of the price its percent. */
     amount: number;
     per: "sale" | "order" | "project" | "percent";
+    /** A share of the price's fixed fee an order, as the Channel Fee Table charges it (Shopify Payments' 25p): 0 or absent where none. */
+    perOrder?: number;
 }
 
 /** A card linked to the Offering, as "One sale uses" reads it. */
@@ -109,6 +111,8 @@ interface SaleCard {
     purchase?: boolean;
     /** A Per project card with a Start date or a payment plan: a dated payment in the calendar (isProjectPayment), not a cost of each sale. */
     dated?: boolean;
+    /** A % of Rev card the Channel Fee Table charges (chargedFeeFor): the rate it charges, and its fixed fee an order. */
+    charged?: { percent: number; perOrder: number };
 }
 
 /**
@@ -127,7 +131,11 @@ export function oneSaleUses(cards: readonly SaleCard[]): SaleUse[] {
         const quantity = card.multiply ? parseDecimal(card.quantity ?? "") : null;
         const amount = Math.round(price * (quantity !== null && quantity > 0 ? quantity : 1) * 100) / 100;
         if (card.frequency === "percent-revenue") {
-            uses.push({ name: card.name.trim(), amount: price, per: "percent" });
+            // (THE FEE AS CHARGED (owner, 2026-12-17 06:59 UTC+2, the Shopify card's 25p an order): a fee the Channel Fee Table charges reads its rate and its
+            // fixed fee an order from there, as the forecast counts them, not only the rate typed on the card.)
+            uses.push(card.charged
+                ? { name: card.name.trim(), amount: card.charged.percent, per: "percent", ...(card.charged.perOrder > 0 ? { perOrder: card.charged.perOrder } : {}) }
+                : { name: card.name.trim(), amount: price, per: "percent" });
         } else if (card.frequency === "per-order" || (card.frequency === "per-unit" && card.unit.trim() === "order")) {
             uses.push({ name: card.name.trim(), amount, per: "order" });
         } else if (card.frequency === "per-unit") {
@@ -139,8 +147,8 @@ export function oneSaleUses(cards: readonly SaleCard[]): SaleUse[] {
     return uses.sort((a, b) => (a.per === "percent" ? 1 : 0) - (b.per === "percent" ? 1 : 0) || b.amount - a.amount);
 }
 
-/** One use as a short phrase: "Yarn £26.00", "DPD Local £7.50 an order", "Shopify Payments 2% of the price". */
+/** One use as a short phrase: "Yarn £26.00", "DPD Local £7.50 an order", "Shopify Payments 2.5% of the price and £0.25 an order". */
 export function saleUseText(use: SaleUse, format: (amount: number) => string): string {
-    return use.per === "percent" ? use.name + " " + use.amount + "% of the price"
+    return use.per === "percent" ? use.name + " " + use.amount + "% of the price" + (use.perOrder ? " and " + format(use.perOrder) + " an order" : "")
         : use.name + " " + format(use.amount) + (use.per === "order" ? " an order" : use.per === "project" ? " a project" : "");
 }
