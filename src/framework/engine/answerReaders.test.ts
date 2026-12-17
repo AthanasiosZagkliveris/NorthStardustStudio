@@ -47,9 +47,9 @@ describe("the Offering's readers", () => {
     it("puts Local delivery first in O20 for customers working at home", () => {
         expect(ids(offeringOptionsWith("o20", { type: "Product", workenv: "remote" }))[0]).toBe("local");
     });
-    it("says the Support promise from O16, none with No set time", () => {
-        expect(supportPromise({ o16: ["oneday"] })).toBe("Support promise: you reply within one working day.");
-        expect(supportPromise({ o16: ["none"] })).toBeNull();
+    it("says the Support promise from the Segment's reply time, none with No set time", () => {
+        expect(supportPromise({ reply: ["oneday"] })).toBe("Support promise: you reply within one working day.");
+        expect(supportPromise({ reply: ["none"] })).toBeNull();
     });
 });
 

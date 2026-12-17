@@ -201,18 +201,15 @@ const OFFERING_CODES = {
     o3t: ["O3b", "always (its own band, straight after O3)", "from O3: a subscription or retainer, monthly; a project, a deposit then the rest; one purchase, before they get it"],
     o4: ["O4", "always", "from the Segment's Differentiation (K14), then the buyer's outcome saved on Positioning before 2026-11-08, through the value crosswalk (up to three)"],
     o6: ["O6", "always", "from O1, the clearest way only (a physical item: Posted / shipped; a digital file: Sent automatically online; project work: Sent by you online; and so on)"],
-    o7: ["O7", "always"],
     o8: ["O8", "a Profile of the Segment ticked a worry in E3 other than Support"],
     o10: ["O10", "the Type is Service or Hybrid; ordered by O1 (an in-person service: Access to their home or site first; a live online session: Their time or attendance first)"],
     o14: ["O14", "always"],
     o15: ["O15", "always", "from O1: a digital file, an app / online tool or online access, Straight away"],
-    o16: ["O16", "always from Launching; held back while Planning (owner, 2026-11-08), its saved answer kept"],
-    o17: ["O17", "always from Launching; held back while Planning (owner, 2026-11-08), its saved answer kept", "None where O7 is None"],
+    o17: ["O17", "always from Launching; held back while Planning (owner, 2026-11-08), its saved answer kept; None of these stands alone (renamed \"What comes with it?\", in Purchase & Delivery, owner 2026-12-17)"],
     o18: ["O18", "always"],
     o20: ["O20", "O6 has Posted / shipped to them (owner, 2026-11-15 16:26); ends in Other, written in as a numbered list"],
     o21: ["O21", "O6 has Sent automatically online or Sent by you online; ends in Other, written in as a numbered list"],
     o22: ["O22", "O6 has In a live online session; ends in Other, written in as a numbered list"],
-    o23: ["O23", "always from Launching; held back while Planning, its saved answer kept (owner, 2026-11-16 16:31); Only when they get in touch stands alone; ends in Other, written in as a numbered list"],
     o24: ["O24", "a Product or a Hybrid that is a physical item, and only where the activity code does not say what it is (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2); None of these stands alone"]
 };
 const OFFERING_NOT_BUILT = [
@@ -222,8 +219,17 @@ const OFFERING_RETIRED = [
     ["O5", "Benefits (merged)", "O4 (merged 2026-10-26)"],
     ["O9", "What else is included", "the Content & Scope Notes, and O14"],
     ["O11", "What they spend on (Questions 2, 6.8)", "not asked: nothing would read it (kept as a thought)"],
-    ["O13", "What job does it do for them?", "the Profile's Functional need (Questions 13, section 10) and Functional Needs Addressed (retired 2026-11-07)"]
+    ["O13", "What job does it do for them?", "the Profile's Functional need (Questions 13, section 10) and Functional Needs Addressed (retired 2026-11-07)"],
+    ["O7", "What help do you give after they buy?", "the Segment's Support & Communication, 1 (where customers reach you for help; owner, 2026-12-17): the relationship types come from its ticks"],
+    ["O16", "How fast do you reply?", "the Segment's Support & Communication, 2, once for every Offering (the fastest saved reply moved there; owner, 2026-12-17)"],
+    ["O23", "How do you keep in touch after the sale?", "the Segment's Support & Communication, 3, once for every Offering (the saved ticks merged; owner, 2026-12-17)"]
 ];
+/** The Segment's questions asked once under its Offering tiles, in the Offerings dialog's last section, Support & Communication (box `support`; owner, 2026-12-17): listed under the Offering card. */
+const SEGMENT_ON_OFFERINGS = {
+    help: ["Support, 1", "always; the options follow the answers: Phone call, Text / SMS, Messaging apps, Email and Other always; social media and community where a Profile names a platform (C2, C3); live chat, contact form and help centre where they shop online; marketplace messages on a marketplace; video call for a live online Offering (O6) or a business Segment; in person for a shop or studio, or an Offering received in person or collected", "where an Offering's help after the sale (O7) was saved before 2026-12-17: Email for personal, dedicated or automatic help, Help centre / FAQ for guides"],
+    reply: ["Support, 2", "always from Launching; held back while Planning, its saved answer kept", "the fastest reply saved on the Segment's Offerings (O16) before 2026-12-17"],
+    keep: ["Support, 3", "always from Launching; held back while Planning, its saved answer kept; Only when they get in touch stands alone; ends in Other, written in as a numbered list", "the ticks saved on the Segment's Offerings (O23) before 2026-12-17, merged"]
+};
 
 /**
  * RESERVED CODES (B2, the owner's approved plan of 2026-11-18, §3; registered before they are built, so their codes are fixed): the Identity System's Purpose &
@@ -502,15 +508,14 @@ function rows(code) {
         const optionsOf = id => id === "o1"
             ? "Product: " + list(O.offeringOptions("o1", { type: "Product" })) + ". Service: " + list(O.offeringOptions("o1", { type: "Service" })) + ". Hybrid: both"
             : id === "o3" ? list(O.offeringOptions("o3", {})) + " (A project or contract first where the Segment pays by invoice)"
-                : id === "o8" ? "from the Profiles' E3 ticks (Support left out: O7 answers it): " + list(O.offeringOptions("o8", hybrid))
+                : id === "o8" ? "from the Profiles' E3 ticks (Support left out: the Segment's Support & Communication, 1, answers it): " + list(O.offeringOptions("o8", hybrid))
                     : id === "o4" ? list(O.offeringOptions("o4", {})) + " (the list of B1 and K8)"
-                        : id === "o7" ? list(O.offeringOptions("o7", {})) + " (None stands alone; It depends on the plan no longer offered since 2026-11-09, a saved one shown until unticked)"
                         : list(O.offeringOptions(id, {}));
         const notBuilt = OFFERING_NOT_BUILT.map(([code, label, asked]) => ({ code, id: "–", label, control: "none", max: "", asked, starts: "", status: "not built", owner: "Questions 16, " + code, unplaced: true }));
         cards.push({
             title: "Offering", where: "Business System, page 1, an Offering of a Segment", owner: "Questions 16",
             source: "`OFFERING_QUESTIONS` and `OFFERING_BOX_QUESTIONS` in `src/framework/engine/choices/OfferingQuestions.ts` (the options, `offeringOptions`); saved under `questions` on the Offering. Under the name the card asks the Type (Product, Service, Hybrid), and the Customer Benefit box opens with the Functional Needs Addressed (ticks of the Profiles' numbered tasks; owner, 2026-11-08), neither of them a coded question",
-            boxes: [...F.SUBSECTIONS.offerings.description, ...F.SUBSECTIONS.offerings.terms].map(part => ({
+            boxes: [...[...F.SUBSECTIONS.offerings.description, ...F.SUBSECTIONS.offerings.terms].map(part => ({
                 title: part.title,
                 questions: [...(O.OFFERING_BOX_QUESTIONS[part.id] ?? []).map(id => {
                     const question = O.OFFERING_QUESTIONS.find(entry => entry.id === id);
@@ -522,7 +527,16 @@ function rows(code) {
                         info: id === "o18" ? [...question.info, "(With the Organisation's country chosen, the second line is that country's rule, and its source ends the list, for example: " + O.offeringInfo("o18", { type: "Hybrid", country: "GB" }).slice(1, -2).join(" ") + ")"] : [...question.info]
                     };
                 }), ...(part.id === "requirements" ? notBuilt : [])]
-            })),
+            })), {
+                title: "Support & Communication (once per Segment, the Offerings dialog's last section)",
+                questions: Object.entries(SEGMENT_ON_OFFERINGS).map(([id, [code, asked, starts]]) => {
+                    const question = S.SEGMENT_QUESTIONS.find(entry => entry.id === id) ?? missing("Offering", id);
+                    return {
+                        code, id: "`" + id + "` on the Segment (`questions`)", label: question.label, control: control(question, question.options), max: question.max ?? "", asked, starts,
+                        status: "built", owner: "Questions 16, Support & Communication", options: list(question.options), info: [...(question.info ?? [])]
+                    };
+                })
+            }],
             retired: OFFERING_RETIRED.map(([code, was, by]) => ({ code, was, by, owner: code === "O13" ? "Questions 16, O13" : "Questions 16, Decided, and still to decide" }))
         });
     }

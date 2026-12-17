@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { asBusinessFoundationValue } from "../answers/AnswerBusinessFoundation";
 import { OUTCOME_IDS } from "../PositioningIds";
 import { offeringContextOf } from "../answers/EffectiveAnswers";
-import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, draftOffered, highestRated, offeringAnswerLines, offeringAsks, offeringChoose, offeringInfo, offeringOptions, offeringOptionsWith, offeringShown, valueMismatch, valuePropositionDraft, valuePropositionOpenItems } from "./OfferingQuestions";
+import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, draftOffered, highestRated, offeringAnswerLines, offeringAsks, offeringChoose, offeringInfo, offeringOptions, offeringShown, valueMismatch, valuePropositionDraft, valuePropositionOpenItems } from "./OfferingQuestions";
 import { offeringStartsById } from "../answers/EffectiveAnswers";
 import type { SegmentIdentity } from "../SegmentContext";
 
@@ -94,14 +94,14 @@ describe("the Value Proposition's draft and open items (Questions 15)", () => {
 });
 
 describe("no question asked twice (owner, 2026-11-07: \"avoid overlapping and repetition\")", () => {
-    it("asks the terms in O3, leaves the payment terms out of O10, and lets O7 answer the Support worry", () => {
+    it("asks the terms in O3, leaves the payment terms out of O10, and lets the Segment's ways to reach it for help answer the Support worry", () => {
         expect(offeringOptions("o10", { type: "Service" }).map(option => option.id)).toEqual(["access", "brief", "approval", "place", "equipment", "home", "attendance"]);
         expect(offeringOptions("o8", { type: "Service", worries: ["support-after-they-buy", "risk-or-security"] }).map(option => option.id)).toEqual(["risk-or-security"]);
         expect(offeringAsks("o8", { type: "Service", worries: ["support-after-they-buy"] })).toBe(false);
         const support = { ...segment, profiles: [{ ...segment.profiles[0], questions: { e3: ["support-after-they-buy"] } }] };
-        const kinds = (o7: string) => valuePropositionOpenItems(support, [{ o7: [o7] }]).filter(item => item.kind === "Worry left open").length;
-        expect(kinds("none")).toBe(1);
-        expect(kinds("guides")).toBe(0);
+        const kinds = (help: string[]) => valuePropositionOpenItems({ ...support, questions: { ...support.questions, help } }, [{}]).filter(item => item.kind === "Worry left open").length;
+        expect(kinds([])).toBe(1);
+        expect(kinds(["faq"])).toBe(0);
     });
 });
 
@@ -170,12 +170,14 @@ describe("O2, O3, O10 and O18 from the research (2026-11-08)", () => {
 
 /* Phase 5, P6 and P7 (owner, 2026-11-08): the boxes in the order of the card; the codes stay. */
 describe("the Offering's boxes", () => {
-    it("asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, then O15 in Purchase & Delivery", () => {
+    it("asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, O15, then O17 in Purchase & Delivery", () => {
         expect(OFFERING_BOX_QUESTIONS.function).toEqual(["o1", "o24"]);
         expect(OFFERING_BOX_QUESTIONS.benefit).toEqual(["o8", "o4"]);
         // (Owner, 2026-11-09: O3b is a band of its own, straight after O3's.)
         // (O6 and O20 before O15, which starts from them: 1.7, the second batch of the review; owner, 2026-11-18 00:46.)
-        expect(OFFERING_BOX_QUESTIONS.delivery).toEqual(["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15"]);
+        // (What comes with it (O17) last; the card has no Support & Communication since 2026-12-17: the Segment's, in the Offerings dialog.)
+        expect(OFFERING_BOX_QUESTIONS.delivery).toEqual(["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15", "o17"]);
+        expect(OFFERING_BOX_QUESTIONS.support).toBeUndefined();
     });
     it("asks O24 of a physical product only where the activity code does not say what it is; None of these stands alone (Questions 10, stage 4)", () => {
         expect(offeringAsks("o24", { type: "Product", country: "GB", activityCode: "13921" }, { o1: ["physical"] })).toBe(true);
@@ -186,22 +188,26 @@ describe("the Offering's boxes", () => {
         expect(offeringChoose("o24", ["none"], ["none", "food"])).toEqual(["food"]);
     });
     it("points O8's and O15's \"i\" where the other question stands now", () => {
-        expect(offeringInfo("o8", { type: "Service" }).join(" ")).toContain("in Support & Communication");
+        expect(offeringInfo("o8", { type: "Service" }).join(" ")).toContain("in the Offerings' Support & Communication");
         expect(offeringInfo("o8", { type: "Service" }).join(" ")).not.toContain("above");
         expect(offeringInfo("o15", { type: "Service" }).join(" ")).toContain("the question above");
     });
 });
 
-/* Phase 5, P5 (owner, 2026-11-08): O16 and O17 held back while Planning, their saved answers kept. */
-describe("O16 and O17 held back while Planning", () => {
-    it("are not asked while Planning (an empty stage too) and are from Launching; a saved answer stays readable", () => {
+/* Phase 5, P5 (owner, 2026-11-08): O17 held back while Planning, its saved answer kept (O16 the Segment's since 2026-12-17). */
+describe("O17 held back while Planning", () => {
+    it("is not asked while Planning (an empty stage too) and is from Launching; a saved answer stays readable", () => {
         for (const stage of ["plan", undefined]) {
-            expect(offeringAsks("o16", { type: "Service", stage })).toBe(false);
             expect(offeringAsks("o17", { type: "Service", stage })).toBe(false);
         }
-        expect(offeringAsks("o16", { type: "Service", stage: "launch" })).toBe(true);
         expect(offeringAsks("o17", { type: "Service", stage: "launch" })).toBe(true);
-        expect(offeringShown({ o16: ["sameday"], o17: ["updates"] }, { type: "Service", stage: "plan" })).toEqual(expect.objectContaining({ o16: ["sameday"], o17: ["updates"] }));
+        expect(offeringShown({ o17: ["updates"] }, { type: "Service", stage: "plan" })).toEqual(expect.objectContaining({ o17: ["updates"] }));
+    });
+    it("asks \"What comes with it?\" (owner, 2026-12-17), None standing alone", () => {
+        expect(OFFERING_QUESTIONS.find(question => question.id === "o17")?.label).toBe("What comes with it?");
+        expect(OFFERING_QUESTIONS.map(question => question.id)).not.toEqual(expect.arrayContaining(["o7"]));
+        expect(offeringChoose("o17", ["repairs"], ["repairs", "none"])).toEqual(["none"]);
+        expect(offeringChoose("o17", ["none"], ["none", "guarantee"])).toEqual(["guarantee"]);
     });
     it("names O17's repairs option \"Repairs / maintenance\", its id unchanged (owner, 2026-11-09)", () => {
         expect(offeringOptions("o17", { type: "Service", stage: "launch" }).find(option => option.id === "repairs")?.label).toBe("Repairs / maintenance");
@@ -228,38 +234,22 @@ describe("O18 between businesses and O3's order from the settled pay", () => {
     });
 });
 
-describe("O6 and O7 are ticks (2026-11-09: one Offering is often delivered several ways, and given several kinds of help)", () => {
-    it("asks both as ticks with no limit, and reads a saved single answer as one tick", () => {
-        for (const id of ["o6", "o7"]) {
-            const question = OFFERING_QUESTIONS.find(entry => entry.id === id)!;
-            expect(question.many).toBe(true);
-            expect(question.max).toBeUndefined();
-        }
-        expect(offeringShown({ o6: ["collect"], o7: ["guides"] }, { type: "Product" })).toMatchObject({ o6: ["collect"], o7: ["guides"] });
+describe("O6 is ticks (2026-11-09: one Offering is often delivered several ways)", () => {
+    it("asks it as ticks with no limit, and reads a saved single answer as one tick", () => {
+        const question = OFFERING_QUESTIONS.find(entry => entry.id === "o6")!;
+        expect(question.many).toBe(true);
+        expect(question.max).toBeUndefined();
+        expect(offeringShown({ o6: ["collect"] }, { type: "Product" })).toMatchObject({ o6: ["collect"] });
         expect(offeringShown({ o6: ["collect", "shipped"] }, { type: "Product" }).o6).toEqual(["collect", "shipped"]);
     });
 
-    it("lets None stand alone in O7, as in O17", () => {
-        expect(offeringChoose("o7", ["guides"], ["guides", "none"])).toEqual(["none"]);
-        expect(offeringChoose("o7", ["none"], ["none", "personal"])).toEqual(["personal"]);
-        expect(offeringChoose("o7", ["guides"], ["guides", "personal"])).toEqual(["guides", "personal"]);
-    });
-
-    it("no longer offers It depends on the plan, but keeps a saved one shown and printed until it is unticked", () => {
-        expect(offeringOptions("o7", { type: "Service" }).map(option => option.id)).not.toContain("plan");
-        expect(offeringOptionsWith("o7", { type: "Service" }, ["plan"]).map(option => option.id)).toContain("plan");
-        const shown = offeringShown({ o7: ["plan"] }, { type: "Service" });
-        expect(shown.o7).toEqual(["plan"]);
-        expect(offeringAnswerLines(shown, { type: "Service" })).toContainEqual({ label: "What help do you give after they buy?", value: "It depends on the plan" });
-    });
-
-    it("counts any help but None as answering the Support worry", () => {
+    it("no longer asks or prints the help after the sale (O7): the Segment's ways to reach it for help answer the Support worry (2026-12-17)", () => {
         const support = asBusinessFoundationValue({ segments: [{ id: "s", name: "S", profiles: [{ id: "p", name: "A", questions: { e3: ["support-after-they-buy"] } }], offerings: [{ id: "o", name: "O", category: "Service" }] }] }).segments[0];
-        const open = (o7: string[]) => valuePropositionOpenItems(support, [{ o7 }]).filter(item => item.kind === "Worry left open").length;
-        expect(open(["none"])).toBe(1);
-        expect(open(["guides", "personal"])).toBe(0);
-        expect(open(["plan"])).toBe(0);
-        // (O8 never offers Support: O7 answers it.)
+        const open = (help: string[]) => valuePropositionOpenItems({ ...support, questions: { help } }, [{}]).filter(item => item.kind === "Worry left open").length;
+        expect(open([])).toBe(1);
+        expect(open(["email", "faq"])).toBe(0);
+        expect(offeringAnswerLines(offeringShown({ o7: ["personal"] }, { type: "Service" }), { type: "Service" }).map(line => line.label)).not.toContain("What help do you give after they buy?");
+        // (O8 never offers Support: the ways to reach you answer it.)
         expect(offeringAsks("o8", { type: "Service", worries: ["support-after-they-buy"] })).toBe(false);
     });
 });
@@ -272,7 +262,7 @@ describe("O6's follow-ups", () => {
         expect(offeringAsks("o20", context, { o6: ["collect"] })).toBe(false);
         expect(offeringAsks("o21", context, { o6: ["byyou"] })).toBe(true);
         expect(offeringAsks("o22", context, { o6: ["live"] })).toBe(true);
-        expect(OFFERING_BOX_QUESTIONS.delivery.slice(-4, -1)).toEqual(["o20", "o21", "o22"]);
+        expect(OFFERING_BOX_QUESTIONS.delivery.slice(-5, -2)).toEqual(["o20", "o21", "o22"]);
         const shown = offeringShown({ o1: ["physical"], o20: ["courier", "other"], "o20-other": ["Bike courier"] }, context);
         expect(shown.o6).toEqual(["shipped"]);
         expect(shown.o20).toEqual(["courier", "other"]);

@@ -13,19 +13,19 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **The Type** (built): Product, Service or Hybrid. No "Other" (owner, 2026-11-04; built 2026-11-08: a saved "Other" still shows until it is changed). An Offering with no Type is an open item on the Review ("[Offering]: Type: not chosen yet.", 2026-11-09), as Infrastructure & Capability reads it (Questions 2, 11.7).
 - **Functional Needs Addressed** (built; since 2026-11-08 the first band of the Customer Benefit box, owner, P6): ticks of the Segment's Profiles' functional needs. **Built 2026-11-07** (owner: "Update the app"): one tick list, the Profiles' numbered functional items, ticked by each item's id (the same words on two Profiles are one tick, holding both ids), so editing an item's words keeps the tick; a tick saved as words is read as the item's id (`businessSegmentFunctionalItems`, `AnswerBusinessFoundation.ts`); the export and the Customer Engagement page match by id. The functional categories (L17) are read from the Profile, not ticked again here. O13 is retired (it was never built).
   - *A Segment with an end user (Questions 13, 2.4; owner, 2026-11-08):* the functional tasks are the end user's there, kept on the Profile with the same ids, so the ticks are unchanged; O8 reads the worries (E3), which are the buyer's.
-- **The six boxes, in two sections** (owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments"; built the same day; the two sections, owner, 2026-11-09): **Description** holds Function, Customer Benefit and Content & Scope; **Terms & Service** holds Purchase & Delivery, Support & Communication and Requirements & Conditions. Each section is a band with its title and its fold, the shared double rule between the two, as the Profile's sections (Questions 13). Each box is a band with its title and "i", then its questions, one band each, then an optional **Notes** (`OptionalNote`) for what no question says; the Notes open when they hold text. The two separate boxes of questions of earlier on 2026-11-07 are gone. The box's prompt is its "i".
+- **The six boxes, in two sections** (owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments"; built the same day; the two sections, owner, 2026-11-09): **Description** holds Function, Customer Benefit and Content & Scope; **Terms & Service** holds Purchase & Delivery and Requirements & Conditions (Support & Communication until 2026-12-17). Each section is a band with its title and its fold, the shared double rule between the two, as the Profile's sections (Questions 13). Each box is a band with its title and "i", then its questions, one band each, then an optional **Notes** (`OptionalNote`) for what no question says; the Notes open when they hold text. The two separate boxes of questions of earlier on 2026-11-07 are gone. The box's prompt is its "i".
   - **Function:** O1. Notes: what it is, by name (the Business Plan reads it).
   - **Customer Benefit:** the Functional Needs Addressed, then O8, then O4 (owner, 2026-11-08, P6: what it answers before what it does best). Notes: the benefit in the customers' words (the Business Plan reads it).
   - **Content & Scope:** O14. Notes: counts, inclusions and limits.
-  - **Purchase & Delivery:** O2 (owner, 2026-11-08, P7: whether it can be bought today opens the purchase); O3; O3b, "When do they pay?", a band of its own straight after O3's (owner, 2026-11-09: one question per band); O6, then its follow-ups O20 to O22 where asked (owner, 2026-11-15 16:26); then O15 (built; owner, 2026-11-18 00:46, the review's second batch, 1.7: how long until they have it starts from how it reaches them, so it comes after them; O15's "i" points above). Notes: packaging and the steps.
-  - **Support & Communication:** O7, O17, O23, O16. Notes: names and how often.
+  - **Purchase & Delivery:** O2 (owner, 2026-11-08, P7: whether it can be bought today opens the purchase); O3; O3b, "When do they pay?", a band of its own straight after O3's (owner, 2026-11-09: one question per band); O6, then its follow-ups O20 to O22 where asked (owner, 2026-11-15 16:26); then O15 (built; owner, 2026-11-18 00:46, the review's second batch, 1.7: how long until they have it starts from how it reaches them, so it comes after them; O15's "i" points above); then O17, what comes with it (owner, 2026-12-17). Notes: packaging, the steps and what comes with it.
+  - **Support & Communication** (until 2026-12-17: O7, O17, O23, O16, retired or moved): now the Segment's, asked once in the Offerings dialog (section "Support & Communication" below).
   - **Requirements & Conditions:** O10, O18. Notes: care instructions and standards.
   - Saved text of the boxes is kept: it is the Notes. A question no longer asked, or an option no longer offered, loses its answer; a starting value (O2, O4, O6) shows until that field is changed (another answer does not fix it), and the Business Plan, the export and the Value Proposition read it too (built 2026-11-08).
   - The Business Plan's Offerings table reads "What it does" from the Function Notes, else the form (O1), and "Customer benefit" from the Customer Benefit Notes, else what it does best (O4); the export prints every answer with its question.
 
 **Who it is about, where the buyer is Proxy (2026-11-09; `offeringWho`):** how it reaches them, how long until they have it and what they give you are the end user's: O6 "How do your end users receive it?", O15 "How long until your end users have it?", O10 "What do your end users need to give you?"; the terms are the buyer's: O3 "On what terms do your buyers pay for it?", O3b "When do your buyers pay?"; and what matters most is the buyer's, who chooses (owner, 2026-11-09, as K8): O4 "Which of what matters most to your buyers does it do best?". A Dual-Intent buyer uses it too, so the card keeps "your customers" and "they" there. The documents keep the words as written.
 
-**One term per subject (owner, 2026-11-08, P10):** the card says "your customers" for the customers everywhere (O2, O4, O6, O10, the "i" of O16 and O18), never "the customer" or a bare "customers"; the legal rules quoted in O18's "i" keep their own words ("a consumer").
+**One term per subject (owner, 2026-11-08, P10):** the card says "your customers" for the customers everywhere (O2, O4, O6, O10, the "i" of O18), never "the customer" or a bare "customers"; the legal rules quoted in O18's "i" keep their own words ("a consumer").
 
 **The rules of the card** are the Segment's (Questions 12):
 - A radio is one choice; ticks are several, with the limit shown.
@@ -34,7 +34,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - There is no "Not sure" option (owner, 2026-11-02).
 - A slash joins similar things and "or" joins different things. Spelling is UK English.
 
-**What the Offering shapes later.** O3 is the one place that says how customers pay over time; O6 and O7 propose Customer Engagement's channels; O1 and the Type decide the goods options of Sections 2 and 3 (Questions 2, 11.7).
+**What the Offering shapes later.** O3 is the one place that says how customers pay over time; O6 proposes Customer Engagement's channels, as the Segment's Support & Communication does at Support & Follow Up; O1 and the Type decide the goods options of Sections 2 and 3 (Questions 2, 11.7).
 
 ## Box. Function
 
@@ -61,14 +61,14 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 
 ### O8. Which of their worries does it answer?
 
-*The worry Support (after they buy) is not listed here (owner, 2026-11-07: "fix and optimise the cards, avoid overlapping and repetition"): O7, the help after the sale, answers it; any help but None counts as answering it on the Value Proposition. O8 is asked only when a Profile has another worry.*
+*The worry Support (after they buy) is not listed here (owner, 2026-11-07: "fix and optimise the cards, avoid overlapping and repetition"): the Segment's ways to reach you for help (Support & Communication, 1; O7, retired, until 2026-12-17) answer it; any tick counts as answering it on the Value Proposition. O8 is asked only when a Profile has another worry.*
 
 - **Control:** ticks, as many as apply.
 - **Asked when:** a Profile of the Segment has answered E3 (Questions 13).
 - **Options:** the worries ticked in the Segment's Profiles' E3 (the list L2), in the order of the list.
 - **The "i" says:**
   - The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.
-  - Support is answered by the help after they buy, in Support & Communication. (It said "above" until 2026-11-08: O7 stands in the box below.)
+  - Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication. (Until 2026-12-17 it pointed to O7, retired.)
 - **Connections:**
   - *Comes from:* the Profiles' E3.
   - *Read by (built, 2026-11-07):* the Value Proposition's open items (Questions 15).
@@ -277,46 +277,45 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **The "i" says:** The tool each live session runs on: each becomes a channel on Customer Engagement. · Tick Other to write another.
 - **Connections:** *Read by (built):* Online / Live › Zoom, Google Meet, Microsoft Teams, Live Stream (Questions 17).
 
-## Box. Support & Communication
+### O17. What comes with it?
 
-### O7. What help do you give after they buy?
-
-- **Control:** ticks, as many as apply, no limit; "None" stands alone, as in O17 (`offeringChoose`) (2026-11-09; a radio until then): an Offering often comes with guides and personal help both. A single answer saved before reads as one tick.
-- **Asked when:** always.
-- **Options:**
-  - None
-  - Guides & how-tos
-  - Automatic help, such as chat or emails
-  - Personal help when needed
-  - A dedicated person or team
-  - Other, written in as a numbered list (owner, 2026-11-16 19:18): each name a relationship type of its own on Customer Engagement (Questions 17)
-  - ("It depends on the plan" is no longer offered, 2026-11-09: with ticks, each kind of help given is ticked, and the plans are O14's Packages / tiers. A saved one stays shown, and printed, until it is unticked: `OFFERING_RETIRED`, `offeringOptionsWith`; it still answers the Support worry.)
-- **The "i" says:**
-  - The help that comes with it after the sale: tick each kind you give.
-  - None stands alone: ticking it clears the others.
-  - Tick Other to write another: each becomes a relationship type on Customer Engagement.
-- **Connections:**
-  - *Read by (built):* O8 and the Value Proposition's open item "Worry left open": any tick but None answers the Profiles' worry Support (after they buy), so O8 does not offer it. *Read by (built):* the relationship types (`autoRelationshipTypes`) and the Support & Follow Up channels on Customer Engagement (Questions 17). *Not built yet:* the Review against the Profiles' D2 (Questions 13): "wants to talk to a person" while the help is None or Guides & how-tos (rule 10). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
-
-### O17. What comes after the sale?
-
-*Added (owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments").* Box: Support & Communication, under O7.
+*Added (owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments").* Box: Purchase & Delivery, its last question (owner, 2026-12-17: the card's Support & Communication box went to the Segment, and what comes with it is part of what they buy; it was "What comes after the sale?" under O7 until then).
 - **Control:** ticks, as many as apply; "None" stands alone.
 - **Asked when:** always. **Held back while Planning (owner, 2026-11-08, P5):** not asked while the business stage is Planning (the stage from the Opening Date; no date is Planning), asked from Launching; a saved answer is kept, not removed (the settling keeps an answer held back only by the stage), and the documents still print it.
 - **Options** (L23): Guarantee / warranty; Repairs / maintenance; Updates; Training; Replacements / refills; None.
-- **Starts from O7 (2026-11-09):** O7 None starts None. A saved answer wins.
+- **Starts:** empty (it started None from O7 None until 2026-12-17). A saved answer wins.
 - **The "i" says:**
-  - What else comes with it after the sale; the help you give is the question above.
+  - What the customer also gets with it: a guarantee, repairs, updates, training or refills.
   - None stands alone: ticking it clears the others.
-- **Connections:** *Read by (built):* the Keep and Grow goals (`startGoals`) and, for repairs or replacements, the Repeat customers row of Sales Forecast (`demandSuggestions`, Questions 17); the export.
+- **Connections:** *Read by (built):* the Keep and Grow goals (`startGoals`) and, for repairs or replacements, the Repeat customers row of Sales Forecast (`demandSuggestions`, Questions 17); the export. *Not built:* the work and costs it brings (activities, a guarantee's cost): a separate proposal, not decided.
 
-### O23. How do you keep in touch after the sale?
+## Support & Communication (the Segment's, once in the Offerings dialog)
 
-- **Control:** ticks, as many as apply; "Only when they get in touch" stands alone; ends in Other, written in as a numbered list. **Asked when:** from Launching, held back while Planning (its saved answer kept), as O17. (O18 is this card's and the next code is proposed in Questions 20: the new one is O23, owner, 2026-11-16 16:31.)
+*Owner, 2026-12-17 ("Place the Tiles above the SUPPORT & COMMUNICATION"; the support channels proposal): how customers reach the business for help, how fast it replies and how it keeps in touch are the same for every Offering of a Segment, so they are asked once, as the Competitors dialog asks the Differentiation once. The Offerings dialog reads: its title, the Offering tiles and "+ Add Offering", then the section band **Support & Communication** (its "i": the same for every Offering of this Segment; each way to reach you becomes a channel at Support & Follow Up), its last part, with the three questions below, one band each (`DialogSectionBand`). They are saved on the Segment (`questions.help`, `reply`, `keep`; box `support` of `SEGMENT_QUESTIONS`). The Offering card has no Support & Communication box any more. Codes: Support, 1 to 3 (Questions 6).*
+
+*Retired the same day:* **O7** "What help do you give after they buy?" (the relationship types now come from where customers reach you for help), **O16** "How fast do you reply?" and **O23** "How do you keep in touch after the sale?" (both moved here). **Saved answers move once** (`moveSupportToSegments`, storageMigrations.ts): the Segment's reply time is the fastest of its Offerings' O16; keeping in touch is the union of their O23 ticks ("Only when they get in touch" kept only when nothing else is ticked); the help ticks start from O7 (Guides & how-tos: Help centre / FAQ; automatic, personal or dedicated help: Email; Other: Other with the names); the relationship types O7 made stay on each Offering's Customer Relationships; the box's Notes join the Purchase & Delivery Notes.
+
+### Support, 1. Where can customers reach you for help?
+
+- **Control:** ticks, as many as apply; ends in Other, written in as a numbered list.
+- **Asked when:** always. **The options follow the answers** (`segmentOptions`, `segmentHelpReach`): Phone call, Text / SMS, Messaging apps, Email and Other always; Messages on social media where a Profile names a social platform (C2); Your community where a Profile names a community (C3); Live chat, Contact form and Help centre / FAQ where they shop online (Box 4, 7: on a phone, on a computer, or both); Marketplace messages on a marketplace; Video call for a live online Offering (O6) or a business Segment; In person for a shop or studio, or an Offering received in person or collected (O6). With no Profile and no Offering yet, every option shows.
+- **Options:** Phone call · Text / SMS · Messaging apps (WhatsApp, Viber or Telegram) · Email · Messages on social media · Your community · Live chat (a chat window on your website) · Contact form · Help centre / FAQ (pages they read to help themselves) · Marketplace messages · Video call · In person · Other. The words in brackets go to the "i" (`splitOption`).
+- **The "i" says:** Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement. · Tick Other to write another.
+- **Connections:** *Read by (built):* the Support & Follow Up channels on Customer Engagement, each serving every Offering (Questions 17, section 3): Phone call, Text / SMS and Messaging apps the new Phone & Messaging channel; Email Direct Email; social media messages the Profiles' C2 platforms; community their C3 platforms; Live chat and Help centre / FAQ the Website's subchannels of those names; Contact form the Contact Page; marketplace messages the Segment's marketplaces; Video call Online / Live; In person the Studio / Shop; Other a channel of the Other category per name. The relationship types (`autoRelationshipTypes`): Help centre / FAQ Self-Service, Your community Community, any other tick Personal Assistance. The Value Proposition: any tick answers the Profiles' worry Support (O8 does not offer it).
+
+### Support, 2. How fast do you reply?
+
+- **Control:** one choice (a radio). **Asked when:** from Launching; held back while Planning, its saved answer kept.
+- **Options** (L22): The same day; Within one working day; Within a few days; No set time.
+- **The "i" says:** How soon your customers hear back, on every way to reach you above.
+- **Connections:** *Read by (built):* each relationship block on Customer Engagement, "Support promise: you reply within one working day." (`supportPromise`), none with No set time; the relationship Purpose drafts (`RelationshipDrafts.ts`); the export.
+
+### Support, 3. How do you keep in touch after the sale?
+
+- **Control:** ticks, as many as apply; "Only when they get in touch" stands alone; ends in Other, written in as a numbered list. **Asked when:** from Launching; held back while Planning, its saved answer kept.
 - **Options:** A newsletter · Offers & launches by email · Posts on social media · Personal messages · Only when they get in touch · Other.
 - **The "i" says:** How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note. · Only when they get in touch stands alone: ticking it clears the others. · Tick Other to write another.
-- **Connections:** *Read by (built):* at Support & Follow Up on Customer Engagement, Email › Newsletter, Email Campaign or Direct Email; posts on social media give the Segment's social platforms (C2) that stage too; Other a channel of the Other category per name (Questions 17).
-
+- **Connections:** *Read by (built):* at Support & Follow Up on Customer Engagement, Email › Newsletter, Email Campaign or Direct Email; posts on social media the Profiles' social platforms (C2); Other a channel of the Other category per name (Questions 17).
 
 ### O24. Is it any of these?
 
@@ -326,17 +325,6 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **Options:** Food or drink / Toys / Electrical or electronic / Cosmetics / Protective equipment / None of these.
 - **"i":** each has rules of its own before it is sold; food or drink is registered with the local council; the others carry a safety marking such as UKCA or CE.
 - **Feeds:** the Review's food business registration (GB20) and UKCA or CE marking (GB16) suggestions (Questions 10).
-
-### O16. How fast do you reply?
-
-*Added (owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments").* Box: Support & Communication.
-- **Control:** one choice (a radio).
-- **Asked when:** always. **Held back while Planning (owner, 2026-11-08, P5):** not asked while the business stage is Planning (the stage from the Opening Date; no date is Planning), asked from Launching; a saved answer is kept, not removed (the settling keeps an answer held back only by the stage), and the documents still print it.
-- **Options** (L22): The same day; Within one working day; Within a few days; No set time.
-- **The "i" says:**
-  - How soon your customers hear back. The channels are on the Customer Engagement page.
-- **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** the Offering's relationship block on Customer Engagement, under its band: "Support promise: you reply within one working day." (`supportPromise`); none with No set time.
-- **Connections:** *Read by:* the export.
 
 ## Box. Requirements & Conditions
 

@@ -112,7 +112,10 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
             { label: "Online Store", description: "A website area for browsing and purchasing offerings." },
             { label: "Landing Page", description: "A focused page for an offering, campaign or action." },
             { label: "Booking / Registration Page", description: "A page for bookings, registrations or appointments." },
-            { label: "Contact Page", description: "A page for contacting your organisation." }
+            { label: "Contact Page", description: "A page for contacting your organisation." },
+            // (Support channels defined, 2026-12-17: a chat window on the site, and the pages customers read to help themselves.)
+            { label: "Live Chat", description: "A chat window on your site, answered by you while you are online." },
+            { label: "Help Centre / FAQ", description: "Pages of answers and guides customers read to help themselves." }
         ],
         otherDescription: "Another website page or web presence.",
         namePlaceholder: "Website or page"
@@ -165,6 +168,23 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         ],
         otherDescription: "Another form of email communication.",
         namePlaceholder: "Email address"
+    },
+    // (SUPPORT CHANNELS DEFINED (owner, 2026-12-17: "support channels could be many different (whats app, viber, phone, email ...)"): a call, a text or a message on
+    // a messaging app, the ways most small firms are reached for help.)
+    {
+        id: "phone-messaging",
+        label: "Phone & Messaging",
+        description: "Phone calls, text messages and messaging apps, one to one with each customer.",
+        stages: ["evaluation", "purchase", "support"],
+        channels: [
+            { label: "Phone Call", description: "A call to or from your business phone." },
+            { label: "Text / SMS", description: "Text messages to and from your business phone." },
+            { label: "WhatsApp", description: "Messages and calls on WhatsApp or WhatsApp Business." },
+            { label: "Viber", description: "Messages and calls on Viber." },
+            { label: "Telegram", description: "Messages on Telegram." }
+        ],
+        otherDescription: "Another phone or messaging app.",
+        namePlaceholder: "Phone number or app"
     },
     {
         id: "online-live",

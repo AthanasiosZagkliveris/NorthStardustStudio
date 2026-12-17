@@ -1,13 +1,13 @@
 import { relationshipTypeLabel } from "./businessFoundation/engagementReaders.ts";
-import type { OfferingAnswers } from "./choices/OfferingQuestions.ts";
 
 /*
     A RELATIONSHIP TYPE'S DRAFTS (2.14, the second batch of the review; owner, 2026-11-18 00:46): the draft written in by itself on a relationship type's card (useAutoDraft) is a starting
-    Purpose from the type and the Offering's answers -- the help it gives after the sale (O7), how fast you reply (O16) -- and a starting Approach for each journey
+    Purpose from the type and the Segment's Support & Communication -- a help centre among the ways to reach you, how fast you reply (O7 and O16 on each Offering
+    until 2026-12-17) -- and a starting Approach for each journey
     stage still empty, from the channels of that stage. As the Value Proposition's draft: the founder's words replace it.
 */
 
-/** How fast you reply (O16), as a clause of the Purpose. */
+/** How fast you reply (the Segment's reply), as a clause of the Purpose. */
 const REPLYING: Readonly<Record<string, string>> = { sameday: ", replying the same day", oneday: ", replying within one working day", fewdays: ", replying within a few days" };
 
 /** A list in words: "A", "A and B", "A, B and C". */
@@ -16,12 +16,12 @@ function inWords(names: readonly string[]): string {
 }
 
 /** The Purpose a type starts from, for an Offering. */
-export function relationshipPurposeDraft(typeId: string, offeringName: string, answers: OfferingAnswers): string {
+export function relationshipPurposeDraft(typeId: string, offeringName: string, segmentAnswers: Readonly<Record<string, string[] | undefined>>): string {
     const name = offeringName.trim() || "this Offering";
-    const reply = REPLYING[(answers.o16 ?? [])[0] ?? ""] ?? "";
+    const reply = REPLYING[(segmentAnswers.reply ?? [])[0] ?? ""] ?? "";
     switch (typeId) {
         case "self-service":
-            return "Customers of " + name + " find what they need and use it on their own" + ((answers.o7 ?? []).includes("guides") ? ", with guides and how-tos." : ".");
+            return "Customers of " + name + " find what they need and use it on their own" + ((segmentAnswers.help ?? []).includes("faq") ? ", with guides and how-tos." : ".");
         case "personal-assistance":
             return "A person helps each customer of " + name + " whenever they need it" + reply + ".";
         case "dedicated-support":

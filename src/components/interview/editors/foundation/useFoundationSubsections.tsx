@@ -18,7 +18,7 @@ import { AutoDraft } from "../../fields/useAutoDraft.ts";
 import { differentiationSourceCards, namesInSentence } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
 import { type OfferingContext, draftOffered, valuePropositionDraft, valuePropositionOpenItems } from "../../../../framework/engine/choices/OfferingQuestions.ts";
-import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUserAnswers, offeringContextOf, segmentTrials, withFieldSet , segmentForms } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUserAnswers, offeringContextOf, segmentTrials, withFieldSet , segmentForms, segmentHelpReach } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { NUMBER_LIMITS } from "../../fields/numberInput.ts";
 import { type ProfileBox, type ProfilePart, type ProfileQuestion, DUAL_USER, OWN_TASKS_INFO, PROFILE_NOTE_HINTS, profileAgeRange, profileChoose, profileOutcomeLimit, profileRate, profileRatings, profileWho, profileQuestionsOf, profileSettle, profileUserAgeRange, profileUserQuestionsOf, profileUserSettle, profileUserWho, profileUserName, profileOptionsShown, proposedBusinessProfiles, segmentNeedTicks } from "../../../../framework/engine/choices/ProfileQuestions.ts";
@@ -29,7 +29,7 @@ import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { land } from "../../tiles/jumpTo.ts";
 import NumberedListInput from "../../fields/NumberedListInput.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
-import { BusinessNeedKind, DescriptionPart, OPTIONAL_DESCRIPTION_PART, SUBSECTIONS, SingleColumn, otherProfileNeeds } from "./shared.tsx";
+import { BusinessNeedKind, DescriptionPart, OPTIONAL_DESCRIPTION_PART, SUBSECTIONS, SUPPORT_SECTION_INFO, SUPPORT_SECTION_TITLE, SingleColumn, otherProfileNeeds } from "./shared.tsx";
 import { BUSINESS_AUDIENCE, PEOPLE_AUDIENCE, audienceLine, segmentContextFor, segmentFrame, segmentPositioningShown } from "./identityLink.ts";
 import type { useFoundationState } from "./useFoundationState.tsx";
 import { competitorCard } from "./CompetitorCard.tsx";
@@ -272,7 +272,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         // asks it without the tick; otherwise (nothing chosen, or several) every box stands, as before. The audience chosen in Identity is added to the "i" of the box it belongs to.
         const frame = segmentFrame(identity);
         // (The ways its Offerings can be tried first narrow the Profiles' D1: segmentTrials.)
-        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), trials: segmentTrials(segment), forms: segmentForms(segment) };
+        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), trials: segmentTrials(segment), forms: segmentForms(segment), help: segmentHelpReach(segment) };
         // (The Competitor cards name their type's own `asked`: the Segment's end user is read through this.)
         const segmentEndsUser = asked.endsUser;
 
@@ -1029,6 +1029,13 @@ export function useFoundationSubsections(earlier: Earlier) {
 
         const needs = businessSegmentFunctionalItems(segment);
 
+        /**
+         * THE SEGMENT'S SUPPORT & COMMUNICATION (Questions 16, section 4; owner, 2026-12-17: "the support channels reflect the whole segment and not only the offering"):
+         * where customers reach you for help, how fast you reply and how you keep in touch, asked once for every Offering, under the Offerings -- the dialog's
+         * last part, as the Differentiation is the Competitors'. Each question its own band (DialogSectionBand `fields`).
+         */
+        const support = questionsOf("support");
+
         const offerings = (
             <>
 
@@ -1042,10 +1049,19 @@ export function useFoundationSubsections(earlier: Earlier) {
                     folds.expand(offering.id);
                 }, true)}
 
+                {/* The Support & Communication, once for the Segment after its Offerings and their Add (owner, 2026-12-17 17:17 UTC+2: the tiles above it). */}
+                {group(
+                    SUPPORT_SECTION_TITLE,
+                    <div className="business-foundation-field">
+                        {support}
+                    </div>,
+                    [...SUPPORT_SECTION_INFO]
+                )}
+
             </>
         );
 
-        return { segmentDescription, profiles, competitors, differentiation, valueProposition, offerings };
+        return { segmentDescription, profiles, competitors, differentiation, valueProposition, offerings, support };
 
     }
 

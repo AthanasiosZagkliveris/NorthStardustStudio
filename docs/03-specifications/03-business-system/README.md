@@ -38,12 +38,12 @@ The one owner of this map: each row is one input a later page needs, where Secti
 | Later page | Input it needs | Section 1 question | Status |
 |---|---|---|---|
 | 2. Channels | The Segments and Offerings (ids, names) | Segment, Offering cards (names) | Read |
-| 2. Channels | Segment, Profile, Offering reference columns | The boxes' Notes | Read (Notes only); the choice answers (Questions 12 `reach`, `setting`, `pay`, `discover`; Questions 13 A to D; Questions 16 O6, O7, O14 to O17): asked, not read |
-| 2. Channels | Journey-stage proposals (Questions 17, 7.4) | Questions 12 `discover` (and Box 4, 3a), `setting`, `marketplaces`, `shops`, `pay`, `authorise`; Questions 13 C2 to C4, D1; Questions 16 O1, O6, O7, O20 to O23 | Read: each makes its channel (`journeySuggestions`, `withAnswerChannels`; Questions 17) |
+| 2. Channels | Segment, Profile, Offering reference columns | The boxes' Notes | Read (Notes only); the choice answers (Questions 12 `reach`, `setting`, `pay`, `discover`; Questions 13 A to D; Questions 16 O6, O14, O15, O17; O7 and O16 until 2026-12-17): asked, not read |
+| 2. Channels | Journey-stage proposals (Questions 17, 7.4) | Questions 12 `discover` (and Box 4, 3a), `setting`, `marketplaces`, `shops`, `pay`, `authorise`; Questions 13 C2 to C4, D1; Questions 16 O1, O6, O20 to O22 and the Segment's Support & Communication (help, keep; O7 and O23 until 2026-12-17) | Read: each makes its channel (`journeySuggestions`, `withAnswerChannels`; Questions 17) |
 | 2. Channels | Channel order (comfort, reach, industry) | Questions 12 Box 4 Q1, Box 2 Q1, Box 3 Q4 | Read in part: a Segment in one city puts In Person and Community first; comfort and reach order Box 4, 3's options (2026-11-16); the industry is not read |
 | 2. Channels | Physical Delivery and Retail & Wholesale hidden without a physical item (Questions 2, 11.7) | Offering Type; Questions 16 O1 | Read (below) |
 | 2. Relationships | Which Profiles each Offering serves | Questions 16 Functional Needs Addressed (by need id) | Read |
-| 2. Relationships | Relationship type suggestion | Questions 13 D2, C3; Questions 16 O7; Questions 12 `authorise` | Read (`autoRelationshipTypes`) |
+| 2. Relationships | Relationship type suggestion | Questions 13 D2, C3; Questions 16, Support & Communication, 1 (O7 until 2026-12-17); Questions 12 `authorise` | Read (`autoRelationshipTypes`) |
 | 2. Sales Forecast | Customers Buy, one sale at a time or every month (Questions 17, 7.5) | Questions 16 O3 | Read: set by O3 and shown read-only where O3 says one-off or recurring; asked where it does not |
 | 2. Sales Forecast | The tender row, the repeat row, the time to buy | Questions 12 Box 4 Q9 (`authorise`), Box 4 Q6 (`path`); Questions 16 O17 | Read (`demandSuggestions`, `monthsToClose`) |
 | 2. Sales Forecast | Expected customers against the market size | Questions 12 Box 5 Q1 | Read: the market-size check under Expected Sales, a check, never a cap (2026-11-17; Questions 18, 2.6) |

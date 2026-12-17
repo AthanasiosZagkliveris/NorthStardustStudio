@@ -1,5 +1,5 @@
 import type { BusinessCustomerSegmentValue } from "./answers/AnswerBusinessFoundation.ts";
-import { BUSINESS_CHANNEL_ALL_OFFERINGS, OTHER_RELATIONSHIP_PREFIX, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
+import { BUSINESS_CHANNEL_ALL_OFFERINGS, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, offeringIsPhysical } from "./answers/EffectiveAnswers.ts";
 import { DEMAND_SOURCES, type DemandValue, createDemand, createDemandSource, demandChannelIds } from "./DemandCapacity.ts";
 import { writtenInNames } from "./choices/SegmentQuestions.ts";
@@ -86,7 +86,9 @@ const COMPARE: Readonly<Record<string, Pick>> = {
     "a-catalogue-or-brochure": ["Print & Mail", "Catalogue / Brochure"],
     "a-quote-or-proposal": ["Email", "Direct Email"],
     "what-other-people-recommend": ["Referral & Affiliates", "Customer Referral"],
-    "a-meeting-or-call": ["Online / Live", ""]
+    // (A phone call or a video call, each its own channel; owner, 2026-12-17.)
+    "a-phone-call": ["Phone & Messaging", "Phone Call"],
+    "a-video-call": ["Online / Live", ""]
 };
 
 /** Where the Segment shops (`setting`) → a Purchase channel. */
@@ -138,12 +140,21 @@ const SENT: Readonly<Record<string, Readonly<Record<string, Pick>>>> = {
 };
 const SENT_OTHER: Readonly<Record<string, string>> = { o20: "Physical Delivery", o21: "File Delivery", o22: "Online / Live" };
 
-/** The help after buying (O7) → a Support & Follow Up channel. "None" has none. */
-const HELP_AFTER: Readonly<Record<string, readonly Pick[]>> = {
-    guides: [["Website", ""]],
-    auto: [["Email", "Automated Email"]],
-    personal: [["Email", "Direct Email"], ["Online / Live", ""]],
-    dedicated: [["Online / Live", ""]]
+/**
+ * WHERE CUSTOMERS REACH YOU FOR HELP (the Segment's Support & Communication, `help`; owner, 2026-12-17, "Support channels defined") → a Support & Follow Up channel.
+ * Messages on social media, the community and marketplace messages are the platforms the Profiles and the Segment name (journeySuggestions); a messaging app or a
+ * video call waits for its app to be named.
+ */
+const HELP_REACH: Readonly<Record<string, Pick>> = {
+    phone: ["Phone & Messaging", "Phone Call"],
+    text: ["Phone & Messaging", "Text / SMS"],
+    messaging: ["Phone & Messaging", ""],
+    email: ["Email", "Direct Email"],
+    livechat: ["Website", "Live Chat"],
+    contact: ["Website", "Contact Page"],
+    faq: ["Website", "Help Centre / FAQ"],
+    video: ["Online / Live", ""],
+    inperson: ["In Person", "Studio / Shop"]
 };
 
 
@@ -281,21 +292,35 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         add("discovery", ["Website", "Landing Page"], "how they discover you", true);
     }
 
-    // SUPPORT & FOLLOW UP: how they keep in touch after the sale (O23; owner, 2026-11-16 16:31): a newsletter, offers by email and personal messages their Email
-    // subchannels; posts on social media the Segment's social platforms at this stage too; Other by the name written, a channel of the Other category.
-    const KEEP: Readonly<Record<string, Pick>> = { newsletter: ["Email", "Newsletter"], offers: ["Email", "Email Campaign"], personal: ["Email", "Direct Email"] };
-    offerings.forEach((entry, at) => {
-        const keep = entry.o23 ?? [];
-        keep.forEach(id => KEEP[id] && add("support", KEEP[id], "how you keep in touch", true, idAt(at)));
-        if (keep.includes("social")) {
-            ids(profiles, "c2").forEach(id => SOCIAL[id] && add("support", ["Social Media", SOCIAL[id]], "how you keep in touch", true, idAt(at)));
-            writtenIn(profiles, "c2").forEach(name => add("support", ["Social Media", name], "how you keep in touch", true, idAt(at)));
-        }
-        writtenIn([entry], "o23").forEach(name => add("support", ["Other", name], "how you keep in touch", true, idAt(at)));
-    });
+    // SUPPORT & FOLLOW UP: where customers reach you for help (the Segment's `help`; owner, 2026-12-17) -- the Segment's own, so each serves every Offering. Messages on
+    // social media are the Profiles' platforms at this stage; the community theirs (any community while they name none); marketplace messages each marketplace they buy on.
+    const help = answers.help ?? [];
+    help.forEach(id => HELP_REACH[id] && add("support", HELP_REACH[id], "where they reach you for help", HELP_REACH[id][1] !== ""));
+    if (help.includes("social")) {
+        ids(profiles, "c2").forEach(id => SOCIAL[id] && add("support", ["Social Media", SOCIAL[id]], "where they reach you for help", true));
+        writtenIn(profiles, "c2").forEach(name => add("support", ["Social Media", name], "where they reach you for help", true));
+    }
+    if (help.includes("community")) {
+        const named = [...ids(profiles, "c3").filter(id => COMMUNITIES[id]).map(id => COMMUNITIES[id]), ...writtenIn(profiles, "c3")];
+        (named.length > 0 ? named : [""]).forEach(name => add("support", ["Community", name], "where they reach you for help", name !== ""));
+    }
+    if (help.includes("marketplace")) {
+        (answers.marketplaces ?? []).forEach(id => MARKETPLACES[id] && add("support", ["Marketplace", MARKETPLACES[id]], "where they reach you for help", true));
+        segmentWrittenIn(answers, "marketplaces").forEach(name => add("support", ["Marketplace", name], "where they reach you for help", true));
+    }
+    segmentWrittenIn(answers, "help").forEach(name => add("support", ["Other", name], "where they reach you for help", true));
 
-    // SUPPORT & FOLLOW UP: the help after they buy, each Offering's own. (The help they want before buying, D2, makes the relationship types: autoRelationshipTypes.)
-    offerings.forEach((entry, at) => (entry.o7 ?? []).forEach(id => (HELP_AFTER[id] ?? []).forEach(pick => add("support", pick, "your help after they buy", false, idAt(at)))));
+    // SUPPORT & FOLLOW UP: how they keep in touch after the sale (the Segment's `keep`, O23 on each Offering until 2026-12-17; owner, 2026-11-16 16:31): a newsletter,
+    // offers by email and personal messages their Email subchannels; posts on social media the Segment's social platforms at this stage too; Other by the name written,
+    // a channel of the Other category.
+    const KEEP: Readonly<Record<string, Pick>> = { newsletter: ["Email", "Newsletter"], offers: ["Email", "Email Campaign"], personal: ["Email", "Direct Email"] };
+    const keep = answers.keep ?? [];
+    keep.forEach(id => KEEP[id] && add("support", KEEP[id], "how you keep in touch", true));
+    if (keep.includes("social")) {
+        ids(profiles, "c2").forEach(id => SOCIAL[id] && add("support", ["Social Media", SOCIAL[id]], "how you keep in touch", true));
+        writtenIn(profiles, "c2").forEach(name => add("support", ["Social Media", name], "how you keep in touch", true));
+    }
+    segmentWrittenIn(answers, "keep").forEach(name => add("support", ["Other", name], "how you keep in touch", true));
 
     return out;
 }
@@ -444,7 +469,8 @@ interface AutoRelationship {
 /**
  * THE RELATIONSHIP TYPES THE ANSWERS CREATE FOR AN OFFERING (owner, 2026-11-13 00:31: "The relationships, ideally, should be auto generated from the foundation or
  * identity answers"), each once, with its source -- read by the types of Osterwalder and Pigneur, Business Model Generation (2010), "Customer Relationships":
- * - its help after buying (O7): dedicated -> Dedicated Support, personal -> Personal Assistance, automatic -> Automated Service, the rest -> Self-Service;
+ * - where the Segment's customers reach you for help (its Support & Communication, `help`; O7 on each Offering until 2026-12-17): a help centre -> Self-Service,
+ *   the community -> Community, every direct way -> Personal Assistance;
  * - the help the Profiles it serves want before buying (D2): formal -> Dedicated Support, a person or a little -> Personal Assistance, the rest -> Self-Service;
  * - communities the Profiles belong to (C3) -> Community: customers who help one another;
  * - a buyer who decides by formal tender (the Segment's authorise) or a government buyer (Identity, B2G) -> Dedicated Support: one named contact for a formal
@@ -457,15 +483,10 @@ export function autoRelationshipTypes(segment: BusinessCustomerSegmentValue, off
             out.push({ type, source });
         }
     };
-    const offering = segment.offerings.find(entry => entry.id === offeringId);
-    // (None gives no help, so it makes no type: the Offering's other answers, or Personal Assistance, stand.)
-    const help = offering ? effectiveOfferingAnswers(offering, segment, identity) : {};
-    (help.o7 ?? []).filter(id => id !== "none" && id !== "other").forEach(id =>
-        add(id === "dedicated" ? "dedicated-support" : id === "personal" ? "personal-assistance" : id === "auto" ? "automated-service" : "self-service", "your help after they buy"));
-    // (Help of another kind, written under Other: each name its own type, made as the five are; owner, 2026-11-16 19:18.)
-    if ((help.o7 ?? []).includes("other")) {
-        writtenInNames(help["o7-other"]).forEach(name => add(OTHER_RELATIONSHIP_PREFIX + name, "your help after they buy"));
-    }
+    // (WHERE THEY REACH YOU FOR HELP (the Segment's `help`; owner, 2026-12-17, in place of each Offering's O7): a help centre is Self-Service, the community is
+    // Community, every direct way -- a call, a message, an email, a chat, a visit -- a person replying, Personal Assistance. Automated Service is added on the page.)
+    (effectiveSegmentAnswers(segment, identity).help ?? []).filter(id => id !== "other").forEach(id =>
+        add(id === "faq" ? "self-service" : id === "community" ? "community" : "personal-assistance", "where they reach you for help"));
     // (The Profiles this Offering serves -- those that tick it among their needs --, else the Segment's every Profile.)
     const serving = segment.profiles.filter(profile => businessProfileOfferings(profile, segment.offerings).some(entry => entry.id === offeringId));
     const profiles = (serving.length > 0 ? serving : segment.profiles).map(profile => effectiveProfileAnswers(profile, segment, identity));
@@ -632,7 +653,7 @@ function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, ch
 const SOURCE_OF: Readonly<Record<string, string>> = {
     "Referral & Affiliates": "referrals",
     Marketplace: "marketplace", "In Person": "marketplace", "Retail & Wholesale": "marketplace",
-    Website: "funnel", "Social Media": "funnel", Email: "funnel", Community: "funnel", "Online / Live": "funnel",
+    Website: "funnel", "Social Media": "funnel", Email: "funnel", Community: "funnel", "Online / Live": "funnel", "Phone & Messaging": "funnel",
     // (Owner, 2026-11-16 19:18: adverts and printed pieces bring prospects; a sample, trial, demo or taster is the funnel's middle step, "Tried it".)
     Advertising: "funnel", "Print & Mail": "funnel", "Samples & Trials": "funnel"
 };

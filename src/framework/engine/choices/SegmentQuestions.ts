@@ -9,8 +9,11 @@ import { choiceLimit } from "../PositioningIds.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
 import { providerOffered } from "../channels/ChannelFeeData.ts";
 
-/** The boxes of the Segment's Description, its user block, and "competitors": a question of the Segment asked once in its Competitors column, after the Competitor cards (Questions 14, K14). */
-export type SegmentBox = "demographics" | "geographics" | "business-data" | "purchasing" | "market-size" | "user" | "competitors";
+/**
+ * The boxes of the Segment's Description, its user block, "competitors": a question of the Segment asked once in its Competitors column, after the Competitor cards (Questions 14, K14),
+ * and "support": the Segment's Support & Communication, asked once in its Offerings dialog, under the Offering tiles (Questions 16, section 4; owner, 2026-12-17).
+ */
+export type SegmentBox = "demographics" | "geographics" | "business-data" | "purchasing" | "market-size" | "user" | "competitors" | "support";
 
 export interface SegmentOption {
     id: string;
@@ -93,6 +96,11 @@ export interface SegmentContext {
     trials?: readonly string[];
     /** The forms of the Segment's Offerings (O1; segmentForms): the marketplaces offered follow them (owner, 2026-11-17); not given, every one. */
     forms?: readonly string[];
+    /**
+     * What the Profiles and the Offerings say about where help can reach the customers (segmentHelpReach): the Profiles' social media (C2) and communities (C3), a
+     * live online session or a business buyer (a video call), a session in person or a collection (in person). Not given, every way is offered.
+     */
+    help?: { social: boolean; community: boolean; video: boolean; inperson: boolean };
 }
 
 /** One saved answer: question id to the ids chosen. */
@@ -632,6 +640,36 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         id: "differentiation", name: "Differentiation", box: "competitors", label: "Differentiation", many: true, fromPositioning: true,
         options: Object.entries(DIFFERENTIATION_WORDS).map(([id, label]) => ({ id, label })),
         info: []
+    },
+
+    /* ---- Asked once in the Segment's Offerings dialog, after its Offerings: Support & Communication (Questions 16, section 4; owner, 2026-12-17) ---- */
+
+    // (SUPPORT IS THE WHOLE SEGMENT'S (owner, 2026-12-17: "the support channels reflect the whole segment and not only the offering"): where customers reach you for help,
+    // ordered from the direct ways to the ways they help themselves, each tick a channel at Support & Follow Up (JourneySuggestions.ts); the options tailored by
+    // segmentOptions. It replaces each Offering's help after the sale (O7).)
+    {
+        id: "help", name: "Help reached by", box: "support", label: "Where can customers reach you for help?", many: true, other: true,
+        options: [
+            { id: "phone", label: "Phone call" }, { id: "text", label: "Text / SMS" }, { id: "messaging", label: "Messaging apps (WhatsApp, Viber or Telegram)" }, { id: "email", label: "Email" },
+            { id: "social", label: "Messages on social media" }, { id: "community", label: "Your community" },
+            { id: "livechat", label: "Live chat (a chat window on your website)" }, { id: "contact", label: "Contact form" }, { id: "faq", label: "Help centre / FAQ (pages they read to help themselves)" },
+            { id: "marketplace", label: "Marketplace messages" }, { id: "video", label: "Video call" }, { id: "inperson", label: "In person" }, { id: "other", label: "Other" }
+        ],
+        info: ["Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement.", "Tick Other to write another."]
+    },
+    // (O16 and O23, moved from each Offering: asked once, after the ways to reach you, as the promise is about them.)
+    {
+        id: "reply", name: "Reply time", box: "support", label: "How fast do you reply?", many: false,
+        options: [{ id: "sameday", label: "The same day" }, { id: "oneday", label: "Within one working day" }, { id: "fewdays", label: "Within a few days" }, { id: "none", label: "No set time" }],
+        info: ["How soon your customers hear back, on every way to reach you above."]
+    },
+    {
+        id: "keep", name: "Keeping in touch", box: "support", label: "How do you keep in touch after the sale?", many: true, other: true,
+        options: [
+            { id: "newsletter", label: "A newsletter" }, { id: "offers", label: "Offers & launches by email" }, { id: "social", label: "Posts on social media" },
+            { id: "personal", label: "Personal messages" }, { id: "none", label: "Only when they get in touch" }, { id: "other", label: "Other" }
+        ],
+        info: ["How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.", "Only when they get in touch stands alone: ticking it clears the others.", "Tick Other to write another."]
     }
 
 ];
@@ -699,7 +737,8 @@ function has(answers: SegmentAnswers, id: string, option: string): boolean {
  * The questions held back while the business is only Planning (owner, 2026-11-08, P5: progressive disclosure): where they mainly work (Box 1, 5), how they are paid (Box 1, 7) and how they
  * share what they like (Box 4, 4). Shown from Launching; a saved answer is kept while they are held back (segmentSettle), never removed.
  */
-const SEGMENT_HELD_WHILE_PLANNING: readonly string[] = ["workenv", "workincome", "share"];
+// (And how fast you reply and how you keep in touch (the Segment's Support & Communication), held back as O16 and O23 were on each Offering.)
+const SEGMENT_HELD_WHILE_PLANNING: readonly string[] = ["workenv", "workincome", "share", "reply", "keep"];
 
 /** Whether a question is held back by the stage alone: it would be asked from Launching, with the same answers. */
 export function segmentHeldBack(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext): boolean {
@@ -855,6 +894,21 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
                 && !(option.id === "invoicepo" && context.frame === "people")
                 && !(option.id === "cash" && online)));
         }
+        case "help": {
+            // (TAILORED (owner, 2026-12-17: "Could these support channels filtered so to offer them as tailored options?"): a phone, texts, messaging apps, email and Other
+            // always; messages on social media and the community where the Profiles name one; live chat, a contact form and a help centre where they buy online;
+            // marketplace messages where they buy on one; a video call for a live online session or a business buyer; in person for a shop, a session or a collection.)
+            const online = ["mobile", "desktop", "multi"].some(id => has(answers, "setting", id));
+            const reach = context.help;
+            const fits: Readonly<Record<string, boolean>> = {
+                social: !reach || reach.social, community: !reach || reach.community,
+                livechat: !reach || online, contact: !reach || online, faq: !reach || online,
+                marketplace: !reach || has(answers, "setting", "marketplace"),
+                video: !reach || reach.video || context.frame === "business",
+                inperson: !reach || reach.inperson || has(answers, "setting", "store") || has(answers, "setting", "multi")
+            };
+            return question.options.filter(option => keep(option, fits[option.id] ?? true));
+        }
         case "u-school":
             // A baby is in the early years, a child in the early years or primary school, a teenager at secondary school.
             return question.options.filter(option => keep(option,
@@ -971,8 +1025,8 @@ export function segmentChoose(question: SegmentQuestion, answers: SegmentAnswers
 
     let chosen = next;
 
-    if (question.id === "share") {
-        const before = answers.share ?? [];
+    if (question.id === "share" || question.id === "keep") {
+        const before = answers[question.id] ?? [];
         chosen = next.includes("none") && !before.includes("none")
             ? ["none"]
             : next.filter(id => id !== "none" || next.length === 1);

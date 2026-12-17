@@ -38,9 +38,9 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         expect(named(list, "purchase")).toEqual(["Website › Online Store", "Direct Payment › Invoice", "Direct Payment › Bank Transfer"]);
         // Delivery: sent by you online, ongoing online access (O6).
         expect(named(list, "delivery")).toEqual(["File Delivery", "Website", "File Delivery › Email Attachment", "File Delivery › Client Portal"]);
-        // Support: personal and dedicated help after they buy (O7); the help wanted before buying (D2) makes relationship types only (owner, 2026-11-13 16:50).
-        // (And how they keep in touch after the sale, O23: personal messages, the Retainer's newsletter.)
-        expect(named(list, "support")).toEqual(["Email › Direct Email", "Email › Newsletter", "Online / Live"]);
+        // Support: where they reach you for help, the Segment's Support & Communication (owner, 2026-12-17): an email and a video call; the help wanted before
+        // buying (D2) makes relationship types only (owner, 2026-11-13 16:50). (How they keep in touch is not asked while Planning.)
+        expect(named(list, "support")).toEqual(["Email › Direct Email", "Online / Live"]);
         list.forEach(entry => expect(entry.source.length).toBeGreaterThan(0));
     });
 
@@ -53,6 +53,20 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         expect(named(list, "evaluation")).toEqual(expect.arrayContaining(["Referral & Affiliates › Customer Referral"]));
     });
 
+    test("where they reach you for help and how you keep in touch, once for the Segment, at Support & Follow Up (owner, 2026-12-17)", () => {
+        const segment = lumen.foundation.segments[0];
+        const asked = { ...segment, questions: { ...segment.questions, help: ["phone", "messaging", "social", "faq", "other"], "help-other": ["Repair café"], keep: ["offers"] } };
+        const support = journeySuggestions(asked).filter(entry => entry.stage === "support");
+        expect(support.map(entry => entry.category + (entry.name ? " › " + entry.name : ""))).toEqual(expect.arrayContaining([
+            "Phone & Messaging › Phone Call", "Phone & Messaging", "Social Media › Instagram", "Website › Help Centre / FAQ", "Other › Repair café", "Email › Email Campaign"
+        ]));
+        // (The Segment's own: each serves every Offering.)
+        expect(support.every(entry => entry.offeringIds === undefined)).toBe(true);
+        // (A phone call when they compare options, a video call its Online / Live.)
+        const calls = { ...segment, profiles: segment.profiles.map(profile => ({ ...profile, questions: { ...profile.questions, d1: ["a-phone-call", "a-video-call"] } })) };
+        expect(named(journeySuggestions(calls), "evaluation")).toEqual(expect.arrayContaining(["Phone & Messaging › Phone Call", "Online / Live"]));
+    });
+
     test("a Segment in one city meets its customers in person first", () => {
         const segment = quill.foundation.segments[0];
         const local = { ...segment, questions: { ...segment.questions, reach: ["city"], discover: ["peers", "events"] } };
@@ -61,7 +75,7 @@ describe("the channels the Foundation suggests, stage by stage", () => {
 
     test("Buy Now, Pay Later at the payment link, media and reviews at the website, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50)", () => {
         const segment = quill.foundation.segments[0];
-        const bare = { ...segment, profiles: [], offerings: [], questions: { ...segment.questions, pay: ["bnpl"], discover: ["media"], setting: ["marketplace"], authorise: [] } };
+        const bare = { ...segment, profiles: [], offerings: [], questions: { ...segment.questions, pay: ["bnpl"], discover: ["media"], setting: ["marketplace"], authorise: [], help: [] } };
         // (On a marketplace the marketplace takes the payment: no Direct Payment channel; owner, 2026-12-14.)
         expect(journeySuggestions(bare).map(entry => entry.stage + " " + entry.category + " › " + entry.name)).toEqual(["discovery Website › Main Website", "purchase Marketplace › ", "evaluation Website › Contact Page"]);
         const online = { ...bare, questions: { ...bare.questions, setting: ["desktop"] } };
@@ -112,12 +126,12 @@ describe("the Demand rows the Foundation proposes", () => {
 
 describe("the relationship types the answers create (owner, 2026-11-13 00:29 and 00:31)", () => {
 
-    test("every type the answers point to, each once, with its source: the help after buying, the help wanted before, the Profiles' communities", () => {
+    test("every type the answers point to, each once, with its source: where they reach you for help, the help wanted before, the Profiles' communities", () => {
         const segment = quill.foundation.segments[0];
         const retainer = segment.offerings[2];
+        // (An email and a video call: a person replying. The Retainer's Dedicated Support is the founder's own, kept on its relationship: 2026-12-17.)
         expect(autoRelationshipTypes(segment, retainer.id)).toEqual([
-            { type: "dedicated-support", source: "your help after they buy" },
-            { type: "personal-assistance", source: "the help they want before buying" },
+            { type: "personal-assistance", source: "where they reach you for help" },
             { type: "self-service", source: "the help they want before buying" },
             { type: "community", source: "the communities your Profiles belong to" }
         ]);
@@ -129,7 +143,7 @@ describe("the relationship types the answers create (owner, 2026-11-13 00:29 and
         expect(autoRelationshipTypes(tender, "missing").map(entry => entry.type)).toContain("dedicated-support");
         const government = { relationships: ["b2g"], marketType: "", audience: [] };
         // (Government buyers want a named contact where the Segment's buyer is a business or the public sector; a Segment of people is left as it is: owner, 2026-11-16.)
-        const people = { ...base, profiles: [], description: Object.fromEntries(Object.entries(base.description).filter(([key]) => key !== "business-data")) } as typeof base;
+        const people = { ...base, profiles: [], questions: { ...base.questions, help: [] }, description: Object.fromEntries(Object.entries(base.description).filter(([key]) => key !== "business-data")) } as typeof base;
         expect(autoRelationshipTypes(people, "missing", government).map(entry => entry.type)).toEqual([]);
         const business = { ...people, description: { ...people.description, "business-data": {} } } as unknown as typeof base;
         expect(autoRelationshipTypes(business, "missing", government).map(entry => entry.type)).toEqual(["dedicated-support"]);
@@ -301,10 +315,15 @@ describe("relationship types and Customer Sources from the answers", () => {
     const base = lumen.foundation.segments[0];
     const offering = base.offerings[0];
 
-    test("an Other written under O7 is a named relationship type; its label is its name", () => {
-        const segment = { ...base, offerings: [{ ...offering, questions: { ...(offering.questions ?? {}), o7: ["personal", "other"], "o7-other": ["Monthly clinic", "Repair café"] } }, ...base.offerings.slice(1)] };
+    test("where they reach you for help makes the types: a help centre Self-Service, the community Community, every direct way Personal Assistance (2026-12-17)", () => {
+        const segment = { ...base, questions: { ...base.questions, help: ["faq", "community", "phone", "other"] } };
         const types = autoRelationshipTypes(segment, offering.id).map(entry => entry.type);
-        expect(types).toEqual(expect.arrayContaining(["personal-assistance", "other:Monthly clinic", "other:Repair café"]));
+        expect(types).toEqual(expect.arrayContaining(["self-service", "community", "personal-assistance"]));
+        expect(types.some(type => type.startsWith("other:"))).toBe(false);
+    });
+
+    test("an Other relationship type is named; its label is its name", () => {
+        const segment = base;
         expect(relationshipTypeLabel("other:Monthly clinic")).toBe("Monthly clinic");
         expect(relationshipTypeLabel("community")).toBe("Community");
         // (Kept with the answer, its details too.)

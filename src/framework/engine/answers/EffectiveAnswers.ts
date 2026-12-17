@@ -33,6 +33,26 @@ export function segmentForms(segment: BusinessCustomerSegmentValue): string[] {
     return [...new Set(segment.offerings.flatMap(offering => offering.questions?.o1 ?? []))];
 }
 
+/**
+ * WHERE HELP CAN REACH THE SEGMENT'S CUSTOMERS (the Support & Communication's tailored ticks; owner, 2026-12-17): its Profiles name a social platform (C2) or a
+ * community (C3); an Offering is a live online session (O6) or the buyer a business (a video call); an Offering is given in person or collected (in person).
+ * Read from the saved answers, as segmentTrials is, so the Segment's own answers can read it. Undefined while the Segment has no Profile and no Offering: every way is offered.
+ */
+export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { social: boolean; community: boolean; video: boolean; inperson: boolean } | undefined {
+    if (segment.profiles.length === 0 && segment.offerings.length === 0) {
+        return undefined;
+    }
+    const named = (key: string) => segment.profiles.some(profile => (profile.questions?.[key] ?? []).length > 0);
+    const received = segment.offerings.flatMap(offering => offering.questions?.o6 ?? []);
+    const forms = segment.offerings.flatMap(offering => offering.questions?.o1 ?? []);
+    return {
+        social: named("c2"),
+        community: named("c3"),
+        video: received.includes("live") || forms.includes("live"),
+        inperson: received.some(id => id === "inperson" || id === "collect") || forms.includes("inperson")
+    };
+}
+
 export function segmentTrials(segment: BusinessCustomerSegmentValue): string[] | undefined {
     // (WHILE NO OFFERING SAYS WHAT IT IS (B2; owner, 2026-11-17 08:38): no Type and no form yet, so every way to try it first is offered.)
     if (!segment.offerings.some(offering => offering.category.trim() !== "" || (offering.questions?.o1 ?? []).length > 0)) {

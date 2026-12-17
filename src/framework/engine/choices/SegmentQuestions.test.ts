@@ -443,3 +443,34 @@ describe("how you take payments: your choice, not asked on a marketplace (owner,
         expect(pays({ setting: ["multi"] })).toContain("cash");
     });
 });
+
+/* THE SEGMENT'S SUPPORT & COMMUNICATION (owner, 2026-12-17): asked once in the Offerings dialog, the ways to reach you tailored to the Segment. */
+describe("the Segment's Support & Communication", () => {
+    const people = { ...OPEN, frame: "people" as const };
+    const help = (answers: SegmentAnswers, context: SegmentContext) => ids(segmentOptions(question("help"), answers, context));
+    const reach = { social: false, community: false, video: false, inperson: false };
+
+    it("asks where they reach you for help, how fast you reply and how you keep in touch, in its own box, outside the Description", () => {
+        expect(SEGMENT_QUESTIONS.filter(entry => entry.box === "support").map(entry => entry.id)).toEqual(["help", "reply", "keep"]);
+        expect(segmentQuestionsOf("support", {}, { ...people, stage: "launch" }).map(entry => entry.id)).toEqual(["help", "reply", "keep"]);
+    });
+    it("holds back the reply time and keeping in touch while Planning, as O16 and O23 were", () => {
+        expect(segmentQuestionsOf("support", {}, { ...people, stage: "plan" }).map(entry => entry.id)).toEqual(["help"]);
+        expect(segmentSettle({ reply: ["oneday"] }, { ...people, stage: "plan" }).reply).toEqual(["oneday"]);
+    });
+    it("always offers a phone, texts, messaging apps, email and Other; the rest where the Segment's answers fit them", () => {
+        expect(help({}, { ...people, help: reach })).toEqual(["phone", "text", "messaging", "email", "other"]);
+        expect(help({ setting: ["mobile"] }, { ...people, help: { ...reach, social: true } })).toEqual(["phone", "text", "messaging", "email", "social", "livechat", "contact", "faq", "other"]);
+        expect(help({ setting: ["marketplace"] }, { ...people, help: { ...reach, community: true } })).toEqual(["phone", "text", "messaging", "email", "community", "marketplace", "other"]);
+        // (A video call for a live online session or a business buyer; in person for a session in person, a collection or a shop.)
+        expect(help({}, { ...people, help: { ...reach, video: true } })).toContain("video");
+        expect(help({}, { ...people, frame: "business", help: reach })).toContain("video");
+        expect(help({ setting: ["store"] }, { ...people, help: reach })).toContain("inperson");
+        // (Nothing known yet: every way.)
+        expect(help({}, people)).toHaveLength(13);
+    });
+    it("lets Only when they get in touch stand alone", () => {
+        expect(segmentChoose(question("keep"), { keep: ["newsletter"] }, ["newsletter", "none"]).keep).toEqual(["none"]);
+        expect(segmentChoose(question("keep"), { keep: ["none"] }, ["none", "social"]).keep).toEqual(["social"]);
+    });
+});

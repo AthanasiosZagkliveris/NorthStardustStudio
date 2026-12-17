@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { OrganizationService } from "./OrganizationService";
-import { followSegmentStarts, markIdentitySegments, moveGlobalIncomeTax, swapFinancialPages } from "./storageMigrations";
+import { followSegmentStarts, markIdentitySegments, moveGlobalIncomeTax, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
 import { StorageService } from "./StorageService";
 import { InterviewSession } from "../framework/interview";
 import { frameworkRegistry } from "../framework/engine/FrameworkRegistry";
@@ -297,10 +297,108 @@ describe("the Segments made from the Identity answers", () => {
     });
 });
 
+/* THE SUPPORT IS THE SEGMENT'S (owner, 2026-12-17): each Offering's help (O7), reply time (O16) and keeping in touch (O23) move to its Segment once. */
+describe("an Offering's help, reply time and keeping in touch saved before 2026-12-17", () => {
+    beforeEach(() => {
+        OrganizationService.flushPendingWrites();
+        localStorage.clear();
+    });
+
+    const segment = {
+        id: "s", name: "Homes", questions: { reach: ["city"] },
+        offerings: [
+            { id: "a", name: "Throws", questions: { o6: ["shipped"], o7: ["personal"], o16: ["fewdays"], o23: ["newsletter"] }, description: { delivery: "By post.", support: "A care card." } },
+            { id: "b", name: "Workshops", questions: { o7: ["guides", "other"], "o7-other": ["Repair café"], o16: ["sameday"], o23: ["none"] }, description: { support: "Directions before." } }
+        ]
+    };
+
+    it("gives the Segment the fastest reply, every keep-in-touch tick and the help as ways to reach it, and takes them off the Offerings", () => {
+        const { segment: moved, types } = supportMovedToSegment(segment);
+        expect(moved.questions).toEqual({ reach: ["city"], reply: ["sameday"], keep: ["newsletter"], help: ["email", "faq", "other"], "help-other": ["Repair café"] });
+        const offerings = moved.offerings as { questions: Record<string, string[]>; description: Record<string, string> }[];
+        expect(offerings.map(offering => Object.keys(offering.questions))).toEqual([["o6"], []]);
+        // (The Support & Communication Notes join the end of the Purchase & Delivery Notes.)
+        expect(offerings.map(offering => offering.description)).toEqual([{ delivery: "By post.\nA care card." }, { delivery: "Directions before." }]);
+        // (The types the help made, kept on each Offering's relationship.)
+        expect(types).toEqual({ a: ["personal-assistance"], b: ["self-service", "other:Repair café"] });
+    });
+
+    it("keeps a Segment's own answer, and Only when they get in touch only where nothing else is ticked", () => {
+        const own = supportMovedToSegment({ ...segment, questions: { reply: ["none"] } }).segment.questions as Record<string, string[]>;
+        expect(own.reply).toEqual(["none"]);
+        const alone = supportMovedToSegment({ ...segment, offerings: [{ id: "a", questions: { o23: ["none"] } }] }).segment.questions as Record<string, string[]>;
+        expect(alone.keep).toEqual(["none"]);
+    });
+
+    it("runs once, and adds the help's types to each Offering's relationship unless the founder removed them", () => {
+        const created = OrganizationService.create("Lumen");
+        const document = OrganizationService.loadDocument(created.id)!;
+        document.systems["3"] = { responses: [
+            { sectionNumber: 1, value: { segments: [segment] } },
+            { sectionNumber: 2, value: { segments: [{ segmentId: "s", offerings: [{ offeringId: "a", types: ["community"] }, { offeringId: "b", types: [], dismissed: ["self-service"] }] }] } }
+        ] };
+        OrganizationService.saveDocument(document);
+        moveSupportToSegments(created.id);
+        const responses = (OrganizationService.loadDocument(created.id)!.systems["3"] as { responses: { sectionNumber: number; value: { segments: { questions?: Record<string, string[]>; offerings: { types?: string[] }[] }[] } }[] }).responses;
+        expect(responses.find(entry => entry.sectionNumber === 1)!.value.segments[0].questions?.reply).toEqual(["sameday"]);
+        expect(responses.find(entry => entry.sectionNumber === 2)!.value.segments[0].offerings.map(offering => offering.types)).toEqual([["community", "personal-assistance"], ["other:Repair café"]]);
+        expect(OrganizationService.loadDocument(created.id)!.supportMovedToSegments).toBe(true);
+    });
+});
+
 describe("a notepad saved before a field was renamed", () => {
     afterEach(() => localStorage.clear());
 
-    describe("a notepad saved before a field was renamed", () => {
+    /* THE SUPPORT IS THE SEGMENT'S (owner, 2026-12-17): each Offering's help (O7), reply time (O16) and keeping in touch (O23) move to its Segment once. */
+describe("an Offering's help, reply time and keeping in touch saved before 2026-12-17", () => {
+    beforeEach(() => {
+        OrganizationService.flushPendingWrites();
+        localStorage.clear();
+    });
+
+    const segment = {
+        id: "s", name: "Homes", questions: { reach: ["city"] },
+        offerings: [
+            { id: "a", name: "Throws", questions: { o6: ["shipped"], o7: ["personal"], o16: ["fewdays"], o23: ["newsletter"] }, description: { delivery: "By post.", support: "A care card." } },
+            { id: "b", name: "Workshops", questions: { o7: ["guides", "other"], "o7-other": ["Repair café"], o16: ["sameday"], o23: ["none"] }, description: { support: "Directions before." } }
+        ]
+    };
+
+    it("gives the Segment the fastest reply, every keep-in-touch tick and the help as ways to reach it, and takes them off the Offerings", () => {
+        const { segment: moved, types } = supportMovedToSegment(segment);
+        expect(moved.questions).toEqual({ reach: ["city"], reply: ["sameday"], keep: ["newsletter"], help: ["email", "faq", "other"], "help-other": ["Repair café"] });
+        const offerings = moved.offerings as { questions: Record<string, string[]>; description: Record<string, string> }[];
+        expect(offerings.map(offering => Object.keys(offering.questions))).toEqual([["o6"], []]);
+        // (The Support & Communication Notes join the end of the Purchase & Delivery Notes.)
+        expect(offerings.map(offering => offering.description)).toEqual([{ delivery: "By post.\nA care card." }, { delivery: "Directions before." }]);
+        // (The types the help made, kept on each Offering's relationship.)
+        expect(types).toEqual({ a: ["personal-assistance"], b: ["self-service", "other:Repair café"] });
+    });
+
+    it("keeps a Segment's own answer, and Only when they get in touch only where nothing else is ticked", () => {
+        const own = supportMovedToSegment({ ...segment, questions: { reply: ["none"] } }).segment.questions as Record<string, string[]>;
+        expect(own.reply).toEqual(["none"]);
+        const alone = supportMovedToSegment({ ...segment, offerings: [{ id: "a", questions: { o23: ["none"] } }] }).segment.questions as Record<string, string[]>;
+        expect(alone.keep).toEqual(["none"]);
+    });
+
+    it("runs once, and adds the help's types to each Offering's relationship unless the founder removed them", () => {
+        const created = OrganizationService.create("Lumen");
+        const document = OrganizationService.loadDocument(created.id)!;
+        document.systems["3"] = { responses: [
+            { sectionNumber: 1, value: { segments: [segment] } },
+            { sectionNumber: 2, value: { segments: [{ segmentId: "s", offerings: [{ offeringId: "a", types: ["community"] }, { offeringId: "b", types: [], dismissed: ["self-service"] }] }] } }
+        ] };
+        OrganizationService.saveDocument(document);
+        moveSupportToSegments(created.id);
+        const responses = (OrganizationService.loadDocument(created.id)!.systems["3"] as { responses: { sectionNumber: number; value: { segments: { questions?: Record<string, string[]>; offerings: { types?: string[] }[] }[] } }[] }).responses;
+        expect(responses.find(entry => entry.sectionNumber === 1)!.value.segments[0].questions?.reply).toEqual(["sameday"]);
+        expect(responses.find(entry => entry.sectionNumber === 2)!.value.segments[0].offerings.map(offering => offering.types)).toEqual([["community", "personal-assistance"], ["other:Repair café"]]);
+        expect(OrganizationService.loadDocument(created.id)!.supportMovedToSegments).toBe(true);
+    });
+});
+
+describe("a notepad saved before a field was renamed", () => {
 
         it("leads its links to the fields as they are now", () => {
             localStorage.setItem(notepadStorageKey("profile-1"), JSON.stringify({

@@ -44,7 +44,7 @@ import { SECTIONS, GOAL_OPTIONS, STAGE_LABELS, relativeInformationFor, channelCh
 
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
-import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { supportPromise } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import { relationshipApproachDraft, relationshipPurposeDraft } from "../../../../framework/engine/RelationshipDrafts.ts";
 /** A Relationship Type's Journey Stage and Goals headings (OneLabelColumn): each column is at least its heading, on one row. */
@@ -687,7 +687,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                         <CardBody key="purpose" parts={[{ pair: true, field: "Purpose", info: SECTIONS.relationships.purpose, control: <>
                                             {/* (THE DRAFTS, WRITTEN IN BY THEMSELVES (2.14; owner, 2026-11-18 00:46 and 2026-11-20 18:35 UTC+2): the Purpose from the type and the Offering's
                                                 answers while it is empty or still the app's, and each Approach from its stage's channels (below); the details go in the Notes.) */}
-                                            <AutoDraft text={type.purpose} draft={relationshipPurposeDraft(typeId, offeringName(offeringId), offeringAnswersById([segment], offeringId, identity))} write={(next) => updateType(segment.id, offeringId, typeId, { purpose: next })} disabled={disabled} />
+                                            <AutoDraft text={type.purpose} draft={relationshipPurposeDraft(typeId, offeringName(offeringId), effectiveSegmentAnswers(segment, identity))} write={(next) => updateType(segment.id, offeringId, typeId, { purpose: next })} disabled={disabled} />
                                             <StrategyTextArea
                                                 className="interview-input business-foundation-note"
                                                 ariaLabel={"Purpose of " + label + " for " + offeringName(offeringId)}
@@ -1071,9 +1071,9 @@ export function useEngagementRelationships(earlier: Earlier) {
                                             <tr>
                                                 <td colSpan={3} className="business-channel-cell business-relationship-blocks-cell">
 
-                                                    {/* (THE SUPPORT PROMISE, from How fast do you reply? (O16) on the Offering: supportPromise; owner, 2026-11-17.) */}
+                                                    {/* (THE SUPPORT PROMISE, from How fast do you reply?, the Segment's Support & Communication: supportPromise; owner, 2026-11-17 and 2026-12-17.) */}
                                                     {(() => {
-                                                        const promise = supportPromise(offeringAnswersById([segment], offeringId, identity));
+                                                        const promise = supportPromise(effectiveSegmentAnswers(segment, identity));
                                                         return promise ? <p className="business-foundation-tick-note business-segment-settled" role="note">{promise}</p> : null;
                                                     })()}
 

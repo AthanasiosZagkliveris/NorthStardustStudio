@@ -147,15 +147,25 @@ export const SUBSECTIONS = {
             { id: "benefit", title: "Customer Benefit", text: "Which problem does it solve, in your customers' words?" },
             { id: "scope", title: "Content & Scope", text: "What does it include, and what are its boundaries?" }
         ],
-        // The second section of the card, "Terms & Service" (owner, 2026-11-09): how it is bought and delivered, the help given, and what the customers give and agree to.
+        // The second section of the card, "Terms & Service" (owner, 2026-11-09): how it is bought and delivered, and what the customers give and agree to.
+        // (Its Support & Communication left for the Offerings dialog on 2026-12-17: the help is the whole Segment's, SUPPORT_SECTION_TITLE; what comes with it is Purchase & Delivery's.)
         terms: [
-            { id: "delivery", title: "Purchase & Delivery", text: "The steps from order to delivery: prices, deposits, timings." },
-            { id: "support", title: "Support & Communication", text: "What the help and the updates include." },
+            { id: "delivery", title: "Purchase & Delivery", text: "The steps from order to delivery and what comes with it: prices, deposits, timings." },
             { id: "requirements", title: "Requirements & Conditions", text: "The details of what they give you, and the conditions that apply." }
         ]
     }
 
 };
+
+/**
+ * THE SEGMENT'S SUPPORT & COMMUNICATION (Questions 16, section 4; owner, 2026-12-17): the Offerings dialog's last section, under the Offering tiles -- its title
+ * and its "i".
+ */
+export const SUPPORT_SECTION_TITLE = "Support & Communication";
+export const SUPPORT_SECTION_INFO: readonly string[] = [
+    "How customers reach you for help and hear from you after they buy: the same for every Offering of this Segment.",
+    "Each way to reach you becomes a channel at Support & Follow Up on Foundation & Engagement."
+];
 
 /**
  * One named parameter of a Description: its stored key, the name

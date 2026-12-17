@@ -84,7 +84,7 @@ const WORDS: Record<string, string> = {
     "as-caring-for-others-or-the-planet": "Altruistic", "as-leaving-something-for-their-family": "Impactful",
     "as-someone-others-trust": "Trusted", "as-well-connected": "Influential", "as-more-valued-in-their-field": "Respected", "as-a-responsible-business": "Responsible",
     // Other questions' words.
-    "your-website": "Your website", "a-quote-or-proposal": "A quote / proposal", "a-meeting-or-call": "A meeting / call"
+    "your-website": "Your website", "a-quote-or-proposal": "A quote / proposal", "a-phone-call": "A phone call", "a-video-call": "A video call"
 };
 const WORRIES = ["The price or their budget", "Whether they can trust you", "How long it takes to start", "How hard it is to use", "Risk or security", "Whether it fits their needs", "Support after they buy", "The effort of switching from what they use now", "What others will think"];
 
@@ -172,7 +172,8 @@ const QUESTIONS: readonly ProfileQuestion[] = [
         id: "d1", box: "habits", label: "How does {s} compare options?", many: true,
         // The ids stay those of the first wording (they are saved answers and the Segment reads them): only the words changed, so a review online and a recommendation by people are told apart.
         // (Owner, 2026-11-16 17:38: "A demo, trial or sample" is five ways to try it first, each shown where one of the Segment's Offerings fits it: TRIAL_OPTIONS.)
-        options: list(["Your website", "Reviews and recommendations online", "A free sample", "A free trial", "A demo", "A taster session or free class", "A catalogue or brochure", "A quote or proposal", "What other people recommend", "Comparison sites", "A meeting or call"]).map(option => option.id === "reviews-and-recommendations-online" ? { ...option, label: "Online reviews / ratings" } : option.id === "what-other-people-recommend" ? { ...option, label: "Word of mouth / referrals" } : option),
+        // (Owner, 2026-12-17: "A meeting or call" is a phone call or a video call, each its own channel; a saved one reads as a video call, d1Migrated.)
+        options: list(["Your website", "Reviews and recommendations online", "A free sample", "A free trial", "A demo", "A taster session or free class", "A catalogue or brochure", "A quote or proposal", "What other people recommend", "Comparison sites", "A phone call", "A video call"]).map(option => option.id === "reviews-and-recommendations-online" ? { ...option, label: "Online reviews / ratings" } : option.id === "what-other-people-recommend" ? { ...option, label: "Word of mouth / referrals" } : option),
         info: ["How they weigh options before choosing.", "How they pay and where they buy are the Segment's questions."]
     },
     {
@@ -592,11 +593,14 @@ export const TRIAL_OPTIONS: Readonly<Record<string, string>> = {
 export const TRIED_OPTIONS: readonly string[] = ["a-free-sample", "a-free-trial", "a-demo", "a-taster-session-or-free-class"];
 /** D1's single option before 2026-11-16, read as the ways that fit. */
 const OLD_DEMO = "a-demo-trial-or-sample";
+/** D1's "A meeting or call" before 2026-12-17, read as a video call (it made an Online / Live channel). */
+const OLD_MEETING = "a-meeting-or-call";
 
 /** D1 saved before 2026-11-16: "A demo, trial or sample" becomes the ways to try it the Segment's Offerings fit (a catalogue aside), A demo where none fits. */
-function d1Migrated(chosen: readonly string[], context: SegmentContext): string[] {
+function d1Migrated(saved: readonly string[], context: SegmentContext): string[] {
+    const chosen = [...new Set(saved.map(id => id === OLD_MEETING ? "a-video-call" : id))];
     if (!chosen.includes(OLD_DEMO)) {
-        return [...chosen];
+        return chosen;
     }
     const fitting = TRIED_OPTIONS.filter(id => (context.trials ?? []).includes(TRIAL_OPTIONS[id]));
     const ways = fitting.length > 0 ? fitting : ["a-demo"];
@@ -667,9 +671,9 @@ function startOf(question: ProfileQuestion, segment: SegmentAnswers, context: Se
             if (comfort === "4" || comfort === "5" || comfort === "1" || comfort === "2") {
                 return comfort === "4" || comfort === "5" ? ["alone"] : ["person"];
             }
-            // With no other start, how they compare options (D1; 2026-11-09): a demo, trial or sample, or a quote or proposal, needs a formal one; a meeting or call, a person.
+            // With no other start, how they compare options (D1; 2026-11-09): a demo, trial or sample, or a quote or proposal, needs a formal one; a phone or video call, a person.
             const compare = answers.d1 ?? [];
-            return compare.includes("a-demo") || compare.includes(OLD_DEMO) || compare.includes("a-quote-or-proposal") ? ["formal"] : compare.includes("a-meeting-or-call") ? ["person"] : undefined;
+            return compare.includes("a-demo") || compare.includes(OLD_DEMO) || compare.includes("a-quote-or-proposal") ? ["formal"] : compare.some(id => id === "a-phone-call" || id === "a-video-call" || id === OLD_MEETING) ? ["person"] : undefined;
         }
         case "b1":
             // (An end user in the early years: the buyer cares first for safety; owner, 2026-11-17.)

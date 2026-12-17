@@ -223,13 +223,14 @@ Use, in this fixed order (as built):
 4. Marketplace
 5. In Person
 6. Email
-7. Online / Live
-8. Direct Payment
-9. File Delivery
-10. Physical Delivery
-11. Retail & Wholesale (Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop)
-12. Referral & Affiliates (Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral)
-13. Other
+7. Phone & Messaging (Phone Call, Text / SMS, WhatsApp, Viber, Telegram; Evaluation, Purchase, Support & Follow Up; owner, 2026-12-17)
+8. Online / Live
+9. Direct Payment
+10. File Delivery
+11. Physical Delivery
+12. Retail & Wholesale (Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop)
+13. Referral & Affiliates (Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral)
+14. Other
 
 **Without a physical item** (Questions 2, 11.7; built 2026-11-09): while Page 1 has Offerings and none of them has a physical item (each a Service, or its form, O1, one with none), Physical Delivery and Retail & Wholesale are not offered: not as faded tiles, not in the Channel list. A Segment that already has a channel under one keeps it, shown as before; nothing is deleted, and both are offered again when an Offering's Type or form changes (`channelCategoryHidden`, `noPhysicalOffering`).
 
@@ -700,3 +701,5 @@ The cost of a channel is read by the Financials' Costs (Section 5) from its card
 - **2026-12-15 (owner's yes, 10:03 UTC, to the channel-card proposal B3 to B6).** A subchannel card's Offerings: while "All Offerings" is ticked, the Offerings under it are hidden; unticking it shows them with the first ticked (B5). The actions' heading is one label with one "i", "Actions per Journey Stage", its help the actions' then the stages' (B6). An expense says how often in words, "£30 once", "£16 a month", "1.69% of revenue", and the "Costs:" line under the expenses is gone: it repeated them (B3; `costPeriodWords`). An expense's linked actions are chips of their number only ("#32"), side by side, each action's words in its tooltip and name, since they already stand under the card's stage; the caption reads "Action", "2 Actions" or "No actions" (B4). Lumen's SumUp card reader is a one-off purchase (it read £30 per item).
 
 - **2026-12-15 (owner's yes, 10:03 UTC, to the channel-card proposal B1, B2 and B7).** Under a subchannel card's Offerings, a line for each Customer Source of the Sales Forecast that names the subchannel, "Counted in Homeware Collection, Visitors.", the Offering and source a link that opens that source's card; a subchannel no source names reads "Not counted in any Sales Forecast." (B1; Questions 17 s7.5) -- only where it stands at Discover or Purchase, the stages whose channels count (2026-12-16, owner's screenshot of Customer Location at Delivery: a channel that only delivers, evaluates or follows up has no such line). Where an expense card of a paying subchannel is its fee (its name finds the Channel Fee Table row), the Fees fold gives only what the fee takes from one sale of each Offering, never the rate again (B2). A stage that holds actions is a plain record with its x on every card; a stage just added, still empty, keeps its picker until it is used (B7).
+
+- **2026-12-17 (owner, 15:42 UTC: "ok, Start working on it", the support channels proposal).** A new category, **Phone & Messaging**, after Email (Phone Call, Text / SMS, WhatsApp, Viber, Telegram, Other; at Evaluation, Purchase and Support & Follow Up); the Website gains **Live Chat** and **Help Centre / FAQ**. The Support & Follow Up channels come from the Segment's Support & Communication (where customers reach you for help, how you keep in touch), asked once under its Offering tiles, and serve every Offering: Questions 17, section 5, their one owner; the questions, Questions 16.

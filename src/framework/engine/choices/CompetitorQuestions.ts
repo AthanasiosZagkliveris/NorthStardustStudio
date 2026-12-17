@@ -153,7 +153,7 @@ export const COMPETITOR_SIZE_OPTIONS = segmentOptions("size");
  * read alike in the app and in the documents.
  */
 const K5_IDS: readonly string[] = [
-    "social-media", "community", "website", "marketplace", "in-person", "email", "online-live", "retail-wholesale", "referral-affiliates",
+    "social-media", "community", "website", "marketplace", "in-person", "email", "phone-messaging", "online-live", "retail-wholesale", "referral-affiliates",
     // (The categories added to page 2 on 2026-11-16; owner, 2026-11-17.)
     "advertising", "print-mail", "samples-trials"
 ];
@@ -196,7 +196,7 @@ export const COMPETITOR_SUBCHANNELS: Readonly<Record<string, readonly SegmentOpt
     "in-person": profileList("c4"),
     // (EVERY CHANNEL A LIST OF ITS OWN (owner, 2026-11-18 02:31: "Online/live does not give an option drop-down list"): the others take Customer Engagement's
     // subchannels of their category, by the same names, so a competitor's channels read as the founder's own.)
-    ...Object.fromEntries(["website", "email", "online-live", "retail-wholesale", "referral-affiliates", "advertising", "print-mail", "samples-trials"].map(id => [id,
+    ...Object.fromEntries(["website", "email", "phone-messaging", "online-live", "retail-wholesale", "referral-affiliates", "advertising", "print-mail", "samples-trials"].map(id => [id,
         (BUSINESS_CHANNEL_CATEGORIES.find(category => category.id === id)?.channels ?? []).map(channel => ({ id: channel.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), label: channel.label }))]))
 };
 
