@@ -34,6 +34,7 @@ import { BUSINESS_AUDIENCE, PEOPLE_AUDIENCE, audienceLine, segmentContextFor, se
 import type { useFoundationState } from "./useFoundationState.tsx";
 import { competitorCard } from "./CompetitorCard.tsx";
 import { offeringCard } from "./OfferingCard.tsx";
+import { segmentHelpPlaces } from "../../../../framework/engine/JourneySuggestions.ts";
 
 type Earlier = ReturnType<typeof useFoundationState>;
 
@@ -98,6 +99,12 @@ function openCompetitorOpenings(cardId: string) {
         window.setTimeout(() => shown.scrollIntoView({ block: "center" }), 300);
     };
     look();
+}
+
+/** What the Segment's answers say about where help reaches its customers, with each social platform, community and marketplace named (each its own tick). */
+function helpReachOf(segment: BusinessCustomerSegmentValue, identity: Earlier["identity"]) {
+    const reach = segmentHelpReach(segment);
+    return reach ? { ...reach, places: segmentHelpPlaces(segment, identity) } : undefined;
 }
 
 const DIFFERENTIATION_FROM_OPENINGS = "Started from the openings you ticked on your Competitors (What could you do differently?); change it freely.";
@@ -272,7 +279,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         // asks it without the tick; otherwise (nothing chosen, or several) every box stands, as before. The audience chosen in Identity is added to the "i" of the box it belongs to.
         const frame = segmentFrame(identity);
         // (The ways its Offerings can be tried first narrow the Profiles' D1: segmentTrials.)
-        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), trials: segmentTrials(segment), forms: segmentForms(segment), help: segmentHelpReach(segment) };
+        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), trials: segmentTrials(segment), forms: segmentForms(segment), help: helpReachOf(segment, identity) };
         // (The Competitor cards name their type's own `asked`: the Segment's end user is read through this.)
         const segmentEndsUser = asked.endsUser;
 

@@ -98,9 +98,10 @@ export interface SegmentContext {
     forms?: readonly string[];
     /**
      * What the Profiles and the Offerings say about where help can reach the customers (segmentHelpReach): the Profiles' social media (C2) and communities (C3), a
-     * live online session or a business buyer (a video call), a session in person or a collection (in person). Not given, every way is offered.
+     * live online session or a business buyer (a video call), a session in person or a collection (in person). Not given, every way is offered. `places` names each
+     * social platform, community and marketplace (segmentHelpPlaces): each is a tick of its own ("Messages on Instagram"; owner's plan, 2026-12-17).
      */
-    help?: { social: boolean; community: boolean; video: boolean; inperson: boolean };
+    help?: { social: boolean; community: boolean; video: boolean; inperson: boolean; places?: HelpPlaces };
 }
 
 /** One saved answer: question id to the ids chosen. */
@@ -806,6 +807,20 @@ export function segmentQuestionAsked(question: SegmentQuestion, answers: Segment
 
 }
 
+/** The social platforms, communities and marketplaces a Segment's customers can be helped on, by their channel names (segmentHelpPlaces, JourneySuggestions.ts). */
+export type HelpPlaces = { social: readonly string[]; community: readonly string[]; marketplace: readonly string[] };
+
+/** A help tick on one named place: "social:Instagram", "community:Discord", "marketplace:Etsy" (the generic `social`, `community`, `marketplace` stand for all). */
+const HELP_PLACE_KINDS = ["social", "community", "marketplace"] as const;
+
+/** The words of a help tick on one named place; undefined for any other id. */
+function helpPlaceLabel(id: string): string | undefined {
+    const at = id.indexOf(":");
+    const kind = at > 0 ? id.slice(0, at) : "";
+    const name = id.slice(at + 1);
+    return (HELP_PLACE_KINDS as readonly string[]).includes(kind) && name ? (kind === "community" ? "Your community on " + name : "Messages on " + name) : undefined;
+}
+
 /** The options a question offers a Segment: the ones that fit what it has answered and what Identity chose. An option already chosen stays. */
 export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext, keepChosen = true): readonly SegmentOption[] {
 
@@ -907,7 +922,19 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
                 video: !reach || reach.video || context.frame === "business",
                 inperson: !reach || reach.inperson || has(answers, "setting", "store") || has(answers, "setting", "multi")
             };
-            return question.options.filter(option => keep(option, fits[option.id] ?? true));
+            // (EACH PLACE ITS OWN TICK (owner's plan, 2026-12-17: "Messages on [each named social platform] · [each named community] · Marketplace messages on
+            // [each marketplace]"): where the places are named, the generic tick gives way to one a place; a tick saved on a place no longer named stays shown.)
+            const places = reach?.places;
+            const named = (kind: typeof HELP_PLACE_KINDS[number]): readonly string[] => places?.[kind] ?? [];
+            return question.options.flatMap(option => {
+                const kind = (HELP_PLACE_KINDS as readonly string[]).includes(option.id) ? option.id as typeof HELP_PLACE_KINDS[number] : undefined;
+                const own = kind ? named(kind).map(name => ({ id: kind + ":" + name, label: helpPlaceLabel(kind + ":" + name)! })) : [];
+                // (A place ticked before: kept where its kind still fits, or shown while chosen.)
+                const saved = kind ? chosen.filter(id => id.startsWith(kind + ":") && !own.some(entry => entry.id === id) && helpPlaceLabel(id) !== undefined)
+                    .map(id => ({ id, label: helpPlaceLabel(id)! })).filter(entry => keep(entry, fits[kind] ?? true)) : [];
+                const generic = own.length === 0 ? keep(option, fits[option.id] ?? true) : keepChosen && chosen.includes(option.id);
+                return [...(generic ? [option] : []), ...own, ...saved];
+            });
         }
         case "u-school":
             // A baby is in the early years, a child in the early years or primary school, a teenager at secondary school.
@@ -1187,7 +1214,7 @@ export function asSegmentAnswers(source: unknown): SegmentAnswers {
 
         const entry = migrated[question.id];
         const ids = (Array.isArray(entry) ? entry : []).filter((id): id is string => typeof id === "string");
-        const known = ids.filter((id, at) => ids.indexOf(id) === at && question.options.some(option => option.id === id));
+        const known = ids.filter((id, at) => ids.indexOf(id) === at && (question.options.some(option => option.id === id) || (question.id === "help" && helpPlaceLabel(id) !== undefined)));
 
         // (A question moved from Positioning keeps an answer cleared: an empty list saved. So does a start unticked to none: SEGMENT_TICK_STARTS.)
         if (known.length > 0 || ((question.fromPositioning || SEGMENT_TICK_STARTS.includes(question.id)) && Array.isArray(entry))) {
@@ -1259,7 +1286,9 @@ function answeredQuestions(answers: SegmentAnswers): { question: SegmentQuestion
         const chosen = answers[question.id] ?? [];
         const words = question.rating
             ? chosen.slice(0, 1).map(point => ratingWords(point, question.rating!))
-            : question.options.filter(option => chosen.includes(option.id)).map(option => option.label);
+            : question.id === "help"
+                ? question.options.flatMap(option => [...(chosen.includes(option.id) ? [option.label] : []), ...chosen.filter(id => id.startsWith(option.id + ":")).flatMap(id => helpPlaceLabel(id) ?? [])])
+                : question.options.filter(option => chosen.includes(option.id)).map(option => option.label);
         return words.length > 0 ? [{ question, chosen, words }] : [];
     });
 }

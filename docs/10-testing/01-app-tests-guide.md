@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,710 tests in 266 files.**
+**2,711 tests in 266 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,129 | 119 |
-| [Business rules](#business-rules-every-test) | 1,093 | 91 |
+| [Business rules](#business-rules-every-test) | 1,094 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 184 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2030,7 +2030,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-91 files, 1,093 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+91 files, 1,094 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 499 tests)
 
@@ -3027,7 +3027,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 173 tests)
+### src/framework/engine/choices/ (8 files, 174 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3198,7 +3198,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (46)
+#### SegmentQuestions.test.ts (47)
 
 - **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
@@ -3253,10 +3253,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked where they shop on a marketplace, which sets how they pay
   - is asked in a shop only where they buy from your own shop
   - offers no Cash online, and every way in a shop
-- **the Segment's Support & Communication** (4)
+- **the Segment's Support & Communication** (5)
   - asks where they reach you for help, how fast you reply and how you keep in touch, in its own box, outside the Description
   - holds back the reply time and keeping in touch while Planning, as O16 and O23 were
   - always offers a phone, texts, messaging apps, email and Other; the rest where the Segment's answers fit them
+  - gives each named social platform, community and marketplace its own tick, and prints it (owner's plan, 2026-12-17)
   - lets Only when they get in touch stand alone
 
 #### StrategyChoices.test.ts (7)

@@ -2,7 +2,7 @@ import type { BusinessCustomerSegmentValue } from "./answers/AnswerBusinessFound
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, offeringIsPhysical } from "./answers/EffectiveAnswers.ts";
 import { DEMAND_SOURCES, type DemandValue, createDemand, createDemandSource, demandChannelIds } from "./DemandCapacity.ts";
-import { writtenInNames } from "./choices/SegmentQuestions.ts";
+import { type HelpPlaces, writtenInNames } from "./choices/SegmentQuestions.ts";
 import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
 import { type SegmentIdentity, segmentIsBusiness } from "./SegmentContext.ts";
@@ -174,6 +174,22 @@ function writtenIn(profiles: readonly Record<string, string[] | undefined>[], ke
     return names.filter((name, at) => names.findIndex(other => other.toLocaleLowerCase() === name.toLocaleLowerCase()) === at);
 }
 
+/**
+ * Where a Segment's customers can be helped by name (owner's plan, 2026-12-17): the social platforms and communities its Profiles name (C2, C3, with the names
+ * written in) and the marketplaces it buys on (Box 4, 7a), each by its channel name. The Support & Communication ticks offer each as its own tick.
+ */
+export function segmentHelpPlaces(segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): HelpPlaces {
+    const answers = effectiveSegmentAnswers(segment, identity);
+    const profiles = segment.profiles.map(profile => effectiveProfileAnswers(profile, segment, identity));
+    const ids = (key: string) => [...new Set(profiles.flatMap(entry => entry[key] ?? []))];
+    const once = (names: string[]) => names.filter((name, at) => names.findIndex(other => other.toLocaleLowerCase() === name.toLocaleLowerCase()) === at);
+    return {
+        social: once([...ids("c2").flatMap(id => SOCIAL[id] ?? []), ...writtenIn(profiles, "c2")]),
+        community: once([...ids("c3").flatMap(id => COMMUNITIES[id] ?? []), ...writtenIn(profiles, "c3")]),
+        marketplace: once([...(answers.marketplaces ?? []).flatMap(id => MARKETPLACES[id] ?? []), ...segmentWrittenIn(answers, "marketplaces")])
+    };
+}
+
 /** The channels one Segment's Foundation suggests, stage by stage, each once (the first source that gives it names it). A local Segment's In Person and Community come first. */
 export function journeySuggestions(segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): ChannelSuggestion[] {
     const answers = effectiveSegmentAnswers(segment, identity);
@@ -308,6 +324,15 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         (answers.marketplaces ?? []).forEach(id => MARKETPLACES[id] && add("support", ["Marketplace", MARKETPLACES[id]], "where they reach you for help", true));
         segmentWrittenIn(answers, "marketplaces").forEach(name => add("support", ["Marketplace", name], "where they reach you for help", true));
     }
+    // (A tick on one named place, "social:Instagram", makes that place's channel alone; owner's plan, 2026-12-17.)
+    const PLACE_CATEGORY: Readonly<Record<string, string>> = { social: "Social Media", community: "Community", marketplace: "Marketplace" };
+    help.forEach(id => {
+        const at = id.indexOf(":");
+        const category = at > 0 ? PLACE_CATEGORY[id.slice(0, at)] : undefined;
+        if (category && id.slice(at + 1)) {
+            add("support", [category, id.slice(at + 1)], "where they reach you for help", true);
+        }
+    });
     segmentWrittenIn(answers, "help").forEach(name => add("support", ["Other", name], "where they reach you for help", true));
 
     // SUPPORT & FOLLOW UP: how they keep in touch after the sale (the Segment's `keep`, O23 on each Offering until 2026-12-17; owner, 2026-11-16 16:31): a newsletter,
@@ -486,7 +511,7 @@ export function autoRelationshipTypes(segment: BusinessCustomerSegmentValue, off
     // (WHERE THEY REACH YOU FOR HELP (the Segment's `help`; owner, 2026-12-17, in place of each Offering's O7): a help centre is Self-Service, the community is
     // Community, every direct way -- a call, a message, an email, a chat, a visit -- a person replying, Personal Assistance. Automated Service is added on the page.)
     (effectiveSegmentAnswers(segment, identity).help ?? []).filter(id => id !== "other").forEach(id =>
-        add(id === "faq" ? "self-service" : id === "community" ? "community" : "personal-assistance", "where they reach you for help"));
+        add(id === "faq" ? "self-service" : id === "community" || id.startsWith("community:") ? "community" : "personal-assistance", "where they reach you for help"));
     // (The Profiles this Offering serves -- those that tick it among their needs --, else the Segment's every Profile.)
     const serving = segment.profiles.filter(profile => businessProfileOfferings(profile, segment.offerings).some(entry => entry.id === offeringId));
     const profiles = (serving.length > 0 ? serving : segment.profiles).map(profile => effectiveProfileAnswers(profile, segment, identity));
