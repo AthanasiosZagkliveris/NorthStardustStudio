@@ -259,7 +259,7 @@ describe("a channel's resources", () => {
 
 describe("the examples' channel resources", () => {
 
-    test.each([["lumen", lumenText], ["quillfield", quillText]])("%s: 6 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export", async (_name, text) => {
+    test.each([["lumen", lumenText], ["quillfield", quillText]])("%s: 5 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export", async (_name, text) => {
         const { buildExportContent } = await import("../export/ExportContentBuilder.ts");
         const { MarkdownExporter } = await import("../export/MarkdownExporter.ts");
         const example = JSON.parse(text) as { systems: Record<string, Parameters<typeof InterviewSession.fromJSON>[0]> };
@@ -270,8 +270,9 @@ describe("the examples' channel resources", () => {
         // reader and its fees, a courier, a plan, a booking tool): twelve in Lumen & Loom and eight in
         // Quillfield, never a card for every row. (Widened from 3-12 when the work tools -- Adobe,
         // Xero, QuickBooks, Google Workspace, Miro and Loom -- left the channels, and the real
-        // per-channel costs, fees and fairs were added.)
-        expect(engagement.channelResources.length).toBeGreaterThanOrEqual(6);
+        // per-channel costs, fees and fairs were added; Lumen down to five on 2026-12-17, when the booking app and
+        // SumUp left: Shopify takes the bookings and the card payments in person.)
+        expect(engagement.channelResources.length).toBeGreaterThanOrEqual(5);
         expect(engagement.channelResources.length).toBeLessThanOrEqual(14);
         // Every one on a card the example has, with the actions it pays for, all in the Segment's table
         // (a resource may be linked to any channel's action, not only its own channel's rows).
@@ -386,7 +387,7 @@ describe("a customer source's channels' running cost a month", () => {
         const visitors = engagement.demand["offering-nvfuu2km"]!.sources.find(source => source.type === "marketplace")!;
         const segmentId = engagement.segments.find(segment => segment.channels.some(channel => visitors.channelIds!.includes(channel.id)))!.segmentId;
         const cost = channelsMonthlyCost(engagement, segmentId, visitors.channelIds!, cards, "GBP");
-        expect(cost).toBe(81.33);
+        expect(cost).toBe(58.33);
         expect(channelsMonthlyCost(engagement, segmentId, [], cards, "GBP")).toBeNull();
     });
 });

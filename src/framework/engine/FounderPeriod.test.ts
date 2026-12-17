@@ -274,6 +274,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-17, Lumen rebuilt as the owner shaped it (01:43 UTC: "lets do the changes on the example"): two founders, Maya and Oliver, a couple, £1,500 a month
     each; throws only, in three sizes priced by the square metre (8 hours and £42.50 of yarn a m²), and a needle-weaving workshop every Saturday at £62.50;
     two second-hand looms, the Trade Collection, Bespoke Commissions, the markets, the angel, Kickstarter and the Motif licence gone. WRITE_GOLDEN=all: written again.
+    2026-12-17, Lumen's costs and channels cleaned up (owner, 06:20-07:28 UTC): Domain, Cloud backup, Xero (the accountant's fee includes the software), the
+    workshop teaching pay (the founders' salaries cover it), the booking app (Shopify takes the bookings) and SumUp (Shopify POS) gone; one Yarn card; only the
+    channels the studio uses. Quillfield's duplicate channels (Contact Page, Demo) and X gone. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

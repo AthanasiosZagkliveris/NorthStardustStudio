@@ -586,8 +586,7 @@
                         "phone"
                       ],
                       "c2": [
-                        "linkedin",
-                        "x-twitter"
+                        "linkedin"
                       ],
                       "c3": [
                         "slack",
@@ -1630,31 +1629,6 @@
                     "fromAnswers": true
                   },
                   {
-                    "id": "channel-segment-qf3n8d2w-social-media-x-twitter",
-                    "category": "Social Media",
-                    "name": "X (Twitter)",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-segment-qf3n8d2w-social-media-x-twitter-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Post one short AI workflow tip for small firms each weekday"
-                      ]
-                    },
-                    "fromAnswers": true
-                  },
-                  {
                     "id": "channel-agencyfc1",
                     "category": "Community",
                     "name": "Agency founder communities",
@@ -1722,7 +1696,7 @@
                     },
                     "actions": {
                       "evaluation": [
-                        "Book a 20-minute call from the contact page"
+                        "Answer firms' questions on data privacy, scope and prices from the contact form"
                       ]
                     }
                   },
@@ -1873,10 +1847,6 @@
                     "text": "Ask every audit client for one introduction to a peer firm at the 30-day call"
                   },
                   {
-                    "id": "action-channel-segment-qf3n8d2w-social-media-x-twitter-discovery-1",
-                    "text": "Post one short AI workflow tip for small firms each weekday"
-                  },
-                  {
                     "id": "action-channel-agencyfc1-discovery-1",
                     "text": "Answer automation questions in the agency founders' groups each week"
                   },
@@ -1890,7 +1860,7 @@
                   },
                   {
                     "id": "action-channel-contact03-evaluation-1",
-                    "text": "Book a 20-minute call from the contact page"
+                    "text": "Answer firms' questions on data privacy, scope and prices from the contact form"
                   },
                   {
                     "id": "action-channel-demo01-evaluation-1",
@@ -2069,7 +2039,6 @@
                       "segment-qf3n8d2w-channel",
                       "channel-w8e2b5sq",
                       "channel-qf-slack",
-                      "channel-segment-qf3n8d2w-social-media-x-twitter",
                       "channel-agencyfc1",
                       "channel-m2u5e8gv"
                     ]
@@ -2128,7 +2097,6 @@
                     "channelIds": [
                       "segment-qf3n8d2w-channel",
                       "channel-w8e2b5sq",
-                      "channel-segment-qf3n8d2w-social-media-x-twitter",
                       "channel-agencyfc1",
                       "channel-r4f7p1xk",
                       "channel-segment-qf3n8d2w-referral-affiliates-customer-referral"
@@ -2161,7 +2129,6 @@
                     "channelIds": [
                       "segment-qf3n8d2w-channel",
                       "channel-w8e2b5sq",
-                      "channel-segment-qf3n8d2w-social-media-x-twitter",
                       "channel-agencyfc1"
                     ]
                   },
@@ -4619,7 +4586,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,847.",
+            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,273.",
             "situationSource": "auto",
             "swot": {
               "strengths": [

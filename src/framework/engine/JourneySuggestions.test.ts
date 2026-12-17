@@ -30,8 +30,8 @@ describe("the channels the Foundation suggests, stage by stage", () => {
 
     test("Quillfield's NYC Service Firms: every stage from its Page 1 answers", () => {
         const list = journeySuggestions(quill.foundation.segments[0]);
-        // Discover: peers and online communities (how they discover you), LinkedIn and X (C2), Slack (C3).
-        expect(named(list, "discovery")).toEqual(["Referral & Affiliates › Customer Referral", "Community", "Referral & Affiliates › Referral Partner", "Social Media › LinkedIn", "Social Media › X (Twitter)", "Community › Slack", "Community › Agency founder communities"]);
+        // Discover: peers and online communities (how they discover you), LinkedIn (C2), Slack (C3).
+        expect(named(list, "discovery")).toEqual(["Referral & Affiliates › Customer Referral", "Community", "Referral & Affiliates › Referral Partner", "Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities"]);
         // Evaluation: a demo (D1; project work can be shown, 2026-11-16), their website, a meeting or call, a quote or proposal.
         expect(named(list, "evaluation")).toEqual(["Samples & Trials › Demo", "Website › Main Website", "Online / Live", "Email › Direct Email", "Website › Contact Page"]);
         // Purchase: they shop online on a computer; they pay by invoice.
@@ -44,13 +44,13 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         list.forEach(entry => expect(entry.source.length).toBeGreaterThan(0));
     });
 
-    test("Lumen & Loom's London Homemakers: social media, communities and events from the Profiles; card and wallet from how they pay", () => {
+    test("Lumen & Loom's London Homemakers: social media and events from the Profiles; card and wallet from how they pay", () => {
         const list = journeySuggestions(lumen.foundation.segments[0]);
-        expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "Social Media › Pinterest", "Community › Facebook Group", "In Person › Trade Fair / Exhibition", "In Person › Workshop / Class"]));
+        expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "In Person › Trade Fair / Exhibition"]));
         expect(named(list, "purchase")).toEqual(["Website › Online Store", "Direct Payment › Card", "Direct Payment › Payment Link", "Website › Booking / Registration Page"]);
-        // A physical item: shipped (Physical Delivery); its free sample, and the workshops' taster (D1, 2026-11-16).
+        // A physical item: shipped (Physical Delivery); compared by what other people recommend (D1).
         expect(named(list, "delivery")).toContain("Physical Delivery");
-        expect(named(list, "evaluation")).toEqual(expect.arrayContaining(["Samples & Trials › Free Sample", "Samples & Trials › Taster Session / Free Class"]));
+        expect(named(list, "evaluation")).toEqual(expect.arrayContaining(["Referral & Affiliates › Customer Referral"]));
     });
 
     test("a Segment in one city meets its customers in person first", () => {
@@ -89,7 +89,7 @@ describe("the Demand rows the Foundation proposes", () => {
         // (One row per kind, all its channels listed, so a customer is counted once; an Other channel its own row; Referral partners is the built-in Referral Partner since 2026-11-16 20:24: owner, 2026-11-16 20:22.)
         expect(rows.map(row => row.type + " " + row.label)).toEqual(["funnel Sales funnel", "referrals Referrals"]);
         const named = (id: string) => channels.find(channel => channel.id === id)?.name;
-        expect(rows[0].channelIds?.map(named)).toEqual(["LinkedIn", "Main Website", "X (Twitter)", "Agency founder communities"]);
+        expect(rows[0].channelIds?.map(named)).toEqual(["LinkedIn", "Main Website", "Agency founder communities"]);
         expect(rows[1].channelIds?.map(named)).toEqual(["Referral Partner", "Customer Referral"]);
         // (The Audit's sources name LinkedIn and Referral partners, so those already bring its customers: only its other Discover channels are proposed.)
         const audit = segment.offerings[0];
@@ -319,7 +319,8 @@ describe("relationship types and Customer Sources from the answers", () => {
         expect(["Advertising", "Print & Mail", "Samples & Trials"].map(category => demandSourceOf(category))).toEqual(["funnel", "funnel", "funnel"]);
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };
         const board = { ...createBusinessChannel(), id: "board", category: "Other", name: "Church noticeboard", stages: ["discovery"] };
-        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, offerings: [{ ...offering, questions: { ...(offering.questions ?? {}), o17: [] } }] };
+        // (Profiles who try it first -- a free sample --, so a sales funnel comes first.)
+        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, profiles: base.profiles.map(profile => ({ ...profile, questions: { ...profile.questions, d1: ["a-free-sample"] } })), offerings: [{ ...offering, questions: { ...(offering.questions ?? {}), o17: [] } }] };
         const made = withAnswerSources(undefined, segment, offering.id, [site, board], false)!;
         // (One first source, every channel feeding it -- the noticeboard too; Questions 17, 7.5, approved 2026-12-15.)
         expect(made.sources.map(source => [source.type, source.group ?? source.channelId, source.channelIds, source.fromAnswers])).toEqual([["funnel", "Sales funnel", ["site", "board"], true]]);

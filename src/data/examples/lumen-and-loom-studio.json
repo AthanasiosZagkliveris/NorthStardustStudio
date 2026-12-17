@@ -555,8 +555,7 @@
                     "friends"
                   ],
                   "discover": [
-                    "communities",
-                    "creators",
+                    "peers",
                     "media"
                   ],
                   "path": [
@@ -616,23 +615,10 @@
                         "computer"
                       ],
                       "c2": [
-                        "instagram",
-                        "pinterest",
-                        "other"
-                      ],
-                      "c2-other": [
-                        "Substack"
-                      ],
-                      "c3": [
-                        "facebook-group",
-                        "other"
-                      ],
-                      "c3-other": [
-                        "WhatsApp groups"
+                        "instagram"
                       ],
                       "c4": [
-                        "fair",
-                        "workshop"
+                        "fair"
                       ],
                       "d1": [
                         "reviews-and-recommendations-online",
@@ -727,7 +713,7 @@
                     "description": {
                       "personal": "Leila, marketing executive at a design agency in Shoreditch; lives in Hackney, a short bus ride from the studio.",
                       "psychographics": "Wants a hobby that gets her off her phone; enjoys making things with her hands; likes a small group.",
-                      "hubs": "Hackney Wick open studios, a Hackney craft Meetup group, a few weaving creators she follows.",
+                      "hubs": "Hackney Wick open studios and a few weavers whose work she follows.",
                       "habits": "Books a week or two ahead."
                     },
                     "questions": {
@@ -752,20 +738,11 @@
                         "phone"
                       ],
                       "c2": [
-                        "instagram",
-                        "tiktok",
-                        "youtube"
-                      ],
-                      "c3": [
-                        "meetup"
-                      ],
-                      "c4": [
-                        "workshop"
+                        "instagram"
                       ],
                       "d1": [
                         "reviews-and-recommendations-online",
-                        "a-free-sample",
-                        "a-taster-session-or-free-class"
+                        "what-other-people-recommend"
                       ],
                       "d2": [
                         "little"
@@ -1239,7 +1216,7 @@
                       "function": "A 4-hour needle-weaving workshop on a frame loom, every Saturday at the Hackney Wick studio, for 4 to 8 people.",
                       "benefit": "Learn a real craft, relax away from screens and take home a small wall hanging on a wooden dowel.",
                       "scope": "£75 a place with VAT: the yarn, the use of a frame loom, tea and cake included. Groups welcome.",
-                      "delivery": "Booked and paid online on the studio's website (the workshop booking app); gift vouchers valid for 12 months.",
+                      "delivery": "Booked and paid in the online shop: the money goes to the business account and the receipt comes by email; gift vouchers valid for 12 months.",
                       "support": "Directions and what to bring before; the pattern and a discount on a throw after.",
                       "requirements": "Ages 16+; 7 days' notice to cancel; the studio is step-free."
                     },
@@ -1349,41 +1326,11 @@
                     }
                   },
                   {
-                    "id": "channel-enk0uesk",
-                    "category": "Social Media",
-                    "name": "Pinterest",
-                    "links": [
-                      "pinterest.co.uk/lumenandloom"
-                    ],
-                    "offerings": [
-                      "offering-nvfuu2km"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-enk0uesk-discovery-1",
-                        "action-channel-enk0uesk-discovery-2",
-                        "action-channel-xrenzwzk-discovery-1",
-                        "action-segment-8lu427u5-channel-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Pin every product in styled room sets",
-                        "Create boards by room and colour palette",
-                        "Publish a monthly journal post on materials and makers (SEO)",
-                        "Post weaving-process reels three times a week"
-                      ]
-                    }
-                  },
-                  {
                     "id": "channel-xrenzwzk",
                     "category": "Website",
                     "name": "Online Store",
                     "links": [
-                      "https://lumenandloom.co.uk"
+                      "https://lumenandloom.myshopify.com"
                     ],
                     "offerings": [
                       "*"
@@ -1471,39 +1418,6 @@
                       ],
                       "support": [
                         "Care reminder after 6 months; review request after 2 weeks"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "channel-kenelogh",
-                    "category": "Community",
-                    "name": "Facebook Group",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "offering-8e935f0e"
-                    ],
-                    "stages": [
-                      "discovery",
-                      "support"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-kenelogh-discovery-1"
-                      ],
-                      "support": [
-                        "action-channel-kenelogh-support-1",
-                        "action-segment-8lu427u5-channel-support-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Share workshop dates in local Hackney and Walthamstow groups"
-                      ],
-                      "support": [
-                        "Alumni group for past workshop participants to share their weaving",
-                        "Answer DMs within one working day"
                       ]
                     }
                   },
@@ -1611,7 +1525,7 @@
                     },
                     "actions": {
                       "purchase": [
-                        "Take card payments at Handmade Chelsea, the open studio and workshops with the SumUp reader",
+                        "Take card payments at Handmade Chelsea and the Christmas open studio with Shopify POS and Tap to Pay on the phone",
                         "Sell throws and workshop vouchers on the spot"
                       ]
                     }
@@ -1619,7 +1533,7 @@
                   {
                     "id": "channel-lncour01",
                     "category": "Physical Delivery",
-                    "name": "Courier",
+                    "name": "Postal Service",
                     "links": [
                       ""
                     ],
@@ -1637,134 +1551,10 @@
                     },
                     "actions": {
                       "delivery": [
-                        "Dispatch within two working days by tracked courier",
+                        "Send each throw by Royal Mail Tracked 48 within two working days, wrapped in tissue",
                         "Send the tracking link and dispatch email"
                       ]
                     }
-                  },
-                  {
-                    "id": "channel-lumen-taster",
-                    "category": "In Person",
-                    "name": "Workshop / Class",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "offering-8e935f0e"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-lumen-taster-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Run a 30-minute taster frame loom on the Handmade Chelsea stand; sign up those who enjoy it"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "channel-segment-8lu427u5-referral-affiliates-influencer-ambassador",
-                    "category": "Referral & Affiliates",
-                    "name": "Influencer / Ambassador",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-segment-8lu427u5-referral-affiliates-influencer-ambassador-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Lend a throw to two London interiors creators each quarter and share their room posts"
-                      ]
-                    },
-                    "fromAnswers": true
-                  },
-                  {
-                    "id": "channel-segment-8lu427u5-social-media-tiktok",
-                    "category": "Social Media",
-                    "name": "TikTok",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-segment-8lu427u5-social-media-tiktok-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Post short loom-to-sofa clips of each new piece"
-                      ]
-                    },
-                    "fromAnswers": true
-                  },
-                  {
-                    "id": "channel-segment-8lu427u5-social-media-youtube",
-                    "category": "Social Media",
-                    "name": "YouTube",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-segment-8lu427u5-social-media-youtube-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Publish a monthly studio film showing how a throw is woven"
-                      ]
-                    },
-                    "fromAnswers": true
-                  },
-                  {
-                    "id": "channel-segment-8lu427u5-community-meetup",
-                    "category": "Community",
-                    "name": "Meetup",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-segment-8lu427u5-community-meetup-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Host a quarterly makers' evening through a Hackney craft Meetup group"
-                      ]
-                    },
-                    "fromAnswers": true
                   },
                   {
                     "id": "channel-segment-8lu427u5-referral-affiliates-customer-referral",
@@ -1816,78 +1606,6 @@
                     }
                   },
                   {
-                    "id": "channel-substack1",
-                    "category": "Social Media",
-                    "name": "Substack",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-substack1-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Send a monthly letter from the studio: new pieces, the loom and the yarns"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "channel-whatsapp1",
-                    "category": "Community",
-                    "name": "WhatsApp groups",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "discovery"
-                    ],
-                    "actionIds": {
-                      "discovery": [
-                        "action-channel-whatsapp1-discovery-1"
-                      ]
-                    },
-                    "actions": {
-                      "discovery": [
-                        "Share open-studio days and workshop dates in the neighbourhood groups"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "channel-postal01",
-                    "category": "Physical Delivery",
-                    "name": "Postal Service",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "delivery"
-                    ],
-                    "actionIds": {
-                      "delivery": [
-                        "action-channel-postal01-delivery-1"
-                      ]
-                    },
-                    "actions": {
-                      "delivery": [
-                        "Send throws by Royal Mail Tracked, wrapped in tissue"
-                      ]
-                    }
-                  },
-                  {
                     "id": "channel-contact01",
                     "category": "Website",
                     "name": "Contact Page",
@@ -1908,54 +1626,6 @@
                     "actions": {
                       "evaluation": [
                         "Answer questions about sizes, care and delivery from the contact form"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "channel-sample01",
-                    "category": "Samples & Trials",
-                    "name": "Free Sample",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "evaluation"
-                    ],
-                    "actionIds": {
-                      "evaluation": [
-                        "action-channel-sample01-evaluation-1"
-                      ]
-                    },
-                    "actions": {
-                      "evaluation": [
-                        "Post a woven swatch of the pattern on request"
-                      ]
-                    }
-                  },
-                  {
-                    "id": "channel-taster01",
-                    "category": "Samples & Trials",
-                    "name": "Taster Session / Free Class",
-                    "links": [
-                      ""
-                    ],
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "evaluation"
-                    ],
-                    "actionIds": {
-                      "evaluation": [
-                        "action-channel-taster01-evaluation-1"
-                      ]
-                    },
-                    "actions": {
-                      "evaluation": [
-                        "Run a free half-hour weaving taster before each workshop"
                       ]
                     }
                   }
@@ -1984,14 +1654,6 @@
                   {
                     "id": "action-segment-8lu427u5-channel-support-2",
                     "text": "Repost customers’ photos with permission"
-                  },
-                  {
-                    "id": "action-channel-enk0uesk-discovery-1",
-                    "text": "Pin every product in styled room sets"
-                  },
-                  {
-                    "id": "action-channel-enk0uesk-discovery-2",
-                    "text": "Create boards by room and colour palette"
                   },
                   {
                     "id": "action-channel-xrenzwzk-discovery-1",
@@ -2038,14 +1700,6 @@
                     "text": "Care reminder after 6 months; review request after 2 weeks"
                   },
                   {
-                    "id": "action-channel-kenelogh-discovery-1",
-                    "text": "Share workshop dates in local Hackney and Walthamstow groups"
-                  },
-                  {
-                    "id": "action-channel-kenelogh-support-1",
-                    "text": "Alumni group for past workshop participants to share their weaving"
-                  },
-                  {
                     "id": "action-channel-lnstudio1-discovery-1",
                     "text": "Christmas open studio weekend in early December, with a festive workshop"
                   },
@@ -2059,7 +1713,7 @@
                   },
                   {
                     "id": "action-channel-jr5yloro-purchase-1",
-                    "text": "Take card payments at Handmade Chelsea, the open studio and workshops with the SumUp reader"
+                    "text": "Take card payments at Handmade Chelsea and the Christmas open studio with Shopify POS and Tap to Pay on the phone"
                   },
                   {
                     "id": "action-channel-jr5yloro-purchase-2",
@@ -2067,63 +1721,15 @@
                   },
                   {
                     "id": "action-channel-lncour01-delivery-1",
-                    "text": "Dispatch within two working days by tracked courier"
+                    "text": "Send each throw by Royal Mail Tracked 48 within two working days, wrapped in tissue"
                   },
                   {
                     "id": "action-channel-lncour01-delivery-2",
                     "text": "Send the tracking link and dispatch email"
                   },
                   {
-                    "id": "action-lumen-taster-1",
-                    "text": "Run a 30-minute taster frame loom on the Handmade Chelsea stand; sign up those who enjoy it"
-                  },
-                  {
-                    "id": "action-channel-segment-8lu427u5-referral-affiliates-influencer-ambassador-discovery-1",
-                    "text": "Lend a throw to two London interiors creators each quarter and share their room posts"
-                  },
-                  {
-                    "id": "action-channel-segment-8lu427u5-social-media-tiktok-discovery-1",
-                    "text": "Post short loom-to-sofa clips of each new piece"
-                  },
-                  {
-                    "id": "action-channel-segment-8lu427u5-social-media-youtube-discovery-1",
-                    "text": "Publish a monthly studio film showing how a throw is woven"
-                  },
-                  {
-                    "id": "action-channel-segment-8lu427u5-community-meetup-discovery-1",
-                    "text": "Host a quarterly makers' evening through a Hackney craft Meetup group"
-                  },
-                  {
                     "id": "action-channel-segment-8lu427u5-referral-affiliates-customer-referral-evaluation-1",
                     "text": "Share photos and words from past buyers when a new customer asks about quality"
-                  },
-                  {
-                    "id": "action-channel-lnzoom01-support-1",
-                    "text": "Offer a video call on request for a repair, a care question or a loom question after a workshop"
-                  },
-                  {
-                    "id": "action-channel-substack1-discovery-1",
-                    "text": "Send a monthly letter from the studio: new pieces, the loom and the yarns"
-                  },
-                  {
-                    "id": "action-channel-whatsapp1-discovery-1",
-                    "text": "Share open-studio days and workshop dates in the neighbourhood groups"
-                  },
-                  {
-                    "id": "action-channel-postal01-delivery-1",
-                    "text": "Send throws by Royal Mail Tracked, wrapped in tissue"
-                  },
-                  {
-                    "id": "action-channel-contact01-evaluation-1",
-                    "text": "Answer questions about sizes, care and delivery from the contact form"
-                  },
-                  {
-                    "id": "action-channel-sample01-evaluation-1",
-                    "text": "Post a woven swatch of the pattern on request"
-                  },
-                  {
-                    "id": "action-channel-taster01-evaluation-1",
-                    "text": "Run a free half-hour weaving taster before each workshop"
                   },
                   {
                     "id": "action-lumen-fair-discovery-1",
@@ -2132,6 +1738,14 @@
                   {
                     "id": "action-lumen-fair-purchase-1",
                     "text": "Sell throws on the stand, paid by card"
+                  },
+                  {
+                    "id": "action-channel-lnzoom01-support-1",
+                    "text": "Offer a video call on request for a repair, a care question or a loom question after a workshop"
+                  },
+                  {
+                    "id": "action-channel-contact01-evaluation-1",
+                    "text": "Answer questions about sizes, care and delivery from the contact form"
                   }
                 ],
                 "offerings": [
@@ -2232,7 +1846,20 @@
                     ]
                   }
                 ],
-                "profiles": []
+                "profiles": [],
+                "dismissedChannels": [
+                  "community|facebook group",
+                  "community|meetup",
+                  "community|whatsapp groups",
+                  "in person|workshop / class",
+                  "referral & affiliates|influencer / ambassador",
+                  "samples & trials|free sample",
+                  "samples & trials|taster session / free class",
+                  "social media|pinterest",
+                  "social media|substack",
+                  "social media|tiktok",
+                  "social media|youtube"
+                ]
               }
             ],
             "demand": {
@@ -2259,13 +1886,6 @@
                       "channel-xrenzwzk",
                       "channel-lnstudio1",
                       "segment-8lu427u5-channel",
-                      "channel-enk0uesk",
-                      "channel-segment-8lu427u5-social-media-tiktok",
-                      "channel-segment-8lu427u5-social-media-youtube",
-                      "channel-segment-8lu427u5-community-meetup",
-                      "channel-substack1",
-                      "channel-whatsapp1",
-                      "channel-segment-8lu427u5-referral-affiliates-influencer-ambassador",
                       "channel-lnfair1"
                     ]
                   },
@@ -2307,20 +1927,13 @@
                       "qualified": "25",
                       "buy": "50"
                     },
-                    "basis": "About 160 people a month ask about workshops through Instagram and the Facebook group; one in four opens the dates in the online store, and half of those book there.",
+                    "basis": "About 160 people a month ask about workshops through Instagram; one in four opens the dates in the online store, and half of those book there.",
                     "channelId": "",
                     "group": "Sales funnel",
                     "channelIds": [
                       "channel-xrenzwzk",
                       "segment-8lu427u5-channel",
-                      "channel-kenelogh",
-                      "channel-segment-8lu427u5-social-media-tiktok",
-                      "channel-segment-8lu427u5-social-media-youtube",
-                      "channel-segment-8lu427u5-community-meetup",
-                      "channel-substack1",
-                      "channel-whatsapp1",
-                      "channel-lnstudio1",
-                      "channel-lumen-taster"
+                      "channel-lnstudio1"
                     ]
                   },
                   {
@@ -2336,8 +1949,7 @@
                     "channelId": "",
                     "group": "Referrals",
                     "channelIds": [
-                      "channel-segment-8lu427u5-referral-affiliates-customer-referral",
-                      "channel-segment-8lu427u5-referral-affiliates-influencer-ambassador"
+                      "channel-segment-8lu427u5-referral-affiliates-customer-referral"
                     ]
                   }
                 ],
@@ -2369,35 +1981,6 @@
                 ]
               },
               {
-                "id": "channel-resource-resource-lnbooking",
-                "segmentId": "segment-8lu427u5",
-                "channelId": "channel-xrenzwzk",
-                "resourceId": "resource-lnbooking",
-                "actionIds": [
-                  "action-channel-xrenzwzk-purchase-2"
-                ]
-              },
-              {
-                "id": "channel-resource-resource-lnreader",
-                "segmentId": "segment-8lu427u5",
-                "channelId": "channel-jr5yloro",
-                "resourceId": "resource-lnreader",
-                "actionIds": [
-                  "action-channel-jr5yloro-purchase-1",
-                  "action-channel-jr5yloro-purchase-2"
-                ]
-              },
-              {
-                "id": "channel-resource-partner-lm-sumup",
-                "segmentId": "segment-8lu427u5",
-                "channelId": "channel-jr5yloro",
-                "resourceId": "partner-lm-sumup",
-                "actionIds": [
-                  "action-channel-jr5yloro-purchase-1",
-                  "action-channel-jr5yloro-purchase-2"
-                ]
-              },
-              {
                 "id": "channel-resource-partner-lnroyal1",
                 "segmentId": "segment-8lu427u5",
                 "channelId": "channel-lncour01",
@@ -2414,6 +1997,16 @@
                 "resourceId": "resource-lnfair",
                 "actionIds": [
                   "action-lumen-fair-discovery-1"
+                ]
+              },
+              {
+                "id": "channel-resource-partner-lm-stripe-card",
+                "segmentId": "segment-8lu427u5",
+                "channelId": "channel-jr5yloro",
+                "resourceId": "partner-lm-stripe",
+                "actionIds": [
+                  "action-channel-jr5yloro-purchase-1",
+                  "action-channel-jr5yloro-purchase-2"
                 ]
               }
             ]
@@ -2746,7 +2339,7 @@
                       "name": "Broadband",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Business line with static IP for the card reader and bookings.",
+                      "description": "Business line for the studio: the online shop, the orders and the card payments on the phone.",
                       "status": "costs",
                       "cost": {
                         "price": "38",
@@ -3193,48 +2786,6 @@
                   "name": "",
                   "slots": [
                     {
-                      "id": "resource-777znonz",
-                      "name": "Xero accounting",
-                      "quantity": "1",
-                      "hoursAvailable": "",
-                      "description": "Bookkeeping, invoicing and bank reconciliation on the Grow plan, shared with the accountant. A tool the studio needs whatever it sells through.",
-                      "status": "costs",
-                      "cost": {
-                        "price": "39",
-                        "frequency": "monthly",
-                        "frequencyOther": "",
-                        "unit": "",
-                        "currency": ""
-                      },
-                      "providerId": "",
-                      "offeringIds": [],
-                      "workspaceKind": "",
-                      "workspaceKindOther": "",
-                      "deposit": "",
-                      "category": "",
-                      "group": "",
-                      "startDate": "2025-04-01",
-                      "endDate": "",
-                      "activityId": "",
-                      "usefulLife": "",
-                      "warranty": false,
-                      "warrantyUntil": "",
-                      "rateOverride": "",
-                      "costOption": "",
-                      "amortisationYears": "",
-                      "extras": {},
-                      "paymentPlan": {
-                        "on": false,
-                        "type": "",
-                        "count": "",
-                        "lines": []
-                      },
-                      "offeringShares": {},
-                      "extraStatuses": [],
-                      "insuranceId": "",
-                      "insuresId": ""
-                    },
-                    {
                       "id": "resource-16z4g5pn",
                       "name": "Canva",
                       "quantity": "1",
@@ -3275,98 +2826,13 @@
                       "extraStatuses": [],
                       "insuranceId": "",
                       "insuresId": ""
-                    },
-                    {
-                      "id": "resource-08t1klbz",
-                      "name": "Domain",
-                      "quantity": "1",
-                      "hoursAvailable": "",
-                      "description": "",
-                      "status": "costs",
-                      "cost": {
-                        "price": "14",
-                        "frequency": "annually",
-                        "frequencyOther": "",
-                        "unit": "",
-                        "currency": ""
-                      },
-                      "providerId": "",
-                      "offeringIds": [],
-                      "workspaceKind": "",
-                      "workspaceKindOther": "",
-                      "deposit": "",
-                      "category": "",
-                      "group": "",
-                      "startDate": "2025-04-01",
-                      "endDate": "",
-                      "activityId": "",
-                      "usefulLife": "",
-                      "warranty": false,
-                      "warrantyUntil": "",
-                      "rateOverride": "",
-                      "costOption": "",
-                      "amortisationYears": "",
-                      "extras": {},
-                      "paymentPlan": {
-                        "on": false,
-                        "type": "",
-                        "count": "",
-                        "lines": []
-                      },
-                      "offeringShares": {},
-                      "extraStatuses": [],
-                      "insuranceId": "",
-                      "insuresId": ""
                     }
                   ]
                 },
                 {
                   "id": "cloud-security",
                   "name": "",
-                  "slots": [
-                    {
-                      "id": "resource-29wbimw4",
-                      "name": "Cloud backup",
-                      "quantity": "1",
-                      "hoursAvailable": "",
-                      "description": "With a password vault.",
-                      "status": "costs",
-                      "cost": {
-                        "price": "9",
-                        "frequency": "monthly",
-                        "frequencyOther": "",
-                        "unit": "",
-                        "currency": ""
-                      },
-                      "providerId": "",
-                      "offeringIds": [],
-                      "workspaceKind": "",
-                      "workspaceKindOther": "",
-                      "deposit": "",
-                      "category": "digital",
-                      "group": "cloud-security",
-                      "startDate": "2025-04-01",
-                      "endDate": "",
-                      "activityId": "",
-                      "usefulLife": "",
-                      "warranty": false,
-                      "warrantyUntil": "",
-                      "rateOverride": "",
-                      "costOption": "",
-                      "amortisationYears": "",
-                      "extras": {},
-                      "paymentPlan": {
-                        "on": false,
-                        "type": "",
-                        "count": "",
-                        "lines": []
-                      },
-                      "offeringShares": {},
-                      "extraStatuses": [],
-                      "insuranceId": "",
-                      "insuresId": ""
-                    }
-                  ]
+                  "slots": []
                 }
               ]
             },
@@ -3407,8 +2873,8 @@
                   {
                     "id": "activity-mo6e4wzz",
                     "category": "operational",
-                    "name": "Set up Xero",
-                    "description": "Making Tax Digital VAT returns and PAYE payroll for the two directors.",
+                    "name": "Set up VAT and payroll with the accountant",
+                    "description": "Making Tax Digital VAT returns and PAYE payroll for the two directors, in the accountant's bookkeeping software.",
                     "performerIds": [
                       "founder-z2jgpf8v",
                       "professional-accountant"
@@ -3421,12 +2887,7 @@
                     "startDate": "2025-04-01",
                     "endDate": "2025-04-30",
                     "offeringShares": {},
-                    "resources": [
-                      {
-                        "id": "resource-777znonz",
-                        "units": ""
-                      }
-                    ],
+                    "resources": [],
                     "performerPeople": {},
                     "hours": {
                       "founder-z2jgpf8v": "8",
@@ -3437,7 +2898,7 @@
                     "id": "activity-lm-bookkeeping",
                     "category": "operational",
                     "name": "Monthly bookkeeping",
-                    "description": "Receipts and invoices into Xero; the accountant reviews them.",
+                    "description": "Receipts and invoices into the accountant's bookkeeping software; the accountant reviews them.",
                     "performerIds": [
                       "founder-z2jgpf8v",
                       "professional-accountant"
@@ -3535,7 +2996,7 @@
                 "startDate": "2025-04-01",
                 "endDate": "",
                 "name": "Accountant – Hale & Co",
-                "description": "The monthly bookkeeping review, VAT returns, payroll for the two directors, and the year-end accounts and Company Tax Return.",
+                "description": "The monthly bookkeeping review, VAT returns, payroll for the two directors, and the year-end accounts and Company Tax Return. The monthly fee includes the bookkeeping software, so the studio pays for no accounting software of its own.",
                 "responsibleId": "founder-z2jgpf8v",
                 "cost": {
                   "price": "150",
@@ -3653,7 +3114,7 @@
                   "name": "Yarn",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn: 1,350 m, about 0.5 kg, a square metre of throw, at £85 a kg, one price set for every wool yarn the studio uses: £42.50 a m². An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales): about £63.24 a throw.",
+                  "description": "British wool DK yarn at £85 a kg, one price set for every wool yarn the studio uses, bought by the cone for both offerings. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about £63.24 a throw. A workshop: about 60 g from the same cones for each participant's 30 × 40 cm hanging, £5.10, counted on the workshop kit card with its dowel, tea and cake.",
                   "status": "costs",
                   "cost": {
                     "price": "63.24",
@@ -3695,58 +3156,14 @@
                   "insuresId": ""
                 },
                 {
-                  "id": "resource-zgn2xy6e",
-                  "name": "Workshop yarn and dowel",
-                  "quantity": "1",
-                  "hoursAvailable": "",
-                  "description": "About 60 g of the studio's wool yarn at £85 a kg for a 30 × 40 cm hanging, £5.10, and a wooden dowel to hang it: one per participant.",
-                  "status": "costs",
-                  "cost": {
-                    "price": "5.10",
-                    "frequency": "per-unit",
-                    "frequencyOther": "",
-                    "unit": "participant",
-                    "currency": ""
-                  },
-                  "providerId": "",
-                  "offeringIds": [
-                    "offering-8e935f0e"
-                  ],
-                  "workspaceKind": "",
-                  "workspaceKindOther": "",
-                  "deposit": "",
-                  "category": "materials",
-                  "group": "materials-stock",
-                  "startDate": "2025-04-01",
-                  "endDate": "",
-                  "activityId": "",
-                  "usefulLife": "",
-                  "warranty": false,
-                  "warrantyUntil": "",
-                  "rateOverride": "",
-                  "costOption": "",
-                  "amortisationYears": "",
-                  "extras": {},
-                  "paymentPlan": {
-                    "on": false,
-                    "type": "",
-                    "count": "",
-                    "lines": []
-                  },
-                  "offeringShares": {},
-                  "extraStatuses": [],
-                  "insuranceId": "",
-                  "insuresId": ""
-                },
-                {
                   "id": "resource-lm-tea",
-                  "name": "Tea and cake",
+                  "name": "Workshop kit, tea and cake",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Tea, coffee and a slice of cake for each participant: about £3.",
+                  "description": "For each participant: about 60 g of the studio's yarn (£5.10, see Yarn), a wooden dowel to hang the piece, and tea, coffee and a slice of cake (about £3): £8.10.",
                   "status": "costs",
                   "cost": {
-                    "price": "3",
+                    "price": "8.10",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "participant",
@@ -4051,60 +3468,11 @@
                   "insuresId": ""
                 },
                 {
-                  "id": "resource-lnreader",
-                  "name": "SumUp card reader",
-                  "quantity": "1",
-                  "hoursAvailable": "",
-                  "description": "A SumUp Solo Lite reader for Handmade Chelsea, the open studio and the workshops: £25 before VAT (SumUp UK); the fees are on the next card.",
-                  "status": "costs",
-                  "cost": {
-                    "price": "25",
-                    "frequency": "one-time",
-                    "frequencyOther": "",
-                    "unit": "item",
-                    "currency": ""
-                  },
-                  "providerId": "",
-                  "offeringIds": [
-                    "offering-nvfuu2km",
-                    "offering-8e935f0e"
-                  ],
-                  "workspaceKind": "",
-                  "workspaceKindOther": "",
-                  "deposit": "",
-                  "category": "equipment",
-                  "group": "devices-tools",
-                  "startDate": "2025-04-01",
-                  "endDate": "",
-                  "activityId": "",
-                  "usefulLife": "",
-                  "warranty": false,
-                  "warrantyUntil": "",
-                  "rateOverride": "",
-                  "costOption": "",
-                  "amortisationYears": "",
-                  "extras": {},
-                  "paymentPlan": {
-                    "on": false,
-                    "type": "",
-                    "count": "",
-                    "lines": []
-                  },
-                  "offeringShares": {
-                    "offering-nvfuu2km": "70",
-                    "offering-8e935f0e": "30",
-                    "~basis": "own"
-                  },
-                  "extraStatuses": [],
-                  "insuranceId": "",
-                  "insuresId": ""
-                },
-                {
                   "id": "resource-mszvpqno",
                   "name": "Shopify Basic",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Hosts the shop, the throws' pages, the checkout, the workshop pages, gift vouchers and the newsletter (Shopify Email). Basic plan, billed monthly.",
+                  "description": "Hosts the shop, the throws' pages, the checkout, the Saturday workshop dates (each a product with eight places; the participant pays the price into the business account and gets the receipt by email), gift vouchers and the newsletter (Shopify Email). Card payments in person with Shopify POS on the phone. Basic plan, billed monthly.",
                   "status": "costs",
                   "cost": {
                     "price": "25",
@@ -4144,50 +3512,6 @@
                     "offering-8e935f0e": "30",
                     "~basis": "own"
                   },
-                  "extraStatuses": [],
-                  "insuranceId": "",
-                  "insuresId": ""
-                },
-                {
-                  "id": "resource-lnbooking",
-                  "name": "Workshop booking app",
-                  "quantity": "1",
-                  "hoursAvailable": "",
-                  "description": "Takes the workshop bookings and deposits, holds each class to eight places and sends the joining details and reminders. Approximate price, billed monthly.",
-                  "status": "costs",
-                  "cost": {
-                    "price": "23",
-                    "frequency": "monthly",
-                    "frequencyOther": "",
-                    "unit": "",
-                    "currency": ""
-                  },
-                  "providerId": "",
-                  "offeringIds": [
-                    "offering-8e935f0e"
-                  ],
-                  "workspaceKind": "",
-                  "workspaceKindOther": "",
-                  "deposit": "",
-                  "category": "digital",
-                  "group": "sales-delivery-tools",
-                  "startDate": "2025-04-01",
-                  "endDate": "",
-                  "activityId": "",
-                  "usefulLife": "",
-                  "warranty": false,
-                  "warrantyUntil": "",
-                  "rateOverride": "",
-                  "costOption": "",
-                  "amortisationYears": "",
-                  "extras": {},
-                  "paymentPlan": {
-                    "on": false,
-                    "type": "",
-                    "count": "",
-                    "lines": []
-                  },
-                  "offeringShares": {},
                   "extraStatuses": [],
                   "insuranceId": "",
                   "insuresId": ""
@@ -4408,7 +3732,7 @@
                   "id": "activity-l76pgijh",
                   "category": "marketing",
                   "name": "Plan the Handmade Chelsea stand",
-                  "description": "The stand, the throws woven ahead and the taster loom for Handmade Chelsea in November.",
+                  "description": "The stand and the throws woven ahead for Handmade Chelsea in November.",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -4487,10 +3811,6 @@
                     {
                       "id": "resource-ucn9iima",
                       "units": "8"
-                    },
-                    {
-                      "id": "resource-zgn2xy6e",
-                      "units": "1"
                     }
                   ],
                   "performerPeople": {},
@@ -4631,40 +3951,6 @@
               "professionals": [],
               "providers": [
                 {
-                  "id": "partner-agzed3mh",
-                  "category": "suppliers",
-                  "group": "contractors-advisers",
-                  "rateOverride": "",
-                  "costOption": "",
-                  "quantity": "0.71",
-                  "hoursAvailable": "",
-                  "leadWeeks": "1",
-                  "extras": {},
-                  "paymentPlan": {
-                    "on": false,
-                    "type": "",
-                    "count": "",
-                    "lines": []
-                  },
-                  "offeringShares": {},
-                  "madeBy": "",
-                  "startDate": "2025-04-01",
-                  "endDate": "",
-                  "name": "Workshop teaching pay",
-                  "description": "Maya or Oliver, one each Saturday in turn, paid for each workshop through the payroll, beside the salary: £23.50 an hour (a London weaving tutor's rate) for 4 hours of teaching and an hour of preparation, £117.50 a workshop; about 0.71 of an hour, £16.79, a participant at seven a workshop.",
-                  "responsibleId": "founder-3aux8uyh",
-                  "cost": {
-                    "price": "23.5",
-                    "frequency": "per-unit",
-                    "frequencyOther": "",
-                    "unit": "hour",
-                    "currency": ""
-                  },
-                  "offeringIds": [
-                    "offering-8e935f0e"
-                  ]
-                },
-                {
                   "id": "partner-lnroyal1",
                   "category": "suppliers",
                   "group": "logistics-fulfilment",
@@ -4723,49 +4009,10 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Card fees – Shopify Payments",
-                  "description": "Card payments online: Shopify Payments charges 2.0% + 25p an order, about £2.15 on a £95 order. The rates come from the Channel Fee Table.",
+                  "description": "Card payments through Shopify Payments, online and in person: online 2% + 25p an order (about £6.45 on a £310 throw), in person with Shopify POS and Tap to Pay on the phone 1.7%, no card reader needed. The forecast takes the rates from the Channel Fee Table: 2% + 25p an order and a 0.5% allowance for chargebacks.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "2",
-                    "frequency": "percent-revenue",
-                    "frequencyOther": "",
-                    "unit": "",
-                    "currency": ""
-                  },
-                  "offeringIds": [
-                    "offering-nvfuu2km",
-                    "offering-8e935f0e"
-                  ]
-                },
-                {
-                  "id": "partner-lm-sumup",
-                  "category": "suppliers",
-                  "group": "platforms-payments",
-                  "rateOverride": "",
-                  "costOption": "payment-gateway",
-                  "quantity": "",
-                  "hoursAvailable": "",
-                  "leadWeeks": "",
-                  "extras": {},
-                  "paymentPlan": {
-                    "on": false,
-                    "type": "",
-                    "count": "",
-                    "lines": []
-                  },
-                  "offeringShares": {
-                    "offering-nvfuu2km": "70",
-                    "offering-8e935f0e": "30",
-                    "~basis": "own"
-                  },
-                  "madeBy": "",
-                  "startDate": "2025-04-01",
-                  "endDate": "",
-                  "name": "Card fees – SumUp",
-                  "description": "SumUp’s in-person rate of 1.69%: about £2.10 on a £125 market or open-day sale.",
-                  "responsibleId": "founder-z2jgpf8v",
-                  "cost": {
-                    "price": "1.69",
                     "frequency": "percent-revenue",
                     "frequencyOther": "",
                     "unit": "",
@@ -5069,7 +4316,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen and Oliver Grant, a couple who weave together, and opened its Hackney Wick studio in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November; the online shop opens once the first throws are woven. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each; with the rent the studio costs about £4,800 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in January 2026, once the online shop and the first Christmas have built the sales.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen and Oliver Grant, a couple who weave together, and opened its Hackney Wick studio in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November; the online shop opens once the first throws are woven. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each; with the rent the studio costs about £4,600 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in December 2025, once the online shop and the first Christmas have built the sales.",
             "situationSource": "",
             "swot": {
               "strengths": [
@@ -5200,13 +4447,13 @@
                           "year": "2025"
                         },
                         "end": {
-                          "month": "01",
-                          "year": "2026"
+                          "month": "12",
+                          "year": "2025"
                         }
                       },
                       "initiatives": [
                         "Weekly cash-flow review together",
-                        "Keep the running costs at about £4,800 a month",
+                        "Keep the running costs at about £4,600 a month",
                         "Weave ahead for November and December"
                       ],
                       "metrics": [
@@ -5214,11 +4461,11 @@
                           "id": "metric-o98klkip",
                           "name": "Monthly revenue",
                           "baseline": "750",
-                          "target": "6750",
+                          "target": "6100",
                           "frequency": "Monthly",
                           "unit": "Currency",
                           "currency": "",
-                          "description": "Revenue earned in the month; break even at about £6,750"
+                          "description": "Revenue earned in the month; break even at about £6,100"
                         },
                         {
                           "id": "metric-2pjrm52r",
@@ -5374,7 +4621,7 @@
                         }
                       },
                       "initiatives": [
-                        "Alumni Facebook group and the Christmas open studio",
+                        "An invitation to the Christmas open studio by the newsletter",
                         "A discount on a throw for past participants"
                       ],
                       "metrics": [

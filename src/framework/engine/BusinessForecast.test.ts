@@ -463,7 +463,7 @@ describe("Quillfield: the documents tie together", () => {
         // A few short items a block: the partners by kind, the channels by kind, the costs by main group (Questions 20, section 9).
         expect(blocks.partners.map(entry => entry.split(":")[0])).toEqual(["Professionals", "Providers"]);
         expect(blocks.partners.join(" ")).toContain("Developer (Automation Build)");
-        expect(blocks.channels).toContain("Social Media: LinkedIn, X (Twitter)");
+        expect(blocks.channels).toContain("Social Media: LinkedIn");
         expect(blocks.activities).toEqual(["Deliver AI Workflow Audit", "Deliver Automation Build", "Deliver Automation Care Retainer",
             "Marketing and sales through social media, website, email and 6 more"]);
         // The relationships are their own block, not repeated as activities.
