@@ -27,13 +27,13 @@ This file is the route; it holds no rule of its own. Each step names the documen
 
 ## 4. When `main` moves
 
-1. A pull request merges only after its checks ran on the current `main` (behind by 0 commits), because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343). GitHub enforces it: `main`'s branch rule requires the branch to be up to date and `verify`, `layout result` and `screens result` green before it merges (AI 3, "Continuous integration", "The branch rule on main").
-2. So when `main` gains a commit, take it in: `git fetch origin main && git merge origin/main`, then `npm run docs:index`, and push. Resolve a conflict by keeping both sides' meaning: in the log (Records 1) keep both rows, the branch's on top; in `measures.mjs` take `main`'s file and add the branch's own functions again.
+1. A pull request merges once `verify`, `layout result` and `screens result` are green (AI 3, "Continuous integration", "The branch rule on main"). Since 2026-12-16 it need not be up to date with `main`; because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343), the layout check runs again on `main` after each merge, where the merged change and `main`'s commits it never took in meet (AI 3, "After a merge").
+2. When `main` gains a commit the branch conflicts with, take it in: `git fetch origin main && git merge origin/main`, then `npm run docs:index`, and push. Resolve a conflict by keeping both sides' meaning: in the log (Records 1) keep both rows, the branch's on top; in `measures.mjs` take `main`'s file and add the branch's own functions again.
 3. That run is short: verify runs whole, layout and screens only where the branch and `main`'s new commits meet (AI 3, "Continuous integration", "After main moves").
 
 ## 5. Merge
 
-1. **Merge once every check is green and the branch is current**, without asking the owner (AI 1, "Always"; owner, 2026-12-10: "Push and merge should be automatically done without my permission"). Merging is the session's job, never the owner's.
+1. **Merge once every check is green**, without asking the owner (AI 1, "Always"; owner, 2026-12-10: "Push and merge should be automatically done without my permission"). Merging is the session's job, never the owner's.
 2. **Squash and merge**, the title kept with its pull request number, then delete the branch. The squash commit's message is the pull request's title and summary only: drop the branch's own commit lines and every "Merge branch 'main'" line.
 3. **Tell the owner it is merged**, in one line, with the link.
 
@@ -41,7 +41,7 @@ This file is the route; it holds no rule of its own. Each step names the documen
 
 1. **The app updates by itself**: `main` deploys to app.northstardust.studio (Cloudflare Pages); the installed apps offer "A new version of Tiles is ready: press Reload". The owner never pulls or restarts anything.
 2. **The nightly run** (02:17 UTC, `.github/workflows/nightly.yml`) walks every row at every size and opens an issue with what is new since the night before (AI 3, "Continuous integration"). Each finding is fixed as its own pull request (sections 1 to 5), and the issue is closed once every finding in it is fixed.
-3. **When a merge breaks `main` or the app** (a red check on `main` straight after it, or app.northstardust.studio failing after the deploy): revert that pull request at once with GitHub's Revert button (a new pull request that undoes it, merged once green, without asking the owner), so `main` and the app are back as they were; then fix the fault forward in a new pull request off the latest `main` (sections 1 to 5), which brings the change back with the fix. Tell the owner in one line what was reverted and why. A fault found later, by the nightly run, follows 6.2 instead.
+3. **When a merge breaks `main` or the app** (a red check on `main` straight after it, such as the layout check's issue "Main: layout check red after ...", or app.northstardust.studio failing after the deploy): revert that pull request at once with GitHub's Revert button (a new pull request that undoes it, merged once green, without asking the owner), so `main` and the app are back as they were; then fix the fault forward in a new pull request off the latest `main` (sections 1 to 5), which brings the change back with the fix. Tell the owner in one line what was reverted and why. A fault found later, by the nightly run, follows 6.2 instead.
 4. **Finish**: close what the change finished (its issue, its thread), and leave nothing open that waits on no one.
 
 ## 7. Later, at the Beta
