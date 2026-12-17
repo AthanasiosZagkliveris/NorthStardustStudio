@@ -254,6 +254,20 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, the Plan's capacity verdict reads every limit (K5): Lumen's names its 8-shaft floor looms, about 6 a month against 22. Words only: written again.
     2026-12-16, equipment wear in the full cost (P2): depreciation and amortisation join the running costs, an asset of one Offering carried by it (Lumen +£136 a
     month). WRITE_GOLDEN=all: written again.
+    2026-12-16, the examples in step with the new parts: Lumen's Visitors by place (online store 525 at 0.8%, market stall 100 at 4%) and stockists' re-orders, the same sales;
+    Quillfield's audits with seasons (fewer in August and December); Lumen's Current Situation names the £7,000 Kickstarter, the £18,000 gap and break even in December 2025.
+    Hashes and those two figures moved: written again.
+    2026-12-16, Lumen's Weaving Workshops priced by three options (Half day £67 for 90%, Full day £117 for 7%, Four-evening course £217 for 3%: £75 a place,
+    as before). Only the plan's words and its hash moved: written again.
+    2026-12-16, other long card names shortened (owner, 08:38 UTC+2): Broadband, Domain, Start Up Loans, Kiln Collective, Selling, Worktables,
+    Trade yarn; AI usage (Audit), Sales calls & admin, Cyber insurance, LinkedIn Premium, SBA Microloan. Only names and hashes moved: written again.
+    2026-12-16, the examples' costs backed by published prices (owner: "find real expenses to back up them"): Lumen's yarn at British Wool's £56 a kg, commission
+    materials £828 -> £420 (no hired weaving), flame-proofing £3.95 a metre, van day £89, pitches £64, licences £125, fairs Handmade Chelsea and Selvedge £685 each,
+    couriers, insurance £431, Adobe two single apps, Design software removed, on-cost 0% (Employment Allowance); Quillfield's desk $270, QuickBooks $38, Zoom
+    $14.16. WRITE_GOLDEN=all: written again.
+    2026-12-16, Lumen's commission materials itemised (owner: "Where do you get from? In what amount?"): yarn 5.1 kg £285.60, six pads £60, linen backing
+    1.5 m £23.64, six zips £21 (£390.24 a commission, was £420). The three yarn cards named "Yarn – Homeware", "Yarn – Trade",
+    "Yarn – Commission" (owner: "Why the commission yarn is different than the regular yarn?": same yarn, amount per sale). WRITE_GOLDEN=all: written again.
     2026-12-16, Per follows Charged (U1, U2): Subscription and Licence read as Client, so Quillfield's competitor range reads "per client a year" (words only).
     2026-12-16, Lumen's floor looms hold 12 pieces at once (4 on each warp), not 3: the equipment allows about 26 a month against 22, so the Plan's verdict no
     longer names the looms (words only).

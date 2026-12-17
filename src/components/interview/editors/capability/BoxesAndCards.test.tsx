@@ -514,7 +514,8 @@ describe("the round of small controls: the x, the Back button, the lift, the rin
     });
 
     it("right-aligns the numbers of page 3 and leaves the text inputs", () => {
-        expect(edges).toMatch(/input\.interview-input:is\(\[inputmode="decimal"\], \[inputmode="numeric"\], \[type="number"\]\) \{[^}]*padding-right: 12px;[^}]*text-align: right;/);
+        // (A percent beside its sign keeps its cell's own room for the sign: 2026-12-16, a price option's share ran under its "%".)
+        expect(edges).toMatch(/input\.interview-input:is\(\[inputmode="decimal"\], \[inputmode="numeric"\], \[type="number"\]\):where\(:not\(\.business-capability-plan-percent-cell > \*\)\) \{[^}]*padding-right: 12px;[^}]*text-align: right;/);
     });
 
     it("opens a section's guidance in its title's 'i', not a drop-down of its own (owner, 2026-12-03)", () => {
