@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,675 tests in 262 files.**
+**2,689 tests in 263 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,111 | 116 |
-| [Business rules](#business-rules-every-test) | 1,079 | 90 |
+| [Screens](#screens-every-test) | 1,123 | 117 |
+| [Business rules](#business-rules-every-test) | 1,081 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 181 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,111 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+117 files, 1,123 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1911,7 +1911,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (8 files, 27 tests)
+### src/components/shell/ (9 files, 39 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1960,6 +1960,22 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives a pressed control its focus back without the ring after Shift or Print Screen
   - leaves the ring to the keyboard, and a text box alone
 
+#### tourPointer.test.ts (12)
+
+- **the tour card's arrow (Interface 11 s8: its 12px arrow points at the part)** (12)
+  - laptop, Menu's Search: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, Menu's Notes: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, Menu's Calendar: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, Menu's Appearance: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, the header's Menu: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, the header's Workbook, near the window's edge: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, the Systems beside the title band's edge: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, a part low on the screen: level with the part's centre where it can be, on a straight edge, in one colour
+  - phone, under a Menu option: level with the part's centre where it can be, on a straight edge, in one colour
+  - phone, over a part low down: level with the part's centre where it can be, on a straight edge, in one colour
+  - phone, a part at its very left: level with the part's centre where it can be, on a straight edge, in one colour
+  - the owner's case: the Menu's Search, its card held under the header, has the arrow on the title band at Search's centre
+
 #### UndoToast.test.tsx (8)
 
 - **the undo toast** (5)
@@ -1998,9 +2014,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,079 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,081 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 493 tests)
+### src/framework/engine/ (43 files, 495 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2325,7 +2341,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **seasons** (1)
   - reads nothing until a month is typed, then blank months count as usual
 
-#### demandReaders.test.ts (7)
+#### demandReaders.test.ts (9)
 
 - **the typical ranges in a rate's i** (3)
   - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
@@ -2335,9 +2351,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the customers a year as a share of the market's band, never changing a figure
 - **the Identity answers in the source suggestions** (1)
   - proposes Contracts or tenders where the business sells to government
-- **Ready from** (2)
+- **Ready from** (3)
   - is asked of an Offering still an idea or being built, with its note
   - moves Begins to the month it is ready, only while O2 says it is not
+  - makes Begins a record: an Offering on sale now from the Opening Date's month, Almost ready from its Ready From
+- **Per from the Offering's answers** (1)
+  - leaves one unit where the answers say it, a choice only where they leave one
 
 #### DemandRecheck.test.ts (5)
 

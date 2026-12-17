@@ -47,7 +47,9 @@ export function chargeOf(saved: string, fromTerms: string | undefined): string {
 export function withDemand(
     page: FinancialSustainabilityValue,
     demand: Record<string, DemandValue> | undefined,
-    foundation?: unknown
+    foundation?: unknown,
+    /** The Opening Date (Settings, "YYYY-MM-DD"): an Offering on sale now sells from its month. */
+    opening = ""
 ): FinancialSustainabilityValue {
     // WHEN THEY PAY HAS ONE OWNER, the Offering's O3t (owner, 2026-11-16): where it is answered, each stream's Payment Timing is its record.
     const segments = foundation === undefined ? [] : businessFoundationSegments(foundation);
@@ -61,14 +63,23 @@ export function withDemand(
         const paid = {
             ...timedStream,
             ...(charged !== stream.frequency ? { frequency: charged as typeof stream.frequency } : {}),
-            ...(stream.unit === "" && starts.unit ? { unit: starts.unit } : {}),
+            // (Per: one the Offering's answers leave, the saved one where it is among them, else their first.)
+            ...(starts.units && !starts.units.includes(stream.unit) ? { unit: starts.units[0] } : stream.unit === "" && starts.unit ? { unit: starts.unit } : {}),
             ...(stream.paymentDelay === "" && starts.paymentDelay ? { paymentDelay: starts.paymentDelay } : {})
         };
-        // (READY FROM (owner, 2026-11-17): an Offering still an idea or being built sells from the month it is ready, where Begins is earlier.)
+        // (BEGINS IS A RECORD (Questions 20, 15.7; owner, 2026-12-16 17:30 UTC, his card "Record, Ready From sets later starts"): an Offering on sale now (O2) sells
+        // from the plan's first month; one not ready yet (Almost ready, Still being built, Just an idea) from its Ready From on Sales Forecast, the plan's first month
+        // until one is chosen. A stream whose Offering is gone keeps its own.)
+        if (!segments.some(segment => segment.offerings.some(offering => offering.id === stream.offeringId))) {
+            return paid;
+        }
         const ready = starts.notReady ? demand?.[stream.offeringId]?.readyFrom : undefined;
-        const readyAt = ready ? monthOrdinal(ready) : null;
-        const begins = monthOrdinal(paid.start);
-        return readyAt !== null && (begins === null || readyAt > begins) ? { ...paid, start: { month: ready!.month, year: ready!.year } } : paid;
+        if (ready && monthOrdinal(ready) !== null) {
+            return { ...paid, start: { month: ready.month, year: ready.year } };
+        }
+        // (On sale now: the Opening Date's month -- the plan's first where it is earlier --; with no Opening Date, the month saved before, else the plan's first.)
+        const opened = /^\d{4}-\d{2}/.test(opening) ? { month: opening.slice(5, 7), year: opening.slice(0, 4) } : null;
+        return starts.notReady ? paid : { ...paid, start: opened ?? (monthOrdinal(paid.start) !== null ? paid.start : { month: "", year: "" }) };
     };
     if (!demand && segments.length === 0) {
         return page;

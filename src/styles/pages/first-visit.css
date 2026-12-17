@@ -221,7 +221,7 @@
 
 }
 
-/* Its 12px arrow points at the part: the card's ground, or the title band's where it stands beside the title. */
+/* Its 12px arrow points at the part's centre (Interface 11 s8; where, tourPointer.ts): the card's ground, or the title band's where it stands on the title band. */
 .first-visit-arrow {
 
     position: absolute;

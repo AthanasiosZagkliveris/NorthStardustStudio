@@ -18,7 +18,7 @@ export const STREAM_HELP: Record<"price" | "volume" | "timing", InfoPoint[]> = {
     ],
     timing: [
         "Revenue begins after the sales cycle, the time from first contact to a signed sale: for services to businesses it is often 4 to 12 weeks.",
-        "One sale often leads to another, such as a build after an audit: start the later stream when the first ones finish.",
+        "One sale often leads to another, such as a build after an audit: the later Offering is Almost ready on its Offering card, with its Ready From on Sales Forecast.",
         "Money arrives when the customer pays, which can be well after the sale: invoices are often paid 30 days after they are sent, and some later.",
         "Ask for deposits on larger projects: part at signing, the rest on completion."
     ]
