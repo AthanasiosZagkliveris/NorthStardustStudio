@@ -40,8 +40,9 @@ describe("a part that loads when first needed", () => {
         expect(container.querySelector(".page-part-waiting")).toBeNull();
     });
 
-    it("the page's rails are not shown while the mark is on the page", () => {
-        expect(stylesheet("shell/bullet-rail.css")).toContain("body:has(.page-part-waiting) .bullet-rails { visibility: hidden; }");
+    it("the page's rails, bullets and arrows, are not shown while the mark is on the page", () => {
+        // (See-through as a whole, so the armed rail's arrows, which set their own visibility, are hidden with the bullets: owner, 2026-12-17, "I can see the top and bottom arrows".)
+        expect(stylesheet("shell/bullet-rail.css")).toContain("body:has(.page-part-waiting) .bullet-rails { opacity: 0; pointer-events: none; }");
     });
 
 });

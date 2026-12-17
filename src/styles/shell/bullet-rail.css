@@ -626,11 +626,15 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
 }
 
-/* NO RAIL BEFORE ITS PAGE (owner, 2026-12-17: the first open of the Business System showed the bare bullets low on the screen for a moment): while a part of the
-   page still waits for its code, and until the rails have placed themselves by it, the page's rails are not shown (renderPageAnswers.tsx, .page-part-waiting). */
+/* NO RAIL BEFORE ITS PAGE (owner, 2026-12-17: the first open of the Business System showed the bare bullets low on the screen for a moment; then, "I can see the
+   top and bottom arrows"): while a part of the page still waits for its code, and until the rails have placed themselves by it, the page's rails are not shown
+   (renderPageAnswers.tsx, .page-part-waiting) -- bullets AND arrows: see-through as a whole, so no part that sets its own visibility (an armed rail's arrows,
+   11-carousel-rail-and-strategic-period.css) shows through, and the rails keep their room. */
 body:has(.page-part-waiting) .bullet-rails {
 
-    visibility: hidden;
+    opacity: 0;
+
+    pointer-events: none;
 
 }
 
