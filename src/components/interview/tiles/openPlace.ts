@@ -26,6 +26,12 @@ export function openPlace(navigate: Navigate, target: LinkTarget, from?: From): 
         return;
     }
 
+    // (A task or a day of leave: the Workbook at its Taskbook, the tab, the person's card and the row in view (the Taskbook, T4).)
+    if (target.kind === "taskbook") {
+        navigate("/workbook", { state: { tab: "taskbook", taskbook: { tab: target.tab, person: target.person, row: target.row }, ...(from ? { from } : {}) } });
+        return;
+    }
+
     if (target.kind === "field") {
         const location = fieldLocation(target.key, target.anchors ?? []);
         if (location) {

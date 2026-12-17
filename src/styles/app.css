@@ -70,6 +70,7 @@
 @import "./pages/business-documents.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./pages/capability-generator.css" layer(app);
 @import "./pages/glossary.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/taskbook.css" layer(app);
 @import "./controls/tab-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./cards/title-band.css" layer(parts); /* one part, drawn here only (2026-12-05) */
 @import "./cards/section-band.css" layer(parts); /* one part, drawn here only, after every page and screen rule (2026-12-05) */

@@ -453,9 +453,11 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
             noun: entry.noun,
             label: entry.label,
             name: entry.name,
-            open: entry.card
-                ? { kind: "card", systemNumber, sectionNumber: section.number, card: entry.card, ...(entry.field ? { field: entry.field } : {}) }
-                : { kind: "page", systemNumber, sectionNumber: section.number }
+            open: entry.taskbook && entry.card
+                ? { kind: "taskbook", tab: entry.taskbook.tab, person: entry.card, row: entry.taskbook.row }
+                : entry.card
+                    ? { kind: "card", systemNumber, sectionNumber: section.number, card: entry.card, ...(entry.field ? { field: entry.field } : {}) }
+                    : { kind: "page", systemNumber, sectionNumber: section.number }
         });
         for (const section of sections) {
             const value = session.getResponse(section.number);

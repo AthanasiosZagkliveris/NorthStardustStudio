@@ -11,11 +11,12 @@ Each file here describes the app as it is; where it and the code differ, both ar
 | Business Documents | an Organisation open | [the section below](#the-section-business-documents) | `BusinessDocumentsView` (`group="business"`) |
 | Financial Documents | an Organisation open; second, under Business Documents (owner, 2026-11-20 20:46 UTC+2) | [the section below](#the-section-financial-documents) | `BusinessDocumentsView` (`group="financial"`) |
 | Review | an Organisation open; in the Handbook, the Total review of every Organisation | [the section below](#the-section-review) | `OrganizationReview` |
+| Taskbook | an Organisation open; after the Review (owner, 2026-12-17) | [the section below](#the-section-taskbook) | `Taskbook` |
 | References | the Handbook only (below) | [the section below](#the-section-references-and-glossary) | `Workbook.tsx` |
 | Glossary | always; in the Handbook, the app's terms alone | [the section below](#the-section-references-and-glossary) | `GlossaryList` |
 | Card Notes | an Organisation open; last | [the section below](#the-section-card-notes) | `Workbook.tsx` |
 
-The rail's order is the order above with an Organisation open (`["documents", "financial-documents", "review", "glossary", "card-notes"]`). A section's title is the panel's heading, with its "i" (`GLOSSARY_INFO`) for the Glossary, the References and both kinds of document.
+The rail's order is the order above with an Organisation open (`["documents", "financial-documents", "review", "taskbook", "glossary", "card-notes"]`). A section's title is the panel's heading, with its "i" (`GLOSSARY_INFO`) for the Glossary, the References, both kinds of document and the Taskbook.
 
 ## The Handbook: the Landing page's book
 
@@ -23,7 +24,7 @@ The rail's order is the order above with an Organisation open (`["documents", "f
 
 ## What the Workbook reads
 
-Every System's saved answers, Settings and the Organisation's name (`OrganizationService`); it writes nothing but the reader's choices (the tab, the funnels, the text size, the Forecast's period), none of them saved with the answers.
+Every System's saved answers, Settings and the Organisation's name (`OrganizationService`); it writes nothing but the reader's choices (the tab, the funnels, the text size, the Forecast's period), none of them saved with the answers, and the Taskbook's rows, which are answers of the Business System (below).
 
 ## The section: Business Documents
 
@@ -114,6 +115,27 @@ The header is the Landing page's (the Menu and the Handbook button); every Organ
 ### Where it is in the code
 
 `src/components/workbook/OrganizationReview.tsx`, `src/framework/engine/ReviewItems.ts`, `src/pages/Workbook.tsx`; the tests `src/pages/Review.test.tsx`, `src/pages/Workbook.test.tsx`.
+
+## The section: Taskbook
+
+**The Taskbook** (owner, 2026-12-17 08:14 UTC+2, "Let's create a Taskbook in the workbook. There could add the leaves, and the tasks. No need to have the holidays in the founders card. The taskbook should be connected with the organization calendar."; the proposal "Taskbook in the Workbook", his go 09:50 UTC+2; Questions 19 s4.22): each person's tasks and leave, in one place, on the Organisation Calendar too.
+
+### What it shows
+
+- **Two tabs** (`TabList`): **Tasks** and **Leave**, Tasks first.
+- **A card per person** (`CardFrame`, its name in the title band): the founders (3. Business System, Infrastructure & Capability, matched to the Legal Entity's), then the Delivery Team, then the Admin Team, in their cards' order. None yet: "No one to show yet. The founders and the staff of 3. Business System → Infrastructure & Capability show here."
+- **Tasks:** the Payment Plan's milestone rows (`MilestoneRows`, Layout rules "Milestones"): the number, the task's name and its x, then its **Due** date and **Done** tick; "+ Add Task" under them; rows in Due order, undated last (`tasksByDue`). Saved as `tasks` on the person (`tasks.ts`).
+- **Leave:** the same rows with the Kind (Holiday, Sick, Parental, Training, Other), From and To (Questions 19 s4.17); "+ Add Leave". Saved as `datesAway` on the person.
+- **The funnel** (`ResponsibilityFilter`, in the panel's tools): on Tasks, Open and Done; with two people or more, the people. None left: "No one to show: the funnel leaves them all out."
+- **The "i":** "Each person's tasks and leave: the founders, then the staff of Infrastructure & Capability.", "Every task stands on the Calendar on its Due day, and every day of leave on its days. A task ticked Done on the Calendar is ticked here too." and "Leave is information only: no hours or costs come out of it."
+
+### The Calendar
+
+Kinds **Tasks** and **Leave** (`CalendarCardDates.ts`, both recommended). A task's entry: "Task" or "Task done", "<Person>: <task>", its Done tick and "Open task"; a day of leave: "Leave (<Kind>)" and "Open leave". Both open the Taskbook on their tab and land on the person's row (`openPlace`, kind `taskbook`; the Workbook's state `taskbook`).
+
+### Where it is in the code
+
+`src/components/workbook/Taskbook.tsx`, `src/components/interview/cards/TaskRows.tsx`, `src/components/interview/cards/DatesAway.tsx`, `src/services/TaskbookService.ts`, `src/framework/engine/capability/tasks.ts`, `src/styles/pages/taskbook.css`; the tests `src/components/workbook/Taskbook.test.tsx`, `src/framework/engine/capability/tasks.test.ts`.
 
 ## The section: References and Glossary
 
