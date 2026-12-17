@@ -3478,6 +3478,13 @@
                     },
                     "basis": "About one buyer in four comes back within the year for a second piece, often a gift.",
                     "channelId": "",
+                    "group": "Repeat customers",
+                    "channelIds": [
+                      "segment-8lu427u5-channel",
+                      "channel-xrenzwzk",
+                      "channel-qpjm4v72",
+                      "channel-lnzoom01"
+                    ],
                     "fromAnswers": true
                   }
                 ],
@@ -3586,6 +3593,12 @@
                     },
                     "basis": "About one designer in five commissions again within the year, for the next project.",
                     "channelId": "",
+                    "group": "Repeat customers",
+                    "channelIds": [
+                      "channel-hyjk89p3",
+                      "channel-lnzoom02",
+                      "channel-campaign1"
+                    ],
                     "fromAnswers": true
                   }
                 ],
@@ -6826,7 +6839,7 @@
                   "other"
                 ],
                 "equipmentId": "resource-m3zilp7e",
-                "holdsAtOnce": "3",
+                "holdsAtOnce": "12",
                 "supplierId": "",
                 "holdUpsOther": [
                   "Only one weaver until the studio weaver joins in January 2027: two of the three looms run at a time.",

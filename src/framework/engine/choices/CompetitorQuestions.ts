@@ -11,7 +11,7 @@ import { PROFILE_QUESTIONS } from "./ProfileQuestions.ts";
 import { SEGMENT_QUESTIONS, type SegmentOption } from "./SegmentQuestions.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
 import { BUSINESS_CHANNEL_CATEGORIES } from "../businessFoundation/channelCategories.ts";
-import { REVENUE_UNITS } from "../financial/revenueStored.ts";
+import { REVENUE_UNITS, asRevenueUnit } from "../financial/revenueStored.ts";
 
 /** One saved answer: question id to the ids chosen. */
 export type CompetitorAnswers = Record<string, string[]>;
@@ -555,7 +555,7 @@ export function competitorPriceUnits(): string[] {
 }
 
 /** The units a customer pays for again and again: their price is asked with How Often. */
-export const COMPETITOR_RECURRING_UNITS: readonly string[] = ["Subscription", "Licence", "Client", "User"];
+export const COMPETITOR_RECURRING_UNITS: readonly string[] = ["Client", "User"];
 
 /** K15's How Often (P1): once, a month or a year. */
 export const COMPETITOR_PRICE_OFTEN = [
@@ -576,7 +576,8 @@ interface CompetitorPrice {
 
 /** K15's range as saved: From, To, Per, How Often and the Other unit's name (as typed, "" where not given). (No "Not known yet": owner, 2026-12-09, round 3.) */
 export function competitorPriceRange(answers: CompetitorAnswers): CompetitorPrice {
-    const [from = "", to = "", per = "", often = "", perOther = ""] = answers.k15 ?? [];
+    const [from = "", to = "", saved = "", often = "", perOther = ""] = answers.k15 ?? [];
+    const per = asRevenueUnit(saved);
     const unit = competitorPriceUnits().includes(per) ? per : "";
     return {
         from, to, per: unit,
