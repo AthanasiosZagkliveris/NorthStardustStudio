@@ -906,6 +906,28 @@
 
 }
 
+/* A SHARE TABLE READS WITH THE FIGURES ABOVE IT (owner, 2026-12-17: "I can see some glitches happening", the Costs dialog): at most 560px wide, as a card's
+   figures are (layout rules section 14, "A card's figures are rows of the card"), so the table ends where the Launch budget's rule ends; and never wider than its
+   dialog: where the names and both figure columns do not fit (a laptop window of 1280, the Costs dialog 416px), a name wraps between its words, the figure columns
+   keep their 5em each, and nothing scrolls out of sight (the Share column was cut). Check `share-table-fits`. */
+.financial-share-table{
+
+    max-width:min(100%, 560px);
+
+}
+
+.financial-share-table .financial-cost-groups.financial-cost-groups{
+
+    min-width:0;
+
+}
+
+.financial-share-table .financial-cost-groups:not(.is-measuring) tbody th{
+
+    white-space:normal;
+
+}
+
 .financial-cost-groups .financial-cost-group > th > .label-arrow{
 
     /* (The press area overhangs the triangle on both sides, as everywhere (label-arrow.css): the gap is counted from the triangle, on a phone as on a laptop.) */

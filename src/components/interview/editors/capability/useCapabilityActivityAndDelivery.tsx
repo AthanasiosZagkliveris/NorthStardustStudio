@@ -1230,7 +1230,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     )}
 
                     {total > 0 && (
-                        <p className="delivery-total">
+                        // (A block, not a paragraph: it holds a list, and a list in a paragraph is invalid HTML that React warns of, the console walk's finding of 2026-12-17.)
+                        <div className="delivery-total">
                             <span>
                                 {/* (The total, then what it holds as a list, one figure a line; hours a word (Design 2 s16, "Reading for everyone", items 3 and 4): it
                                     ran on one line joined by "·", "3 h per unit · founders 2.5 h · external 0.5 h".) */}
@@ -1248,7 +1249,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     {setup > 0 && <li>{"Set-up adds " + hoursText(Math.round(setup * 100) / 100) + " a unit"}</li>}
                                 </ul>
                             )}
-                        </p>
+                        </div>
                     )}
 
 
