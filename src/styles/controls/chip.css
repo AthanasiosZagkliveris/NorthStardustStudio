@@ -40,6 +40,9 @@
     background: none;
 
     font: inherit;
+    /* (Words as typed, not capitals: no button tracking of its own (Design 2 s6, "Tracking follows weight"; owner's screenshot 2026-12-16 15:14 UTC). Check
+       `button-words-tracking`.) */
+    --rest-tracking: 0em;
     font-size: var(--font-small);
     line-height: var(--field-line);
     text-align: start;
