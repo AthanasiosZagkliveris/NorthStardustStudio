@@ -281,6 +281,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     keeping in touch (O23) are asked once for the Segment, and "What comes after the sale?" is "What comes with it?". No figure moved. WRITE_GOLDEN=1: the words written again.
     2026-12-17, "What comes with it?" (O17) retired (owner, 16:50 UTC: "remove it"): the export no longer lists its ticks. No figure moved. WRITE_GOLDEN=1: the
     words written again.
+    2026-12-17, each social platform, community and marketplace its own help tick (owner's plan, "Messages on [each named social platform]"): Lumen's
+    "Messages on social media" is "Messages on Instagram". No figure moved. WRITE_GOLDEN=1: the words written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
