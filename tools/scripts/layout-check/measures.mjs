@@ -3571,7 +3571,9 @@ export function measureCardHue() {
     const completedInk = (() => { const probe = document.createElement("span"); probe.style.color = "var(--text-completed-ink)"; layer.appendChild(probe); const ink = getComputedStyle(probe).color; probe.remove(); return ink; })();
     const seen = new Set(parts.map(([node]) => node));
     for (const node of [...layer.querySelectorAll("*")]) {
-        if (seen.has(node) || node.closest(FIELD) || !shown(node) || getComputedStyle(node).color === completedInk) continue;
+        // (A linked expense or action chip (`.notepad-chip`, `tint-resource-N` / `tint-action-N`) is in its marker's own hue, the action markers' meaning (Design 5
+        // s8): seen once a lone subchannel card floats, Quillfield's LinkedIn under Social Media, laptop, 2026-12-17.)
+        if (seen.has(node) || node.closest(FIELD) || node.closest(".notepad-chip") || !shown(node) || getComputedStyle(node).color === completedInk) continue;
         const own = [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
         if (own) parts.push([node, "words " + (node.textContent ?? "").trim().slice(0, 28), "color"]);
     }
