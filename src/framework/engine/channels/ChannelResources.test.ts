@@ -378,7 +378,7 @@ describe("one card a payment service for the Organisation (owner, 2026-11-15 16:
 
 /* Questions 18, section 3, C9 (approved 2026-12-15): what a customer source's channels cost a month. */
 describe("a customer source's channels' running cost a month", () => {
-    test("Lumen's Homeware Visitors: each card once, a month, one-time and per-sale costs left out", () => {
+    test("Lumen's throws Visitors: each card once, a month, one-time and per-sale costs left out", () => {
         const json = JSON.parse(lumenText) as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> };
         const engagement = asBusinessEngagementValue(json.systems["3"].responses.find(response => response.sectionNumber === 2)!.value);
         const capabilitySystem = Object.values(json.systems).flatMap(system => system.responses).map(response => response.value as { founders?: unknown }).find(value => value && typeof value === "object" && "founders" in value && "offering" in value);
@@ -386,7 +386,7 @@ describe("a customer source's channels' running cost a month", () => {
         const visitors = engagement.demand["offering-nvfuu2km"]!.sources.find(source => source.type === "marketplace")!;
         const segmentId = engagement.segments.find(segment => segment.channels.some(channel => visitors.channelIds!.includes(channel.id)))!.segmentId;
         const cost = channelsMonthlyCost(engagement, segmentId, visitors.channelIds!, cards, "GBP");
-        expect(cost).toBe(48);
+        expect(cost).toBe(81.33);
         expect(channelsMonthlyCost(engagement, segmentId, [], cards, "GBP")).toBeNull();
     });
 });

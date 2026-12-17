@@ -244,7 +244,7 @@ function offeringBlocks(f: Foundation): ExportBlock[] {
                     offering.name, offering.category,
                     (offering.description.function ?? "").trim() || lines.find(line => line.label === OFFERING_QUESTIONS.find(question => question.id === "o1")?.label)?.value || "",
                     (offering.description.benefit ?? "").trim() || lines.find(line => line.label === OFFERING_QUESTIONS.find(question => question.id === "o4")?.label)?.value || "",
-                    priceText(stream, f.format), stream ? revenueModelLabel(stream) : ""
+                    priceText(stream, f.formatPrice), stream ? revenueModelLabel(stream) : ""
                 ];
             })),
             // (THE CONDITIONS OF SALE (O18), each Offering's, as its card shows them; owner, 2026-11-17.)
@@ -319,7 +319,7 @@ function marketingBlocks(f: Foundation): ExportBlock[] {
     const salesRows = f.outlook.streams.filter(entry => entry.price !== null && entry.volume > 0).map(entry => [
         offeringName(f.foundationValue, entry.stream.offeringId) || "Unnamed Offering",
         String(Math.round(entry.volume * 10) / 10),
-        priceShown(entry.price ?? 0, deliveryShare(entry.stream), f.format),
+        priceShown(entry.price ?? 0, deliveryShare(entry.stream), f.formatPrice),
         f.format(entry.revenue)
     ]);
     // WHERE THE SALES COME FROM, A ROW EACH (owner, 2026-12-14, the documents compared with real published plans: Start Up Loans' template asks each key
@@ -1007,7 +1007,7 @@ function economicsBlocks(f: Foundation): ExportBlock[] {
             : "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone; the rest are shared by each Offering's revenue."),
         ...table(["Offering", "Price", "Direct cost", "Contribution", "Full cost", "Margin", "Sales a month"], rows.map(row => [
             offeringName(f.foundationValue, row.offeringId) || "Unnamed Offering",
-            priceShown(row.price ?? 0, row.delivery, f.format),
+            priceShown(row.price ?? 0, row.delivery, f.formatPrice),
             f.format(row.direct),
             row.contribution === null ? "" : f.format(row.contribution),
             f.format(row.full),
@@ -1199,7 +1199,7 @@ export function onePageSummary(sessions: FoundationSessions): ExportContent {
     const { format, position } = f;
     const offerings = f.segments.flatMap(segment => segment.offerings.filter(offering => offering.name.trim()).map(offering => {
         const stream = f.revenuePage.streams.find(entry => entry.offeringId === offering.id);
-        return [offering.name, segment.name.trim(), priceText(stream, f.format), stream ? revenueModelLabel(stream) : ""];
+        return [offering.name, segment.name.trim(), priceText(stream, f.formatPrice), stream ? revenueModelLabel(stream) : ""];
     }));
     const competitors = f.segments
         .map(segment => ({ name: segment.name.trim(), competitors: segment.competitors.map(competitor => competitor.name.trim()).filter(Boolean) }))

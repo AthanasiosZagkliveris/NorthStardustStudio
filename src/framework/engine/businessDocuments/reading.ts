@@ -307,7 +307,10 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
 
     return {
         stage,
-        legalEntity, foundersProfile, currency, format, drawings, business, strategy, foundationValue, segments,
+        legalEntity, foundersProfile, currency, format, drawings,
+        // (A price is printed as typed, its pence kept, in the documents' whole-amount tables too: owner, 2026-12-13, "Values, and texts should be the same".)
+        formatPrice: moneyFormatter(currency),
+        business, strategy, foundationValue, segments,
         capability, engagement, financial, lines, position, revenuePage, outlook, name, calculated,
         // (Each founder's hours month by month, from their work: Questions 19 s4.19.)
         founderHours,

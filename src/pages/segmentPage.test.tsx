@@ -15,8 +15,14 @@ beforeAll(() => preloadBusinessEditors());
 
 /* FOUNDATION & ENGAGEMENT, ONE SEGMENT AT A TIME (PageGroups.ts, segmentPage.ts; the owner's approved plan of 2026-11-18, step 2; owner, 2026-11-19: "Place all
    the Tiles in the same chapter"): the Segment shown is one chapter of its seven Master Tiles, every other Segment drawn and hidden; a jump to a part of a
-   hidden Segment shows it. Lumen & Loom has two Segments, both made by the app from its Positioning (B2C and B2B), so neither has an x. */
-const EXAMPLE = lumen as unknown as { id: string; name: string; createdAt: number; systems: Record<string, { responses: { sectionNumber: number; value: { segments?: { id: string }[] } }[] }> };
+   hidden Segment shows it. Lumen & Loom sells to homes alone (one Segment, made by the app from its Positioning, so no x); here it has a second, a copy of the first. */
+type Example = { id: string; name: string; createdAt: number; systems: Record<string, { responses: { sectionNumber: number; value: { segments?: { id: string; segmentId?: string }[] } }[] }> };
+const EXAMPLE = structuredClone(lumen) as unknown as Example;
+for (const number of [1, 2]) {
+    const segments = EXAMPLE.systems["3"].responses.find(response => response.sectionNumber === number)!.value.segments!;
+    const first = segments[0];
+    segments.push(number === 1 ? { ...structuredClone(first), id: "segment-second" } : { ...structuredClone(first), segmentId: "segment-second" });
+}
 const segmentIds = EXAMPLE.systems["3"].responses.find(response => response.sectionNumber === 1)!.value.segments!.map(segment => segment.id);
 
 beforeEach(() => {
@@ -64,8 +70,8 @@ describe("Foundation & Engagement", () => {
         // (Two chapters side by side, as on every page of two -- Foundation's four, Engagement's three --, in the one frame.)
         const chapters = container.querySelector('[data-anchor~="' + segmentIds[0] + '"]')!.closest(".segment-chapter")!.querySelectorAll(".business-foundation-input[data-anchor]");
         expect([...chapters].map(chapter => chapter.querySelectorAll("button.section-tile").length)).toEqual([4, 3]);
-        // (Made by the app from Positioning: no x. madeBy, by id.)
-        expect(container.querySelectorAll(".business-foundation-frame-head .card-remove").length).toBe(0);
+        // (The first, made by the app from Positioning: no x. madeBy, by id.)
+        expect(container.querySelector('[data-anchor~="' + segmentIds[0] + '"]')!.closest(".segment-chapter")!.querySelectorAll(".business-foundation-frame-head .card-remove").length).toBe(0);
     });
 
     it("opens on the same page from either section, as a note or link to Customer Engagement does", () => {

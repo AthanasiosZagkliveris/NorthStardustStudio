@@ -1075,7 +1075,8 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
             offeringName(foundation, entry.stream.offeringId) || "Unlinked stream",
             revenueModelLabel(entry.stream),
             entry.stream.price
-                ? format(parseAmount(entry.stream.price) ?? 0) + " / " + (entry.stream.unit === "Other" ? entry.stream.unitOther : entry.stream.unit || "unit").toLowerCase() +
+                // (The price as typed, its pence kept: owner, 2026-12-13, "Values, and texts should be the same".)
+                ? moneyFormatter(currency)(parseAmount(entry.stream.price) ?? 0) + " / " + (entry.stream.unit === "Other" ? entry.stream.unitOther : entry.stream.unit || "unit").toLowerCase() +
                     (document
                         // "$1,200 / client a month", as the plan says it elsewhere.
                         ? (entry.stream.frequency === "monthly" ? " a month" : entry.stream.frequency === "quarterly" ? " a quarter"

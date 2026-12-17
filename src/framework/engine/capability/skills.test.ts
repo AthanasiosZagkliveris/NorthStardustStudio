@@ -14,7 +14,7 @@ type Saved = { systems: Record<string, Parameters<typeof InterviewSession.fromJS
 const lumen = JSON.parse(lumenText) as Saved;
 const quill = JSON.parse(quillText) as Saved;
 const capabilityOf = (example: Saved) => asBusinessCapabilityValue(example.systems["3"].responses["2"].value);
-const LUMEN_FOUNDERS = { "founder-3aux8uyh": "Maya Chen", "founder-z2jgpf8v": "Oliver Grant", "founder-3fhkh0cm": "Priya Shah" };
+const LUMEN_FOUNDERS = { "founder-3aux8uyh": "Maya Chen", "founder-z2jgpf8v": "Oliver Grant" };
 
 describe("LC1, the skills the business still needs (Capacity & Delivery; owner, 2026-11-16 20:25)", () => {
 
@@ -47,7 +47,7 @@ describe("LC1, the skills the business still needs (Capacity & Delivery; owner, 
         const capability = capabilityOf(lumen);
         const names = teamNames(capability, LUMEN_FOUNDERS);
         expect(skillCover(capability, "marketing", names).map(entry => entry.name)).toEqual(["Oliver Grant", "Maya Chen"]);
-        expect(skillCover(capability, "making", names).map(entry => entry.name)).toEqual(["Maya Chen", "Priya Shah", "Flame-proofing finisher"]);
+        expect(skillCover(capability, "making", names).map(entry => entry.name)).toEqual(["Maya Chen", "Oliver Grant"]);
         expect(skillCover(capability, "bookkeeping", names).map(entry => entry.name)).toContain("Accountant – Hale & Co");
         expect(skillCover(capability, "bookkeeping", names).map(entry => entry.name)).not.toContain("Lawyer");
         expect(skillCover(capability, "legal", names).map(entry => entry.name)).toContain("Lawyer");
@@ -57,9 +57,8 @@ describe("LC1, the skills the business still needs (Capacity & Delivery; owner, 
     test("each example's needed skills read with their cover; a group with no one on its Team is not covered yet", () => {
         expect(neededSkills(capabilityOf(lumen), undefined, LUMEN_FOUNDERS).map(neededSkillLine)).toEqual([
             "Marketing & social media: covered by Oliver Grant, Maya Chen",
-            // (By the activities whose name says it -- "Launch website and journal" --, not every Infrastructure performer: owner, 2026-11-18 02:31.)
-            "Website & technology: covered by Oliver Grant",
-            "Making or producing: covered by Maya Chen, Priya Shah, Flame-proofing finisher"
+            // (By the activities whose name says it -- "Launch the online shop" --, not every Infrastructure performer: owner, 2026-11-18 02:31.)
+            "Website & technology: covered by Oliver Grant"
         ]);
         expect(neededSkills(capabilityOf(quill), undefined, { "founder-q7m2x4ke": "Jordan Ellis" }).map(skill => skill.label)).toEqual([
             "Bookkeeping & tax", "Legal & contracts", "Marketing & social media", "Selling", "Cover for holidays or illness"

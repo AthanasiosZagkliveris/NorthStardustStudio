@@ -72,7 +72,7 @@ describe("business documents", () => {
         // Sustainability numbers on from Financial Foundation's three headings (its costs are in the Appendix).
         expect(md).toContain("### Revenue");
         expect(md).toContain("Lumen & Loom Studio Ltd, a private company limited by shares, based in London, United Kingdom, was founded by");
-        expect(md).toContain("is seeking £27,000 of additional funding towards a funding gap of £12,027");
+        expect(md).toContain("£43,000 is available or confirmed, covering the requirement.");
     });
 
     test("the financial forecast adds up, month by month and by year", () => {
@@ -98,18 +98,17 @@ describe("business documents", () => {
         const sheet = (label: string) => forecast.balanceSheet.rows.find(entry => entry.label === label)!.values;
         sheet("Total assets").forEach((amount, index) =>
             expect(amount).toBeCloseTo(sheet("Total liabilities and equity")[index], 6));
-        // Cash on the balance sheet is never negative: what the plan cannot pay is the
-        // cash shortfall (unfunded) beside it. Lumen's thin margin (see the channel
-        // resources) leaves the cash flow below zero at month 36 until the angel round
-        // and the Kickstarter, which are not yet counted, arrive.
+        // Cash on the balance sheet is never negative: what the plan cannot pay would be the cash shortfall (unfunded) beside it.
+        // Lumen's funding covers its need, so its cash stays above zero and the row is left out.
         expect(sheet("Cash")[35]).toBeCloseTo(Math.max(0, closing[35]), 6);
-        expect(sheet("Cash shortfall (unfunded)")[35]).toBeCloseTo(Math.max(0, -closing[35]), 6);
+        expect(closing.every(amount => amount >= 0)).toBe(true);
+        expect(forecast.balanceSheet.rows.some(entry => entry.label === "Cash shortfall (unfunded)")).toBe(false);
         // The looms and furniture are assets, spread over three years.
         // The plan starts in Feb 2025 (the trade mark and ICO fees); the looms and furniture are bought in Apr 2025, when the studio opens.
         const opens = forecast.months.indexOf("Apr 2025");
         expect(opens).toBe(2);
         expect(sheet("Equipment (net of depreciation)")[opens - 1]).toBe(0);
-        expect(sheet("Equipment (net of depreciation)")[opens]).toBeGreaterThan(8000);
+        expect(sheet("Equipment (net of depreciation)")[opens]).toBeGreaterThan(3000);
         expect(forecast.profitAndLoss.rows.some(entry => entry.label === "Other income (grants)")).toBe(true);
 
         const csv = forecastCsv(forecastView(forecast, "monthly", 1), { organization: "Lumen & Loom", currency: "GBP", notes: forecast.notes });

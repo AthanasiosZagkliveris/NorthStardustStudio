@@ -68,13 +68,14 @@ describe("the forecast's accounting conventions", () => {
     });
 
     test("reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)", () => {
-        // (Lumen's Kickstarter, approved: £7,000 in Jun 2025, £480 of fees.)
+        // (A Kickstarter added to Lumen, approved: £7,000 in Jun 2025, £480 of fees.)
         const changed = JSON.parse(exampleText) as typeof example;
-        const funding = (changed.systems["3"] as unknown as { responses: { value: { funding: { type: string; status: string; fees?: string; schedule: { kind: string; month: { month: string; year: string } } }[] } }[] }).responses[3].value.funding;
-        const kickstarter = funding.find(source => source.type === "reward-crowdfunding")!;
-        kickstarter.status = "approved";
-        kickstarter.fees = "480";
-        kickstarter.schedule = { ...kickstarter.schedule, kind: "one-time", month: { month: "06", year: "2025" } };
+        const funding = (changed.systems["3"] as unknown as { responses: { value: { funding: Record<string, unknown>[] } }[] }).responses[3].value.funding;
+        funding.push({
+            ...funding[0], id: "funding-test-kickstarter", name: "Kickstarter", category: "other", type: "reward-crowdfunding", amount: "7000",
+            status: "approved", received: "", fees: "480", needIds: [], conditions: "", purpose: "",
+            schedule: { kind: "one-time", month: { month: "06", year: "2025" }, count: "", instalments: [], milestones: [] }
+        });
         const { forecast } = businessForecast({ ...sessions, business: InterviewSession.fromJSON(changed.systems["3"], frameworkRegistry.getFramework("business")) });
         const june = forecast.months.indexOf("Jun 2025");
         const pl = (label: string) => forecast.profitAndLoss.rows.find(entry => entry.label === label)?.values ?? [];
@@ -98,9 +99,9 @@ describe("the forecast's accounting conventions", () => {
         const salaries = forecast.profitAndLoss.rows.find(entry => entry.label === "Staff and subcontractors")!.values;
         const opens = forecast.months.indexOf("Apr 2025");
         salaries.slice(0, opens).forEach(amount => expect(amount).toBeCloseTo(0, 6));
-        expect(salaries[opens]).toBeCloseTo(6102, 6);
-        // Lumen's founders put in £13,000; the Hackney grant is income, not capital.
-        expect(forecast.balanceSheet.rows.find(entry => entry.label === "Share capital")!.values[0]).toBeCloseTo(13000, 6);
+        expect(salaries[opens]).toBeCloseTo(3000, 6);
+        // Lumen's founders put in £10,000; the Hackney grant is income, not capital.
+        expect(forecast.balanceSheet.rows.find(entry => entry.label === "Share capital")!.values[0]).toBeCloseTo(10000, 6);
         expect(forecast.balanceSheet.rows.some(entry => entry.label === "Retained earnings")).toBe(true);
     });
 
@@ -492,9 +493,9 @@ describe("Quillfield: the documents tie together", () => {
         expect(blocks.revenue.join(" ")).not.toContain("×");
         // One segment: the relationships need not name it.
         expect(blocks.relationships).toContain("AI Workflow Audit: Personal Assistance");
-        // Two segments (Lumen): each relationship names its segment.
+        // One segment (Lumen) too: the relationships need not name it.
         expect(businessModelCanvasData(sessions).blocks.relationships)
-            .toContain("Weaving Workshops (London Homemakers): Community");
+            .toContain("Needle Weaving Workshops: Community");
         const content = businessModelCanvas(all, "Deliver Value");
         expect(content.capability).toBe("Deliver Value");
         expect(content.canvas).toHaveLength(9);
