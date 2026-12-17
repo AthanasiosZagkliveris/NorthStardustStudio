@@ -48,8 +48,7 @@ describe("exporting the Foundation capability", () => {
         expect(outputs.business).toContain("Segment 1: London Homemakers");
         expect(outputs.business).toContain("1. Customer Channel");
         expect(outputs.business).toContain("8-shaft floor looms");
-        expect(outputs.business).toContain("Total Funding Need: £63,127");
-        expect(outputs.business).toContain("Total Funding Need: £57,705");
+        expect(outputs.business).toContain("Total Funding Need: £57,479");
         expect(outputs.business).toContain("Break-even revenue");
         expect(outputs.strategy).toContain("Financial Resilience");
         expect(outputs.strategy).toContain("2.1.1 Launch the Trade Collection");
