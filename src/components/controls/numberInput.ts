@@ -66,8 +66,6 @@ export function shownNumberText(text: string): string {
 /** The limits each kind of figure is typed within. */
 export const NUMBER_LIMITS = {
     percent: { max: 100, decimals: 2 },
-    /** A month's sales against a usual month (Sales Forecast's Seasons): 100 usual, 0 closed, up to 999 -- a whole count in the XS cell. */
-    seasonPercent: { max: 999, decimals: 0 },
     /** Cancel / Month: 100% would empty the Offering in a month. */
     cancelPercent: { max: 99.9, decimals: 2 },
     /** Two decimals, as every figure (owner, 2026-12-08): three equal owners show 33.33% each and make 100% (legalEntityOwnershipComplete). */

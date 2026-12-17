@@ -137,7 +137,7 @@ export default function CalendarMonth({ year, month, weekStart, today, selected,
                             {dayTasks.length > 0 && (
                                 <span className="org-calendar-day-dots">
                                     {visibleDots.map(task => (
-                                        <span key={task.taskId} className="org-calendar-day-dot" style={{ backgroundColor: task.color }} />
+                                        <span key={task.taskId} className="org-calendar-day-dot" style={{ "--capability-color": task.color } as React.CSSProperties} />
                                     ))}
                                     {overflowCount > 0 && (
                                         <span className="org-calendar-day-dot-overflow">+{overflowCount}</span>

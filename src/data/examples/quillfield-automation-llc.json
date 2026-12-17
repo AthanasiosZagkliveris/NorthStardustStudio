@@ -2095,21 +2095,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Slower in the first months while the first case studies are written. Seasons: firms book fewer audits in August and December, when decision-makers are away.",
-                "seasons": [
-                  "105",
-                  "105",
-                  "110",
-                  "105",
-                  "105",
-                  "100",
-                  "90",
-                  "80",
-                  "110",
-                  "110",
-                  "100",
-                  "80"
-                ]
+                "assumptions": "Slower in the first months while the first case studies are written."
               },
               "offering-b7w3m5qx": {
                 "sources": [

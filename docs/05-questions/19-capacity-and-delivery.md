@@ -118,7 +118,7 @@ Research 7's additions 1, 2, 3 and 6 add lines to the band. None asks a new ques
 ### 4.4 The busiest times (addition 6)
 
 - **Now:** where a Segment's D3 is Evenings or Weekends and the Offering is delivered live (In Person, Online / Live subchannels), one line: "Your customers buy in the evenings and at weekends: plan the delivery hours for those times."
-- **With Questions 18's seasons:** the busiest month, "December needs 118% of Maya Chen's hours", in the band and in Sustainability's check.
+- **Seasons:** not read (Questions 18, C10, removed 2026-12-17): every month counts the same.
 
 ### 4.5 What one sale uses, and what limits the sales (owner, 2026-12-14 07:40 UTC+2, built)
 
@@ -329,7 +329,7 @@ Supersedes, for Staff cards, the Weeks Off of s4.8, the monthly Weeks Off and th
 1. The rename (section 1): words, tests, examples, docs.
 2. 4.1, 4.2 and 4.3 with section 5: no new question, the largest gain for the plan.
 3. DV6 (Customers in one session), then DV7 and DV8, then DV9 and DV10, then DV11.
-4. 4.4 now for D3; the busiest month with Questions 18's seasons.
+4. 4.4 now for D3 (no seasons: Questions 18, C10, removed 2026-12-17).
 
 Each step: tests, the examples (`src/data/examples/`), the golden files, Questions 6 (`npm run docs:index`), Interface 8, the Infrastructure & Capability specification and the log.
 

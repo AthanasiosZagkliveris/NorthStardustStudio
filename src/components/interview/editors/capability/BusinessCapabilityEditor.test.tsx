@@ -87,9 +87,9 @@ describe("BusinessCapabilityEditor lists of cards as boxes", () => {
         render(<ValueHarness initial={initial} />);
         openTile("Operational");
         const boxes = [...topDialog().querySelectorAll<HTMLElement>(".card-tile")];
-        // The card tile says what Inventory says: the name (with its number), then where it belongs.
+        // The card tile: the name (with its number), then its dates and its cost only -- never where it belongs (owner, 2026-12-17).
         expect(boxes[0].querySelector(".section-tile-title")?.textContent).toMatch(/1\. Review/);
-        expect([...boxes[0].querySelectorAll(".section-tile-list > li")].map(item => item.textContent).slice(1)).toEqual(["Infrastructure", "Activities", "Operational"]);
+        expect([...boxes[0].querySelectorAll(".section-tile-list > li")].map(item => item.textContent).slice(1)).toEqual([]);
         // The card itself is a press away, with its name box.
         expect(screen.queryByRole("textbox", { name: "Activity 1 name" })).toBeNull();
         openCard("Review");
@@ -418,14 +418,14 @@ describe("BusinessCapabilityEditor Offering's Capability resources as boxes", ()
         expect(stylesheet("conversation.css")).not.toMatch(/\.business-capability-card-grid/);
     });
 
-    it("draws a Resource tile with its name cut after three lines and, under it, where it belongs, its status and its cost", () => {
+    it("draws a Resource tile with its name cut after three lines and, under it, only its dates and its cost", () => {
         const base = asBusinessCapabilityValue(undefined);
         const slot = { ...createBusinessResourceSlot(), category: "equipment", group: "production-machinery", name: "A name far too long for the box to hold on one line at all", status: "costs" };
         render(<BusinessCapabilityEditor value={{ ...base, offering: { ...base.offering, resources: [slot, { ...createBusinessResourceSlot(), category: "equipment", group: "production-machinery", name: "Other" }] } }} onChange={() => undefined} />);
         openOfferingResources();
         const box = document.querySelector(".card-tile") as HTMLElement;
         expect(box.getAttribute("title")?.startsWith(slot.name)).toBe(true);
-        expect([...box.querySelectorAll(".section-tile-list > li")].map(item => item.textContent).slice(1)).toEqual(["Offering", "Equipment", "Production Machinery", "Costs"]);
+        expect([...box.querySelectorAll(".section-tile-list > li")].map(item => item.textContent).slice(1)).toEqual([]);
         // The list's lines are the page tiles' own (one line each, cut by an ellipsis).
         expect(stylesheet("section-tiles.css")).toMatch(/\.section-tile-list > li \{[^}]*text-overflow: ellipsis;[^}]*white-space: nowrap;/);
     });

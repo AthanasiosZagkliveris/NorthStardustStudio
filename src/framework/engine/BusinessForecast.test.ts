@@ -152,7 +152,8 @@ describe("Quillfield: an unresolved funding gap", () => {
         // (2026-12-16, the audits' seasons, fewer in August and December (Questions 18, section 3, C10): $26,681 -> $26,785.)
         // (2026-12-16, the costs backed by published prices (owner: "find real expenses to back up them"): the coworking desk $300 -> $270 (Regus's
         // Brooklyn access plan), QuickBooks $35 -> $38, Zoom $17 -> $14.16 on the annual plan: $26,785 -> $26,547.)
-        expect(f.position.need).toBeCloseTo(26546.67, 1);
+        // (2026-12-17, Seasons removed (owner: "Remove the seasons."; Questions 18, C10): every month counts the same: $26,547 -> $26,473.)
+        expect(f.position.need).toBeCloseTo(26472.56, 1);
     });
 
     test("the loan's repayments are scheduled", () => {
@@ -169,15 +170,15 @@ describe("Quillfield: an unresolved funding gap", () => {
         expect(exported.sections.map(entry => entry.title)).toContain("Loan Repayments");
     });
 
-    test("the gap is found: $10,700 in hand against $26,547", () => {
+    test("the gap is found: $10,700 in hand against $26,473", () => {
         expect(f.position.availableNow).toBeCloseTo(10700, 6);
-        expect(f.position.gap).toBeCloseTo(15846.67, 1);
+        expect(f.position.gap).toBeCloseTo(15772.56, 1);
         expect(f.position.signals.some(signal => signal.title === "Funding Gap")).toBe(true);
     });
 
     test("the $15,000 being sought still leaves cash short once it is repaid", () => {
         expect(f.position.sought).toMatchObject({ amount: 15000, lowestLabel: "Aug 2027" });
-        expect(f.position.sought!.shortfall).toBeCloseTo(3666.94, 1);
+        expect(f.position.sought!.shortfall).toBeCloseTo(3190.32, 1);
         expect(f.position.signals.some(signal => signal.title === "Funding Being Sought Falls Short")).toBe(true);
     });
 
@@ -185,17 +186,17 @@ describe("Quillfield: an unresolved funding gap", () => {
         const test = stressTest(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format);
         expect(test.sought).toBe(15000);
         const short = Object.fromEntries(test.scenarios.map(scenario => [scenario.id, Math.round(scenario.shortfall)]));
-        expect(short).toEqual({ planned: 3667, sales: 8114, delay: 20504, costs: 4996, late: 10141, downside: 35702 });
+        expect(short).toEqual({ planned: 3190, sales: 8022, delay: 20471, costs: 4520, late: 9658, downside: 35238 });
         expect(test.scenarios[0].lowestLabel).toBe("Aug 2027");
     });
 
     test("what it would take: any one of these closes the gap", () => {
         const take = whatItWouldTake(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format);
         expect(take.holds).toBe(false);
-        expect(Math.round(take.shortfall)).toBe(3667);
+        expect(Math.round(take.shortfall)).toBe(3190);
         expect(take.shortBy).toBe("Jun 2027");
         expect({ prices: take.prices, sales: take.sales, costs: take.costs, earlier: take.earlier })
-            .toEqual({ prices: 18, sales: 20, costs: 28, earlier: 1 });
+            .toEqual({ prices: 21, sales: 23, costs: 27, earlier: 1 });
         // (One combined change only where no single one is enough: the funding doc, section 6.)
         expect(take.together).toBeNull();
     });
@@ -208,10 +209,10 @@ describe("Quillfield: an unresolved funding gap", () => {
     });
 
     test("what if: prices 30% higher close it; a $16,000 loan does not", () => {
-        // 18% is what it takes (above); the what-if is 30%.
+        // 21% is what it takes (above); the what-if is 30%.
         const dearer = withWhatIf(f.revenuePage, { price: 30, volume: 0, delay: 0 }, f.financial.planStart);
         const priced = financialPosition(f.financial, f.lines, f.legalEntity, f.currency, f.format, dearer);
-        expect(priced.gap).toBeCloseTo(11480.50, 1);
+        expect(priced.gap).toBeCloseTo(12022.19, 1);
         expect(priced.sought!.shortfall).toBe(0);
 
         const bigger = {
@@ -219,7 +220,7 @@ describe("Quillfield: an unresolved funding gap", () => {
             funding: f.financial.funding.map(source => source.name === "SBA Microloan" ? { ...source, amount: "16000" } : source)
         };
         const borrowed = financialPosition(bigger, f.lines, f.legalEntity, f.currency, f.format, f.revenuePage);
-        expect(borrowed.sought!.shortfall).toBeCloseTo(2854.96, 1);
+        expect(borrowed.sought!.shortfall).toBeCloseTo(2378.34, 1);
     });
 
 
@@ -283,11 +284,11 @@ describe("Quillfield: the documents tie together", () => {
         const after = forecast.profitKept!.rows.find(row => row.label === "Profit kept in the business")!.values;
         outlook.months.forEach((month, index) => expect(after[index]).toBeCloseTo(month.revenue - month.costs, 6));
 
-        // With them, break even still falls in the same month: Sep 2027 (month 14 of a plan that starts in Aug 2026, with a registration; the costs start in Jan 2027, the sixth month).
+        // With them, break even still falls in the same month: Aug 2027 (month 13 of a plan that starts in Aug 2026, with a registration; the costs start in Jan 2027, the sixth month).
         const full = businessForecast(all).forecast.profitKept!.rows.find(row => row.label === "Profit kept in the business")!.values;
         const costsStart = 5;
         expect(full.findIndex((amount, index) => index >= costsStart && amount >= 0) + 1).toBe(f.outlook.breakEvenMonth);
-        expect(f.outlook.breakEvenMonth).toBe(14);
+        expect(f.outlook.breakEvenMonth).toBe(13);
     });
 
     test("founders' pay is the owner's drawings in the plan and the canvas", () => {
@@ -299,12 +300,12 @@ describe("Quillfield: the documents tie together", () => {
     test("the funding request reconciles", () => {
         expect(f.position.need - f.position.availableNow - f.position.confirmedFuture).toBeCloseTo(f.position.gap, 1);
         const request = planMd.slice(planMd.indexOf("Funding Request"));
-        expect(request).toContain("Funding need: $26,547");
+        expect(request).toContain("Funding need: $26,473");
         expect(request).toContain("Available now: $10,700");
-        expect(request).toContain("Funding gap: $15,847");
+        expect(request).toContain("Funding gap: $15,773");
         expect(request).toContain("Amount sought: $15,000 (SBA Microloan)");
-        expect(request).toContain("Still short after repayments: $3,667 at the lowest point, in Aug 2027");
-        expect(request).toContain("| Total | $26,547 |");
+        expect(request).toContain("Still short after repayments: $3,190 at the lowest point, in Aug 2027");
+        expect(request).toContain("| Total | $26,473 |");
     });
 
     test("with a grant sought instead of a loan, the funding request speaks of no repayments", () => {
@@ -328,7 +329,7 @@ describe("Quillfield: the documents tie together", () => {
 
     test("SW2 offers each quadrant the suggestions its answers support (Questions 21, sections 2.3 and 10)", () => {
         const suggestions = strategySwotSuggestions(all);
-        expect(suggestions.weaknesses).toContain("Funding gap of $15,847");
+        expect(suggestions.weaknesses).toContain("Funding gap of $15,773");
         expect(suggestions.strengths.some(line => line.startsWith("Your chosen point of difference: "))).toBe(true);
         // (Each line once, in every quadrant.)
         for (const lines of Object.values(suggestions)) expect(new Set(lines).size).toBe(lines.length);

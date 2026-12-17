@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,688 tests in 263 files.**
+**2,686 tests in 263 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,122 | 117 |
-| [Business rules](#business-rules-every-test) | 1,084 | 90 |
+| [Business rules](#business-rules-every-test) | 1,082 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 178 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -856,7 +856,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives the two labels one shared column (--side-label-short) and the gap --side-label-gap, label and dropdown on one centre line
 - **BusinessCapabilityEditor Offering's Capability resources as boxes** (2)
   - lays the Resource cards out as closed square boxes, numbered in order, each opening its card
-  - draws a Resource tile with its name cut after three lines and, under it, where it belongs, its status and its cost
+  - draws a Resource tile with its name cut after three lines and, under it, only its dates and its cost
 - **BusinessCapabilityEditor starts from Page 1 (phase 5f, 2026-11-09)** (3)
   - shows Delivered as O3's record, starts Calendar Time from O15, and asks what can hold up delivery (DV12) in place of Constraints
   - starts Every month for a retainer, and saves the start with the first thing written
@@ -1542,7 +1542,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the categories of the channel type are those of the channel-made cards (and never the Founders)
   - the counts of the types add up to the tiles of a place
   - filters by place, status, payment frequency and cost range
-  - a tile lists where it belongs, then its status and cost, as plain lines (no labels, no arrows)
+  - a tile lists only its dates and its cost (no place, status or warranty; no labels, no arrows)
   - a circle's links: an activity is seen from the card that chose it too, a Workspace card links its chosen activity and its supplier
   - an activity a partner performs is seen from the partner's side, and from the card that chose it
   - the Costs option isolates the tiles that have an expense; the cost order and range then apply to them
@@ -1652,7 +1652,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the lines of channel-made cards** (1)
   - sets the line of a card a Customer Channel made (its text and bullet) in the channel teal in a category tile's list, and not the others
 - **the Channel group** (2)
-  - reads Channel in the Group column and as the last line of a tile for a card of the Customer Channel (Section, Type and Category keep their values)
+  - reads Channel in the Group column for a card of the Customer Channel (Section, Type and Category keep their values)
   - offers Channel as a Group under the category of the channel's cards, and narrows to them when ticked
 - **the table mode: surface, columns, sizes** (4)
   - hides and shows the columns from the COLUMNS block (Name always shown), Status and Linked off while the Costs isolation is on
@@ -2013,9 +2013,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,084 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,082 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 498 tests)
+### src/framework/engine/ (43 files, 497 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2122,7 +2122,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,547
+  - the gap is found: $10,700 in hand against $26,473
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -2272,7 +2272,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (53)
+#### DemandCapacity.test.ts (52)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2341,8 +2341,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads Repeat Purchases Each where saved before
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
-- **seasons** (1)
-  - reads nothing until a month is typed, then blank months count as usual
 
 #### demandReaders.test.ts (9)
 
@@ -3293,7 +3291,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (14 files, 189 tests)
+### src/framework/engine/financial/ (14 files, 188 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3473,7 +3471,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a grant paying 70% of the costs: the other 30% against the other money
   - in kind is not money; a grant paying all of them asks nothing
 
-#### fundingAndPosition.test.ts (44)
+#### fundingAndPosition.test.ts (43)
 
 - **funding** (4)
   - Expected ≠ Confirmed ≠ Available: the specification's grant
@@ -3488,9 +3486,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - runway: €6,000 against €1,000 a month lasts six months
   - founders' capital is read from the Legal Entity as available
   - a cost saved with another currency counts in the organisation's (one currency, Research 15)
-- **revenue and break even** (10)
+- **revenue and break even** (9)
   - a gradual build-up reaches the normal volume
-  - seasons scale each calendar month's volume
   - month by month: each entry holds until the next
   - a split payment moves half of each sale to later
   - the specification's break even: ≈2.86 projects on €2,000 fixed

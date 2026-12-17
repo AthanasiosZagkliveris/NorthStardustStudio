@@ -126,9 +126,10 @@ describe("the floor", () => {
     });
 
 
-    test("a tile lists where it belongs, then its status and cost, as plain lines (no labels, no arrows)", () => {
+    test("a tile lists only its dates and its cost (no place, status or warranty; no labels, no arrows)", () => {
         const lines = tileLines(rows.find(row => row.id === "r1")!, amount => "£" + amount);
-        expect(lines).toEqual(["Infrastructure", "Utilities", "Premises Utilities", "**£80** Monthly"]);
+        expect(lines).toEqual(["**£80** Monthly"]);
+        expect(tileLines({ ...rows.find(row => row.id === "r1")!, dates: "01/04/2025", statusLabel: "Buy" }, amount => "£" + amount)).toEqual(["01/04/2025", "**£80** Monthly"]);
         expect(lines.join("")).not.toMatch(/[>›→:]/);
     });
 
@@ -193,7 +194,7 @@ describe("the floor", () => {
         expect(list.find(row => row.id === "q1")!.amount).toBe(7200);
         expect(list.find(row => row.id === "f1")).toMatchObject({ amount: 1800, frequency: "monthly" });
         expect(list.find(row => row.id === "workspace")).toMatchObject({ amount: 1250 });
-        expect(tileLines(list.find(row => row.id === "workspace")!, amount => "£" + amount)).toEqual(["Infrastructure", "Workspace", "Premises", "Buy", "**£1250** Monthly"]);
+        expect(tileLines(list.find(row => row.id === "workspace")!, amount => "£" + amount)).toEqual(["**£1250** Monthly"]);
         // (Its deposit a line of its own, one-time, with the Financial Foundation's id: owner, 2026-11-13 16:50.)
         expect(list.find(row => row.id === "workspace-deposit")).toMatchObject({ amount: 3750, frequency: "one-time", partOf: "workspace" });
     });

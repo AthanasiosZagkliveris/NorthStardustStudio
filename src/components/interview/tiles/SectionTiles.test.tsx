@@ -715,8 +715,8 @@ describe("a list of cards as closed square boxes", () => {
         // (An incomplete card says what it lacks after its name.)
         expect(box.getAttribute("title")).toMatch(/^Card 1. Missing: Price, Payment Frequency/);
         expect(box.classList.contains("section-tile")).toBe(true);
-        // Its lines: the dates, where it belongs, then the status (Costs, no price yet).
-        expect([...box.querySelectorAll(".section-tile-list > li")].map(item => item.textContent).slice(1)).toEqual(["Offering", "No category", "No group", "Costs"]);
+        // Its lines: the dates and the cost only (owner, 2026-12-17: "Just keep the date and the costs"); no price yet, so the dates alone.
+        expect([...box.querySelectorAll(".section-tile-list > li")].map(item => item.textContent).slice(1)).toEqual([]);
         openCard("Card 2");
         expect(document.querySelector(".floating-card-host")).not.toBeNull();
         expect((screen.getByRole("textbox", { name: "Resource 2 name" }) as HTMLTextAreaElement).value).toBe("Card 2");
