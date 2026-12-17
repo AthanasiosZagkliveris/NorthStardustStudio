@@ -25,4 +25,9 @@ describe("oneSaleUses", () => {
         ]);
         expect(uses).toEqual([{ name: "Finisher", amount: 9.4, per: "sale" }]);
     });
+
+    it("reads a fee the Channel Fee Table charges as charged: its rate and its fixed fee an order (owner, 2026-12-17)", () => {
+        const uses = oneSaleUses([card("Card fees – Shopify Payments", "2", "percent-revenue", "", { charged: { percent: 2.5, perOrder: 0.25 } })]);
+        expect(uses.map(use => saleUseText(use, amount => "£" + amount.toFixed(2)))).toEqual(["Card fees – Shopify Payments 2.5% of the price and £0.25 an order"]);
+    });
 });
