@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,674 tests in 262 files.**
+**2,677 tests in 262 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,110 | 116 |
-| [Business rules](#business-rules-every-test) | 1,079 | 90 |
+| [Business rules](#business-rules-every-test) | 1,082 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 181 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1997,9 +1997,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,079 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+90 files, 1,082 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 493 tests)
+### src/framework/engine/ (43 files, 496 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2201,7 +2201,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a Qty is a whole number, with decimals only for an hour, a metre, a litre or kWh
   - the cost model counts an asset purchase as a one-time cost of Qty times the price, and a Per unit order cost per order
 
-#### CardDates.test.ts (5)
+#### CardDates.test.ts (8)
 
 - **a card's dates in the cash flow** (5)
   - a monthly cost runs from the month of its Start date
@@ -2209,6 +2209,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - an End date stops it in that month
   - a one-time cost falls in the month of its Start date
   - an annual cost recurs from its month
+- **a cost that comes again on the Calendar (owner, 2026-12-16: "Why the monthly expenses are not shown on the calendar?"; "I wanted to see the scheduled expenses on the calendar")** (3)
+  - a monthly price falls due each month on its Start's day, the month's last day where shorter, until its End
+  - keeps to last year to three years on, and a one-off or per-unit price has no payments of its own
+  - a resource and a partner with a monthly price, and a yearly legal fee, put a payment on each date
 
 #### CardExtras.test.ts (6)
 

@@ -5,8 +5,10 @@ const nextDay = (iso: string) => new Date(Date.parse(iso + "T00:00:00Z") + 86_40
 import {
     BusinessCapabilityValue,
     LegalEntityValue,
-    paymentPlanLines
+    paymentPlanLines,
+    resourceUnitCount
 } from "../answers/AnswerUtils.ts";
+import { parseAmount } from "../financial/Amounts.ts";
 
 /**
  * THE DATES OF THE CARDS, for the Organization Calendar: every date a card holds, with what it is and whose it is. The Calendar shows them all, and filters them by the
@@ -73,12 +75,57 @@ const FIELD_OF: Partial<Record<CardDateKind, string>> = {
 
 const named = (name: string, fallback: string) => name.trim() || fallback;
 
+/** "Payment due £1,250": the amount that falls due, the price times the card's Qty, where it is known and a formatter is given. */
+function withAmount(label: string, price: number | null, count: number | null, format?: (amount: number) => string): string {
+    if (!format || price === null || !Number.isFinite(price) || price <= 0) {
+        return label;
+    }
+    return label + " " + format(Math.round(price * (count ?? 1) * 100) / 100);
+}
+
+/** The months between two payments of a cost that comes again (the cards' frequencies, and the Legal Entity's expenses' words). */
+const MONTHS_APART: Record<string, number> = {
+    monthly: 1, quarterly: 3, annually: 12, biennially: 24,
+    Monthly: 1, Annually: 12, "Every two years": 24
+};
+
+/**
+ * THE PAYMENTS OF A COST THAT COMES AGAIN (owner, 2026-12-16 18:55 UTC+2: "Why the monthly expenses are not shown on the calendar?"): a monthly,
+ * quarterly, yearly or two-yearly price falls due on its Start date's day of the month (the month's last day where it is shorter), from its Start
+ * to its End, over the years the public holidays cover (last year to three years on). A cost with a payment plan keeps its plan's own dates.
+ */
+export function recurringPaymentDates(start: string, end: string, frequency: string, today: string = new Date().toISOString().slice(0, 10)): string[] {
+    const step = MONTHS_APART[frequency];
+    if (!step || !/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+        return [];
+    }
+    const year = Number(today.slice(0, 4));
+    const from = (year - 1) + "-01-01";
+    const until = [(year + 3) + "-12-31", /^\d{4}-\d{2}-\d{2}$/.test(end) ? end : ""].filter(Boolean).sort()[0];
+    const [startYear, startMonth, startDay] = [Number(start.slice(0, 4)), Number(start.slice(5, 7)) - 1, Number(start.slice(8, 10))];
+    const dates: string[] = [];
+    for (let at = 0; ; at += step) {
+        const monthIndex = startMonth + at;
+        const y = startYear + Math.floor(monthIndex / 12);
+        const m = monthIndex % 12;
+        const day = Math.min(startDay, new Date(Date.UTC(y, m + 1, 0)).getUTCDate());
+        const iso = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+        if (iso > until) {
+            break;
+        }
+        if (iso >= from) {
+            dates.push(iso);
+        }
+    }
+    return dates;
+}
+
 /** Every date of the Infrastructure & Capability page's cards. */
-export function capabilityCardDates(capability: BusinessCapabilityValue, legalExpenses: LegalEntityValue["expenses"] = []): CardDate[] {
+export function capabilityCardDates(capability: BusinessCapabilityValue, legalExpenses: LegalEntityValue["expenses"] = [], today?: string, format?: (amount: number) => string): CardDate[] {
     const dates: CardDate[] = [];
     const add = (id: string, date: string, kind: CardDateKind, noun: string, name: string, label: string) => {
         if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
-            dates.push({ key: id + ":" + kind + ":" + label, date, kind, noun, name, label, card: id, field: FIELD_OF[kind] });
+            dates.push({ key: id + ":" + kind + ":" + label + (/ due/.test(label) ? ":" + date : ""), date, kind, noun, name, label, card: id, field: FIELD_OF[kind] });
         }
     };
 
@@ -93,6 +140,9 @@ export function capabilityCardDates(capability: BusinessCapabilityValue, legalEx
         add(slot.id, slot.warrantyUntil, "warranty", "Resource", name, "Warranty until");
         if (slot.paymentPlan.on) {
             paymentPlanLines(slot.paymentPlan, slot.startDate, slot.endDate).forEach((line, at) => add(slot.id, line.date, "payment", "Resource", name, "Payment " + (at + 1)));
+        } else if (slot.status === "costs" && slot.cost.price.trim()) {
+            const due = withAmount("Payment due", parseAmount(slot.cost.price), resourceUnitCount(slot.quantity, slot.cost.frequency), format);
+            recurringPaymentDates(slot.startDate, slot.endDate, slot.cost.frequency, today).forEach(date => add(slot.id, date, "payment", "Resource", name, due));
         }
     }
     const partners = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
@@ -103,6 +153,15 @@ export function capabilityCardDates(capability: BusinessCapabilityValue, legalEx
         add(partner.id, partner.endDate, "end", noun, name, "Ends");
         if (partner.paymentPlan.on) {
             paymentPlanLines(partner.paymentPlan, partner.startDate, partner.endDate).forEach((line, at) => add(partner.id, line.date, "payment", noun, name, "Payment " + (at + 1)));
+        } else if (partner.cost.price.trim()) {
+            const due = withAmount("Payment due", parseAmount(partner.cost.price), null, format);
+            recurringPaymentDates(partner.startDate, partner.endDate, partner.cost.frequency, today).forEach(date => add(partner.id, date, "payment", noun, name, due));
+            // (A partner's money extras that come again -- a landlord's service charge, a month's -- fall due with its price.)
+            const charge = parseAmount(partner.extras?.["service-charge"] ?? "");
+            if (charge !== null && charge > 0 && partner.cost.frequency === "monthly") {
+                const label = withAmount("Service charge due", charge, null, format);
+                recurringPaymentDates(partner.startDate, partner.endDate, "monthly", today).forEach(date => add(partner.id, date, "payment", noun, name, label));
+            }
         }
     }
 
@@ -136,11 +195,13 @@ export function capabilityCardDates(capability: BusinessCapabilityValue, legalEx
 }
 
 /** The dates of the Legal Entity section: each expense (the registration is one of the key dates). */
-export function legalEntityCardDates(entity: LegalEntityValue): CardDate[] {
+export function legalEntityCardDates(entity: LegalEntityValue, today?: string, format?: (amount: number) => string): CardDate[] {
     const dates: CardDate[] = [];
     for (const expense of entity.expenses) {
         if (expense.date && /^\d{4}-\d{2}-\d{2}$/.test(expense.date)) {
-            dates.push({ key: expense.id + ":legal-expense:Fee due", date: expense.date, kind: "legal-expense", noun: "Expense", name: named(expense.name, "Unnamed expense"), label: "Fee due", card: expense.id, field: FIELD_OF["legal-expense"] });
+            // (A fee that comes again -- a confirmation statement, a data-protection fee -- falls due on its date's day each time; the first is its date.)
+            const again = recurringPaymentDates(expense.date, "", expense.frequency, today).filter(date => date !== expense.date);
+            [expense.date, ...again].forEach(date => dates.push({ key: expense.id + ":legal-expense:Fee due" + (date === expense.date ? "" : ":" + date), date, kind: "legal-expense", noun: "Expense", name: named(expense.name, "Unnamed expense"), label: withAmount("Fee due", parseAmount(expense.cost), null, format), card: expense.id, field: FIELD_OF["legal-expense"] }));
         }
     }
     return dates;
