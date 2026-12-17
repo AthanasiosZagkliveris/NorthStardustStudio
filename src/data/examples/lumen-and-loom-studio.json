@@ -2895,7 +2895,7 @@
                     },
                     "actions": {
                       "discovery": [
-                        "Exhibit at Clerkenwell Design Week and Decorex with live weaving, to meet designers and specifiers face to face"
+                        "Exhibit at Handmade Chelsea and the Selvedge Winter Fair with live weaving, to meet designers and specifiers face to face"
                       ]
                     }
                   },
@@ -3265,7 +3265,7 @@
                   },
                   {
                     "id": "action-channel-imbnizvs-discovery-1",
-                    "text": "Exhibit at Clerkenwell Design Week and Decorex with live weaving, to meet designers and specifiers face to face"
+                    "text": "Exhibit at Handmade Chelsea and the Selvedge Winter Fair with live weaving, to meet designers and specifiers face to face"
                   },
                   {
                     "id": "action-channel-lnvisits1-evaluation-1",
@@ -3444,10 +3444,13 @@
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "visitors": "625",
-                      "buy": "1.28"
+                      "visitors:channel-xrenzwzk": "525",
+                      "buy:channel-xrenzwzk": "0.8",
+                      "visitors:channel-kuy4u7hj": "100",
+                      "buy:channel-kuy4u7hj": "4"
                     },
-                    "basis": "About 625 visitors a month: some 525 to the online store, most from Instagram and Pinterest, of whom about 0.8% buy for the first time (the shop's rate in its first three months), and about 100 at the stall on market days, of whom one in 25 buys a piece. That is about 8 new buyers, a blended 1.28%.",
+                    "basis": "The online store: about 525 visitors a month, most from Instagram and Pinterest, of whom about 0.8% buy for the first time (the shop's rate in its first three months). The stall on market days: about 100 visitors, one in 25 buys a piece. About 8 new buyers a month.",
+                    "byPlace": true,
                     "channelId": "",
                     "group": "Visitors",
                     "channelIds": [
@@ -3632,10 +3635,15 @@
                     "calculate": true,
                     "estimate": "",
                     "inputs": {
-                      "visitors": "15",
-                      "buy": "10"
+                      "stockists:channel-stockist1": "2",
+                      "orders:channel-stockist1": "0.25",
+                      "units:channel-stockist1": "2",
+                      "stockists:channel-wholesale1": "1",
+                      "orders:channel-wholesale1": "0.25",
+                      "units:channel-wholesale1": "2"
                     },
-                    "basis": "About 15 trade visitors a month at the studio and the fairs; one in ten orders.",
+                    "basis": "Re-orders from the shops already stocking the range, met at the studio and the trade fairs: two stockists and one wholesale account, each ordering two pieces about every four months.",
+                    "byPlace": true,
                     "channelId": "",
                     "group": "Visitors",
                     "channelIds": [
@@ -3886,7 +3894,7 @@
                       "name": "Studio electricity",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Included in the unit rent up to a fair-use limit.",
+                      "description": "In the rent's service charge, up to a fair-use limit (the landlord's card).",
                       "status": "partners-suppliers",
                       "cost": {
                         "price": "",
@@ -3928,7 +3936,7 @@
                       "name": "Studio heating",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Central heating included in the service charge.",
+                      "description": "Central heating, in the rent's service charge (the landlord's card).",
                       "status": "partners-suppliers",
                       "cost": {
                         "price": "",
@@ -3970,7 +3978,7 @@
                       "name": "Water & kitchenette",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "",
+                      "description": "The water and the shared kitchenette, in the rent's service charge (the landlord's card).",
                       "status": "partners-suppliers",
                       "cost": {
                         "price": "",
@@ -4009,7 +4017,7 @@
                     },
                     {
                       "id": "resource-wj180jar",
-                      "name": "Fibre broadband (500 Mb)",
+                      "name": "Broadband",
                       "quantity": "1",
                       "hoursAvailable": "",
                       "description": "Business line with static IP for the card reader and bookings.",
@@ -4059,7 +4067,7 @@
                   "slots": [
                     {
                       "id": "resource-esl6ij6a",
-                      "name": "Worktables & open shelving",
+                      "name": "Worktables",
                       "quantity": "1",
                       "hoursAvailable": "",
                       "description": "3 second-hand trestle tables and 6 industrial shelving units for yarn.",
@@ -4505,10 +4513,10 @@
                       "name": "Adobe Creative Cloud",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Premiere Pro and Photoshop for editing the reels, Story highlights and product graphics: a tool for the studio's own work, whichever channels it uses.",
+                      "description": "Premiere Pro and Photoshop for editing the reels, Story highlights and product graphics: a tool for the studio's own work, whichever channels it uses. Two single-app plans at £21.98 a month each with VAT (Adobe UK, annual plan paid monthly): £36.63 without VAT.",
                       "status": "costs",
                       "cost": {
-                        "price": "57",
+                        "price": "36.63",
                         "frequency": "monthly",
                         "frequencyOther": "",
                         "unit": "",
@@ -4544,7 +4552,7 @@
                     },
                     {
                       "id": "resource-08t1klbz",
-                      "name": "Domain lumenandloom.co.uk",
+                      "name": "Domain",
                       "quantity": "1",
                       "hoursAvailable": "",
                       "description": "",
@@ -4563,48 +4571,6 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
-                      "endDate": "",
-                      "activityId": "",
-                      "usefulLife": "",
-                      "warranty": false,
-                      "warrantyUntil": "",
-                      "rateOverride": "",
-                      "costOption": "",
-                      "amortisationYears": "",
-                      "extras": {},
-                      "paymentPlan": {
-                        "on": false,
-                        "type": "",
-                        "count": "",
-                        "lines": []
-                      },
-                      "offeringShares": {},
-                      "extraStatuses": [],
-                      "insuranceId": "",
-                      "insuresId": ""
-                    },
-                    {
-                      "id": "resource-s8k4965l",
-                      "name": "Design software",
-                      "quantity": "1",
-                      "hoursAvailable": "",
-                      "description": "Design and pattern software licences.",
-                      "status": "costs",
-                      "cost": {
-                        "price": "34",
-                        "frequency": "monthly",
-                        "frequencyOther": "",
-                        "unit": "",
-                        "currency": ""
-                      },
-                      "providerId": "",
-                      "offeringIds": [],
-                      "workspaceKind": "",
-                      "workspaceKindOther": "",
-                      "deposit": "",
-                      "category": "digital",
-                      "group": "software-web",
                       "startDate": "2025-04-01",
                       "endDate": "",
                       "activityId": "",
@@ -4932,7 +4898,7 @@
                 "startDate": "2025-04-01",
                 "endDate": "",
                 "name": "Landlord – Maker Yard",
-                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year (Hackney Wick asks £31–£53), £1,250 a month, with the service charge for the shared yard and a deposit of three months' rent.",
+                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year, £1,250 a month, the service charge included: it pays the heating, the water and shared kitchenette, and the electricity up to a fair-use limit. A deposit of three months' rent. (A 600 sq ft studio in Queens Yard, Hackney Wick, lets at £31 a sq ft with its service charge and insurance: Pearl & Coutts.)",
                 "responsibleId": "founder-3fhkh0cm",
                 "cost": {
                   "price": "1250",
@@ -4981,13 +4947,13 @@
               "resources": [
                 {
                   "id": "resource-c1ehnp3b",
-                  "name": "Yarn",
+                  "name": "Yarn – Homeware",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "About 0.6 kg of yarn per piece of the collection on average (a cushion about 0.35 kg, a throw about 1.1 kg, a third of the pieces throws) at about £40 per kg (British wool cones run about £44 a kg, organic cotton less), with loom waste. Bought in cones as needed.",
+                  "description": "About 0.73 kg of yarn per piece of the collection on average (a cushion or runner about 0.35 kg, a throw about 1.1 kg, about half the pieces throws) at £56 a kg (British Wool's own DK cones: £28 for 500 g), with a tenth more for loom waste: about £45 a piece. Bought in cones as needed.",
                   "status": "costs",
                   "cost": {
-                    "price": "26",
+                    "price": "45",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "piece",
@@ -5027,13 +4993,13 @@
                 },
                 {
                   "id": "resource-lntradeyarn",
-                  "name": "Yarn for the trade range",
+                  "name": "Yarn – Trade",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "About 0.37 kg of yarn per cushion or runner of the core range at about £40 per kg, with loom waste; bought by the cone with the collection's yarn.",
+                  "description": "About 0.37 kg of yarn per cushion or runner of the core range at £56 a kg (British Wool's DK cones, £28 for 500 g), with a tenth more for loom waste: about £23; bought by the cone with the collection's yarn.",
                   "status": "costs",
                   "cost": {
-                    "price": "16",
+                    "price": "23",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "piece",
@@ -5165,13 +5131,145 @@
                 },
                 {
                   "id": "resource-commission-materials",
-                  "name": "Commission materials",
+                  "name": "Yarn – Commission",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Yarn, backing cloth, fittings and hired weaving time for an average commission.",
+                  "description": "5.1 kg of wool yarn for one suite set (two throws, six cushion fronts and a bed runner), loom waste included, at £56 a kg: British Wool's DK cones, £28 for 500 g (britishwool.org.uk shop). 5.1 kg × £56 = £285.60.",
                   "status": "costs",
                   "cost": {
-                    "price": "828",
+                    "price": "285.60",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "unit",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-vhtapa3v"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-commission-pads",
+                  "name": "Cushion pads",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "Six 45 × 45 cm feather cushion pads at £10 each (Snape Maltings, feather inner 45 × 45 cm). 6 × £10 = £60.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "60",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "unit",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-vhtapa3v"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-commission-backing",
+                  "name": "Linen backing cloth",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "1.5 m of 140 cm wide 100% linen for the six cushion backs, at £15.76 a metre (Croft Mill, plain white linen). 1.5 m × £15.76 = £23.64.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "23.64",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "unit",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-vhtapa3v"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-commission-zips",
+                  "name": "Cushion zips",
+                  "quantity": "1",
+                  "hoursAvailable": "",
+                  "description": "Six 40 cm concealed zips, one a cushion, at £3.50 each (Hobbycraft, Milward concealed zip 40 cm). 6 × £3.50 = £21.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "21",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "unit",
@@ -5486,10 +5584,10 @@
                   "name": "SumUp card reader",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "A card reader for the market stall and the studio open days; the fees are on the next card.",
+                  "description": "A SumUp Solo Lite reader for the market stall and the studio open days: £25 before VAT (SumUp UK); the fees are on the next card.",
                   "status": "costs",
                   "cost": {
-                    "price": "30",
+                    "price": "25",
                     "frequency": "one-time",
                     "frequencyOther": "",
                     "unit": "item",
@@ -5677,10 +5775,10 @@
                   "name": "Market pitch fees",
                   "quantity": "24",
                   "hoursAvailable": "",
-                  "description": "About two pitches a month at roughly £60 a day: Broadway Market on Saturdays and Columbia Road on Sundays. Paid monthly through the first year.",
+                  "description": "About two pitches a month: Broadway Market on Saturdays at £64 a day with the stall (Hackney Council, temporary licence, 2026–27) and Columbia Road on Sundays at £63.90 (Tower Hamlets, temporary trader). Paid monthly through the first year.",
                   "status": "costs",
                   "cost": {
-                    "price": "60",
+                    "price": "64",
                     "frequency": "per-project",
                     "frequencyOther": "",
                     "unit": "",
@@ -5799,10 +5897,10 @@
                   "name": "Trade fair stands",
                   "quantity": "2",
                   "hoursAvailable": "",
-                  "description": "A shared stand with a loom for live weaving at Clerkenwell Design Week in May and Decorex in the autumn, about £3,000 across the year in all. Estimate.",
+                  "description": "Two stands a year with a loom for live weaving: Handmade Chelsea in November, 1.5 m by 1.5 m in the Main Hall at £475 a square metre (£1,069 before VAT, its 2024 contract), and the Selvedge Winter Fair at £300 before VAT: about £1,370 in all, £685 a fair.",
                   "status": "costs",
                   "cost": {
-                    "price": "1500",
+                    "price": "685",
                     "frequency": "per-project",
                     "frequencyOther": "",
                     "unit": "",
@@ -5860,10 +5958,10 @@
                   "name": "Installation travel",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "A day’s van hire, parking and the congestion charge to hang wall textiles on site in London.",
+                  "description": "A day’s van hire to deliver a suite set and dress the room in London: about £71 (the London average on Cheapflights) and the £18 congestion charge (TfL, from 2 January 2026).",
                   "status": "costs",
                   "cost": {
-                    "price": "75",
+                    "price": "89",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "trip",
@@ -5877,7 +5975,7 @@
                   "workspaceKindOther": "",
                   "deposit": "",
                   "category": "documents",
-                  "group": "",
+                  "group": "tickets-trips",
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "activityId": "",
@@ -5904,10 +6002,10 @@
                   "name": "Market trading licence",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "From Hackney Council.",
+                  "description": "The two councils' temporary trader licences: Hackney's £61 online (Broadway Market) and Tower Hamlets' £63.90 for six months (Columbia Road), renewed there at £32.",
                   "status": "costs",
                   "cost": {
-                    "price": "180",
+                    "price": "125",
                     "frequency": "one-time",
                     "frequencyOther": "",
                     "unit": "",
@@ -6008,10 +6106,10 @@
                   "name": "Liability insurance",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Product and public liability.",
+                  "description": "Product and public liability, £10m, with legal expenses: Simply Business's example quote for an arts and craft shop is £431.06 a year.",
                   "status": "costs",
                   "cost": {
-                    "price": "360",
+                    "price": "431",
                     "frequency": "annually",
                     "frequencyOther": "",
                     "unit": "",
@@ -6063,7 +6161,7 @@
                   "datesAway": [
                     { "id": "away-weaver-summer27", "from": "2027-07-26", "to": "2027-08-06", "kind": "holiday" }
                   ],
-                  "description": "One local part-time weaver from January 2027: the Hackney grant's condition, one local job by 2027, and the Make more by hand Theme. About 12 hours a week (52 hours a month) weaving the Trade range and plain Homeware pieces, so Maya keeps her hours for design, commissions and workshops. Paid the London Living Wage, £14.80 an hour (Living Wage Foundation, October 2025): £770 a month.",
+                  "description": "One local part-time weaver from January 2027: the Hackney grant's condition, one local job by 2027, and the Make more by hand Theme. About 12 hours a week (52 hours a month) weaving the Trade range and plain Homeware pieces, so Maya keeps her hours for design, commissions and workshops. Paid the London Living Wage, £14.80 an hour (Living Wage Foundation, October 2025): £770 a month. No employer costs on top: the Employment Allowance (£10,500 a year from April 2025, GOV.UK) covers the employer's National Insurance on this wage and the three directors' salaries (15% over £5,000 a year each, about £9,400 in all), and at £9,240 a year the weaver earns under the £10,000 pension auto-enrolment trigger.",
                   "status": "costs",
                   "cost": {
                     "price": "770",
@@ -6234,7 +6332,7 @@
                   "id": "activity-chzfi0gr",
                   "category": "production",
                   "name": "Sample headboard panels",
-                  "description": "Three wool bouclé and linen panels to present at Decorex and in hotel pitches.",
+                  "description": "Three wool bouclé and linen panels to present at Handmade Chelsea and in hotel pitches.",
                   "performerIds": [
                     "founder-3aux8uyh"
                   ],
@@ -6287,7 +6385,7 @@
                   "id": "activity-l76pgijh",
                   "category": "marketing",
                   "name": "Plan trade fair stand",
-                  "description": "Live-weaving stand and trade lookbook for Clerkenwell Design Week in May.",
+                  "description": "Live-weaving stand and trade lookbook for Handmade Chelsea in November.",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -6477,7 +6575,7 @@
                 {
                   "id": "activity-lm-selling",
                   "category": "sales",
-                  "name": "Website, fairs, stockists and market days",
+                  "name": "Selling",
                   "description": "The website and journal (12 hours), trade fairs (10), stockists (16) and market days (16) a month.",
                   "performerIds": [
                     "founder-z2jgpf8v"
@@ -6562,11 +6660,11 @@
                   "madeBy": "resource-etzbztap",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Finisher – FlameGuard",
-                  "description": "FlameGuard Finishing: flame-retardant treatment to BS 5852 Crib 5, with the water-soak, and its certificate for hospitality orders: about £11.30 a metre treated, £121 at least; a typical commission needs about 12 metres.\nTottenham.",
+                  "name": "Flame-proofing finisher",
+                  "description": "Flame-retardant treatment to BS 5852 Crib 5, with its certificate, for hospitality orders: £3.95 a metre treated, 5 metres at least (the rate Emma J Shipley charges for Crib 5 on its fabrics); a suite set needs about 12 metres, £47.40.",
                   "responsibleId": "founder-3fhkh0cm",
                   "cost": {
-                    "price": "11.3",
+                    "price": "3.95",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "metre",
@@ -6596,11 +6694,11 @@
                   "madeBy": "",
                   "startDate": "2025-04-01",
                   "endDate": "",
-                  "name": "Courier – DPD Local",
-                  "description": "Tracked next-day UK delivery for every homeware order. One parcel per order, whatever it holds.",
+                  "name": "Courier – DPD",
+                  "description": "Tracked UK delivery in 1–3 working days for every homeware order, dropped off at a DPD shop: from £5.19 before VAT through Parcel2Go. One parcel per order, whatever it holds.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
-                    "price": "7.50",
+                    "price": "5.19",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "order",
@@ -6631,10 +6729,10 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Courier – Royal Mail",
-                  "description": "Royal Mail Tracked 48: tracked delivery for trade re-orders and swatch sample boxes; one parcel per order.",
+                  "description": "Royal Mail Tracked 48: tracked delivery for trade re-orders and swatch sample boxes, a medium parcel up to 2 kg at £5.70 bought online (Royal Mail); one parcel per order.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
-                    "price": "6.2",
+                    "price": "5.70",
                     "frequency": "per-unit",
                     "frequencyOther": "",
                     "unit": "order",
@@ -6916,7 +7014,7 @@
               },
               {
                 "id": "funding-gzgkghcx",
-                "name": "British Business Bank (Start Up Loans)",
+                "name": "Start Up Loans",
                 "category": "external",
                 "type": "business-loan",
                 "provider": "",
@@ -6959,7 +7057,7 @@
               },
               {
                 "id": "funding-s1bvmlvv",
-                "name": "Kiln Collective (angel syndicate)",
+                "name": "Kiln Collective",
                 "category": "external",
                 "type": "angel",
                 "provider": "",
@@ -7043,7 +7141,7 @@
               },
               {
                 "id": "funding-d06skip4",
-                "name": "Retiring weaver (Margaret Ellis, Norfolk)",
+                "name": "Retiring weaver",
                 "category": "other",
                 "type": "in-kind",
                 "provider": "",
@@ -7262,7 +7360,27 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "Four workshops a month of eight places: mostly half-days at £80, some full days at £140 and the evening course at £260 for four sessions (London classes run £60 for 3 hours to £145 for a day); about £90 a place with VAT, £75 without."
+                "description": "Four workshops a month of eight places: mostly half-days, some full days and the four-evening course (£80, £140 and £260 with VAT; London classes run £60 for 3 hours to £145 for a day); about £90 a place with VAT, £75 without.",
+                "options": [
+                  {
+                    "id": "option-lmhalfday",
+                    "name": "Half day",
+                    "price": "67",
+                    "share": "90"
+                  },
+                  {
+                    "id": "option-lmfullday",
+                    "name": "Full day",
+                    "price": "117",
+                    "share": "7"
+                  },
+                  {
+                    "id": "option-lmevening",
+                    "name": "Four-evening course",
+                    "price": "217",
+                    "share": "3"
+                  }
+                ]
               },
               {
                 "id": "stream-g779eac5",
@@ -7288,7 +7406,7 @@
                 "paymentTiming": "split",
                 "paymentDelay": "2",
                 "firstPercent": "50",
-                "description": "Average commission before VAT (a set of cushions and a throw for a suite, or two headboard panels; studios quote £1,800–£5,000); 50% deposit, balance on delivery about two months later."
+                "description": "Average commission before VAT: a hotel suite set of two throws, six cushions and a bed runner, woven to the designer's colours and sampled first. Bought piece by piece from the collection it would be about £1,520 before VAT (£1,820 with it: throws £450, cushions £135, a runner £110); the design, the sample and the Crib 5 finish bring it to £2,800. 50% deposit, balance on delivery about two months later."
               },
               {
                 "id": "stream-xyojh0ww",
@@ -7388,7 +7506,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £8,000, mostly three director salaries at the National Living Wage and rent; revenue starts small and is expected to cover costs from December 2025. To close a funding gap of about £21,000 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £6,000 on Kickstarter in May 2025.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £8,000, mostly three director salaries at the National Living Wage and rent; revenue starts small and is expected to cover costs from November 2025. To close a funding gap of about £12,000 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £7,000 on Kickstarter in May 2025.",
             "situationSource": "",
             "swot": {
               "strengths": [
@@ -7506,7 +7624,7 @@
                           "frequency": "Monthly",
                           "unit": "Currency",
                           "currency": "",
-                          "description": "Funding received or agreed: £46,000 now, £72,000 with the angel round and the Kickstarter, against the £60.2k Funding Need"
+                          "description": "Funding received or agreed: £46,000 now, £72,000 with the angel round and the Kickstarter, against the £58.2k Funding Need"
                         }
                       ],
                       "ownerId": "founder-3fhkh0cm"
@@ -7566,7 +7684,7 @@
                     {
                       "id": "theme-p8f8o5y7-objective-1",
                       "name": "Launch the Trade Collection",
-                      "description": "Trade range, price list and swatch box launched at Clerkenwell Design Week.",
+                      "description": "Trade range, price list and swatch box launched at Handmade Chelsea.",
                       "period": {
                         "start": {
                           "month": "07",
@@ -7579,7 +7697,7 @@
                       },
                       "initiatives": [
                         "Finalise 8 trade designs and pricing",
-                        "Exhibit at Clerkenwell Design Week with live weaving",
+                        "Exhibit at Handmade Chelsea with live weaving",
                         "Follow up every lead within 48 hours"
                       ],
                       "metrics": [
@@ -7826,7 +7944,7 @@
   "financialPagesSwapped": true,
   "globalSettings": {
     "openingDate": "2025-04-01",
-    "onCostRate": "",
+    "onCostRate": "0",
     "channelFees": [
       {
         "id": "fee-stripe-terminal-gb",
