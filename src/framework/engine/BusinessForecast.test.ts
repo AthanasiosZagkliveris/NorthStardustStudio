@@ -125,7 +125,7 @@ describe("Quillfield: an unresolved funding gap", () => {
         expect(lines[0]).toContain("We sell AI Workflow Audit ($2,500 a project)");
         expect(lines[0]).toContain("Automation Care Retainer ($1,200 a month)");
         expect(draft).toContain("Customers find and reach us through");
-        expect(draft).toContain("are seeking $15,000 (SBA Microloan intermediary)");
+        expect(draft).toContain("are seeking $15,000 (SBA Microloan)");
         expect(draft).toContain("breaking even in");
         expect(draft).not.toMatch(/undefined|NaN/);
     });
@@ -148,32 +148,35 @@ describe("Quillfield: an unresolved funding gap", () => {
         // The channels' costs now sit on their own cards (Squarespace, Calendly, Mailchimp, Zoom, payment fees, referral
         // fees, meetups, LinkedIn Premium), counted once; the work tools moved to Infrastructure (QuickBooks, Miro and Loom).
         // (2026-11-22, the examples checked against research: the $120 county fee, Make at $12 and $1,500 a year of tech E&O and cyber insurance: $25,135 -> $26,681.)
-        expect(f.position.need).toBeCloseTo(26681.44, 1);
+        // (2026-12-16, the audits' seasons, fewer in August and December (Questions 18, section 3, C10): $26,681 -> $26,785.)
+        // (2026-12-16, the costs backed by published prices (owner: "find real expenses to back up them"): the coworking desk $300 -> $270 (Regus's
+        // Brooklyn access plan), QuickBooks $35 -> $38, Zoom $17 -> $14.16 on the annual plan: $26,785 -> $26,547.)
+        expect(f.position.need).toBeCloseTo(26546.67, 1);
     });
 
     test("the loan's repayments are scheduled", () => {
-        const loan = f.position.loans.find(entry => entry.source.name === "SBA Microloan intermediary")!;
+        const loan = f.position.loans.find(entry => entry.source.name === "SBA Microloan")!;
         expect(loan.schedule.firstPayment).toBeCloseTo(470.05, 2);
         expect(loan.schedule.totalInterest).toBeCloseTo(1921.64, 1);
     });
 
     test("the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted", () => {
         const notes = businessForecast(quillSessions).loanNotes;
-        expect(notes.some(note => note.startsWith("SBA Microloan intermediary ("))).toBe(true);
+        expect(notes.some(note => note.startsWith("SBA Microloan ("))).toBe(true);
         expect(notes[notes.length - 1]).toMatch(/^Only loans that are Approved/);
         const exported = businessForecastContent(quillSessions, "annual", 1);
         expect(exported.sections.map(entry => entry.title)).toContain("Loan Repayments");
     });
 
-    test("the gap is found: $10,700 in hand against $26,681", () => {
+    test("the gap is found: $10,700 in hand against $26,547", () => {
         expect(f.position.availableNow).toBeCloseTo(10700, 6);
-        expect(f.position.gap).toBeCloseTo(15981.44, 1);
+        expect(f.position.gap).toBeCloseTo(15846.67, 1);
         expect(f.position.signals.some(signal => signal.title === "Funding Gap")).toBe(true);
     });
 
     test("the $15,000 being sought still leaves cash short once it is repaid", () => {
         expect(f.position.sought).toMatchObject({ amount: 15000, lowestLabel: "Aug 2027" });
-        expect(f.position.sought!.shortfall).toBeCloseTo(3429.04, 1);
+        expect(f.position.sought!.shortfall).toBeCloseTo(3666.94, 1);
         expect(f.position.signals.some(signal => signal.title === "Funding Being Sought Falls Short")).toBe(true);
     });
 
@@ -181,17 +184,17 @@ describe("Quillfield: an unresolved funding gap", () => {
         const test = stressTest(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format);
         expect(test.sought).toBe(15000);
         const short = Object.fromEntries(test.scenarios.map(scenario => [scenario.id, Math.round(scenario.shortfall)]));
-        expect(short).toEqual({ planned: 3429, sales: 8320, delay: 20799, costs: 4783, late: 9927, downside: 35698 });
+        expect(short).toEqual({ planned: 3667, sales: 8114, delay: 20504, costs: 4996, late: 10141, downside: 35702 });
         expect(test.scenarios[0].lowestLabel).toBe("Aug 2027");
     });
 
     test("what it would take: any one of these closes the gap", () => {
         const take = whatItWouldTake(f.revenuePage, f.financial, f.lines, f.legalEntity, f.format);
         expect(take.holds).toBe(false);
-        expect(Math.round(take.shortfall)).toBe(3429);
+        expect(Math.round(take.shortfall)).toBe(3667);
         expect(take.shortBy).toBe("Jun 2027");
         expect({ prices: take.prices, sales: take.sales, costs: take.costs, earlier: take.earlier })
-            .toEqual({ prices: 22, sales: 25, costs: 28, earlier: 1 });
+            .toEqual({ prices: 18, sales: 20, costs: 28, earlier: 1 });
         // (One combined change only where no single one is enough: the funding doc, section 6.)
         expect(take.together).toBeNull();
     });
@@ -204,18 +207,18 @@ describe("Quillfield: an unresolved funding gap", () => {
     });
 
     test("what if: prices 30% higher close it; a $16,000 loan does not", () => {
-        // 22% is what it takes (above); the what-if is 30%.
+        // 18% is what it takes (above); the what-if is 30%.
         const dearer = withWhatIf(f.revenuePage, { price: 30, volume: 0, delay: 0 }, f.financial.planStart);
         const priced = financialPosition(f.financial, f.lines, f.legalEntity, f.currency, f.format, dearer);
-        expect(priced.gap).toBeCloseTo(12201.23, 1);
+        expect(priced.gap).toBeCloseTo(11480.50, 1);
         expect(priced.sought!.shortfall).toBe(0);
 
         const bigger = {
             ...f.financial,
-            funding: f.financial.funding.map(source => source.name === "SBA Microloan intermediary" ? { ...source, amount: "16000" } : source)
+            funding: f.financial.funding.map(source => source.name === "SBA Microloan" ? { ...source, amount: "16000" } : source)
         };
         const borrowed = financialPosition(bigger, f.lines, f.legalEntity, f.currency, f.format, f.revenuePage);
-        expect(borrowed.sought!.shortfall).toBeCloseTo(2617.06, 1);
+        expect(borrowed.sought!.shortfall).toBeCloseTo(2854.96, 1);
     });
 
 
@@ -279,11 +282,11 @@ describe("Quillfield: the documents tie together", () => {
         const after = forecast.profitKept!.rows.find(row => row.label === "Profit kept in the business")!.values;
         outlook.months.forEach((month, index) => expect(after[index]).toBeCloseTo(month.revenue - month.costs, 6));
 
-        // With them, break even still falls in the same month: Aug 2027 (month 13 of a plan that starts in Aug 2026, with a registration; the costs start in Jan 2027, the sixth month).
+        // With them, break even still falls in the same month: Sep 2027 (month 14 of a plan that starts in Aug 2026, with a registration; the costs start in Jan 2027, the sixth month).
         const full = businessForecast(all).forecast.profitKept!.rows.find(row => row.label === "Profit kept in the business")!.values;
         const costsStart = 5;
         expect(full.findIndex((amount, index) => index >= costsStart && amount >= 0) + 1).toBe(f.outlook.breakEvenMonth);
-        expect(f.outlook.breakEvenMonth).toBe(13);
+        expect(f.outlook.breakEvenMonth).toBe(14);
     });
 
     test("founders' pay is the owner's drawings in the plan and the canvas", () => {
@@ -295,12 +298,12 @@ describe("Quillfield: the documents tie together", () => {
     test("the funding request reconciles", () => {
         expect(f.position.need - f.position.availableNow - f.position.confirmedFuture).toBeCloseTo(f.position.gap, 1);
         const request = planMd.slice(planMd.indexOf("Funding Request"));
-        expect(request).toContain("Funding need: $26,681");
+        expect(request).toContain("Funding need: $26,547");
         expect(request).toContain("Available now: $10,700");
-        expect(request).toContain("Funding gap: $15,981");
-        expect(request).toContain("Amount sought: $15,000 (SBA Microloan intermediary)");
-        expect(request).toContain("Still short after repayments: $3,429 at the lowest point, in Aug 2027");
-        expect(request).toContain("| Total | $26,681 |");
+        expect(request).toContain("Funding gap: $15,847");
+        expect(request).toContain("Amount sought: $15,000 (SBA Microloan)");
+        expect(request).toContain("Still short after repayments: $3,667 at the lowest point, in Aug 2027");
+        expect(request).toContain("| Total | $26,547 |");
     });
 
     test("with a grant sought instead of a loan, the funding request speaks of no repayments", () => {
@@ -324,7 +327,7 @@ describe("Quillfield: the documents tie together", () => {
 
     test("SW2 offers each quadrant the suggestions its answers support (Questions 21, sections 2.3 and 10)", () => {
         const suggestions = strategySwotSuggestions(all);
-        expect(suggestions.weaknesses).toContain("Funding gap of $15,981");
+        expect(suggestions.weaknesses).toContain("Funding gap of $15,847");
         expect(suggestions.strengths.some(line => line.startsWith("Your chosen point of difference: "))).toBe(true);
         // (Each line once, in every quadrant.)
         for (const lines of Object.values(suggestions)) expect(new Set(lines).size).toBe(lines.length);
@@ -378,10 +381,10 @@ describe("Quillfield: the documents tie together", () => {
     test("the funding request states its terms, debt and equity, period and repayment", () => {
         const request = planMd.slice(planMd.indexOf("## 12. Financial Appendix A: Funding Request"), planMd.indexOf("## 13. "));
         expect(request).toContain("| Source | Type | Amount | Status | Received | Terms |");
-        expect(request).toContain("| SBA Microloan intermediary | Microloan | $15,000 | Requested / Applied | $0 | 8% a year, fixed; 36 monthly repayments of $470 from Mar 2027 |");
+        expect(request).toContain("| SBA Microloan | Microloan | $15,000 | Requested / Applied | $0 | 8% a year, fixed; 36 monthly repayments of $470 from Mar 2027 |");
         expect(request).toContain("**Debt and equity:** Debt: $15,000; equity and owner's capital: $10,700");
         expect(request).toContain("**Period covered:** The plan's 36 months, Aug 2026 – Jul 2029.");
-        expect(request).toContain("**Repayment:** SBA Microloan intermediary: repaid from the business's cash over 36 repayments, the last in Feb 2030.");
+        expect(request).toContain("**Repayment:** SBA Microloan: repaid from the business's cash over 36 repayments, the last in Feb 2030.");
     });
 
     test("the projections: Year 1 by quarter, the later years by year, capital expenditure and assumptions", () => {
@@ -475,8 +478,8 @@ describe("Quillfield: the documents tie together", () => {
         expect(resources).toContain("Physical: Laptop; 27-inch monitor; Webcam and headset; Video kit");
         expect(resources).toContain("Physical (systems): Squarespace Core; Calendly Standard; Mailchimp Standard and 10 more");
         expect(resources).toContain("Intellectual: the Quillfield Automation brand; the website quillfieldautomation.com");
-        expect(resources).toContain("Financial: $10,700 in hand; $15,000 sought (SBA Microloan intermediary)");
-        expect(resources).not.toMatch(/Electricity|AI model and API usage|Coworking Space/);
+        expect(resources).toContain("Financial: $10,700 in hand; $15,000 sought (SBA Microloan)");
+        expect(resources).not.toMatch(/Electricity|AI usage|Coworking Space/);
         expect(blocks.costs).toContain("Founder pay (owner's drawings): Jordan Ellis ($4,500 a month)");
         // $45 of running costs on each month’s retainer (the card or ACH fee is a calculated percent of revenue now, not a cost per unit).
         expect(blocks.costs.filter(entry => entry.startsWith("Costs of each sale: "))).toHaveLength(1);
@@ -523,7 +526,7 @@ describe("Quillfield: the documents tie together", () => {
         const appendix = planMd.slice(planMd.indexOf("## 16. Financial Appendix B: Financial Plan, Costs in Full"));
         expect(appendix).toContain("#### Establishment");
         expect(appendix).toContain("| Subtotal | $630 one-time |");
-        expect(appendix).toContain("**Total:** $630 one-time; $5,347 a month");
+        expect(appendix).toContain("**Total:** $630 one-time; $5,317 a month");
         expect(appendix).not.toContain("| Source |");
         // The Roadmap numbers each Theme's Objectives from 1.
         expect(planMd).toContain("| 1. Financial Stability | 1. Close the funding gap (Jan 2027 – Jun 2027)<br>2. Reach monthly break even");
