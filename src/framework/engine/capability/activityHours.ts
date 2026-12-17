@@ -4,7 +4,7 @@
  * its start to its end. A month before the plan's first counts nothing: the plan begins at month 0.
  */
 import { type BusinessActivityValue, type BusinessCapabilityValue } from "./types.ts";
-import { offeringLimits, timeOffShare } from "../DemandCapacity.ts";
+import { offeringLimits } from "../DemandCapacity.ts";
 import { offeringFractions } from "./offeringShares.ts";
 
 type PlanMonth = { month: string; year: string };
@@ -73,12 +73,6 @@ export function steadyActivityHours(capability: { activities: readonly { activit
     return total;
 }
 
-/** The founders, each with their activity hours in a steady month (`steadyActivityHours`), as the delivery hours read them (`founderDeliveryHours`). */
-export function foundersWithActivityHours<F extends { id: string }>(capability: { founders: readonly F[] } & Parameters<typeof steadyActivityHours>[0]): (F & { activityHours: number })[] {
-    const steady = steadyActivityHours(capability);
-    return capability.founders.map(founder => ({ ...founder, activityHours: steady[founder.id] ?? 0 }));
-}
-
 /** One Offering's activity hours a month, by person: from its own activities, and its share of the shared ones. */
 interface OfferingActivityHours {
     own: Record<string, number>;
@@ -127,8 +121,8 @@ export function activityHoursByOffering(
 
 /**
  * WHAT LIMITS AN OFFERING'S SALES, FROM THE ANSWER AS IT IS HELD (K7 of the merged time & cost plan, 2026-12-16): `offeringLimits` with what Capacity &
- * Delivery reads -- each founder's delivery hours (less their activities), each Staff, Partner or Supplier's hours a month (less a Staff card's Time Off
- * and their activities), and the equipment the Delivery card names. Expected Sales' Capacity source and its note read it, so they say the same limit as
+ * Delivery reads -- no founder (their month is the hours their work takes, Questions 19 s4.19), each Staff, Partner or Supplier's hours a month (less their activities; no
+ * Weeks Off, s4.21), and the equipment the Delivery card names. Expected Sales' Capacity source and its note read it, so they say the same limit as
  * the Delivery card. Smallest first.
  */
 export function offeringLimitsOf(capability: BusinessCapabilityValue, offeringId: string): ReturnType<typeof offeringLimits> {
@@ -144,10 +138,10 @@ export function offeringLimitsOf(capability: BusinessCapabilityValue, offeringId
         return {
             id: person.id,
             name: person.name.trim() || "Unnamed professional",
-            hoursAvailable: Number.isFinite(given) && given > 0 ? Math.max(0, given * (1 - timeOffShare((person as { timeOff?: string }).timeOff)) - (steady[person.id] ?? 0)) : null
+            hoursAvailable: Number.isFinite(given) && given > 0 ? Math.max(0, given - (steady[person.id] ?? 0)) : null
         };
     });
     const linked = capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && (card.category === "equipment" || card.category === "workspace"));
     const equipment = linked.find(card => card.id === delivery?.equipmentId) ?? (linked.length === 1 ? linked[0] : undefined);
-    return offeringLimits(foundersWithActivityHours(capability), delivery, external, equipment?.name.trim() ?? "");
+    return offeringLimits(delivery, external, equipment?.name.trim() ?? "");
 }

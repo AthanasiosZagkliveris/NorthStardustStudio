@@ -254,6 +254,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, the Plan's capacity verdict reads every limit (K5): Lumen's names its 8-shaft floor looms, about 6 a month against 22. Words only: written again.
     2026-12-16, equipment wear in the full cost (P2): depreciation and amortisation join the running costs, an asset of one Offering carried by it (Lumen +£136 a
     month). WRITE_GOLDEN=all: written again.
+    2026-12-16, Per follows Charged (U1, U2): Subscription and Licence read as Client, so Quillfield's competitor range reads "per client a year" (words only).
+    2026-12-16, Lumen's floor looms hold 12 pieces at once (4 on each warp), not 3: the equipment allows about 26 a month against 22, so the Plan's verdict no
+    longer names the looms (words only).
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
@@ -440,7 +443,8 @@ describe("migrating one founder", () => {
         // A week's, kept to the cent, as every amount is.
         expect(migrated.salary).toBe("415.38");
         expect(Math.abs((founderMonthlySalary(migrated) ?? 0) - 1800)).toBeLessThan(0.03);
-        expect(migrated.hours).toBe("40");
+        // (The hours are left behind: a founder's month is the hours their work takes; Questions 19 s4.19.)
+        expect(migrated).not.toHaveProperty("hours");
     });
 
     test("hours given a month (or before any choice) leave the salary as it was", () => {

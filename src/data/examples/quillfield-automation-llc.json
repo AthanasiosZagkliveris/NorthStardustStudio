@@ -969,7 +969,7 @@
                       "k15": [
                         "300",
                         "2400",
-                        "Subscription",
+                        "Client",
                         "year"
                       ],
                       "k16": [
@@ -2264,8 +2264,6 @@
                 ],
                 "salary": "4500",
                 "period": "",
-                "hours": "160",
-                "timeOff": "2",
                 "datesAway": [
                   {
                     "id": "away-jordan-july27",
