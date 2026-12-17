@@ -131,7 +131,7 @@ Point at **Appearance** in the **Menu** (or press it, or press the right arrow o
 
 ### 4.7 Calendar
 
-Open **Menu** and press **Calendar**: the calendar of the open Organisation opens as a panel at the left of the page you are on, its title on top, as the Notes panel opens at the right. It stays open while you work; its arrow or Escape closes it. It shows every date your cards hold (the plan's start, the registration and opening dates, the end of each stage, legal fees, payments, warranties, deadlines) and your dated notes.
+Open **Menu** and press **Calendar**: the calendar of the open Organisation opens as a panel at the left of the page you are on, its title on top, as the Notes panel opens at the right. It stays open while you work; its arrow or Escape closes it. It shows every date your cards hold (the plan's start, the registration and opening dates, the end of each stage, legal fees, each payment of a monthly, quarterly or yearly cost, warranties, deadlines) and your dated notes.
 
 It opens on today. The arrows beside the month step a month back or forward, also while a card is open beside the Calendar; press the month's name to choose any month and year (the arrows in its card step a year, the double arrows ten years). The week starts on Monday; the funnel's Date presentation can start it on Sunday, for every calendar and date picker in the app. Days of the months around fill the first and last rows, faded; press one to go to its month. **Today** at the right of the chosen day's title brings you back to today. On a phone or tablet, swipe the month left or right to see the next or the previous one.
 
