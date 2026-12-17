@@ -11,6 +11,7 @@
 
         node tools/scripts/ci/plan.mjs layout     the layout parts, as a matrix
         node tools/scripts/ci/plan.mjs screens    the screen parts, as a matrix
+    On main after a merge (push, layout only): the merged change with main's commits it never took in, where both reach (parts.mjs, afterMerge).
     (env: EVENT_NAME, EVENT_ACTION, BEFORE, PR_HEAD, PR_NUMBER, PR_BODY, BASE_REF, GITHUB_REPOSITORY, GITHUB_TOKEN; writes matrix=, count= and stale= to
     GITHUB_OUTPUT)
 
@@ -80,7 +81,23 @@ if (EVENT_NAME === "pull_request" && PR_NUMBER && GITHUB_TOKEN) {
     }
 }
 
-if (EVENT_NAME !== "pull_request") done(all.map(entry => ({ ...entry, since: "" })), "Started by hand: every part.");
+// ON MAIN, AFTER A MERGE (layout only; 2026-12-17): the merged pull request's change with main's commits it never took in, where both reach (parts.mjs,
+// afterMerge). A commit no pull request brought checks every part.
+if (EVENT_NAME === "push" && kind === "layout") {
+    const sha = git("rev-parse HEAD");
+    const response = await fetch("https://api.github.com/repos/" + GITHUB_REPOSITORY + "/commits/" + sha + "/pulls", {
+        headers: { Authorization: "Bearer " + GITHUB_TOKEN, Accept: "application/vnd.github+json" },
+    }).catch(() => null);
+    const pull = response?.ok ? (await response.json()).find(entry => entry.merged_at) : null;
+    const head = pull && git("fetch -q origin pull/" + pull.number + "/head") !== null ? git("rev-parse FETCH_HEAD") : null;
+    const fork = head && git("merge-base " + head + " HEAD^1");
+    if (!fork) done(all.map(entry => ({ ...entry, since: "", after: "" })), "A commit on main no pull request brought (or its head could not be read): every part.");
+    if (fork === git("rev-parse HEAD^1")) done([], "Pull request " + pull.number + " held every commit of main when it merged: its own checks stand.");
+    process.env.CHECK_AFTER_MERGE = fork;
+    say("Pull request " + pull.number + " left main at " + fork.slice(0, 7) + ": its change and main's commits since then, where both reach.");
+}
+
+if (EVENT_NAME !== "pull_request" && EVENT_NAME !== "push") done(all.map(entry => ({ ...entry, since: "", after: "" })), "Started by hand: every part.");
 
 const parts = await import("../layout-check/parts.mjs");
 const own = parts.changedFiles();
@@ -151,14 +168,14 @@ if (kind === "layout") {
         const sizes = parts.GROUP_SIZES.filter(size => used.includes(size) && PARTS[entry.part](size));
         const kinds = entry.walk === "places" ? ["place"] : entry.walk === "pages" ? ["page", "layer", "set"] : ["page", "layer", "place", "set"];
         const work = entry.part === "desktop" ? drawn.length > 0 : rows.some(row => kinds.includes(row.on) && row.sizes.some(size => sizes.includes(size)));
-        if (work) entries.push({ ...entry, since });
+        if (work) entries.push({ ...entry, since, after: process.env.CHECK_AFTER_MERGE ?? "" });
     }
-    done(entries, greenSince.size ? "Main taken in on green heads (" + [...new Set(greenSince.values())].map(sha => sha.slice(0, 7)).join(", ") + "): only what both sides reach." : "The pull request's own change.");
+    done(entries, process.env.CHECK_AFTER_MERGE ? "On main after the merge: only what both sides reach." : greenSince.size ? "Main taken in on green heads (" + [...new Set(greenSince.values())].map(sha => sha.slice(0, 7)).join(", ") + "): only what both sides reach." : "The pull request's own change.");
 }
 
 // THE SCREENS: none where the change draws nothing (the files no row reads, parts.mjs); a part green before main was taken in keeps that result unless the
 // two sides meet (parts.mjs --both).
-const NOT_DRAWN = [/^docs\//, /\.md$/, /\.test\.tsx?$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//];
+const NOT_DRAWN = [/^docs\//, /^(?!src\/assets\/).*\.md$/, /\.test\.tsx?$/, /^src\/framework\/.*\.json$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//];
 if (!own.some(file => !NOT_DRAWN.some(pattern => pattern.test(file)))) done([], "No drawn file changed: the screens are main's.");
 const redraws = new Map();
 const entries = [];
