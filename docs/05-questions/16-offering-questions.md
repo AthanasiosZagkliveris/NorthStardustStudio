@@ -162,7 +162,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **Starts from the business stage** (owner 2026-11-06; `BusinessStage.ts`, from the Opening Date): Planning → "Still being built"; Launching → "Yes, now" (was "Almost ready" until 2026-11-08, the options-and-wording research: a business that is launching sells); Managing or Growing → "Yes, now". Only a starting value: an answer chosen is never overwritten, and every option stays (a growing business can still plan a new Offering, "Just an idea").
 - **The "i" says:**
   - It starts from your business stage; change it for this Offering.
-- **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4d)):** Sales Forecast's Ready From, asked where it is Just an idea or Still being built, with its note; the revenue on Sustainability begins no earlier (Questions 18, 2.6).
+- **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4d)):** Sales Forecast's Ready From, asked where it is Almost ready (since 2026-12-16), Still being built or Just an idea, with its note; the Revenue Stream's Begins is a record of it, or of the Opening Date's month where it is Yes, now (Questions 20, 15.7).
 - **Connections:**
   - *Comes from:* the business stage (Organisation: the Opening Date and Settings' durations).
   - *Read by (not built yet):* the Review (a Demand estimate for an Offering that is not ready; a mismatch with the stage: Planning with an Offering "Yes, now", sales before the opening, or Managing with every Offering "Just an idea"); the Business Plan's product section. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
