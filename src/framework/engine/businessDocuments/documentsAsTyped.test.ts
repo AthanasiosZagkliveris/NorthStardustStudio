@@ -181,10 +181,10 @@ describe("each figure says what it counts", () => {
     test("the Funding Request gives each use of funds its share, and the milestones the money reaches (Lumen)", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         expect(documents).toMatch(/^\| Need \| Amount \| Share \| When \|/m);
-        expect(documents).toMatch(/^\| Establishment \| £7,717 \| 12% \| By Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Total \| £63,711 \| 100% \|/m);
+        expect(documents).toMatch(/^\| Establishment \| £7,717 \| 13% \| By Apr 2025 \|/m);
+        expect(documents).toMatch(/^\| Total \| £58,012 \| 100% \|/m);
         expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Break even \| Dec 2025 \|/m);
+        expect(documents).toMatch(/^\| Break even \| Nov 2025 \|/m);
     });
 
 
@@ -207,7 +207,7 @@ describe("each figure says what it counts", () => {
         expect(documents).toContain("Physical: 8-shaft floor looms; Frame looms for workshops");
         expect(documents).not.toMatch(/Physical: [^\n]*(Liability insurance|Fibre broadband)/);
         expect(documents).toContain("Founders' pay (£6,102 a month)");
-        expect(documents).toContain("Costs of each sale: £36 per product (Homeware Collection)");
+        expect(documents).toContain("Costs of each sale: £53 per product (Homeware Collection)");
         expect(documents).not.toContain("Instagram (Social Media)");
     });
 
@@ -216,10 +216,10 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
         expect(part).toMatch(/^\| Figure \| Amount \|/m);
-        expect(part).toMatch(/^\| Funding need \| £63,711 \|/m);
-        expect(part).toMatch(/^\| Funding gap \| £17,711 \|/m);
-        expect(part).toMatch(/^\| Break even \| Dec 2025 \|/m);
-        expect(documents).toContain("- Funding need: £63,711");
+        expect(part).toMatch(/^\| Funding need \| £58,012 \|/m);
+        expect(part).toMatch(/^\| Funding gap \| £12,012 \|/m);
+        expect(part).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(documents).toContain("- Funding need: £58,012");
     });
 
 
@@ -241,9 +241,9 @@ describe("each figure says what it counts", () => {
         expect(order.every(at => at > 0)).toBe(true);
         expect([...order].sort((a, b) => a - b)).toEqual(order);
         // The same figures as the Business Plan and the Funding Request.
-        expect(summary).toMatch(/^\| Funding need \| £63,711 \|/m);
-        expect(summary).toMatch(/^\| Break even \| Dec 2025 \|/m);
-        expect(summary).toContain("is seeking £27,000 of additional funding towards a funding gap of £17,711.");
+        expect(summary).toMatch(/^\| Funding need \| £58,012 \|/m);
+        expect(summary).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(summary).toContain("is seeking £27,000 of additional funding towards a funding gap of £12,012.");
         expect(summary).toContain("### Use of Funds");
         expect(summary).toMatch(/^\| Founder \| Ownership \|/m);
     });
@@ -263,11 +263,11 @@ describe("each figure says what it counts", () => {
     test("the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)", () => {
         const { sessions } = documentsOf(JSON.parse(lumenText) as Example);
         const plan = new MarkdownExporter().toMarkdown(sessions.business, "Foundation", businessPlan(sessions));
-        expect(plan).toContain("- Liability insurance: £360 annually");
+        expect(plan).toContain("- Liability insurance: £431 annually");
         expect(plan).toMatch(/^\| 1\.1\.1 Close the funding gap \| Apr 2025 – Oct 2025, Short term \|/m);
         expect(plan).toContain("### Back-up Plan");
-        expect(plan).toContain("- The cash stays above zero with sales up to 13% lower.");
-        expect(plan).toContain("lowest point £17,726 below zero");
+        expect(plan).toContain("- The cash stays above zero with sales up to 18% lower.");
+        expect(plan).toContain("lowest point £13,069 below zero");
         expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });
 

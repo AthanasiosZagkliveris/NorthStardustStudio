@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,672 tests in 262 files.**
+**2,674 tests in 262 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,110 | 116 |
 | [Business rules](#business-rules-every-test) | 1,079 | 90 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 181 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -2106,7 +2106,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,681
+  - the gap is found: $10,700 in hand against $26,547
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -3692,7 +3692,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 179 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 181 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -3764,13 +3764,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the symbols (System, Resource, Capability)** (1)
   - choose one drawing at every width: ranges from one width to the next, no gap
 
-### src/data/examples/ (1 file, 2 tests)
+### src/data/examples/ (1 file, 4 tests)
 
-#### examplesFollowAppOptions.test.ts (2)
+#### examplesFollowAppOptions.test.ts (4)
 
-- **the examples follow the app's options** (2)
+- **the examples follow the app's options** (4)
   - lumen-and-loom-studio.json records only the journey stages a channel's category usually takes
   - quillfield-automation-llc.json records only the journey stages a channel's category usually takes
+  - lumen-and-loom-studio.json files every Offering resource card in a group of its category
+  - quillfield-automation-llc.json files every Offering resource card in a group of its category
 
 ### src/hooks/ (3 files, 6 tests)
 
