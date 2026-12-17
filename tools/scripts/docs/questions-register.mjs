@@ -205,7 +205,6 @@ const OFFERING_CODES = {
     o10: ["O10", "the Type is Service or Hybrid; ordered by O1 (an in-person service: Access to their home or site first; a live online session: Their time or attendance first)"],
     o14: ["O14", "always"],
     o15: ["O15", "always", "from O1: a digital file, an app / online tool or online access, Straight away"],
-    o17: ["O17", "always from Launching; held back while Planning (owner, 2026-11-08), its saved answer kept; None of these stands alone (renamed \"What comes with it?\", in Purchase & Delivery, owner 2026-12-17)"],
     o18: ["O18", "always"],
     o20: ["O20", "O6 has Posted / shipped to them (owner, 2026-11-15 16:26); ends in Other, written in as a numbered list"],
     o21: ["O21", "O6 has Sent automatically online or Sent by you online; ends in Other, written in as a numbered list"],
@@ -222,7 +221,8 @@ const OFFERING_RETIRED = [
     ["O13", "What job does it do for them?", "the Profile's Functional need (Questions 13, section 10) and Functional Needs Addressed (retired 2026-11-07)"],
     ["O7", "What help do you give after they buy?", "the Segment's Support & Communication, 1 (where customers reach you for help; owner, 2026-12-17): the relationship types come from its ticks"],
     ["O16", "How fast do you reply?", "the Segment's Support & Communication, 2, once for every Offering (the fastest saved reply moved there; owner, 2026-12-17)"],
-    ["O23", "How do you keep in touch after the sale?", "the Segment's Support & Communication, 3, once for every Offering (the saved ticks merged; owner, 2026-12-17)"]
+    ["O23", "How do you keep in touch after the sale?", "the Segment's Support & Communication, 3, once for every Offering (the saved ticks merged; owner, 2026-12-17)"],
+    ["O17", "What comes with it?", "the Purchase & Delivery Notes (the saved ticks moved there once; owner, 2026-12-17); a plan sold after the sale is an Offering of its own (Questions 4, section 16)"]
 ];
 /** The Segment's questions asked once under its Offering tiles, in the Offerings dialog's last section, Support & Communication (box `support`; owner, 2026-12-17): listed under the Offering card. */
 const SEGMENT_ON_OFFERINGS = {

@@ -218,3 +218,37 @@ The first collection's four public rows (Research 5, section 8) are rows 13, 14,
 
 Moved to Guide 3 (`../02-guide/03-future-features.md`), section 8.3, on 2026-11-27, with its item numbers: everything after Version 1 is in one document.
 
+## 16. What comes with an Offering: not asked (owner, 2026-12-17)
+
+*Owner, 2026-12-17 18:50 UTC+2 ("Cool, so remove it, and also add in the specs and limitations, this information and how this effects related industry. And place it in the future plans"). The review behind it: the Claude Doc "What comes with each Offering" (thread "Plan what comes with each Offering", 2026-12-17).*
+
+**What changed.** The Offering card no longer asks "What comes with it?" (Questions 16, O17: Guarantee / warranty, Repairs / maintenance, Updates, Training, Replacements / refills, None). The ticks mixed what is free in the price (a cost) with what is sold later (a sale), added no cost and no hours, and made the Repeat customers row and the Grow goal read free repairs and updates as new sales.
+
+**What covers it now.**
+- **The legal guarantee** applies whatever the founder writes: goods of satisfactory quality and services with reasonable care and skill (GB Consumer Rights Act 2015; IE Consumer Rights Act 2022; US implied warranties, Magnuson-Moss for written ones; Ontario Consumer Protection Act; AU Australian Consumer Law; NZ Consumer Guarantees Act).
+- **A plan sold after the sale** (a care plan, a service contract, a support retainer) is an Offering of its own, with its price and its Revenue Stream.
+- **Any other promise** (how long a guarantee lasts, how many changes, one training session) goes in the Offering's Purchase & Delivery Notes, in the founder's words. Saved O17 ticks moved there once ("Comes with: ...").
+
+**Limitations that follow.**
+- The app does not cost a promise: a warranty allowance, refunds, spare parts or the hours of repairs, updates and training are not added for the founder. They can be added by hand: a cost card ("% of Rev" holds a warranty allowance, "Per unit" spare parts or refills) and an Activity for the hours.
+- Refunds and free returns have no place that lowers revenue; only a cost card.
+- A paid extended warranty sold in the UK can be regulated insurance (FCA); the app does not check it.
+- The Business Plan prints no after-sale line; the Purchase & Delivery Notes are not printed.
+
+**The kinds of business it touches** (how many of the 12 after-sale options each usually meets; the review's own mapping, not a survey):
+
+| Kind of business | UK SIC 2007 groups | Usually meets | Affected |
+|---|---|---|---|
+| Makers of durable goods: machines, appliances, bikes, electronics, furniture | 261-283, 291-309, 310 | 8 of 12 | Most: guarantee claims, spare parts, set-up, repairs |
+| Software and apps | 582, 620 | 8 of 12 | Much, but updates and support are mostly the price itself or a sold plan |
+| Installers and building trades | 432, 433 | 6 of 12 | Some: workmanship guarantee, handover, maintenance |
+| Repair and refurbishing shops | 951, 952 | 4 of 12 | Some: a guarantee on the repair |
+| Design and creative services | 731, 741 | 3 of 12 | Little: revisions, ownership of files |
+| Health and personal care | 869, 960 | 3 of 12 | Little: follow-up, aftercare |
+| Shops and online retailers | 471-479 | 3 of 12 | Little: returns and refunds are legal rights; faults pass back to the maker |
+| Cafés and food | 561 | 1 of 12 | None |
+
+In real life the warranty money sits with makers: in 2024 US manufacturers' warranty accruals were 67% vehicles, 18% electronics and 15% building trades (appliances, HVAC, new homes, building materials), USD 31.0bn in all (Warranty Week, 3 April 2025, https://www.warrantyweek.com/archive/ww20250403.html). Makers are a small share of start-ups (manufacturing is about 1 UK business in 20), so the app's core audience is mostly in the lower rows.
+
+**Later:** Guide 3, section 10, "What comes with an Offering".
+

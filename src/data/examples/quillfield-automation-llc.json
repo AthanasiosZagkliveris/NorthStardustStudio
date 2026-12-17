@@ -1069,9 +1069,6 @@
                       "o15": [
                         "weeks"
                       ],
-                      "o17": [
-                        "updates"
-                      ],
                       "o21": [
                         "attachment"
                       ]
@@ -1091,7 +1088,7 @@
                       "function": "Design and build of two to four automations from the audit roadmap, using the firm's own tools plus Make, Zapier and AI models.",
                       "benefit": "Repetitive admin runs on its own, with fewer errors and faster turnaround for clients.",
                       "scope": "Two to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.",
-                      "delivery": "A statement of work; 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes after handover.",
+                      "delivery": "A statement of work; 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes and a training session after handover.",
                       "requirements": "A completed audit or equivalent scoping; a staff member available for testing."
                     },
                     "questions": {
@@ -1128,10 +1125,6 @@
                       ],
                       "o15": [
                         "months"
-                      ],
-                      "o17": [
-                        "guarantee",
-                        "training"
                       ],
                       "o21": [
                         "portal"
@@ -1186,10 +1179,6 @@
                       ],
                       "o15": [
                         "now"
-                      ],
-                      "o17": [
-                        "repairs",
-                        "updates"
                       ],
                       "o18": [
                         "notice"

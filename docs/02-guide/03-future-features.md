@@ -275,6 +275,7 @@ The requirements of Records 2, section 5.5, that are **could** (C) or new ideas 
 | **Card links by group**: which partner and supplier groups each resource group could link to, and which partners, suppliers and resources each activity group could | [14-archive/proposals/card-links.md](../14-archive/proposals/card-links.md) | Not built |
 | **A Customer Segment built by selection** | [14-archive/proposals/segment-by-selection-proposal.md](../14-archive/proposals/segment-by-selection-proposal.md) | Not built |
 | **Lists and classifications for more countries** | [Research 3](../07-research/03-lists-and-classifications.md); section 8.1, items 2 to 4 | Not built |
+| **What comes with an Offering** (owner, 2026-12-17): guarantees, repairs, updates, training and refills, each marked included in the price or sold later, with the hours (an Activity) and the cost (a warranty allowance as "% of Rev", spare parts "Per unit") each one takes; most useful to makers of durable goods, software and installers | [Questions 4, section 16](../05-questions/04-specs-and-limitations.md#16-what-comes-with-an-offering-not-asked-owner-2026-12-17); the review "What comes with each Offering" (2026-12-17, W1 to W10) | Not built; O17 retired 2026-12-17 |
 
 
 ## 11. Sources

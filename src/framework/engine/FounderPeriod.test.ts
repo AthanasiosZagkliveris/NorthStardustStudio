@@ -279,6 +279,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     channels the studio uses. Quillfield's duplicate channels (Contact Page, Demo) and X gone. WRITE_GOLDEN=all: written again.
     2026-12-17, the Segment's Support & Communication (owner, 15:42 UTC: "Start working on it"): each Offering's help after the sale (O7), reply time (O16) and
     keeping in touch (O23) are asked once for the Segment, and "What comes after the sale?" is "What comes with it?". No figure moved. WRITE_GOLDEN=1: the words written again.
+    2026-12-17, "What comes with it?" (O17) retired (owner, 16:50 UTC: "remove it"): the export no longer lists its ticks. No figure moved. WRITE_GOLDEN=1: the
+    words written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

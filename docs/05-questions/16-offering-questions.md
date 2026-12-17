@@ -17,7 +17,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
   - **Function:** O1. Notes: what it is, by name (the Business Plan reads it).
   - **Customer Benefit:** the Functional Needs Addressed, then O8, then O4 (owner, 2026-11-08, P6: what it answers before what it does best). Notes: the benefit in the customers' words (the Business Plan reads it).
   - **Content & Scope:** O14. Notes: counts, inclusions and limits.
-  - **Purchase & Delivery:** O2 (owner, 2026-11-08, P7: whether it can be bought today opens the purchase); O3; O3b, "When do they pay?", a band of its own straight after O3's (owner, 2026-11-09: one question per band); O6, then its follow-ups O20 to O22 where asked (owner, 2026-11-15 16:26); then O15 (built; owner, 2026-11-18 00:46, the review's second batch, 1.7: how long until they have it starts from how it reaches them, so it comes after them; O15's "i" points above); then O17, what comes with it (owner, 2026-12-17). Notes: packaging, the steps and what comes with it.
+  - **Purchase & Delivery:** O2 (owner, 2026-11-08, P7: whether it can be bought today opens the purchase); O3; O3b, "When do they pay?", a band of its own straight after O3's (owner, 2026-11-09: one question per band); O6, then its follow-ups O20 to O22 where asked (owner, 2026-11-15 16:26); then O15 (built; owner, 2026-11-18 00:46, the review's second batch, 1.7: how long until they have it starts from how it reaches them, so it comes after them; O15's "i" points above). Notes: packaging, the steps and what comes with it (a guarantee, repairs, training: O17 retired 2026-12-17).
   - **Support & Communication** (until 2026-12-17: O7, O17, O23, O16, retired or moved): now the Segment's, asked once in the Offerings dialog (section "Support & Communication" below).
   - **Requirements & Conditions:** O10, O18. Notes: care instructions and standards.
   - Saved text of the boxes is kept: it is the Notes. A question no longer asked, or an option no longer offered, loses its answer; a starting value (O2, O4, O6) shows until that field is changed (another answer does not fix it), and the Business Plan, the export and the Value Proposition read it too (built 2026-11-08).
@@ -277,17 +277,11 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **The "i" says:** The tool each live session runs on: each becomes a channel on Customer Engagement. · Tick Other to write another.
 - **Connections:** *Read by (built):* Online / Live › Zoom, Google Meet, Microsoft Teams, Live Stream (Questions 17).
 
-### O17. What comes with it?
+### O17. What comes with it? (retired 2026-12-17)
 
-*Added (owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments").* Box: Purchase & Delivery, its last question (owner, 2026-12-17: the card's Support & Communication box went to the Segment, and what comes with it is part of what they buy; it was "What comes after the sale?" under O7 until then).
-- **Control:** ticks, as many as apply; "None" stands alone.
-- **Asked when:** always. **Held back while Planning (owner, 2026-11-08, P5):** not asked while the business stage is Planning (the stage from the Opening Date; no date is Planning), asked from Launching; a saved answer is kept, not removed (the settling keeps an answer held back only by the stage), and the documents still print it.
-- **Options** (L23): Guarantee / warranty; Repairs / maintenance; Updates; Training; Replacements / refills; None.
-- **Starts:** empty (it started None from O7 None until 2026-12-17). A saved answer wins.
-- **The "i" says:**
-  - What the customer also gets with it: a guarantee, repairs, updates, training or refills.
-  - None stands alone: ticking it clears the others.
-- **Connections:** *Read by (built):* the Keep and Grow goals (`startGoals`) and, for repairs or replacements, the Repeat customers row of Sales Forecast (`demandSuggestions`, Questions 17); the export. *Not built:* the work and costs it brings (activities, a guarantee's cost): a separate proposal, not decided.
+*Retired (owner, 2026-12-17 18:50 UTC+2, after the review "Plan what comes with each Offering": "Cool, so remove it").* It mixed what is free in the price (a cost) with what is sold later (a sale), and fed no cost or hours. Its code and L23 are not reused. What took its place, the reasons and the kinds of business it matters to: Questions 4, section 16. The plan for later: Guide 3, section 10.
+- **Saved answers move once** (`moveComesWithToNotes`, storageMigrations.ts): the ticks, None left out, join the end of the Offering's Purchase & Delivery Notes as one line, "Comes with: Guarantee / warranty; Training.", and O17 leaves the Offering.
+- **Its readers:** the Keep and Grow goals (`startGoals`) and the Repeat customers row (`demandSuggestions`) now read only the Segment's buying pattern (`path`, out of habit); the export no longer lists it.
 
 ## Support & Communication (the Segment's, once in the Offerings dialog)
 

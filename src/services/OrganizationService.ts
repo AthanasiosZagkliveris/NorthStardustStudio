@@ -103,6 +103,8 @@ export interface OrganizationDocument {
     identitySegmentsMarked?: boolean;
     /** Set once each Segment holds its Offerings' help, reply time and keeping in touch, its Support & Communication (storageMigrations.moveSupportToSegments). */
     supportMovedToSegments?: boolean;
+    /** Set once every Offering's What comes with it? (O17) ticks have joined its Notes and O17 is gone (storageMigrations.moveComesWithToNotes). */
+    comesWithMovedToNotes?: boolean;
     /**
      * What was answered on those nine pages, set aside rather than
      * deleted: out of the Business System's own responses, so a page

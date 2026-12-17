@@ -709,7 +709,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                         </div>,
                                         ...offeringRows.map(interaction => {
                                             // (A row not answered yet starts with its stage's Goals: startGoals.)
-                                            const start = startGoals(interaction.stageId, segment, offeringId, identity);
+                                            const start = startGoals(interaction.stageId, segment, identity);
                                             const answersFor = interactionOf(segment.id, offeringId, typeId, interaction.key, interaction.legacyKeys, start);
                                             const stage = STAGE_LABELS[interaction.stageId] ?? "";
                                             const about = stage + ", " + offeringName(offeringId) + ", " + label;

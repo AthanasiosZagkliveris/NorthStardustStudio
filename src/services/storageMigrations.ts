@@ -552,6 +552,66 @@ export function supportMovedToSegment(segment: Loose): { segment: Loose; types: 
     return { segment: { ...segment, questions, offerings: moved }, types };
 }
 
+/** O17's ticks, by their labels as the card showed them before it retired (2026-12-17). */
+const COMES_WITH: Readonly<Record<string, string>> = { guarantee: "Guarantee / warranty", repairs: "Repairs / maintenance", updates: "Updates", training: "Training", replacements: "Replacements / refills" };
+
+/**
+ * WHAT COMES WITH IT (O17) RETIRED (owner, 2026-12-17: "remove it"; Questions 4, section 16): each Offering's ticks, None left out, join the end of its Purchase &
+ * Delivery Notes as one line, "Comes with: Guarantee / warranty; Training.", so nothing the founder chose is lost, and O17 leaves the Offering.
+ */
+export function comesWithMovedToNotes(segment: Loose): Loose {
+    if (!Array.isArray(segment.offerings)) {
+        return segment;
+    }
+    return {
+        ...segment,
+        offerings: segment.offerings.map(item => {
+            const offering = looseOf(item);
+            const answers = offering ? looseOf(offering.questions) : null;
+            if (!offering || !answers || !("o17" in answers)) {
+                return item;
+            }
+            const ticked = idsOf(answers.o17).map(id => COMES_WITH[id]).filter((label): label is string => !!label);
+            const rest = Object.fromEntries(Object.entries(answers).filter(([key]) => key !== "o17"));
+            const description = looseOf(offering.description) ?? {};
+            const delivery = typeof description.delivery === "string" ? description.delivery.trim() : "";
+            const line = ticked.length > 0 ? "Comes with: " + ticked.join("; ") + "." : "";
+            return { ...offering, questions: rest, ...(line ? { description: { ...description, delivery: delivery ? delivery + "\n" + line : line } } : {}) };
+        })
+    };
+}
+
+/** Once per Organisation: every Segment's Offerings lose O17, its ticks kept in their Notes (comesWithMovedToNotes). */
+export function moveComesWithToNotes(organizationId: string): void {
+
+        const document = OrganizationService.loadDocument(organizationId);
+
+        if (!document || document.comesWithMovedToNotes) {
+            return;
+        }
+
+        const stored = looseOf(document.systems[String(BUSINESS_SYSTEM_NUMBER)]);
+
+        if (stored && Array.isArray(stored.responses)) {
+            stored.responses = stored.responses.map(entry => {
+                const response = looseOf(entry);
+                const value = response && response.sectionNumber === 1 ? looseOf(response.value) : null;
+                if (!response || !value || !Array.isArray(value.segments)) {
+                    return entry;
+                }
+                return { ...response, value: { ...value, segments: value.segments.map(item => {
+                    const segment = looseOf(item);
+                    return segment ? comesWithMovedToNotes(segment) : item;
+                }) } };
+            });
+        }
+
+        document.comesWithMovedToNotes = true;
+
+        OrganizationService.saveDocument(document);
+
+    }
+
 /** One Segment's relationships with the types its Offerings' O7 made added, where not there already nor removed by the founder. */
 function withMovedTypes(entry: Loose, types: Record<string, string[]>): Loose {
     if (!Array.isArray(entry.offerings)) {
