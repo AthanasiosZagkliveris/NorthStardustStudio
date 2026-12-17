@@ -2313,7 +2313,8 @@ export function measurePartTints() {
     // (A figure tile (FigureTiles, .financial-tile) is a card on the dialog's ground, as the Costs dialog's are: a lone one fills a phone's width, and is still a card, not a band.)
     const GROUND = ".business-foundation-card, .business-capability-activity, .financial-tile, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
     // (A box's title in a one-column card keeps its 24% on a phone, where its bar goes with the frames, owner 2026-11-28.)
-    const BOX = ".business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child";
+    // (A channel's lone card -- Quillfield's LinkedIn, Social Media's one subchannel -- fills its layer: its head is still that card's title, at the title step, 2026-12-17.)
+    const BOX = ".business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child, .business-subchannel-card > .business-subchannel-head";
     const found = [];
     for (const node of layer.querySelectorAll("*")) {
         if (!shown(node) || node.closest(".section-tile, .info-note-panel, .option-picker-list, button, input, select, textarea, .app-tooltip, [data-tint], .picture-box, .brand-colour-swatch, .delivery-budget-bar") || node.matches(GROUND)) {
