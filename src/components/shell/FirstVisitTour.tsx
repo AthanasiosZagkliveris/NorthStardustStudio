@@ -13,6 +13,7 @@ import { TermsService } from "../../services/TermsService.ts";
 import { BETA_CHANGED_EVENT, BetaQuestionnaireService } from "../../services/BetaQuestionnaireService.ts";
 import { OrganizationService } from "../../services/OrganizationService.ts";
 import { isExampleOrganization } from "../../services/ExampleOrganizations.ts";
+import { aimCard, type Box, type CardSide } from "./tourPointer.ts";
 
 /*
     THE FIRST VISIT'S INVITATION AND ITS TWO TOURS (Interface 11, sections 2 to 5 and 8). One shared tour: each stop highlights a real part of the screen inside the
@@ -185,8 +186,6 @@ function capabilities(own: boolean): Stop[] {
 /** A phone: the cards take the width, under or over the part; its words say Tap. */
 const isPhone = () => window.matchMedia("(max-width: 600px)").matches;
 
-interface Box { x: number; y: number; w: number; h: number }
-
 const boxOf = (element: Element): Box => {
     const r = element.getBoundingClientRect();
     return { x: r.left, y: r.top, w: r.width, h: r.height };
@@ -233,7 +232,7 @@ function place(part: Box, card: { w: number; h: number }, menu: Box | null, phon
 
 interface Layout {
     holes: Box[];
-    card: { left: number; top: number; side: string; arrow: number } | null;
+    card: { left: number; top: number; side: CardSide; arrow: number; onTitle: boolean } | null;
 }
 
 /** The invitation (Interface 11, section 3): a message with no buttons; a click or a tap anywhere begins. */
@@ -393,10 +392,11 @@ export default function FirstVisitTour() {
             const size = { w: cardBox?.width ?? (phone ? window.innerWidth - 32 : 320), h: cardBox?.height ?? 160 };
             const menuElement = target.closest("[role=menu]");
             const spot = place(part, size, menuElement ? boxOf(menuElement) : null, phone);
-            const arrow = spot.side === "left" || spot.side === "right"
-                ? Math.max(12, Math.min(size.h - 24, part.y + part.h / 2 - spot.top - 6))
-                : Math.max(12, Math.min(size.w - 24, part.x + part.w / 2 - spot.left - 6));
-            const next: Layout = { holes, card: { left: Math.round(spot.left), top: Math.round(spot.top), side: spot.side, arrow: Math.round(arrow) } };
+            // (The arrow at the part's centre, on its title band or its ground: tourPointer.ts.)
+            const band = cardRef.current?.querySelector<HTMLElement>(".first-visit-title-band")?.offsetHeight ?? 52;
+            // (On a phone the card goes under or over every lit part, its arrow at the highlighted one.)
+            const aimed = aimCard(spot.side as CardSide, phone ? holes[0] : part, spot, size, band, { w: window.innerWidth, h: window.innerHeight });
+            const next: Layout = { holes, card: { left: aimed.left, top: aimed.top, side: spot.side as CardSide, arrow: aimed.arrow, onTitle: aimed.onTitle } };
             setLayout(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
         };
         tick();
@@ -516,7 +516,7 @@ export default function FirstVisitTour() {
                 <FirstVisitBody says={words.says as CardSays} asks={words.asks as CardAsks}>
                     <p className="first-visit-count">{(index + 1) + " of " + total}</p>
                 </FirstVisitBody>
-                <span className={"first-visit-arrow" + (card.side === "below" ? " first-visit-arrow-on-title" : "")} style={arrowStyle} aria-hidden="true" />
+                <span className={"first-visit-arrow" + (card.onTitle ? " first-visit-arrow-on-title" : "")} style={arrowStyle} aria-hidden="true" />
             </div>
         </>,
         document.body

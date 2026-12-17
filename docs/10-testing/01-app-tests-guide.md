@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,679 tests in 262 files.**
+**2,691 tests in 263 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,110 | 116 |
+| [Screens](#screens-every-test) | 1,122 | 117 |
 | [Business rules](#business-rules-every-test) | 1,084 | 90 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 181 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,110 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+117 files, 1,122 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1910,7 +1910,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (8 files, 27 tests)
+### src/components/shell/ (9 files, 39 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1958,6 +1958,22 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **no focus ring from a lone Shift or Print Screen (Design 2 s6)** (2)
   - gives a pressed control its focus back without the ring after Shift or Print Screen
   - leaves the ring to the keyboard, and a text box alone
+
+#### tourPointer.test.ts (12)
+
+- **the tour card's arrow (Interface 11 s8: its 12px arrow points at the part)** (12)
+  - laptop, Menu's Search: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, Menu's Notes: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, Menu's Calendar: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, Menu's Appearance: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, the header's Menu: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, the header's Workbook, near the window's edge: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, the Systems beside the title band's edge: level with the part's centre where it can be, on a straight edge, in one colour
+  - laptop, a part low on the screen: level with the part's centre where it can be, on a straight edge, in one colour
+  - phone, under a Menu option: level with the part's centre where it can be, on a straight edge, in one colour
+  - phone, over a part low down: level with the part's centre where it can be, on a straight edge, in one colour
+  - phone, a part at its very left: level with the part's centre where it can be, on a straight edge, in one colour
+  - the owner's case: the Menu's Search, its card held under the header, has the arrow on the title band at Search's centre
 
 #### UndoToast.test.tsx (8)
 
