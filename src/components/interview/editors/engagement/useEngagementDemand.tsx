@@ -505,7 +505,8 @@ export function useEngagementDemand(earlier: Earlier) {
                                             {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
                                         </SourceNote>
                                     ))
-                                    : [<BusinessEmpty key="none">Choose the source's channel to list it here.</BusinessEmpty>]
+                                    // (Repeat customers list the Support & Follow Up channels that serve the Offering, made by the answers: Questions 17, 7.5.)
+                                    : [<BusinessEmpty key="none">{type?.id === "repeat" ? "The channels you keep in touch through after the sale (Support & Follow Up) are listed here." : "Choose the source's channel to list it here."}</BusinessEmpty>]
                             }
                         ] }]} />
                     </EngagementCard>

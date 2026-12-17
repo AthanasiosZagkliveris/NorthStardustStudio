@@ -33,6 +33,21 @@ describe("the floor", () => {
         expect(rows.find(row => row.id === "p1")!.links.map(link => link.id)).toEqual(["r2"]);
     });
 
+    test("a Per unit price says its card's unit (\"Per order\", \"Per piece\"); one multiplied by a Qty stays a sale's \"Per unit\"", () => {
+        const priced = floorRows(asBusinessCapabilityValue({
+            formatVersion: 3,
+            founders: [],
+            offering: { resources: [slot({ id: "y", name: "Yarn", status: "costs", category: "materials", group: "materials-stock", quantity: "1", cost: { price: "26", frequency: "per-unit", frequencyOther: "", unit: "piece", currency: "" } })],
+                providers: [
+                    { id: "c", category: "suppliers", group: "logistics-fulfilment", name: "Courier", quantity: "1", description: "", responsibleId: "", cost: { price: "7.5", frequency: "per-unit", frequencyOther: "", unit: "order", currency: "" }, offeringIds: [] },
+                    { id: "t", category: "suppliers", group: "contractors-advisers", name: "Tutor", quantity: "0.1", description: "", responsibleId: "", cost: { price: "23.5", frequency: "per-unit", frequencyOther: "", unit: "hour", currency: "" }, offeringIds: [] }
+                ] }
+        }));
+        expect(priced.find(row => row.id === "y")!.frequencyLabel).toBe("Per piece");
+        expect(priced.find(row => row.id === "c")!.frequencyLabel).toBe("Per order");
+        expect(priced.find(row => row.id === "t")!.frequencyLabel).toBe("Per unit");
+    });
+
     test("the Founders can be left out; a Workspace is a resource card, so it goes with the Resources", () => {
         const withSpace = floorRows(asBusinessCapabilityValue({
             formatVersion: 3,

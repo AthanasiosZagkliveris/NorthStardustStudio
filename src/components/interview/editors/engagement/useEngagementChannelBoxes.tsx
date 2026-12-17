@@ -33,9 +33,11 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
 
     /*
         WHERE A CHANNEL'S CUSTOMERS ARE COUNTED (B1, approved 2026-12-15; Questions 17 s7.5): under a subchannel card's Offerings, each Customer Source of the Sales
-        Forecast that names it, "Homeware Collection, Visitors", a link that opens that source's card; a channel no source names says it brings no counted sales.
+        Forecast that names it, "Homeware Collection, Visitors", a link that opens that source's card; a channel no source names says it brings no counted sales --
+        only where it could bring them, at Discover or Purchase (Questions 17 s7.5, "Which channels count"): a channel used only to deliver, evaluate or follow up
+        has no such line (owner's screenshot 2026-12-16 15:14 UTC, Customer Location at Delivery read "Not counted").
     */
-    function countedIn(segmentId: string, channelId: string, offerings: readonly { id: string; label: string }[]): ReactNode {
+    function countedIn(segmentId: string, channelId: string, offerings: readonly { id: string; label: string }[], stages: readonly string[]): ReactNode {
         const places = offerings.flatMap(offering => (engagement.demand[offering.id]?.sources ?? [])
             .filter(source => source.channelId === channelId || (source.channelIds ?? []).includes(channelId))
             .map(source => ({ offering, source, kind: (source.type === "other" && source.name) || source.group || (DEMAND_SOURCES.find(entry => entry.id === source.type)?.label ?? "Customer Source") })));
@@ -44,7 +46,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
             window.setTimeout(() => document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: segmentId + ":dem:" + offeringId, card: "dems:" + offeringId + "|" + sourceId } })), 300);
         };
         if (places.length === 0) {
-            return <SourceNote>Not counted in any Sales Forecast.</SourceNote>;
+            return stages.some(stage => stage === "discovery" || stage === "purchase") ? <SourceNote>Not counted in any Sales Forecast.</SourceNote> : null;
         }
         // (A line each, as a sum reads one step a line: Design 2 s16, "Reading for everyone".)
         return places.map(({ offering, source, kind }) => (
@@ -1069,7 +1071,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                     }
                                                                 }}
                                                             />
-                                                            {countedIn(segment.id, channel.id, offeringOptions)}
+                                                            {countedIn(segment.id, channel.id, offeringOptions, channel.stages ?? [])}
                                                             </>
                                                         )
                                                         : offeringRows.map((offeringId, index) => (

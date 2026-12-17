@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,673 tests in 262 files.**
+**2,679 tests in 263 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,107 | 116 |
-| [Business rules](#business-rules-every-test) | 1,083 | 90 |
+| [Screens](#screens-every-test) | 1,110 | 116 |
+| [Business rules](#business-rules-every-test) | 1,086 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,107 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,110 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,12 +279,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (21 files, 258 tests)
+### src/components/interview/editors/ (21 files, 260 tests)
 
-#### ActionMarkers.test.tsx (1)
+#### ActionMarkers.test.tsx (2)
 
-- **MarkIcon** (1)
+- **MarkIcon** (2)
   - marks an action linked to a resource with the Finance System's $, filled, never the old tag
+  - draws the $ solid: its outline stroked in the same ink, at least the link's line weight (owner, 2026-12-16 16:13 UTC: Make it solid)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -336,7 +337,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
   - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 
-#### BusinessEngagementEditor.test.tsx (27)
+#### BusinessEngagementEditor.test.tsx (28)
 
 - **BusinessEngagementEditor folding** (6)
   - starts the per-Offering blocks and the page sections open (they are content)
@@ -363,9 +364,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **BusinessEngagementEditor without a physical item (Questions 2, 11.7)** (2)
   - hides the Physical Delivery and Retail & Wholesale channels while no Offering is physical, as Page 3 hides its physical categories
   - says which channel categories are hidden: only the two physical ones, only with no physical item, only while unused
-- **Customer Engagement follows the Foundation (Questions 17, section 3)** (4)
+- **Customer Engagement follows the Foundation (Questions 17, section 3)** (5)
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
+  - says "Not counted in any Sales Forecast." only on a channel that could bring customers (Discover or Purchase; owner's screenshot 2026-12-16 15:14 UTC)
   - lists an answer-made channel the founder removed under Removed, and Restore brings it back (owner, 2026-11-16 16:36)
   - makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)
 - **every Offering has at least one relationship type (owner, 2026-11-13 00:29)** (2)
@@ -1493,7 +1495,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (13 files, 207 tests)
+### src/components/interview/tiles/ (13 files, 208 tests)
 
 #### AllLinks.test.tsx (3)
 
@@ -1530,10 +1532,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Inventory's smart options (owner, 2026-11-14 20:08)** (1)
   - offers a journey stage only where, with the Offering chosen, a card is used at it; a ticked one stays
 
-#### capabilityFloor.test.ts (22)
+#### capabilityFloor.test.ts (23)
 
-- **the floor** (12)
+- **the floor** (13)
   - a row says where it belongs and what it is connected to
+  - a Per unit price says its card's unit ("Per order", "Per piece"); one multiplied by a Qty stays a sale's "Per unit"
   - the Founders can be left out; a Workspace is a resource card, so it goes with the Resources
   - a row's place and type: a channel-toned row is the Offering's 'channel' type, and there is no Channel place
   - the categories of the channel type are those of the channel-made cards (and never the Founders)
@@ -1994,9 +1997,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-90 files, 1,083 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+91 files, 1,086 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 492 tests)
+### src/framework/engine/ (43 files, 493 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2447,7 +2450,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (35)
+#### JourneySuggestions.test.ts (36)
 
 - **the channels the Foundation suggests, stage by stage** (5)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2492,13 +2495,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - serves the Offerings received that way, and every Offering where the Segment's own answer made it
 - **3.2: Visitors from where they buy** (1)
   - makes a Visitors row from a Purchase channel of a marketplace, a shop or an online store
-- **sources by route to a sale** (6)
+- **sources by route to a sale** (7)
   - the route: where people come, by enquiry, by tender
   - bought where people come: one Visitors source, social and referral channels feed it, no Sales funnel or Referrals made
   - bought by enquiry: a Sales funnel, and Referrals of its own
   - never a second first source: a held one takes the new channels, whatever its kind
   - a made source no longer made goes while untouched; one with a figure stays
   - Repeat customers where they come back, as before
+  - Repeat customers list the Support & Follow Up channels that serve the Offering, a referral one left out, and a saved one takes them
 - **both examples hold their sources as the rules make them** (1)
   - no made source is added or taken away, every channel that serves an Offering already brings its customers
 
@@ -3266,7 +3270,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (14 files, 194 tests)
+### src/framework/engine/financial/ (15 files, 196 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3535,6 +3539,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the floor** (2)
   - covers its own fees: a price raised to it pays the fee on itself
   - counts a dated project cost of the Offerings as a year's, a month at a time; a launch cost linked to none stays a one-off
+
+#### revenueUnits.test.ts (2)
+
+- **a stream's Per, by how it is charged** (2)
+  - each charge lists only the units its price can be per, Other last
+  - an earlier Subscription or Licence reads as Client, on a stream and on a competitor's range
 
 #### seasonPatterns.test.ts (7)
 
