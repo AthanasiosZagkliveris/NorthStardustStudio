@@ -30,7 +30,7 @@ import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx"
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
 import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES, placeKey } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
-import { effectiveProfileAnswers, effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
@@ -704,29 +704,6 @@ export function useEngagementDemand(earlier: Earlier) {
                         )}
                 </div>
             );
-        // SEASONS (Questions 18, section 3, C10, approved 2026-12-15): each calendar month's sales against a usual month -- 100 usual, 0 closed --, folded until
-        // opened; Sustainability's volumes follow it.
-        const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        const seasonRows = MONTH_NAMES.map((name, at) => numberField(
-            name + " (%)",
-            at === 0 ? ["A month's sales against a usual month: 100 is usual, 0 closed, 150 half as busy again.", "Sustainability's sales follow it."] : "",
-            name + ", sales against a usual month, " + offeringLabel,
-            "100",
-            demand.seasons?.[at] ?? "",
-            (next) => updateDemand(offeringId, { seasons: MONTH_NAMES.map((_, other) => other === at ? next : demand.seasons?.[other] ?? "") }),
-            NUMBER_LIMITS.seasonPercent,
-            true
-        ));
-        // (READ FROM THE PROFILES (Questions 18, section 3, C10 and D3): where a Profile buys "Around seasons / holidays", Seasons starts open, and while no
-        // month is typed one line says why. Nothing is typed for the founder: D3 names no month.)
-        const seasonal = segment.profiles.some(profile => (effectiveProfileAnswers(profile, segment, undefined).d3 ?? []).includes("around-seasons-holidays"));
-        const seasonsBlank = !(demand.seasons ?? []).some(cell => cell.trim() !== "");
-        const seasonNote = seasonal && seasonsBlank
-            ? <SourceNote>{"Its customers buy around seasons and holidays (Profiles): give the busy and the quiet months."}</SourceNote>
-            : null;
-        const seasonBands = seasonNote ? [seasonNote, ...seasonRows] : seasonRows;
-        // (Open from the start for seasonal customers, typed or not, so it never folds under the founder's hand.)
-        const seasonsFolded = !seasonal;
         const assumptions = (
             // (WHAT IF (Questions 18, section 3, C11): the Assumptions' "i" links to the Funding dialog, where what it would take -- prices, sales or costs, the
             // amount to ask -- is worked out from these sales once the cash falls short (cashLevers, FinancialFoundationEditor.tsx).)
@@ -782,8 +759,7 @@ export function useEngagementDemand(earlier: Earlier) {
             const bands = [<CardBody key="buy" parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} />, cancelField, resultBlock, assumptions].filter(Boolean);
             // (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.)
             return <CardBody parts={[{ column: true, boxes: [
-                { key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands },
-                { key: "seasons", title: "Seasons", fold: sectionFold("seasons-" + offeringId, "Seasons", seasonsFolded), bands: seasonBands }
+                { key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands }
             ] }]} />;
         }
         if (asCard) {
@@ -806,9 +782,6 @@ export function useEngagementDemand(earlier: Earlier) {
                         {/* (Its bands, the tints alternating: the share cancelling a month where it applies, the result, then the Assumptions, the note band.) */}
                         {[cancelField, resultBlock].filter(Boolean).map((band, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: band }], key: String(at) }]} />)}
                         <CardBody parts={[{ note: true, tint: [cancelField, resultBlock].filter(Boolean).length % 2 === 1, band: [{ shared: assumptions }], key: "band" }]} />
-                    </EngagementSection>
-                    <EngagementSection title="Seasons" fold={sectionFold(offeringId + " seasons", whose + " → Seasons", seasonsFolded)}>
-                        {seasonBands.map((row, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: row }], key: String(at) }]} />)}
                     </EngagementSection>
                     <EngagementSection title="Channels That Bring Them" fold={sectionFold(offeringId + " channels", whose + " → Channels That Bring Them")}>
                         <CardBody parts={[{ band: [{ shared: channelsBringing }], key: "band" }]} />

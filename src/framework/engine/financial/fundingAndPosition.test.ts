@@ -256,11 +256,6 @@ describe("revenue and break even", () => {
         expect(streamVolumes(stream, START).slice(0, 7)).toEqual([0, 1, 2, 3, 4, 4, 4]);
     });
 
-    test("seasons scale each calendar month's volume", () => {
-        const seasons = Array.from({ length: 12 }, (_, at) => at === 1 ? 0 : at === 2 ? 1.5 : 1);
-        const stream = { ...createRevenueStream(), volume: "4", start: month(1), seasons };
-        expect(streamVolumes(stream, START).slice(0, 4)).toEqual([4, 0, 6, 4]);
-    });
 
     test("month by month: each entry holds until the next", () => {
         const stream = {

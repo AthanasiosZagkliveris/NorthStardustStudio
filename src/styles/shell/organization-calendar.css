@@ -537,7 +537,10 @@
 
     border-radius:50%;
 
-    background:var(--bg-primary);
+    /* (Its entry's colour as a capability colour is drawn as a mark (Design 5 s2, --capability-ink-weight): as it is in light and sepia, lifted towards
+       white in dark, where the Foundation's navy (#0F172A) stood at 1.06:1 on the day's ground. 4.33 to 8.83:1 on every day's ground in dark (needs 3,
+       WCAG 1.4.11; owner, 2026-12-17: "the bullets need to be fixed in the dark mode").) */
+    background:color-mix(in srgb, var(--capability-color, var(--bg-primary)) var(--capability-ink-weight), var(--capability-ink-base));
 
 }
 

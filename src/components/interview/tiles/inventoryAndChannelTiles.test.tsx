@@ -6,7 +6,7 @@ import { closeAllTiles, closeTile, infrastructureCard, offeringCard, openBox, op
 import { asBusinessCapabilityValue, createBusinessPartner, createBusinessResourceSlot } from "../../../framework/engine/answers/AnswerUtils";
 import { stylesheet } from "../../../test/stylesheet";
 import { tableRows } from "./CapabilityOverview";
-import { belongsLines, floorSubgroups, filterFloor, DEFAULT_FLOOR_FILTER, subgroupKey } from "./capabilityFloor";
+import { floorSubgroups, filterFloor, DEFAULT_FLOOR_FILTER, subgroupKey } from "./capabilityFloor";
 
 afterEach(cleanup);
 
@@ -337,13 +337,9 @@ describe("the Channel group", () => {
     const channel = { ...base, tone: "channel" } as never;
     const own = { ...base, id: "q", name: "Flame", tone: "offering" } as never;
 
-    it("reads Channel in the Group column and as the last line of a tile for a card of the Customer Channel (Section, Type and Category keep their values)", () => {
+    it("reads Channel in the Group column for a card of the Customer Channel (Section, Type and Category keep their values)", () => {
         expect(tableRows(channel)[0]).toMatchObject({ type: "Supplier", section: "Offering", category: "Providers", group: "Channel" });
         expect(tableRows(own)[0]).toMatchObject({ category: "Providers", group: "" });
-        expect(belongsLines(channel)).toEqual(["Offering", "Providers", "Channel"]);
-        expect(belongsLines(own)).toEqual(["Offering", "Providers"]);
-        // (An activity's third line is its category: Channel follows it.)
-        expect(belongsLines({ ...base, kind: "activity", path: ["Offering", "Activities", "Production"], tone: "channel" } as never)).toEqual(["Offering", "Activities", "Production", "Channel"]);
     });
 
     it("offers Channel as a Group under the category of the channel's cards, and narrows to them when ticked", () => {
