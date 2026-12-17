@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,696 tests in 265 files.**
+**2,699 tests in 266 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,126 | 118 |
+| [Screens](#screens-every-test) | 1,129 | 119 |
 | [Business rules](#business-rules-every-test) | 1,088 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 178 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-118 files, 1,126 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,129 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -695,6 +695,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - writes a ticked suggestion into its quadrant's list and keeps the founder's own lines (Questions 21, section 10)
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
+
+### src/components/interview/editors/answer/ (1 file, 3 tests)
+
+#### renderPageAnswers.test.tsx (3)
+
+- **a part that loads when first needed** (3)
+  - hides the page's rails while it waits, and until the rails have followed it
+  - draws at once, with no mark, once its code has arrived
+  - the page's rails are not shown while the mark is on the page
 
 ### src/components/interview/editors/capability/ (23 files, 270 tests)
 

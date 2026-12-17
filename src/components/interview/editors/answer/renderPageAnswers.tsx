@@ -19,16 +19,31 @@ import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.t
  * Brand and Strategy Systems open without them. `preloadBusinessEditors` fetches them once the System page has drawn, while the browser is idle,
  * so the Business System's pages are ready before they are opened; until a part arrives, its place stays empty (no spinner, no frame that moves).
  */
-/** Drawn with a part that had to wait for its code: once the part is on the page, the page's measures are taken again. */
+/*
+ * NO RAIL BEFORE ITS PAGE (owner, 2026-12-17: on the first open of the Business System "for a second it shows the old bullet rail, at the lower part of the
+ * master tile. But only the bullets"): while a part waits for its code, the page has no frame for its rails to stand by, so they would show bare, without their
+ * tab, where no frame puts them. The mark below stands on the page from the moment the part waits until the rails have placed themselves by the part as drawn
+ * (two frames after it arrives: the page's measures, then the rails'); bullet-rail.css hides the page's rails while it is there.
+ */
+const WAITING = <span className="page-part-waiting" hidden />;
+
+/** Drawn with a part that had to wait for its code: once the part is on the page, the page's measures are taken again, and the rails shown once they have followed. */
 function Arrived() {
+    const [placed, setPlaced] = useState(false);
     useLayoutEffect(() => {
-        window.requestAnimationFrame(() => window.dispatchEvent(new Event("tiles-fit")));
+        let frame = window.requestAnimationFrame(() => {
+            window.dispatchEvent(new Event("tiles-fit"));
+            frame = window.requestAnimationFrame(() => {
+                frame = window.requestAnimationFrame(() => setPlaced(true));
+            });
+        });
+        return () => window.cancelAnimationFrame(frame);
     }, []);
-    return null;
+    return placed ? null : WAITING;
 }
 
 /** One editor that loads when first needed: once its code has arrived (by `preloadBusinessEditors` or a first draw), it draws at once without suspending. */
-function loadedWhenNeeded<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
+export function loadedWhenNeeded<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
     let loaded: ComponentType<P> | null = null;
     const fetch = () => load().then((part) => { loaded = part.default; return part; });
     const Waiting = lazy(fetch);
@@ -36,7 +51,7 @@ function loadedWhenNeeded<P extends object>(load: () => Promise<{ default: Compo
         const [Editor] = useState<ComponentType<P>>(() => loaded ?? Waiting);
         // (A part that arrived late tells the page it changed, as the tiles do once they fit (SectionTiles, "tiles-fit"): Back, the arrows and the rails
         // place themselves again on the page as it now stands.)
-        return <>{<Editor {...props} />}{Editor === Waiting && <Arrived />}</>;
+        return <Suspense fallback={WAITING}><Editor {...props} />{Editor === Waiting && <Arrived />}</Suspense>;
     }
     return { Part, fetch };
 }
@@ -67,7 +82,6 @@ export function renderBusinessFoundation(scope: AnswerScope) {
 
     return (
 
-        <Suspense fallback={null}>
         <BusinessFoundationEditor
             value={value}
             identity={segmentIdentityOf(organisation, businessStage)}
@@ -79,7 +93,6 @@ export function renderBusinessFoundation(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
-        </Suspense>
 
     );
 
@@ -91,7 +104,6 @@ export function renderBusinessEngagement(scope: AnswerScope) {
 
     return (
 
-        <Suspense fallback={null}>
         <BusinessEngagementEditor
             identity={segmentIdentityOf(asLegalEntityValue(legalEntity).organisation, businessStage)}
             value={value}
@@ -111,7 +123,6 @@ export function renderBusinessEngagement(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
-        </Suspense>
 
     );
 
@@ -123,7 +134,6 @@ export function renderBusinessCapability(scope: AnswerScope) {
 
     return (
 
-        <Suspense fallback={null}>
         <BusinessCapabilityEditor
             value={value}
             showInstructions={showInstructions}
@@ -147,7 +157,6 @@ export function renderBusinessCapability(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
-        </Suspense>
 
     );
 
@@ -159,7 +168,6 @@ export function renderFinancialFoundation(scope: AnswerScope) {
 
     return (
 
-        <Suspense fallback={null}>
         <FinancialFoundationEditor
             value={value}
             showInstructions={showInstructions}
@@ -180,7 +188,6 @@ export function renderFinancialFoundation(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
-        </Suspense>
 
     );
 
@@ -192,7 +199,6 @@ export function renderFinancialSustainability(scope: AnswerScope) {
 
     return (
 
-        <Suspense fallback={null}>
         <FinancialSustainabilityEditor
             value={value}
             showInstructions={showInstructions}
@@ -213,7 +219,6 @@ export function renderFinancialSustainability(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
-        </Suspense>
 
     );
 
