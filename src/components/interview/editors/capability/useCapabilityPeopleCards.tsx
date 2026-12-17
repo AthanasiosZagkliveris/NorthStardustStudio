@@ -31,7 +31,6 @@ import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, fullMonthLabel, hoursText
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
-import DatesAway from "../../cards/DatesAway.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
@@ -308,14 +307,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 </div>
                 </div>
 
-                {/* DATES AWAY (holidays 4; Questions 19 s4.17): the days away, each with its kind, on the Calendars; a founder has no Weeks Off to count them against (s4.19). */}
-                <DatesAway
-                    what={founderLabel}
-                    rows={founder.datesAway}
-                    disabled={disabled}
-                    ownEdge
-                    onChange={(datesAway) => change({ datesAway })}
-                />
+                {/* (A founder's Leave and tasks are kept in the Workbook's Taskbook, not on this card: owner, 2026-12-17, "No need to have the holidays in the
+                    founders card"; Questions 19 s4.17.) */}
 
                 {busiest && (() => {
                     const monthName = fullMonthLabel(planMonthLabel(rampPlan.planStart, busiest.index + 1));

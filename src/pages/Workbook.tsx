@@ -14,6 +14,7 @@ import { DialogHeading } from "../components/interview/tiles/SectionTiles";
 import { setTilesPage, setTilesPageWidth, widestPage } from "../components/interview/tiles/SectionTileGeometry";
 import { PHONE_QUERY } from "../hooks/useVerticalLayout";
 import BusinessDocumentsView from "../components/workbook/BusinessDocumentsView";
+import Taskbook from "../components/workbook/Taskbook";
 import { BETA_QUESTIONNAIRE_ON } from "../data/edition";
 import { workHue } from "../framework/engine/WorkColours";
 import ResponsibilityFilter, { FilterInline } from "../components/interview/fields/ResponsibilityFilter";
@@ -50,7 +51,7 @@ type WorkbookTab = NonNullable<WorkbookState["tab"]>;
 /** The Workbook's colour: the work done in it is reviewing (WorkColours.ts; docs/04-foundation/01-current-design.md, part I). */
 const WORKBOOK_HUE = workHue("review");
 
-const TAB_LABELS: Record<WorkbookTab, string> = { "card-notes": "Card Notes", review: "Review", glossary: "Glossary", references: "References", documents: "Business Documents", "financial-documents": "Financial Documents", guide: "App Guide", specs: "Specs & Limitations", future: "Future Features", waiting: "Questions waiting" };
+const TAB_LABELS: Record<WorkbookTab, string> = { "card-notes": "Card Notes", review: "Review", taskbook: "Taskbook", glossary: "Glossary", references: "References", documents: "Business Documents", "financial-documents": "Financial Documents", guide: "App Guide", specs: "Specs & Limitations", future: "Future Features", waiting: "Questions waiting" };
 
 /** The Handbook's own sections (src/data/handbook.ts): written to the app's user. */
 /** Each waiting part by its pop-up's title. */
@@ -86,7 +87,7 @@ function HandbookText({ parts, label }: { parts: readonly HandbookPart[]; label:
  * characters; an option's meaning as "Name: meaning"). What the tab is, how to use it, and what its two colours or its style mean:
  * nothing of it repeats the title. (The Card Notes and the Review carry no "i", as before.)
  */
-export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "financial-documents", string[]> = {
+export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "financial-documents" | "taskbook", string[]> = {
     glossary: [
         "Every word the app uses and every name you gave, from A to Z. The funnel shows either kind, or both, and the letter ranges.",
         "App terms, in blue: the app's own words, with what each means here and the source it rests on. Press a source to read it in full.",
@@ -108,6 +109,12 @@ export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "fi
         "Your Financial Forecast, Funding Request and Financial Plan, written from your answers each time you open them.",
         "Figures are estimates over the plan's length, from its first month: set them on 3. Business System → Financials.",
         "To change a line, change the answer it came from. Export each one as Markdown or PDF, and the Forecast as CSV too."
+    ],
+    // (THE TASKBOOK (owner, 2026-12-17; Workbook spec, "The section: Taskbook"): what it holds, where it shows, and what it leaves out.)
+    taskbook: [
+        "Each person's tasks and leave: the founders, then the staff of Infrastructure & Capability.",
+        "Every task stands on the Calendar on its Due day, and every day of leave on its days. A task ticked Done on the Calendar is ticked here too.",
+        "Leave is information only: no hours or costs come out of it."
     ]
 };
 
@@ -135,7 +142,7 @@ export default function Workbook() {
     // (THE TOTAL REVIEW IN THE HANDBOOK (owner, 2026-11-22 20:35 UTC+2: "Create a total review"): every Organisation's review, after the app's own sections.)
     // (THE DOCUMENTS DURING THE BETA (Research 8, section 3; owner, 2026-12-02 01:20 UTC+2): hidden until the Organisation has completed all four Systems.)
     const documentsShown = useMemo(() => !organizationId || !BETA_QUESTIONNAIRE_ON || BetaQuestionnaireService.documentsShown(foundationCompleted(organizationId) as SystemPart[]), [organizationId]);
-    const tabs = useMemo(() => ([...(landing ? ["guide", "specs", "future", "review", "glossary", "references"] as const : documentsShown ? ["documents", "financial-documents", "review", "glossary", "card-notes"] as const : ["review", "glossary", "card-notes"] as const)] as WorkbookTab[])
+    const tabs = useMemo(() => ([...(landing ? ["guide", "specs", "future", "review", "glossary", "references"] as const : documentsShown ? ["documents", "financial-documents", "review", "taskbook", "glossary", "card-notes"] as const : ["review", "taskbook", "glossary", "card-notes"] as const)] as WorkbookTab[])
         // (QUESTIONS WAITING (Research 8, section 2): a pop-up closed without Save waits here, in the Handbook, one line for it, until it is saved.)
         .concat(BetaQuestionnaireService.waiting().length > 0 ? ["waiting"] : [])
         .map(id => ({ id: id as WorkbookTab, label: TAB_LABELS[id] })), [landing, documentsShown]);
@@ -384,7 +391,7 @@ export default function Workbook() {
                 {/* The section's heading and its buttons in one row at the panel's top (owner, 2026-11-10: "The buttons should be in the same row as the Card's
                     Title"; "should stay in place, not move on scrolling down"): outside the body that scrolls. */}
                 <div className="workbook-head">
-                    <DialogHeading key={tab} title={title} info={tab === "glossary" || tab === "references" || tab === "documents" || tab === "financial-documents" ? GLOSSARY_INFO[tab] : undefined} level={2} band />
+                    <DialogHeading key={tab} title={title} info={tab === "glossary" || tab === "references" || tab === "documents" || tab === "financial-documents" || tab === "taskbook" ? GLOSSARY_INFO[tab] : undefined} level={2} band />
                     {!phoneUpright && tools}
                 </div>
 
@@ -393,6 +400,8 @@ export default function Workbook() {
                 <div className="column-tile-content workbook-section" data-size={textSize}>
 
                 {tab === "card-notes" && <WorkbookCardNotes />}
+
+                {tab === "taskbook" && organizationId && <Taskbook organizationId={organizationId} landing={state.taskbook} />}
 
                 {tab === "waiting" && (
                     <section className="glossary-section handbook-section" aria-label="Questions waiting">

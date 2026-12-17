@@ -1,0 +1,68 @@
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+
+import Taskbook from "./Taskbook";
+import { OrganizationService, type OrganizationDocument } from "../../services/OrganizationService";
+import { taskbookPeople } from "../../services/TaskbookService";
+import { getCalendarTasks } from "../../services/CalendarTaskService";
+import lumen from "../../data/examples/lumen-and-loom-studio.json";
+
+/* THE TASKBOOK (the Workbook's section after the Review; owner, 2026-12-17; Workbook spec, "The section: Taskbook"): each person's tasks and leave, kept on
+   their card value, on the Calendar. */
+
+let id = "";
+
+beforeEach(() => {
+    OrganizationService.flushPendingWrites();
+    localStorage.clear();
+    const document = JSON.parse(JSON.stringify(lumen)) as OrganizationDocument;
+    localStorage.setItem("northstardust-organizations", JSON.stringify([{ id: document.id, name: document.name, createdAt: document.createdAt }]));
+    OrganizationService.saveDocument(document);
+    OrganizationService.flushPendingWrites();
+    OrganizationService.setSelected(document.id);
+    id = document.id;
+});
+
+afterEach(cleanup);
+
+describe("the Taskbook", () => {
+
+    it("lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab", () => {
+        render(<Taskbook organizationId={id} />);
+        expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Tasks", "Leave"]);
+        const maya = document.querySelector<HTMLElement>(".taskbook-card")!;
+        expect(within(maya).getByRole("heading").textContent).toBe("Maya Chen");
+        expect(within(maya).getAllByLabelText(/^Maya Chen task \d+ title/).map(box => (box as HTMLInputElement).value)).toEqual([
+            "File the 2026 confirmation statement", "Book the Handmade Chelsea stand for 2027", "File the 2027 confirmation statement"
+        ]);
+        act(() => { fireEvent.click(screen.getByRole("tab", { name: "Leave" })); });
+        expect(within(document.querySelector<HTMLElement>(".taskbook-card")!).getAllByLabelText(/^Maya Chen leave \d+ kind/)).toHaveLength(6);
+    });
+
+    it("saves a new task on the person, and the Calendar shows it on its Due day", () => {
+        render(<Taskbook organizationId={id} />);
+        const oliver = document.querySelectorAll<HTMLElement>(".taskbook-card")[1];
+        act(() => { fireEvent.click(within(oliver).getByText("+ Add Task")); });
+        const boxes = within(oliver).getAllByLabelText(/^Oliver Grant task \d+ title/).filter(box => (box as HTMLInputElement).value === "");
+        expect(boxes).toHaveLength(1);
+        act(() => { fireEvent.change(boxes[0], { target: { value: "Order the spring yarn" } }); });
+        OrganizationService.flushPendingWrites();
+        const saved = taskbookPeople(id).find(person => person.name === "Oliver Grant")!.tasks;
+        expect(saved.map(task => task.name)).toContain("Order the spring yarn");
+        expect(getCalendarTasks(id).some(task => task.kind === "task" && task.name === "Oliver Grant: Order the spring yarn")).toBe(true);
+    });
+
+    it("ticks a task Done, and the funnel can leave the done ones out", () => {
+        render(<Taskbook organizationId={id} />);
+        const maya = document.querySelector<HTMLElement>(".taskbook-card")!;
+        const ticks = within(maya).getAllByRole("checkbox", { name: "Done" });
+        expect(ticks.map(tick => (tick as HTMLInputElement).checked)).toEqual([true, false, false]);
+        act(() => { fireEvent.click(ticks[1]); });
+        expect(taskbookPeople(id)[0].tasks.find(task => task.id === "task-maya-chelsea-2027")?.done).toBe(true);
+    });
+
+    it("reads the people where their rows always were: the founders' own card values", () => {
+        const people = taskbookPeople(id);
+        expect(people.map(person => [person.name, person.group, person.leave.length])).toEqual([["Maya Chen", "Founder", 6], ["Oliver Grant", "Founder", 6]]);
+    });
+});

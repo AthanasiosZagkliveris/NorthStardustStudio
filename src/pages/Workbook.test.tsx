@@ -238,7 +238,7 @@ describe("the Workbook, a whole page (owner, 2026-11-09)", () => {
         openFrom("/assistant");
         const tabs = within(screen.getByRole("navigation", { name: "Go to a section" })).getAllByRole("button").map(tab => tab.getAttribute("aria-label") ?? tab.textContent).filter(name => name !== "Back");
         // (The References are the Handbook's alone: owner, 2026-11-22.)
-        expect(tabs).toEqual(["Business Documents", "Financial Documents", "Review", "Glossary", "Card Notes"]);
+        expect(tabs).toEqual(["Business Documents", "Financial Documents", "Review", "Taskbook", "Glossary", "Card Notes"]);
         expect(screen.getByRole("heading", { name: /^Business Documents/ })).toBeTruthy();
         act(() => { fireEvent.click(railTab("Card Notes")); });
         expect(screen.getByText(/^No card notes yet/)).toBeTruthy();
