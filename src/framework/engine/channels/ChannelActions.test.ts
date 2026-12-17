@@ -70,12 +70,12 @@ describe("a Segment's shared channel actions", () => {
         expect(shared.actions.length).toBeGreaterThan(0);
     });
 
-    test("the Lumen example shares its one repeated action between the studio and the markets", () => {
+    test("the Lumen example shares its one repeated action between the studio and the fair", () => {
         const example = JSON.parse(lumenText) as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> };
         const engagement = asBusinessEngagementValue(example.systems["3"].responses.find(response => response.sectionNumber === 2)?.value);
         const retail = engagement.segments.find(entry => entry.segmentId === "segment-8lu427u5")!;
         const touch = retail.actions.find(action => action.text === "Let visitors touch the cloth and try the loom")!;
-        expect(retail.channels.filter(channel => channel.actionIds.evaluation?.includes(touch.id)).map(channel => channel.name)).toEqual(["Studio / Shop", "Market / Pop-up"]);
+        expect(retail.channels.filter(channel => channel.actionIds.evaluation?.includes(touch.id)).map(channel => channel.name)).toEqual(["Studio / Shop", "Trade Fair / Exhibition"]);
         // Read as texts, row by row, as before: once in each row.
         expect(retail.channels.filter(channel => channel.actions.evaluation?.includes(touch.text))).toHaveLength(2);
     });

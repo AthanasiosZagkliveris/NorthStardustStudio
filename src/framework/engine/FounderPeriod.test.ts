@@ -271,6 +271,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-16, Per follows Charged (U1, U2): Subscription and Licence read as Client, so Quillfield's competitor range reads "per client a year" (words only).
     2026-12-16, Lumen's floor looms hold 12 pieces at once (4 on each warp), not 3: the equipment allows about 26 a month against 22, so the Plan's verdict no
     longer names the looms (words only).
+    2026-12-17, Lumen rebuilt as the owner shaped it (01:43 UTC: "lets do the changes on the example"): two founders, Maya and Oliver, a couple, £1,500 a month
+    each; throws only, in three sizes priced by the square metre (8 hours and £42.50 of yarn a m²), and a needle-weaving workshop every Saturday at £62.50;
+    two second-hand looms, the Trade Collection, Bespoke Commissions, the markets, the angel, Kickstarter and the Motif licence gone. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

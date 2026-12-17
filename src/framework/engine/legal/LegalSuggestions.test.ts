@@ -77,8 +77,16 @@ describe("the legal suggestions", () => {
     });
 
 
-    test("suggest the music licence where Lumen's Market / Pop-up channel holds public gatherings, with no question (GB18)", () => {
-        expect(legal("Lumen").some(item => item.text.includes("TheMusicLicence (PPL PRS)"))).toBe(true);
+    test("suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)", () => {
+        // (Lumen sells at its studio, a fair and online: no gathering of its own, so no licence.)
+        const music = (sessions: Record<number, InterviewSession | null>) => reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2026-11-20T12:00:00") })
+            .some(item => item.text.includes("TheMusicLicence (PPL PRS)"));
+        expect(music(load("Lumen"))).toBe(false);
+        // (The same studio with a market stall: the licence is suggested.)
+        const saved = JSON.parse(lumenText) as { systems: Record<string, { responses: { sectionNumber: number; value: { segments: { channels: unknown[] }[] } }[] }> };
+        const engagement = saved.systems["3"].responses.find(response => response.sectionNumber === 2)!.value;
+        engagement.segments[0].channels.push({ id: "market", category: "In Person", name: "Market / Pop-up", offerings: [], stages: ["purchase"], actionIds: {}, actions: {} });
+        expect(music(Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(saved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])))).toBe(true);
     });
 
 });

@@ -231,7 +231,7 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
         ...f.outlook.streams.map(entry => {
             const name = offeringName(f.foundationValue, entry.stream.offeringId) || "Revenue stream";
             const segment = f.segments.find(candidate => candidate.offerings.some(offering => offering.id === entry.stream.offeringId));
-            const price = priceText(entry.stream, format);
+            const price = priceText(entry.stream, f.formatPrice);
             const recurring = entry.stream.frequency === "monthly" || entry.stream.frequency === "quarterly" || entry.stream.frequency === "annually";
             return withBrackets(name, segment?.name.trim() ?? "") + ": " + (price || "price not set") + ", " + (recurring ? "recurring" : "one-time");
         }),

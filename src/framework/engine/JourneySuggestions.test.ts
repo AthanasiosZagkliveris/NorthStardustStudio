@@ -46,7 +46,7 @@ describe("the channels the Foundation suggests, stage by stage", () => {
 
     test("Lumen & Loom's London Homemakers: social media, communities and events from the Profiles; card and wallet from how they pay", () => {
         const list = journeySuggestions(lumen.foundation.segments[0]);
-        expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "Social Media › Pinterest", "Community › Facebook Group", "In Person › Market / Pop-up", "In Person › Workshop / Class"]));
+        expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "Social Media › Pinterest", "Community › Facebook Group", "In Person › Trade Fair / Exhibition", "In Person › Workshop / Class"]));
         expect(named(list, "purchase")).toEqual(["Website › Online Store", "Direct Payment › Card", "Direct Payment › Payment Link", "Website › Booking / Registration Page"]);
         // A physical item: shipped (Physical Delivery); its free sample, and the workshops' taster (D1, 2026-11-16).
         expect(named(list, "delivery")).toContain("Physical Delivery");

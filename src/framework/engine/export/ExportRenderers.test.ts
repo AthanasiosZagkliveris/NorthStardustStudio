@@ -42,16 +42,16 @@ describe("exporting the Foundation capability", () => {
 
     test("the custom pages carry their answers", () => {
         expect(outputs.identity).toContain("Lumen & Loom Studio Ltd");
-        expect(outputs.identity).toMatch(/Maya Chen \| 40/);
+        expect(outputs.identity).toMatch(/Maya Chen \| 50/);
         expect(outputs.brand).toContain("Loom Indigo");
         expect(outputs.brand).toContain("herringbone-throw.png");
         expect(outputs.business).toContain("Segment 1: London Homemakers");
         expect(outputs.business).toContain("1. Customer Channel");
-        expect(outputs.business).toContain("8-shaft floor looms");
-        expect(outputs.business).toContain("Total Funding Need: £57,705");
+        expect(outputs.business).toContain("Second-hand floor looms");
+        expect(outputs.business).toContain("Total Funding Need: £31,302");
         expect(outputs.business).toContain("Break-even revenue");
         expect(outputs.strategy).toContain("Financial Resilience");
-        expect(outputs.strategy).toContain("2.1.1 Launch the Trade Collection");
+        expect(outputs.strategy).toContain("2.1.1 Launch the catalogue");
         expect(outputs.strategy).toContain("Goals & Objectives · Apr 2025 – Mar 2028");
         expect(outputs.identity).toContain("Formation Date: 2 March 2025");
     });

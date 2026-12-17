@@ -307,9 +307,8 @@ describe("a revenue stream's Per starts from the Offering's terms and form", () 
     };
 
     it("says what one sale is, as Lumen's own streams say it", () => {
-        expect(unitOf("Homeware Collection")).toBe("Product");
-        expect(unitOf("Weaving Workshops")).toBe("Participant");
-        expect(unitOf("Bespoke Commissions")).toBe("Project");
+        expect(unitOf("Handwoven Throws")).toBe("Product");
+        expect(unitOf("Needle Weaving Workshops")).toBe("Participant");
     });
 
 });

@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,672 tests in 262 files.**
+**2,671 tests in 262 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,110 | 116 |
 | [Business rules](#business-rules-every-test) | 1,079 | 90 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 178 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -561,7 +561,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the cash to break even, the Total Funding Need, with the month the cash stops falling
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
 - **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
-  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)
+  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's throws typed at £100)
 - **the Revenue Streams dialog carries the whole of the revenue (A3 and A4, approved 2026-12-15; Questions 20 s20)** (1)
   - gives the revenue a month, break even, break even with a fair pay and each stream's share
 
@@ -2106,7 +2106,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,681
+  - the gap is found: $10,700 in hand against $26,547
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -2833,7 +2833,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £307 before, £7,717 with the costs at the opening)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £307 before, £6,128 with the costs at the opening)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -2924,7 +2924,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a new line makes an action; typing edits it
   - an action chosen in another row is the same action, and editing it edits it everywhere
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
-  - the Lumen example shares its one repeated action between the studio and the markets
+  - the Lumen example shares its one repeated action between the studio and the fair
 
 #### ChannelResources.test.ts (19)
 
@@ -2951,7 +2951,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **one card a payment service for the Organisation (owner, 2026-11-15 16:43)** (1)
   - a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link
 - **a customer source's channels' running cost a month** (1)
-  - Lumen's Homeware Visitors: each card once, a month, one-time and per-sale costs left out
+  - Lumen's throws Visitors: each card once, a month, one-time and per-sale costs left out
 
 #### ChannelResourceTable.test.ts (11)
 
@@ -3622,7 +3622,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
-  - suggest the music licence where Lumen's Market / Pop-up channel holds public gatherings, with no question (GB18)
+  - suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)
 
 #### PublicHolidays.test.ts (17)
 
@@ -3692,7 +3692,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 179 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 178 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -3764,13 +3764,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the symbols (System, Resource, Capability)** (1)
   - choose one drawing at every width: ranges from one width to the next, no gap
 
-### src/data/examples/ (1 file, 2 tests)
+### src/data/examples/ (1 file, 4 tests)
 
-#### examplesFollowAppOptions.test.ts (2)
+#### examplesFollowAppOptions.test.ts (4)
 
-- **the examples follow the app's options** (2)
+- **the examples follow the app's options** (4)
   - lumen-and-loom-studio.json records only the journey stages a channel's category usually takes
   - quillfield-automation-llc.json records only the journey stages a channel's category usually takes
+  - lumen-and-loom-studio.json files every Offering resource card in a group of its category
+  - quillfield-automation-llc.json files every Offering resource card in a group of its category
 
 ### src/hooks/ (3 files, 6 tests)
 
@@ -3792,7 +3794,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 127 tests)
+### src/services/ (14 files, 124 tests)
 
 #### AppInstallService.test.ts (5)
 
@@ -3841,7 +3843,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names each example file by its own id and name
   - knows an example by its id, or a copy by its name, and the founder's own Organisation as none
 
-#### examples.test.ts (50)
+#### examples.test.ts (47)
 
 - **the examples are complete** (8)
   - **the example Lumen & Loom Studio** (1)
@@ -3888,18 +3890,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - replaces the copy that has the example's id, keeping its name and creation time
     - replaces an imported copy too (a new id, the example's name)
     - brings back no example that is not among the saved ones
-- **the examples answer the Segment's questions** (19)
-  - **the example Lumen & Loom Studio** (10)
+- **the examples answer the Segment's questions** (16)
+  - **the example Lumen & Loom Studio** (7)
     - keeps its Positioning answers at the manage stage
     - keeps its Positioning answers at the grow stage
     - answers every question asked of London Homemakers, and nothing else
-    - answers every question asked of Designers & Boutique Hotels, and nothing else
     - answers the Profile The Considered Nester with answers that stand against its Segment
     - answers the Profile The Hands-On Hobby Learner with answers that stand against its Segment
-    - answers the Profile The Eco Interior Designer with answers that stand against its Segment
     - keeps the notes of The Considered Nester to what its choices do not say
     - keeps the notes of The Hands-On Hobby Learner to what its choices do not say
-    - keeps the notes of The Eco Interior Designer to what its choices do not say
   - **the example Quillfield Automation LLC** (9)
     - keeps its Positioning answers at the plan stage
     - keeps its Positioning answers at the launch stage

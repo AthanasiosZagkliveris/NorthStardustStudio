@@ -192,7 +192,7 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
         openTile("Costs");
         // (A tile for each Offering (owner, 2026-11-22): its number and name and its full cost; its price and margin are its Revenue Stream's (A5).)
         const tiles = [...document.querySelectorAll<HTMLElement>(".financial-offering-costs button[aria-label^='Offering ']")];
-        expect(tiles.map(tile => tile.getAttribute("aria-label")?.split(",")[0])).toEqual(["Offering 1: Homeware Collection", "Offering 2: Weaving Workshops", "Offering 3: Bespoke Commissions", "Offering 4: Trade Collection"]);
+        expect(tiles.map(tile => tile.getAttribute("aria-label")?.split(",")[0])).toEqual(["Offering 1: Handwoven Throws", "Offering 2: Needle Weaving Workshops"]);
         expect(tiles[0].textContent).toMatch(/Full cost £/);
         expect(tiles[0].textContent).not.toMatch(/Price|Margin/);
         // (Pressed, its card floats with the figures of one sale.)
@@ -200,7 +200,7 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
         // (Its name carries the Offering's "i" since 2026-12-15, so the name is read from the card's text.)
         const body = await waitFor(() => {
             const shown = document.querySelector<HTMLElement>(".floating-card-body");
-            expect(shown?.textContent).toContain("Homeware Collection");
+            expect(shown?.textContent).toContain("Handwoven Throws");
             return shown!;
         });
         // (What one sale costs as a sum in words (Interface 9 s5; Design 2 s16, "Reading for everyone"): one step a line, no sign, one result; no price (A5).)
@@ -337,7 +337,7 @@ describe("Costs by group (Questions 20, s1)", () => {
 
 describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)", () => {
 
-    it("raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware typed at £100)", async () => {
+    it("raises a price left under its full cost by a cost to that cost, by itself (Lumen's throws typed at £100)", async () => {
         const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
         const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
         const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
@@ -361,9 +361,8 @@ describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Ques
         );
         const raised = asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-lky54am1");
         expect(Number(raised?.price)).toBeGreaterThan(100);
-        // (A price at its full cost stands: the Trade Collection's £170, raised over it when the founders' hours became the hours their work takes (Questions 19
-        // s4.19), is not written again.)
-        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("170");
+        // (A price over its full cost stands: the workshops' £62.50 a place is not written again.)
+        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-2bibg9vb")?.price).toBe("62.50");
     });
 });
 
