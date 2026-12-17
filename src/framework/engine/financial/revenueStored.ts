@@ -11,8 +11,31 @@ import { asList, asMonth, oneOf } from "./period.ts";
 
 export const REVENUE_UNITS = [
     "Product", "Project", "Session", "Participant", "Hour", "Day",
-    "Client", "Licence", "Subscription", "User", "Order", "Other"
+    "Client", "User", "Order", "Other"
 ] as const;
+
+/**
+ * PER FOLLOWS CHARGED (the merged time and cost plan's U1 and U2, owner's go 2026-12-16 11:00 UTC+2, "Do what is the best"): only the units a price can be per
+ * for the way it is charged; with Charged not chosen, all of them. Subscription and Licence are gone: a recurring price is per Client or per User, and the
+ * charge itself says it is paid every month, quarter or year.
+ */
+export function revenueUnitsFor(charge: string): readonly string[] {
+    if (charge === "per-sale") {
+        return ["Product", "Order", "Session", "Participant", "Hour", "Day", "Other"];
+    }
+    if (charge === "per-project") {
+        return ["Project", "Day", "Hour", "Other"];
+    }
+    if (charge === "monthly" || charge === "quarterly" || charge === "annually") {
+        return ["Client", "User", "Other"];
+    }
+    return REVENUE_UNITS;
+}
+
+/** An earlier answer's unit as asked now: a Subscription or a Licence is per Client (U2). */
+export function asRevenueUnit(saved: string): string {
+    return saved === "Subscription" || saved === "Licence" ? "Client" : saved;
+}
 
 /**
  * How a stream is charged: the one question that used to be two
@@ -212,7 +235,7 @@ export function asFinancialSustainabilityValue(value: unknown): FinancialSustain
                 model: asText(row.model),
                 modelOther: asText(row.modelOther),
                 price: asText(row.price),
-                unit: asText(row.unit),
+                unit: asRevenueUnit(asText(row.unit)),
                 unitOther: asText(row.unitOther),
                 frequency: asCharge(asText(row.frequency)),
                 volume: asText(row.volume),

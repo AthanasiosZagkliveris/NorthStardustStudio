@@ -204,6 +204,9 @@
     color: inherit;
 
     font: inherit;
+    /* (Words as typed, not capitals: no button tracking of its own (Design 2 s6, "Tracking follows weight"; owner's screenshot 2026-12-16 15:14 UTC). Check
+       `button-words-tracking`.) */
+    --rest-tracking: 0em;
     letter-spacing: inherit;
     text-align: left;
     text-overflow: ellipsis;

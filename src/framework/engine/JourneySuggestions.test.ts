@@ -469,6 +469,17 @@ describe("sources by route to a sale", () => {
         expect(made.sources.map(source => source.type)).toEqual(["marketplace", "repeat"]);
         expect(withAnswerSources(undefined, kept, "item", [store], true)!.sources.map(source => source.type)).toEqual(["marketplace"]);
     });
+    test("Repeat customers list the Support & Follow Up channels that serve the Offering, a referral one left out, and a saved one takes them", () => {
+        const kept = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o17: ["repairs"] } }] };
+        const news = { ...insta, id: "news", category: "Email", name: "Newsletter", stages: ["support"] };
+        const shares = { ...friend, id: "shares", stages: ["support"] };
+        const made = withAnswerSources(undefined, kept, "item", [store, news, shares], false)!;
+        expect(made.sources.map(source => [source.type, source.group, source.channelIds])).toEqual([["marketplace", "Visitors", ["store"]], ["repeat", "Repeat customers", ["news"]]]);
+        const saved = { ...createDemand(), sources: [...made.sources.filter(source => source.type !== "repeat"), { ...createDemandSource("repeat"), id: "mine", inputs: { again: "25", often: "annually" } }] };
+        const again = withAnswerSources(saved, kept, "item", [store, news, shares], false)!;
+        expect(again.sources.map(source => [source.id, source.group, source.channelIds, source.inputs.again])).toContainEqual(["mine", "Repeat customers", ["news"], "25"]);
+        expect(withAnswerSources(again, kept, "item", [store, news, shares], false)).toBe(again);
+    });
 });
 
 describe("both examples hold their sources as the rules make them", () => {
