@@ -222,9 +222,10 @@
 /* ==========================================================
    NUMBERS ON THE RIGHT: a numeric input of page 3 (Qty, Price, Deposit, Salary, the hours, a delivery person's hours; any inputmode decimal / numeric or
    type number) right-aligns its value with 12px of padding on that side; a text input is untouched. (Page 3 only: to make it app-wide, drop the
-   scope.)
+   scope.) A percent beside its sign is not one of them: its cell keeps the sign's room (08-card-costs-and-payment-plans.css), also where no card scope
+   restates it -- a Revenue Stream's price options (2026-12-16, Lumen's Weaving Workshops: "90" ran under its "%"; layout check "percent-clear-of-sign").
 ========================================================== */
-:is(.answer-columns, .section-tile-overlay).business-capability input.interview-input:is([inputmode="decimal"], [inputmode="numeric"], [type="number"]) {
+:is(.answer-columns, .section-tile-overlay).business-capability input.interview-input:is([inputmode="decimal"], [inputmode="numeric"], [type="number"]):where(:not(.business-capability-plan-percent-cell > *)) {
 
     padding-right: 12px;
 

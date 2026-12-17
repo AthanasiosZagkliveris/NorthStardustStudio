@@ -73,6 +73,7 @@ describe("business documents", () => {
         expect(md).toContain("### Revenue");
         expect(md).toContain("Lumen & Loom Studio Ltd, a private company limited by shares, based in London, United Kingdom, was founded by");
         expect(md).toContain("is seeking £27,000 of additional funding towards a funding gap of £17,449");
+        expect(md).toContain("is seeking £27,000 of additional funding towards a funding gap of £12,027");
     });
 
     test("the financial forecast adds up, month by month and by year", () => {
