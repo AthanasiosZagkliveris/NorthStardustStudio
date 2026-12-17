@@ -278,6 +278,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         asFinancialSustainabilityValue(business.responseOf?.(AnswerType.FinancialSustainability)),
         asBusinessEngagementValue(business.responseOf?.(AnswerType.BusinessEngagement)).demand,
         business.responseOf?.(AnswerType.BusinessFoundation),
+        sessions.globalSettings === undefined ? "" : asGlobalSettings(sessions.globalSettings).openingDate,
         legalEntity.organisation
     );
     // Where the owners take drawings rather than a salary, as the

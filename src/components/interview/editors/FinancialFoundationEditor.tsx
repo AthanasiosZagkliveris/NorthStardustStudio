@@ -150,6 +150,7 @@ export default function FinancialFoundationEditor({
         asFinancialSustainabilityValue(sustainabilityValue),
         asBusinessEngagementValue(engagementValue).demand,
         foundation,
+        openingDate,
         legalEntity.organisation
     );
 

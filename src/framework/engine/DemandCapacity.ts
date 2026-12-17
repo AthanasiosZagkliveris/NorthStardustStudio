@@ -217,6 +217,7 @@ export function demandFieldShown(type: string, field: { key: string; help: strin
 
 /** O2's answers of an Offering not ready to sell (owner, 2026-11-17), and the note each gives on its Demand card. */
 export const NOT_READY_NOTES: Readonly<Record<string, string>> = {
+    almost: "This Offering is almost ready. Its sales start once it is ready.",
     idea: "This Offering is still an idea. Its sales start once it is ready.",
     building: "This Offering is still being built. Its sales start once it is ready."
 };
