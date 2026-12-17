@@ -1235,7 +1235,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
     }
 
-        .business-capability-resource-rows > .business-capability-resource-row > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+        .business-capability-resource-rows > .business-capability-resource-row > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units, .business-capability-row-spacer-hours)) {
 
         margin-left: 0;
 

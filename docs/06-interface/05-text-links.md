@@ -24,8 +24,8 @@ The walk opens every page of the four systems, every master tile and the first t
 
 | Where | Link (text) | Kind | Colour | Weight |
 |---|---|---|---|---|
-| Business System / Financials / tile Costs | Brooklyn coworking | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
-| Business System / Financials / tile Costs | Accountant (CPA) | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
+| Business System / Financials / tile Costs | Coworking desk | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
+| Business System / Financials / tile Costs | Accountant | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
 | Business System / Financials / tile Costs | Tech E&O and cyber insurance | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
 | Business System / Financials / tile Funding | 1. Identity System → Definition & Purpose → Founders & Owner | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
 | Business System / Financials / tile Funding / card 1 | Show repayment schedule | `text-link.business-engagement-link` | rgb(71, 55, 98) | 400 |
@@ -38,9 +38,9 @@ The walk opens every page of the four systems, every master tile and the first t
 | Business System / Foundation & Engagement / tile Sales Forecast / card 1 | Sales Forecast | `text-link.dialog-heading-sub.dialog-heading-crumb` | rgb(55, 84, 98) | 400 |
 | Business System / Infrastructure / tile Activities / card 1 | Activities | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(98, 55, 73) | 400 |
 | Business System / Infrastructure / tile Capacity & Delivery | Jordan Ellis | `text-link` | rgb(111, 74, 62) | 400 |
-| Business System / Infrastructure / tile Capacity & Delivery | Accountant (CPA) | `text-link` | rgb(111, 74, 62) | 400 |
+| Business System / Infrastructure / tile Capacity & Delivery | Accountant | `text-link` | rgb(111, 74, 62) | 400 |
 | Business System / Infrastructure / tile Capacity & Delivery | Lawyer | `text-link` | rgb(111, 74, 62) | 400 |
-| Business System / Infrastructure / tile Capacity & Delivery | Launch web design | `text-link` | rgb(111, 74, 62) | 400 |
+| Business System / Infrastructure / tile Capacity & Delivery | Web designer | `text-link` | rgb(111, 74, 62) | 400 |
 | Business System / Infrastructure / tile Inventory | Resource | `text-link` | rgb(98, 65, 55) | 400 |
 | Business System / Infrastructure / tile Inventory | Activity | `text-link` | rgb(98, 65, 55) | 400 |
 | Business System / Infrastructure / tile Inventory | Partner | `text-link` | rgb(98, 65, 55) | 400 |
