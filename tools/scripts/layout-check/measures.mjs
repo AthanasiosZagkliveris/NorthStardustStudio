@@ -2386,7 +2386,10 @@ export function measureFieldBandOwner() {
     const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.innerText ?? "").trim().split("\n")[0].slice(0, 28) + "\"";
     const found = [];
     for (const node of layer.querySelectorAll("*")) {
-        if (!shown(node) || node.matches(NOT_A_FIELD) || node.closest(".section-tile, button, .option-picker-list, .app-tooltip, .info-note-panel")) {
+    // (A channel card's stage table (`.business-channel-table`: its Offerings, Actions per Journey Stage and Expenses) keeps its own heads and cells, as the
+    // Customer Relationship table does (Design 2 s11, "keeps its own columns"): not a field's label or band. Seen once a channel has a lone card filling its layer,
+    // Quillfield's LinkedIn, sideways, 2026-12-17.)
+        if (!shown(node) || node.matches(NOT_A_FIELD) || node.closest(".section-tile, button, .option-picker-list, .app-tooltip, .info-note-panel, .business-channel-table")) {
             continue;
         }
         const box = node.getBoundingClientRect();
@@ -2443,7 +2446,10 @@ export function measureLabelOwner() {
     if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
         return [];
     }
-    const OWNERS = '[data-part~="label"], [data-part~="tick"], [data-part~="source-note"], [data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"], button, a, input, select, textarea, .option-picker, .section-tile, .app-tooltip, .info-note-panel';
+    // (A channel card's stage table (`.business-channel-table`: its Offerings, Actions per Journey Stage and Expenses) keeps its own heads and cells, as the
+    // Customer Relationship table does (Design 2 s11, "keeps its own columns"): not a field's label or band. Seen once a channel has a lone card filling its layer,
+    // Quillfield's LinkedIn, sideways, 2026-12-17.)
+    const OWNERS = '[data-part~="label"], [data-part~="tick"], [data-part~="source-note"], [data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"], button, a, input, select, textarea, .option-picker, .section-tile, .app-tooltip, .info-note-panel, .business-channel-table';
     /* The label's look is taken outside a finished (frozen) card: there every text, label or value, is in the one grey of everything completed
        (05-card-statuses-and-completed.css, "A FROZEN activity"), so a value would read as a label there by design. */
     const sample = [...layer.querySelectorAll('[data-part~="label"]')].find(node => shown(node) && !node.closest("[data-frozen]"));
