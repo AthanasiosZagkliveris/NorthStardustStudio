@@ -91,8 +91,9 @@ describe("the user's life stage when only one fits", () => {
 });
 
 describe("2.14: a relationship type's drafts", () => {
-    it("drafts a Purpose from the type and the Offering's answers, and an Approach from a stage's channels", () => {
-        expect(relationshipPurposeDraft("personal-assistance", "Weaving Workshops", { o16: ["oneday"] })).toBe("A person helps each customer of Weaving Workshops whenever they need it, replying within one working day.");
+    it("drafts a Purpose from the type and the Segment's Support & Communication, and an Approach from a stage's channels", () => {
+        expect(relationshipPurposeDraft("personal-assistance", "Weaving Workshops", { reply: ["oneday"] })).toBe("A person helps each customer of Weaving Workshops whenever they need it, replying within one working day.");
+        expect(relationshipPurposeDraft("self-service", "Weaving Workshops", { help: ["faq"] })).toBe("Customers of Weaving Workshops find what they need and use it on their own, with guides and how-tos.");
         expect(relationshipApproachDraft("personal-assistance", ["Instagram", "Email", "Instagram"])).toBe("A personal reply through Instagram and Email.");
         expect(relationshipApproachDraft("community", [])).toBe("");
     });

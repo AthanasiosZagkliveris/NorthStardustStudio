@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,699 tests in 266 files.**
+**2,710 tests in 266 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,129 | 119 |
-| [Business rules](#business-rules-every-test) | 1,088 | 91 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 178 | 24 |
+| [Business rules](#business-rules-every-test) | 1,093 | 91 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 184 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -372,7 +372,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)
 - **every Offering has at least one relationship type (owner, 2026-11-13 00:29)** (2)
   - gives an Offering with no answers Personal Assistance, its card with no x while it is the only type; a second type is a card of its own, with its x
-  - makes a type of each help written under O7's Other, named, as the five are (owner, 2026-11-16 19:18)
+  - makes Personal Assistance of a direct way to reach you for help, and keeps a type of the founder's own, named (owner, 2026-11-16 19:18 and 2026-12-17)
 - **a Customer Source's choices narrowed by the earlier answers (owner, 2026-11-13 13:56)** (1)
   - lists the channels serving the Offering and the source kind its channel's customers come by; All lists every one; a chosen channel fills an empty kind
 - **a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15)** (1)
@@ -2030,9 +2030,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-91 files, 1,088 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+91 files, 1,093 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 497 tests)
+### src/framework/engine/ (43 files, 499 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2062,7 +2062,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - writes a Profile's persona line, from the parts answered
 - **the Offering's readers** (2)
   - puts Local delivery first in O20 for customers working at home
-  - says the Support promise from O16, none with No set time
+  - says the Support promise from the Segment's reply time, none with No set time
 - **the Competitors' readers** (3)
   - opens the customers beyond a narrower competitor's reach (K2)
   - adds the crowded market's line to K10's i at 4 or 5
@@ -2417,7 +2417,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts how they receive it from the form, the clearest way only (O1 → O6)
   - starts how long until they have it from a digital form (O1 → O15)
   - starts the terms from the form (O1 → O3), and when they pay from the terms (O3 → O3b)
-  - starts what comes after the sale at None where no help is given (O7 → O17)
+  - starts nothing in what comes with it (O17): the help after the sale (O7) that started it is the Segment's since 2026-12-17
   - starts the help before buying from how they compare options, only where nothing else starts it (D1 → D2)
   - starts who decides to buy from the kind and size of organisation (Box 3, 1 and 2 → Box 4, 9)
 
@@ -2488,11 +2488,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (36)
+#### JourneySuggestions.test.ts (38)
 
-- **the channels the Foundation suggests, stage by stage** (5)
+- **the channels the Foundation suggests, stage by stage** (6)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
   - Lumen & Loom's London Homemakers: social media and events from the Profiles; card and wallet from how they pay
+  - where they reach you for help and how you keep in touch, once for the Segment, at Support & Follow Up (owner, 2026-12-17)
   - a Segment in one city meets its customers in person first
   - Buy Now, Pay Later at the payment link, media and reviews at the website, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50)
   - a suggestion is met once the channel exists: the same subchannel, or any channel of a category suggested alone
@@ -2500,7 +2501,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - one row for each Discover channel serving the Offering that no source of it names yet, by the channel's category
   - Contracts or tenders where the buyer decides by a formal tender, once
 - **the relationship types the answers create (owner, 2026-11-13 00:29 and 00:31)** (3)
-  - every type the answers point to, each once, with its source: the help after buying, the help wanted before, the Profiles' communities
+  - every type the answers point to, each once, with its source: where they reach you for help, the help wanted before, the Profiles' communities
   - a buyer who decides by formal tender, or a government buyer of a business Segment, creates Dedicated Support
   - an Offering's types: the answers' less those removed, then those added; never none
 - **every Offering's relationships, the one list the page and the documents read (owner, 2026-11-13)** (1)
@@ -2522,8 +2523,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - free samples, tasters or trials: one way per Offering's form, a Demo with none
   - D1 offers the ways the Segment's Offerings fit, each its channel at Evaluation; the old demo migrates to them
   - a Free Sample is hidden from its picker while no Offering is physical
-- **relationship types and Customer Sources from the answers** (2)
-  - an Other written under O7 is a named relationship type; its label is its name
+- **relationship types and Customer Sources from the answers** (3)
+  - where they reach you for help makes the types: a help centre Self-Service, the community Community, every direct way Personal Assistance (2026-12-17)
+  - an Other relationship type is named; its label is its name
   - the new categories bring prospects; every channel feeds the one first source; a removed source stays removed; a saved one takes its kind's channels
 - **one source of a kind** (1)
   - a saved source of a kind takes the kind's channels, its figures kept; two saved of a kind stay apart and none is made
@@ -2691,7 +2693,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is set for a parent of a Students / Young Adults buyer's dependent: Minors
   - is left alone when several stages fit, one is chosen, or it is not a consumer Proxy or Dual-Intent buyer
 - **2.14: a relationship type's drafts** (1)
-  - drafts a Purpose from the type and the Offering's answers, and an Approach from a stage's channels
+  - drafts a Purpose from the type and the Segment's Support & Communication, and an Approach from a stage's channels
 
 #### RemovalPatch.test.ts (6)
 
@@ -3025,7 +3027,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 170 tests)
+### src/framework/engine/choices/ (8 files, 173 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3086,7 +3088,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
 
-#### OfferingQuestions.test.ts (35)
+#### OfferingQuestions.test.ts (34)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
   - asks O1 by Type, O10 of a Service or Hybrid, O8 only when a Profile has worries
@@ -3099,7 +3101,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists what is open: values, needs by id, worries
   - counts an unwanted benefit only from O4 ticks the user saved, not from its starting ticks (owner, 2026-11-08)
 - **no question asked twice (owner, 2026-11-07: "avoid overlapping and repetition")** (1)
-  - asks the terms in O3, leaves the payment terms out of O10, and lets O7 answer the Support worry
+  - asks the terms in O3, leaves the payment terms out of O10, and lets the Segment's ways to reach it for help answer the Support worry
 - **O2, O3, O10 and O18 from the research (2026-11-08)** (6)
   - starts O2 at Yes, now while launching
   - reads a saved A membership as A subscription / membership, and keeps A project or contract first for an invoice
@@ -3108,20 +3110,19 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts O4 from Personal Service & Relationship with Personalisation and Support
   - drafts the new goals in their phrases
 - **the Offering's boxes** (3)
-  - asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, then O15 in Purchase & Delivery
+  - asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, O15, then O17 in Purchase & Delivery
   - asks O24 of a physical product only where the activity code does not say what it is; None of these stands alone (Questions 10, stage 4)
   - points O8's and O15's "i" where the other question stands now
-- **O16 and O17 held back while Planning** (2)
-  - are not asked while Planning (an empty stage too) and are from Launching; a saved answer stays readable
+- **O17 held back while Planning** (3)
+  - is not asked while Planning (an empty stage too) and is from Launching; a saved answer stays readable
+  - asks "What comes with it?" (owner, 2026-12-17), None standing alone
   - names O17's repairs option "Repairs / maintenance", its id unchanged (owner, 2026-11-09)
 - **O18 between businesses and O3's order from the settled pay** (2)
   - says on a business Segment that consumer cancellation rights do not apply, instead of the country's consumer rule
   - orders O3 by the Segment's settled pay: a stale invoice on a people Segment no longer puts A project or contract first
-- **O6 and O7 are ticks (2026-11-09: one Offering is often delivered several ways, and given several kinds of help)** (4)
-  - asks both as ticks with no limit, and reads a saved single answer as one tick
-  - lets None stand alone in O7, as in O17
-  - no longer offers It depends on the plan, but keeps a saved one shown and printed until it is unticked
-  - counts any help but None as answering the Support worry
+- **O6 is ticks (2026-11-09: one Offering is often delivered several ways)** (2)
+  - asks it as ticks with no limit, and reads a saved single answer as one tick
+  - no longer asks or prints the help after the sale (O7): the Segment's ways to reach it for help answer the Support worry (2026-12-17)
 - **O6's follow-ups** (1)
   - asks O20 when it is posted, O21 when it is sent online, O22 for a live session, and keeps Other's words while Other is ticked
 - **1.13, 2.11 and 2.13: the Offering's orders and starts** (3)
@@ -3197,7 +3198,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (42)
+#### SegmentQuestions.test.ts (46)
 
 - **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
@@ -3252,6 +3253,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked where they shop on a marketplace, which sets how they pay
   - is asked in a shop only where they buy from your own shop
   - offers no Cash online, and every way in a shop
+- **the Segment's Support & Communication** (4)
+  - asks where they reach you for help, how fast you reply and how you keep in touch, in its own box, outside the Description
+  - holds back the reply time and keeping in touch while Planning, as O16 and O23 were
+  - always offers a phone, texts, messaging apps, email and Other; the rest where the Segment's answers fit them
+  - lets Only when they get in touch stand alone
 
 #### StrategyChoices.test.ts (7)
 
@@ -3739,7 +3745,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 178 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 184 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -3841,7 +3847,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 124 tests)
+### src/services/ (14 files, 130 tests)
 
 #### AppInstallService.test.ts (5)
 
@@ -3985,7 +3991,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never resurrects a removed document from a pending write
   - parses a saved Organisation once, and again only when the stored text changes
 
-#### olderAnswers.test.ts (15)
+#### olderAnswers.test.ts (21)
 
 - **an income tax rate saved in the Global Settings** (3)
   - **moving a Global Settings income tax rate into Page 4** (3)
@@ -4011,7 +4017,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - reads "both", as the Legal Entity's reader does
     - runs once: a Segment moved or removed afterwards keeps what it is, by its id
     - keeps the mark through the reader; a new Segment the user adds has none, the one a Foundation always has is the app's
-- **a notepad saved before a field was renamed** (1)
+- **an Offering's help, reply time and keeping in touch saved before 2026-12-17** (3)
+  - gives the Segment the fastest reply, every keep-in-touch tick and the help as ways to reach it, and takes them off the Offerings
+  - keeps a Segment's own answer, and Only when they get in touch only where nothing else is ticked
+  - runs once, and adds the help's types to each Offering's relationship unless the founder removed them
+- **a notepad saved before a field was renamed** (4)
+  - **an Offering's help, reply time and keeping in touch saved before 2026-12-17** (3)
+    - gives the Segment the fastest reply, every keep-in-touch tick and the help as ways to reach it, and takes them off the Offerings
+    - keeps a Segment's own answer, and Only when they get in touch only where nothing else is ticked
+    - runs once, and adds the help's types to each Offering's relationship unless the founder removed them
   - **a notepad saved before a field was renamed** (1)
     - leads its links to the fields as they are now
 

@@ -580,6 +580,18 @@
                   ],
                   "competition": [
                     "3"
+                  ],
+                  "help": [
+                    "email",
+                    "social",
+                    "inperson"
+                  ],
+                  "reply": [
+                    "oneday"
+                  ],
+                  "keep": [
+                    "newsletter",
+                    "social"
                   ]
                 },
                 "profiles": [
@@ -1144,8 +1156,7 @@
                       "function": "Wool throws, handwoven on two floor looms from British wool, in a catalogue of set patterns.",
                       "benefit": "A throw with full provenance that lasts for decades and can be repaired.",
                       "scope": "Three sizes: lap 80 × 125 cm, single 80 × 180 cm and full 130 × 180 cm (two panels joined); single colour, stripes or several colours. Priced by the square metre: 8 hours of work and about 0.5 kg of yarn a square metre.",
-                      "delivery": "UK delivery by Royal Mail, tracked, or collection from the studio.",
-                      "support": "A woven label with the fibre and the weaver's name; a care card in every parcel; repairs for life.",
+                      "delivery": "UK delivery by Royal Mail, tracked, or collection from the studio.\nA woven label with the fibre and the weaver's name; a care card in every parcel; repairs for life.",
                       "requirements": "Hand-wash cold or dry-clean."
                     },
                     "questions": {
@@ -1166,9 +1177,6 @@
                       "o6": [
                         "shipped"
                       ],
-                      "o7": [
-                        "personal"
-                      ],
                       "o8": [
                         "whether-it-fits-their-needs"
                       ],
@@ -1182,9 +1190,6 @@
                       "o15": [
                         "weeks"
                       ],
-                      "o16": [
-                        "oneday"
-                      ],
                       "o17": [
                         "repairs"
                       ],
@@ -1193,9 +1198,6 @@
                       ],
                       "o20": [
                         "postal"
-                      ],
-                      "o23": [
-                        "newsletter"
                       ],
                       "o24": [
                         "none"
@@ -1216,8 +1218,7 @@
                       "function": "A 4-hour needle-weaving workshop on a frame loom, every Saturday at the Hackney Wick studio, for 4 to 8 people.",
                       "benefit": "Learn a real craft, relax away from screens and take home a small wall hanging on a wooden dowel.",
                       "scope": "£75 a place with VAT: the yarn, the use of a frame loom, tea and cake included. Groups welcome.",
-                      "delivery": "Booked and paid in the online shop: the money goes to the business account and the receipt comes by email; gift vouchers valid for 12 months.",
-                      "support": "Directions and what to bring before; the pattern and a discount on a throw after.",
+                      "delivery": "Booked and paid in the online shop: the money goes to the business account and the receipt comes by email; gift vouchers valid for 12 months.\nDirections and what to bring before; the pattern and a discount on a throw after.",
                       "requirements": "Ages 16+; 7 days' notice to cancel; the studio is step-free."
                     },
                     "questions": {
@@ -1238,9 +1239,6 @@
                       "o6": [
                         "inperson"
                       ],
-                      "o7": [
-                        "guides"
-                      ],
                       "o8": [
                         "how-long-it-takes-to-start",
                         "the-price-or-their-budget"
@@ -1254,18 +1252,11 @@
                       "o15": [
                         "weeks"
                       ],
-                      "o16": [
-                        "oneday"
-                      ],
                       "o17": [
-                        "updates"
+                        "none"
                       ],
                       "o18": [
                         "notice"
-                      ],
-                      "o23": [
-                        "newsletter",
-                        "social"
                       ]
                     }
                   }
@@ -1582,9 +1573,9 @@
                     "fromAnswers": true
                   },
                   {
-                    "id": "channel-lnzoom01",
-                    "category": "Online / Live",
-                    "name": "Zoom",
+                    "id": "channel-lnemail01",
+                    "category": "Email",
+                    "name": "Direct Email",
                     "links": [
                       ""
                     ],
@@ -1596,12 +1587,12 @@
                     ],
                     "actionIds": {
                       "support": [
-                        "action-channel-lnzoom01-support-1"
+                        "action-channel-lnemail01-support-1"
                       ]
                     },
                     "actions": {
                       "support": [
-                        "Offer a video call on request for a repair, a care question or a loom question after a workshop"
+                        "Answer a repair, care or workshop question by email within one working day"
                       ]
                     }
                   },
@@ -1740,8 +1731,8 @@
                     "text": "Sell throws on the stand, paid by card"
                   },
                   {
-                    "id": "action-channel-lnzoom01-support-1",
-                    "text": "Offer a video call on request for a repair, a care question or a loom question after a workshop"
+                    "id": "action-channel-lnemail01-support-1",
+                    "text": "Answer a repair, care or workshop question by email within one working day"
                   },
                   {
                     "id": "action-channel-contact01-evaluation-1",
@@ -1905,7 +1896,7 @@
                       "segment-8lu427u5-channel",
                       "channel-xrenzwzk",
                       "channel-qpjm4v72",
-                      "channel-lnzoom01"
+                      "channel-lnemail01"
                     ],
                     "fromAnswers": true
                   }

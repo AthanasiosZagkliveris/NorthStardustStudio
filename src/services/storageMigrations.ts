@@ -490,6 +490,147 @@ export function followSegmentStarts(organizationId: string): void {
 
     }
 
+type Loose = Record<string, unknown>;
+const looseOf = (value: unknown): Loose | null => value && typeof value === "object" && !Array.isArray(value) ? value as Loose : null;
+const idsOf = (value: unknown): string[] => Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [];
+
+/** How fast you reply, fastest first: the Segment keeps the fastest promise its Offerings made. */
+const REPLY_ORDER = ["sameday", "oneday", "fewdays", "none"];
+/** An Offering's help after the sale (O7) → where its customers reach you for help: a guide is a help centre, every other help an email at the least. */
+const HELP_OF_O7: Readonly<Record<string, string>> = { guides: "faq", auto: "email", personal: "email", dedicated: "email" };
+/** O7's help → the relationship type it made (kept on the Offering's relationship, so nothing the founder saw goes). */
+const TYPE_OF_O7: Readonly<Record<string, string>> = { guides: "self-service", auto: "automated-service", personal: "personal-assistance", dedicated: "dedicated-support" };
+
+/**
+ * ONE SEGMENT'S SUPPORT MOVED FROM ITS OFFERINGS (owner, 2026-12-17: "the support channels reflect the whole segment and not only the offering"): the Offerings'
+ * How fast do you reply? (O16) becomes the Segment's `reply`, the fastest; How do you keep in touch after the sale? (O23) its `keep`, every tick (Only when they get in
+ * touch only where nothing else is ticked); the help after they buy (O7) its `help` (a guide a help centre, other help an email). O7, O16 and O23 leave the Offerings,
+ * and each Offering's Support & Communication Notes join the end of its Purchase & Delivery Notes. A Segment that already answers one keeps its own answer.
+ * Returns the Segment, and each Offering's O7 as the relationship types it made, for its relationship (supportMovedToSegments).
+ */
+export function supportMovedToSegment(segment: Loose): { segment: Loose; types: Record<string, string[]> } {
+    const offerings = Array.isArray(segment.offerings) ? segment.offerings.map(looseOf).filter((entry): entry is Loose => entry !== null) : [];
+    const questions: Loose = { ...(looseOf(segment.questions) ?? {}) };
+    const answersOf = (offering: Loose) => looseOf(offering.questions) ?? {};
+    const replies = offerings.flatMap(offering => idsOf(answersOf(offering).o16)).filter(id => REPLY_ORDER.includes(id));
+    if (!("reply" in questions) && replies.length > 0) {
+        questions.reply = [REPLY_ORDER.find(id => replies.includes(id))!];
+    }
+    const kept = [...new Set(offerings.flatMap(offering => idsOf(answersOf(offering).o23)))];
+    if (!("keep" in questions) && kept.length > 0) {
+        const ticks = kept.some(id => id !== "none") ? kept.filter(id => id !== "none") : ["none"];
+        questions.keep = ticks;
+        const written = offerings.flatMap(offering => idsOf(answersOf(offering)["o23-other"]));
+        if (ticks.includes("other") && written.length > 0) {
+            questions["keep-other"] = [...new Set(written)];
+        }
+    }
+    const helped = offerings.flatMap(offering => idsOf(answersOf(offering).o7));
+    const help = [...new Set(helped.map(id => id === "other" ? "other" : HELP_OF_O7[id]).filter((id): id is string => !!id))];
+    if (!("help" in questions) && help.length > 0) {
+        questions.help = help;
+        const written = offerings.flatMap(offering => idsOf(answersOf(offering)["o7-other"]));
+        if (help.includes("other") && written.length > 0) {
+            questions["help-other"] = [...new Set(written)];
+        }
+    }
+    const types: Record<string, string[]> = {};
+    const moved = offerings.map(offering => {
+        const answers = answersOf(offering);
+        const id = typeof offering.id === "string" ? offering.id : "";
+        const made = [...idsOf(answers.o7).map(entry => TYPE_OF_O7[entry]).filter((type): type is string => !!type), ...(idsOf(answers.o7).includes("other") ? idsOf(answers["o7-other"]).flatMap(text => text.split(/[,;\n]/)).map(name => name.trim()).filter(Boolean).map(name => "other:" + name) : [])];
+        if (id && made.length > 0) {
+            types[id] = made;
+        }
+        const rest = Object.fromEntries(Object.entries(answers).filter(([key]) => !["o7", "o7-other", "o16", "o23", "o23-other"].includes(key)));
+        const description = looseOf(offering.description);
+        const notes = description && typeof description.support === "string" ? description.support.trim() : "";
+        const delivery = description && typeof description.delivery === "string" ? description.delivery.trim() : "";
+        const described = description ? Object.fromEntries(Object.entries({ ...description, ...(notes ? { delivery: delivery ? delivery + "\n" + notes : notes } : {}) }).filter(([key]) => key !== "support")) : offering.description;
+        return { ...offering, questions: rest, ...(description ? { description: described } : {}) };
+    });
+    return { segment: { ...segment, questions, offerings: moved }, types };
+}
+
+/** One Segment's relationships with the types its Offerings' O7 made added, where not there already nor removed by the founder. */
+function withMovedTypes(entry: Loose, types: Record<string, string[]>): Loose {
+    if (!Array.isArray(entry.offerings)) {
+        return entry;
+    }
+    return {
+        ...entry,
+        offerings: entry.offerings.map(item => {
+            const offering = looseOf(item);
+            const made = offering && typeof offering.offeringId === "string" ? types[offering.offeringId] ?? [] : [];
+            if (!offering || made.length === 0) {
+                return item;
+            }
+            const have = idsOf(offering.types);
+            const dismissed = idsOf(offering.dismissed);
+            return { ...offering, types: [...have, ...made.filter(type => !have.includes(type) && !dismissed.includes(type))] };
+        })
+    };
+}
+
+/**
+ * THE SUPPORT IS THE SEGMENT'S (owner, 2026-12-17): every Segment of the Business System's Foundation (Section 1) takes its Offerings' help, reply time and keeping
+ * in touch (supportMovedToSegment), and each Offering's relationship on Customer Engagement (Section 2) keeps the types its help made. A flag: it runs once.
+ */
+export function moveSupportToSegments(organizationId: string): void {
+
+        const document = OrganizationService.loadDocument(organizationId);
+
+        if (!document || document.supportMovedToSegments) {
+            return;
+        }
+
+        const stored = looseOf(document.systems[String(BUSINESS_SYSTEM_NUMBER)]);
+
+        if (stored && Array.isArray(stored.responses)) {
+            const types: Record<string, Record<string, string[]>> = {};
+            const foundationMoved = stored.responses.map(entry => {
+                const response = looseOf(entry);
+                const value = response && response.sectionNumber === 1 ? looseOf(response.value) : null;
+                if (!response || !value || !Array.isArray(value.segments)) {
+                    return entry;
+                }
+                return {
+                    ...response,
+                    value: {
+                        ...value,
+                        segments: value.segments.map(item => {
+                            const segment = looseOf(item);
+                            if (!segment) {
+                                return item;
+                            }
+                            const moved = supportMovedToSegment(segment);
+                            if (typeof segment.id === "string") {
+                                types[segment.id] = moved.types;
+                            }
+                            return moved.segment;
+                        })
+                    }
+                };
+            });
+            stored.responses = foundationMoved.map(entry => {
+                const response = looseOf(entry);
+                const value = response && response.sectionNumber === 2 ? looseOf(response.value) : null;
+                if (!response || !value || !Array.isArray(value.segments)) {
+                    return entry;
+                }
+                return { ...response, value: { ...value, segments: value.segments.map(item => {
+                    const segment = looseOf(item);
+                    return segment && typeof segment.segmentId === "string" && types[segment.segmentId] ? withMovedTypes(segment, types[segment.segmentId]) : item;
+                }) } };
+            });
+        }
+
+        document.supportMovedToSegments = true;
+
+        OrganizationService.saveDocument(document);
+
+    }
+
 /** The Identity System's Legal Entity, by its id in the saved answer: its Organisation holds Positioning's Seller and Buyer Relationship. */
 const LEGAL_ENTITY_SECTION = 3;
 

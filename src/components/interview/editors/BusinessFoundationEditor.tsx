@@ -22,7 +22,7 @@ import { segmentFrameAttributes, useCompanionTiles, useSegmentPage } from "../ti
 import { segmentMadeByIdentity } from "../../../framework/engine/businessFoundation/foundationPage.ts";
 import { competitorFaceLines, offeringFaceLines, profileFaceLines } from "../../../framework/engine/cards/CardFaces.ts";
 
-import { BusinessFoundationEditorProps, SUBSECTIONS } from "./foundation/shared.tsx";
+import { BusinessFoundationEditorProps, SUBSECTIONS, SUPPORT_SECTION_INFO, SUPPORT_SECTION_TITLE } from "./foundation/shared.tsx";
 
 import { useFoundationState } from "./foundation/useFoundationState.tsx";
 import { useFoundationSubsections } from "./foundation/useFoundationSubsections.tsx";
@@ -175,6 +175,15 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
                                 Description's Profiles are: split by the shared double rule, its title a band on the primary fill, its question in a band under it. */}
                             <DialogSectionBand title="Differentiation">
                                 {subsectionsFor(segment, index).differentiation}
+                            </DialogSectionBand>
+                        </>
+                    ) : kind === "offerings" ? (
+                        <>
+                            <CardBoxes items={boxesOf(segment, kind)} label={title} what={NOUN[kind]} add={add} autoStart={false} />
+                            {/* THE SUPPORT & COMMUNICATION (Questions 16, section 4; owner, 2026-12-17): once for the Segment, under every Offering tile and its Add, the
+                                dialog's last part, drawn as the Competitors' Differentiation: the shared double rule, its title a band, each question a band of its own. */}
+                            <DialogSectionBand title={SUPPORT_SECTION_TITLE} info={[...SUPPORT_SECTION_INFO]} fields>
+                                {subsectionsFor(segment, index).support}
                             </DialogSectionBand>
                         </>
                     ) : <CardBoxes items={boxesOf(segment, kind)} label={title} what={NOUN[kind]} add={add} autoStart={false} />)

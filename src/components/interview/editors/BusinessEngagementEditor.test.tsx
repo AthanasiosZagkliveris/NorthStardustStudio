@@ -676,12 +676,12 @@ describe("every Offering has at least one relationship type (owner, 2026-11-13 0
         expect(screen.queryAllByRole("button", { name: /Add Card|Add Relationship Type/ })).toHaveLength(0);
     });
 
-    it("makes a type of each help written under O7's Other, named, as the five are (owner, 2026-11-16 19:18)", async () => {
-        const offering = { ...createBusinessOffering(), name: "Audit", questions: { o7: ["personal", "other"], "o7-other": ["Monthly clinic"] } };
-        const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [offering] };
+    it("makes Personal Assistance of a direct way to reach you for help, and keeps a type of the founder's own, named (owner, 2026-11-16 19:18 and 2026-12-17)", async () => {
+        const offering = { ...createBusinessOffering(), name: "Audit" };
+        const segment = { ...createBusinessCustomerSegment([]), name: "Firms", questions: { help: ["email"] }, offerings: [offering] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
         const site = { ...createBusinessChannel(), category: "Website", name: "Main Website", stages: ["discovery"] };
-        const engagement = { ...asBusinessEngagementValue(undefined), segments: [{ ...createBusinessSegmentEngagement(segment.id), channels: [site] }] };
+        const engagement = { ...asBusinessEngagementValue(undefined), segments: [{ ...createBusinessSegmentEngagement(segment.id), channels: [site], offerings: [{ offeringId: offering.id, types: ["other:Monthly clinic"], typeDetail: {} }] }] };
         function Harness() {
             const [value, setValue] = useState<unknown>(engagement);
             return <BusinessEngagementEditor value={value} onChange={setValue} foundation={foundation} asTiles />;

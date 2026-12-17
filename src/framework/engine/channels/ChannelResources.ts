@@ -374,7 +374,7 @@ interface ChannelCostTemplate {
 }
 
 export const CHANNEL_COST_TEMPLATES: readonly ChannelCostTemplate[] = [
-    { id: "T1", categories: ["website","email","online-live","community","marketplace","file-delivery","social-media"], label: "Platform or tool subscription", kind: "resource", category: "digital", group: "sales-delivery-tools", frequency: "monthly" },
+    { id: "T1", categories: ["website","email","phone-messaging","online-live","community","marketplace","file-delivery","social-media"], label: "Platform or tool subscription", kind: "resource", category: "digital", group: "sales-delivery-tools", frequency: "monthly" },
     { id: "T2", categories: ["website","direct-payment","in-person","online-live"], label: "Payment processing fees", kind: "supplier", category: "suppliers", group: "platforms-payments", frequency: "percent-revenue" },
     { id: "T3", categories: ["marketplace","retail-wholesale"], label: "Marketplace fees and commission", kind: "supplier", category: "suppliers", group: "platforms-payments", frequency: "percent-revenue" },
     { id: "T4", categories: ["social-media","website","community","marketplace","referral-affiliates","advertising"], label: "Ads and influencers", kind: "supplier", category: "suppliers", group: "agencies-influencers", frequency: "per-project" },

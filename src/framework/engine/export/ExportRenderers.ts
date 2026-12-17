@@ -506,7 +506,7 @@ const COMPETITOR_FIELDS: [string, string][] = [
 ];
 const OFFERING_FIELDS: [string, string][] = [
     ["function", "Function"], ["benefit", "Customer Benefit"], ["scope", "Content & Scope"],
-    ["delivery", "Purchase & Delivery"], ["support", "Support & Communication"], ["requirements", "Requirements & Conditions"]
+    ["delivery", "Purchase & Delivery"], ["requirements", "Requirements & Conditions"]
 ];
 
 function describe(description: Record<string, string>, fields: [string, string][]): ExportBlock[] {

@@ -277,6 +277,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-17, Lumen's costs and channels cleaned up (owner, 06:20-07:28 UTC): Domain, Cloud backup, Xero (the accountant's fee includes the software), the
     workshop teaching pay (the founders' salaries cover it), the booking app (Shopify takes the bookings) and SumUp (Shopify POS) gone; one Yarn card; only the
     channels the studio uses. Quillfield's duplicate channels (Contact Page, Demo) and X gone. WRITE_GOLDEN=all: written again.
+    2026-12-17, the Segment's Support & Communication (owner, 15:42 UTC: "Start working on it"): each Offering's help after the sale (O7), reply time (O16) and
+    keeping in touch (O23) are asked once for the Segment, and "What comes after the sale?" is "What comes with it?". No figure moved. WRITE_GOLDEN=1: the words written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

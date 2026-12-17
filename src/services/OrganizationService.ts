@@ -101,6 +101,8 @@ export interface OrganizationDocument {
     segmentStartsFollow?: boolean;
     /** Set once the Segments the app made from the Identity System's answers carry madeBy "identity" (storageMigrations.markIdentitySegments). */
     identitySegmentsMarked?: boolean;
+    /** Set once each Segment holds its Offerings' help, reply time and keeping in touch, its Support & Communication (storageMigrations.moveSupportToSegments). */
+    supportMovedToSegments?: boolean;
     /**
      * What was answered on those nine pages, set aside rather than
      * deleted: out of the Business System's own responses, so a page

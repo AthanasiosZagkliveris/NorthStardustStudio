@@ -12,7 +12,9 @@ import { businessSegmentFunctionalItems } from "../answers/AnswerBusinessFoundat
 import { onlyPlanning } from "../BusinessStage.ts";
 
 export type OfferingAnswers = Record<string, string[]>;
-export type OfferingQuestionId = "o1" | "o2" | "o3" | "o3t" | "o4" | "o6" | "o7" | "o8" | "o10" | "o14" | "o15" | "o16" | "o17" | "o18" | "o20" | "o21" | "o22" | "o23" | "o24";
+// (O7, O16 and O23 retired on 2026-12-17: the help, the reply time and keeping in touch are the Segment's Support & Communication, asked once in its Offerings dialog
+// (SegmentQuestions.ts, help, reply, keep). Their codes are not reused.)
+export type OfferingQuestionId = "o1" | "o2" | "o3" | "o3t" | "o4" | "o6" | "o8" | "o10" | "o14" | "o15" | "o17" | "o18" | "o20" | "o21" | "o22" | "o24";
 
 interface OfferingQuestion {
     id: OfferingQuestionId;
@@ -148,17 +150,11 @@ const MEET: readonly SegmentOption[] = [
     { id: "zoom", label: "Zoom" }, { id: "meet", label: "Google Meet" }, { id: "teams", label: "Microsoft Teams" }, { id: "stream", label: "Live stream" },
     { id: "other", label: "Other" }
 ];
-const HELP: readonly SegmentOption[] = [
-    { id: "none", label: "None" }, { id: "guides", label: "Guides & how-tos" }, { id: "auto", label: "Automatic help, such as chat or emails" },
-    { id: "personal", label: "Personal help when needed" }, { id: "dedicated", label: "A dedicated person or team" },
-    // (Owner, 2026-11-16 19:18: help of another kind, written in; each name its own relationship type on Customer Engagement.)
-    { id: "other", label: "Other" }
-];
 /**
  * Options no longer offered whose saved answer still shows (and prints) until it is unticked: O7's "It depends on the plan" (2026-11-09: O7 became ticks, so the plans' different help
  * is ticked as each kind given, and the plans themselves are O14's packages).
  */
-const OFFERING_RETIRED: Readonly<Partial<Record<OfferingQuestionId, readonly SegmentOption[]>>> = { o7: [{ id: "plan", label: "It depends on the plan" }], o21: [{ id: "link", label: "A download link" }] };
+const OFFERING_RETIRED: Readonly<Partial<Record<OfferingQuestionId, readonly SegmentOption[]>>> = { o21: [{ id: "link", label: "A download link" }] };
 /** L11 as Questions 16 lists it for O10. */
 const PROVIDE: readonly SegmentOption[] = [
     { id: "access", label: "Access to their systems or information" }, { id: "brief", label: "A clear brief" }, { id: "approval", label: "Approval within an agreed time" },
@@ -180,15 +176,6 @@ const PAY_WHEN: readonly SegmentOption[] = [
     { id: "before", label: "Before they get it" }, { id: "deposit", label: "A deposit, then the rest" }, { id: "after", label: "When it is done / delivered" },
     { id: "monthly", label: "In instalments / monthly" }, { id: "invoice", label: "On invoice terms (for example 30 days)" }
 ];
-const REPLY: readonly SegmentOption[] = [
-    { id: "sameday", label: "The same day" }, { id: "oneday", label: "Within one working day" }, { id: "fewdays", label: "Within a few days" }, { id: "none", label: "No set time" }
-];
-/* HOW THEY HEAR FROM YOU AFTER THE SALE (owner, 2026-11-16 16:31): O23, each tick its Support & Follow Up channel (JourneySuggestions.ts); "Only when they get in touch"
-   stands alone, as O7's None. */
-const KEEP_IN_TOUCH: readonly SegmentOption[] = [
-    { id: "newsletter", label: "A newsletter" }, { id: "offers", label: "Offers & launches by email" }, { id: "social", label: "Posts on social media" },
-    { id: "personal", label: "Personal messages" }, { id: "none", label: "Only when they get in touch" }, { id: "other", label: "Other" }
-];
 const AFTER_SALE: readonly SegmentOption[] = [
     { id: "guarantee", label: "Guarantee / warranty" }, { id: "repairs", label: "Repairs / maintenance" }, { id: "updates", label: "Updates" }, { id: "training", label: "Training" },
     { id: "replacements", label: "Replacements / refills" }, { id: "none", label: "None" }
@@ -199,7 +186,7 @@ const CONDITIONS: readonly SegmentOption[] = [
     // (No age limit: the legal age is O12's, derived, not ticked.)
 ];
 const WORRIES: readonly SegmentOption[] = PROFILE_QUESTIONS.find(question => question.id === "e3")?.options ?? [];
-/** The worry "Support" (after they buy) is answered by O7, the help given after the sale, not ticked again in O8 (owner, 2026-11-07: "avoid overlapping and repetition"). */
+/** The worry "Support" (after they buy) is answered by the Segment's ways to reach it for help (its Support & Communication), not ticked again in O8 (owner, 2026-11-07: "avoid overlapping and repetition"). */
 const SUPPORT_WORRY = "support-after-they-buy";
 
 /** The questions, in the order Questions 16 asks them, with the "i" each carries (what the doc's "i" says that is built). */
@@ -217,18 +204,16 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     { id: "o20", label: "How do you send it?", many: true, other: true, info: ["The way each order travels to them: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o21", label: "How do you send the files?", many: true, other: true, info: ["The way they receive the files: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o22", label: "Which tool do you meet them on?", many: true, other: true, info: ["The tool each live session runs on: each becomes a channel on Foundation & Engagement.", "Tick Other to write another."] },
-    { id: "o7", label: "What help do you give after they buy?", many: true, other: true, info: ["The help that comes with it after the sale: tick each kind you give.", "None stands alone: ticking it clears the others.", "Tick Other to write another: each becomes a relationship type on Foundation & Engagement."] },
-    { id: "o8", label: "Which of their worries does it answer?", many: true, info: ["The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.", "Support is answered by the help after they buy, in Support & Communication."] },
+    { id: "o8", label: "Which of their worries does it answer?", many: true, info: ["The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.", "Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication."] },
     { id: "o10", label: "What do your customers need to give you?", many: true, info: ["What you need from them before or during the work. The details go in the Notes.",
         "A place to work: a desk or a room for you to use. Access to their home or site: the work is done there, such as a repair or a fitting.",
         "Their time or attendance: they must take part or be there, such as at a session or a fitting."] },
     { id: "o14", label: "How is it offered?", many: true, max: 3, info: ["How it is put together for sale: one range, made to each order, packages, limited runs or extras. Counts and what is included go in the Notes.", "Based on: the product mix {marketingManagement}."] },
     { id: "o15", label: "How long until they have it?", many: false, info: ["The time from order to having it. How it reaches them is the question above."] },
-    { id: "o23", label: "How do you keep in touch after the sale?", many: true, other: true, info: ["How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.", "Only when they get in touch stands alone: ticking it clears the others.", "Tick Other to write another."] },
     // (O24, Questions 10, stage 4: what a law turns on -- food registration (GB20), a safety marking (GB16). None of these stands alone.)
     { id: "o24", label: "Is it any of these?", many: true, info: ["Each has rules of its own before it is sold.", "Food or drink: registered with the local council before trading.", "Toys, Electrical or electronic, Cosmetics, Protective equipment: a safety marking, such as UKCA or CE, and their own safety rules.", "Your activity code answers it where it says what you make."] },
-    { id: "o16", label: "How fast do you reply?", many: false, info: ["How soon your customers hear back. The channels are on the Customer Engagement page."] },
-    { id: "o17", label: "What comes after the sale?", many: true, info: ["What else comes with it after the sale; the help you give is the question above.", "None stands alone: ticking it clears the others."] },
+    // (Owner, 2026-12-17: what comes with it is part of what they buy, the last question of Purchase & Delivery.)
+    { id: "o17", label: "What comes with it?", many: true, info: ["What the customer also gets with it: a guarantee, repairs, updates, training or refills.", "None stands alone: ticking it clears the others."] },
     // O18's "i" says the cancellation rule of the Organisation's country only (offeringInfo); this is what it says with no country, or another one.
     { id: "o18", label: "Which conditions of sale apply?", many: true, info: ["The terms your customers agree to.", "Cancellation rights differ by country; check the rules where you sell.", "For an age limit, write it in the Notes."] }
 ];
@@ -289,20 +274,20 @@ export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQu
     benefit: ["o8", "o4"],
     scope: ["o14"],
     // (How they receive it and how it is sent before how long until they have it, which starts from them: 1.7, the second batch of the review; owner, 2026-11-18 00:46.)
-    delivery: ["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15"],
-    support: ["o7", "o17", "o23", "o16"],
+    // (What comes with it (O17) last: part of what they buy, now the card has no Support & Communication of its own; owner, 2026-12-17.)
+    delivery: ["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15", "o17"],
     requirements: ["o10", "o18"]
 };
 
 /**
- * A choice of ticks, where "None" stands alone (O7 and O17): ticking None clears the others, ticking another clears None. O4 keeps the order they were ticked in, so the
+ * A choice of ticks, where "None" stands alone (O17 and O24): ticking None clears the others, ticking another clears None. O4 keeps the order they were ticked in, so the
  * first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last.
  */
 export function offeringChoose(id: OfferingQuestionId, chosen: readonly string[], next: readonly string[]): string[] {
     if (id === "o4") {
         return [...chosen.filter(entry => next.includes(entry)), ...next.filter(entry => !chosen.includes(entry))];
     }
-    if (id !== "o17" && id !== "o7" && id !== "o23" && id !== "o24") {
+    if (id !== "o17" && id !== "o24") {
         return [...next];
     }
     const added = next.filter(entry => !chosen.includes(entry));
@@ -312,8 +297,8 @@ export function offeringChoose(id: OfferingQuestionId, chosen: readonly string[]
     return next.filter(entry => entry !== "none");
 }
 
-/** The questions held back while the business is only Planning (owner, 2026-11-08, P5): how fast you reply (O16) and what comes after the sale (O17); shown from Launching. */
-const OFFERING_HELD_WHILE_PLANNING: readonly OfferingQuestionId[] = ["o16", "o17", "o23"];
+/** The questions held back while the business is only Planning (owner, 2026-11-08, P5): what comes with it (O17); shown from Launching. */
+const OFFERING_HELD_WHILE_PLANNING: readonly OfferingQuestionId[] = ["o17"];
 
 /**
  * Whether a question is asked of this Offering (Questions 16, "Asked when"). A question held back while Planning (an empty stage is Planning) is not asked then, but its saved answer stays
@@ -369,7 +354,6 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         }
         case "o4": return byWeight(COMPETITOR_VALUES, context.valueWeights);
         case "o6": return RECEIVE;
-        case "o7": return HELP;
         case "o8": return byWeight(WORRIES.filter(option => option.id !== SUPPORT_WORRY && (context.worries ?? []).includes(option.id)), context.worryWeights);
         case "o10": return PROVIDE;
         case "o3t": {
@@ -380,13 +364,11 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         }
         case "o14": return OFFERED;
         case "o15": return LEAD_TIME;
-        case "o16": return REPLY;
         case "o17": return AFTER_SALE;
         case "o18": return CONDITIONS;
         case "o20": return SEND;
         case "o21": return FILES;
         case "o22": return MEET;
-        case "o23": return KEEP_IN_TOUCH;
         case "o24": return PRODUCT_KINDS.map(kind => ({ id: kind.id, label: kind.label }));
     }
 }
@@ -575,16 +557,6 @@ export function offeringShown(saved: OfferingAnswers, context: OfferingContext):
     if (!("o20" in saved) && sending && offeringAsks("o20", context, shown) && offeringOptions("o20", context).some(option => option.id === sending)) {
         shown.o20 = [sending];
     }
-    // (O7's and O23's words written in under Other stay while Other is ticked.)
-    for (const id of ["o7", "o23"] as const) {
-        if ((shown[id] ?? []).includes("other") && saved[id + "-other"]) {
-            shown[id + "-other"] = saved[id + "-other"];
-        }
-    }
-    // None of help after the sale (O7) starts None of what comes after it (O17).
-    if (!saved.o17 && shown.o7?.length === 1 && shown.o7[0] === "none") {
-        shown.o17 = ["none"];
-    }
     return shown;
 }
 
@@ -631,10 +603,13 @@ export function highestRated(profiles: readonly Record<string, string[]>[], id: 
     return best?.option;
 }
 
-/** THE SUPPORT PROMISE (O16; owner, 2026-11-17), on the Offering's relationship card (Customer Engagement): how soon customers hear back; null with No set time or no answer. */
-export function supportPromise(answers: OfferingAnswers): string | null {
+/**
+ * THE SUPPORT PROMISE (owner, 2026-11-17), on the Offering's relationship card (Customer Engagement): how soon customers hear back, the Segment's How fast do you reply?
+ * (its Support & Communication; O16 until 2026-12-17); null with No set time or no answer.
+ */
+export function supportPromise(segmentAnswers: Readonly<Record<string, string[] | undefined>>): string | null {
     const words: Record<string, string> = { sameday: "the same day", oneday: "within one working day", fewdays: "within a few days" };
-    const reply = words[answers.o16?.[0] ?? ""];
+    const reply = words[segmentAnswers.reply?.[0] ?? ""];
     return reply ? "Support promise: you reply " + reply + "." : null;
 }
 
@@ -761,7 +736,8 @@ export function valuePropositionOpenItems(segment: BusinessCustomerSegmentValue,
         }
     });
     const answered = new Set(answers.flatMap(entry => entry.o8 ?? []));
-    if (answers.some(entry => (entry.o7 ?? []).some(id => id !== "none"))) {
+    // (Support is answered by any way to reach the business for help, the Segment's Support & Communication: owner, 2026-12-17.)
+    if ((segment.questions?.help ?? []).length > 0) {
         answered.add(SUPPORT_WORRY);
     }
     const worries = [...new Set(profiles.flatMap(entry => entry.e3 ?? []))];

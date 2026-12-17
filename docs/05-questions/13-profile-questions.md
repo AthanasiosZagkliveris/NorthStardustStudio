@@ -428,14 +428,14 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
   - A quote / proposal
   - Word of mouth / referrals
   - Comparison sites
-  - A meeting / call
+  - A phone call · A video call (owner, 2026-12-17, the support channels proposal: in place of "A meeting or call"; a saved meeting or call reads as A video call, `d1Migrated`)
 - **The "i" says:**
   - How they weigh options before choosing.
   - How they pay and where they buy are the Segment's questions.
 - **Ordered (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** by A5 (see A5).
 - **Connections:**
   - *Comes from:* the Segment's path to purchase.
-  - *Read by (built):* the Evaluation channels (Questions 17): the ways to try it first their Samples & Trials subchannel, the catalogue Print & Mail › Catalogue / Brochure, each named; a sample, trial, demo or taster makes the funnel's middle step "Tried it (%)" (Questions 18); A demo or A quote starts D2's formal help. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
+  - *Read by (built):* the Evaluation channels (Questions 17): the ways to try it first their Samples & Trials subchannel, the catalogue Print & Mail › Catalogue / Brochure, each named; a sample, trial, demo or taster makes the funnel's middle step "Tried it (%)" (Questions 18); A demo or A quote starts D2's formal help; A phone call makes Phone & Messaging › Phone Call and A video call Online / Live at Evaluation, and either starts D2's personal help. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 - **Every way to try it first while no Offering says what it is** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): until an Offering of the Segment has a Type or a form (O1), all five ways are offered (`segmentTrials` gives none); then the ways its Offerings fit.
 - **Starts from where the Segment discovers** (built; owner, 2026-11-18 00:46, the review's second batch, 1.3 and 2.6): "Free samples, tasters or trials" starts the ways to try it first its Offerings fit, once every Offering says its form (O1); "Media, reviews & comparison sites" starts Online reviews / ratings; beside the start from how they decide (D1's earlier starts).
 
