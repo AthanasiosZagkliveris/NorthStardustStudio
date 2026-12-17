@@ -60,4 +60,25 @@ describe("Ready from", () => {
         expect(start("idea")).toBe("6");
         expect(start("now")).toBe("1");
     });
+    it("makes Begins a record: an Offering on sale now from the Opening Date's month, Almost ready from its Ready From", () => {
+        const page = { streams: [{ offeringId: "o", start: { month: "3", year: "2027" } }] } as never;
+        const demand = { o: { ...createDemand(), readyFrom: { month: "6", year: "2027" } } };
+        const start = (o2: string, opening = "") => (withDemand(page, demand, foundation(o2), opening) as { streams: { start: { month: string; year: string } }[] }).streams[0].start;
+        expect(start("now", "2027-01-15")).toEqual({ month: "01", year: "2027" });
+        expect(start("almost", "2027-01-15")).toEqual({ month: "6", year: "2027" });
+        expect(offeringStartsById(asBusinessFoundationValue(foundation("almost")).segments, "o").notReady).toBe("almost");
+        expect(NOT_READY_NOTES.almost).toBe("This Offering is almost ready. Its sales start once it is ready.");
+    });
+});
+
+describe("Per from the Offering's answers", () => {
+    const units = (questions: Record<string, string[]>) => offeringStartsById(asBusinessFoundationValue({
+        segments: [{ id: "s", name: "Makers", questions: {}, profiles: [], offerings: [{ id: "o", name: "Kit", category: "Product", questions }] }]
+    }).segments, "o").units;
+    it("leaves one unit where the answers say it, a choice only where they leave one", () => {
+        expect(units({ o1: ["physical"], o3: ["once"] })).toEqual(["Product"]);
+        expect(units({ o1: ["inperson"], o3: ["session"] })).toEqual(["Session", "Participant", "Hour"]);
+        expect(units({ o1: ["project"], o3: ["project"] })).toEqual(["Project", "Day", "Hour"]);
+        expect(units({ o1: ["ongoing"], o3: ["retainer"] })).toEqual(["Client"]);
+    });
 });

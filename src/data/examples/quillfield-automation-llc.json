@@ -1107,7 +1107,7 @@
                         "project"
                       ],
                       "o2": [
-                        "now"
+                        "almost"
                       ],
                       "o3": [
                         "project"
@@ -1177,7 +1177,7 @@
                         "ongoing"
                       ],
                       "o2": [
-                        "now"
+                        "almost"
                       ],
                       "o3": [
                         "retainer"
@@ -2138,7 +2138,11 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Builds follow the audits: about 2 in 5 audited firms go on to a build, so the first builds arrive a month or two after the first audits."
+                "assumptions": "Builds follow the audits: about 2 in 5 audited firms go on to a build, so the first builds arrive a month or two after the first audits.",
+                "readyFrom": {
+                  "month": "5",
+                  "year": "2027"
+                }
               },
               "offering-c2p8j6nv": {
                 "sources": [
@@ -2177,7 +2181,11 @@
                 "recurring": true,
                 "cancel": "10",
                 "channelIds": [],
-                "assumptions": "About 10% of retainer clients cancel each month, so a client stays about 10 months on average."
+                "assumptions": "About 10% of retainer clients cancel each month, so a client stays about 10 months on average.",
+                "readyFrom": {
+                  "month": "7",
+                  "year": "2027"
+                }
               }
             },
             "channelResources": [
