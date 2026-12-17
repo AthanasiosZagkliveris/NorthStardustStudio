@@ -462,11 +462,11 @@ export function suggestionCovered(suggestion: ChannelSuggestion, channels: reado
 /**
  * THE GOALS A STAGE STARTS WITH (owner, 2026-11-14 11:15: "could the options in the Goals column be automatically selected based on previous options?"), read by
  * the Get, Keep and Grow of Osterwalder and Pigneur's Customer Relationships (Business Model Generation, 2010) and the customer lifecycle: the stages before
- * the sale get the customer (Discover, Evaluation, Purchase), Delivery keeps them, and Support & Follow Up keeps them and -- where the Offering has more to
- * sell after the sale (O17: updates, training, replacements or refills, repairs or maintenance) or its customers buy out of habit -- grows them too. A start
- * only: shown ticked until the founder changes the row, whose answer is then the founder's.
+ * the sale get the customer (Discover, Evaluation, Purchase), Delivery keeps them, and Support & Follow Up keeps them and -- where its customers buy out of
+ * habit -- grows them too (until 2026-12-17 also where O17 ticked updates, training, refills or repairs, which were mostly free in the price, not sold again).
+ * A start only: shown ticked until the founder changes the row, whose answer is then the founder's.
  */
-export function startGoals(stageId: string, segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): string[] {
+export function startGoals(stageId: string, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): string[] {
     if (stageId === "discovery" || stageId === "evaluation" || stageId === "purchase") {
         return ["get"];
     }
@@ -476,10 +476,7 @@ export function startGoals(stageId: string, segment: BusinessCustomerSegmentValu
     if (stageId !== "support") {
         return [];
     }
-    const offering = segment.offerings.find(entry => entry.id === offeringId);
-    const after = offering ? effectiveOfferingAnswers(offering, segment, identity).o17 ?? [] : [];
-    const habit = (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
-    return habit || after.some(id => id === "updates" || id === "training" || id === "replacements" || id === "repairs") ? ["keep", "grow"] : ["keep"];
+    return (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit") ? ["keep", "grow"] : ["keep"];
 }
 
 /** The relationship type an Offering has when its answers point to none: a person helping the customer, the type an early-stage founder starts with. */
@@ -661,17 +658,15 @@ function referralsOwn(segment: BusinessCustomerSegmentValue, offeringId: string,
     return !sources.some(source => source.type === "crosssell") && offeringRoute(segment, offeringId, identity) !== "visit" && servingChannels(channels, offeringId).some(channel => demandSourceOf(channel.category, channel.name) === "referrals");
 }
 
-/** Repeat customers, where the answers say they come back: bought out of habit (the Segment's `path`), or kept up after the sale (O17 repairs, replacements). */
-function repeatMade(segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): boolean {
-    const offering = segment.offerings.find(entry => entry.id === offeringId);
-    const after = offering ? effectiveOfferingAnswers(offering, segment, identity).o17 ?? [] : [];
-    return (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit") || after.includes("repairs") || after.includes("replacements");
+/** Repeat customers, where the answers say they come back: bought out of habit (the Segment's `path`; O17's repairs and refills no longer count, 2026-12-17). */
+function repeatMade(segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): boolean {
+    return (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
 }
 
 /** The kinds of source the answers make for an Offering today: its first source, Referrals, Contracts and Repeat where their rules apply. */
 function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], sources: readonly { type: string }[], identity?: SegmentIdentity): string[] {
     const first = firstSourceKind(segment, offeringId, identity);
-    return [first, ...(referralsOwn(segment, offeringId, channels, sources, identity) ? ["referrals"] : []), ...(repeatMade(segment, offeringId, identity) ? ["repeat"] : [])];
+    return [first, ...(referralsOwn(segment, offeringId, channels, sources, identity) ? ["referrals"] : []), ...(repeatMade(segment, identity) ? ["repeat"] : [])];
 }
 
 /** A Discover channel's category → the Customer Source its customers come by (Questions 2, 7.5). */
@@ -727,7 +722,7 @@ export function demandSuggestions(segment: BusinessCustomerSegmentValue, offerin
     // THEIR CHANNELS (owner's screenshot 2026-12-16 16:32 UTC, a Repeat customers card asking for a Channel): the Support & Follow Up channels that serve the
     // Offering -- how the founder keeps in touch and helps after the sale --, read, never picked; a Referral channel there brings new customers, not these.
     const repeats = demand.sources.filter(source => source.type === "repeat");
-    if (repeatMade(segment, offeringId, identity) && !demand.recurring && repeats.length <= 1) {
+    if (repeatMade(segment, identity) && !demand.recurring && repeats.length <= 1) {
         const habit = (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
         const listed = repeats[0] ? [repeats[0].channelId, ...((repeats[0] as { channelIds?: readonly string[] }).channelIds ?? [])] : [];
         const back = channels.filter(channel => channel.stages.includes("support") && demandSourceOf(channel.category, channel.name) !== "referrals"

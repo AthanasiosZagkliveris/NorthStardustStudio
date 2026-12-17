@@ -156,9 +156,8 @@ describe("starts from earlier answers (a saved answer wins)", () => {
         expect(shown("access", { o3: ["once"], o3t: ["after"] })).toMatchObject({ o3: ["once"], o3t: ["after"] });
     });
 
-    it("starts nothing in what comes with it (O17): the help after the sale (O7) that started it is the Segment's since 2026-12-17", () => {
-        expect(offeringShown({ o7: ["none"] }, { type: "Service", stage: "grow" }).o17).toBeUndefined();
-        expect(offeringShown({ o17: ["updates"] }, { type: "Service", stage: "grow" }).o17).toEqual(["updates"]);
+    it("shows no answer to what comes with it (O17): the question retired on 2026-12-17", () => {
+        expect(offeringShown({ o17: ["updates"] }, { type: "Service", stage: "grow" }).o17).toBeUndefined();
     });
 
     it("starts the help before buying from how they compare options, only where nothing else starts it (D1 → D2)", () => {

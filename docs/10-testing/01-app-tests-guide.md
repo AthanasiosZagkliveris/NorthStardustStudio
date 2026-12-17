@@ -121,8 +121,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,129 | 119 |
-| [Business rules](#business-rules-every-test) | 1,094 | 91 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 184 | 24 |
+| [Business rules](#business-rules-every-test) | 1,092 | 91 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -2030,7 +2030,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-91 files, 1,094 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+91 files, 1,092 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 499 tests)
 
@@ -2417,7 +2417,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts how they receive it from the form, the clearest way only (O1 → O6)
   - starts how long until they have it from a digital form (O1 → O15)
   - starts the terms from the form (O1 → O3), and when they pay from the terms (O3 → O3b)
-  - starts nothing in what comes with it (O17): the help after the sale (O7) that started it is the Segment's since 2026-12-17
+  - shows no answer to what comes with it (O17): the question retired on 2026-12-17
   - starts the help before buying from how they compare options, only where nothing else starts it (D1 → D2)
   - starts who decides to buy from the kind and size of organisation (Box 3, 1 and 2 → Box 4, 9)
 
@@ -2511,7 +2511,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a platform, community or event written in under Other is made too, by its name (owner, 2026-11-15 16:08)
   - a removed one stays removed; added again it is back; an untouched one goes with its answer
 - **the Goals a stage starts with (owner, 2026-11-14 11:15)** (1)
-  - Get before the sale, Keep at Delivery, Keep and Grow at Support where the Offering sells more after the sale
+  - Get before the sale, Keep at Delivery, Keep and Grow at Support where its customers buy out of habit
 - **the marketplaces and shops a Segment names (owner, 2026-11-15 16:26)** (1)
   - each becomes its subchannel at Purchase: a marketplace by name, Other by the name written, a shop as its own or Retail & Wholesale
 - **the delivery channels the Offering names (O20 to O22; owner, 2026-11-15 16:26)** (1)
@@ -2541,7 +2541,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - bought by enquiry: a Sales funnel, and Referrals of its own
   - never a second first source: a held one takes the new channels, whatever its kind
   - a made source no longer made goes while untouched; one with a figure stays
-  - Repeat customers where they come back, as before
+  - Repeat customers where they buy out of habit
   - Repeat customers list the Support & Follow Up channels that serve the Offering, a referral one left out, and a saved one takes them
 - **both examples hold their sources as the rules make them** (1)
   - no made source is added or taken away, every channel that serves an Offering already brings its customers
@@ -3027,7 +3027,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 174 tests)
+### src/framework/engine/choices/ (8 files, 172 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3088,7 +3088,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
 
-#### OfferingQuestions.test.ts (34)
+#### OfferingQuestions.test.ts (32)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
   - asks O1 by Type, O10 of a Service or Hybrid, O8 only when a Profile has worries
@@ -3110,13 +3110,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts O4 from Personal Service & Relationship with Personalisation and Support
   - drafts the new goals in their phrases
 - **the Offering's boxes** (3)
-  - asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, O15, then O17 in Purchase & Delivery
+  - asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, then O15 in Purchase & Delivery
   - asks O24 of a physical product only where the activity code does not say what it is; None of these stands alone (Questions 10, stage 4)
   - points O8's and O15's "i" where the other question stands now
-- **O17 held back while Planning** (3)
-  - is not asked while Planning (an empty stage too) and is from Launching; a saved answer stays readable
-  - asks "What comes with it?" (owner, 2026-12-17), None standing alone
-  - names O17's repairs option "Repairs / maintenance", its id unchanged (owner, 2026-11-09)
+- **O17 retired** (1)
+  - is no longer a question of the Offering, at any stage
 - **O18 between businesses and O3's order from the settled pay** (2)
   - says on a business Segment that consumer cancellation rights do not apply, instead of the country's consumer rule
   - orders O3 by the Segment's settled pay: a stale invoice on a people Segment no longer puts A project or contract first
@@ -3746,7 +3744,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 184 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 186 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -3848,7 +3846,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 130 tests)
+### src/services/ (14 files, 132 tests)
 
 #### AppInstallService.test.ts (5)
 
@@ -3992,7 +3990,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never resurrects a removed document from a pending write
   - parses a saved Organisation once, and again only when the stored text changes
 
-#### olderAnswers.test.ts (21)
+#### olderAnswers.test.ts (23)
 
 - **an income tax rate saved in the Global Settings** (3)
   - **moving a Global Settings income tax rate into Page 4** (3)
@@ -4029,6 +4027,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - runs once, and adds the help's types to each Offering's relationship unless the founder removed them
   - **a notepad saved before a field was renamed** (1)
     - leads its links to the fields as they are now
+- **an Offering's What comes with it? saved before 2026-12-17** (2)
+  - adds the ticks, None left out, as one line at the end of the Notes, and takes O17 off
+  - runs once per Organisation
 
 #### OrganizationService.test.ts (7)
 

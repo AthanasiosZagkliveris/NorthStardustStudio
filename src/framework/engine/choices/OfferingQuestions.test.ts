@@ -170,13 +170,13 @@ describe("O2, O3, O10 and O18 from the research (2026-11-08)", () => {
 
 /* Phase 5, P6 and P7 (owner, 2026-11-08): the boxes in the order of the card; the codes stay. */
 describe("the Offering's boxes", () => {
-    it("asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, O15, then O17 in Purchase & Delivery", () => {
+    it("asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, then O15 in Purchase & Delivery", () => {
         expect(OFFERING_BOX_QUESTIONS.function).toEqual(["o1", "o24"]);
         expect(OFFERING_BOX_QUESTIONS.benefit).toEqual(["o8", "o4"]);
         // (Owner, 2026-11-09: O3b is a band of its own, straight after O3's.)
         // (O6 and O20 before O15, which starts from them: 1.7, the second batch of the review; owner, 2026-11-18 00:46.)
-        // (What comes with it (O17) last; the card has no Support & Communication since 2026-12-17: the Segment's, in the Offerings dialog.)
-        expect(OFFERING_BOX_QUESTIONS.delivery).toEqual(["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15", "o17"]);
+        // (What comes with it (O17) retired on 2026-12-17; the card has no Support & Communication since then: the Segment's, in the Offerings dialog.)
+        expect(OFFERING_BOX_QUESTIONS.delivery).toEqual(["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15"]);
         expect(OFFERING_BOX_QUESTIONS.support).toBeUndefined();
     });
     it("asks O24 of a physical product only where the activity code does not say what it is; None of these stands alone (Questions 10, stage 4)", () => {
@@ -194,23 +194,13 @@ describe("the Offering's boxes", () => {
     });
 });
 
-/* Phase 5, P5 (owner, 2026-11-08): O17 held back while Planning, its saved answer kept (O16 the Segment's since 2026-12-17). */
-describe("O17 held back while Planning", () => {
-    it("is not asked while Planning (an empty stage too) and is from Launching; a saved answer stays readable", () => {
-        for (const stage of ["plan", undefined]) {
-            expect(offeringAsks("o17", { type: "Service", stage })).toBe(false);
+/* Owner, 2026-12-17 ("remove it"): What comes with it? (O17) retired; its code is not reused. */
+describe("O17 retired", () => {
+    it("is no longer a question of the Offering, at any stage", () => {
+        expect(OFFERING_QUESTIONS.map(question => question.id)).not.toEqual(expect.arrayContaining(["o7", "o17"]));
+        for (const stage of ["plan", "launch", "grow"]) {
+            expect(offeringShown({ o17: ["updates"] }, { type: "Service", stage }).o17).toBeUndefined();
         }
-        expect(offeringAsks("o17", { type: "Service", stage: "launch" })).toBe(true);
-        expect(offeringShown({ o17: ["updates"] }, { type: "Service", stage: "plan" })).toEqual(expect.objectContaining({ o17: ["updates"] }));
-    });
-    it("asks \"What comes with it?\" (owner, 2026-12-17), None standing alone", () => {
-        expect(OFFERING_QUESTIONS.find(question => question.id === "o17")?.label).toBe("What comes with it?");
-        expect(OFFERING_QUESTIONS.map(question => question.id)).not.toEqual(expect.arrayContaining(["o7"]));
-        expect(offeringChoose("o17", ["repairs"], ["repairs", "none"])).toEqual(["none"]);
-        expect(offeringChoose("o17", ["none"], ["none", "guarantee"])).toEqual(["guarantee"]);
-    });
-    it("names O17's repairs option \"Repairs / maintenance\", its id unchanged (owner, 2026-11-09)", () => {
-        expect(offeringOptions("o17", { type: "Service", stage: "launch" }).find(option => option.id === "repairs")?.label).toBe("Repairs / maintenance");
     });
 });
 
@@ -262,7 +252,7 @@ describe("O6's follow-ups", () => {
         expect(offeringAsks("o20", context, { o6: ["collect"] })).toBe(false);
         expect(offeringAsks("o21", context, { o6: ["byyou"] })).toBe(true);
         expect(offeringAsks("o22", context, { o6: ["live"] })).toBe(true);
-        expect(OFFERING_BOX_QUESTIONS.delivery.slice(-5, -2)).toEqual(["o20", "o21", "o22"]);
+        expect(OFFERING_BOX_QUESTIONS.delivery.slice(-4, -1)).toEqual(["o20", "o21", "o22"]);
         const shown = offeringShown({ o1: ["physical"], o20: ["courier", "other"], "o20-other": ["Bike courier"] }, context);
         expect(shown.o6).toEqual(["shipped"]);
         expect(shown.o20).toEqual(["courier", "other"]);

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { OrganizationService } from "./OrganizationService";
-import { followSegmentStarts, markIdentitySegments, moveGlobalIncomeTax, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
+import { comesWithMovedToNotes, followSegmentStarts, markIdentitySegments, moveComesWithToNotes, moveGlobalIncomeTax, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
 import { StorageService } from "./StorageService";
 import { InterviewSession } from "../framework/interview";
 import { frameworkRegistry } from "../framework/engine/FrameworkRegistry";
@@ -417,5 +417,40 @@ describe("a notepad saved before a field was renamed", () => {
             expect(link.anchors).toEqual(["founder-a"]);
         });
 
+    });
+});
+
+/* WHAT COMES WITH IT (O17) RETIRED (owner, 2026-12-17): its ticks join each Offering's Purchase & Delivery Notes once. */
+describe("an Offering's What comes with it? saved before 2026-12-17", () => {
+    beforeEach(() => {
+        OrganizationService.flushPendingWrites();
+        localStorage.clear();
+    });
+
+    const segment = {
+        id: "s", name: "Homes",
+        offerings: [
+            { id: "a", name: "Throws", questions: { o6: ["shipped"], o17: ["guarantee", "training"] }, description: { delivery: "By post." } },
+            { id: "b", name: "Workshops", questions: { o17: ["none"] }, description: { delivery: "Booked online." } },
+            { id: "c", name: "Kits", questions: { o17: ["repairs"] } }
+        ]
+    };
+
+    it("adds the ticks, None left out, as one line at the end of the Notes, and takes O17 off", () => {
+        const offerings = comesWithMovedToNotes(segment).offerings as { questions: Record<string, string[]>; description?: Record<string, string> }[];
+        expect(offerings.map(offering => offering.questions)).toEqual([{ o6: ["shipped"] }, {}, {}]);
+        expect(offerings.map(offering => offering.description?.delivery)).toEqual(["By post.\nComes with: Guarantee / warranty; Training.", "Booked online.", "Comes with: Repairs / maintenance."]);
+    });
+
+    it("runs once per Organisation", () => {
+        const created = OrganizationService.create("Lumen");
+        const document = OrganizationService.loadDocument(created.id)!;
+        document.systems["3"] = { responses: [{ sectionNumber: 1, value: { segments: [segment] } }] };
+        OrganizationService.saveDocument(document);
+        moveComesWithToNotes(created.id);
+        const saved = OrganizationService.loadDocument(created.id)!;
+        const offerings = (saved.systems["3"] as { responses: { value: { segments: { offerings: { questions: Record<string, string[]> }[] }[] } }[] }).responses[0].value.segments[0].offerings;
+        expect(offerings.some(offering => "o17" in offering.questions)).toBe(false);
+        expect(saved.comesWithMovedToNotes).toBe(true);
     });
 });

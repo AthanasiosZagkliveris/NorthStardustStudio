@@ -9,12 +9,13 @@ import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQ
 import { PROFILE_QUESTIONS, profileRatings } from "./ProfileQuestions.ts";
 import type { BusinessCustomerSegmentValue, BusinessOfferingValue } from "../answers/AnswerBusinessFoundation.ts";
 import { businessSegmentFunctionalItems } from "../answers/AnswerBusinessFoundation.ts";
-import { onlyPlanning } from "../BusinessStage.ts";
 
 export type OfferingAnswers = Record<string, string[]>;
 // (O7, O16 and O23 retired on 2026-12-17: the help, the reply time and keeping in touch are the Segment's Support & Communication, asked once in its Offerings dialog
 // (SegmentQuestions.ts, help, reply, keep). Their codes are not reused.)
-export type OfferingQuestionId = "o1" | "o2" | "o3" | "o3t" | "o4" | "o6" | "o8" | "o10" | "o14" | "o15" | "o17" | "o18" | "o20" | "o21" | "o22" | "o24";
+// (O17, What comes with it?, retired on 2026-12-17 (owner: "remove it"): it mixed what is free in the price with what is sold later, and fed no cost. A promise goes in
+// the Offering's Notes; a plan sold after the sale is an Offering of its own (Specifications 3.3, 01-foundation.md, "What the Offering does not ask"). Its code is not reused.)
+export type OfferingQuestionId = "o1" | "o2" | "o3" | "o3t" | "o4" | "o6" | "o8" | "o10" | "o14" | "o15" | "o18" | "o20" | "o21" | "o22" | "o24";
 
 interface OfferingQuestion {
     id: OfferingQuestionId;
@@ -176,10 +177,6 @@ const PAY_WHEN: readonly SegmentOption[] = [
     { id: "before", label: "Before they get it" }, { id: "deposit", label: "A deposit, then the rest" }, { id: "after", label: "When it is done / delivered" },
     { id: "monthly", label: "In instalments / monthly" }, { id: "invoice", label: "On invoice terms (for example 30 days)" }
 ];
-const AFTER_SALE: readonly SegmentOption[] = [
-    { id: "guarantee", label: "Guarantee / warranty" }, { id: "repairs", label: "Repairs / maintenance" }, { id: "updates", label: "Updates" }, { id: "training", label: "Training" },
-    { id: "replacements", label: "Replacements / refills" }, { id: "none", label: "None" }
-];
 const CONDITIONS: readonly SegmentOption[] = [
     { id: "minimum", label: "A minimum order" }, { id: "trade", label: "Trade / account only" }, { id: "nonrefundable", label: "Non-refundable once made (unless faulty)" },
     { id: "notice", label: "Notice to cancel" }, { id: "fee", label: "A booking / cancellation fee" }
@@ -213,7 +210,6 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     // (O24, Questions 10, stage 4: what a law turns on -- food registration (GB20), a safety marking (GB16). None of these stands alone.)
     { id: "o24", label: "Is it any of these?", many: true, info: ["Each has rules of its own before it is sold.", "Food or drink: registered with the local council before trading.", "Toys, Electrical or electronic, Cosmetics, Protective equipment: a safety marking, such as UKCA or CE, and their own safety rules.", "Your activity code answers it where it says what you make."] },
     // (Owner, 2026-12-17: what comes with it is part of what they buy, the last question of Purchase & Delivery.)
-    { id: "o17", label: "What comes with it?", many: true, info: ["What the customer also gets with it: a guarantee, repairs, updates, training or refills.", "None stands alone: ticking it clears the others."] },
     // O18's "i" says the cancellation rule of the Organisation's country only (offeringInfo); this is what it says with no country, or another one.
     { id: "o18", label: "Which conditions of sale apply?", many: true, info: ["The terms your customers agree to.", "Cancellation rights differ by country; check the rules where you sell.", "For an age limit, write it in the Notes."] }
 ];
@@ -274,20 +270,19 @@ export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQu
     benefit: ["o8", "o4"],
     scope: ["o14"],
     // (How they receive it and how it is sent before how long until they have it, which starts from them: 1.7, the second batch of the review; owner, 2026-11-18 00:46.)
-    // (What comes with it (O17) last: part of what they buy, now the card has no Support & Communication of its own; owner, 2026-12-17.)
-    delivery: ["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15", "o17"],
+    delivery: ["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15"],
     requirements: ["o10", "o18"]
 };
 
 /**
- * A choice of ticks, where "None" stands alone (O17 and O24): ticking None clears the others, ticking another clears None. O4 keeps the order they were ticked in, so the
+ * A choice of ticks, where "None" stands alone (O24): ticking None clears the others, ticking another clears None. O4 keeps the order they were ticked in, so the
  * first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last.
  */
 export function offeringChoose(id: OfferingQuestionId, chosen: readonly string[], next: readonly string[]): string[] {
     if (id === "o4") {
         return [...chosen.filter(entry => next.includes(entry)), ...next.filter(entry => !chosen.includes(entry))];
     }
-    if (id !== "o17" && id !== "o24") {
+    if (id !== "o24") {
         return [...next];
     }
     const added = next.filter(entry => !chosen.includes(entry));
@@ -297,16 +292,10 @@ export function offeringChoose(id: OfferingQuestionId, chosen: readonly string[]
     return next.filter(entry => entry !== "none");
 }
 
-/** The questions held back while the business is only Planning (owner, 2026-11-08, P5): what comes with it (O17); shown from Launching. */
-const OFFERING_HELD_WHILE_PLANNING: readonly OfferingQuestionId[] = ["o17"];
-
-/**
- * Whether a question is asked of this Offering (Questions 16, "Asked when"). A question held back while Planning (an empty stage is Planning) is not asked then, but its saved answer stays
- * on the Offering (only the question answered is ever written), so it shows again from Launching.
- */
 /** O6's follow-ups and the ways of receiving each follows: posted or shipped (O20), sent online (O21), a live online session (O22). */
 const RECEIVE_FOLLOW_UPS: Readonly<Partial<Record<OfferingQuestionId, readonly string[]>>> = { o20: ["shipped"], o21: ["auto", "byyou"], o22: ["live"] };
 
+/** Whether a question is asked of this Offering (Questions 16, "Asked when"). */
 export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): boolean {
     const follows = RECEIVE_FOLLOW_UPS[id];
     if (follows) {
@@ -315,9 +304,6 @@ export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, a
             return false;
         }
         return (answers.o6 ?? []).some(option => follows.includes(option));
-    }
-    if (OFFERING_HELD_WHILE_PLANNING.includes(id) && onlyPlanning(context.stage)) {
-        return false;
     }
     switch (id) {
         case "o1": return context.type === "Product" || context.type === "Service" || context.type === "Hybrid";
@@ -364,7 +350,6 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         }
         case "o14": return OFFERED;
         case "o15": return LEAD_TIME;
-        case "o17": return AFTER_SALE;
         case "o18": return CONDITIONS;
         case "o20": return SEND;
         case "o21": return FILES;
@@ -489,14 +474,12 @@ const PAY_WHEN_START: Record<string, string> = { subscription: "monthly", retain
 
 /**
  * The answers as the card shows them: those saved, then a starting value where a question has none (Questions 16: O2 from the business stage, O4 from the
- * Segment's differentiation and the buyer's outcome saved before, O6, O15 and O3 from O1, O3b from O3, O17 from O7's None), never over an answer chosen; an answer to a question not asked, or an option not offered, is dropped.
+ * Segment's differentiation and the buyer's outcome saved before, O6, O15 and O3 from O1, O3b from O3), never over an answer chosen; an answer to a question not asked, or an option not offered, is dropped.
  */
 export function offeringShown(saved: OfferingAnswers, context: OfferingContext): OfferingAnswers {
     const shown: OfferingAnswers = {};
     for (const question of OFFERING_QUESTIONS) {
-        // (A question held back only by the stage keeps its saved answer here, so the documents still print it; the card does not ask it while Planning.)
-        const heldBack = OFFERING_HELD_WHILE_PLANNING.includes(question.id) && offeringAsks(question.id, { ...context, stage: "launch" });
-        if (!offeringAsks(question.id, context) && !heldBack) {
+        if (!offeringAsks(question.id, context)) {
             continue;
         }
         // (A retired option saved stays: OFFERING_RETIRED.)

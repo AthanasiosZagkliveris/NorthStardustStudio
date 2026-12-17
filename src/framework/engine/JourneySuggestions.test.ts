@@ -224,12 +224,13 @@ describe("the subchannels the answers make (owner, 2026-11-13 13:56)", () => {
 });
 
 describe("the Goals a stage starts with (owner, 2026-11-14 11:15)", () => {
-    test("Get before the sale, Keep at Delivery, Keep and Grow at Support where the Offering sells more after the sale", () => {
-        const segment = { ...asBusinessFoundationValue(undefined).segments[0], id: "s1", offerings: [{ ...asBusinessFoundationValue(undefined).segments[0].offerings[0], id: "o1", questions: { o17: ["training"] } }] } as never;
-        expect(["discovery", "evaluation", "purchase", "delivery"].map(stage => startGoals(stage, segment, "o1").join("+"))).toEqual(["get", "get", "get", "keep"]);
-        expect(startGoals("support", segment, "o1")).toEqual(["keep", "grow"]);
-        const plain = { ...(segment as object), offerings: [{ ...asBusinessFoundationValue(undefined).segments[0].offerings[0], id: "o1", questions: {} }] } as never;
-        expect(startGoals("support", plain, "o1")).toEqual(["keep"]);
+    test("Get before the sale, Keep at Delivery, Keep and Grow at Support where its customers buy out of habit", () => {
+        const base = asBusinessFoundationValue(undefined).segments[0];
+        const segment = { ...base, id: "s1", questions: { ...base.questions, path: ["habit"] } } as never;
+        expect(["discovery", "evaluation", "purchase", "delivery"].map(stage => startGoals(stage, segment).join("+"))).toEqual(["get", "get", "get", "keep"]);
+        expect(startGoals("support", segment)).toEqual(["keep", "grow"]);
+        const plain = { ...base, id: "s1", questions: { ...base.questions, path: [] } } as never;
+        expect(startGoals("support", plain)).toEqual(["keep"]);
     });
 });
 
@@ -344,7 +345,7 @@ describe("relationship types and Customer Sources from the answers", () => {
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };
         const board = { ...createBusinessChannel(), id: "board", category: "Other", name: "Church noticeboard", stages: ["discovery"] };
         // (Profiles who try it first -- a free sample --, so a sales funnel comes first.)
-        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, profiles: base.profiles.map(profile => ({ ...profile, questions: { ...profile.questions, d1: ["a-free-sample"] } })), offerings: [{ ...offering, questions: { ...(offering.questions ?? {}), o17: [] } }] };
+        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, profiles: base.profiles.map(profile => ({ ...profile, questions: { ...profile.questions, d1: ["a-free-sample"] } })), offerings: [offering] };
         const made = withAnswerSources(undefined, segment, offering.id, [site, board], false)!;
         // (One first source, every channel feeding it -- the noticeboard too; Questions 17, 7.5, approved 2026-12-15.)
         expect(made.sources.map(source => [source.type, source.group ?? source.channelId, source.channelIds, source.fromAnswers])).toEqual([["funnel", "Sales funnel", ["site", "board"], true]]);
@@ -374,7 +375,7 @@ describe("one source of a kind", () => {
     test("a saved source of a kind takes the kind's channels, its figures kept; two saved of a kind stay apart and none is made", () => {
         const base = lumen.foundation.segments[0];
         const offering = base.offerings[0];
-        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, offerings: [{ ...offering, questions: { ...(offering.questions ?? {}), o17: [] } }] };
+        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, offerings: [offering] };
         const insta = { ...createBusinessChannel(), id: "insta", category: "Social Media", name: "Instagram", stages: ["discovery"] };
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };
         const saved = { ...createDemandSource("funnel", "insta"), id: "mine", calculate: true, inputs: { prospects: "40", qualified: "15", buy: "25" } };
@@ -443,7 +444,7 @@ describe("3.2: Visitors from where they buy", () => {
 describe("sources by route to a sale", () => {
     const base = lumen.foundation.segments[0];
     const shopper = { ...base, profiles: [], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[] } };
-    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"], o17: [] as string[] } };
+    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"] } };
     const segment = { ...shopper, offerings: [item] };
     const channel = (id: string, category: string, name: string, stages = ["discovery"]) => ({ ...createBusinessChannel(), id, category, name, stages, offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS] });
     const store = channel("store", "Website", "Online Store", ["purchase"]);
@@ -488,14 +489,14 @@ describe("sources by route to a sale", () => {
         expect(made.sources.map(source => [source.id, source.channelIds])).toEqual([["typed", ["insta", "store", "friend"]]]);
     });
 
-    test("Repeat customers where they come back, as before", () => {
-        const kept = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o17: ["repairs"] } }] };
+    test("Repeat customers where they buy out of habit", () => {
+        const kept = { ...segment, questions: { ...segment.questions, path: ["habit"] } };
         const made = withAnswerSources(undefined, kept, "item", [store], false)!;
         expect(made.sources.map(source => source.type)).toEqual(["marketplace", "repeat"]);
         expect(withAnswerSources(undefined, kept, "item", [store], true)!.sources.map(source => source.type)).toEqual(["marketplace"]);
     });
     test("Repeat customers list the Support & Follow Up channels that serve the Offering, a referral one left out, and a saved one takes them", () => {
-        const kept = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o17: ["repairs"] } }] };
+        const kept = { ...segment, questions: { ...segment.questions, path: ["habit"] } };
         const news = { ...insta, id: "news", category: "Email", name: "Newsletter", stages: ["support"] };
         const shares = { ...friend, id: "shares", stages: ["support"] };
         const made = withAnswerSources(undefined, kept, "item", [store, news, shares], false)!;

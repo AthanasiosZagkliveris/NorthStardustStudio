@@ -161,6 +161,17 @@ export const SPECS_AND_LIMITATIONS: readonly HandbookPart[] = [
         ]
     },
     {
+        heading: "After the sale",
+        blocks: [
+            { points: [
+                "The app does not ask what comes with an Offering, such as a guarantee, repairs, updates, training or refills. Write any promise in the Offering's Purchase & Delivery Notes.",
+                "A plan you sell after the sale, such as a care plan or a service contract, is an Offering of its own, with its own price.",
+                "The guarantee the law gives your customers applies whatever you write. Its cost, and the time repairs take, are not added for you: add them as a cost card or an Activity yourself.",
+                "This matters most to makers of machines, appliances, bikes and electronics, to software and apps, and to installers. Most services, shops and cafés are not affected."
+            ] }
+        ]
+    },
+    {
         heading: "Where your answers are kept",
         blocks: [
             { points: [
@@ -205,7 +216,8 @@ export const FUTURE_FEATURES: readonly HandbookPart[] = [
                 "Plan against actual: compare the plan with what really happened.",
                 "A storage warning, and asking the browser to keep your answers safe.",
                 "Templates and examples by kind of business.",
-                "Accounting software links, and reminders you can add to your own calendar."
+                "Accounting software links, and reminders you can add to your own calendar.",
+                "What comes with an Offering: guarantees, repairs, updates, training and refills, with the time and cost each one takes."
             ] },
             { text: "None of these is built yet. They are listed so you know what is coming; the order may change." }
         ]
