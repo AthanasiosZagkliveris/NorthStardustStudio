@@ -1,6 +1,6 @@
 # The design system (Design 1 to 12)
 
-Status: **index**, written 2026-12-16. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
+Status: **index**, written 2026-12-17. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
 Every rule of how the app looks, in one place: the map of who owns which rule (1, read it first), the layout rules with the type table and the layout check (2), the numbers of each shared part (3), the shared components (4), the colours (5), the library system (6), the assets library with the component defaults (7), the generated lists of components and fields (8, 9), the library measured against the app (10), and the library's two logs (11, 12). Until 2026-12-13 these were AI 9 and 10, Interface 1 and 13, the map at `docs/design-system.md` and Library 1 to 7; the old names stay in the log and the archive, and are listed at the end of this index.
 

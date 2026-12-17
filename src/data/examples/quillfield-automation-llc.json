@@ -2095,7 +2095,21 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Slower in the first months while the first case studies are written."
+                "assumptions": "Slower in the first months while the first case studies are written. Seasons: firms book fewer audits in August and December, when decision-makers are away.",
+                "seasons": [
+                  "105",
+                  "105",
+                  "110",
+                  "105",
+                  "105",
+                  "100",
+                  "90",
+                  "80",
+                  "110",
+                  "110",
+                  "100",
+                  "80"
+                ]
               },
               "offering-b7w3m5qx": {
                 "sources": [
@@ -2711,7 +2725,7 @@
                       "name": "Google Workspace",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Email, calendar, shared folders and documents for one user on the Business Standard plan. Approximate price.",
+                      "description": "Email, calendar, shared folders and documents for one user on the Business Standard plan: $14 a month on the annual plan (Google Workspace, 2025 prices).",
                       "status": "costs",
                       "cost": {
                         "price": "14",
@@ -2753,7 +2767,7 @@
                       "name": "Make.com Core plan",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Internal automations and prototyping on the Core plan (about $9–$12 a month).",
+                      "description": "Internal automations and prototyping on the Core plan: $12 a month (Make's annual price, Zapier's Make pricing guide).",
                       "status": "costs",
                       "cost": {
                         "price": "12",
@@ -2795,7 +2809,7 @@
                       "name": "Zapier Professional",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Testing client builds and internal workflows. Approximate price.",
+                      "description": "Testing client builds and internal workflows: $29.99 a month billed monthly (Zapier's pricing page).",
                       "status": "costs",
                       "cost": {
                         "price": "30",
@@ -2879,10 +2893,10 @@
                       "name": "QuickBooks Online",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Bookkeeping, invoices and recurring billing on the Simple Start plan, shared with the accountant. Approximate price.",
+                      "description": "Bookkeeping, invoices and recurring billing on the Simple Start plan, shared with the accountant: $38 a month (NerdWallet's QuickBooks pricing, 2026).",
                       "status": "costs",
                       "cost": {
-                        "price": "35",
+                        "price": "38",
                         "frequency": "monthly",
                         "frequencyOther": "",
                         "unit": "",
@@ -3238,7 +3252,7 @@
                   {
                     "id": "activity-qf-calls-admin",
                     "category": "operational",
-                    "name": "Discovery calls, proposals and admin",
+                    "name": "Sales calls & admin",
                     "description": "Discovery calls and proposals (25 hours a month), invoices, email and bookkeeping with the accountant (8).",
                     "performerIds": [
                       "founder-q7m2x4ke"
@@ -3380,10 +3394,10 @@
                 "startDate": "2027-01-01",
                 "endDate": "",
                 "name": "Coworking desk",
-                "description": "Hot desk membership in Downtown Brooklyn; electricity, Wi-Fi and air conditioning included. Provides the Workspace.",
+                "description": "Hot desk membership in Downtown Brooklyn; electricity, Wi-Fi and air conditioning included. Provides the Workspace. About $270 a month: Regus's Brooklyn coworking access plan runs from $9 a person a day, every day of the month.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
-                  "price": "300",
+                  "price": "270",
                   "frequency": "monthly",
                   "frequencyOther": "",
                   "unit": "",
@@ -3397,7 +3411,7 @@
               "resources": [
                 {
                   "id": "resource-u3a9p6ib",
-                  "name": "AI model and API usage (Build)",
+                  "name": "AI usage (Build)",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "AI model API calls and premium connector usage while building and testing, about $120 per project. Approximate.",
@@ -3441,7 +3455,7 @@
                 },
                 {
                   "id": "resource-y7r2c5mt",
-                  "name": "AI model and API usage (Retainer)",
+                  "name": "AI usage (Retainer)",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Running and monitoring costs per retainer client per month: AI model calls, operations and a monitoring tool seat. About $45 per client a month. Approximate.",
@@ -3485,7 +3499,7 @@
                 },
                 {
                   "id": "resource-audit-tools",
-                  "name": "AI model and API usage (Audit)",
+                  "name": "AI usage (Audit)",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Transcription and analysis of recorded process walkthroughs; approximate.",
@@ -3532,7 +3546,7 @@
                   "name": "Squarespace Core",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Hosts the website, the service pages with their fixed prices and the hours-saved calculator. Approximate price, billed monthly.",
+                  "description": "Hosts the website, the service pages with their fixed prices and the hours-saved calculator: $36 a month billed monthly (TechRadar's Squarespace pricing).",
                   "status": "costs",
                   "cost": {
                     "price": "36",
@@ -3682,10 +3696,10 @@
                   "name": "Zoom Workplace Pro",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "One licence on the monthly plan, for the discovery call, audit sessions, handover calls and retainer check-ins: clients’ teams join without installing anything. Approximate price.",
+                  "description": "One licence on the annual plan, $14.16 a month (Zoom), for the discovery call, audit sessions, handover calls and retainer check-ins: clients’ teams join without installing anything.",
                   "status": "costs",
                   "cost": {
-                    "price": "17",
+                    "price": "14.16",
                     "frequency": "monthly",
                     "frequencyOther": "",
                     "unit": "",
@@ -3730,7 +3744,7 @@
                 },
                 {
                   "id": "resource-qflinkedin",
-                  "name": "LinkedIn Premium Business",
+                  "name": "LinkedIn Premium",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Profile insights and InMail to reach firm owners and operations managers directly. Approximate price.",
@@ -3898,7 +3912,7 @@
                 },
                 {
                   "id": "resource-qfinsure1",
-                  "name": "Tech E&O and cyber insurance",
+                  "name": "Cyber insurance",
                   "quantity": "1",
                   "hoursAvailable": "",
                   "description": "Technology errors & omissions and cyber liability in one policy, which most client contracts ask for; a one-person firm with modest revenue pays about $1,500 a year (Insureon's medians for IT consultants: E&O $899, cyber $1,540).",
@@ -4263,7 +4277,7 @@
                   "startDate": "2027-01-01",
                   "endDate": "",
                   "name": "Developer",
-                  "description": "An external developer brought in for custom code and overflow work on larger builds: about 20 hours of each build, at about $75 an hour ($1,500 a project on average).",
+                  "description": "An external developer brought in for custom code and overflow work on larger builds: about 20 hours of each build, at about $75 an hour (most US Zapier developers on Upwork charge $55–$100 an hour): $1,500 a project on average.",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
                     "price": "1500",
@@ -4421,7 +4435,7 @@
             "funding": [
               {
                 "id": "funding-s8b3a6mq",
-                "name": "SBA Microloan intermediary",
+                "name": "SBA Microloan",
                 "category": "external",
                 "type": "microloan",
                 "provider": "",
@@ -4585,7 +4599,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,411.",
+            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Booking Page, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, X (Twitter), Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,847.",
             "situationSource": "auto",
             "swot": {
               "strengths": [
