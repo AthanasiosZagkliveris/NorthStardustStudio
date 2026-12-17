@@ -1071,7 +1071,7 @@
   {
    "label": "Launch budget",
    "place": "tile dialog",
-   "text": "What is spent before the opening, the Total Pre-operational Budget. Opening stock is apart.\n- Capital expenditure, the assets: $0.\n- Startup expenses: $2,880.\n- Pre-operating expenses: $5,347.\nCapital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed.",
+   "text": "What is spent before the opening, the Total Pre-operational Budget. Opening stock is apart.\n- Capital expenditure, the assets: $0.\n- Startup expenses: $2,880.\n- Pre-operating expenses: $5,317.\nCapital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed.",
    "groups": [
     {
      "group": "app",
@@ -1079,7 +1079,7 @@
       "What is spent before the opening, the Total Pre-operational Budget. Opening stock is apart.",
       "- Capital expenditure, the assets: $0.",
       "- Startup expenses: $2,880.",
-      "- Pre-operating expenses: $5,347.",
+      "- Pre-operating expenses: $5,317.",
       "Capital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed."
      ]
     }
@@ -1181,12 +1181,12 @@
   {
    "label": "Largest expenses",
    "place": "tile dialog",
-   "text": "The 3 largest running costs besides the founders' pay: 11% of the running costs a month.\nLook for cheaper options here first: another supplier, plan or quantity. A saving on these lowers the full cost of every Offering the most.\n\nOpen one to change it where it was recorded.",
+   "text": "The 3 largest running costs besides the founders' pay: 10% of the running costs a month.\nLook for cheaper options here first: another supplier, plan or quantity. A saving on these lowers the full cost of every Offering the most.\n\nOpen one to change it where it was recorded.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The 3 largest running costs besides the founders' pay: 11% of the running costs a month.",
+      "The 3 largest running costs besides the founders' pay: 10% of the running costs a month.",
       "Look for cheaper options here first: another supplier, plan or quantity. A saving on these lowers the full cost of every Offering the most."
      ]
     },
@@ -1211,12 +1211,12 @@
   {
    "label": "Running costs shared",
    "place": "tile dialog",
-   "text": "The running costs a month, $5,447: $370 serve one Offering alone and are its own; the other $5,077 are shared.\nShared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
+   "text": "The running costs a month, $5,417: $367 serve one Offering alone and are its own; the other $5,050 are shared.\nShared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The running costs a month, $5,447: $370 serve one Offering alone and are its own; the other $5,077 are shared.",
+      "The running costs a month, $5,417: $367 serve one Offering alone and are its own; the other $5,050 are shared.",
       "Shared at $40 for each of the 126 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
@@ -1264,12 +1264,12 @@
   {
    "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 25.1 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 25.1 delivery hours a sale at the rate of Running costs shared, and its own $191 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 25.1 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.",
+      "Its share: 25.1 delivery hours a sale at the rate of Running costs shared, and its own $191 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1291,12 +1291,12 @@
   {
    "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 66.05 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 66.05 delivery hours a sale at the rate of Running costs shared, and its own $92 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 66.05 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.",
+      "Its share: 66.05 delivery hours a sale at the rate of Running costs shared, and its own $92 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1318,12 +1318,12 @@
   {
    "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 9.64 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 9.64 delivery hours a sale at the rate of Running costs shared, and its own $84 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 9.64 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.",
+      "Its share: 9.64 delivery hours a sale at the rate of Running costs shared, and its own $84 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1370,14 +1370,14 @@
   {
    "label": "Total Funding Need",
    "place": "tile dialog",
-   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,499, By Feb 2027.\nOperating: $16,611, Aug 2026 – Jul 2027.\nThe money that covers it is recorded below, by where it comes from.",
+   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,467, By Feb 2027.\nOperating: $16,507, Aug 2026 – Aug 2027.\nThe money that covers it is recorded below, by where it comes from.",
    "groups": [
     {
      "group": "app",
      "points": [
       "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
-      "Establishment: $9,499, By Feb 2027.",
-      "Operating: $16,611, Aug 2026 – Jul 2027.",
+      "Establishment: $9,467, By Feb 2027.",
+      "Operating: $16,507, Aug 2026 – Aug 2027.",
       "The money that covers it is recorded below, by where it comes from."
      ]
     }
@@ -1993,12 +1993,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $1,195: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $1,189: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $1,195: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $1,189: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2128,27 +2128,44 @@
   {
    "label": "Begins & Payment",
    "place": "floating card",
-   "text": "Revenue begins after the sales cycle, the time from first contact to a signed sale: for services to businesses it is often 4 to 12 weeks.\nMoney arrives when the customer pays, which can be well after the sale: invoices are often paid 30 days after they are sent, and some later.\nAsk for deposits on larger projects: part at signing, the rest on completion.\n\nOne sale often leads to another, such as a build after an audit: start the later stream when the first ones finish.",
+   "text": "Revenue begins after the sales cycle, the time from first contact to a signed sale: for services to businesses it is often 4 to 12 weeks.\nOne sale often leads to another, such as a build after an audit: the later Offering is Almost ready on its Offering card, with its Ready From on Sales Forecast.\nMoney arrives when the customer pays, which can be well after the sale: invoices are often paid 30 days after they are sent, and some later.\nAsk for deposits on larger projects: part at signing, the rest on completion.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Revenue begins after the sales cycle, the time from first contact to a signed sale: for services to businesses it is often 4 to 12 weeks.",
+      "One sale often leads to another, such as a build after an audit: the later Offering is Almost ready on its Offering card, with its Ready From on Sales Forecast.",
       "Money arrives when the customer pays, which can be well after the sale: invoices are often paid 30 days after they are sent, and some later.",
       "Ask for deposits on larger projects: part at signing, the rest on completion."
      ]
-    },
+    }
+   ],
+   "lines": 24,
+   "points": 4,
+   "w": 360,
+   "chars": 517,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "Begins",
+   "place": "floating card",
+   "text": "The month its sales begin, never typed here: the Opening Date's month for an Offering on sale now (Can your customers buy it today?, on its Offering card), else the month it is ready, its Ready From on Sales Forecast.",
+   "groups": [
     {
-     "group": "after",
+     "group": "app",
      "points": [
-      "One sale often leads to another, such as a build after an audit: start the later stream when the first ones finish."
+      "The month its sales begin, never typed here: the Opening Date's month for an Offering on sale now (Can your customers buy it today?, on its Offering card), else the month it is ready, its Ready From on Sales Forecast."
      ]
     }
    ],
-   "lines": 22,
-   "points": 4,
+   "lines": 10,
+   "points": 1,
    "w": 360,
-   "chars": 473,
+   "chars": 217,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -2265,12 +2282,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $1,195, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $1,189, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $1,195, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $1,189, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.",
@@ -2345,12 +2362,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $4,490: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $4,474: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $4,490: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $4,474: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2405,12 +2422,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $4,490, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $4,474, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $4,490, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $4,474, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "A guide for the price you type, never a price the app sets."
@@ -2434,12 +2451,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $457: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $454: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $457: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $454: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2494,12 +2511,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $457, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nIt is charged again and again: compare it with what competitors charge for the same period.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $454, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nIt is charged again and again: compare it with what competitors charge for the same period.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $457, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $454, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
       "It is charged again and again: compare it with what competitors charge for the same period.",
       "A guide for the price you type, never a price the app sets."
@@ -2545,7 +2562,6 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:value-proposi",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1 / Subchannel 1: LinkedIn",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 2 / Subchannel 1: Main Website",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 3",
@@ -2591,7 +2607,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
@@ -2680,7 +2696,6 @@
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1 / Subchannel 1: LinkedIn",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 2 / Subchannel 1: Main Website",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 3",
@@ -2699,7 +2714,7 @@
   },
   {
    "label": "Social Media",
-   "place": "tile dialog",
+   "place": "floating card",
    "text": "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
@@ -2727,6 +2742,93 @@
    "lines": 79,
    "points": 16,
    "w": 360,
+   "chars": 1697,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1"
+   ]
+  },
+  {
+   "label": "Journey Stage",
+   "place": "floating card",
+   "text": "Journey Stage determines where in the customer journey the channel is relevant.\nDo not combine Purchase and Delivery. Payment and delivery may happen through completely different channels.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Journey Stage determines where in the customer journey the channel is relevant.",
+      "Do not combine Purchase and Delivery. Payment and delivery may happen through completely different channels."
+     ]
+    }
+   ],
+   "lines": 10,
+   "points": 2,
+   "w": 360,
+   "chars": 188,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
+   ]
+  },
+  {
+   "label": "Actions per Journey Stage",
+   "place": "floating card",
+   "text": "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.\nActions should explain enough to understand both what happens and why it happens.\nJourney Stage determines where in the customer journey the channel is relevant.\nDo not combine Purchase and Delivery. Payment and delivery may happen through completely different channels.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.",
+      "Actions should explain enough to understand both what happens and why it happens.",
+      "Journey Stage determines where in the customer journey the channel is relevant.",
+      "Do not combine Purchase and Delivery. Payment and delivery may happen through completely different channels."
+     ]
+    }
+   ],
+   "lines": 18,
+   "points": 4,
+   "w": 360,
+   "chars": 371,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
+   ]
+  },
+  {
+   "label": "Channel",
+   "place": "floating card",
+   "text": "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.",
+      "Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.",
+      "Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.",
+      "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
+      "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
+      "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
+      "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
+      "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
+      "Physical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.",
+      "Retail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.",
+      "Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.",
+      "Advertising: Paid adverts in the press, on the radio or TV, and outdoors.",
+      "Print & Mail: Printed pieces handed out, put up or posted to customers.",
+      "Samples & Trials: Ways for customers to try it before they buy.",
+      "Other: A channel that does not fit any of the categories above."
+     ]
+    }
+   ],
+   "lines": 56,
+   "points": 16,
+   "w": 540,
    "chars": 1697,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1"
@@ -2940,56 +3042,6 @@
    "chars": 1697,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5"
-   ]
-  },
-  {
-   "label": "Journey Stage",
-   "place": "floating card",
-   "text": "Journey Stage determines where in the customer journey the channel is relevant.\nDo not combine Purchase and Delivery. Payment and delivery may happen through completely different channels.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Journey Stage determines where in the customer journey the channel is relevant.",
-      "Do not combine Purchase and Delivery. Payment and delivery may happen through completely different channels."
-     ]
-    }
-   ],
-   "lines": 10,
-   "points": 2,
-   "w": 360,
-   "chars": 188,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
-   ]
-  },
-  {
-   "label": "Actions per Journey Stage",
-   "place": "floating card",
-   "text": "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.\nActions should explain enough to understand both what happens and why it happens.\nJourney Stage determines where in the customer journey the channel is relevant.\nDo not combine Purchase and Delivery. Payment and delivery may happen through completely different channels.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.",
-      "Actions should explain enough to understand both what happens and why it happens.",
-      "Journey Stage determines where in the customer journey the channel is relevant.",
-      "Do not combine Purchase and Delivery. Payment and delivery may happen through completely different channels."
-     ]
-    }
-   ],
-   "lines": 18,
-   "points": 4,
-   "w": 360,
-   "chars": 371,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
    ]
   },
   {
@@ -6572,7 +6624,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
@@ -6667,7 +6719,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
     "Business System / Infrastructure / tile partners",
     "Business System / Infrastructure / tile partners / card 1",
     "Business System / Infrastructure / tile partners / card 2",
@@ -6783,7 +6835,7 @@
    "chars": 121,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
@@ -6810,7 +6862,7 @@
    "w": 360,
    "chars": 321,
    "scenes": [
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Discovery calls, p",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p"
    ]
   },
@@ -7455,43 +7507,23 @@
    ]
   },
   {
-   "label": "Dates Away",
-   "place": "tile dialog",
-   "text": "The days they are away, with what for. They stand on the Calendars only: no hours or costs come out of them.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The days they are away, with what for. They stand on the Calendars only: no hours or costs come out of them."
-     ]
-    }
-   ],
-   "lines": 5,
-   "points": 1,
-   "w": 360,
-   "chars": 108,
-   "scenes": [
-    "Business System / Infrastructure / tile founders"
-   ]
-  },
-  {
    "label": "Activities take",
    "place": "tile dialog",
-   "text": "Discovery calls, proposals and admin: 33 hours\nLinkedIn content plan: 10 hours\nStart the monthly newsletter: 6 hours",
+   "text": "Sales calls & admin: 33 hours\nLinkedIn content plan: 10 hours\nStart the monthly newsletter: 6 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Discovery calls, proposals and admin: 33 hours",
+      "Sales calls & admin: 33 hours",
       "LinkedIn content plan: 10 hours",
       "Start the monthly newsletter: 6 hours"
      ]
     }
    ],
-   "lines": 8,
+   "lines": 7,
    "points": 3,
    "w": 360,
-   "chars": 116,
+   "chars": 99,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
