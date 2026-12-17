@@ -93,7 +93,7 @@ export const CAPACITY_UTILISATION_HELP: InfoPoint[] = [
  * The label column's width is measured here, from its cells' own
  * text, and handed to the stylesheet; the table lays out fixed on it.
  */
-export function FigureTable({ className, children }: { className?: string; children: ReactNode }) {
+export function FigureTable({ className, fit = false, children }: { className?: string; fit?: boolean; children: ReactNode }) {
 
     const ref = useRef<HTMLTableElement | null>(null);
 
@@ -112,6 +112,10 @@ export function FigureTable({ className, children }: { className?: string; child
                 return;
             }
             let widest = 0;
+            // (A fitted table's names may wrap: they are measured on one line each, so the column never narrows on its own last measure.)
+            if (fit) {
+                table.classList.add("is-measuring");
+            }
             for (const row of Array.from(table.rows)) {
                 const cell = row.cells[0];
                 if (!cell || cell.colSpan > 1) {
@@ -123,6 +127,18 @@ export function FigureTable({ className, children }: { className?: string; child
                 const text = typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect().width : 0;
                 widest = Math.max(widest, text +
                     (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0));
+            }
+            // (A TABLE THAT FITS ITS BOX (`fit`, the share tables): the label column gives way where the names and the figure columns, 5em each, do not fit
+            // the box; its names then wrap between their words, and nothing scrolls out of sight.)
+            if (fit) {
+                table.classList.remove("is-measuring");
+            }
+            if (fit && table.parentElement) {
+                const columns = Math.max(1, (table.rows[0]?.cells.length ?? 2) - 1);
+                const room = table.parentElement.clientWidth - columns * 5 * (parseFloat(getComputedStyle(table).fontSize) || 16);
+                if (room > 0) {
+                    widest = Math.min(widest, room);
+                }
             }
             table.style.setProperty("--figure-label-width", Math.ceil(widest + 1) + "px");
         };
@@ -214,7 +230,7 @@ export function ShareTable({ anchor, title, info, nameHeading, amountHeading, ta
         return null;
     }
     return (
-        <div className="financial-table-scroll" data-anchor={anchor}>
+        <div className="financial-table-scroll financial-share-table" data-anchor={anchor}>
             <p className="financial-total">
                 <strong>
                     <InfoText text={title}>
@@ -222,7 +238,7 @@ export function ShareTable({ anchor, title, info, nameHeading, amountHeading, ta
                     </InfoText>
                 </strong>
             </p>
-            <FigureTable className="financial-cost-groups">
+            <FigureTable className="financial-cost-groups" fit>
                 <thead>
                     <tr>
                         <th scope="col">{nameHeading}</th>

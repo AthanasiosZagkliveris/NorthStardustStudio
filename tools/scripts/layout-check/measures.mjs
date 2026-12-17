@@ -1027,6 +1027,29 @@ export function measureFiguresInCard() {
     return out;
 }
 
+/** A SHARE TABLE FITS ITS DIALOG AND READS WITH THE FIGURES ABOVE IT (owner, 2026-12-17, "I can see some glitches happening", the Costs dialog; Design 2 s14,
+ *  "Costs by group"): in the topmost layer, each share table (ShareTable) is at most 560px wide, as a card's figures are, and nothing of it scrolls out of sight
+ *  (its Share column was cut in a laptop window of 1280). */
+export function measureShareTableFits() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const rule = "a share table fits its dialog, at most 560px wide";
+    const out = [];
+    for (const box of [...layer.querySelectorAll(".financial-share-table")].filter(node => node.getClientRects().length)) {
+        const width = box.getBoundingClientRect().width;
+        const name = (box.querySelector(".financial-total")?.textContent || box.dataset.anchor || "a share table").trim().slice(0, 40);
+        if (width > 560.5) {
+            out.push({ rule, detail: name + ": " + Math.round(width) + "px wide" });
+        }
+        if (box.scrollWidth > box.clientWidth + 1) {
+            out.push({ rule, detail: name + ": " + (box.scrollWidth - box.clientWidth) + "px scroll out of sight" });
+        }
+    }
+    return out;
+}
+
 /** A TITLE BAND IS NEVER RUN INTO BY A BAND OF ITS COLOUR (owner, 2026-12-09, item 10: "Apply the coloured-bands design system to every card", the Revenue
  *  Streams title band running into the Price band; Design 2 s8, "A card's parts, their use and their tint": the first band under a title band stands on the ground,
  *  and two bands of one tint never touch): in the topmost layer, whatever stands right under a card's or dialog's title band, side to side, is not painted
