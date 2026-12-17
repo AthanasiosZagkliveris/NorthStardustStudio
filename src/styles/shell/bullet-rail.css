@@ -626,6 +626,14 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
 }
 
+/* NO RAIL BEFORE ITS PAGE (owner, 2026-12-17: the first open of the Business System showed the bare bullets low on the screen for a moment): while a part of the
+   page still waits for its code, and until the rails have placed themselves by it, the page's rails are not shown (renderPageAnswers.tsx, .page-part-waiting). */
+body:has(.page-part-waiting) .bullet-rails {
+
+    visibility: hidden;
+
+}
+
 
 /* THE STACKED LAYOUT: A TABLET, A PHONE, A SHORT WINDOW (since 2026-11-23 23:21 UTC+2, the responsive layout approved, section 4.3: the rails of a stacked page
    never stand in the side margins; before, the phone alone -- owner, 2026-11-22 09:52 UTC+2, "for smaller screens (mobiles), the texts, tiles and cards sizes
