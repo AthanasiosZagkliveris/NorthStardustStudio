@@ -32,13 +32,20 @@ export const SHARED = [
     /^package(-lock)?\.json$/,
     /^vite\.config\.ts$/,
     /^index\.html$/,
+    // WHAT EVERY PAGE DRAWS (2026-12-17, PRs 609 and 611: both changed only the examples and the engine, ran 6 and 43 rows, and left main red; owner:
+    // "is there any way to avoid this faults?"): the examples the walk seeds, the app's data, the Systems' own content (their Answer, Questions and Help
+    // files) and the framework that turns answers into cards. They name no class, so no row can be found from them, yet they change which cards, fields
+    // and lines every page shows: every row.
+    /^src\/data\//,
+    /^src\/assets\/(system-(answers|questions|help)\/)?[^/]+\.md$/,
+    /^src\/framework\//,
 ];
 
 /** The checks' own files, read row by row: an edit to a row or to a measure or act reaches only the rows that use it (checkEdits). */
 const CHECK_FILES = /^tools\/scripts\/layout-check\/(rules|measures|acts)\.mjs$/;
 
 /** Files no row reads: a change to them alone runs no layout row. */
-const NOT_DRAWN = [/^docs\//, /\.md$/, /\.test\.tsx?$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//, /^public\/(?!.*\.css$)/];
+const NOT_DRAWN = [/^docs\//, /^(?!src\/assets\/).*\.md$/, /\.test\.tsx?$/, /^src\/framework\/.*\.json$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//, /^public\/(?!.*\.css$)/];
 
 const walkFiles = (dir, out = []) => {
     for (const name of readdirSync(dir)) {
@@ -227,8 +234,23 @@ function bothSides(prFiles, mainSide, prRanges = [branchRange()]) {
     return { all: false, rows, drawn: redraw ? pr.drawn : [], sameFiles, redraw };
 }
 
-/** The rows this run checks: the branch's own (CHECK_CHANGED), or, after main was taken in on a green head (CHECK_SINCE_GREEN), those both sides reach. */
+/**
+    ON MAIN, AFTER A MERGE (2026-12-17; the branch rule no longer asks a pull request to be up to date, owner 2026-12-16): the merged change (HEAD^1..HEAD)
+    was checked on its own, not with main's commits it never took in (CHECK_AFTER_MERGE: where it left main). Those two together are checked once, on main:
+    the rows both reach, as after main moves. None where it had every commit of main.
+*/
+function afterMerge(fork) {
+    const before = lines("git rev-parse HEAD^1")[0];
+    const mainSide = { files: lines("git diff --name-only " + fork + " " + before), ranges: [{ from: fork, to: before }] };
+    return { after: fork, ...bothSides(lines("git diff --name-only " + before + " HEAD"), mainSide, [{ from: before, to: "HEAD" }]) };
+}
+
+/**
+    The rows this run checks: the branch's own (CHECK_CHANGED), or, after main was taken in on a green head (CHECK_SINCE_GREEN), those both sides reach, or,
+    on main after a merge (CHECK_AFTER_MERGE), those the merged change and main's commits it never saw both reach.
+*/
 export function rowsForRun() {
+    if (process.env.CHECK_AFTER_MERGE) return afterMerge(process.env.CHECK_AFTER_MERGE);
     const files = changedFiles();
     const since = process.env.CHECK_SINCE_GREEN;
     return since ? { since, ...bothSides(files, mainSince(since)) } : rowsForChanges(files, [branchRange()]);

@@ -35,7 +35,7 @@
   {
    "tag": "button",
    "cls": "text-link.business-engagement-link",
-   "text": "Tech E&O and cyber insurance",
+   "text": "Cyber insurance",
    "colour": "rgb(80, 62, 111)",
    "weight": "400",
    "size": 18,
@@ -94,6 +94,76 @@
   },
   {
    "tag": "button",
+   "cls": "text-link.notepad-text-button",
+   "text": "# Link an action",
+   "colour": "rgb(62, 95, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.notepad-text-button.business-channel-via-link",
+   "text": "shared action",
+   "colour": "rgb(62, 95, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.business-engagement-link",
+   "text": "AI Workflow Audit, Sales funnel",
+   "colour": "rgb(62, 95, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.business-engagement-link",
+   "text": "Automation Build, After another Offering",
+   "colour": "rgb(62, 95, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.business-engagement-link",
+   "text": "Automation Care Retainer, After another Offering",
+   "colour": "rgb(62, 95, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "tag": "button",
    "cls": "text-link.dialog-heading-sub.dialog-heading-crumb",
    "text": "Channels & Journey",
    "colour": "rgb(55, 84, 98)",
@@ -103,7 +173,6 @@
    "spacing": "1.2px",
    "where": "tile dialog",
    "scenes": [
-    "Business System / Foundation & Engagement / tile Channels &Journey / card 1",
     "Business System / Foundation & Engagement / tile Channels &Journey / card 2"
    ]
   },

@@ -231,7 +231,7 @@
   {
    "kind": "text area",
    "cls": "interview-input.business-foundation-note",
-   "aria": "SBA Microloan intermediary purpose",
+   "aria": "SBA Microloan purpose",
    "label": "Purpose",
    "placeholder": "What it supports",
    "w": 424,
@@ -250,7 +250,7 @@
   {
    "kind": "text area",
    "cls": "interview-input.business-foundation-note",
-   "aria": "SBA Microloan intermediary conditions",
+   "aria": "SBA Microloan conditions",
    "label": "Conditions",
    "placeholder": "",
    "w": 424,
@@ -321,6 +321,139 @@
    "where": "floating card",
    "scenes": [
     "Business System / Financials / tile Revenue Streams / card 2"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Links for Subchannel 1 1",
+   "label": "Links",
+   "placeholder": "A web address, e.g. www.example.com",
+   "w": 393,
+   "h": 43,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 1,
+   "chars": 38,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Discover actions for Subchannel 1 1",
+   "label": "",
+   "placeholder": "",
+   "w": 356,
+   "h": 97,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 77,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Discover actions for Subchannel 1 2",
+   "label": "",
+   "placeholder": "",
+   "w": 356,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 59,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Discover actions for Subchannel 1 3",
+   "label": "",
+   "placeholder": "",
+   "w": 356,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 58,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Evaluation actions for Subchannel 1 1",
+   "label": "",
+   "placeholder": "",
+   "w": 356,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 53,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Evaluation actions for Subchannel 1 2",
+   "label": "",
+   "placeholder": "",
+   "w": 356,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 58,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Support & Follow Up actions for Subchannel 1 1",
+   "label": "",
+   "placeholder": "",
+   "w": 356,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 68,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
    ]
   },
   {
@@ -1071,13 +1204,13 @@
    "label": "Assumptions",
    "placeholder": "e.g. slower in the first months while the website ",
    "w": 614,
-   "h": 71,
+   "h": 98,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 2,
-   "chars": 68,
+   "filledLines": 3,
+   "chars": 156,
    "where": "tile dialog",
    "scenes": [
     "Business System / Foundation & Engagement / tile Sales Forecast / card 1"
@@ -2412,7 +2545,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 14,
-   "chars": 733,
+   "chars": 707,
    "where": "tile dialog",
    "scenes": [
     "Strategy System / main / tile Current Situation"

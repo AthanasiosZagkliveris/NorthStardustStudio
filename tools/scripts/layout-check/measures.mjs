@@ -3570,10 +3570,12 @@ export function measureCardHue() {
     const FIELD = "input, textarea, select, .option-picker-trigger, [contenteditable], .numbered-list-input, .numbered-list, .numbered-list-static, .date-cell, .month-picker-trigger, .tooltip, [role=\"tooltip\"], [style*=\"background\"]";
     const completedInk = (() => { const probe = document.createElement("span"); probe.style.color = "var(--text-completed-ink)"; layer.appendChild(probe); const ink = getComputedStyle(probe).color; probe.remove(); return ink; })();
     const seen = new Set(parts.map(([node]) => node));
+    // (And a channel's action markers: a resource's or a shared link's chips in its own marker hue, the colour of the line down its linked actions (Design 5
+    // s2, "the action markers' hues"; global.css section 7, .tint-resource-N, .tint-shared-N). Seen once a channel has a lone card filling its layer,
+    // Quillfield's LinkedIn, laptop, 2026-12-17.)
+    const MARKER = '[class*="tint-resource-"], [class*="tint-shared-"]';
     for (const node of [...layer.querySelectorAll("*")]) {
-        // (A linked expense or action chip (`.notepad-chip`, `tint-resource-N` / `tint-action-N`) is in its marker's own hue, the action markers' meaning (Design 5
-        // s8): seen once a lone subchannel card floats, Quillfield's LinkedIn under Social Media, laptop, 2026-12-17.)
-        if (seen.has(node) || node.closest(FIELD) || node.closest(".notepad-chip") || !shown(node) || getComputedStyle(node).color === completedInk) continue;
+        if (seen.has(node) || node.closest(FIELD) || node.closest(MARKER) || !shown(node) || getComputedStyle(node).color === completedInk) continue;
         const own = [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
         if (own) parts.push([node, "words " + (node.textContent ?? "").trim().slice(0, 28), "color"]);
     }

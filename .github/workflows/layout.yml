@@ -1,9 +1,13 @@
-# THE LAYOUT CHECK on pull requests to main and runs started by hand (in ci.yml until 2026-12-16): a small plan job, the parts with work side by side,
+# THE LAYOUT CHECK on pull requests to main, on main after each merge, and runs started by hand (in ci.yml until 2026-12-16): a small plan job, the parts with work side by side,
 # and one result for the branch rule. See docs/11-ai/03-toolchain-and-verification-playbook.md, "Continuous integration".
 name: Layout
 
 "on":
   pull_request:
+    branches: [main]
+  # (On main after each merge, the merged change with main's commits it never took in, where both reach: plan.mjs, parts.mjs afterMerge; AI 3,
+  # "After a merge"; 2026-12-17.)
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -13,6 +17,7 @@ permissions:
   contents: read
   checks: read
   pull-requests: read
+  issues: write
 
 # ONE PULL REQUEST AT A TIME, IN TURN (owner, 2026-12-16: "Do whatever is required to make it faster"): the owner's plan runs 20 jobs at once and a pull
 # request asks for up to nine layout parts and fourteen screen parts, so with several pull requests pushed together every part waited behind every other
@@ -29,7 +34,6 @@ jobs:
   # 20 jobs run at once on the owner's plan, so a part with nothing to check is not started (tools/scripts/ci/plan.mjs; AI 3, "Continuous integration",
   # "Only the parts with work"); after main moves, a part green before re-checks only what both sides reach ("After main moves").
   plan:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -99,10 +103,11 @@ jobs:
         env:
           CHECK_PART: ${{ matrix.part }}
           CHECK_WALK: ${{ matrix.walk }}
-          CHECK_CHANGED: ${{ github.event_name == 'pull_request' && '1' || '' }}
+          CHECK_CHANGED: ${{ github.event_name != 'workflow_dispatch' && '1' || '' }}
           CHECK_BASE: HEAD^1
           CHECK_PR_HEAD: ${{ github.event.pull_request.head.sha }}
           CHECK_SINCE_GREEN: ${{ matrix.since }}
+          CHECK_AFTER_MERGE: ${{ matrix.after }}
 
   # ONE RESULT FOR THE BRANCH RULE (owner, 2026-12-13: "Make all the changes and updates to GitHub and the doc"): main's branch rule requires this check,
   # which always reports on a pull request, whether the plan started no part, some or all; it fails when the plan or any part failed or was cancelled
@@ -121,3 +126,16 @@ jobs:
           echo "plan and parts: $RESULTS"
           if [ "$STALE" = "1" ]; then echo "A newer run replaces this one."; exit 1; fi
           case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
+
+  # MAIN RED AFTER A MERGE (2026-12-17; AI 9, 6.3): an issue names the run, so the merge is reverted at once and fixed forward.
+  main-result:
+    needs: [plan, layout]
+    if: always() && github.event_name == 'push' && (needs.plan.result == 'failure' || needs.layout.result == 'failure')
+    runs-on: ubuntu-latest
+    name: main result
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" --title "Main: layout check red after ${GITHUB_SHA::7}" --body "The layout check on main failed after commit ${{ github.sha }} (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}): the merged pull request and main's commits it never took in break together. Revert that pull request at once and fix it forward (AI 9, 6.3)."
