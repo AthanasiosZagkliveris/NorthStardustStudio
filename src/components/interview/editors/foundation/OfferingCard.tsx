@@ -30,8 +30,9 @@ const MILES_COUNTRIES: readonly string[] = ["GB", "US"];
 
 /** The "i" of a class's or event's facts (Questions 16, Classes & events; owner, 2026-12-18 14:36 and 14:49 UTC+2). */
 const CLASS_HELP = {
-    // (Owner, 23:12 UTC+2: the Min never 0 nor above the Max; "When the least number or participants is defined, this information could in the min i".)
-    fewest: ["The fewest a session runs with: never 0, never more than the Max.", "The plan counts the average of the Min and the Max."]
+    // (Owner, 23:12 UTC+2: "When the least number or participants is defined, this information could in the min i"; 2026-12-19 01:12 UTC+2: the rule for the cell
+    // -- never 0, never more than the Max -- is not advice to the user, so it is not said.)
+    fewest: ["The plan counts the average of the Min and the Max."]
 };
 import { mostParticipantsHelp } from "../../../../framework/engine/legal/RoomCapacity.ts";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
@@ -217,7 +218,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 };
                 const classBands = type === "Service" && shown.o1?.[0] === "classes" ? [
                     <CardBody key="participants" parts={[{ field: "Participants", by: "business", control: <div className="business-demand-fields business-demand-range offering-participants">
-                        {number("Min", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "At least " + least + ": fewer would not cover a session's costs (Cost of each Offering).", CLASS_HELP.fewest[1]] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
+                        {number("Min", "sessionLeast", least !== undefined ? ["At least " + least + ": fewer would not cover a session's costs (Cost of each Offering).", ...CLASS_HELP.fewest] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
                             () => settle("min"), false)}
                         {number("Max", "perSession", mostParticipantsHelp(country), "e.g. 8", delivery.perSession, () => settle("max"), false)}
                     </div> }]} />,
