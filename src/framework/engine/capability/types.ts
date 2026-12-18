@@ -249,6 +249,7 @@ export const ACTIVITY_FREQUENCIES = [
     { id: "annually", label: "Annually", period: "year", perMonth: 1 / 12 }
 ] as const;
 
+export const ACTIVITY_STARTS = [{ id: "plan", label: "Plan Start" }, { id: "opening", label: "Opening Date" }, { id: "date", label: "On a date" }] as const;
 export const ACTIVITY_TIMINGS = [
     { id: "routine", label: "Routine" },
     { id: "one-off", label: "One-off" }
@@ -301,6 +302,11 @@ export interface BusinessActivityValue {
     timing: ActivityTiming;
     /** A routine's rhythm (ACTIVITY_FREQUENCIES' id), "" until chosen and on a one-off. */
     frequency: string;
+    /**
+     * WHAT A ROUTINE STARTS WITH (owner, 2026-12-18 10:27 UTC+2: "Routine activities could start as the Plan starts, or the Opening or a specific date"): the
+     * Plan Start or the Opening Date, its Start date following that date; absent: On a date, its own Start date. Never on a one-off.
+     */
+    startsOn?: "plan" | "opening";
     /** The day it starts (an ISO date); asked on every card. */
     startDate: string;
     /** The day a one-off ends (an ISO date); "" on a routine. */

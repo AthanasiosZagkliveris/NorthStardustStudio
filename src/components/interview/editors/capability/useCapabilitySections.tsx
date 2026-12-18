@@ -6,8 +6,8 @@ import { getResourceIcon } from "../../../../data/resourceIcons";
 import TickField from "../../../controls/TickField.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
-import { ReactNode } from "react";
-import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, ACTIVITY_FREQUENCIES, ACTIVITY_TIMINGS, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { ReactNode, useEffect } from "react";
+import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, ACTIVITY_FREQUENCIES, ACTIVITY_STARTS, ACTIVITY_TIMINGS, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { costText } from "../../../../framework/engine/export/ExportRenderers.ts";
 import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
@@ -44,6 +44,19 @@ export function useCapabilitySections(earlier: Earlier) {
     const floor = floorRows(capability, legalExpenses, channelToneIds, channelNamesById, channelFactsById, shareWeights);
     const missingById = new Map(floor.filter(row => row.missing).map(row => [row.id, row.missing!] as const));
     const floorById = new Map(floor.map(row => [row.id, row]));
+    // (A routine that Starts with the Plan Start or the Opening Date follows that date when it moves: its Start date is written again.)
+    useEffect(() => {
+        const startOf = (activity: BusinessActivityValue) => activity.timing === "routine" && activity.startsOn === "plan" ? planStartDay
+            : activity.timing === "routine" && activity.startsOn === "opening" ? openingDate : "";
+        const moved = (activity: BusinessActivityValue) => startOf(activity) !== "" && startOf(activity) !== activity.startDate;
+        const all = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+        if (disabled || !all.some(moved)) {
+            return;
+        }
+        const follow = (activity: BusinessActivityValue) => moved(activity) ? { ...activity, startDate: startOf(activity) } : activity;
+        onChange({ ...capability, activities: capability.activities.map(category => ({ ...category, activities: category.activities.map(follow) })), offering: { ...capability.offering, activities: capability.offering.activities.map(follow) } });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [planStartDay, openingDate]);
     const tileData = (id: string) => {
         const row = floorById.get(id);
         return row ? { lines: tileLines(row, formatMoney, organisationCurrency ?? ""), marks: tileMarks(row, tileLines(row, formatMoney, organisationCurrency ?? "")), links: row.links, tone: row.tone, missing: row.missing } : {};
@@ -486,7 +499,7 @@ export function useCapabilitySections(earlier: Earlier) {
                             const timing = ACTIVITY_TIMINGS.find(entry => entry.label === next)?.id ?? "";
                             onActivity(timing === "routine"
                                 ? { timing, endDate: "" }
-                                : { timing, frequency: "", endDate: activity.endDate || activity.startDate });
+                                : { timing, frequency: "", startsOn: undefined, endDate: activity.endDate || activity.startDate });
                         }}
                     />
                 </> }]} />
@@ -503,7 +516,27 @@ export function useCapabilitySections(earlier: Earlier) {
                         />
                     </> }]} />
                 )}
-                {cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off", "", false, activity.timing === "one-off")}
+                {/* STARTS (owner, 2026-12-18 10:27 UTC+2: "Routine activities could start as the Plan starts, or the Opening or a specific date"): a routine
+                    starts with the Plan Start, with the Opening Date, or On a date (its Start date); the first two follow their date when it moves. */}
+                {activity.timing === "routine" && (
+                    <CardBody parts={[{ field: "Starts", side: true, by: "business", control: <>
+                        <OptionPicker
+                            label={"Activity " + number + " starts"}
+                            placeholder="Select"
+                            fill="fit"
+                            options={ACTIVITY_STARTS.map(entry => entry.label)}
+                            disabled={disabled}
+                            value={ACTIVITY_STARTS.find(entry => entry.id === (activity.startsOn ?? "date"))?.label ?? ""}
+                            onChange={(next) => {
+                                const id = ACTIVITY_STARTS.find(entry => entry.label === next)?.id ?? "date";
+                                onActivity(id === "plan" ? { startsOn: "plan", startDate: planStartDay || activity.startDate }
+                                    : id === "opening" ? { startsOn: "opening", startDate: openingDate || activity.startDate }
+                                    : { startsOn: undefined });
+                            }}
+                        />
+                    </> }]} />
+                )}
+                {!(activity.timing === "routine" && activity.startsOn) && cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off", "", false, activity.timing === "one-off")}
 
                 {/* The period its group runs in, and what is wrong where the dates leave it. */}
                 {(() => {

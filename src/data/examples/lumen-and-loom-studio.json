@@ -4252,6 +4252,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "weekly",
+                  "startsOn": "opening",
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "offeringShares": {},

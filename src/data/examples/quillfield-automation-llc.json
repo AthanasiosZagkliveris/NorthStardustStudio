@@ -3259,6 +3259,7 @@
                     "madeBy": "",
                     "timing": "routine",
                     "frequency": "monthly",
+                    "startsOn": "opening",
                     "startDate": "2027-02-01",
                     "endDate": "",
                     "offeringShares": {},
@@ -4132,6 +4133,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "monthly",
+                  "startsOn": "opening",
                   "startDate": "2027-02-01",
                   "endDate": "",
                   "offeringShares": {
