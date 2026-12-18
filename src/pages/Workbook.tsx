@@ -112,9 +112,9 @@ export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "fi
     ],
     // (THE TASKBOOK (owner, 2026-12-17; Workbook spec, "The section: Taskbook"): what it holds, where it shows, and what it leaves out.)
     taskbook: [
-        "Each person's tasks and leave: the founders, then the staff of Infrastructure & Capability.",
+        "Each person's tasks, leave and activities: the founders, then the staff of Infrastructure & Capability, then the partners in an activity's Team.",
         "Every task stands on the Calendar on its Due day, and every day of leave on its days. A task ticked Done on the Calendar is ticked here too.",
-        "Leave is information only: no hours or costs come out of it."
+        "Leave is information only. Activities: the Opening Hours, each person's Usual Start and the time each activity starts. Daily means every open day."
     ]
 };
 

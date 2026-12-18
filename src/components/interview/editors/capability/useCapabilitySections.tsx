@@ -11,7 +11,8 @@ import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSI
 import { costText } from "../../../../framework/engine/export/ExportRenderers.ts";
 import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
-import { isoToDisplay } from "../../fields/DateCellInput.tsx";
+import DateCellInput, { isoToDisplay } from "../../fields/DateCellInput.tsx";
+import { todayIsoDate } from "../../../../framework/engine/answers/AnswerProcess.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import SectionTiles, { ActiveCount, ItemMark, SectionTile, TileAdd, TileLink } from "../../tiles/SectionTiles.tsx";
@@ -28,7 +29,8 @@ import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
-import { activityHoursPeriod } from "../../../../framework/engine/capability/activityHours.ts";
+import { activityHoursPeriod, routineMonthFactor } from "../../../../framework/engine/capability/activityHours.ts";
+import type { OpeningHoursValue } from "../../../../framework/engine/capability/openingHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -549,7 +551,7 @@ export function useCapabilitySections(earlier: Earlier) {
                 {/* (THE TEAM'S HOURS IN ALL, for the card's period (owner, 2026-12-18 09:18 UTC+2: "All the cards should contain the total number of hours in
                     that period"); a routine that does not come monthly adds its average month.) */}
                 {(() => {
-                    const line = teamHoursLine(activity);
+                    const line = teamHoursLine(activity, capability.openingHours);
                     return line ? <p className="business-capability-total">{line}</p> : null;
                 })()}
 
@@ -629,11 +631,30 @@ export function useCapabilitySections(earlier: Earlier) {
 
                 {/* Done, at the very end (the one card order: fields,
                     Description, links, then the card's state), on the left with the other ticks. */}
-                <TickField className="business-capability-done" aria-label={"Activity " + number + " completed"} disabled={disabled} checked={activity.completed} onChange={(event) => onActivity({
-                            completed: event.target.checked
-                        })}>
+                <TickField className="business-capability-done" aria-label={"Activity " + number + " completed"} disabled={disabled} checked={activity.completed} onChange={(event) => {
+                            const completed = event.target.checked;
+                            // (A routine Completed ends on a day: today, or its Start date where that is later; unticked, it runs on.)
+                            const today = todayIsoDate();
+                            onActivity(activity.timing === "routine"
+                                ? { completed, endDate: completed ? (activity.startDate > today ? activity.startDate : today) : "" }
+                                : { completed });
+                        }}>
                     <span>Completed</span>
                 </TickField>
+
+                {/* ENDED ON (owner, 2026-12-18 09:59 UTC+2: "Next to the completed add a date input. So that way the user can set when it ends."): a routine
+                    Completed comes round up to this day. A one-off has its End date above. */}
+                {activity.completed && activity.timing === "routine" && (
+                    <CardBody className="business-capability-ended" parts={[{ field: "Ended on", side: true, by: "business", control: <>
+                        <DateCellInput
+                            ariaLabel={"Activity " + number + " ended on"}
+                            disabled={disabled}
+                            min={activity.startDate || undefined}
+                            value={activity.endDate}
+                            onChange={(endDate) => onActivity({ endDate })}
+                        />
+                    </> }]} />
+                )}
 
                 {/* THE CARDS THAT CHOOSE THIS ACTIVITY (a resource whose status is Activity or Needs Activity): a link each, unless the name already is the link to the one that made it. */}
                 <CardBody parts={[linksSection(activity.id, [...Object.values(capability.resources).flat().flatMap(entry => entry.slots), ...capability.offering.resources]
@@ -1177,7 +1198,7 @@ const ACTIVITY_TIMING_HELP = [
 ];
 
 /** The Team's hours added up for the card's period ("Total: 6 hours a week, about 26 a month"); null while none is typed. */
-function teamHoursLine(activity: BusinessActivityValue): string | null {
+function teamHoursLine(activity: BusinessActivityValue, openingHours: OpeningHoursValue | undefined): string | null {
     const period = activity.timing ? activityHoursPeriod(activity) : null;
     const total = Object.entries(activity.hours ?? {})
         .filter(([id]) => activity.performerIds.includes(id))
@@ -1186,6 +1207,6 @@ function teamHoursLine(activity: BusinessActivityValue): string | null {
         return null;
     }
     const frequency = ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency);
-    const month = frequency && frequency.id !== "monthly" ? ", about " + formatHours(total * frequency.perMonth) + " a month" : "";
+    const month = frequency && frequency.id !== "monthly" ? ", about " + formatHours(total * routineMonthFactor(activity, openingHours)) + " a month" : "";
     return "Total: " + hoursText(total) + " " + period + month;
 }

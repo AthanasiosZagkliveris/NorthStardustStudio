@@ -1,4 +1,4 @@
-import { BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../framework/engine/financial/Amounts.ts";
@@ -343,3 +343,22 @@ const SUBCATEGORY_BREAKS: Readonly<Record<string, string>> = {
 };
 
 export const withBreak = (label: string): string => SUBCATEGORY_BREAKS[label] ?? label;
+
+/**
+ * AN ACTIVITY'S RHYTHM AND HOURS, in a line (the Taskbook review, A3; owner's go 2026-12-18 10:06 UTC+2): its Team's hours added up for the period it is typed
+ * for, after its Frequency ("Weekly, 3 hours"), or "12 hours in all" for a one-off; "" while Routine or One-off, the Frequency or the hours are not given. The
+ * activity's tile and its row in the Taskbook's Activities say it.
+ */
+export function activityRhythmText(activity: Pick<BusinessActivityValue, "timing" | "frequency" | "hours" | "performerIds">): string {
+    const total = Object.entries(activity.hours ?? {})
+        .filter(([id]) => activity.performerIds.includes(id))
+        .reduce((sum, [, text]) => sum + (Number.parseFloat(text) || 0), 0);
+    if (total <= 0 || !activity.timing) {
+        return "";
+    }
+    if (activity.timing === "one-off") {
+        return hoursText(total) + " in all";
+    }
+    const frequency = ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency);
+    return frequency ? frequency.label + ", " + hoursText(total) : "";
+}

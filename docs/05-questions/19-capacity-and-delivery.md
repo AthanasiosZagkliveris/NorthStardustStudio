@@ -171,13 +171,23 @@ From the Five-Step Proposal "Time budget for each person" (https://claude.ai/art
 His words: "instead of start and end date let's create routine or event (or another more suitable word). If it is a routine, then there will be appeared a frequency cell to determine it (monthly, weekly, etc.). If it is event the it should have start and end date. All the cards, should contain the total number of hors in that period."
 
 - **Timing**: Routine or One-off (`timing`), the first field of the dates band, with an "i" (a one-line label: "Routine or One-off" took two lines). "One-off" is the word for his "event": it covers set-up work that is not an event (registering a trade mark), and it is the plain UK word for work done once.
-- **Routine:** a **Frequency** (`frequency`, `ACTIVITY_FREQUENCIES`): Daily (each weekday, Monday to Friday: 21.67 times a month), Weekly (52 ÷ 12 = 4.33), Monthly, Quarterly (1/3), Annually (1/12); and its **Start date**, from which it counts. No End date. Each person's hours are for one time round: a day, a week, a month, a quarter or a year.
+- **Routine:** a **Frequency** (`frequency`, `ACTIVITY_FREQUENCIES`): Daily (each open day of the Taskbook's Opening Hours, s4.7b; Monday to Friday, 21.67 times a month, where none are set), Weekly (52 ÷ 12 = 4.33), Monthly, Quarterly (1/3), Annually (1/12); and its **Start date**, from which it counts. No End date. Each person's hours are for one time round: a day, a week, a month, a quarter or a year.
 - **One-off:** its **Start date** and **End date** (asked, not optional); hours in all, spread over its months.
 - Nothing chosen yet: no Frequency, no End date and no hours box; the card lacks "Timing" (a routine without its Frequency lacks "Frequency").
 - **Cards saved before** (no `timing`): a one-off when they have an End date, else a monthly routine, so no figure moves (`activityTimingOf`).
 - **Split work where it is done on different days** (owner, 2026-12-18 09:22 UTC+2): a post made one day and scheduled for another is two cards, or one weekly card whose Notes say the days (Lumen: "Instagram: make the Reel and the carousel", scheduled ahead in Meta Business Suite).
 - **Examples:** Lumen's routine work is one card per job, at the weekly program of 18 December 2026 (Oliver about 14.3 hours a week, Maya about 2.7); every other card of both examples is a one-off with its dates, or a monthly routine.
 - Checks: `ActivityPeriodAndResources.test.tsx` (Routine or One-off, Frequency, hours for the period, total line, cards saved before), `CardDatesAndStatuses.test.tsx`.
+
+### 4.7b Completed, Ended on, and the rhythm on the tile (the Taskbook build, PR 1; owner's go 2026-12-18 10:06 UTC+2, built)
+
+His words (09:59 UTC+2): "Next to the completed add a date input. So that way the user can set when it ends."
+
+- **Ended on:** a routine ticked **Completed** takes a date beside the tick, Ended on (its `endDate`; today, or its Start date where that is later, when ticked). It comes round up to that day's month, that month included, and no more; a steady month leaves it out. Unticked, the date goes and it runs on. A one-off keeps its End date above; a routine Completed before the date was asked comes round no more. (Until this, a Completed routine was still counted every month.)
+- **Daily** comes round on every open day of the Opening Hours (`openDaysAWeek`, `routineMonthFactor`): a studio open six days counts 26 a month; Monday to Friday where none are set.
+- **The tile:** under its dates, its Frequency and the Team's hours for the period ("Weekly, 3 hours"; a one-off "12 hours in all"; `activityRhythmText`). A routine's date reads "From 01/09/2025".
+- **Examples:** Lumen's three daily cards (stories and replies, packing, emails) are Weekly, their hours five days' worth (2.10, 1.40, 2.50), as the studio is open on Saturdays for the workshop: no figure moved.
+- Checks: `ActivityPeriodAndResources.test.tsx` (Ended on), `Taskbook.test.tsx` (Daily on open days, Completed routines).
 
 ### 4.8 Time Off, weeks a year (the time budget, T2; owner's pick 2026-12-15 13:10 UTC+2, built)
 

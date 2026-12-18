@@ -246,6 +246,19 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         expect(screen.getByRole("textbox", { name: "Activity 1 end date" })).toBeTruthy();
     });
 
+    it("a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on", () => {
+        let latest: Value | undefined;
+        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "routine", frequency: "weekly", hours: { f1: "6" } })] }] }} onValue={(next) => { latest = next; }} />);
+        openTile("Operational", undefined, "Weave");
+        expect(screen.queryByRole("textbox", { name: "Activity 1 ended on" })).toBeNull();
+        fireEvent.click(screen.getByLabelText("Activity 1 completed"));
+        expect(latest!.activities[0].activities[0].completed).toBe(true);
+        expect(latest!.activities[0].activities[0].endDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(screen.getByRole("textbox", { name: "Activity 1 ended on" })).toBeTruthy();
+        fireEvent.click(screen.getByLabelText("Activity 1 completed"));
+        expect(latest!.activities[0].activities[0]).toMatchObject({ completed: false, endDate: "" });
+    });
+
     it("reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves", () => {
         const read = asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [
             { id: "x", name: "Old monthly", startDate: "2027-03-01", endDate: "", hours: { f1: "12" } },

@@ -4,6 +4,9 @@ import { asBusinessCapabilityValue, withLegalEntityFounders, type BusinessCapabi
 import { asLegalEntityValue } from "../framework/engine/answers/AnswerLegal.ts";
 import type { DateAwayValue } from "../framework/engine/capability/datesAway.ts";
 import type { TaskValue } from "../framework/engine/capability/tasks.ts";
+import type { OpeningHoursValue } from "../framework/engine/capability/openingHours.ts";
+import type { BusinessActivityValue } from "../framework/engine/capability/types.ts";
+import { todayIsoDate } from "../framework/engine/answers/AnswerProcess.ts";
 import type { InterviewSession } from "../framework/interview/InterviewSession.ts";
 
 /**
@@ -117,4 +120,90 @@ export function setTaskDone(organizationId: string, personId: string, taskId: st
     if (person) {
         saveTaskbookPerson(organizationId, personId, { tasks: person.tasks.map(task => task.id === taskId ? { ...task, done } : task) });
     }
+}
+
+/** A person of the Taskbook's Activities: a founder, a member of staff, or a partner that is in an activity's Team (the review, A5). */
+export interface TaskbookActivityPerson {
+    id: string;
+    name: string;
+    group: TaskbookGroup | "Partner";
+    /** Their Usual Start ("HH:MM", "" not set). */
+    usualStart: string;
+    /** The activities whose Team they are in, still running (not Completed, a one-off not ended), in the cards' order: Infrastructure's, then the Offerings'. */
+    activities: BusinessActivityValue[];
+}
+
+/** THE TASKBOOK'S ACTIVITIES (T6, T7, T9): the Opening Hours, the section that holds them, and each person with their running activities. */
+export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[] } | null {
+    const found = capabilityOf(organizationId);
+    if (!found) {
+        return null;
+    }
+    const { capability, sectionNumber } = found;
+    // (From today on: a one-off whose End date has passed is the Log's, not the plan's.)
+    const today = todayIsoDate();
+    const running = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]
+        .filter(activity => !activity.completed && !(activity.timing === "one-off" && activity.endDate !== "" && activity.endDate < today));
+    const partners = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
+    const people: Omit<TaskbookActivityPerson, "usualStart" | "activities">[] = [
+        ...capability.founders.map(founder => ({ id: founder.id, name: founder.name.trim() || "Founder", group: "Founder" as const })),
+        ...staffOf(capability).map(({ slot, group }) => ({ id: slot.id, name: slot.name.trim() || "Unnamed staff", group })),
+        ...partners.filter(partner => running.some(activity => activity.performerIds.includes(partner.id)))
+            .map(partner => ({ id: partner.id, name: partner.name.trim() || "Unnamed partner", group: "Partner" as const }))
+    ];
+    return {
+        openingHours: capability.openingHours,
+        sectionNumber,
+        people: people.map(person => ({
+            ...person,
+            usualStart: capability.usualStarts?.[person.id] ?? "",
+            activities: running.filter(activity => activity.performerIds.includes(person.id))
+        }))
+    };
+}
+
+/** Writes the Taskbook's Activities onto Infrastructure & Capability and saves the Business System: the Opening Hours, a Usual Start, an activity's Start Time. */
+export function saveTaskbookActivities(organizationId: string, patch: { openingHours?: OpeningHoursValue; usualStart?: { person: string; time: string }; startTime?: { activity: string; person: string; time: string } }): void {
+    const found = capabilityOf(organizationId);
+    if (!found) {
+        return;
+    }
+    const { session, sectionNumber, capability } = found;
+    const timed = (activity: BusinessActivityValue): BusinessActivityValue => {
+        const change = patch.startTime;
+        if (!change || activity.id !== change.activity) {
+            return activity;
+        }
+        const startTimes = { ...(activity.startTimes ?? {}) };
+        if (change.time) {
+            startTimes[change.person] = change.time;
+        } else {
+            delete startTimes[change.person];
+        }
+        const next: BusinessActivityValue = { ...activity, startTimes };
+        if (Object.keys(startTimes).length === 0) {
+            delete next.startTimes;
+        }
+        return next;
+    };
+    const usualStarts = { ...(capability.usualStarts ?? {}) };
+    if (patch.usualStart) {
+        if (patch.usualStart.time) {
+            usualStarts[patch.usualStart.person] = patch.usualStart.time;
+        } else {
+            delete usualStarts[patch.usualStart.person];
+        }
+    }
+    const updated: BusinessCapabilityValue = {
+        ...capability,
+        ...(patch.openingHours ? { openingHours: patch.openingHours } : {}),
+        usualStarts,
+        activities: capability.activities.map(category => ({ ...category, activities: category.activities.map(timed) })),
+        offering: { ...capability.offering, activities: capability.offering.activities.map(timed) }
+    };
+    if (Object.keys(usualStarts).length === 0) {
+        delete updated.usualStarts;
+    }
+    session.saveResponse(sectionNumber, updated);
+    StorageService.saveInterview(organizationId, session);
 }

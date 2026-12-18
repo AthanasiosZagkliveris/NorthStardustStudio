@@ -35,7 +35,8 @@
 
 }
 
-.tick-cell > .tick-cell-time.tick-cell-time{
+/* (Every time cell, in a TickCell or standing alone as the Taskbook's From and To, Usual Start and Start Times: one size, the date cell's.) */
+:is(.tick-cell, .taskbook-times, .taskbook-activity, .business-field-side) > .tick-cell-time.tick-cell-time{
 
     flex:none;
     width:var(--control-date);

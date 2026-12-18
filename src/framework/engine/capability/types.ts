@@ -3,6 +3,7 @@
  */
 import type { DateAwayValue } from "./datesAway.ts";
 import type { TaskValue } from "./tasks.ts";
+import type { OpeningHoursValue } from "./openingHours.ts";
 import { type DeliveryValue, type FounderPeriod } from "../DemandCapacity.ts";
 
 export interface BusinessResourceKind { id: string; label: string; help: string }
@@ -315,6 +316,11 @@ export interface BusinessActivityValue {
      * day, a week, a month, a quarter, a year); a one-off's in all, spread over its months. Absent or "" is not given. Read by activityHoursByPerson.
      */
     hours?: Record<string, string>;
+    /**
+     * WHEN IT STARTS, by person id (the Taskbook, T9; owner, 2026-12-18 09:39 UTC+2: "the user should be able to set when each activity start (set them all the
+     * same hr, or each having its own)"): "HH:MM", set on the person's row of the Taskbook's Activities; absent or "" follows the person's Usual Start.
+     */
+    startTimes?: Record<string, string>;
 }
 
 export interface BusinessActivityCategoryValue {
@@ -423,6 +429,12 @@ export interface BusinessCapabilityValue {
     formatVersion?: number;
 
     founders: BusinessFounderValue[];
+
+    /** The Opening Hours (the Taskbook, T6; openingHours.ts); absent until set in the Taskbook. */
+    openingHours?: OpeningHoursValue;
+
+    /** Each person's Usual Start ("HH:MM"), by founder, staff or partner id (the Taskbook, T9): when their activities start where a row has no Start Time. */
+    usualStarts?: Record<string, string>;
 
     /** C-F, by group id (and the Workspace category: its cards are read through `workspacesOf`). */
     resources: Record<string, BusinessResourceSubsectionValue[]>;

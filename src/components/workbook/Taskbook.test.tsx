@@ -3,7 +3,10 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 
 import Taskbook from "./Taskbook";
 import { OrganizationService, type OrganizationDocument } from "../../services/OrganizationService";
-import { taskbookPeople } from "../../services/TaskbookService";
+import { taskbookActivities, taskbookPeople } from "../../services/TaskbookService";
+import { MemoryRouter } from "react-router-dom";
+import { asBusinessCapabilityValue } from "../../framework/engine/answers/AnswerUtils";
+import { steadyActivityHours } from "../../framework/engine/capability/activityHours";
 import { getCalendarTasks } from "../../services/CalendarTaskService";
 import lumen from "../../data/examples/lumen-and-loom-studio.json";
 
@@ -29,7 +32,7 @@ describe("the Taskbook", () => {
 
     it("lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab", () => {
         render(<Taskbook organizationId={id} />);
-        expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Tasks", "Leave"]);
+        expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Tasks", "Leave", "Activities"]);
         const maya = document.querySelector<HTMLElement>(".taskbook-card")!;
         expect(within(maya).getByRole("heading").textContent).toBe("Maya Chen");
         expect(within(maya).getAllByLabelText(/^Maya Chen task \d+ title/).map(box => (box as HTMLInputElement).value)).toEqual([
@@ -65,4 +68,31 @@ describe("the Taskbook", () => {
         const people = taskbookPeople(id);
         expect(people.map(person => [person.name, person.group, person.leave.length])).toEqual([["Maya Chen", "Founder", 6], ["Oliver Grant", "Founder", 6]]);
     });
+    it("shows the Opening Hours and each person's activities with their rhythm and start time on the Activities tab", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        fireEvent.click(screen.getByRole("tab", { name: "Activities" }));
+        const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
+        expect(within(opening).getByLabelText("Usual Hours from")).toHaveProperty("value", "09:00");
+        expect(within(opening).getByLabelText("Saturday from")).toHaveProperty("value", "10:00");
+        expect(within(opening).queryByLabelText("Sunday from")).toBeNull();
+        const oliver = document.querySelector<HTMLElement>("[data-anchor='founder-z2jgpf8v']")!;
+        expect(within(oliver).getByLabelText("Oliver Grant usual start")).toHaveProperty("value", "09:00");
+        expect(within(oliver).getByRole("button", { name: "Open Post drop: Royal Mail" }).textContent).toBe("Weekly, 1 hour");
+        expect(within(oliver).getByLabelText("Post drop: Royal Mail start time for Oliver Grant")).toHaveProperty("value", "12:00");
+        // (A Start Time of its own is saved on the activity; one equal to the Usual Start follows it.)
+        fireEvent.change(within(oliver).getByLabelText("Post drop: Royal Mail start time for Oliver Grant"), { target: { value: "13:00" } });
+        const post = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!.activities.find(activity => activity.id === "activity-lm-post")!;
+        expect(post.startTimes).toEqual({ "founder-z2jgpf8v": "13:00" });
+    });
+
+    it("counts a Daily routine on every open day, and a Completed routine up to the day it Ended on", () => {
+        const base = asBusinessCapabilityValue({});
+        const activity = { ...base.offering.activities[0], id: "a", name: "Emails", performerIds: ["p"], timing: "routine" as const, frequency: "daily", startDate: "2026-01-01", endDate: "", completed: false, hours: { p: "1" } };
+        const capability = { ...base, offering: { ...base.offering, activities: [activity] } };
+        expect(steadyActivityHours(capability).p).toBeCloseTo(21.67, 2);
+        const six = { ...capability, openingHours: { from: "09:00", to: "17:00", special: [], openOnHolidays: false, days: { mon: { open: true, from: "", to: "" }, tue: { open: true, from: "", to: "" }, wed: { open: true, from: "", to: "" }, thu: { open: true, from: "", to: "" }, fri: { open: true, from: "", to: "" }, sat: { open: true, from: "10:00", to: "15:00" }, sun: { open: false, from: "", to: "" } } } };
+        expect(steadyActivityHours(six).p).toBeCloseTo(26, 2);
+        expect(steadyActivityHours({ ...capability, offering: { ...base.offering, activities: [{ ...activity, completed: true, endDate: "2026-03-10" }] } }).p).toBeUndefined();
+    });
+
 });

@@ -4,6 +4,7 @@
  */
 import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
+import { asOpeningHours } from "../capability/openingHours.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { asObject, asText, randomId } from "./Readers.ts";
 import { type FounderPeriod, asDeliveryMap, asFounderPeriod, asHoursPeriod } from "../DemandCapacity.ts";
@@ -1027,7 +1028,8 @@ function activityTimingOf(activity: Record<string, unknown>): Pick<BusinessActiv
         timing,
         frequency: timing !== "routine" ? "" : activity.timing === undefined ? "monthly" : ACTIVITY_FREQUENCIES.some(entry => entry.id === frequency) ? frequency : "",
         startDate,
-        endDate: timing === "routine" ? "" : timing === "one-off" ? endDate || startDate : endDate
+        // (A routine's End date is the day it Ended on, kept only once it is Completed.)
+        endDate: timing === "routine" ? (activity.completed === true ? endDate : "") : timing === "one-off" ? endDate || startDate : endDate
     };
 }
 
@@ -1067,9 +1069,21 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
                 .map(([id, text]) => [id, asText(text).trim()])
                 .filter(([, text]) => /^\d*\.?\d+$|^\d+\.?$/.test(text)));
             return Object.keys(hours).length > 0 ? { hours } : {};
+        })(),
+        // (When it starts, by person (T9): a time of day only; the key is left out when none is given.)
+        ...(() => {
+            const startTimes = timesByPerson(activity.startTimes);
+            return Object.keys(startTimes).length > 0 ? { startTimes } : {};
         })()
     };
 
+}
+
+/** "HH:MM" times by person id, as saved; a row that is not a time of day is left out. */
+function timesByPerson(value: unknown): Record<string, string> {
+    return Object.fromEntries(Object.entries(asObject(value))
+        .map(([id, text]) => [id, asText(text)])
+        .filter(([, text]) => /^([01]\d|2[0-3]):[0-5]\d$/.test(text)));
 }
 
 function asBusinessPartner(
@@ -1388,6 +1402,10 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         },
 
         delivery: asDeliveryMap(source.delivery),
+
+        // (The Taskbook's Opening Hours and Usual Starts, T6 and T9: kept only once set.)
+        ...(source.openingHours !== undefined && source.openingHours !== null ? { openingHours: asOpeningHours(source.openingHours) } : {}),
+        ...(Object.keys(timesByPerson(source.usualStarts)).length > 0 ? { usualStarts: timesByPerson(source.usualStarts) } : {}),
 
         // (LC1: kept only once saved, so the Legal Entity's Gaps and Cover are read in until then: skillsOf.)
         ...(Array.isArray(source.skillsNeeded) ? { skillsNeeded: [...new Set(source.skillsNeeded.map(asText).filter(Boolean))] } : {}),
