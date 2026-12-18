@@ -8,6 +8,13 @@ import type { OpeningHoursValue } from "../framework/engine/capability/openingHo
 import type { BusinessActivityValue } from "../framework/engine/capability/types.ts";
 import { todayIsoDate } from "../framework/engine/answers/AnswerProcess.ts";
 import type { InterviewSession } from "../framework/interview/InterviewSession.ts";
+import { OrganizationService } from "./OrganizationService";
+import { asObject, asText, randomId } from "../framework/engine/answers/Readers.ts";
+import { asGlobalSettings } from "../framework/engine/GlobalSettings.ts";
+import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../framework/engine/legal/PublicHolidays.ts";
+import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
+import { addDays, leaveDays, placeActivity, placeSessions, timeTheDays, type ActivityPlacementValue, type PlacedDay, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
+import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
 /**
  * THE TASKBOOK'S PEOPLE (the Taskbook, T1 to T3; owner, 2026-12-17 09:50 UTC+2, "Proposal go"; Workbook spec, "The section: Taskbook"): every founder, then the
@@ -37,22 +44,22 @@ function load(organizationId: string, systemNumber: number): InterviewSession | 
 }
 
 /** The Business System's session and its Infrastructure & Capability section, with the founders as the Legal Entity names them (as the page draws them). */
-function capabilityOf(organizationId: string): { session: InterviewSession; sectionNumber: number; capability: BusinessCapabilityValue } | null {
+function capabilityOf(organizationId: string): { session: InterviewSession; sectionNumber: number; capability: BusinessCapabilityValue; organisation: ReturnType<typeof asLegalEntityValue>["organisation"] } | null {
     const session = load(organizationId, BUSINESS_SYSTEM);
     const section = session?.getSections().find(candidate => candidate.answer?.type === AnswerType.BusinessCapability);
     if (!session || !section) {
         return null;
     }
-    let legalFounders = asLegalEntityValue(undefined).founders;
+    let entity = asLegalEntityValue(undefined);
     for (const number of FOUNDATION_SYSTEMS) {
         const other = number === BUSINESS_SYSTEM ? session : load(organizationId, number);
         const legal = other?.getSections().find(candidate => candidate.answer?.type === AnswerType.LegalEntity);
         if (other && legal) {
-            legalFounders = asLegalEntityValue(other.getResponse(legal.number)).founders;
+            entity = asLegalEntityValue(other.getResponse(legal.number));
             break;
         }
     }
-    return { session, sectionNumber: section.number, capability: withLegalEntityFounders(asBusinessCapabilityValue(session.getResponse(section.number)), legalFounders) };
+    return { session, sectionNumber: section.number, capability: withLegalEntityFounders(asBusinessCapabilityValue(session.getResponse(section.number)), entity.founders), organisation: entity.organisation };
 }
 
 /** The staff cards: the Delivery Team (an Offering's Human Resources), then the Admin Team (the organisation's), in their cards' order. */
@@ -206,4 +213,171 @@ export function saveTaskbookActivities(organizationId: string, patch: { openingH
     }
     session.saveResponse(sectionNumber, updated);
     StorageService.saveInterview(organizationId, session);
+}
+
+/** The Offerings sold as sessions (their Delivery card has people a session): their id, name and the hours each person gives a session. */
+function sessionOfferings(session: InterviewSession, capability: BusinessCapabilityValue): { id: string; name: string; hours: Record<string, string> }[] {
+    const names = new Map<string, string>();
+    for (const section of session.getSections()) {
+        const value = asObject(session.getResponse(section.number));
+        for (const segment of Array.isArray(value.segments) ? value.segments : []) {
+            for (const offering of Array.isArray(asObject(segment).offerings) ? asObject(segment).offerings as unknown[] : []) {
+                const row = asObject(offering);
+                if (asText(row.id)) names.set(asText(row.id), asText(row.name).trim());
+            }
+        }
+    }
+    return Object.entries(capability.delivery)
+        .filter(([, delivery]) => delivery.perSession.trim() !== "" && Object.values(delivery.hours ?? {}).some(text => Number.parseFloat(text) > 0))
+        .map(([id, delivery]) => ({ id, name: names.get(id) || "Unnamed Offering", hours: delivery.hours }));
+}
+
+/** A session Offering of the Taskbook's Activities: its name, the people and their hours a session, and its day and turn as placed. */
+export interface TaskbookSession {
+    id: string;
+    name: string;
+    hours: Record<string, string>;
+    placement: SessionPlacementValue;
+}
+
+/** The session Offerings, each with its day in the week and its turn (Workshops on Saturdays, Maya or Oliver by turn). */
+export function taskbookSessions(organizationId: string): TaskbookSession[] {
+    const found = capabilityOf(organizationId);
+    if (!found) {
+        return [];
+    }
+    return sessionOfferings(found.session, found.capability).map(offering => ({ ...offering, placement: found.capability.sessions?.[offering.id] ?? { day: "", byTurn: false } }));
+}
+
+/** A day of work in the plan: a placed day of an activity or a session, its name and what it is. */
+export interface PlannedDay extends PlacedDay {
+    name: string;
+    kind: "activity" | "session";
+}
+
+/**
+ * THE PLAN'S DAYS (the Taskbook, T8, T9, R1): every day of every activity and session Offering for each person between two dates, both included, with its start
+ * and end; a day on leave or a closed holiday is kept, marked Skipped. The working days follow the Opening Hours and the public holidays of the Organisation's
+ * place (Questions 19 s4.16).
+ */
+export function taskbookPlanDays(organizationId: string, from: string, to: string): PlannedDay[] {
+    const found = capabilityOf(organizationId);
+    if (!found || from > to) {
+        return [];
+    }
+    const { capability, session, organisation } = found;
+    const place = holidayPlaceOfOrganisation(organisation);
+    const context: PlacingContext = {
+        openingHours: capability.openingHours,
+        holidays: new Set(place ? publicHolidaysBetween(place.lists, addDays(from, -40), addDays(to, 40)).map(holiday => holiday.date) : [])
+    };
+    const leaveOf = new Map<string, Set<string>>([
+        ...capability.founders.map(founder => [founder.id, leaveDays(founder.datesAway)] as const),
+        ...staffOf(capability).map(({ slot }) => [slot.id, leaveDays(slot.datesAway)] as const)
+    ]);
+    const away = (person: string) => leaveOf.get(person) ?? new Set<string>();
+    const activities = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+    const keyDays = new Set(activities.filter(activity => activity.timing === "routine" && ["monthly", "quarterly", "annually"].includes(activity.frequency)).map(activity => activity.id));
+    const names = new Map(activities.map(activity => [activity.id, activity.name.trim() || "Unnamed activity"]));
+    const people = new Set(activities.flatMap(activity => activity.performerIds));
+    const out: PlannedDay[] = [];
+    for (const person of people) {
+        const placed = activities.flatMap(activity => placeActivity(activity, person, from, to, context, away(person)));
+        out.push(...timeTheDays(placed, activities, capability.usualStarts?.[person] ?? "", context, keyDays).map(day => ({ ...day, name: names.get(day.activityId) ?? "", kind: "activity" as const })));
+    }
+    // (The sessions, from the Opening Date: before it no session is sold.)
+    const opening = asGlobalSettings(OrganizationService.getGlobalSettings(organizationId)).openingDate;
+    const sessionsFrom = opening && opening > from ? opening : from;
+    for (const offering of sessionOfferings(session, capability)) {
+        const placement = capability.sessions?.[offering.id];
+        if (placement) {
+            out.push(...placeSessions(offering.id, placement, offering.hours, sessionsFrom, to, context, away).map(day => ({ ...day, name: offering.name, kind: "session" as const })));
+        }
+    }
+    return out.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+}
+
+/** Writes a session Offering's day or turn onto Infrastructure & Capability and saves the Business System. */
+export function saveTaskbookSession(organizationId: string, offeringId: string, placement: SessionPlacementValue): void {
+    const found = capabilityOf(organizationId);
+    if (!found) {
+        return;
+    }
+    const { session, sectionNumber, capability } = found;
+    session.saveResponse(sectionNumber, { ...capability, sessions: { ...(capability.sessions ?? {}), [offeringId]: placement } });
+    StorageService.saveInterview(organizationId, session);
+}
+
+/** Writes one person's placing of an activity (T8) onto Infrastructure & Capability and saves the Business System; an empty placing is taken away. */
+export function saveActivityPlacement(organizationId: string, activityId: string, personId: string, placement: ActivityPlacementValue): void {
+    const found = capabilityOf(organizationId);
+    if (!found) {
+        return;
+    }
+    const { session, sectionNumber, capability } = found;
+    const placed = (activity: BusinessActivityValue): BusinessActivityValue => {
+        if (activity.id !== activityId) {
+            return activity;
+        }
+        const placements = { ...(activity.placements ?? {}) };
+        if (Object.keys(placement).length) {
+            placements[personId] = placement;
+        } else {
+            delete placements[personId];
+        }
+        const next: BusinessActivityValue = { ...activity, placements };
+        if (!Object.keys(placements).length) {
+            delete next.placements;
+        }
+        return next;
+    };
+    session.saveResponse(sectionNumber, {
+        ...capability,
+        activities: capability.activities.map(category => ({ ...category, activities: category.activities.map(placed) })),
+        offering: { ...capability.offering, activities: capability.offering.activities.map(placed) }
+    });
+    StorageService.saveInterview(organizationId, session);
+}
+
+/** How far back the Log reaches the first time it is written: a year, as the Calendar (CalendarTaskService, SCHEDULE_WINDOW_PAST_MONTHS). */
+const LOG_FIRST_DAYS = 365;
+
+/**
+ * THE LOG, BROUGHT UP TO YESTERDAY (T13): each day from the last one written to yesterday gets its records, once: each placed day of work (not the Skipped
+ * ones), each task due that day (its Done tick as it stands) and each day of leave. A day already written is never written again, so a later change to the
+ * plan never rewrites the past.
+ */
+export function taskbookLog(organizationId: string, today: string = todayIsoDate()): TaskbookLogValue {
+    const log = asTaskbookLog(OrganizationService.getTaskbookLog(organizationId));
+    const yesterday = addDays(today, -1);
+    const from = log.loggedTo ? addDays(log.loggedTo, 1) : addDays(today, -LOG_FIRST_DAYS);
+    if (from > yesterday || !capabilityOf(organizationId)) {
+        return log;
+    }
+    const records: LogRecordValue[] = taskbookPlanDays(organizationId, from, yesterday)
+        .filter(day => !day.skipped && day.hours > 0)
+        .map(day => ({ id: randomId("record"), personId: day.personId, date: day.date, kind: day.kind, ref: day.activityId, name: day.name, planned: Math.round(day.hours * 100) / 100, hours: hoursText(day.hours), start: day.start, end: day.end, done: true, note: "" }));
+    for (const person of taskbookPeople(organizationId)) {
+        for (const task of person.tasks) {
+            if (task.due && task.due >= from && task.due <= yesterday) {
+                records.push({ id: randomId("record"), personId: person.id, date: task.due, kind: "task", ref: task.id, name: task.name.trim(), planned: 0, hours: "", start: "", end: "", done: task.done, note: "" });
+            }
+        }
+        for (const row of person.leave) {
+            for (const date of leaveDays([row])) {
+                if (date >= from && date <= yesterday) {
+                    records.push({ id: randomId("record"), personId: person.id, date, kind: "leave", ref: row.id, name: DATE_AWAY_KINDS.find(kind => kind.id === row.kind)?.label ?? "Leave", planned: 0, hours: "", start: "", end: "", done: true, note: "" });
+                }
+            }
+        }
+    }
+    const next = { loggedTo: yesterday, records: [...log.records, ...records] };
+    OrganizationService.saveTaskbookLog(organizationId, next);
+    return next;
+}
+
+/** Saves the Log's records as edited (a record changed, added or taken away), keeping the last day written. */
+export function saveTaskbookLog(organizationId: string, records: LogRecordValue[]): void {
+    const log = asTaskbookLog(OrganizationService.getTaskbookLog(organizationId));
+    OrganizationService.saveTaskbookLog(organizationId, { loggedTo: log.loggedTo, records });
 }

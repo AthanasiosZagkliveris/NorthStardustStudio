@@ -8,7 +8,7 @@ import { useLocation, useNavigate, type NavigateFunction } from "react-router-do
 export interface WorkbookState {
     tab?: "card-notes" | "review" | "taskbook" | "glossary" | "references" | "documents" | "financial-documents" | "guide" | "specs" | "future" | "waiting";
     /** The Taskbook's tab, person and row to open on (a task's or a day of leave's link from the Calendar: the Taskbook, T4). */
-    taskbook?: { tab: "tasks" | "leave"; person: string; row: string };
+    taskbook?: { tab: "tasks" | "leave" | "activities" | "log"; person: string; row: string };
     /** A Financial Document's tab to open on (a link made to a record moved there: Questions 20, section 14). */
     document?: "forecast" | "funding" | "financial-plan";
     total?: boolean;

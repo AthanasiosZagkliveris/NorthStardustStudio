@@ -4,6 +4,7 @@
 import type { DateAwayValue } from "./datesAway.ts";
 import type { TaskValue } from "./tasks.ts";
 import type { OpeningHoursValue } from "./openingHours.ts";
+import type { ActivityPlacementValue, SessionPlacementValue } from "./activityPlacement.ts";
 import { type DeliveryValue, type FounderPeriod } from "../DemandCapacity.ts";
 
 export interface BusinessResourceKind { id: string; label: string; help: string }
@@ -327,6 +328,11 @@ export interface BusinessActivityValue {
      * same hr, or each having its own)"): "HH:MM", set on the person's row of the Taskbook's Activities; absent or "" follows the person's Usual Start.
      */
     startTimes?: Record<string, string>;
+    /**
+     * WHERE ITS HOURS GO, by person id (the Taskbook, T8; activityPlacement.ts): a weekly routine's hours by weekday, a key day and its month, a one-off's
+     * hours by date. Set in the Taskbook's Activities; absent until placed (a weekly routine is then spread over the open weekdays, a one-off over its days).
+     */
+    placements?: Record<string, ActivityPlacementValue>;
 }
 
 export interface BusinessActivityCategoryValue {
@@ -441,6 +447,9 @@ export interface BusinessCapabilityValue {
 
     /** Each person's Usual Start ("HH:MM"), by founder, staff or partner id (the Taskbook, T9): when their activities start where a row has no Start Time. */
     usualStarts?: Record<string, string>;
+
+    /** Each session Offering's day in the week and whether its people take it by turn, by Offering id (the Taskbook; activityPlacement.ts). */
+    sessions?: Record<string, SessionPlacementValue>;
 
     /** C-F, by group id (and the Workspace category: its cards are read through `workspacesOf`). */
     resources: Record<string, BusinessResourceSubsectionValue[]>;

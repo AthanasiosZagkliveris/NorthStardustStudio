@@ -58,11 +58,30 @@
 /* THE ACTIVITIES TAB (the Taskbook, T6, T7, T9): a From and To side by side, the Notes' time cells (tick-cell.css), 12px apart; an activity's rhythm (its link)
    and its Start Time on one row, wrapping under where there is no room. */
 .taskbook .taskbook-times,
-.taskbook .taskbook-activity{
+.taskbook .taskbook-activity,
+.taskbook .taskbook-days,
+.taskbook .taskbook-record{
 
     display:inline-flex;
     flex-wrap:wrap;
     align-items:center;
     gap:var(--gap-12);
+
+}
+
+/* PLACING (the Taskbook, T8): a weekly routine's open weekdays in a row, each its short name over its hours cell, 12px apart; the name in the captions' size. */
+.taskbook .taskbook-day{
+
+    display:inline-flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:var(--gap-4);
+
+}
+
+.taskbook .taskbook-day-name{
+
+    font-size:var(--font-small);
+    color:var(--text-secondary);
 
 }

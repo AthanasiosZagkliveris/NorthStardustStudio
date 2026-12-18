@@ -28,12 +28,14 @@ export type CardDateKind =
     | "founder-start"
     | "public-holiday"
     | "date-away"
-    | "task";
+    | "task"
+    | "activity";
 
 /** The kinds, in the order the funnel lists them, each with the words it is known by and whether it is among the recommended ones. */
 export const CARD_DATE_KINDS: readonly { id: CardDateKind; label: string; recommended: boolean }[] = [
     { id: "key-date", label: "Key dates", recommended: true },
     { id: "task", label: "Tasks", recommended: true },
+    { id: "activity", label: "Activities", recommended: true },
     { id: "warranty", label: "Warranty ends", recommended: true },
     { id: "payment", label: "Payment due", recommended: true },
     { id: "end", label: "Contract or supply ends", recommended: true },
@@ -62,7 +64,7 @@ export interface CardDate {
     card?: string;
     field?: string;
     /** A task's or a day of leave's row in the Workbook's Taskbook, where its link lands (the Taskbook, T4): the tab and the row's id; `card` is the person. */
-    taskbook?: { tab: "tasks" | "leave"; row: string };
+    taskbook?: { tab: "tasks" | "leave" | "activities" | "log"; row: string };
 }
 
 /** The field of a card each kind of date is in. */

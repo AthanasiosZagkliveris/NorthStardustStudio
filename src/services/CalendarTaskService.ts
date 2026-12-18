@@ -42,6 +42,9 @@ import { capabilityCardDates, keyCardDates, legalEntityCardDates, publicHolidayC
 import { deviceHolidayPlace, holidayPlaceOfOrganisation } from "../framework/engine/legal/PublicHolidays.ts";
 import { deviceTimeZone, zonePlace } from "../framework/engine/BrowserRegion.ts";
 import { keyDatesOfSessions } from "../framework/engine/KeyDates.ts";
+import { taskbookActivities, taskbookPlanDays } from "./TaskbookService.ts";
+import { addDays } from "../framework/engine/capability/activityPlacement.ts";
+import { asTaskbookLog } from "../framework/engine/capability/taskbookLog.ts";
 import {
     OperationalLogAnswerValue,
     asBusinessCapabilityValue,
@@ -463,6 +466,7 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
             const value = session.getResponse(section.number);
             if (section.answer.type === AnswerType.BusinessCapability) {
                 capabilityCardDates(asBusinessCapabilityValue(value), [], todayIsoLocal(), money).forEach(entry => tasks.push(cardTask(section, entry)));
+                activityDays(organizationId).forEach(entry => tasks.push(cardTask(section, entry)));
             } else if (section.answer.type === AnswerType.LegalEntity) {
                 const entity = asLegalEntityValue(value);
                 legalEntityCardDates(entity, todayIsoLocal(), money).forEach(entry => tasks.push(cardTask(section, entry)));
@@ -680,6 +684,39 @@ export function getUserCalendarTasks(): CalendarTask[] {
 
     return tasks;
 
+}
+
+/**
+ * THE DAYS OF THE ACTIVITIES (the Taskbook, T11): each day an activity or a session is placed on, from today to a year ahead, and each record of work in the Log
+ * before today; its time and the person's name in its words. Its link opens the Taskbook's Activities (the Log for a past day) at the person.
+ */
+function activityDays(organizationId: string): CardDate[] {
+    const today = todayIsoLocal();
+    const names = new Map((taskbookActivities(organizationId)?.people ?? []).map(person => [person.id, person.name]));
+    const word = (kind: string) => kind === "session" ? "Session" : "Activity";
+    const ahead = taskbookPlanDays(organizationId, today, addDays(today, 365)).filter(day => !day.skipped).map(day => ({
+        key: "activity:" + day.activityId + ":" + day.personId + ":" + day.date + ":" + day.start,
+        date: day.date,
+        kind: "activity" as const,
+        noun: word(day.kind),
+        name: (names.get(day.personId) ?? "") + ": " + day.name,
+        label: day.start + " to " + day.end,
+        card: day.personId,
+        taskbook: { tab: "activities" as const, row: day.activityId }
+    }));
+    const past = asTaskbookLog(OrganizationService.getTaskbookLog(organizationId)).records
+        .filter(record => record.date < today && (record.kind === "activity" || record.kind === "session" || record.kind === "added"))
+        .map(record => ({
+            key: "record:" + record.id,
+            date: record.date,
+            kind: "activity" as const,
+            noun: record.kind === "added" ? "Activity" : word(record.kind),
+            name: (names.get(record.personId) ?? "") + ": " + (record.name || "Unnamed work"),
+            label: record.done ? "Done" + (record.hours ? ", " + record.hours + " h" : "") : "Not done",
+            card: record.personId,
+            taskbook: { tab: "log" as const, row: record.id }
+        }));
+    return [...past, ...ahead];
 }
 
 /** The organisation's money as the documents write it, from its Legal Entity's country (undefined with none saved). */

@@ -158,6 +158,8 @@ export interface OrganizationDocument {
      * opened the screen, which then has the starting values.
      */
     globalSettings?: unknown;
+    /** The Taskbook's Log (taskbookLog.ts): its last day written and its records. Absent until the Taskbook first writes a past day. */
+    taskbookLog?: unknown;
 }
 
 /**
@@ -565,6 +567,21 @@ export class OrganizationService {
         document.globalSettings = settings;
         this.saveDocument(document);
 
+    }
+
+    // -- The Taskbook's Log --
+
+    static getTaskbookLog(organizationId: string): unknown {
+        return this.loadDocument(organizationId)?.taskbookLog;
+    }
+
+    static saveTaskbookLog(organizationId: string, log: unknown): void {
+        const document = this.loadDocument(organizationId);
+        if (!document) {
+            return;
+        }
+        document.taskbookLog = log;
+        this.saveDocument(document);
     }
 
     // -- Shared Target Audience list --
