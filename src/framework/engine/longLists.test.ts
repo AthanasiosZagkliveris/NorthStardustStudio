@@ -16,7 +16,7 @@ describe("the Segment's long lists", () => {
         const offered = (forms: string[]) => ids(segmentOptions(segmentQuestion("marketplaces"), {}, { ...OPEN, forms }, false));
         expect(offered(["physical"])).toEqual(["etsy", "amazon", "ebay", "noths", "folksy", "other"]);
         expect(offered(["digital"])).toEqual(["etsy", "gumroad", "other"]);
-        expect(offered(["projects"])).toEqual(["fiverr", "upwork", "other"]);
+        expect(offered(["service"])).toEqual(["fiverr", "upwork", "other"]);
         expect(offered([])).toHaveLength(9);
     });
 

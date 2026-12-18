@@ -183,20 +183,20 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         expect(screen.getByLabelText("Rugs units the equipment holds at once")).toBeTruthy();
     });
 
-    it("shows the session's facts from the Offering card, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)", () => {
+    it("shows the session's facts from the Offering card, plans on the average of its Min and Max and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)", () => {
         let saved: unknown;
         const base = asBusinessCapabilityValue(undefined);
         const yarn = { ...createBusinessResourceSlot(), id: "yarn", name: "Yarn", group: "materials-stock", category: "materials", status: "costs", offeringIds: ["o-class"], cost: { price: "56", frequency: "per-unit", frequencyOther: "", unit: "kg", currency: "" } };
-        render(<Harness initial={{ ...base, offering: { ...base.offering, resources: [yarn] }, delivery: { "o-class": { ...asBusinessCapabilityValue({ delivery: { "o-class": {} } }).delivery["o-class"], hours: { f1: "5" }, unit: "workshop", sessionLeast: "4", sessionUsual: "5", perSession: "8", sessionHours: "4" } } }} onValue={(next) => { saved = next; }} />);
+        render(<Harness initial={{ ...base, offering: { ...base.offering, resources: [yarn] }, delivery: { "o-class": { ...asBusinessCapabilityValue({ delivery: { "o-class": {} } }).delivery["o-class"], hours: { f1: "5" }, unit: "workshop", sessionLeast: "4", perSession: "6", sessionHours: "4" } } }} onValue={(next) => { saved = next; }} />);
         openTile("Capacity & Delivery");
         openCard("Classes");
         // (Kind, participants and length are the Offering card's: one line here, linked to it; Questions 19 s4.20.)
-        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Workshop: 4 to 8 people, usually 5, 4 hours. Change it on the Offering card");
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Workshop: 4 to 6 people, 5 on average, 4 hours. Change it on the Offering card");
         expect(screen.queryByLabelText("Classes usual participants in one session")).toBeNull();
         fireEvent.change(screen.getByLabelText("Yarn each participant uses, in kg"), { target: { value: "0.1" } });
         const delivery = asBusinessCapabilityValue(saved).delivery["o-class"];
-        expect([delivery.sessionUsual, delivery.needs]).toEqual(["5", { yarn: "0.1" }]);
-        // (The hours a participant read the usual number: 5 hours for 5 people.)
+        expect(delivery.needs).toEqual({ yarn: "0.1" });
+        // (The hours a participant read the average of 4 and 6: 5 hours for 5 people.)
         expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 1 hour a participant");
         // (Each participant pays for 0.10 kg of a card priced 56 a kg; no currency in this test.)
         expect(document.querySelector(".floating-card-host")!.textContent).toContain("Yarn 5.60");

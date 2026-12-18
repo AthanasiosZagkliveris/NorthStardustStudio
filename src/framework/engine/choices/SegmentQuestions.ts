@@ -33,7 +33,7 @@ const MARKETPLACE_PROVIDER: Readonly<Record<string, string>> = {
 const MARKETPLACES_OF_FORM: Readonly<Record<string, readonly string[]>> = {
     physical: ["etsy", "folksy", "noths", "amazon", "ebay"],
     digital: ["gumroad", "etsy"],
-    classes: ["fiverr", "upwork"], appointments: ["fiverr", "upwork"], projects: ["fiverr", "upwork"]
+    classes: ["fiverr", "upwork"], service: ["fiverr", "upwork"]
 };
 
 /** Discover's two groups (owner, 2026-11-17): the online ways, then those in person, in print and on air; Other after them. */

@@ -6,7 +6,6 @@
 import type { SegmentOption } from "./SegmentQuestions.ts";
 export { offeringTypeRead } from "../businessFoundation/offeringTypes.ts";
 import { PRODUCT_KINDS, productKindsFromCode } from "../legal/LegalFacts.ts";
-import { offeringOrder } from "../legal/OfferingActivities.ts";
 import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQuestions.ts";
 import { PROFILE_QUESTIONS, profileRatings } from "./ProfileQuestions.ts";
 import type { BusinessCustomerSegmentValue, BusinessOfferingValue } from "../answers/AnswerBusinessFoundation.ts";
@@ -50,8 +49,6 @@ export interface OfferingContext {
     country?: string;
     /** The Organisation's activity code (Definition), for O24's start: a code that says what the product is settles it (Questions 10, stage 4). */
     activityCode?: string;
-    /** Every activity code of the Organisation: a Service's groups (O1) are ordered by them, and started where only one fits (OfferingActivities.ts; 2026-12-18). */
-    activityCodes?: readonly string[];
     /** The Segment's frame (its customers are people or businesses): a business Segment's O18 "i" says consumer cancellation rights do not apply (2026-11-08). */
     frame?: "people" | "business" | "open";
     /** The Segment has an end user (its buyer is Proxy or Dual-Intent): the draft's goal and frustration are the end user's (Questions 13, 2.1; Questions 15, 1). */
@@ -79,12 +76,12 @@ function byWeight(options: readonly SegmentOption[], weights: Readonly<Record<st
     return options.map((option, at) => ({ option, at })).sort((a, b) => (weights[b.option.id] ?? 0) - (weights[a.option.id] ?? 0) || a.at - b.at).map(entry => entry.option);
 }
 
-/** O6's ways for each form (the Type, a Service's group; owner, 2026-11-17): project work, every way. */
+/** O6's ways for each form (the Type, a class or event; owner, 2026-11-17): any other service, every way. */
 const RECEIVE_OF_FORM: Readonly<Record<string, readonly string[]>> = {
     physical: ["shipped", "collect", "inperson"],
     // (A digital product is a file, an app or online access: since 2026-12-18 one Type, its ways together.)
     digital: ["auto", "byyou", "access"],
-    classes: ["live", "inperson"], appointments: ["live", "inperson"]
+    classes: ["live", "inperson"]
 };
 /** What the Segment's reach puts first (owner, 2026-11-17): O6 and O20. */
 const REACH_FIRST: Readonly<Record<string, { o6: readonly string[]; o20: readonly string[] }>> = {
@@ -95,23 +92,17 @@ const REACH_FIRST: Readonly<Record<string, { o6: readonly string[]; o20: readonl
 };
 
 /**
- * WHAT KIND OF SERVICE (owner, 2026-12-18 14:17 and 14:20 UTC+2, "A category should be divided because a group carries different information"): a Service splits into
- * the groups that carry facts of their own. Classes & events carry their kind, participants and length; the others none yet. A product does not split (its Type says it).
+ * IS IT A CLASS OR EVENT (owner, 2026-12-18 16:20 UTC+2: "Instead of asking for a group, lets ask if it is a Classes & Events and place a tickbox. Then the
+ * participants and duration, would appear."; 16:21: "So no groups at all"): a Service's one tick, saved as O1 ["classes"]. Ticked, the card asks its kind,
+ * participants and duration. The groups of 14:20 (Projects, Appointments & ongoing services) are gone: a saved one reads as no tick.
  */
-const SERVICE_GROUPS: readonly SegmentOption[] = [
-    { id: "classes", label: "Classes & events" }, { id: "projects", label: "Projects" }, { id: "appointments", label: "Appointments & ongoing services" }
-];
+const CLASSES_TICK: readonly SegmentOption[] = [{ id: "classes", label: "Classes & events" }];
 /** The form each Type stands for, where the Type says it alone: the readers of O1 read a product's form from its Type. */
 const FORM_OF_TYPE: Readonly<Record<string, string>> = { "Physical product": "physical", "Digital product": "digital" };
 
-/** The service groups' ids in the order the Organisation's activity codes and the Segment's frame give (offeringOrder). */
-function groupOrder(context: OfferingContext): string[] {
-    return offeringOrder(context.country ?? "", context.activityCodes ?? [], context.frame).groups;
-}
-
-/** An Offering's form: a product's from its Type, a Service's from its group (O1, as saved); "" while it is not known. */
+/** An Offering's form: a product's from its Type; a Service "classes" where O1 is ticked, else "service"; "" while it is not known. */
 export function offeringFormOf(offering: Pick<BusinessOfferingValue, "category" | "questions">): string {
-    return FORM_OF_TYPE[offering.category] ?? (offering.category === "Service" ? offering.questions?.o1?.[0] ?? "" : "");
+    return FORM_OF_TYPE[offering.category] ?? (offering.category === "Service" ? ((offering.questions?.o1 ?? []).includes("classes") ? "classes" : "service") : "");
 }
 
 const READINESS: readonly SegmentOption[] = [
@@ -206,8 +197,7 @@ const SUPPORT_WORRY = "support-after-they-buy";
 
 /** The questions, in the order Questions 16 asks them, with the "i" each carries (what the doc's "i" says that is built). */
 export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
-    { id: "o1", label: "What kind of service?", many: false, info: ["Classes & events: a class, workshop, event or course, for a group of people at a set time.", "Projects: work made for one client, such as a design, a build or an audit.",
-        "Appointments & ongoing services: one person or business at a time, booked or every month, such as a treatment, a visit or a retainer.",
+    { id: "o1", label: "Classes & events", many: true, info: ["Tick it for a class, workshop, event or course: a group of people at a set time. The card then asks its kind, participants and duration.",
         "A product and a service sold together: make one Offering for each."] },
     { id: "o2", label: "Can your customers buy it today?", many: false, info: ["It starts from your business stage; change it for this Offering."] },
     { id: "o3", label: "On what terms do they pay for it?", many: false, info: ["How often they pay, and on what terms. How they pay (card, invoice) is the Segment's question.",
@@ -339,8 +329,7 @@ export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, a
 /** A question's options for this Offering: O1 follows the Type, O3 puts A project or contract first where the Segment pays by invoice, O8 lists the Profiles' worries. */
 export function offeringOptions(id: OfferingQuestionId, context: OfferingContext): readonly SegmentOption[] {
     switch (id) {
-        // (In the order the activity codes and the Segment's frame give: offeringOrder, never a lock.)
-        case "o1": return context.type === "Service" ? groupOrder(context).map(id => SERVICE_GROUPS.find(option => option.id === id)!) : [];
+        case "o1": return context.type === "Service" ? CLASSES_TICK : [];
         case "o2": return READINESS;
         case "o3": {
             // (TWO HEADED GROUPS, One purchase and Ongoing (owner, 2026-11-17); a project first in its group where the Segment pays by invoice or purchase order.)
@@ -401,8 +390,8 @@ export const LEAD_TIME_WEEKS: Readonly<Record<string, { weeks: number; expect: s
 /** The weeks each way of sending (O20) takes, about (owner, 2026-11-17): local delivery the same week. */
 export const SENDING_WEEKS: Readonly<Record<string, number>> = { courier: 1, postal: 1, local: 0, fulfilment: 1 };
 
-/** What O10 puts first by the group (O1; 2026-11-09), an order, never a lock: an appointment, Access to their home or site; a class or event, Their time or attendance. */
-const PROVIDE_FIRST: Readonly<Record<string, string>> = { appointments: "home", classes: "attendance" };
+/** What O10 puts first by O1 (2026-11-09), an order, never a lock: a class or event, Their time or attendance. */
+const PROVIDE_FIRST: Readonly<Record<string, string>> = { classes: "attendance" };
 
 /**
  * A question's options as the card shows them: those offered, in the order the answers above give (O10 by O1, `answers`), then a retired option still saved (OFFERING_RETIRED),
@@ -476,14 +465,14 @@ const OUTCOME_CROSSWALK: Record<string, readonly string[]> = {
 const STAGE_START: Record<string, string> = { plan: "building", launch: "now", manage: "now", grow: "now" };
 // (O6 is ticks since 2026-11-09: the clearest way only, the others ticked by hand. Project work, sent by you; an ongoing service, none.)
 // (A class, an event or an appointment can be live online or in person: no start; 2026-12-18.)
-const RECEIVE_START: Record<string, string> = { physical: "shipped", digital: "auto", projects: "byyou" };
+const RECEIVE_START: Record<string, string> = { physical: "shipped", digital: "auto" };
 /** The form → O15 (2026-11-09): a digital product is theirs straight away. */
 const LEAD_TIME_START: Record<string, string> = { digital: "now" };
 /**
  * O1 → O3 (2026-11-09): online access by subscription; project work as a project or contract; an ongoing service on a retainer; a session, live or in person, per
  * session. And (3.4; owner, 2026-11-17 08:38) a physical item or a digital file as one purchase, an app by subscription.
  */
-const TERMS_START: Record<string, string> = { projects: "project", classes: "session", appointments: "session", physical: "once", digital: "once" };
+const TERMS_START: Record<string, string> = { classes: "session", physical: "once", digital: "once" };
 /** O6 → O15 (3.7; owner, 2026-11-17 08:38): posted or shipped, within a week; sent automatically or ongoing online access, straight away. */
 const LEAD_TIME_OF_RECEIVING: readonly [string, string][] = [["shipped", "week"], ["auto", "now"], ["access", "now"]];
 /** The Segment's reach → O20's one start (3.9; owner, 2026-11-17 08:38): a city, Local delivery; a country, Postal service; several countries, Courier. */
@@ -513,15 +502,9 @@ export function offeringShown(saved: OfferingAnswers, context: OfferingContext):
     if (!saved.o2 && context.stage && STAGE_START[context.stage]) {
         shown.o2 = [STAGE_START[context.stage]];
     }
-    // (A product's form is its Type: shown as O1, never asked, so every reader of the form reads it; a Service's group starts where only one fits the activity
-    // codes; 2026-12-18.)
+    // (A product's form is its Type: shown as O1, never asked, so every reader of the form reads it; 2026-12-18.)
     if (FORM_OF_TYPE[context.type]) {
         shown.o1 = [FORM_OF_TYPE[context.type]];
-    } else if (!saved.o1 && context.type === "Service") {
-        const start = offeringOrder(context.country ?? "", context.activityCodes ?? [], context.frame).groupStart;
-        if (start) {
-            shown.o1 = [start];
-        }
     }
     if (!saved.o4) {
         const start = [...new Set([...(context.differentiation ?? []).flatMap(id => CROSSWALK[id] ?? []), ...(context.outcome ?? []).flatMap(id => OUTCOME_CROSSWALK[id] ?? [])])].slice(0, 3);
@@ -637,9 +620,9 @@ const OUTCOME_PHRASES: Readonly<Record<string, string>> = {
 };
 
 /** How each form reads after "is" in the draft. */
-const FORM_WORDS: Readonly<Record<string, string>> = { physical: "a physical product", digital: "a digital product", classes: "a class or event", projects: "project work", appointments: "a service" };
+const FORM_WORDS: Readonly<Record<string, string>> = { physical: "a physical product", digital: "a digital product", classes: "a class or event" };
 
-/** "a physical product", "project work": the Offering's form (its Type, a Service's group), else its Type, as it reads after "is". */
+/** "a physical product", "a class or event": the Offering's form (its Type, a class or event), else its Type, as it reads after "is". */
 function formWords(offering: BusinessOfferingValue, answers: OfferingAnswers): string {
     const form = FORM_WORDS[answers.o1?.[0] ?? ""];
     if (form) {

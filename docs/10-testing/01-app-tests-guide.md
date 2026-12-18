@@ -957,7 +957,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - carries no static explanation: the paragraphs sit behind the "i" of the hours label
 - **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (5)
   - asks DV6 for sessions (the hours then a session's), DV9 and DV10 for a product, and DV12 in place of Constraints, each tick opening its own question
-  - shows the session's facts from the Offering card, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)
+  - shows the session's facts from the Offering card, plans on the average of its Min and Max and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)
   - moves a saved Constraints text once into Other, one row a sentence
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
@@ -3125,7 +3125,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### OfferingQuestions.test.ts (34)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
-  - asks O1 (What kind of service?) and O10 of a Service only, O8 only when a Profile has worries (the Types of 2026-12-18)
+  - asks O1 (the Classes & events tick) and O10 of a Service only, O8 only when a Profile has worries (the Types of 2026-12-18)
   - starts O2 from the stage, O4 from the differentiation, O6 from O1, never over an answer
   - starts O4 from Performance & Innovation and Ecosystem & Integration through the nearest L1 options (Research 3, 5.2a; owner, 2026-11-08)
   - starts O4 from the buyer's outcome saved on Positioning before 2026-11-08 (O4 owns it now), through the crosswalk, after the differentiation's ticks (Research 3, 5.2a)
@@ -3170,7 +3170,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - does not ask how you send the files where every marketplace hands them over
 - **the Types of 2026-12-18 (Physical product, Digital product, Service; Hybrid and Food or drink gone)** (2)
   - reads what was saved before as today's Types and service groups
-  - starts a Service's group where only one fits the activity codes, and orders the groups by them, never hiding one
+  - asks a Service one tick, Classes & events; no groups (owner, 2026-12-18 16:21 UTC+2)
 
 #### ProfileQuestions.test.ts (44)
 
@@ -3718,7 +3718,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Offerings against the activity codes (2026-12-18, G3 and G8)** (3)
   - reads what each code fits, in each scheme family
   - finds Lumen's Workshops outside SIC 13921, and fits them once 85520 is added; Quillfield's Offerings all fit NAICS 541512
-  - orders the Types and the groups, the fitting first, and starts where only one fits
+  - orders the Types, the fitting first, and starts where only one fits
 
 #### PublicHolidays.test.ts (17)
 

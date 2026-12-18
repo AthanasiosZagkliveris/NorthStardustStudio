@@ -257,7 +257,7 @@ In real life the warranty money sits with makers: in 2024 US manufacturers' warr
 
 *Owner, 2026-12-18: "check the specs and limitations of this app, so it may not cover some industries"; 14:09 UTC+2 "remove food and drinks"; 14:17 UTC+2: coverage is judged by the Offering card. The review behind it: the Claude Doc "Describe each Offering on its card" and its companion "Why Tiles leaves some industries out".*
 
-**The Offering card's Types** are Physical product, Digital product and Service; a Service is Classes & events, Projects or Appointments & ongoing services (Questions 16). A product and a service sold together are two Offerings. The kinds below fit none of them well, and the app does not ask what they would need.
+**The Offering card's Types** are Physical product, Digital product and Service; a Service ticks Classes & events when it is a class, workshop, event or course (Questions 16). A product and a service sold together are two Offerings. The kinds below fit none of them well, and the app does not ask what they would need.
 
 | Kind of business | Why it is left out | Guide 3 |
 |---|---|---|

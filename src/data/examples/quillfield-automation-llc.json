@@ -1037,9 +1037,6 @@
                       "requirements": "One decision-maker and one day-to-day user; read-only access to the tools under review; a signed mutual NDA."
                     },
                     "questions": {
-                      "o1": [
-                        "projects"
-                      ],
                       "o2": [
                         "now"
                       ],
@@ -1092,9 +1089,6 @@
                       "requirements": "A completed audit or equivalent scoping; a staff member available for testing."
                     },
                     "questions": {
-                      "o1": [
-                        "projects"
-                      ],
                       "o2": [
                         "almost"
                       ],
@@ -1148,9 +1142,6 @@
                       "requirements": "An existing Quillfield build or an audited set of automations; 30 days' notice to cancel."
                     },
                     "questions": {
-                      "o1": [
-                        "appointments"
-                      ],
                       "o2": [
                         "almost"
                       ],
@@ -4375,7 +4366,6 @@
                 "perSession": "",
                 "unit": "",
                 "sessionLeast": "",
-                "sessionUsual": "",
                 "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",
@@ -4404,7 +4394,6 @@
                 "perSession": "",
                 "unit": "",
                 "sessionLeast": "",
-                "sessionUsual": "",
                 "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",
@@ -4432,7 +4421,6 @@
                 "perSession": "",
                 "unit": "",
                 "sessionLeast": "",
-                "sessionUsual": "",
                 "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",

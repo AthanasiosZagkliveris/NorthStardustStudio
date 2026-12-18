@@ -77,11 +77,12 @@ export function segmentTrials(segment: BusinessCustomerSegmentValue): string[] |
             kinds.add("trial");
             kinds.add("demo");
         }
-        if (form === "projects") {
-            kinds.add("demo");
-        }
-        if (form === "classes" || form === "appointments") {
+        // (A class or event, a taster; any other service, a demo or a taster: 2026-12-18, no groups.)
+        if (form === "classes" || form === "service") {
             kinds.add("taster");
+        }
+        if (form === "service") {
+            kinds.add("demo");
         }
     }
     return ["sample", "trial", "demo", "taster", "catalogue"].filter(kind => kinds.has(kind));
@@ -134,7 +135,7 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
         }
         return out;
     };
-    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, ...(identity?.activityCodes ? { activityCodes: identity.activityCodes } : {}), frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */
@@ -158,7 +159,7 @@ const UNITS_BY_TERMS: Readonly<Record<string, readonly string[]>> = {
     subscription: ["Client", "User"], payg: ["Client", "User"], licence: ["Client", "User"], retainer: ["Client"]
 };
 const UNITS_BY_FORM: Readonly<Record<string, readonly string[]>> = {
-    physical: ["Product"], digital: ["Product"], classes: ["Participant", "Session"], appointments: ["Session", "Participant"], projects: ["Project"]
+    physical: ["Product"], digital: ["Product"], classes: ["Participant", "Session"], service: ["Session", "Project", "Hour"]
 };
 /** Page 3's Calendar Time in weeks for each O15 band: the band's upper end (Straight away and Longer start nothing). */
 const O15_WEEKS: Readonly<Record<string, string>> = { week: "1", weeks: "4", months: "13" };
@@ -218,9 +219,9 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
     // (WHAT ONE SALE IS, the stream's Per: by the terms first -- a project, a session, a subscription, a licence, a retainer's client --, then by the form -- a physical item
     // or a digital file a Product, a live or in-person session a Participant, project work a Project, online access or an app a Client where paid again and again,
     // else a Product. A subscription or a licence is per Client (U2).)
-    const form = answers.o1?.[0] ?? "";
+    const form = offeringFormOf({ category: offering.category, questions: answers });
     const unit = terms === "project" ? "Project" : terms === "session" ? "Session" : terms === "subscription" || terms === "licence" || terms === "retainer" ? "Client"
-        : form === "physical" ? "Product" : form === "digital" ? (recurring ? "Client" : "Product") : form === "classes" ? "Participant" : form === "appointments" ? "Session" : form === "projects" ? "Project" : undefined;
+        : form === "physical" ? "Product" : form === "digital" ? (recurring ? "Client" : "Product") : form === "classes" ? "Participant" : undefined;
     if (unit) {
         starts.unit = unit;
     }

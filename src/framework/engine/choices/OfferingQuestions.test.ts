@@ -18,8 +18,8 @@ const segment = asBusinessFoundationValue({
 }).segments[0];
 
 describe("the Offering's questions (Questions 16; owner, 2026-11-07)", () => {
-    it("asks O1 (What kind of service?) and O10 of a Service only, O8 only when a Profile has worries (the Types of 2026-12-18)", () => {
-        expect(offeringOptions("o1", { type: "Service" }).map(option => option.id)).toEqual(["classes", "projects", "appointments"]);
+    it("asks O1 (the Classes & events tick) and O10 of a Service only, O8 only when a Profile has worries (the Types of 2026-12-18)", () => {
+        expect(offeringOptions("o1", { type: "Service" }).map(option => option.id)).toEqual(["classes"]);
         expect(offeringAsks("o1", { type: "Physical product" })).toBe(false);
         expect(offeringAsks("o1", { type: "Digital product" })).toBe(false);
         expect(offeringAsks("o1", { type: "Other" })).toBe(false);
@@ -336,9 +336,9 @@ describe("the Types of 2026-12-18 (Physical product, Digital product, Service; H
         expect(offeringTypeRead("Product", { o1: ["app"], o2: ["now"] })).toEqual({ category: "Digital product", questions: { o2: ["now"] } });
         expect(offeringTypeRead("Product", undefined)).toEqual({ category: "Physical product" });
         expect(offeringTypeRead("Service", { o1: ["live"] })).toEqual({ category: "Service", questions: { o1: ["classes"] } });
-        expect(offeringTypeRead("Service", { o1: ["inperson"] }).questions?.o1).toEqual(["appointments"]);
-        expect(offeringTypeRead("Service", { o1: ["project"] }).questions?.o1).toEqual(["projects"]);
-        expect(offeringTypeRead("Service", { o1: ["ongoing"] }).questions?.o1).toEqual(["appointments"]);
+        expect(offeringTypeRead("Service", { o1: ["inperson"] }).questions?.o1).toBeUndefined();
+        expect(offeringTypeRead("Service", { o1: ["project"] }).questions?.o1).toBeUndefined();
+        expect(offeringTypeRead("Service", { o1: ["projects"], o2: ["now"] })).toEqual({ category: "Service", questions: { o2: ["now"] } });
         expect(offeringTypeRead("Hybrid", { o1: ["digital"] })).toEqual({ category: "Digital product", wasHybrid: true });
         expect(offeringTypeRead("Hybrid", undefined)).toEqual({ category: "Service", wasHybrid: true });
         // Today's answers pass unchanged.
@@ -346,11 +346,10 @@ describe("the Types of 2026-12-18 (Physical product, Digital product, Service; H
         expect(asBusinessFoundationValue({ segments: [{ id: "s", offerings: [{ id: "o", category: "Hybrid", questions: { o1: ["live"] } }] }] }).segments[0].offerings[0])
             .toMatchObject({ category: "Service", questions: { o1: ["classes"] }, wasHybrid: true });
     });
-    it("starts a Service's group where only one fits the activity codes, and orders the groups by them, never hiding one", () => {
-        expect(offeringOptions("o1", { type: "Service", country: "GB", activityCodes: ["85520"] }).map(option => option.id)).toEqual(["classes", "projects", "appointments"]);
-        expect(offeringOptions("o1", { type: "Service", country: "US", activityCodes: ["812112"] })[0].id).toBe("appointments");
-        expect(offeringShown({}, { type: "Service", country: "GB", activityCodes: ["13921", "85520"] }).o1).toEqual(["classes"]);
-        expect(offeringShown({ o1: ["projects"] }, { type: "Service", country: "GB", activityCodes: ["85520"] }).o1).toEqual(["projects"]);
-        expect(offeringShown({}, { type: "Service", country: "US", activityCodes: ["541512"] }).o1).toBeUndefined();
+    it("asks a Service one tick, Classes & events; no groups (owner, 2026-12-18 16:21 UTC+2)", () => {
+        expect(offeringOptions("o1", { type: "Service" }).map(option => option.id)).toEqual(["classes"]);
+        expect(offeringOptions("o1", { type: "Physical product" })).toEqual([]);
+        expect(offeringShown({}, { type: "Service" }).o1).toBeUndefined();
+        expect(offeringShown({ o1: ["classes"] }, { type: "Service" }).o1).toEqual(["classes"]);
     });
 });

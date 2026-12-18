@@ -717,9 +717,8 @@ export interface DeliveryValue {
      *  "workshop", "event" or "course" (Questions 19, DV6's words); "" is a session. Asked on the Offering card since 2026-12-18 ("What kind is it?", Classes & events);
      *  a saved "session" reads as a class. */
     unit: string;
-    /** DV15 and DV16: the fewest customers a session runs with, and the usual number, the one the plan counts on; DV6 (perSession) is the most. */
+    /** DV15, Min: the fewest customers a session runs with; DV6 (perSession) is the Max. The plan counts their average (sessionMiddle). */
     sessionLeast: string;
-    sessionUsual: string;
     /** Duration (hr), how long one class or event lasts (owner, 2026-12-18 14:36 UTC+2), asked on the Offering card with the participants. */
     sessionHours: string;
     /** DV17, what each customer needs (owner, 2026-12-18 07:49 UTC+2: "Each participant needs a loom frame, a hot beverage ... and 100 g of yarn"): a
@@ -749,7 +748,7 @@ export interface DeliveryValue {
 }
 
 export function createDelivery(): DeliveryValue {
-    return { hours: {}, duration: "", constraints: "", perSession: "", unit: "", sessionLeast: "", sessionUsual: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], equipmentId: "", holdsAtOnce: "", supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
+    return { hours: {}, duration: "", constraints: "", perSession: "", unit: "", sessionLeast: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], equipmentId: "", holdsAtOnce: "", supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
 }
 
 export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
@@ -773,7 +772,6 @@ export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
             perSession: asText(source.perSession),
             unit: asText(source.unit) === "session" ? "class" : SESSION_UNIT_IDS.includes(asText(source.unit)) ? asText(source.unit) : "",
             sessionLeast: asText(source.sessionLeast),
-            sessionUsual: asText(source.sessionUsual),
             sessionHours: asText(source.sessionHours),
             needs: Object.fromEntries(Object.entries(asObject(source.needs)).map(([id, text]) => [id, asText(text)]).filter(([id, text]) => id.length > 0 && text.length > 0)),
             batchSetup: asText(source.batchSetup),
@@ -849,17 +847,16 @@ function mostPerSession(delivery: DeliveryValue | undefined): number {
 }
 
 /**
- * THE CUSTOMERS THE PLAN COUNTS IN ONE SESSION (DV16, the usual number; owner, 2026-12-18 07:49 UTC+2: "4 min, 8 max (5 the average session)"): the usual
- * number where it is said, no more than the most; with none, the middle of the fewest and the most, rounded (owner, 2026-12-18 14:36 UTC+2: "The usual could be a
- * mid number"); else the most (DV6). The hours and the sessions a month read it.
+ * THE CUSTOMERS THE PLAN COUNTS IN ONE SESSION (owner, 2026-12-18 16:13 UTC+2: "The delivery card would choose the average"): the average of the Min (DV15) and
+ * the Max (DV6), rounded; with no Min, the Max. The hours and the sessions a month read it. (A typed usual number, DV16, was retired the same day.)
  */
 export function customersPerSession(delivery: DeliveryValue | undefined): number {
     const most = mostPerSession(delivery);
-    const usual = readNumber(delivery?.sessionUsual ?? "") ?? sessionMiddle(delivery);
+    const usual = sessionMiddle(delivery);
     return delivery && delivery.mode !== "monthly" && usual !== null && usual >= 1 ? (most > 1 ? Math.min(usual, most) : usual) : most;
 }
 
-/** The middle of the fewest (DV15) and the most (DV6), rounded: the usual number's start; null where either is not said. */
+/** The average of the Min (DV15) and the Max (DV6), rounded: the people the plan counts in a session; null where either is not said. */
 export function sessionMiddle(delivery: DeliveryValue | undefined): number | null {
     const least = readNumber(delivery?.sessionLeast ?? "");
     const most = readNumber(delivery?.perSession ?? "");
@@ -867,7 +864,7 @@ export function sessionMiddle(delivery: DeliveryValue | undefined): number | nul
 }
 
 /**
- * A CLASS OR EVENT IN ONE LINE (owner, 2026-12-18, the Offering card proposal: "Workshop: 4 to 8 people, usually 5, 4 hours"): what the Offering card says of it, as
+ * A CLASS OR EVENT IN ONE LINE (owner, 2026-12-18, the Offering card proposal: "Workshop: 4 to 8 people, usually 5, 4 hours"; since 16:13 UTC+2 the average, "4 to 8 people, 6 on average"): what the Offering card says of it, as
  * the Delivery card shows it; "" where nothing is said.
  */
 export function sessionFactsLine(delivery: DeliveryValue | undefined): string {
@@ -876,12 +873,12 @@ export function sessionFactsLine(delivery: DeliveryValue | undefined): string {
     }
     const least = readNumber(delivery.sessionLeast);
     const most = readNumber(delivery.perSession);
-    const usual = readNumber(delivery.sessionUsual) ?? sessionMiddle(delivery);
+    const usual = sessionMiddle(delivery);
     const hours = readNumber(delivery.sessionHours);
     const number = (value: number) => String(Math.round(value * 100) / 100);
     const people = least !== null && most !== null ? number(least) + " to " + number(most) + " people"
         : most !== null ? "up to " + number(most) + " people" : least !== null ? "at least " + number(least) + " people" : "";
-    const parts = [people, usual !== null && people ? "usually " + number(usual) : "", hours !== null && hours > 0 ? number(hours) + (hours === 1 ? " hour" : " hours") : ""].filter(Boolean);
+    const parts = [people, usual !== null && people ? number(usual) + " on average" : "", hours !== null && hours > 0 ? number(hours) + (hours === 1 ? " hour" : " hours") : ""].filter(Boolean);
     const kind = SESSION_UNITS.find(entry => entry.id === delivery.unit)?.label ?? "";
     return parts.length === 0 ? kind : (kind || "Session") + ": " + parts.join(", ");
 }

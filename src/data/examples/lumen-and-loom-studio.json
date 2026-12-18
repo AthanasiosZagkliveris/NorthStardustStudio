@@ -4526,7 +4526,6 @@
                 "perSession": "",
                 "unit": "",
                 "sessionLeast": "",
-                "sessionUsual": "",
                 "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",
@@ -4557,7 +4556,6 @@
                 "perSession": "8",
                 "unit": "workshop",
                 "sessionLeast": "4",
-                "sessionUsual": "5",
                 "sessionHours": "4",
                 "needs": {
                   "resource-lm-frame": "1",
@@ -4809,7 +4807,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "£70 a place with VAT, £58.33 without, for a 4-hour Saturday workshop of 4 to 8 people, usually 5, the frame loom theirs to take home; London needle-weaving and tapestry classes run £55 to £65 for 3 hours or an evening, without the loom. About five people at each of 50 workshops a year: 21 places a month."
+                "description": "£70 a place with VAT, £58.33 without, for a 4-hour Saturday workshop of 4 to 8 people, the frame loom theirs to take home; London needle-weaving and tapestry classes run £55 to £65 for 3 hours or an evening, without the loom. About five people at each of 50 workshops a year: 21 places a month."
               }
             ]
           }
