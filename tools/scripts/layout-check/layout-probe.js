@@ -3054,8 +3054,10 @@
             }
             if (frozen) {
                 const live = [...card.querySelectorAll("input, textarea, button")].filter(control => !control.matches(":disabled") && !control.classList.contains("business-capability-child-name") && !control.classList.contains("info-note-button"));
-                if (live.length !== 1 || !live[0].matches(".business-capability-done .brand-tick-box")) {
-                    fail("a frozen activity has only its Completed tick live", card, { live: live.map(control => control.getAttribute("aria-label") || control.className) });
+                // (Its state stays live, nothing else: a routine's Completed tick and the day it Ended on; a one-off's End date, which can move it back
+                // (owner, 2026-12-18 10:37 UTC+2: "the only editable part would be the end date").)
+                if (live.length === 0 || live.some(control => !control.closest(".business-capability-done, .business-capability-ended"))) {
+                    fail("a frozen activity has only its state live (Completed and Ended on, or a one-off's End date)", card, { live: live.map(control => control.getAttribute("aria-label") || control.className) });
                 }
                 for (const control of card.querySelectorAll(".business-capability-frozen :is(.interview-input, .option-picker-trigger):disabled")) {
                     const ink = rules.parseColor(getComputedStyle(control).color);
