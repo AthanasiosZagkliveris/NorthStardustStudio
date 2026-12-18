@@ -319,6 +319,14 @@
 
 }
 
+/* A CLASS'S PARTICIPANTS ON THE CARD'S LABEL COLUMN (owner, 2026-12-18 23:12 UTC+2: "Fix the alignment"; Design 2 s11, "A card's cells start at one left edge"): the
+   Min label and its "i" take the label column, so the Min cell starts where Duration's does below it. */
+.floating-card-host .business-demand-range.offering-participants > .business-field-inline:first-child > :is(.field-label, .business-foundation-label-info){
+
+    min-width:var(--card-label-col);
+
+}
+
 /* EVERY NUMBER CELL OF A FLOATING CARD AT ITS WIDTH STEP (owner, 2026-11-18 18:01: "Rearrange the fields and their cells ... what type of cells could be used according
    to their inputs"): the step its figure needs (numberStep: the digits its limits allow) -- a percent, hours, weeks or a count XS, money S --, never stretched across
    its column. */
