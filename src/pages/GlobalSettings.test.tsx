@@ -121,14 +121,15 @@ describe("the Global Settings screen", () => {
 
 describe("the Business stages of the Global Settings", () => {
 
-    it("lists the four stages with their durations, Planning, Launching and Managing in months, Growing in years, and the defaults to start with", () => {
+    it("lists the four stages with their durations, Planning worked out (no box), Launching and Managing in months, Growing in years, and the defaults to start with", () => {
         open();
         const table = screen.getByRole("table", { name: "Business stages" });
         expect(within(table).getAllByRole("row").slice(1).map(row => within(row).getAllByRole("rowheader")[0].textContent?.replace(/i$/, ""))).toEqual(["Planning", "Launching", "Managing", "Growing"]);
         // The columns: the stage, the action, the date (the key point), the duration, the unit it is in.
         expect(within(table).getAllByRole("columnheader").map(head => head.textContent)).toEqual(["Stage", "Start", "End", "Duration"]);
         expect(within(within(table).getAllByRole("row")[4]).getAllByRole("cell").map(cell => cell.textContent).filter(Boolean)).toEqual(["years"]);
-        expect((screen.getByLabelText("Planning duration (months)") as HTMLInputElement).value).toBe("3");
+        // (Planning runs from the Plan Start to the Opening Date: shown, never typed.)
+        expect(screen.queryByLabelText("Planning duration (months)")).toBeNull();
         expect((screen.getByLabelText("Launching duration (months)") as HTMLInputElement).value).toBe("12");
         expect((screen.getByLabelText("Managing duration (months)") as HTMLInputElement).value).toBe("12");
         expect((screen.getByLabelText("Growing duration (years)") as HTMLInputElement).value).toBe("3");
@@ -150,12 +151,11 @@ describe("the Business stages of the Global Settings", () => {
         expect(saved().stageDurations.growing).toBe("5");
 
         // Each changed stage has its own Reset beside its name, and only while it differs.
-        expect(screen.queryByRole("button", { name: "Reset Planning to 3 months" })).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: "Reset Launching to 12 months" }));
         expect(saved().stageDurations.launching).toBe("12");
         expect(screen.queryByRole("button", { name: "Reset Launching to 12 months" })).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: "Reset Growing to 3 years" }));
-        expect(saved().stageDurations).toEqual({ planning: "3", launching: "12", managing: "12", growing: "3" });
+        expect(saved().stageDurations).toEqual({ launching: "12", managing: "12", growing: "3" });
     });
 
     it("highlights the stage the business is in today, from the Opening Date, and says the rest in the \"i\" of the title", () => {
@@ -164,8 +164,8 @@ describe("the Business stages of the Global Settings", () => {
         const rows = within(screen.getByRole("table", { name: "Business stages" })).getAllByRole("row").slice(1);
         expect(rows.map(row => row.getAttribute("aria-current") === "true")).toEqual([false, false, false, true]);
         expect(rows[3].className).toContain("settings-stage-current");
-        // (Start and End: the Opening Date is where Planning ends and Launching starts; Managing runs from 12 months after it to 24.)
-        expect(within(rows[0]).getAllByRole("cell").slice(0, 2).map(cell => cell.textContent)).toEqual(["1 Oct 1999", "1 Jan 2000"]);
+        // (Start and End: Planning runs from the Plan Start (here the Opening Date's month: no cost comes before it) to the Opening Date, where Launching starts; Managing runs from 12 months after it to 24.)
+        expect(within(rows[0]).getAllByRole("cell").map(cell => cell.textContent)).toEqual(["1 Jan 2000", "1 Jan 2000", "0months"]);
         expect(within(rows[2]).getAllByRole("cell").slice(0, 2).map(cell => cell.textContent)).toEqual(["1 Jan 2001", "1 Jan 2002"]);
         // (The label's last word stands with its "i" (LabelWords): the label is read whole.)
         expect(screen.getAllByText((_, node) => node?.classList.contains("settings-label") === true && node.textContent?.startsWith("Opening Date") === true).length).toBe(1);
