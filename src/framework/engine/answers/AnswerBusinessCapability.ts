@@ -11,7 +11,7 @@ import { todayIsoDate } from "./AnswerProcess.ts";
 import { businessNeedList } from "./AnswerBusinessFoundation.ts";
 import { LegalEntityFounderValue } from "./AnswerLegal.ts";
 import { founderProfileOf } from "./AnswerFounders.ts";
-import { type BusinessCapabilityValue, type BusinessActivityValue, type BusinessResourceSlotValue, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
+import { type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, type BusinessResourceSlotValue, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 import { asPaymentPlan, isoDateText, businessDecimalText, emptyPaymentPlan } from "../capability/paymentPlans.ts";
 import { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, validCostOption } from "../capability/costOptions.ts";
 import { BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
@@ -23,7 +23,7 @@ export { partnerKindOf, partnerNoun, partnerCategoryLabel, givesWorkingHours, LE
 export { activityCategoryLabel, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, BUSINESS_DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
 export { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, soleUnitOf, unitsOf, GROUP_UNITS, frequencyIdsOf, BUSINESS_COST_FREQUENCIES, GROUP_FREQUENCIES, validCostOption, costOptionOf, costOptionsOf, allCostOptionLabels, COST_OPTIONS, INSURANCE_OPTIONS, costWithOption, optionFrequenciesOf, billingOf, BILLING_TYPES } from "../capability/costOptions.ts";
 export { cappedUnits, cappedMeasure, unitsCap, resourcesStartingTooLate, activityLastDay, activityDateIssues, activityPeriod, PAYMENT_DAY, timeToIso, isoToTime, paymentPlanIncomplete, paymentPlanLines, instalmentLines, equalPercents, paymentPlanTotal, asPaymentPlan, isoDateText, businessDecimalText, BUSINESS_PAYMENT_PLANS, emptyPaymentPlan } from "../capability/paymentPlans.ts";
-export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
+export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 
 /* ==================================================================
    Business System -- Infrastructure & Capability (Page 3)
@@ -801,6 +801,8 @@ export function createBusinessActivity(category = ""): BusinessActivityValue {
         offeringIds: [],
         type: "",
         madeBy: "",
+        timing: "",
+        frequency: "",
         startDate: todayIsoDate(),
         endDate: "",
         offeringShares: {},
@@ -1011,6 +1013,24 @@ function offeringIdsOf(entry: Record<string, unknown>): string[] {
     return [...new Set(list.filter(id => id.length > 0))];
 }
 
+/**
+ * An activity's Routine or One-off, Frequency and dates as saved. A card saved before Routine and One-off is a one-off when it has an End date, else a monthly
+ * routine (its hours were a month); a routine has no End date, and a one-off without one ends the day it starts.
+ */
+function activityTimingOf(activity: Record<string, unknown>): Pick<BusinessActivityValue, "timing" | "frequency" | "startDate" | "endDate"> {
+    const startDate = isoDateText(activity.startDate);
+    const endDate = isoDateText(activity.endDate);
+    const saved = asText(activity.timing);
+    const timing: ActivityTiming = activity.timing === undefined ? (endDate ? "one-off" : "routine") : saved === "routine" || saved === "one-off" ? saved : "";
+    const frequency = asText(activity.frequency);
+    return {
+        timing,
+        frequency: timing !== "routine" ? "" : activity.timing === undefined ? "monthly" : ACTIVITY_FREQUENCIES.some(entry => entry.id === frequency) ? frequency : "",
+        startDate,
+        endDate: timing === "routine" ? "" : timing === "one-off" ? endDate || startDate : endDate
+    };
+}
+
 function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActivityValue {
 
     const activity = asObject(entry);
@@ -1032,8 +1052,7 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
         offeringIds: offeringIdsOf(activity),
         type: BUSINESS_PREOPERATIONAL_TYPES.some(entry => entry.id === asText(activity.type)) ? asText(activity.type) : "",
         madeBy: asText(activity.madeBy),
-        startDate: isoDateText(activity.startDate),
-        endDate: isoDateText(activity.endDate),
+        ...activityTimingOf(activity),
         offeringShares: asOfferingShares(activity.offeringShares, offeringIdsOf(activity)),
         resources: (Array.isArray(activity.resources) ? activity.resources : [])
             // (Units are whole numbers. A row still waiting for its resource is kept: its id is "".)

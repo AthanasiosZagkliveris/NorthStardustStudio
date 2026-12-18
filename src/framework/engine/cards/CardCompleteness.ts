@@ -91,6 +91,8 @@ function activityMissing(activity: BusinessActivityValue, capability: BusinessCa
     return [
         ...(activity.category === UNASSIGNED_CATEGORY ? ["Category"] : []),
         ...(filled(activity.name) ? [] : ["Name"]),
+        ...(activity.timing ? [] : ["Timing"]),
+        ...(activity.timing === "routine" && !activity.frequency ? ["Frequency"] : []),
         ...(filled(activity.startDate) ? [] : ["Start date"]),
         ...(activity.performerIds.some(filled) ? [] : ["Team"]),
         ...(founderIds.length > 0 && !filled(responsible) ? ["Responsible"] : [])

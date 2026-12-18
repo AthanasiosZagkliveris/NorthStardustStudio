@@ -323,7 +323,7 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   `floated-rows-one-line`, `range-cells-aligned`, `picker-options-whole`.
 - **Hours by person** on a Delivery card ("Working Hours per Unit, by person") are side-label rows at every size: the person's name in the label column,
   the hours in the XS cell from 172. The rule is `.floating-card-host .delivery-person` in delivery.css. Walk row `floated-card-grid`.
-- **A Team row with hours** (an Activity's "Team & Hours a Month" or "Team & Hours in All"; owner, 2026-12-16 07:36 UTC+2: "place the team and their
+- **A Team row with hours** (an Activity's "Team", its hours for the card's period, Questions 19 s4.7a; owner, 2026-12-16 07:36 UTC+2: "place the team and their
   hours next to each other"): the person's dropdown from 172 (or 44 after its link symbol) to 336, their hours in the XS cell from 344 to 424, then the + or
   x in the x column; a row with nobody chosen keeps the hours' place. On an upright phone the hours stand under the dropdown, from the same x, as a
   resource's units do; in a dialog the dropdown ends 8px before the hours cell, which ends where the name cell ends. Walk rows `floated-card-grid` and the

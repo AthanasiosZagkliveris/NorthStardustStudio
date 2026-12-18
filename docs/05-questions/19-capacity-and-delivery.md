@@ -161,10 +161,23 @@ Asked: "Staff hrs is part of the resources. Are they related with any of the off
 
 From the Five-Step Proposal "Time budget for each person" (https://claude.ai/artifact/CkKSv4rsUKLodp9WxGZJ8i), change T1.
 
-- **Where:** on every Activity card, in its Team: each person's hours in a box beside their dropdown, on the same row (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each other"; until then a band of its own under the Team). The label says the period: **Team & Hours a Month** while it has no End date (ongoing, routine work), **Team & Hours in All** when it has one (work for that period). On an upright phone the hours stand under the dropdown, from the same x. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
-- **How it is read:** `activityHoursByPerson` (`src/framework/engine/capability/activityHours.ts`): a month's hours every month from its Start; hours in all spread evenly over the months from its Start to its End.
+- **Where:** on every Activity card, in its Team: each person's hours in a box beside their dropdown, on the same row (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each other"; until then a band of its own under the Team). The section is named **Team** (owner, 2026-12-18 09:18 UTC+2: "change the section name should be just team"); each box's title says its period (Hours a week, Hours in all, s4.7a), and a line under the Team gives the total for the period ("Total: 6 hours a week, about 26 a month"). On an upright phone the hours stand under the dropdown, from the same x. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
+- **How it is read:** `activityHoursByPerson` (`src/framework/engine/capability/activityHours.ts`): a routine's hours times the times its Frequency comes round in an average month, every month from its Start (`routineMonthFactor`); a one-off's hours in all spread evenly over the months from its Start to its End.
 - **What reads it:** the time budget (T3) takes them out of each person's working hours before the hours left for delivery.
 - Checks: `activityHours.test.ts`, `ActivityPeriodAndResources.test.tsx`.
+
+### 4.7a Routine or One-off (owner, 2026-12-18 09:18 UTC+2, built)
+
+His words: "instead of start and end date let's create routine or event (or another more suitable word). If it is a routine, then there will be appeared a frequency cell to determine it (monthly, weekly, etc.). If it is event the it should have start and end date. All the cards, should contain the total number of hors in that period."
+
+- **Timing**: Routine or One-off (`timing`), the first field of the dates band, with an "i" (a one-line label: "Routine or One-off" took two lines). "One-off" is the word for his "event": it covers set-up work that is not an event (registering a trade mark), and it is the plain UK word for work done once.
+- **Routine:** a **Frequency** (`frequency`, `ACTIVITY_FREQUENCIES`): Daily (each weekday, Monday to Friday: 21.67 times a month), Weekly (52 ÷ 12 = 4.33), Monthly, Quarterly (1/3), Annually (1/12); and its **Start date**, from which it counts. No End date. Each person's hours are for one time round: a day, a week, a month, a quarter or a year.
+- **One-off:** its **Start date** and **End date** (asked, not optional); hours in all, spread over its months.
+- Nothing chosen yet: no Frequency, no End date and no hours box; the card lacks "Timing" (a routine without its Frequency lacks "Frequency").
+- **Cards saved before** (no `timing`): a one-off when they have an End date, else a monthly routine, so no figure moves (`activityTimingOf`).
+- **Split work where it is done on different days** (owner, 2026-12-18 09:22 UTC+2): a post made one day and scheduled for another is two cards, or one weekly card whose Notes say the days (Lumen: "Instagram: make the Reel and the carousel", scheduled ahead in Meta Business Suite).
+- **Examples:** Lumen's routine work is one card per job, at the weekly program of 18 December 2026 (Oliver about 14.3 hours a week, Maya about 2.7); every other card of both examples is a one-off with its dates, or a monthly routine.
+- Checks: `ActivityPeriodAndResources.test.tsx` (Routine or One-off, Frequency, hours for the period, total line, cards saved before), `CardDatesAndStatuses.test.tsx`.
 
 ### 4.8 Time Off, weeks a year (the time budget, T2; owner's pick 2026-12-15 13:10 UTC+2, built)
 

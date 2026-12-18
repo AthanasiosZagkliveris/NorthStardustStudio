@@ -182,8 +182,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         /** "+ New … card" at the end of the Staff, Partners and Suppliers groups: the card made, put in this row, and opened (newTeamCard). */
         onNew?: (kind: TeamKind, rows: string[], position: number) => void,
         /** The hours each person gives it, in a box beside their dropdown (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each
-            other"): in all when it has an end date, a month when it has none (the time budget, T1; Questions 19 s4.7). */
-        hours?: { values: Record<string, string>; inAll: boolean; onChange: (next: Record<string, string>) => void }
+            other"): a routine's each time its Frequency comes round ("a week"), a one-off's "in all" (the time budget, T1; Questions 19 s4.7). */
+        hours?: { values: Record<string, string>; period: string; onChange: (next: Record<string, string>) => void }
     ) {
 
         // Always one picker, even before anybody is chosen.
@@ -212,7 +212,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
            this one away (every row after the first). A further performer's row repeats the picker and that place. */
         return (
             <>
-            <CardBody parts={[{ field: hours ? (hours.inAll ? "Team & Hours in All" : "Team & Hours a Month") : "Team", info: hours ? [...TEAM_HELP, ...ACTIVITY_HOURS_HELP] : TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
+            <CardBody parts={[{ field: "Team", info: hours ? [...TEAM_HELP, ...ACTIVITY_HOURS_HELP] : TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
                 {who.length === 0 && !onNew
                     ? (
                         <BusinessEmpty>
@@ -271,14 +271,14 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     {hours && (id !== ""
                                         ? (() => {
                                             const label = who.find(choice => choice.id === id)?.label ?? "Unnamed";
-                                            const limits = hours.inAll ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
+                                            const limits = hours.period === "in all" || hours.period === "a year" ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
                                             const value = hours.values[id] ?? "";
                                             return (
                                                 <NumberCell
                                                     limits={limits}
                                                     className="business-capability-performer-hours"
                                                     aria-label={what + " hours of " + label}
-                                                    title={hours.inAll ? "Hours in all" : "Hours a month"}
+                                                    title={"Hours " + hours.period}
                                                     placeholder="0"
                                                     disabled={disabled}
                                                     value={value}

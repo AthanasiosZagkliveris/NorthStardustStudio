@@ -73,7 +73,7 @@ export const NEW_TEAM_CARD: Readonly<Record<TeamKind, string>> = { staff: "+ New
 
 /** The "i" of an Activity's Working Hours, by person (the time budget, T1; Questions 19 s4.7). */
 export const ACTIVITY_HOURS_HELP = [
-    "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
+    "The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year); for a one-off, in all, spread over its months.",
     "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
 ];
 

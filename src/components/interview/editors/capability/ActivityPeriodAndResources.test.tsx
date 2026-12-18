@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import BusinessCapabilityEditor from "../BusinessCapabilityEditor";
 import { openTile, topDialog } from "../../../../test/interviewTestUtils";
 import { incompleteCards } from "../../../../framework/engine/cards/CardCompleteness";
+import { steadyActivityHours } from "../../../../framework/engine/capability/activityHours";
 import {
     activityDateIssues,
     activityPeriod,
@@ -27,7 +28,7 @@ function Harness({ initial, onValue }: { initial: unknown; onValue?: (value: Val
 }
 
 const base = () => asBusinessCapabilityValue(undefined);
-const activity = (fields: Record<string, unknown> = {}) => ({ ...createBusinessActivity(), id: "a1", name: "Weave", category: "operational", startDate: "2027-03-01", performerIds: ["f1"], ...fields });
+const activity = (fields: Record<string, unknown> = {}) => ({ ...createBusinessActivity(), id: "a1", name: "Weave", category: "operational", timing: "routine", frequency: "monthly", startDate: "2027-03-01", performerIds: ["f1"], ...fields });
 
 describe("the period of an activity", () => {
 
@@ -68,6 +69,7 @@ describe("what an activity needs to be complete", () => {
         });
         const missing = incompleteCards(value);
         expect(missing.get("a1")).toEqual(["Start date"]);
+        expect(incompleteCards(asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [activity({ timing: "routine", frequency: "" }), activity({ id: "a2", timing: "" })] }] })).get("a1")).toEqual(["Frequency"]);
         expect(missing.has("a2")).toBe(false);
         expect(missing.has("a3")).toBe(false);
         expect(missing.has("a4")).toBe(false);
@@ -162,7 +164,7 @@ describe("an activity's Team", () => {
     it("heads its choices Founders, Staff, Partners and Suppliers, the last three ending in a new card", () => {
         render(<Harness initial={start()} />);
         openTile("Operational", undefined, "Weave");
-        expect(topDialog().textContent).toContain("Team & Hours a Month");
+        expect(topDialog().textContent).toContain("Team");
         fireEvent.click(screen.getByRole("button", { name: /^Activity 1 team 1/ }));
         const list = document.querySelector(".option-picker-list")!;
         expect([...list.querySelectorAll(".option-picker-heading")].map(heading => heading.textContent)).toEqual(["Founders", "Staff", "Partners", "Suppliers"]);
@@ -202,23 +204,56 @@ describe("the cards on a Team link back", () => {
 
 describe("the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)", () => {
 
-    it("asks each person of its Team for their hours beside their dropdown, a month or in all once it has an end date, and keeps them as typed", () => {
+    it("asks each person of its Team for their hours beside their dropdown, for the card's period, and keeps them as typed", () => {
         let latest: Value | undefined;
         const { rerender } = render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity()] }] }} onValue={(next) => { latest = next; }} />);
         openTile("Operational", undefined, "Weave");
-        expect(topDialog().textContent).toContain("Team & Hours a Month");
         expect(topDialog().textContent).not.toContain("by person");
         const cell = screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement;
+        expect(cell.title).toBe("Hours a month");
         // (On the Team row itself, beside the person's dropdown: owner, 2026-12-16 07:36 UTC+2, "place the team and their hours next to each other".)
         expect(cell.closest(".business-capability-performer")!.querySelector(".option-picker")).not.toBeNull();
         fireEvent.change(cell, { target: { value: "12" } });
         expect(latest?.activities[0].activities[0].hours).toEqual({ f1: "12" });
         rerender(<></>);
         cleanup();
-        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ endDate: "2027-05-31", hours: { f1: "30" } })] }] }} />);
+        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "one-off", frequency: "", endDate: "2027-05-31", hours: { f1: "30" } })] }] }} />);
         openTile("Operational", undefined, "Weave");
-        expect(topDialog().textContent).toContain("Team & Hours in All");
+        expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).title).toBe("Hours in all");
         expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).value).toBe("30");
+        expect(topDialog().textContent).toContain("Total: 30 hours in all");
+    });
+
+    it("is a Routine at a Frequency, or a One-off from its Start date to its End date, its hours for that period (owner, 2026-12-18 09:18 UTC+2)", () => {
+        let latest: Value | undefined;
+        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "", frequency: "", hours: { f1: "6" } })] }] }} onValue={(next) => { latest = next; }} />);
+        openTile("Operational", undefined, "Weave");
+        // (Nothing chosen yet: no Frequency, no End date, no hours to type.)
+        expect(screen.queryByRole("button", { name: /^Activity 1 frequency/ })).toBeNull();
+        expect(screen.queryByLabelText("Activity 1 hours of Ann")).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: /^Activity 1 timing/ }));
+        fireEvent.click(screen.getByRole("option", { name: "Routine" }));
+        expect(latest!.activities[0].activities[0]).toMatchObject({ timing: "routine", endDate: "" });
+        fireEvent.click(screen.getByRole("button", { name: /^Activity 1 frequency/ }));
+        fireEvent.click(screen.getByRole("option", { name: "Weekly" }));
+        expect(latest!.activities[0].activities[0].frequency).toBe("weekly");
+        expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).title).toBe("Hours a week");
+        expect(screen.queryByRole("textbox", { name: "Activity 1 end date" })).toBeNull();
+        expect(topDialog().textContent).toContain("Total: 6 hours a week, about 26 a month");
+        fireEvent.click(screen.getByRole("button", { name: /^Activity 1 timing/ }));
+        fireEvent.click(screen.getByRole("option", { name: "One-off" }));
+        expect(latest!.activities[0].activities[0]).toMatchObject({ timing: "one-off", frequency: "", endDate: "2027-03-01" });
+        expect(screen.getByRole("textbox", { name: "Activity 1 end date" })).toBeTruthy();
+    });
+
+    it("reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves", () => {
+        const read = asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [
+            { id: "x", name: "Old monthly", startDate: "2027-03-01", endDate: "", hours: { f1: "12" } },
+            { id: "y", name: "Old dated", startDate: "2027-03-01", endDate: "2027-05-31", hours: { f1: "30" } }
+        ] }] }).activities[0].activities;
+        expect(read[0]).toMatchObject({ timing: "routine", frequency: "monthly", endDate: "" });
+        expect(read[1]).toMatchObject({ timing: "one-off", frequency: "", endDate: "2027-05-31" });
+        expect(steadyActivityHours({ activities: [{ activities: [{ ...read[0], timing: "routine", frequency: "weekly", hours: { f1: "6" }, performerIds: ["f1"] }] }], offering: { activities: [] } }).f1).toBeCloseTo(26, 5);
     });
 
     it("keeps only numbers when an activity is read", () => {

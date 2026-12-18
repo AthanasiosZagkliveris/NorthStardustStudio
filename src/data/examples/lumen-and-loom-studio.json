@@ -2845,6 +2845,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
                     "startDate": "2025-02-10",
                     "endDate": "2025-02-20",
                     "offeringShares": {},
@@ -2869,6 +2871,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
                     "startDate": "2025-04-01",
                     "endDate": "2025-04-30",
                     "offeringShares": {},
@@ -2883,7 +2887,7 @@
                     "id": "activity-lm-bookkeeping",
                     "category": "operational",
                     "name": "Monthly bookkeeping",
-                    "description": "Receipts and invoices into the accountant's bookkeeping software; the accountant reviews them.",
+                    "description": "The first Monday of the month: receipts and invoices into the accountant's bookkeeping software; the accountant reviews them and files the VAT each quarter.",
                     "performerIds": [
                       "founder-z2jgpf8v",
                       "professional-accountant"
@@ -2893,6 +2897,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "monthly",
                     "startDate": "2025-05-02",
                     "endDate": "",
                     "offeringShares": {},
@@ -2917,6 +2923,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "resource-044hvqz1",
+                    "timing": "one-off",
+                    "frequency": "",
                     "startDate": "2025-04-05",
                     "endDate": "2025-04-30",
                     "offeringShares": {},
@@ -2935,8 +2943,8 @@
                   {
                     "id": "activity-lm-studio-admin",
                     "category": "operational",
-                    "name": "Studio admin, ordering and loom upkeep",
-                    "description": "Emails, yarn and materials in; keeping the two looms and the warping mill running.",
+                    "name": "Order yarn, frames, tea and cake",
+                    "description": "Monday: the week's yarn, the frame looms and the workshop tea, coffee and cake.",
                     "performerIds": [
                       "founder-z2jgpf8v"
                     ],
@@ -2945,13 +2953,91 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "weekly",
                     "startDate": "2025-08-01",
                     "endDate": "",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-z2jgpf8v": "12"
+                      "founder-z2jgpf8v": "0.5"
+                    }
+                  },
+                  {
+                    "id": "activity-lm-upkeep",
+                    "category": "operational",
+                    "name": "Loom and warping-mill upkeep",
+                    "description": "Friday afternoon: each of us keeps our own loom tensioned, cleaned and oiled; the warping mill is checked.",
+                    "performerIds": [
+                      "founder-3aux8uyh",
+                      "founder-z2jgpf8v"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "weekly",
+                    "startDate": "2025-08-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "1",
+                      "founder-z2jgpf8v": "1"
+                    }
+                  },
+                  {
+                    "id": "activity-lm-tidy",
+                    "category": "operational",
+                    "name": "Tidy and clean the studio",
+                    "description": "Friday, the last half hour: the studio tidied and cleaned for Saturday's workshop.",
+                    "performerIds": [
+                      "founder-3aux8uyh",
+                      "founder-z2jgpf8v"
+                    ],
+                    "responsibleId": "founder-z2jgpf8v",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "weekly",
+                    "startDate": "2025-08-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "0.5",
+                      "founder-z2jgpf8v": "0.5"
+                    }
+                  },
+                  {
+                    "id": "activity-lm-stock",
+                    "category": "operational",
+                    "name": "Stock count",
+                    "description": "The last Friday of the month: yarn, frames and finished throws counted against the shop.",
+                    "performerIds": [
+                      "founder-3aux8uyh"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "monthly",
+                    "startDate": "2025-08-29",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "1"
                     }
                   }
                 ]
@@ -3655,6 +3741,8 @@
                   ],
                   "type": "",
                   "madeBy": "resource-25sgrc67",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-05",
                   "endDate": "2025-04-16",
                   "offeringShares": {},
@@ -3679,6 +3767,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-01",
                   "endDate": "2025-04-30",
                   "offeringShares": {},
@@ -3709,6 +3799,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-12",
                   "endDate": "2025-07-15",
                   "offeringShares": {},
@@ -3744,6 +3836,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-06-02",
                   "endDate": "2025-07-15",
                   "offeringShares": {
@@ -3773,6 +3867,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-07-11",
                   "endDate": "2025-11-14",
                   "offeringShares": {},
@@ -3791,8 +3887,8 @@
                 {
                   "id": "activity-ejrjabpw",
                   "category": "marketing",
-                  "name": "Instagram stories and posts",
-                  "description": "Stories most days from the looms and the workshops; three posts a week: process, throws, people.",
+                  "name": "Instagram: plan the week",
+                  "description": "Monday morning: pick the week's Reel, carousel and stories, from the looms, the throws and the workshops.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -3804,6 +3900,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
                   "startDate": "2025-04-05",
                   "endDate": "",
                   "offeringShares": {
@@ -3814,7 +3912,95 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "25"
+                    "founder-z2jgpf8v": "0.5"
+                  }
+                },
+                {
+                  "id": "activity-lm-ig-make",
+                  "category": "marketing",
+                  "name": "Instagram: make the Reel and the carousel",
+                  "description": "Tuesday: film and edit a 30 to 45 second Reel at the looms (about 2 hours). Wednesday: the carousel of a finished throw (about an hour). Both are scheduled ahead in Meta Business Suite, to post on Wednesday at 12:00 and Thursday at 09:00.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-04-05",
+                  "endDate": "",
+                  "offeringShares": {
+                    "offering-nvfuu2km": "60",
+                    "offering-8e935f0e": "40",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "3"
+                  }
+                },
+                {
+                  "id": "activity-lm-ig-daily",
+                  "category": "marketing",
+                  "name": "Instagram: stories and replies",
+                  "description": "Each weekday: about 10 minutes of stories from the studio and 15 minutes of replies to comments and messages.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "daily",
+                  "startDate": "2025-04-05",
+                  "endDate": "",
+                  "offeringShares": {
+                    "offering-nvfuu2km": "60",
+                    "offering-8e935f0e": "40",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "0.42"
+                  }
+                },
+                {
+                  "id": "activity-lm-ig-workshop",
+                  "category": "marketing",
+                  "name": "Instagram: the workshop post",
+                  "description": "Saturday: photos of the workshop (with the participants' consent), scheduled to post on Sunday at 20:00.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-04-12",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "0.42"
                   }
                 },
                 {
@@ -3833,6 +4019,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-12",
                   "endDate": "2025-06-14",
                   "offeringShares": {},
@@ -3859,6 +4047,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-05-02",
                   "endDate": "2025-07-29",
                   "offeringShares": {
@@ -3874,8 +4064,8 @@
                 {
                   "id": "activity-lm-patterns",
                   "category": "production",
-                  "name": "Design and sample new patterns",
-                  "description": "Weave samples of new patterns for the catalogue and order the yarn.",
+                  "name": "New colourways on published drafts",
+                  "description": "One afternoon a month: sample a published draft in our own yarns and colours (drafts from the classic pattern books, so the throws can be sold). Orders the yarn it needs.",
                   "performerIds": [
                     "founder-3aux8uyh"
                   ],
@@ -3886,20 +4076,22 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "monthly",
                   "startDate": "2025-08-01",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-3aux8uyh": "12"
+                    "founder-3aux8uyh": "4"
                   }
                 },
                 {
                   "id": "activity-lm-shop",
                   "category": "sales",
-                  "name": "Online shop, orders and packing",
-                  "description": "The shop and its photos, answering orders, packing (about 10 minutes a throw) and Click & Drop labels.",
+                  "name": "Pack the orders",
+                  "description": "Each weekday morning: pack the day before's orders, about 20 minutes a throw: tissue, the woven label, the care card, and the Click & Drop label.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -3910,20 +4102,74 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "daily",
                   "startDate": "2025-07-15",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "15"
+                    "founder-z2jgpf8v": "0.28"
+                  }
+                },
+                {
+                  "id": "activity-lm-post",
+                  "category": "sales",
+                  "name": "Post drop: Royal Mail",
+                  "description": "Monday, Wednesday and Friday at 12:00, before the cut-off: about 20 minutes to the Post Office, so every throw goes within the two working days promised.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-07-15",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "1"
+                  }
+                },
+                {
+                  "id": "activity-lm-listings",
+                  "category": "sales",
+                  "name": "Shop listings and photos",
+                  "description": "Friday: new throws photographed and listed, sold ones taken down.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-07-15",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "0.7"
                   }
                 },
                 {
                   "id": "activity-lm-care",
                   "category": "sales",
-                  "name": "Customer care and workshop bookings",
-                  "description": "Replies to messages and emails, the workshop bookings, vouchers and reminders.",
+                  "name": "Emails, customer messages and workshop bookings",
+                  "description": "Each weekday, 09:00 to 09:30: emails, questions from customers, the workshop bookings, vouchers and reminders.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -3935,13 +4181,15 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "daily",
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "8"
+                    "founder-z2jgpf8v": "0.5"
                   }
                 },
                 {
@@ -3961,6 +4209,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-11-17",
                   "endDate": "2025-12-07",
                   "offeringShares": {},

@@ -236,6 +236,23 @@ export interface BusinessResourceSubsectionValue {
     slots: BusinessResourceSlotValue[];
 }
 
+export type ActivityTiming = "" | "routine" | "one-off";
+
+/** A routine activity's Frequency: its id, its word, the word of its hours' period, and how many times it comes round in an average month. */
+export const ACTIVITY_FREQUENCIES = [
+    // (Daily: each working day, Monday to Friday -- 5 a week.)
+    { id: "daily", label: "Daily", period: "day", perMonth: 5 * 52 / 12 },
+    { id: "weekly", label: "Weekly", period: "week", perMonth: 52 / 12 },
+    { id: "monthly", label: "Monthly", period: "month", perMonth: 1 },
+    { id: "quarterly", label: "Quarterly", period: "quarter", perMonth: 1 / 3 },
+    { id: "annually", label: "Annually", period: "year", perMonth: 1 / 12 }
+] as const;
+
+export const ACTIVITY_TIMINGS = [
+    { id: "routine", label: "Routine" },
+    { id: "one-off", label: "One-off" }
+] as const;
+
 export interface BusinessActivityValue {
     id: string;
     /**
@@ -275,9 +292,17 @@ export interface BusinessActivityValue {
     type: string;
     /** The card whose Activity status made it with "+ Add" (its name is written there, and the activity's name is a link back to it); "" for one made on its own. */
     madeBy: string;
+    /**
+     * ROUTINE OR ONE-OFF (owner, 2026-12-18 09:18 UTC+2: "instead of start and end date let's create routine or event"): a routine repeats at its
+     * Frequency from its Start date; a one-off runs from its Start date to its End date. "" until chosen. A card saved before is a one-off when it has
+     * an End date, else a monthly routine (what "no End date" meant), so no figure moves.
+     */
+    timing: ActivityTiming;
+    /** A routine's rhythm (ACTIVITY_FREQUENCIES' id), "" until chosen and on a one-off. */
+    frequency: string;
     /** The day it starts (an ISO date); asked on every card. */
     startDate: string;
-    /** The day it ends (an ISO date); optional. */
+    /** The day a one-off ends (an ISO date); "" on a routine. */
     endDate: string;
     /** The share of the card each linked Offering carries, by Offering id, when several are linked (they total 100%). */
     offeringShares: Record<string, string>;
@@ -286,8 +311,8 @@ export interface BusinessActivityValue {
     /** How many people each performer is, by performer id ("" is one). */
     performerPeople: Record<string, string>;
     /**
-     * THE HOURS IT TAKES, by performer id (the time budget, T1; owner, 2026-12-15 13:10 UTC+2): a month while it has no end date, in all when it has one
-     * (spread over its months). Absent or "" is not given. Read by activityHoursByPerson.
+     * THE HOURS IT TAKES, by performer id (the time budget, T1; owner, 2026-12-15 13:10 UTC+2): a routine's hours each time its Frequency comes round (a
+     * day, a week, a month, a quarter, a year); a one-off's in all, spread over its months. Absent or "" is not given. Read by activityHoursByPerson.
      */
     hours?: Record<string, string>;
 }

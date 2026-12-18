@@ -67,13 +67,16 @@ describe("Start date and End date, straight after the name", () => {
         expect(screen.getByRole("textbox", { name: "Acme end date" })).toBeTruthy();
     });
 
-    it("an activity card asks for both", () => {
+    it("an activity card asks for both once it is a one-off", () => {
         const value = base();
         render(<Harness initial={{ ...value, activities: [{ id: "operational", name: "", activities: [{ ...createBusinessActivity(), name: "Open the shop" }] }] }} />);
         openTile("Operational");
         openCard("Open the shop");
         expect(screen.getByRole("textbox", { name: "Activity 1 start date" })).toBeTruthy();
-        fireEvent.click(screen.getByRole("checkbox", { name: "Activity 1 has an end date" }));
+        // (A one-off is asked its End date as well; a routine is not: owner, 2026-12-18 09:18 UTC+2.)
+        expect(screen.queryByRole("textbox", { name: "Activity 1 end date" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: /^Activity 1 timing/ }));
+        fireEvent.click(screen.getByRole("option", { name: "One-off" }));
         expect(screen.getByRole("textbox", { name: "Activity 1 end date" })).toBeTruthy();
     });
 
