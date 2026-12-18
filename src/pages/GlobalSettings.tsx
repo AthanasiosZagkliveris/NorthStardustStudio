@@ -43,7 +43,7 @@ import { AnswerType } from "../framework/enums/AnswerType";
 import { asBusinessCapabilityValue, asLegalEntityValue } from "../framework/engine/answers/AnswerUtils";
 import { asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpenseDates, withPlanStart, type FinancialFoundationValue } from "../framework/engine/financial/FinancialModel";
 import FinancialPlanSettings from "../components/interview/editors/FinancialPlanSettings";
-import { STAGES, addMonthsIso, dayWords, stageEnds, stageOf, stageMessages, type StageKey } from "../framework/engine/BusinessStage";
+import { STAGES, addMonthsIso, dayWords, monthsBetweenIso, stageEnds, stageOf, stageMessages, type StageKey } from "../framework/engine/BusinessStage";
 import { INFO as LEGAL_INFO } from "../components/interview/editors/legal/shared";
 import InfoNote, { type InfoPoint } from "../components/interview/fields/InfoNote";
 import { lawReference } from "../framework/engine/legal/LawSources";
@@ -56,7 +56,8 @@ import { SOURCES } from "../framework/engine/Sources";
  * Launching starts; Managing and Growing start where the stage before ends.
  */
 const STAGE_ROWS: readonly { field: "planning" | "launching" | "managing" | "growing"; stage: StageKey; label: string; unit: "months" | "years"; max: number; meaning: string }[] = [
-    { field: "planning", stage: "plan", label: "Planning", unit: "months", max: 120, meaning: "How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is planning." },
+    // (PLANNING RUNS FROM THE PLAN START (owner, 2026-12-18, one date): its Start is the Plan Start and its months are worked out to the Opening Date, shown, never typed.)
+    { field: "planning", stage: "plan", label: "Planning", unit: "months", max: 120, meaning: "From the Plan Start to the Opening Date: the plan's first month, the earlier of the Opening Date and the earliest cost. A business with no Opening Date yet is planning." },
     { field: "launching", stage: "launch", label: "Launching", unit: "months", max: 120, meaning: "From the Opening Date: the first customers, the MVP, the proof that the market accepts it. The Early Positioning Statement is proved or changed within it." },
     { field: "managing", stage: "manage", label: "Managing", unit: "months", max: 120, meaning: "After Launching: stabilising, keeping customers, product-market fit. The Core Market Positioning stands for it." },
     { field: "growing", stage: "grow", label: "Growing", unit: "years", max: 50, meaning: "After Managing: scaling and expanding into new markets. The Corporate & Portfolio Positioning looks as far ahead." }
@@ -192,6 +193,10 @@ export default function GlobalSettings() {
         const capability = asBusinessCapabilityValue(business && capabilitySection ? business.getResponse(capabilitySection.number) : undefined);
         return derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(legalEntity)], plan?.planStart ?? withPlanStart(asFinancialFoundationValue(undefined)).planStart);
     }
+
+    /** The Plan Start as the first day of its month ("" where none): where Planning starts. */
+    const shownPlanStart = planStartFor(settings.openingDate);
+    const planStartIso = /^\d{4}$/.test(shownPlanStart.year) && /^\d{1,2}$/.test(shownPlanStart.month) ? shownPlanStart.year + "-" + shownPlanStart.month.padStart(2, "0") + "-01" : "";
 
     function changePlan(next: FinancialFoundationValue) {
         setPlan(next);
@@ -350,7 +355,7 @@ export default function GlobalSettings() {
                         <FinancialPlanSettings
                             value={plan}
                             legalEntity={legalEntity}
-                            planStart={planStartFor(settings.openingDate)}
+                            planStart={shownPlanStart}
                             onChange={changePlan}
                         />
                     </section>
@@ -365,7 +370,7 @@ export default function GlobalSettings() {
                             label="Business stages"
                             fullList
                             points={[
-                                "Today: " + (STAGES.find(entry => entry.id === todayStage)?.label ?? "") + ". " + (settings.openingDate === "" ? "No Opening Date yet: set it on the Organisation tile." : stageMessages(settings.openingDate, "", new Date(), stageDurations)[0]),
+                                "Today: " + (STAGES.find(entry => entry.id === todayStage)?.label ?? "") + ". " + (settings.openingDate === "" ? "No Opening Date yet: set it on the Organisation tile." : stageMessages(settings.openingDate, planStartIso, new Date(), stageDurations)[0]),
                                 ...LEGAL_INFO.businessStage,
                                 ...STAGE_ROWS.map(row => row.label + ": " + row.meaning)
                             ]}
@@ -396,13 +401,14 @@ export default function GlobalSettings() {
                             </thead>
                             <tbody>
                                 {STAGE_ROWS.map(row => {
-                                    const typed = settings.stageDurations[row.field];
-                                    const fallback = defaultStageDurationTexts()[row.field];
-                                    // (Each stage starts where the one before ends: Planning ends at the Opening Date, counted back from it; the others follow it.)
+                                    // (Planning's months are worked out, so it has no typed figure and no Reset.)
+                                    const typed = row.field === "planning" ? "" : settings.stageDurations[row.field];
+                                    const fallback = row.field === "planning" ? "" : defaultStageDurationTexts()[row.field];
+                                    // (Each stage starts where the one before ends: Planning runs from the Plan Start to the Opening Date; the others follow it.)
                                     const opening = settings.openingDate;
                                     const ends = stageEnds(stageDurations);
                                     const window = opening === "" ? ["", ""]
-                                        : row.stage === "plan" ? [addMonthsIso(opening, -stageDurations.planning), opening]
+                                        : row.stage === "plan" ? [planStartIso, opening]
                                         : row.stage === "launch" ? [opening, addMonthsIso(opening, ends.launching)]
                                         : row.stage === "manage" ? [addMonthsIso(opening, ends.launching), addMonthsIso(opening, ends.managing)]
                                         : [addMonthsIso(opening, ends.managing), addMonthsIso(opening, ends.growing)];
@@ -419,14 +425,14 @@ export default function GlobalSettings() {
                                             <td data-label="Start">{window[0] === "" ? "" : dayWords(window[0])}</td>
                                             <td data-label="End">{window[1] === "" ? "" : dayWords(window[1])}</td>
                                             <td className="settings-number-column" data-label={"Duration (" + row.unit + ")"}>
-                                                <NumberCell
+                                                {row.field === "planning" ? <span>{opening === "" ? "" : monthsBetweenIso(planStartIso, opening)}</span> : <NumberCell
                                                     className="settings-number"
                                                     limits={{ max: row.max, decimals: 0, unit: row.unit }}
                                                     aria-label={row.label + " duration (" + row.unit + ")"}
                                                     value={typed}
                                                     onChange={(event) => change({ stageDurations: { ...settings.stageDurations, [row.field]: limitedNumberText(event.target.value, typed, { max: row.max, decimals: 0, unit: row.unit }) } })}
-                                                />
-                                                <span className="settings-unit">{row.unit}</span>
+                                                />}
+                                                {(row.field !== "planning" || opening !== "") && <span className="settings-unit">{row.unit}</span>}
                                             </td>
                                         </tr>
                                     );

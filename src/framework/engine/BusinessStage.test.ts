@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stageEnds, stageMessages, stageOf } from "./BusinessStage";
+import { monthsBetweenIso, stageEnds, stageMessages, stageOf } from "./BusinessStage";
 import { keyDateText, keyDates, relativeDay } from "./KeyDates";
 
 const day = (iso: string) => new Date(iso + "T12:00:00");
@@ -33,10 +33,10 @@ describe("what the Review says of the stage's time", () => {
 
     const today = day("2026-10-24");
 
-    it("says the time left to the opening while planning, and warns of a planning that ran long", () => {
+    it("says the time left to the opening while planning, and that planning started at the Plan Start", () => {
 
-        expect(stageMessages("2027-01-24", "2026-10-01", today)[0]).toBe("Planning: 3 months to the Opening Date (24 Jan 2027). Planning is meant to take 3 months.");
-        expect(stageMessages("2027-01-24", "2026-05-01", today)[0]).toContain("The planning has run 5 months, longer than the 3 it is meant to take");
+        expect(stageMessages("2027-01-24", "2026-05-01", today)[0]).toBe("Planning: 3 months to the Opening Date (24 Jan 2027). Planning started in May 2026, the Plan Start.");
+        expect(stageMessages("2027-01-24", "", today)[0]).toBe("Planning: 3 months to the Opening Date (24 Jan 2027).");
         expect(stageMessages("", "", today)[0]).toContain("no Opening Date is set");
 
     });
@@ -59,7 +59,7 @@ describe("the stages' durations", () => {
 
     it("move the stages: the opening, then Launching, Managing and Growing for as long as each is set", () => {
 
-        const longer = { planning: 6, launching: 18, managing: 6, growing: 2 };
+        const longer = { launching: 18, managing: 6, growing: 2 };
         // Opened 15 months ago: launching by the defaults' 12... no longer; with 18 months it still is.
         expect(stageOf("2025-07-24", today)).toBe("manage");
         expect(stageOf("2025-07-24", today, longer)).toBe("launch");
@@ -73,15 +73,27 @@ describe("the stages' durations", () => {
     it("sum into the ends of the windows, the Growing years counted as twelve months each", () => {
 
         expect(stageEnds()).toEqual({ launching: 12, managing: 24, growing: 60 });
-        expect(stageEnds({ planning: 3, launching: 6, managing: 6, growing: 1 })).toEqual({ launching: 6, managing: 12, growing: 24 });
+        expect(stageEnds({ launching: 6, managing: 6, growing: 1 })).toEqual({ launching: 6, managing: 12, growing: 24 });
 
     });
 
-    it("change what the Review says: the planning's length and the launching's months", () => {
+    it("change what the Review says: the launching's months", () => {
 
-        const durations = { planning: 2, launching: 9, managing: 12, growing: 3 };
-        expect(stageMessages("2027-01-24", "2026-05-01", today, durations)[0]).toContain("longer than the 2 it is meant to take");
+        const durations = { launching: 9, managing: 12, growing: 3 };
         expect(stageMessages("2026-04-24", "", today, durations)[0]).toContain("month 7 of 9");
+
+    });
+
+});
+
+describe("Planning's months", () => {
+
+    it("run from the Plan Start to the Opening Date, whole months, none where either is missing", () => {
+
+        expect(monthsBetweenIso("2025-02-01", "2025-04-01")).toBe(2);
+        expect(monthsBetweenIso("2026-08-01", "2027-02-01")).toBe(6);
+        expect(monthsBetweenIso("", "2027-02-01")).toBe(0);
+        expect(monthsBetweenIso("2027-03-01", "2027-02-01")).toBe(0);
 
     });
 

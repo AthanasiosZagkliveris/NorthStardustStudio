@@ -350,7 +350,7 @@ export const INFO = {
     ],
 
     businessStage: [
-        "Set by the Opening Date and the durations below: planning before the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage.",
+        "Set by the Plan Start, the Opening Date and the durations below: planning from the Plan Start to the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage.",
         "The four stages are those of the US Small Business Administration's business guide."
     ],
 
