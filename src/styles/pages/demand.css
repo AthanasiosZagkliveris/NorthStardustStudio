@@ -332,6 +332,16 @@
 
 }
 
+/* (The row's name on its cells' centre line, Design 2 s5 "A label on its cell's centre line": "Participants" stands level with the Min and Max cells, not with
+   the labels over them.) */
+.floating-card-host .business-field-side:has(> .offering-participants) > .field-label{
+
+    align-self:flex-end;
+
+    margin-bottom:calc((var(--card-cell-height) - 1lh) / 2);
+
+}
+
 /* (Each a label over its cell, at every width: like the Competitor's range, it is left out of the phone's side-label grid in the floating-card rules.) */
 .floating-card-host .offering-participants > .business-foundation-field{
 
