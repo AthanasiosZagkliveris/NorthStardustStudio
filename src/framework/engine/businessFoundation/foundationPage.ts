@@ -1,5 +1,6 @@
 /* Part of AnswerBusinessFoundation.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; AnswerBusinessFoundation.ts re-exports every part). */
 
+import { offeringTypeRead } from "./offeringTypes.ts";
 import { asProfileAnswers } from "../choices/ProfileQuestions.ts";
 import { asObject, asText, randomId } from "../answers/Readers.ts";
 import { pickHue } from "../answers/AnswerStrategy.ts";
@@ -79,11 +80,14 @@ export const BUSINESS_COMPETITOR_TYPES = [
     }
 ] as const;
 
-/** Offering categories, as the specification lists them: no "Other" (owner, 2026-11-04; Questions 16). A saved "Other" still shows until it is changed. */
+/**
+ * Offering categories, as the specification lists them: no "Other" (owner, 2026-11-04; Questions 16). A saved "Other" still shows until it is changed. Since 2026-12-18
+ * a product is physical or digital, and Hybrid is gone (one Offering for each part; a saved one is read by offeringTypeRead).
+ */
 export const BUSINESS_OFFERING_CATEGORIES = [
-    "Product",
-    "Service",
-    "Hybrid"
+    "Physical product",
+    "Digital product",
+    "Service"
 ] as const;
 
 /**
@@ -260,6 +264,12 @@ export interface BusinessOfferingValue {
     description: BusinessDescriptionValue;
     /** The answers to the card's questions O1 to O18 (Questions 16, OfferingQuestions.ts; owner 2026-11-07): question id to the option ids chosen. */
     questions?: Record<string, string[]>;
+    /** A Service given at their home or site (O10): how far you travel to them, in miles or km by the country (owner, 2026-12-18, G4). */
+    travelsUpTo?: string;
+    /** Saved as a Hybrid before 2026-12-18: the Review asks for an Offering for the other part, until the Segment has one or the Type is changed (offeringTypeRead). */
+    wasHybrid?: boolean;
+    /** O24 said Food or drink before 2026-12-18: the Review says Tiles does not cover food, until the Type is changed (offeringTypeRead). */
+    wasFood?: boolean;
 }
 
 /**
@@ -500,6 +510,13 @@ function competitorQuestionsOf(source: unknown): { questions?: Record<string, st
         }
     }
     const read = competitorLayoutOf2026_11_04(questions);
+    // (K1 BY THE TYPES OF 2026-12-18: a Product read as a Physical product, the usual one, changed on the card where it is digital; a Hybrid, which is no Type now,
+    // left unanswered for the founder to choose the main one.)
+    if (read.k1?.[0] === "Product") {
+        read.k1 = ["Physical product"];
+    } else if (read.k1?.[0] === "Hybrid") {
+        delete read.k1;
+    }
     return Object.keys(read).length > 0 ? { questions: read } : {};
 }
 
@@ -554,18 +571,24 @@ function offeringQuestionsOf(source: unknown): { questions?: Record<string, stri
 function asBusinessOffering(entry: unknown): BusinessOfferingValue {
 
     const offering = asObject(entry);
+    // (The Types of 2026-12-18, read from what was saved before: offeringTypeRead.)
+    const typed = offeringTypeRead(asText(offering.category), offeringQuestionsOf(offering.questions).questions);
+    const travels = asText(offering.travelsUpTo);
 
     return {
         id: asText(offering.id) || randomId("offering"),
         name: asText(offering.name),
         needsAddressed: businessNeedList(offering.needsAddressed),
-        category: asText(offering.category),
+        category: typed.category,
         categoryOther: asText(offering.categoryOther),
         description: asBusinessDescription(
             offering.description,
             BUSINESS_FIRST_DESCRIPTION_PART.offering
         ),
-        ...offeringQuestionsOf(offering.questions)
+        ...(typed.questions ? { questions: typed.questions } : {}),
+        ...(travels ? { travelsUpTo: travels } : {}),
+        ...(typed.wasHybrid || offering.wasHybrid === true ? { wasHybrid: true } : {}),
+        ...(typed.wasFood || offering.wasFood === true ? { wasFood: true } : {})
     };
 
 }

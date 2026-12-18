@@ -1,3 +1,4 @@
+import { organisationSessionMinimums } from "../services/SessionMinimumService.ts";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { getCapabilityColor } from "../data/capabilities";
 import { fieldKey } from "../framework/engine/fields/FieldKeys";
@@ -1287,6 +1288,7 @@ export default function Conversation() {
                                 foundersProfile={foundersProfile}
                                 legalEntity={legalEntity}
                                 businessCapability={businessCapabilityValue}
+                                sessionMinimums={(answerDefinition ?? section.answer)?.type === AnswerType.BusinessFoundation ? organisationSessionMinimums(organizationId, session) : undefined}
                                 financialFoundation={financialFoundationValue}
                                 openingDate={openingDate}
                                 onChangeOpeningDate={changeOpeningDate}

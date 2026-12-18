@@ -63,11 +63,12 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Asked when:** the type is Direct competitor, Indirect competitor or Substitute.
 - **Wording by type:** Direct competitor, Indirect competitor: "What do they offer?" Substitute: "What form does this alternative take?"
 - **Options:** the Offering's Type list (`BUSINESS_OFFERING_CATEGORIES`, Questions 16), without Other:
-  - Product
+  - Physical product
+  - Digital product
   - Service
-  - Hybrid
+  - (Product and Hybrid until 2026-12-18: a saved Product reads Physical product, a saved Hybrid is cleared.)
 - **The "i" says:**
-  - The kinds the app uses for Offerings. A product and a service sold together is a Hybrid.
+  - For a product and a service sold together, choose the main one.
 - **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** the Business Plan's competitor table, its "What they offer" row (see K10). K1 filters nothing in K8: a product can be personalised too (bespoke work), so no value of L1 clearly fails for a kind of Offering, and a filter would hide a real answer (decided 2026-11-17).
 - **Connections:**
   - *Comes from:* nothing.

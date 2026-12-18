@@ -1,6 +1,8 @@
 import { ReactNode } from "react";
 import type { SegmentIdentity } from "./identityLink.ts";
 import { BUSINESS_COMPETITOR_TYPES, BusinessCustomerSegmentValue, BusinessFoundationValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import type { LegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
+import type { OpenPage } from "../../tiles/jumpTo.ts";
 
 /**
  * The instruction bullets for each subsection, and the parameter
@@ -413,6 +415,22 @@ export interface BusinessFoundationEditorProps {
     /** With `asTiles`: the frame's title over the tiles. */
     frameTitle?: string;
 
+    /**
+     * What the Offering card reads and writes beyond this page (2026-12-18, the Offering card proposal): a class's or event's facts are kept on its Delivery card
+     * (Capacity & Delivery reads them); the activity codes are the Organisation's (Identity); the fewest each class can run with comes from the costs.
+     */
+    offeringFacts?: OfferingFacts;
+
+}
+
+/** See BusinessFoundationEditorProps.offeringFacts. */
+interface OfferingFacts {
+    capability?: unknown;
+    onChangeCapability?: (value: unknown) => void;
+    legalEntity?: LegalEntityValue;
+    onChangeLegalEntity?: (value: unknown) => void;
+    onOpenLegalEntity?: OpenPage;
+    sessionMinimums?: Readonly<Record<string, number>>;
 }
 
 /**

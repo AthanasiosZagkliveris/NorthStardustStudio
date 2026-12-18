@@ -462,12 +462,12 @@ describe("1.3, 2.6 and 2.12: the Profile's starts from where the Segment discove
     }).segments[0];
 
     it("starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons", () => {
-        const segment = segmentOf([{ id: "rug", category: "Product", questions: { o1: ["physical"] } }], { discover: ["samples", "media"], trigger: ["seasonal"] });
+        const segment = segmentOf([{ id: "rug", category: "Physical product" }], { discover: ["samples", "media"], trigger: ["seasonal"] });
         const shown = effectiveProfileAnswers(segment.profiles[0], segment, people);
         expect(shown.d1).toEqual(expect.arrayContaining(["a-free-sample", "reviews-and-recommendations-online"]));
         expect(shown.d3).toContain("around-seasons-holidays");
-        // (No way to try it first while an Offering's form is unknown.)
-        const unknown = segmentOf([{ id: "rug", category: "Product" }], { discover: ["samples"] });
+        // (No way to try it first while an Offering's Type is unknown.)
+        const unknown = segmentOf([{ id: "rug", category: "" }], { discover: ["samples"] });
         expect(effectiveProfileAnswers(unknown.profiles[0], unknown, people).d1 ?? []).not.toContain("a-free-sample");
     });
 });

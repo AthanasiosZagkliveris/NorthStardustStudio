@@ -157,8 +157,8 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
 
     const founders = [{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }];
     const foundation = { segments: [{ id: "s", name: "Makers", offerings: [
-        { id: "o-class", name: "Classes", category: "Service", questions: { o1: ["inperson"], o3: ["once"] } },
-        { id: "o-rug", name: "Rugs", category: "Product", questions: { o1: ["physical"], o3: ["once"] } }
+        { id: "o-class", name: "Classes", category: "Service", questions: { o1: ["classes"], o3: ["once"] } },
+        { id: "o-rug", name: "Rugs", category: "Physical product", questions: { o3: ["once"] } }
     ] }] };
     function Harness({ initial, onValue }: { initial: unknown; onValue?: (next: unknown) => void }) {
         const [value, setValue] = useState<unknown>(initial);
@@ -170,7 +170,6 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         render(<Harness initial={{ ...asBusinessCapabilityValue(undefined), offering: { ...asBusinessCapabilityValue(undefined).offering, resources: [{ ...createBusinessResourceSlot(), id: "loom", name: "Floor loom", offeringIds: ["o-rug"] }] } }} onValue={(next) => { saved = next; }} />);
         openTile("Capacity & Delivery");
         openCard("Classes");
-        expect(screen.getByLabelText("Classes most participants in one session")).toBeTruthy();
         expect(document.querySelector(".floating-card-host")!.textContent).toContain("Working Hours per Session, by person");
         expect(screen.queryByLabelText("Classes set-up hours for a batch")).toBeNull();
         closeTile();
@@ -184,14 +183,16 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         expect(screen.getByLabelText("Rugs units the equipment holds at once")).toBeTruthy();
     });
 
-    it("names a session's unit, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)", () => {
+    it("shows the session's facts from the Offering card, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)", () => {
         let saved: unknown;
         const base = asBusinessCapabilityValue(undefined);
         const yarn = { ...createBusinessResourceSlot(), id: "yarn", name: "Yarn", group: "materials-stock", category: "materials", status: "costs", offeringIds: ["o-class"], cost: { price: "56", frequency: "per-unit", frequencyOther: "", unit: "kg", currency: "" } };
-        render(<Harness initial={{ ...base, offering: { ...base.offering, resources: [yarn] }, delivery: { "o-class": { ...asBusinessCapabilityValue({ delivery: { "o-class": {} } }).delivery["o-class"], hours: { f1: "5" } } } }} onValue={(next) => { saved = next; }} />);
+        render(<Harness initial={{ ...base, offering: { ...base.offering, resources: [yarn] }, delivery: { "o-class": { ...asBusinessCapabilityValue({ delivery: { "o-class": {} } }).delivery["o-class"], hours: { f1: "5" }, unit: "workshop", sessionLeast: "4", sessionUsual: "5", perSession: "8", sessionHours: "4" } } }} onValue={(next) => { saved = next; }} />);
         openTile("Capacity & Delivery");
         openCard("Classes");
-        fireEvent.change(screen.getByLabelText("Classes usual participants in one session"), { target: { value: "5" } });
+        // (Kind, participants and length are the Offering card's: one line here, linked to it; Questions 19 s4.20.)
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Workshop: 4 to 8 people, usually 5, 4 hours. Change it on the Offering card");
+        expect(screen.queryByLabelText("Classes usual participants in one session")).toBeNull();
         fireEvent.change(screen.getByLabelText("Yarn each participant uses, in kg"), { target: { value: "0.1" } });
         const delivery = asBusinessCapabilityValue(saved).delivery["o-class"];
         expect([delivery.sessionUsual, delivery.needs]).toEqual(["5", { yarn: "0.1" }]);

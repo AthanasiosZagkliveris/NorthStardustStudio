@@ -192,7 +192,7 @@ export function deliveryIsEmpty(delivery: DeliveryValue): boolean {
         delivery.effort.trim() === "" &&
         delivery.duration.trim() === "" &&
         delivery.constraints.trim() === "" &&
-        [delivery.perSession, delivery.unit, delivery.sessionLeast, delivery.sessionUsual, delivery.batchSetup, delivery.batchUnits, delivery.equipmentId, delivery.holdsAtOnce, delivery.supplierId].every(text => text.trim() === "") &&
+        [delivery.perSession, delivery.unit, delivery.sessionLeast, delivery.sessionUsual, delivery.sessionHours, delivery.batchSetup, delivery.batchUnits, delivery.equipmentId, delivery.holdsAtOnce, delivery.supplierId].every(text => text.trim() === "") &&
         Object.keys(delivery.needs).length === 0 &&
         delivery.holdUps.length === 0 && delivery.holdUpsOther.every(row => row.trim() === "");
 }

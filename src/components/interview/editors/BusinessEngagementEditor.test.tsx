@@ -524,8 +524,8 @@ describe("BusinessEngagementEditor without a physical item (Questions 2, 11.7)",
         expect(services).not.toContain("Physical Delivery");
         expect(services).not.toContain("Retail & Wholesale");
         expect(services).toContain("Website");
-        // (A Product or Hybrid Offering brings them back: hidden, never deleted.)
-        for (const types of [["Service", "Product"], ["Hybrid"]]) {
+        // (A Physical product Offering brings them back: hidden, never deleted.)
+        for (const types of [["Service", "Physical product"], ["Physical product"]]) {
             expect(tileTitles(types)).toEqual(expect.arrayContaining(["Retail & Wholesale"]));
         }
         // (A channel already made stays shown.)

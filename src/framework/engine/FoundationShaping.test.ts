@@ -111,49 +111,43 @@ describe("orders by earlier answers (never a lock)", () => {
     });
 
     it("puts the end user's needs first in what they give you by the form (O1 → O10)", () => {
-        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["inperson"] })[0].id).toBe("home");
-        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["live"] })[0].id).toBe("attendance");
-        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["project"] })[0].id).toBe("access");
+        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["appointments"] })[0].id).toBe("home");
+        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["classes"] })[0].id).toBe("attendance");
+        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["projects"] })[0].id).toBe("access");
     });
 });
 
 describe("starts from earlier answers (a saved answer wins)", () => {
     it("starts how they receive it from the form, the clearest way only (O1 → O6)", () => {
-        const o6 = (form: string) => offeringShown({ o1: [form] }, { type: "Hybrid" }).o6;
-        expect(o6("physical")).toEqual(["shipped"]);
-        expect(o6("digital")).toEqual(["auto"]);
-        expect(o6("app")).toEqual(["access"]);
-        expect(o6("access")).toEqual(["access"]);
-        expect(o6("live")).toEqual(["live"]);
-        expect(o6("inperson")).toEqual(["inperson"]);
-        expect(o6("project")).toEqual(["byyou"]);
-        expect(o6("ongoing")).toBeUndefined();
-        expect(offeringShown({ o1: ["physical"], o6: ["inperson", "collect"] }, { type: "Product" }).o6).toEqual(["inperson", "collect"]);
+        // (The Types of 2026-12-18: a product's form is its Type; a Service's, its group. A class or an appointment can be live online or in person: no start.)
+        expect(offeringShown({}, { type: "Physical product" }).o6).toEqual(["shipped"]);
+        expect(offeringShown({}, { type: "Digital product" }).o6).toEqual(["auto"]);
+        const o6 = (group: string) => offeringShown({ o1: [group] }, { type: "Service" }).o6;
+        expect(o6("projects")).toEqual(["byyou"]);
+        expect(o6("classes")).toBeUndefined();
+        expect(o6("appointments")).toBeUndefined();
+        expect(offeringShown({ o6: ["inperson", "collect"] }, { type: "Physical product" }).o6).toEqual(["inperson", "collect"]);
     });
 
     it("starts how long until they have it from a digital form (O1 → O15)", () => {
-        for (const form of ["digital", "app", "access"]) {
-            expect(offeringShown({ o1: [form] }, { type: "Product" }).o15).toEqual(["now"]);
-        }
+        expect(offeringShown({}, { type: "Digital product" }).o15).toEqual(["now"]);
+        expect(offeringShown({ o6: ["access"] }, { type: "Digital product" }).o15).toEqual(["now"]);
         // (A physical item is shipped by its start (O6), and shipped is within a week: 3.7, owner, 2026-11-17 08:38.)
-        expect(offeringShown({ o1: ["physical"] }, { type: "Product" }).o15).toEqual(["week"]);
-        expect(offeringShown({ o1: ["physical"], o6: ["collect"] }, { type: "Product" }).o15).toBeUndefined();
-        expect(offeringShown({ o1: ["digital"], o15: ["week"] }, { type: "Product" }).o15).toEqual(["week"]);
+        expect(offeringShown({}, { type: "Physical product" }).o15).toEqual(["week"]);
+        expect(offeringShown({ o6: ["collect"] }, { type: "Physical product" }).o15).toBeUndefined();
+        expect(offeringShown({ o15: ["week"] }, { type: "Digital product" }).o15).toEqual(["week"]);
     });
 
     it("starts the terms from the form (O1 → O3), and when they pay from the terms (O3 → O3b)", () => {
-        const shown = (o1: string, saved: Record<string, string[]> = {}) => offeringShown({ o1: [o1], ...saved }, { type: "Hybrid" });
-        expect(shown("access")).toMatchObject({ o3: ["subscription"], o3t: ["monthly"] });
-        expect(shown("project")).toMatchObject({ o3: ["project"], o3t: ["deposit"] });
-        expect(shown("ongoing")).toMatchObject({ o3: ["retainer"], o3t: ["monthly"] });
-        expect(shown("live").o3).toEqual(["session"]);
-        expect(shown("inperson").o3).toEqual(["session"]);
-        // (A physical item or a digital file as one purchase, an app by subscription: 3.4, owner, 2026-11-17 08:38.)
-        expect(shown("physical").o3).toEqual(["once"]);
-        expect(shown("digital").o3).toEqual(["once"]);
-        expect(shown("app").o3).toEqual(["subscription"]);
-        expect(shown("physical", { o3: ["once"] }).o3t).toEqual(["before"]);
-        expect(shown("access", { o3: ["once"], o3t: ["after"] })).toMatchObject({ o3: ["once"], o3t: ["after"] });
+        const shown = (group: string, saved: Record<string, string[]> = {}) => offeringShown({ o1: [group], ...saved }, { type: "Service" });
+        expect(shown("projects")).toMatchObject({ o3: ["project"], o3t: ["deposit"] });
+        expect(shown("classes").o3).toEqual(["session"]);
+        expect(shown("appointments").o3).toEqual(["session"]);
+        // (A physical or a digital product as one purchase: 3.4, owner, 2026-11-17 08:38; a digital product sold by subscription says so in O3.)
+        expect(offeringShown({}, { type: "Physical product" }).o3).toEqual(["once"]);
+        expect(offeringShown({}, { type: "Digital product" }).o3).toEqual(["once"]);
+        expect(offeringShown({ o3: ["once"] }, { type: "Physical product" }).o3t).toEqual(["before"]);
+        expect(offeringShown({ o3: ["once"], o3t: ["after"] }, { type: "Digital product" })).toMatchObject({ o3: ["once"], o3t: ["after"] });
     });
 
     it("shows no answer to what comes with it (O17): the question retired on 2026-12-17", () => {

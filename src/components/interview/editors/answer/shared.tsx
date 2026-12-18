@@ -272,6 +272,9 @@ export interface AnswerRendererProps {
     /** Saves the Founders Profile from the Legal Entity section, which holds the founders' tiles and the Capability tile (the Founders Profile is no page of its own). */
     onChangeFoundersProfile?: (value: unknown) => void;
     businessCapability?: unknown;
+
+    /** On Foundation & Engagement: each class or event's fewest participants that cover a session's costs, by Offering id (SessionMinimumService.ts). */
+    sessionMinimums?: Readonly<Record<string, number>>;
     financialFoundation?: unknown;
     /** The Opening Date (an ISO date) of the Global Settings, for the pages that place costs around it. */
     openingDate?: string;

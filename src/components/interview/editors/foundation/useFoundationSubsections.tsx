@@ -55,7 +55,7 @@ export interface FoundationCardHead {
 }
 
 /** What a Competitor's or an Offering's card reads of its Segment and of the page (CompetitorCard.tsx, OfferingCard.tsx). */
-export interface FoundationCardScope extends Pick<Earlier, "description" | "disabled" | "group" | "groupFold" | "identity" | "labelled" | "updateSegment"> {
+export interface FoundationCardScope extends Pick<Earlier, "description" | "disabled" | "group" | "groupFold" | "identity" | "labelled" | "updateSegment" | "offeringFacts"> {
     card: (head: FoundationCardHead, children: ReactNode) => ReactNode;
     remove: (what: string, onRemove: () => void) => ReactNode;
     segment: BusinessCustomerSegmentValue;
@@ -138,7 +138,7 @@ function ProfileAgeCell({ value, label, disabled, onType, onDone }: { value: str
 
 export function useFoundationSubsections(earlier: Earlier) {
 
-    const { built, description, disabled, folds, forceOpen, group, groupFold, labelled, targetAudience, identity, updateProfile, updateSegment } = earlier;
+    const { built, description, disabled, folds, forceOpen, group, groupFold, labelled, targetAudience, identity, offeringFacts, updateProfile, updateSegment } = earlier;
 
     /** The delete control every card on this page carries. */
     function remove(what: string, onRemove: () => void) {
@@ -853,7 +853,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         /* ---- 2. The competitors facing this Segment ---- */
 
         /** What a Competitor's and an Offering's card read of this Segment and of the page (CompetitorCard.tsx, OfferingCard.tsx). */
-        const scope: FoundationCardScope = { card, description, disabled, group, groupFold, identity, labelled, remove, segment, segmentEndsUser, segmentIndex, segmentPath, updateSegment };
+        const scope: FoundationCardScope = { card, description, disabled, group, groupFold, identity, labelled, offeringFacts, remove, segment, segmentEndsUser, segmentIndex, segmentPath, updateSegment };
         /**
          * THE DIFFERENTIATION (Questions 14, K14; owner, 2026-11-08: "Move all three"): once for the Segment, after its Competitors, since what the offering does differently is set against all
          * of them (Dunford, Obviously Awesome). A question of the Segment, drawn as the Segment's are; the Competitors' dialog stands it under their tiles, the column under their cards.

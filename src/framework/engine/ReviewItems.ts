@@ -18,6 +18,9 @@ import { sectionSegment } from "./fields/FieldKeys.ts";
 import { BUSINESS_CAPABILITY_SECTIONS } from "./answers/AnswerBusinessCapability.ts";
 import { asFoundersProfileValue } from "./answers/AnswerFounders.ts";
 import { neededSkills } from "./capability/skills.ts";
+import { KIND_WORDS, kindFitsCodes, offeringKindOf } from "./legal/OfferingActivities.ts";
+import { segmentIdentityOf } from "./SegmentContext.ts";
+import { effectiveOfferingAnswers } from "./answers/EffectiveAnswers.ts";
 
 /** A page as the rail names it: "4. Revenue & Pricing". */
 function pageName(section: { number: number; title: string }): string {
@@ -334,9 +337,47 @@ function missing(input: ReviewInput): ReviewItem[] {
 
 }
 
+/**
+ * THE OFFERINGS' OWN ITEMS (2026-12-18, the Offering card proposal): an Offering whose Type or group none of the activity codes covers is still open (G8: "detect and
+ * require changes"); one saved as a Hybrid asks for an Offering for the other part, until its Segment has one or its Type is chosen again; one that was food or drink
+ * says Tiles does not cover food (Questions 4 s17).
+ */
+function offeringItems(input: ReviewInput): ReviewItem[] {
+    const page = pageOf(input.sessions[3], AnswerType.BusinessFoundation);
+    if (!page) {
+        return [];
+    }
+    const f = readFoundation(foundationSessions(input));
+    const organisation = f.legalEntity.organisation;
+    const identity = segmentIdentityOf(organisation, f.stage);
+    const codes = organisation.activities.map(activity => activity.code);
+    const where = input.titles[3] + " → " + pageName(page) + ": ";
+    const items: ReviewItem[] = [];
+    for (const segment of f.segments) {
+        segment.offerings.forEach((offering, at) => {
+            const name = offering.name.trim() || "Offering " + (at + 1);
+            const place = { systemNumber: 3, sectionNumber: page.number, key: fieldKey({ systemNumber: 3, sectionNumber: page.number, path: [sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[2])] }), anchors: [offering.id] };
+            const group = effectiveOfferingAnswers(offering, segment, identity).o1?.[0];
+            const kind = offeringKindOf(offering.category, group);
+            if (kind && !kindFitsCodes(organisation.country, codes, offering.category, group)) {
+                items.push({ group: "open", capability: "foundation", place, text: where + name + " is " + KIND_WORDS[kind].is + ", and your activities have no " + KIND_WORDS[kind].code + " code: add one on its Offering card." });
+            }
+            const product = offering.category === "Physical product" || offering.category === "Digital product";
+            const otherPart = segment.offerings.some(other => other.id !== offering.id && (product ? other.category === "Service" : other.category === "Physical product" || other.category === "Digital product"));
+            if (offering.wasHybrid && !otherPart) {
+                items.push({ group: "second-look", capability: "foundation", place, text: where + name + " was a product and a service: add an Offering for the other part." });
+            }
+            if (offering.wasFood) {
+                items.push({ group: "second-look", capability: "foundation", place, text: where + name + " was food or drink, which Tiles does not cover: its rules and its waste are left out of the plan." });
+            }
+        });
+    }
+    return items;
+}
+
 /** Everything left to look at, in the Review page's order. */
 export function reviewItems(input: ReviewInput): ReviewItem[] {
-    return [...stillOpen(input), ...secondLook(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
+    return [...stillOpen(input), ...offeringItems(input), ...secondLook(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
 }
 
 /** Whether nothing is left to answer: nothing still open or missing from the documents. */

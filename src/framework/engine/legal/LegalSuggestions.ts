@@ -97,11 +97,9 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         if ((online || personalDataFromCode(country, code) === "other") && !said(f, /\bICO\b|data protection/i)) {
             out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£52 at the smallest tier, £5 less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response" });
         }
-        // FOOD OR DRINK (GB20) and A SAFETY MARKING (GB16), from the activity code or the Offering's O24 (Questions 10, stage 4).
+        // A SAFETY MARKING (GB16), from the activity code or the Offering's O24 (Questions 10, stage 4). (Food registration, GB20, left on 2026-12-18 with food itself:
+        // Tiles does not cover food, Questions 4 s17.)
         const kinds = new Set([...productKindsFromCode(country, code), ...f.segments.flatMap(segment => segment.offerings.flatMap(offering => effectiveOfferingAnswers(offering, segment, identityOf(f)).o24 ?? []))]);
-        if (kinds.has("food") && !said(f, /food business/i)) {
-            out.push({ rule: "GB20", text: "Food business registration: register each place you make, sell or serve food with your local council, at least 28 days before you start trading; it is free.", source: "https://www.gov.uk/food-business-registration" });
-        }
         if (["toys", "electrical", "cosmetics", "protective"].some(kind => kinds.has(kind)) && !said(f, /UKCA|CE marking/i)) {
             out.push({ rule: "GB16", text: "UKCA or CE marking: toys, electrical goods, cosmetics and protective equipment carry their marking and meet their own safety rules before they are sold.", source: "https://www.gov.uk/guidance/using-the-ukca-marking" });
         }
