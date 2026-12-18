@@ -21,6 +21,8 @@ import { AppInstallService } from "./services/AppInstallService";
 import { BetaQuestionnaireService } from "./services/BetaQuestionnaireService";
 import { IndexedDbStorage } from "./services/IndexedDbStorage";
 import { keepOrganizationsIn } from "./services/OrganizationService";
+import { keepExampleOrganizations } from "./services/ExampleOrganizations.ts";
+import { EDITION } from "./data/edition.ts";
 
 // The theme is already on <html> (public/theme-init.js, loaded by index.html); from here Auto also
 // follows the system's setting while the app is open.
@@ -59,6 +61,12 @@ async function start() {
         void IndexedDbStorage.keep();
     } catch (error) {
         console.error("The Organizations stay in localStorage: IndexedDB did not open.", error);
+    }
+    // THE EXAMPLES FRESH AT EACH START, whatever page the app opens on (Interface 11, section 7): put back to their originals before the app draws. Until
+    // 2026-12-18 only the Organisations page did it, so an app that opened again on an Organisation's page kept an example from an older release (owner's
+    // screenshot, 21:27 UTC+2: Lumen's workshops unticked and without SIC 85520). The Organisations page shares this same work (keepExampleOrganizations).
+    if (EDITION === "foundation") {
+        await keepExampleOrganizations().catch(error => console.error("The examples were not refreshed.", error));
     }
     await opening;
     ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
