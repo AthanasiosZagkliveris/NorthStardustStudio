@@ -89,7 +89,9 @@ export function kindFitsCodes(country: string, codes: readonly string[], type: s
     }
     return named.some(code => {
         const kinds = kindsFromCode(country, code);
-        return kinds.length === 0 || kinds.includes(kind);
+        // (A class or event is a service too: an education or events code covers a Service left unticked, so unticking Classes & events never asks
+        // for a design or cleaning code (owner, 2026-12-18 21:48 UTC+2: "If I unticked the Classes & events, appears this image").)
+        return kinds.length === 0 || kinds.includes(kind) || (kind === "service" && kinds.includes("classes"));
     });
 }
 

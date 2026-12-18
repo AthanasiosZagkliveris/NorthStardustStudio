@@ -17,6 +17,9 @@ describe("the Offerings against the activity codes (2026-12-18, G3 and G8)", () 
         expect(kindFitsCodes("GB", ["13921"], "Service", "classes")).toBe(false);
         expect(kindFitsCodes("GB", ["13921"], "Physical product", undefined)).toBe(true);
         expect(kindFitsCodes("GB", ["13921", "85520"], "Service", "classes")).toBe(true);
+        // (A Service left unticked: an education code covers it, a class being a service too.)
+        expect(kindFitsCodes("GB", ["13921", "85520"], "Service", undefined)).toBe(true);
+        expect(kindFitsCodes("GB", ["13921"], "Service", undefined)).toBe(false);
         expect(kindFitsCodes("US", ["541512"], "Service", undefined)).toBe(true);
         // A code the table says nothing of, or no code, never holds an Offering back.
         expect(kindFitsCodes("GB", ["10710"], "Service", "classes")).toBe(true);

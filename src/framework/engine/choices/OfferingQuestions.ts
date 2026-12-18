@@ -197,7 +197,7 @@ const SUPPORT_WORRY = "support-after-they-buy";
 
 /** The questions, in the order Questions 16 asks them, with the "i" each carries (what the doc's "i" says that is built). */
 export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
-    { id: "o1", label: "Classes & events", many: true, info: ["Tick it for a class, workshop, event or course: a group of people at a set time. The card then asks its kind, participants and duration.",
+    { id: "o1", label: "Classes & events", many: true, info: ["Tick it for a class, workshop, event or course: a group of people at a set time. The card then asks its participants and duration.",
         "A product and a service sold together: make one Offering for each."] },
     { id: "o2", label: "Can your customers buy it today?", many: false, info: ["It starts from your business stage; change it for this Offering."] },
     { id: "o3", label: "On what terms do they pay for it?", many: false, info: ["How often they pay, and on what terms. How they pay (card, invoice) is the Segment's question.",

@@ -713,10 +713,6 @@ export interface DeliveryValue {
     constraints: string;
     /** DV6: how many customers one session serves (a class, a workshop, an event); "" is one. The hours typed are then a session's. */
     perSession: string;
-    /** DV14 (owner, 2026-12-18 07:49 UTC+2, "Workshop's unit is the same Workshop as a class"): what one unit of a session Offering is called -- "class",
-     *  "workshop", "event" or "course" (Questions 19, DV6's words); "" is a session. Asked on the Offering card since 2026-12-18 ("What kind is it?", Classes & events);
-     *  a saved "session" reads as a class. */
-    unit: string;
     /** DV15, Min: the fewest customers a session runs with; DV6 (perSession) is the Max. The plan counts their average (sessionMiddle). */
     sessionLeast: string;
     /** Duration (hr), how long one class or event lasts (owner, 2026-12-18 14:36 UTC+2), asked on the Offering card with the participants. */
@@ -748,7 +744,7 @@ export interface DeliveryValue {
 }
 
 export function createDelivery(): DeliveryValue {
-    return { hours: {}, duration: "", constraints: "", perSession: "", unit: "", sessionLeast: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], equipmentId: "", holdsAtOnce: "", supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
+    return { hours: {}, duration: "", constraints: "", perSession: "", sessionLeast: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], equipmentId: "", holdsAtOnce: "", supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
 }
 
 export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
@@ -770,7 +766,6 @@ export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
             duration: asText(source.duration),
             constraints: asText(source.constraints),
             perSession: asText(source.perSession),
-            unit: asText(source.unit) === "session" ? "class" : SESSION_UNIT_IDS.includes(asText(source.unit)) ? asText(source.unit) : "",
             sessionLeast: asText(source.sessionLeast),
             sessionHours: asText(source.sessionHours),
             needs: Object.fromEntries(Object.entries(asObject(source.needs)).map(([id, text]) => [id, asText(text)]).filter(([id, text]) => id.length > 0 && text.length > 0)),
@@ -825,21 +820,6 @@ export function holdUpsText(delivery: DeliveryValue, nameOf: (id: string) => str
 /** The planning ceiling (Questions 19, 4.1): a plan holds best with each person's delivery hours at 85% or less (Choo, 2016, after Kingman). */
 export const PLANNING_CEILING = 0.85;
 
-/** DV14's options: what one unit of a session Offering is called (Questions 19, DV6: "a session, class, workshop or event"). */
-// (Session left on 2026-12-18 (read as a class), Course came: "What kind is it?" on the Offering card, Classes & events.)
-export const SESSION_UNITS = [
-    { id: "class", label: "Class" },
-    { id: "workshop", label: "Workshop" },
-    { id: "event", label: "Event" },
-    { id: "course", label: "Course" }
-] as const;
-const SESSION_UNIT_IDS: readonly string[] = SESSION_UNITS.map(entry => entry.id);
-
-/** DV14 as a word, small: "workshop"; "session" where it is not said. */
-export function sessionUnitWord(delivery: DeliveryValue | undefined): string {
-    return SESSION_UNITS.find(entry => entry.id === delivery?.unit)?.label.toLowerCase() ?? "session";
-}
-
 /** DV6 as a number: the most customers one session serves (one where it is not said). The room's limit: the equipment reads it. */
 function mostPerSession(delivery: DeliveryValue | undefined): number {
     const typed = readNumber(delivery?.perSession ?? "");
@@ -879,8 +859,8 @@ export function sessionFactsLine(delivery: DeliveryValue | undefined): string {
     const people = least !== null && most !== null ? number(least) + " to " + number(most) + " people"
         : most !== null ? "up to " + number(most) + " people" : least !== null ? "at least " + number(least) + " people" : "";
     const parts = [people, usual !== null && people ? number(usual) + " on average" : "", hours !== null && hours > 0 ? number(hours) + (hours === 1 ? " hour" : " hours") : ""].filter(Boolean);
-    const kind = SESSION_UNITS.find(entry => entry.id === delivery.unit)?.label ?? "";
-    return parts.length === 0 ? kind : (kind || "Session") + ": " + parts.join(", ");
+    // (What kind it is -- Class, Workshop, Event or Course -- was removed the same day: it changed only this word (owner, 21:51 UTC+2, "Remove it").)
+    return parts.length === 0 ? "" : "Each session: " + parts.join(", ");
 }
 
 /** DV17 as a number: what one customer uses of a Materials & Stock card, in its unit; null where the card does not say (it then counts one). */

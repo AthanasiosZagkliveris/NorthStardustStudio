@@ -19,7 +19,7 @@ import NumberCell from "../../../controls/NumberCell.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerBusinessCapability.ts";
-import { SESSION_UNITS, createDelivery, type DeliveryValue } from "../../../../framework/engine/DemandCapacity.ts";
+import { createDelivery, type DeliveryValue } from "../../../../framework/engine/DemandCapacity.ts";
 import { KIND_WORDS, SCHEME_EDITIONS, fittingCodes, kindFitsCodes, offeringKindOf, offeringOrder } from "../../../../framework/engine/legal/OfferingActivities.ts";
 import { schemeKeyOf } from "../../../../framework/engine/ActivityClassification.ts";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
@@ -30,7 +30,6 @@ const MILES_COUNTRIES: readonly string[] = ["GB", "US"];
 
 /** The "i" of a class's or event's facts (Questions 16, Classes & events; owner, 2026-12-18 14:36 and 14:49 UTC+2). */
 const CLASS_HELP = {
-    kind: ["Class: one session, often weekly. Workshop: a longer session that makes or learns one thing. Event: a one-off gathering. Course: a set of sessions booked together."],
     fewest: ["The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it.", "The plan counts the average of the Min and the Max."]
 };
 import { mostParticipantsHelp } from "../../../../framework/engine/legal/RoomCapacity.ts";
@@ -209,10 +208,6 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 );
                 const fewestShown = raisedFewest(delivery.sessionLeast, least);
                 const classBands = type === "Service" && shown.o1?.[0] === "classes" ? [
-                    <CardBody key="kind" parts={[{ pair: true, fullList: true, field: "What kind is it?", info: CLASS_HELP.kind, control: <>
-                        <FittingRadioChoice label={whose + " what kind is it?"} group={offering.id + "-kind"} disabled={disabled || !offeringFacts?.onChangeCapability}
-                            value={delivery.unit} onChange={(next) => changeDelivery({ unit: next })} options={SESSION_UNITS.map(entry => ({ id: entry.id, label: entry.label }))} />
-                    </> }]} />,
                     <CardBody key="participants" parts={[{ field: "Participants", by: "business", control: <div className="business-demand-fields business-demand-range">
                         {number("Min", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "Today that is " + least + ", from Cost of each Offering.", CLASS_HELP.fewest[1]] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
                             () => fewestShown !== delivery.sessionLeast && changeDelivery({ sessionLeast: fewestShown }), false)}
@@ -237,6 +232,14 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 );
                 // Only the question answered is saved; the others keep following their starts (owner, 2026-11-08).
                 const write = (id: OfferingQuestionId, next: string[]) => change({ questions: { ...(offering.questions ?? {}), [id]: offeringChoose(id, shown[id] ?? [], next) } as OfferingAnswers });
+                // (Unticked, it is no class or event: its participants and duration are cleared from its Delivery card, so the plan no longer shares its hours
+                // among them (owner, 2026-12-18 21:49 UTC+2: "edit different parts (clicking, unticking, etc) to see the reactions").)
+                const untick = (next: boolean) => {
+                    write("o1", next ? ["classes"] : []);
+                    if (!next && (delivery.perSession || delivery.sessionLeast || delivery.sessionHours)) {
+                        changeDelivery({ perSession: "", sessionLeast: "", sessionHours: "" });
+                    }
+                };
                 const ask = (id: OfferingQuestionId) => {
                     const question = OFFERING_QUESTIONS.find(entry => entry.id === id)!;
                     const chosen = shown[id] ?? [];
@@ -284,7 +287,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                             // the participants and duration, would appear."): the tick beside its label; ticked, the class's bands follow.)
                             const classTick = id === "o1" && (
                                 <CardBody key="o1" parts={[{ field: OFFERING_QUESTIONS.find(question => question.id === "o1")!.label, info: [...OFFERING_QUESTIONS.find(question => question.id === "o1")!.info], fullList: true, by: "business", tick: {
-                                    on: (shown.o1 ?? []).includes("classes"), onChange: (next: boolean) => write("o1", next ? ["classes"] : []), disabled, ariaLabel: whose + " classes & events"
+                                    on: (shown.o1 ?? []).includes("classes"), onChange: (next: boolean) => untick(next), disabled, ariaLabel: whose + " classes & events"
                                 }, control: <></> }]} />
                             );
                             const band = classTick ? classTick : reach ? <Fragment key={id}>{ask(id)}<p className="business-foundation-tick-note business-segment-settled" role="note">{reach}</p></Fragment> : ask(id);
