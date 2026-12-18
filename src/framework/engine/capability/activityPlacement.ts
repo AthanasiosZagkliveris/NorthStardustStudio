@@ -59,6 +59,15 @@ export function keyDayOptions(openingHours: OpeningHoursValue | undefined): { id
     ];
 }
 
+/** A key day's words ("Second Wednesday", "Day 7"), whatever the Opening Hours. */
+function keyDayLabel(on: string): string {
+    const nth = /^(1|2|3|4|last)-(mon|tue|wed|thu|fri|sat|sun)$/.exec(on);
+    if (nth) {
+        return ORDINALS.find(ordinal => ordinal.id === nth[1])!.word + " " + WEEKDAYS.find(day => day.id === nth[2])!.label;
+    }
+    return keyDayOptions(undefined).find(option => option.id === on)?.label ?? "";
+}
+
 export const QUARTER_MONTHS = [{ id: "1", label: "1st month of the quarter" }, { id: "2", label: "2nd month of the quarter" }, { id: "3", label: "3rd month of the quarter" }] as const;
 
 export const YEAR_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((label, index) => ({ id: String(index + 1), label }));
@@ -98,7 +107,7 @@ function closedDay(date: string, context: PlacingContext): boolean {
 }
 
 /** Whether a date is a working day: an open weekday (or an open special day) that is not closed. */
-function workingDay(date: string, context: PlacingContext): boolean {
+export function workingDay(date: string, context: PlacingContext): boolean {
     const special = context.openingHours?.special.find(row => row.date === date);
     if (special) {
         return !special.closed;
@@ -107,7 +116,7 @@ function workingDay(date: string, context: PlacingContext): boolean {
 }
 
 /** A day's opening and closing ("HH:MM"): its special day's, its weekday's, the Usual Hours (09:00 to 17:00 where none are set). */
-function dayHours(date: string, hours: OpeningHoursValue | undefined): { from: string; to: string } {
+export function dayHours(date: string, hours: OpeningHoursValue | undefined): { from: string; to: string } {
     if (!hours) {
         return { from: "09:00", to: "17:00" };
     }
@@ -298,7 +307,7 @@ export function placeActivity(activity: BusinessActivityValue, personId: string,
     return out;
 }
 
-function minutes(time: string): number {
+export function minutes(time: string): number {
     const [hours, mins] = time.split(":").map(Number);
     return hours * 60 + mins;
 }
@@ -401,4 +410,38 @@ export function placeSessions(offeringId: string, session: SessionPlacementValue
         }
     }
     return out;
+}
+
+function hoursPhrase(hours: number): string {
+    const rounded = Math.round(hours * 100) / 100;
+    const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+    return text + (text === "1" ? " hour" : " hours");
+}
+
+/**
+ * Where one person's hours of an activity go, in one line for the Activity card (the proposal: "the card shows them in one line ... with a link to the
+ * Taskbook"): "Tuesday 2 hours, Wednesday 1 hour, from 14:00"; "First working day, from 10:00"; "Every open day"; "" with nothing to say.
+ */
+export function placementText(activity: BusinessActivityValue, personId: string): string {
+    const hours = number(activity.hours?.[personId]);
+    if (!hours || !activity.timing) {
+        return "";
+    }
+    const placement = activity.placements?.[personId];
+    let where = "";
+    if (activity.timing === "one-off") {
+        const dates = Object.entries(placement?.dates ?? {}).filter(([, text]) => number(text) > 0).sort(([a], [b]) => a.localeCompare(b));
+        where = dates.length ? dates.map(([date, text]) => date.split("-").reverse().join("/") + " " + hoursPhrase(number(text))).join(", ") : "Spread over its open days";
+    } else if (activity.frequency === "daily") {
+        where = "Every open day";
+    } else if (activity.frequency === "weekly") {
+        const days = WEEKDAYS.filter(day => number(placement?.days?.[day.id]) > 0);
+        where = days.length ? days.map(day => day.label + " " + hoursPhrase(number(placement?.days?.[day.id]))).join(", ") : "Spread over the open days";
+    } else if (["monthly", "quarterly", "annually"].includes(activity.frequency)) {
+        const { on, month } = keyDayOf(activity, placement);
+        where = keyDayLabel(on)
+            + (activity.frequency === "quarterly" ? ", " + QUARTER_MONTHS[month - 1].label : activity.frequency === "annually" ? ", " + YEAR_MONTHS[month - 1].label : "");
+    }
+    const start = activity.startTimes?.[personId];
+    return where + (where && start ? ", from " + start : "");
 }

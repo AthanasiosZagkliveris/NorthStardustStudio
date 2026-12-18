@@ -207,6 +207,13 @@ His words (09:39 UTC+2): "place the hours of each activity based on the frequenc
 - **Examples:** Lumen at the proposal's program: emails Monday to Friday 0.5 h from 09:00, packing 0.28 h a day from 11:00, post drops Monday, Wednesday, Friday at 12:00, Instagram planning Monday 10:00, the Reel and carousel Tuesday 2 h and Wednesday 1 h, stories 0.42 h a day from 16:30, ordering Monday 10:30, listings Friday 14:00, upkeep Friday 15:30 and tidying Friday 16:30 (both), the workshop post Saturday 13:30; bookkeeping the First working day 10:00, stock count the Last Friday 15:30, colourways the Second Wednesday 13:00; the Workshops each Saturday by turn. Quillfield: the newsletter the First Tuesday, sales calls and admin the First working day, LinkedIn the Second Thursday. No figure moved: capacity and costs still read the average month.
 - Checks: `activityPlacement.test.ts` (key days, weekly, one-off spread, skips, times, sessions), `Taskbook.test.tsx` (placing on screen, the Log written once and edited, the Calendar's entries).
 
+**The Overview and the card's line (the Taskbook build, PR 3; T10, A6, R3):**
+
+- **The Activity card** says where each person's hours go, a line a person under the Team's total, while it runs: "Oliver Grant: Tuesday 2 hours, Wednesday 1 hour, from 14:00. Taskbook" (`placementText`; the link opens the Taskbook's Activities at the person). Nothing is set on the card itself.
+- **The Overview** (Workbook spec, "The section: Taskbook"): each day's hours are the Log's hours worked before today (0 where Not done) and the plan's from today; **Left for Making and Delivery** (A6) is each person's open hours (the day's opening hours on a working day they are not on leave) less their activities and sessions, read only: the time the sales' making and delivery take is not placed (capacity is not touched). **Planned beside Done** (R3): a month's planned hours (the Log's planned hours before today, the plan's after) and the hours Done.
+- **The Log keeps a record an example brings:** a day's records are not written twice for the same person, day and work. Lumen brings five: Black Friday packing and post (27 November 2026), the November stock count, a Reel not made on 24 November, and Maya's Christmas market stall on Saturday 28 November (added work, 6 hours).
+- Checks: `Taskbook.test.tsx` (the Overview, the example's records, the card's line).
+
 ### 4.8 Time Off, weeks a year (the time budget, T2; owner's pick 2026-12-15 13:10 UTC+2, built)
 
 From the Five-Step Proposal "Time budget for each person", change T2.

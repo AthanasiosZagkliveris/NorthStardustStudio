@@ -23,6 +23,8 @@ import CardNameInput from "../../cards/CardNameInput.tsx";
 import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
+import TaskbookLink from "../../fields/TaskbookLink.tsx";
+import { placementText } from "../../../../framework/engine/capability/activityPlacement.ts";
 import { formatHours, hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -587,6 +589,19 @@ export function useCapabilitySections(earlier: Earlier) {
                     const line = teamHoursLine(activity, capability.openingHours);
                     return line ? <p className="business-capability-total">{line}</p> : null;
                 })()}
+
+                {/* (WHERE THE HOURS GO, a line a person (the Taskbook, T8): set in the Taskbook's Activities, which the link opens at the person; a running
+                    activity only.) */}
+                {!activity.completed && activity.performerIds.map(id => {
+                    const line = placementText(activity, id);
+                    const person = who.find(choice => choice.id === id)?.label ?? "Unnamed";
+                    return line ? (
+                        <p className="business-capability-total" key={"placed-" + id}>
+                            {person + ": " + line + ". "}
+                            <TaskbookLink person={id} activity={activity.id} ariaLabel={"Place the hours of " + person + " in the Taskbook"}>Taskbook</TaskbookLink>
+                        </p>
+                    ) : null;
+                })}
 
                 {/* (THE TEAM'S COSTS STAND WITH THE TEAM, as the Resources' with the Resources (owner, 2026-11-22 18:58 UTC+2: "In the Activities, Team section, do not mix
                     up the dividing lines between different parts and expenses"): a line between the Team, the Resources and the Responsible, none between a part and its

@@ -277,12 +277,12 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 2 | 6 |
 | `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 2 |  |
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
-| `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 61 | 6, 7, 8 |
+| `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 62 | 6, 7, 8 |
 | `--text-completed-ink` | Text | #3f4249 | #d9dbdd | #5c5448 | 9 | 3 |
 | `--text-faint` | Text | #666d7a | #acafb5 | #7a6653 | 20 | 6, 7, 8 |
 | `--text-good` | Text | #067e39 | #76c788 | #2a633a | 1 | 6 |
 | `--text-met-ink` | Text | #025122 | #a6daaf | #144f27 | 1 | 6 |
-| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 45 | 3, 4, 6, 8 |
+| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 46 | 3, 4, 6, 8 |
 | `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
 | `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
@@ -368,7 +368,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-financial-balance` | Its tint | #3f3f3c | #b6b6b5 | #5b4e40 | 1 |  |
 | `--line-financial-grid` | Its tint | #e5e4e0 | #414140 | #dbcebe | 1 |  |
 | `--line-good` | Its tint | #067e39 | #45b164 | #3f774d | 1 |  |
-| `--line-grid` | Its tint | #d9dbde | #3f4348 | #d2c9bb | 12 |  |
+| `--line-grid` | Its tint | #d9dbde | #3f4348 | #d2c9bb | 13 |  |
 | `--line-met` | Its tint | #0f662f | #76c788 | #2a633a | 2 |  |
 | `--line-note` | Its tint | #e8c399 | #52565b | #d2c9bb | 1 |  |
 | `--line-pace` | Its tint | #c8dcfd | #3f4348 | #d2c9bb | 1 |  |
@@ -703,7 +703,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `pages/library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `pages/review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
 | `pages/system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
-| `pages/taskbook.css` | `--bg-surface`, `--text-secondary`, `--theme-bg-inner`, `--theme-line-accent` |
+| `pages/taskbook.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted`, `--text-secondary`, `--theme-bg-inner`, `--theme-line-accent` |
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
@@ -725,5 +725,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
+**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (40), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->

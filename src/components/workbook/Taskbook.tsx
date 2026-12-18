@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import TabList from "../controls/TabList.tsx";
 import CardFrame from "../controls/CardFrame.tsx";
@@ -10,15 +10,16 @@ import WorkbookTools from "./WorkbookTools.tsx";
 import { land } from "../interview/tiles/jumpTo.ts";
 import { OpeningHoursCard, PersonActivities, SessionsCard } from "./TaskbookActivities.tsx";
 import PersonLog from "./TaskbookLog.tsx";
-import { saveActivityPlacement, saveTaskbookActivities, saveTaskbookLog, saveTaskbookPerson, saveTaskbookSession, taskbookActivities, taskbookLog, taskbookPeople, taskbookPlanDays, taskbookSessions, type PlannedDay, type TaskbookPerson } from "../../services/TaskbookService.ts";
+import TaskbookOverview from "./TaskbookOverview.tsx";
+import { saveActivityPlacement, saveTaskbookActivities, saveTaskbookLog, saveTaskbookPerson, saveTaskbookSession, taskbookActivities, taskbookLog, taskbookPeople, taskbookOverview, taskbookPlanDays, taskbookSessions, type PlannedDay, type TaskbookPerson } from "../../services/TaskbookService.ts";
 import { addDays, type ActivityPlacementValue, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import type { LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
 import { tasksByDue } from "../../framework/engine/capability/tasks.ts";
 
-type TaskbookTab = "tasks" | "leave" | "activities" | "log";
+type TaskbookTab = "tasks" | "leave" | "activities" | "log" | "overview";
 
-const TABS: readonly { id: TaskbookTab; label: string }[] = [{ id: "tasks", label: "Tasks" }, { id: "leave", label: "Leave" }, { id: "activities", label: "Activities" }, { id: "log", label: "Log" }];
+const TABS: readonly { id: TaskbookTab; label: string }[] = [{ id: "tasks", label: "Tasks" }, { id: "leave", label: "Leave" }, { id: "activities", label: "Activities" }, { id: "log", label: "Log" }, { id: "overview", label: "Overview" }];
 
 /** The plan the Activities show: the year ahead, from today. */
 function planAhead(organizationId: string, today: string): PlannedDay[] {
@@ -49,6 +50,11 @@ export default function Taskbook({ organizationId, landing }: {
     const [plan, setPlan] = useState(() => planAhead(organizationId, today));
     // (The Log: brought up to yesterday when the Taskbook opens, then as edited.)
     const [log, setLog] = useState(() => taskbookLog(organizationId, today).records);
+    const [year, setYear] = useState(() => Number(today.slice(0, 4)));
+    const overview = useMemo(() => tab === "overview" ? taskbookOverview(organizationId, year, today) : null,
+        // (Read again when the tab opens, the year changes or the plan or the Log changes.)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [tab, year, organizationId, plan, log]);
     // (The funnel: the rows ticked off by their Done tick and the people ticked off, by name; every one shows at first.)
     const [off, setOff] = useState<ReadonlySet<string>>(new Set());
     const section = useRef<HTMLElement | null>(null);
@@ -113,7 +119,7 @@ export default function Taskbook({ organizationId, landing }: {
         saveTaskbookLog(organizationId, next);
     };
 
-    const names = (tab === "activities" || tab === "log" ? work?.people ?? [] : people).map(person => person.name);
+    const names = (tab === "activities" || tab === "log" || tab === "overview" ? work?.people ?? [] : people).map(person => person.name);
     const shownPeople = people.filter(person => !off.has(person.name));
     const shownRow = (done: boolean) => !off.has(done ? DONE : OPEN);
     const sets = [...(tab === "tasks" ? [[OPEN, DONE]] : []), ...(names.length > 1 ? [names] : [])];
@@ -128,7 +134,7 @@ export default function Taskbook({ organizationId, landing }: {
                         key={tab}
                         off={off}
                         sets={sets}
-                        label={tab === "tasks" ? "Choose which tasks and people show" : tab === "leave" ? "Choose whose leave shows" : tab === "log" ? "Choose whose records show" : "Choose whose activities show"}
+                        label={tab === "tasks" ? "Choose which tasks and people show" : tab === "leave" ? "Choose whose leave shows" : tab === "log" ? "Choose whose records show" : tab === "overview" ? "Choose whose hours show" : "Choose whose activities show"}
                         allOption
                         onToggle={(option) => setOff(current => {
                             const next = new Set(current);
@@ -167,6 +173,23 @@ export default function Taskbook({ organizationId, landing }: {
                         </div>
                     </CardFrame>
                 ))}
+            </div>
+            ) : tab === "overview" ? (
+            <div className="taskbook-page" role="tabpanel" aria-label="Overview">
+                {!overview && <p className="glossary-empty">Nothing to show yet. The year of the activities of 3. Business System → Infrastructure & Capability shows here.</p>}
+                {overview && work && (
+                    <TaskbookOverview
+                        organizationId={organizationId}
+                        sectionNumber={work.sectionNumber}
+                        year={year}
+                        years={[-1, 0, 1, 2].map(step => Number(today.slice(0, 4)) + step)}
+                        onYear={setYear}
+                        days={overview.days}
+                        people={work.people.map(person => ({ id: person.id, name: person.name }))}
+                        shown={new Set(workPeople.map(person => person.id))}
+                        today={today}
+                    />
+                )}
             </div>
             ) : tab === "log" ? (
             <div className="taskbook-page" role="tabpanel" aria-label="Log">

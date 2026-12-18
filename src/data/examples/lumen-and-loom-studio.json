@@ -6661,5 +6661,80 @@
       "permits-licences": "5"
     }
   },
-  "segmentStartsFollow": true
+  "segmentStartsFollow": true,
+  "taskbookLog": {
+    "loggedTo": "",
+    "records": [
+      {
+        "id": "record-lm-bf-pack",
+        "personId": "founder-z2jgpf8v",
+        "date": "2026-11-27",
+        "kind": "activity",
+        "ref": "activity-lm-shop",
+        "name": "Pack the orders",
+        "planned": 0.28,
+        "hours": "1.5",
+        "start": "11:00",
+        "end": "12:30",
+        "done": true,
+        "note": "Black Friday: 9 throws to pack."
+      },
+      {
+        "id": "record-lm-bf-post",
+        "personId": "founder-z2jgpf8v",
+        "date": "2026-11-27",
+        "kind": "activity",
+        "ref": "activity-lm-post",
+        "name": "Post drop: Royal Mail",
+        "planned": 0.33,
+        "hours": "0.75",
+        "start": "12:30",
+        "end": "13:15",
+        "done": true,
+        "note": "Two trips to the post office."
+      },
+      {
+        "id": "record-lm-stock-nov",
+        "personId": "founder-3aux8uyh",
+        "date": "2026-11-27",
+        "kind": "activity",
+        "ref": "activity-lm-stock",
+        "name": "Stock count",
+        "planned": 1,
+        "hours": "1.5",
+        "start": "15:30",
+        "end": "17:00",
+        "done": true,
+        "note": "Counted the Christmas yarn delivery too."
+      },
+      {
+        "id": "record-lm-ig-make",
+        "personId": "founder-z2jgpf8v",
+        "date": "2026-11-24",
+        "kind": "activity",
+        "ref": "activity-lm-ig-make",
+        "name": "Instagram: make the Reel and the carousel",
+        "planned": 2,
+        "hours": "0",
+        "start": "",
+        "end": "",
+        "done": false,
+        "note": "Skipped for the Black Friday emails; the Reel moved to Wednesday."
+      },
+      {
+        "id": "record-lm-market",
+        "personId": "founder-3aux8uyh",
+        "date": "2026-11-28",
+        "kind": "added",
+        "ref": "",
+        "name": "Christmas market stall at Hackney Wick",
+        "planned": 0,
+        "hours": "6",
+        "start": "10:00",
+        "end": "16:00",
+        "done": true,
+        "note": "Sold 2 throws and 14 workshop vouchers."
+      }
+    ]
+  }
 }

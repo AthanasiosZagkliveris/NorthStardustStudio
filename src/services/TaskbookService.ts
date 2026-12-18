@@ -13,7 +13,7 @@ import { asObject, asText, randomId } from "../framework/engine/answers/Readers.
 import { asGlobalSettings } from "../framework/engine/GlobalSettings.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../framework/engine/legal/PublicHolidays.ts";
 import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
-import { addDays, leaveDays, placeActivity, placeSessions, timeTheDays, type ActivityPlacementValue, type PlacedDay, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
+import { addDays, dayHours, leaveDays, minutes, placeActivity, placeSessions, timeTheDays, workingDay, type ActivityPlacementValue, type PlacedDay, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
 /**
@@ -249,6 +249,22 @@ export function taskbookSessions(organizationId: string): TaskbookSession[] {
     return sessionOfferings(found.session, found.capability).map(offering => ({ ...offering, placement: found.capability.sessions?.[offering.id] ?? { day: "", byTurn: false } }));
 }
 
+/** The working days' context (the Opening Hours, the public holidays of the Organisation's place around the dates) and each person's days of leave. */
+function placingOf(found: NonNullable<ReturnType<typeof capabilityOf>>, from: string, to: string): { context: PlacingContext; away: (person: string) => ReadonlySet<string>; holidayNames: Map<string, string> } {
+    const { capability, organisation } = found;
+    const place = holidayPlaceOfOrganisation(organisation);
+    const holidays = place ? publicHolidaysBetween(place.lists, addDays(from, -40), addDays(to, 40)) : [];
+    const leaveOf = new Map<string, Set<string>>([
+        ...capability.founders.map(founder => [founder.id, leaveDays(founder.datesAway)] as const),
+        ...staffOf(capability).map(({ slot }) => [slot.id, leaveDays(slot.datesAway)] as const)
+    ]);
+    return {
+        context: { openingHours: capability.openingHours, holidays: new Set(holidays.map(holiday => holiday.date)) },
+        away: (person: string) => leaveOf.get(person) ?? new Set<string>(),
+        holidayNames: new Map(holidays.map(holiday => [holiday.date, holiday.name]))
+    };
+}
+
 /** A day of work in the plan: a placed day of an activity or a session, its name and what it is. */
 export interface PlannedDay extends PlacedDay {
     name: string;
@@ -265,17 +281,8 @@ export function taskbookPlanDays(organizationId: string, from: string, to: strin
     if (!found || from > to) {
         return [];
     }
-    const { capability, session, organisation } = found;
-    const place = holidayPlaceOfOrganisation(organisation);
-    const context: PlacingContext = {
-        openingHours: capability.openingHours,
-        holidays: new Set(place ? publicHolidaysBetween(place.lists, addDays(from, -40), addDays(to, 40)).map(holiday => holiday.date) : [])
-    };
-    const leaveOf = new Map<string, Set<string>>([
-        ...capability.founders.map(founder => [founder.id, leaveDays(founder.datesAway)] as const),
-        ...staffOf(capability).map(({ slot }) => [slot.id, leaveDays(slot.datesAway)] as const)
-    ]);
-    const away = (person: string) => leaveOf.get(person) ?? new Set<string>();
+    const { capability, session } = found;
+    const { context, away } = placingOf(found, from, to);
     const activities = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
     const keyDays = new Set(activities.filter(activity => activity.timing === "routine" && ["monthly", "quarterly", "annually"].includes(activity.frequency)).map(activity => activity.id));
     const names = new Map(activities.map(activity => [activity.id, activity.name.trim() || "Unnamed activity"]));
@@ -371,7 +378,9 @@ export function taskbookLog(organizationId: string, today: string = todayIsoDate
             }
         }
     }
-    const next = { loggedTo: yesterday, records: [...log.records, ...records] };
+    // (A record already kept for the same person, day and work -- one an example brings, edited -- is not written twice.)
+    const kept = new Set(log.records.map(record => record.personId + "|" + record.date + "|" + record.kind + "|" + record.ref));
+    const next = { loggedTo: yesterday, records: [...log.records, ...records.filter(record => !kept.has(record.personId + "|" + record.date + "|" + record.kind + "|" + record.ref))] };
     OrganizationService.saveTaskbookLog(organizationId, next);
     return next;
 }
@@ -380,4 +389,72 @@ export function taskbookLog(organizationId: string, today: string = todayIsoDate
 export function saveTaskbookLog(organizationId: string, records: LogRecordValue[]): void {
     const log = asTaskbookLog(OrganizationService.getTaskbookLog(organizationId));
     OrganizationService.saveTaskbookLog(organizationId, { loggedTo: log.loggedTo, records });
+}
+
+/** A piece of work on a day of the Overview: planned from the plan (today on), or recorded in the Log (before today). */
+interface OverviewEntry {
+    personId: string;
+    name: string;
+    /** The activity's or the session Offering's id; "" for added work. */
+    ref: string;
+    kind: "activity" | "session" | "added";
+    start: string;
+    end: string;
+    planned: number;
+    /** Before today: the hours worked, as the Log records them where Done (0 where Not done). */
+    done?: number;
+}
+
+/** One day of the Overview. */
+export interface OverviewDay {
+    date: string;
+    /** Not a working day: a closed weekday, a Closed special day, or a public holiday the business is closed on. */
+    closed: boolean;
+    /** The public holiday's name ("" none). */
+    holiday: string;
+    /** Who is on leave. */
+    leave: string[];
+    /** Each person's open hours that day (the day's opening hours; none on leave or a closed day). */
+    open: Record<string, number>;
+    entries: OverviewEntry[];
+}
+
+/**
+ * THE OVERVIEW (the Taskbook, T10, A6, R3): every day of a year, its work planned (today on, from the plan) or recorded (before today, from the Log), whether it
+ * is closed or a holiday, who is on leave, and each person's open hours, for the hours left for making and delivery.
+ */
+export function taskbookOverview(organizationId: string, year: number, today: string = todayIsoDate()): { people: { id: string; name: string }[]; days: OverviewDay[] } | null {
+    const found = capabilityOf(organizationId);
+    const work = taskbookActivities(organizationId);
+    if (!found || !work) {
+        return null;
+    }
+    const from = year + "-01-01";
+    const to = year + "-12-31";
+    const { context, away, holidayNames } = placingOf(found, from, to);
+    const people = work.people.filter(person => person.group !== "Partner").map(person => ({ id: person.id, name: person.name }));
+    const planFrom = today > from ? today : from;
+    const planned = planFrom <= to ? taskbookPlanDays(organizationId, planFrom, to).filter(day => !day.skipped) : [];
+    const records = asTaskbookLog(OrganizationService.getTaskbookLog(organizationId)).records
+        .filter(record => record.date >= from && record.date <= to && record.date < today && (record.kind === "activity" || record.kind === "session" || record.kind === "added"));
+    const byDate = new Map<string, OverviewEntry[]>();
+    const push = (date: string, entry: OverviewEntry) => (byDate.get(date) ?? byDate.set(date, []).get(date)!).push(entry);
+    planned.forEach(day => push(day.date, { personId: day.personId, name: day.name, ref: day.activityId, kind: day.kind, start: day.start, end: day.end, planned: day.hours }));
+    records.forEach(record => push(record.date, { personId: record.personId, name: record.name || "Unnamed work", ref: record.ref, kind: record.kind as OverviewEntry["kind"], start: record.start, end: record.end, planned: record.planned, done: record.done ? Number.parseFloat(record.hours) || 0 : 0 }));
+    const days: OverviewDay[] = [];
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+        const closed = !workingDay(date, context);
+        const leave = people.filter(person => away(person.id).has(date)).map(person => person.id);
+        const span = dayHours(date, context.openingHours);
+        const length = Math.max(0, (minutes(span.to) - minutes(span.from)) / 60);
+        days.push({
+            date,
+            closed,
+            holiday: holidayNames.get(date) ?? "",
+            leave,
+            open: Object.fromEntries(people.map(person => [person.id, closed || leave.includes(person.id) ? 0 : length])),
+            entries: (byDate.get(date) ?? []).sort((a, b) => a.start.localeCompare(b.start))
+        });
+    }
+    return { people, days };
 }

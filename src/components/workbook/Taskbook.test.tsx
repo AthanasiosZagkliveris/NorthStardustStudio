@@ -3,7 +3,8 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 
 import Taskbook from "./Taskbook";
 import { OrganizationService, type OrganizationDocument } from "../../services/OrganizationService";
-import { taskbookActivities, taskbookLog, taskbookPeople, taskbookPlanDays, saveActivityPlacement } from "../../services/TaskbookService";
+import { taskbookActivities, taskbookLog, taskbookOverview, taskbookPeople, taskbookPlanDays, saveActivityPlacement } from "../../services/TaskbookService";
+import { placementText } from "../../framework/engine/capability/activityPlacement";
 import { MemoryRouter } from "react-router-dom";
 import { asBusinessCapabilityValue } from "../../framework/engine/answers/AnswerUtils";
 import { steadyActivityHours } from "../../framework/engine/capability/activityHours";
@@ -32,7 +33,7 @@ describe("the Taskbook", () => {
 
     it("lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab", () => {
         render(<Taskbook organizationId={id} />);
-        expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Tasks", "Leave", "Activities", "Log"]);
+        expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Tasks", "Leave", "Activities", "Log", "Overview"]);
         const maya = document.querySelector<HTMLElement>(".taskbook-card")!;
         expect(within(maya).getByRole("heading").textContent).toBe("Maya Chen");
         expect(within(maya).getAllByLabelText(/^Maya Chen task \d+ title/).map(box => (box as HTMLInputElement).value)).toEqual([
@@ -147,13 +148,53 @@ describe("the Taskbook", () => {
             fireEvent.change(hours, { target: { value: "0.75" } });
             expect(taskbookLog(id, "2026-12-18").records.find(record => record.date === "2026-12-17" && record.ref === "activity-lm-shop")?.hours).toBe("0.75");
             fireEvent.click(within(oliver).getByRole("button", { name: /Record/ }));
-            expect(taskbookLog(id, "2026-12-18").records.filter(record => record.kind === "added").map(record => [record.date, record.personId])).toEqual([["2026-12-17", "founder-z2jgpf8v"]]);
+            expect(taskbookLog(id, "2026-12-18").records.filter(record => record.kind === "added" && record.personId === "founder-z2jgpf8v").map(record => record.date)).toEqual(["2026-12-17"]);
             const calendar = getCalendarTasks(id).filter(task => task.kind === "activity");
             expect(calendar.find(task => task.date === "2026-12-21" && task.name === "Oliver Grant: Post drop: Royal Mail")?.label).toBe("12:00 to 12:20");
             expect(calendar.find(task => task.date === "2026-12-17" && task.name === "Oliver Grant: Pack the orders")?.label).toBe("Done, 0.75 h");
         } finally {
             vi.useRealTimers();
         }
+    });
+
+
+    it("keeps the example's edited records and writes the other days around them", () => {
+        const log = taskbookLog(id, "2026-12-18");
+        const pack = log.records.filter(record => record.date === "2026-11-27" && record.ref === "activity-lm-shop");
+        expect(pack.map(record => [record.hours, record.note])).toEqual([["1.5", "Black Friday: 9 throws to pack."]]);
+        expect(log.records.some(record => record.date === "2026-11-26" && record.ref === "activity-lm-shop")).toBe(true);
+    });
+
+    it("shows the year on the Overview: each day's hours, closed days, Planned beside Done and the hours left for making and delivery", () => {
+        taskbookLog(id, "2026-12-18");
+        const overview = taskbookOverview(id, 2026, "2026-12-18")!;
+        const christmas = overview.days.find(day => day.date === "2026-12-25")!;
+        expect([christmas.closed, christmas.holiday]).toEqual([true, "Christmas Day"]);
+        const market = overview.days.find(day => day.date === "2026-11-28")!;
+        expect(market.entries.find(entry => entry.kind === "added")).toMatchObject({ personId: "founder-3aux8uyh", done: 6 });
+        const monday = overview.days.find(day => day.date === "2026-12-21")!;
+        expect(monday.open["founder-z2jgpf8v"]).toBe(8);
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2026-12-18T12:00:00"));
+        try {
+            render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+            fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
+            fireEvent.click(screen.getByRole("button", { name: /^Mon 21 Dec 2026:/ }));
+            const day = document.querySelector<HTMLElement>(".taskbook-overview-day")!;
+            expect(within(day).getByRole("heading").textContent).toBe("Mon 21 Dec 2026");
+            expect(within(day).getByText("Oliver Grant: Post drop: Royal Mail")).toBeTruthy();
+            const months = document.querySelector<HTMLElement>(".taskbook-overview-months")!;
+            expect(within(months).getAllByText(/^Planned .* · Done .* · Left for Making and Delivery .* hours$/, { selector: "span" }).length).toBe(12);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it("says where an activity's hours go in one line for its card", () => {
+        const oliver = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!;
+        const find = (activity: string) => oliver.activities.find(entry => entry.id === activity)!;
+        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Tuesday 2 hours, Wednesday 1 hour, from 14:00");
+        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First working day, from 10:00");
     });
 
 });
