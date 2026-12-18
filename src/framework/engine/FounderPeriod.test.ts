@@ -286,6 +286,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-18, each Offering described on its card (Questions 16 s3; owner, "Build it"): Types Physical product, Digital product and Service (Hybrid and
     the form question gone), a Service's group, a class or event's kind, participants and duration; Lumen's Workshops a 4-hour workshop for 4 to 8 people
     and SIC 85520 among its activities. No figure moved. WRITE_GOLDEN=all: the words written again.
+    2026-12-18, a Service's one tick, Classes & events, in place of its groups (owner, 16:20-16:21 UTC+2: "So no groups at all"), and a class's Participants as Min
+    and Max only, the plan counting their average (16:13 UTC+2): Lumen's workshops plan on 6 a session (was a typed 5): fewer sessions, so their full cost
+    £51 -> £48 and the Throws' £306 -> £309 (running costs £14 -> £15 a delivery hour); Quillfield's Offerings lose their groups, its figures
+    unchanged. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

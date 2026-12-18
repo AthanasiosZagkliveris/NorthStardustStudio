@@ -3867,7 +3867,8 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 
     }
 
-        .floating-card-host .business-demand-range > .business-field-inline > :is(.field-label, input.number-cell) {
+        /* (A label with its "i" stands in its own holder: a class or event's Min and Max, owner 2026-12-18 16:13 UTC+2.) */
+        .floating-card-host .business-demand-range > .business-field-inline > :is(.field-label, .business-foundation-label-info, input.number-cell) {
 
         grid-row: 1;
         grid-column: auto;

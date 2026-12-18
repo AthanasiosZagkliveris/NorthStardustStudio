@@ -208,7 +208,8 @@ describe("1.5: lists filtered by O1 show everything until every Offering has its
     }).segments[0];
 
     it("filters by the forms only once each Offering has one", () => {
-        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service" }]))).toEqual([]);
+        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "" }]))).toEqual([]);
+        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service" }]))).toEqual(["physical", "service"]);
         expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service", questions: { o1: ["classes"] } }]))).toEqual(["physical", "classes"]);
         expect(segmentForms(segmentOf([{ id: "a", category: "Product", questions: { o1: ["physical"] } }]))).toEqual(["physical"]);
     });
@@ -280,8 +281,8 @@ describe("B2: every way to try it first while no Offering says what it is", () =
     it("gives no list of ways (so all show) until an Offering has a Type or a form", () => {
         expect(segmentTrials(segmentOf([]))).toBeUndefined();
         expect(segmentTrials(segmentOf([{ id: "x", category: "" }]))).toBeUndefined();
-        // (An Offering whose form is unknown yet could be tried any way: 1.5, the second batch of the review; owner, 2026-11-18 00:46.)
-        expect(segmentTrials(segmentOf([{ id: "x", category: "Service" }]))).toEqual(["sample", "trial", "demo", "taster", "catalogue"]);
+        // (A Service not ticked as a class or event: a demo or a taster; 2026-12-18, no groups.)
+        expect(segmentTrials(segmentOf([{ id: "x", category: "Service" }]))).toEqual(["demo", "taster"]);
         expect(segmentTrials(segmentOf([{ id: "x", category: "Product", questions: { o1: ["physical"] } }]))).toEqual(["sample", "catalogue"]);
     });
 });

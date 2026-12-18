@@ -980,7 +980,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     founders > 0 ? "Founders " + inFounderUnit(founders * expected.volume) : "No founders' time",
                                     ...(staffHours > 0 ? ["Staff " + hoursText(staffHours * expected.volume) + " a month"] : []),
                                     ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
-                                    // (DV16: the sessions the expected customers fill at the usual number.)
+                                    // (The sessions the expected customers fill at the average of the Min and the Max.)
                                     ...(!recurring && perSession > 1 ? ["About " + formatHours(expected.volume / perSession) + " " + sessionUnitWord(delivery) + "s a month, " + formatHours(perSession) + " in each"] : []),
                                     ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
                                     ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "The equipment") + ": room for " + formatHours(holds) + " at once"] : [])

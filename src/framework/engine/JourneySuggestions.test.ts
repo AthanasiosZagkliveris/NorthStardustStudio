@@ -284,7 +284,7 @@ describe("discovery and trial options", () => {
 
     test("free samples, tasters or trials: one way per Offering's form, a Demo with none", () => {
         const pick = (segment: typeof base) => named(journeySuggestions(discovering(segment, ["samples"])), "discovery").filter(name => name.startsWith("Samples & Trials"));
-        expect(pick(withForms([["Physical product", ""], ["Digital product", ""], ["Service", "classes"], ["Service", "projects"]]))).toEqual(["Samples & Trials › Free Sample", "Samples & Trials › Free Trial", "Samples & Trials › Taster Session / Free Class", "Samples & Trials › Demo"]);
+        expect(pick(withForms([["Physical product", ""], ["Digital product", ""], ["Service", "classes"], ["Service", ""]]))).toEqual(["Samples & Trials › Free Sample", "Samples & Trials › Free Trial", "Samples & Trials › Taster Session / Free Class", "Samples & Trials › Demo"]);
         expect(pick({ ...base, offerings: [] })).toEqual(["Samples & Trials › Demo"]);
     });
 
@@ -296,10 +296,10 @@ describe("discovery and trial options", () => {
         expect(named(journeySuggestions(profile(["a-free-trial", "a-demo"])), "evaluation")).toEqual(expect.arrayContaining(["Samples & Trials › Free Trial", "Samples & Trials › Demo"]));
         expect(funnelIsTrial(profile(["a-free-trial"]))).toBe(true);
         expect(funnelIsTrial(profile(["a-catalogue-or-brochure"]))).toBe(false);
-        // (A project: a demo, and the old demo is A demo.)
-        const none = withForms([["Service", "projects"]]);
-        expect(segmentTrials(none)).toEqual(["demo"]);
-        expect(effectiveProfileAnswers({ ...none.profiles[0], questions: { d1: ["a-demo-trial-or-sample", "your-website"] } }, none, undefined).d1).toEqual(["a-demo", "your-website"]);
+        // (A Service not ticked as a class or event: a demo or a taster, and the old demo migrates to both.)
+        const none = withForms([["Service", ""]]);
+        expect(segmentTrials(none)).toEqual(["demo", "taster"]);
+        expect(effectiveProfileAnswers({ ...none.profiles[0], questions: { d1: ["a-demo-trial-or-sample", "your-website"] } }, none, undefined).d1).toEqual(expect.arrayContaining(["a-demo", "your-website"]));
         // A physical item: a sample and a catalogue, and a demo for a business Segment.
         expect(segmentTrials(withForms([["Physical product", ""]]))).toEqual(["sample", "catalogue"]);
         const d1 = PROFILE_QUESTIONS.find(entry => entry.id === "d1")!;

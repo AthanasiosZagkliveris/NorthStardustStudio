@@ -7,11 +7,8 @@ import { schemeKeyOf, type SchemeKey } from "../ActivityClassification.ts";
     any of the codes covers it. A code the table says nothing of is never held against an Offering: only a code that names other kinds can show a mismatch.
 */
 
-/** What an Offering is, for its activity: its Type, and a Service's group (O1). */
-type OfferingKind = "physical" | "digital" | "classes" | "projects" | "appointments";
-
-/** The Service groups, in the card's order. */
-const SERVICE_KINDS: readonly OfferingKind[] = ["classes", "projects", "appointments"];
+/** What an Offering is, for its activity: its Type, and for a Service whether it is a class or event (O1's tick; owner, 2026-12-18 16:21 UTC+2: "So no groups at all"). */
+type OfferingKind = "physical" | "digital" | "classes" | "service";
 
 type Family = "sic" | "naics" | "anzsic";
 const familyOf = (country: string): Family => {
@@ -35,22 +32,19 @@ const KIND_CODES: Readonly<Record<Family, Readonly<Record<OfferingKind, readonly
         physical: [...range(13, 33), "45", "46", "47", "581"],
         digital: ["58", "59", "62", "63"],
         classes: ["85", "90", "93", "823"],
-        projects: ["41", "42", "43", "59", "62", "69", "70", "71", "72", "73", "74"],
-        appointments: ["43", "69", "70", "71", "74", "75", "81", "82", "86", "87", "88", "95", "96"]
+        service: ["41", "42", "43", "59", "62", "69", "70", "71", "72", "73", "74", "75", "81", "82", "86", "87", "88", "95", "96"]
     },
     naics: {
         physical: ["31", "32", "33", "42", "44", "45", "5131"],
         digital: ["513", "512", "516", "518", "519", "5415"],
         classes: ["611", "711", "713", "56192"],
-        projects: ["23", "512", "541"],
-        appointments: ["23", "541", "561", "62", "811", "812"]
+        service: ["23", "512", "541", "561", "62", "811", "812"]
     },
     anzsic: {
         physical: [...range(13, 25), ...range(33, 43), "541"],
         digital: ["54", "55", "57", "59", "70"],
         classes: ["82", "90", "91"],
-        projects: ["30", "31", "32", "55", "69", "70"],
-        appointments: ["32", "69", "72", "73", "84", "85", "86", "87", "94", "95"]
+        service: ["30", "31", "32", "55", "69", "70", "72", "73", "84", "85", "86", "87", "94", "95"]
     }
 };
 
@@ -69,7 +63,7 @@ function kindsFromCodes(country: string, codes: readonly string[]): OfferingKind
     return [...new Set(codes.flatMap(code => kindsFromCode(country, code)))];
 }
 
-/** An Offering's kind, from its Type and, for a Service, its group (O1); null where it is not known yet. */
+/** An Offering's kind, from its Type and, for a Service, O1's tick ("classes"); null where it is not known yet. */
 export function offeringKindOf(type: string, group: string | undefined): OfferingKind | null {
     if (type === "Physical product") {
         return "physical";
@@ -77,12 +71,12 @@ export function offeringKindOf(type: string, group: string | undefined): Offerin
     if (type === "Digital product") {
         return "digital";
     }
-    return type === "Service" && group && (SERVICE_KINDS as readonly string[]).includes(group) ? group as OfferingKind : null;
+    return type === "Service" ? (group === "classes" ? "classes" : "service") : null;
 }
 
 /**
  * Whether the Organisation's activity codes cover an Offering of this kind: true where a code fits it, or where a code is one the table says nothing of (Tiles
- * cannot tell, so it does not ask); false only where every code names other kinds. A Service with no group yet fits where any Service group does; no codes, true.
+ * cannot tell, so it does not ask); false only where every code names other kinds; no codes, true.
  */
 export function kindFitsCodes(country: string, codes: readonly string[], type: string, group: string | undefined): boolean {
     const named = codes.filter(code => digits(code) !== "");
@@ -90,13 +84,12 @@ export function kindFitsCodes(country: string, codes: readonly string[], type: s
         return true;
     }
     const kind = offeringKindOf(type, group);
-    const wanted: readonly OfferingKind[] = kind ? [kind] : type === "Service" ? SERVICE_KINDS : [];
-    if (wanted.length === 0) {
+    if (!kind) {
         return true;
     }
     return named.some(code => {
         const kinds = kindsFromCode(country, code);
-        return kinds.length === 0 || kinds.some(entry => wanted.includes(entry));
+        return kinds.length === 0 || kinds.includes(kind);
     });
 }
 
@@ -108,13 +101,13 @@ export const SCHEME_EDITIONS: Readonly<Record<SchemeKey, string>> = { uk: "2007"
 
 /** The codes offered to add, by scheme: the closest final code of each kind first (each checked in the app's own classification files). */
 const FITTING_CODES: Readonly<Record<SchemeKey, Readonly<Record<OfferingKind, readonly FittingCode[]>>>> = {
-    uk: { classes: [{ code: "85520", title: "Cultural education" }, { code: "85510", title: "Sports and recreation education" }, { code: "85590", title: "Other education nec" }], projects: [{ code: "74100", title: "Specialised design activities" }, { code: "70229", title: "Management consultancy activities (other than financial management)" }, { code: "62012", title: "Business and domestic software development" }], appointments: [{ code: "96090", title: "Other personal service activities nec" }, { code: "81210", title: "General cleaning of buildings" }], digital: [{ code: "58290", title: "Other software publishing" }, { code: "63990", title: "Other information service activities nec" }], physical: [{ code: "32990", title: "Other manufacturing nec" }, { code: "47910", title: "Retail sale via mail order houses or via Internet" }] },
-    ie: { classes: [{ code: "85.52", title: "Cultural education" }, { code: "85.51", title: "Sports and recreation education" }, { code: "85.59", title: "Other education n.e.c." }], projects: [{ code: "74.10", title: "Specialised design activities" }, { code: "70.22", title: "Business and other management consultancy activities" }, { code: "62.01", title: "Computer programming activities" }], appointments: [{ code: "96.09", title: "Other personal service activities n.e.c." }, { code: "81.21", title: "General cleaning of buildings" }], digital: [{ code: "58.29", title: "Other software publishing" }, { code: "63.99", title: "Other information service activities n.e.c." }], physical: [{ code: "32.99", title: "Other manufacturing n.e.c." }, { code: "47.91", title: "Retail sale via mail order houses or via Internet" }] },
-    us: { classes: [{ code: "611610", title: "Fine Arts Schools" }, { code: "611620", title: "Sports and Recreation Instruction" }, { code: "611699", title: "All Other Miscellaneous Schools and Instruction" }], projects: [{ code: "541430", title: "Graphic Design Services" }, { code: "541611", title: "Administrative Management and General Management Consulting Services" }, { code: "541511", title: "Custom Computer Programming Services" }], appointments: [{ code: "812990", title: "All Other Personal Services" }, { code: "561720", title: "Janitorial Services" }], digital: [{ code: "513210", title: "Software Publishers" }, { code: "519290", title: "Web Search Portals and All Other Information Services" }], physical: [{ code: "339999", title: "All Other Miscellaneous Manufacturing" }, { code: "455219", title: "All Other General Merchandise Retailers" }] },
-    ca: { classes: [{ code: "611610", title: "Fine arts schools" }, { code: "611620", title: "Athletic instruction" }, { code: "611690", title: "All other schools and instruction" }], projects: [{ code: "541430", title: "Graphic design services" }, { code: "541611", title: "Administrative management and general management consulting services" }, { code: "541514", title: "Computer systems design and related services (except video game design and development)" }], appointments: [{ code: "812990", title: "All other personal services" }, { code: "561722", title: "Janitorial services (except window cleaning)" }], digital: [{ code: "513211", title: "Software publishers (except video game publishers)" }, { code: "519290", title: "Web search portals and all other information services" }], physical: [{ code: "339990", title: "All other miscellaneous manufacturing" }] },
-    au: { classes: [{ code: "8212", title: "Arts Education" }, { code: "8211", title: "Sports and Physical Recreation Instruction" }, { code: "8219", title: "Adult, Community and Other Education n.e.c." }], projects: [{ code: "6924", title: "Other Specialised Design Services" }, { code: "6962", title: "Management Advice and Related Consulting Services" }, { code: "7000", title: "Computer System Design and Related Services" }], appointments: [{ code: "9539", title: "Other Personal Services n.e.c." }, { code: "7311", title: "Building and Other Industrial Cleaning Services" }], digital: [{ code: "5420", title: "Software Publishing" }, { code: "5910", title: "Internet Service Providers and Web Search Portals" }], physical: [{ code: "2599", title: "Other Manufacturing n.e.c." }, { code: "4310", title: "Non-Store Retailing" }] },
-    nz: { classes: [{ code: "P821210", title: "Art school operation" }, { code: "P821175", title: "Yoga instruction service" }, { code: "P821905", title: "Adult, community, and other education nec" }], projects: [{ code: "M692435", title: "Design services nec" }, { code: "M696205", title: "Business consultant service" }, { code: "M700010", title: "Computer consultancy service" }], appointments: [{ code: "S951110", title: "Beauty salon operation" }, { code: "N731110", title: "Cleaning service" }], digital: [{ code: "J542010", title: "Computer software publishing" }], physical: [{ code: "C259907", title: "Manufacturing nec" }, { code: "G431085", title: "Retailing, all products - excluding storage and handling of goods" }] },
-    isic: { classes: [{ code: "8542", title: "Cultural education" }, { code: "8541", title: "Sports and recreation education" }, { code: "8549", title: "Other education n.e.c." }], projects: [{ code: "7410", title: "Specialized design activities" }, { code: "7020", title: "Management consultancy activities" }, { code: "6201", title: "Computer programming activities" }], appointments: [{ code: "9609", title: "Other personal service activities n.e.c." }, { code: "8121", title: "General cleaning of buildings" }], digital: [{ code: "5820", title: "Software publishing" }, { code: "6399", title: "Other information service activities n.e.c." }], physical: [{ code: "3290", title: "Other manufacturing n.e.c." }, { code: "4791", title: "Retail sale via mail order houses or via Internet" }] }
+    uk: { classes: [{ code: "85520", title: "Cultural education" }, { code: "85510", title: "Sports and recreation education" }, { code: "85590", title: "Other education nec" }], service: [{ code: "74100", title: "Specialised design activities" }, { code: "70229", title: "Management consultancy activities (other than financial management)" }, { code: "62012", title: "Business and domestic software development" }, { code: "96090", title: "Other personal service activities nec" }, { code: "81210", title: "General cleaning of buildings" }], digital: [{ code: "58290", title: "Other software publishing" }, { code: "63990", title: "Other information service activities nec" }], physical: [{ code: "32990", title: "Other manufacturing nec" }, { code: "47910", title: "Retail sale via mail order houses or via Internet" }] },
+    ie: { classes: [{ code: "85.52", title: "Cultural education" }, { code: "85.51", title: "Sports and recreation education" }, { code: "85.59", title: "Other education n.e.c." }], service: [{ code: "74.10", title: "Specialised design activities" }, { code: "70.22", title: "Business and other management consultancy activities" }, { code: "62.01", title: "Computer programming activities" }, { code: "96.09", title: "Other personal service activities n.e.c." }, { code: "81.21", title: "General cleaning of buildings" }], digital: [{ code: "58.29", title: "Other software publishing" }, { code: "63.99", title: "Other information service activities n.e.c." }], physical: [{ code: "32.99", title: "Other manufacturing n.e.c." }, { code: "47.91", title: "Retail sale via mail order houses or via Internet" }] },
+    us: { classes: [{ code: "611610", title: "Fine Arts Schools" }, { code: "611620", title: "Sports and Recreation Instruction" }, { code: "611699", title: "All Other Miscellaneous Schools and Instruction" }], service: [{ code: "541430", title: "Graphic Design Services" }, { code: "541611", title: "Administrative Management and General Management Consulting Services" }, { code: "541511", title: "Custom Computer Programming Services" }, { code: "812990", title: "All Other Personal Services" }, { code: "561720", title: "Janitorial Services" }], digital: [{ code: "513210", title: "Software Publishers" }, { code: "519290", title: "Web Search Portals and All Other Information Services" }], physical: [{ code: "339999", title: "All Other Miscellaneous Manufacturing" }, { code: "455219", title: "All Other General Merchandise Retailers" }] },
+    ca: { classes: [{ code: "611610", title: "Fine arts schools" }, { code: "611620", title: "Athletic instruction" }, { code: "611690", title: "All other schools and instruction" }], service: [{ code: "541430", title: "Graphic design services" }, { code: "541611", title: "Administrative management and general management consulting services" }, { code: "541514", title: "Computer systems design and related services (except video game design and development)" }, { code: "812990", title: "All other personal services" }, { code: "561722", title: "Janitorial services (except window cleaning)" }], digital: [{ code: "513211", title: "Software publishers (except video game publishers)" }, { code: "519290", title: "Web search portals and all other information services" }], physical: [{ code: "339990", title: "All other miscellaneous manufacturing" }] },
+    au: { classes: [{ code: "8212", title: "Arts Education" }, { code: "8211", title: "Sports and Physical Recreation Instruction" }, { code: "8219", title: "Adult, Community and Other Education n.e.c." }], service: [{ code: "6924", title: "Other Specialised Design Services" }, { code: "6962", title: "Management Advice and Related Consulting Services" }, { code: "7000", title: "Computer System Design and Related Services" }, { code: "9539", title: "Other Personal Services n.e.c." }, { code: "7311", title: "Building and Other Industrial Cleaning Services" }], digital: [{ code: "5420", title: "Software Publishing" }, { code: "5910", title: "Internet Service Providers and Web Search Portals" }], physical: [{ code: "2599", title: "Other Manufacturing n.e.c." }, { code: "4310", title: "Non-Store Retailing" }] },
+    nz: { classes: [{ code: "P821210", title: "Art school operation" }, { code: "P821175", title: "Yoga instruction service" }, { code: "P821905", title: "Adult, community, and other education nec" }], service: [{ code: "M692435", title: "Design services nec" }, { code: "M696205", title: "Business consultant service" }, { code: "M700010", title: "Computer consultancy service" }, { code: "S951110", title: "Beauty salon operation" }, { code: "N731110", title: "Cleaning service" }], digital: [{ code: "J542010", title: "Computer software publishing" }], physical: [{ code: "C259907", title: "Manufacturing nec" }, { code: "G431085", title: "Retailing, all products - excluding storage and handling of goods" }] },
+    isic: { classes: [{ code: "8542", title: "Cultural education" }, { code: "8541", title: "Sports and recreation education" }, { code: "8549", title: "Other education n.e.c." }], service: [{ code: "7410", title: "Specialized design activities" }, { code: "7020", title: "Management consultancy activities" }, { code: "6201", title: "Computer programming activities" }, { code: "9609", title: "Other personal service activities n.e.c." }, { code: "8121", title: "General cleaning of buildings" }], digital: [{ code: "5820", title: "Software publishing" }, { code: "6399", title: "Other information service activities n.e.c." }], physical: [{ code: "3290", title: "Other manufacturing n.e.c." }, { code: "4791", title: "Retail sale via mail order houses or via Internet" }] }
 };
 
 /** The codes that would cover an Offering of this kind, in the country's classification, leaving out those the Organisation already has. */
@@ -127,30 +120,21 @@ export const KIND_WORDS: Readonly<Record<OfferingKind, { is: string; code: strin
     physical: { is: "a physical product", code: "making or selling goods" },
     digital: { is: "a digital product", code: "publishing or software" },
     classes: { is: "a class or event", code: "education or events" },
-    projects: { is: "project work", code: "professional services" },
-    appointments: { is: "a service by appointment", code: "personal or business services" }
+    service: { is: "a service", code: "professional, personal or business services" }
 };
 
 /** The Types each kind is. */
-const TYPE_OF_KIND: Readonly<Record<OfferingKind, string>> = { physical: "Physical product", digital: "Digital product", classes: "Service", projects: "Service", appointments: "Service" };
+const TYPE_OF_KIND: Readonly<Record<OfferingKind, string>> = { physical: "Physical product", digital: "Digital product", classes: "Service", service: "Service" };
 
 /**
- * THE TYPES AND THE SERVICE GROUPS IN THE ORDER THE IDENTITY GIVES (owner, 2026-12-18 11:56 UTC+2, "check from the identity system, the business activities and
- * positioning, how they could filter these options"; the proposal: order and start, never hide): those the activity codes fit first, in the codes' order; then, by
- * Positioning, a business buyer's Projects before the rest, a consumer's Classes & events and Appointments first. `start` is the one that fits where only one does.
+ * THE TYPES IN THE ORDER THE IDENTITY GIVES (owner, 2026-12-18 11:56 UTC+2, "check from the identity system, the business activities and positioning, how they could
+ * filter these options"; the proposal: order and start, never hide): those the activity codes fit first, in the codes' order, then the rest. `typeStart` is the one
+ * that fits where only one does.
  */
-export function offeringOrder(country: string, codes: readonly string[], frame?: "people" | "business" | "open"): { types: string[]; typeStart?: string; groups: string[]; groupStart?: string } {
+export function offeringOrder(country: string, codes: readonly string[]): { types: string[]; typeStart?: string } {
     const kinds = kindsFromCodes(country, codes);
     const allTypes = ["Physical product", "Digital product", "Service"];
     const fitTypes = [...new Set(kinds.map(kind => TYPE_OF_KIND[kind]))];
     const types = [...fitTypes, ...allTypes.filter(type => !fitTypes.includes(type))];
-    const fitGroups = kinds.filter(kind => (SERVICE_KINDS as readonly string[]).includes(kind));
-    const byFrame: readonly string[] = frame === "business" ? ["projects", "appointments", "classes"] : frame === "people" ? ["classes", "appointments", "projects"] : SERVICE_KINDS;
-    const groups = [...fitGroups, ...byFrame.filter(group => !fitGroups.includes(group as OfferingKind))];
-    return {
-        types,
-        ...(fitTypes.length === 1 ? { typeStart: fitTypes[0] } : {}),
-        groups,
-        ...(fitGroups.length === 1 ? { groupStart: fitGroups[0] } : {})
-    };
+    return { types, ...(fitTypes.length === 1 ? { typeStart: fitTypes[0] } : {}) };
 }

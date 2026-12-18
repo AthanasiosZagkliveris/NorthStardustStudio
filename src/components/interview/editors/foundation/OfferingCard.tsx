@@ -19,7 +19,7 @@ import NumberCell from "../../../controls/NumberCell.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerBusinessCapability.ts";
-import { SESSION_UNITS, createDelivery, sessionMiddle, type DeliveryValue } from "../../../../framework/engine/DemandCapacity.ts";
+import { SESSION_UNITS, createDelivery, type DeliveryValue } from "../../../../framework/engine/DemandCapacity.ts";
 import { KIND_WORDS, SCHEME_EDITIONS, fittingCodes, kindFitsCodes, offeringKindOf, offeringOrder } from "../../../../framework/engine/legal/OfferingActivities.ts";
 import { schemeKeyOf } from "../../../../framework/engine/ActivityClassification.ts";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
@@ -31,10 +31,9 @@ const MILES_COUNTRIES: readonly string[] = ["GB", "US"];
 /** The "i" of a class's or event's facts (Questions 16, Classes & events; owner, 2026-12-18 14:36 and 14:49 UTC+2). */
 const CLASS_HELP = {
     kind: ["Class: one session, often weekly. Workshop: a longer session that makes or learns one thing. Event: a one-off gathering. Course: a set of sessions booked together."],
-    fewest: ["The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it."],
-    usual: ["The number the plan counts on. Left empty, it is the middle of the fewest and the most."],
-    most: ["How many fit in. No law sets a number of people per m² for a class: the limit is the room's, from your fire risk assessment or the venue's stated capacity, and the equipment (one loom each)."]
+    fewest: ["The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it.", "The plan counts the average of the Min and the Max."]
 };
+import { mostParticipantsHelp } from "../../../../framework/engine/legal/RoomCapacity.ts";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 
 /** `read`: the Segment's functional needs, and each Offering's context and answers as the cards show them (the Value Proposition reads them too). */
@@ -46,7 +45,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
     const activities = offeringFacts?.legalEntity?.organisation.activities ?? [];
     const codes = offeringFacts?.legalEntity ? activities.map(activity => activity.code) : identity?.activityCodes ?? [];
     // (THE TYPES IN THE ORDER THE IDENTITY GIVES (G3, 2026-12-18): those the activity codes fit first; where only one fits, it is the start, saved with the first change.)
-    const order = offeringOrder(country, codes, offeringContext(offering).frame);
+    const order = offeringOrder(country, codes);
     const typeStart = offering.category === "" ? order.typeStart ?? "" : "";
 
     const change = (
@@ -191,14 +190,15 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                             )}
                     </> }]} />
                 );
-                // (CLASSES & EVENTS (G2; owner, 2026-12-18 14:36 and 14:49 UTC+2): what kind it is, the fewest (never under what covers a session's costs), the usual
-                // (the middle of the two where empty), the most, and how long one lasts.)
-                const number = (label: string, key: "sessionLeast" | "sessionUsual" | "perSession" | "sessionHours", info: readonly string[] | undefined, placeholder: string, value: string, onBlur?: () => void) => (
-                    <CardBody key={key} parts={[{ field: label, ...(info ? { info: [...info] } : {}), side: true, by: "business", control: <>
+                // (CLASSES & EVENTS (G2; owner, 2026-12-18 14:36 and 14:49 UTC+2): what kind it is, the participants (16:13 UTC+2: "Make participants as subsection
+                // with min and max only in the same line": the Min, never under what covers a session's costs, beside the Max; the plan counts their average), and how
+                // long one lasts.)
+                const number = (label: string, key: "sessionLeast" | "perSession" | "sessionHours", info: readonly string[] | undefined, placeholder: string, value: string, onBlur?: () => void, side = true) => (
+                    <CardBody key={key} parts={[{ field: label, ...(info ? { info: [...info] } : {}), ...(side ? { side: true } : { inline: true }), by: "business", control: <>
                         <NumberCell
                             limits={key === "sessionHours" ? NUMBER_LIMITS.unitHours : NUMBER_LIMITS.atOnce}
                             className="delivery-number"
-                            aria-label={whose + " " + label.toLowerCase()}
+                            aria-label={whose + " " + (side ? "" : "participants ") + label.toLowerCase()}
                             placeholder={placeholder}
                             disabled={disabled || !offeringFacts?.onChangeCapability}
                             value={value}
@@ -208,16 +208,16 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     </> }]} />
                 );
                 const fewestShown = raisedFewest(delivery.sessionLeast, least);
-                const middle = sessionMiddle({ ...delivery, sessionLeast: fewestShown });
                 const classBands = type === "Service" && shown.o1?.[0] === "classes" ? [
                     <CardBody key="kind" parts={[{ pair: true, fullList: true, field: "What kind is it?", info: CLASS_HELP.kind, control: <>
                         <FittingRadioChoice label={whose + " what kind is it?"} group={offering.id + "-kind"} disabled={disabled || !offeringFacts?.onChangeCapability}
                             value={delivery.unit} onChange={(next) => changeDelivery({ unit: next })} options={SESSION_UNITS.map(entry => ({ id: entry.id, label: entry.label }))} />
                     </> }]} />,
-                    number("Fewest participants", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "Today that is " + least + ", from Cost of each Offering."] : CLASS_HELP.fewest, "e.g. 4", fewestShown,
-                        () => fewestShown !== delivery.sessionLeast && changeDelivery({ sessionLeast: fewestShown })),
-                    number("Usual participants", "sessionUsual", CLASS_HELP.usual, middle !== null ? String(middle) : "e.g. 5", delivery.sessionUsual),
-                    number("Most participants", "perSession", CLASS_HELP.most, "e.g. 8", delivery.perSession),
+                    <CardBody key="participants" parts={[{ field: "Participants", by: "business", control: <div className="business-demand-fields business-demand-range">
+                        {number("Min", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "Today that is " + least + ", from Cost of each Offering.", CLASS_HELP.fewest[1]] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
+                            () => fewestShown !== delivery.sessionLeast && changeDelivery({ sessionLeast: fewestShown }), false)}
+                        {number("Max", "perSession", mostParticipantsHelp(country), "e.g. 8", delivery.perSession, undefined, false)}
+                    </div> }]} />,
                     number("Duration (hr)", "sessionHours", undefined, "e.g. 4", delivery.sessionHours)
                 ] : [];
                 // (TRAVELS UP TO (G4): a Service given at their home or site (O10), how far you go, in miles or km by the country.)
@@ -280,8 +280,15 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                         questions: [...(part.id === "benefit" ? [<Fragment key="needs">{needsBand}</Fragment>] : []), ...(part.id === "function" && activityBand ? [activityBand] : []), ...asked.flatMap(id => {
                             // (Under O6: where the customers are and how they receive it do not fit; owner, 2026-11-17.)
                             const reach = id === "o6" ? offeringReachNote(shown, context) : null;
-                            const band = reach ? <Fragment key={id}>{ask(id)}<p className="business-foundation-tick-note business-segment-settled" role="note">{reach}</p></Fragment> : ask(id);
-                            // (A class's facts after its group; how far you travel after what they give you.)
+                            // (A Service's O1 is one tick, Classes & events (owner, 2026-12-18 16:20 UTC+2: "lets ask if it is a Classes & Events and place a tickbox. Then
+                            // the participants and duration, would appear."): the tick beside its label; ticked, the class's bands follow.)
+                            const classTick = id === "o1" && (
+                                <CardBody key="o1" parts={[{ field: OFFERING_QUESTIONS.find(question => question.id === "o1")!.label, info: [...OFFERING_QUESTIONS.find(question => question.id === "o1")!.info], fullList: true, by: "business", tick: {
+                                    on: (shown.o1 ?? []).includes("classes"), onChange: (next: boolean) => write("o1", next ? ["classes"] : []), disabled, ariaLabel: whose + " classes & events"
+                                }, control: <></> }]} />
+                            );
+                            const band = classTick ? classTick : reach ? <Fragment key={id}>{ask(id)}<p className="business-foundation-tick-note business-segment-settled" role="note">{reach}</p></Fragment> : ask(id);
+                            // (A class's facts after its tick; how far you travel after what they give you.)
                             return id === "o1" ? [band, ...classBands] : id === "o10" && travelBand ? [band, travelBand] : [band];
                         })],
                         note: true,

@@ -111,21 +111,18 @@ describe("orders by earlier answers (never a lock)", () => {
     });
 
     it("puts the end user's needs first in what they give you by the form (O1 → O10)", () => {
-        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["appointments"] })[0].id).toBe("home");
         expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["classes"] })[0].id).toBe("attendance");
-        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["projects"] })[0].id).toBe("access");
+        expect(offeringOptionsWith("o10", { type: "Service" }, [], {})[0].id).toBe("access");
     });
 });
 
 describe("starts from earlier answers (a saved answer wins)", () => {
     it("starts how they receive it from the form, the clearest way only (O1 → O6)", () => {
-        // (The Types of 2026-12-18: a product's form is its Type; a Service's, its group. A class or an appointment can be live online or in person: no start.)
+        // (The Types of 2026-12-18: a product's form is its Type. A class or event, or any other service, can be live online or in person: no start.)
         expect(offeringShown({}, { type: "Physical product" }).o6).toEqual(["shipped"]);
         expect(offeringShown({}, { type: "Digital product" }).o6).toEqual(["auto"]);
-        const o6 = (group: string) => offeringShown({ o1: [group] }, { type: "Service" }).o6;
-        expect(o6("projects")).toEqual(["byyou"]);
-        expect(o6("classes")).toBeUndefined();
-        expect(o6("appointments")).toBeUndefined();
+        expect(offeringShown({ o1: ["classes"] }, { type: "Service" }).o6).toBeUndefined();
+        expect(offeringShown({}, { type: "Service" }).o6).toBeUndefined();
         expect(offeringShown({ o6: ["inperson", "collect"] }, { type: "Physical product" }).o6).toEqual(["inperson", "collect"]);
     });
 
@@ -139,10 +136,10 @@ describe("starts from earlier answers (a saved answer wins)", () => {
     });
 
     it("starts the terms from the form (O1 → O3), and when they pay from the terms (O3 → O3b)", () => {
-        const shown = (group: string, saved: Record<string, string[]> = {}) => offeringShown({ o1: [group], ...saved }, { type: "Service" });
-        expect(shown("projects")).toMatchObject({ o3: ["project"], o3t: ["deposit"] });
-        expect(shown("classes").o3).toEqual(["session"]);
-        expect(shown("appointments").o3).toEqual(["session"]);
+        // (A class or event per session; any other service starts no terms: 2026-12-18, no groups. A project's deposit from its terms.)
+        expect(offeringShown({ o1: ["classes"] }, { type: "Service" }).o3).toEqual(["session"]);
+        expect(offeringShown({}, { type: "Service" }).o3).toBeUndefined();
+        expect(offeringShown({ o3: ["project"] }, { type: "Service" }).o3t).toEqual(["deposit"]);
         // (A physical or a digital product as one purchase: 3.4, owner, 2026-11-17 08:38; a digital product sold by subscription says so in O3.)
         expect(offeringShown({}, { type: "Physical product" }).o3).toEqual(["once"]);
         expect(offeringShown({}, { type: "Digital product" }).o3).toEqual(["once"]);
