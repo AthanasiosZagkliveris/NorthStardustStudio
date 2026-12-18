@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,741 tests in 270 files.**
+**2,745 tests in 271 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,143 | 119 |
-| [Business rules](#business-rules-every-test) | 1,108 | 95 |
+| [Business rules](#business-rules-every-test) | 1,112 | 96 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2044,7 +2044,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-95 files, 1,108 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+96 files, 1,112 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 500 tests)
 
@@ -3359,7 +3359,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (14 files, 189 tests)
+### src/framework/engine/financial/ (15 files, 193 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3635,6 +3635,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - each charge lists only the units its price can be per, Other last
   - an earlier Subscription or Licence reads as Client, on a stream and on a competitor's range
 
+#### sessionMinimum.test.ts (4)
+
+- **Min and Max kept in order as a field is left** (4)
+  - never lets the Min be 0 or under what covers a session's costs
+  - brings a Min above the Max down to it, unless the costs need more, when the Max rises
+  - raises a Max under the Min to the Min
+  - leaves empty boxes empty
+
 #### survivalBudget.test.ts (7)
 
 - **the survival budget** (7)
@@ -3745,8 +3753,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 #### RoomCapacity.test.ts (1)
 
-- **the i beside Most participants** (1)
-  - says, by country, who sets the most people a space may hold and the code's space a person
+- **the i beside Max** (1)
+  - says in a few words, by country, what sets the most people a space may hold
 
 #### UsStates.test.ts (11)
 

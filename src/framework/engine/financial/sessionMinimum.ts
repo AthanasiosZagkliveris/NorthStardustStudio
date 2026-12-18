@@ -48,3 +48,30 @@ export function raisedFewest(typed: string, least: number | undefined): string {
     const value = Number.parseFloat(typed);
     return least !== undefined && Number.isFinite(value) && value < least ? String(least) : typed;
 }
+
+/**
+ * MIN AND MAX KEPT IN ORDER (owner, 2026-12-18 23:12 UTC+2: "the max should be at least equal, but not smaller than the min. The min cannot be bigger than the max,
+ * also it cannot be zero"), as a field is left: the Min is never under 1 nor under the number that covers a session's costs; a Min above the Max comes down to
+ * it, unless the costs need more, when the Max rises to it; a Max under the Min rises to the Min. Empty stays empty.
+ */
+export function settledParticipants(min: string, max: string, least: number | undefined, left: "min" | "max"): { min: string; max: string } {
+    const read = (text: string) => { const value = Number.parseFloat(text); return text.trim() !== "" && Number.isFinite(value) ? value : null; };
+    const floor = Math.max(1, least ?? 1);
+    let low = read(min);
+    let high = read(max);
+    if (low !== null) {
+        low = Math.max(floor, low);
+    }
+    if (high !== null && high < 1) {
+        high = low ?? 1;
+    }
+    if (low !== null && high !== null && low > high) {
+        if (left === "min") {
+            low = Math.max(high, floor);
+            high = Math.max(high, low);
+        } else {
+            high = low;
+        }
+    }
+    return { min: low === null ? min : String(low), max: high === null ? max : String(high) };
+}

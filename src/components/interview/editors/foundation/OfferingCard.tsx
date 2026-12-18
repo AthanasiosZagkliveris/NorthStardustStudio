@@ -23,14 +23,15 @@ import { createDelivery, type DeliveryValue } from "../../../../framework/engine
 import { KIND_WORDS, SCHEME_EDITIONS, fittingCodes, kindFitsCodes, offeringKindOf, offeringOrder } from "../../../../framework/engine/legal/OfferingActivities.ts";
 import { schemeKeyOf } from "../../../../framework/engine/ActivityClassification.ts";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { raisedFewest } from "../../../../framework/engine/financial/sessionMinimum.ts";
+import { raisedFewest, settledParticipants } from "../../../../framework/engine/financial/sessionMinimum.ts";
 
 /** The countries that measure the road in miles: the rest in km (Travels up to). */
 const MILES_COUNTRIES: readonly string[] = ["GB", "US"];
 
 /** The "i" of a class's or event's facts (Questions 16, Classes & events; owner, 2026-12-18 14:36 and 14:49 UTC+2). */
 const CLASS_HELP = {
-    fewest: ["The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it.", "The plan counts the average of the Min and the Max."]
+    // (Owner, 23:12 UTC+2: the Min never 0 nor above the Max; "When the least number or participants is defined, this information could in the min i".)
+    fewest: ["The fewest a session runs with: never 0, never more than the Max.", "The plan counts the average of the Min and the Max."]
 };
 import { mostParticipantsHelp } from "../../../../framework/engine/legal/RoomCapacity.ts";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
@@ -207,11 +208,18 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     </> }]} />
                 );
                 const fewestShown = raisedFewest(delivery.sessionLeast, least);
+                // (The Min and the Max kept in order as either is left: settledParticipants.)
+                const settle = (left: "min" | "max") => {
+                    const next = settledParticipants(delivery.sessionLeast, delivery.perSession, least, left);
+                    if (next.min !== delivery.sessionLeast || next.max !== delivery.perSession) {
+                        changeDelivery({ sessionLeast: next.min, perSession: next.max });
+                    }
+                };
                 const classBands = type === "Service" && shown.o1?.[0] === "classes" ? [
-                    <CardBody key="participants" parts={[{ field: "Participants", by: "business", control: <div className="business-demand-fields business-demand-range">
-                        {number("Min", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "Today that is " + least + ", from Cost of each Offering.", CLASS_HELP.fewest[1]] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
-                            () => fewestShown !== delivery.sessionLeast && changeDelivery({ sessionLeast: fewestShown }), false)}
-                        {number("Max", "perSession", mostParticipantsHelp(country), "e.g. 8", delivery.perSession, undefined, false)}
+                    <CardBody key="participants" parts={[{ field: "Participants", by: "business", control: <div className="business-demand-fields business-demand-range offering-participants">
+                        {number("Min", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "At least " + least + ": fewer would not cover a session's costs (Cost of each Offering).", CLASS_HELP.fewest[1]] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
+                            () => settle("min"), false)}
+                        {number("Max", "perSession", mostParticipantsHelp(country), "e.g. 8", delivery.perSession, () => settle("max"), false)}
                     </div> }]} />,
                     number("Duration (hr)", "sessionHours", undefined, "e.g. 4", delivery.sessionHours)
                 ] : [];
