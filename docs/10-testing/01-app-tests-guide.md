@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,719 tests in 266 files.**
+**2,720 tests in 266 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,137 | 119 |
-| [Business rules](#business-rules-every-test) | 1,092 | 91 |
+| [Business rules](#business-rules-every-test) | 1,093 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2038,9 +2038,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-91 files, 1,092 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+91 files, 1,093 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 499 tests)
+### src/framework/engine/ (43 files, 500 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2196,18 +2196,20 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Quillfield at 25 percent: tax on each year's profit, accrued, and paid the next year
   - the Business System export says which basis is used
 
-#### BusinessStage.test.ts (10)
+#### BusinessStage.test.ts (11)
 
 - **the business stage from the Opening Date** (2)
   - is planning before the Opening Date and with none, launching from it, managing from 12 months after it, growing from 24
   - follows a changed Opening Date at once
 - **what the Review says of the stage's time** (2)
-  - says the time left to the opening while planning, and warns of a planning that ran long
+  - says the time left to the opening while planning, and that planning started at the Plan Start
   - says how far into the window the launching, the managing and the growing are, and what is left
 - **the stages' durations** (3)
   - move the stages: the opening, then Launching, Managing and Growing for as long as each is set
   - sum into the ends of the windows, the Growing years counted as twelve months each
-  - change what the Review says: the planning's length and the launching's months
+  - change what the Review says: the launching's months
+- **Planning's months** (1)
+  - run from the Plan Start to the Opening Date, whole months, none where either is missing
 - **the key dates of the plan** (3)
   - **the key dates** (3)
     - are the plan's start, the registration, the opening and the ends of the stage windows, in time order, each behind or ahead
@@ -4178,7 +4180,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - has no table-wide Reset: a row puts back its own value from beside its name (owner, 2026-12-01 18:55 UTC+2)
   - is kept for the Organisation it belongs to
 - **the Business stages of the Global Settings** (3)
-  - lists the four stages with their durations, Planning, Launching and Managing in months, Growing in years, and the defaults to start with
+  - lists the four stages with their durations, Planning worked out (no box), Launching and Managing in months, Growing in years, and the defaults to start with
   - takes whole numbers only, keeps them, and resets a stage from beside its name
   - highlights the stage the business is in today, from the Opening Date, and says the rest in the "i" of the title
 - **what Search finds in Settings (Research 22, S6)** (2)

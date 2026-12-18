@@ -40,8 +40,8 @@ export interface ChannelFeeRow {
 export interface GlobalSettingsValue {
     /** The Opening Date (an ISO date): the day the business opens and issues its first receipt. It is entered on the Organization tile (Identity System) and shown in the Global Settings' Business stages. */
     openingDate: string;
-    /** How long each business stage lasts (BusinessStage.ts), whole numbers as typed: Planning, Launching and Managing in months, Growing in years. The Opening Date is where they start. */
-    stageDurations: { planning: string; launching: string; managing: string; growing: string };
+    /** How long each business stage lasts (BusinessStage.ts), whole numbers as typed: Launching and Managing in months, Growing in years. The Opening Date is where they start (Planning runs from the Plan Start to it, never typed). */
+    stageDurations: { launching: string; managing: string; growing: string };
     /** Employer on-costs: one percentage of the gross salaries, for the country. */
     onCostRate: string;
     channelFees: ChannelFeeRow[];
@@ -175,7 +175,6 @@ function exampleChannelFees(): ChannelFeeRow[] {
 /** The stages' default durations as text, as the settings hold them. */
 export function defaultStageDurationTexts(): GlobalSettingsValue["stageDurations"] {
     return {
-        planning: String(DEFAULT_STAGE_DURATIONS.planning),
         launching: String(DEFAULT_STAGE_DURATIONS.launching),
         managing: String(DEFAULT_STAGE_DURATIONS.managing),
         growing: String(DEFAULT_STAGE_DURATIONS.growing)
@@ -287,7 +286,6 @@ export function asGlobalSettings(value: unknown): GlobalSettingsValue {
             const defaults = defaultStageDurationTexts();
             const whole = (value: unknown, fallback: string) => value === undefined ? fallback : figure(value).replace(/\..*$/, "");
             return {
-                planning: whole(saved.planning, defaults.planning),
                 launching: whole(saved.launching, defaults.launching),
                 managing: whole(saved.managing, defaults.managing),
                 growing: whole(saved.growing, defaults.growing)
@@ -318,7 +316,6 @@ export function stageDurationsOf(settings: GlobalSettingsValue): StageDurations 
         return Number.isInteger(number) && number >= 1 ? number : fallback;
     };
     return {
-        planning: pick(settings.stageDurations.planning, DEFAULT_STAGE_DURATIONS.planning),
         launching: pick(settings.stageDurations.launching, DEFAULT_STAGE_DURATIONS.launching),
         managing: pick(settings.stageDurations.managing, DEFAULT_STAGE_DURATIONS.managing),
         growing: pick(settings.stageDurations.growing, DEFAULT_STAGE_DURATIONS.growing)

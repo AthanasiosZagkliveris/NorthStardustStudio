@@ -1,22 +1,23 @@
 /**
  * THE BUSINESS STAGE, FROM THE OPENING DATE AND THE STAGES' DURATIONS (design Questions 2, 8.2; the owner's rule, 2026-10-24): the user sets the Opening Date, and the stage follows it. Before the opening
  * the business is Planning; from the opening it is Launching for the Launching duration (months), then Managing for the Managing duration (months), then Growing for the Growing duration (years).
- * With no Opening Date it is Planning. The durations are the Global Settings' (their defaults are below): the user can change them, and the Opening Date, at any time, and the stage follows.
+ * With no Opening Date it is Planning. Planning runs from the Plan Start (the plan's first month: the earlier of the Opening Date and the earliest cost) to the Opening Date, so its length is
+ * worked out, never typed (owner, 2026-12-18: "the Start Plan and the Planning date ... should not be the same?", one date). The other durations are the Global Settings' (their defaults are below):
+ * the user can change them, and the Opening Date, at any time, and the stage follows.
  * The windows are indicators, not rules of law: the Review says how much of the stage's window is left.
  */
 
 export type StageKey = "plan" | "launch" | "manage" | "grow";
 
-/** How long each stage lasts: Planning, Launching and Managing in months, Growing in years. Planning is counted back from the Opening Date; the others from the stage before. */
+/** How long each stage after the opening lasts: Launching and Managing in months, Growing in years, each from the stage before. (Planning has none: it runs from the Plan Start.) */
 export interface StageDurations {
-    planning: number;
     launching: number;
     managing: number;
     growing: number;
 }
 
-/** The defaults (the owner's windows): Planning 3 months, Launching 12, Managing 12 (24 after the opening), Growing 3 years (5 after the opening). */
-export const DEFAULT_STAGE_DURATIONS: StageDurations = { planning: 3, launching: 12, managing: 12, growing: 3 };
+/** The defaults (the owner's windows): Launching 12 months, Managing 12 (24 after the opening), Growing 3 years (5 after the opening). */
+export const DEFAULT_STAGE_DURATIONS: StageDurations = { launching: 12, managing: 12, growing: 3 };
 
 /** The stages, in order, with the words each is known by. */
 export const STAGES: readonly { id: StageKey; label: string }[] = [
@@ -106,14 +107,13 @@ export function stageMessages(openingDate: string, planStart: string, today: Dat
     const ends = stageEnds(durations);
 
     if (stage === "plan") {
+        const since = start ? " Planning started in " + MONTH_NAMES[start.month - 1] + " " + start.year + ", the Plan Start." : "";
         if (!opening) {
-            return ["Planning: no Opening Date is set, so the business counts as planning. Planning is meant to take " + monthsText(durations.planning) + (start ? " (the plan started in " + MONTH_NAMES[start.month - 1] + " " + start.year + ")" : "") + ". Set the Opening Date to start the launch."];
+            return ["Planning: no Opening Date is set, so the business counts as planning." + since + " Set the Opening Date to start the launch."];
         }
-        const inPlan = start ? monthsBetween(start, now) : 0;
         const toOpening = monthsBetween(now, opening);
         const left = toOpening > 0 ? monthsText(toOpening) : "less than a month";
-        const long = inPlan > durations.planning ? " The planning has run " + monthsText(inPlan) + ", longer than the " + durations.planning + " it is meant to take: keep the date, or move it." : "";
-        return ["Planning: " + left + " to the Opening Date (" + words(opening) + "). Planning is meant to take " + monthsText(durations.planning) + "." + long];
+        return ["Planning: " + left + " to the Opening Date (" + words(opening) + ")." + since];
     }
 
     // (From here on there is an Opening Date.)
@@ -147,6 +147,13 @@ export function dayWords(iso: string): string {
 }
 
 /** An ISO day some whole months later (the same day of the month, as the stage's windows count). */
+/** Whole months from one ISO day to another (0 where either is missing or the second is not later): how long Planning runs, from the Plan Start to the Opening Date. */
+export function monthsBetweenIso(from: string, to: string): number {
+    const first = parse(from);
+    const last = parse(to);
+    return first && last ? Math.max(0, monthsBetween(first, last)) : 0;
+}
+
 export function addMonthsIso(iso: string, months: number): string {
     const day = parse(iso);
     if (!day) {
