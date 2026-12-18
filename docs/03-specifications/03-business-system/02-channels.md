@@ -1,6 +1,6 @@
 # Business System — Page 1, Foundation & Engagement: Channels
 
-Status: **specification**, written 2026-09-27. The requirement as written, with what the app does where it differs marked "as built". The page is called Customer Engagement in the app; the order of the page's sections and how they are built are in `README.md` (Section 2); the requirement's old page numbers are listed in `README.md`.
+Status: **specification**, written 2026-09-27, brought up to date with the app on 2026-12-18 ("Today" below). The requirement as written, with what the app does where it differs marked "as built"; where an older note and "Today" differ, "Today" is the app. The page is called Customer Engagement in the app; the order of the page's sections and how they are built are in `README.md` (Section 2); the requirement's old page numbers are listed in `README.md`.
 
 > **3. Business System — Section 2 (Customer Engagement), part 1 of 2; drawn on the page Foundation & Engagement, the Segment's Engagement subchapter.**
 >
@@ -12,6 +12,7 @@ Status: **specification**, written 2026-09-27. The requirement as written, with 
 
 ## Contents
 
+- [Today (2026-12-18)](#today-2026-12-18)
 - [As built](#as-built)
 - [1. Purpose](#1-purpose)
 - [2. Relationship to the Foundation](#2-relationship-to-the-foundation)
@@ -34,6 +35,20 @@ Status: **specification**, written 2026-09-27. The requirement as written, with 
 - [19. Core Data Relationship](#19-core-data-relationship)
 - [Channel resources table](#channel-resources-table)
 - [Channel expenses (as built)](#channel-expenses-as-built)
+
+## Today (2026-12-18)
+
+How the channels work in the app on 2026-12-18 (main `0c4336c3`). The rules that make channels from the answers have one owner, Questions 17, section 5; the cost templates, Card structure, Part D, section 11; the fees, Questions 18 and [Settings](../07-settings/README.md#the-settings-screen).
+
+- **Where.** Each Segment's Engagement subchapter: the Master Tile **Channels & Journey** opens the channels as tiles (or the five Journey Stages), each channel opening its subchannels as floated cards.
+- **Categories.** Seventeen, closed, plus Other (section 6). Each offers only the Journey Stages that fit it.
+- **Made from the answers** (`withAnswerChannels`, `JourneySuggestions.ts`). Each named subchannel the Foundation's answers point to is made as the Segment's own, at every stage its answers give, with no add by hand: the Profiles' social media, communities and events (C2 to C4), the marketplaces and shops (Box 4, 7a and 7b), how they pay (not on a marketplace), how they compare options (D1), how each Offering is received, sent, booked or tried (O1, O6, O20 to O22), where customers reach you for help and how you keep in touch (Support & Communication). An answer of a category alone ("a video call", "messaging apps") stays a faded suggestion until the founder names it. An Offering's own answer makes a channel serving that Offering; a Segment's or Profile's answer, one serving All Offerings. A made subchannel the founder removes stays removed (offered again with All); one still untouched (no action, no link) goes when its answer goes.
+- **Adds.** With All, every category and subchannel shows, faded where not used, with "+ Channel" and "+ Subchannel" (section 7 is the original requirement).
+- **Hidden without a physical item.** Physical Delivery and Retail & Wholesale, and the Free Sample subchannel, while no Offering has a physical item and the Segment holds none.
+- **The subchannel card.** Links; Offerings (All Offerings or each; a subchannel serves an Offering once); "Counted in ..." or "Not counted in any Sales Forecast." for a subchannel at Discover or Purchase; Actions per Journey Stage (numbered across the Segment's table, shareable by number); the expenses (below); for a paying subchannel (Direct Payment, Website, Marketplace) its Fees, read from Settings' Channel Fee Table.
+- **Actions made from the answers.** Where customers share what they buy, Customer Referral at Support & Follow Up carries "Ask for a photo or review after each sale" and "Invite them to refer a friend".
+- **Customer Sources.** Each Offering's Sales Forecast sources are made from the channels serving it (one first source by how it is bought, Referrals, Repeat customers; Questions 17, 7.5).
+- **Expenses.** Never made by themselves: "+ Add expense" offers a blank expense, the cost templates that fit the channel's category, and Existing Links (section "Channel expenses (as built)").
 
 ## As built
 
@@ -79,8 +94,6 @@ The section should remain practical and easy to use for early-stage organisation
 - Which offerings each channel supports.
 - At which customer journey stages each channel is used.
 - What action is performed through the channel at each stage.
-
-The section must not become a CRM system, marketing management system, or detailed operational workflow.
 
 ---
 
@@ -215,26 +228,31 @@ The category should appear once, with its channels nested underneath.
 
 Provide a conservative predefined list of channel categories.
 
-Use, in this fixed order (as built):
+As built (2026-12-18; one table, `channelCategories.ts`, read by the pickers, their "i", the tests and the documents), in this fixed order, each with its subchannels and the Journey Stages it offers:
 
-1. Social Media
-2. Community
-3. Website
-4. Marketplace
-5. In Person
-6. Email
-7. Phone & Messaging (Phone Call, Text / SMS, WhatsApp, Viber, Telegram; Evaluation, Purchase, Support & Follow Up; owner, 2026-12-17)
-8. Online / Live
-9. Direct Payment
-10. File Delivery
-11. Physical Delivery
-12. Retail & Wholesale (Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop)
-13. Referral & Affiliates (Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral)
-14. Other
+| # | Category | Subchannels | Journey Stages |
+|---|---|---|---|
+| 1 | Social Media | Instagram, Facebook, LinkedIn, YouTube, TikTok, Pinterest, X (Twitter) | Discover, Evaluation, Support & Follow Up |
+| 2 | Community | Facebook Group, Discord, Reddit, Slack, Meetup | Discover, Evaluation, Support & Follow Up |
+| 3 | Website | Main Website, Online Store, Landing Page, Booking / Registration Page, Contact Page, Live Chat, Help Centre / FAQ | all five |
+| 4 | Marketplace | Etsy, Amazon, eBay, Not On The High Street, Folksy, Gumroad, Fiverr, Upwork | Discover, Evaluation, Purchase, Delivery |
+| 5 | In Person | Studio / Shop, Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Event / Talk, Sales Visit, Customer Location, Pickup / Collection | all five |
+| 6 | Email | Direct Email, Newsletter, Email Campaign, Automated Email | Evaluation, Delivery, Support & Follow Up |
+| 7 | Phone & Messaging | Phone Call, Text / SMS, WhatsApp, Viber, Telegram | Evaluation, Purchase, Support & Follow Up |
+| 8 | Online / Live | Zoom, Google Meet, Microsoft Teams, Live Stream | Evaluation, Delivery, Support & Follow Up |
+| 9 | Direct Payment | Card, Cash, Bank Transfer, Payment Link, Invoice | Purchase |
+| 10 | File Delivery | WeTransfer, Google Drive, Dropbox, OneDrive, Email Attachment, Client Portal | Delivery |
+| 11 | Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment | Delivery |
+| 12 | Retail & Wholesale | Retail Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop | Discover, Evaluation, Purchase, Delivery |
+| 13 | Referral & Affiliates | Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral | Discover, Evaluation, Purchase |
+| 14 | Advertising | Newspaper / Magazine, Radio, TV, Billboard / Outdoor | Discover, Evaluation |
+| 15 | Print & Mail | Flyers / Posters, Direct Mail, Catalogue / Brochure | Discover, Evaluation, Support & Follow Up |
+| 16 | Samples & Trials | Free Sample, Free Trial, Demo, Taster Session / Free Class | Discover, Evaluation |
+| 17 | Other | (the name the founder types) | all five |
 
-**Without a physical item** (Questions 2, 11.7; built 2026-11-09): while Page 1 has Offerings and none of them has a physical item (each a Service, or its form, O1, one with none), Physical Delivery and Retail & Wholesale are not offered: not as faded tiles, not in the Channel list. A Segment that already has a channel under one keeps it, shown as before; nothing is deleted, and both are offered again when an Offering's Type or form changes (`channelCategoryHidden`, `noPhysicalOffering`).
+Every category's list ends in **Other**, which takes a name typed by the founder. Phone & Messaging, Live Chat and Help Centre / FAQ came with the support channels (owner, 2026-12-17); Advertising, Print & Mail and Samples & Trials with the traditional ways of being found (owner, 2026-11-16 17:38).
 
-Each category lists its own channels as presets (for example Social Media: Instagram, Facebook, LinkedIn, YouTube, TikTok, Pinterest, X) and ends in **Other**, which takes a name typed by the user. The earlier category "File Delivery / Client Portal" is now **File Delivery**. As built, each category offers only the Journey Stages that fit it: Social Media and Community, Discover, Evaluation, Support & Follow Up; Marketplace and Retail & Wholesale, Discover, Evaluation, Purchase, Delivery; Email and Online / Live, Evaluation, Delivery, Support & Follow Up; Referral & Affiliates, Discover, Evaluation, Purchase; Direct Payment, Purchase; File Delivery and Physical Delivery, Delivery; Website, In Person and Other, all five (In Person takes Purchase too: a shop, a stall, a fair or a sales visit takes the order and the payment on the spot; owner, 2026-11-30, round 16).
+**Without a physical item** (Questions 2, 11.7; built 2026-11-09): while Page 1 has Offerings and none of them has a physical item (each a Service, or its form, O1, one with none), Physical Delivery and Retail & Wholesale are not offered, nor the Free Sample subchannel: not as faded tiles, not in the Channel list. A Segment that already has a channel under one keeps it, shown as before; nothing is deleted, and all are offered again when an Offering's Type or form changes (`channelCategoryHidden`, `subchannelHidden`, `noPhysicalOffering`).
 
 Do not allow unlimited custom categories unless explicitly required by the implementation.
 
@@ -243,6 +261,8 @@ The categories are intentionally limited to cover the main ways small organisati
 ---
 
 ## 7. Adding a Channel
+
+> **Superseded (as built, 2026-11-16 16:31; Questions 17, section 5):** the channels come from the Foundation's answers, with no add of their own in From your answers; with All, "+ Channel" and "+ Subchannel" add any other ("Today" above). Stripe is no longer a subchannel: a payment processor is an expense card on a payment subchannel. Kept as the requirement's record.
 
 Provide:
 
@@ -598,9 +618,6 @@ Use:
 
 **Channel Category → Specific Channel → Journey Stage → Action**
 
-#### Minimal complexity
-Do not introduce CRM features, campaign planning, analytics, automation, conversion tracking, or detailed customer relationship management.
-
 ---
 
 ## 18. Final UI Structure
@@ -678,15 +695,17 @@ Under the Customer Channel table, a collapsible "Channel resources" subsection (
 
 ## Channel expenses (as built)
 
-Each channel cell has one button, **+ Add expense**, that opens a list of the ways to record what the channel costs. Every way writes a Resource card on Infrastructure & Capability (the card is the only place the price lives), so nothing is entered twice.
+Each subchannel card has one button, **+ Add expense**, that opens a list of the ways to record what the channel costs (`ChannelResources.ts`). Every way writes or links a card on Infrastructure & Capability (the card is the only place the price lives), so nothing is entered twice. Nothing is made without the founder's tap.
 
-- **Blank expense** creates one blank Resource card, linked to the channel. Blank cards stay in the Channel tile on Infrastructure & Capability.
-- **A typical cost of the channel's kind** (one option for each template that fits the channel's category and that the channel does not hold yet; templates T1 to T10 and T12 of the card-structure document) creates that template's card with its price left blank. A template-made card lives in its own group tile on Infrastructure & Capability, in teal, with the card's name as the link back to the channel and no link symbol.
-- **Existing Links** lists the cards the company already has; choosing one links it (`Link existing <name>`). A linked card is flagged `existing` and is kept when the channel or the link is removed.
+- **Blank expense** creates one blank Resource card in Offering's Capability › Resources, with no group, Status or price yet, linked to the channel.
+- **A typical cost of the channel's kind**: one option for each template that fits the channel's category and that the subchannel does not hold yet (T1 to T10, T12 and T13; T11 is removed; their one owner is Card structure, Part D, section 11). It creates that template's card in its group in Offering's Capability, Status Costs, its frequency set and its price blank: a Resource card (T1, T5 to T8, T12), a Supplier card (T2 to T4, T9, T13) or a Partner card (T10). The templates are chosen by the channel's category, not its subchannel; Other offers them all.
+- **Existing Links** lists the company's cards of each fitting template's group that the subchannel does not hold; choosing one links it (`Link existing <name>`). A linked card is flagged `existing`.
 
-Removing a channel removes the template cards it made that nothing else uses, and keeps any card the user linked as existing.
+A card made on a channel serves the channel's Offerings: when they change, the cards linked to the channel take the same Offerings, their shares started equal, the ticks locked on those cards. An expense can be linked to any action of the Segment's table, and then shows in the other channels that action stands in ("via shared action").
 
-The cost of a channel is read by the Financials' Costs (Section 5) from its cards: payment-processor and marketplace fees are calculated lines (Channel Fee Table by card name, rates from Settings), and royalties, affiliate and agent commissions are Percentage billing lines whose rate is the card's override, then its price, then Settings default.
+Taking an expense off its channel deletes its card, unless another channel holds it or it was linked as existing; deleting the card takes it off the channel.
+
+The cost of a channel is read by the Financials' Costs (Section 5) from its cards: payment-processor and marketplace fees are calculated lines (Channel Fee Table by subchannel or card name, rates from Settings; a marketplace with no card is still charged), and royalties, affiliate and agent commissions are Percentage billing lines whose rate is the card's override, then its price, then Settings default. A subchannel typed under Other in a paying category gets its own row in Settings' Channel Fee Table.
 
 - **2026-11-14 (owner, 11:51 to 12:41).** A floating channel card's own x shows with All only; its inner x (a stage's, an action's, an expense's, a linked action's) in both. The action lines' and the linked-action chips' x is the in-cell x (`CellRemoveButton`), inside the cell at its right end; a chip is 32px tall (`--chip-height`). A Direct Payment, Website or Marketplace subchannel's card shows its Fees under its Expenses, read from Settings' Channel Fee Table (Questions 18, 1.4).
 
@@ -694,7 +713,7 @@ The cost of a channel is read by the Financials' Costs (Section 5) from its card
 
 - **2026-11-14 (owner, 17:44).** A journey stage's table: Channel | Subchannel | Offerings | Actions, a row for each subchannel; its expenses under its name with their costs; its actions numbered 1., 2. and #14, their symbols after their words (18:06). A subchannel's Fees fold (folded at first). An Online Store's Customer Source is Visitors (`demandSourceOf`).
 
-- **2026-11-15 (owner, 15:54 to 16:43): the channels from the earlier answers.** The channels are shaped by Page 1's answers, with no add by hand: the Profiles' social media, communities and events (C2 to C4, Other included), the marketplaces and shops (Box 4, 7a and 7b), how they pay and the payment services (Box 4, 8 and 8a), and how each Offering reaches them (O6, O20 to O22) each make their subchannel; a payment service makes its "Payment processing fees" card on the Direct Payment channel, one card a service for the Organisation; a card or subchannel made from an answer appears once, one removed stays removed, an untouched one goes with its answer, an edited one stays. A subchannel's tile title may take two lines and its tile lists only the Offerings it serves; a card opened from a channel's dialog carries the channel as its box name, and the chapter under it is covered. Each rule and its owner: Questions 17 (the owner's points of 2026-11-15); the fees: [Settings](../07-settings/README.md#the-settings-screen).
+- **2026-11-15 (owner, 15:54 to 16:43): the channels from the earlier answers.** The channels are shaped by Page 1's answers, with no add by hand: the Profiles' social media, communities and events (C2 to C4, Other included), the marketplaces and shops (Box 4, 7a and 7b), how they pay and the payment services (Box 4, 8 and 8a), and how each Offering reaches them (O6, O20 to O22) each make their subchannel; a payment service made its "Payment processing fees" card on the Direct Payment channel, one card a service for the Organisation (retired 2026-12-14 with the payment services question: a card it made and left blank is taken away, one the founder edited stays; Segment payments); a card or subchannel made from an answer appears once, one removed stays removed, an untouched one goes with its answer, an edited one stays. A subchannel's tile title may take two lines and its tile lists only the Offerings it serves; a card opened from a channel's dialog carries the channel as its box name, and the chapter under it is covered. Each rule and its owner: Questions 17 (the owner's points of 2026-11-15); the fees: [Settings](../07-settings/README.md#the-settings-screen).
 
 - **2026-11-16 (owner, 14:24 to 20:29).** The subchannel tiles' Offerings and action cards, Box 4's two sections and the channels they make, the Advertising, Print & Mail and trial categories, O7's own relationship types, and the Customer Sources one per kind: Questions 17, section 5, their one owner.
 
