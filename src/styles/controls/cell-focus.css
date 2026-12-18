@@ -190,7 +190,9 @@
 }
 
 /* THE GLOBAL SETTINGS', THE BUSINESS DOCUMENTS' AND THE SEARCH'S CELLS are the Systems' cells: no stroke at rest, the recessed field, the glow under the pointer (the ring is the global one above). */
-:is(.settings-page, .business-documents, .search-dialog, .taskbook) :is(input.interview-input:not([type="checkbox"], [type="radio"]), .date-cell-input, .month-picker-trigger) {
+/* (The Taskbook's text boxes too: a task's or a Special Day's name and a record's Notes grow, so they are text areas; owner, 2026-12-18, the Taskbook review.) */
+:is(.settings-page, .business-documents, .search-dialog, .taskbook) :is(input.interview-input:not([type="checkbox"], [type="radio"]), .date-cell-input, .month-picker-trigger),
+.taskbook textarea.interview-input {
     border: 1px solid transparent;
     border-radius: var(--radius-md);
     background-color: var(--cell-fill);
@@ -204,7 +206,8 @@
     --info-fill: var(--bg-card-tint);
 }
 
-:is(.settings-page, .business-documents, .search-dialog, .taskbook) :is(input.interview-input:not([type="checkbox"], [type="radio"]), .date-cell-input, .month-picker-trigger):hover:not(:focus, :focus-visible, :active, :disabled) {
+:is(.settings-page, .business-documents, .search-dialog, .taskbook) :is(input.interview-input:not([type="checkbox"], [type="radio"]), .date-cell-input, .month-picker-trigger):hover:not(:focus, :focus-visible, :active, :disabled),
+.taskbook textarea.interview-input:hover:not(:focus, :focus-visible, :active, :disabled) {
     border-color: transparent;
     box-shadow: var(--cell-inset-recess), 0 0 0 4px color-mix(in srgb, var(--glow-color) calc(18% * var(--hover-lift, 1)), transparent);
 }

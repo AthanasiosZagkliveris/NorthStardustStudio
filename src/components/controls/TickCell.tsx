@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 
 import TickBox from "./TickBox.tsx";
-import { FILL_OFF } from "./fillOff.ts";
+import TimeCell from "./TimeCell.tsx";
 
 /**
  * AN OPTIONAL CELL ON ONE ROW (owner, 2026-12-07 11:26 UTC+2: "The Time should be optional, place a check box, also place the field horizontal (label next to
@@ -54,7 +54,7 @@ export function TimeTick({ value, onChange, ariaLabel }: { value: string; onChan
                 onChange("");
             }
         }}>
-            <input ref={cell} type="time" {...FILL_OFF} className="interview-input tick-cell-time" aria-label={ariaLabel} value={value} onChange={(event) => onChange(event.target.value)} />
+            <TimeCell cellRef={cell} ariaLabel={ariaLabel} value={value} onChange={onChange} />
         </TickCell>
     );
 }

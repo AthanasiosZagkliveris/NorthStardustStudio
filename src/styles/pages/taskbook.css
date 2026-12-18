@@ -32,7 +32,8 @@
     border:1px solid var(--box-border);
     border-radius:var(--radius-lg);
 
-    background-color:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) 35%, var(--bg-surface));
+    --taskbook-timeline-ground:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) 35%, var(--bg-surface));
+    background-color:var(--taskbook-timeline-ground);
 
 }
 
@@ -46,8 +47,10 @@
 
 }
 
-/* (The rows stand in one column, 12px apart, as a card's fields.) */
-.taskbook .taskbook-rows{
+/* (The rows stand in one column, 12px apart, as a card's fields; so do a person's groups on the Plan (Activities, Tasks, Leave: FoldHead, then its rows)
+   and the Sessions under the Opening Hours.) */
+.taskbook .taskbook-rows,
+.taskbook .taskbook-group{
 
     display:flex;
     flex-direction:column;
@@ -86,109 +89,191 @@
 
 }
 
-/* THE OVERVIEW (the Taskbook, T10): the year in 12 month rows, a month's name then its days in a line, the weekdays aligned under one header row (as
-   Lindar); each day a 24px button (the least target, WCAG 2.5.8), 2px apart, shaded in the Workbook's hue by its hours a person (data-level 1 to 4: under 1, 1 to 2, 2 to 4, 4 or more), greyed when
-   closed, framed on leave, ringed today. Wider than its card on a narrow screen, the year scrolls sideways inside its own box. */
-.taskbook .taskbook-year{
+/* THE OVERVIEW: A LINEAR TIMELINE (owner, 2026-12-18 14:03 UTC+2; TaskbookOverview.tsx): one grid, the names' column (the label step, 160px), a column a day
+   or a week, then the Total. Time runs left to right; wider than its card, the timeline scrolls sideways in its own box, the names staying in view. A cell
+   is a button (24px at the least, WCAG 2.5.8), shaded in the Workbook's hue by its hours (data-level 1 to 4), grey when closed, framed on leave, ringed today.
+   The column width follows the window: a Week's day holds its work's names and hours; a longer window's days and weeks show their shade only, so the whole window fits the card. */
+.taskbook .taskbook-timeline{
 
     --year-hue:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
-    display:flex;
-    flex-direction:column;
+    --taskbook-timeline-label:160px;
+    --taskbook-timeline-column:minmax(32px, 1fr);
+    --taskbook-timeline-total:56px;
+    display:grid;
     gap:var(--gap-2);
     overflow-x:auto;
     padding-bottom:var(--gap-4);
+    font-size:var(--font-small);
 
 }
 
-.taskbook .taskbook-year-row{
+.taskbook .taskbook-timeline[data-zoom="week"]{ --taskbook-timeline-column:minmax(112px, 1fr); }
+.taskbook .taskbook-timeline[data-dense]{ --taskbook-timeline-column:minmax(8px, 1fr); }
+.taskbook .taskbook-timeline[data-unit="week"]{ --taskbook-timeline-column:minmax(16px, 1fr); }
+
+/* (Each row's cells stand in the one grid, so every column lines up.) */
+.taskbook .taskbook-timeline-row{
+
+    display:contents;
+
+}
+
+.taskbook .taskbook-timeline-name{
+
+    position:sticky;
+    left:0;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    background:var(--taskbook-timeline-ground, var(--bg-surface));
+    color:var(--text-default);
+    overflow-wrap:anywhere;
+
+}
+
+.taskbook .taskbook-timeline-head{
 
     display:flex;
-    gap:var(--gap-2);
-    align-items:center;
-
-}
-
-.taskbook .taskbook-year-month,
-.taskbook .taskbook-year-weekday,
-.taskbook .taskbook-year-blank,
-.taskbook .taskbook-year-day{
-
-    flex:0 0 24px;
-    width:24px;
-    height:24px;
-
-}
-
-.taskbook .taskbook-year-month{
-
-    flex-basis:40px;
-    width:40px;
-    font-size:var(--font-small);
-    color:var(--text-default);
-
-}
-
-.taskbook .taskbook-year-weekday{
-
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    font-size:var(--font-small);
+    flex-direction:column;
+    justify-content:flex-end;
+    min-height:var(--size-target, 24px);
     color:var(--text-muted);
+    white-space:nowrap;
 
 }
 
-.taskbook .taskbook-year-day{
+.taskbook .taskbook-timeline-head[data-today]{
 
-    display:inline-flex;
-    align-items:center;
+    color:var(--text-default);
+    font-weight:600;
+
+}
+
+.taskbook .taskbook-timeline-month{
+
+    color:var(--text-default);
+    font-weight:600;
+
+}
+
+.taskbook .taskbook-timeline-cell{
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
     justify-content:center;
-    padding:0;
+    gap:var(--gap-2);
+    min-height:32px;
+    min-width:0;
+    padding:var(--gap-2) var(--gap-4);
     border:1px solid var(--line-grid);
     border-radius:var(--radius-sm);
     background:var(--bg-surface);
     font:inherit;
     font-size:var(--font-small);
     color:var(--text-default);
-    cursor:pointer;
+    text-align:left;
+    overflow:hidden;
 
 }
 
-.taskbook .taskbook-year-day[data-level="1"]{ background:color-mix(in srgb, var(--year-hue) 22%, var(--bg-surface)); }
-.taskbook .taskbook-year-day[data-level="2"]{ background:color-mix(in srgb, var(--year-hue) 38%, var(--bg-surface)); }
-.taskbook .taskbook-year-day[data-level="3"]{ background:color-mix(in srgb, var(--year-hue) 54%, var(--bg-surface)); }
-.taskbook .taskbook-year-day[data-level="4"]{ background:color-mix(in srgb, var(--year-hue) 70%, var(--bg-surface)); }
+button.taskbook-timeline-cell{ cursor:pointer; }
 
-.taskbook .taskbook-year-day[data-closed]{
+/* (A Week's day lists its work from the top, as a calendar's day does.) */
+.taskbook .taskbook-timeline[data-zoom="week"] .taskbook-timeline-cell{ justify-content:flex-start; }
+
+.taskbook .taskbook-timeline-total{
+
+    font-weight:600;
+    border-color:transparent;
+    background:transparent;
+
+}
+
+.taskbook .taskbook-timeline-work{
+
+    max-width:100%;
+    overflow-wrap:anywhere;
+
+}
+
+.taskbook .taskbook-timeline-cell[data-level="1"]{ background:color-mix(in srgb, var(--year-hue) 22%, var(--bg-surface)); }
+.taskbook .taskbook-timeline-cell[data-level="2"]{ background:color-mix(in srgb, var(--year-hue) 38%, var(--bg-surface)); }
+.taskbook .taskbook-timeline-cell[data-level="3"]{ background:color-mix(in srgb, var(--year-hue) 54%, var(--bg-surface)); }
+.taskbook .taskbook-timeline-cell[data-level="4"]{ background:color-mix(in srgb, var(--year-hue) 70%, var(--bg-surface)); }
+
+.taskbook .taskbook-timeline-cell[data-closed]{
 
     background:color-mix(in srgb, var(--text-muted) 22%, var(--bg-surface));
     color:var(--text-muted);
 
 }
 
-.taskbook .taskbook-year-day[data-leave]{
+.taskbook .taskbook-timeline-cell[data-leave]{
 
     border:2px dashed var(--text-default);
 
 }
 
-.taskbook .taskbook-year-day[data-today]{
+.taskbook .taskbook-timeline-cell[data-today]{
 
     outline:2px solid var(--year-hue);
-    outline-offset:1px;
+    outline-offset:-2px;
 
 }
 
-.taskbook .taskbook-year-day[aria-pressed="true"]{
+.taskbook .taskbook-timeline-cell[aria-pressed="true"]{
 
     border:2px solid var(--text-default);
     font-weight:600;
 
 }
 
-.taskbook .taskbook-year-day:focus-visible{
+.taskbook .taskbook-timeline-cell:focus-visible{
 
     outline:2px solid var(--focus-ring-ink);
     outline-offset:2px;
+
+}
+
+/* (The Calendar's own arrows and window name (organization-calendar.css), then Today, on one row 12px apart; a person's name over their work on the day pressed.) */
+.taskbook .taskbook-timeline-tools{
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-timeline-tools .org-calendar-month-nav{
+
+    margin:0;
+
+}
+
+.taskbook .taskbook-timeline-person{
+
+    margin:0;
+    font-weight:600;
+
+}
+
+/* (A From and To stay side by side on a phone too: each takes half the row (Design 2 s4, "Cells paired in one step"), by its flex basis.) */
+@media (max-width: 600px){
+
+    .taskbook .taskbook-times{
+
+        display:flex;
+        flex-wrap:nowrap;
+
+    }
+
+    .taskbook .taskbook-times > .tick-cell-time{
+
+        flex:1 1 0;
+        min-width:0;
+
+    }
 
 }
