@@ -2963,6 +2963,14 @@
                     "hours": {
                       "founder-z2jgpf8v": "3",
                       "professional-accountant": "5"
+                    },
+                    "placements": {
+                      "founder-z2jgpf8v": {
+                        "on": "first-working"
+                      }
+                    },
+                    "startTimes": {
+                      "founder-z2jgpf8v": "10:00"
                     }
                   },
                   {
@@ -3018,6 +3026,16 @@
                     "performerPeople": {},
                     "hours": {
                       "founder-z2jgpf8v": "0.5"
+                    },
+                    "placements": {
+                      "founder-z2jgpf8v": {
+                        "days": {
+                          "mon": "0.5"
+                        }
+                      }
+                    },
+                    "startTimes": {
+                      "founder-z2jgpf8v": "10:30"
                     }
                   },
                   {
@@ -3044,6 +3062,22 @@
                     "hours": {
                       "founder-3aux8uyh": "1",
                       "founder-z2jgpf8v": "1"
+                    },
+                    "placements": {
+                      "founder-z2jgpf8v": {
+                        "days": {
+                          "fri": "1"
+                        }
+                      },
+                      "founder-3aux8uyh": {
+                        "days": {
+                          "fri": "1"
+                        }
+                      }
+                    },
+                    "startTimes": {
+                      "founder-z2jgpf8v": "15:30",
+                      "founder-3aux8uyh": "15:30"
                     }
                   },
                   {
@@ -3074,6 +3108,18 @@
                     "startTimes": {
                       "founder-3aux8uyh": "16:30",
                       "founder-z2jgpf8v": "16:30"
+                    },
+                    "placements": {
+                      "founder-z2jgpf8v": {
+                        "days": {
+                          "fri": "0.5"
+                        }
+                      },
+                      "founder-3aux8uyh": {
+                        "days": {
+                          "fri": "0.5"
+                        }
+                      }
                     }
                   },
                   {
@@ -3098,6 +3144,14 @@
                     "performerPeople": {},
                     "hours": {
                       "founder-3aux8uyh": "1"
+                    },
+                    "placements": {
+                      "founder-3aux8uyh": {
+                        "on": "last-fri"
+                      }
+                    },
+                    "startTimes": {
+                      "founder-3aux8uyh": "15:30"
                     }
                   }
                 ]
@@ -3973,6 +4027,16 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-z2jgpf8v": "0.5"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "mon": "0.5"
+                      }
+                    }
+                  },
+                  "startTimes": {
+                    "founder-z2jgpf8v": "10:00"
                   }
                 },
                 {
@@ -4007,6 +4071,14 @@
                   },
                   "startTimes": {
                     "founder-z2jgpf8v": "14:00"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "tue": "2",
+                        "wed": "1"
+                      }
+                    }
                   }
                 },
                 {
@@ -4038,6 +4110,20 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-z2jgpf8v": "2.1"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "mon": "0.42",
+                        "tue": "0.42",
+                        "wed": "0.42",
+                        "thu": "0.42",
+                        "fri": "0.42"
+                      }
+                    }
+                  },
+                  "startTimes": {
+                    "founder-z2jgpf8v": "16:30"
                   }
                 },
                 {
@@ -4064,6 +4150,16 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-z2jgpf8v": "0.42"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "sat": "0.42"
+                      }
+                    }
+                  },
+                  "startTimes": {
+                    "founder-z2jgpf8v": "13:30"
                   }
                 },
                 {
@@ -4148,6 +4244,14 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-3aux8uyh": "4"
+                  },
+                  "placements": {
+                    "founder-3aux8uyh": {
+                      "on": "2-wed"
+                    }
+                  },
+                  "startTimes": {
+                    "founder-3aux8uyh": "13:00"
                   }
                 },
                 {
@@ -4177,6 +4281,17 @@
                   },
                   "startTimes": {
                     "founder-z2jgpf8v": "11:00"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "mon": "0.28",
+                        "tue": "0.28",
+                        "wed": "0.28",
+                        "thu": "0.28",
+                        "fri": "0.28"
+                      }
+                    }
                   }
                 },
                 {
@@ -4206,6 +4321,15 @@
                   },
                   "startTimes": {
                     "founder-z2jgpf8v": "12:00"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "mon": "0.34",
+                        "wed": "0.33",
+                        "fri": "0.33"
+                      }
+                    }
                   }
                 },
                 {
@@ -4232,6 +4356,16 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-z2jgpf8v": "0.7"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "fri": "0.7"
+                      }
+                    }
+                  },
+                  "startTimes": {
+                    "founder-z2jgpf8v": "14:00"
                   }
                 },
                 {
@@ -4260,6 +4394,17 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-z2jgpf8v": "2.5"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "days": {
+                        "mon": "0.5",
+                        "tue": "0.5",
+                        "wed": "0.5",
+                        "thu": "0.5",
+                        "fri": "0.5"
+                      }
+                    }
                   }
                 },
                 {
@@ -4438,7 +4583,13 @@
               "website"
             ],
             "skillsOther": [],
-            "skillsNotes": "Hale & Co Accountants do the bookkeeping review, VAT, payroll and the year-end accounts; a lawyer wrote the shareholders' agreement and the shop's terms. Oliver learnt to weave from Maya and helps at the looms whenever the business work allows."
+            "skillsNotes": "Hale & Co Accountants do the bookkeeping review, VAT, payroll and the year-end accounts; a lawyer wrote the shareholders' agreement and the shop's terms. Oliver learnt to weave from Maya and helps at the looms whenever the business work allows.",
+            "sessions": {
+              "offering-8e935f0e": {
+                "day": "sat",
+                "byTurn": true
+              }
+            }
           }
         },
         {

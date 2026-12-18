@@ -5,6 +5,7 @@
 import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
 import { asOpeningHours } from "../capability/openingHours.ts";
+import { asPlacements, asSessionPlacements } from "../capability/activityPlacement.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { asObject, asText, randomId } from "./Readers.ts";
 import { type FounderPeriod, asDeliveryMap, asFounderPeriod, asHoursPeriod } from "../DemandCapacity.ts";
@@ -1083,6 +1084,11 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
         ...(() => {
             const startTimes = timesByPerson(activity.startTimes);
             return Object.keys(startTimes).length > 0 ? { startTimes } : {};
+        })(),
+        // (Where its hours go, by person (T8): kept only once placed.)
+        ...(() => {
+            const placements = asPlacements(activity.placements);
+            return placements ? { placements } : {};
         })()
     };
 
@@ -1415,6 +1421,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         // (The Taskbook's Opening Hours and Usual Starts, T6 and T9: kept only once set.)
         ...(source.openingHours !== undefined && source.openingHours !== null ? { openingHours: asOpeningHours(source.openingHours) } : {}),
         ...(Object.keys(timesByPerson(source.usualStarts)).length > 0 ? { usualStarts: timesByPerson(source.usualStarts) } : {}),
+        ...(asSessionPlacements(source.sessions) ? { sessions: asSessionPlacements(source.sessions) } : {}),
 
         // (LC1: kept only once saved, so the Legal Entity's Gaps and Cover are read in until then: skillsOf.)
         ...(Array.isArray(source.skillsNeeded) ? { skillsNeeded: [...new Set(source.skillsNeeded.map(asText).filter(Boolean))] } : {}),

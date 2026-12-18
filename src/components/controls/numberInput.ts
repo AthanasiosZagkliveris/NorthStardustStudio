@@ -100,6 +100,8 @@ export const NUMBER_LIMITS = {
      *  and the range stands on one row (owner, 2026-12-09: "From, and To. Their cells need alignment, and they seem too large."). */
     competitorPrice: { max: 9_999_999, decimals: 2 },
     hoursWeek: { max: 168, decimals: 1 },
+    /** A day's hours of an activity in the Taskbook (T8): up to 24, two decimals (0.42 of an hour), the XS cell. */
+    hoursDay: { max: 24, decimals: 2 },
     hoursMonth: { max: 730, decimals: 1 },
     hoursYear: { max: 8760, decimals: 1 },
     /** Hours one unit or client takes, by person. */

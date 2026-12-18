@@ -3267,6 +3267,11 @@
                     "performerPeople": {},
                     "hours": {
                       "founder-q7m2x4ke": "33"
+                    },
+                    "placements": {
+                      "founder-q7m2x4ke": {
+                        "on": "first-working"
+                      }
                     }
                   }
                 ]
@@ -4112,6 +4117,11 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-q7m2x4ke": "10"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "on": "2-thu"
+                    }
                   }
                 },
                 {
@@ -4151,6 +4161,11 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-q7m2x4ke": "6"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "on": "1-tue"
+                    }
                   }
                 },
                 {

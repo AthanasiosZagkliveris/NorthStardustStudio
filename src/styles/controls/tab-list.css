@@ -80,5 +80,13 @@
 
     }
 
+        /* (FOUR TABS OR MORE share the row by their words, so a one-word tab is not split inside its word: the Taskbook's "Activities" broke as "Activiti/es"
+           beside Tasks, Leave and Log on a 412px phone.) */
+        .tab-list[data-tabs="many"] .tab-list-tab {
+
+        flex: 1 1 auto;
+
+    }
+
     }
 }

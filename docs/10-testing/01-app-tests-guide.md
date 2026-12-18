@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,720 tests in 266 files.**
+**2,729 tests in 267 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,137 | 119 |
-| [Business rules](#business-rules-every-test) | 1,093 | 91 |
+| [Screens](#screens-every-test) | 1,140 | 119 |
+| [Business rules](#business-rules-every-test) | 1,099 | 92 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-119 files, 1,137 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,140 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -2016,7 +2016,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (2 files, 10 tests)
+### src/components/workbook/ (2 files, 13 tests)
 
 #### FinancialDocuments.test.tsx (4)
 
@@ -2026,19 +2026,22 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
-#### Taskbook.test.tsx (6)
+#### Taskbook.test.tsx (9)
 
-- **the Taskbook** (6)
+- **the Taskbook** (9)
   - lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab
   - saves a new task on the person, and the Calendar shows it on its Due day
   - ticks a task Done, and the funnel can leave the done ones out
   - reads the people where their rows always were: the founders' own card values
   - shows the Opening Hours and each person's activities with their rhythm and start time on the Activities tab
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
+  - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn
+  - writes each passed day into the Log once, so a later change to the plan never rewrites it
+  - shows the Log's records to edit, and each placed day on the Calendar
 
 ## Business rules: every test
 
-91 files, 1,093 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+92 files, 1,099 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 500 tests)
 
@@ -2897,7 +2900,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (5 files, 22 tests)
+### src/framework/engine/capability/ (6 files, 28 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2908,6 +2911,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds every activity up by person
 - **the activity hours each Offering carries** (1)
   - gives a linked activity to its Offerings by its split, shares an unlinked one by delivery hours, and leaves out dated activities and partners
+
+#### activityPlacement.test.ts (6)
+
+- **placing an activity's hours** (6)
+  - puts a key day on a working day: the first after, the rest before
+  - spreads a weekly routine over the open weekdays until placed, then keeps the days placed, skipping closed holidays and leave
+  - spreads a one-off's hours evenly over its open days (12 hours over 5 days, 2.4 each; 3 each with a holiday)
+  - moves a key day off a day of leave, and stops a Completed routine on the day it Ended on
+  - runs activities that share a start one after the other, and carries a key day's hours past closing to the next working day
+  - places a session each week on its day at the opening, by turn one person a week takes it all
 
 #### datesAway.test.ts (2)
 

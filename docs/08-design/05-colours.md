@@ -289,7 +289,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 35 | 2, 4, 5, 6, 7 |
 | `--text-primary-ink` | Text | #023a94 | #adccff | #1a456b | 2 | 6 |
 | `--text-quiet` | Text | #9498a0 | #94999e | #85796a | 2 |  |
-| `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 17 | 6 |
+| `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 18 | 6 |
 | `--text-short-ink` | Text | #732406 | #f6bc9d | #75201a | 1 | 6 |
 | `--text-soft` | Text | #303339 | #d9dbdd | #494135 | 3 |  |
 | `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 17 | 5, 6 |
@@ -703,7 +703,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `pages/library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `pages/review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
 | `pages/system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
-| `pages/taskbook.css` | `--bg-surface`, `--theme-bg-inner`, `--theme-line-accent` |
+| `pages/taskbook.css` | `--bg-surface`, `--text-secondary`, `--theme-bg-inner`, `--theme-line-accent` |
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |

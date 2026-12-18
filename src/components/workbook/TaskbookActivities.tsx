@@ -14,7 +14,14 @@ import { openPlace } from "../interview/tiles/openPlace.ts";
 import { activityRhythmText } from "../interview/editors/BusinessCapabilityModel.ts";
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
 import { newOpeningHours, newSpecialDay, WEEKDAYS, type OpeningHoursValue, type SpecialDayValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
-import type { TaskbookActivityPerson } from "../../services/TaskbookService.ts";
+import type { PlannedDay, TaskbookActivityPerson, TaskbookSession } from "../../services/TaskbookService.ts";
+import type { CardPart } from "../interview/cards/CardBody.tsx";
+import NumberCell from "../controls/NumberCell.tsx";
+import OptionPicker from "../interview/fields/OptionPicker.tsx";
+import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
+import { keyDayOf, keyDayOptions, oneOffDates, QUARTER_MONTHS, weeklyDays, YEAR_MONTHS, type ActivityPlacementValue, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
+import { dayWords, hoursFigure, hoursText } from "../../framework/engine/capability/taskbookLog.ts";
+import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
 
 const BUSINESS_SYSTEM = 3;
 
@@ -103,35 +110,164 @@ export function OpeningHoursCard({ value, onChange }: { value: OpeningHoursValue
     );
 }
 
+/** Hours in words: "1 hour", "2.5 hours". */
+function hoursWords(hours: number): string {
+    const text = hoursFigure(hours);
+    return text + (text === "1" ? " hour" : " hours");
+}
+
+/** An hours cell of the placing: a day's hours, up to 24, two decimals (0.42). */
+function DayHoursCell({ ariaLabel, value, onChange }: { ariaLabel: string; value: string; onChange: (next: string) => void }) {
+    return <NumberCell limits={NUMBER_LIMITS.hoursDay} className="taskbook-hours" aria-label={ariaLabel} placeholder="0" value={value} onChange={(event) => onChange(limitedNumberText(event.target.value, value, NUMBER_LIMITS.hoursDay))} />;
+}
+
 /**
- * A PERSON'S ACTIVITIES (the Taskbook, T7 and T9; owner, 2026-12-18 09:39 UTC+2: "In the taskbook I need to able to see and select each activity with its
- * hours", "set them all the same hr, or each having its own"): their Usual Start, then each activity of theirs still running, its Frequency and their hours
- * (a link that opens the Activity card) and its own Start Time (the Usual Start where none is set).
+ * WHERE AN ACTIVITY'S HOURS GO (the Taskbook, T8; activityPlacement.ts): a weekly routine's hours on each open weekday (spread evenly until placed), a key day
+ * for a monthly, quarterly or annual one (with its month), a one-off's hours on each of its days (spread evenly over its open days until placed). A daily one
+ * comes on every open day: nothing to place. Under it, what is placed against its hours, the next day it comes, and the days it skips in the year ahead.
  */
-export function PersonActivities({ organizationId, sectionNumber, person, onUsualStart, onStartTime }: {
+function placingParts(activity: BusinessActivityValue, person: TaskbookActivityPerson, openingHours: OpeningHoursValue | undefined, plan: readonly PlannedDay[], onPlace: (placement: ActivityPlacementValue) => void): CardPart[] {
+    const name = activity.name.trim() || "Unnamed activity";
+    const what = name + " for " + person.name;
+    const hours = Number.parseFloat(activity.hours?.[person.id] ?? "") || 0;
+    const placement = activity.placements?.[person.id] ?? {};
+    const days = plan.filter(day => day.activityId === activity.id);
+    const next = days.find(day => !day.skipped);
+    const skipped = days.filter(day => day.skipped).reduce((sum, day) => sum + day.hours, 0);
+    const lines: string[] = [];
+    const parts: CardPart[] = [];
+    const set = (patch: ActivityPlacementValue) => {
+        const merged: ActivityPlacementValue = { ...placement, ...patch };
+        (Object.keys(merged) as (keyof ActivityPlacementValue)[]).forEach(key => { if (merged[key] === undefined) delete merged[key]; });
+        onPlace(merged);
+    };
+    if (activity.timing === "one-off") {
+        const spread = oneOffDates(activity, hours, placement, { openingHours, holidays: new Set(days.filter(day => day.skipped === "holiday").map(day => day.date)) }, new Set());
+        const dates = Object.keys(spread).sort();
+        const typed = (date: string) => placement.dates ? placement.dates[date] ?? "" : hoursText(spread[date] ?? 0);
+        parts.push(...dates.map(date => ({ field: dayWords(date), side: true, by: "business" as const, control: (
+            <DayHoursCell ariaLabel={what + " hours on " + dayWords(date)} value={typed(date)} onChange={(value) => set({ dates: { ...Object.fromEntries(dates.map(day => [day, typed(day)])), [date]: value } })} />
+        ) })));
+        const placed = dates.reduce((sum, date) => sum + (Number.parseFloat(typed(date)) || 0), 0);
+        if (!placement.dates) lines.push("Spread evenly over its open days until placed");
+        else if (Math.abs(placed - hours) > 0.005) lines.push(hoursFigure(placed) + " of " + hoursWords(hours) + " placed");
+    } else if (activity.frequency === "daily") {
+        lines.push("Every open day, " + hoursWords(hours));
+    } else if (activity.frequency === "weekly") {
+        const each = weeklyDays(hours, placement, openingHours);
+        const shown = WEEKDAYS.filter(day => (openingHours ? openingHours.days[day.id].open : day.id !== "sat" && day.id !== "sun") || placement.days?.[day.id]);
+        const typed = (day: WeekdayId) => placement.days ? placement.days[day] ?? "" : each[day] ? hoursText(each[day]!) : "";
+        parts.push({ field: "Hours each day", side: true, by: "business", control: (
+            <span className="taskbook-days">
+                {shown.map(day => (
+                    <span className="taskbook-day" key={day.id}>
+                        <span className="taskbook-day-name">{day.label.slice(0, 3)}</span>
+                        <DayHoursCell ariaLabel={what + " hours on " + day.label} value={typed(day.id)} onChange={(value) => set({ days: { ...Object.fromEntries(shown.map(entry => [entry.id, typed(entry.id)])), [day.id]: value } })} />
+                    </span>
+                ))}
+            </span>
+        ) });
+        const placed = Object.values(weeklyDays(hours, placement, openingHours)).reduce((sum, value) => sum + (value ?? 0), 0);
+        if (!placement.days) lines.push("Spread evenly over the open days until placed");
+        else if (Math.abs(placed - hours) > 0.005) lines.push(hoursFigure(placed) + " of " + hoursWords(hours) + " placed");
+        const outside = WEEKDAYS.filter(day => placement.days?.[day.id] && openingHours && !openingHours.days[day.id].open).map(day => day.label);
+        if (outside.length) lines.push("Outside opening hours: " + outside.join(", "));
+    } else if (["monthly", "quarterly", "annually"].includes(activity.frequency)) {
+        const options = keyDayOptions(openingHours);
+        const { on, month } = keyDayOf(activity, placement);
+        parts.push({ field: "On", side: true, by: "business", control: (
+            <OptionPicker label={what + " key day"} fill="fit" options={options.map(option => option.label)} value={options.find(option => option.id === on)?.label ?? ""} onChange={(label) => set({ on: options.find(option => option.label === label)?.id })} />
+        ) });
+        const months = activity.frequency === "quarterly" ? QUARTER_MONTHS : activity.frequency === "annually" ? YEAR_MONTHS : null;
+        if (months) {
+            parts.push({ field: "Month", side: true, by: "business", control: (
+                <OptionPicker label={what + " month"} fill="fit" options={months.map(option => option.label)} value={months.find(option => option.id === String(month))?.label ?? ""} onChange={(label) => set({ month: months.find(option => option.label === label)?.id })} />
+            ) });
+        }
+    }
+    if (next) {
+        lines.push("Next: " + dayWords(next.date) + ", " + next.start + " to " + next.end);
+    }
+    if (skipped > 0) {
+        lines.push("Skipped in the year ahead for leave or holidays: " + hoursWords(skipped));
+    }
+    return [...parts, ...lines.map((line, index) => ({ shared: <p className="business-capability-total" key={activity.id + ":line:" + index}>{line}</p> }))];
+}
+
+/**
+ * A PERSON'S ACTIVITIES (the Taskbook, T7, T8 and T9; owner, 2026-12-18 09:39 UTC+2: "In the taskbook I need to able to see and select each activity with its
+ * hours", "set them all the same hr, or each having its own"): their Usual Start, then each activity of theirs still running, its Frequency and their hours
+ * (a link that opens the Activity card) and its own Start Time (the Usual Start where none is set), with its placing under it.
+ */
+export function PersonActivities({ organizationId, sectionNumber, person, openingHours, plan, onUsualStart, onStartTime, onPlace }: {
     organizationId: string;
     sectionNumber: number;
     person: TaskbookActivityPerson;
+    openingHours: OpeningHoursValue | undefined;
+    /** The person's days in the year ahead (TaskbookService, taskbookPlanDays). */
+    plan: readonly PlannedDay[];
     onUsualStart: (time: string) => void;
     onStartTime: (activityId: string, time: string) => void;
+    onPlace: (activityId: string, placement: ActivityPlacementValue) => void;
 }) {
     const navigate = useNavigate();
     return (
         <CardBody parts={[
             { field: "Usual Start", side: true, by: "business", control: <TimeCell ariaLabel={person.name + " usual start"} value={person.usualStart} onChange={onUsualStart} /> },
-            ...person.activities.map(activity => ({
-                field: activity.name.trim() || "Unnamed activity", side: true, by: "business" as const, control: (
-                    <span className="taskbook-activity">
-                        <TimeCell ariaLabel={(activity.name.trim() || "Unnamed activity") + " start time for " + person.name} value={activity.startTimes?.[person.id] || person.usualStart} onChange={(time) => onStartTime(activity.id, time === person.usualStart ? "" : time)} />
-                        <TextLink
-                            aria-label={"Open " + (activity.name.trim() || "Unnamed activity")}
-                            onClick={() => openPlace(navigate, { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber, card: activity.id })}
-                        >
-                            {activityRhythmText({ ...activity, performerIds: [person.id] }) || "No hours yet"}
-                        </TextLink>
-                    </span>
-                )
-            }))
+            ...person.activities.flatMap(activity => [
+                { line: true as const },
+                {
+                    field: activity.name.trim() || "Unnamed activity", side: true, by: "business" as const, control: (
+                        <span className="taskbook-activity">
+                            <TimeCell ariaLabel={(activity.name.trim() || "Unnamed activity") + " start time for " + person.name} value={activity.startTimes?.[person.id] || person.usualStart} onChange={(time) => onStartTime(activity.id, time === person.usualStart ? "" : time)} />
+                            <TextLink
+                                aria-label={"Open " + (activity.name.trim() || "Unnamed activity")}
+                                onClick={() => openPlace(navigate, { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber, card: activity.id })}
+                            >
+                                {activityRhythmText({ ...activity, performerIds: [person.id] }) || "No hours yet"}
+                            </TextLink>
+                        </span>
+                    )
+                },
+                ...placingParts(activity, person, openingHours, plan, (placement) => onPlace(activity.id, placement))
+            ])
         ]} />
+    );
+}
+
+/**
+ * THE SESSIONS (the Taskbook; owner, 2026-12-18 09:59 UTC+2: "Do not forget that there are workshops every Saturday"): each Offering sold as sessions, its day
+ * in the week and, with two people or more, By Turn (one of them a week takes the whole session, in the Delivery card's order). A session starts at the day's
+ * opening and takes the hours of its Delivery card.
+ */
+export function SessionsCard({ sessions, plan, onChange }: { sessions: readonly TaskbookSession[]; plan: readonly PlannedDay[]; onChange: (offeringId: string, placement: SessionPlacementValue) => void }) {
+    if (!sessions.length) {
+        return null;
+    }
+    const DAY_NONE = "Not placed";
+    return (
+        <CardFrame className="taskbook-card taskbook-sessions" data-anchor="sessions">
+            <CardTitleRow className="taskbook-card-title">
+                <h3 className="taskbook-card-name">Sessions</h3>
+            </CardTitleRow>
+            <div className="taskbook-rows">
+                <CardBody parts={sessions.flatMap((session, index) => {
+                    const next = plan.find(day => day.activityId === session.id && !day.skipped);
+                    const people = Object.keys(session.hours).length;
+                    return [
+                        ...(index > 0 ? [{ line: true as const }] : []),
+                        { field: session.name, side: true, by: "business" as const, control: (
+                            <OptionPicker label={session.name + " day"} fill="fit" options={[DAY_NONE, ...WEEKDAYS.map(day => day.label)]} value={WEEKDAYS.find(day => day.id === session.placement.day)?.label ?? DAY_NONE} onChange={(label) => onChange(session.id, { ...session.placement, day: WEEKDAYS.find(day => day.label === label)?.id ?? "" })} />
+                        ) },
+                        ...(people > 1 ? [{ shared: (
+                            <TickField key={session.id + ":turn"} className="taskbook-turn" checked={session.placement.byTurn} onChange={(event) => onChange(session.id, { ...session.placement, byTurn: event.target.checked })}>
+                                <span>By Turn</span>
+                            </TickField>
+                        ) }] : []),
+                        ...(next ? [{ shared: <p className="business-capability-total" key={session.id + ":next"}>{"Next: " + dayWords(next.date) + ", " + next.start + " to " + next.end}</p> }] : [])
+                    ];
+                })} />
+            </div>
+        </CardFrame>
     );
 }
