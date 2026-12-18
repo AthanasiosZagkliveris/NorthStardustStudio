@@ -85,3 +85,110 @@
     color:var(--text-secondary);
 
 }
+
+/* THE OVERVIEW (the Taskbook, T10): the year in 12 month rows, a month's name then its days in a line, the weekdays aligned under one header row (as
+   Lindar); each day a 24px button (the least target, WCAG 2.5.8), 2px apart, shaded in the Workbook's hue by its hours (data-level 1 to 4), greyed when
+   closed, framed on leave, ringed today. Wider than its card on a narrow screen, the year scrolls sideways inside its own box. */
+.taskbook .taskbook-year{
+
+    --year-hue:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-2);
+    overflow-x:auto;
+    padding-bottom:var(--gap-4);
+
+}
+
+.taskbook .taskbook-year-row{
+
+    display:flex;
+    gap:var(--gap-2);
+    align-items:center;
+
+}
+
+.taskbook .taskbook-year-month,
+.taskbook .taskbook-year-weekday,
+.taskbook .taskbook-year-blank,
+.taskbook .taskbook-year-day{
+
+    flex:0 0 24px;
+    width:24px;
+    height:24px;
+
+}
+
+.taskbook .taskbook-year-month{
+
+    flex-basis:40px;
+    width:40px;
+    font-size:var(--font-small);
+    color:var(--text-default);
+
+}
+
+.taskbook .taskbook-year-weekday{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:var(--font-small);
+    color:var(--text-muted);
+
+}
+
+.taskbook .taskbook-year-day{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    border:1px solid var(--line-grid);
+    border-radius:var(--radius-sm);
+    background:var(--bg-surface);
+    font:inherit;
+    font-size:var(--font-small);
+    color:var(--text-default);
+    cursor:pointer;
+
+}
+
+.taskbook .taskbook-year-day[data-level="1"]{ background:color-mix(in srgb, var(--year-hue) 12%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="2"]{ background:color-mix(in srgb, var(--year-hue) 24%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="3"]{ background:color-mix(in srgb, var(--year-hue) 36%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="4"]{ background:color-mix(in srgb, var(--year-hue) 48%, var(--bg-surface)); }
+
+.taskbook .taskbook-year-day[data-closed]{
+
+    background:var(--bg-hover);
+    color:var(--text-muted);
+
+}
+
+.taskbook .taskbook-year-day[data-leave]{
+
+    border:2px dashed var(--text-default);
+
+}
+
+.taskbook .taskbook-year-day[data-today]{
+
+    outline:2px solid var(--year-hue);
+    outline-offset:1px;
+
+}
+
+.taskbook .taskbook-year-day[aria-pressed="true"]{
+
+    border:2px solid var(--text-default);
+    font-weight:600;
+
+}
+
+.taskbook .taskbook-year-day:focus-visible{
+
+    outline:2px solid var(--focus-ring-ink);
+    outline-offset:2px;
+
+}

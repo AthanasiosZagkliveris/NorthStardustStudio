@@ -114,7 +114,7 @@ export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "fi
     taskbook: [
         "Each person's tasks, leave and activities: the founders, then the staff of Infrastructure & Capability, then the partners in an activity's Team.",
         "Every task stands on the Calendar on its Due day, and every day of leave on its days. A task ticked Done on the Calendar is ticked here too.",
-        "Activities: the Opening Hours and the days and times each activity's hours fall on. The Log keeps each day that has passed, to edit."
+        "Activities: the Opening Hours and when each activity's hours fall. The Log keeps each passed day, to edit; the Overview shows the year."
     ]
 };
 
