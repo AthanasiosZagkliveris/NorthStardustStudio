@@ -4,7 +4,7 @@ import CardFrame from "../controls/CardFrame.tsx";
 import CardTitleRow from "../controls/CardTitleRow.tsx";
 import TickCell from "../controls/TickCell.tsx";
 import TickField from "../controls/TickField.tsx";
-import { FILL_OFF } from "../controls/fillOff.ts";
+import TimeCell from "../controls/TimeCell.tsx";
 import CardBody from "../interview/cards/CardBody.tsx";
 import MilestoneRows, { MilestoneValues } from "../interview/cards/MilestoneRows.tsx";
 import { BusinessAddButton } from "../interview/cards/BusinessCardFields.tsx";
@@ -24,11 +24,6 @@ import { dayWords, hoursFigure, hoursText } from "../../framework/engine/capabil
 import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
 
 const BUSINESS_SYSTEM = 3;
-
-/** A time of day cell ("HH:MM"), the Notes' and the Calendar's time cell. */
-function TimeCell({ value, ariaLabel, disabled, onChange }: { value: string; ariaLabel: string; disabled?: boolean; onChange: (time: string) => void }) {
-    return <input type="time" {...FILL_OFF} className="interview-input tick-cell-time" aria-label={ariaLabel} disabled={disabled} value={value} onChange={(event) => onChange(event.target.value)} />;
-}
 
 /** A From and To, side by side. */
 function TimeSpan({ what, from, to, onChange }: { what: string; from: string; to: string; onChange: (patch: { from?: string; to?: string }) => void }) {

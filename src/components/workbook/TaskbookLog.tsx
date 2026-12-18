@@ -1,13 +1,13 @@
 import { useState } from "react";
 
 import CardBody, { type CardPart } from "../interview/cards/CardBody.tsx";
-import { BusinessAddButton } from "../interview/cards/BusinessCardFields.tsx";
+import { BusinessAddButton, OptionalNote } from "../interview/cards/BusinessCardFields.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NumberCell from "../controls/NumberCell.tsx";
 import TextField from "../controls/TextField.tsx";
 import TickField from "../controls/TickField.tsx";
-import { FILL_OFF } from "../controls/fillOff.ts";
+import TimeCell from "../controls/TimeCell.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
 import { addDays } from "../../framework/engine/capability/activityPlacement.ts";
 import { dayWords, newLogRecord, recordsNewestFirst, type LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
@@ -16,10 +16,6 @@ import { dayWords, newLogRecord, recordsNewestFirst, type LogRecordValue } from 
 const SHOWN_DAYS = 14;
 const MORE_DAYS = 28;
 
-function TimeCell({ value, ariaLabel, onChange }: { value: string; ariaLabel: string; onChange: (time: string) => void }) {
-    return <input type="time" {...FILL_OFF} className="interview-input tick-cell-time" aria-label={ariaLabel} value={value} onChange={(event) => onChange(event.target.value)} />;
-}
-
 /** What a record is, before its name: a task's, a day of leave's, a session's and added work's word. */
 function recordWord(record: LogRecordValue): string {
     return record.kind === "task" ? "Task: " : record.kind === "leave" ? "Leave: " : record.kind === "session" ? "Session: " : "";
@@ -27,8 +23,8 @@ function recordWord(record: LogRecordValue): string {
 
 /**
  * A PERSON'S LOG (the Taskbook, T13; taskbookLog.ts): their records, newest day first, the last two weeks at first and four weeks more each time "Show
- * earlier" is pressed. A record of work keeps the hours worked, its start and end, Done and a note; a task's record its Done and a note; a day of leave its
- * note. "+ Add Record" takes unplanned work, on yesterday until its date is changed.
+ * earlier" is pressed. A record of work keeps the hours worked, its start and end, Done and its Notes; a task's record its Done and its Notes; a day of leave its
+ * Notes. "+ Add Record" takes unplanned work, on yesterday until its date is changed.
  */
 export default function PersonLog({ personId, personName, records, today, onChange }: {
     personId: string;
@@ -63,15 +59,24 @@ export default function PersonLog({ personId, personName, records, today, onChan
                 <span className="taskbook-record">
                     {record.kind === "added" && (
                         <>
-                            <TextField className="interview-input" value={record.name} onChange={(text) => set(record.id, { name: text })} ariaLabel={"Added work for " + personName + " name"} placeholder="What was done" list={false} />
+                            <TextField className="interview-input" value={record.name} onChange={(text) => set(record.id, { name: text })} ariaLabel={"Added work for " + personName + " name"} list={false} />
                             <DateCellInput ariaLabel={what + " date"} value={record.date} onChange={(date) => set(record.id, { date: date && date < today ? date : record.date })} />
                         </>
                     )}
                     {work && (
                         <>
-                            <NumberCell limits={NUMBER_LIMITS.hoursDay} className="taskbook-hours" aria-label={what + " hours worked"} title={record.planned ? "Planned " + record.planned : undefined} placeholder="0" value={record.hours} onChange={(event) => set(record.id, { hours: limitedNumberText(event.target.value, record.hours, NUMBER_LIMITS.hoursDay) })} />
-                            <TimeCell ariaLabel={what + " start"} value={record.start} onChange={(start) => set(record.id, { start })} />
-                            <TimeCell ariaLabel={what + " end"} value={record.end} onChange={(end) => set(record.id, { end })} />
+                            <label className="taskbook-day">
+                                <span className="taskbook-day-name">Hours</span>
+                                <NumberCell limits={NUMBER_LIMITS.hoursDay} className="taskbook-hours" aria-label={what + " hours worked"} title={record.planned ? "Planned " + record.planned : undefined} placeholder="0" value={record.hours} onChange={(event) => set(record.id, { hours: limitedNumberText(event.target.value, record.hours, NUMBER_LIMITS.hoursDay) })} />
+                            </label>
+                            <label className="taskbook-day">
+                                <span className="taskbook-day-name">Start</span>
+                                <TimeCell ariaLabel={what + " start"} value={record.start} onChange={(start) => set(record.id, { start })} />
+                            </label>
+                            <label className="taskbook-day">
+                                <span className="taskbook-day-name">End</span>
+                                <TimeCell ariaLabel={what + " end"} value={record.end} onChange={(end) => set(record.id, { end })} />
+                            </label>
                         </>
                     )}
                     {record.kind !== "leave" && (
@@ -79,13 +84,12 @@ export default function PersonLog({ personId, personName, records, today, onChan
                             <span>Done</span>
                         </TickField>
                     )}
-                    <TextField className="interview-input taskbook-note" value={record.note} onChange={(text) => set(record.id, { note: text })} ariaLabel={what + " note"} placeholder="Note" list={false} />
                     {record.kind === "added" && (
                         <TextLink aria-label={"Take away " + what} onClick={() => onChange(records.filter(entry => entry.id !== record.id))}>Take away</TextLink>
                     )}
                 </span>
             )
-        });
+        }, { shared: <OptionalNote key={record.id + ":notes"} label="Notes" ariaLabel={what + " notes"} value={record.note} onChange={(note) => set(record.id, { note })} /> });
     }
 
     return (
