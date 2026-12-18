@@ -100,7 +100,7 @@ In the founder's own Organisation: stop 5 adds "In the Beta, the documents open 
 The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of the app, the user could edit them while he is using the app, but he cannot download them or save the changes."
 
 - **Always there:** Lumen & Loom Studio and Quillfield Automation are on the Organisations screen of every device from the first visit, after the founder's own Organisation 1.
-- **Free to try:** every page of an example can be changed while TILES is open. The next time it opens, the example is back to its original.
+- **Free to try:** every page of an example can be changed while TILES is open. The next time it opens, the example is back to its original. That happens before the app draws, whatever page it opens on (`main.tsx`, `keepExampleOrganizations`). Until 2026-12-18 only the Organisations screen did it, so an app reopened on an example's page kept an older copy of it (owner's screenshot, 21:27 UTC+2: Lumen's workshops shown unticked and without SIC 85520).
 - **Kept inside the app:** an example has no Export, and its documents have no downloads. An example has no x: since it never fills the device and returns as it was, removing it would only take away the one finished plan to compare with.
 - **Looks like an example** (owner, 2026-12-09: "Should not be in editable cells (name or delete them). Should not have numbering order. After their name should have an example indication. Their style should be different to look like they are examples"): its name is plain text, muted, with no number, and "Example" stands after it; only the founder's own Organisations are numbered.
 
