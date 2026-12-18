@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,718 tests in 266 files.**
+**2,719 tests in 266 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,136 | 119 |
+| [Screens](#screens-every-test) | 1,137 | 119 |
 | [Business rules](#business-rules-every-test) | 1,092 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-119 files, 1,136 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,137 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -705,7 +705,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws at once, with no mark, once its code has arrived
   - the page's rails, bullets and arrows, are not shown while the mark is on the page
 
-### src/components/interview/editors/capability/ (23 files, 275 tests)
+### src/components/interview/editors/capability/ (23 files, 276 tests)
 
 #### activities.test.tsx (12)
 
@@ -725,7 +725,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not shown at all in an organisation with ONE founder, and he is still the responsible one
   - is unchanged with several founders (a Responsible dropdown)
 
-#### ActivityPeriodAndResources.test.tsx (19)
+#### ActivityPeriodAndResources.test.tsx (20)
 
 - **the period of an activity** (3)
   - Pre-Operational runs from Plan Start to the day before the Opening Date; Operational and Sales from the Opening Date; Production and Marketing from Plan Start
@@ -745,11 +745,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a new card from the picker and puts it in the row; a Staff card's cost stands under the Team; each card lists the activity it works on
 - **the cards on a Team link back** (1)
   - a founder's card lists the activities it works on, in its one Responsibilities list
-- **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (6)
+- **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (7)
   - asks each person of its Team for their hours beside their dropdown, for the card's period, and keeps them as typed
   - is a Routine at a Frequency, or a One-off from its Start date to its End date, its hours for that period (owner, 2026-12-18 09:18 UTC+2)
   - a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on
   - a Routine Starts with the Opening Date, the Plan Start or On a date (owner, 2026-12-18 10:27 UTC+2), and follows the Opening Date when it moves
+  - a One-off has no Completed tick: it is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2)
   - reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves
   - keeps only numbers when an activity is read
 

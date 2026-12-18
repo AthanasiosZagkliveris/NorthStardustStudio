@@ -277,6 +277,17 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         expect(asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [{ id: "x", timing: "one-off", startsOn: "plan", startDate: "2027-03-01", endDate: "2027-03-02" }] }] }).activities[0].activities[0].startsOn).toBeUndefined();
     });
 
+    it("a One-off has no Completed tick: it is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2)", () => {
+        const read = asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [
+            { id: "x", timing: "one-off", startDate: "2020-01-01", endDate: "2020-01-31", completed: false },
+            { id: "y", timing: "one-off", startDate: "2999-01-01", endDate: "2999-01-31", completed: true }
+        ] }] }).activities[0].activities;
+        expect(read.map(entry => entry.completed)).toEqual([true, false]);
+        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "one-off", frequency: "", startDate: "2999-01-01", endDate: "2999-01-31" })] }] }} />);
+        openTile("Operational", undefined, "Weave");
+        expect(screen.queryByLabelText("Activity 1 completed")).toBeNull();
+    });
+
     it("reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves", () => {
         const read = asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [
             { id: "x", name: "Old monthly", startDate: "2027-03-01", endDate: "", hours: { f1: "12" } },

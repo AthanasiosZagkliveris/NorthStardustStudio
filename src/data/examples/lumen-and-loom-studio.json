@@ -2923,7 +2923,7 @@
                       "professional-accountant"
                     ],
                     "responsibleId": "founder-z2jgpf8v",
-                    "completed": false,
+                    "completed": true,
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
@@ -2975,7 +2975,7 @@
                       "founder-z2jgpf8v"
                     ],
                     "responsibleId": "founder-z2jgpf8v",
-                    "completed": false,
+                    "completed": true,
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "resource-044hvqz1",
@@ -3795,7 +3795,7 @@
                     "founder-3aux8uyh"
                   ],
                   "responsibleId": "founder-3aux8uyh",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-nvfuu2km"
                   ],
@@ -3821,7 +3821,7 @@
                     "founder-3aux8uyh"
                   ],
                   "responsibleId": "founder-3aux8uyh",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-nvfuu2km"
                   ],
@@ -3853,7 +3853,7 @@
                     "founder-z2jgpf8v"
                   ],
                   "responsibleId": "founder-3aux8uyh",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-nvfuu2km"
                   ],
@@ -3921,7 +3921,7 @@
                     "founder-3aux8uyh"
                   ],
                   "responsibleId": "founder-z2jgpf8v",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-nvfuu2km"
                   ],
@@ -4076,7 +4076,7 @@
                     "founder-3aux8uyh"
                   ],
                   "responsibleId": "founder-3aux8uyh",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-8e935f0e"
                   ],
@@ -4104,7 +4104,7 @@
                     "founder-3aux8uyh"
                   ],
                   "responsibleId": "founder-z2jgpf8v",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-nvfuu2km"
                   ],
@@ -4272,7 +4272,7 @@
                     "founder-3aux8uyh"
                   ],
                   "responsibleId": "founder-z2jgpf8v",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-nvfuu2km",
                     "offering-8e935f0e"

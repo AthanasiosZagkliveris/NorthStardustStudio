@@ -1018,6 +1018,11 @@ function offeringIdsOf(entry: Record<string, unknown>): string[] {
  * An activity's Routine or One-off, Frequency and dates as saved. A card saved before Routine and One-off is a one-off when it has an End date, else a monthly
  * routine (its hours were a month); a routine has no End date, and a one-off without one ends the day it starts.
  */
+/** Whether a one-off's End date has passed (today is not past). */
+function oneOffEnded(endDate: string): boolean {
+    return endDate !== "" && endDate < todayIsoDate();
+}
+
 function activityTimingOf(activity: Record<string, unknown>): Pick<BusinessActivityValue, "timing" | "frequency" | "startDate" | "endDate"> {
     const startDate = isoDateText(activity.startDate);
     const endDate = isoDateText(activity.endDate);
@@ -1050,7 +1055,9 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
             : [asText(activity.performerId)].filter(id => id.length > 0),
         responsibleId: asText(activity.responsibleId),
         ...(activity.responsibleOff === true ? { responsibleOff: true } : {}),
-        completed: activity.completed === true,
+        // (A one-off is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2: "activity cards with End date, do not need to have completed
+        // field. After the end date, that card moves to the completed tile"); a routine by its Completed tick, with the day it Ended on.)
+        completed: activityTimingOf(activity).timing === "one-off" ? oneOffEnded(activityTimingOf(activity).endDate) : activity.completed === true,
         offeringIds: offeringIdsOf(activity),
         type: BUSINESS_PREOPERATIONAL_TYPES.some(entry => entry.id === asText(activity.type)) ? asText(activity.type) : "",
         madeBy: asText(activity.madeBy),

@@ -536,7 +536,7 @@ export function useCapabilitySections(earlier: Earlier) {
                         />
                     </> }]} />
                 )}
-                {!(activity.timing === "routine" && activity.startsOn) && cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off", "", false, activity.timing === "one-off")}
+                {!(activity.timing === "routine" && activity.startsOn) && cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off" || activity.completed, "", false, activity.timing === "one-off")}
 
                 {/* The period its group runs in, and what is wrong where the dates leave it. */}
                 {(() => {
@@ -664,16 +664,31 @@ export function useCapabilitySections(earlier: Earlier) {
 
                 {/* Done, at the very end (the one card order: fields,
                     Description, links, then the card's state), on the left with the other ticks. */}
-                <TickField className="business-capability-done" aria-label={"Activity " + number + " completed"} disabled={disabled} checked={activity.completed} onChange={(event) => {
-                            const completed = event.target.checked;
-                            // (A routine Completed ends on a day: today, or its Start date where that is later; unticked, it runs on.)
-                            const today = todayIsoDate();
-                            onActivity(activity.timing === "routine"
-                                ? { completed, endDate: completed ? (activity.startDate > today ? activity.startDate : today) : "" }
-                                : { completed });
-                        }}>
-                    <span>Completed</span>
-                </TickField>
+                {/* A one-off has no Completed tick (owner, 2026-12-18 10:37 UTC+2: "activity cards with End date, do not need to have completed field. After
+                    the end date, that card moves to the completed tile, and the only editable part would be the end date"): it is Completed once its End date
+                    has passed, and its End date, here outside the frozen fields, is the one thing that can still change. A routine keeps its tick. */}
+                {activity.timing === "one-off" ? (activity.completed && (
+                    <CardBody className="business-capability-ended" parts={[{ field: "End date", side: true, by: "business", control: <>
+                        <DateCellInput
+                            ariaLabel={"Activity " + number + " end date"}
+                            disabled={disabled}
+                            min={activity.startDate || undefined}
+                            value={activity.endDate}
+                            onChange={(endDate) => onActivity({ endDate })}
+                        />
+                    </> }]} />
+                )) : (
+                    <TickField className="business-capability-done" aria-label={"Activity " + number + " completed"} disabled={disabled} checked={activity.completed} onChange={(event) => {
+                                const completed = event.target.checked;
+                                // (A routine Completed ends on a day: today, or its Start date where that is later; unticked, it runs on.)
+                                const today = todayIsoDate();
+                                onActivity(activity.timing === "routine"
+                                    ? { completed, endDate: completed ? (activity.startDate > today ? activity.startDate : today) : "" }
+                                    : { completed });
+                            }}>
+                        <span>Completed</span>
+                    </TickField>
+                )}
 
                 {/* ENDED ON (owner, 2026-12-18 09:59 UTC+2: "Next to the completed add a date input. So that way the user can set when it ends."): a routine
                     Completed comes round up to this day. A one-off has its End date above. */}
