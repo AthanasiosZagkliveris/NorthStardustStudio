@@ -15,23 +15,59 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import NumberedListInput from "../../fields/NumberedListInput.tsx";
 import { writtenInNames, writtenInRows } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { CATEGORY_OTHER, SUBSECTIONS } from "./shared.tsx";
+import NumberCell from "../../../controls/NumberCell.tsx";
+import TextLink from "../../fields/TextLink.tsx";
+import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
+import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerBusinessCapability.ts";
+import { SESSION_UNITS, createDelivery, sessionMiddle, type DeliveryValue } from "../../../../framework/engine/DemandCapacity.ts";
+import { KIND_WORDS, SCHEME_EDITIONS, fittingCodes, kindFitsCodes, offeringKindOf, offeringOrder } from "../../../../framework/engine/legal/OfferingActivities.ts";
+import { schemeKeyOf } from "../../../../framework/engine/ActivityClassification.ts";
+import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
+import { raisedFewest } from "../../../../framework/engine/financial/sessionMinimum.ts";
+
+/** The countries that measure the road in miles: the rest in km (Travels up to). */
+const MILES_COUNTRIES: readonly string[] = ["GB", "US"];
+
+/** The "i" of a class's or event's facts (Questions 16, Classes & events; owner, 2026-12-18 14:36 and 14:49 UTC+2). */
+const CLASS_HELP = {
+    kind: ["Class: one session, often weekly. Workshop: a longer session that makes or learns one thing. Event: a one-off gathering. Course: a set of sessions booked together."],
+    fewest: ["The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it."],
+    usual: ["The number the plan counts on. Left empty, it is the middle of the fewest and the most."],
+    most: ["How many fit in. No law sets a number of people per m² for a class: the limit is the room's, from your fire risk assessment or the venue's stated capacity, and the equipment (one loom each)."]
+};
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 
 /** `read`: the Segment's functional needs, and each Offering's context and answers as the cards show them (the Value Proposition reads them too). */
 export function offeringCard(scope: FoundationCardScope, offering: BusinessOfferingValue, index: number, read: { needs: ReturnType<typeof businessSegmentFunctionalItems>; offeringContext: (offering: BusinessOfferingValue) => OfferingContext; offeringAnswers: readonly OfferingAnswers[] }): ReactNode {
 
-    const { card, description, disabled, groupFold, labelled, remove, segment, segmentIndex, segmentPath, updateSegment } = scope;
+    const { card, description, disabled, groupFold, identity, labelled, offeringFacts, remove, segment, segmentIndex, segmentPath, updateSegment } = scope;
     const { needs, offeringContext, offeringAnswers } = read;
+    const country = offeringFacts?.legalEntity?.organisation.country ?? identity?.country ?? "";
+    const activities = offeringFacts?.legalEntity?.organisation.activities ?? [];
+    const codes = offeringFacts?.legalEntity ? activities.map(activity => activity.code) : identity?.activityCodes ?? [];
+    // (THE TYPES IN THE ORDER THE IDENTITY GIVES (G3, 2026-12-18): those the activity codes fit first; where only one fits, it is the start, saved with the first change.)
+    const order = offeringOrder(country, codes, offeringContext(offering).frame);
+    const typeStart = offering.category === "" ? order.typeStart ?? "" : "";
 
     const change = (
         patch: Partial<BusinessOfferingValue>
     ) => updateSegment(segmentIndex, {
         offerings: segment.offerings.map(
             (candidate, position) => position === index
-                ? { ...candidate, ...patch }
+                ? { ...candidate, ...(typeStart && patch.category === undefined ? { category: typeStart } : {}), ...patch }
                 : candidate
         )
     });
+
+    // (A CLASS'S OR EVENT'S FACTS ARE KEPT ON ITS DELIVERY CARD (Capacity & Delivery reads them: the hours, the sessions a month, the equipment), asked here.)
+    const capability = offeringFacts?.capability !== undefined ? asBusinessCapabilityValue(offeringFacts.capability) : null;
+    const delivery: DeliveryValue = capability?.delivery[offering.id] ?? createDelivery();
+    const changeDelivery = (patch: Partial<DeliveryValue>) => {
+        if (capability && offeringFacts?.onChangeCapability) {
+            offeringFacts.onChangeCapability({ ...capability, delivery: { ...capability.delivery, [offering.id]: { ...delivery, ...patch } } });
+        }
+    };
+    const least = offeringFacts?.sessionMinimums?.[offering.id];
 
     return card(
         {
@@ -57,15 +93,18 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 <OptionPicker
                     label={segmentPath + ", Offering " + (index + 1) + " type"}
                     hug
-                    options={offering.category === CATEGORY_OTHER ? [...BUSINESS_OFFERING_CATEGORIES, CATEGORY_OTHER] : [...BUSINESS_OFFERING_CATEGORIES]}
+                    options={offering.category === CATEGORY_OTHER ? [...order.types, CATEGORY_OTHER] : order.types.filter(type => (BUSINESS_OFFERING_CATEGORIES as readonly string[]).includes(type))}
                     disabled={disabled}
-                    value={offering.category}
-                    onChange={(next) => change({
-                        category: next,
-                        categoryOther: next === CATEGORY_OTHER
-                            ? offering.categoryOther
-                            : ""
-                    })}
+                    value={offering.category || typeStart}
+                    onChange={(next) => {
+                        // (A Type chosen again settles what was read from before 2026-12-18: the Hybrid's and the food's Review items go.)
+                        const { wasHybrid: _hybrid, wasFood: _food, ...rest } = offering;
+                        updateSegment(segmentIndex, {
+                            offerings: segment.offerings.map((candidate, position) => position === index
+                                ? { ...rest, category: next, categoryOther: next === CATEGORY_OTHER ? offering.categoryOther : "" }
+                                : candidate)
+                        });
+                    }}
                 />
             ),
             actions: segment.offerings.length > 1 &&
@@ -119,6 +158,83 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 );
                 const shown = offeringAnswers[index];
                 const whose = segmentPath + ", Offering " + (index + 1);
+                const name = offering.name.trim() || "This Offering";
+                // (THE OFFERING AGAINST THE ACTIVITY CODES (G8; owner, 2026-12-18 14:49 UTC+2: "detect and require changes"): where none of the Organisation's codes covers
+                // its Type or group, a warning with the codes that would, and a button that adds the one chosen; the Offering counts incomplete until then.)
+                const type = offering.category || typeStart;
+                const kind = offeringKindOf(type, shown.o1?.[0]);
+                const fits = kindFitsCodes(country, codes, type, shown.o1?.[0]);
+                const offered = kind && !fits ? fittingCodes(country, kind, codes) : [];
+                const company = COMPANY_FORM.test(offeringFacts?.legalEntity?.organisation.legalForm ?? "");
+                const addCode = (code: string) => {
+                    const legal = offeringFacts?.legalEntity;
+                    if (legal && offeringFacts?.onChangeLegalEntity && activities.length < 4) {
+                        offeringFacts.onChangeLegalEntity({ ...legal, organisation: { ...legal.organisation, activities: [...activities, { code, edition: SCHEME_EDITIONS[schemeKeyOf(country)] }] } });
+                    }
+                };
+                const activityBand = kind && !fits && (
+                    <CardBody key="activities" parts={[{ pair: true, fullList: true, field: "Your activities", control: <>
+                        <p className="business-foundation-tick-note business-segment-settled" role="alert">
+                            {name + " is " + KIND_WORDS[kind].is + ", and your activities have no " + KIND_WORDS[kind].code + " code. Add one that covers it."
+                                + (country === "GB" && company ? " Companies House takes the change with your next confirmation statement." : "")}
+                        </p>
+                        {activities.length >= 4
+                            ? <p className="business-foundation-tick-note">{"Your Organisation has four activities, the most it can have: replace one "}{offeringFacts?.onOpenLegalEntity ? <TextLink onClick={() => offeringFacts.onOpenLegalEntity?.()}>on the Organisation card</TextLink> : "on the Organisation card"}.</p>
+                            : (
+                                <ul className="business-foundation-tick-note">
+                                    {offered.map(entry => (
+                                        <li key={entry.code}>
+                                            <TextLink disabled={disabled || !offeringFacts?.onChangeLegalEntity} onClick={() => addCode(entry.code)}>{"Add " + entry.code + " " + entry.title}</TextLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                    </> }]} />
+                );
+                // (CLASSES & EVENTS (G2; owner, 2026-12-18 14:36 and 14:49 UTC+2): what kind it is, the fewest (never under what covers a session's costs), the usual
+                // (the middle of the two where empty), the most, and how long one lasts.)
+                const number = (label: string, key: "sessionLeast" | "sessionUsual" | "perSession" | "sessionHours", info: readonly string[] | undefined, placeholder: string, value: string, onBlur?: () => void) => (
+                    <CardBody key={key} parts={[{ field: label, ...(info ? { info: [...info] } : {}), side: true, by: "business", control: <>
+                        <NumberCell
+                            limits={key === "sessionHours" ? NUMBER_LIMITS.unitHours : NUMBER_LIMITS.atOnce}
+                            className="delivery-number"
+                            aria-label={whose + " " + label.toLowerCase()}
+                            placeholder={placeholder}
+                            disabled={disabled || !offeringFacts?.onChangeCapability}
+                            value={value}
+                            onChange={(event) => changeDelivery({ [key]: limitedNumberText(event.target.value, delivery[key], key === "sessionHours" ? NUMBER_LIMITS.unitHours : NUMBER_LIMITS.atOnce) })}
+                            onBlur={onBlur}
+                        />
+                    </> }]} />
+                );
+                const fewestShown = raisedFewest(delivery.sessionLeast, least);
+                const middle = sessionMiddle({ ...delivery, sessionLeast: fewestShown });
+                const classBands = type === "Service" && shown.o1?.[0] === "classes" ? [
+                    <CardBody key="kind" parts={[{ pair: true, fullList: true, field: "What kind is it?", info: CLASS_HELP.kind, control: <>
+                        <FittingRadioChoice label={whose + " what kind is it?"} group={offering.id + "-kind"} disabled={disabled || !offeringFacts?.onChangeCapability}
+                            value={delivery.unit} onChange={(next) => changeDelivery({ unit: next })} options={SESSION_UNITS.map(entry => ({ id: entry.id, label: entry.label }))} />
+                    </> }]} />,
+                    number("Fewest participants", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "Today that is " + least + ", from Cost of each Offering."] : CLASS_HELP.fewest, "e.g. 4", fewestShown,
+                        () => fewestShown !== delivery.sessionLeast && changeDelivery({ sessionLeast: fewestShown })),
+                    number("Usual participants", "sessionUsual", CLASS_HELP.usual, middle !== null ? String(middle) : "e.g. 5", delivery.sessionUsual),
+                    number("Most participants", "perSession", CLASS_HELP.most, "e.g. 8", delivery.perSession),
+                    number("Duration (hr)", "sessionHours", undefined, "e.g. 4", delivery.sessionHours)
+                ] : [];
+                // (TRAVELS UP TO (G4): a Service given at their home or site (O10), how far you go, in miles or km by the country.)
+                const miles = MILES_COUNTRIES.includes(country);
+                const travelBand = type === "Service" && (shown.o10 ?? []).includes("home") && (
+                    <CardBody key="travels" parts={[{ field: "Travels up to (" + (miles ? "miles" : "km") + ")", side: true, by: "business", control: <>
+                        <NumberCell
+                            limits={NUMBER_LIMITS.atOnce}
+                            className="delivery-number"
+                            aria-label={whose + " travels up to, in " + (miles ? "miles" : "km")}
+                            placeholder="e.g. 25"
+                            disabled={disabled}
+                            value={offering.travelsUpTo ?? ""}
+                            onChange={(event) => change({ travelsUpTo: limitedNumberText(event.target.value, offering.travelsUpTo ?? "", NUMBER_LIMITS.atOnce) })}
+                        />
+                    </> }]} />
+                );
                 // Only the question answered is saved; the others keep following their starts (owner, 2026-11-08).
                 const write = (id: OfferingQuestionId, next: string[]) => change({ questions: { ...(offering.questions ?? {}), [id]: offeringChoose(id, shown[id] ?? [], next) } as OfferingAnswers });
                 const ask = (id: OfferingQuestionId) => {
@@ -161,14 +277,16 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     const asked = (OFFERING_BOX_QUESTIONS[part.id] ?? []).filter(id => offeringAsks(id, context, shown));
                     return {
                         ...part,
-                        questions: [...(part.id === "benefit" ? [<Fragment key="needs">{needsBand}</Fragment>] : []), ...asked.map(id => {
+                        questions: [...(part.id === "benefit" ? [<Fragment key="needs">{needsBand}</Fragment>] : []), ...(part.id === "function" && activityBand ? [activityBand] : []), ...asked.flatMap(id => {
                             // (Under O6: where the customers are and how they receive it do not fit; owner, 2026-11-17.)
                             const reach = id === "o6" ? offeringReachNote(shown, context) : null;
-                            return reach ? <Fragment key={id}>{ask(id)}<p className="business-foundation-tick-note business-segment-settled" role="note">{reach}</p></Fragment> : ask(id);
+                            const band = reach ? <Fragment key={id}>{ask(id)}<p className="business-foundation-tick-note business-segment-settled" role="note">{reach}</p></Fragment> : ask(id);
+                            // (A class's facts after its group; how far you travel after what they give you.)
+                            return id === "o1" ? [band, ...classBands] : id === "o10" && travelBand ? [band, travelBand] : [band];
                         })],
                         note: true,
                         level: 4,
-                        weight: 2 + (asked.length + (part.id === "benefit" ? 1 : 0)) * 4
+                        weight: 2 + (asked.length + (part.id === "benefit" ? 1 : 0) + (part.id === "function" ? classBands.length + (activityBand ? 1 : 0) : 0)) * 4
                     };
                 });
                 // Two sections, as the Profile's (owner, 2026-11-09): Description (Function, Customer Benefit, Content & Scope) and Terms & Service (Purchase & Delivery,

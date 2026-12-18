@@ -10,11 +10,12 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 
 **What the card is.** An Offering belongs to its Segment, as a Profile does. Sections 2 to 5 read it by id and never copy it (the page specifications' README, point 1). The card has these parts, in order:
 - **The head:** the number, the name cell and the one x (built).
-- **The Type** (built): Product, Service or Hybrid. No "Other" (owner, 2026-11-04; built 2026-11-08: a saved "Other" still shows until it is changed). An Offering with no Type is an open item on the Review ("[Offering]: Type: not chosen yet.", 2026-11-09), as Infrastructure & Capability reads it (Questions 2, 11.7).
+- **The Type** (built; since 2026-12-18, owner, "Build it" on the Offering description proposal): **Physical product, Digital product or Service**. Hybrid is gone: a product and a service sold together are two Offerings, one for each part. A category splits into groups only where the groups carry different facts on this card (owner, 2026-12-18 14:17 UTC+2), so the two products have no groups and a Service asks O1, its group. The Types are ordered by the Organisation's activity codes (`offeringOrder`, `OfferingActivities.ts`) and the one that fits alone starts; none is hidden. No "Other" (owner, 2026-11-04; built 2026-11-08: a saved "Other" still shows until it is changed). An Offering with no Type is an open item on the Review ("[Offering]: Type: not chosen yet.", 2026-11-09), as Infrastructure & Capability reads it (Questions 2, 11.7).
+  - *Saved answers, read once (`offeringTypeRead`, `businessFoundation/offeringTypes.ts`):* a Product takes the Type of its old form (A physical item, Physical product; A digital file, An app / online tool or Online access, Digital product; no form, Physical product); a Hybrid takes the Type of its form (no form, Service) and the Review asks, as a second look, to add an Offering for the other part; the old Service forms become groups (A live online session, Classes & events; An in-person service and An ongoing service, Appointments & ongoing services; Project work, Projects). A competitor's K1 "Product" reads Physical product and "Hybrid" is cleared (Questions 14).
 - **Functional Needs Addressed** (built; since 2026-11-08 the first band of the Customer Benefit box, owner, P6): ticks of the Segment's Profiles' functional needs. **Built 2026-11-07** (owner: "Update the app"): one tick list, the Profiles' numbered functional items, ticked by each item's id (the same words on two Profiles are one tick, holding both ids), so editing an item's words keeps the tick; a tick saved as words is read as the item's id (`businessSegmentFunctionalItems`, `AnswerBusinessFoundation.ts`); the export and the Customer Engagement page match by id. The functional categories (L17) are read from the Profile, not ticked again here. O13 is retired (it was never built).
   - *A Segment with an end user (Questions 13, 2.4; owner, 2026-11-08):* the functional tasks are the end user's there, kept on the Profile with the same ids, so the ticks are unchanged; O8 reads the worries (E3), which are the buyer's.
 - **The six boxes, in two sections** (owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments"; built the same day; the two sections, owner, 2026-11-09): **Description** holds Function, Customer Benefit and Content & Scope; **Terms & Service** holds Purchase & Delivery and Requirements & Conditions (Support & Communication until 2026-12-17). Each section is a band with its title and its fold, the shared double rule between the two, as the Profile's sections (Questions 13). Each box is a band with its title and "i", then its questions, one band each, then an optional **Notes** (`OptionalNote`) for what no question says; the Notes open when they hold text. The two separate boxes of questions of earlier on 2026-11-07 are gone. The box's prompt is its "i".
-  - **Function:** O1. Notes: what it is, by name (the Business Plan reads it).
+  - **Function:** the activities check (section "Offerings against the activity codes" below), O1 (a Service), then for Classes & events its four facts; O24 (a Physical product). Notes: what it is, by name (the Business Plan reads it).
   - **Customer Benefit:** the Functional Needs Addressed, then O8, then O4 (owner, 2026-11-08, P6: what it answers before what it does best). Notes: the benefit in the customers' words (the Business Plan reads it).
   - **Content & Scope:** O14. Notes: counts, inclusions and limits.
   - **Purchase & Delivery:** O2 (owner, 2026-11-08, P7: whether it can be bought today opens the purchase); O3; O3b, "When do they pay?", a band of its own straight after O3's (owner, 2026-11-09: one question per band); O6, then its follow-ups O20 to O22 where asked (owner, 2026-11-15 16:26); then O15 (built; owner, 2026-11-18 00:46, the review's second batch, 1.7: how long until they have it starts from how it reaches them, so it comes after them; O15's "i" points above). Notes: packaging, the steps and what comes with it (a guarantee, repairs, training: O17 retired 2026-12-17).
@@ -36,26 +37,56 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 
 **What the Offering shapes later.** O3 is the one place that says how customers pay over time; O6 proposes Customer Engagement's channels, as the Segment's Support & Communication does at Support & Follow Up; O1 and the Type decide the goods options of Sections 2 and 3 (Questions 2, 11.7).
 
+## Contents
+
+- [Box. Function](#box-function)
+- [Box. Customer Benefit](#box-customer-benefit)
+- [Box. Content & Scope](#box-content--scope)
+- [Box. Purchase & Delivery](#box-purchase--delivery)
+- [Support & Communication (the Segment's, once in the Offerings dialog)](#support--communication-the-segments-once-in-the-offerings-dialog)
+- [Box. Requirements & Conditions](#box-requirements--conditions)
+- [What changes when an answer above changes](#what-changes-when-an-answer-above-changes)
+- [Decided, and still to decide](#decided-and-still-to-decide)
+- [The minimum ages to buy (O12): the design and its reasons](#the-minimum-ages-to-buy-o12-the-design-and-its-reasons)
+
 ## Box. Function
 
-### O1. What form does it take?
+### O1. What kind of service?
+
+*Until 2026-12-18 "What form does it take?", asked of every Type with eight forms. The products' forms are their Types now; a Service keeps three groups (owner, 2026-12-18: the Offering description proposal, "Build it").*
 
 - **Control:** one choice (a radio).
-- **Asked when:** the Type is chosen. The options follow the Type. For a Hybrid, the card says: make one Offering for each form, or choose the main one.
-- **Options:**
-  - Product: A physical item; A digital file; An app / online tool; Online access
-  - Service: A live online session; An in-person service; Project work; An ongoing service
-  - Hybrid: the eight above
-  - No "Other" Type (owner, 2026-11-04; built 2026-11-08). O1 is not asked for a saved "Other".
-- **The "i" says:**
-  - It refines the Type. For a Hybrid, make one Offering for each form, or choose the main one.
-  - Online access: a membership area, a course platform or a subscription library.
+- **Asked when:** the Type is Service.
+- **Options:** Classes & events (`classes`); Projects (`projects`); Appointments & ongoing services (`appointments`). Ordered by the activity codes and the Segment's frame (a business Segment: Projects first; people: Classes & events first); the one group the codes name starts, saved with the first change.
+- **The "i" says:** Classes & events: a class, workshop, event or course, for a group of people at a set time. Projects: work made for one client, such as a design, a build or an audit. Appointments & ongoing services: one person or business at a time, booked or every month, such as a treatment, a visit or a retainer. A product and a service sold together: make one Offering for each.
+- **The form the readers see (`offeringFormOf`):** a Physical product reads `physical`, a Digital product `digital`, a Service its group; the card's starts and filters below read it.
 - **Connections:**
-  - *Comes from:* the Type.
-  - *Read by (built, 2026-11-07):* O6's starting value; the Value Proposition draft (Questions 15).
-  - *Read by (built, 2026-11-09, with the Type):* Sections 2 and 3 (Questions 2, 11.7): while no Offering has a physical item (a Service, or a form with none: A digital file, An app / online tool, Online access, A live online session, Project work, An ongoing service), Customer Engagement hides the Physical Delivery and Retail & Wholesale channels where the Segment has none (their tiles and the Channel list; `channelCategoryHidden`), and Infrastructure & Capability the Offering's Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group where they hold no card; hidden, not deleted (`noPhysicalOffering`, EffectiveAnswers.ts). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
-  - *Read by (built):* the Booking / Registration Page at Purchase for a live online or in-person session; the ways the Offering can be tried first, Box 4, 3 and D1 (`segmentTrials`, Questions 17). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
-- **Every list O1 filters shows everything until every Offering has its form** (built; owner, 2026-11-18 00:46, the review's second batch, 1.5): the marketplaces (7a) and D1's ways to try it first (`segmentForms`, `segmentTrials`); an Offering with no form yet counts every way.
+  - *Read by:* O6's ways and its start (physical: Posted / shipped; digital: Sent automatically online; Projects: Sent by you online; Classes & events and Appointments: In a live online session or In person); O3's start (Projects: A project or contract; Classes & events and Appointments: Per session / per hour; products: One purchase); O15's start (digital: Straight away); O10's order (Appointments: Access to their home or site first; Classes & events: Their time or attendance first).
+  - *Read by:* Sections 2 and 3 (Questions 2, 11.7): while no Offering is a Physical product, Customer Engagement hides the Physical Delivery and Retail & Wholesale channels where the Segment has none, and Infrastructure & Capability the Offering's Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group where they hold no card; hidden, not deleted (`noPhysicalOffering`). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
+  - *Read by:* the Booking / Registration Page at Purchase for Classes & events, and for Appointments paid per session; the ways the Offering can be tried first (`segmentTrials`, Questions 17): a Physical product, a free sample and a catalogue (a demo too for a business Segment); a Digital product, a free trial and a demo; Projects, a demo; Classes & events and Appointments, a taster session; the marketplaces (Fiverr, Upwork for a Service); the units of Revenue & Pricing (Classes & events: Participant or Session; Appointments: Session or Participant; Projects: Project).
+- **Every list O1 filters shows everything until every Offering has its Type** (built; owner, 2026-11-18 00:46): the marketplaces and D1's ways to try it first; an Offering with no Type yet counts every way.
+
+### Classes & events: what kind, participants and duration
+
+*Owner, 2026-12-18 14:36 and 14:49 UTC+2. Asked after O1 when the group is Classes & events. Saved on the Offering's Capacity & Delivery record (`delivery.unit`, `sessionLeast`, `sessionUsual`, `perSession`, `sessionHours`), which the Delivery card reads; edited only here.*
+
+- **What kind is it?** (one choice, DV14 until 2026-12-18): Class, Workshop, Event, Course. "i": Class: one session, often weekly. Workshop: a longer session that makes or learns one thing. Event: a one-off gathering. Course: a set of sessions booked together. A course's sessions are not asked (owner, 2026-12-18 14:52 UTC+2).
+- **Fewest participants** (DV15): never lower than the number whose places cover one session's costs: `fewestToCover` = one session's running costs ÷ (the price less the cost of each place), from Cost of each Offering (`sessionMinimum.ts`, `SessionMinimumService.ts`). A lower number typed is raised to it when the field is left, and it rises with the costs, as a price is floored at its full cost. "i": The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it. Today that is N, from Cost of each Offering.
+- **Usual participants** (DV16): the number the plan counts on. Left empty, it is the middle of the fewest and the most (`sessionMiddle`), shown as the box's placeholder; later the Taskbook's Log can tell it.
+- **Most participants** (DV6): typed. "i": How many fit in. No law sets a number of people per m² for a class: the limit is the room's, from your fire risk assessment or the venue's stated capacity, and the equipment (one loom each).
+- **Duration (hr)**: the length of one session.
+- **The Delivery card** shows one line, "Workshop: 4 to 8 people, usually 5, 4 hours.", with "Change it on the Offering card" linking here (Questions 19).
+
+### Travels up to (miles or km)
+
+- **Asked when:** a Service whose O10 ticks Access to their home or site; after O10 (owner, 2026-12-18). Miles in the UK and the US, km elsewhere. One number, saved on the Offering (`travelsUpTo`).
+
+### Offerings against the activity codes
+
+*Owner, 2026-12-18 14:49 UTC+2: "Make a mechanism to detect and require changes when an offering does not match the existing activities."*
+
+- **Detects:** each Type or group has the activity code families it fits (`KIND_CODES`, `OfferingActivities.ts`: UK SIC 2007 and NACE by division, NAICS, ANZSIC, NZ BIC); an Offering whose kind none of the Organisation's codes fits gets, first in its Function box, a warning naming the codes that fit (for Classes & events in the UK, SIC 85520 Cultural education first) with a button for each that adds it to the Organisation's activities (at most four; a UK company is told to add it to Companies House on its next confirmation statement). No code at all, or a code the tables do not know, is not flagged.
+- **Required:** until fixed, the Review keeps an open item: "[Offering] is a class or event, and your activities have no education or events code: add one on its Offering card." (`offeringItems`, `ReviewItems.ts`).
 
 ## Box. Customer Benefit
 
@@ -314,11 +345,11 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 ### O24. Is it any of these?
 
 - **Box:** Function, after O1 (built 2026-11-19; Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: only the questions no earlier answer settles).
-- **Asked when:** a Product or a Hybrid that is a physical item, and only where the activity code does not say what it is (`productKindsFromCode`, `LegalFacts.ts`).
+- **Asked when:** a Physical product, and only where the activity code does not say what it is (`productKindsFromCode`, `LegalFacts.ts`).
 - **Control:** ticks; None of these stands alone.
-- **Options:** Food or drink / Toys / Electrical or electronic / Cosmetics / Protective equipment / None of these.
-- **"i":** each has rules of its own before it is sold; food or drink is registered with the local council; the others carry a safety marking such as UKCA or CE.
-- **Feeds:** the Review's food business registration (GB20) and UKCA or CE marking (GB16) suggestions (Questions 10).
+- **Options:** Toys / Electrical or electronic / Cosmetics / Protective equipment / None of these. Food or drink left on 2026-12-18 (owner, "remove food and drinks"): Tiles does not cover food (Questions 4); a saved tick is dropped and the Review says, as a second look, that its rules and its waste are left out of the plan.
+- **"i":** each has rules of its own before it is sold and carries a safety marking such as UKCA or CE.
+- **Feeds:** the Review's UKCA or CE marking (GB16) suggestion (Questions 10).
 
 ## Box. Requirements & Conditions
 
@@ -327,7 +358,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 *"A minimum commitment / term" and "Payment upfront" left the list (owner, 2026-11-07: "fix and optimise the cards, avoid overlapping and repetition"): they are payment terms (O3, Purchase & Delivery). Six options remain.*
 
 - **Control:** ticks, as many as apply.
-- **Asked when:** the Type is Service or Hybrid.
+- **Asked when:** the Type is Service.
 - **Options:** the list L11 (Research 3, 5.2):
   - Access to their systems or information
   - A clear brief
@@ -337,7 +368,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
   - Access to their home or site (`home`; added 2026-11-08, the options-and-wording research)
   - Their time or attendance (`attendance`; added 2026-11-08)
   - ("To meet certain conditions" left on 2026-11-07, owner, 2026-11-07: "Approve Decisions 2, 3, and 4 as proposed, and for Decision 1, approve Q1–Q6 with two targeted adjustments": the conditions of sale are O18.)
-- **Order from O1 (2026-11-09; an order, never a lock):** An in-person service puts Access to their home or site first; A live online session, Their time or attendance (`offeringOptionsWith`).
+- **Order from O1 (2026-11-09, groups since 2026-12-18; an order, never a lock):** Appointments & ongoing services puts Access to their home or site first; Classes & events, Their time or attendance (`offeringOptionsWith`). Access to their home or site asks Travels up to.
 - **The "i" says:**
   - What you need from them before or during the work. The details go in the Notes.
   - A place to work: a desk or a room for you to use. Access to their home or site: the work is done there, such as a repair or a fitting.
@@ -403,7 +434,7 @@ The answer is already in the app: the Organisation's business activities (Questi
 
 ## What changes when an answer above changes
 
-- A change of the Type changes O1's options. An O1 answer no longer offered is removed on the next choice, and O10 is no longer asked of a Product.
+- A change of the Type asks or drops O1 (a Service only). An O1 answer no longer offered is removed on the next choice, and O10 is no longer asked of a Product.
 - A change of O1 changes only O6's starting value, never an O6 already chosen.
 - A change of a Profile's E3 changes O8's options. A worry no longer ticked on any Profile is removed from O8 on the next choice.
 - A change of an activity, an age or the country changes O12's derived Review item at once (proposed).

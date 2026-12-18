@@ -37,7 +37,7 @@ import { offeringStartsById } from "../../../../framework/engine/answers/Effecti
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
-import { HOLD_UPS, SESSION_UNITS, customersPerSession, needQuantity, sessionUnitWord, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
+import { HOLD_UPS, customersPerSession, needQuantity, sessionFactsLine, sessionUnitWord, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
 import { PLANNING_CEILING, offeringLimits } from "../../../../framework/engine/DemandCapacity.ts";
 import { effectiveProfileAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
@@ -49,7 +49,12 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { formatMoney, globalSettings, legalEntity, capability, collapsed, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    /** The path that opens an Offering's card on Foundation & Engagement: the Offering, then its Segment. */
+    function offeringPath(offeringId: string): string[] {
+        const segment = businessFoundationSegments(foundation).find(entry => entry.offerings.some(offering => offering.id === offeringId));
+        return segment ? [offeringId, segment.id] : [offeringId];
+    }
 
     /* LC1, THE SKILLS THE BUSINESS STILL NEEDS (owner, 2026-11-16 20:39), as every reader sees them; the Legal Entity's Gaps and Cover are read into the answer
        once, the first time the page can write (skillsOf: Gaps as Other rows, one a sentence; Cover as the Notes). */
@@ -1193,20 +1198,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             onChange={(next) => changeDelivery(offering.id, { period: next === "Per week" ? "week" : "month" })}
                         />
                     </> }]} />
-                ),
-                            /* DV14, the unit: what one session is called (owner, 2026-12-18 07:49 UTC+2, "Workshop's unit is the same Workshop as a class"). */
-                            sessions && (
-                    <CardBody key="unit" parts={[{ field: "Unit", info: DELIVERY_HELP.sessionUnit, side: true, by: "business", control: <>
-                        <OptionPicker
-                            label={offering.label + " unit"}
-                            placeholder="Session"
-                            hug
-                            options={SESSION_UNITS.map(entry => entry.label)}
-                            disabled={disabled}
-                            value={SESSION_UNITS.find(entry => entry.id === delivery.unit)?.label ?? ""}
-                            onChange={(next) => changeDelivery(offering.id, { unit: SESSION_UNITS.find(entry => entry.label === next)?.id ?? "" })}
-                        />
-                    </> }]} />
                 )
                         ]},
                         { key: "who", title: "Who Does It & How Long", bands: [
@@ -1319,28 +1310,14 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             /* DV6, customers in one session: a class, a workshop, an event (Questions 19; owner, 2026-11-17). */
                             /* (A side-label row as the card's other numbers: the label in the label column, wrapping with its "i", the cell at its step
                                 beside it; owner, 2026-12-09, "Make the field's layout horizontal"; Design 2 s4, "One grid in a floated card".) */
-                            sessions && (
-                    <Fragment key="participants">
-                        {/* (DV15, DV16 and DV6: the fewest, the usual and the most a session holds (owner, 2026-12-18 07:49 UTC+2, "4 min, 8 max (5 the average
-                            session)"); the plan counts the usual, the equipment the most.) */}
-                        {([
-                            ["Fewest participants", "sessionLeast", "e.g. 4"],
-                            ["Usual participants", "sessionUsual", "e.g. 5"],
-                            ["Most participants", "perSession", "e.g. 8"]
-                        ] as const).map(([label, key, placeholder], position) => (
-                            <CardBody key={key} parts={[{ field: label, ...(position === 0 ? { info: DELIVERY_HELP.perSession } : {}), side: true, by: "business", control: <>
-                                <NumberCell
-                                    limits={NUMBER_LIMITS.atOnce}
-                                    className="delivery-number"
-                                    aria-label={offering.label + " " + label.toLowerCase() + " in one " + word}
-                                    placeholder={placeholder}
-                                    disabled={disabled}
-                                    value={delivery[key]}
-                                    onChange={(event) => changeDelivery(offering.id, { [key]: limitedNumberText(event.target.value, delivery[key], NUMBER_LIMITS.atOnce) })}
-                                />
-                            </> }]} />
-                        ))}
-                    </Fragment>
+                            sessions && sessionFactsLine(delivery) !== "" && (
+                    /* (DV14, DV15, DV16, DV6 and the duration are the Offering card's since 2026-12-18 (Classes & events): one line here, linked to it.) */
+                    <p key="participants" className="delivery-muted" role="note">
+                        {sessionFactsLine(delivery) + ". "}
+                        {onOpenFoundation
+                            ? <TextLink onClick={() => onOpenFoundation(offeringPath(offering.id))}>Change it on the Offering card</TextLink>
+                            : "Change it on the Offering card."}
+                    </p>
                 ),
                             /* DV9 and DV10, a batch's set-up and its units: a Product or Hybrid, not made to order. */
 batches && (

@@ -27,7 +27,7 @@ export interface ClassificationScheme {
     items: ClassificationItem[];
 }
 
-type SchemeKey = "uk" | "ie" | "us" | "ca" | "au" | "nz" | "isic";
+export type SchemeKey = "uk" | "ie" | "us" | "ca" | "au" | "nz" | "isic";
 
 const SCHEME_OF_COUNTRY: Record<string, SchemeKey> = { GB: "uk", IE: "ie", US: "us", CA: "ca", AU: "au", NZ: "nz" };
 

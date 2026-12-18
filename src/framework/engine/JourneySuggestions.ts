@@ -56,7 +56,7 @@ const ADVERTS: Readonly<Record<string, string>> = { press: "Newspaper / Magazine
 
 /** The way to try it first each Offering's form gives, where they discover by free samples, tasters or trials (owner, 2026-11-16 17:38). */
 function trialOf(physical: boolean, form: string | undefined): string {
-    return physical ? "Free Sample" : form === "app" || form === "access" ? "Free Trial" : form === "live" || form === "inperson" ? "Taster Session / Free Class" : "Demo";
+    return physical ? "Free Sample" : form === "digital" ? "Free Trial" : form === "classes" || form === "appointments" ? "Taster Session / Free Class" : "Demo";
 }
 
 /** The Profiles' social media (C2) → Social Media and its platform. */
@@ -292,9 +292,10 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
             writtenIn([entry], key).forEach(name => add("delivery", [SENT_OTHER[key], name], "how you deliver it", true, idAt(at)));
         });
     });
-    // (A session, live online or in person, is booked: the website's booking page at Purchase, for those Offerings.)
+    // (A session, live online or in person, is booked: the website's booking page at Purchase, for classes and events, and for appointments sold by the session.)
     offerings.forEach((entry, at) => {
-        if ((entry.o1 ?? []).some(id => id === "live" || id === "inperson")) {
+        const o1 = entry.o1 ?? [];
+        if (o1.includes("classes") || (o1.includes("appointments") && (entry.o3 ?? []).includes("session"))) {
             add("purchase", ["Website", "Booking / Registration Page"], "your sessions", false, idAt(at));
         }
     });

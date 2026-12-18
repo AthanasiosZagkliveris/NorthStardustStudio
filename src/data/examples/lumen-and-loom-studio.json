@@ -54,12 +54,16 @@
               "subdivision": "",
               "legalForm": "Private Company Limited by Shares (Ltd)",
               "legalFormOther": "",
-              "mainActivity": "Handweaving and sale of wool throws, and needle-weaving workshops (SIC 13921: manufacture of soft furnishings).",
+              "mainActivity": "Handweaving and sale of wool throws, and needle-weaving workshops (SIC 13921: manufacture of soft furnishings; SIC 85520: cultural education).",
               "activityCode": "13921",
               "activityCodeOn": true,
               "activities": [
                 {
                   "code": "13921",
+                  "edition": "2007"
+                },
+                {
+                  "code": "85520",
                   "edition": "2007"
                 }
               ],
@@ -857,7 +861,7 @@
                     "insights": "We compete on consistency, traceable materials, lifetime repair and the studio experience.",
                     "questions": {
                       "k1": [
-                        "Product"
+                        "Physical product"
                       ],
                       "k2": [
                         "online"
@@ -942,7 +946,7 @@
                     "insights": "Show the maker, the farm and the hours behind each piece; offer made-to-order colours they cannot.",
                     "questions": {
                       "k1": [
-                        "Product"
+                        "Physical product"
                       ],
                       "k2": [
                         "countries"
@@ -1020,7 +1024,7 @@
                     "insights": "Frame our pieces as a one-off investment with cost-per-year and repair for life.",
                     "questions": {
                       "k1": [
-                        "Product"
+                        "Physical product"
                       ],
                       "k2": [
                         "country"
@@ -1150,7 +1154,7 @@
                       "need-l94bfg",
                       "need-2b2j92"
                     ],
-                    "category": "Product",
+                    "category": "Physical product",
                     "categoryOther": "",
                     "description": {
                       "function": "Wool throws, handwoven on two floor looms from British wool, in a catalogue of set patterns.",
@@ -1160,9 +1164,6 @@
                       "requirements": "Hand-wash cold or dry-clean."
                     },
                     "questions": {
-                      "o1": [
-                        "physical"
-                      ],
                       "o2": [
                         "now"
                       ],
@@ -1212,7 +1213,7 @@
                     "category": "Service",
                     "categoryOther": "",
                     "description": {
-                      "function": "A 4-hour needle-weaving workshop on a frame loom, every Saturday at the Hackney Wick studio, for 4 to 8 people.",
+                      "function": "A needle-weaving workshop on a frame loom, every Saturday at the Hackney Wick studio.",
                       "benefit": "Learn a real craft, relax away from screens and take home a small wall hanging on its own frame loom.",
                       "scope": "£70 a place with VAT: the yarn, a frame loom to keep, tea or coffee and cake included. Groups welcome.",
                       "delivery": "Booked and paid in the online shop: the money goes to the business account and the receipt comes by email; gift vouchers valid for 12 months.\nDirections and what to bring before; the pattern and a discount on a throw after.",
@@ -1220,7 +1221,7 @@
                     },
                     "questions": {
                       "o1": [
-                        "inperson"
+                        "classes"
                       ],
                       "o2": [
                         "now"
@@ -4526,6 +4527,7 @@
                 "unit": "",
                 "sessionLeast": "",
                 "sessionUsual": "",
+                "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",
                 "batchUnits": "",
@@ -4556,6 +4558,7 @@
                 "unit": "workshop",
                 "sessionLeast": "4",
                 "sessionUsual": "5",
+                "sessionHours": "4",
                 "needs": {
                   "resource-lm-frame": "1",
                   "resource-lm-wsyarn": "0.1",
@@ -4570,7 +4573,7 @@
                 "holdsAtOnce": "",
                 "supplierId": "",
                 "holdUpsOther": [
-                  "One Saturday workshop a week for 4 to 8 people, usually 5: 4 hours of teaching and an hour of preparation, run by Maya or Oliver, who swap each week."
+                  "One Saturday workshop a week: 4 hours of teaching and an hour of preparation, run by Maya or Oliver, who swap each week."
                 ],
                 "effort": "",
                 "deliverers": [],

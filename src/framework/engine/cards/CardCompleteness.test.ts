@@ -133,7 +133,7 @@ describe("a card's tile", () => {
     });
 
     it("says an Offering's Type, form, whether it can be bought today and how it is paid for", () => {
-        expect(offeringFaceLines(homes.offerings[0], homes, undefined)).toEqual(["Product", "A physical item", "Available now", "One purchase"]);
+        expect(offeringFaceLines(homes.offerings[0], homes, undefined)).toEqual(["Physical product", "Available now", "One purchase"]);
     });
 
     it("says a Competitor's Type, reach and size, leaving out what is not answered", () => {

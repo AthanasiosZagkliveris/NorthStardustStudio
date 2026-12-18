@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,732 tests in 267 files.**
+**2,737 tests in 268 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,143 | 119 |
-| [Business rules](#business-rules-every-test) | 1,099 | 92 |
+| [Business rules](#business-rules-every-test) | 1,104 | 93 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -957,7 +957,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - carries no static explanation: the paragraphs sit behind the "i" of the hours label
 - **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (5)
   - asks DV6 for sessions (the hours then a session's), DV9 and DV10 for a product, and DV12 in place of Constraints, each tick opening its own question
-  - names a session's unit, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)
+  - shows the session's facts from the Offering card, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)
   - moves a saved Constraints text once into Other, one row a sentence
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
@@ -2044,7 +2044,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-92 files, 1,099 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+93 files, 1,104 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 500 tests)
 
@@ -3053,7 +3053,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 172 tests)
+### src/framework/engine/choices/ (8 files, 174 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3114,10 +3114,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
 
-#### OfferingQuestions.test.ts (32)
+#### OfferingQuestions.test.ts (34)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
-  - asks O1 by Type, O10 of a Service or Hybrid, O8 only when a Profile has worries
+  - asks O1 (What kind of service?) and O10 of a Service only, O8 only when a Profile has worries (the Types of 2026-12-18)
   - starts O2 from the stage, O4 from the differentiation, O6 from O1, never over an answer
   - starts O4 from Performance & Innovation and Ecosystem & Integration through the nearest L1 options (Research 3, 5.2a; owner, 2026-11-08)
   - starts O4 from the buyer's outcome saved on Positioning before 2026-11-08 (O4 owns it now), through the crosswalk, after the differentiation's ticks (Research 3, 5.2a)
@@ -3160,6 +3160,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes no deposit or invoice terms on a marketplace, and invoice terms only where the Segment takes invoices
   - gives no start that is not offered
   - does not ask how you send the files where every marketplace hands them over
+- **the Types of 2026-12-18 (Physical product, Digital product, Service; Hybrid and Food or drink gone)** (2)
+  - reads what was saved before as today's Types and service groups
+  - starts a Service's group where only one fits the activity codes, and orders the groups by them, never hiding one
 
 #### ProfileQuestions.test.ts (44)
 
@@ -3635,7 +3638,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (8 files, 66 tests)
+### src/framework/engine/legal/ (9 files, 69 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3701,6 +3704,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)
+
+#### OfferingActivities.test.ts (3)
+
+- **the Offerings against the activity codes (2026-12-18, G3 and G8)** (3)
+  - reads what each code fits, in each scheme family
+  - finds Lumen's Workshops outside SIC 13921, and fits them once 85520 is added; Quillfield's Offerings all fit NAICS 541512
+  - orders the Types and the groups, the fitting first, and starts where only one fits
 
 #### PublicHolidays.test.ts (17)
 

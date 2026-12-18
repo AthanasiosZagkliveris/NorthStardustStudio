@@ -247,10 +247,10 @@ describe("the marketplaces and shops a Segment names (owner, 2026-11-15 16:26)",
 describe("the delivery channels the Offering names (O20 to O22; owner, 2026-11-15 16:26)", () => {
     test("each tick its delivery subchannel, Other by the name written; a session suggests the booking page", () => {
         const base = asBusinessFoundationValue(undefined).segments[0];
-        const offering = (questions: Record<string, string[]>) => ({ ...base.offerings[0], id: "o-" + Object.keys(questions).join(""), category: "Product", questions });
+        const offering = (questions: Record<string, string[]>) => ({ ...base.offerings[0], id: "o-" + Object.keys(questions).join(""), category: "Physical product", questions });
         const segment = { ...base, id: "d", profiles: [], questions: {}, offerings: [
-            offering({ o1: ["physical"], o20: ["courier", "fulfilment", "other"], "o20-other": ["Cargo bike"] }),
-            offering({ o1: ["digital"], o6: ["byyou"], o21: ["link", "portal"] })
+            offering({ o20: ["courier", "fulfilment", "other"], "o20-other": ["Cargo bike"] }),
+            { ...offering({ o6: ["byyou"], o21: ["link", "portal"] }), category: "Digital product" }
         ] } as never;
         expect(named(journeySuggestions(segment), "delivery")).toEqual(["Physical Delivery", "File Delivery", "Physical Delivery › Courier", "Physical Delivery › Third-party Fulfilment", "Physical Delivery › Cargo bike", "File Delivery › Client Portal"]);
     });
@@ -284,24 +284,24 @@ describe("discovery and trial options", () => {
 
     test("free samples, tasters or trials: one way per Offering's form, a Demo with none", () => {
         const pick = (segment: typeof base) => named(journeySuggestions(discovering(segment, ["samples"])), "discovery").filter(name => name.startsWith("Samples & Trials"));
-        expect(pick(withForms([["Product", "physical"], ["Product", "app"], ["Service", "live"], ["Service", "project"]]))).toEqual(["Samples & Trials › Free Sample", "Samples & Trials › Free Trial", "Samples & Trials › Taster Session / Free Class", "Samples & Trials › Demo"]);
+        expect(pick(withForms([["Physical product", ""], ["Digital product", ""], ["Service", "classes"], ["Service", "projects"]]))).toEqual(["Samples & Trials › Free Sample", "Samples & Trials › Free Trial", "Samples & Trials › Taster Session / Free Class", "Samples & Trials › Demo"]);
         expect(pick({ ...base, offerings: [] })).toEqual(["Samples & Trials › Demo"]);
     });
 
     test("D1 offers the ways the Segment's Offerings fit, each its channel at Evaluation; the old demo migrates to them", () => {
-        const segment = withForms([["Product", "app"]]);
+        const segment = withForms([["Digital product", ""]]);
         const profile = (d1: string[]) => ({ ...segment, profiles: [{ ...segment.profiles[0], questions: { ...(segment.profiles[0].questions ?? {}), d1 } }] });
         expect(segmentTrials(segment)).toEqual(["trial", "demo"]);
         expect(effectiveProfileAnswers(profile(["a-demo-trial-or-sample"]).profiles[0], profile([]), undefined).d1).toEqual(["a-free-trial", "a-demo"]);
         expect(named(journeySuggestions(profile(["a-free-trial", "a-demo"])), "evaluation")).toEqual(expect.arrayContaining(["Samples & Trials › Free Trial", "Samples & Trials › Demo"]));
         expect(funnelIsTrial(profile(["a-free-trial"]))).toBe(true);
         expect(funnelIsTrial(profile(["a-catalogue-or-brochure"]))).toBe(false);
-        // (No way fits: the old demo is A demo.)
-        const none = withForms([["Service", "ongoing"]]);
-        expect(segmentTrials(none)).toEqual([]);
+        // (A project: a demo, and the old demo is A demo.)
+        const none = withForms([["Service", "projects"]]);
+        expect(segmentTrials(none)).toEqual(["demo"]);
         expect(effectiveProfileAnswers({ ...none.profiles[0], questions: { d1: ["a-demo-trial-or-sample", "your-website"] } }, none, undefined).d1).toEqual(["a-demo", "your-website"]);
         // A physical item: a sample and a catalogue, and a demo for a business Segment.
-        expect(segmentTrials(withForms([["Product", "physical"]]))).toEqual(["sample", "catalogue"]);
+        expect(segmentTrials(withForms([["Physical product", ""]]))).toEqual(["sample", "catalogue"]);
         const d1 = PROFILE_QUESTIONS.find(entry => entry.id === "d1")!;
         const shown = (trials: string[], chosen: string[] = []) => profileOptionsShown(d1, {}, { frame: "people", stage: "manage", lifeStages: [], endsUser: false, userStages: [], relations: [], scales: [], trials }, { d1: chosen }).map(option => option.id).filter(id => id in TRIAL_OPTIONS);
         expect(shown(["sample", "catalogue"])).toEqual(["a-free-sample", "a-catalogue-or-brochure"]);

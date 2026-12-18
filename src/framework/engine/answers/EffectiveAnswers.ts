@@ -12,7 +12,7 @@
  * The Segment's answers (effectiveSegmentAnswers) are read here only, by offeringContextOf.
  */
 import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessOfferingValue } from "./AnswerBusinessFoundation.ts";
-import { type OfferingAnswers, type OfferingContext, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
+import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
 import { type SegmentAnswers, segmentSettle } from "../choices/SegmentQuestions.ts";
@@ -27,10 +27,10 @@ import { sameTask } from "./sameTask.ts";
 export function segmentForms(segment: BusinessCustomerSegmentValue): string[] {
     // (EVERYTHING WHILE AN OFFERING'S FORM IS UNKNOWN (1.5, the second batch of the review; owner, 2026-11-18 00:46): an Offering with no O1 yet could be any form,
     // so no list is filtered by the forms -- the empty list -- until every Offering has one.)
-    if (segment.offerings.some(offering => (offering.questions?.o1 ?? []).length === 0)) {
+    if (segment.offerings.some(offering => offeringFormOf(offering) === "")) {
         return [];
     }
-    return [...new Set(segment.offerings.flatMap(offering => offering.questions?.o1 ?? []))];
+    return [...new Set(segment.offerings.map(offeringFormOf))];
 }
 
 /**
@@ -44,43 +44,43 @@ export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { socia
     }
     const named = (key: string) => segment.profiles.some(profile => (profile.questions?.[key] ?? []).length > 0);
     const received = segment.offerings.flatMap(offering => offering.questions?.o6 ?? []);
-    const forms = segment.offerings.flatMap(offering => offering.questions?.o1 ?? []);
     return {
         social: named("c2"),
         community: named("c3"),
-        video: received.includes("live") || forms.includes("live"),
-        inperson: received.some(id => id === "inperson" || id === "collect") || forms.includes("inperson")
+        video: received.includes("live"),
+        inperson: received.some(id => id === "inperson" || id === "collect")
     };
 }
 
 export function segmentTrials(segment: BusinessCustomerSegmentValue): string[] | undefined {
     // (WHILE NO OFFERING SAYS WHAT IT IS (B2; owner, 2026-11-17 08:38): no Type and no form yet, so every way to try it first is offered.)
-    if (!segment.offerings.some(offering => offering.category.trim() !== "" || (offering.questions?.o1 ?? []).length > 0)) {
+    if (!segment.offerings.some(offering => offering.category.trim() !== "")) {
         return undefined;
     }
     const kinds = new Set<string>();
     for (const offering of segment.offerings) {
-        const form = offering.questions?.o1?.[0];
+        const form = offeringFormOf(offering);
         // (An Offering whose form is unknown yet could be tried any way: every way, 1.5 of the review's second batch.)
         if (!form) {
             ["sample", "trial", "demo", "taster", "catalogue"].forEach(kind => kinds.add(kind));
             continue;
         }
-        const physical = offering.category !== "Service" && !(form && NOT_PHYSICAL_FORMS.includes(form));
-        if (physical) {
+        if (form === "physical") {
             kinds.add("sample");
             kinds.add("catalogue");
             if (segmentIsBusiness(segment)) {
                 kinds.add("demo");
             }
         }
-        if (form === "app" || form === "access") {
+        // (A digital product is a file, an app or online access since 2026-12-18: a free trial or a demo.)
+        if (form === "digital") {
             kinds.add("trial");
-        }
-        if (form === "app" || form === "project") {
             kinds.add("demo");
         }
-        if (form === "live" || form === "inperson") {
+        if (form === "projects") {
+            kinds.add("demo");
+        }
+        if (form === "classes" || form === "appointments") {
             kinds.add("taster");
         }
     }
@@ -134,7 +134,7 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
         }
         return out;
     };
-    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, ...(identity?.activityCodes ? { activityCodes: identity.activityCodes } : {}), frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */
@@ -158,7 +158,7 @@ const UNITS_BY_TERMS: Readonly<Record<string, readonly string[]>> = {
     subscription: ["Client", "User"], payg: ["Client", "User"], licence: ["Client", "User"], retainer: ["Client"]
 };
 const UNITS_BY_FORM: Readonly<Record<string, readonly string[]>> = {
-    physical: ["Product"], digital: ["Product"], app: ["Product"], access: ["Product"], live: ["Participant", "Session"], inperson: ["Participant", "Session"], project: ["Project"]
+    physical: ["Product"], digital: ["Product"], classes: ["Participant", "Session"], appointments: ["Session", "Participant"], projects: ["Project"]
 };
 /** Page 3's Calendar Time in weeks for each O15 band: the band's upper end (Straight away and Longer start nothing). */
 const O15_WEEKS: Readonly<Record<string, string>> = { week: "1", weeks: "4", months: "13" };
@@ -220,7 +220,7 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
     // else a Product. A subscription or a licence is per Client (U2).)
     const form = answers.o1?.[0] ?? "";
     const unit = terms === "project" ? "Project" : terms === "session" ? "Session" : terms === "subscription" || terms === "licence" || terms === "retainer" ? "Client"
-        : form === "physical" || form === "digital" ? "Product" : form === "live" || form === "inperson" ? "Participant" : form === "project" ? "Project" : form === "access" || form === "app" ? (recurring ? "Client" : "Product") : undefined;
+        : form === "physical" ? "Product" : form === "digital" ? (recurring ? "Client" : "Product") : form === "classes" ? "Participant" : form === "appointments" ? "Session" : form === "projects" ? "Project" : undefined;
     if (unit) {
         starts.unit = unit;
     }
@@ -247,11 +247,11 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
         starts.paymentDelay = "1";
     }
     // (Questions 19, DV6 and DV9/DV10; owner, 2026-11-17.)
-    if ((answers.o1 ?? []).some(form => form === "live" || form === "inperson") || terms === "session") {
+    if ((answers.o1 ?? []).includes("classes") || terms === "session") {
         starts.sessions = true;
     }
     // (A physical item only: a digital file, an app or online access has no batch to set up; 2.8, owner, 2026-11-17 08:38.)
-    if ((offering.category === "Product" || offering.category === "Hybrid") && !(answers.o14 ?? []).includes("custom") && offeringIsPhysical(offering, segment, identity)) {
+    if (offering.category === "Physical product" && !(answers.o14 ?? []).includes("custom") && offeringIsPhysical(offering, segment, identity)) {
         starts.batches = true;
     }
     // (Not ready to sell: O2's Just an idea or Still being built; owner, 2026-11-17.)
@@ -285,9 +285,6 @@ export function offeringStartsById(segments: readonly BusinessCustomerSegmentVal
     return segment && offering ? offeringStarts(offering, segment, identity) : {};
 }
 
-/** O1's forms with no physical item (Questions 16, O1): a digital file, an app, online access, a live online session, project work, an ongoing service. */
-const NOT_PHYSICAL_FORMS: readonly string[] = ["digital", "app", "access", "live", "project", "ongoing"];
-
 /** O6's ways a customer receives a physical item: posted or shipped, or collected. */
 const PHYSICAL_RECEIVE: readonly string[] = ["shipped", "collect"];
 
@@ -301,11 +298,8 @@ export function offeringIsPhysical(offering: BusinessOfferingValue, segment: Bus
     if ((answers.o6 ?? []).some(way => PHYSICAL_RECEIVE.includes(way)) || (answers.o20 ?? []).length > 0) {
         return true;
     }
-    if (offering.category === "Service") {
-        return false;
-    }
-    const form = answers.o1?.[0];
-    return !(form && NOT_PHYSICAL_FORMS.includes(form));
+    // (A Service or a Digital product has none; an Offering with no Type yet (or Other) may.)
+    return offering.category !== "Service" && offering.category !== "Digital product";
 }
 
 /** Whether Page 1 has Offerings and none of them has a physical item: Pages 3 and 4 then hide the groups of stock, delivery vehicles and logistics while they hold no card. */

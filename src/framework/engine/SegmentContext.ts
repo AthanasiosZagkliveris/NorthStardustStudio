@@ -25,6 +25,8 @@ export interface SegmentIdentity {
     /** The Organisation's country (ISO code) and its first activity's code: the order of the Competitor's review platforms (Questions 14, K6). */
     country?: string;
     activityCode?: string;
+    /** Every activity code of the Organisation, the main first: the Offering's Types and service groups are ordered by them (OfferingActivities.ts; 2026-12-18). */
+    activityCodes?: readonly string[];
     /**
      * The Positioning answers saved before they left Positioning (owner, 2026-11-08): the differentiation starts each Segment's own (K14, Questions 14), the end user's outcome each Segment's
      * End user, 9 (Questions 12), the buyer's outcome the Offering's O4 (Questions 16, through the crosswalk of Research 3, 5.2a). Never asked again; read only as starts.
@@ -62,6 +64,7 @@ export function segmentIdentityOf(organisation: IdentityOrganisation, stage?: st
         stage,
         country: organisation.country,
         activityCode: organisation.activities?.[0]?.code ?? "",
+        activityCodes: (organisation.activities ?? []).map(activity => activity.code),
         differentiation: organisation.differentiation,
         outcome: organisation.outcome,
         outcomeUser: organisation.outcomeUser,

@@ -222,6 +222,21 @@ What the first published version leaves for later, as the owner gave it on 2026-
 | 19 | Review checks: a household plan's unit price against a single-user purchase option (O3); the exact syntax of the P25 field | Research 5 decisions 20 to 22 |
 
 
+### 8.4 Kinds of business the Offering card does not cover (2026-12-18)
+
+The reasons are in Questions 4, section 17.
+
+| # | Future feature | First version has |
+|---|---|---|
+| 1 | Food and drink: expiry dates, stock thrown away, sale-or-return from shops, date checks, food waste collection, allergen lists by country, food business registration | Not covered: no "Food or drink" on the Offering card |
+| 2 | Charities, co-operatives, donations and grants as income | A customer pays |
+| 3 | Rentals, hire and stays: units lent and returned, occupancy | Products are sold |
+| 4 | Machine hours as capacity | People's hours and equipment counts |
+| 5 | Seasons of work and money | Every month counts the same |
+| 6 | Offers whose terms a regulator sets | Not checked |
+| 7 | Gift vouchers and prepaid credit | Not asked |
+| 8 | A VAT rate per Offering (a supply and its installing) | One rate |
+
 ### 8.3 Thoughts (evaluated, not decided, not scheduled; owner's review of the Segment, 2026-11-01)
 
 These came from a review of how the Segment's Box 4 and Box 5 answers could be read by the later parts. Only the reads that fit what the app has today are in Questions 2 (6.3a, "Not built yet (the reads)"); the rest are kept here as thoughts, each with what it waits for. The rule they all follow: a tendency is shown as "tends to", orders or highlights, and never hides an option or sets a price (Questions 2, rule 5).

@@ -368,7 +368,7 @@ describe("BusinessFoundationEditor's Offering card order", () => {
         expect(at("Functional Needs Addressed")).toBeLessThan(at("Which of their worries does it answer?"));
         expect(at("Which of their worries does it answer?")).toBeLessThan(at("Which of what matters most to your customers does it do best?"));
         const fn = labels(boxOf("Function"));
-        expect(fn.some(band => band.includes("What form does it take?"))).toBe(true);
+        expect(fn.some(band => band.includes("What kind of service?"))).toBe(true);
         expect(fn.some(band => band.includes("Can your customers buy it today?"))).toBe(false);
         const delivery = labels(boxOf("Purchase & Delivery"));
         expect(delivery.findIndex(band => band.includes("Can your customers buy it today?"))).toBe(1);

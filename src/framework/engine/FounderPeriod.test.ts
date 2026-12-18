@@ -283,6 +283,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     words written again.
     2026-12-17, each social platform, community and marketplace its own help tick (owner's plan, "Messages on [each named social platform]"): Lumen's
     "Messages on social media" is "Messages on Instagram". No figure moved. WRITE_GOLDEN=1: the words written again.
+    2026-12-18, each Offering described on its card (Questions 16 s3; owner, "Build it"): Types Physical product, Digital product and Service (Hybrid and
+    the form question gone), a Service's group, a class or event's kind, participants and duration; Lumen's Workshops a 4-hour workshop for 4 to 8 people
+    and SIC 85520 among its activities. No figure moved. WRITE_GOLDEN=all: the words written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

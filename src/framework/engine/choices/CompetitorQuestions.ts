@@ -93,7 +93,7 @@ export const COMPETITOR_RATINGS = {
 
 /** What each question's "i" says (Questions 14). */
 export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = {
-    k1: ["The kinds the app uses for Offerings. A product and a service sold together is a Hybrid."],
+    k1: ["The kinds the app uses for Offerings. For a product and a service sold together, choose the main one."],
     k2: ["The widest area they sell in. Write the places by name in the note."],
     k3: ["The EU's sizes, as on your Segment. A sole trader is Micro."],
     k4: ["From what you can see: more branches, staff, products or reviews, or fewer."],
@@ -136,9 +136,9 @@ export const COMPETITOR_EXPERIENCE_HOW = "Read their reviews, buy from them or a
 
 const segmentOptions = (id: string): readonly SegmentOption[] => SEGMENT_QUESTIONS.find(question => question.id === id)?.options ?? [];
 
-/** K1: the Offering's Type list, without Other (Questions 16). */
+/** K1: the Offering's Type list, without Other (Questions 16; the Types of 2026-12-18). */
 export const COMPETITOR_OFFER_OPTIONS: readonly SegmentOption[] = [
-    { id: "Product", label: "Product" }, { id: "Service", label: "Service" }, { id: "Hybrid", label: "Hybrid" }
+    { id: "Physical product", label: "Physical product" }, { id: "Digital product", label: "Digital product" }, { id: "Service", label: "Service" }
 ];
 
 /** K2: the Segment's "Where are your customers?" (`reach`). */
@@ -1058,13 +1058,13 @@ export function shownOpenings(openings: readonly Opening[], ticked: readonly str
 
 /** The competitor fields an Offering's matching reads: its kind (K1), the needs it meets (K16), its ratings on what matters most (K8) and its price (K15). */
 type MatchedCompetitor = { id?: string; type: string; name?: string; questions?: CompetitorAnswers };
-/** The Offering fields the matching reads: its kind (Product, Service, Hybrid), the needs it meets and what it does well (O4). */
+/** The Offering fields the matching reads: its kind (Physical product, Digital product, Service), the needs it meets and what it does well (O4). */
 type MatchedOffering = { id: string; category?: string; needsAddressed?: readonly string[]; questions?: Record<string, readonly string[] | undefined> };
 
 /**
  * AN OFFERING'S OWN COMPETITORS, FROM WHAT IS ALREADY ANSWERED (owner, 2026-12-14 07:28 UTC+2: "is it possible to define it automatically, by filtering existed
  * information? ... Without adding any extra question"; Questions 20 s12): of its Segment's competitors that ask K15, those of the same kind (K1 against the
- * Offering's category; a Hybrid on either side matches both; no K1, kept) that meet at least one of its needs (K16; while none of the Segment ticks K16, every
+ * Offering's category; no K1, kept) that meet at least one of its needs (K16; while none of the Segment ticks K16, every
  * one). Where the Segment has other Offerings of the same kind, each competitor goes to the Offering it is closest to: the most needs shared, then the most of
  * the Offering's strengths (O4) the competitor is rated on (K8); a tie keeps it with each of them.
  */
@@ -1076,7 +1076,7 @@ export function offeringCompetitors<C extends MatchedCompetitor>(competitors: re
     const kindFits = (competitor: C, of: MatchedOffering) => {
         const kinds = competitor.questions?.k1 ?? [];
         const own = of.category ?? "";
-        return kinds.length === 0 || own === "" || own === "Hybrid" || kinds.includes("Hybrid") || kinds.includes(own);
+        return kinds.length === 0 || own === "" || kinds.includes(own);
     };
     const priced = competitors.filter(competitor => competitorAsks(competitor.type, "k15"));
     const ticking = priced.some(competitor => (competitor.questions?.k16 ?? []).length > 0);

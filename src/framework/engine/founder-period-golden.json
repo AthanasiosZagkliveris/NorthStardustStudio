@@ -2,17 +2,17 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; Investigate Warping mill (completed); Source yarns (completed); Weave the first throws (completed); Run first workshops (completed); New colourways on published drafts |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant (completed); Monthly bookkeeping; Set up Product photography (completed); Order yarn, frames, tea and cake; Tidy and clean the studio; Launch the online shop (completed); Plan the Handmade Chelsea stand (completed); Instagram: plan the week; Instagram: make the Reel and the carousel; Instagram: stories and replies; Instagram: the workshop post; Set up repair service (completed); Pack the orders; Post drop: Royal Mail; Shop listings and photos; Emails, customer messages and workshop bookings; Christmas open studio weekend (completed); Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Shopify Payments |\n\n",
     "forecast": "1e7a42bf224c0a:14207",
-    "plan": "1a24c5db898918:143420",
-    "exported": "11696bd974036a:37117",
-    "planSettings": "90cca3a4af344:143418",
+    "plan": "10dbbac7911f83:143441",
+    "exported": "1f83846fc432d2:37056",
+    "planSettings": "e3f912097e987:143439",
     "forecastSettings": "17173233e55ac7:14875"
   },
   "quillfield": {
     "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Sales calls & admin; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant; Lawyer; Web designer; Coworking desk; Referral partners; Developer; Card fees – QuickBooks |\n\n",
     "forecast": "4192783d0c547:11631",
-    "plan": "53886560b631a:73694",
-    "exported": "256a32956af9a:39279",
-    "planSettings": "1e1d20ea88645d:73694",
+    "plan": "8827b67714d7:73702",
+    "exported": "529861c2fe203:39278",
+    "planSettings": "160fe10dda64d0:73702",
     "forecastSettings": "6ba1bc2580876:11418"
   },
   "lumen-weekly": {
@@ -2146,7 +2146,7 @@
       0,
       0
     ],
-    "planShape": "1564f044295f11:140212",
+    "planShape": "1ee2992f736e6d:140228",
     "planNumbers": [
       64,
       2,
@@ -2313,9 +2313,6 @@
       5,
       4,
       310,
-      4,
-      4,
-      8,
       58.33,
       5,
       18,
@@ -2374,6 +2371,7 @@
       9,
       5,
       13921,
+      85520,
       50,
       5000,
       36,
@@ -15481,7 +15479,7 @@
       4,
       5
     ],
-    "exportedShape": "117af9d990fbbe:36106",
+    "exportedShape": "5378791c43992:36045",
     "exportedNumbers": [
       3,
       1,
@@ -15609,9 +15607,6 @@
       180,
       8,
       0.5,
-      4,
-      4,
-      8,
       70,
       12,
       16,
@@ -15712,9 +15707,6 @@
       0.5,
       1,
       1,
-      4,
-      8,
-      5,
       4,
       4,
       2025,

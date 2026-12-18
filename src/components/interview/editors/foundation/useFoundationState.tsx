@@ -37,7 +37,9 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
 
     identity,
 
-    asTiles = false
+    asTiles = false,
+
+    offeringFacts
 
 } = props;
 
@@ -441,7 +443,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
 
     }
 
-    return { asTiles, built, collapsed, columnsDivider, description, disabled, folds, forceOpen, foundation, group, groupFold, labelled, latest, note, onChange, setCollapsed, showInstructions, targetAudience, identity, text, update, updateProfile, updateSegment };
+    return { offeringFacts, asTiles, built, collapsed, columnsDivider, description, disabled, folds, forceOpen, foundation, group, groupFold, labelled, latest, note, onChange, setCollapsed, showInstructions, targetAudience, identity, text, update, updateProfile, updateSegment };
 
 }
 

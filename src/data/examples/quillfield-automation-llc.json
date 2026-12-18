@@ -931,7 +931,7 @@
                     "insights": "Position Quillfield as the partner that makes these tools work together, and offer to maintain what the firm has already started.",
                     "questions": {
                       "k1": [
-                        "Product"
+                        "Digital product"
                       ],
                       "k2": [
                         "online"
@@ -1038,7 +1038,7 @@
                     },
                     "questions": {
                       "o1": [
-                        "project"
+                        "projects"
                       ],
                       "o2": [
                         "now"
@@ -1093,7 +1093,7 @@
                     },
                     "questions": {
                       "o1": [
-                        "project"
+                        "projects"
                       ],
                       "o2": [
                         "almost"
@@ -1149,7 +1149,7 @@
                     },
                     "questions": {
                       "o1": [
-                        "ongoing"
+                        "appointments"
                       ],
                       "o2": [
                         "almost"
@@ -4376,6 +4376,7 @@
                 "unit": "",
                 "sessionLeast": "",
                 "sessionUsual": "",
+                "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",
                 "batchUnits": "",
@@ -4404,6 +4405,7 @@
                 "unit": "",
                 "sessionLeast": "",
                 "sessionUsual": "",
+                "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",
                 "batchUnits": "",
@@ -4431,6 +4433,7 @@
                 "unit": "",
                 "sessionLeast": "",
                 "sessionUsual": "",
+                "sessionHours": "",
                 "needs": {},
                 "batchSetup": "",
                 "batchUnits": "",

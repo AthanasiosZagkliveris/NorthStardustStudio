@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { asBusinessFoundationValue } from "../answers/AnswerBusinessFoundation";
 import { OUTCOME_IDS } from "../PositioningIds";
 import { offeringContextOf } from "../answers/EffectiveAnswers";
-import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, draftOffered, highestRated, offeringAnswerLines, offeringAsks, offeringChoose, offeringInfo, offeringOptions, offeringShown, valueMismatch, valuePropositionDraft, valuePropositionOpenItems } from "./OfferingQuestions";
+import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, offeringTypeRead, draftOffered, highestRated, offeringAnswerLines, offeringAsks, offeringChoose, offeringInfo, offeringOptions, offeringShown, valueMismatch, valuePropositionDraft, valuePropositionOpenItems } from "./OfferingQuestions";
 import { offeringStartsById } from "../answers/EffectiveAnswers";
 import type { SegmentIdentity } from "../SegmentContext";
 
@@ -13,43 +13,46 @@ const segment = asBusinessFoundationValue({
             { id: "p1", name: "A", questions: { b1: ["speed", "quality-and-results"], e1: ["learn-something-new", "win-customers-or-earn-more"], "e1-rating": ["learn-something-new:3", "win-customers-or-earn-more:5"], e2: ["it-takes-too-long"], "e2-rating": ["it-takes-too-long:4"], e3: ["the-price-or-their-budget", "whether-it-fits-their-needs"] }, needs: { functional: ["Book in one minute", "Pay by phone"], emotional: [""], social: [""] } }
         ],
         competitors: [{ id: "c", name: "Rival", type: "direct", questions: { "k8-rating": ["speed:2"] } }],
-        offerings: [{ id: "o", name: "Quick Book", category: "Service", needsAddressed: ["Book in one minute"], questions: { o1: ["live"], o4: ["speed", "a-service-made-for-them"], o8: ["the-price-or-their-budget"] } }]
+        offerings: [{ id: "o", name: "Quick Book", category: "Service", needsAddressed: ["Book in one minute"], questions: { o1: ["classes"], o4: ["speed", "a-service-made-for-them"], o8: ["the-price-or-their-budget"] } }]
     }]
 }).segments[0];
 
 describe("the Offering's questions (Questions 16; owner, 2026-11-07)", () => {
-    it("asks O1 by Type, O10 of a Service or Hybrid, O8 only when a Profile has worries", () => {
-        expect(offeringOptions("o1", { type: "Product" }).map(option => option.id)).toEqual(["physical", "digital", "app", "access"]);
-        expect(offeringOptions("o1", { type: "Hybrid" })).toHaveLength(8);
+    it("asks O1 (What kind of service?) and O10 of a Service only, O8 only when a Profile has worries (the Types of 2026-12-18)", () => {
+        expect(offeringOptions("o1", { type: "Service" }).map(option => option.id)).toEqual(["classes", "projects", "appointments"]);
+        expect(offeringAsks("o1", { type: "Physical product" })).toBe(false);
+        expect(offeringAsks("o1", { type: "Digital product" })).toBe(false);
         expect(offeringAsks("o1", { type: "Other" })).toBe(false);
-        expect(offeringAsks("o10", { type: "Product" })).toBe(false);
+        expect(offeringAsks("o10", { type: "Physical product" })).toBe(false);
         expect(offeringAsks("o8", { type: "Service", worries: [] })).toBe(false);
         expect(offeringOptions("o3", { type: "Service", pay: ["invoicepo"] })[0].id).toBe("project");
     });
     it("starts O2 from the stage, O4 from the differentiation, O6 from O1, never over an answer", () => {
-        const shown = offeringShown({ o1: ["physical"] }, { type: "Product", stage: "plan", differentiation: ["cost", "premium"] });
+        const shown = offeringShown({}, { type: "Physical product", stage: "plan", differentiation: ["cost", "premium"] });
         expect(shown).toMatchObject({ o1: ["physical"], o2: ["building"], o4: ["lower-price", "quality-and-results", "shared-values-or-identity"], o6: ["shipped"] });
-        expect(offeringShown({ o2: ["idea"], o4: ["speed"] }, { type: "Product", stage: "grow", differentiation: ["cost"] })).toMatchObject({ o2: ["idea"], o4: ["speed"] });
+        expect(offeringShown({ o2: ["idea"], o4: ["speed"] }, { type: "Physical product", stage: "grow", differentiation: ["cost"] })).toMatchObject({ o2: ["idea"], o4: ["speed"] });
         expect(offeringShown({ o1: ["physical"] }, { type: "Service" }).o1).toBeUndefined();
+        // (A product's form is its Type, shown as O1 so every reader of the form reads it.)
+        expect(offeringShown({}, { type: "Digital product" }).o1).toEqual(["digital"]);
     });
     it("starts O4 from Performance & Innovation and Ecosystem & Integration through the nearest L1 options (Research 3, 5.2a; owner, 2026-11-08)", () => {
-        expect(offeringShown({}, { type: "Product", differentiation: ["performance"] }).o4).toEqual(["quality-and-results", "expert-knowledge"]);
-        expect(offeringShown({}, { type: "Product", differentiation: ["ecosystem"] }).o4).toEqual(["ease-and-convenience"]);
+        expect(offeringShown({}, { type: "Physical product", differentiation: ["performance"] }).o4).toEqual(["quality-and-results", "expert-knowledge"]);
+        expect(offeringShown({}, { type: "Physical product", differentiation: ["ecosystem"] }).o4).toEqual(["ease-and-convenience"]);
     });
     it("starts O4 from the buyer's outcome saved on Positioning before 2026-11-08 (O4 owns it now), through the crosswalk, after the differentiation's ticks (Research 3, 5.2a)", () => {
         // (Every outcome has its value in O4's list already: O4 needed no new option.)
-        const values = offeringOptions("o4", { type: "Product" }).map(option => option.id);
+        const values = offeringOptions("o4", { type: "Physical product" }).map(option => option.id);
         for (const outcome of OUTCOME_IDS) {
-            const start = offeringShown({}, { type: "Product", outcome: [outcome] }).o4 ?? [];
+            const start = offeringShown({}, { type: "Physical product", outcome: [outcome] }).o4 ?? [];
             expect(start.length, outcome).toBeGreaterThan(0);
             expect(start.every(id => values.includes(id)), outcome).toBe(true);
         }
-        expect(offeringShown({}, { type: "Product", outcome: ["savings"] }).o4).toEqual(["lower-price"]);
-        expect(offeringShown({}, { type: "Product", outcome: ["assurance"] }).o4).toEqual(["safety-and-low-risk", "trust-and-reputation"]);
+        expect(offeringShown({}, { type: "Physical product", outcome: ["savings"] }).o4).toEqual(["lower-price"]);
+        expect(offeringShown({}, { type: "Physical product", outcome: ["assurance"] }).o4).toEqual(["safety-and-low-risk", "trust-and-reputation"]);
         // The differentiation's first, then the outcome's, three at most; a saved O4 wins.
-        expect(offeringShown({}, { type: "Product", differentiation: ["cost"], outcome: ["time"] }).o4).toEqual(["lower-price", "speed", "ease-and-convenience"]);
-        expect(offeringShown({}, { type: "Product", differentiation: ["premium"], outcome: ["prestige"] }).o4).toEqual(["quality-and-results", "shared-values-or-identity"]);
-        expect(offeringShown({ o4: ["good-support"] }, { type: "Product", outcome: ["time"] }).o4).toEqual(["good-support"]);
+        expect(offeringShown({}, { type: "Physical product", differentiation: ["cost"], outcome: ["time"] }).o4).toEqual(["lower-price", "speed", "ease-and-convenience"]);
+        expect(offeringShown({}, { type: "Physical product", differentiation: ["premium"], outcome: ["prestige"] }).o4).toEqual(["quality-and-results", "shared-values-or-identity"]);
+        expect(offeringShown({ o4: ["good-support"] }, { type: "Physical product", outcome: ["time"] }).o4).toEqual(["good-support"]);
     });
 });
 
@@ -60,12 +63,12 @@ describe("the Value Proposition's draft and open items (Questions 15)", () => {
         expect(draftOffered(segment)).toBe(true);
         expect(highestRated(segment.profiles.map(profile => profile.questions ?? {}), "e1")).toBe("win-customers-or-earn-more");
         expect(valuePropositionDraft(segment, offering, answers, { type: "Service" }))
-            .toBe("For Busy parents who wait too long and want to grow their income, Quick Book is a live online session that offers speed.");
+            .toBe("For Busy parents who wait too long and want to grow their income, Quick Book is a class or event that offers speed.");
     });
     it("ends the draft with what the Offering stands out for: a value a Profile rates Essential that every Competitor is weak on (owner, 2026-11-09)", () => {
         const answers = offeringShown(segment.offerings[0].questions ?? {}, { type: "Service" });
         const draft = valuePropositionDraft(segment, segment.offerings[0], answers, { type: "Service" }, [{ ...segment.profiles[0].questions, "b1-rating": ["speed:5"] }]);
-        expect(draft).toBe("For Busy parents who wait too long and want to grow their income, Quick Book is a live online session that offers speed, and it stands out for speed.");
+        expect(draft).toBe("For Busy parents who wait too long and want to grow their income, Quick Book is a class or event that offers speed, and it stands out for speed.");
         expect(draft).not.toMatch(/unlike/i);
     });
     it("lists what is open: values, needs by id, worries", () => {
@@ -80,7 +83,7 @@ describe("the Value Proposition's draft and open items (Questions 15)", () => {
         expect(valueMismatch([{ b1: ["speed"] }], [{ name: "X", answers: { o4: ["speed"] } }])).toEqual({ unmet: [], unwanted: [] });
     });
     it("counts an unwanted benefit only from O4 ticks the user saved, not from its starting ticks (owner, 2026-11-08)", () => {
-        const unsaved = { ...segment, offerings: [{ ...segment.offerings[0], questions: { o1: ["live"] } }] };
+        const unsaved = { ...segment, offerings: [{ ...segment.offerings[0], questions: { o1: ["classes"] } }] };
         const started = [offeringShown(unsaved.offerings[0].questions, { type: "Service", differentiation: ["premium"] })];
         expect(started[0].o4).toEqual(["quality-and-results", "shared-values-or-identity"]);
         const items = valuePropositionOpenItems(unsaved, started);
@@ -88,7 +91,7 @@ describe("the Value Proposition's draft and open items (Questions 15)", () => {
         // (The starting ticks still count for the other open items: Quality is done best, so only Speed is unmet.)
         expect(items.filter(item => item.kind === "Unmet value").map(item => item.text)).toEqual(["Your Profiles care about Speed, and no Offering does it best."]);
         // A tick the user saved counts.
-        const savedTicks = { ...segment, offerings: [{ ...segment.offerings[0], questions: { o1: ["live"], o4: ["shared-values-or-identity"] } }] };
+        const savedTicks = { ...segment, offerings: [{ ...segment.offerings[0], questions: { o1: ["classes"], o4: ["shared-values-or-identity"] } }] };
         expect(valuePropositionOpenItems(savedTicks, [offeringShown(savedTicks.offerings[0].questions, { type: "Service" })]).map(item => item.kind)).toContain("Unwanted benefit");
     });
 });
@@ -180,12 +183,14 @@ describe("the Offering's boxes", () => {
         expect(OFFERING_BOX_QUESTIONS.support).toBeUndefined();
     });
     it("asks O24 of a physical product only where the activity code does not say what it is; None of these stands alone (Questions 10, stage 4)", () => {
-        expect(offeringAsks("o24", { type: "Product", country: "GB", activityCode: "13921" }, { o1: ["physical"] })).toBe(true);
-        expect(offeringAsks("o24", { type: "Product", country: "GB", activityCode: "10710" }, { o1: ["physical"] })).toBe(false);
-        expect(offeringAsks("o24", { type: "Product", country: "GB" }, { o1: ["digital"] })).toBe(false);
+        expect(offeringAsks("o24", { type: "Physical product", country: "GB", activityCode: "13921" })).toBe(true);
+        expect(offeringAsks("o24", { type: "Physical product", country: "GB", activityCode: "10710" })).toBe(false);
+        expect(offeringAsks("o24", { type: "Digital product", country: "GB" })).toBe(false);
+        // (Food or drink left on 2026-12-18: Tiles does not cover food.)
+        expect(offeringOptions("o24", { type: "Physical product" }).map(option => option.id)).not.toContain("food");
         expect(offeringAsks("o24", { type: "Service", country: "GB" }, {})).toBe(false);
         expect(offeringChoose("o24", ["toys"], ["toys", "none"])).toEqual(["none"]);
-        expect(offeringChoose("o24", ["none"], ["none", "food"])).toEqual(["food"]);
+        expect(offeringChoose("o24", ["none"], ["none", "toys"])).toEqual(["toys"]);
     });
     it("points O8's and O15's \"i\" where the other question stands now", () => {
         expect(offeringInfo("o8", { type: "Service" }).join(" ")).toContain("in the Offerings' Support & Communication");
@@ -229,8 +234,8 @@ describe("O6 is ticks (2026-11-09: one Offering is often delivered several ways)
         const question = OFFERING_QUESTIONS.find(entry => entry.id === "o6")!;
         expect(question.many).toBe(true);
         expect(question.max).toBeUndefined();
-        expect(offeringShown({ o6: ["collect"] }, { type: "Product" })).toMatchObject({ o6: ["collect"] });
-        expect(offeringShown({ o6: ["collect", "shipped"] }, { type: "Product" }).o6).toEqual(["collect", "shipped"]);
+        expect(offeringShown({ o6: ["collect"] }, { type: "Physical product" })).toMatchObject({ o6: ["collect"] });
+        expect(offeringShown({ o6: ["collect", "shipped"] }, { type: "Physical product" }).o6).toEqual(["collect", "shipped"]);
     });
 
     it("no longer asks or prints the help after the sale (O7): the Segment's ways to reach it for help answer the Support worry (2026-12-17)", () => {
@@ -246,19 +251,19 @@ describe("O6 is ticks (2026-11-09: one Offering is often delivered several ways)
 
 /* HOW IT REACHES THEM, NAMED (owner, 2026-11-15 16:26): O6's follow-ups O20 to O22 (O18 and O19 are taken). */
 describe("O6's follow-ups", () => {
-    const context = { type: "Product" };
+    const context = { type: "Physical product" };
     it("asks O20 when it is posted, O21 when it is sent online, O22 for a live session, and keeps Other's words while Other is ticked", () => {
         expect(offeringAsks("o20", context, { o6: ["shipped"] })).toBe(true);
         expect(offeringAsks("o20", context, { o6: ["collect"] })).toBe(false);
         expect(offeringAsks("o21", context, { o6: ["byyou"] })).toBe(true);
         expect(offeringAsks("o22", context, { o6: ["live"] })).toBe(true);
         expect(OFFERING_BOX_QUESTIONS.delivery.slice(-4, -1)).toEqual(["o20", "o21", "o22"]);
-        const shown = offeringShown({ o1: ["physical"], o20: ["courier", "other"], "o20-other": ["Bike courier"] }, context);
+        const shown = offeringShown({ o20: ["courier", "other"], "o20-other": ["Bike courier"] }, context);
         expect(shown.o6).toEqual(["shipped"]);
         expect(shown.o20).toEqual(["courier", "other"]);
         expect(shown["o20-other"]).toEqual(["Bike courier"]);
         // (Received another way: the follow-up goes with its words.)
-        const collected = offeringShown({ o1: ["physical"], o6: ["collect"], o20: ["courier"] }, context);
+        const collected = offeringShown({ o6: ["collect"], o20: ["courier"] }, context);
         expect(collected.o20).toBeUndefined();
         expect(offeringOptions("o22", context).map(option => option.id)).toEqual(["zoom", "meet", "teams", "stream", "other"]);
     });
@@ -271,14 +276,14 @@ describe("1.13, 2.11 and 2.13: the Offering's orders and starts", () => {
         expect(offeringOptions("o3", { type: "Service" })[0]).toMatchObject({ id: "once" });
     });
     it("orders O4 and O8 by the Profiles' ratings, the rest in their own order", () => {
-        const values = offeringOptions("o4", { type: "Product", valueWeights: { "good-support": 5, "lower-price": 2 } }).map(option => option.id);
+        const values = offeringOptions("o4", { type: "Physical product", valueWeights: { "good-support": 5, "lower-price": 2 } }).map(option => option.id);
         expect(values.slice(0, 2)).toEqual(["good-support", "lower-price"]);
-        const worries = offeringOptions("o8", { type: "Product", worries: ["the-price-or-their-budget", "whether-they-can-trust-you"], worryWeights: { "whether-they-can-trust-you": 4, "the-price-or-their-budget": 1 } }).map(option => option.id);
+        const worries = offeringOptions("o8", { type: "Physical product", worries: ["the-price-or-their-budget", "whether-they-can-trust-you"], worryWeights: { "whether-they-can-trust-you": 4, "the-price-or-their-budget": 1 } }).map(option => option.id);
         expect(worries).toEqual(["whether-they-can-trust-you", "the-price-or-their-budget"]);
     });
     it("starts O3t from O3: per session and a licence before they get it, commission when it is done", () => {
         expect(offeringShown({ o1: ["live"], o3: ["session"] }, { type: "Service" }).o3t).toEqual(["before"]);
-        expect(offeringShown({ o1: ["digital"], o3: ["licence"] }, { type: "Product" }).o3t).toEqual(["before"]);
+        expect(offeringShown({ o1: ["digital"], o3: ["licence"] }, { type: "Physical product" }).o3t).toEqual(["before"]);
         expect(offeringShown({ o1: ["project"], o3: ["commission"] }, { type: "Service" }).o3t).toEqual(["after"]);
     });
 });
@@ -302,12 +307,12 @@ describe("2.8: a batch's set-up is asked of a physical item only", () => {
 describe("an Offering sold on a marketplace offers what the marketplace offers (2026-12-14)", () => {
     const ids = (options: readonly { id: string }[]) => options.map(option => option.id);
     it("lists only the terms the marketplaces ticked take, keeping the groups' headings", () => {
-        expect(ids(offeringOptions("o3", { type: "Product", marketplaces: ["etsy"] }))).toEqual(["once"]);
-        const sold = offeringOptions("o3", { type: "Product", marketplaces: ["etsy", "gumroad"] });
+        expect(ids(offeringOptions("o3", { type: "Physical product", marketplaces: ["etsy"] }))).toEqual(["once"]);
+        const sold = offeringOptions("o3", { type: "Physical product", marketplaces: ["etsy", "gumroad"] });
         expect(ids(sold)).toEqual(["once", "free", "subscription", "licence"]);
         expect(sold.find(option => option.id === "subscription")?.heading).toBe("Ongoing");
-        expect(ids(offeringOptions("o3", { type: "Product", marketplaces: ["etsy", "other"] }))).toContain("rent");
-        expect(ids(offeringOptions("o3", { type: "Product" }))).toHaveLength(10);
+        expect(ids(offeringOptions("o3", { type: "Physical product", marketplaces: ["etsy", "other"] }))).toContain("rent");
+        expect(ids(offeringOptions("o3", { type: "Physical product" }))).toHaveLength(10);
     });
     it("takes no deposit or invoice terms on a marketplace, and invoice terms only where the Segment takes invoices", () => {
         expect(ids(offeringOptions("o3t", { type: "Service", marketplaces: ["fiverr"], pay: ["invoicepo"] }))).toEqual(["before", "after", "monthly"]);
@@ -319,8 +324,33 @@ describe("an Offering sold on a marketplace offers what the marketplace offers (
         expect(offeringShown({ o1: ["project"] }, { type: "Service", marketplaces: ["upwork"] }).o3t).toBeUndefined();
     });
     it("does not ask how you send the files where every marketplace hands them over", () => {
-        expect(offeringAsks("o21", { type: "Product", marketplaces: ["etsy", "gumroad"] }, { o6: ["auto"] })).toBe(false);
-        expect(offeringAsks("o21", { type: "Product", marketplaces: ["etsy", "folksy"] }, { o6: ["auto"] })).toBe(true);
-        expect(offeringAsks("o21", { type: "Product" }, { o6: ["auto"] })).toBe(true);
+        expect(offeringAsks("o21", { type: "Physical product", marketplaces: ["etsy", "gumroad"] }, { o6: ["auto"] })).toBe(false);
+        expect(offeringAsks("o21", { type: "Physical product", marketplaces: ["etsy", "folksy"] }, { o6: ["auto"] })).toBe(true);
+        expect(offeringAsks("o21", { type: "Physical product" }, { o6: ["auto"] })).toBe(true);
+    });
+});
+
+describe("the Types of 2026-12-18 (Physical product, Digital product, Service; Hybrid and Food or drink gone)", () => {
+    it("reads what was saved before as today's Types and service groups", () => {
+        expect(offeringTypeRead("Product", { o1: ["physical"], o24: ["food"] })).toEqual({ category: "Physical product", wasFood: true });
+        expect(offeringTypeRead("Product", { o1: ["app"], o2: ["now"] })).toEqual({ category: "Digital product", questions: { o2: ["now"] } });
+        expect(offeringTypeRead("Product", undefined)).toEqual({ category: "Physical product" });
+        expect(offeringTypeRead("Service", { o1: ["live"] })).toEqual({ category: "Service", questions: { o1: ["classes"] } });
+        expect(offeringTypeRead("Service", { o1: ["inperson"] }).questions?.o1).toEqual(["appointments"]);
+        expect(offeringTypeRead("Service", { o1: ["project"] }).questions?.o1).toEqual(["projects"]);
+        expect(offeringTypeRead("Service", { o1: ["ongoing"] }).questions?.o1).toEqual(["appointments"]);
+        expect(offeringTypeRead("Hybrid", { o1: ["digital"] })).toEqual({ category: "Digital product", wasHybrid: true });
+        expect(offeringTypeRead("Hybrid", undefined)).toEqual({ category: "Service", wasHybrid: true });
+        // Today's answers pass unchanged.
+        expect(offeringTypeRead("Service", { o1: ["classes"] })).toEqual({ category: "Service", questions: { o1: ["classes"] } });
+        expect(asBusinessFoundationValue({ segments: [{ id: "s", offerings: [{ id: "o", category: "Hybrid", questions: { o1: ["live"] } }] }] }).segments[0].offerings[0])
+            .toMatchObject({ category: "Service", questions: { o1: ["classes"] }, wasHybrid: true });
+    });
+    it("starts a Service's group where only one fits the activity codes, and orders the groups by them, never hiding one", () => {
+        expect(offeringOptions("o1", { type: "Service", country: "GB", activityCodes: ["85520"] }).map(option => option.id)).toEqual(["classes", "projects", "appointments"]);
+        expect(offeringOptions("o1", { type: "Service", country: "US", activityCodes: ["812112"] })[0].id).toBe("appointments");
+        expect(offeringShown({}, { type: "Service", country: "GB", activityCodes: ["13921", "85520"] }).o1).toEqual(["classes"]);
+        expect(offeringShown({ o1: ["projects"] }, { type: "Service", country: "GB", activityCodes: ["85520"] }).o1).toEqual(["projects"]);
+        expect(offeringShown({}, { type: "Service", country: "US", activityCodes: ["541512"] }).o1).toBeUndefined();
     });
 });

@@ -16,7 +16,7 @@ describe("the Segment's long lists", () => {
         const offered = (forms: string[]) => ids(segmentOptions(segmentQuestion("marketplaces"), {}, { ...OPEN, forms }, false));
         expect(offered(["physical"])).toEqual(["etsy", "amazon", "ebay", "noths", "folksy", "other"]);
         expect(offered(["digital"])).toEqual(["etsy", "gumroad", "other"]);
-        expect(offered(["project"])).toEqual(["fiverr", "upwork", "other"]);
+        expect(offered(["projects"])).toEqual(["fiverr", "upwork", "other"]);
         expect(offered([])).toHaveLength(9);
     });
 
@@ -33,12 +33,11 @@ describe("the Profile's social media (C2)", () => {
 describe("the Offering's O3, O6, O20 and O15", () => {
 
     it("offers O6 by the form; a saved way outside it stays, with its note", () => {
-        const o6 = (form: string, chosen: string[] = []) => offeringOptionsWith("o6", { type: "Product" }, chosen, { o1: [form] });
+        const o6 = (form: string, chosen: string[] = []) => offeringOptionsWith("o6", { type: "Physical product" }, chosen, { o1: [form] });
         expect(ids(o6("physical"))).toEqual(["inperson", "shipped", "collect"]);
-        expect(ids(o6("digital"))).toEqual(["auto", "byyou"]);
-        expect(ids(o6("app"))).toEqual(["access"]);
-        expect(ids(o6("live"))).toEqual(["live", "inperson"]);
-        expect(o6("project")).toHaveLength(7);
+        expect(ids(o6("digital"))).toEqual(["auto", "byyou", "access"]);
+        expect(ids(o6("classes"))).toEqual(["live", "inperson"]);
+        expect(o6("projects")).toHaveLength(7);
         const kept = o6("digital", ["shipped"]).find(option => option.id === "shipped") as { note?: string };
         expect(kept.note).toBe("Kept from your earlier answer. It sits outside the usual ways to receive this kind of Offering.");
     });

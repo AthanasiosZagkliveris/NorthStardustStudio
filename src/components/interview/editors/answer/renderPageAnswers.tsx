@@ -75,7 +75,7 @@ export function preloadBusinessEditors(): Promise<void> {
 
 export function renderBusinessFoundation(scope: AnswerScope) {
 
-    const { value, onChange, disabled, targetAudience, legalEntity, columnsDivider, frameTitle, showInstructions, businessStage } = scope;
+    const { value, onChange, disabled, targetAudience, legalEntity, columnsDivider, frameTitle, showInstructions, businessStage, businessCapability, onChangeBusinessCapability, onChangeLegalEntity, sessionMinimums, onOpenLegalEntity } = scope;
 
     // What Identity says of who the Segment sells to (the Positioning tile's answers).
     const organisation = asLegalEntityValue(legalEntity).organisation;
@@ -90,6 +90,7 @@ export function renderBusinessFoundation(scope: AnswerScope) {
             frameTitle={frameTitle}
             asTiles
             targetAudience={targetAudience}
+            offeringFacts={{ capability: businessCapability, onChangeCapability: onChangeBusinessCapability, legalEntity: legalEntity ? asLegalEntityValue(legalEntity) : undefined, onChangeLegalEntity, onOpenLegalEntity, sessionMinimums }}
             onChange={onChange}
             disabled={disabled}
         />

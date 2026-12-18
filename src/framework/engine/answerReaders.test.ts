@@ -67,10 +67,10 @@ describe("the Competitors' readers", () => {
     });
 
     it("lays K1 to K10 side by side, a column per competitor, rows with an answer only", () => {
-        const table = competitorTable([{ name: "Mill", type: "direct", questions: { k1: ["Product"], k2: ["countries"], "k8-rating": ["quality-and-results:5", "lower-price:1"] } }, { name: "", type: "direct", questions: {} }], { profiles: [] });
+        const table = competitorTable([{ name: "Mill", type: "direct", questions: { k1: ["Physical product"], k2: ["countries"], "k8-rating": ["quality-and-results:5", "lower-price:1"] } }, { name: "", type: "direct", questions: {} }], { profiles: [] });
         expect(table.head).toEqual(["", "Mill", "Unnamed competitor"]);
         expect(table.rows.map(row => row[0])).toEqual(["What they offer", "Where they sell", "Strong on", "Weak on"]);
-        expect(table.rows[0]).toEqual(["What they offer", "Product", ""]);
+        expect(table.rows[0]).toEqual(["What they offer", "Physical product", ""]);
     });
 
 });

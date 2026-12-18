@@ -331,16 +331,16 @@ describe("K5: every channel a competitor uses opens its list of subchannels", ()
 describe("offeringCompetitors and marketPosition (Questions 20 s12)", () => {
     const competitor = (name: string, k1: string[], k16: string[], k8: string[] = [], k15 = ["50", "100"]) => ({ name, type: "direct", questions: { k1, k16, k15, "k8-rating": k8 } });
     const offerings = [
-        { id: "cushions", category: "Product", needsAddressed: ["warm", "lasting"], questions: { o4: ["quality-and-results"] } },
-        { id: "throws", category: "Product", needsAddressed: ["warm", "big"], questions: { o4: ["trust-and-reputation"] } },
+        { id: "cushions", category: "Physical product", needsAddressed: ["warm", "lasting"], questions: { o4: ["quality-and-results"] } },
+        { id: "throws", category: "Physical product", needsAddressed: ["warm", "big"], questions: { o4: ["trust-and-reputation"] } },
         { id: "workshops", category: "Service", needsAddressed: ["learn"], questions: { o4: [] } }
     ];
 
     it("keeps the competitors of the same kind that meet the Offering's needs, each with the Offering it is closest to", () => {
         const all = [
-            competitor("Cushion studio", ["Product"], ["warm", "lasting"]),
-            competitor("Throw mill", ["Product"], ["warm", "big"]),
-            competitor("Blanket shop", ["Product"], ["warm"]),
+            competitor("Cushion studio", ["Physical product"], ["warm", "lasting"]),
+            competitor("Throw mill", ["Physical product"], ["warm", "big"]),
+            competitor("Blanket shop", ["Physical product"], ["warm"]),
             competitor("Weaving school", ["Service"], ["learn"])
         ];
         expect(offeringCompetitors(all, offerings, "cushions").competitors.map(entry => entry.name)).toEqual(["Cushion studio", "Blanket shop"]);
