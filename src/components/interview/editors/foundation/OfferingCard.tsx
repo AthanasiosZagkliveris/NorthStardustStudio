@@ -30,8 +30,9 @@ const MILES_COUNTRIES: readonly string[] = ["GB", "US"];
 
 /** The "i" of a class's or event's facts (Questions 16, Classes & events; owner, 2026-12-18 14:36 and 14:49 UTC+2). */
 const CLASS_HELP = {
-    // (Owner, 23:12 UTC+2: the Min never 0 nor above the Max; "When the least number or participants is defined, this information could in the min i".)
-    fewest: ["The fewest a session runs with: never 0, never more than the Max.", "The plan counts the average of the Min and the Max."]
+    // (Owner, 23:12 UTC+2: "When the least number or participants is defined, this information could in the min i"; 2026-12-19 01:12 UTC+2: the rule for the cell
+    // -- never 0, never more than the Max -- is not advice to the user, so it is not said.)
+    fewest: ["The plan counts the average of the Min and the Max."]
 };
 import { mostParticipantsHelp } from "../../../../framework/engine/legal/RoomCapacity.ts";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
@@ -194,7 +195,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 // with min and max only in the same line": the Min, never under what covers a session's costs, beside the Max; the plan counts their average), and how
                 // long one lasts.)
                 const number = (label: string, key: "sessionLeast" | "perSession" | "sessionHours", info: readonly string[] | undefined, placeholder: string, value: string, onBlur?: () => void, side = true) => (
-                    <CardBody key={key} parts={[{ field: label, ...(info ? { info: [...info] } : {}), ...(side ? { side: true } : { inline: true }), by: "business", control: <>
+                    <CardBody key={key} parts={[{ field: label, ...(info ? { info: [...info] } : {}), ...(side ? { side: true } : {}), by: "business", control: <>
                         <NumberCell
                             limits={key === "sessionHours" ? NUMBER_LIMITS.unitHours : NUMBER_LIMITS.atOnce}
                             className="delivery-number"
@@ -216,8 +217,11 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     }
                 };
                 const classBands = type === "Service" && shown.o1?.[0] === "classes" ? [
-                    <CardBody key="participants" parts={[{ field: "Participants", by: "business", control: <div className="business-demand-fields business-demand-range offering-participants">
-                        {number("Min", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "At least " + least + ": fewer would not cover a session's costs (Cost of each Offering).", CLASS_HELP.fewest[1]] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
+                    // (PARTICIPANTS ON THE CARD'S GRID (owner, 2026-12-19 01:15 UTC+2: "Are you sure this is the design's system alignment?"; Design 2 s4, "One grid in a
+                    // floated card" and "Rows that keep their own layout": side by side, each label over its cell): the subsection's name in the label column, Min's
+                    // cell on the XS column (172, where Duration's is) and Max's on the Date column's edge (264), each with its label and "i" above it.)
+                    <CardBody key="participants" parts={[{ field: "Participants", side: true, by: "business", control: <div className="offering-participants">
+                        {number("Min", "sessionLeast", least !== undefined ? ["At least " + least + ": fewer would not cover a session's costs (Cost of each Offering).", ...CLASS_HELP.fewest] : [...CLASS_HELP.fewest], "e.g. 4", fewestShown,
                             () => settle("min"), false)}
                         {number("Max", "perSession", mostParticipantsHelp(country), "e.g. 8", delivery.perSession, () => settle("max"), false)}
                     </div> }]} />,

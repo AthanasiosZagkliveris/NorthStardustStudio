@@ -319,11 +319,45 @@
 
 }
 
-/* A CLASS'S PARTICIPANTS ON THE CARD'S LABEL COLUMN (owner, 2026-12-18 23:12 UTC+2: "Fix the alignment"; Design 2 s11, "A card's cells start at one left edge"): the
-   Min label and its "i" take the label column, so the Min cell starts where Duration's does below it. */
-.floating-card-host .business-demand-range.offering-participants > .business-field-inline:first-child > :is(.field-label, .business-foundation-label-info){
+/* A CLASS'S PARTICIPANTS ON THE CARD'S GRID (owner, 2026-12-19 01:15 UTC+2: "Are you sure this is the design's system alignment?"; Design 2 s4, "One grid in a
+   floated card": label 160 | 12 | XS 80 | 12 | Date 160, and "Rows that keep their own layout": side by side, each label over its cell): "Participants" in the
+   label column, then Min over the XS column's cell (where Duration's cell starts) and Max from the Date column's edge, each label and "i" above its cell. */
+.floating-card-host .offering-participants{
 
-    min-width:var(--card-label-col);
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:var(--space-cell);
+
+}
+
+/* (The row's name on its cells' centre line, Design 2 s5 "A label on its cell's centre line": "Participants" stands level with the Min and Max cells, not with
+   the labels over them.) */
+.floating-card-host .business-field-side:has(> .offering-participants) > .field-label{
+
+    align-self:flex-end;
+
+    margin-bottom:calc((var(--card-cell-height) - 1lh) / 2);
+
+}
+
+/* (Each a label over its cell, at every width: like the Competitor's range, it is left out of the phone's side-label grid in the floating-card rules.) */
+.floating-card-host .offering-participants > .business-foundation-field{
+
+    flex:none;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:var(--space-label);
+
+    width:var(--control-xs);
+
+    margin:0;
 
 }
 
@@ -457,4 +491,5 @@
         .business-demand-fields { grid-template-columns:minmax(0, 1fr); }
 
     }
+
 }
