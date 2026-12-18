@@ -392,7 +392,7 @@ export function saveTaskbookLog(organizationId: string, records: LogRecordValue[
 }
 
 /** A piece of work on a day of the Overview: planned from the plan (today on), or recorded in the Log (before today). */
-interface OverviewEntry {
+export interface OverviewEntry {
     personId: string;
     name: string;
     /** The activity's or the session Offering's id; "" for added work. */
@@ -420,17 +420,15 @@ export interface OverviewDay {
 }
 
 /**
- * THE OVERVIEW (the Taskbook, T10, A6, R3): every day of a year, its work planned (today on, from the plan) or recorded (before today, from the Log), whether it
+ * THE OVERVIEW (the Taskbook, T10, A6, R3; a linear timeline since the owner's 2026-12-18 14:03 UTC+2): every day from `from` to `to`, its work planned (today on, from the plan) or recorded (before today, from the Log), whether it
  * is closed or a holiday, who is on leave, and each person's open hours, for the hours left for making and delivery.
  */
-export function taskbookOverview(organizationId: string, year: number, today: string = todayIsoDate()): { people: { id: string; name: string }[]; days: OverviewDay[] } | null {
+export function taskbookOverview(organizationId: string, from: string, to: string, today: string = todayIsoDate()): { people: { id: string; name: string }[]; days: OverviewDay[] } | null {
     const found = capabilityOf(organizationId);
     const work = taskbookActivities(organizationId);
-    if (!found || !work) {
+    if (!found || !work || to < from) {
         return null;
     }
-    const from = year + "-01-01";
-    const to = year + "-12-31";
     const { context, away, holidayNames } = placingOf(found, from, to);
     const people = work.people.filter(person => person.group !== "Partner").map(person => ({ id: person.id, name: person.name }));
     const planFrom = today > from ? today : from;

@@ -169,9 +169,9 @@ describe("the Taskbook", () => {
         expect(log.records.some(record => record.date === "2026-11-26" && record.ref === "activity-lm-shop")).toBe(true);
     });
 
-    it("shows the year on the Overview: each day's hours, closed days, Planned beside Done and the hours left for making and delivery", () => {
+    it("shows the organisation on a linear timeline: a row a person, zoomed by Week, Month, Quarter or Year, moved by the arrows, any period by From and To", () => {
         taskbookLog(id, "2026-12-18");
-        const overview = taskbookOverview(id, 2026, "2026-12-18")!;
+        const overview = taskbookOverview(id, "2026-11-01", "2026-12-31", "2026-12-18")!;
         const christmas = overview.days.find(day => day.date === "2026-12-25")!;
         expect([christmas.closed, christmas.holiday]).toEqual([true, "Christmas Day"]);
         const market = overview.days.find(day => day.date === "2026-11-28")!;
@@ -183,12 +183,21 @@ describe("the Taskbook", () => {
         try {
             render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
             fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
-            fireEvent.click(screen.getByRole("button", { name: /^Mon 21 Dec 2026:/ }));
+            const timeline = screen.getByRole("grid", { name: "Timeline from Tue 1 Dec 2026 to Thu 31 Dec 2026" });
+            expect(within(timeline).getAllByRole("rowheader").map(cell => cell.textContent)).toEqual(["Organisation", "Maya Chen", "Oliver Grant", "Accountant – Hale & Co"]);
+            fireEvent.click(within(timeline).getByRole("gridcell", { name: /^Oliver Grant, Mon 21 Dec 2026:/ }));
             const day = document.querySelector<HTMLElement>(".taskbook-overview-day")!;
             expect(within(day).getByRole("heading").textContent).toBe("Mon 21 Dec 2026");
-            expect(within(day).getByText("Oliver Grant: Post drop: Royal Mail")).toBeTruthy();
-            const months = document.querySelector<HTMLElement>(".taskbook-overview-months")!;
-            expect(within(months).getAllByText(/^Planned .* · Done .* · Left for Making and Delivery .* hours$/, { selector: "span" }).length).toBe(12);
+            expect(within(day).getByText("Post drop: Royal Mail")).toBeTruthy();
+            // (The arrows move a month; Year shows a column a week; a week pressed zooms to it; From and To choose a period.)
+            fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+            expect(screen.getByRole("grid").getAttribute("aria-label")).toBe("Timeline from Fri 1 Jan 2027 to Sun 31 Jan 2027");
+            fireEvent.click(screen.getByRole("button", { name: "Today" }));
+            fireEvent.click(screen.getByRole("button", { name: /^Timeline zoom/ }));
+            fireEvent.click(screen.getByRole("option", { name: "Year" }));
+            expect(screen.getByRole("grid").getAttribute("data-unit")).toBe("week");
+            fireEvent.click(within(screen.getByRole("grid")).getByRole("gridcell", { name: /^Maya Chen, Mon 14 Dec 2026 to Sun 20 Dec 2026:/ }));
+            expect(screen.getByRole("grid").getAttribute("aria-label")).toBe("Timeline from Mon 14 Dec 2026 to Sun 20 Dec 2026");
         } finally {
             vi.useRealTimers();
         }

@@ -14,6 +14,7 @@ import PersonLog from "./TaskbookLog.tsx";
 import TaskbookOverview from "./TaskbookOverview.tsx";
 import { saveActivityPlacement, saveTaskbookActivities, saveTaskbookLog, saveTaskbookPerson, saveTaskbookSession, taskbookActivities, taskbookLog, taskbookPeople, taskbookOverview, taskbookPlanDays, taskbookSessions, type PlannedDay, type TaskbookPerson } from "../../services/TaskbookService.ts";
 import { addDays, type ActivityPlacementValue, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
+import { stepWindow, windowOf, type TimelineZoom } from "../../framework/engine/capability/timelineWindow.ts";
 import type { LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
 import { tasksByDue } from "../../framework/engine/capability/tasks.ts";
@@ -39,6 +40,10 @@ function planAhead(organizationId: string, today: string): PlannedDay[] {
 /** The Tasks funnel's first set: the rows by their Done tick. */
 const OPEN = "Open";
 const DONE = "Done";
+/** The Overview funnel's first set: the kinds of work on the timeline (owner, 2026-12-18 14:03 UTC+2: "Use filters"). */
+const ACTIVITIES = "Activities";
+const SESSIONS = "Sessions";
+const LEAVE = "Leave";
 
 /**
  * THE TASKBOOK (the Workbook's section after the Review; owner, 2026-12-17 08:14 UTC+2: "Let's create a Taskbook in the workbook. There could add the leaves, and
@@ -70,11 +75,13 @@ export default function Taskbook({ organizationId, landing }: {
     const [plan, setPlan] = useState(() => planAhead(organizationId, today));
     // (The Log: brought up to yesterday when the Taskbook opens, then as edited.)
     const [log, setLog] = useState(() => taskbookLog(organizationId, today).records);
-    const [year, setYear] = useState(() => Number(today.slice(0, 4)));
-    const overview = useMemo(() => tab === "overview" ? taskbookOverview(organizationId, year, today) : null,
-        // (Read again when the tab opens, the year changes or the plan or the Log changes.)
+    // (The Overview's timeline: its zoom and window, this month at first; "period" where From and To were chosen.)
+    const [zoom, setZoom] = useState<TimelineZoom | "period">("month");
+    const [span, setSpan] = useState(() => windowOf("month", today));
+    const overview = useMemo(() => tab === "overview" ? taskbookOverview(organizationId, span.from, span.to, today) : null,
+        // (Read again when the tab opens, the window changes or the plan or the Log changes.)
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [tab, year, organizationId, plan, log]);
+        [tab, span, organizationId, plan, log]);
     // (The funnel: the rows ticked off by their Done tick and the people ticked off, by name; every one shows at first.)
     const [off, setOff] = useState<ReadonlySet<string>>(new Set());
     const section = useRef<HTMLElement | null>(null);
@@ -150,7 +157,7 @@ export default function Taskbook({ organizationId, landing }: {
         : people.map(person => ({ id: person.id, name: person.name, work: undefined, own: person }));
     const names = (work?.people ?? people).map(person => person.name);
     const shownRow = (done: boolean) => !off.has(done ? DONE : OPEN);
-    const sets = [...(tab === "plan" ? [[OPEN, DONE]] : []), ...(names.length > 1 ? [names] : [])];
+    const sets = [...(tab === "plan" ? [[OPEN, DONE]] : tab === "overview" ? [[ACTIVITIES, SESSIONS, LEAVE]] : []), ...(names.length > 1 ? [names] : [])];
     const workPeople = (work?.people ?? []).filter(person => !off.has(person.name));
     const shownPlan = planPeople.filter(person => !off.has(person.name));
     const group = (person: { id: string; name: string }, id: PlanGroup, name: string, count: number, body: ReactNode) => {
@@ -172,7 +179,7 @@ export default function Taskbook({ organizationId, landing }: {
                         key={tab}
                         off={off}
                         sets={sets}
-                        label={tab === "plan" ? "Choose which tasks and people show" : tab === "log" ? "Choose whose records show" : "Choose whose hours show"}
+                        label={tab === "plan" ? "Choose which tasks and people show" : tab === "log" ? "Choose whose records show" : "Choose which work and people show"}
                         allOption
                         onToggle={(option) => setOff(current => {
                             const next = new Set(current);
@@ -189,17 +196,22 @@ export default function Taskbook({ organizationId, landing }: {
 
             {tab === "overview" ? (
             <div className="taskbook-page" role="tabpanel" aria-label="Overview">
-                {!overview && <p className="glossary-empty">Nothing to show yet. The year of the activities of 3. Business System → Infrastructure & Capability shows here.</p>}
+                {!overview && <p className="glossary-empty">Nothing to show yet. The timeline of the activities of 3. Business System → Infrastructure & Capability shows here.</p>}
                 {overview && work && (
                     <TaskbookOverview
                         organizationId={organizationId}
                         sectionNumber={work.sectionNumber}
-                        year={year}
-                        years={[-1, 0, 1, 2].map(step => Number(today.slice(0, 4)) + step)}
-                        onYear={setYear}
+                        zoom={zoom}
+                        from={span.from}
+                        to={span.to}
+                        onZoom={(next, anchor) => { setZoom(next); setSpan(windowOf(next, anchor ?? span.from)); }}
+                        onWindow={(from, to) => { setZoom("period"); setSpan({ from, to }); }}
+                        onStep={(direction) => setSpan(stepWindow(zoom, span.from, span.to, direction))}
+                        onToday={() => { const next = zoom === "period" ? "month" : zoom; setZoom(next); setSpan(windowOf(next, today)); }}
                         days={overview.days}
                         people={work.people.map(person => ({ id: person.id, name: person.name }))}
                         shown={new Set(workPeople.map(person => person.id))}
+                        kinds={{ activities: !off.has(ACTIVITIES), sessions: !off.has(SESSIONS), leave: !off.has(LEAVE) }}
                         today={today}
                     />
                 )}
