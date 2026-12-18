@@ -73,7 +73,14 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **What kind is it?** (one choice, DV14 until 2026-12-18): Class, Workshop, Event, Course. "i": Class: one session, often weekly. Workshop: a longer session that makes or learns one thing. Event: a one-off gathering. Course: a set of sessions booked together. A course's sessions are not asked (owner, 2026-12-18 14:52 UTC+2).
 - **Fewest participants** (DV15): never lower than the number whose places cover one session's costs: `fewestToCover` = one session's running costs ÷ (the price less the cost of each place), from Cost of each Offering (`sessionMinimum.ts`, `SessionMinimumService.ts`). A lower number typed is raised to it when the field is left, and it rises with the costs, as a price is floored at its full cost. "i": The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it. Today that is N, from Cost of each Offering.
 - **Usual participants** (DV16): the number the plan counts on. Left empty, it is the middle of the fewest and the most (`sessionMiddle`), shown as the box's placeholder; later the Taskbook's Log can tell it.
-- **Most participants** (DV6): typed. "i": How many fit in. No law sets a number of people per m² for a class: the limit is the room's, from your fire risk assessment or the venue's stated capacity, and the equipment (one loom each).
+- **Most participants** (DV6): typed; nothing caps it and no message is shown. Its "i" is information to check, by the Organisation's country (owner, 2026-12-18 16:08 UTC+2: "only place an i next to the max, as information to check ... So ONLY the i"; `mostParticipantsHelp`, `RoomCapacity.ts`):
+  - GB: "No law sets a maximum. The fire risk assessment of the space sets it: floor area ÷ the space a person needs, and what the exits allow, whichever is lower. Guidance (Approved Document B): 1 m² a person seated in a class or meeting, 5 m² in a workshop, 0.5 m² standing at an event. A hired venue, a licence or the lease may set its own number."
+  - IE and NZ: no law sets a maximum (IE: the person in control keeps it fire-safe, Fire Services Act 1981; NZ: 100 or more people need an approved evacuation scheme), the same guidance figures.
+  - US: the room's posted occupant load is the legal limit; IBC 1004.5: 20 sq ft a person in a classroom, 50 sq ft in a workshop, 5 sq ft standing.
+  - CA: the building code's design number, a sign where it differs; NBC 3.1.17.1: 1.85 m², 9.30 m², 0.40 m².
+  - AU: the NCC sizes the exits, a state's rules may set a number; NCC D2D18: 2 m², 10 m², 0.5 m².
+  - Any other country: local fire safety rules, the general guidance figures.
+  - Every country ends: "A hired venue, a licence or the lease may set its own number." Sources: the Claude Doc "Workspace size and storage: proposal", Research.
 - **Duration (hr)**: the length of one session.
 - **The Delivery card** shows one line, "Workshop: 4 to 8 people, usually 5, 4 hours.", with "Change it on the Offering card" linking here (Questions 19).
 

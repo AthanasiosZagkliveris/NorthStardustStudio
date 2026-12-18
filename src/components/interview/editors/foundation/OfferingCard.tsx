@@ -32,9 +32,9 @@ const MILES_COUNTRIES: readonly string[] = ["GB", "US"];
 const CLASS_HELP = {
     kind: ["Class: one session, often weekly. Workshop: a longer session that makes or learns one thing. Event: a one-off gathering. Course: a set of sessions booked together."],
     fewest: ["The fewest a session runs with. It can never be lower than the number whose places cover one session's costs: a lower number is raised to it."],
-    usual: ["The number the plan counts on. Left empty, it is the middle of the fewest and the most."],
-    most: ["How many fit in. No law sets a number of people per m² for a class: the limit is the room's, from your fire risk assessment or the venue's stated capacity, and the equipment (one loom each)."]
+    usual: ["The number the plan counts on. Left empty, it is the middle of the fewest and the most."]
 };
+import { mostParticipantsHelp } from "../../../../framework/engine/legal/RoomCapacity.ts";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 
 /** `read`: the Segment's functional needs, and each Offering's context and answers as the cards show them (the Value Proposition reads them too). */
@@ -217,7 +217,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     number("Fewest participants", "sessionLeast", least !== undefined ? [CLASS_HELP.fewest[0], "Today that is " + least + ", from Cost of each Offering."] : CLASS_HELP.fewest, "e.g. 4", fewestShown,
                         () => fewestShown !== delivery.sessionLeast && changeDelivery({ sessionLeast: fewestShown })),
                     number("Usual participants", "sessionUsual", CLASS_HELP.usual, middle !== null ? String(middle) : "e.g. 5", delivery.sessionUsual),
-                    number("Most participants", "perSession", CLASS_HELP.most, "e.g. 8", delivery.perSession),
+                    number("Most participants", "perSession", mostParticipantsHelp(country), "e.g. 8", delivery.perSession),
                     number("Duration (hr)", "sessionHours", undefined, "e.g. 4", delivery.sessionHours)
                 ] : [];
                 // (TRAVELS UP TO (G4): a Service given at their home or site (O10), how far you go, in miles or km by the country.)

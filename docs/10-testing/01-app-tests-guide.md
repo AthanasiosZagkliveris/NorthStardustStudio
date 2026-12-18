@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,740 tests in 269 files.**
+**2,741 tests in 270 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,143 | 119 |
-| [Business rules](#business-rules-every-test) | 1,107 | 94 |
+| [Business rules](#business-rules-every-test) | 1,108 | 95 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2044,7 +2044,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-94 files, 1,107 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+95 files, 1,108 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 500 tests)
 
@@ -3646,7 +3646,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (9 files, 69 tests)
+### src/framework/engine/legal/ (10 files, 70 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3742,6 +3742,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - where a zone is kept in more than one place, an organisation's place among them, else the national list
   - gives nothing outside the six countries
   - lays each holiday on the Calendar from last year to three years on, the substitute days named
+
+#### RoomCapacity.test.ts (1)
+
+- **the i beside Most participants** (1)
+  - says, by country, who sets the most people a space may hold and the code's space a person
 
 #### UsStates.test.ts (11)
 
