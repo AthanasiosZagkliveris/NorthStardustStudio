@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OrganizationService, type OrganizationDocument } from "./OrganizationService";
 import { organizationReview } from "./ReviewService";
 import { asBrandStyleValue, asBusinessCapabilityValue, asBusinessEngagementValue, asBusinessFoundationValue, asFoundersProfileValue, asLegalEntityValue, asStrategicPeriodValue, asStrategyFoundationValue } from "../framework/engine/answers/AnswerUtils";
@@ -22,6 +22,13 @@ describe("the examples are complete", () => {
     beforeEach(() => {
         OrganizationService.flushPendingWrites();
         localStorage.clear();
+        // (One day for every run, the example pages' own (examplePagesShared.tsx): a one-off is Completed once its End date has passed, so what the app
+        // reads must not move with the calendar.)
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2026-11-10T12:00:00"));
+    });
+    afterEach(() => {
+        vi.useRealTimers();
     });
 
     describe.each([["Lumen & Loom Studio", lumen], ["Quillfield Automation LLC", quillfield]])("the example %s", (_name, example) => {

@@ -314,7 +314,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     const monthName = fullMonthLabel(planMonthLabel(rampPlan.planStart, busiest.index + 1));
                     const shown = (hours: number) => hoursText(Math.round(hours * 100) / 100);
                     const onMonth = everyActivity.flatMap(activity => {
-                        const hours = activityHoursOf(activity, rampPlan.planStart, planMonths)[founder.id]?.[busiest.index] ?? 0;
+                        const hours = activityHoursOf(activity, rampPlan.planStart, planMonths, capability.openingHours)[founder.id]?.[busiest.index] ?? 0;
                         return hours > 0 ? [(activity.name.trim() || "An activity") + ": " + shown(hours)] : [];
                     });
                     const parts = [

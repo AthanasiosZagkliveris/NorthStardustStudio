@@ -122,12 +122,16 @@ The header is the Landing page's (the Menu and the Handbook button); every Organ
 
 ### What it shows
 
-- **Two tabs** (`TabList`): **Tasks** and **Leave**, Tasks first.
+- **Three tabs** (`TabList`): **Tasks**, **Leave** and **Activities**, Tasks first.
 - **A card per person** (`CardFrame`, its name in the title band): the founders (3. Business System, Infrastructure & Capability, matched to the Legal Entity's), then the Delivery Team, then the Admin Team, in their cards' order. None yet: "No one to show yet. The founders and the staff of 3. Business System → Infrastructure & Capability show here."
 - **Tasks:** the Payment Plan's milestone rows (`MilestoneRows`, Layout rules "Milestones"): the number, the task's name and its x, then its **Due** date and **Done** tick; "+ Add Task" under them; rows in Due order, undated last (`tasksByDue`). Saved as `tasks` on the person (`tasks.ts`).
 - **Leave:** the same rows with the Kind (Holiday, Sick, Parental, Training, Other), From and To (Questions 19 s4.17); "+ Add Leave". Saved as `datesAway` on the person.
+- **Activities** (the Taskbook build, PR 1; owner, 2026-12-18 09:39 and 09:59 UTC+2; `TaskbookActivities.tsx`):
+    - **Opening Hours** first (`openingHours.ts`, kept on Infrastructure & Capability's answer as `openingHours`): **Usual Hours** (From and To) for every open weekday; each weekday with its **Open** tick and its From and To (the Usual Hours until changed); **Open on Public Holidays**; then the **Special Days** (the milestone rows: a name, its date and a **Closed** tick; open, its own hours under them); "+ Add Special Day". Shown as Monday to Friday, 09:00 to 17:00 until the first change saves them.
+    - **A card per person**: the founders, the staff, then each partner in a running activity's Team. **Usual Start** first (`usualStarts`, by person), then each running activity of theirs (not Completed; a one-off not yet ended): its **Start Time** (`startTimes`, by person; the Usual Start until changed) and its Frequency with their hours ("Weekly, 3 hours"), a link that opens the Activity card.
+    - Times are the Notes' time cell, the date cell's width.
 - **The funnel** (`ResponsibilityFilter`, in the panel's tools): on Tasks, Open and Done; with two people or more, the people. None left: "No one to show: the funnel leaves them all out."
-- **The "i":** "Each person's tasks and leave: the founders, then the staff of Infrastructure & Capability.", "Every task stands on the Calendar on its Due day, and every day of leave on its days. A task ticked Done on the Calendar is ticked here too." and "Leave is information only: no hours or costs come out of it."
+- **The "i":** "Each person's tasks, leave and activities: the founders, then the staff of Infrastructure & Capability, then the partners in an activity's Team.", "Every task stands on the Calendar on its Due day, and every day of leave on its days. A task ticked Done on the Calendar is ticked here too." and "Leave is information only. Activities: the Opening Hours, each person's Usual Start and the time each activity starts. Daily means every open day."
 
 ### The Calendar
 
@@ -135,7 +139,7 @@ Kinds **Tasks** and **Leave** (`CalendarCardDates.ts`, both recommended). A task
 
 ### Where it is in the code
 
-`src/components/workbook/Taskbook.tsx`, `src/components/interview/cards/TaskRows.tsx`, `src/components/interview/cards/DatesAway.tsx`, `src/services/TaskbookService.ts`, `src/framework/engine/capability/tasks.ts`, `src/styles/pages/taskbook.css`; the tests `src/components/workbook/Taskbook.test.tsx`, `src/framework/engine/capability/tasks.test.ts`.
+`src/components/workbook/Taskbook.tsx`, `src/components/workbook/TaskbookActivities.tsx`, `src/framework/engine/capability/openingHours.ts`, `src/components/interview/cards/TaskRows.tsx`, `src/components/interview/cards/DatesAway.tsx`, `src/services/TaskbookService.ts`, `src/framework/engine/capability/tasks.ts`, `src/styles/pages/taskbook.css`; the tests `src/components/workbook/Taskbook.test.tsx`, `src/framework/engine/capability/tasks.test.ts`.
 
 ## The section: References and Glossary
 

@@ -8,12 +8,13 @@ import TaskRows from "../interview/cards/TaskRows.tsx";
 import ResponsibilityFilter from "../interview/fields/ResponsibilityFilter.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
 import { land } from "../interview/tiles/jumpTo.ts";
-import { saveTaskbookPerson, taskbookPeople, type TaskbookPerson } from "../../services/TaskbookService.ts";
+import { OpeningHoursCard, PersonActivities } from "./TaskbookActivities.tsx";
+import { saveTaskbookActivities, saveTaskbookPerson, taskbookActivities, taskbookPeople, type TaskbookPerson } from "../../services/TaskbookService.ts";
 import { tasksByDue } from "../../framework/engine/capability/tasks.ts";
 
-type TaskbookTab = "tasks" | "leave";
+type TaskbookTab = "tasks" | "leave" | "activities";
 
-const TABS: readonly { id: TaskbookTab; label: string }[] = [{ id: "tasks", label: "Tasks" }, { id: "leave", label: "Leave" }];
+const TABS: readonly { id: TaskbookTab; label: string }[] = [{ id: "tasks", label: "Tasks" }, { id: "leave", label: "Leave" }, { id: "activities", label: "Activities" }];
 
 /** The Tasks funnel's first set: the rows by their Done tick. */
 const OPEN = "Open";
@@ -29,16 +30,18 @@ const DONE = "Done";
 export default function Taskbook({ organizationId, landing }: {
     organizationId: string;
     /** Where a Calendar link lands: the tab, the person's card and the row. */
-    landing?: { tab: TaskbookTab; person: string; row: string };
+    landing?: { tab: "tasks" | "leave"; person: string; row: string };
 }) {
     const [tab, setTab] = useState<TaskbookTab>(landing?.tab ?? "tasks");
     const [people, setPeople] = useState<TaskbookPerson[]>(() => taskbookPeople(organizationId));
+    const [work, setWork] = useState(() => taskbookActivities(organizationId));
     // (The funnel: the rows ticked off by their Done tick and the people ticked off, by name; every one shows at first.)
     const [off, setOff] = useState<ReadonlySet<string>>(new Set());
     const section = useRef<HTMLElement | null>(null);
 
     useEffect(() => {
         setPeople(taskbookPeople(organizationId));
+        setWork(taskbookActivities(organizationId));
     }, [organizationId]);
 
     // A link from the Calendar: its tab, then its row in view and framed (Design 2 s10, "Every internal link opens the exact card").
@@ -67,10 +70,17 @@ export default function Taskbook({ organizationId, landing }: {
         saveTaskbookPerson(organizationId, person.id, patch);
     };
 
-    const names = people.map(person => person.name);
+    // (The Activities: written onto Infrastructure & Capability, then read again, so every card shows what was saved.)
+    const saveWork = (patch: Parameters<typeof saveTaskbookActivities>[1]) => {
+        saveTaskbookActivities(organizationId, patch);
+        setWork(taskbookActivities(organizationId));
+    };
+
+    const names = (tab === "activities" ? work?.people ?? [] : people).map(person => person.name);
     const shownPeople = people.filter(person => !off.has(person.name));
     const shownRow = (done: boolean) => !off.has(done ? DONE : OPEN);
     const sets = [...(tab === "tasks" ? [[OPEN, DONE]] : []), ...(names.length > 1 ? [names] : [])];
+    const workPeople = (work?.people ?? []).filter(person => !off.has(person.name));
 
     return (
         <section className="glossary-section taskbook" aria-label="Taskbook" ref={section}>
@@ -81,7 +91,7 @@ export default function Taskbook({ organizationId, landing }: {
                         key={tab}
                         off={off}
                         sets={sets}
-                        label={tab === "tasks" ? "Choose which tasks and people show" : "Choose whose leave shows"}
+                        label={tab === "tasks" ? "Choose which tasks and people show" : tab === "leave" ? "Choose whose leave shows" : "Choose whose activities show"}
                         allOption
                         onToggle={(option) => setOff(current => {
                             const next = new Set(current);
@@ -96,6 +106,28 @@ export default function Taskbook({ organizationId, landing }: {
 
             <TabList label="Taskbook" tabs={TABS} value={tab} onChange={setTab} />
 
+            {tab === "activities" ? (
+            <div className="taskbook-page" role="tabpanel" aria-label="Activities">
+                {!work && <p className="glossary-empty">Nothing to show yet. The Opening Hours and the activities of 3. Business System → Infrastructure & Capability show here.</p>}
+                {work && <OpeningHoursCard value={work.openingHours} onChange={(openingHours) => saveWork({ openingHours })} />}
+                {work && workPeople.map(person => (
+                    <CardFrame key={person.id} className="taskbook-card" data-anchor={person.id}>
+                        <CardTitleRow className="taskbook-card-title">
+                            <h3 className="taskbook-card-name">{person.name}</h3>
+                        </CardTitleRow>
+                        <div className="taskbook-rows">
+                            <PersonActivities
+                                organizationId={organizationId}
+                                sectionNumber={work.sectionNumber}
+                                person={person}
+                                onUsualStart={(time) => saveWork({ usualStart: { person: person.id, time } })}
+                                onStartTime={(activity, time) => saveWork({ startTime: { activity, person: person.id, time } })}
+                            />
+                        </div>
+                    </CardFrame>
+                ))}
+            </div>
+            ) : (
             <div className="taskbook-page" role="tabpanel" aria-label={tab === "tasks" ? "Tasks" : "Leave"}>
                 {people.length === 0 && <p className="glossary-empty">No one to show yet. The founders and the staff of 3. Business System → Infrastructure & Capability show here.</p>}
                 {people.length > 0 && shownPeople.length === 0 && <p className="glossary-empty">No one to show: the funnel leaves them all out.</p>}
@@ -112,6 +144,7 @@ export default function Taskbook({ organizationId, landing }: {
                     </CardFrame>
                 ))}
             </div>
+            )}
 
         </section>
     );

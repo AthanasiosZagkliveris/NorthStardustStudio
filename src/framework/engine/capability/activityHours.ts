@@ -4,19 +4,24 @@
  * hours in all, spread evenly over the months from its start to its end. A month before the plan's first counts nothing: the plan begins at month 0.
  */
 import { ACTIVITY_FREQUENCIES, type BusinessActivityValue, type BusinessCapabilityValue } from "./types.ts";
+import { openDaysAWeek, type OpeningHoursValue } from "./openingHours.ts";
 import { offeringLimits } from "../DemandCapacity.ts";
 import { offeringFractions } from "./offeringShares.ts";
 
 type PlanMonth = { month: string; year: string };
-type TimedActivity = Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours"> & Partial<Pick<BusinessActivityValue, "timing" | "frequency">>;
+type TimedActivity = Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours"> & Partial<Pick<BusinessActivityValue, "timing" | "frequency" | "completed">>;
 
 /**
- * How many times a routine's hours come round in an average month (Daily 21.67: each weekday; Weekly 4.33; Monthly 1; Quarterly 1/3; Annually 1/12);
- * 0 for a routine whose Frequency is not chosen yet. An activity with no Routine or One-off (an older shape) with no End date is a monthly one.
+ * How many times a routine's hours come round in an average month (Daily: each open day, Monday to Friday where no Opening Hours are set, 21.67; Weekly 4.33;
+ * Monthly 1; Quarterly 1/3; Annually 1/12); 0 for a routine whose Frequency is not chosen yet. An activity with no Routine or One-off (an older shape) with no
+ * End date is a monthly one.
  */
-export function routineMonthFactor(activity: Partial<Pick<BusinessActivityValue, "timing" | "frequency">>): number {
+export function routineMonthFactor(activity: Partial<Pick<BusinessActivityValue, "timing" | "frequency">>, openingHours?: OpeningHoursValue): number {
     if (!activity.timing) {
         return 1;
+    }
+    if (activity.frequency === "daily") {
+        return openDaysAWeek(openingHours) * 52 / 12;
     }
     return ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency)?.perMonth ?? 0;
 }
@@ -41,6 +46,11 @@ function activityRepeats(activity: TimedActivity): boolean {
     return activity.timing ? activity.timing === "routine" : !activity.endDate;
 }
 
+/** Whether an activity comes round in a steady month: a routine still running (one Completed has Ended on its day). */
+function activitySteady(activity: TimedActivity): boolean {
+    return activityRepeats(activity) && !(activity.timing === "routine" && activity.completed);
+}
+
 /** The month of an ISO date counted from the plan's first (0), as CalculatedLines' monthIndexOf. */
 function monthIndex(iso: string, start: PlanMonth): number | null {
     const date = /^(\d{4})-(\d{2})/.exec(iso);
@@ -49,11 +59,15 @@ function monthIndex(iso: string, start: PlanMonth): number | null {
 }
 
 /** One activity's hours by person for each of `length` months. */
-export function activityHoursOf(activity: TimedActivity, start: PlanMonth, length: number): Record<string, number[]> {
+export function activityHoursOf(activity: TimedActivity, start: PlanMonth, length: number, openingHours?: OpeningHoursValue): Record<string, number[]> {
     const from = Math.max(0, monthIndex(activity.startDate, start) ?? 0);
     const repeats = activityRepeats(activity);
     const to = repeats ? null : monthIndex(activity.endDate || activity.startDate, start);
-    const factor = repeats ? routineMonthFactor(activity) : 1;
+    const factor = repeats ? routineMonthFactor(activity, openingHours) : 1;
+    // (A routine Completed comes round up to the month it Ended on, that month included.)
+    // (One Completed with no Ended on date, saved before the date was asked, comes round no more.)
+    const ended = repeats && activity.timing === "routine" && activity.completed ? (activity.endDate ? monthIndex(activity.endDate, start) : -1) : null;
+    const last = ended === null ? length - 1 : Math.min(length - 1, ended);
     const result: Record<string, number[]> = {};
     for (const [personId, text] of Object.entries(activity.hours ?? {})) {
         const hours = Number.parseFloat(text);
@@ -62,7 +76,7 @@ export function activityHoursOf(activity: TimedActivity, start: PlanMonth, lengt
         }
         const months = Array.from({ length }, () => 0);
         if (to === null) {
-            for (let index = from; index < length; index++) months[index] = hours * factor;
+            for (let index = from; index <= last; index++) months[index] = hours * factor;
         } else {
             // (In all: an even share each month from its start to its end; the months before the plan keep their share, unshown.)
             const first = monthIndex(activity.startDate, start) ?? to;
@@ -75,10 +89,10 @@ export function activityHoursOf(activity: TimedActivity, start: PlanMonth, lengt
 }
 
 /** Every activity's hours, added up by person, for each of `length` months. */
-export function activityHoursByPerson(activities: readonly TimedActivity[], start: PlanMonth, length: number): Record<string, number[]> {
+export function activityHoursByPerson(activities: readonly TimedActivity[], start: PlanMonth, length: number, openingHours?: OpeningHoursValue): Record<string, number[]> {
     const total: Record<string, number[]> = {};
     for (const activity of activities) {
-        for (const [personId, months] of Object.entries(activityHoursOf(activity, start, length))) {
+        for (const [personId, months] of Object.entries(activityHoursOf(activity, start, length, openingHours))) {
             const into = total[personId] ?? (total[personId] = Array.from({ length }, () => 0));
             months.forEach((hours, index) => { into[index] += hours; });
         }
@@ -91,13 +105,13 @@ export function activityHoursByPerson(activities: readonly TimedActivity[], star
  * person, across Infrastructure's and the Offerings' activities. What the delivery hours a month leave out; a dated activity's hours show month by month in
  * the time budget (T3), not here.
  */
-export function steadyActivityHours(capability: { activities: readonly { activities: readonly BusinessActivityValue[] }[]; offering: { activities: readonly BusinessActivityValue[] } }): Record<string, number> {
+export function steadyActivityHours(capability: { activities: readonly { activities: readonly BusinessActivityValue[] }[]; offering: { activities: readonly BusinessActivityValue[] }; openingHours?: OpeningHoursValue }): Record<string, number> {
     const total: Record<string, number> = {};
     for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
-        if (!activityRepeats(activity)) {
+        if (!activitySteady(activity)) {
             continue;
         }
-        const factor = routineMonthFactor(activity);
+        const factor = routineMonthFactor(activity, capability.openingHours);
         for (const [personId, text] of Object.entries(activity.hours ?? {})) {
             const hours = Number.parseFloat(text) * factor;
             if (Number.isFinite(hours) && hours > 0 && activity.performerIds.includes(personId)) {
@@ -130,10 +144,10 @@ export function activityHoursByOffering(
     const weightTotal = offeringIds.reduce((sum, id) => sum + Math.max(0, deliveryWeights[id] ?? 0), 0);
     const sharedFractions = Object.fromEntries(offeringIds.map(id => [id, weightTotal > 0 ? Math.max(0, deliveryWeights[id] ?? 0) / weightTotal : 1 / Math.max(1, offeringIds.length)]));
     for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
-        if (!activityRepeats(activity)) {
+        if (!activitySteady(activity)) {
             continue;
         }
-        const factor = routineMonthFactor(activity);
+        const factor = routineMonthFactor(activity, capability.openingHours);
         const linked = (activity.offeringIds ?? []).filter(id => offeringIds.includes(id));
         const fractions = linked.length > 0
             ? offeringFractions(linked, activity.offeringShares ?? {}, { hours: deliveryWeights, revenue: {} })

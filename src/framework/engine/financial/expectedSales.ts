@@ -179,11 +179,11 @@ interface FounderMonth {
  */
 export function founderMonths(
     capacity: CapacityCheck | null,
-    capability: Pick<BusinessCapabilityValue, "founders" | "activities" | "offering">,
+    capability: Pick<BusinessCapabilityValue, "founders" | "activities" | "offering" | "openingHours">,
     planStart: { month: string; year: string },
     length: number
 ): Record<string, FounderMonth[]> {
-    const activities = activityHoursByPerson([...capability.activities.flatMap(category => category.activities), ...capability.offering.activities], planStart, length);
+    const activities = activityHoursByPerson([...capability.activities.flatMap(category => category.activities), ...capability.offering.activities], planStart, length, capability.openingHours);
     const count = Math.max(1, capability.founders.length);
     return Object.fromEntries(capability.founders.map(founder => {
         const load = capacity?.founders.find(entry => entry.id === founder.id);

@@ -22,9 +22,9 @@ afterEach(cleanup);
 
 type Value = ReturnType<typeof asBusinessCapabilityValue>;
 
-function Harness({ initial, onValue }: { initial: unknown; onValue?: (value: Value) => void }) {
+function Harness({ initial, onValue, openingDate }: { initial: unknown; onValue?: (value: Value) => void; openingDate?: string }) {
     const [value, setValue] = useState<unknown>(initial);
-    return <BusinessCapabilityEditor value={value} onChange={(next) => { setValue(next); onValue?.(next as Value); }} legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]} />;
+    return <BusinessCapabilityEditor value={value} onChange={(next) => { setValue(next); onValue?.(next as Value); }} openingDate={openingDate} legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]} />;
 }
 
 const base = () => asBusinessCapabilityValue(undefined);
@@ -244,6 +244,48 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         fireEvent.click(screen.getByRole("option", { name: "One-off" }));
         expect(latest!.activities[0].activities[0]).toMatchObject({ timing: "one-off", frequency: "", endDate: "2027-03-01" });
         expect(screen.getByRole("textbox", { name: "Activity 1 end date" })).toBeTruthy();
+    });
+
+    it("a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on", () => {
+        let latest: Value | undefined;
+        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "routine", frequency: "weekly", hours: { f1: "6" } })] }] }} onValue={(next) => { latest = next; }} />);
+        openTile("Operational", undefined, "Weave");
+        expect(screen.queryByRole("textbox", { name: "Activity 1 ended on" })).toBeNull();
+        fireEvent.click(screen.getByLabelText("Activity 1 completed"));
+        expect(latest!.activities[0].activities[0].completed).toBe(true);
+        expect(latest!.activities[0].activities[0].endDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(screen.getByRole("textbox", { name: "Activity 1 ended on" })).toBeTruthy();
+        fireEvent.click(screen.getByLabelText("Activity 1 completed"));
+        expect(latest!.activities[0].activities[0]).toMatchObject({ completed: false, endDate: "" });
+    });
+
+    it("a Routine Starts with the Opening Date, the Plan Start or On a date (owner, 2026-12-18 10:27 UTC+2), and follows the Opening Date when it moves", () => {
+        let latest: Value | undefined;
+        const initial = { ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "routine", frequency: "weekly", hours: { f1: "6" } })] }] };
+        const { rerender } = render(<Harness openingDate="2027-06-01" initial={initial} onValue={(next) => { latest = next; }} />);
+        openTile("Operational", undefined, "Weave");
+        expect(screen.getByRole("textbox", { name: "Activity 1 start date" })).toBeTruthy();
+        fireEvent.click(screen.getByRole("button", { name: /^Activity 1 starts/ }));
+        fireEvent.click(screen.getByRole("option", { name: "Opening Date" }));
+        expect(latest!.activities[0].activities[0]).toMatchObject({ startsOn: "opening", startDate: "2027-06-01" });
+        expect(screen.queryByRole("textbox", { name: "Activity 1 start date" })).toBeNull();
+        rerender(<Harness openingDate="2027-07-01" initial={initial} onValue={(next) => { latest = next; }} />);
+        expect(latest!.activities[0].activities[0].startDate).toBe("2027-07-01");
+        fireEvent.click(screen.getByRole("button", { name: /^Activity 1 starts/ }));
+        fireEvent.click(screen.getByRole("option", { name: "On a date" }));
+        expect(latest!.activities[0].activities[0].startsOn).toBeUndefined();
+        expect(asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [{ id: "x", timing: "one-off", startsOn: "plan", startDate: "2027-03-01", endDate: "2027-03-02" }] }] }).activities[0].activities[0].startsOn).toBeUndefined();
+    });
+
+    it("a One-off has no Completed tick: it is Completed once its End date has passed (owner, 2026-12-18 10:37 UTC+2)", () => {
+        const read = asBusinessCapabilityValue({ activities: [{ id: "operational", name: "", activities: [
+            { id: "x", timing: "one-off", startDate: "2020-01-01", endDate: "2020-01-31", completed: false },
+            { id: "y", timing: "one-off", startDate: "2999-01-01", endDate: "2999-01-31", completed: true }
+        ] }] }).activities[0].activities;
+        expect(read.map(entry => entry.completed)).toEqual([true, false]);
+        render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "one-off", frequency: "", startDate: "2999-01-01", endDate: "2999-01-31" })] }] }} />);
+        openTile("Operational", undefined, "Weave");
+        expect(screen.queryByLabelText("Activity 1 completed")).toBeNull();
     });
 
     it("reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves", () => {

@@ -120,7 +120,7 @@ export function offeringEconomics(
 export function offeringEconomicsOf(
     outlook: { inputs: { fixed: number; ownWear?: Record<string, number> }; streams: readonly StreamAnalysis[] },
     lines: CostLine[],
-    capability: { founders: readonly { id: string }[]; delivery: Record<string, DeliveryValue | undefined> } & Parameters<typeof staffWithHours>[0] & { activities?: Parameters<typeof steadyActivityHours>[0]["activities"]; offering?: { activities?: Parameters<typeof steadyActivityHours>[0]["offering"]["activities"] } }
+    capability: { founders: readonly { id: string }[]; delivery: Record<string, DeliveryValue | undefined> } & Parameters<typeof staffWithHours>[0] & { activities?: Parameters<typeof steadyActivityHours>[0]["activities"]; offering?: { activities?: Parameters<typeof steadyActivityHours>[0]["offering"]["activities"] }; openingHours?: Parameters<typeof steadyActivityHours>[0]["openingHours"] }
 ): OfferingEconomics {
     // (THE STAFF'S HOURS TOO (owner, 2026-12-15 11:58 UTC+2; Questions 19 s4.6): a Staff card's hours a month join the founders', and its hours a sale join
     // theirs, at the plan's normal level -- once all have started. A Partner's or Supplier's hours stay a cost of their own, on their card.)
@@ -139,7 +139,7 @@ export function offeringEconomicsOf(
     outlook.streams.forEach(entry => { salesOf[entry.stream.offeringId] = (salesOf[entry.stream.offeringId] ?? 0) + entry.volume; });
     const offeringIds = Object.keys(salesOf);
     const activities = capability.activities && capability.offering?.activities
-        ? activityHoursByOffering({ activities: capability.activities, offering: { activities: capability.offering.activities } }, teamIds, offeringIds,
+        ? activityHoursByOffering({ activities: capability.activities, offering: { activities: capability.offering.activities }, openingHours: capability.openingHours }, teamIds, offeringIds,
             Object.fromEntries(offeringIds.map(id => [id, (deliveryOfSale[id] ?? 0) * salesOf[id]])))
         : {};
     const activityOf = (id: string) => {
@@ -158,7 +158,7 @@ export function offeringEconomicsOf(
         .filter(([personId]) => personId === "" || founderIds.has(personId))
         .reduce((total, [, hours]) => total + hours, 0), 0);
     const steady = capability.activities && capability.offering?.activities
-        ? steadyActivityHours({ activities: capability.activities, offering: { activities: capability.offering.activities } })
+        ? steadyActivityHours({ activities: capability.activities, offering: { activities: capability.offering.activities }, openingHours: capability.openingHours })
         : {};
     const founderActivities = [...founderIds].reduce((sum, id) => sum + (steady[id] ?? 0), 0);
     const founders = founderDelivery + founderActivities;

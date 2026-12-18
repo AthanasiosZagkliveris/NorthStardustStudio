@@ -412,7 +412,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-bg-ink` | Card-tint family | hue 28% 34% | hue 28% 34% | hue 24% 33% | 7 | 3, 4 |
 | `--theme-bg-inner` | Card-tint family | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 24 | 2, 3 |
 | `--theme-bg-wash` | Card-tint family | hue 62% 98% | hue 28% 16.1% | hue 62% 98% | 2 | 2, 3 |
-| `--theme-line-accent` | Card-tint family | hue 45% 34% | hue 40% 67.6% | hue 34% 34% | 18 | 2, 5 |
+| `--theme-line-accent` | Card-tint family | hue 45% 34% | hue 40% 67.6% | hue 34% 34% | 19 | 2, 5 |
 | `--theme-line-accent-deeper` | Card-tint family | hue 45% 26% | hue 40% 72.4% | hue 34% 26% | 1 |  |
 | `--theme-line-bar-open` | Card-tint family | hue 62% 20% | hue 40% 76% | hue 40% 24% | 1 |  |
 | `--theme-line-edge` | Card-tint family | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 21 | 3 |
@@ -708,7 +708,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
 | `section-tiles/04-tile-slot-and-floating-card.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--shadow-12`, `--text-completed-ink`, `--text-default`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge` |
-| `section-tiles/05-card-statuses-and-completed.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary` |
+| `section-tiles/05-card-statuses-and-completed.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-line-accent` |
 | `section-tiles/06-floating-card-links-and-rows.css` | `--bg-hover`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `section-tiles/07-floating-cards-and-page-layout.css` | `--bg-card-tint`, `--bg-hover`, `--bg-page`, `--line-card`, `--line-rule`, `--shadow-18`, `--text-completed-ink`, `--text-default`, `--text-on-fill`, `--text-strong`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--title-ink` |
 | `section-tiles/08-card-costs-and-payment-plans.css` | `--line-faint`, `--line-primary`, `--text-default`, `--text-muted` |

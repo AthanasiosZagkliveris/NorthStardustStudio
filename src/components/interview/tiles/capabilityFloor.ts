@@ -24,6 +24,7 @@ import {
 import { parseAmount } from "../../../framework/engine/financial/Amounts.ts";
 import { PreferencesService } from "../../../services/PreferencesService.ts";
 import { isoToDisplay } from "../fields/DateCellInput.tsx";
+import { activityRhythmText } from "../editors/BusinessCapabilityModel.ts";
 import { incompleteCards } from "../../../framework/engine/cards/CardCompleteness.ts";
 import { freshCards } from "../cards/freshCards.ts";
 import { founderMonthlySalary } from "../../../framework/engine/DemandCapacity.ts";
@@ -82,6 +83,8 @@ export interface FloorRow {
     links: FloorLink[];
     /** Its dates, the first line of its tile ("01/10/2026 - 05/11/2026"). */
     dates?: string;
+    /** An activity's Frequency and hours, the second line of its tile ("Weekly, 3 hours"; activityRhythmText); "" or absent elsewhere. */
+    rhythm?: string;
     /** Its start date (an ISO date), for the date orders; "" or absent where it has none. */
     start?: string;
     /** The Customer Channels it is under ("Social Media › Instagram"), when a channel made it or it is connected to a card one made. */
@@ -275,7 +278,8 @@ export function floorRows(
         });
         rows.push({
             id: activity.id, kind: "activity", name: activity.name.trim() || "Unnamed Activity", path,
-            dates: periodLine(activity.startDate, activity.endDate),
+            dates: periodLine(activity.startDate, activity.endDate, activity.timing === "routine"),
+            rhythm: activityRhythmText(activity),
             start: activity.startDate,
             status: activity.completed ? "completed" : "", statusLabel: activity.completed ? "Completed" : "",
             frequency: "", frequencyLabel: "", amount: null, links
@@ -417,13 +421,14 @@ export function tileLines(row: FloorRow, format: (amount: number) => string = St
     const cost = row.amount === null ? "" : ["**" + figure + "**", row.frequencyLabel].filter(Boolean).join(" ");
     return [
         ...(row.dates ? [row.dates] : []),
+        ...(row.rhythm ? [row.rhythm] : []),
         ...(cost ? [cost] : [])
     ];
 }
 
-/** The marks of a tile's lines: the dates are plain information (no bullet); the cost keeps its bullet. */
+/** The marks of a tile's lines: the dates and an activity's rhythm are plain information (no bullet); the cost keeps its bullet. */
 export function tileMarks(row: FloorRow, lines: readonly string[]): ({ plain: true } | { bullet: true })[] {
-    const plain = row.dates ? 1 : 0;
+    const plain = (row.dates ? 1 : 0) + (row.rhythm ? 1 : 0);
     return lines.map((_line, at) => at < plain ? { plain: true } : { bullet: true });
 }
 

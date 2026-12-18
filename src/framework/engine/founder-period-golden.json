@@ -1,10 +1,10 @@
 {
   "lumen": {
-    "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; Investigate Warping mill; Source yarns; Weave the first throws; Run first workshops; New colourways on published drafts |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant; Monthly bookkeeping; Set up Product photography; Order yarn, frames, tea and cake; Tidy and clean the studio; Launch the online shop (completed); Plan the Handmade Chelsea stand; Instagram: plan the week; Instagram: make the Reel and the carousel; Instagram: stories and replies; Instagram: the workshop post; Set up repair service; Pack the orders; Post drop: Royal Mail; Shop listings and photos; Emails, customer messages and workshop bookings; Christmas open studio weekend; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Shopify Payments |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; Investigate Warping mill (completed); Source yarns (completed); Weave the first throws (completed); Run first workshops (completed); New colourways on published drafts |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant (completed); Monthly bookkeeping; Set up Product photography (completed); Order yarn, frames, tea and cake; Tidy and clean the studio; Launch the online shop (completed); Plan the Handmade Chelsea stand (completed); Instagram: plan the week; Instagram: make the Reel and the carousel; Instagram: stories and replies; Instagram: the workshop post; Set up repair service (completed); Pack the orders; Post drop: Royal Mail; Shop listings and photos; Emails, customer messages and workshop bookings; Christmas open studio weekend (completed); Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Shopify Payments |\n\n",
     "forecast": "1e7a42bf224c0a:14207",
-    "plan": "1ec250dcffe648:143402",
-    "exported": "f9e9d33f5c047:36982",
-    "planSettings": "1f9cd389814a25:143400",
+    "plan": "1a24c5db898918:143420",
+    "exported": "11696bd974036a:37117",
+    "planSettings": "90cca3a4af344:143418",
     "forecastSettings": "17173233e55ac7:14875"
   },
   "quillfield": {
@@ -16,7 +16,7 @@
     "forecastSettings": "6ba1bc2580876:11418"
   },
   "lumen-weekly": {
-    "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; Investigate Warping mill; Source yarns; Weave the first throws; Run first workshops; New colourways on published drafts |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant; Monthly bookkeeping; Set up Product photography; Order yarn, frames, tea and cake; Tidy and clean the studio; Launch the online shop (completed); Plan the Handmade Chelsea stand; Instagram: plan the week; Instagram: make the Reel and the carousel; Instagram: stories and replies; Instagram: the workshop post; Set up repair service; Pack the orders; Post drop: Royal Mail; Shop listings and photos; Emails, customer messages and workshop bookings; Christmas open studio weekend; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Shopify Payments |\n\n",
+    "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; Investigate Warping mill (completed); Source yarns (completed); Weave the first throws (completed); Run first workshops (completed); New colourways on published drafts |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant (completed); Monthly bookkeeping; Set up Product photography (completed); Order yarn, frames, tea and cake; Tidy and clean the studio; Launch the online shop (completed); Plan the Handmade Chelsea stand (completed); Instagram: plan the week; Instagram: make the Reel and the carousel; Instagram: stories and replies; Instagram: the workshop post; Set up repair service (completed); Pack the orders; Post drop: Royal Mail; Shop listings and photos; Emails, customer messages and workshop bookings; Christmas open studio weekend (completed); Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Shopify Payments |\n\n",
     "forecastShape": "a7f3ea3dea486:5966",
     "forecastNumbers": [
       0,
@@ -2146,7 +2146,7 @@
       0,
       0
     ],
-    "planShape": "112045f53f325b:140194",
+    "planShape": "1564f044295f11:140212",
     "planNumbers": [
       64,
       2,
@@ -15481,7 +15481,7 @@
       4,
       5
     ],
-    "exportedShape": "f34c1c88117d9:35971",
+    "exportedShape": "117af9d990fbbe:36106",
     "exportedNumbers": [
       3,
       1,

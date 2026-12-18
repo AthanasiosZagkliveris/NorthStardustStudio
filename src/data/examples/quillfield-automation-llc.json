@@ -2239,6 +2239,52 @@
                 "extras": {}
               }
             ],
+            "openingHours": {
+              "from": "09:00",
+              "to": "17:00",
+              "days": {
+                "mon": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "tue": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "wed": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "thu": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "fri": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "sat": {
+                  "open": false,
+                  "from": "",
+                  "to": ""
+                },
+                "sun": {
+                  "open": false,
+                  "from": "",
+                  "to": ""
+                }
+              },
+              "special": [],
+              "openOnHolidays": false
+            },
+            "usualStarts": {
+              "founder-q7m2x4ke": "09:00"
+            },
             "resources": {
               "workspace": [
                 {
@@ -3213,6 +3259,7 @@
                     "madeBy": "",
                     "timing": "routine",
                     "frequency": "monthly",
+                    "startsOn": "opening",
                     "startDate": "2027-02-01",
                     "endDate": "",
                     "offeringShares": {},
@@ -4086,6 +4133,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "monthly",
+                  "startsOn": "opening",
                   "startDate": "2027-02-01",
                   "endDate": "",
                   "offeringShares": {

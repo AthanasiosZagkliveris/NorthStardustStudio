@@ -528,15 +528,16 @@
 
 }
 
-.business-capability-activity-completed .field-label,
-.business-capability-activity-completed .business-foundation-label {
+.business-capability-activity-completed .field-label:not(.business-capability-ended *),
+.business-capability-activity-completed .business-foundation-label:not(.business-capability-ended *) {
 
     color: var(--text-completed-ink);
 
 }
 
 .business-capability-activity-completed .business-capability-done,
-.business-capability-activity-completed .business-capability-done > span {
+.business-capability-activity-completed .business-capability-done > span,
+.business-capability-activity-completed .business-capability-ended :is(.field-label, .business-foundation-label) {
 
     color: var(--text-default);
 
@@ -560,7 +561,7 @@
 
 }
 
-.business-capability-activity-completed :is(*):not(.business-capability-done, .business-capability-done *, .info-note-button, svg, path) {
+.business-capability-activity-completed :is(*):not(.business-capability-done, .business-capability-done *, .business-capability-ended, .business-capability-ended *, .info-note-button, svg, path) {
 
     color: var(--completed-dim) !important;
 
@@ -634,6 +635,14 @@
 
 }
 
+/* ITS STATE STAYS LIVE (owner, 2026-12-18 10:37 UTC+2: "the only editable part would be the end date"): a one-off's End date and a routine's Ended on, under the
+   Completed line, keep an open card's glow and calendar button, as the Completed tick keeps its ink. */
+.business-capability-activity-completed .business-capability-ended {
+
+    --glow-color: hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
+
+}
+
 /* (A completed card's drop-down, in the same greys: option-picker.css.) */
 
 .business-capability-activity-completed input[type="checkbox"]:not(:checked):disabled:not(.business-capability-done input) {
@@ -645,7 +654,7 @@
 }
 
 /* (The "+" of a completed card, the same: the "+"'s own stylesheet, 04-tile-slot-and-floating-card.css.) */
-.business-capability-activity-completed :is(.strategy-box-remove, .date-cell-calendar-button, .month-picker-calendar):not(.business-capability-done *) {
+.business-capability-activity-completed :is(.strategy-box-remove, .date-cell-calendar-button, .month-picker-calendar):not(.business-capability-done *, .business-capability-ended *) {
 
     opacity: 1 !important;
 

@@ -6,12 +6,13 @@ import { getResourceIcon } from "../../../../data/resourceIcons";
 import TickField from "../../../controls/TickField.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
-import { ReactNode } from "react";
-import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, ACTIVITY_FREQUENCIES, ACTIVITY_TIMINGS, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { ReactNode, useEffect } from "react";
+import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, ACTIVITY_FREQUENCIES, ACTIVITY_STARTS, ACTIVITY_TIMINGS, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { costText } from "../../../../framework/engine/export/ExportRenderers.ts";
 import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
-import { isoToDisplay } from "../../fields/DateCellInput.tsx";
+import DateCellInput, { isoToDisplay } from "../../fields/DateCellInput.tsx";
+import { todayIsoDate } from "../../../../framework/engine/answers/AnswerProcess.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import SectionTiles, { ActiveCount, ItemMark, SectionTile, TileAdd, TileLink } from "../../tiles/SectionTiles.tsx";
@@ -28,7 +29,8 @@ import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
-import { activityHoursPeriod } from "../../../../framework/engine/capability/activityHours.ts";
+import { activityHoursPeriod, routineMonthFactor } from "../../../../framework/engine/capability/activityHours.ts";
+import type { OpeningHoursValue } from "../../../../framework/engine/capability/openingHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -42,6 +44,19 @@ export function useCapabilitySections(earlier: Earlier) {
     const floor = floorRows(capability, legalExpenses, channelToneIds, channelNamesById, channelFactsById, shareWeights);
     const missingById = new Map(floor.filter(row => row.missing).map(row => [row.id, row.missing!] as const));
     const floorById = new Map(floor.map(row => [row.id, row]));
+    // (A routine that Starts with the Plan Start or the Opening Date follows that date when it moves: its Start date is written again.)
+    useEffect(() => {
+        const startOf = (activity: BusinessActivityValue) => activity.timing === "routine" && activity.startsOn === "plan" ? planStartDay
+            : activity.timing === "routine" && activity.startsOn === "opening" ? openingDate : "";
+        const moved = (activity: BusinessActivityValue) => startOf(activity) !== "" && startOf(activity) !== activity.startDate;
+        const all = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+        if (disabled || !all.some(moved)) {
+            return;
+        }
+        const follow = (activity: BusinessActivityValue) => moved(activity) ? { ...activity, startDate: startOf(activity) } : activity;
+        onChange({ ...capability, activities: capability.activities.map(category => ({ ...category, activities: category.activities.map(follow) })), offering: { ...capability.offering, activities: capability.offering.activities.map(follow) } });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [planStartDay, openingDate]);
     const tileData = (id: string) => {
         const row = floorById.get(id);
         return row ? { lines: tileLines(row, formatMoney, organisationCurrency ?? ""), marks: tileMarks(row, tileLines(row, formatMoney, organisationCurrency ?? "")), links: row.links, tone: row.tone, missing: row.missing } : {};
@@ -484,7 +499,7 @@ export function useCapabilitySections(earlier: Earlier) {
                             const timing = ACTIVITY_TIMINGS.find(entry => entry.label === next)?.id ?? "";
                             onActivity(timing === "routine"
                                 ? { timing, endDate: "" }
-                                : { timing, frequency: "", endDate: activity.endDate || activity.startDate });
+                                : { timing, frequency: "", startsOn: undefined, endDate: activity.endDate || activity.startDate });
                         }}
                     />
                 </> }]} />
@@ -501,7 +516,27 @@ export function useCapabilitySections(earlier: Earlier) {
                         />
                     </> }]} />
                 )}
-                {cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off", "", false, activity.timing === "one-off")}
+                {/* STARTS (owner, 2026-12-18 10:27 UTC+2: "Routine activities could start as the Plan starts, or the Opening or a specific date"): a routine
+                    starts with the Plan Start, with the Opening Date, or On a date (its Start date); the first two follow their date when it moves. */}
+                {activity.timing === "routine" && (
+                    <CardBody parts={[{ field: "Starts", side: true, by: "business", control: <>
+                        <OptionPicker
+                            label={"Activity " + number + " starts"}
+                            placeholder="Select"
+                            fill="fit"
+                            options={ACTIVITY_STARTS.map(entry => entry.label)}
+                            disabled={disabled}
+                            value={ACTIVITY_STARTS.find(entry => entry.id === (activity.startsOn ?? "date"))?.label ?? ""}
+                            onChange={(next) => {
+                                const id = ACTIVITY_STARTS.find(entry => entry.label === next)?.id ?? "date";
+                                onActivity(id === "plan" ? { startsOn: "plan", startDate: planStartDay || activity.startDate }
+                                    : id === "opening" ? { startsOn: "opening", startDate: openingDate || activity.startDate }
+                                    : { startsOn: undefined });
+                            }}
+                        />
+                    </> }]} />
+                )}
+                {!(activity.timing === "routine" && activity.startsOn) && cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off" || activity.completed, "", false, activity.timing === "one-off")}
 
                 {/* The period its group runs in, and what is wrong where the dates leave it. */}
                 {(() => {
@@ -549,7 +584,7 @@ export function useCapabilitySections(earlier: Earlier) {
                 {/* (THE TEAM'S HOURS IN ALL, for the card's period (owner, 2026-12-18 09:18 UTC+2: "All the cards should contain the total number of hours in
                     that period"); a routine that does not come monthly adds its average month.) */}
                 {(() => {
-                    const line = teamHoursLine(activity);
+                    const line = teamHoursLine(activity, capability.openingHours);
                     return line ? <p className="business-capability-total">{line}</p> : null;
                 })()}
 
@@ -629,11 +664,45 @@ export function useCapabilitySections(earlier: Earlier) {
 
                 {/* Done, at the very end (the one card order: fields,
                     Description, links, then the card's state), on the left with the other ticks. */}
-                <TickField className="business-capability-done" aria-label={"Activity " + number + " completed"} disabled={disabled} checked={activity.completed} onChange={(event) => onActivity({
-                            completed: event.target.checked
-                        })}>
-                    <span>Completed</span>
-                </TickField>
+                {/* A one-off has no Completed tick (owner, 2026-12-18 10:37 UTC+2: "activity cards with End date, do not need to have completed field. After
+                    the end date, that card moves to the completed tile, and the only editable part would be the end date"): it is Completed once its End date
+                    has passed, and its End date, here outside the frozen fields, is the one thing that can still change. A routine keeps its tick. */}
+                {activity.timing === "one-off" ? (activity.completed && (
+                    <CardBody className="business-capability-ended" parts={[{ field: "End date", side: true, by: "business", control: <>
+                        <DateCellInput
+                            ariaLabel={"Activity " + number + " end date"}
+                            disabled={disabled}
+                            min={activity.startDate || undefined}
+                            value={activity.endDate}
+                            onChange={(endDate) => onActivity({ endDate })}
+                        />
+                    </> }]} />
+                )) : (
+                    <TickField className="business-capability-done" aria-label={"Activity " + number + " completed"} disabled={disabled} checked={activity.completed} onChange={(event) => {
+                                const completed = event.target.checked;
+                                // (A routine Completed ends on a day: today, or its Start date where that is later; unticked, it runs on.)
+                                const today = todayIsoDate();
+                                onActivity(activity.timing === "routine"
+                                    ? { completed, endDate: completed ? (activity.startDate > today ? activity.startDate : today) : "" }
+                                    : { completed });
+                            }}>
+                        <span>Completed</span>
+                    </TickField>
+                )}
+
+                {/* ENDED ON (owner, 2026-12-18 09:59 UTC+2: "Next to the completed add a date input. So that way the user can set when it ends."): a routine
+                    Completed comes round up to this day. A one-off has its End date above. */}
+                {activity.completed && activity.timing === "routine" && (
+                    <CardBody className="business-capability-ended" parts={[{ field: "Ended on", side: true, by: "business", control: <>
+                        <DateCellInput
+                            ariaLabel={"Activity " + number + " ended on"}
+                            disabled={disabled}
+                            min={activity.startDate || undefined}
+                            value={activity.endDate}
+                            onChange={(endDate) => onActivity({ endDate })}
+                        />
+                    </> }]} />
+                )}
 
                 {/* THE CARDS THAT CHOOSE THIS ACTIVITY (a resource whose status is Activity or Needs Activity): a link each, unless the name already is the link to the one that made it. */}
                 <CardBody parts={[linksSection(activity.id, [...Object.values(capability.resources).flat().flatMap(entry => entry.slots), ...capability.offering.resources]
@@ -1177,7 +1246,7 @@ const ACTIVITY_TIMING_HELP = [
 ];
 
 /** The Team's hours added up for the card's period ("Total: 6 hours a week, about 26 a month"); null while none is typed. */
-function teamHoursLine(activity: BusinessActivityValue): string | null {
+function teamHoursLine(activity: BusinessActivityValue, openingHours: OpeningHoursValue | undefined): string | null {
     const period = activity.timing ? activityHoursPeriod(activity) : null;
     const total = Object.entries(activity.hours ?? {})
         .filter(([id]) => activity.performerIds.includes(id))
@@ -1186,6 +1255,6 @@ function teamHoursLine(activity: BusinessActivityValue): string | null {
         return null;
     }
     const frequency = ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency);
-    const month = frequency && frequency.id !== "monthly" ? ", about " + formatHours(total * frequency.perMonth) + " a month" : "";
+    const month = frequency && frequency.id !== "monthly" ? ", about " + formatHours(total * routineMonthFactor(activity, openingHours)) + " a month" : "";
     return "Total: " + hoursText(total) + " " + period + month;
 }
