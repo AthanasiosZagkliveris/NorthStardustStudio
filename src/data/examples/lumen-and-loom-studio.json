@@ -1213,8 +1213,8 @@
                     "categoryOther": "",
                     "description": {
                       "function": "A 4-hour needle-weaving workshop on a frame loom, every Saturday at the Hackney Wick studio, for 4 to 8 people.",
-                      "benefit": "Learn a real craft, relax away from screens and take home a small wall hanging on a wooden dowel.",
-                      "scope": "£75 a place with VAT: the yarn, the use of a frame loom, tea and cake included. Groups welcome.",
+                      "benefit": "Learn a real craft, relax away from screens and take home a small wall hanging on its own frame loom.",
+                      "scope": "£70 a place with VAT: the yarn, a frame loom to keep, tea or coffee and cake included. Groups welcome.",
                       "delivery": "Booked and paid in the online shop: the money goes to the business account and the receipt comes by email; gift vouchers valid for 12 months.\nDirections and what to bring before; the pattern and a discount on a throw after.",
                       "requirements": "Ages 16+; 7 days' notice to cancel; the studio is step-free."
                     },
@@ -1910,9 +1910,9 @@
                     "inputs": {
                       "prospects": "160",
                       "qualified": "25",
-                      "buy": "50"
+                      "buy": "30"
                     },
-                    "basis": "About 160 people a month ask about workshops through Instagram; one in four opens the dates in the online store, and half of those book there.",
+                    "basis": "About 160 people a month ask about workshops through Instagram; one in four opens the dates in the online store, and three in ten of those book there.",
                     "channelId": "",
                     "group": "Sales funnel",
                     "channelIds": [
@@ -1941,7 +1941,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places a month: one workshop every Saturday, 50 a year (none on the Handmade Chelsea weekend or the two summer leave Saturdays; a festive one at the Christmas open studio), at most eight, about seven on average; reached over the first half year from about 12 at the opening."
+                "assumptions": "Places a month: one workshop every Saturday, 50 a year (none on the Handmade Chelsea weekend or the two summer leave Saturdays; a festive one at the Christmas open studio), 4 to 8 places, usually 5: about 21 a month; reached over the first half year from about 12 at the opening."
               }
             },
             "channelResources": [
@@ -2845,6 +2845,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
                     "startDate": "2025-02-10",
                     "endDate": "2025-02-20",
                     "offeringShares": {},
@@ -2869,6 +2871,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
                     "startDate": "2025-04-01",
                     "endDate": "2025-04-30",
                     "offeringShares": {},
@@ -2883,7 +2887,7 @@
                     "id": "activity-lm-bookkeeping",
                     "category": "operational",
                     "name": "Monthly bookkeeping",
-                    "description": "Receipts and invoices into the accountant's bookkeeping software; the accountant reviews them.",
+                    "description": "The first Monday of the month: receipts and invoices into the accountant's bookkeeping software; the accountant reviews them and files the VAT each quarter.",
                     "performerIds": [
                       "founder-z2jgpf8v",
                       "professional-accountant"
@@ -2893,6 +2897,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "monthly",
                     "startDate": "2025-05-02",
                     "endDate": "",
                     "offeringShares": {},
@@ -2917,6 +2923,8 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "resource-044hvqz1",
+                    "timing": "one-off",
+                    "frequency": "",
                     "startDate": "2025-04-05",
                     "endDate": "2025-04-30",
                     "offeringShares": {},
@@ -2935,8 +2943,8 @@
                   {
                     "id": "activity-lm-studio-admin",
                     "category": "operational",
-                    "name": "Studio admin, ordering and loom upkeep",
-                    "description": "Emails, yarn and materials in; keeping the two looms and the warping mill running.",
+                    "name": "Order yarn, frames, tea and cake",
+                    "description": "Monday: the week's yarn, the frame looms and the workshop tea, coffee and cake.",
                     "performerIds": [
                       "founder-z2jgpf8v"
                     ],
@@ -2945,13 +2953,91 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "weekly",
                     "startDate": "2025-08-01",
                     "endDate": "",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-z2jgpf8v": "12"
+                      "founder-z2jgpf8v": "0.5"
+                    }
+                  },
+                  {
+                    "id": "activity-lm-upkeep",
+                    "category": "operational",
+                    "name": "Loom and warping-mill upkeep",
+                    "description": "Friday afternoon: each of us keeps our own loom tensioned, cleaned and oiled; the warping mill is checked.",
+                    "performerIds": [
+                      "founder-3aux8uyh",
+                      "founder-z2jgpf8v"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "weekly",
+                    "startDate": "2025-08-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "1",
+                      "founder-z2jgpf8v": "1"
+                    }
+                  },
+                  {
+                    "id": "activity-lm-tidy",
+                    "category": "operational",
+                    "name": "Tidy and clean the studio",
+                    "description": "Friday, the last half hour: the studio tidied and cleaned for Saturday's workshop.",
+                    "performerIds": [
+                      "founder-3aux8uyh",
+                      "founder-z2jgpf8v"
+                    ],
+                    "responsibleId": "founder-z2jgpf8v",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "weekly",
+                    "startDate": "2025-08-01",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "0.5",
+                      "founder-z2jgpf8v": "0.5"
+                    }
+                  },
+                  {
+                    "id": "activity-lm-stock",
+                    "category": "operational",
+                    "name": "Stock count",
+                    "description": "The last Friday of the month: yarn, frames and finished throws counted against the shop.",
+                    "performerIds": [
+                      "founder-3aux8uyh"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "monthly",
+                    "startDate": "2025-08-29",
+                    "endDate": "",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "1"
                     }
                   }
                 ]
@@ -3099,7 +3185,7 @@
                   "name": "Yarn",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn at £85 a kg, one price set for every wool yarn the studio uses, bought by the cone for both offerings. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about £63.24 a throw. A workshop: about 60 g from the same cones for each participant's 30 × 40 cm hanging, £5.10, counted on the workshop kit card with its dowel, tea and cake.",
+                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about £63.24 a throw.",
                   "status": "costs",
                   "cost": {
                     "price": "63.24",
@@ -3142,16 +3228,104 @@
                 },
                 {
                   "id": "resource-lm-tea",
-                  "name": "Workshop kit, tea and cake",
+                  "name": "Tea, coffee and cake",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "For each participant: about 60 g of the studio's yarn (£5.10, see Yarn), a wooden dowel to hang the piece, and tea, coffee and a slice of cake (about £3): £8.10.",
+                  "description": "For each participant: a hot drink, coffee or tea, and a slice of cake, about £3.",
                   "status": "costs",
                   "cost": {
-                    "price": "8.10",
+                    "price": "3",
                     "frequency": "per-unit",
                     "frequencyOther": "",
-                    "unit": "participant",
+                    "unit": "piece",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-frame",
+                  "name": "Frame looms: Rico Design",
+                  "quantity": "24",
+                  "hoursAvailable": "",
+                  "description": "A small wooden frame loom for each participant, theirs to take home with the piece woven on it: about £15.52 each. Opening stock 24, about a month of workshops.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "15.52",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "piece",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "materials",
+                  "group": "materials-stock",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": ""
+                },
+                {
+                  "id": "resource-lm-wsyarn",
+                  "name": "Workshop yarn: Woolyknit",
+                  "quantity": "5",
+                  "hoursAvailable": "",
+                  "description": "Woolyknit British Wool DK, £28 for a 500 g cone (£56 a kg), in 5 colours, 20 g of each for every participant: 100 g, £5.60. Opening stock 10 cones, 2 of each colour (5 kg, £280), about 50 participants.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "56",
+                    "frequency": "per-unit",
+                    "frequencyOther": "",
+                    "unit": "kg",
                     "currency": ""
                   },
                   "providerId": "",
@@ -3321,50 +3495,6 @@
                   "insuresId": ""
                 },
                 {
-                  "id": "resource-ucn9iima",
-                  "name": "Frame looms for workshops",
-                  "quantity": "12",
-                  "hoursAvailable": "",
-                  "description": "Milward frame looms, 40 × 44 cm, at £32 each (Hobbycraft): eight for a full workshop and four spare. They stay in the studio; the participants take their weaving home on a dowel.",
-                  "status": "costs",
-                  "cost": {
-                    "price": "32",
-                    "frequency": "per-unit",
-                    "frequencyOther": "",
-                    "unit": "item",
-                    "currency": ""
-                  },
-                  "providerId": "",
-                  "offeringIds": [
-                    "offering-8e935f0e"
-                  ],
-                  "workspaceKind": "",
-                  "workspaceKindOther": "",
-                  "deposit": "",
-                  "category": "equipment",
-                  "group": "devices-tools",
-                  "startDate": "2025-04-01",
-                  "endDate": "",
-                  "activityId": "",
-                  "usefulLife": "3",
-                  "warranty": false,
-                  "warrantyUntil": "",
-                  "rateOverride": "",
-                  "costOption": "",
-                  "amortisationYears": "",
-                  "extras": {},
-                  "paymentPlan": {
-                    "on": false,
-                    "type": "",
-                    "count": "",
-                    "lines": []
-                  },
-                  "offeringShares": {},
-                  "extraStatuses": [],
-                  "insuranceId": "",
-                  "insuresId": ""
-                },
-                {
                   "id": "resource-25sgrc67",
                   "name": "Warping mill",
                   "quantity": "1",
@@ -3457,7 +3587,7 @@
                   "name": "Shopify Basic",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Hosts the shop, the throws' pages, the checkout, the Saturday workshop dates (each a product with eight places; the participant pays the price into the business account and gets the receipt by email), gift vouchers and the newsletter (Shopify Email). Card payments in person with Shopify POS on the phone. Basic plan, billed monthly.",
+                  "description": "Hosts the shop, the throws' pages, the checkout, the Saturday workshop dates (each a product with eight places, run from four; the participant pays the price into the business account and gets the receipt by email), gift vouchers and the newsletter (Shopify Email). Card payments in person with Shopify POS on the phone. Basic plan, billed monthly.",
                   "status": "costs",
                   "cost": {
                     "price": "25",
@@ -3611,6 +3741,8 @@
                   ],
                   "type": "",
                   "madeBy": "resource-25sgrc67",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-05",
                   "endDate": "2025-04-16",
                   "offeringShares": {},
@@ -3635,6 +3767,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-01",
                   "endDate": "2025-04-30",
                   "offeringShares": {},
@@ -3665,6 +3799,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-12",
                   "endDate": "2025-07-15",
                   "offeringShares": {},
@@ -3700,6 +3836,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-06-02",
                   "endDate": "2025-07-15",
                   "offeringShares": {
@@ -3729,6 +3867,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-07-11",
                   "endDate": "2025-11-14",
                   "offeringShares": {},
@@ -3747,8 +3887,8 @@
                 {
                   "id": "activity-ejrjabpw",
                   "category": "marketing",
-                  "name": "Instagram stories and posts",
-                  "description": "Stories most days from the looms and the workshops; three posts a week: process, throws, people.",
+                  "name": "Instagram: plan the week",
+                  "description": "Monday morning: pick the week's Reel, carousel and stories, from the looms, the throws and the workshops.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -3760,6 +3900,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
                   "startDate": "2025-04-05",
                   "endDate": "",
                   "offeringShares": {
@@ -3770,14 +3912,102 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "25"
+                    "founder-z2jgpf8v": "0.5"
+                  }
+                },
+                {
+                  "id": "activity-lm-ig-make",
+                  "category": "marketing",
+                  "name": "Instagram: make the Reel and the carousel",
+                  "description": "Tuesday: film and edit a 30 to 45 second Reel at the looms (about 2 hours). Wednesday: the carousel of a finished throw (about an hour). Both are scheduled ahead in Meta Business Suite, to post on Wednesday at 12:00 and Thursday at 09:00.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-04-05",
+                  "endDate": "",
+                  "offeringShares": {
+                    "offering-nvfuu2km": "60",
+                    "offering-8e935f0e": "40",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "3"
+                  }
+                },
+                {
+                  "id": "activity-lm-ig-daily",
+                  "category": "marketing",
+                  "name": "Instagram: stories and replies",
+                  "description": "Each weekday: about 10 minutes of stories from the studio and 15 minutes of replies to comments and messages.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "daily",
+                  "startDate": "2025-04-05",
+                  "endDate": "",
+                  "offeringShares": {
+                    "offering-nvfuu2km": "60",
+                    "offering-8e935f0e": "40",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "0.42"
+                  }
+                },
+                {
+                  "id": "activity-lm-ig-workshop",
+                  "category": "marketing",
+                  "name": "Instagram: the workshop post",
+                  "description": "Saturday: photos of the workshop (with the participants' consent), scheduled to post on Sunday at 20:00.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-04-12",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "0.42"
                   }
                 },
                 {
                   "id": "activity-1p999t4p",
                   "category": "sales",
                   "name": "Run first workshops",
-                  "description": "The first eight Saturday workshops from the opening in April, eight places each.",
+                  "description": "The first eight Saturday workshops from the opening in April, four to eight places each.",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -3789,15 +4019,12 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-12",
                   "endDate": "2025-06-14",
                   "offeringShares": {},
-                  "resources": [
-                    {
-                      "id": "resource-ucn9iima",
-                      "units": "8"
-                    }
-                  ],
+                  "resources": [],
                   "performerPeople": {},
                   "hours": {
                     "founder-z2jgpf8v": "20",
@@ -3820,6 +4047,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-05-02",
                   "endDate": "2025-07-29",
                   "offeringShares": {
@@ -3835,8 +4064,8 @@
                 {
                   "id": "activity-lm-patterns",
                   "category": "production",
-                  "name": "Design and sample new patterns",
-                  "description": "Weave samples of new patterns for the catalogue and order the yarn.",
+                  "name": "New colourways on published drafts",
+                  "description": "One afternoon a month: sample a published draft in our own yarns and colours (drafts from the classic pattern books, so the throws can be sold). Orders the yarn it needs.",
                   "performerIds": [
                     "founder-3aux8uyh"
                   ],
@@ -3847,20 +4076,22 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "monthly",
                   "startDate": "2025-08-01",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-3aux8uyh": "12"
+                    "founder-3aux8uyh": "4"
                   }
                 },
                 {
                   "id": "activity-lm-shop",
                   "category": "sales",
-                  "name": "Online shop, orders and packing",
-                  "description": "The shop and its photos, answering orders, packing (about 10 minutes a throw) and Click & Drop labels.",
+                  "name": "Pack the orders",
+                  "description": "Each weekday morning: pack the day before's orders, about 20 minutes a throw: tissue, the woven label, the care card, and the Click & Drop label.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -3871,20 +4102,74 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "daily",
                   "startDate": "2025-07-15",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "15"
+                    "founder-z2jgpf8v": "0.28"
+                  }
+                },
+                {
+                  "id": "activity-lm-post",
+                  "category": "sales",
+                  "name": "Post drop: Royal Mail",
+                  "description": "Monday, Wednesday and Friday at 12:00, before the cut-off: about 20 minutes to the Post Office, so every throw goes within the two working days promised.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-07-15",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "1"
+                  }
+                },
+                {
+                  "id": "activity-lm-listings",
+                  "category": "sales",
+                  "name": "Shop listings and photos",
+                  "description": "Friday: new throws photographed and listed, sold ones taken down.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-07-15",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "0.7"
                   }
                 },
                 {
                   "id": "activity-lm-care",
                   "category": "sales",
-                  "name": "Customer care and workshop bookings",
-                  "description": "Replies to messages and emails, the workshop bookings, vouchers and reminders.",
+                  "name": "Emails, customer messages and workshop bookings",
+                  "description": "Each weekday, 09:00 to 09:30: emails, questions from customers, the workshop bookings, vouchers and reminders.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -3896,13 +4181,15 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "daily",
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "8"
+                    "founder-z2jgpf8v": "0.5"
                   }
                 },
                 {
@@ -3922,6 +4209,8 @@
                   ],
                   "type": "",
                   "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-11-17",
                   "endDate": "2025-12-07",
                   "offeringShares": {},
@@ -4019,6 +4308,10 @@
                 "duration": "0.4",
                 "constraints": "",
                 "perSession": "",
+                "unit": "",
+                "sessionLeast": "",
+                "sessionUsual": "",
+                "needs": {},
                 "batchSetup": "",
                 "batchUnits": "",
                 "holdUps": [
@@ -4045,6 +4338,14 @@
                 "duration": "1",
                 "constraints": "",
                 "perSession": "8",
+                "unit": "workshop",
+                "sessionLeast": "4",
+                "sessionUsual": "5",
+                "needs": {
+                  "resource-lm-frame": "1",
+                  "resource-lm-wsyarn": "0.1",
+                  "resource-lm-tea": "1"
+                },
                 "batchSetup": "",
                 "batchUnits": "",
                 "holdUps": [
@@ -4054,7 +4355,7 @@
                 "holdsAtOnce": "",
                 "supplierId": "",
                 "holdUpsOther": [
-                  "One Saturday workshop a week for up to eight people, 4 hours of teaching and an hour of preparation, run by Maya or Oliver in turn."
+                  "One Saturday workshop a week for 4 to 8 people, usually 5: 4 hours of teaching and an hour of preparation, run by Maya or Oliver, who swap each week."
                 ],
                 "effort": "",
                 "deliverers": [],
@@ -4265,11 +4566,11 @@
                 "offeringId": "offering-8e935f0e",
                 "model": "Service Fee",
                 "modelOther": "",
-                "price": "62.50",
+                "price": "58.33",
                 "unit": "Participant",
                 "unitOther": "",
                 "frequency": "per-sale",
-                "volume": "29",
+                "volume": "21",
                 "start": {
                   "month": "04",
                   "year": "2025"
@@ -4284,7 +4585,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "£75 a place with VAT, £62.50 without, for a 4-hour Saturday workshop of 4 to 8 people; London needle-weaving and tapestry classes run £55 to £65 for 3 hours or an evening. About seven people at each of 50 workshops a year: 29 places a month."
+                "description": "£70 a place with VAT, £58.33 without, for a 4-hour Saturday workshop of 4 to 8 people, usually 5, the frame loom theirs to take home; London needle-weaving and tapestry classes run £55 to £65 for 3 hours or an evening, without the loom. About five people at each of 50 workshops a year: 21 places a month."
               }
             ]
           }
@@ -4301,7 +4602,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen and Oliver Grant, a couple who weave together, and opened its Hackney Wick studio in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November; the online shop opens once the first throws are woven. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each; with the rent the studio costs about £4,600 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in December 2025, once the online shop and the first Christmas have built the sales.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen and Oliver Grant, a couple who weave together, and opened its Hackney Wick studio in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November; the online shop opens once the first throws are woven. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each; with the rent the studio costs about £4,600 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in February 2026, once the online shop, the first Christmas and the Saturday workshops have built the sales.",
             "situationSource": "",
             "swot": {
               "strengths": [
@@ -4432,8 +4733,8 @@
                           "year": "2025"
                         },
                         "end": {
-                          "month": "12",
-                          "year": "2025"
+                          "month": "02",
+                          "year": "2026"
                         }
                       },
                       "initiatives": [
@@ -4446,11 +4747,11 @@
                           "id": "metric-o98klkip",
                           "name": "Monthly revenue",
                           "baseline": "750",
-                          "target": "6100",
+                          "target": "6200",
                           "frequency": "Monthly",
                           "unit": "Currency",
                           "currency": "",
-                          "description": "Revenue earned in the month; break even at about £6,100"
+                          "description": "Revenue earned in the month; break even at about £6,200"
                         },
                         {
                           "id": "metric-2pjrm52r",
@@ -4551,7 +4852,7 @@
                     {
                       "id": "theme-tx00wv50-objective-1",
                       "name": "Fill a workshop every Saturday",
-                      "description": "Saturday needle-weaving workshops with seven people on average.",
+                      "description": "Saturday needle-weaving workshops with five people on average.",
                       "period": {
                         "start": {
                           "month": "04",

@@ -73,7 +73,7 @@ export const NEW_TEAM_CARD: Readonly<Record<TeamKind, string>> = { staff: "+ New
 
 /** The "i" of an Activity's Working Hours, by person (the time budget, T1; Questions 19 s4.7). */
 export const ACTIVITY_HOURS_HELP = [
-    "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
+    "The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year); for a one-off, in all, spread over its months.",
     "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
 ];
 
@@ -102,9 +102,19 @@ export const DELIVERY_HELP = {
     duration: ["From start to finish, including waiting for the client: approvals, access, feedback. Not working time: it is not added to the hours, and only sets the pace (hours a week) and how many run at once."],
     /** DV12, What can hold up delivery? */
     holdUps: ["Think about what slows you down when orders pick up: a machine or room, or materials arriving. Tick each one that applies."],
-    /** DV6. */
+    /** DV6, DV15 and DV16. */
     perSession: [
-        "The most customers one session serves: a class of 8 in a 3-hour session takes about 23 minutes a customer. Expected sales count customers; the hours count sessions."
+        "The fewest customers a session runs with, the usual number, and the most it holds. A workshop of 4 to 8 that usually has 5 is planned on 5.",
+        "The hours and the costs count the usual number: a 5-hour workshop for 5 people takes 1 hour a person. Expected sales count customers; the hours count sessions.",
+        "The most is the room's limit: the equipment reads it."
+    ],
+    /** DV14. */
+    sessionUnit: ["What one session is called: a session, a class, a workshop or an event. The card's hours and counts use the word."],
+    /** DV17. */
+    needs: [
+        "The materials each customer uses, each in the unit its card is priced by: 100 g of yarn is 0.10 on a card priced a kg.",
+        "Each customer's cost is the card's price times this quantity. A card left blank counts one.",
+        "To add one, add a card under Resources › Materials & Stock and link it to this Offering."
     ],
     /** DV9 and DV10. */
     batch: [
@@ -182,7 +192,8 @@ export function deliveryIsEmpty(delivery: DeliveryValue): boolean {
         delivery.effort.trim() === "" &&
         delivery.duration.trim() === "" &&
         delivery.constraints.trim() === "" &&
-        [delivery.perSession, delivery.batchSetup, delivery.batchUnits, delivery.equipmentId, delivery.holdsAtOnce, delivery.supplierId].every(text => text.trim() === "") &&
+        [delivery.perSession, delivery.unit, delivery.sessionLeast, delivery.sessionUsual, delivery.batchSetup, delivery.batchUnits, delivery.equipmentId, delivery.holdsAtOnce, delivery.supplierId].every(text => text.trim() === "") &&
+        Object.keys(delivery.needs).length === 0 &&
         delivery.holdUps.length === 0 && delivery.holdUpsOther.every(row => row.trim() === "");
 }
 

@@ -278,7 +278,9 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         /** The latest date of the card's payment plan (a Per project card): the End date cannot be earlier. */
         latestPayment = "",
         /** The card has a payment plan: the plan's own dates stand in for the card's Start and End date, which are not asked. */
-        planDriven = false
+        planDriven = false,
+        /** The End date is asked, not optional (a one-off activity: it runs from its Start date to its End date). */
+        endAsked = false
     ) {
         if (planDriven) {
             return null;
@@ -296,7 +298,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                 </> }]} />
                 {!startOnly && (
                     /* The End date is optional: a tick, and the date once it is ticked (unticking takes the date away). */
-                    <CardBody parts={[{ field: "End date", side: true, tick: {
+                    <CardBody parts={[{ field: "End date", side: true, tick: endAsked ? undefined : {
                             on: endDate !== "" || endTicked.has(what),
                             onChange: (on) => {
                                 setEndTicked(current => {
@@ -320,7 +322,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             disabled,
                             ariaLabel: what + " has an end date"
                         }, by: "business", control: <>
-                        {(endDate !== "" || endTicked.has(what)) && (
+                        {(endAsked || endDate !== "" || endTicked.has(what)) && (
                             <DateCellInput
                                 ariaLabel={what + " end date"}
                                 disabled={disabled}

@@ -4,7 +4,7 @@ import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { BUSINESS_EXTRAS, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
-import { founderMonthlySalary } from "../DemandCapacity.ts";
+import { founderMonthlySalary, needQuantity } from "../DemandCapacity.ts";
 import { overtimeOf } from "../legal/LegalFigures.ts";
 
 import { survivalMinimum } from "../answers/AnswerLegal.ts";
@@ -548,6 +548,15 @@ export function consolidateCosts(
         });
 
     /* Offering's Capability: an Offering's own costs. */
+    // (WHAT EACH CUSTOMER NEEDS (DV17, Questions 19 s3; owner, 2026-12-18 07:49 UTC+2): a Materials & Stock card priced per unit, linked to one Offering whose
+    // Delivery card says how much each customer uses, costs that much of its price a sale -- 100 g of yarn is 0.10 of a card priced a kg.)
+    const needOf = (slot: { id: string; group: string; offeringIds: string[]; cost: { frequency: string } }): string | null => {
+        if (slot.group !== "materials-stock" || slot.cost.frequency !== "per-unit" || slot.offeringIds.length !== 1) {
+            return null;
+        }
+        const quantity = needQuantity(capability.delivery[slot.offeringIds[0]], slot.id);
+        return quantity === null ? null : String(quantity);
+    };
     capability.offering.resources.forEach(slot => {
         if (!isCostingStatus(slot.status)) {
             return;
@@ -555,9 +564,9 @@ export function consolidateCosts(
         fromCost(
             slot.id, slot.name, "offering-capability",
             "Offering's Capability → Resources",
-            slot.cost, "offering", slot.offeringIds, slot.quantity,
+            slot.cost, "offering", slot.offeringIds, needOf(slot) ?? slot.quantity,
             [slot.id, "section-offering-resources", "capability-offering-capability"],
-            isPurchaseGroup(slot.group), slot.offeringShares
+            isPurchaseGroup(slot.group), slot.offeringShares, needOf(slot) !== null
         );
         extraLines(
             slot.id, slot.name, "offering-capability", "Offering's Capability → Resources",

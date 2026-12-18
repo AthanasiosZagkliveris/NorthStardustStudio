@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,711 tests in 266 files.**
+**2,714 tests in 266 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,129 | 119 |
+| [Screens](#screens-every-test) | 1,132 | 119 |
 | [Business rules](#business-rules-every-test) | 1,092 | 91 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-119 files, 1,129 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,132 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -705,7 +705,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws at once, with no mark, once its code has arrived
   - the page's rails, bullets and arrows, are not shown while the mark is on the page
 
-### src/components/interview/editors/capability/ (23 files, 270 tests)
+### src/components/interview/editors/capability/ (23 files, 273 tests)
 
 #### activities.test.tsx (12)
 
@@ -725,7 +725,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not shown at all in an organisation with ONE founder, and he is still the responsible one
   - is unchanged with several founders (a Responsible dropdown)
 
-#### ActivityPeriodAndResources.test.tsx (15)
+#### ActivityPeriodAndResources.test.tsx (17)
 
 - **the period of an activity** (3)
   - Pre-Operational runs from Plan Start to the day before the Opening Date; Operational and Sales from the Opening Date; Production and Marketing from Plan Start
@@ -745,8 +745,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a new card from the picker and puts it in the row; a Staff card's cost stands under the Team; each card lists the activity it works on
 - **the cards on a Team link back** (1)
   - a founder's card lists the activities it works on, in its one Responsibilities list
-- **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (2)
-  - asks each person of its Team for their hours beside their dropdown, a month or in all once it has an end date, and keeps them as typed
+- **the hours an activity takes, by person (the time budget, T1; Questions 19 s4.7)** (4)
+  - asks each person of its Team for their hours beside their dropdown, for the card's period, and keeps them as typed
+  - is a Routine at a Frequency, or a One-off from its Start date to its End date, its hours for that period (owner, 2026-12-18 09:18 UTC+2)
+  - reads a card saved before as a one-off when it has an End date, else a monthly routine, so no figure moves
   - keeps only numbers when an activity is read
 
 #### ActivityStatus.test.tsx (8)
@@ -879,7 +881,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Start date and End date, straight after the name** (4)
   - a resource card asks for both, and keeps what is typed as an ISO date
   - a partner card asks for both
-  - an activity card asks for both
+  - an activity card asks for both once it is a one-off
   - is read as a real day or not at all; a founder has a start date only
 - **a dropdown with one option is shown as text** (2)
   - the Group of a category that has the one group is text, and the card is filed in it
@@ -940,7 +942,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a Warranty is a tick on equipment, with its date in a Calendar beside it once ticked
   - a Rate override is a contract's own percent, for a % of Rev price of Royalties and of a Revenue Partner
 
-#### delivery.test.tsx (11)
+#### delivery.test.tsx (12)
 
 - **BusinessCapabilityEditor Delivery** (7)
   - shows a person's hours with no unit after the box (the label names the hours)
@@ -950,8 +952,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks LC1 on Capacity & Delivery: the Legal Entity's Gaps and Cover read in once, each ticked skill with its cover, or a link to the Activities
   - sets a Delivery card's order number at the card's padding edge: no box of its own to the left of it
   - carries no static explanation: the paragraphs sit behind the "i" of the hours label
-- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (4)
+- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (5)
   - asks DV6 for sessions (the hours then a session's), DV9 and DV10 for a product, and DV12 in place of Constraints, each tick opening its own question
+  - names a session's unit, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)
   - moves a saved Constraints text once into Other, one row a sentence
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar

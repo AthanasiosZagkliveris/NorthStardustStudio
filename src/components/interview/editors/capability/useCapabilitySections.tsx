@@ -7,7 +7,7 @@ import TickField from "../../../controls/TickField.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { ReactNode } from "react";
-import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, PARTNER_KIND_RULE, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, ACTIVITY_FREQUENCIES, ACTIVITY_TIMINGS, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { costText } from "../../../../framework/engine/export/ExportRenderers.ts";
 import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
@@ -22,13 +22,15 @@ import CardNameInput from "../../cards/CardNameInput.tsx";
 import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
-import { hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
+import { formatHours, hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
+import { activityHoursPeriod } from "../../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
+import OptionPicker from "../../fields/OptionPicker.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards> & ReturnType<typeof useCapabilityActivityAndDelivery>;
@@ -469,7 +471,37 @@ export function useCapabilitySections(earlier: Earlier) {
 
                 <CardBody parts={[{ bands: [
                 { section: "dates", parts: [{ shared: <>
-                {cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity)}
+                {/* ROUTINE OR ONE-OFF (owner, 2026-12-18 09:18 UTC+2): a routine asks its Frequency and its Start date; a one-off its Start date and End date. */}
+                <CardBody parts={[{ field: "Timing", side: true, info: ACTIVITY_TIMING_HELP, by: "business", control: <>
+                    <OptionPicker
+                        label={"Activity " + number + " timing"}
+                        placeholder="Select"
+                        fill="fit"
+                        options={ACTIVITY_TIMINGS.map(entry => entry.label)}
+                        disabled={disabled}
+                        value={ACTIVITY_TIMINGS.find(entry => entry.id === activity.timing)?.label ?? ""}
+                        onChange={(next) => {
+                            const timing = ACTIVITY_TIMINGS.find(entry => entry.label === next)?.id ?? "";
+                            onActivity(timing === "routine"
+                                ? { timing, endDate: "" }
+                                : { timing, frequency: "", endDate: activity.endDate || activity.startDate });
+                        }}
+                    />
+                </> }]} />
+                {activity.timing === "routine" && (
+                    <CardBody parts={[{ field: "Frequency", side: true, by: "business", control: <>
+                        <OptionPicker
+                            label={"Activity " + number + " frequency"}
+                            placeholder="Select"
+                            fill="fit"
+                            options={ACTIVITY_FREQUENCIES.map(entry => entry.label)}
+                            disabled={disabled}
+                            value={ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency)?.label ?? ""}
+                            onChange={(next) => onActivity({ frequency: ACTIVITY_FREQUENCIES.find(entry => entry.label === next)?.id ?? "" })}
+                        />
+                    </> }]} />
+                )}
+                {cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity, activity.timing !== "one-off", "", false, activity.timing === "one-off")}
 
                 {/* The period its group runs in, and what is wrong where the dates leave it. */}
                 {(() => {
@@ -509,10 +541,17 @@ export function useCapabilitySections(earlier: Earlier) {
                             ...[...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(partner => [partner.id, { noun: partnerNoun(partner.category), open: () => openPair(activity.id, partner.id) }] as const)
                         ]),
                         frozen ? undefined : (kind, rows, position) => newTeamCard(scope, activity.id, activity.offeringIds, kind, rows, position),
-                        { values: activity.hours ?? {}, inAll: !!activity.endDate, onChange: (next) => onActivity({ hours: next }) }
+                        !activity.timing || activityHoursPeriod(activity) === null ? undefined : { values: activity.hours ?? {}, period: activityHoursPeriod(activity) ?? "", onChange: (next) => onActivity({ hours: next }) }
                     )}
 
                 </div>
+
+                {/* (THE TEAM'S HOURS IN ALL, for the card's period (owner, 2026-12-18 09:18 UTC+2: "All the cards should contain the total number of hours in
+                    that period"); a routine that does not come monthly adds its average month.) */}
+                {(() => {
+                    const line = teamHoursLine(activity);
+                    return line ? <p className="business-capability-total">{line}</p> : null;
+                })()}
 
                 {/* (THE TEAM'S COSTS STAND WITH THE TEAM, as the Resources' with the Resources (owner, 2026-11-22 18:58 UTC+2: "In the Activities, Team section, do not mix
                     up the dividing lines between different parts and expenses"): a line between the Team, the Resources and the Responsible, none between a part and its
@@ -1129,4 +1168,24 @@ export function useCapabilitySections(earlier: Earlier) {
 
     return { activityBox, activityCardFor, cardLinks, cards, channelToneIds, childCard, completedCaption, floor, missingById, namesOf, parentCard };
 
+}
+
+/** What Routine and One-off mean, in the label's "i". */
+const ACTIVITY_TIMING_HELP = [
+    "Routine: work that comes round again and again, at its Frequency, from its Start date (posting on social media, packing orders, the bookkeeping).",
+    "One-off: work done once, from its Start date to its End date (registering the trade mark, launching the shop, a fair)."
+];
+
+/** The Team's hours added up for the card's period ("Total: 6 hours a week, about 26 a month"); null while none is typed. */
+function teamHoursLine(activity: BusinessActivityValue): string | null {
+    const period = activity.timing ? activityHoursPeriod(activity) : null;
+    const total = Object.entries(activity.hours ?? {})
+        .filter(([id]) => activity.performerIds.includes(id))
+        .reduce((sum, [, text]) => sum + (Number.parseFloat(text) || 0), 0);
+    if (period === null || total <= 0) {
+        return null;
+    }
+    const frequency = ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency);
+    const month = frequency && frequency.id !== "monthly" ? ", about " + formatHours(total * frequency.perMonth) + " a month" : "";
+    return "Total: " + hoursText(total) + " " + period + month;
 }

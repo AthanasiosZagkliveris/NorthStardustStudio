@@ -170,18 +170,35 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         render(<Harness initial={{ ...asBusinessCapabilityValue(undefined), offering: { ...asBusinessCapabilityValue(undefined).offering, resources: [{ ...createBusinessResourceSlot(), id: "loom", name: "Floor loom", offeringIds: ["o-rug"] }] } }} onValue={(next) => { saved = next; }} />);
         openTile("Capacity & Delivery");
         openCard("Classes");
-        expect(screen.getByLabelText("Classes customers in one session")).toBeTruthy();
+        expect(screen.getByLabelText("Classes most participants in one session")).toBeTruthy();
         expect(document.querySelector(".floating-card-host")!.textContent).toContain("Working Hours per Session, by person");
         expect(screen.queryByLabelText("Classes set-up hours for a batch")).toBeNull();
         closeTile();
         openCard("Rugs");
-        expect(screen.queryByLabelText("Rugs customers in one session")).toBeNull();
+        expect(screen.queryByLabelText("Rugs most participants in one session")).toBeNull();
         expect(screen.getByLabelText("Rugs set-up hours for a batch")).toBeTruthy();
         fireEvent.click(within(screen.getByRole("group", { name: "Rugs what can hold up delivery" })).getByLabelText("Equipment or a workspace"));
         expect(asBusinessCapabilityValue(saved).delivery["o-rug"].holdUps).toEqual(["equipment"]);
         // (One resource: the picker is its record.)
         expect(screen.getByRole("textbox", { name: "Rugs equipment that holds up delivery: Floor loom" }).getAttribute("aria-readonly")).toBe("true");
         expect(screen.getByLabelText("Rugs units the equipment holds at once")).toBeTruthy();
+    });
+
+    it("names a session's unit, plans on its usual participants and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)", () => {
+        let saved: unknown;
+        const base = asBusinessCapabilityValue(undefined);
+        const yarn = { ...createBusinessResourceSlot(), id: "yarn", name: "Yarn", group: "materials-stock", category: "materials", status: "costs", offeringIds: ["o-class"], cost: { price: "56", frequency: "per-unit", frequencyOther: "", unit: "kg", currency: "" } };
+        render(<Harness initial={{ ...base, offering: { ...base.offering, resources: [yarn] }, delivery: { "o-class": { ...asBusinessCapabilityValue({ delivery: { "o-class": {} } }).delivery["o-class"], hours: { f1: "5" } } } }} onValue={(next) => { saved = next; }} />);
+        openTile("Capacity & Delivery");
+        openCard("Classes");
+        fireEvent.change(screen.getByLabelText("Classes usual participants in one session"), { target: { value: "5" } });
+        fireEvent.change(screen.getByLabelText("Yarn each participant uses, in kg"), { target: { value: "0.1" } });
+        const delivery = asBusinessCapabilityValue(saved).delivery["o-class"];
+        expect([delivery.sessionUsual, delivery.needs]).toEqual(["5", { yarn: "0.1" }]);
+        // (The hours a participant read the usual number: 5 hours for 5 people.)
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 1 hour a participant");
+        // (Each participant pays for 0.10 kg of a card priced 56 a kg; no currency in this test.)
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Yarn 5.60");
     });
 
     it("moves a saved Constraints text once into Other, one row a sentence", () => {

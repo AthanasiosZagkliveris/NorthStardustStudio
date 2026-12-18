@@ -1,13 +1,45 @@
 /**
  * THE HOURS THE ACTIVITIES TAKE, by person and month (the time budget, T1; owner, 2026-12-15 13:10 UTC+2, "Build both, staff first"; Questions 19 s4.7).
- * An activity with no end date takes its hours every month from its start; one with an end date takes its hours in all, spread evenly over the months from
- * its start to its end. A month before the plan's first counts nothing: the plan begins at month 0.
+ * A routine takes its hours each time its Frequency comes round, every month from its start (an average month: `routineMonthFactor`); a one-off takes its
+ * hours in all, spread evenly over the months from its start to its end. A month before the plan's first counts nothing: the plan begins at month 0.
  */
-import { type BusinessActivityValue, type BusinessCapabilityValue } from "./types.ts";
+import { ACTIVITY_FREQUENCIES, type BusinessActivityValue, type BusinessCapabilityValue } from "./types.ts";
 import { offeringLimits } from "../DemandCapacity.ts";
 import { offeringFractions } from "./offeringShares.ts";
 
 type PlanMonth = { month: string; year: string };
+type TimedActivity = Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours"> & Partial<Pick<BusinessActivityValue, "timing" | "frequency">>;
+
+/**
+ * How many times a routine's hours come round in an average month (Daily 21.67: each weekday; Weekly 4.33; Monthly 1; Quarterly 1/3; Annually 1/12);
+ * 0 for a routine whose Frequency is not chosen yet. An activity with no Routine or One-off (an older shape) with no End date is a monthly one.
+ */
+export function routineMonthFactor(activity: Partial<Pick<BusinessActivityValue, "timing" | "frequency">>): number {
+    if (!activity.timing) {
+        return 1;
+    }
+    return ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency)?.perMonth ?? 0;
+}
+
+/**
+ * The period an activity's hours are typed for (owner, 2026-12-18 09:18 UTC+2: "the total number of hours in that period"): "a week" for a weekly
+ * routine, "in all" for a one-off; "a month" for an older card with no End date; null while Routine or One-off, or a routine's Frequency, is not chosen.
+ */
+export function activityHoursPeriod(activity: Partial<Pick<BusinessActivityValue, "timing" | "frequency" | "endDate">>): string | null {
+    if (!activity.timing) {
+        return activity.endDate ? "in all" : "a month";
+    }
+    if (activity.timing === "one-off") {
+        return "in all";
+    }
+    const frequency = ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency);
+    return frequency ? "a " + frequency.period : null;
+}
+
+/** Whether an activity repeats (its hours come every month): a routine, or an older card with no End date. */
+function activityRepeats(activity: TimedActivity): boolean {
+    return activity.timing ? activity.timing === "routine" : !activity.endDate;
+}
 
 /** The month of an ISO date counted from the plan's first (0), as CalculatedLines' monthIndexOf. */
 function monthIndex(iso: string, start: PlanMonth): number | null {
@@ -17,9 +49,11 @@ function monthIndex(iso: string, start: PlanMonth): number | null {
 }
 
 /** One activity's hours by person for each of `length` months. */
-export function activityHoursOf(activity: Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours">, start: PlanMonth, length: number): Record<string, number[]> {
+export function activityHoursOf(activity: TimedActivity, start: PlanMonth, length: number): Record<string, number[]> {
     const from = Math.max(0, monthIndex(activity.startDate, start) ?? 0);
-    const to = monthIndex(activity.endDate, start);
+    const repeats = activityRepeats(activity);
+    const to = repeats ? null : monthIndex(activity.endDate || activity.startDate, start);
+    const factor = repeats ? routineMonthFactor(activity) : 1;
     const result: Record<string, number[]> = {};
     for (const [personId, text] of Object.entries(activity.hours ?? {})) {
         const hours = Number.parseFloat(text);
@@ -28,7 +62,7 @@ export function activityHoursOf(activity: Pick<BusinessActivityValue, "performer
         }
         const months = Array.from({ length }, () => 0);
         if (to === null) {
-            for (let index = from; index < length; index++) months[index] = hours;
+            for (let index = from; index < length; index++) months[index] = hours * factor;
         } else {
             // (In all: an even share each month from its start to its end; the months before the plan keep their share, unshown.)
             const first = monthIndex(activity.startDate, start) ?? to;
@@ -41,7 +75,7 @@ export function activityHoursOf(activity: Pick<BusinessActivityValue, "performer
 }
 
 /** Every activity's hours, added up by person, for each of `length` months. */
-export function activityHoursByPerson(activities: readonly Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours">[], start: PlanMonth, length: number): Record<string, number[]> {
+export function activityHoursByPerson(activities: readonly TimedActivity[], start: PlanMonth, length: number): Record<string, number[]> {
     const total: Record<string, number[]> = {};
     for (const activity of activities) {
         for (const [personId, months] of Object.entries(activityHoursOf(activity, start, length))) {
@@ -53,18 +87,19 @@ export function activityHoursByPerson(activities: readonly Pick<BusinessActivity
 }
 
 /**
- * A person's activity hours in a steady month (the time budget, T7; Questions 19 s4.9): every ongoing activity's hours a month (one with no End date), by
+ * A person's activity hours in a steady month (the time budget, T7; Questions 19 s4.9): every routine's hours in an average month, by
  * person, across Infrastructure's and the Offerings' activities. What the delivery hours a month leave out; a dated activity's hours show month by month in
  * the time budget (T3), not here.
  */
 export function steadyActivityHours(capability: { activities: readonly { activities: readonly BusinessActivityValue[] }[]; offering: { activities: readonly BusinessActivityValue[] } }): Record<string, number> {
     const total: Record<string, number> = {};
     for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
-        if (activity.endDate) {
+        if (!activityRepeats(activity)) {
             continue;
         }
+        const factor = routineMonthFactor(activity);
         for (const [personId, text] of Object.entries(activity.hours ?? {})) {
-            const hours = Number.parseFloat(text);
+            const hours = Number.parseFloat(text) * factor;
             if (Number.isFinite(hours) && hours > 0 && activity.performerIds.includes(personId)) {
                 total[personId] = (total[personId] ?? 0) + hours;
             }
@@ -95,16 +130,17 @@ export function activityHoursByOffering(
     const weightTotal = offeringIds.reduce((sum, id) => sum + Math.max(0, deliveryWeights[id] ?? 0), 0);
     const sharedFractions = Object.fromEntries(offeringIds.map(id => [id, weightTotal > 0 ? Math.max(0, deliveryWeights[id] ?? 0) / weightTotal : 1 / Math.max(1, offeringIds.length)]));
     for (const activity of [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]) {
-        if (activity.endDate) {
+        if (!activityRepeats(activity)) {
             continue;
         }
+        const factor = routineMonthFactor(activity);
         const linked = (activity.offeringIds ?? []).filter(id => offeringIds.includes(id));
         const fractions = linked.length > 0
             ? offeringFractions(linked, activity.offeringShares ?? {}, { hours: deliveryWeights, revenue: {} })
             : sharedFractions;
         const into = linked.length > 0 ? "own" : "shared";
         for (const [personId, text] of Object.entries(activity.hours ?? {})) {
-            const hours = Number.parseFloat(text);
+            const hours = Number.parseFloat(text) * factor;
             if (!Number.isFinite(hours) || hours <= 0 || !teamIds.has(personId) || !activity.performerIds.includes(personId)) {
                 continue;
             }

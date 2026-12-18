@@ -62,8 +62,18 @@ The card's questions in the card's order, with proposed codes. The card has no c
 - **Control:** a number (`NumberCell`) under its label (the label is long for the side column; 2026-11-17, the layout check), starts at 1. **Asked:** when DV1 is Per unit and the Offering is delivered as a session, class, workshop or event **[decision 3: which O1 or O3 answers count]**.
 - **What it changes:** the hours a sale takes are DV3 ÷ DV6; the budgets and Sustainability's check read the hours for the sessions needed (expected sales ÷ DV6, rounded up). With DV6 at 1 every saved card reads as today.
 - **The "i" says:** "The most customers one session serves: a class of 8 in a 3-hour session takes about 23 minutes a customer. Expected sales count customers; the hours count sessions."
-- **Lumen:** Weaving Workshops (up to eight a workshop) gets DV6 = 8 and DV3 per session (Maya Chen 3.2 h, the linked External Professional 0.8 h): the same 0.4 h and 0.1 h a participant as today, now read as about 4 sessions a month for the 32 places.
+- **Lumen:** superseded by DV14 to DV17 below (2026-12-18): 4 to 8 a workshop, usually 5.
 - **P4, its start** (owner, 2026-11-18 03:01 UTC+2: "All, P1 to P9"): on a card not yet saved, the Quantity of the one equipment or workspace Resource that serves this Offering alone, where it holds more than one (Lumen's eight frame looms for the workshops: eight places); blank otherwise.
+
+### DV14 to DV17. A session's unit, its participants and what each one needs (owner, 2026-12-18 07:49 UTC+2; built)
+
+Owner: "Workshop's unit is the same Workshop as a class. In order to have a workshop we need: 4 min, 8 max (5 the average session) participants; 4 hrs for the (unit) workshop/class + 1 hr to prepare it, for a total of 5 working hrs (Maya 2.50 h and Oliver 2.50 h); each participant needs a loom frame, a hot beverage (coffee or tea) and a piece of cake, and 100 g of yarn." 07:53 UTC+2: "Maya and Oliver swap each week"; "when the max is 8 ... let's set it to 5". The first part of the unit proposal (Claude Doc "Set each Offering's unit and needs in Capacity & Delivery", N1 and N3), for an Offering delivered in sessions.
+
+- **DV14, Unit** (What Is Delivered, side row, one choice): Session, Class, Workshop or Event (DV6's own words). Asked where DV6 is. The card says the word: "Working Hours per Workshop, by person", "Total: 5 hours per workshop", the tile's "5 hours a workshop", "About 4.17 workshops a month, 5 in each". Blank reads Session.
+- **DV15 Fewest participants, DV16 Usual participants, DV6 Most participants** (How Many at Once, three side rows, the "i" on the first). The hours a sale and the sessions a month count DV16, the usual number (no more than DV6); without it DV6, as before. DV6 stays the room's limit: the equipment's limit reads it. DV15 is the least a session runs with, said on the card.
+- **DV17, What Each Participant Needs** (its own band, after Who Does It & How Long): a row for each Materials & Stock card priced per unit linked to this Offering, its quantity a participant in the card's own unit ("Workshop yarn: Woolyknit (kg)" 0.10). Each participant's cost is the card's price times it, in Each Sale Pays For and in every cost the plan counts (`costs.ts`, `needOf`; a card linked to one Offering); a blank row counts one, as before. The card's Qty stays its opening stock.
+- **The "i"s:** DV14 "What one session is called: a session, a class, a workshop or an event. The card's hours and counts use the word." DV15-16 and DV6: the fewest, usual and most, planned on the usual (a 5-hour workshop for 5 people takes 1 hour a person), the most the room's limit. DV17: each in the unit its card is priced by (100 g of yarn is 0.10 on a card priced a kg), a blank counts one.
+- **Lumen:** Needle Weaving Workshops: Unit Workshop; 4, 5 and 8 participants; Maya Chen 2.50 h and Oliver Grant 2.50 h (one runs each workshop, swapping each week: 4 hours of class and 1 of preparation); each participant a Rico Design frame loom (£15.52, taken home), 0.10 kg of Woolyknit yarn (£56 a kg: £5.60) and tea, coffee and cake (£3). £70 a place with VAT (£58.33 without); about 21 places a month (50 Saturdays a year, 5 in each); the 12 studio frame looms are gone.
 
 ### DV4. Calendar Time (weeks)
 
@@ -151,10 +161,23 @@ Asked: "Staff hrs is part of the resources. Are they related with any of the off
 
 From the Five-Step Proposal "Time budget for each person" (https://claude.ai/artifact/CkKSv4rsUKLodp9WxGZJ8i), change T1.
 
-- **Where:** on every Activity card, in its Team: each person's hours in a box beside their dropdown, on the same row (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each other"; until then a band of its own under the Team). The label says the period: **Team & Hours a Month** while it has no End date (ongoing, routine work), **Team & Hours in All** when it has one (work for that period). On an upright phone the hours stand under the dropdown, from the same x. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
-- **How it is read:** `activityHoursByPerson` (`src/framework/engine/capability/activityHours.ts`): a month's hours every month from its Start; hours in all spread evenly over the months from its Start to its End.
+- **Where:** on every Activity card, in its Team: each person's hours in a box beside their dropdown, on the same row (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each other"; until then a band of its own under the Team). The section is named **Team** (owner, 2026-12-18 09:18 UTC+2: "change the section name should be just team"); each box's title says its period (Hours a week, Hours in all, s4.7a), and a line under the Team gives the total for the period ("Total: 6 hours a week, about 26 a month"). On an upright phone the hours stand under the dropdown, from the same x. Stored as `hours` by performer id (`BusinessActivityValue.hours`), numbers only, the key left out when none is given.
+- **How it is read:** `activityHoursByPerson` (`src/framework/engine/capability/activityHours.ts`): a routine's hours times the times its Frequency comes round in an average month, every month from its Start (`routineMonthFactor`); a one-off's hours in all spread evenly over the months from its Start to its End.
 - **What reads it:** the time budget (T3) takes them out of each person's working hours before the hours left for delivery.
 - Checks: `activityHours.test.ts`, `ActivityPeriodAndResources.test.tsx`.
+
+### 4.7a Routine or One-off (owner, 2026-12-18 09:18 UTC+2, built)
+
+His words: "instead of start and end date let's create routine or event (or another more suitable word). If it is a routine, then there will be appeared a frequency cell to determine it (monthly, weekly, etc.). If it is event the it should have start and end date. All the cards, should contain the total number of hors in that period."
+
+- **Timing**: Routine or One-off (`timing`), the first field of the dates band, with an "i" (a one-line label: "Routine or One-off" took two lines). "One-off" is the word for his "event": it covers set-up work that is not an event (registering a trade mark), and it is the plain UK word for work done once.
+- **Routine:** a **Frequency** (`frequency`, `ACTIVITY_FREQUENCIES`): Daily (each weekday, Monday to Friday: 21.67 times a month), Weekly (52 ÷ 12 = 4.33), Monthly, Quarterly (1/3), Annually (1/12); and its **Start date**, from which it counts. No End date. Each person's hours are for one time round: a day, a week, a month, a quarter or a year.
+- **One-off:** its **Start date** and **End date** (asked, not optional); hours in all, spread over its months.
+- Nothing chosen yet: no Frequency, no End date and no hours box; the card lacks "Timing" (a routine without its Frequency lacks "Frequency").
+- **Cards saved before** (no `timing`): a one-off when they have an End date, else a monthly routine, so no figure moves (`activityTimingOf`).
+- **Split work where it is done on different days** (owner, 2026-12-18 09:22 UTC+2): a post made one day and scheduled for another is two cards, or one weekly card whose Notes say the days (Lumen: "Instagram: make the Reel and the carousel", scheduled ahead in Meta Business Suite).
+- **Examples:** Lumen's routine work is one card per job, at the weekly program of 18 December 2026 (Oliver about 14.3 hours a week, Maya about 2.7); every other card of both examples is a one-off with its dates, or a monthly routine.
+- Checks: `ActivityPeriodAndResources.test.tsx` (Routine or One-off, Frequency, hours for the period, total line, cards saved before), `CardDatesAndStatuses.test.tsx`.
 
 ### 4.8 Time Off, weeks a year (the time budget, T2; owner's pick 2026-12-15 13:10 UTC+2, built)
 

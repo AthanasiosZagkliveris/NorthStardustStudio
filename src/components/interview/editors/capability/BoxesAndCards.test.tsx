@@ -355,7 +355,7 @@ describe("the Activity card's rows", () => {
         const base = asBusinessCapabilityValue(undefined);
         render(<Harness initial={{
             ...base,
-            activities: [{ id: "operational", name: "", activities: [{ ...createBusinessActivity(), name: "Weave", performerIds: ["f1"], responsibleId: "f2", ...extra }] }]
+            activities: [{ id: "operational", name: "", activities: [{ ...createBusinessActivity(), name: "Weave", timing: "routine", frequency: "weekly", performerIds: ["f1"], responsibleId: "f2", ...extra }] }]
         }} />);
         openTile("Operational", undefined, "Weave");
         return topDialog().querySelector(".business-capability-activity") as HTMLElement;

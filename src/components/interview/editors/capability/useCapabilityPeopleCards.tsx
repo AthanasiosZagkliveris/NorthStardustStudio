@@ -14,7 +14,7 @@ import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../field
 import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { WEEKS_PER_MONTH, founderMonthlySalary } from "../../../../framework/engine/DemandCapacity.ts";
-import { activityHoursOf } from "../../../../framework/engine/capability/activityHours.ts";
+import { activityHoursOf, activityHoursPeriod } from "../../../../framework/engine/capability/activityHours.ts";
 import SumSteps from "../../cards/SumSteps.tsx";
 import { planMonthLabel } from "../../../../framework/engine/financial/period.ts";
 import { asFinancialFoundationValue, busiestFounderMonth, founderMonths, hasLoan, moneyFormatter, planLength, survivalDay, survivalResult } from "../../../../framework/engine/financial/FinancialModel.ts";
@@ -123,8 +123,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     {entry.name}
                 </TextLink>
                 {/* (No mark after the name: the Links filter's "Responsible" shows what the founder answers for; owner, 2026-11-20 18:35 UTC+2.) */}
-                {/* (ITS HOURS (the time budget, T4; Questions 19 s4.12): an activity's hours for this person, at the line's end -- a month, or in all for one with
-                    an End date.) */}
+                {/* (ITS HOURS (the time budget, T4; Questions 19 s4.12): an activity's hours for this person, at the line's end -- for its period: a week for a weekly
+                    routine, in all for a one-off.) */}
                 {(() => {
                     if (entry.kind !== "activity" && entry.kind !== undefined) {
                         return null;
@@ -132,7 +132,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     const activity = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].find(card => card.id === entry.id);
                     const hours = Number.parseFloat(activity?.hours?.[founderId] ?? "");
                     return activity && Number.isFinite(hours) && hours > 0
-                        ? <span className="business-capability-responsibility-hours">{hoursText(hours) + (activity.endDate ? " in all" : " a month")}</span>
+                        ? <span className="business-capability-responsibility-hours">{hoursText(hours) + " " + (activityHoursPeriod(activity) ?? "")}</span>
                         : null;
                 })()}
             </span>
