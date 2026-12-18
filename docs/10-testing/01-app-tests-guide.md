@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,737 tests in 268 files.**
+**2,740 tests in 269 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,143 | 119 |
-| [Business rules](#business-rules-every-test) | 1,104 | 93 |
+| [Business rules](#business-rules-every-test) | 1,107 | 94 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2029,22 +2029,22 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### Taskbook.test.tsx (12)
 
 - **the Taskbook** (12)
-  - lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab
+  - lists each person's activities, tasks by Due day and leave on one page, the Plan, one card a person
   - saves a new task on the person, and the Calendar shows it on its Due day
   - ticks a task Done, and the funnel can leave the done ones out
   - reads the people where their rows always were: the founders' own card values
-  - shows the Opening Hours and each person's activities with their rhythm and start time on the Activities tab
+  - shows the Opening Hours and each person's activities with their rhythm and start time on the Plan
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
   - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn
   - writes each passed day into the Log once, so a later change to the plan never rewrites it
   - shows the Log's records to edit, and each placed day on the Calendar
   - keeps the example's edited records and writes the other days around them
-  - shows the year on the Overview: each day's hours, closed days, Planned beside Done and the hours left for making and delivery
+  - shows the organisation on a linear timeline: a row a person, zoomed by Week, Month, Quarter or Year, moved by the arrows, any period by From and To
   - says where an activity's hours go in one line for its card
 
 ## Business rules: every test
 
-93 files, 1,104 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+94 files, 1,107 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (43 files, 500 tests)
 
@@ -2903,7 +2903,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (6 files, 28 tests)
+### src/framework/engine/capability/ (7 files, 31 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2958,6 +2958,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - orders the rows by Due, a row with no day last
   - reads a founder's and a Staff card's tasks, and drops an empty list
   - lays each task on the Calendar on its Due day, whose and done said, its link the row in the Taskbook
+
+#### timelineWindow.test.ts (3)
+
+- **the Taskbook timeline's window** (2)
+  - shows a day's week, month, quarter or year, and steps by one of them
+  - draws a column a day up to 100 days, else a column a week
+- **windowLabel** (1)
+  - names the window between the arrows
 
 ### src/framework/engine/cards/ (2 files, 17 tests)
 
