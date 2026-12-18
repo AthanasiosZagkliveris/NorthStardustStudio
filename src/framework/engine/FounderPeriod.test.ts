@@ -290,6 +290,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     and Max only, the plan counting their average (16:13 UTC+2): Lumen's workshops plan on 6 a session (was a typed 5): fewer sessions, so their full cost
     £51 -> £48 and the Throws' £306 -> £309 (running costs £14 -> £15 a delivery hour); Quillfield's Offerings lose their groups, its figures
     unchanged. WRITE_GOLDEN=all: written again.
+    2026-12-18 21:5x UTC+2, the class's kind removed (owner: "Remove it") and the Min floor reaching the card: Lumen's workshops 5 to 8 (5 covers
+    a session's costs), planned on 7: Workshops £48 -> £46, Throws £309 -> £311. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

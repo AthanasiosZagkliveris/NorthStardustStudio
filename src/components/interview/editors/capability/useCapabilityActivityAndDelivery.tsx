@@ -37,7 +37,7 @@ import { offeringStartsById } from "../../../../framework/engine/answers/Effecti
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
-import { HOLD_UPS, customersPerSession, needQuantity, sessionFactsLine, sessionUnitWord, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
+import { HOLD_UPS, customersPerSession, needQuantity, sessionFactsLine, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
 import { PLANNING_CEILING, offeringLimits } from "../../../../framework/engine/DemandCapacity.ts";
 import { effectiveProfileAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
@@ -981,7 +981,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     ...(staffHours > 0 ? ["Staff " + hoursText(staffHours * expected.volume) + " a month"] : []),
                                     ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
                                     // (The sessions the expected customers fill at the average of the Min and the Max.)
-                                    ...(!recurring && perSession > 1 ? ["About " + formatHours(expected.volume / perSession) + " " + sessionUnitWord(delivery) + "s a month, " + formatHours(perSession) + " in each"] : []),
+                                    ...(!recurring && perSession > 1 ? ["About " + formatHours(expected.volume / perSession) + " sessions a month, " + formatHours(perSession) + " in each"] : []),
                                     ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
                                     ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "The equipment") + ": room for " + formatHours(holds) + " at once"] : [])
                                 ].map(line => <li key={line}>{line}</li>)}
@@ -1138,9 +1138,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const setup = batches ? setupPerUnit(delivery) : 0;
 
         const weekly = recurring && delivery.period === "week";
-        // (DV14: a session Offering's unit says its own word -- "per workshop" (owner, 2026-12-18 07:49 UTC+2).)
-        const word = sessionUnitWord(delivery);
-        const perUnit = recurring ? (weekly ? " per client a week" : " per client a month") : sessions ? " per " + word : " per unit";
+        // (A session Offering says "per session": DV14's own word (Class, Workshop, Event, Course) was removed, 2026-12-18 21:51 UTC+2.)
+        const perUnit = recurring ? (weekly ? " per client a week" : " per client a month") : sessions ? " per session" : " per unit";
         // (DV17: the Materials & Stock cards priced per unit that this Offering uses, each customer's quantity typed here.)
         const materials = sessions ? capability.offering.resources.filter(card => card.offeringIds.includes(offering.id) && card.group === "materials-stock" && card.cost.frequency === "per-unit" && isCostingStatus(card.status)) : [];
 
@@ -1202,7 +1201,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         ]},
                         { key: "who", title: "Who Does It & How Long", bands: [
                             <Fragment key="hours">
-                <CardBody parts={[{ field: recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + "), by person" : sessions ? "Working Hours per " + word.charAt(0).toUpperCase() + word.slice(1) + ", by person" : "Working Hours per Unit, by person", info: DELIVERY_HELP.effort, by: "business", control: <>
+                <CardBody parts={[{ field: recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + "), by person" : sessions ? "Working Hours per Session, by person" : "Working Hours per Unit, by person", info: DELIVERY_HELP.effort, by: "business", control: <>
                     {rows.length === 0
                         ? (
                             <BusinessEmpty>
@@ -1541,7 +1540,7 @@ batches && (
         const recorded = deliveryModeOf(offeringId, businessFoundationSegments(foundation));
         const recurring = recorded ? recorded === "monthly" : delivery.mode === "monthly";
         const total = Object.values(delivery.hours).reduce((sum, hours) => sum + (readHours(hours) ?? 0), 0);
-        const unit = recurring ? (delivery.period === "week" ? " a client a week" : " a client a month") : offeringStartsById(businessFoundationSegments(foundation), offeringId).sessions ? " a " + sessionUnitWord(delivery) : " a unit";
+        const unit = recurring ? (delivery.period === "week" ? " a client a week" : " a client a month") : offeringStartsById(businessFoundationSegments(foundation), offeringId).sessions ? " a session" : " a unit";
         return [recurring ? "Every month" : "Per unit", ...(total > 0 ? [hoursText(total) + unit] : [])];
     }
     function deliverySection() {

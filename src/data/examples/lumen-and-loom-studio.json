@@ -1942,7 +1942,7 @@
                 "recurring": false,
                 "cancel": "",
                 "channelIds": [],
-                "assumptions": "Places a month: one workshop every Saturday, 50 a year (none on the Handmade Chelsea weekend or the two summer leave Saturdays; a festive one at the Christmas open studio), 4 to 8 places, usually 5: about 21 a month; reached over the first half year from about 12 at the opening."
+                "assumptions": "Places a month: one workshop every Saturday, 50 a year (none on the Handmade Chelsea weekend or the two summer leave Saturdays; a festive one at the Christmas open studio), 5 to 8 places (5 covers a session's costs): about 21 a month; reached over the first half year from about 12 at the opening."
               }
             },
             "channelResources": [
@@ -4524,7 +4524,6 @@
                 "duration": "0.4",
                 "constraints": "",
                 "perSession": "",
-                "unit": "",
                 "sessionLeast": "",
                 "sessionHours": "",
                 "needs": {},
@@ -4554,8 +4553,7 @@
                 "duration": "1",
                 "constraints": "",
                 "perSession": "8",
-                "unit": "workshop",
-                "sessionLeast": "4",
+                "sessionLeast": "5",
                 "sessionHours": "4",
                 "needs": {
                   "resource-lm-frame": "1",
@@ -4807,7 +4805,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "£70 a place with VAT, £58.33 without, for a 4-hour Saturday workshop of 4 to 8 people, the frame loom theirs to take home; London needle-weaving and tapestry classes run £55 to £65 for 3 hours or an evening, without the loom. About five people at each of 50 workshops a year: 21 places a month."
+                "description": "£70 a place with VAT, £58.33 without, for a 4-hour Saturday workshop of 5 to 8 people (5 covers a session's costs), the frame loom theirs to take home; London needle-weaving and tapestry classes run £55 to £65 for 3 hours or an evening, without the loom. About five people at each of 50 workshops a year: 21 places a month."
               }
             ]
           }
