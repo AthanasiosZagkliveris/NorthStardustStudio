@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import TabList from "../controls/TabList.tsx";
 import CardFrame from "../controls/CardFrame.tsx";
@@ -8,7 +8,8 @@ import TaskRows from "../interview/cards/TaskRows.tsx";
 import ResponsibilityFilter from "../interview/fields/ResponsibilityFilter.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
 import { land } from "../interview/tiles/jumpTo.ts";
-import { OpeningHoursCard, PersonActivities, SessionsCard } from "./TaskbookActivities.tsx";
+import FoldHead from "../controls/FoldHead.tsx";
+import { OpeningHoursCard, PersonActivities, SessionsParts } from "./TaskbookActivities.tsx";
 import PersonLog from "./TaskbookLog.tsx";
 import TaskbookOverview from "./TaskbookOverview.tsx";
 import { saveActivityPlacement, saveTaskbookActivities, saveTaskbookLog, saveTaskbookPerson, saveTaskbookSession, taskbookActivities, taskbookLog, taskbookPeople, taskbookOverview, taskbookPlanDays, taskbookSessions, type PlannedDay, type TaskbookPerson } from "../../services/TaskbookService.ts";
@@ -17,9 +18,18 @@ import type { LogRecordValue } from "../../framework/engine/capability/taskbookL
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
 import { tasksByDue } from "../../framework/engine/capability/tasks.ts";
 
+/** Where a link lands: a task's or a leave row's group, an activity's, the Log or the Overview. */
 type TaskbookTab = "tasks" | "leave" | "activities" | "log" | "overview";
 
-const TABS: readonly { id: TaskbookTab; label: string }[] = [{ id: "tasks", label: "Tasks" }, { id: "leave", label: "Leave" }, { id: "activities", label: "Activities" }, { id: "log", label: "Log" }, { id: "overview", label: "Overview" }];
+/** The page's views: the Plan (each person's activities, tasks and leave on one page; owner, 2026-12-18 13:36 UTC+2), the Log, the Overview. */
+type TaskbookView = "plan" | "log" | "overview";
+
+const VIEWS: readonly { id: TaskbookView; label: string }[] = [{ id: "plan", label: "Plan" }, { id: "log", label: "Log" }, { id: "overview", label: "Overview" }];
+
+/** A person's three groups on the Plan, in this order. */
+type PlanGroup = "activities" | "tasks" | "leave";
+
+const viewOf = (tab: TaskbookTab): TaskbookView => tab === "log" || tab === "overview" ? tab : "plan";
 
 /** The plan the Activities show: the year ahead, from today. */
 function planAhead(organizationId: string, today: string): PlannedDay[] {
@@ -43,7 +53,17 @@ export default function Taskbook({ organizationId, landing }: {
     landing?: { tab: TaskbookTab; person: string; row: string };
 }) {
     const today = todayIsoDate();
-    const [tab, setTab] = useState<TaskbookTab>(landing?.tab ?? "tasks");
+    const [tab, setTab] = useState<TaskbookView>(viewOf(landing?.tab ?? "tasks"));
+    // (The person's groups folded on the Plan, "<person>:<group>"; all shown at first. The Opening Hours & Sessions folded at first.)
+    const [folded, setFolded] = useState<ReadonlySet<string>>(new Set());
+    const [hoursOpen, setHoursOpen] = useState(false);
+    const fold = (key: string) => setFolded(current => {
+        const next = new Set(current);
+        if (!next.delete(key)) {
+            next.add(key);
+        }
+        return next;
+    });
     const [people, setPeople] = useState<TaskbookPerson[]>(() => taskbookPeople(organizationId));
     const [work, setWork] = useState(() => taskbookActivities(organizationId));
     const [sessions, setSessions] = useState(() => taskbookSessions(organizationId));
@@ -72,21 +92,26 @@ export default function Taskbook({ organizationId, landing }: {
         if (!landing) {
             return;
         }
-        setTab(landing.tab);
+        setTab(viewOf(landing.tab));
         setOff(new Set());
+        if (landing.tab === "tasks" || landing.tab === "leave" || landing.tab === "activities") {
+            const group: PlanGroup = landing.tab;
+            setFolded(current => new Set([...current].filter(key => key !== landing.person + ":" + group)));
+        }
         const timer = window.setTimeout(() => {
-            const person = people.find(entry => entry.id === landing.person);
             const card = section.current?.querySelector<HTMLElement>("[data-anchor=\"" + landing.person + "\"]");
-            if (!person || !card) {
+            if (!card) {
                 return;
             }
-            if (landing.tab === "activities" || landing.tab === "log") {
-                land(card);
+            const person = people.find(entry => entry.id === landing.person);
+            if (!person || landing.tab === "activities" || landing.tab === "log" || landing.tab === "overview") {
+                land(card.querySelector<HTMLElement>("[data-group=\"activities\"]") ?? card);
                 return;
             }
             const at = landing.tab === "tasks" ? tasksByDue(person.tasks).findIndex(row => row.id === landing.row) : person.leave.findIndex(row => row.id === landing.row);
-            const row = card.querySelectorAll<HTMLElement>(".business-capability-plan-stage")[at];
-            land(row ?? card);
+            const group = card.querySelector<HTMLElement>("[data-group=\"" + landing.tab + "\"]") ?? card;
+            const row = group.querySelectorAll<HTMLElement>(".business-capability-plan-stage")[at];
+            land(row ?? group);
         }, 80);
         return () => window.clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,11 +144,24 @@ export default function Taskbook({ organizationId, landing }: {
         saveTaskbookLog(organizationId, next);
     };
 
-    const names = (tab === "activities" || tab === "log" || tab === "overview" ? work?.people ?? [] : people).map(person => person.name);
-    const shownPeople = people.filter(person => !off.has(person.name));
+    // (The Plan's people: the founders, the staff, then the partners in an activity's Team (taskbookActivities); a founder or staff member's tasks and leave
+    // beside their activities. With no Infrastructure & Capability answer yet, the people alone.)
+    const planPeople = work ? work.people.map(person => ({ id: person.id, name: person.name, work: person, own: people.find(entry => entry.id === person.id) }))
+        : people.map(person => ({ id: person.id, name: person.name, work: undefined, own: person }));
+    const names = (work?.people ?? people).map(person => person.name);
     const shownRow = (done: boolean) => !off.has(done ? DONE : OPEN);
-    const sets = [...(tab === "tasks" ? [[OPEN, DONE]] : []), ...(names.length > 1 ? [names] : [])];
+    const sets = [...(tab === "plan" ? [[OPEN, DONE]] : []), ...(names.length > 1 ? [names] : [])];
     const workPeople = (work?.people ?? []).filter(person => !off.has(person.name));
+    const shownPlan = planPeople.filter(person => !off.has(person.name));
+    const group = (person: { id: string; name: string }, id: PlanGroup, name: string, count: number, body: ReactNode) => {
+        const open = !folded.has(person.id + ":" + id);
+        return (
+            <div className="taskbook-group" data-group={id}>
+                <FoldHead open={open} label={name + " of " + person.name} name={name} count={count} onToggle={() => fold(person.id + ":" + id)} />
+                {open && body}
+            </div>
+        );
+    };
 
     return (
         <section className="glossary-section taskbook" aria-label="Taskbook" ref={section}>
@@ -134,7 +172,7 @@ export default function Taskbook({ organizationId, landing }: {
                         key={tab}
                         off={off}
                         sets={sets}
-                        label={tab === "tasks" ? "Choose which tasks and people show" : tab === "leave" ? "Choose whose leave shows" : tab === "log" ? "Choose whose records show" : tab === "overview" ? "Choose whose hours show" : "Choose whose activities show"}
+                        label={tab === "plan" ? "Choose which tasks and people show" : tab === "log" ? "Choose whose records show" : "Choose whose hours show"}
                         allOption
                         onToggle={(option) => setOff(current => {
                             const next = new Set(current);
@@ -147,34 +185,9 @@ export default function Taskbook({ organizationId, landing }: {
                 </WorkbookTools>
             )}
 
-            <TabList label="Taskbook" tabs={TABS} value={tab} onChange={setTab} />
+            <TabList label="Taskbook" tabs={VIEWS} value={tab} onChange={setTab} />
 
-            {tab === "activities" ? (
-            <div className="taskbook-page" role="tabpanel" aria-label="Activities">
-                {!work && <p className="glossary-empty">Nothing to show yet. The Opening Hours and the activities of 3. Business System → Infrastructure & Capability show here.</p>}
-                {work && <OpeningHoursCard value={work.openingHours} onChange={(openingHours) => saveWork({ openingHours })} />}
-                {work && <SessionsCard sessions={sessions} plan={plan} onChange={saveSession} />}
-                {work && workPeople.map(person => (
-                    <CardFrame key={person.id} className="taskbook-card" data-anchor={person.id}>
-                        <CardTitleRow className="taskbook-card-title">
-                            <h3 className="taskbook-card-name">{person.name}</h3>
-                        </CardTitleRow>
-                        <div className="taskbook-rows">
-                            <PersonActivities
-                                organizationId={organizationId}
-                                sectionNumber={work.sectionNumber}
-                                person={person}
-                                onUsualStart={(time) => saveWork({ usualStart: { person: person.id, time } })}
-                                onStartTime={(activity, time) => saveWork({ startTime: { activity, person: person.id, time } })}
-                                openingHours={work.openingHours}
-                                plan={plan.filter(day => day.personId === person.id)}
-                                onPlace={(activity, placement) => place(activity, person.id, placement)}
-                            />
-                        </div>
-                    </CardFrame>
-                ))}
-            </div>
-            ) : tab === "overview" ? (
+            {tab === "overview" ? (
             <div className="taskbook-page" role="tabpanel" aria-label="Overview">
                 {!overview && <p className="glossary-empty">Nothing to show yet. The year of the activities of 3. Business System → Infrastructure & Capability shows here.</p>}
                 {overview && work && (
@@ -206,21 +219,45 @@ export default function Taskbook({ organizationId, landing }: {
                 ))}
             </div>
             ) : (
-            <div className="taskbook-page" role="tabpanel" aria-label={tab === "tasks" ? "Tasks" : "Leave"}>
-                {people.length === 0 && <p className="glossary-empty">No one to show yet. The founders and the staff of 3. Business System → Infrastructure & Capability show here.</p>}
-                {people.length > 0 && shownPeople.length === 0 && <p className="glossary-empty">No one to show: the funnel leaves them all out.</p>}
-                {shownPeople.map(person => (
+            <div className="taskbook-page" role="tabpanel" aria-label="Plan">
+                {planPeople.length === 0 && <p className="glossary-empty">No one to show yet. The founders and the staff of 3. Business System → Infrastructure & Capability show here.</p>}
+                {planPeople.length > 0 && shownPlan.length === 0 && <p className="glossary-empty">No one to show: the funnel leaves them all out.</p>}
+                {shownPlan.map(person => (
                     <CardFrame key={person.id} className="taskbook-card" data-anchor={person.id}>
                         <CardTitleRow className="taskbook-card-title">
                             <h3 className="taskbook-card-name">{person.name}</h3>
                         </CardTitleRow>
                         <div className="taskbook-rows">
-                            {tab === "tasks"
-                                ? <TaskRows what={person.name} rows={person.tasks} shown={(task) => shownRow(task.done)} onChange={(tasks) => change(person, { tasks })} />
-                                : <DatesAway what={person.name} rows={person.leave} onChange={(leave) => change(person, { leave })} />}
+                            {person.work && work && group(person, "activities", "Activities", person.work.activities.length, (
+                                <PersonActivities
+                                    organizationId={organizationId}
+                                    sectionNumber={work.sectionNumber}
+                                    person={person.work}
+                                    onUsualStart={(time) => saveWork({ usualStart: { person: person.id, time } })}
+                                    onStartTime={(activity, time) => saveWork({ startTime: { activity, person: person.id, time } })}
+                                    openingHours={work.openingHours}
+                                    plan={plan.filter(day => day.personId === person.id)}
+                                    onPlace={(activity, placement) => place(activity, person.id, placement)}
+                                />
+                            ))}
+                            {person.own && group(person, "tasks", "Tasks", person.own.tasks.filter(task => !task.done).length, (
+                                <TaskRows what={person.name} rows={person.own.tasks} shown={(task) => shownRow(task.done)} onChange={(tasks) => change(person.own!, { tasks })} />
+                            ))}
+                            {person.own && group(person, "leave", "Leave", person.own.leave.length, (
+                                <DatesAway what={person.name} rows={person.own.leave} onChange={(leave) => change(person.own!, { leave })} />
+                            ))}
                         </div>
                     </CardFrame>
                 ))}
+                {work && (
+                    <OpeningHoursCard
+                        value={work.openingHours}
+                        onChange={(openingHours) => saveWork({ openingHours })}
+                        open={hoursOpen}
+                        onToggle={() => setHoursOpen(current => !current)}
+                        sessions={<SessionsParts sessions={sessions} plan={plan} onChange={saveSession} />}
+                    />
+                )}
             </div>
             )}
 

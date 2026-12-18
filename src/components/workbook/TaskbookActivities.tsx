@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
 import CardFrame from "../controls/CardFrame.tsx";
 import CardTitleRow from "../controls/CardTitleRow.tsx";
+import FoldArrow from "../interview/fields/FoldArrow.tsx";
+import FoldHead from "../controls/FoldHead.tsx";
 import TickCell from "../controls/TickCell.tsx";
 import TickField from "../controls/TickField.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
@@ -41,7 +44,15 @@ function TimeSpan({ what, from, to, onChange }: { what: string; from: string; to
  * changed), Open on Public Holidays, then the Special Days (a date, its name, Closed or its own hours). Shown with Monday to Friday, 09:00 to 17:00, until the
  * first change saves them.
  */
-export function OpeningHoursCard({ value, onChange }: { value: OpeningHoursValue | undefined; onChange: (next: OpeningHoursValue) => void }) {
+export function OpeningHoursCard({ value, onChange, open, onToggle, sessions }: {
+    value: OpeningHoursValue | undefined;
+    onChange: (next: OpeningHoursValue) => void;
+    /** Shown or folded (folded at first: set once and rarely changed; the Taskbook review, owner's go 2026-12-18 13:48 UTC+2). */
+    open: boolean;
+    onToggle: () => void;
+    /** The Sessions, under the Opening Hours (`SessionsParts`). */
+    sessions?: ReactNode;
+}) {
     const hours = value ?? newOpeningHours();
     const setDay = (day: WeekdayId, patch: { open?: boolean; from?: string; to?: string }) => {
         const row = { ...hours.days[day], ...patch };
@@ -54,9 +65,10 @@ export function OpeningHoursCard({ value, onChange }: { value: OpeningHoursValue
     return (
         <CardFrame className="taskbook-card taskbook-opening-hours" data-anchor="opening-hours">
             <CardTitleRow className="taskbook-card-title">
-                <h3 className="taskbook-card-name">Opening Hours</h3>
+                <FoldArrow open={open} label="Opening Hours & Sessions" controls="taskbook-opening-hours-body" onToggle={onToggle} />
+                <h3 className="taskbook-card-name">Opening Hours & Sessions</h3>
             </CardTitleRow>
-            <div className="taskbook-rows">
+            {open && <div className="taskbook-rows" id="taskbook-opening-hours-body">
                 <CardBody parts={[
                     { field: "Usual Hours", side: true, by: "business", control: <TimeSpan what="Usual Hours" from={hours.from} to={hours.to} onChange={(patch) => onChange({ ...hours, ...patch })} /> },
                     ...WEEKDAYS.map(day => {
@@ -100,7 +112,8 @@ export function OpeningHoursCard({ value, onChange }: { value: OpeningHoursValue
                     </div>
                 )}
                 <BusinessAddButton label="Special Day" disabled={hours.special.length >= 50} onAdd={addSpecial} />
-            </div>
+                {sessions}
+            </div>}
         </CardFrame>
     );
 }
@@ -119,7 +132,8 @@ function DayHoursCell({ ariaLabel, value, onChange }: { ariaLabel: string; value
 /**
  * WHERE AN ACTIVITY'S HOURS GO (the Taskbook, T8; activityPlacement.ts): a weekly routine's hours on each open weekday (spread evenly until placed), a key day
  * for a monthly, quarterly or annual one (with its month), a one-off's hours on each of its days (spread evenly over its open days until placed). A daily one
- * comes on every open day: nothing to place. Under it, what is placed against its hours, the next day it comes, and the days it skips in the year ahead.
+ * comes on every open day: nothing to place. Under it, what is placed against its hours and the next day it comes (the hours skipped for leave and holidays
+ * are said once, under the person's activities: Design 2 s16, rule 2).
  */
 function placingParts(activity: BusinessActivityValue, person: TaskbookActivityPerson, openingHours: OpeningHoursValue | undefined, plan: readonly PlannedDay[], onPlace: (placement: ActivityPlacementValue) => void): CardPart[] {
     const name = activity.name.trim() || "Unnamed activity";
@@ -128,7 +142,6 @@ function placingParts(activity: BusinessActivityValue, person: TaskbookActivityP
     const placement = activity.placements?.[person.id] ?? {};
     const days = plan.filter(day => day.activityId === activity.id);
     const next = days.find(day => !day.skipped);
-    const skipped = days.filter(day => day.skipped).reduce((sum, day) => sum + day.hours, 0);
     const lines: string[] = [];
     const parts: CardPart[] = [];
     const set = (patch: ActivityPlacementValue) => {
@@ -171,20 +184,17 @@ function placingParts(activity: BusinessActivityValue, person: TaskbookActivityP
         const options = keyDayOptions(openingHours);
         const { on, month } = keyDayOf(activity, placement);
         parts.push({ field: "On", side: true, by: "business", control: (
-            <OptionPicker label={what + " key day"} fill="fit" options={options.map(option => option.label)} value={options.find(option => option.id === on)?.label ?? ""} onChange={(label) => set({ on: options.find(option => option.label === label)?.id })} />
+            <OptionPicker label={what + " key day"} hug keepWidth options={options.map(option => option.label)} value={options.find(option => option.id === on)?.label ?? ""} onChange={(label) => set({ on: options.find(option => option.label === label)?.id })} />
         ) });
         const months = activity.frequency === "quarterly" ? QUARTER_MONTHS : activity.frequency === "annually" ? YEAR_MONTHS : null;
         if (months) {
             parts.push({ field: "Month", side: true, by: "business", control: (
-                <OptionPicker label={what + " month"} fill="fit" options={months.map(option => option.label)} value={months.find(option => option.id === String(month))?.label ?? ""} onChange={(label) => set({ month: months.find(option => option.label === label)?.id })} />
+                <OptionPicker label={what + " month"} hug keepWidth options={months.map(option => option.label)} value={months.find(option => option.id === String(month))?.label ?? ""} onChange={(label) => set({ month: months.find(option => option.label === label)?.id })} />
             ) });
         }
     }
     if (next) {
         lines.push("Next: " + dayWords(next.date) + ", " + next.start + " to " + next.end);
-    }
-    if (skipped > 0) {
-        lines.push("Skipped in the year ahead for leave or holidays: " + hoursWords(skipped));
     }
     return [...parts, ...lines.map((line, index) => ({ shared: <p className="business-capability-total" key={activity.id + ":line:" + index}>{line}</p> }))];
 }
@@ -206,6 +216,7 @@ export function PersonActivities({ organizationId, sectionNumber, person, openin
     onPlace: (activityId: string, placement: ActivityPlacementValue) => void;
 }) {
     const navigate = useNavigate();
+    const skipped = plan.filter(day => day.skipped && person.activities.some(activity => activity.id === day.activityId)).reduce((sum, day) => sum + day.hours, 0);
     return (
         <CardBody parts={[
             { field: "Usual Start", side: true, by: "business", control: <TimeCell ariaLabel={person.name + " usual start"} value={person.usualStart} onChange={onUsualStart} /> },
@@ -225,34 +236,32 @@ export function PersonActivities({ organizationId, sectionNumber, person, openin
                     )
                 },
                 ...placingParts(activity, person, openingHours, plan, (placement) => onPlace(activity.id, placement))
-            ])
+            ]),
+            ...(skipped > 0 ? [{ line: true as const }, { shared: <p className="business-capability-total" key="skipped">{"Skipped in the year ahead for leave or holidays: " + hoursWords(skipped)}</p> }] : [])
         ]} />
     );
 }
 
 /**
- * THE SESSIONS (the Taskbook; owner, 2026-12-18 09:59 UTC+2: "Do not forget that there are workshops every Saturday"): each Offering sold as sessions, its day
+ * THE SESSIONS, under the Opening Hours in their card (the Taskbook; owner, 2026-12-18 09:59 UTC+2: "Do not forget that there are workshops every Saturday"): each Offering sold as sessions, its day
  * in the week and, with two people or more, By Turn (one of them a week takes the whole session, in the Delivery card's order). A session starts at the day's
  * opening and takes the hours of its Delivery card.
  */
-export function SessionsCard({ sessions, plan, onChange }: { sessions: readonly TaskbookSession[]; plan: readonly PlannedDay[]; onChange: (offeringId: string, placement: SessionPlacementValue) => void }) {
+export function SessionsParts({ sessions, plan, onChange }: { sessions: readonly TaskbookSession[]; plan: readonly PlannedDay[]; onChange: (offeringId: string, placement: SessionPlacementValue) => void }) {
     if (!sessions.length) {
         return null;
     }
     const DAY_NONE = "Not placed";
     return (
-        <CardFrame className="taskbook-card taskbook-sessions" data-anchor="sessions">
-            <CardTitleRow className="taskbook-card-title">
-                <h3 className="taskbook-card-name">Sessions</h3>
-            </CardTitleRow>
-            <div className="taskbook-rows">
-                <CardBody parts={sessions.flatMap((session, index) => {
+        <div className="taskbook-rows taskbook-sessions" data-anchor="sessions">
+                <FoldHead folds={false} open label="Sessions" name="Sessions" count={sessions.length} onToggle={() => undefined} />
+                <CardBody parts={[...sessions.flatMap((session, index) => {
                     const next = plan.find(day => day.activityId === session.id && !day.skipped);
                     const people = Object.keys(session.hours).length;
                     return [
                         ...(index > 0 ? [{ line: true as const }] : []),
                         { field: session.name, side: true, by: "business" as const, control: (
-                            <OptionPicker label={session.name + " day"} fill="fit" options={[DAY_NONE, ...WEEKDAYS.map(day => day.label)]} value={WEEKDAYS.find(day => day.id === session.placement.day)?.label ?? DAY_NONE} onChange={(label) => onChange(session.id, { ...session.placement, day: WEEKDAYS.find(day => day.label === label)?.id ?? "" })} />
+                            <OptionPicker label={session.name + " day"} hug keepWidth options={[DAY_NONE, ...WEEKDAYS.map(day => day.label)]} value={WEEKDAYS.find(day => day.id === session.placement.day)?.label ?? DAY_NONE} onChange={(label) => onChange(session.id, { ...session.placement, day: WEEKDAYS.find(day => day.label === label)?.id ?? "" })} />
                         ) },
                         ...(people > 1 ? [{ shared: (
                             <TickField key={session.id + ":turn"} className="taskbook-turn" checked={session.placement.byTurn} onChange={(event) => onChange(session.id, { ...session.placement, byTurn: event.target.checked })}>
@@ -261,8 +270,7 @@ export function SessionsCard({ sessions, plan, onChange }: { sessions: readonly 
                         ) }] : []),
                         ...(next ? [{ shared: <p className="business-capability-total" key={session.id + ":next"}>{"Next: " + dayWords(next.date) + ", " + next.start + " to " + next.end}</p> }] : [])
                     ];
-                })} />
-            </div>
-        </CardFrame>
+                })]} />
+        </div>
     );
 }

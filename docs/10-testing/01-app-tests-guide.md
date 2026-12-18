@@ -2029,11 +2029,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### Taskbook.test.tsx (12)
 
 - **the Taskbook** (12)
-  - lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab
+  - lists each person's activities, tasks by Due day and leave on one page, the Plan, one card a person
   - saves a new task on the person, and the Calendar shows it on its Due day
   - ticks a task Done, and the funnel can leave the done ones out
   - reads the people where their rows always were: the founders' own card values
-  - shows the Opening Hours and each person's activities with their rhythm and start time on the Activities tab
+  - shows the Opening Hours and each person's activities with their rhythm and start time on the Plan
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
   - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn
   - writes each passed day into the Log once, so a later change to the plan never rewrites it

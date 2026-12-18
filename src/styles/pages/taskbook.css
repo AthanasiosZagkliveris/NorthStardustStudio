@@ -46,8 +46,10 @@
 
 }
 
-/* (The rows stand in one column, 12px apart, as a card's fields.) */
-.taskbook .taskbook-rows{
+/* (The rows stand in one column, 12px apart, as a card's fields; so do a person's groups on the Plan (Activities, Tasks, Leave: FoldHead, then its rows)
+   and the Sessions under the Opening Hours.) */
+.taskbook .taskbook-rows,
+.taskbook .taskbook-group{
 
     display:flex;
     flex-direction:column;
@@ -190,5 +192,24 @@
 
     outline:2px solid var(--focus-ring-ink);
     outline-offset:2px;
+
+}
+
+/* (A From and To stay side by side on a phone too: each takes half the row (Design 2 s4, "Cells paired in one step"), by its flex basis.) */
+@media (max-width: 600px){
+
+    .taskbook .taskbook-times{
+
+        display:flex;
+        flex-wrap:nowrap;
+
+    }
+
+    .taskbook .taskbook-times > .tick-cell-time{
+
+        flex:1 1 0;
+        min-width:0;
+
+    }
 
 }

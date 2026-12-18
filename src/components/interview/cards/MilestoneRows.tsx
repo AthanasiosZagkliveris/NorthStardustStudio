@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import CardNameInput from "./CardNameInput.tsx";
+import TextField from "../../controls/TextField.tsx";
 import AddButton from "../../controls/AddButton.tsx";
 import { BusinessRemove } from "./BusinessCardFields.tsx";
 
@@ -7,8 +7,8 @@ import { BusinessRemove } from "./BusinessCardFields.tsx";
  * MILESTONES, ONE LAYOUT (owner, 2026-12-09: "milestones have already a layout at the payment plan field, and that one should be used"): a Payment Plan's
  * Milestones and a Funding Source's are drawn by this one part. Each milestone is two rows on the plan's columns (08-card-costs-and-payment-plans.css,
  * "PAYMENT PLAN ROWS"): its order number and its name, with the "+" (the first) or the x (any other) in the card's x column; then, under the name, its values
- * -- an amount, a percent where the plan has one, and a date -- in the Instalments' columns (`MilestoneValues`). A name is a card's name cell (`CardNameInput`): a
- * long one wraps onto a second row rather than being cut (Design 2 s16, rule 5; owner, 2026-12-18: a task's name was cut on a phone).
+ * -- an amount, a percent where the plan has one, and a date -- in the Instalments' columns (`MilestoneValues`). A name is a growing text cell of two rows at most, as a card's
+ * name (`TextField`, `card-name-input`): a long one wraps onto a second row rather than being cut (Design 2 s16, rule 5; owner, 2026-12-18: a task's name was cut on a phone).
  */
 export interface Milestone {
     id: string;
@@ -42,12 +42,20 @@ export default function MilestoneRows<Row extends Milestone>({ what, rows, place
                     <div className="business-capability-plan-row business-capability-plan-stage business-capability-plan-row-numbered" key={row.id + ":stage"}>
                         <span className="business-capability-plan-order">{(at + 1) + "."}</span>
                         {head ? head(row, label) : (
-                            <CardNameInput
+                            <TextField
+                                className="interview-input card-name-input"
                                 ariaLabel={label + " title"}
                                 placeholder={placeholder}
                                 disabled={disabled}
                                 value={row.title}
-                                onChange={(title) => onTitle(row.id, title.slice(0, 80))}
+                                list={false}
+                                maxLines={2}
+                                onChange={(title) => onTitle(row.id, title.replace(/\r?\n/g, " ").slice(0, 80))}
+                                onKeyDown={(event) => {
+                                    if (event.key === "Enter") {
+                                        event.preventDefault();
+                                    }
+                                }}
                             />
                         )}
                         {at === 0 && !addBelow

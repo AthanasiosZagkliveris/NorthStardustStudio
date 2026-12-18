@@ -31,20 +31,24 @@ afterEach(cleanup);
 
 describe("the Taskbook", () => {
 
-    it("lists each founder's tasks by Due day on the Tasks tab, and their leave on the Leave tab", () => {
-        render(<Taskbook organizationId={id} />);
-        expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Tasks", "Leave", "Activities", "Log", "Overview"]);
+    it("lists each person's activities, tasks by Due day and leave on one page, the Plan, one card a person", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Plan", "Log", "Overview"]);
         const maya = document.querySelector<HTMLElement>(".taskbook-card")!;
         expect(within(maya).getByRole("heading").textContent).toBe("Maya Chen");
         expect(within(maya).getAllByLabelText(/^Maya Chen task \d+ title/).map(box => (box as HTMLInputElement).value)).toEqual([
             "File the 2026 confirmation statement", "Book the Handmade Chelsea stand for 2027", "File the 2027 confirmation statement"
         ]);
-        act(() => { fireEvent.click(screen.getByRole("tab", { name: "Leave" })); });
-        expect(within(document.querySelector<HTMLElement>(".taskbook-card")!).getAllByLabelText(/^Maya Chen leave \d+ kind/)).toHaveLength(6);
+        expect(within(maya).getAllByLabelText(/^Maya Chen leave \d+ kind/)).toHaveLength(6);
+        expect([...maya.querySelectorAll(".taskbook-group .fold-head-name")].map(head => head.textContent)).toEqual(["Activities", "Tasks", "Leave"]);
+        // (A group folds by its arrow; the Opening Hours & Sessions are folded at first.)
+        act(() => { fireEvent.click(within(maya).getByRole("button", { name: "Minimise Leave of Maya Chen" })); });
+        expect(within(maya).queryAllByLabelText(/^Maya Chen leave \d+ kind/)).toHaveLength(0);
+        expect(document.querySelector(".taskbook-opening-hours #taskbook-opening-hours-body")).toBeNull();
     });
 
     it("saves a new task on the person, and the Calendar shows it on its Due day", () => {
-        render(<Taskbook organizationId={id} />);
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         const oliver = document.querySelectorAll<HTMLElement>(".taskbook-card")[1];
         act(() => { fireEvent.click(within(oliver).getByText("+ Add Task")); });
         const boxes = within(oliver).getAllByLabelText(/^Oliver Grant task \d+ title/).filter(box => (box as HTMLInputElement).value === "");
@@ -57,7 +61,7 @@ describe("the Taskbook", () => {
     });
 
     it("ticks a task Done, and the funnel can leave the done ones out", () => {
-        render(<Taskbook organizationId={id} />);
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         const maya = document.querySelector<HTMLElement>(".taskbook-card")!;
         const ticks = within(maya).getAllByRole("checkbox", { name: "Done" });
         expect(ticks.map(tick => (tick as HTMLInputElement).checked)).toEqual([true, false, false]);
@@ -69,9 +73,9 @@ describe("the Taskbook", () => {
         const people = taskbookPeople(id);
         expect(people.map(person => [person.name, person.group, person.leave.length])).toEqual([["Maya Chen", "Founder", 6], ["Oliver Grant", "Founder", 6]]);
     });
-    it("shows the Opening Hours and each person's activities with their rhythm and start time on the Activities tab", () => {
+    it("shows the Opening Hours and each person's activities with their rhythm and start time on the Plan", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
-        fireEvent.click(screen.getByRole("tab", { name: "Activities" }));
+        fireEvent.click(screen.getByRole("button", { name: "Maximise Opening Hours & Sessions" }));
         const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
         expect(within(opening).getByLabelText("Usual Hours from")).toHaveProperty("value", "09:00");
         expect(within(opening).getByLabelText("Saturday from")).toHaveProperty("value", "10:00");
@@ -102,7 +106,7 @@ describe("the Taskbook", () => {
         vi.setSystemTime(new Date("2026-12-18T12:00:00"));
         try {
             render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
-            fireEvent.click(screen.getByRole("tab", { name: "Activities" }));
+            fireEvent.click(screen.getByRole("button", { name: "Maximise Opening Hours & Sessions" }));
             const oliver = document.querySelector<HTMLElement>("[data-anchor='founder-z2jgpf8v']")!;
             expect(within(oliver).getByLabelText("Post drop: Royal Mail for Oliver Grant hours on Monday")).toHaveProperty("value", "0.34");
             expect(within(oliver).getByLabelText("Monthly bookkeeping for Oliver Grant key day: First working day")).toBeTruthy();
