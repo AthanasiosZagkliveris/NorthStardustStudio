@@ -713,6 +713,15 @@ export interface DeliveryValue {
     constraints: string;
     /** DV6: how many customers one session serves (a class, a workshop, an event); "" is one. The hours typed are then a session's. */
     perSession: string;
+    /** DV14 (owner, 2026-12-18 07:49 UTC+2, "Workshop's unit is the same Workshop as a class"): what one unit of a session Offering is called -- "session", "class",
+     *  "workshop" or "event" (Questions 19, DV6's words); "" is a session. */
+    unit: string;
+    /** DV15 and DV16: the fewest customers a session runs with, and the usual number, the one the plan counts on; DV6 (perSession) is the most. */
+    sessionLeast: string;
+    sessionUsual: string;
+    /** DV17, what each customer needs (owner, 2026-12-18 07:49 UTC+2: "Each participant needs a loom frame, a hot beverage ... and 100 g of yarn"): a
+     *  Materials & Stock card's id and the quantity one customer uses, in the card's own unit; a card left out uses one. */
+    needs: Record<string, string>;
     /** DV9 and DV10: the hours one batch takes to set up, and the units it makes; set-up adds DV9 / DV10 to each unit. */
     batchSetup: string;
     batchUnits: string;
@@ -737,7 +746,7 @@ export interface DeliveryValue {
 }
 
 export function createDelivery(): DeliveryValue {
-    return { hours: {}, duration: "", constraints: "", perSession: "", batchSetup: "", batchUnits: "", holdUps: [], equipmentId: "", holdsAtOnce: "", supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
+    return { hours: {}, duration: "", constraints: "", perSession: "", unit: "", sessionLeast: "", sessionUsual: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], equipmentId: "", holdsAtOnce: "", supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
 }
 
 export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
@@ -759,6 +768,10 @@ export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
             duration: asText(source.duration),
             constraints: asText(source.constraints),
             perSession: asText(source.perSession),
+            unit: SESSION_UNIT_IDS.includes(asText(source.unit)) ? asText(source.unit) : "",
+            sessionLeast: asText(source.sessionLeast),
+            sessionUsual: asText(source.sessionUsual),
+            needs: Object.fromEntries(Object.entries(asObject(source.needs)).map(([id, text]) => [id, asText(text)]).filter(([id, text]) => id.length > 0 && text.length > 0)),
             batchSetup: asText(source.batchSetup),
             batchUnits: asText(source.batchUnits),
             holdUps: Array.isArray(source.holdUps) ? [...new Set(source.holdUps.map(asText).filter(id => HOLD_UP_IDS.includes(id)))] : [],
@@ -810,10 +823,40 @@ export function holdUpsText(delivery: DeliveryValue, nameOf: (id: string) => str
 /** The planning ceiling (Questions 19, 4.1): a plan holds best with each person's delivery hours at 85% or less (Choo, 2016, after Kingman). */
 export const PLANNING_CEILING = 0.85;
 
-/** DV6 as a number: the customers one session serves (one where it is not said). */
-export function customersPerSession(delivery: DeliveryValue | undefined): number {
+/** DV14's options: what one unit of a session Offering is called (Questions 19, DV6: "a session, class, workshop or event"). */
+export const SESSION_UNITS = [
+    { id: "session", label: "Session" },
+    { id: "class", label: "Class" },
+    { id: "workshop", label: "Workshop" },
+    { id: "event", label: "Event" }
+] as const;
+const SESSION_UNIT_IDS: readonly string[] = SESSION_UNITS.map(entry => entry.id);
+
+/** DV14 as a word, small: "workshop"; "session" where it is not said. */
+export function sessionUnitWord(delivery: DeliveryValue | undefined): string {
+    return SESSION_UNITS.find(entry => entry.id === delivery?.unit)?.label.toLowerCase() ?? "session";
+}
+
+/** DV6 as a number: the most customers one session serves (one where it is not said). The room's limit: the equipment reads it. */
+function mostPerSession(delivery: DeliveryValue | undefined): number {
     const typed = readNumber(delivery?.perSession ?? "");
     return delivery && delivery.mode !== "monthly" && typed !== null && typed > 1 ? typed : 1;
+}
+
+/**
+ * THE CUSTOMERS THE PLAN COUNTS IN ONE SESSION (DV16, the usual number; owner, 2026-12-18 07:49 UTC+2: "4 min, 8 max (5 the average session)"): the usual
+ * number where it is said, no more than the most, else the most (DV6). The hours and the sessions a month read it.
+ */
+export function customersPerSession(delivery: DeliveryValue | undefined): number {
+    const most = mostPerSession(delivery);
+    const usual = readNumber(delivery?.sessionUsual ?? "");
+    return delivery && delivery.mode !== "monthly" && usual !== null && usual >= 1 ? (most > 1 ? Math.min(usual, most) : usual) : most;
+}
+
+/** DV17 as a number: what one customer uses of a Materials & Stock card, in its unit; null where the card does not say (it then counts one). */
+export function needQuantity(delivery: DeliveryValue | undefined, cardId: string): number | null {
+    const typed = readNumber(delivery?.needs?.[cardId] ?? "");
+    return typed !== null && typed > 0 ? typed : null;
 }
 
 /** DV9 / DV10: the set-up hours each unit carries ("" where either is not said). */
@@ -921,7 +964,7 @@ export function equipmentLimit(delivery: DeliveryValue | undefined): number | nu
     const holds = readNumber(delivery?.holdsAtOnce ?? "");
     const weeks = readNumber(delivery?.duration ?? "");
     return delivery && delivery.mode !== "monthly" && delivery.holdUps.includes("equipment") && holds !== null && holds > 0 && weeks !== null && weeks > 0
-        ? Math.floor(holds * customersPerSession(delivery) * WEEKS_PER_MONTH / weeks)
+        ? Math.floor(holds * mostPerSession(delivery) * WEEKS_PER_MONTH / weeks)
         : null;
 }
 
