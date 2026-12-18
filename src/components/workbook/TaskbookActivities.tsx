@@ -20,7 +20,7 @@ import NumberCell from "../controls/NumberCell.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
 import { keyDayOf, keyDayOptions, oneOffDates, QUARTER_MONTHS, weeklyDays, YEAR_MONTHS, type ActivityPlacementValue, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
-import { dayWords, hoursText } from "../../framework/engine/capability/taskbookLog.ts";
+import { dayWords, hoursFigure, hoursText } from "../../framework/engine/capability/taskbookLog.ts";
 import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
 
 const BUSINESS_SYSTEM = 3;
@@ -112,7 +112,7 @@ export function OpeningHoursCard({ value, onChange }: { value: OpeningHoursValue
 
 /** Hours in words: "1 hour", "2.5 hours". */
 function hoursWords(hours: number): string {
-    const text = hoursText(hours);
+    const text = hoursFigure(hours);
     return text + (text === "1" ? " hour" : " hours");
 }
 
@@ -149,7 +149,8 @@ function placingParts(activity: BusinessActivityValue, person: TaskbookActivityP
             <DayHoursCell ariaLabel={what + " hours on " + dayWords(date)} value={typed(date)} onChange={(value) => set({ dates: { ...Object.fromEntries(dates.map(day => [day, typed(day)])), [date]: value } })} />
         ) })));
         const placed = dates.reduce((sum, date) => sum + (Number.parseFloat(typed(date)) || 0), 0);
-        lines.push(placement.dates ? hoursText(placed) + " of " + hoursWords(hours) + " placed" : "Spread evenly over its open days until placed");
+        if (!placement.dates) lines.push("Spread evenly over its open days until placed");
+        else if (Math.abs(placed - hours) > 0.005) lines.push(hoursFigure(placed) + " of " + hoursWords(hours) + " placed");
     } else if (activity.frequency === "daily") {
         lines.push("Every open day, " + hoursWords(hours));
     } else if (activity.frequency === "weekly") {
@@ -167,7 +168,8 @@ function placingParts(activity: BusinessActivityValue, person: TaskbookActivityP
             </span>
         ) });
         const placed = Object.values(weeklyDays(hours, placement, openingHours)).reduce((sum, value) => sum + (value ?? 0), 0);
-        lines.push(placement.days ? hoursText(placed) + " of " + hoursWords(hours) + " placed" : "Spread evenly over the open days until placed");
+        if (!placement.days) lines.push("Spread evenly over the open days until placed");
+        else if (Math.abs(placed - hours) > 0.005) lines.push(hoursFigure(placed) + " of " + hoursWords(hours) + " placed");
         const outside = WEEKDAYS.filter(day => placement.days?.[day.id] && openingHours && !openingHours.days[day.id].open).map(day => day.label);
         if (outside.length) lines.push("Outside opening hours: " + outside.join(", "));
     } else if (["monthly", "quarterly", "annually"].includes(activity.frequency)) {

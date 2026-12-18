@@ -71,9 +71,15 @@ export function newLogRecord(personId: string, date: string): LogRecordValue {
     return { id: randomId("record"), personId, date, kind: "added", ref: "", name: "", planned: 0, hours: "", start: "", end: "", done: true, note: "" };
 }
 
-/** Hours as the Log writes them: at most two decimals, no trailing zeros ("0.42", "2.5", "3"). */
+/** Hours as the Log keeps them: at most two decimals, no trailing zeros ("0.42", "2.5", "3"). */
 export function hoursText(hours: number): string {
     return String(Math.round(hours * 100) / 100);
+}
+
+/** Hours as the Taskbook shows them: a whole number as it is, else exactly two decimals (app-wide, "2.10"). */
+export function hoursFigure(hours: number): string {
+    const rounded = Math.round(hours * 100) / 100;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
 }
 
 /** The records in the Log's order: newest day first, within a day by start (a record with none last), then as written. */

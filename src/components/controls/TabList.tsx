@@ -26,7 +26,7 @@ export default function TabList<T extends string>({ label, tabs, value, onChange
     };
 
     return (
-        <div ref={list} className={"tab-list" + (className ? " " + className : "")} role="tablist" aria-label={label} onKeyDown={move}>
+        <div ref={list} className={"tab-list" + (className ? " " + className : "")} role="tablist" aria-label={label} data-tabs={tabs.length >= 4 ? "many" : undefined} onKeyDown={move}>
             {tabs.map(tab => (
                 <button
                     key={tab.id}

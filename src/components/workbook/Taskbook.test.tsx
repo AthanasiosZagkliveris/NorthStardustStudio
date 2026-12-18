@@ -108,7 +108,7 @@ describe("the Taskbook", () => {
             fireEvent.change(within(oliver).getByLabelText("Post drop: Royal Mail for Oliver Grant hours on Tuesday"), { target: { value: "0.5" } });
             const post = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!.activities.find(activity => activity.id === "activity-lm-post")!;
             expect(post.placements?.["founder-z2jgpf8v"].days).toEqual({ mon: "0.34", tue: "0.5", wed: "0.33", fri: "0.33" });
-            expect(within(oliver).getAllByText("1.5 of 1 hour placed").length).toBe(1);
+            expect(within(oliver).getAllByText("1.50 of 1 hour placed").length).toBe(1);
             const sessions = document.querySelector<HTMLElement>(".taskbook-sessions")!;
             expect(within(sessions).getByRole("checkbox", { name: "By Turn" })).toHaveProperty("checked", true);
         } finally {
