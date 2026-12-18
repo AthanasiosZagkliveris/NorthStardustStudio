@@ -314,7 +314,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-frost-60` | Backgrounds | rgba(255, 255, 255, 0.6) | rgba(26, 29, 33, 0.6) | rgba(251, 245, 234, 0.6) | 1 |  |
 | `--bg-hairline` | Backgrounds | #e3e4e7 | #2f3338 | #e3d9cb | 1 |  |
 | `--bg-help` | Backgrounds | #fdf9f5 | #2f3338 | #e3d9cb | 5 |  |
-| `--bg-hover` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 15 | 3 |
+| `--bg-hover` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 14 | 3 |
 | `--bg-list-hover` | Backgrounds | rgba(22, 24, 28, 0.06) | rgba(255, 255, 255, 0.06) | rgba(59, 47, 37, 0.06) | 3 |  |
 | `--bg-info` | Backgrounds | #0b57d0 | #2563d8 | #416d95 | 1 | 7 |
 | `--bg-met` | Backgrounds | #0f662f | #0f662f | #2a633a | 1 |  |
@@ -703,7 +703,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `pages/library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `pages/review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
 | `pages/system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
-| `pages/taskbook.css` | `--bg-hover`, `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted`, `--text-secondary`, `--theme-bg-inner`, `--theme-line-accent` |
+| `pages/taskbook.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted`, `--text-secondary`, `--theme-bg-inner`, `--theme-line-accent` |
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |

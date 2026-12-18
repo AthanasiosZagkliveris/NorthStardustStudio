@@ -21,10 +21,10 @@ function hoursWords(hours: number): string {
     return text + (text === "1" ? " hour" : " hours");
 }
 
-/** The shade of a day: by the hours placed or worked a person (none, under 2, 2 to 4, 4 to 6, 6 or more). */
+/** The shade of a day: by the hours placed or worked a person (none, under 1, 1 to 2, 2 to 4, 4 or more: a person's activities take an hour or two of most days). */
 function level(hours: number, people: number): number {
     const each = hours / Math.max(1, people);
-    return hours <= 0 ? 0 : each < 2 ? 1 : each < 4 ? 2 : each < 6 ? 3 : 4;
+    return hours <= 0 ? 0 : each < 1 ? 1 : each < 2 ? 2 : each < 4 ? 3 : 4;
 }
 
 /** Hours on a day: worked where the Log has it, planned from today on. */
@@ -52,7 +52,8 @@ export default function TaskbookOverview({ organizationId, sectionNumber, year, 
 }) {
     const navigate = useNavigate();
     const [picked, setPicked] = useState(today);
-    const count = people.filter(person => shown.has(person.id)).length;
+    // (A day's shade is its hours a person who keeps opening hours: the founders and the staff shown; a partner's hours count, the partner not.)
+    const count = Object.keys(days[0]?.open ?? {}).filter(person => shown.has(person)).length;
     const name = (id: string) => people.find(person => person.id === id)?.name ?? "Partner";
     const selected = days.find(day => day.date === picked) ?? days.find(day => day.date === today) ?? days[0];
 
@@ -132,7 +133,7 @@ export default function TaskbookOverview({ organizationId, sectionNumber, year, 
                             </div>
                         ))}
                     </div>
-                    <p className="business-capability-total">Shaded by the hours a person: under 2, 2 to 4, 4 to 6, 6 or more. Grey: closed or a public holiday. Framed: leave. Ringed: today.</p>
+                    <p className="business-capability-total">Shaded by the hours a person: under 1, 1 to 2, 2 to 4, 4 or more. Grey: closed or a public holiday. Framed: leave. Ringed: today.</p>
                 </div>
             </CardFrame>
             {selected && (

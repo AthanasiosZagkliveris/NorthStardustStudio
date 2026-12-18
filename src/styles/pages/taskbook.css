@@ -87,7 +87,7 @@
 }
 
 /* THE OVERVIEW (the Taskbook, T10): the year in 12 month rows, a month's name then its days in a line, the weekdays aligned under one header row (as
-   Lindar); each day a 24px button (the least target, WCAG 2.5.8), 2px apart, shaded in the Workbook's hue by its hours (data-level 1 to 4), greyed when
+   Lindar); each day a 24px button (the least target, WCAG 2.5.8), 2px apart, shaded in the Workbook's hue by its hours a person (data-level 1 to 4: under 1, 1 to 2, 2 to 4, 4 or more), greyed when
    closed, framed on leave, ringed today. Wider than its card on a narrow screen, the year scrolls sideways inside its own box. */
 .taskbook .taskbook-year{
 
@@ -154,14 +154,14 @@
 
 }
 
-.taskbook .taskbook-year-day[data-level="1"]{ background:color-mix(in srgb, var(--year-hue) 12%, var(--bg-surface)); }
-.taskbook .taskbook-year-day[data-level="2"]{ background:color-mix(in srgb, var(--year-hue) 24%, var(--bg-surface)); }
-.taskbook .taskbook-year-day[data-level="3"]{ background:color-mix(in srgb, var(--year-hue) 36%, var(--bg-surface)); }
-.taskbook .taskbook-year-day[data-level="4"]{ background:color-mix(in srgb, var(--year-hue) 48%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="1"]{ background:color-mix(in srgb, var(--year-hue) 22%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="2"]{ background:color-mix(in srgb, var(--year-hue) 38%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="3"]{ background:color-mix(in srgb, var(--year-hue) 54%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="4"]{ background:color-mix(in srgb, var(--year-hue) 70%, var(--bg-surface)); }
 
 .taskbook .taskbook-year-day[data-closed]{
 
-    background:var(--bg-hover);
+    background:color-mix(in srgb, var(--text-muted) 22%, var(--bg-surface));
     color:var(--text-muted);
 
 }
