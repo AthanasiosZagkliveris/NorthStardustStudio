@@ -32,12 +32,13 @@ import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
+import { channelActivityById } from "../../../../framework/engine/channels/channelActivities.ts";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { channelLinks, linkChannelAdd, capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { channelLinks, linkChannelAdd, capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -463,23 +464,14 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         );
 
     }
-    /**
-     * The channel-made cards that sit in the Channel tile: the blank ones from "+ Add expenses". A card made from a template ("Typical costs for this channel")
-     * is filed in its own Category and Group and lives there, in the channel's colour.
-     */
-    const channelTileIds: ReadonlySet<string> = new Set([
-        ...capability.offering.resources.filter(slot => channelCardIds.has(slot.id) && slot.category === "").map(slot => slot.id),
-        ...[...capability.offering.professionals, ...capability.offering.providers].filter(partner => channelCardIds.has(partner.id) && partner.group === "").map(partner => partner.id)
-    ]);
-    /** The cards of the Offering a customer channel did not make, in one category and group. */
+    /** The Offering's cards in one category and group. (No Channel tile: the channels make no cost card -- owner, 2026-12-19 00:27 and 14:12 UTC+2, "There are
+        old channels cards in resources and suppliers"; a card of the old "+ Add expenses" with no category stands in "No category", as any.) */
     function offeringSlotsIn(categoryId: string, groupId?: string): BusinessResourceSlotValue[] {
-        return capability.offering.resources.filter(slot => !channelTileIds.has(slot.id) && slot.category === categoryId && (groupId === undefined || slot.group === groupId));
+        return capability.offering.resources.filter(slot => slot.category === categoryId && (groupId === undefined || slot.group === groupId));
     }
     /** A card's number in the list its tile draws it in (the box and the card it opens carry the same number). */
     function offeringNumberOf(slot: BusinessResourceSlotValue): number {
-        const list = channelTileIds.has(slot.id)
-            ? capability.offering.resources.filter(entry => channelTileIds.has(entry.id))
-            : offeringSlotsIn(slot.category, slot.category === "" ? undefined : slot.group);
+        const list = offeringSlotsIn(slot.category, slot.category === "" ? undefined : slot.group);
         return Math.max(0, list.findIndex(entry => entry.id === slot.id)) + 1;
     }
     /**
@@ -950,19 +942,17 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
     }
     /** One partner's or provider's card (by id), numbered in its kind's list. */
-    function partnerCardFor(scope: Scope, id: string, show: "own" | "channel" = "own"): ReactNode {
-        // Numbered in the view it is listed in: its category's tiles (the Channel view for a card a channel made), restarting at 1 in each.
+    function partnerCardFor(scope: Scope, id: string): ReactNode {
+        // Numbered in the view it is listed in: its category's tiles, restarting at 1 in each.
         const every = [
             ...partnersOf(scope, "professionals").map(partner => ({ partner, kind: "professionals" as const })),
             ...partnersOf(scope, "providers").map(partner => ({ partner, kind: "providers" as const }))
         ];
         const found = every.find(entry => entry.partner.id === id);
-        if (!found || (scope === "offering" && channelTileIds.has(id)) !== (show === "channel")) {
+        if (!found) {
             return null;
         }
-        const view = show === "channel"
-            ? every.filter(entry => channelTileIds.has(entry.partner.id))
-            : every.filter(entry => !(scope === "offering" && channelTileIds.has(entry.partner.id)) && entry.partner.category === found.partner.category);
+        const view = every.filter(entry => entry.partner.category === found.partner.category);
         return partnerCard(scope, found.kind, found.partner, view.findIndex(entry => entry.partner.id === id) + 1);
     }
     /**
@@ -981,14 +971,18 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
      * WHO CAN BE ON AN ACTIVITY'S TEAM (owner, 2026-11-16 20:22: "Team", from the existing cards): the founders, the place's Staff, its Partners and its
      * Suppliers, each with its group (the picker's headings).
      */
-    function performerChoices(scope: Scope): { id: string; label: string; group: "Founders" | "Staff" | "Partners" | "Suppliers" }[] {
+    function performerChoices(scope: Scope): { id: string; label: string; group: "Founders" | "Staff" | "Partners" | "Suppliers"; fee?: boolean }[] {
         const staff = staffOf(scope);
         const partners = partnersOf(scope, "professionals");
-        const named = uniqueChoices([...staff, ...partners, ...partnersOf(scope, "providers")], "Unnamed card");
+        const providers = partnersOf(scope, "providers");
+        const named = uniqueChoices([...staff, ...partners, ...providers], "Unnamed card");
         const groupOf = (id: string) => staff.some(slot => slot.id === id) ? "Staff" as const : partners.some(partner => partner.id === id) ? "Partners" as const : "Suppliers" as const;
+        // (A Platforms & Payments supplier -- a payment processor, a marketplace -- charges a fee and does no work: not offered for a Team; owner, 2026-12-19 14:12
+        // UTC+2, "improve the style (even the function) of this drop down card", Card fees – Shopify Payments among the Team's choices.)
+        const fee = (id: string) => providers.some(partner => partner.id === id && partner.group === "platforms-payments");
         return [
             ...founderChoices.map(choice => ({ ...choice, group: "Founders" as const })),
-            ...named.map(choice => ({ ...choice, group: groupOf(choice.id) }))
+            ...named.map(choice => ({ ...choice, group: groupOf(choice.id), ...(fee(choice.id) ? { fee: true } : {}) }))
         ];
     }
     /**
@@ -997,10 +991,13 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
      * investigation (the category of the activity its status made).
      */
     function activityCategoryCell(scope: Scope, activity: BusinessActivityValue, owner: string) {
-        const options = [
+        const every = [
             ...activityGroupsOf(scope).map(entry => ({ id: entry.id as string, label: entry.label as string })),
             ...capability.activityCategories.filter(entry => entry.name.trim()).map(entry => ({ id: entry.id, label: entry.name.trim() }))
         ];
+        // (A card the channels made has its group set by them: one option, a record; owner, 2026-12-19 14:12 UTC+2, "their groups are pre established".)
+        const fixed = channelActivityById(activity.channelActivity) ? every.filter(entry => entry.id === activity.category) : [];
+        const options = fixed.length === 1 ? fixed : every;
         const setCategory = (category: string, made?: BusinessCategoryValue) => {
             const moved = { ...activity, category };
             let next: BusinessCapabilityValue;
@@ -1042,6 +1039,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         });
     }
 
-    return { activityCategoryCell, channelTileIds, founderCard, founderChoices, founderIds, offeringNumberOf, offeringSlotsIn, openLegalExpense, partnerCard, partnerCardFor, performerChoices, staffOf, responsibilityField, setCategoryActivities, setPartners, subAdd, update };
+    return { activityCategoryCell, founderCard, founderChoices, founderIds, offeringNumberOf, offeringSlotsIn, openLegalExpense, partnerCard, partnerCardFor, performerChoices, staffOf, responsibilityField, setCategoryActivities, setPartners, subAdd, update };
 
 }

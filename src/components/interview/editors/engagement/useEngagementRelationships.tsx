@@ -21,6 +21,7 @@ import CardShell from "../../cards/CardShell.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
+import BoxActions from "../../fields/ReorderControls.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { Values } from "../ChannelResourceTable.tsx";
@@ -59,6 +60,10 @@ export function useEngagementRelationships(earlier: Earlier) {
     const [channelViews, setChannelViews] = useState<Readonly<Record<string, "channels" | "stages">>>({});
     // (A stage's dialog in the Journey Stages view: its subchannels as a table, until Tiles is chosen; owner, 2026-11-12 19:54: "The default should be a table".)
     const [stageViews, setStageViews] = useState<Readonly<Record<string, "tiles" | "table">>>({});
+    /* THE JOURNEY TABLE'S FILTER (owner, 2026-12-19 14:12 UTC+2: "Add a filter control, place in the table / tiles radio choice, and add a Text size option too"):
+       its view, its text size (the Inventory's three, ReportFrame) and the channels shown, by Segment. */
+    const [stageSizes, setStageSizes] = useState<Readonly<Record<string, number>>>({});
+    const [stageHidden, setStageHidden] = useState<Readonly<Record<string, readonly string[]>>>({});
     const { channelCategoryFoldKey, channelTileId, channelsFor, disabled, folds, noPhysical, foundationLink, identity, storedOfferingRelationshipsOf, interactionOf, offeringRelationshipsOf, segmentOf, typeOf, updateInteraction, updateOfferingRelationships, updateSegment, updateType } = earlier;
 
     /**
@@ -287,7 +292,9 @@ export function useEngagementRelationships(earlier: Earlier) {
             // ONE ORDER (owner, 2026-11-14 23:25, "TikTok" circled): the stage's subchannels grouped by channel, in the page's order of channels -- as the table
             // draws them -- for the tile's list, its rail and its Tiles view alike, so the rail's dot stands where the card stands in the table.
             const stageUsed = answers.channels.filter(channel => channel.stages.includes(stage.id));
-            const used = [...new Set(stageUsed.map(channel => channel.category))].flatMap(category => stageUsed.filter(channel => channel.category === category));
+            const every = [...new Set(stageUsed.map(channel => channel.category))].flatMap(category => stageUsed.filter(channel => channel.category === category));
+            const hidden = stageHidden[segment.id] ?? [];
+            const used = every.filter(channel => !hidden.includes(channel.category));
             return {
                 id: channelTileId(segment.id, "stage-" + stage.id),
                 title: stage.label,
@@ -319,18 +326,50 @@ export function useEngagementRelationships(earlier: Earlier) {
                         .filter(entry => entry.text !== "");
                     // (The stage's subchannels as a table -- the Inventory's table, its look -- or as tiles: Table first; owner, 2026-11-12 19:54.)
                     const view = stageViews[segment.id] ?? "table";
+                    const size = stageSizes[segment.id] ?? 0;
+                    const categories = [...new Set(every.map(channel => channel.category))];
                     return (
                         <div className="column-tile-content">
                             {/* (The view's choice on the title's row; owner, 2026-11-13 11:44: "Place the buttons to the top row".) */}
                             <DialogHeading title={stage.label} band>
-                                <RadioChoice
-                                    className="capability-overview-views"
-                                    label="View"
-                                    group={"stage-view-" + segment.id}
-                                    options={[{ id: "table", label: "Table" }, { id: "tiles", label: "Tiles" }]}
-                                    value={view}
-                                    onChange={(next) => setStageViews(current => ({ ...current, [segment.id]: next as "tiles" | "table" }))}
-                                />
+                                <BoxActions label={"the subchannels at " + stage.label} keepOpen menuContent={
+                                    <div className="capability-overview-menu capability-overview-menu-controls" role="group" aria-label="Filters">
+                                        <div className="capability-overview-menu-section" role="group" aria-label="View">
+                                            <p className="capability-overview-menu-section-title">View</p>
+                                            <RadioChoice
+                                                className="capability-overview-views"
+                                                label="View"
+                                                group={"stage-view-" + segment.id}
+                                                options={[{ id: "table", label: "Table" }, { id: "tiles", label: "Tiles" }]}
+                                                value={view}
+                                                onChange={(next) => setStageViews(current => ({ ...current, [segment.id]: next as "tiles" | "table" }))}
+                                            />
+                                            {view === "table" && (
+                                                <RadioChoice
+                                                    className="capability-overview-sizes"
+                                                    label="Table text size"
+                                                    group={"stage-size-" + segment.id}
+                                                    // (The Inventory's two smaller sizes: at its largest the four columns no longer fit a dialog's width, and the Actions' words were cut.)
+                                                    options={TABLE_SIZES.slice(0, 2).map((entry, at) => ({ id: entry.id, label: <span className="capability-overview-size-aa" data-size={entry.id}>Aa</span>, name: ["Smaller text", "Standard text"][at] }))}
+                                                    value={TABLE_SIZES[size].id}
+                                                    onChange={(next) => { const at = TABLE_SIZES.findIndex(entry => entry.id === next); if (at >= 0) { setStageSizes(current => ({ ...current, [segment.id]: at })); } }}
+                                                />
+                                            )}
+                                        </div>
+                                        {categories.length > 1 && (
+                                            <div className="capability-overview-menu-section" role="group" aria-label="Show">
+                                                <p className="capability-overview-menu-section-title">Show</p>
+                                                <BusinessTicks
+                                                    name="Channels"
+                                                    options={categories.map(category => ({ id: category, label: category.trim() || "New channel" }))}
+                                                    chosen={categories.filter(category => !hidden.includes(category))}
+                                                    // (At least one channel stays shown.)
+                                                    onChange={(next) => next.length > 0 && setStageHidden(current => ({ ...current, [segment.id]: categories.filter(category => !next.includes(category)) }))}
+                                                />
+                                            </div>
+                                        )}
+                                    </div>
+                                } />
                             </DialogHeading>
                             {used.length === 0
                                 ? <BusinessEmpty>Tick this stage on a subchannel's card to list it here.</BusinessEmpty>
@@ -344,7 +383,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                         />
                                     )
                                     : (
-                                        <table className="capability-overview-table" data-grouped="" data-wrap="" data-bare="" data-record="" aria-label={"Subchannels at " + stage.label} data-size={TABLE_SIZES[0].id} style={{ "--table-font": TABLE_SIZES[0].font, "--table-pad": TABLE_SIZES[0].pad } as CSSProperties}>
+                                        <table className="capability-overview-table" data-grouped="" data-wrap="" data-bare="" data-record="" aria-label={"Subchannels at " + stage.label} data-size={TABLE_SIZES[size].id} style={{ "--table-font": TABLE_SIZES[size].font, "--table-pad": TABLE_SIZES[size].pad } as CSSProperties}>
                                             <thead>
                                                 <tr>
                                                     {/* (Channel, Subchannel, Offerings, Actions, owner, 2026-11-13 00:27; the stage named once, by the dialog's title, 11:44.
@@ -366,9 +405,10 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                         const records = recordsOf(channel);
                                                         return (
                                                             <tr key={channel.id} data-card-row={channel.id} data-band={group % 2 === 1 ? "even" : "odd"} data-follows={at > 0 ? "" : undefined}>
-                                                                {at === 0 && <td data-col="channel" rowSpan={subchannels.length}><span>{category.trim() || "New channel"}</span></td>}
+                                                                {at === 0 && <td data-col="channel" rowSpan={subchannels.length}><span>{category.trim() || "New channel"}</span><TwoLineSizer text={category.trim() || "New channel"} /></td>}
                                                                 <th scope="row" data-col="subchannel">
                                                                     <TextLink className="capability-overview-name" onClick={() => openCard(channel.id)}>{nameOf(channel)}</TextLink>
+                                                                    <TwoLineSizer text={nameOf(channel)} />
                                                                 </th>
                                                                 <td data-col="offerings"><Values lined items={offeringsOf(channel).map(name => ({ key: name, node: name }))} /></td>
                                                                 <td data-col="actions">
@@ -1182,4 +1222,27 @@ export function useEngagementRelationships(earlier: Earlier) {
 
     return { addRelationshipType, channelTiles, channelViewChoice, engagedOfferingIds, relationshipsFor, profilesOf };
 
+}
+
+/**
+ * A NAME ON TWO LINES AT MOST (owner, 2026-12-19 14:12 UTC+2: "try to fit the channel and subchannel names in 2 rows only"): its longer half, split at the word
+ * break that leaves the halves most even, held unseen and unwrapped in its cell -- so the column is at least as wide as that half, in the cell's own type, and
+ * "Referral & Affiliates" stands on two lines, never three. Design 2 s11; layout check "journey-table-columns".
+ */
+export function longerHalf(text: string): string {
+    const words = text.trim().split(/\s+/);
+    let best = words.join(" ");
+    for (let at = 1; at < words.length; at += 1) {
+        const first = words.slice(0, at).join(" ");
+        const rest = words.slice(at).join(" ");
+        const longer = first.length >= rest.length ? first : rest;
+        if (longer.length < best.length) {
+            best = longer;
+        }
+    }
+    return best;
+}
+
+function TwoLineSizer({ text }: { text: string }) {
+    return <span className="journey-name-sizer" aria-hidden="true">{longerHalf(text)}</span>;
 }

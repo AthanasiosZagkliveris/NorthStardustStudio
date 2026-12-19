@@ -286,7 +286,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
 | `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
-| `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 35 | 2, 4, 5, 6, 7 |
+| `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 36 | 2, 4, 5, 6, 7 |
 | `--text-primary-ink` | Text | #023a94 | #adccff | #1a456b | 2 | 6 |
 | `--text-quiet` | Text | #9498a0 | #94999e | #85796a | 2 |  |
 | `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 18 | 6 |
@@ -379,7 +379,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #85b1fc | #043c8f | #91b5d8 | 2 |  |
 | `--line-quiet` | Its tint | #9498a0 | #7a7f87 | #85796a | 4 |  |
 | `--line-retention` | Its tint | #f4e1cc | #3f4348 | #d2c9bb | 1 |  |
-| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 35 | 2, 3, 4, 6 |
+| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 37 | 2, 3, 4, 6 |
 | `--line-short` | Its tint | #b13d10 | #ef675b | #a34a40 | 2 |  |
 | `--line-totals` | Its tint | #c8cbcf | #3f4348 | #b9b0a2 | 1 |  |
 | `--line-warn` | Its tint | #e8c399 | #873d06 | #b9b0a2 | 1 |  |
@@ -656,7 +656,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `controls/fold-arrow.css` | `--line-primary`, `--text-default` |
 | `controls/menu-option.css` | `--text-muted` |
 | `controls/nav-arrow.css` | `--bg-surface`, `--line-primary`, `--text-default` |
-| `controls/option-picker.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-completed-ink`, `--text-default`, `--text-faint`, `--text-muted` |
+| `controls/option-picker.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary` |
 | `controls/radio-choice.css` | `--line-primary`, `--line-rule`, `--text-default`, `--text-muted` |
 | `controls/remove-button.css` | `--bg-danger-strong`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-danger`, `--text-default`, `--text-faint`, `--text-on-fill` |
 | `controls/search.css` | `--bg-overlay`, `--bg-primary-tint`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-text-ink` |
@@ -725,5 +725,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (25).
+**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (34), `--text-primary` (33), `--theme-ground-paper` (30), `--text-subtle` (25).
 <!-- /colours:register -->

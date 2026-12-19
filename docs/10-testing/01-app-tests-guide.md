@@ -370,7 +370,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Customer Engagement follows the Foundation (Questions 17, section 3)** (5)
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
-  - says "Not counted in any Sales Forecast." only on a channel that could bring customers (Discover or Purchase; owner's screenshot 2026-12-16 15:14 UTC)
+  - says in the first Discover or Purchase stage's "i" that no Sales Forecast counts its customers, only on a channel that could bring them (owner's screenshot 2026-12-16 15:14 UTC; the "i", 2026-12-19 14:12 UTC+2)
   - lists no Removed channels: an answer-made subchannel the founder removed is simply gone and is not made again (owner, 2026-12-19 11:46 UTC+2)
   - makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)
 - **every Offering has at least one relationship type (owner, 2026-11-13 00:29)** (2)
@@ -1119,7 +1119,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers a channel only its category's journey stages
   - loses nothing saved before: a channel named outside the list keeps its name, and a stage its category does not take is kept, marked as not usual
 - **the channel help** (2)
-  - explains every category, the chosen one first
+  - explains a channel's own category alone, and every category for one not chosen yet
   - explains a category's channels and its Other, the chosen one first, and nothing for a category of one's own
 - **the examples, on the new categories** (3)
   - lumen-and-loom-studio.json loads with every channel, stage and action kept
@@ -1605,7 +1605,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **cards made from a Customer Channel** (4)
   - a card made from a template lives in its own category and group, in the channel's colour; only blank ones stay in the Channel tile
-  - stand among the section's cards as tiles of a hue of their own: the Resources and Partners & Suppliers views, not tiles on the page
+  - stand with the founder's own cards: no Channel tile and no channel colour (owner, 2026-12-19 14:12 UTC+2: "old channels cards in resources and suppliers")
   - open floating from their tile as the founder's own cards: the name is typed, and the Links line leads back to the channel
   - are not tiled in Infrastructure: a card linked from a channel stays where it is
 - **Inventory: a tile's circle and the legend's circles never add up** (1)
@@ -1621,7 +1621,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - fills a Legal Entity expense with the funnel's names -- Section Legal, Type Legal expense --, name, cost and frequency only
   - shows the eleven columns in order, the second cost's line dimmed with the name repeated, the links as bullets only (their text a tooltip)
 - **the lines of channel-made cards** (1)
-  - sets the line of a card a Customer Channel made (its text and bullet) in the channel teal in a category tile's list, and not the others
+  - draws the line of a card a Customer Channel links to as the founder's own: no channel teal (the channels make only activity cards)
 - **the Channel group** (2)
   - reads Channel in the Group column for a card of the Customer Channel (Section, Type and Category keep their values)
   - offers Channel as a Group under the category of the channel's cards, and narrows to them when ticked
@@ -1721,7 +1721,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is styled by the resource card's rules: no stylesheet rule names a Workspace form or card any more
 - **the marks on the lines of a tile's list** (2)
   - draws a category with no card in the muted ink (4.5:1 on every tile ground, never by opacity) (its text and bullet), and not one that holds a card
-  - sets Offering's Channel line (Resources) in the channel teal, no frame, and two stacked bullets (own on top, teal under) on a Partners line holding a channel's cards
+  - draws no Channel line and no channel teal on Offering's Resources or Partners & Suppliers lists: a card a channel links to is the founder's own
 - **the slide of a long title** (3)
   - slides a title cut by an ellipsis to its end while the pointer is over its tile, and back when it leaves
   - does not move a title that fits; one that is cut slides whatever the motion setting (it moves only under the pointer, and is the one way to read it)

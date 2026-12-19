@@ -7,30 +7,22 @@ import { Fragment, ReactNode } from "react";
 import AddButton from "../../../controls/AddButton.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_ENGAGEMENT_SECTIONS, BUSINESS_JOURNEY_STAGES, BusinessChannelValue, BusinessCustomerSegmentValue, businessChannelNamePlaceholder, channelCategoryHelp, channelCategoryHidden, channelOptionHelp, createBusinessChannel, subchannelHidden } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessStep, BusinessTicks, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import InfoNote, { InfoText } from "../../fields/InfoNote.tsx";
+import InfoNote, { InfoText, type InfoPoint } from "../../fields/InfoNote.tsx";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { railId } from "../../rails/railItems.ts";
 import SuggestedInput from "../../fields/SuggestedInput.tsx";
 import { journeyStageLabels } from "../../../../framework/engine/channels/ChannelTableColumns.ts";
-import { REVIEW_SITES, channelKey, journeySuggestions, stagesFromAnswers } from "../../../../framework/engine/JourneySuggestions.ts";
+import { REVIEW_SITES, answerStageSources, channelKey, journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { reviewSitesOf } from "../../../../framework/engine/reviewSites.ts";
-import ListStatic from "../../fields/ListStatic.tsx";
 import CardLinkLine from "../../cards/CardLinkLine.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import { channelActivityOf } from "../../../../framework/engine/channels/channelActivities.ts";
 
-/** The Review sites' "i" (I13): where the list comes from, and how to change it. */
-const REVIEW_SITES_INFO = [
-    "Google first, then the review sites you ticked for your competitors that fit your Offerings and channels.",
-    "Open an account on any of them, or all of them.",
-    "To change the list, change the competitors' review sites or your Profiles' answers."
-];
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import TextLink from "../../fields/TextLink.tsx";
-import SourceNote from "../../fields/SourceNote.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { DEMAND_SOURCES } from "../../../../framework/engine/DemandCapacity.ts";
-import { SECTIONS, ALL_OFFERINGS_LABEL, STAGE_LABELS, NOTHING_RECORDED, RelativeQuestion, relativeInformation, relativeInformationFor, channelNameOptions, stageOptionsFor, stageIsUsual } from "../BusinessEngagementModel.ts";
+import { SECTIONS, ALL_OFFERINGS_LABEL, STAGE_LABELS, STAGE_MEANINGS, NOTHING_RECORDED, RelativeQuestion, relativeInformation, relativeInformationFor, channelNameOptions, stageOptionsFor, stageIsUsual } from "../BusinessEngagementModel.ts";
 
 import type { useEngagementState } from "./useEngagementState.tsx";
 import { segmentPhonesOnly } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
@@ -65,12 +57,13 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
     }
 
     /*
-        WHERE A CHANNEL'S CUSTOMERS ARE COUNTED (B1, approved 2026-12-15; Questions 17 s7.5): under a subchannel card's Offerings, each Customer Source of the Sales
+        WHERE A CHANNEL'S CUSTOMERS ARE COUNTED (B1, approved 2026-12-15; Questions 17 s7.5): in the "i" of the subchannel card's first Discover or Purchase stage
+        (owner, 2026-12-19 14:12 UTC+2; it stood under the Offerings), each Customer Source of the Sales
         Forecast that names it, "Homeware Collection, Visitors", a link that opens that source's card; a channel no source names says it brings no counted sales --
         only where it could bring them, at Discover or Purchase (Questions 17 s7.5, "Which channels count"): a channel used only to deliver, evaluate or follow up
         has no such line (owner's screenshot 2026-12-16 15:14 UTC, Customer Location at Delivery read "Not counted").
     */
-    function countedIn(segmentId: string, channelId: string, offerings: readonly { id: string; label: string }[], stages: readonly string[]): ReactNode {
+    function countedIn(segmentId: string, channelId: string, offerings: readonly { id: string; label: string }[], stages: readonly string[]): InfoPoint[] {
         const places = offerings.flatMap(offering => (engagement.demand[offering.id]?.sources ?? [])
             .filter(source => source.channelId === channelId || (source.channelIds ?? []).includes(channelId))
             .map(source => ({ offering, source, kind: (source.type === "other" && source.name) || source.group || (DEMAND_SOURCES.find(entry => entry.id === source.type)?.label ?? "Customer Source") })));
@@ -79,16 +72,13 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
             window.setTimeout(() => document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: segmentId + ":dem:" + offeringId, card: "dems:" + offeringId + "|" + sourceId } })), 300);
         };
         if (places.length === 0) {
-            return stages.some(stage => stage === "discovery" || stage === "purchase") ? <SourceNote>Not counted in any Sales Forecast.</SourceNote> : null;
+            return stages.some(stage => stage === "discovery" || stage === "purchase") ? ["No Sales Forecast counts the customers it brings yet."] : [];
         }
-        // (A line each, as a sum reads one step a line: Design 2 s16, "Reading for everyone".)
-        return places.map(({ offering, source, kind }) => (
-            <SourceNote key={offering.id + source.id}>
-                {"Counted in "}
-                <TextLink className="business-engagement-link" onClick={() => open(offering.id, source.id)}>{offering.label + ", " + kind}</TextLink>
-                {"."}
-            </SourceNote>
-        ));
+        // (Renamed from "Counted in ...": owner, 2026-12-19 14:12 UTC+2, "Rename the counted in to something easier to be understood".)
+        return [
+            "The Sales Forecasts that count the customers it brings:",
+            ...places.map(({ offering, source, kind }) => ({ title: offering.label + ", " + kind, text: "", onOpen: () => open(offering.id, source.id) }))
+        ];
     }
 
     /** The card on Page 1 with this id, and the Segment it is in. */
@@ -384,6 +374,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
         /* THE HEAD OF A SUBCHANNEL'S CARD: its name (typed, with the category's own places offered), its "i" and its x -- said once, here. It is the card's
            title part (`data-part="card-title"`, Design 2 s8, the title band): a channel with one subchannel opens that card alone, its head the layer's top band
            (Quillfield's Social Media, tablet upright, 2026-12-17, walk row "title-band-owner"). */
+        const generated = (channel: BusinessChannelValue) => channel.fromAnswers === true || (channel.name.trim() !== "" && namedByProfiles.has(channelKey(channel.category, channel.name)));
         const subchannelHead = () => {
             const channel = answers.channels.find(entry => entry.id === sub);
             if (!channel) {
@@ -402,7 +393,16 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                             return <span className="business-subchannel-name">{channel.name}</span>;
                         }
                         if (channel.name.trim() !== "" && channel.name !== BUSINESS_CHANNEL_OTHER && !typed && channel.category !== BUSINESS_CHANNEL_OTHER) {
-                            return <span className="business-subchannel-name">{channel.name}</span>;
+                            return <span className="business-subchannel-name"><InfoText text={channel.name}>
+                                {/* THE REVIEW SITES, in the card's own "i" (I13; owner, 2026-12-19 14:12 UTC+2: "Online review (google, Trustpilot) could be placed in the i
+                                    of the card"): Google, then the competitors' review sites that fit this founder (reviewSites.ts). */}
+                                {channel.category === REVIEW_SITES[0] && (
+                                    <InfoNote label={channel.name} fullList points={[
+                                        "Where your customers read and write reviews of businesses like yours:",
+                                        ...reviewSitesOf(segment, answers.channels, identity).map(site => site.onlineOnly ? site.label + ": lists only a business that meets its customers in person." : site.label)
+                                    ]} lead />
+                                )}
+                            </InfoText></span>;
                         }
                         if (typed || channel.name === BUSINESS_CHANNEL_OTHER || channel.category === BUSINESS_CHANNEL_OTHER) {
                             return (
@@ -432,8 +432,9 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                             />
                         );
                     })()}
-                    {/* The x, in the head, as every card's. */}
-                    {(
+                    {/* The x, in the head, as every card's -- never on a subchannel the answers made (owner, 2026-12-19 14:12 UTC+2: "generated Subchannel cards should
+                        not have x delete button"): it goes when its answer does. */}
+                    {!generated(channel) && (
                         <BusinessRemove
                             what="Subchannel"
                             disabled={disabled}
@@ -780,7 +781,17 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                        chooses one rather than a bare
                                        button. */
                                     // (The stages its questions give it: no x on them, whoever made the subchannel.)
-                                    const lockedStages = stagesFromAnswers(channel, segment, identity);
+                                    const answerSources = answerStageSources(channel, segment, identity, answers.channels);
+                                    const lockedStages = Object.keys(answerSources);
+                                    /* THE STAGE'S "i" (owner, 2026-12-19 14:12 UTC+2: "place next to each stage an i, showing information about the stage, and place there the
+                                       Counted in sentence"): what the stage is, the answers that gave it, and -- on the first stage where it brings customers -- the Sales
+                                       Forecasts that count them. */
+                                    const countedStage = channel.stages.find(stage => stage === "discovery" || stage === "purchase");
+                                    const stageInfo = (stageId: string): InfoPoint[] => [
+                                        ...(STAGE_MEANINGS[stageId] ? [STAGE_MEANINGS[stageId]] : []),
+                                        ...((answerSources[stageId] ?? []).length > 0 ? ["Made by your answers: " + answerSources[stageId].join("; ") + "."] : []),
+                                        ...(stageId === countedStage ? countedIn(segment.id, channel.id, offeringOptions, channel.stages) : [])
+                                    ];
                                     const stageRows = channel.stages.length > 0
                                         ? channel.stages
                                         : [""];
@@ -891,7 +902,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                         />
                                                     )}
 
-                                                    {(answers.channels.length > 1 || sub !== undefined) && (
+                                                    {(answers.channels.length > 1 || sub !== undefined) && !generated(channel) && (
                                                         <BusinessRemove
                                                             what={"Subchannel " + number}
                                                             disabled={disabled}
@@ -928,22 +939,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                         give -- which is most of them,
                                                         since a link is optional and the
                                                         box says so. */}
-                                                    {/* THE REVIEW SITES (I13; owner, 2026-12-19 03:20-03:26 UTC+2): Google, then the competitors' review sites that fit this founder; read
-                                                        only, as they follow the Profile and Competitor answers (reviewSites.ts). */}
-                                                    {sub !== undefined && channel.category === REVIEW_SITES[0] && (
-                                                        <div className="business-channel-links">
-                                                            <span className="business-channel-field-label business-foundation-label-info">
-                                                                <InfoText text="Review sites">
-                                                                    <InfoNote label="Review sites" points={REVIEW_SITES_INFO} fullList />
-                                                                </InfoText>
-                                                            </span>
-                                                            <ListStatic marker="bullet" label="Review sites" lines={reviewSitesOf(segment, answers.channels, identity).map(site => ({
-                                                                key: site.label,
-                                                                text: site.onlineOnly ? site.label + ": lists only a business that meets its customers in person" : site.label
-                                                            }))} />
-                                                        </div>
-                                                    )}
-
                                                     {/* LINKS: the activity card this subchannel made, a line that opens it on Infrastructure & Capability (the channels plan, C2; owner,
                                                         2026-12-19 01:02 UTC+2: "as on cost cards"). Its web addresses are kept in its Notes. */}
                                                     {sub !== undefined && (() => {
@@ -1030,7 +1025,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                     }
                                                                 }}
                                                             />
-                                                            {countedIn(segment.id, channel.id, offeringOptions, channel.stages ?? [])}
                                                             </>
                                                         )
                                                         : offeringRows.map((offeringId, index) => (
@@ -1219,6 +1213,17 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 twice at the same stage,
                                                                 and its actions are
                                                                 filed by stage. */}
+                                                            {/* A STAGE THAT IS A RECORD -- one its answers give it, or one holding actions -- is its words with its "i" beside them (owner, 2026-12-19
+                                                                14:12 UTC+2): the record cell's own look (option-picker-record), so it stands where a record stands. */}
+                                                            {sub !== undefined && stageId !== "" && (lockedStages.includes(stageId) || (channel.actionIds[stageId]?.length ?? 0) > 0 || (channel.actions[stageId]?.length ?? 0) > 0) ? (
+                                                                <div className="option-picker option-picker-record" data-size="hug">
+                                                                    <span className="option-picker-record-value" role="textbox" aria-readonly="true" aria-label={"Journey Stage " + (index + 1) + " for Subchannel " + number + ": " + (STAGE_LABELS[stageId] ?? stageId)}>
+                                                                        {STAGE_LABELS[stageId] ?? stageId}
+                                                                    </span>
+                                                                    {/* (The "i" beside the words, not inside them: the words stay whole in their own box, layout check option-whole.) */}
+                                                                    {stageInfo(stageId).length > 0 && <InfoNote label={STAGE_LABELS[stageId] ?? "Journey Stage"} points={stageInfo(stageId)} fullList />}
+                                                                </div>
+                                                            ) : (
                                                             <OptionPicker
                                                                 label={
                                                                     "Journey Stage " +
@@ -1244,9 +1249,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 /* (THE SAME LOOK ON EVERY CARD (B7, approved 2026-12-15): in a subchannel's card a stage
                                                                    that holds actions is a plain record with its x, as a stage with no other to take
                                                                    already is; a stage just added, still empty, keeps its picker until it is used.) */
-                                                                options={sub !== undefined && stageId !== "" && ((channel.actionIds[stageId]?.length ?? 0) > 0 || (channel.actions[stageId]?.length ?? 0) > 0)
-                                                                    ? [STAGE_LABELS[stageId] ?? stageId]
-                                                                    : stageOptionsFor(
+                                                                options={stageOptionsFor(
                                                                     channel.category, channel
                                                                 )
                                                                     .filter(stage =>
@@ -1273,6 +1276,12 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
 
                                                                 }}
                                                             />
+                                                            )}
+
+                                                            {/* (A stage just chosen, still a dropdown, has its "i" beside it.) */}
+                                                            {sub !== undefined && stageId !== "" && !(lockedStages.includes(stageId) || (channel.actionIds[stageId]?.length ?? 0) > 0 || (channel.actions[stageId]?.length ?? 0) > 0) && stageInfo(stageId).length > 0 && (
+                                                                <InfoNote label={STAGE_LABELS[stageId] ?? "Journey Stage"} points={stageInfo(stageId)} fullList />
+                                                            )}
 
                                                             <div className="business-channel-steps">
 

@@ -26,7 +26,7 @@ export const dropdown: AssetContract = {
         { id: "step-l", context: "step l", note: "a long choice (\"Private Company Limited by Shares\"): --control-l wide" },
         { id: "hug", context: "hug", note: "as wide as its widest option exactly, no wider (a side-label picker's allowed exception)" },
         { id: "disabled", context: "disabled", note: "a disabled trigger: faint text, the card-line edge, not-allowed cursor" },
-        { id: "with-headings", context: "grouped list", note: "`headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard; the Activity's Team (Founders, Staff, Partners, Suppliers)" }
+        { id: "with-headings", context: "grouped list", note: "`headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard; the Activity's Team (Founders, Staff, Partners, Suppliers); a hairline (--line-rule) over every group after the first, and a line that makes something (\"+ New staff card\", .option-picker-option-action) in the link colour, an action not a choice (owner, 2026-12-19 14:12 UTC+2)" }
     ],
     tokens: ["--control-s", "--control-m", "--control-l", "--control-square", "--select-padding-left", "--select-padding-right", "--select-chevron", "--select-chevron-inset", "--bg-surface", "--text-default", "--text-faint", "--line-card", "--glow-color", "--box-inset"],
     geometry: {
