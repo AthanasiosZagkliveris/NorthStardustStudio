@@ -287,7 +287,7 @@ A drawn dropdown: a 44px trigger in one of the standard widths (or hugging its w
 | step-l | step l | a long choice ("Private Company Limited by Shares"): --control-l wide |
 | hug | hug | as wide as its widest option exactly, no wider (a side-label picker's allowed exception) |
 | disabled | disabled | a disabled trigger: faint text, the card-line edge, not-allowed cursor |
-| with-headings | grouped list | `headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard; the Activity's Team (Founders, Staff, Partners, Suppliers) |
+| with-headings | grouped list | `headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard; the Activity's Team (Founders, Staff, Partners, Suppliers); a hairline (--line-rule) over every group after the first, and a line that makes something ("+ New staff card", .option-picker-option-action) in the link colour, an action not a choice (owner, 2026-12-19 14:12 UTC+2) |
 
 | Number | Value |
 |---|---|

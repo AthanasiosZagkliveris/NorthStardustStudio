@@ -38,7 +38,7 @@ export function segmentForms(segment: BusinessCustomerSegmentValue): string[] {
  * community (C3); an Offering is a live online session (O6) or the buyer a business (a video call); an Offering is given in person or collected (in person).
  * Read from the saved answers, as segmentTrials is, so the Segment's own answers can read it. Undefined while the Segment has no Profile and no Offering: every way is offered.
  */
-export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { social: boolean; community: boolean; video: boolean; inperson: boolean } | undefined {
+export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { social: boolean; community: boolean; video: boolean; inperson: boolean; wants: string[] } | undefined {
     if (segment.profiles.length === 0 && segment.offerings.length === 0) {
         return undefined;
     }
@@ -48,7 +48,9 @@ export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { socia
         social: named("c2"),
         community: named("c3"),
         video: received.includes("live"),
-        inperson: received.some(id => id === "inperson" || id === "collect")
+        inperson: received.some(id => id === "inperson" || id === "collect"),
+        // (How much help the Profiles want before buying (D2): it orders the ways to reach you; owner's pick, 2026-12-19 12:49 UTC+2.)
+        wants: [...new Set(segment.profiles.flatMap(profile => profile.questions?.d2 ?? []))]
     };
 }
 

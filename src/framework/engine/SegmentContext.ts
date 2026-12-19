@@ -3,7 +3,7 @@
  * Pure functions, so the card, the documents and the tests read the same rules (in the engine, since the documents settle a Segment's answers against Identity too).
  */
 import { AUDIENCE_WORDS } from "./ActivityClassification.ts";
-import { type SegmentAnswers, type SegmentContext, SEGMENT_QUESTIONS, segmentAnswerStarts, segmentQuestionAsked, segmentSettle } from "./choices/SegmentQuestions.ts";
+import { type SegmentAnswers, type SegmentContext, SEGMENT_QUESTIONS, helpMigrated, segmentAnswerStarts, segmentQuestionAsked, segmentSettle } from "./choices/SegmentQuestions.ts";
 import { choiceLimit } from "./PositioningIds.ts";
 import { withOnlyUserStage } from "./RelationshipFit.ts";
 import { differentiationFromOpenings } from "./choices/CompetitorQuestions.ts";
@@ -97,6 +97,10 @@ export function segmentPositioningShown(answers: SegmentAnswers, identity: Pick<
         if (start.length > 0) {
             shown[id] = limit === null ? start : start.slice(0, limit);
         }
+    }
+    // (The ways to reach you for help in today's grouped options: helpMigrated.)
+    if (shown.help) {
+        shown.help = helpMigrated(shown.help);
     }
     // (THE SEGMENT'S OWN STARTS, which follow their source until answered: Who decides to buy, How they pay, the work situation; B4, owner, 2026-11-17.)
     return { ...shown, ...segmentAnswerStarts(answers, shown) };

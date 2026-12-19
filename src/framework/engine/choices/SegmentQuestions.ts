@@ -101,7 +101,7 @@ export interface SegmentContext {
      * live online session or a business buyer (a video call), a session in person or a collection (in person). Not given, every way is offered. `places` names each
      * social platform, community and marketplace (segmentHelpPlaces): each is a tick of its own ("Messages on Instagram"; owner's plan, 2026-12-17).
      */
-    help?: { social: boolean; community: boolean; video: boolean; inperson: boolean; places?: HelpPlaces };
+    help?: { social: boolean; community: boolean; video: boolean; inperson: boolean; wants?: readonly string[]; places?: HelpPlaces };
 }
 
 /** One saved answer: question id to the ids chosen. */
@@ -653,15 +653,17 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
 
     /* ---- Asked once in the Segment's Offerings dialog, after its Offerings: Support & Communication (Questions 16, section 4; owner, 2026-12-17) ---- */
 
+    // (GROUPED (owner's pick, 2026-12-19 12:49 UTC+2): a call, a text and a messaging app are one tick, as are live chat and a contact form -- each pair lands on one
+    // channel, one activity card and one relationship type; a saved Text / SMS or Messaging apps reads as the phone, a saved Live chat as the contact form, helpMigrated.)
     // (SUPPORT IS THE WHOLE SEGMENT'S (owner, 2026-12-17: "the support channels reflect the whole segment and not only the offering"): where customers reach you for help,
     // ordered from the direct ways to the ways they help themselves, each tick a channel at Support & Follow Up (JourneySuggestions.ts); the options tailored by
     // segmentOptions. It replaces each Offering's help after the sale (O7).)
     {
         id: "help", name: "Help reached by", box: "support", label: "Where can customers reach you for help?", many: true, other: true, max: 3,
         options: [
-            { id: "phone", label: "Phone call" }, { id: "text", label: "Text / SMS" }, { id: "messaging", label: "Messaging apps (WhatsApp, Viber or Telegram)" }, { id: "email", label: "Email" },
+            { id: "phone", label: "Phone, text or messaging apps (a call, a text, WhatsApp, Viber or Telegram)" }, { id: "email", label: "Email" },
             { id: "social", label: "Messages on social media" }, { id: "community", label: "Your community" },
-            { id: "livechat", label: "Live chat (a chat window on your website)" }, { id: "contact", label: "Contact form" }, { id: "faq", label: "Help centre / FAQ (pages they read to help themselves)" },
+            { id: "contact", label: "Live chat or contact form (on your website)" }, { id: "faq", label: "Help centre / FAQ (pages they read to help themselves)" },
             { id: "marketplace", label: "Marketplace messages" }, { id: "video", label: "Video call" }, { id: "inperson", label: "In person" }, { id: "other", label: "Other" }
         ],
         info: ["Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement.", "Tick Other to write another.", "Choose up to three. A name written under Other counts as one."]
@@ -947,7 +949,7 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             const reach = context.help;
             const fits: Readonly<Record<string, boolean>> = {
                 social: !reach || reach.social, community: !reach || reach.community,
-                livechat: !reach || online, contact: !reach || online, faq: !reach || online,
+                contact: !reach || online, faq: !reach || online,
                 marketplace: !reach || has(answers, "setting", "marketplace"),
                 video: !reach || reach.video || context.frame === "business",
                 inperson: !reach || reach.inperson || has(answers, "setting", "own") || has(answers, "setting", "markets")
@@ -956,7 +958,12 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // [each marketplace]"): where the places are named, the generic tick gives way to one a place; a tick saved on a place no longer named stays shown.)
             const places = reach?.places;
             const named = (kind: typeof HELP_PLACE_KINDS[number]): readonly string[] => places?.[kind] ?? [];
-            return question.options.flatMap(option => {
+            // (ORDERED BY THE HELP THE PROFILES WANT BEFORE BUYING (D2; owner's pick, 2026-12-19 12:49 UTC+2), nothing hidden: to talk to a person or a formal
+            // demonstration puts the phone first; working it out alone, the help centre.)
+            const wants = reach?.wants ?? [];
+            const lead = wants.some(id => id === "person" || id === "formal") ? "phone" : wants.includes("alone") ? "faq" : undefined;
+            const ordered = lead ? [...question.options.filter(option => option.id === lead), ...question.options.filter(option => option.id !== lead)] : question.options;
+            return ordered.flatMap(option => {
                 const kind = (HELP_PLACE_KINDS as readonly string[]).includes(option.id) ? option.id as typeof HELP_PLACE_KINDS[number] : undefined;
                 const own = kind ? named(kind).map(name => ({ id: kind + ":" + name, label: helpPlaceLabel(kind + ":" + name)! })) : [];
                 // (A place ticked before: kept where its kind still fits, or shown while chosen.)
@@ -1342,4 +1349,11 @@ function answeredQuestions(answers: SegmentAnswers): { question: SegmentQuestion
 /** A question as the documents word it under the Segment ("your buyers", "your end users"). */
 function questionLabel(question: SegmentQuestion, context?: SegmentContext): string {
     return (context ? segmentWho(question.label, question.box, context) : question.label).replace(/ \(Select all that apply\)$/, "");
+}
+
+/** A saved answer to "Where can customers reach you for help?" in today's options (owner's pick, 2026-12-19 12:49 UTC+2): Text / SMS and Messaging apps read as the
+ *  phone, Live chat as the contact form, each once. */
+export function helpMigrated(saved: readonly string[]): string[] {
+    const merged: Readonly<Record<string, string>> = { text: "phone", messaging: "phone", livechat: "contact" };
+    return [...new Set(saved.map(id => merged[id] ?? id))];
 }

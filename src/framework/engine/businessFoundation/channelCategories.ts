@@ -171,7 +171,9 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         id: "email",
         label: "Email",
         description: "Communication with customers through email, including direct messages, newsletters and follow-ups.",
-        stages: ["evaluation", "delivery", "support"],
+        // (Purchase too: an order taken by email, when customers buy directly from you -- the answer "Where do your customers buy?" gives Direct Email that
+        // stage, and a stage the answers give is always there; 2026-12-19.)
+        stages: ["evaluation", "purchase", "delivery", "support"],
         channels: [
             { label: "Direct Email", description: "Individual or small-group customer communication." },
             { label: "Newsletter", description: "Regular email communication to subscribers." },
@@ -361,14 +363,16 @@ export function chosenFirst(points: ChannelHelpPoint[], chosen: string): Channel
 }
 
 /**
- * The "i" beside the Channel Category picker: every category and what
- * it is, the one chosen first (from the one table).
+ * The "i" of a channel: what its category is (from the one table) -- or,
+ * for one not chosen yet, every category and what it is.
  */
 export function channelCategoryHelp(chosen: string): ChannelHelpPoint[] {
-    return chosenFirst(
-        BUSINESS_CHANNEL_CATEGORIES.map(category => ({ title: category.label, text: category.description })),
-        chosen
-    );
+    // (A channel's own "i" says what IT is, alone (owner, 2026-12-19 14:12 UTC+2: "each channel should presents only its own"); a channel not chosen yet, or of
+    // the founder's own naming, lists them all to choose from.)
+    const own = BUSINESS_CHANNEL_CATEGORIES.find(category => category.label === chosen.trim());
+    return own
+        ? [{ title: own.label, text: own.description }]
+        : BUSINESS_CHANNEL_CATEGORIES.map(category => ({ title: category.label, text: category.description }));
 }
 
 /**

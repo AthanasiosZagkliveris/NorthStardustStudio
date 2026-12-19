@@ -171,7 +171,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     const unitsCapOf = unitsCap;
     function performerFields(
         what: string,
-        who: readonly { id: string; label: string; group?: string }[],
+        who: readonly { id: string; label: string; group?: string; fee?: boolean }[],
         performerIds: string[],
         onNext: (next: string[]) => void,
         /** How many people each performer is ("" is one), by performer id. */
@@ -193,7 +193,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         // Always one picker, even before anybody is chosen.
         const rows = performerIds.length > 0 ? performerIds : [""];
 
-        const canAdd = rows.every(id => id.length > 0) && rows.length < who.length;
+        const canAdd = rows.every(id => id.length > 0) && rows.length < who.filter(choice => !choice.fee || rows.includes(choice.id)).length;
         // (The groups in their order, each headed; a "+ New … card" ends Staff, Partners and Suppliers: owner, 2026-11-16 20:42. A group with no card shows its heading
         // and its "+ New" line all the same.)
         const groups: readonly { name: string; kind?: TeamKind }[] = [{ name: "Founders" }, { name: "Staff", kind: "staff" }, { name: "Partners", kind: "partner" }, { name: "Suppliers", kind: "supplier" }];
@@ -201,7 +201,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             const options: string[] = [];
             const headings: Record<string, string> = {};
             for (const group of groups) {
-                const members = who.filter(choice => (choice.group ?? "Founders") === group.name && (choice.id === id || !rows.includes(choice.id))).map(choice => choice.label);
+                // (A fee-only supplier is not offered; one already chosen stays, so it can be seen and changed.)
+                const members = who.filter(choice => (choice.group ?? "Founders") === group.name && (choice.id === id || (!rows.includes(choice.id) && !choice.fee))).map(choice => choice.label);
                 const lines = [...members, ...(group.kind && onNew ? [NEW_TEAM_CARD[group.kind]] : [])];
                 if (lines.length > 0) {
                     headings[lines[0]] = group.name;

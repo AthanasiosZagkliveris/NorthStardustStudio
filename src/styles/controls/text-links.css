@@ -132,6 +132,9 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
     overflow: visible;
     text-overflow: clip;
     letter-spacing: normal !important;
+    /* (A link that is a button stays a block in its line: on two lines it stands from the top, so its bullet is on its first line; owner's screenshot of a
+       stage's "i", 2026-12-19.) */
+    vertical-align: top;
 }
 
 /* THE DIALOG HEADER'S PARTS (owner, 2026-12-09: "The user could hover over the other (previous) parts, and click on them to visit them. Hovering over reaction."): the

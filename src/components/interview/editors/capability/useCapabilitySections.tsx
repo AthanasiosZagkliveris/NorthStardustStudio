@@ -42,7 +42,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilitySections(earlier: Earlier) {
 
-    const { channelActivityInfo, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, partnerGroupHidden, resourceCategoryHidden, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById, channelTileIds, channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
+    const { channelActivityInfo, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, partnerGroupHidden, resourceCategoryHidden, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById,  channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
 
     const floor = floorRows(capability, legalExpenses, channelToneIds, channelNamesById, channelFactsById, shareWeights);
     const missingById = new Map(floor.filter(row => row.missing).map(row => [row.id, row.missing!] as const));
@@ -336,7 +336,7 @@ export function useCapabilitySections(earlier: Earlier) {
             return { caption: other.caption, scope: offeringOwn ? "offering" : "infrastructure", kind: other.kind ?? "card", node: other.node };
         }
         return {
-            caption: channelTileIds.has(id) ? "Channel Resources" : "Resources",
+            caption: "Resources",
             scope: "offering",
             kind: "card",
             // (Numbered as its tile numbers it: in its own Group's list, or -- a card the Channel's own tile holds -- in that tile's.)
@@ -363,11 +363,9 @@ export function useCapabilitySections(earlier: Earlier) {
         }
         // A partner or provider a resource is connected to.
         for (const scope of ["infrastructure", "offering"] as const) {
-            for (const show of ["own", "channel"] as const) {
-                const card = partnerCardFor(scope, id, show);
-                if (card) {
-                    return { caption: show === "channel" ? "Channel Partners" : "Partners & Suppliers", node: card };
-                }
+            const card = partnerCardFor(scope, id);
+            if (card) {
+                return { caption: "Partners & Suppliers", node: card };
             }
         }
         return null;
@@ -477,7 +475,8 @@ export function useCapabilitySections(earlier: Earlier) {
                     )}
                 </>}
                 actions={<>
-                    {!madeFrom && (
+                    {/* (No x on a card the channels made either: it goes with the last subchannel that needs it; owner, 2026-12-19 14:12 UTC+2.) */}
+                    {!madeFrom && !channelInfo && (
                     <BusinessRemove
                         what={"Activity " + number}
                         disabled={disabled}
@@ -1028,9 +1027,7 @@ export function useCapabilitySections(earlier: Earlier) {
     }
     /** Offering's Resources, by category (the nine, as Infrastructure's are), the cards with no category yet, and the ones a Customer Channel made. */
     function offeringResourceCategories(): ViewCategory[] {
-        const all = capability.offering.resources;
         const unsorted = offeringSlotsIn("");
-        const channel = all.filter(slot => channelTileIds.has(slot.id));
         // (Vehicles and Materials & Inventory are left out while no Offering has a physical item and they hold no card: resourceCategoryHidden.)
         const shown = BUSINESS_OFFERING_RESOURCE_GROUPS.filter(category => !resourceCategoryHidden(category.id));
         return [
@@ -1052,8 +1049,6 @@ export function useCapabilitySections(earlier: Earlier) {
                     offeringAdd("", "")
                 )]
                 : []),
-            // (A Channel tile exists only while a channel has made cards.)
-            ...(channel.length > 0 ? [categoryView("channel", "Channel", offeringBoxes(channel), () => <CardBoxes label="Channel" what="Resource" items={offeringBoxes(channel)} />, undefined, true)] : [])
         ];
     }
     /** Partners & Suppliers, by category (Partners, Providers, the user's own), and -- Offering's -- the ones a Customer Channel made. */
@@ -1062,26 +1057,22 @@ export function useCapabilitySections(earlier: Earlier) {
             ...partnersOf(scope, "professionals").map(partner => ({ partner, kind: "professionals" as const })),
             ...partnersOf(scope, "providers").map(partner => ({ partner, kind: "providers" as const }))
         ];
-        const made = (entry: { partner: BusinessPartnerValue }) => scope === "offering" && channelTileIds.has(entry.partner.id);
         const boxes = (list: typeof every) => list.map((entry, index) => partnerBox(scope, entry.kind, entry.partner, index + 1));
         const ids = [
             ...PARTNER_CATEGORIES.map(entry => entry.id as string),
             ...capability.partnerCategories.map(entry => entry.id),
             // (The cards that have no Category yet -- the new ones: a tile of their own while there are any.)
-            ...(every.some(entry => !made(entry) && entry.partner.category === UNASSIGNED_CATEGORY) ? [UNASSIGNED_CATEGORY] : [])
+            ...(every.some(entry => entry.partner.category === UNASSIGNED_CATEGORY) ? [UNASSIGNED_CATEGORY] : [])
         ];
         return [
             ...ids.map(id => {
-                const list = every.filter(entry => !made(entry) && entry.partner.category === id);
+                const list = every.filter(entry => entry.partner.category === id);
                 const label = id === UNASSIGNED_CATEGORY ? "No category" : partnerCategoryLabel(capability.partnerCategories, id) || "Category";
                 const add = partnerAddIn(scope, id);
                 const view = categoryView(id, label, boxes(list), () => <CardBoxes label={label} what={partnerNoun(id)} items={boxes(list)} add={add} />, add);
                 // (Partners and Suppliers: the groups of the category in this place, with their texts.)
                 return id === "partners" || id === "suppliers" ? { ...view, info: categoryInfo(label, [PARTNER_KIND_RULE[id], ...groupHelpPoints(BUSINESS_PARTNER_GROUPS[scope][id].filter(group => !partnerGroupHidden(group.id)))]) } : view;
-            }),
-            ...(scope === "offering" && every.some(made)
-                ? [categoryView("channel", "Channel", boxes(every.filter(made)), () => <CardBoxes label="Channel" what="Partner" items={boxes(every.filter(made))} />, undefined, true)]
-                : [])
+            })
         ];
     }
     /** Activities, by category (Operational ... and the user's own): Infrastructure's, or Offering's. */

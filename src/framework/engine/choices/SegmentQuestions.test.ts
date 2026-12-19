@@ -7,6 +7,7 @@ import {
     type SegmentAnswers,
     type SegmentContext,
     asSegmentAnswers,
+    helpMigrated,
     segmentAnswerLines,
     segmentChoose,
     segmentOptions,
@@ -467,22 +468,34 @@ describe("the Segment's Support & Communication", () => {
         expect(segmentQuestionsOf("support", {}, { ...people, stage: "plan" }).map(entry => entry.id)).toEqual(["help", "keep"]);
         expect(segmentSettle({ reply: ["oneday"] }, { ...people, stage: "plan" }).reply).toEqual(["oneday"]);
     });
-    it("always offers a phone, texts, messaging apps, email and Other; the rest where the Segment's answers fit them", () => {
-        expect(help({}, { ...people, help: reach })).toEqual(["phone", "text", "messaging", "email", "other"]);
-        expect(help({ setting: ["online"] }, { ...people, help: { ...reach, social: true } })).toEqual(["phone", "text", "messaging", "email", "social", "livechat", "contact", "faq", "other"]);
-        expect(help({ setting: ["marketplace"] }, { ...people, help: { ...reach, community: true } })).toEqual(["phone", "text", "messaging", "email", "community", "marketplace", "other"]);
+    it("always offers a phone, text or messaging apps, email and Other; the rest where the Segment's answers fit them", () => {
+        expect(help({}, { ...people, help: reach })).toEqual(["phone", "email", "other"]);
+        expect(help({ setting: ["online"] }, { ...people, help: { ...reach, social: true } })).toEqual(["phone", "email", "social", "contact", "faq", "other"]);
+        expect(help({ setting: ["marketplace"] }, { ...people, help: { ...reach, community: true } })).toEqual(["phone", "email", "community", "marketplace", "other"]);
         // (A video call for a live online session or a business buyer; in person for a session in person, a collection or a shop.)
         expect(help({}, { ...people, help: { ...reach, video: true } })).toContain("video");
         expect(help({}, { ...people, frame: "business", help: reach })).toContain("video");
         expect(help({ setting: ["own"] }, { ...people, help: reach })).toContain("inperson");
         expect(help({ setting: ["markets"] }, { ...people, help: reach })).toContain("inperson");
         // (Nothing known yet: every way.)
-        expect(help({}, people)).toHaveLength(13);
+        expect(help({}, people)).toHaveLength(10);
+    });
+    it("groups a call, a text and a messaging app, and live chat with the contact form; a saved one reads as its group (owner's pick, 2026-12-19 12:49 UTC+2)", () => {
+        const labels = segmentOptions(question("help"), { setting: ["online"] }, { ...people, help: reach }).map(option => option.label);
+        expect(labels).toContain("Phone, text or messaging apps");
+        expect(labels).toContain("Live chat or contact form");
+        expect(helpMigrated(["text", "messaging", "livechat", "email"])).toEqual(["phone", "contact", "email"]);
+    });
+    it("orders the ways by the help the Profiles want before buying, hiding none (owner's pick, 2026-12-19 12:49 UTC+2)", () => {
+        const online = { setting: ["online"] };
+        expect(help(online, { ...people, help: { ...reach, wants: ["alone"] } })).toEqual(["faq", "phone", "email", "contact", "other"]);
+        expect(help(online, { ...people, help: { ...reach, wants: ["alone", "person"] } })).toEqual(["phone", "email", "contact", "faq", "other"]);
+        expect(help(online, { ...people, help: { ...reach, wants: ["little"] } })).toEqual(["phone", "email", "contact", "faq", "other"]);
     });
     it("gives each named social platform, community and marketplace its own tick, and prints it (owner's plan, 2026-12-17)", () => {
         const places = { social: ["Instagram", "LinkedIn"], community: ["Slack"], marketplace: ["Etsy"] };
         const shown = segmentOptions(question("help"), { setting: ["marketplace"] }, { ...people, help: { ...reach, social: true, community: true, places } });
-        expect(shown.map(option => option.label)).toEqual(["Phone call", "Text / SMS", "Messaging apps", "Email",
+        expect(shown.map(option => option.label)).toEqual(["Phone, text or messaging apps", "Email",
             "Messages on Instagram", "Messages on LinkedIn", "Your community on Slack", "Messages on Etsy", "Other"]);
         // (A tick saved on a place no longer named, or the older generic tick, stays shown until it is unticked.)
         expect(help({ help: ["social", "social:TikTok"] }, { ...people, help: { ...reach, social: true, places } })).toEqual(expect.arrayContaining(["social", "social:TikTok", "social:Instagram"]));
