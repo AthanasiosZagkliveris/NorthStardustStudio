@@ -2,10 +2,11 @@ import type { BusinessCustomerSegmentValue } from "./answers/AnswerBusinessFound
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, offeringIsPhysical } from "./answers/EffectiveAnswers.ts";
 import { DEMAND_SOURCES, type DemandValue, createDemand, createDemandSource, demandChannelIds } from "./DemandCapacity.ts";
-import { type HelpPlaces, writtenInNames } from "./choices/SegmentQuestions.ts";
+import { type HelpPlaces, sellsDirectly, writtenInNames } from "./choices/SegmentQuestions.ts";
 import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
 import { type SegmentIdentity, segmentIsBusiness } from "./SegmentContext.ts";
+import { offeringFormOf } from "./choices/OfferingQuestions.ts";
 
 /*
     CUSTOMER ENGAGEMENT FOLLOWS THE FOUNDATION (Questions 17, section 3; Questions 2, section 7.4): what Page 1 already says about a Segment proposes its channels, stage by
@@ -33,17 +34,19 @@ export interface ChannelSuggestion {
 
 type Pick = readonly [category: string, name: string];
 
-/** Where customers discover new products (the Segment's `discover`) → a Discover channel. Media, reviews and comparison sites lead to the website, as the
- *  Profiles' online reviews do (COMPARE). */
+/** The one Online Reviews subchannel (I13, owner 2026-12-19 03:20 UTC+2): the review sites it lists are the competitors' that fit (reviewSites.ts). */
+export const REVIEW_SITES: Pick = ["Online Reviews", "Review Sites"];
+
+/** Where customers discover new products (the Segment's `discover`) → a Discover channel. Media, reviews and comparison sites lead to the review sites, as the
+ *  Profiles' online reviews do (COMPARE; I13, 2026-12-19). Events and trade shows make none: the Profiles' events do (I12, owner 2026-12-19 02:00 UTC+2). */
 const DISCOVER: Readonly<Record<string, Pick>> = {
     peers: ["Referral & Affiliates", "Customer Referral"],
-    media: ["Website", "Main Website"],
+    media: REVIEW_SITES,
     communities: ["Community", ""],
     creators: ["Referral & Affiliates", "Influencer / Ambassador"],
     algorithmic: ["Social Media", ""],
     search: ["Website", "Main Website"],
     passing: ["In Person", "Studio / Shop"],
-    events: ["In Person", "Event / Talk"],
     sales: ["In Person", "Sales Visit"],
     partners: ["Referral & Affiliates", "Referral Partner"],
     affiliates: ["Referral & Affiliates", "Affiliate"],
@@ -77,8 +80,8 @@ const EVENTS: Readonly<Record<string, string>> = {
 /** How the Profiles compare options (D1) → an Evaluation channel; the ways to try it first their Samples & Trials subchannel, a catalogue Print & Mail's (owner, 2026-11-16 17:38). */
 const COMPARE: Readonly<Record<string, Pick>> = {
     "your-website": ["Website", "Main Website"],
-    "reviews-and-recommendations-online": ["Website", "Main Website"],
-    "comparison-sites": ["Website", "Main Website"],
+    // (Online reviews and comparison sites, one option since 2026-12-19 (I9): the review sites, I13.)
+    "reviews-and-recommendations-online": REVIEW_SITES,
     "a-free-sample": ["Samples & Trials", "Free Sample"],
     "a-free-trial": ["Samples & Trials", "Free Trial"],
     "a-demo": ["Samples & Trials", "Demo"],
@@ -91,15 +94,16 @@ const COMPARE: Readonly<Record<string, Pick>> = {
     "a-video-call": ["Online / Live", ""]
 };
 
-/** Where the Segment shops (`setting`) → a Purchase channel. */
+/** Where the Segment buys (`setting`, up to three since 2026-12-19, I2) → a Purchase channel. Online, the markets and directly from you are worked out in
+ *  journeySuggestions (an Online Store only where an item is sold; the Profiles' markets; the ways they reach you); other shops are the shops they name. */
 const SETTING: Readonly<Record<string, readonly Pick[]>> = {
-    mobile: [["Website", "Online Store"]],
-    desktop: [["Website", "Online Store"]],
-    store: [["In Person", "Studio / Shop"]],
-    multi: [["Website", "Online Store"], ["In Person", "Studio / Shop"]],
+    own: [["In Person", "Studio / Shop"]],
     // (A marketplace the founder names: Etsy, Amazon and the rest are the Marketplace channel's subchannels.)
     marketplace: [["Marketplace", ""]]
 };
+
+/** "Directly from you" (I2): the ways they reach you that a sale can be made through. */
+const DIRECT_WAYS = ["phone", "text", "messaging", "email", "inperson"];
 
 /** The marketplaces the Segment shops on (Box 4, 7a, `marketplaces`) → that Marketplace subchannel; Other by the name written in. */
 const MARKETPLACES: Readonly<Record<string, string>> = {
@@ -122,6 +126,7 @@ const PAY: Readonly<Record<string, string>> = {
 
 /** How customers receive an Offering (O6) → a Delivery channel. */
 const RECEIVE: Readonly<Record<string, Pick>> = {
+    // (In person: at the customer's place; at yours, Studio / Shop -- worked out in journeySuggestions, I3.)
     auto: ["File Delivery", ""],
     byyou: ["File Delivery", ""],
     live: ["Online / Live", ""],
@@ -231,9 +236,14 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     }
     // (HOW THEY SHARE WHAT THEY BUY (owner, 2026-11-17): posting it publicly, or telling friends and family, makes Customer Referral a way they discover you -- and,
     // through it, the Referrals Customer Source -- and a channel at Support & Follow Up, where the action that asks for it stands; keeping it to themselves, none.)
+    // (At Support & Follow Up only since 2026-12-19 (I8): at Discover it comes from "Friends, family & colleagues".)
     if ((answers.share ?? []).some(id => id === "public" || id === "friends")) {
-        add("discovery", ["Referral & Affiliates", "Customer Referral"], "how they share what they buy", true);
         add("support", ["Referral & Affiliates", "Customer Referral"], "how they share what they buy", true);
+    }
+    // (Feeds, ads and marketplace suggestions: the marketplaces they buy on suggest it too (I12, 2026-12-19).)
+    if ((answers.discover ?? []).includes("algorithmic")) {
+        (answers.marketplaces ?? []).forEach(id => MARKETPLACES[id] && add("discovery", ["Marketplace", MARKETPLACES[id]], "how they discover you", true));
+        segmentWrittenIn(answers, "marketplaces").forEach(name => add("discovery", ["Marketplace", name], "how they discover you", true));
     }
     // (A way of discovering written in under Other: a channel of the Other category, by its name, at Discover; owner, 2026-11-16 16:31.)
     segmentWrittenIn(answers, "discover").forEach(name => add("discovery", ["Other", name], "how they discover you", true));
@@ -251,33 +261,116 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     const first = (entry: ChannelSuggestion) => local && (entry.category === "In Person" || entry.category === "Community") ? 0 : 1;
     out.push(...discover.map((entry, at) => ({ entry, at })).sort((a, b) => first(a.entry) - first(b.entry) || a.at - b.at).map(item => item.entry));
 
-    // EVALUATION: how the Profiles compare options.
+    // WHERE THEY BUY (I2): up to three places, read once for the stages below.
+    const setting = answers.setting ?? [];
+    // (An item is sold where an Offering is a product, or while none is known yet.)
+    const sellsItems = segment.offerings.length === 0 || segment.offerings.some(offering => offering.category === "Physical product" || offering.category === "Digital product");
+    const markets = (): Pick[] => {
+        const named = ids(profiles, "c4").filter(id => id === "market" || id === "fair").map(id => ["In Person", EVENTS[id]] as Pick);
+        return named.length > 0 ? named : [["In Person", "Market / Pop-up"]];
+    };
+
+    // EVALUATION (I1, the channels plan, 2026-12-19): how the Profiles compare options, then the four answers that carry it too -- the places they discover you
+    // while they compare, the help they want before buying, who decides, a class or event to try, and your own shop or the markets where they buy.
+    const compares = ids(profiles, "d1").length > 0 || (answers.path ?? []).includes("researcher");
     ids(profiles, "d1").forEach(id => {
         const rule = COMPARE[id];
         if (rule) {
-            add("evaluation", rule, "how they compare options", rule[0] === "Samples & Trials" || rule[0] === "Print & Mail");
+            add("evaluation", rule, "how they compare options", rule[0] === "Samples & Trials" || rule[0] === "Print & Mail" || rule === REVIEW_SITES);
+        }
+        // (Seeing or trying it in person: at your own shop or studio, or at the markets where they buy.)
+        if (id === "seeing-or-trying-it-in-person") {
+            (setting.includes("markets") && !setting.includes("own") ? markets() : [["In Person", "Studio / Shop"] as Pick]).forEach(pick => add("evaluation", pick, "how they compare options", true));
         }
     });
+    // (The reviews on a marketplace are its own: where they read reviews and buy on one, the marketplace carries Evaluation (I13).)
+    if (ids(profiles, "d1").includes("reviews-and-recommendations-online")) {
+        (answers.marketplaces ?? []).forEach(id => MARKETPLACES[id] && add("evaluation", ["Marketplace", MARKETPLACES[id]], "how they compare options", true));
+    }
+    // (E1: the social media, communities and marketplaces where they discover you, while they compare: there they read what others say.)
+    if (compares) {
+        out.filter(entry => entry.stage === "discovery" && entry.name !== "" && (entry.category === "Social Media" || entry.category === "Community" || entry.category === "Marketplace"))
+            .forEach(entry => add("evaluation", [entry.category, entry.name], "where they discover you", true));
+    }
+    // (E2: the help a Profile wants before buying -- the help pages where they buy online and work it out alone.)
+    const online = setting.includes("online");
+    const business = segmentIsBusiness(segment) || (answers.orgtype ?? []).length > 0 || (answers.authorise ?? []).length > 0;
+    ids(profiles, "d2").forEach(id => {
+        if (id === "alone" && online) {
+            add("evaluation", ["Website", "Help Centre / FAQ"], "the help they want before buying", true);
+        } else if (id === "little" || id === "formal") {
+            // (A little guidance, or a formal proposal: an email.)
+            add("evaluation", ["Email", "Direct Email"], "the help they want before buying", true);
+        } else if (id === "person") {
+            // (A person: a call; a business buyer, a video call.)
+            add("evaluation", business ? ["Online / Live", ""] : ["Phone & Messaging", "Phone Call"], "the help they want before buying", !business);
+        }
+    });
+    // (E3: who decides -- the team tries it first; a manager meets you on a video call; several departments and a formal procurement read a proposal.)
+    const authorise = answers.authorise ?? [];
+    if (authorise.includes("champions")) {
+        segment.offerings.forEach((offering, at) => add("evaluation", ["Samples & Trials", trialOf(offeringIsPhysical(offering, segment, identity), offerings[at].o1?.[0])], "who decides to buy", true, offering.id));
+    }
+    if (authorise.includes("executive")) {
+        add("evaluation", ["Online / Live", ""], "who decides to buy");
+    }
+    if (authorise.includes("multi") || authorise.includes("procurement")) {
+        add("evaluation", ["Email", "Direct Email"], "who decides to buy", true);
+    }
+    // (E4: a class or workshop they go to, to try it.)
+    if (ids(profiles, "c4").includes("workshop")) {
+        add("evaluation", ["In Person", EVENTS.workshop], "your Profiles' events", true);
+    }
+    // (E5: your own shop or studio, and the markets, where they buy: they see it there first.)
+    if (setting.includes("own")) {
+        add("evaluation", ["In Person", "Studio / Shop"], "where they buy");
+    }
+    if (setting.includes("markets")) {
+        markets().forEach(pick => add("evaluation", pick, "where they buy", true));
+    }
 
-    // PURCHASE: where they shop and how they pay.
-    (answers.setting ?? []).forEach(id => (SETTING[id] ?? []).forEach(pick => add("purchase", pick, "where they shop")));
+    // PURCHASE: where they buy and how they pay.
+    (setting).forEach(id => (SETTING[id] ?? []).forEach(pick => add("purchase", pick, "where they buy")));
+    // (Online: an Online Store where an item is sold; for a service, the Main Website (I2).)
+    if (online) {
+        add("purchase", sellsItems ? ["Website", "Online Store"] : ["Website", "Main Website"], "where they buy");
+    }
+    if (setting.includes("markets")) {
+        markets().forEach(pick => add("purchase", pick, "where they buy", true));
+    }
     // (The marketplaces and shops they name: each that very subchannel, made as a platform the Profiles name is; owner, 2026-11-15 16:08.)
     (answers.marketplaces ?? []).forEach(id => MARKETPLACES[id] && add("purchase", ["Marketplace", MARKETPLACES[id]], "the marketplaces they shop on", true));
     segmentWrittenIn(answers, "marketplaces").forEach(name => add("purchase", ["Marketplace", name], "the marketplaces they shop on", true));
     // (Shops that stock the products: a stockist for a people Segment, a wholesale account for a business one; owner, 2026-11-16 16:31.)
     (answers.shops ?? []).forEach(id => SHOPS[id] && add("purchase", id === "stockists" && segmentIsBusiness(segment) ? ["Retail & Wholesale", "Wholesale Account"] : SHOPS[id], "the shops they buy from", true));
-    // (ON A MARKETPLACE, NO DIRECT PAYMENT (owner, 2026-12-14): the marketplace takes the payment, so how they pay makes no channel of the founder's there.)
-    const marketplace = (answers.setting ?? []).includes("marketplace");
-    (marketplace ? [] : answers.pay ?? []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how they pay"));
-    if (!marketplace && (answers.authorise ?? []).includes("procurement")) {
+    // (ON A MARKETPLACE OR IN OTHER SHOPS, NO DIRECT PAYMENT (owner, 2026-12-14; I2): they take the payment, so how they pay makes a channel only where they
+    // buy from you yourself.)
+    const direct = sellsDirectly(answers);
+    (direct ? answers.pay ?? [] : []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how they pay"));
+    if (direct && (answers.authorise ?? []).includes("procurement")) {
         add("purchase", ["Direct Payment", "Invoice"], "how they decide to buy");
     }
 
     // DELIVERY: how they receive each Offering -- each channel serving the Offerings that are received that way (B3).
     // (IN PERSON, WHERE (O10; 1.12, the second batch of the review; owner, 2026-11-18 00:46): at the customer's home or site where they give you access to it, or while
     // nothing is said; at your Studio / Shop where they give you something else.)
-    const inPersonAt = (entry: (typeof offerings)[number]): Pick => (entry.o10 ?? []).length > 0 && !(entry.o10 ?? []).includes("home") ? ["In Person", "Studio / Shop"] : RECEIVE.inperson;
-    offerings.forEach((entry, at) => (entry.o6 ?? []).forEach(id => RECEIVE[id] && add("delivery", id === "inperson" ? inPersonAt(entry) : RECEIVE[id], id === "inperson" && (entry.o10 ?? []).length > 0 ? "what they give you" : "how they receive it", false, idAt(at))));
+    // (I3, 2026-12-19: the customer's place only where they give you access to their home or site, or a place to work there; otherwise your Studio / Shop, and a
+    // class or event the Workshop / Class held there too.)
+    const atTheirs = (entry: (typeof offerings)[number]) => (entry.o10 ?? []).some(id => id === "home" || id === "place");
+    offerings.forEach((entry, at) => (entry.o6 ?? []).forEach(id => {
+        if (id !== "inperson") {
+            RECEIVE[id] && add("delivery", RECEIVE[id], "how they receive it", false, idAt(at));
+            return;
+        }
+        if (atTheirs(entry)) {
+            add("delivery", RECEIVE.inperson, "what they give you", false, idAt(at));
+            return;
+        }
+        add("delivery", ["In Person", "Studio / Shop"], "how they receive it", false, idAt(at));
+        if (offeringFormOf(segment.offerings[at]) === "classes") {
+            add("delivery", ["In Person", EVENTS.workshop], "how they receive it", true, idAt(at));
+        }
+    }));
     // (Named by O20 to O22: each that very subchannel, made as a platform the Profiles name is; owner, 2026-11-15 16:26.)
     (["o20", "o21", "o22"] as const).forEach(key => {
         // (A saved "A download link" suggests File Delivery only until a file service is ticked.)
@@ -338,7 +431,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     // SUPPORT & FOLLOW UP: how they keep in touch after the sale (the Segment's `keep`, O23 on each Offering until 2026-12-17; owner, 2026-11-16 16:31): a newsletter,
     // offers by email and personal messages their Email subchannels; posts on social media the Segment's social platforms at this stage too; Other by the name written,
     // a channel of the Other category.
-    const KEEP: Readonly<Record<string, Pick>> = { newsletter: ["Email", "Newsletter"], offers: ["Email", "Email Campaign"], personal: ["Email", "Direct Email"] };
+    const KEEP: Readonly<Record<string, Pick>> = { newsletter: ["Email", "Newsletter"], offers: ["Email", "Email Campaign"], auto: ["Email", "Automated Email"], personal: ["Email", "Direct Email"] };
     const keep = answers.keep ?? [];
     keep.forEach(id => KEEP[id] && add("support", KEEP[id], "how you keep in touch", true));
     if (keep.includes("social")) {
@@ -346,6 +439,16 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         writtenIn(profiles, "c2").forEach(name => add("support", ["Social Media", name], "how you keep in touch", true));
     }
     segmentWrittenIn(answers, "keep").forEach(name => add("support", ["Other", name], "how you keep in touch", true));
+
+    // DIRECTLY FROM YOU (I2, 2026-12-19): a sale made through the ways they reach you -- a call, a message, an email, in person -- and the website's own page
+    // where the founder has one (the Main Website, or the Booking Page for sessions); never an Online Store for a service.
+    if (setting.includes("direct")) {
+        help.filter(id => DIRECT_WAYS.includes(id)).forEach(id => add("purchase", HELP_REACH[id], "where they buy", HELP_REACH[id][1] !== ""));
+        const site = out.find(entry => entry.category === "Website" && (entry.name === "Booking / Registration Page" || entry.name === "Main Website"));
+        if (site) {
+            add("purchase", ["Website", site.name], "where they buy", true);
+        }
+    }
 
     return out;
 }

@@ -40,6 +40,25 @@ describe("the Review page's items", () => {
         expect(nothingOpen(items)).toBe(true);
     });
 
+    test("a saved answer over its limit stays and is one second look, a name written under Other counting as one (I10, 2026-12-19)", () => {
+        const none = reviewItems({ sessions: load(), titles, organisationName: "Lumen" }).filter(item => /more than/.test(item.text));
+        expect(none).toEqual([]);
+        const sessions = load();
+        const business = sessions[3]!;
+        const page = pageOf(business, AnswerType.BusinessFoundation);
+        const foundation = asBusinessFoundationValue(business.getResponse(page.number));
+        const segment = foundation.segments[0];
+        const help = { ...segment.questions, help: ["email", "social:Instagram", "other"], "help-other": ["Nextdoor", "Houzz messages"] };
+        const profile = { ...segment.profiles[0], questions: { ...segment.profiles[0].questions, d1: ["your-website", "a-free-sample", "a-quote-or-proposal", "a-phone-call"] } };
+        business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, questions: help, profiles: [profile, ...segment.profiles.slice(1)] }, ...foundation.segments.slice(1)] });
+        const over = reviewItems({ sessions, titles, organisationName: "Lumen" }).filter(item => /more than/.test(item.text));
+        expect(over.map(item => item.text)).toEqual([
+            "3. Business System → 1. Foundation: London Homemakers: “Where can customers reach you for help?” has 4, more than 3: keep the main ones.",
+            "3. Business System → 1. Foundation: London Homemakers, The Considered Nester: “How does this person compare options?” has 4, more than 3: keep the main ones."
+        ]);
+        expect(over.every(item => item.group === "second-look")).toBe(true);
+    });
+
     test("a System not started is one item, with the way to it", () => {
         const sessions = load();
         sessions[4] = null;

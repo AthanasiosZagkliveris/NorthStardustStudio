@@ -458,14 +458,14 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     },
     {
         // (Box 4, 3a; owner, 2026-11-16 17:38: asked where adverts are where they discover; each tick its Advertising subchannel at Discover.)
-        id: "advertising", name: "Adverts they see", box: "purchasing", group: "Finding & Choosing", label: "Where do they see adverts?", many: true,
+        id: "advertising", name: "Adverts they see", box: "purchasing", group: "Finding & Choosing", label: "Where do they see adverts?", many: true, max: 2,
         options: [
             { id: "press", label: "Newspapers / magazines" },
             { id: "radio", label: "Radio" },
             { id: "tv", label: "TV" },
             { id: "outdoor", label: "Billboards / outdoor" }, { id: "journals", label: "Journals / trade magazines" }
         ],
-        info: ["The adverts that reach them: each becomes a channel on Foundation & Engagement."]
+        info: ["The adverts that reach them: each becomes a channel on Foundation & Engagement.", "Choose up to two."]
     },
     {
         id: "path", name: "Deciding to buy", box: "purchasing", group: "Finding & Choosing", label: "How do your customers usually decide to buy?", many: false,
@@ -492,20 +492,28 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         info: ["Select all that apply."]
     },
     {
-        id: "setting", name: "Where they shop", box: "purchasing", group: "Buying & Paying", label: "Where do your customers usually shop?", many: false,
+        // (WHERE THEY BUY, UP TO THREE (owner, 2026-12-19 01:38 UTC+2, the channels plan I2): online, your own shop or studio, other shops, markets and fairs, a
+        // marketplace, or directly from you. The devices they buy on are the Profiles' (C1); "Both online & in shops" goes, as up to three are ticked. A saved
+        // single answer reads as its ticks: asSegmentAnswers.)
+        id: "setting", name: "Where they buy", box: "purchasing", group: "Buying & Paying", label: "Where do your customers buy?", many: true, max: 3,
         options: [
-            { id: "mobile", label: "Online, on a phone" },
-            { id: "desktop", label: "Online, on a computer" },
-            { id: "store", label: "In a shop" },
-            { id: "multi", label: "Both online & in shops" },
-            { id: "marketplace", label: "On a marketplace, such as Etsy or Amazon" }
+            { id: "online", label: "Online" },
+            { id: "own", label: "Your own shop or studio" },
+            { id: "shops", label: "Other shops or sellers" },
+            { id: "markets", label: "Markets, fairs & events" },
+            { id: "marketplace", label: "On a marketplace, such as Etsy or Amazon" },
+            { id: "direct", label: "Directly from you (by phone, message, email or in person)" }
         ],
-        info: ["Where most of their purchases start and finish. Choose Both online & in shops when they mix the two about equally.", "A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay."]
+        info: [
+            "Where most of their purchases happen. The devices they buy on are asked on each Profile.",
+            "A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay.",
+            "Choose up to three."
+        ]
     },
     // WHICH MARKETPLACES AND WHICH SHOPS (owner, 2026-11-15 16:08: "skip the + add, by shaping the channels to previous sections"): the follow-ups of Where do your
     // customers usually shop?, each tick the subchannel of that name on Customer Engagement (JourneySuggestions.ts).
     {
-        id: "marketplaces", name: "Marketplaces", box: "purchasing", group: "Buying & Paying", label: "Which marketplaces do your customers shop on?", many: true,
+        id: "marketplaces", name: "Marketplaces", box: "purchasing", group: "Buying & Paying", label: "Which marketplaces do your customers shop on?", many: true, max: 2,
         options: [
             { id: "etsy", label: "Etsy" },
             { id: "amazon", label: "Amazon" },
@@ -518,18 +526,18 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "other", label: "Other" }
         ],
         other: true,
-        info: ["The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees.", "Tick Other to write another."]
+        info: ["The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees.", "Tick Other to write another.", "Choose up to two. A name written under Other counts as one."]
     },
     {
-        id: "shops", name: "Shops and sellers", box: "purchasing", group: "Buying & Paying", label: "Which shops or sellers do they buy from?", many: true,
+        id: "shops", name: "Shops and sellers", box: "purchasing", group: "Buying & Paying", label: "Which shops or sellers do they buy from?", many: true, max: 2,
         options: [
-            { id: "own", label: "Your own shop or studio" },
+            // ("Your own shop or studio" moved to where they buy (I2, 2026-12-19); a saved one reads there: asSegmentAnswers.)
             { id: "stockists", label: "Shops that stock your products" },
             { id: "concession", label: "A space inside another shop" },
             { id: "distributors", label: "Distributors or wholesalers" },
             { id: "resellers", label: "Resellers, online or in shops" }
         ],
-        info: ["The shops where they buy what you sell: each becomes a channel on Foundation & Engagement.", "A space inside another shop is a concession or shop-in-shop."]
+        info: ["The shops where they buy what you sell: each becomes a channel on Foundation & Engagement.", "A space inside another shop is a concession or shop-in-shop.", "Choose up to two."]
     },
     {
         id: "pay", name: "Payments taken", box: "purchasing", group: "Buying & Paying", label: "How do you take payments?", many: true,
@@ -547,7 +555,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             "Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.",
             "Cash is still about one payment in ten in the UK (UK Finance, 2024).",
             "Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.",
-            "Choosing a phone as where they buy starts Digital wallets here; change it freely.",
+            "Choosing Online as where they buy starts Digital wallets here; change it freely.",
             "Select all that apply."
         ]
     },
@@ -649,14 +657,14 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     // ordered from the direct ways to the ways they help themselves, each tick a channel at Support & Follow Up (JourneySuggestions.ts); the options tailored by
     // segmentOptions. It replaces each Offering's help after the sale (O7).)
     {
-        id: "help", name: "Help reached by", box: "support", label: "Where can customers reach you for help?", many: true, other: true,
+        id: "help", name: "Help reached by", box: "support", label: "Where can customers reach you for help?", many: true, other: true, max: 3,
         options: [
             { id: "phone", label: "Phone call" }, { id: "text", label: "Text / SMS" }, { id: "messaging", label: "Messaging apps (WhatsApp, Viber or Telegram)" }, { id: "email", label: "Email" },
             { id: "social", label: "Messages on social media" }, { id: "community", label: "Your community" },
             { id: "livechat", label: "Live chat (a chat window on your website)" }, { id: "contact", label: "Contact form" }, { id: "faq", label: "Help centre / FAQ (pages they read to help themselves)" },
             { id: "marketplace", label: "Marketplace messages" }, { id: "video", label: "Video call" }, { id: "inperson", label: "In person" }, { id: "other", label: "Other" }
         ],
-        info: ["Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement.", "Tick Other to write another."]
+        info: ["Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement.", "Tick Other to write another.", "Choose up to three. A name written under Other counts as one."]
     },
     // (O16 and O23, moved from each Offering: asked once, after the ways to reach you, as the promise is about them.)
     {
@@ -665,12 +673,12 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         info: ["How soon your customers hear back, on every way to reach you above."]
     },
     {
-        id: "keep", name: "Keeping in touch", box: "support", label: "How do you keep in touch after the sale?", many: true, other: true,
+        id: "keep", name: "Keeping in touch", box: "support", label: "How do you keep in touch after the sale?", many: true, other: true, max: 2,
         options: [
-            { id: "newsletter", label: "A newsletter" }, { id: "offers", label: "Offers & launches by email" }, { id: "social", label: "Posts on social media" },
+            { id: "newsletter", label: "A newsletter" }, { id: "offers", label: "Offers & launches by email" }, { id: "auto", label: "Automatic emails (a thank-you, a reminder, a review request)" }, { id: "social", label: "Posts on social media" },
             { id: "personal", label: "Personal messages" }, { id: "none", label: "Only when they get in touch" }, { id: "other", label: "Other" }
         ],
-        info: ["How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.", "Only when they get in touch stands alone: ticking it clears the others.", "Tick Other to write another."]
+        info: ["How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.", "Only when they get in touch stands alone: ticking it clears the others.", "Tick Other to write another.", "Choose up to two. A name written under Other counts as one."]
     }
 
 ];
@@ -739,11 +747,35 @@ function has(answers: SegmentAnswers, id: string, option: string): boolean {
  * share what they like (Box 4, 4). Shown from Launching; a saved answer is kept while they are held back (segmentSettle), never removed.
  */
 // (And how fast you reply and how you keep in touch (the Segment's Support & Communication), held back as O16 and O23 were on each Offering.)
-const SEGMENT_HELD_WHILE_PLANNING: readonly string[] = ["workenv", "workincome", "share", "reply", "keep"];
+// (How you keep in touch is asked while Planning too: I4, the channels plan, 2026-12-19.)
+const SEGMENT_HELD_WHILE_PLANNING: readonly string[] = ["workenv", "workincome", "share", "reply"];
 
 /** Whether a question is held back by the stage alone: it would be asked from Launching, with the same answers. */
 export function segmentHeldBack(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext): boolean {
     return SEGMENT_HELD_WHILE_PLANNING.includes(question.id) && onlyPlanning(context.stage) && segmentQuestionAsked(question, answers, { ...context, stage: "launch" });
+}
+
+/** WHERE THEY PAY YOU YOURSELF (I2, 2026-12-19): online, in your own shop or studio, at markets and fairs, or directly from you; or nothing said yet. A
+ *  marketplace or another shop takes the payment itself. */
+export function sellsDirectly(answers: SegmentAnswers): boolean {
+    const setting = answers.setting ?? [];
+    return setting.length === 0 || setting.some(id => id === "online" || id === "own" || id === "markets" || id === "direct");
+}
+
+/**
+ * HOW MANY OF A LIMIT ARE USED (I10, the channels plan, 2026-12-19): the ticks, where each name written under Other counts as one (Other with no name yet
+ * counts as one). The tick boxes lock at the limit; the Review lists a saved answer over it (limitsPassed).
+ */
+export function ticksUsed(answers: Readonly<Record<string, readonly string[] | undefined>>, id: string): number {
+    const chosen = answers[id] ?? [];
+    const names = chosen.includes("other") ? Math.max(1, writtenInNames(answers[id + "-other"] as string[] | undefined).length) : 0;
+    return chosen.filter(entry => entry !== "other").length + names;
+}
+
+/** Whether they buy online only (I2): no Cash then. */
+function buysOnlineOnly(answers: SegmentAnswers): boolean {
+    const setting = answers.setting ?? [];
+    return setting.includes("online") && setting.every(id => id === "online" || id === "marketplace");
 }
 
 /** Whether a question is asked of a Segment, given its answers so far. */
@@ -786,13 +818,11 @@ export function segmentQuestionAsked(question: SegmentQuestion, answers: Segment
         case "advertising":
             return has(answers, "discover", "adverts");
         case "shops":
-            return has(answers, "setting", "store") || has(answers, "setting", "multi");
+            return has(answers, "setting", "shops");
         case "pay":
-            // (YOUR CHOICE, NOT THE MARKETPLACE'S (owner, 2026-12-14 09:25 UTC+2): on a marketplace the marketplace sets how they pay, so it is not asked there.)
-            // (ONLY WHERE YOU SELL TO THEM YOURSELF (2026-12-14, the conflicts found after the removal): in a shop, the shops they buy from must include your own;
-            // where they buy only from stockists, a concession, distributors or resellers, those shops take the payment.)
-            return !has(answers, "setting", "marketplace")
-                && !(has(answers, "setting", "store") && (answers.shops ?? []).length > 0 && !has(answers, "shops", "own"));
+            // (YOUR CHOICE, NOT THE MARKETPLACE'S (owner, 2026-12-14 09:25 UTC+2): on a marketplace the marketplace sets how they pay; in other shops the shop takes
+            // the payment. So it is asked only where they buy from you yourself: online, in your own shop, at markets or directly, or while nothing is said.)
+            return sellsDirectly(answers);
         case "u-age": case "u-outcome":
             return context.endsUser;
         case "u-comfort":
@@ -902,8 +932,8 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)
             return question.options.filter(option => keep(option, option.id !== "journals" || has(answers, "education", "postgraduate") || (context.frame === "business" && (answers.industry ?? []).length > 0)));
         case "pay": {
-            // (Online, no Cash; owner, 2026-12-14.)
-            const online = has(answers, "setting", "mobile") || has(answers, "setting", "desktop");
+            // (Online only, no Cash; owner, 2026-12-14; I2, 2026-12-19.)
+            const online = buysOnlineOnly(answers);
             return question.options.filter(option => keep(option,
                 !(option.id === "bnpl" && has(answers, "age", "minor"))
                 && !(option.id === "invoicepo" && context.frame === "people")
@@ -913,14 +943,14 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // (TAILORED (owner, 2026-12-17: "Could these support channels filtered so to offer them as tailored options?"): a phone, texts, messaging apps, email and Other
             // always; messages on social media and the community where the Profiles name one; live chat, a contact form and a help centre where they buy online;
             // marketplace messages where they buy on one; a video call for a live online session or a business buyer; in person for a shop, a session or a collection.)
-            const online = ["mobile", "desktop", "multi"].some(id => has(answers, "setting", id));
+            const online = has(answers, "setting", "online");
             const reach = context.help;
             const fits: Readonly<Record<string, boolean>> = {
                 social: !reach || reach.social, community: !reach || reach.community,
                 livechat: !reach || online, contact: !reach || online, faq: !reach || online,
                 marketplace: !reach || has(answers, "setting", "marketplace"),
                 video: !reach || reach.video || context.frame === "business",
-                inperson: !reach || reach.inperson || has(answers, "setting", "store") || has(answers, "setting", "multi")
+                inperson: !reach || reach.inperson || has(answers, "setting", "own") || has(answers, "setting", "markets")
             };
             // (EACH PLACE ITS OWN TICK (owner's plan, 2026-12-17: "Messages on [each named social platform] · [each named community] · Marketplace messages on
             // [each marketplace]"): where the places are named, the generic tick gives way to one a place; a tick saved on a place no longer named stays shown.)
@@ -984,7 +1014,7 @@ export function segmentWho(label: string, box: SegmentBox, context: SegmentConte
  * where a question was never answered (no key saved), its start from the answers it follows, worked out each time --
  * - Who decides to buy (Box 4, 9) from the kind and size of organisation (Box 3, 1 and 2): a public body or a large organisation, Formal procurement; a
  *   micro or self-employed one, One person decides (2026-11-09);
- * - How they pay: Digital wallets where they buy on a phone (owner, 2026-11-01);
+ * - How they pay: Digital wallets where they buy online (owner, 2026-11-01; online since I2, 2026-12-19);
  * - Are your customers working? from the age term: Established, Peak and Mature working; Minors, Active retirees and the Dependent not, with Why not
  *   working? Student for minors and Retired for the others. Young adults start nothing (owner, 2026-11-09: most of them work, BLS 67.5% of 20 to 24
  *   year-olds employed).
@@ -1002,8 +1032,9 @@ export function segmentAnswerStarts(saved: SegmentAnswers, shown: SegmentAnswers
     // (And Invoice or purchase order where a manager signs off or a formal procurement decides: 2.8, the second batch of the review; owner, 2026-11-18 00:46.)
     const decides = starts.authorise ?? shown.authorise ?? [];
     const invoiced = decides.includes("procurement") || decides.includes("executive");
-    if (!("pay" in saved) && (has(shown, "setting", "mobile") || invoiced)) {
-        starts.pay = [...(has(shown, "setting", "mobile") ? ["wallet"] : []), ...(invoiced ? ["invoicepo"] : [])];
+    // (Digital wallets where they buy online, which starts each Profile's Smartphone: I2, 2026-12-19.)
+    if (!("pay" in saved) && (has(shown, "setting", "online") || invoiced)) {
+        starts.pay = [...(has(shown, "setting", "online") ? ["wallet"] : []), ...(invoiced ? ["invoicepo"] : [])];
     }
     const age = (shown.age ?? [])[0];
     if (!("work" in saved) && age) {
@@ -1027,7 +1058,8 @@ export function segmentAnswerStarts(saved: SegmentAnswers, shown: SegmentAnswers
 export function withoutCopiedStarts(saved: SegmentAnswers): SegmentAnswers {
     const without: SegmentAnswers = { ...saved };
     const bare = Object.fromEntries(Object.entries(saved).filter(([key]) => !["authorise", "pay", "work", "work2"].includes(key)));
-    const starts = segmentAnswerStarts(bare, saved);
+    // (Read as today's answers first, so an old "On a phone" still starts its wallet: I2, 2026-12-19.)
+    const starts = segmentAnswerStarts(bare, asSegmentAnswers(saved));
     for (const key of ["authorise", "pay", "work", "work2"] as const) {
         if (starts[key] && saved[key] && JSON.stringify([...saved[key]!].sort()) === JSON.stringify([...starts[key]!].sort())) {
             delete without[key];
@@ -1193,6 +1225,20 @@ export function asSegmentAnswers(source: unknown): SegmentAnswers {
     // How they pay, saved before the split (owner, 2026-11-15 16:26): "Invoice, bank transfer or purchase order" is both of its parts now.
     if (Array.isArray(migrated.pay) && (migrated.pay as unknown[]).includes("invoice")) {
         migrated.pay = [...new Set((migrated.pay as unknown[]).flatMap(id => id === "invoice" ? ["invoicepo", "transfer"] : [id]))];
+    }
+
+    // WHERE THEY BUY, SAVED AS ONE PLACE (I2, 2026-12-19): on a phone or a computer is Online; in a shop is your own shop where the shops they bought from
+    // held it, and other shops where they held others; both online and in shops is both. "Your own shop or studio" leaves the shops for where they buy.
+    if (Array.isArray(migrated.setting) && (migrated.setting as unknown[]).some(id => id === "mobile" || id === "desktop" || id === "store" || id === "multi")) {
+        const shops = Array.isArray(migrated.shops) ? (migrated.shops as unknown[]) : [];
+        const inShops = [...(shops.length === 0 || shops.includes("own") ? ["own"] : []), ...(shops.some(id => id !== "own") ? ["shops"] : [])];
+        migrated.setting = [...new Set((migrated.setting as unknown[]).flatMap(id => id === "mobile" || id === "desktop" ? ["online"] : id === "store" ? inShops : id === "multi" ? ["online", ...inShops] : [id]))];
+    }
+    if (Array.isArray(migrated.shops) && (migrated.shops as unknown[]).includes("own")) {
+        migrated.shops = (migrated.shops as unknown[]).filter(id => id !== "own");
+        if (Array.isArray(migrated.setting) && !(migrated.setting as unknown[]).includes("own")) {
+            migrated.setting = [...(migrated.setting as unknown[]), "own"];
+        }
     }
 
     // OPTIONS MERGED (owner, 2026-11-17): the education levels, and the ways of sharing, saved before.

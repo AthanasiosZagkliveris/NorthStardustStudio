@@ -32,22 +32,25 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         const list = journeySuggestions(quill.foundation.segments[0]);
         // Discover: peers and online communities (how they discover you), LinkedIn (C2), Slack (C3).
         expect(named(list, "discovery")).toEqual(["Referral & Affiliates › Customer Referral", "Community", "Referral & Affiliates › Referral Partner", "Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities"]);
-        // Evaluation: a demo (D1; project work can be shown, 2026-11-16), their website, a meeting or call, a quote or proposal.
-        expect(named(list, "evaluation")).toEqual(["Samples & Trials › Demo", "Website › Main Website", "Online / Live", "Email › Direct Email", "Website › Contact Page"]);
-        // Purchase: they shop online on a computer; they pay by invoice.
-        expect(named(list, "purchase")).toEqual(["Website › Online Store", "Direct Payment › Invoice", "Direct Payment › Bank Transfer"]);
+        // Evaluation: a demo (D1; project work can be shown, 2026-11-16), the review sites (I13), a quote or proposal; LinkedIn and the communities where they
+        // discover you while they compare (E1); a video call for the manager who wants a person, and who signs off (E2, E3); the help pages for the founder who
+        // works it out alone (E2, as they buy online).
+        expect(named(list, "evaluation")).toEqual(["Samples & Trials › Demo", "Online Reviews › Review Sites", "Email › Direct Email", "Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities", "Online / Live", "Website › Help Centre / FAQ", "Website › Contact Page"]);
+        // Purchase: online, a service, so the Main Website, not an Online Store (I2); they pay by invoice; directly from you, by email (I2).
+        expect(named(list, "purchase")).toEqual(["Website › Main Website", "Direct Payment › Invoice", "Direct Payment › Bank Transfer", "Email › Direct Email", "Website › Main Website"].filter((entry, at, all) => all.indexOf(entry) === at));
         // Delivery: sent by you online, ongoing online access (O6).
         expect(named(list, "delivery")).toEqual(["File Delivery", "Website", "File Delivery › Email Attachment", "File Delivery › Client Portal"]);
         // Support: where they reach you for help, the Segment's Support & Communication (owner, 2026-12-17): an email and a video call; the help wanted before
-        // buying (D2) makes relationship types only (owner, 2026-11-13 16:50). (How they keep in touch is not asked while Planning.)
-        expect(named(list, "support")).toEqual(["Email › Direct Email", "Online / Live"]);
+        // buying (D2) carries Evaluation (I1, 2026-12-19); keeping in touch, asked from the start (I4), a newsletter and personal messages.
+        expect(named(list, "support")).toEqual(["Email › Direct Email", "Online / Live", "Email › Newsletter"]);
         list.forEach(entry => expect(entry.source.length).toBeGreaterThan(0));
     });
 
     test("Lumen & Loom's London Homemakers: social media and events from the Profiles; card and wallet from how they pay", () => {
         const list = journeySuggestions(lumen.foundation.segments[0]);
         expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "In Person › Trade Fair / Exhibition"]));
-        expect(named(list, "purchase")).toEqual(["Website › Online Store", "Direct Payment › Card", "Direct Payment › Payment Link", "Website › Booking / Registration Page"]);
+        // Purchase (I2): its own studio, online (an Online Store, as the throws are items), the fair from its Profiles' events; card and wallet; the workshops booked.
+        expect(named(list, "purchase")).toEqual(["In Person › Studio / Shop", "Website › Online Store", "In Person › Trade Fair / Exhibition", "Direct Payment › Card", "Direct Payment › Payment Link", "Website › Booking / Registration Page"]);
         // A physical item: shipped (Physical Delivery); compared by what other people recommend (D1).
         expect(named(list, "delivery")).toContain("Physical Delivery");
         expect(named(list, "evaluation")).toEqual(expect.arrayContaining(["Referral & Affiliates › Customer Referral"]));
@@ -73,17 +76,20 @@ describe("the channels the Foundation suggests, stage by stage", () => {
     });
 
     test("a Segment in one city meets its customers in person first", () => {
-        const segment = quill.foundation.segments[0];
+        const segment = lumen.foundation.segments[0];
+        // (Events come from the Profiles' events only (I12): the fair they go to.)
         const local = { ...segment, questions: { ...segment.questions, reach: ["city"], discover: ["peers", "events"] } };
-        expect(named(journeySuggestions(local), "discovery")[0]).toBe("In Person › Event / Talk");
+        expect(named(journeySuggestions(local), "discovery")[0]).toBe("In Person › Trade Fair / Exhibition");
+        const unnamed = { ...local, profiles: [] };
+        expect(named(journeySuggestions(unnamed), "discovery")).not.toContain("In Person › Event / Talk");
     });
 
-    test("Buy Now, Pay Later at the payment link, media and reviews at the website, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50)", () => {
+    test("Buy Now, Pay Later at the payment link, media and reviews at the review sites, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50; I13)", () => {
         const segment = quill.foundation.segments[0];
-        const bare = { ...segment, profiles: [], offerings: [], questions: { ...segment.questions, pay: ["bnpl"], discover: ["media"], setting: ["marketplace"], authorise: [], help: [] } };
+        const bare = { ...segment, profiles: [], offerings: [], questions: { ...segment.questions, pay: ["bnpl"], discover: ["media"], setting: ["marketplace"], authorise: [], help: [], keep: [] } };
         // (On a marketplace the marketplace takes the payment: no Direct Payment channel; owner, 2026-12-14.)
-        expect(journeySuggestions(bare).map(entry => entry.stage + " " + entry.category + " › " + entry.name)).toEqual(["discovery Website › Main Website", "purchase Marketplace › ", "evaluation Website › Contact Page"]);
-        const online = { ...bare, questions: { ...bare.questions, setting: ["desktop"] } };
+        expect(journeySuggestions(bare).map(entry => entry.stage + " " + entry.category + " › " + entry.name)).toEqual(["discovery Online Reviews › Review Sites", "purchase Marketplace › "]);
+        const online = { ...bare, questions: { ...bare.questions, setting: ["online", "marketplace"] } };
         expect(named(journeySuggestions(online), "purchase")).toContain("Direct Payment › Payment Link");
     });
 
@@ -239,8 +245,8 @@ describe("the marketplaces and shops a Segment names (owner, 2026-11-15 16:26)",
         const base = asBusinessFoundationValue(undefined).segments[0];
         const market = { ...base, id: "m", profiles: [], offerings: [], questions: { setting: ["marketplace"], marketplaces: ["etsy", "noths", "other"], "marketplaces-other": ["Vinted"] } } as never;
         expect(named(journeySuggestions(market), "purchase")).toEqual(["Marketplace", "Marketplace › Etsy", "Marketplace › Not On The High Street", "Marketplace › Vinted"]);
-        const shops = { ...base, id: "s", profiles: [], offerings: [], questions: { setting: ["multi"], shops: ["own", "stockists", "concession", "distributors"] } } as never;
-        expect(named(journeySuggestions(shops), "purchase")).toEqual(["Website › Online Store", "In Person › Studio / Shop", "Retail & Wholesale › Retail Stockist", "Retail & Wholesale › Concession / Shop-in-shop", "Retail & Wholesale › Distributor"]);
+        const shops = { ...base, id: "s", profiles: [], offerings: [], questions: { setting: ["online", "own", "shops"], shops: ["stockists", "concession", "distributors"] } } as never;
+        expect(named(journeySuggestions(shops), "purchase")).toEqual(["In Person › Studio / Shop", "Website › Online Store", "Retail & Wholesale › Retail Stockist", "Retail & Wholesale › Concession / Shop-in-shop", "Retail & Wholesale › Distributor", "Direct Payment › Payment Link"]);
     });
 });
 
@@ -394,12 +400,14 @@ describe("1.12: O10 says where an in-person Offering is given", () => {
         segments: [{ id: "s", name: "Makers", questions, profiles: [{ id: "p", name: "A", questions: profile }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
     }).segments[0];
 
-    it("makes Customer Location where they give access to their home or site, Studio / Shop where they give something else", () => {
-        const at = (o10?: string[]) => journeySuggestions(segmentOf([{ id: "fit", category: "Service", questions: { o1: ["inperson"], o6: ["inperson"], ...(o10 ? { o10 } : {}) } }]), people)
+    it("makes Customer Location only at the customer's place, Studio / Shop otherwise, and a Workshop / Class for a class (I3, 2026-12-19)", () => {
+        const at = (o10?: string[], o1: string[] = []) => journeySuggestions(segmentOf([{ id: "fit", category: "Service", questions: { o1, o6: ["inperson"], ...(o10 ? { o10 } : {}) } }]), people)
             .filter(entry => entry.stage === "delivery" && entry.category === "In Person").map(entry => entry.name);
-        expect(at(["home"])).toContain("Customer Location");
-        expect(at(["brief"])).toContain("Studio / Shop");
-        expect(at()).toContain("Customer Location");
+        expect(at(["home"])).toEqual(["Customer Location"]);
+        expect(at(["place"])).toEqual(["Customer Location"]);
+        expect(at(["brief"])).toEqual(["Studio / Shop"]);
+        expect(at()).toEqual(["Studio / Shop"]);
+        expect(at([], ["classes"])).toEqual(["Studio / Shop", "Workshop / Class"]);
     });
 });
 

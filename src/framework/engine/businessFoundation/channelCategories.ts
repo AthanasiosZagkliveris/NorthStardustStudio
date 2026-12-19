@@ -138,6 +138,18 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         otherDescription: "Another marketplace."
     },
     {
+        // (ONE SUBCHANNEL FOR EVERY REVIEW SITE (owner, 2026-12-19 03:20 UTC+2, I13): its card lists Google and the review sites the competitors were ticked on
+        // that fit this founder's Offerings and channels (reviewSites.ts), where the founder can open an account on any of them.)
+        id: "online-reviews",
+        label: "Online Reviews",
+        description: "The review sites where customers read and write reviews of businesses like yours.",
+        stages: ["discovery", "evaluation", "support"],
+        channels: [
+            { label: "Review Sites", description: "Google and the review sites your competitors are reviewed on, where you can open an account." }
+        ],
+        otherDescription: "Another review site."
+    },
+    {
         id: "in-person",
         label: "In Person",
         description: "Physical locations, meetings, events or activities where you interact directly with customers.",

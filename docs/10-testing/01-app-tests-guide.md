@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,747 tests in 271 files.**
+**2,752 tests in 272 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,145 | 119 |
-| [Business rules](#business-rules-every-test) | 1,112 | 96 |
+| [Business rules](#business-rules-every-test) | 1,117 | 97 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2046,9 +2046,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-96 files, 1,112 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+97 files, 1,117 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (43 files, 500 tests)
+### src/framework/engine/ (44 files, 504 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2513,7 +2513,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom's London Homemakers: social media and events from the Profiles; card and wallet from how they pay
   - where they reach you for help and how you keep in touch, once for the Segment, at Support & Follow Up (owner, 2026-12-17)
   - a Segment in one city meets its customers in person first
-  - Buy Now, Pay Later at the payment link, media and reviews at the website, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50)
+  - Buy Now, Pay Later at the payment link, media and reviews at the review sites, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50; I13)
   - a suggestion is met once the channel exists: the same subchannel, or any channel of a category suggested alone
 - **the Demand rows the Foundation proposes** (2)
   - one row for each Discover channel serving the Offering that no source of it names yet, by the channel's category
@@ -2548,7 +2548,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **one source of a kind** (1)
   - a saved source of a kind takes the kind's channels, its figures kept; two saved of a kind stay apart and none is made
 - **1.12: O10 says where an in-person Offering is given** (1)
-  - makes Customer Location where they give access to their home or site, Studio / Shop where they give something else
+  - makes Customer Location only at the customer's place, Studio / Shop otherwise, and a Workshop / Class for a class (I3, 2026-12-19)
 - **B3: a channel the answers make serves the Offerings whose answers made it** (1)
   - serves the Offerings received that way, and every Offering where the Segment's own answer made it
 - **3.2: Visitors from where they buy** (1)
@@ -2763,12 +2763,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - DV5's Constraints text is still read as what can hold up delivery
   - a stray key on a revenue stream (never saved as RV2) is ignored
 
-#### ReviewItems.test.ts (19)
+#### ReviewItems.test.ts (20)
 
-- **the Review page's items** (15)
+- **the Review page's items** (16)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
+  - a saved answer over its limit stays and is one second look, a name written under Other counting as one (I10, 2026-12-19)
   - a System not started is one item, with the way to it
   - a card with information missing is one item, naming the card and what it lacks
   - an empty Mission is said where it is drawn, Purpose, and keeps its saved key in Definition (Questions 9)
@@ -2787,6 +2788,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **what the Positioning tile still lacks (the Review's open item)** (2)
   - says every question of an empty tile, the audience and the category only once a relationship is chosen
   - asks the audience and the category of each relationship chosen, and nothing of a complete tile
+
+#### reviewSites.test.ts (3)
+
+- **the review sites the Online Reviews card lists** (3)
+  - puts Google first, always, and says it lists only a business that meets its customers in person
+  - adds the competitors' sites only where they fit the founder's Offerings and channels, to avoid mistakes
+  - follows the names written under the competitors' Other, once each
 
 #### Search.test.ts (7)
 
@@ -3063,7 +3071,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 174 tests)
+### src/framework/engine/choices/ (8 files, 175 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3235,9 +3243,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (47)
+#### SegmentQuestions.test.ts (48)
 
-- **the Segment's questions** (25)
+- **the Segment's questions** (26)
   - gives every question unique option ids and every industry a sector
   - asks a people buyer Boxes 1 and the B2C habits, and a business buyer Box 3 and the decision
   - skips the size of a self-employed organisation and asks one industry under its sector's heading, the sector its record
@@ -3251,7 +3259,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts the work situation from the age term, and leaves a chosen one alone
   - asks the non-working situation only when the person is not working
   - asks the working environment, schedule and income structure of someone who is working
-  - starts the way of paying from where they buy: Digital wallets on a phone, and leaves a chosen way alone
+  - starts the way of paying from where they buy: Digital wallets online, and leaves a chosen way alone
+  - reads an older saved Where do your customers usually shop? as where they buy (I2, 2026-12-19)
   - reads an older saved work situation as working or not, and the situation
   - reads the options merged on 2026-11-17: four education levels, three ways of sharing
   - reads a saved answer: known questions and options only, one id for a radio
@@ -3276,7 +3285,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - does not ask where they work, how they are paid or how they share while Planning (an empty stage too), and asks them from Launching
   - keeps a saved answer through a stage change back and forth
 - **the follow-ups of Where do your customers usually shop?** (2)
-  - asks Which marketplaces on a marketplace, Which shops in a shop or both, and neither online
+  - asks Which marketplaces on a marketplace, Which shops in other shops, and neither online or in your own shop
   - keeps the marketplace written in under Other while Other is ticked, and reads it back as saved
 - **an Other's list (owner, 2026-11-16 14:24)** (1)
   - shows one empty row to type in, keeps the rows as typed, and reads an old text once by its commas
@@ -3288,11 +3297,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks no payment service any more: its fees are an expense card on the sales place (owner, 2026-12-14)
 - **how you take payments: your choice, not asked on a marketplace (owner, 2026-12-14)** (3)
   - is not asked where they shop on a marketplace, which sets how they pay
-  - is asked in a shop only where they buy from your own shop
-  - offers no Cash online, and every way in a shop
+  - is asked only where they buy from you yourself: online, in your own shop, at markets or directly (I2, 2026-12-19)
+  - offers no Cash online only, and every way in your own shop
 - **the Segment's Support & Communication** (5)
   - asks where they reach you for help, how fast you reply and how you keep in touch, in its own box, outside the Description
-  - holds back the reply time and keeping in touch while Planning, as O16 and O23 were
+  - holds back the reply time while Planning, as O16 was; keeping in touch is asked from the start (I4, 2026-12-19)
   - always offers a phone, texts, messaging apps, email and Other; the rest where the Segment's answers fit them
   - gives each named social platform, community and marketplace its own tick, and prints it (owner's plan, 2026-12-17)
   - lets Only when they get in touch stand alone

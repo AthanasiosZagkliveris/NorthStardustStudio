@@ -338,7 +338,7 @@ What the Segment cannot say: which social media, which communities, which events
 
 ### C2. Which social media does this person use?
 
-- **Control:** ticks, as many as apply.
+- **Control:** ticks, up to three (I10, 2026-12-19); a name written under Other counts as one.
 - **Asked when:** unless the Segment's online comfort is rated 1, Uneasy (Questions 12; built 2026-11-04).
 - **Options:** the social media channels the app already lists; Other opens a text box under the options, where the App User writes their own, and its words are kept as the answer. (Not built: the ones related to the Segment's ways of discovering ideas, creators, communities and algorithmic discovery, would come first.)
   - Instagram
@@ -352,6 +352,7 @@ What the Segment cannot say: which social media, which communities, which events
 - **The "i" says:**
   - The platforms they actually use, if any.
   - Tick Other to write another.
+  - Choose up to three. A name written under Other counts as one.
 - **Other, written in:** a numbered list, one name a row (owner, 2026-11-15 16:43; the same for C3 and C4); each name is its own subchannel on Customer Engagement (Questions 17).
 - **Ordered (2026-11-17):** for a business Segment or a Postgraduate one, LinkedIn first; for customers under 25 (Minors or Young adults), TikTok and Instagram first; for School or College or vocational, Instagram and TikTok first; never locked.
 - **Connections:**
@@ -360,7 +361,7 @@ What the Segment cannot say: which social media, which communities, which events
 
 ### C3. Which communities does this person belong to?
 
-- **Control:** ticks, as many as apply.
+- **Control:** ticks, up to two (I10, 2026-12-19); a name written under Other counts as one.
 - **Asked when:** the Segment's ways of discovering ideas include niche online communities or forums.
 - **Options:** the community channels the app already lists; Other opens a text box under the options, where the App User writes their own, and its words are kept as the answer:
   - Facebook Group
@@ -372,13 +373,14 @@ What the Segment cannot say: which social media, which communities, which events
 - **The "i" says:**
   - Where they ask, read and recommend.
   - Write the names of the groups in the note.
+  - Choose up to two. A name written under Other counts as one.
 - **Connections:**
   - *Comes from:* the Segment's discovery ways.
   - *Read by (built):* each community its Community subchannel at Discover, a name written under Other its own (Questions 17); the relationship types (`autoRelationshipTypes`); the Competitors' reach openings (K10, Questions 14). *Not built yet:* the Profile's hubs. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
 ### C4. Which events does this person attend?
 
-- **Control:** ticks, as many as apply.
+- **Control:** ticks, up to two (I10, 2026-12-19); a name written under Other counts as one.
 - **Asked when:** a people Segment's social environment is a mix of online and in person, or mostly in person; a business Segment's Profile always (a business Segment is not asked how it socialises; owner, 2026-11-08).
 - **Options:** the in-person channels the app already lists as events; Other opens a text box under the options, where the App User writes their own, and its words are kept as the answer. A business Segment's Profile is not offered Market / Pop-up, a consumer's event (owner, 2026-11-08); the list has no networking option, so a networking event is written under Other:
   - Market / Pop-up
@@ -389,10 +391,11 @@ What the Segment cannot say: which social media, which communities, which events
 - **The "i" says:**
   - The kinds of events a typical person of the Segment goes to.
   - Write the names of the events in the note.
+  - Choose up to two. A name written under Other counts as one.
 - **Ordered (2026-11-17):** for a Postgraduate Segment, Talk / Conference first; never locked.
 - **Connections:**
   - *Comes from:* the Segment's social environment.
-  - *Read by (built):* each event its In Person subchannel at Discover, a name written under Other its own (Questions 17); the Competitors' reach openings (K10, Questions 14). *Not built yet:* the Profile's hubs. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
+  - *Read by (built):* each event its In Person subchannel at Discover, a name written under Other its own (Questions 17); Workshop / Class at Evaluation too, a class to try it (I1, E4); Market / Pop-up and Trade Fair / Exhibition are the markets where the Segment buys at Markets, fairs & events (Questions 12, Box 4, 7; I2, 2026-12-19); the Competitors' reach openings (K10, Questions 14). *Not built yet:* the Profile's hubs. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
 ## 6. Box D. Information & Shopping Habits
 
@@ -413,31 +416,32 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
   - The Segment's choice of where they buy starts this; change it freely.
 - **Starts and read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** where the shopping setting starts nothing, the Segment's On the road (Where do your customers mainly work?) starts Smartphone. Where every Profile of the Segment uses a smartphone only, the Main Website's subchannel card on Customer Engagement says "Design for phones first: your customers find and buy on a smartphone." (`segmentPhonesOnly`).
 - **Connections:**
-  - *Comes from:* the Segment's where they buy: the setting starts it (Online, on a phone: Smartphone; Online, on a computer: Laptop / desktop; In a shop: none; Both online & in shops: Smartphone and Laptop / desktop), as a starting value the App User can change.
+  - *Comes from:* the Segment's where they buy: Online starts Smartphone and Laptop / desktop (I2, 2026-12-19; until then Online, on a phone: Smartphone; Online, on a computer: Laptop / desktop; Both online & in shops: both), as a starting value the App User can change; the other places start none.
   - *Read by (not built yet):* the Review (make the order and the forms work on a phone; a note where the devices ticked leave out the one the Segment buys on).
 
 ### D1. How does this person compare options?
 
-- **Control:** ticks, as many as apply.
+- **Control:** ticks, up to three (I10, 2026-12-19).
 - **Asked when:** unless the Segment buys "On impulse" (was "Straight away", the id `impulse` kept) or "When they urgently need it" (2026-11-08: neither compares options first).
-- **Starting values:** "After comparing options" starts Online reviews / ratings; "On a recommendation" starts Word of mouth / referrals (the App User can change them). "Out of habit" (2026-11-08) asks D1 with no start: a routine rebuy names no way of comparing.
+- **Starting values:** "After comparing options" starts Online reviews & comparison sites; "On a recommendation" starts Word of mouth / referrals (the App User can change them). "Out of habit" (2026-11-08) asks D1 with no start: a routine rebuy names no way of comparing.
 - **Options:**
   - Your website
-  - Online reviews / ratings
+  - Online reviews & comparison sites (I9, 2026-12-19: "Comparison sites" merged here; a saved one reads here, `d1Migrated`)
+  - Seeing or trying it in person (I1, 2026-12-19: at your own shop or studio, or at the markets where they buy)
   - A free sample · A free trial · A demo · A taster session or free class · A catalogue or brochure (owner, 2026-11-16 17:38, in place of "A demo / trial / sample"): each shown where one of the Segment's Offerings fits it, by its Type and form (O1): a physical item a sample and a catalogue (and a demo for a business Segment), an app or online access a trial, an app or project work a demo, a live or in-person session a taster (`segmentTrials`); a saved tick stays shown. A saved "A demo / trial / sample" reads as the ways that fit, A demo where none does.
   - A quote / proposal
   - Word of mouth / referrals
-  - Comparison sites
   - A phone call · A video call (owner, 2026-12-17, the support channels proposal: in place of "A meeting or call"; a saved meeting or call reads as A video call, `d1Migrated`)
 - **The "i" says:**
   - How they weigh options before choosing.
   - How they pay and where they buy are the Segment's questions.
+  - Choose up to three.
 - **Ordered (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** by A5 (see A5).
 - **Connections:**
   - *Comes from:* the Segment's path to purchase.
-  - *Read by (built):* the Evaluation channels (Questions 17): the ways to try it first their Samples & Trials subchannel, the catalogue Print & Mail › Catalogue / Brochure, each named; a sample, trial, demo or taster makes the funnel's middle step "Tried it (%)" (Questions 18); A demo or A quote starts D2's formal help; A phone call makes Phone & Messaging › Phone Call and A video call Online / Live at Evaluation, and either starts D2's personal help. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
+  - *Read by (built):* the Evaluation channels (Questions 17): the ways to try it first their Samples & Trials subchannel, the catalogue Print & Mail › Catalogue / Brochure, each named; a sample, trial, demo or taster makes the funnel's middle step "Tried it (%)" (Questions 18); A demo or A quote starts D2's formal help; A phone call makes Phone & Messaging › Phone Call and A video call Online / Live at Evaluation, and either starts D2's personal help; Online reviews & comparison sites makes Online Reviews › Review Sites at Evaluation, and each marketplace the Segment buys on (its reviews are its own; I13, 2026-12-19); Seeing or trying it in person makes In Person › Studio / Shop at Evaluation, or the markets where the Segment buys when it has no shop of its own (I1). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 - **Every way to try it first while no Offering says what it is** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): until an Offering of the Segment has a Type or a form (O1), all five ways are offered (`segmentTrials` gives none); then the ways its Offerings fit.
-- **Starts from where the Segment discovers** (built; owner, 2026-11-18 00:46, the review's second batch, 1.3 and 2.6): "Free samples, tasters or trials" starts the ways to try it first its Offerings fit, once every Offering says its form (O1); "Media, reviews & comparison sites" starts Online reviews / ratings; beside the start from how they decide (D1's earlier starts).
+- **Starts from where the Segment discovers** (built; owner, 2026-11-18 00:46, the review's second batch, 1.3 and 2.6): "Free samples, tasters or trials" starts the ways to try it first its Offerings fit, once every Offering says its form (O1); "Media, reviews & comparison sites" starts Online reviews & comparison sites; beside the start from how they decide (D1's earlier starts).
 
 ### D2. How much help does this person want before buying?
 
@@ -452,7 +456,7 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
   - The help a typical person wants before buying; it can differ from how comfortable the Segment is online.
 - **Connections:**
   - *Comes from:* the Segment's online comfort. **Starts:** Formal procurement (Segment, Box 4, 9) starts Needs a formal demonstration or proposal; else the online comfort (4 or 5, Works it out alone; 1 or 2, Wants to talk to a person); else, with no other start, D1 (2026-11-09): A demo / trial / sample or A quote / proposal starts Needs a formal demonstration or proposal, A meeting / call Wants to talk to a person. A saved answer wins.
-  - *Read by (built):* the relationship types suggested on Customer Engagement (`autoRelationshipTypes`, Questions 17). *Not built yet:* the Review (against the help the Offering gives). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
+  - *Read by (built):* the relationship types suggested on Customer Engagement (`autoRelationshipTypes`, Questions 17); the Evaluation channels (I1, E2, 2026-12-19): Works it out alone, where the Segment buys online, Website › Help Centre / FAQ; Likes a little guidance or Needs a formal demonstration or proposal, Email › Direct Email; Wants to talk to a person, Phone & Messaging › Phone Call (a business buyer, Online / Live). *Not built yet:* the Review (against the help the Offering gives). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
 ### D3. When does this person usually buy?
 

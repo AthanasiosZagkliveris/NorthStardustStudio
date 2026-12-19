@@ -600,7 +600,9 @@ export function BusinessTicks({
 
     trailing,
 
-    max
+    max,
+
+    used
 
 }: {
 
@@ -614,10 +616,12 @@ export function BusinessTicks({
     max?: number;
     /** A control at the end of an option's row (by option id): the share each Offering carries, in the x's column. Only the options given one are rows. */
     trailing?: Readonly<Record<string, ReactNode>>;
+    /** How many of the limit are used, where it is not the ticks alone: each name written under Other counts as one (I10, 2026-12-19). */
+    used?: number;
 
 }) {
 
-    const full = max !== undefined && chosen.length >= max;
+    const full = max !== undefined && (used ?? chosen.length) >= max;
     const locked = (option: BusinessTickOption) => full && !chosen.includes(option.id);
 
     const row = (option: BusinessTickOption, label: ReactNode) => trailing && trailing[option.id] !== undefined

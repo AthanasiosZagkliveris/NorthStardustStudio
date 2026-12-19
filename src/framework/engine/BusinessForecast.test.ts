@@ -466,7 +466,7 @@ describe("Quillfield: the documents tie together", () => {
         expect(blocks.partners.join(" ")).toContain("Developer (Automation Build)");
         expect(blocks.channels).toContain("Social Media: LinkedIn");
         expect(blocks.activities).toEqual(["Deliver AI Workflow Audit", "Deliver Automation Build", "Deliver Automation Care Retainer",
-            "Marketing and sales through social media, website, email and 6 more"]);
+            "Marketing and sales through social media, website, email and 7 more"]);
         // The relationships are their own block, not repeated as activities.
         expect(blocks.activities.join(" ")).not.toMatch(/Support|Assistance|^Run /);
         expect(blocks.activities.join(" ")).not.toContain("Set up bookkeeping");

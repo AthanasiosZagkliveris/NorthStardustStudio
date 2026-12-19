@@ -146,21 +146,22 @@ const QUESTIONS: readonly ProfileQuestion[] = [
             "Personalisation: made just for them.", "Safety / security: low risk, nothing goes wrong.", "Values: it stands for what they believe in.", "Write their interests, lifestyle and hopes in the note."]
     },
     {
-        id: "c2", box: "hubs", label: "Which social media does {s} use?", many: true,
+        // (Limits: I10, the channels plan, 2026-12-19; a name written under Other counts as one.)
+        id: "c2", box: "hubs", label: "Which social media does {s} use?", many: true, max: 3,
         options: [...["Instagram", "Facebook", "LinkedIn", "YouTube", "TikTok", "Pinterest", "X (Twitter)"].map(label => ({ id: slug(label), label })), OTHER], other: true,
-        info: ["The platforms they actually use, if any.", "Tick Other to write another."]
+        info: ["The platforms they actually use, if any.", "Tick Other to write another.", "Choose up to three. A name written under Other counts as one."]
     },
     {
-        id: "c3", box: "hubs", label: "Which communities does {s} belong to?", many: true,
+        id: "c3", box: "hubs", label: "Which communities does {s} belong to?", many: true, max: 2,
         options: [...["Facebook Group", "Discord", "Reddit", "Slack", "Meetup"].map(label => ({ id: slug(label), label })), OTHER], other: true,
-        info: ["Where they ask, read and recommend.", "Write the names of the groups in the note."]
+        info: ["Where they ask, read and recommend.", "Write the names of the groups in the note.", "Choose up to two. A name written under Other counts as one."]
     },
     {
-        id: "c4", box: "hubs", label: "Which events does {s} attend?", many: true,
+        id: "c4", box: "hubs", label: "Which events does {s} attend?", many: true, max: 2,
         // (Named as the In Person channels a founder adds for them, so a Profile's events, a Competitor's and the founder's own channels read alike: owner,
         // 2026-12-13, "Values, and texts should be the same".)
         options: [{ id: "market", label: "Market / Pop-up" }, { id: "fair", label: "Trade Fair / Exhibition" }, { id: "workshop", label: "Workshop / Class" }, { id: "talk", label: "Talk / Conference" }, OTHER], other: true,
-        info: ["The kinds of events a typical person of the Segment goes to.", "Write the names of the events in the note."]
+        info: ["The kinds of events a typical person of the Segment goes to.", "Write the names of the events in the note.", "Choose up to two. A name written under Other counts as one."]
     },
     // C1 opens Information & Shopping Habits (owner, 2026-11-08, P8): the devices they find and buy on are a shopping habit, not a place they meet (the code stays C1).
     {
@@ -169,12 +170,13 @@ const QUESTIONS: readonly ProfileQuestion[] = [
         info: ["The devices they use to find and buy.", "The Segment's choice of where they buy starts this; change it freely."]
     },
     {
-        id: "d1", box: "habits", label: "How does {s} compare options?", many: true,
+        id: "d1", box: "habits", label: "How does {s} compare options?", many: true, max: 3,
         // The ids stay those of the first wording (they are saved answers and the Segment reads them): only the words changed, so a review online and a recommendation by people are told apart.
         // (Owner, 2026-11-16 17:38: "A demo, trial or sample" is five ways to try it first, each shown where one of the Segment's Offerings fits it: TRIAL_OPTIONS.)
         // (Owner, 2026-12-17: "A meeting or call" is a phone call or a video call, each its own channel; a saved one reads as a video call, d1Migrated.)
-        options: list(["Your website", "Reviews and recommendations online", "A free sample", "A free trial", "A demo", "A taster session or free class", "A catalogue or brochure", "A quote or proposal", "What other people recommend", "Comparison sites", "A phone call", "A video call"]).map(option => option.id === "reviews-and-recommendations-online" ? { ...option, label: "Online reviews / ratings" } : option.id === "what-other-people-recommend" ? { ...option, label: "Word of mouth / referrals" } : option),
-        info: ["How they weigh options before choosing.", "How they pay and where they buy are the Segment's questions."]
+        // (I9, 2026-12-19: "Comparison sites" merged into the online reviews, a saved one reads there (d1Migrated); I1: "Seeing or trying it in person" added.)
+        options: list(["Your website", "Reviews and recommendations online", "Seeing or trying it in person", "A free sample", "A free trial", "A demo", "A taster session or free class", "A catalogue or brochure", "A quote or proposal", "What other people recommend", "A phone call", "A video call"]).map(option => option.id === "reviews-and-recommendations-online" ? { ...option, label: "Online reviews & comparison sites" } : option.id === "what-other-people-recommend" ? { ...option, label: "Word of mouth / referrals" } : option),
+        info: ["How they weigh options before choosing.", "How they pay and where they buy are the Segment's questions.", "Choose up to three."]
     },
     {
         id: "d2", box: "habits", label: "How much help does {s} want before buying?", many: false,
@@ -595,10 +597,12 @@ export const TRIED_OPTIONS: readonly string[] = ["a-free-sample", "a-free-trial"
 const OLD_DEMO = "a-demo-trial-or-sample";
 /** D1's "A meeting or call" before 2026-12-17, read as a video call (it made an Online / Live channel). */
 const OLD_MEETING = "a-meeting-or-call";
+/** D1's "Comparison sites" before 2026-12-19 (I9), read as the online reviews it merged into. */
+const OLD_COMPARISON = "comparison-sites";
 
 /** D1 saved before 2026-11-16: "A demo, trial or sample" becomes the ways to try it the Segment's Offerings fit (a catalogue aside), A demo where none fits. */
 function d1Migrated(saved: readonly string[], context: SegmentContext): string[] {
-    const chosen = [...new Set(saved.map(id => id === OLD_MEETING ? "a-video-call" : id))];
+    const chosen = [...new Set(saved.map(id => id === OLD_MEETING ? "a-video-call" : id === OLD_COMPARISON ? "reviews-and-recommendations-online" : id))];
     if (!chosen.includes(OLD_DEMO)) {
         return chosen;
     }
@@ -632,9 +636,9 @@ function startOf(question: ProfileQuestion, segment: SegmentAnswers, context: Se
             return level === "owner" ? ["decide"] : level === "specialist" ? ["use"] : undefined;
         }
         case "c1": {
-            const setting = first(segment.setting);
-            if (setting === "mobile" || setting === "desktop" || setting === "multi") {
-                return setting === "mobile" ? ["phone"] : setting === "desktop" ? ["computer"] : ["phone", "computer"];
+            // (Buying online starts a Smartphone and a Laptop / desktop: I2, 2026-12-19, the devices asked here only.)
+            if ((segment.setting ?? []).includes("online")) {
+                return ["phone", "computer"];
             }
             // (Working on the road: a smartphone; owner, 2026-11-17.)
             return working(segment) && first(segment.workenv) === "field" ? ["phone"] : undefined;
@@ -770,7 +774,8 @@ export function profileSettle(saved: SegmentAnswers, segment: SegmentAnswers, co
             continue;
         }
         const offered = chosen.filter(id => profileOptionsOf(question, context).some(option => option.id === id));
-        const held = question.max !== undefined ? offered.slice(0, question.max) : offered;
+        // (A saved answer over its limit stays until it is changed; the Review lists it: I10, 2026-12-19. A change keeps within the limit, profileChoose.)
+        const held = offered;
         settled[question.id] = question.many ? held : held.slice(0, 1);
         const written = answers[question.id + "-other"];
         if (question.other && held.includes("other") && written) {

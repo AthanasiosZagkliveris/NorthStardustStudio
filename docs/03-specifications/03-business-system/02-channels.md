@@ -41,13 +41,14 @@ Status: **specification**, written 2026-09-27, brought up to date with the app o
 How the channels work in the app on 2026-12-18 (main `0c4336c3`). The rules that make channels from the answers have one owner, Questions 17, section 5; the cost templates, Card structure, Part D, section 11; the fees, Questions 18 and [Settings](../07-settings/README.md#the-settings-screen).
 
 - **Where.** Each Segment's Engagement subchapter: the Master Tile **Channels & Journey** opens the channels as tiles (or the five Journey Stages), each channel opening its subchannels as floated cards.
-- **Categories.** Seventeen, closed, plus Other (section 6). Each offers only the Journey Stages that fit it.
+- **Categories.** Eighteen, closed, plus Other (section 6); Online Reviews added 2026-12-19 (I13). Each offers only the Journey Stages that fit it.
 - **Made from the answers** (`withAnswerChannels`, `JourneySuggestions.ts`). Each named subchannel the Foundation's answers point to is made as the Segment's own, at every stage its answers give, with no add by hand: the Profiles' social media, communities and events (C2 to C4), the marketplaces and shops (Box 4, 7a and 7b), how they pay (not on a marketplace), how they compare options (D1), how each Offering is received, sent, booked or tried (O1, O6, O20 to O22), where customers reach you for help and how you keep in touch (Support & Communication). An answer of a category alone ("a video call", "messaging apps") stays a faded suggestion until the founder names it. An Offering's own answer makes a channel serving that Offering; a Segment's or Profile's answer, one serving All Offerings. A made subchannel the founder removes stays removed (offered again with All); one still untouched (no action, no link) goes when its answer goes.
 - **Adds.** With All, every category and subchannel shows, faded where not used, with "+ Channel" and "+ Subchannel" (section 7 is the original requirement).
 - **Hidden without a physical item.** Physical Delivery and Retail & Wholesale, and the Free Sample subchannel, while no Offering has a physical item and the Segment holds none.
 - **The subchannel card.** Links; Offerings (All Offerings or each; a subchannel serves an Offering once); "Counted in ..." or "Not counted in any Sales Forecast." for a subchannel at Discover or Purchase; Actions per Journey Stage (numbered across the Segment's table, shareable by number); the expenses (below); for a paying subchannel (Direct Payment, Website, Marketplace) its Fees, read from Settings' Channel Fee Table.
 - **Actions made from the answers.** Where customers share what they buy, Customer Referral at Support & Follow Up carries "Ask for a photo or review after each sale" and "Invite them to refer a friend".
 - **Customer Sources.** Each Offering's Sales Forecast sources are made from the channels serving it (one first source by how it is bought, Referrals, Repeat customers; Questions 17, 7.5).
+- **The channels plan, Part A (2026-12-19).** Where they buy is up to three places; Evaluation is carried by five more answers; every channel-making question has a limit; keeping in touch is asked from the start; Online Reviews › Review Sites lists the review sites. The rules: Questions 17, "The channels plan, Part A"; the questions: Questions 12 and 13.
 - **Expenses.** Never made by themselves: "+ Add expense" offers a blank expense, the cost templates that fit the channel's category, and Existing Links (section "Channel expenses (as built)").
 
 ## As built
@@ -228,7 +229,7 @@ The category should appear once, with its channels nested underneath.
 
 Provide a conservative predefined list of channel categories.
 
-As built (2026-12-18; one table, `channelCategories.ts`, read by the pickers, their "i", the tests and the documents), in this fixed order, each with its subchannels and the Journey Stages it offers:
+As built (2026-12-19, Online Reviews added by the channels plan, I13; one table, `channelCategories.ts`, read by the pickers, their "i", the tests and the documents), in this fixed order, each with its subchannels and the Journey Stages it offers:
 
 | # | Category | Subchannels | Journey Stages |
 |---|---|---|---|
@@ -236,21 +237,22 @@ As built (2026-12-18; one table, `channelCategories.ts`, read by the pickers, th
 | 2 | Community | Facebook Group, Discord, Reddit, Slack, Meetup | Discover, Evaluation, Support & Follow Up |
 | 3 | Website | Main Website, Online Store, Landing Page, Booking / Registration Page, Contact Page, Live Chat, Help Centre / FAQ | all five |
 | 4 | Marketplace | Etsy, Amazon, eBay, Not On The High Street, Folksy, Gumroad, Fiverr, Upwork | Discover, Evaluation, Purchase, Delivery |
-| 5 | In Person | Studio / Shop, Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Event / Talk, Sales Visit, Customer Location, Pickup / Collection | all five |
-| 6 | Email | Direct Email, Newsletter, Email Campaign, Automated Email | Evaluation, Delivery, Support & Follow Up |
-| 7 | Phone & Messaging | Phone Call, Text / SMS, WhatsApp, Viber, Telegram | Evaluation, Purchase, Support & Follow Up |
-| 8 | Online / Live | Zoom, Google Meet, Microsoft Teams, Live Stream | Evaluation, Delivery, Support & Follow Up |
-| 9 | Direct Payment | Card, Cash, Bank Transfer, Payment Link, Invoice | Purchase |
-| 10 | File Delivery | WeTransfer, Google Drive, Dropbox, OneDrive, Email Attachment, Client Portal | Delivery |
-| 11 | Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment | Delivery |
-| 12 | Retail & Wholesale | Retail Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop | Discover, Evaluation, Purchase, Delivery |
-| 13 | Referral & Affiliates | Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral | Discover, Evaluation, Purchase |
-| 14 | Advertising | Newspaper / Magazine, Radio, TV, Billboard / Outdoor | Discover, Evaluation |
-| 15 | Print & Mail | Flyers / Posters, Direct Mail, Catalogue / Brochure | Discover, Evaluation, Support & Follow Up |
-| 16 | Samples & Trials | Free Sample, Free Trial, Demo, Taster Session / Free Class | Discover, Evaluation |
-| 17 | Other | (the name the founder types) | all five |
+| 5 | Online Reviews | Review Sites (its card lists Google and the competitors' review sites that fit: Questions 17, "The channels plan, Part A") | Discover, Evaluation, Support & Follow Up |
+| 6 | In Person | Studio / Shop, Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Event / Talk, Sales Visit, Customer Location, Pickup / Collection | all five |
+| 7 | Email | Direct Email, Newsletter, Email Campaign, Automated Email | Evaluation, Delivery, Support & Follow Up |
+| 8 | Phone & Messaging | Phone Call, Text / SMS, WhatsApp, Viber, Telegram | Evaluation, Purchase, Support & Follow Up |
+| 9 | Online / Live | Zoom, Google Meet, Microsoft Teams, Live Stream | Evaluation, Delivery, Support & Follow Up |
+| 10 | Direct Payment | Card, Cash, Bank Transfer, Payment Link, Invoice | Purchase |
+| 11 | File Delivery | WeTransfer, Google Drive, Dropbox, OneDrive, Email Attachment, Client Portal | Delivery |
+| 12 | Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment | Delivery |
+| 13 | Retail & Wholesale | Retail Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop | Discover, Evaluation, Purchase, Delivery |
+| 14 | Referral & Affiliates | Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral | Discover, Evaluation, Purchase |
+| 15 | Advertising | Newspaper / Magazine, Radio, TV, Billboard / Outdoor | Discover, Evaluation |
+| 16 | Print & Mail | Flyers / Posters, Direct Mail, Catalogue / Brochure | Discover, Evaluation, Support & Follow Up |
+| 17 | Samples & Trials | Free Sample, Free Trial, Demo, Taster Session / Free Class | Discover, Evaluation |
+| 18 | Other | (the name the founder types) | all five |
 
-Every category's list ends in **Other**, which takes a name typed by the founder. Phone & Messaging, Live Chat and Help Centre / FAQ came with the support channels (owner, 2026-12-17); Advertising, Print & Mail and Samples & Trials with the traditional ways of being found (owner, 2026-11-16 17:38).
+Every category's list ends in **Other**, which takes a name typed by the founder. Online Reviews came with the channels plan (owner, 2026-12-19 03:20 UTC+2): one subchannel for every review site, as Messaging apps is one for WhatsApp, Viber and Telegram. Phone & Messaging, Live Chat and Help Centre / FAQ came with the support channels (owner, 2026-12-17); Advertising, Print & Mail and Samples & Trials with the traditional ways of being found (owner, 2026-11-16 17:38).
 
 **Without a physical item** (Questions 2, 11.7; built 2026-11-09): while Page 1 has Offerings and none of them has a physical item (each a Service, or its form, O1, one with none), Physical Delivery and Retail & Wholesale are not offered, nor the Free Sample subchannel: not as faded tiles, not in the Channel list. A Segment that already has a channel under one keeps it, shown as before; nothing is deleted, and all are offered again when an Offering's Type or form changes (`channelCategoryHidden`, `subchannelHidden`, `noPhysicalOffering`).
 

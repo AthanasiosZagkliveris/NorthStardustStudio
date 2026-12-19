@@ -86,14 +86,16 @@ describe("the examples are complete", () => {
 
         it("names every subchannel and answers every channel its answers suggest", async () => {
             const { asBusinessEngagementValue, businessFoundationSegments } = await import("../framework/engine/answers/AnswerUtils.ts");
-            const { journeySuggestions, suggestionCovered } = await import("../framework/engine/JourneySuggestions.ts");
+            const { channelKey, journeySuggestions, suggestionCovered } = await import("../framework/engine/JourneySuggestions.ts");
             const responses = (example as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
             const segments = businessFoundationSegments(responses.find(response => response.sectionNumber === 1)!.value);
             const engagement = asBusinessEngagementValue(responses.find(response => response.sectionNumber === 2)!.value);
             const unnamed = engagement.segments.flatMap(segment => segment.channels.filter(channel => !channel.name.trim()).map(channel => segment.segmentId + " " + channel.category));
             const unmet = segments.flatMap(segment => {
                 const channels = engagement.segments.find(entry => entry.segmentId === segment.id)?.channels ?? [];
-                return journeySuggestions(segment).filter(suggestion => !suggestionCovered(suggestion, channels)).map(suggestion => segment.id + " " + suggestion.stage + " " + suggestion.category + " " + suggestion.name);
+                // (A subchannel the founder took away is not made again: the app reads the dismissed ones too, withAnswerChannels.)
+                const dismissed = engagement.segments.find(entry => entry.segmentId === segment.id)?.dismissedChannels ?? [];
+                return journeySuggestions(segment).filter(suggestion => !suggestionCovered(suggestion, channels) && !dismissed.includes(channelKey(suggestion.category, suggestion.name))).map(suggestion => segment.id + " " + suggestion.stage + " " + suggestion.category + " " + suggestion.name);
             });
             expect(unnamed).toEqual([]);
             expect(unmet).toEqual([]);

@@ -12,7 +12,16 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { railId } from "../../rails/railItems.ts";
 import SuggestedInput from "../../fields/SuggestedInput.tsx";
 import { journeyStageLabels } from "../../../../framework/engine/channels/ChannelTableColumns.ts";
-import { channelKey, journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
+import { REVIEW_SITES, channelKey, journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
+import { reviewSitesOf } from "../../../../framework/engine/reviewSites.ts";
+import ListStatic from "../../fields/ListStatic.tsx";
+
+/** The Review sites' "i" (I13): where the list comes from, and how to change it. */
+const REVIEW_SITES_INFO = [
+    "Google first, then the review sites you ticked for your competitors that fit your Offerings and channels.",
+    "Open an account on any of them, or all of them.",
+    "To change the list, change the competitors' review sites or your Profiles' answers."
+];
 import ChannelResourceTable from "../ChannelResourceTable.tsx";
 import { buildChannelResourceTable } from "../../../../framework/engine/channels/ChannelResourceTable.ts";
 import FoldArrow from "../../fields/FoldArrow.tsx";
@@ -968,6 +977,22 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                         give -- which is most of them,
                                                         since a link is optional and the
                                                         box says so. */}
+                                                    {/* THE REVIEW SITES (I13; owner, 2026-12-19 03:20-03:26 UTC+2): Google, then the competitors' review sites that fit this founder; read
+                                                        only, as they follow the Profile and Competitor answers (reviewSites.ts). */}
+                                                    {sub !== undefined && channel.category === REVIEW_SITES[0] && (
+                                                        <div className="business-channel-links">
+                                                            <span className="business-channel-field-label business-foundation-label-info">
+                                                                <InfoText text="Review sites">
+                                                                    <InfoNote label="Review sites" points={REVIEW_SITES_INFO} fullList />
+                                                                </InfoText>
+                                                            </span>
+                                                            <ListStatic marker="bullet" label="Review sites" lines={reviewSitesOf(segment, answers.channels, identity).map(site => ({
+                                                                key: site.label,
+                                                                text: site.onlineOnly ? site.label + ": lists only a business that meets its customers in person" : site.label
+                                                            }))} />
+                                                        </div>
+                                                    )}
+
                                                     <div className="business-channel-links">
                                                         {/* While the table isolates nothing is created: no new Links box, no new line. */}
                                                         <OptionalField

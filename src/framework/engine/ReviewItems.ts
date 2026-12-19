@@ -21,6 +21,8 @@ import { neededSkills } from "./capability/skills.ts";
 import { KIND_WORDS, kindFitsCodes, offeringKindOf } from "./legal/OfferingActivities.ts";
 import { segmentIdentityOf } from "./SegmentContext.ts";
 import { effectiveOfferingAnswers } from "./answers/EffectiveAnswers.ts";
+import { SEGMENT_QUESTIONS, ticksUsed } from "./choices/SegmentQuestions.ts";
+import { PROFILE_QUESTIONS, profileWho } from "./choices/ProfileQuestions.ts";
 
 /** A page as the rail names it: "4. Revenue & Pricing". */
 function pageName(section: { number: number; title: string }): string {
@@ -375,9 +377,39 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
     return items;
 }
 
+/**
+ * ANSWERS OVER THEIR LIMIT (I10, the channels plan, 2026-12-19): a saved answer that holds more than its question now allows stays as it is until it is
+ * changed, and is listed here so the founder keeps the main ones. Each name written under Other counts as one (ticksUsed).
+ */
+function limitItems(input: ReviewInput): ReviewItem[] {
+    const page = pageOf(input.sessions[3], AnswerType.BusinessFoundation);
+    if (!page) {
+        return [];
+    }
+    const f = readFoundation(foundationSessions(input));
+    const where = input.titles[3] + " → " + pageName(page) + ": ";
+    const key = fieldKey({ systemNumber: 3, sectionNumber: page.number, path: [sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[0])] });
+    const items: ReviewItem[] = [];
+    const over = (answers: Readonly<Record<string, readonly string[] | undefined>>, questions: readonly { id: string; label: string; many: boolean; max?: number }[], whose: string, anchor: string) => {
+        questions.filter(question => question.many && question.max !== undefined).forEach(question => {
+            const used = ticksUsed(answers, question.id);
+            if (used > question.max!) {
+                items.push({ group: "second-look", capability: "foundation", place: { systemNumber: 3, sectionNumber: page.number, key, anchors: [anchor] },
+                    text: where + whose + ": “" + profileWho(question.label) + "” has " + used + ", more than " + question.max + ": keep the main ones." });
+            }
+        });
+    };
+    f.segments.forEach((segment, at) => {
+        const name = segment.name.trim() || "Segment " + (at + 1);
+        over(segment.questions, SEGMENT_QUESTIONS, name, segment.id);
+        segment.profiles.forEach((profile, index) => over(profile.questions ?? {}, PROFILE_QUESTIONS, name + ", " + (profile.name.trim() || "Profile " + (index + 1)), profile.id));
+    });
+    return items;
+}
+
 /** Everything left to look at, in the Review page's order. */
 export function reviewItems(input: ReviewInput): ReviewItem[] {
-    return [...stillOpen(input), ...offeringItems(input), ...secondLook(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
+    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
 }
 
 /** Whether nothing is left to answer: nothing still open or missing from the documents. */

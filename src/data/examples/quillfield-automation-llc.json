@@ -422,7 +422,8 @@
                     "executive"
                   ],
                   "setting": [
-                    "desktop"
+                    "online",
+                    "direct"
                   ],
                   "pay": [
                     "invoicepo",
@@ -444,6 +445,10 @@
                   "help": [
                     "email",
                     "video"
+                  ],
+                  "keep": [
+                    "newsletter",
+                    "personal"
                   ]
                 },
                 "profiles": [
@@ -485,7 +490,6 @@
                       "d1": [
                         "a-demo",
                         "reviews-and-recommendations-online",
-                        "a-video-call",
                         "a-quote-or-proposal"
                       ],
                       "d2": [
@@ -601,7 +605,6 @@
                       ],
                       "d1": [
                         "reviews-and-recommendations-online",
-                        "comparison-sites",
                         "a-demo"
                       ],
                       "d2": [
@@ -1676,6 +1679,40 @@
                         "Show a recorded walkthrough of a finished automation on the first call"
                       ]
                     }
+                  },
+                  {
+                    "id": "channel-segment-qf3n8d2w-online-reviews-review-sites",
+                    "category": "Online Reviews",
+                    "name": "Review Sites",
+                    "links": [
+                      ""
+                    ],
+                    "offerings": [
+                      "*"
+                    ],
+                    "stages": [
+                      "evaluation"
+                    ],
+                    "actionIds": {},
+                    "actions": {},
+                    "fromAnswers": true
+                  },
+                  {
+                    "id": "channel-segment-qf3n8d2w-website-help-centre-faq",
+                    "category": "Website",
+                    "name": "Help Centre / FAQ",
+                    "links": [
+                      ""
+                    ],
+                    "offerings": [
+                      "*"
+                    ],
+                    "stages": [
+                      "evaluation"
+                    ],
+                    "actionIds": {},
+                    "actions": {},
+                    "fromAnswers": true
                   }
                 ],
                 "actions": [
