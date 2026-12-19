@@ -381,10 +381,20 @@ Supersedes the place of s4.17's rows (Founder and Staff cards) and the Calendar 
 
 - **One word, Leave:** the law of every country the app serves calls a person's days away leave (NZ employment.govt.nz "Leave and holidays"; Fair Work Australia "leave"; Ontario's ESA "leaves of absence"; US DOL "FMLA leave"; Acas "sick leave", "parental leave"); leave trackers say the same (Timetastic, Leave Dates), where HR suites say "Time Off" (BambooHR, Gusto). "Dates Away" leaves the app.
 - **Where:** the Workbook's Taskbook (Workbook spec, "The section: Taskbook"); no Founder or Staff card holds the rows now. The rows are s4.17's, unchanged (Kind, From, To), "+ Add Leave"; saved as before, `datesAway` on the person.
-- **Tasks:** a row each, its name, its **Due** date (today when it appears) and its **Done** tick, "+ Add Task", rows in Due order; saved as `tasks` on the person (`tasks.ts`). No priority, labels, reminders or repeats.
+- **Tasks:** a row each, its name, its **Due** date (today when it appears) and its **Done** tick, "+ Add Task", rows in Due order; saved as `tasks` on the person (`tasks.ts`). No priority, labels, reminders or repeats. (Since 2026-12-19 each task is a One-off Activity card: s4.23.)
 - **On the Calendar:** kind **Tasks** (recommended): "Task" or "Task done", "Jordan Ellis: Renew the domain name", on its Due day, with a Done tick ticked in the Taskbook too, and "Open task"; kind **Leave** (was "Dates away"): "Leave (Training)", with "Open leave". Both open the person's row in the Taskbook (`openPlace`, kind `taskbook`).
 - **The examples:** Lumen's Maya Chen 3 tasks (one done), Oliver Grant 2; Quillfield's Jordan Ellis 3 (one done). Leave rows as before. No figure moves.
 - Checks: `tasks.test.ts`, `Taskbook.test.tsx`, `datesAway.test.ts` (the Calendar's leave), `founders.test.tsx` (no Leave on the card), the example page snapshots.
+
+### 4.23 The organisation planner (owner, 2026-12-19 12:49 to 15:45 UTC+2, the doc "Taskbook: one organisation planner", v4; his go 15:45 UTC+2 "Make sure that the plan follows the app's design system, and start building it"; PR 1 built)
+
+- **The Taskbook only arranges the Activity cards' hours** (12:46 UTC+2): the card says why and how many Hrs, the Taskbook says when. It never changes a card. Its sections, Daily, Weekly, Monthly, Quarterly, Annually, then Events & one-time, each change the ones before them, never the other way round (Workbook spec, "The section: Taskbook").
+- **Tasks are One-off Activity cards** (12:46 UTC+2): a saved task is read once as a One-off card (category Operational, Start and End the Due day, Completed once that has passed); there is no "+ Add task". The rows of s4.22's Tasks, their Calendar kind and their Done tick are gone; a one-off stands on the Calendar on its End date (**Activity deadline**).
+- **Placing** replaces s4.7c's hours by weekday and key day with rows (`slots` in `placements`, by person: When, Total Hrs, Times, Start, At closing, Move to); a placing saved before is read as rows. Nothing is placed for the founder: Daily on every open day and one-offs on their dates stand untimed; Weekly and later wait.
+- **Time is not taken twice; breaks by country; leave and holidays take the work's place; due work is flagged, never moved on its own** (13:35 and 15:30 UTC+2).
+- **Costs** (12:46 UTC+2 "extra working hours counted and costed per country law"; 15:41 UTC+2, U1 and U2): staff hours past their Working Hours and past the law's overtime week, public holidays worked (Ontario, NZ), a supplier's added Hrs by the hour or the day, an Offering utility priced by use (`taskbookCosts.ts`). Partners, founders, premises utilities, a per-bill price: nothing.
+- **The examples:** Lumen's 5 tasks and Quillfield's 3 are One-off Activity cards (Quillfield's domain renewal dated 10 Dec 2026, done); Lumen's accountant keeps the first working day for the Monthly bookkeeping. Neither has staff or added Hrs: no figure moves.
+- Checks: `taskbookPlan.test.ts`, `taskbookCosts.test.ts`, `tasks.test.ts`, `Taskbook.test.tsx`, the example page snapshots.
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

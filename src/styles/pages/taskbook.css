@@ -19,7 +19,7 @@
 }
 
 /* A PERSON'S CARD: the card frame (its 12px room, its title band), edged and grounded as the Workbook's rows, in the Workbook's own hue; its x column is a
-   row's (the rows' x stands on the content's edge: DatesAway, TaskRows). */
+   row's (the rows' x stands on the content's edge: DatesAway, the planner's rows). */
 .taskbook .taskbook-card{
 
     --capability-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));

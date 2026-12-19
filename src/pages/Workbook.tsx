@@ -112,9 +112,9 @@ export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "fi
     ],
     // (THE TASKBOOK (owner, 2026-12-17; Workbook spec, "The section: Taskbook"): what it holds, where it shows, and what it leaves out.)
     taskbook: [
-        "Each person's tasks, leave and activities: the founders, then the staff of Infrastructure & Capability, then the partners in an activity's Team.",
-        "Every task stands on the Calendar on its Due day, and every day of leave on its days. A task ticked Done on the Calendar is ticked here too.",
-        "Activities: the Opening Hours and when each activity's hours fall. The Log keeps each passed day, to edit; the Overview shows the year."
+        "The Plan arranges the hours of the Activity cards: Daily, Weekly, Monthly, Quarterly, Annually, then Events & one-time. A section changes the ones before it, never the other way round.",
+        "Leave and public holidays take the place of the work of their days. Hours past a member of staff's Working Hours, and Hrs a change adds, are costed in the financial documents.",
+        "The Log keeps each passed day, to edit; the Overview shows everyone's time on one timeline. Every day of work and of leave stands on the Calendar."
     ]
 };
 

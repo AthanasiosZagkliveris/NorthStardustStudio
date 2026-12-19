@@ -129,6 +129,7 @@ What a card is built of and which step each part takes is Design 2 s8 ("A card's
 | A card a Note links to | Its calm orange ring, its glow and its tint (`--glow-noted`, `--bg-warn`) | `--line-noted` | #d15226 | #ee996a | #9a5328 | 4.25 / 8.26 / 4.88 on bg-page (needs 3) |
 | A floating card's caption | The names over the dimmed page (white in light and sepia, `global.css`) | `--floating-caption-ink` | `#ffffff` | #c8cbce | as light |  |
 | A neutral card's box line | The 1px line of a box on the neutral ground, a remove box at rest | `--line-card` | #c8cbcf | #52565b | #b9b0a2 |  |
+| A person's colour (the Taskbook Plan, 2026-12-19) | Each person's dot and the wash under their rows: the card hues of `PALETTE` in order (founders, then staff, then partners; the eighth takes the first again), drawn as the card's wash of that hue (`--tint-hue`) | `--theme-bg-wash` | hue 62% 98% | hue 28% 16.1% | hue 62% 98% | 5.54 / 8.40 / 6.25 under theme-text-ink (needs 4.5) |
 
 ## 4. Bands: title, Section, part, field, meaning, and the lines between them
 
