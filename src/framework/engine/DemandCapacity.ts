@@ -273,7 +273,7 @@ export interface DemandSource {
     inputs: Record<string, string>;
     /** What the figure rests on: a test, an enquiry, past sales. */
     basis: string;
-    /** The Page 2 channel (subchannel) this source's customers come through; "" while none is chosen. The Offering's Channels That Bring Them are read from these. */
+    /** The Page 2 channel (subchannel) this source's customers come through; "" while none is chosen. Each source card's Links are read from these. */
     channelId: string;
     /** An Other source's own name: the Other channel it comes from (owner, 2026-11-16 19:18). */
     name?: string;

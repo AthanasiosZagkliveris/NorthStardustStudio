@@ -120,7 +120,7 @@ export function useEngagementDemand(earlier: Earlier) {
         const available = DEMAND_SOURCES.filter(type =>
             !(demand.recurring && type.oneOffOnly)
         );
-        // (Every channel of the Segment: the Channels That Bring Them read their names from it.)
+        // (Every channel of the Segment: a source card's Links read their names from it.)
         const channelOptions: BusinessTickOption[] = channelChoices(segmentOf(segment.id).channels);
         const channelOf = (channelId: string) => segmentOf(segment.id).channels.find(channel => channel.id === channelId);
         const availableFor = (source: DemandSource) => {
@@ -889,7 +889,7 @@ export function useEngagementDemand(earlier: Earlier) {
         }
     ];
 
-    /** A channel named in Channels That Bring Them, opened: its card, in its channel's dialog of Channels & Journey. */
+    /** A channel named in a source card's Links, opened: its card, in its channel's dialog of Channels & Journey. */
     function openChannel(segment: BusinessCustomerSegmentValue, channelId: string) {
         const channels = segmentOf(segment.id).channels;
         const channel = channels.find(entry => entry.id === channelId);

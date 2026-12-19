@@ -55,7 +55,7 @@ export function EngagementCard({ kind, number, name, anchor, ariaPrefix, onOpenN
 /** The folds of a card's sections, open until folded, kept while the page is open (as the Foundation cards' groupFold). */
 export function useSectionFolds() {
     const [folded, setFolded] = useState<ReadonlySet<string>>(new Set());
-    // (`startFolded`: a part that opens folded, as a source's Channels That Bring Them (owner, 2026-12-15); the set then holds the ones unfolded.)
+    // (`startFolded`: a part that opens folded, as a source's channels once were (owner, 2026-12-15; Links since 2026-12-19); the set then holds the ones unfolded.)
     return (key: string, label: string, startFolded = false) => ({
         open: folded.has(key) === startFolded,
         label,
