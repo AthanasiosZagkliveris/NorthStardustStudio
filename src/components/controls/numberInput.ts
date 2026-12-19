@@ -102,6 +102,8 @@ export const NUMBER_LIMITS = {
     hoursWeek: { max: 168, decimals: 1 },
     /** A day's hours of an activity in the Taskbook (T8): up to 24, two decimals (0.42 of an hour), the XS cell. */
     hoursDay: { max: 24, decimals: 2 },
+    /** How many parts a row of the Taskbook's planner takes that day (Times, the organisation planner): a whole count up to 24, the XS cell. */
+    timesDay: { max: 24, decimals: 0 },
     hoursMonth: { max: 730, decimals: 1 },
     hoursYear: { max: 8760, decimals: 1 },
     /** Hours one unit or client takes, by person. */
