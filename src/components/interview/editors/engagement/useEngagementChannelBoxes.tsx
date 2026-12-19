@@ -1213,15 +1213,15 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 twice at the same stage,
                                                                 and its actions are
                                                                 filed by stage. */}
-                                                            {/* A STAGE THAT IS A RECORD -- one its answers give it, or one holding actions -- is its words with its "i" glued to them (owner, 2026-12-19
+                                                            {/* A STAGE THAT IS A RECORD -- one its answers give it, or one holding actions -- is its words with its "i" beside them (owner, 2026-12-19
                                                                 14:12 UTC+2): the record cell's own look (option-picker-record), so it stands where a record stands. */}
                                                             {sub !== undefined && stageId !== "" && (lockedStages.includes(stageId) || (channel.actionIds[stageId]?.length ?? 0) > 0 || (channel.actions[stageId]?.length ?? 0) > 0) ? (
                                                                 <div className="option-picker option-picker-record" data-size="hug">
                                                                     <span className="option-picker-record-value" role="textbox" aria-readonly="true" aria-label={"Journey Stage " + (index + 1) + " for Subchannel " + number + ": " + (STAGE_LABELS[stageId] ?? stageId)}>
-                                                                        <InfoText text={STAGE_LABELS[stageId] ?? stageId}>
-                                                                            {stageInfo(stageId).length > 0 && <InfoNote label={STAGE_LABELS[stageId] ?? "Journey Stage"} points={stageInfo(stageId)} fullList />}
-                                                                        </InfoText>
+                                                                        {STAGE_LABELS[stageId] ?? stageId}
                                                                     </span>
+                                                                    {/* (The "i" beside the words, not inside them: the words stay whole in their own box, layout check option-whole.) */}
+                                                                    {stageInfo(stageId).length > 0 && <InfoNote label={STAGE_LABELS[stageId] ?? "Journey Stage"} points={stageInfo(stageId)} fullList />}
                                                                 </div>
                                                             ) : (
                                                             <OptionPicker
