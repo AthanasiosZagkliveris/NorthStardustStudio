@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,737 tests in 272 files.**
+**2,738 tests in 272 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,113 | 116 |
-| [Business rules](#business-rules-every-test) | 1,134 | 100 |
+| [Business rules](#business-rules-every-test) | 1,135 | 100 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2000,7 +2000,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-100 files, 1,134 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+100 files, 1,135 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 510 tests)
 
@@ -2791,7 +2791,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - tells two lines of the same words apart by a suffix only
   - reads no Values as none
 
-### src/framework/engine/answers/ (2 files, 31 tests)
+### src/framework/engine/answers/ (2 files, 32 tests)
 
 #### dynamicSources.test.ts (4)
 
@@ -2802,7 +2802,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a page's name** (1)
   - leaves out the period placeholder
 
-#### EffectiveAnswers.test.ts (27)
+#### EffectiveAnswers.test.ts (28)
 
 - **a field set saves that field only** (1)
   - takes the field, its ratings and its Other from the answers shown, and nothing else
@@ -2846,6 +2846,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says what one sale is, as Lumen's own streams say it
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
+- **goods sent to the customer** (1)
+  - a physical product posted, shipped or sent by courier or a fulfilment service; never a service, nor goods collected or bought in person
 
 ### src/framework/engine/businessDocuments/ (1 file, 21 tests)
 
