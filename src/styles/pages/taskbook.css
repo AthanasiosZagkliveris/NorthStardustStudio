@@ -377,6 +377,31 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* (On a phone a row's cells take the whole width under its When, as the Leave rows' From and To do (Layout rules s4, "Milestones"): the number and spacer
+   columns go, Total Hrs and Times keep the XS step and Start takes the rest, so the row's "+" or x stays inside the person's ground.) */
+@media (max-width: 600px){
+
+    .taskbook .taskbook-slot-values{
+
+        grid-template-columns:var(--control-xs) var(--control-xs) minmax(0, 1fr);
+
+    }
+
+    .taskbook .taskbook-slot-values > span[aria-hidden="true"]:nth-child(-n+2),
+    .taskbook .taskbook-slot-heads > span:nth-child(-n+2){
+
+        display:none;
+
+    }
+
+    .taskbook .taskbook-slot-values > .taskbook-closing{
+
+        grid-column:1 / -1;
+
+    }
+
+}
+
 .taskbook .taskbook-when,
 .taskbook .taskbook-date-pick{
 

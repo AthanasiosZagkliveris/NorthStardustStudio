@@ -23,7 +23,7 @@ export async function proveFault(browser, base, example, fault) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const { chromium } = await import("playwright");
-    const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : {});
+    const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
     const base = process.env.BASE_URL ?? "http://localhost:1420";
     const example = readFileSync(EXAMPLES.find(entry => !entry.pages && entry.name.includes("lumen")).file, "utf8");
     const wanted = process.env.PROVE_RULES?.split(",").map(entry => entry.trim()).filter(Boolean);

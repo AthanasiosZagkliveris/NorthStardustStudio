@@ -29,14 +29,14 @@ import type { TaskbookActivityPerson } from "../../services/TaskbookService.ts";
 const BUSINESS_SYSTEM = 3;
 
 /** A person of the planner with their colour: one of the seven palette hues, in the order founders, staff, partners (Colours s3). */
-export interface PlannerPerson extends TaskbookActivityPerson {
+interface PlannerPerson extends TaskbookActivityPerson {
     hue: number;
 }
 
 export const withHues = (people: readonly TaskbookActivityPerson[]): PlannerPerson[] => people.map((person, index) => ({ ...person, hue: PALETTE[index % PALETTE.length].hue }));
 
 /** A person's Leave, with the allowance the law gives staff ("12 of 28 days used"; the staff rights document, section 2). */
-export interface PlannerLeave {
+interface PlannerLeave {
     id: string;
     name: string;
     leave: DateAwayValue[];

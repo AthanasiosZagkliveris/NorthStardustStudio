@@ -223,7 +223,7 @@ export function keyDayIn(on: string, year: number, month: number, context: Placi
 }
 
 /** One day of an activity's hours for one person. */
-export interface PlacedDay {
+interface PlacedDay {
     date: string;
     activityId: string;
     personId: string;
@@ -256,7 +256,7 @@ function number(text: string | undefined): number {
 }
 
 /** A weekly routine's hours on each weekday: as placed, else spread evenly over the open weekdays. */
-export function weeklyDays(hours: number, placement: ActivityPlacementValue | undefined, openingHours: OpeningHoursValue | undefined): Partial<Record<WeekdayId, number>> {
+function weeklyDays(hours: number, placement: ActivityPlacementValue | undefined, openingHours: OpeningHoursValue | undefined): Partial<Record<WeekdayId, number>> {
     const placed = Object.entries(placement?.days ?? {}).map(([day, text]) => [day, number(text)] as const).filter(([, value]) => value > 0);
     if (placed.length) {
         return Object.fromEntries(placed);
@@ -287,7 +287,7 @@ export function oneOffDates(activity: Pick<BusinessActivityValue, "startDate" | 
 }
 
 /** A routine's key day as placed (the First working day where none is), and the month it comes in for a quarterly or annual routine. */
-export function keyDayOf(activity: Pick<BusinessActivityValue, "frequency" | "startDate">, placement: ActivityPlacementValue | undefined): { on: string; month: number } {
+function keyDayOf(activity: Pick<BusinessActivityValue, "frequency" | "startDate">, placement: ActivityPlacementValue | undefined): { on: string; month: number } {
     const fallback = activity.frequency === "annually" ? Number(activity.startDate.slice(5, 7)) || 1 : 1;
     const month = Number(placement?.month) || fallback;
     return { on: placement?.on || "first-working", month: activity.frequency === "quarterly" ? Math.min(3, month) : month };

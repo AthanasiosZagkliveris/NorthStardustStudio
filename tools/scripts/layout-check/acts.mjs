@@ -1900,3 +1900,50 @@ export async function journeyTableColumns(page, ctx) {
     const found = await page.evaluate(measureJourneyTableColumns);
     return found.map(item => ({ page: where, ...item }));
 }
+
+const PLANNER_ROWS = "a Taskbook planner row's cells, its + and its x stand inside the person's ground, the ground inside the Plan";
+
+/**
+ * The Taskbook Plan's rows (Layout rules s4, "Milestones": a planner row; the organisation planner, 2026-12-19): the Weekly section and its first activity
+ * opened, every cell, "+" and x of each person's rows stands inside that person's colour ground, and the ground inside the Plan, at every size (an upright phone's cells take the row under
+ * its When).
+ */
+export async function taskbookPlannerRows(page, ctx) {
+    const where = "Workbook › Taskbook › Plan";
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(900);
+    await page.evaluate(() => {
+        const state = { usr: { tab: "taskbook" }, key: "layout" };
+        window.history.pushState(state, "", "/workbook");
+        window.dispatchEvent(new PopStateEvent("popstate", { state }));
+    });
+    await page.waitForTimeout(1200);
+    const opened = await page.getByRole("button", { name: /^Maximise Weekly$/ }).click({ timeout: 3000 })
+        .then(() => page.locator(".taskbook-planner .taskbook-activity-row").first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(500))
+        .then(() => true, () => false);
+    if (!opened) {
+        return [{ page: where, rule: PLANNER_ROWS, detail: "no Weekly activity to open" }];
+    }
+    const found = await page.evaluate(rule => {
+        const out = [];
+        const card = document.querySelector(".taskbook-planner")?.getBoundingClientRect();
+        for (const ground of document.querySelectorAll(".taskbook-planner .taskbook-person-rows")) {
+            const box = ground.getBoundingClientRect();
+            // (The ground itself stays inside the Plan's card and the screen: a row too wide for it widens the ground, not only its cells.)
+            const edge = Math.min(card?.right ?? Infinity, document.documentElement.clientWidth);
+            if (box.right > edge + 1) {
+                out.push({ rule, detail: "a person's ground ends at " + Math.round(box.right) + ", past the Plan's edge " + Math.round(edge) });
+            }
+            for (const part of ground.querySelectorAll("input, button, select, [role='combobox']")) {
+                const rect = part.getBoundingClientRect();
+                if (!rect.width || !part.getClientRects().length) continue;
+                if (rect.left < box.left - 1 || rect.right > box.right + 1) {
+                    out.push({ rule, detail: (part.getAttribute("aria-label") || part.textContent.trim() || part.tagName) + ": " + Math.round(rect.left) + " to " + Math.round(rect.right) + ", the ground " + Math.round(box.left) + " to " + Math.round(box.right) });
+                }
+            }
+        }
+        return out.slice(0, 6);
+    }, PLANNER_ROWS);
+    return found.map(item => ({ page: where, ...item }));
+}

@@ -261,7 +261,7 @@ export interface PersonPlanInput {
 }
 
 /** A break rule: after `after` Hrs worked in a day, a break of `minutes`, paid or not (the staff rights document, section 1). */
-export interface BreakRule {
+interface BreakRule {
     steps: readonly { after: number; minutes: number; paid: boolean }[];
 }
 
@@ -446,7 +446,7 @@ function hasLegacyPlacing(activity: BusinessActivityValue, personId: string): bo
  * A staff member's breaks on a day (section 6): each break the country's rule gives for the Hrs worked, laid in the middle of the working day (never at its start
  * or end), one after the other.
  */
-export function breaksOf(rule: BreakRule, workedHours: number, dayStart: number, date: string, personId: string): PlanBlock[] {
+function breaksOf(rule: BreakRule, workedHours: number, dayStart: number, date: string, personId: string): PlanBlock[] {
     const due = rule.steps.filter(step => workedHours > step.after + 0.005);
     if (!due.length) {
         return [];
@@ -487,9 +487,6 @@ export function hrsFigure(hours: number): string {
     const rounded = Math.round(hours * 100) / 100;
     return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
 }
-
-/** The weekday ids of a section's grid columns: Monday to Sunday, the closed ones kept (shaded). */
-export const gridWeekdays = (): readonly WeekdayId[] => WEEKDAYS.map(day => day.id);
 
 /** Lowering a row's Total Hrs (section 3): the row keeps the new Hrs and a row directly below takes the Hrs taken off, its other cells empty. */
 export function lowerSlot(slots: readonly PlacementSlot[], slotId: string, hours: string, newId: string): PlacementSlot[] {

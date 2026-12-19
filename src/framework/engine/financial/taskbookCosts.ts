@@ -15,7 +15,7 @@ import { figureOn, hourlyPayOf, legalFigure } from "../legal/LegalFigures.ts";
  * Founders have no limit and no pay cost.
  */
 
-export interface TaskbookCostLine {
+interface TaskbookCostLine {
     id: string;
     name: string;
     /** "YYYY-MM". */
