@@ -253,6 +253,11 @@ function AddChange({ label, onAdd }: { label: string; onAdd: () => void }) {
     return <TextLink aria-label={"Add a change to " + label} onClick={onAdd}>+ Change earlier work</TextLink>;
 }
 
+/** "Name: 2.40 Hrs" (owner, 2026-12-19 13:07 UTC+2); a card with no Hrs (a task made a One-off card) is its name alone. */
+function withHrs(name: string, hours: number): string {
+    return hours > 0 ? name + ": " + hrsText(hours) : name;
+}
+
 /**
  * EVENTS & ONE-TIME, ONE DATE (section 2: "Choose the date, click the activity, and adjust it"): the date's work, every section's, a line a person; pressing one
  * opens its Total Hrs, Start and Move to, kept as a change of that date only. Total Hrs 0 removes it; more than it had adds Hrs (costed, section 7).
@@ -372,7 +377,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, people,
                     const open = openSections.has(section.id);
                     return (
                         <div className="taskbook-group" data-group={section.id} key={section.id}>
-                            <SectionHead section={section} open={open} rows={own.map(activity => (activity.name.trim() || "Unnamed activity") + ": " + hrsText(cardHours(activity)))} onToggle={() => flip(setOpenSections, section.id)} />
+                            <SectionHead section={section} open={open} rows={own.map(activity => withHrs(activity.name.trim() || "Unnamed activity", cardHours(activity)))} onToggle={() => flip(setOpenSections, section.id)} />
                             {open && (
                                 <>
                                     {own.map(activity => {
@@ -384,12 +389,11 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, people,
                                             <div className="taskbook-activity" key={activity.id} data-activity={activity.id}>
                                                 <PressRow className="taskbook-activity-row" pressed={rowOpen} onPress={() => flip(setOpenRows, key)} aria-label={(rowOpen ? "Close " : "Open ") + name}>
                                                     <FoldArrow open={rowOpen} label={name} onToggle={() => flip(setOpenRows, key)} />
-                                                    <span className="taskbook-activity-name">{name + ": " + hrsText(cardHours(activity))}</span>
+                                                    <span className="taskbook-activity-name">{withHrs(name, cardHours(activity))}</span>
                                                     {crew.map(person => <span key={person.id} className="taskbook-person-dot" style={{ "--tint-hue": person.hue } as CSSProperties} title={person.name} aria-label={person.name} />)}
                                                 </PressRow>
                                                 {rowOpen && (
                                                     <>
-                                                        <TextLink aria-label={"Open " + name} onClick={() => openPlace(navigate, { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber, card: activity.id })}>Open the Activity card</TextLink>
                                                         {crew.map(person => (
                                                             <PersonRows
                                                                 key={person.id}
@@ -402,6 +406,8 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, people,
                                                                 onSlots={(slots) => onSlots(activity.id, person.id, slots)}
                                                             />
                                                         ))}
+                                                        {/* (The "Open ..." link of a part is last in it: Layout rules s11.) */}
+                                                        <TextLink aria-label={"Open " + name} onClick={() => openPlace(navigate, { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber, card: activity.id })}>Open the Activity card</TextLink>
                                                     </>
                                                 )}
                                             </div>

@@ -112,9 +112,9 @@ export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "fi
     ],
     // (THE TASKBOOK (owner, 2026-12-17; Workbook spec, "The section: Taskbook"): what it holds, where it shows, and what it leaves out.)
     taskbook: [
-        "The Plan arranges the hours of the Activity cards: Daily, Weekly, Monthly, Quarterly, Annually, then Events & one-time. A section changes the ones before it, never the other way round.",
-        "Leave and public holidays take the place of the work of their days. Hours past a member of staff's Working Hours, and Hrs a change adds, are costed in the financial documents.",
-        "The Log keeps each passed day, to edit; the Overview shows everyone's time on one timeline. Every day of work and of leave stands on the Calendar."
+        "The Plan arranges the Activity cards' hours, from Daily to Events & one-time. A later section changes the earlier ones, never the other way round.",
+        "Leave and public holidays replace the work of their days. Staff hours past their Working Hours, and Hrs a change adds, are costed in the documents.",
+        "The Log keeps each passed day, to edit; the Overview shows everyone's time on one timeline. Work and leave stand on the Calendar too."
     ]
 };
 
