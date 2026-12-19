@@ -1015,6 +1015,16 @@ export const SOURCES = {
         checked: "2026-10-12"
     },
 
+    ifrs15Revenue: {
+        authors: ["IFRS Foundation"],
+        year: "2014",
+        title: "IFRS 15 Revenue from Contracts with Customers",
+        details: "London: IFRS Foundation",
+        publisher: "IFRS Foundation",
+        url: "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+        checked: "2026-12-19"
+    },
+
     ias38Examples: {
         authors: ["IFRS Foundation"],
         year: "2024",

@@ -193,8 +193,8 @@ export function vatBases(taxName = "VAT"): { id: VatBasis; label: string; explan
             id: "excluding",
             label: "Excluding " + tax,
             explanation: salesTax
-                ? "Registered to collect " + tax + ": amounts exclude it. The tax collected is paid to the state and is not revenue."
-                : "Registered for " + tax + ": amounts are net. " + tax + " charged is not revenue, and " + tax + " paid is reclaimed."
+                ? "Registered to collect " + tax + ": amounts exclude it."
+                : "Registered for " + tax + ": amounts are net, and " + tax + " paid is reclaimed."
         },
         { id: "including", label: "Including " + tax, explanation: "Amounts are gross, as paid and charged." },
         {

@@ -6,10 +6,14 @@
  * where the words alone cannot tell it (`{ title: "", text, group }`, made by `inGroup`); otherwise its words say it, read here by the phrases the help texts
  * are written in (Interface 9, section 3.4, the standard phrases). One reader for every "i", so the same kind of sentence lands in the same place everywhere.
  */
-export type InfoGroup = "app" | "before" | "after" | "how" | "references";
+export type InfoGroup = "app" | "before" | "after" | "how" | "watch" | "references";
 
-/** The five groups, in the order a note draws them. */
-const INFO_GROUP_ORDER: readonly InfoGroup[] = ["app", "before", "after", "how", "references"];
+/**
+ * The groups, in the order a note draws them. "watch" (owner, 2026-12-19: "the warning / paying attention parts had a redish effect ... the instructions a
+ * bluish"; Interface 9, section 8.8): a common mistake the app cannot see for itself, after the instructions and before the references; only a point that
+ * names it (`watchOut`) is one.
+ */
+const INFO_GROUP_ORDER: readonly InfoGroup[] = ["app", "before", "after", "how", "watch", "references"];
 
 /** A reference: a citation, or a line that names where an idea or a figure comes from. */
 const REFERENCE = /^(Based on|Source|Sources)\s*:/;
@@ -94,6 +98,14 @@ export function inGroups<T extends string | { title?: string; text?: string; gro
     return INFO_GROUP_ORDER
         .map(group => ({ group, points: points.filter(point => groupOf(point) === group) }))
         .filter(entry => entry.points.length > 0);
+}
+
+/**
+ * A WATCH OUT (owner, 2026-12-19; Interface 9, section 8.8): a common mistake the app cannot catch, its lead phrase bold ("Tax counted as income") and one
+ * sentence on why it is one. At most one in a note; a mistake the app can see is a red "!" on the figure instead (section 7).
+ */
+export function watchOut(lead: string, text: string): { title: string; text: string; group: InfoGroup } {
+    return { title: lead, text, group: "watch" };
 }
 
 /** A sentence placed in a group by its writer, where its words alone would put it elsewhere. */

@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,745 tests in 271 files.**
+**2,747 tests in 271 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,143 | 119 |
+| [Screens](#screens-every-test) | 1,145 | 119 |
 | [Business rules](#business-rules-every-test) | 1,112 | 96 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-119 files, 1,143 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,145 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1310,7 +1310,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (14 files, 72 tests)
+### src/components/interview/fields/ (14 files, 74 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1347,18 +1347,20 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins a hyphen to the letter after it
   - leaves a hyphen that does not stand between two letters
 
-#### infoGroups.test.ts (3)
+#### infoGroups.test.ts (4)
 
-- **the order of an "i" (Interface 9, section 8)** (3)
+- **the order of an "i" (Interface 9, section 8)** (4)
   - reads each standard phrase into its group
   - keeps each group's points in their written order, the groups in theirs
+  - puts a Watch out after the instructions and before the references
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (10)
+#### InfoNote.test.tsx (11)
 
-- **InfoNote** (10)
+- **InfoNote** (11)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
+  - draws one Watch out after the instructions, kept with the references beyond the three points
   - draws an option's name before its colon bold
   - opens the reference in the Handbook from its citation
   - never links a source whose domain is not accepted

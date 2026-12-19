@@ -597,7 +597,8 @@
    line in the rule ink); a group that follows a written text or the lead without a hairline stands a paragraph's 12px under it. */
 .info-note-rule{
 
-    margin:12px 0;
+    /* Side to side (owner, 2026-12-19: "Divide lines should be side to side"): across the panel's 14px padding, edge to edge. */
+    margin:12px -14px;
 
     border:0;
     border-top:1px solid var(--line-rule);
@@ -607,6 +608,82 @@
 .info-note-paragraph + [data-info-group]{
 
     margin-top:12px;
+
+}
+
+/* THE TINTED PARTS (owner, 2026-12-19: "the warning / paying attention parts had a redish effect (background colour), an the instructions a bluish. and
+   the rest a neutral as it is now"; Interface 9, section 8.8): the instructions on the blue tint, a Watch out on the red tint, each side to side; the
+   hairline next to one touches it, its 12px clear inside the tint. A tinted part first or last in the note runs to the panel's edge and its corners. */
+.info-note-panel [data-info-group="how"],
+.info-note-panel [data-info-group="watch"]{
+
+    margin-left:-14px;
+    margin-right:-14px;
+
+    padding:12px 14px;
+
+}
+
+.info-note-panel [data-info-group="how"]{
+
+    background:var(--bg-primary-tint);
+
+}
+
+.info-note-panel [data-info-group="watch"]{
+
+    background:var(--bg-danger-tint);
+
+}
+
+/* (A list keeps its bullets' 20px inside the tint.) */
+.info-note-panel ul[data-info-group="how"]{
+
+    padding-left:34px;
+
+}
+
+.info-note-panel > .info-note-rule:has(+ :is([data-info-group="how"], [data-info-group="watch"])){
+
+    margin-bottom:0;
+
+}
+
+.info-note-panel > :is([data-info-group="how"], [data-info-group="watch"]) + .info-note-rule{
+
+    margin-top:0;
+
+}
+
+.info-note-panel > :is([data-info-group="how"], [data-info-group="watch"]):first-child{
+
+    margin-top:-12px;
+
+    border-top-left-radius:calc(var(--radius-lg) - 1px);
+    border-top-right-radius:calc(var(--radius-lg) - 1px);
+
+}
+
+.info-note-panel > :is([data-info-group="how"], [data-info-group="watch"]):last-child{
+
+    margin-bottom:-12px;
+
+    border-bottom-left-radius:calc(var(--radius-lg) - 1px);
+    border-bottom-right-radius:calc(var(--radius-lg) - 1px);
+
+}
+
+/* THE WATCH OUT'S LABEL: small capitals, the bold tracking (section 5: 700, 5%), in the danger ink of the red "!" (section 7). */
+.info-note-watch-label{
+
+    margin:0 0 4px;
+
+    font-size:var(--font-small);
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+
+    color:var(--text-danger);
 
 }
 
