@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 import { harvardCitation, SOURCES } from "../../../framework/engine/Sources";
 
 import InfoNote, { InfoText } from "./InfoNote";
+import { watchOut } from "./infoGroups";
 
 afterEach(cleanup);
 
@@ -58,6 +59,34 @@ describe("InfoNote", () => {
         expect(document.querySelectorAll(".info-note-rule")).toHaveLength(4);
         expect([...document.querySelectorAll(".info-note-key")].map(node => node.textContent)).toEqual(["20%", "£1,500"]);
         expect(document.querySelector("[data-info-group=references] .info-note-citation")?.textContent).toBe(harvardCitation(SOURCES.breakEvenPoint));
+
+    });
+
+    it("draws one Watch out after the instructions, kept with the references beyond the three points", () => {
+
+        render(
+            <InfoNote
+                label="Amounts"
+                points={[
+                    "Excluding VAT: amounts are net.",
+                    "Including VAT: amounts are gross.",
+                    "Not registered for VAT: no VAT is charged.",
+                    "Use the same basis for every amount.",
+                    watchOut("Tax counted as income", "the VAT charged is not revenue."),
+                    watchOut("A second one", "is never drawn."),
+                    "Based on: the transaction price {ifrs15Revenue}."
+                ]}
+            />
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Amounts: what this means" }));
+
+        const groups = [...document.querySelectorAll("[data-info-group]")].map(node => node.getAttribute("data-info-group"));
+        expect(groups).toEqual(["app", "watch", "references"]);
+        expect(document.querySelectorAll("[data-info-group=app] li")).toHaveLength(3);
+        expect(document.querySelector(".info-note-watch-label")?.textContent).toBe("Watch out");
+        expect(document.querySelector("[data-info-group=watch]")?.textContent).toBe("Watch outTax counted as income: the VAT charged is not revenue.");
+        expect(document.querySelectorAll(".info-note-rule")).toHaveLength(2);
 
     });
 
