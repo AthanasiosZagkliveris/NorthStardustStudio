@@ -1904,7 +1904,7 @@ export async function journeyTableColumns(page, ctx) {
 const PLANNER_ROWS = "a Taskbook planner row's cells, its + and its x stand inside the person's ground, the ground inside the Plan";
 
 /**
- * The Taskbook Plan's rows (Layout rules s4, "Milestones": a planner row; the organisation planner, 2026-12-19): the Weekly section and its first activity
+ * The Taskbook Plan's rows (Layout rules s4, "Milestones": a planner row; the organisation planner, 2026-12-19): the first routine section and its first activity
  * opened, every cell, "+" and x of each person's rows stands inside that person's colour ground, and the ground inside the Plan, at every size (an upright phone's cells take the row under
  * its When).
  */
@@ -1918,12 +1918,19 @@ export async function taskbookPlannerRows(page, ctx) {
         window.dispatchEvent(new PopStateEvent("popstate", { state }));
     });
     await page.waitForTimeout(1200);
-    const opened = await page.getByRole("button", { name: /^Maximise Weekly$/ }).click({ timeout: 3000 })
-        .then(() => page.locator(".taskbook-planner .taskbook-activity-row").first().click({ timeout: 3000 }))
-        .then(() => page.waitForTimeout(500))
-        .then(() => true, () => false);
+    // (The first section the example holds, Daily to Annually (an empty one is hidden: Quillfield has no Weekly), and its first activity.)
+    let opened = false;
+    for (const name of ["Daily", "Weekly", "Monthly", "Quarterly", "Annually"]) {
+        const head = page.getByRole("button", { name: "Maximise " + name, exact: true });
+        if (!(await head.count())) continue;
+        opened = await head.first().click({ timeout: 3000 })
+            .then(() => page.locator(".taskbook-planner .taskbook-activity-row").first().click({ timeout: 3000 }))
+            .then(() => page.waitForTimeout(500))
+            .then(() => true, () => false);
+        break;
+    }
     if (!opened) {
-        return [{ page: where, rule: PLANNER_ROWS, detail: "no Weekly activity to open" }];
+        return [{ page: where, rule: PLANNER_ROWS, detail: "no routine activity to open" }];
     }
     const found = await page.evaluate(rule => {
         const out = [];
