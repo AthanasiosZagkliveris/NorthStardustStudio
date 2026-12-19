@@ -38,8 +38,8 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         expect(named(list, "evaluation")).toEqual(["Samples & Trials › Demo", "Online Reviews › Review Sites", "Email › Direct Email", "Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities", "Online / Live", "Website › Help Centre / FAQ", "Website › Contact Page"]);
         // Purchase: online, a service, so the Main Website, not an Online Store (I2); they pay by invoice; directly from you, by email (I2).
         expect(named(list, "purchase")).toEqual(["Website › Main Website", "Direct Payment › Invoice", "Direct Payment › Bank Transfer", "Email › Direct Email", "Website › Main Website"].filter((entry, at, all) => all.indexOf(entry) === at));
-        // Delivery: sent by you online, ongoing online access (O6).
-        expect(named(list, "delivery")).toEqual(["File Delivery", "Website", "File Delivery › Email Attachment", "File Delivery › Client Portal"]);
+        // Delivery: sent by you online, live online sessions (the audit's video calls), ongoing online access (O6); the files and the meeting tool (O21, O22).
+        expect(named(list, "delivery")).toEqual(["File Delivery", "Online / Live", "Website", "File Delivery › Email Attachment", "File Delivery › Client Portal", "Online / Live › Zoom"]);
         // Support: where they reach you for help, the Segment's Support & Communication (owner, 2026-12-17): an email and a video call; the help wanted before
         // buying (D2) carries Evaluation (I1, 2026-12-19); keeping in touch, asked from the start (I4), a newsletter and personal messages.
         expect(named(list, "support")).toEqual(["Email › Direct Email", "Online / Live", "Email › Newsletter"]);

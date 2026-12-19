@@ -487,6 +487,9 @@
                       "c3": [
                         "slack"
                       ],
+                      "c4": [
+                        "talk"
+                      ],
                       "d1": [
                         "a-demo",
                         "reviews-and-recommendations-online",
@@ -1052,7 +1055,8 @@
                         "safety-and-low-risk"
                       ],
                       "o6": [
-                        "byyou"
+                        "byyou",
+                        "live"
                       ],
                       "o8": [
                         "the-price-or-their-budget"
@@ -1071,6 +1075,9 @@
                       ],
                       "o21": [
                         "attachment"
+                      ],
+                      "o22": [
+                        "zoom"
                       ]
                     }
                   },
@@ -1272,29 +1279,6 @@
                     }
                   },
                   {
-                    "id": "channel-qfbook01",
-                    "category": "Website",
-                    "name": "Booking Page",
-                    "notes": "quillfieldautomation.com/book",
-                    "offerings": [
-                      "offering-a4k9r2td",
-                      "offering-b7w3m5qx"
-                    ],
-                    "stages": [
-                      "evaluation"
-                    ],
-                    "actionIds": {
-                      "evaluation": [
-                        "action-channel-qfbook01-evaluation-1"
-                      ]
-                    },
-                    "actions": {
-                      "evaluation": [
-                        "Book a free 30-minute discovery call through Calendly, so a firm can talk to Jordan before it commits to an audit"
-                      ]
-                    }
-                  },
-                  {
                     "id": "channel-n6l3t9rd",
                     "category": "Email",
                     "name": "Newsletter",
@@ -1474,7 +1458,8 @@
                     ],
                     "actionIds": {
                       "evaluation": [
-                        "action-channel-qfzoom01-evaluation-1"
+                        "action-channel-qfzoom01-evaluation-1",
+                        "action-channel-qfbook01-evaluation-1"
                       ],
                       "delivery": [
                         "action-channel-qfzoom01-delivery-1",
@@ -1486,7 +1471,8 @@
                     },
                     "actions": {
                       "evaluation": [
-                        "Run the free 30-minute discovery call on video, with a live example workflow"
+                        "Run the free 30-minute discovery call on video, with a live example workflow",
+                        "Book a free 30-minute discovery call through Calendly, so a firm can talk to Jordan before it commits to an audit"
                       ],
                       "delivery": [
                         "Run audit sessions and handover calls on video, mapping the workflow live in Miro",
@@ -1680,8 +1666,16 @@
                     "stages": [
                       "evaluation"
                     ],
-                    "actionIds": {},
-                    "actions": {},
+                    "actionIds": {
+                      "evaluation": [
+                        "action-channel-segment-qf3n8d2w-online-reviews-review-sites-evaluation-1"
+                      ]
+                    },
+                    "actions": {
+                      "evaluation": [
+                        "Ask each finished audit client for a Google review, and reply to every review within two business days"
+                      ]
+                    },
                     "fromAnswers": true
                   },
                   {
@@ -1695,8 +1689,16 @@
                     "stages": [
                       "evaluation"
                     ],
-                    "actionIds": {},
-                    "actions": {},
+                    "actionIds": {
+                      "evaluation": [
+                        "action-channel-segment-qf3n8d2w-website-help-centre-faq-evaluation-1"
+                      ]
+                    },
+                    "actions": {
+                      "evaluation": [
+                        "Answer the ten questions firms ask most: data privacy, scope, prices and what happens after handover"
+                      ]
+                    },
                     "fromAnswers": true
                   }
                 ],
@@ -1852,6 +1854,14 @@
                   {
                     "id": "action-channel-agencyfc1-evaluation-1",
                     "text": "Share client results when members ask for proof"
+                  },
+                  {
+                    "id": "action-channel-segment-qf3n8d2w-online-reviews-review-sites-evaluation-1",
+                    "text": "Ask each finished audit client for a Google review, and reply to every review within two business days"
+                  },
+                  {
+                    "id": "action-channel-segment-qf3n8d2w-website-help-centre-faq-evaluation-1",
+                    "text": "Answer the ten questions firms ask most: data privacy, scope, prices and what happens after handover"
                   }
                 ],
                 "offerings": [
@@ -2152,7 +2162,7 @@
               {
                 "id": "channel-resource-resource-c7a1l4ey",
                 "segmentId": "segment-qf3n8d2w",
-                "channelId": "channel-qfbook01",
+                "channelId": "channel-qfzoom01",
                 "resourceId": "resource-c7a1l4ey",
                 "actionIds": [
                   "action-channel-qfbook01-evaluation-1"

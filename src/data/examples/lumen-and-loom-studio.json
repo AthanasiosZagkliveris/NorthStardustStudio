@@ -1546,19 +1546,38 @@
                       "*"
                     ],
                     "stages": [
-                      "evaluation"
+                      "discovery",
+                      "evaluation",
+                      "support"
                     ],
                     "actionIds": {
                       "evaluation": [
                         "action-channel-segment-8lu427u5-referral-affiliates-customer-referral-evaluation-1"
+                      ],
+                      "discovery": [
+                        "action-channel-segment-8lu427u5-referral-affiliates-customer-referral-discovery-1"
+                      ],
+                      "support": [
+                        "action-channel-segment-8lu427u5-referral-affiliates-customer-referral-support-1"
                       ]
                     },
                     "actions": {
                       "evaluation": [
                         "Share photos and words from past buyers when a new customer asks about quality"
+                      ],
+                      "discovery": [
+                        "Give each buyer a card in the parcel to pass on to a friend, with £10 off their first throw"
+                      ],
+                      "support": [
+                        "Ask buyers two weeks after delivery to recommend the studio to a friend"
                       ]
                     },
-                    "fromAnswers": true
+                    "fromAnswers": true,
+                    "answerStages": [
+                      "discovery",
+                      "evaluation",
+                      "support"
+                    ]
                   },
                   {
                     "id": "channel-lnemail01",
@@ -1590,28 +1609,6 @@
                     }
                   },
                   {
-                    "id": "channel-contact01",
-                    "category": "Website",
-                    "name": "Contact Page",
-                    "notes": "",
-                    "offerings": [
-                      "*"
-                    ],
-                    "stages": [
-                      "evaluation"
-                    ],
-                    "actionIds": {
-                      "evaluation": [
-                        "action-channel-contact01-evaluation-1"
-                      ]
-                    },
-                    "actions": {
-                      "evaluation": [
-                        "Answer questions about sizes, care and delivery from the contact form"
-                      ]
-                    }
-                  },
-                  {
                     "id": "channel-segment-8lu427u5-online-reviews-review-sites",
                     "category": "Online Reviews",
                     "name": "Review Sites",
@@ -1623,9 +1620,27 @@
                       "discovery",
                       "evaluation"
                     ],
-                    "actionIds": {},
-                    "actions": {},
-                    "fromAnswers": true
+                    "actionIds": {
+                      "discovery": [
+                        "action-review-sites-discovery-1"
+                      ],
+                      "evaluation": [
+                        "action-review-sites-evaluation-1"
+                      ]
+                    },
+                    "actions": {
+                      "discovery": [
+                        "Keep the Google Business Profile up to date with studio photos, workshop dates and opening hours"
+                      ],
+                      "evaluation": [
+                        "Reply to every Google review within two working days, thanking the buyer by name"
+                      ]
+                    },
+                    "fromAnswers": true,
+                    "answerStages": [
+                      "discovery",
+                      "evaluation"
+                    ]
                   }
                 ],
                 "actions": [
@@ -1742,16 +1757,28 @@
                     "text": "Answer a repair, care or workshop question by email within one working day"
                   },
                   {
-                    "id": "action-channel-contact01-evaluation-1",
-                    "text": "Answer questions about sizes, care and delivery from the contact form"
-                  },
-                  {
                     "id": "action-channel-lnstudio1-support-1",
                     "text": "Mend a throw brought back to the studio, free for life"
                   },
                   {
                     "id": "action-channel-lnemail01-evaluation-1",
                     "text": "Answer questions about wool, sizes and care before they buy"
+                  },
+                  {
+                    "id": "action-review-sites-discovery-1",
+                    "text": "Keep the Google Business Profile up to date with studio photos, workshop dates and opening hours"
+                  },
+                  {
+                    "id": "action-review-sites-evaluation-1",
+                    "text": "Reply to every Google review within two working days, thanking the buyer by name"
+                  },
+                  {
+                    "id": "action-channel-segment-8lu427u5-referral-affiliates-customer-referral-discovery-1",
+                    "text": "Give each buyer a card in the parcel to pass on to a friend, with £10 off their first throw"
+                  },
+                  {
+                    "id": "action-channel-segment-8lu427u5-referral-affiliates-customer-referral-support-1",
+                    "text": "Ask buyers two weeks after delivery to recommend the studio to a friend"
                   }
                 ],
                 "offerings": [
@@ -1892,7 +1919,8 @@
                       "channel-lnstudio1",
                       "segment-8lu427u5-channel",
                       "channel-lnfair1",
-                      "channel-segment-8lu427u5-online-reviews-review-sites"
+                      "channel-segment-8lu427u5-online-reviews-review-sites",
+                      "channel-segment-8lu427u5-referral-affiliates-customer-referral"
                     ],
                     "byPlace": true
                   },
@@ -4189,7 +4217,7 @@
                   "id": "activity-lm-care",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Newsletter, Customer Referral, Direct Email and Contact Page. Each weekday, 09:00 to 09:30: emails, questions from customers, the workshop bookings, vouchers and reminders.",
+                  "description": "Newsletter, Customer Referral and Direct Email. Each weekday, 09:00 to 09:30: emails, questions from customers, the workshop bookings, vouchers and reminders.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],

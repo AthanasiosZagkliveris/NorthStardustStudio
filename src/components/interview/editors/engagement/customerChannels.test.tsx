@@ -49,7 +49,7 @@ const SPEC: [string, string[], string[]][] = [
     ["Social Media", ["Instagram", "Facebook", "LinkedIn", "YouTube", "TikTok", "Pinterest", "X (Twitter)"], ["Discover", "Evaluation", "Support & Follow Up"]],
     ["Community", ["Facebook Group", "Discord", "Reddit", "Slack", "Meetup"], ["Discover", "Evaluation", "Support & Follow Up"]],
     ["Website", ["Main Website", "Online Store", "Landing Page", "Booking / Registration Page", "Contact Page", "Live Chat", "Help Centre / FAQ"], ["Discover", "Evaluation", "Purchase", "Delivery", "Support & Follow Up"]],
-    ["Marketplace", ["Etsy", "Amazon", "eBay", "Not On The High Street", "Folksy", "Gumroad", "Fiverr", "Upwork"], ["Discover", "Evaluation", "Purchase", "Delivery"]],
+    ["Marketplace", ["Etsy", "Amazon", "eBay", "Not On The High Street", "Folksy", "Gumroad", "Fiverr", "Upwork"], ["Discover", "Evaluation", "Purchase", "Delivery", "Support & Follow Up"]],
     ["Online Reviews", ["Review Sites"], ["Discover", "Evaluation", "Support & Follow Up"]],
     ["In Person", ["Studio / Shop", "Market / Pop-up", "Trade Fair / Exhibition", "Workshop / Class", "Event / Talk", "Sales Visit", "Customer Location", "Pickup / Collection"], ["Discover", "Evaluation", "Purchase", "Delivery", "Support & Follow Up"]],
     ["Email", ["Direct Email", "Newsletter", "Email Campaign", "Automated Email"], ["Evaluation", "Purchase", "Delivery", "Support & Follow Up"]],
@@ -60,7 +60,7 @@ const SPEC: [string, string[], string[]][] = [
     ["File Delivery", ["WeTransfer", "Google Drive", "Dropbox", "OneDrive", "Email Attachment", "Client Portal"], ["Delivery"]],
     ["Physical Delivery", ["Courier", "Postal Service", "Local Delivery", "Third-party Fulfilment"], ["Delivery"]],
     ["Retail & Wholesale", ["Retail Stockist", "Distributor", "Wholesale Account", "Reseller", "Concession / Shop-in-shop"], ["Discover", "Evaluation", "Purchase", "Delivery"]],
-    ["Referral & Affiliates", ["Referral Partner", "Affiliate", "Influencer / Ambassador", "Customer Referral"], ["Discover", "Evaluation", "Purchase"]],
+    ["Referral & Affiliates", ["Referral Partner", "Affiliate", "Influencer / Ambassador", "Customer Referral"], ["Discover", "Evaluation", "Purchase", "Support & Follow Up"]],
     // (Owner, 2026-11-16 17:38: the traditional ways of being found, and trying it first.)
     ["Advertising", ["Newspaper / Magazine", "Radio", "TV", "Billboard / Outdoor"], ["Discover", "Evaluation"]],
     ["Print & Mail", ["Flyers / Posters", "Direct Mail", "Catalogue / Brochure"], ["Discover", "Evaluation", "Support & Follow Up"]],
