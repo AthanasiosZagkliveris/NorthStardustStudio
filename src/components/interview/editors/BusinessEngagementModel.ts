@@ -156,7 +156,7 @@ export const STAGE_LABELS: Record<string, string> = Object.fromEntries(
     BUSINESS_JOURNEY_STAGES.map(stage => [stage.id, stage.label])
 );
 
-/** WHAT EACH JOURNEY STAGE IS, said in its "i" on a subchannel's card (owner, 2026-12-19 14:12 UTC+2): the five channel phases of Osterwalder and Pigneur's
+/** WHAT EACH JOURNEY STAGE IS (owned by the Channels spec s12.1), said in its "i" on a subchannel's card (owner, 2026-12-19 14:12 UTC+2): the five channel phases of Osterwalder and Pigneur's
     Business Model Generation (2010), "Channels" -- awareness, evaluation, purchase, delivery, after sales. */
 export const STAGE_MEANINGS: Record<string, string> = {
     discovery: "Where people first hear of you and your Offerings.",

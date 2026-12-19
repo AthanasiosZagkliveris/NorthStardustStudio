@@ -513,6 +513,26 @@ Client Portal
 
 Journey Stage must therefore support **multiple selections per channel**.
 
+### 12.1 What each stage means (as built, 2026-12-19)
+
+This section owns the meaning of the five stages (owner, 2026-12-19 22:38 UTC+2). The app says each meaning in the stage's "i" on a subchannel's card (`STAGE_MEANINGS`, BusinessEngagementModel.ts); the stages, their order and their names are `BUSINESS_JOURNEY_STAGES` (engagementReaders.ts). The five are the five channel phases of the Business Model Canvas, one for one: Awareness, Evaluation, Purchase, Delivery, After sales (Osterwalder and Pigneur, *Business Model Generation*, 2010; reference CHN-09). Official guides name the journey in more steps (business.govt.nz: trigger, researching, shortlisting, choosing, buying, follow-up, CHN-01; the Open University: problem recognition, information search, evaluation of alternatives, choice, post-purchase evaluation, CHN-02); none of them gives Delivery a step of its own, which is why the app follows the Canvas (Questions 17 s7.2, decided 2026-11-03).
+
+| Stage (stored id) | What it means (the stage's "i") | What it covers | Canvas phase | Categories usually there (s6) | The answers that give it (s6.1) |
+|---|---|---|---|---|---|
+| **Discover** (`discovery`) | Where people first hear of you and your Offerings. | The first contact: being seen, found or recommended before they look at you closely. Business.govt.nz's trigger, the Open University's problem recognition. | Awareness (promotion) | Social Media, Community, Website, Marketplace, Online Reviews, In Person, Retail & Wholesale, Referral & Affiliates, Advertising, Print & Mail, Samples & Trials, Other | How they discover you, where they see adverts, the marketplaces they discover you on (Segment); the social media, communities and events of the Profiles (Profile c2, c3, c4); a landing page |
+| **Evaluation** (`evaluation`) | Where they weigh up your Offering against others before they choose. | Researching and shortlisting: reviews, comparisons, questions, demos, tries, a visit, a quote. | Evaluation (promotion) | all the Discover ones, and Email, Phone & Messaging, Online / Live | How they compare options (Profile d1), the help they want before buying (Profile d2), who decides to buy, where they discover you, where they buy (own shop, markets), the main website's Contact Page, the Profiles' events (a workshop) |
+| **Purchase** (`purchase`) | Where they buy and pay. | Choosing and buying: the order, the booking, the payment. Paying is here even where the Offering is handed over somewhere else. | Purchase (place) | Website, Marketplace, In Person, Email, Phone & Messaging, Direct Payment, Retail & Wholesale, Referral & Affiliates, Other | Where they buy, the marketplaces and shops they buy from, how they pay, how they decide to buy (an invoice), the Offering's sessions (a booking page) |
+| **Delivery** (`delivery`) | Where they receive what they bought. | The hand-over: posted, collected, sent as a file, given in person or online. Each Offering can have its own. | Delivery (place) | Website, Marketplace, In Person, Email, Online / Live, File Delivery, Physical Delivery, Retail & Wholesale, Other | The Offering card only: how they receive it (O6), how you deliver it (O20, O21, O22), what they give you |
+| **Support & Follow Up** (`support`) | Where you help them after the sale and keep in touch, so they come back and recommend you. | After-sales help, questions and problems, keeping in touch, asking for reviews and referrals. The follow-up step of the guides. | After sales (promotion) | Social Media, Community, Website, Marketplace, Online Reviews, In Person, Email, Phone & Messaging, Online / Live, Referral & Affiliates, Print & Mail, Other | Where they reach you for help, how you keep in touch, how they share what they buy (Segment) |
+
+**What a stage's "i" says** (owner, 2026-12-19 14:12 UTC+2): the meaning above; "Made by your answers: ..." where the answers gave the stage; and, on the first Discover or Purchase stage only, the Sales Forecasts that count the customers the subchannel brings ("Sales Forecast of Handwoven Throws (Visitors) counts the customers it brings.", each a link) or "No Sales Forecast counts the customers it brings yet.". Discover and Purchase are the only stages whose channels a Sales Forecast counts (Questions 17 s7.5): a channel that only evaluates, delivers or follows up brings no customers of its own.
+
+**The Journey Stage heading's "i"** says what the field is: "Journey Stage determines where in the customer journey the channel is relevant.", with the Watch out "Purchase and Delivery as one stage: payment and delivery may happen through completely different channels." (the rule above).
+
+**The same five stages elsewhere:** a relationship type's stages on the Relationships card (Goals and Approach per stage, its own "i": when in the journey the interaction takes place) and the competitor's journey ratings (K7, Questions 14) use the same ids and names; this section's meanings hold for them too.
+
+**Replaced:** the one plain line per stage tile planned in Questions 17 s7.2 ("How customers first hear about you", "How they compare you", "How they buy", "How they receive it", "How you help afterwards") was never built; the meanings above replace it.
+
 ---
 
 ## 13. Action
