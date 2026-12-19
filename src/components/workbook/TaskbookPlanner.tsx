@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
 import CardFrame from "../controls/CardFrame.tsx";
@@ -16,10 +16,13 @@ import FoldArrow from "../interview/fields/FoldArrow.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import TextLink from "../interview/fields/TextLink.tsx";
 import { openPlace } from "../interview/tiles/openPlace.ts";
+import { land } from "../interview/tiles/jumpTo.ts";
+import TaskbookSectionGrid from "./TaskbookSectionGrid.tsx";
+import type { TimeGridZoom } from "./TimeGrid.tsx";
 import { PALETTE } from "../../framework/engine/Palette.ts";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
-import { keyDayOptions, QUARTER_MONTHS, YEAR_MONTHS } from "../../framework/engine/capability/activityPlacement.ts";
+import { keyDayOptions, leaveDays, QUARTER_MONTHS, YEAR_MONTHS } from "../../framework/engine/capability/activityPlacement.ts";
 import { hoursLeft, hrsFigure, hrsText, lowerSlot, placedHours, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, type PlacementSlot, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
 import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
@@ -297,7 +300,7 @@ function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
                 const shown = (own[0]?.name || "Unnamed activity") + ": " + hrsText(hours) + (when ? ", " + when : "") + (own.some(block => block.skipped) ? ", on leave or a closed day" : "");
                 const isOpen = open === key;
                 return (
-                    <div className="taskbook-person-rows" style={{ "--tint-hue": person?.hue ?? 0 } as CSSProperties} key={key}>
+                    <div className="taskbook-person-rows" style={{ "--tint-hue": person?.hue ?? 0 } as CSSProperties} key={key} data-activity={activityId} data-person={personId}>
                         <PressRow className="taskbook-activity-row" pressed={isOpen} onPress={() => setOpen(isOpen ? "" : key)} aria-label={(isOpen ? "Close " : "Open ") + shown + " for " + (person?.name ?? "")}>
                             <FoldArrow open={isOpen} label={shown} onToggle={() => setOpen(isOpen ? "" : key)} />
                             <span>{shown}</span>
@@ -330,14 +333,19 @@ function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
  * the pointer), an activity a row ("Name: 2.40 Hrs" and a dot in each person's colour), opened into each person's rows; each later section's changes to earlier
  * work; Events & one-time's date; then Leave, the only thing created here.
  */
-export default function TaskbookPlanner({ organizationId, sectionNumber, people, openingHours, changes, blocks, leave, sessions, onSlots, onChanges, onLeave }: {
+export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, changes, blocks, leave, sessions, onSlots, onChanges, onLeave }: {
     organizationId: string;
     sectionNumber: number;
+    today: string;
+    /** The public holidays of the year ahead, by date. */
+    holidays: Readonly<Record<string, string>>;
+    /** The sections the funnel hides, by label. */
+    hidden: ReadonlySet<string>;
     people: readonly PlannerPerson[];
     openingHours: OpeningHoursValue | undefined;
     changes: readonly TaskbookChange[];
     /** The planner's blocks in the year ahead. */
-    blocks: readonly (PlanBlock & { name: string })[];
+    blocks: readonly (PlanBlock & { name: string; kind?: "activity" | "session" | "break" })[];
     leave: readonly PlannerLeave[];
     /** The session Offerings' rows, shown in Weekly. */
     sessions: ReactNode;
@@ -348,14 +356,34 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, people,
     const navigate = useNavigate();
     const [openSections, setOpenSections] = useState<ReadonlySet<string>>(new Set());
     const [openRows, setOpenRows] = useState<ReadonlySet<string>>(new Set());
-    const [date, setDate] = useState("");
+    const [date, setDate] = useState(today);
+    // (One zoom for every grid: 2-hour marks at first, as the side's 08:00 to 20:00.)
+    const [zoom, setZoom] = useState<TimeGridZoom>("120");
+    // (A block pressed on a grid: its activity's rows opened, then that person's rows brought into view.)
+    const [reach, setReach] = useState<{ activity: string; person: string } | null>(null);
+    useEffect(() => {
+        if (!reach) {
+            return;
+        }
+        const timer = window.setTimeout(() => {
+            const place = document.querySelector<HTMLElement>(".taskbook-planner [data-activity=\"" + reach.activity + "\"] [data-person=\"" + reach.person + "\"]")
+                ?? document.querySelector<HTMLElement>(".taskbook-planner [data-activity=\"" + reach.activity + "\"]");
+            if (place) {
+                land(place);
+            }
+            setReach(null);
+        }, 60);
+        return () => window.clearTimeout(timer);
+    }, [reach]);
     const flip = (set: (update: (current: ReadonlySet<string>) => ReadonlySet<string>) => void, key: string) => set(current => {
         const next = new Set(current);
         if (!next.delete(key)) next.add(key);
         return next;
     });
     const activities = [...new Map(people.flatMap(person => person.activities).map(activity => [activity.id, activity])).values()];
-    const context = { openingHours, holidays: new Set<string>() };
+    const context = { openingHours, holidays: new Set(Object.keys(holidays)) };
+    // (A person's days of leave: a one-off's Hrs are spread over the days they are there.)
+    const awayOf = (personId: string) => leaveDays(leave.find(person => person.id === personId)?.leave);
     const stale = new Set(blocks.filter(block => block.changedSince && block.changeId).map(block => block.changeId!));
     const peopleOf = (activity: BusinessActivityValue) => people.filter(person => activity.performerIds.includes(person.id) && number(activity.hours?.[person.id]) > 0);
 
@@ -371,7 +399,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, people,
                         .filter(activity => { const of = sectionOf(activity); return of && sectionBefore(of, section.id); })
                         .flatMap(activity => peopleOf(activity).map(person => ({ activity, person, hours: number(activity.hours?.[person.id]) })));
                     const hasChanges = changes.some(change => change.section === section.id);
-                    if (!own.length && !hasChanges && !(section.id === "weekly" && sessions)) {
+                    if ((!own.length && !hasChanges && !(section.id === "weekly" && sessions)) || hidden.has(section.label)) {
                         return null;
                     }
                     const open = openSections.has(section.id);
@@ -380,6 +408,31 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, people,
                             <SectionHead section={section} open={open} rows={own.map(activity => withHrs(activity.name.trim() || "Unnamed activity", cardHours(activity)))} onToggle={() => flip(setOpenSections, section.id)} />
                             {open && (
                                 <>
+                                    <TaskbookSectionGrid
+                                        section={section.id}
+                                        today={today}
+                                        date={date}
+                                        blocks={blocks}
+                                        people={people}
+                                        activities={activities}
+                                        changes={changes}
+                                        openingHours={openingHours}
+                                        holidays={holidays}
+                                        awayOf={awayOf}
+                                        zoom={zoom}
+                                        onZoom={setZoom}
+                                        onSlots={(activity, person, slots) => onSlots(activity, person, slots)}
+                                        onChanges={onChanges}
+                                        onOpen={(activity, person) => {
+                                            const target = activities.find(entry => entry.id === activity);
+                                            const of = target ? sectionOf(target) : null;
+                                            // (Earlier work pressed on a later grid opens where it can be changed: Events & one-time's date line, or its own section's rows.)
+                                            const place = section.id === "events" || !of ? section.id : of;
+                                            setOpenSections(current => new Set([...current, place]));
+                                            setOpenRows(current => new Set([...current, place + ":" + activity]));
+                                            setReach({ activity, person });
+                                        }}
+                                    />
                                     {own.map(activity => {
                                         const name = activity.name.trim() || "Unnamed activity";
                                         const key = section.id + ":" + activity.id;
@@ -401,7 +454,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, people,
                                                                 person={person}
                                                                 section={section.id}
                                                                 openingHours={openingHours}
-                                                                slots={activity.placements?.[person.id]?.slots ?? slotsOf(activity, person.id, context)}
+                                                                slots={activity.placements?.[person.id]?.slots ?? slotsOf(activity, person.id, context, awayOf(person.id))}
                                                                 blocks={blocks.filter(block => block.activityId === activity.id && block.personId === person.id)}
                                                                 onSlots={(slots) => onSlots(activity.id, person.id, slots)}
                                                             />

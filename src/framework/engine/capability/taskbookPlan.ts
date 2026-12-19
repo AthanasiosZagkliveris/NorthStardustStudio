@@ -95,10 +95,10 @@ export function asTaskbookChanges(value: unknown): TaskbookChange[] | undefined 
 
 /**
  * ONE PERSON'S SLOTS OF AN ACTIVITY: as arranged in the Taskbook, else what is placed before anything is arranged (section 3): a Daily routine on every open
- * day with the card's Hrs, untimed; a one-off on its dates (its Hrs spread evenly over its open days), untimed; Weekly, Monthly, Quarterly and Annual routines
+ * day with the card's Hrs, untimed; a one-off on its dates (its Hrs spread evenly over its open days, none on the person's leave), untimed; Weekly, Monthly, Quarterly and Annual routines
  * wait (none). A placing saved before the slots came (hours by weekday, a key day, hours by date) is read as slots, so nothing placed is lost.
  */
-export function slotsOf(activity: BusinessActivityValue, personId: string, context: PlacingContext): PlacementSlot[] {
+export function slotsOf(activity: BusinessActivityValue, personId: string, context: PlacingContext, away: ReadonlySet<string> = new Set()): PlacementSlot[] {
     const placement: ActivityPlacementValue | undefined = activity.placements?.[personId];
     if (placement?.slots) {
         return placement.slots;
@@ -111,7 +111,8 @@ export function slotsOf(activity: BusinessActivityValue, personId: string, conte
     }
     const text = (value: number) => String(Math.round(value * 100) / 100);
     if (section === "events") {
-        const dates = oneOffDates(activity, hours, placement, context, new Set());
+        // (Spread over the open days the person is there: a day of their leave takes none, R1.)
+        const dates = oneOffDates(activity, hours, placement, context, away);
         return Object.entries(dates).sort(([a], [b]) => a.localeCompare(b)).map(([date, value], index) => ({ id: "slot-" + index, date, hours: text(value), times: "1", start: placement?.dates ? start : "" }));
     }
     if (section === "daily") {
@@ -314,7 +315,7 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
     const { activities, changes, context, away, partner, personId } = input;
     const ordered = TASKBOOK_SECTIONS.flatMap(section => activities
         .filter(activity => sectionOf(activity) === section.id && activity.performerIds.includes(personId))
-        .map(activity => ({ activity, section: section.id, slots: slotsOf(activity, personId, context), arranged: !!activity.placements?.[personId]?.slots || hasLegacyPlacing(activity, personId) })));
+        .map(activity => ({ activity, section: section.id, slots: slotsOf(activity, personId, context, away), arranged: !!activity.placements?.[personId]?.slots || hasLegacyPlacing(activity, personId) })));
     const mine = changes.filter(change => change.personId === personId);
     const spill = new Map<string, PlanBlock[]>();
     const out: PlanBlock[] = [];

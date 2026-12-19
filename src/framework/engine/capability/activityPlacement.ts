@@ -480,6 +480,16 @@ export function placementText(activity: BusinessActivityValue, personId: string)
         return "";
     }
     const placement = activity.placements?.[personId];
+    // (Arranged in the Taskbook's rows: each row's when, its Hrs and its own Start.)
+    if (placement?.slots) {
+        return placement.slots.filter(slot => number(slot.hours) > 0).map(slot => {
+            const when = slot.day ? WEEKDAYS.find(day => day.id === slot.day)!.label
+                : slot.date ? slot.date.split("-").reverse().join("/")
+                    : slot.on ? keyDayLabel(slot.on) + (slot.month && activity.frequency === "quarterly" ? ", " + (QUARTER_MONTHS[Number(slot.month) - 1]?.label ?? "") : slot.month && activity.frequency === "annually" ? ", " + (YEAR_MONTHS[Number(slot.month) - 1]?.label ?? "") : "")
+                        : activity.frequency === "daily" ? "Every open day" : "No day chosen";
+            return when + " " + hoursPhrase(number(slot.hours)) + (slot.start ? " from " + slot.start : "");
+        }).join(", ");
+    }
     let where = "";
     if (activity.timing === "one-off") {
         const dates = Object.entries(placement?.dates ?? {}).filter(([, text]) => number(text) > 0).sort(([a], [b]) => a.localeCompare(b));

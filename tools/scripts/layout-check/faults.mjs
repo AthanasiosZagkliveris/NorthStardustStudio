@@ -264,6 +264,7 @@ export const FAULTS = [
     { rules: ["systems-fill"], size: "laptop", css: ".capability-systems-frame .section-tile { height: 100px !important; }" },
     { rules: ["system-symbol"], size: "laptop", css: ".section-tile-title-mark { width: 10px !important; }" },
     { rules: ["taskbook-planner-rows"], size: "phone", css: ".taskbook .taskbook-slot-values { grid-template-columns: 18px 120px 80px 80px 160px !important; }" },
+    { rules: ["taskbook-time-grid"], size: "phone", css: ".taskbook .time-grid-table { grid-template-columns: 40px repeat(7, 120px) !important; }" },
     { rules: ["workbook-back"], size: "laptop", js: force(".workspace-footer .back-link", { "margin-left": "32px" }) },
     { rules: ["workbook-top-band"], size: "laptop", css: ".workbook-panel *, .workbook-panel::before, .workbook-panel::after { background-color: transparent !important; background-image: none !important; box-shadow: none !important; } .workbook-panel { box-shadow: none !important; background-image: none !important; }" },
     { rules: ["band-heights"], size: "laptop", js: "const head = document.querySelector('.workbook-panel > .workbook-head'); if (head) for (const name of ['height', 'min-height']) head.style.setProperty(name, head.textContent.length % 2 ? '80px' : '56px', 'important');" },

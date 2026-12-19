@@ -1954,3 +1954,73 @@ export async function taskbookPlannerRows(page, ctx) {
     }, PLANNER_ROWS);
     return found.map(item => ({ page: where, ...item }));
 }
+
+const TIME_GRID = "a Taskbook time grid: its side the XS step, each day the Date step or wider, each block inside its day, one day on a phone, the grid inside the Plan";
+
+/**
+ * The Taskbook Plan's time grid (Layout rules s4, "The time grid"; the organisation planner, section 8, 2026-12-19): the first section the example holds opened,
+ * its grid's side is the XS step (80px), each day at least the Date step (160px), every block inside its day and its lane, the grid (its scroller) inside the
+ * Plan and the screen, and a phone (upright or sideways) shows one day at a time.
+ */
+export async function taskbookTimeGrid(page, ctx) {
+    const where = "Workbook › Taskbook › Plan › grid";
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(900);
+    await page.evaluate(() => {
+        const state = { usr: { tab: "taskbook" }, key: "layout" };
+        window.history.pushState(state, "", "/workbook");
+        window.dispatchEvent(new PopStateEvent("popstate", { state }));
+    });
+    await page.waitForTimeout(1200);
+    let opened = false;
+    for (const name of ["Daily", "Weekly", "Monthly", "Quarterly", "Annually"]) {
+        const head = page.getByRole("button", { name: "Maximise " + name, exact: true });
+        if (!(await head.count())) continue;
+        opened = await head.first().click({ timeout: 3000 }).then(() => page.waitForTimeout(500)).then(() => true, () => false);
+        // (A month with no key day yet shows no day: the next one is tried.)
+        for (let step = 0; opened && step < 3 && !(await page.locator(".taskbook-planner .time-grid-day").count()); step++) {
+            await page.locator(".taskbook-planner .taskbook-section-grid button[aria-label^='Next']").first().click({ timeout: 3000 }).catch(() => undefined);
+            await page.waitForTimeout(300);
+        }
+        break;
+    }
+    if (!opened || !(await page.locator(".taskbook-planner .time-grid-day").count())) {
+        return [{ page: where, rule: TIME_GRID, detail: "no section grid with a day to measure" }];
+    }
+    const found = await page.evaluate(rule => {
+        const out = [];
+        // (A phone, upright or sideways: the query TimeGrid reads, usePhoneLayer.)
+        const phone = window.matchMedia("(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)").matches;
+        const card = document.querySelector(".taskbook-planner")?.getBoundingClientRect();
+        const grid = document.querySelector(".taskbook-planner .time-grid");
+        const scroller = grid?.querySelector(".time-grid-scroll")?.getBoundingClientRect();
+        const edge = Math.min(card?.right ?? Infinity, document.documentElement.clientWidth);
+        if (scroller && scroller.right > edge + 1) {
+            out.push({ rule, detail: "the grid ends at " + Math.round(scroller.right) + ", past the Plan's edge " + Math.round(edge) });
+        }
+        const xs = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-xs")) || 80;
+        const date = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-date")) || 160;
+        const side = grid?.querySelector(".time-grid-side:not(.time-grid-strip-side)")?.getBoundingClientRect();
+        if (side && Math.abs(side.width - xs) > 1) {
+            out.push({ rule, detail: "the hours' side is " + Math.round(side.width) + "px, not the XS step " + xs });
+        }
+        const days = [...(grid?.querySelectorAll(".time-grid-day") ?? [])];
+        if (phone && days.length !== 1) {
+            out.push({ rule, detail: "a phone shows " + days.length + " days, not one" });
+        }
+        for (const day of days) {
+            const box = day.getBoundingClientRect();
+            if (box.width < date - 1) {
+                out.push({ rule, detail: (day.dataset.column ?? "a day") + " is " + Math.round(box.width) + "px, under the Date step " + date });
+            }
+            for (const block of day.querySelectorAll(".time-grid-block")) {
+                const rect = block.getBoundingClientRect();
+                if (rect.left < box.left - 1 || rect.right > box.right + 1) {
+                    out.push({ rule, detail: (block.getAttribute("aria-label") || "a block") + ": " + Math.round(rect.left) + " to " + Math.round(rect.right) + ", its day " + Math.round(box.left) + " to " + Math.round(box.right) });
+                }
+            }
+        }
+        return out.slice(0, 6);
+    }, TIME_GRID);
+    return found.map(item => ({ page: where, ...item }));
+}

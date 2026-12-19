@@ -14,6 +14,7 @@ import { saveActivitySlots, saveTaskbookActivities, saveTaskbookChanges, saveTas
 import { addDays, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { stepWindow, windowOf, type TimelineZoom } from "../../framework/engine/capability/timelineWindow.ts";
 import type { LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
+import { sectionOf, TASKBOOK_SECTIONS } from "../../framework/engine/capability/taskbookPlan.ts";
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
 
 /** Where a link lands: an activity's or a leave row's place on the Plan (a saved link to a task lands there too), the Log or the Overview. */
@@ -29,6 +30,12 @@ const viewOf = (tab: TaskbookTab): TaskbookView => tab === "log" || tab === "ove
 /** The plan the Plan shows: the year ahead, from today. */
 function planAhead(organizationId: string, today: string): PlannedDay[] {
     return taskbookPlanDays(organizationId, today, addDays(today, 365));
+}
+
+/** The planner's blocks: from this week's Monday (the Weekly grid's first day) to a year from today. */
+function planBlocks(organizationId: string, today: string) {
+    const monday = addDays(today, -((new Date(today + "T00:00:00Z").getUTCDay() + 6) % 7));
+    return taskbookPlanBlocks(organizationId, monday, addDays(today, 365));
 }
 
 /** The Overview funnel's first set: the kinds of work on the timeline (owner, 2026-12-18 14:03 UTC+2: "Use filters"). */
@@ -54,7 +61,7 @@ export default function Taskbook({ organizationId, landing }: {
     const [work, setWork] = useState(() => taskbookActivities(organizationId));
     const [sessions, setSessions] = useState(() => taskbookSessions(organizationId));
     const [plan, setPlan] = useState(() => planAhead(organizationId, today));
-    const [blocks, setBlocks] = useState(() => taskbookPlanBlocks(organizationId, today, addDays(today, 365)));
+    const [blocks, setBlocks] = useState(() => planBlocks(organizationId, today));
     const [leave, setLeave] = useState(() => taskbookLeave(organizationId, today));
     // (The Log: brought up to yesterday when the Taskbook opens, then as edited.)
     const [log, setLog] = useState(() => taskbookLog(organizationId, today).records);
@@ -76,7 +83,7 @@ export default function Taskbook({ organizationId, landing }: {
         setWork(taskbookActivities(organizationId));
         setSessions(taskbookSessions(organizationId));
         setPlan(planAhead(organizationId, now));
-        setBlocks(taskbookPlanBlocks(organizationId, now, addDays(now, 365)));
+        setBlocks(planBlocks(organizationId, now));
         setLeave(taskbookLeave(organizationId, now));
     };
 
@@ -121,7 +128,9 @@ export default function Taskbook({ organizationId, landing }: {
     };
 
     const names = (work?.people ?? people).map(person => person.name);
-    const sets = [...(tab === "overview" ? [[ACTIVITIES, SESSIONS, LEAVE]] : []), ...(names.length > 1 ? [names] : [])];
+    // (The Plan's funnel also narrows it to chosen sections, so a large team stays readable: the sections that hold work.)
+    const sections = tab === "plan" && work ? TASKBOOK_SECTIONS.filter(entry => work.people.some(person => person.activities.some(activity => sectionOf(activity) === entry.id))).map(entry => entry.label) : [];
+    const sets = [...(tab === "overview" ? [[ACTIVITIES, SESSIONS, LEAVE]] : []), ...(sections.length > 1 ? [sections] : []), ...(names.length > 1 ? [names] : [])];
     const workPeople = (work?.people ?? []).filter(person => !off.has(person.name));
 
     return (
@@ -133,7 +142,7 @@ export default function Taskbook({ organizationId, landing }: {
                         key={tab}
                         off={off}
                         sets={sets}
-                        label={tab === "plan" ? "Choose whose work shows" : tab === "log" ? "Choose whose records show" : "Choose which work and people show"}
+                        label={tab === "plan" ? "Choose which sections and people show" : tab === "log" ? "Choose whose records show" : "Choose which work and people show"}
                         allOption
                         onToggle={(option) => setOff(current => {
                             const next = new Set(current);
@@ -191,8 +200,11 @@ export default function Taskbook({ organizationId, landing }: {
                     <TaskbookPlanner
                         organizationId={organizationId}
                         sectionNumber={work.sectionNumber}
+                        today={today}
                         people={withHues(work.people).filter(person => !off.has(person.name))}
                         openingHours={work.openingHours}
+                        holidays={work.holidays}
+                        hidden={off}
                         changes={work.changes}
                         blocks={blocks}
                         leave={leave.filter(person => !off.has(person.name))}

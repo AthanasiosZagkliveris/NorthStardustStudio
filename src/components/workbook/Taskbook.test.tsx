@@ -96,11 +96,12 @@ describe("the Taskbook", () => {
         } finally {
             vi.useRealTimers();
         }
-        // (Friday 1 January 2027 is New Year's Day: the bookkeeping moves to the next working day, Saturday 2 January (the studio opens on Saturdays), from its
-        // own Start Time for Oliver, laid after the work already in that time (never the same time twice: his workshop runs 10:00 to 15:00, so it runs past closing and says so), and the day's opening for the accountant; the workshop Saturdays go to one of them a week.)
+        // (Friday 1 January 2027 is New Year's Day: the accountant's bookkeeping moves to the next working day, Saturday 2 January (the studio opens on Saturdays),
+        // from the day's opening; Oliver's is arranged on the First Tuesday, 5 January, laid after the work already in that time (never the same time twice), so it
+        // is split around his morning's work and stays inside the opening hours; the workshop Saturdays go to one of them a week.)
         const days = taskbookPlanDays(id, "2027-01-01", "2027-01-10");
-        expect(days.filter(day => day.activityId === "activity-lm-bookkeeping").map(day => [day.personId, day.date, day.start, day.end])).toEqual([["professional-accountant", "2027-01-02", "10:00", "15:00"], ["founder-z2jgpf8v", "2027-01-02", "15:25", "18:25"]]);
-        expect(days.find(day => day.activityId === "activity-lm-bookkeeping" && day.personId === "founder-z2jgpf8v")?.pastClosing).toBe(true);
+        expect(days.filter(day => day.activityId === "activity-lm-bookkeeping").map(day => [day.personId, day.date, day.start, day.end])).toEqual([["professional-accountant", "2027-01-02", "10:00", "15:00"], ["founder-z2jgpf8v", "2027-01-05", "09:30", "10:00"], ["founder-z2jgpf8v", "2027-01-05", "12:42", "15:12"]]);
+        expect(days.some(day => day.activityId === "activity-lm-bookkeeping" && day.pastClosing)).toBe(false);
         expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-09", 5]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
     });
@@ -184,8 +185,9 @@ describe("the Taskbook", () => {
     it("says where an activity's hours go in one line for its card", () => {
         const oliver = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!;
         const find = (activity: string) => oliver.activities.find(entry => entry.id === activity)!;
-        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 0.92 hours, Tuesday 2.42 hours, Wednesday 1.42 hours, Thursday 0.42 hours, Friday 0.42 hours, Saturday 0.42 hours, from 10:00");
-        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First working day, from 10:00");
+        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 0.92 hours, Tuesday 2.42 hours, Wednesday 1.42 hours, Thursday 0.42 hours, Friday 0.84 hours, from 10:00");
+        // (Arranged in the Taskbook's rows: each row's day, its Hrs and its own Start.)
+        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 3 hours");
     });
 
 });

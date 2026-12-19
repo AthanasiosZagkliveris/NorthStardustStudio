@@ -2947,7 +2947,15 @@
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
-                        "on": "first-working"
+                        "slots": [
+                          {
+                            "id": "slot-lm-books-1",
+                            "on": "1-tue",
+                            "hours": "3",
+                            "times": "1",
+                            "start": ""
+                          }
+                        ]
                       },
                       "professional-accountant": {
                         "on": "first-working"
@@ -3133,7 +3141,15 @@
                     },
                     "placements": {
                       "founder-3aux8uyh": {
-                        "on": "last-fri"
+                        "slots": [
+                          {
+                            "id": "slot-lm-stock-1",
+                            "on": "last-fri",
+                            "hours": "1",
+                            "times": "1",
+                            "start": "10:00"
+                          }
+                        ]
                       }
                     }
                   },
@@ -4127,8 +4143,7 @@
                         "tue": "2.42",
                         "wed": "1.42",
                         "thu": "0.42",
-                        "fri": "0.42",
-                        "sat": "0.42"
+                        "fri": "0.84"
                       }
                     }
                   },
@@ -4589,6 +4604,41 @@
               "A5",
               "A7",
               "A8"
+            ],
+            "taskbookChanges": [
+              {
+                "id": "change-lm-stock-xmas",
+                "section": "events",
+                "activityId": "activity-lm-stock",
+                "personId": "founder-3aux8uyh",
+                "date": "2026-12-25",
+                "hours": "",
+                "start": "",
+                "moveTo": "2026-12-23",
+                "basis": 1
+              },
+              {
+                "id": "change-lm-stock-leave",
+                "section": "events",
+                "activityId": "activity-lm-stock",
+                "personId": "founder-3aux8uyh",
+                "date": "2027-01-29",
+                "hours": "",
+                "start": "",
+                "moveTo": "2027-01-22",
+                "basis": 1
+              },
+              {
+                "id": "change-lm-stock-easter",
+                "section": "events",
+                "activityId": "activity-lm-stock",
+                "personId": "founder-3aux8uyh",
+                "date": "2027-03-26",
+                "hours": "",
+                "start": "",
+                "moveTo": "2027-03-25",
+                "basis": 1
+              }
             ]
           }
         },
