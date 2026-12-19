@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useState } from "react";
-import { act, cleanup, fireEvent, render as renderBase, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render as renderBase, screen, within } from "@testing-library/react";
 import { openFolds } from "../../../test/openFolds.ts";
 import { closeAllTiles, openTile } from "../../../test/interviewTestUtils.ts";
 import { createDemand, createDemandSource } from "../../../framework/engine/DemandCapacity.ts";
@@ -585,7 +585,7 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
         expect(slot("Pinterest").querySelectorAll(".section-tile-link")).toHaveLength(2);
     });
 
-    it("says \"Not counted in any Sales Forecast.\" only on a channel that could bring customers (Discover or Purchase; owner's screenshot 2026-12-16 15:14 UTC)", async () => {
+    it("says in the first Discover or Purchase stage's \"i\" that no Sales Forecast counts its customers, only on a channel that could bring them (owner's screenshot 2026-12-16 15:14 UTC; the \"i\", 2026-12-19 14:12 UTC+2)", async () => {
         const segment = { ...createBusinessCustomerSegment([]), name: "Designers", offerings: [{ ...createBusinessOffering(), name: "Commissions" }] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
         const engagement = {
@@ -598,13 +598,18 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
         render(<BusinessEngagementEditor value={engagement} onChange={() => undefined} foundation={foundation} asTiles />);
         openTile("Channels & Journey");
         fireEvent.click([...document.querySelectorAll<HTMLElement>(".section-tile")].find(tile => (tile.textContent ?? "").startsWith("In Person"))!);
-        const cardText = async (name: string) => {
+        const stageInfo = async (name: string, stage: string) => {
             fireEvent.click([...document.querySelectorAll<HTMLElement>(".section-tile-overlay .section-tile-link, .section-tile-overlay .card-tile-slot .section-tile")].find(entry => (entry.textContent ?? "").includes(name))!);
             await act(() => new Promise(resolve => setTimeout(resolve, 100)));
-            return [...document.querySelectorAll(".floating-card-host")].pop()?.textContent ?? "";
+            const card = [...document.querySelectorAll<HTMLElement>(".floating-card-host")].pop()!;
+            fireEvent.click(within(card).getByRole("button", { name: stage + ": what this means" }));
+            return document.body.textContent ?? "";
         };
-        expect(await cardText("Trade Fair")).toContain("Not counted in any Sales Forecast.");
-        expect(await cardText("Customer Location")).not.toContain("Not counted in any Sales Forecast.");
+        const note = "No Sales Forecast counts the customers it brings yet.";
+        const fair = await stageInfo("Trade Fair", "Discover");
+        expect(fair).toContain(note);
+        expect(fair).toContain("Where people first hear of you and your Offerings.");
+        expect(await stageInfo("Customer Location", "Delivery")).not.toContain(note);
     });
 
     it("lists no Removed channels: an answer-made subchannel the founder removed is simply gone and is not made again (owner, 2026-12-19 11:46 UTC+2)", () => {

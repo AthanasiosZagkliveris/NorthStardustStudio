@@ -190,7 +190,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
-    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate), rampPlan, capability);
+    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart), rampPlan, capability);
     /*
         NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
         Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group are hidden where they hold no card: never deleted, back when a Type or form changes.
@@ -208,9 +208,9 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
      * in the category they belong to; the cards in the channel's colour; the channels each card is under, by name (channelInventory.ts, shared with Customer
      * Engagement's Inventory).
      */
-    const { cardIds: channelCardIds, toneIds: channelCostToneIds, names: channelNamesById } = channelCards(engagementValue, capability);
+    const { cardIds: channelCardIds, names: channelNamesById } = channelCards(engagementValue, capability);
     /** (The activity cards the channels made are in the channel's colour too, as a card a channel made always is: Infrastructure & Capability s4, "Channel-made cards"; owner, 2026-12-19 11:46 UTC+2.) */
-    const channelToneIds: ReadonlySet<string> = new Set([...channelCostToneIds, ...[...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].filter(activity => channelActivityById(activity.channelActivity)).map(activity => activity.id)]);
+    const channelToneIds: ReadonlySet<string> = new Set([...[...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].filter(activity => channelActivityById(activity.channelActivity)).map(activity => activity.id)]);
     /** The Organisation's Offerings (Page 1), in its order: the Inventory's Offerings list and its channel expenses' Offerings. */
     const foundationOfferings = businessFoundationSegments(foundation).flatMap(segment => segment.offerings);
     // (A DELETED OFFERING TAKES ITS SHARE WITH IT: the cards keep the Offerings Page 1 still has; written once, when one is gone.)

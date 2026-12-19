@@ -182,7 +182,7 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         expect(documents).toMatch(/^\| Need \| Amount \| Share \| When \|/m);
         expect(documents).toMatch(/^\| Establishment \| £6,128 \| 21% \| By Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Total \| £29,354 \| 100% \|/m);
+        expect(documents).toMatch(/^\| Total \| £28,892 \| 100% \|/m);
         expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
         expect(documents).toMatch(/^\| Break even \| Feb 2026 \|/m);
     });
@@ -216,10 +216,10 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
         expect(part).toMatch(/^\| Figure \| Amount \|/m);
-        expect(part).toMatch(/^\| Funding need \| £29,354 \|/m);
+        expect(part).toMatch(/^\| Funding need \| £28,892 \|/m);
         expect(part).toMatch(/^\| Available or confirmed \| £43,000 \|/m);
         expect(part).toMatch(/^\| Break even \| Feb 2026 \|/m);
-        expect(documents).toContain("- Funding need: £29,354");
+        expect(documents).toContain("- Funding need: £28,892");
     });
 
 
@@ -227,7 +227,7 @@ describe("each figure says what it counts", () => {
     test("the Funding Request says what funders check, and the documents a lender also asks for (Questions 20 s21, the funding doc s9)", () => {
         const { text: lumen } = documentsOf(JSON.parse(lumenText) as Example);
         expect(lumen).toContain("### What Funders Check");
-        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| £2,105 short, in Feb 2026 – Jan 2027 \| SBA, 13 CFR 120\.150; Start Up Loans \|/m);
+        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| £1,243 short, in Feb 2026 – Jan 2027 \| SBA, 13 CFR 120\.150; Start Up Loans \|/m);
         expect(lumen).toContain("### Other Documents to Gather");
         expect(lumen).toContain("Three months of personal bank statements, proof of identity and proof of address.");
         const { text: quill } = documentsOf(JSON.parse(quillfieldText) as Example);
@@ -269,8 +269,8 @@ describe("each figure says what it counts", () => {
         expect(plan).toContain("- Liability insurance: £431 annually");
         expect(plan).toMatch(/^\| 1\.1\.1 Receive the funding \| Apr 2025 – Oct 2025, Short term \|/m);
         expect(plan).toContain("### Back-up Plan");
-        expect(plan).toContain("- The cash stays above zero with sales up to 11% lower.");
-        expect(plan).toContain("- Or with costs up to 15% higher.");
+        expect(plan).toContain("- The cash stays above zero with sales up to 13% lower.");
+        expect(plan).toContain("- Or with costs up to 17% higher.");
         expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });
 

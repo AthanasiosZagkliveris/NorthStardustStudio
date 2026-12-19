@@ -534,6 +534,13 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
         }
         wanted.set(key, entry);
     });
+    // (EVERY STAGE ITS QUESTIONS GIVE IT, ON A SUBCHANNEL THE FOUNDER MADE UNDER THE SAME NAME TOO (owner, 2026-12-19 14:12 UTC+2: "Stages that were created by the
+    // questions, should be as recording"): added where missing, never taken away -- the founder made the card, its other stages are theirs.)
+    const named = new Map<string, string[]>();
+    journeySuggestions(segment, identity).filter(suggestion => suggestion.name !== "" && !suggestion.offered).forEach(suggestion => {
+        const key = channelKey(suggestion.category, suggestion.name);
+        named.set(key, [...(named.get(key) ?? []), suggestion.stage]);
+    });
     const untouched = (channel: BusinessChannelValue) => Object.values(channel.actionIds ?? {}).every(ids => ids.length === 0) && channel.notes.trim() === "";
     const serves = (entry: { offeringIds?: string[]; all?: boolean }) => entry.all || !entry.offeringIds ? [BUSINESS_CHANNEL_ALL_OFFERINGS] : entry.offeringIds;
     // (A channel the answers made keeps the Offerings the answers give it, a record: B3, owner, 2026-11-17 08:38.)
@@ -542,7 +549,10 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
         .map(channel => {
             const entry = channel.fromAnswers ? wanted.get(channelKey(channel.category, channel.name)) : undefined;
             const offerings = entry ? serves(entry) : channel.offerings;
-            const stages = channel.fromAnswers ? answerStagesOf(channel, entry?.stages ?? []) : undefined;
+            const given = channel.fromAnswers || channel.name.trim() === "" ? [] : (named.get(channelKey(channel.category, channel.name)) ?? []);
+            const stages = channel.fromAnswers
+                ? answerStagesOf(channel, entry?.stages ?? [])
+                : given.some(stage => !channel.stages.includes(stage)) ? { stages: inStageOrder([...channel.stages, ...given]), answerStages: channel.answerStages } : undefined;
             const next = {
                 ...channel,
                 ...(entry && JSON.stringify(offerings) !== JSON.stringify(channel.offerings) ? { offerings: [...offerings] } : {}),
@@ -573,16 +583,38 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
 }
 
 /**
- * THE STAGES A SUBCHANNEL'S QUESTIONS GIVE IT (owner, 2026-12-19 11:46 UTC+2: "Stages that are direct connected to the question that these subchannel were
- * created, should not have x"): those the answers made it with (answerStages) and, for one the founder made by hand under the same name, the stages the
- * answers suggest for that name now. Its card draws no x on them.
+ * THE STAGES A SUBCHANNEL'S QUESTIONS GIVE IT, each with the answers that give it (owner, 2026-12-19 11:46 UTC+2: "Stages that are direct connected to the
+ * question that these subchannel were created, should not have x"; 14:12 UTC+2: they are "as recording", with no dropdown): those the answers made it with
+ * (answerStages), the stages the answers suggest for its name now -- also for one the founder made by hand under that name --, and a stage a suggestion of
+ * its category alone gives ("Online / Live" at Evaluation), on the first of the Segment's channels of that category used there (`channels`). Its card draws
+ * these as records, with no x and no dropdown, and its stage "i" says which answer gave each.
  */
-export function stagesFromAnswers(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): string[] {
+export function answerStageSources(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity, channels: readonly BusinessChannelValue[] = []): Record<string, string[]> {
     const key = channelKey(channel.category, channel.name);
-    const suggested = channel.name.trim() === "" ? [] : journeySuggestions(segment, identity)
-        .filter(suggestion => suggestion.name !== "" && !suggestion.offered && channelKey(suggestion.category, suggestion.name) === key)
-        .map(suggestion => suggestion.stage);
-    return inStageOrder([...(channel.answerStages ?? []), ...suggested]);
+    const out: Record<string, string[]> = {};
+    const put = (stage: string, source?: string) => {
+        const list = out[stage] ?? (out[stage] = []);
+        if (source && !list.includes(source)) {
+            list.push(source);
+        }
+    };
+    (channel.answerStages ?? []).forEach(stage => put(stage));
+    if (channel.name.trim() !== "") {
+        journeySuggestions(segment, identity).filter(suggestion => !suggestion.offered).forEach(suggestion => {
+            if (suggestion.name !== "" && channelKey(suggestion.category, suggestion.name) === key) {
+                put(suggestion.stage, suggestion.source);
+            } else if (suggestion.name === "" && suggestion.category === channel.category && channel.stages.includes(suggestion.stage) &&
+                channels.find(other => other.category === channel.category && other.stages.includes(suggestion.stage))?.id === channel.id) {
+                put(suggestion.stage, suggestion.source);
+            }
+        });
+    }
+    return Object.fromEntries(inStageOrder(Object.keys(out)).map(stage => [stage, out[stage]]));
+}
+
+/** The stages a subchannel's questions give it (answerStageSources), in the journey's order. */
+export function stagesFromAnswers(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity, channels: readonly BusinessChannelValue[] = []): string[] {
+    return Object.keys(answerStageSources(channel, segment, identity, channels));
 }
 
 /** Stages in the journey's order. */
@@ -822,10 +854,22 @@ function repeatMade(segment: BusinessCustomerSegmentValue, identity?: SegmentIde
     return (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
 }
 
-/** The kinds of source the answers make for an Offering today: its first source, Referrals, Contracts and Repeat where their rules apply. */
+/**
+ * Recommended by customers, where the answers say customers pass it on (Questions 18, section 3, P2; owner, 2026-12-19 15:35 UTC+2): they tell friends and family
+ * (`share`), or they buy on a recommendation (`path`).
+ */
+function recommendedMade(segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): boolean {
+    const answers = effectiveSegmentAnswers(segment, identity);
+    return (answers.share ?? []).includes("friends") || (answers.path ?? []).includes("validator");
+}
+
+/** The kinds of source the answers make for an Offering today: its first source, Referrals, Contracts, Recommended by customers and Repeat where their rules apply. */
 function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], sources: readonly { type: string }[], identity?: SegmentIdentity): string[] {
     const first = firstSourceKind(segment, offeringId, identity);
-    return [first, ...(referralsOwn(segment, offeringId, channels, sources, identity) ? ["referrals"] : []), ...(repeatMade(segment, identity) ? ["repeat"] : [])];
+    const referrals = referralsOwn(segment, offeringId, channels, sources, identity);
+    // (Recommended by customers never beside a Referrals source: the people introduced are counted there.)
+    const recommended = recommendedMade(segment, identity) && !referrals && !sources.some(source => source.type === "referrals");
+    return [first, ...(referrals ? ["referrals"] : []), ...(recommended ? ["recommended"] : []), ...(repeatMade(segment, identity) ? ["repeat"] : [])];
 }
 
 /** A Discover channel's category → the Customer Source its customers come by (Questions 2, 7.5). */
@@ -856,7 +900,7 @@ export const demandSourceOf = (category: string, name = "") =>
 export function demandSuggestions(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], demand: { sources: readonly { type: string; channelId: string; group?: string }[]; recurring?: boolean }, identity?: SegmentIdentity): DemandSuggestion[] {
     const out: DemandSuggestion[] = [];
     // (The channels that already bring its customers: those its sources name, demandChannelIds -- Repeat customers' aside, as they bring back the ones won.)
-    const used = demandChannelIds({ sources: demand.sources.filter(source => source.type !== "repeat") } as never);
+    const used = demandChannelIds({ sources: demand.sources.filter(source => source.type !== "repeat" && source.type !== "recommended") } as never);
     const open = servingChannels(channels, offeringId).filter(channel => !used.includes(channel.id));
     const ownReferrals = referralsOwn(segment, offeringId, channels, demand.sources, identity);
     const referral = (channel: BusinessChannelValue) => ownReferrals && demandSourceOf(channel.category, channel.name) === "referrals";
@@ -875,6 +919,20 @@ export function demandSuggestions(segment: BusinessCustomerSegmentValue, offerin
     if (referrals.length > 0) {
         const named = DEMAND_SOURCES.find(entry => entry.id === "referrals")?.label ?? "Referrals";
         out.push({ type: "referrals", channelId: "", label: named, source: "the referral channels that serve it", group: named, channelIds: referrals });
+    }
+    // RECOMMENDED BY CUSTOMERS, where the answers say customers pass it on (P2): one source, worked out from the customers won. ITS CHANNELS: the Referral &
+    // Affiliates channels that serve the Offering after Discover (a Customer Referral at Evaluation or Support & Follow Up, also where it serves Discover too),
+    // read, never picked. NEVER THE SAME PEOPLE TWICE: an Offering with a Referrals source counts the people its customers introduce there, and none is made.
+    const recommended = demand.sources.filter(source => source.type === "recommended");
+    if (recommendedMade(segment, identity) && recommended.length <= 1 && ![...demand.sources, ...out].some(source => source.type === "referrals")) {
+        const listed = recommended[0] ? [recommended[0].channelId, ...((recommended[0] as { channelIds?: readonly string[] }).channelIds ?? [])] : [];
+        const passing = channels.filter(channel => channel.stages.some(stage => stage !== "discovery") && demandSourceOf(channel.category, channel.name) === "referrals"
+            && (channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) || channel.offerings.includes(offeringId))).map(channel => channel.id);
+        const fresh = passing.filter(id => !listed.includes(id));
+        if (!recommended[0] || fresh.length > 0 || !recommended[0].group) {
+            const named = DEMAND_SOURCES.find(entry => entry.id === "recommended")?.label ?? "Recommended by customers";
+            out.push({ type: "recommended", channelId: "", label: named, source: "your customers pass it on", group: named, channelIds: fresh });
+        }
     }
     // REPEAT CUSTOMERS, where the answers say they come back: customers who buy out of habit (the Segment's `path`), or an Offering kept up after the sale --
     // repairs and maintenance, replacements and refills (O17). A subscription keeps its clients and is never offered it (DEMAND_SOURCES, oneOffOnly).

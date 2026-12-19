@@ -223,6 +223,22 @@
 
 }
 
+/* GROUPS APART, AND WHAT MAKES A CARD APART FROM WHAT IS CHOSEN (owner, 2026-12-19 14:12 UTC+2: "can we improve the style (even the function) of this drop down
+   card?", the Activity's Team): a hairline over every group after the first, and a "+ New … card" line in the link colour, an action not a choice. */
+.option-picker-option + .option-picker-heading{
+
+    margin-top:4px;
+
+    border-top:1px solid var(--line-rule);
+
+}
+
+.option-picker-option-action{
+
+    color:var(--text-primary);
+
+}
+
 .option-picker-empty{
 
     margin:0;

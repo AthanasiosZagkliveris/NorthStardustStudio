@@ -156,6 +156,16 @@ export const STAGE_LABELS: Record<string, string> = Object.fromEntries(
     BUSINESS_JOURNEY_STAGES.map(stage => [stage.id, stage.label])
 );
 
+/** WHAT EACH JOURNEY STAGE IS, said in its "i" on a subchannel's card (owner, 2026-12-19 14:12 UTC+2): the five channel phases of Osterwalder and Pigneur's
+    Business Model Generation (2010), "Channels" -- awareness, evaluation, purchase, delivery, after sales. */
+export const STAGE_MEANINGS: Record<string, string> = {
+    discovery: "Where people first hear of you and your Offerings.",
+    evaluation: "Where they weigh up your Offering against others before they choose.",
+    purchase: "Where they buy and pay.",
+    delivery: "Where they receive what they bought.",
+    support: "Where you help them after the sale and keep in touch, so they come back and recommend you."
+};
+
 /* How an Offering is bought: once, or every month until cancelled. */
 export const DEMAND_BUY_ONCE = "One sale at a time";
 export const DEMAND_BUY_MONTHLY = "Every month, until they cancel";

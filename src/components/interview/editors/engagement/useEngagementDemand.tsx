@@ -28,7 +28,7 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES, placeKey } from "../../../../framework/engine/DemandCapacity.ts";
+import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES, placeKey, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
@@ -209,6 +209,8 @@ export function useEngagementDemand(earlier: Earlier) {
                     ? "Adds no sales."
                 : !counted && type?.id === "repeat" && calculated
                     ? "Repeat purchases come from the customers the other sources bring: complete one of them first."
+                : !counted && type?.id === "recommended"
+                    ? "The recommended come from the customers the other sources bring: complete one of them first."
                     : "";
 
             /* THE SOURCE'S PIECES, laid out as the page's block lays them (a head, four columns, the basis) or, on the floating card, as a box of bands. */
@@ -370,7 +372,7 @@ export function useEngagementDemand(earlier: Earlier) {
             };
             const placeFigures = (channel: NonNullable<ReturnType<typeof channelOf>>) => (stockist(channel)
                 ? [["stockists", "Stockists", "The shops or trade accounts that stock it.", NUMBER_LIMITS.perItem], ["orders", "Orders / Month", "The orders each stockist places in a month.", NUMBER_LIMITS.perItem], ["units", "Units / Order", "The units in each order.", NUMBER_LIMITS.perItem]] as const
-                : [["visitors", "Visitors / Month", "People who visit this place in a month, typed once for every Offering sold there.", NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of this place's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
+                : [["visitors", "Visitors / Month", ["People who visit this place in a month, typed once for every Offering sold there.", VISITORS_OF_SEGMENT], NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of this place's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
             ).map(([figure, label, help, limits]) => numberField(
                 label,
                 help,
@@ -426,6 +428,8 @@ export function useEngagementDemand(earlier: Earlier) {
             const closeText = close
                 ? "Sales arrive about " + (close.low === close.high ? close.low + (close.low === 1 ? " month" : " months") : close.low + " to " + close.high + " months") + " after first contact, as your buyers decide (Who decides to buy?)."
                 : "";
+            // (AND IT MOVES THE FIRST SALES (Questions 18, section 3, P1): where the plan starts with the business, or the Offering is not ready yet; withDemand.)
+            const shiftText = close ? "The forecast starts these sales " + close.low + (close.low === 1 ? " month" : " months") + " after your plan's first month (or after Ready From), where the plan starts with the business." : "";
             // (WHAT A CUSTOMER COSTS TO WIN (Questions 18, section 3, C9): its channels' running costs a month over the customers it brings a month.)
             const channelCost = counted && part!.expected! > 0 ? channelsMonthlyCost(engagement, segment.id, demandChannelIds({ ...demand, sources: [source] }), cards, currency) : null;
             const money = (amount: number) => moneyText(String(Math.round(amount * 100) / 100), currency);
@@ -436,6 +440,7 @@ export function useEngagementDemand(earlier: Earlier) {
                 <>
                     {note && <SourceNote>{note}</SourceNote>}
                     {closeText && <SourceNote className="business-demand-close">{closeText}</SourceNote>}
+                    {shiftText && <SourceNote className="business-demand-close">{shiftText}</SourceNote>}
                     {costText && <SourceNote>{costText}</SourceNote>}
                     {perCustomerText && <SourceNote>{perCustomerText}</SourceNote>}
                 </>
@@ -504,7 +509,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                         </SourceNote>
                                     ))
                                     // (Repeat customers list the Support & Follow Up channels that serve the Offering, made by the answers: Questions 17, 7.5.)
-                                    : [<BusinessEmpty key="none">{type?.id === "repeat" ? "The channels you keep in touch through after the sale (Support & Follow Up) are listed here." : "Choose the source's channel to list it here."}</BusinessEmpty>]
+                                    : [<BusinessEmpty key="none">{type?.id === "repeat" ? "The channels you keep in touch through after the sale (Support & Follow Up) are listed here." : type?.id === "recommended" ? "The referral channels your customers pass you on through, after they find you, are listed here." : "Choose the source's channel to list it here."}</BusinessEmpty>]
                             }
                         ] }]} />
                     </EngagementCard>

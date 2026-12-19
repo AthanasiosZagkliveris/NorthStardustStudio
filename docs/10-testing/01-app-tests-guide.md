@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,731 tests in 272 files.**
+**2,737 tests in 272 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,113 | 116 |
-| [Business rules](#business-rules-every-test) | 1,128 | 100 |
+| [Business rules](#business-rules-every-test) | 1,134 | 100 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -370,7 +370,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Customer Engagement follows the Foundation (Questions 17, section 3)** (5)
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
-  - says "Not counted in any Sales Forecast." only on a channel that could bring customers (Discover or Purchase; owner's screenshot 2026-12-16 15:14 UTC)
+  - says in the first Discover or Purchase stage's "i" that no Sales Forecast counts its customers, only on a channel that could bring them (owner's screenshot 2026-12-16 15:14 UTC; the "i", 2026-12-19 14:12 UTC+2)
   - lists no Removed channels: an answer-made subchannel the founder removed is simply gone and is not made again (owner, 2026-12-19 11:46 UTC+2)
   - makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)
 - **every Offering has at least one relationship type (owner, 2026-11-13 00:29)** (2)
@@ -1119,7 +1119,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers a channel only its category's journey stages
   - loses nothing saved before: a channel named outside the list keeps its name, and a stage its category does not take is kept, marked as not usual
 - **the channel help** (2)
-  - explains every category, the chosen one first
+  - explains a channel's own category alone, and every category for one not chosen yet
   - explains a category's channels and its Other, the chosen one first, and nothing for a category of one's own
 - **the examples, on the new categories** (3)
   - lumen-and-loom-studio.json loads with every channel, stage and action kept
@@ -1605,7 +1605,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **cards made from a Customer Channel** (4)
   - a card made from a template lives in its own category and group, in the channel's colour; only blank ones stay in the Channel tile
-  - stand among the section's cards as tiles of a hue of their own: the Resources and Partners & Suppliers views, not tiles on the page
+  - stand with the founder's own cards: no Channel tile and no channel colour (owner, 2026-12-19 14:12 UTC+2: "old channels cards in resources and suppliers")
   - open floating from their tile as the founder's own cards: the name is typed, and the Links line leads back to the channel
   - are not tiled in Infrastructure: a card linked from a channel stays where it is
 - **Inventory: a tile's circle and the legend's circles never add up** (1)
@@ -1621,7 +1621,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - fills a Legal Entity expense with the funnel's names -- Section Legal, Type Legal expense --, name, cost and frequency only
   - shows the eleven columns in order, the second cost's line dimmed with the name repeated, the links as bullets only (their text a tooltip)
 - **the lines of channel-made cards** (1)
-  - sets the line of a card a Customer Channel made (its text and bullet) in the channel teal in a category tile's list, and not the others
+  - draws the line of a card a Customer Channel links to as the founder's own: no channel teal (the channels make only activity cards)
 - **the Channel group** (2)
   - reads Channel in the Group column for a card of the Customer Channel (Section, Type and Category keep their values)
   - offers Channel as a Group under the category of the channel's cards, and narrows to them when ticked
@@ -1721,7 +1721,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is styled by the resource card's rules: no stylesheet rule names a Workspace form or card any more
 - **the marks on the lines of a tile's list** (2)
   - draws a category with no card in the muted ink (4.5:1 on every tile ground, never by opacity) (its text and bullet), and not one that holds a card
-  - sets Offering's Channel line (Resources) in the channel teal, no frame, and two stacked bullets (own on top, teal under) on a Partners line holding a channel's cards
+  - draws no Channel line and no channel teal on Offering's Resources or Partners & Suppliers lists: a card a channel links to is the founder's own
 - **the slide of a long title** (3)
   - slides a title cut by an ellipsis to its end while the pointer is over its tile, and back when it leaves
   - does not move a title that fits; one that is cut slides whatever the motion setting (it moves only under the pointer, and is the one way to read it)
@@ -2000,9 +2000,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-100 files, 1,128 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+100 files, 1,134 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 504 tests)
+### src/framework/engine/ (44 files, 510 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2261,7 +2261,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (52)
+#### DemandCapacity.test.ts (53)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2276,11 +2276,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - subscription: 1 new at 5% cancelling levels at 20 active in about 45 months
   - subscription with no cancellation has no level
   - a direct estimate becomes an Other figure; a funnel stays calculated
-- **demandResult: several customer sources** (7)
+- **demandResult: several customer sources** (8)
   - adds the sources: a funnel of 0.9 and referrals of 0.6 give 1.5
   - a source can be a figure, whatever its type
   - an incomplete source is left out, the others still count
   - repeat customers come from the customers the other sources bring
+  - the recommended come from the customers the other sources win, and join the base repeat purchases come from (P2)
   - repeat customers need another source to count
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
@@ -2331,7 +2332,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
 
-#### demandReaders.test.ts (9)
+#### demandReaders.test.ts (12)
 
 - **the typical ranges in a rate's i** (3)
   - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
@@ -2345,6 +2346,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is asked of an Offering still an idea or being built, with its note
   - moves Begins to the month it is ready, only while O2 says it is not
   - makes Begins a record: an Offering on sale now from the Opening Date's month, Almost ready from its Ready From
+- **the time to buy moves the first sales (P1)** (3)
+  - starts a Sales funnel's sales the shorter time to buy after the plan's first month, where the plan starts with the business
+  - moves nothing where the plan starts after the opening, the buyers decide at once, or no funnel or tender wins it
+  - starts an Offering not ready yet the time to buy after its Ready From
 - **Per from the Offering's answers** (1)
   - leaves one unit where the answers say it, a choice only where they leave one
 
@@ -2460,7 +2465,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (38)
+#### JourneySuggestions.test.ts (40)
 
 - **the channels the Foundation suggests, stage by stage** (6)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2515,6 +2520,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a made source no longer made goes while untouched; one with a figure stays
   - Repeat customers where they buy out of habit
   - Repeat customers list the Support & Follow Up channels that serve the Offering, a referral one left out, and a saved one takes them
+- **Recommended by customers** (2)
+  - made where customers tell friends and family, or buy on a recommendation; its channels the referral channels at Support & Follow Up
+  - none beside a Referrals source, which counts the people introduced; a referral channel at Discover and Support & Follow Up is listed
 - **both examples hold their sources as the rules make them** (1)
   - no made source is added or taken away, every channel that serves an Offering already brings its customers
 

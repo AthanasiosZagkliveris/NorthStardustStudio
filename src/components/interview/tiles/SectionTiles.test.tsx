@@ -837,7 +837,7 @@ describe("the marks on the lines of a tile's list", () => {
         expect(css).toMatch(/\.section-tile-list > li\.section-tile-list-empty,\s*\.section-tile-list > li\.section-tile-list-empty \.section-tile-link \{ color: var\(--text-muted\);/);
     });
 
-    it("sets Offering's Channel line (Resources) in the channel teal, no frame, and two stacked bullets (own on top, teal under) on a Partners line holding a channel's cards", () => {
+    it("draws no Channel line and no channel teal on Offering's Resources or Partners & Suppliers lists: a card a channel links to is the founder's own", () => {
         const base = asBusinessCapabilityValue(undefined);
         const resources = [1, 2].map(index => ({ ...createBusinessResourceSlot(), name: "Res " + index }));
         const partners = [1, 2].map(index => createBusinessPartner("Agency " + index));
@@ -850,22 +850,11 @@ describe("the marks on the lines of a tile's list", () => {
         };
         render(<Harness initial={{ ...base, offering: { ...base.offering, resources, professionals: partners } }} engagement={engagement} />);
         const resourceLines = linesOf("Resources", offeringCard());
-        // (The Channel line, then the nine categories, which hold no card: the cards with no category stand in "No category", which the tile does not list --
-        // its nine symbols, round 3, 2026-12-09; check resources-tile-symbols.)
         expect(resourceLines.map(line => line.textContent)).toEqual([
-            "Channel", "Workspace", "Utilities", "Workstation", "Equipment", "Vehicles", "Digital Infrastructure", "Materials & Inventory", "Documents & Rights", "Human Resources"
+            "Workspace", "Utilities", "Workstation", "Equipment", "Vehicles", "Digital Infrastructure", "Materials & Inventory", "Documents & Rights", "Human Resources"
         ]);
-        expect(resourceLines.map(line => line.classList.contains("section-tile-list-teal"))).toEqual([true, false, false, false, false, false, false, false, false, false]);
-        const partnerLines = linesOf("Partners & Suppliers", offeringCard());
-        expect(partnerLines.some(line => line.classList.contains("section-tile-list-channel"))).toBe(true);
-        // Infrastructure's lists carry neither mark.
-        expect(linesOf("Resources").some(line => line.classList.contains("section-tile-list-teal") || line.classList.contains("section-tile-list-channel"))).toBe(false);
-        const css = stylesheet("section-tiles.css");
-        // (Teal text and bullet; the second bullet right under the first in the one bullet column, taking no room: no padding rule for it.)
-        expect(css.includes(".section-tile-list > li.section-tile-list-teal .section-tile-link { color: var(--channel-marker);")).toBe(true);
-        expect(css.includes("li.section-tile-list-channel::after { content: \"\"; position: absolute; left: 0;")).toBe(true);
-        expect(css.includes("li.section-tile-list-channel::before { top: calc((var(--tile-row) - var(--bullet-size) * 2 - 2px) / 2);")).toBe(true);
-        expect(css).not.toMatch(/data-markers/);
+        expect(resourceLines.some(line => line.classList.contains("section-tile-list-teal"))).toBe(false);
+        expect(linesOf("Partners & Suppliers", offeringCard()).some(line => line.classList.contains("section-tile-list-channel") || line.classList.contains("section-tile-list-teal"))).toBe(false);
     });
 
 });

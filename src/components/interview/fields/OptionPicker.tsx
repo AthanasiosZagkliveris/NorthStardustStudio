@@ -823,7 +823,9 @@ export default function OptionPicker({
                                 className={
                                     "option-picker-option" +
                                     (row.value === value ? " option-picker-option-chosen" : "") +
-                                    (position === activeIndex ? " option-picker-option-active" : "")
+                                    (position === activeIndex ? " option-picker-option-active" : "") +
+                                    // (A line that makes something -- "+ New staff card" -- is drawn as an action, apart from the choices: owner, 2026-12-19 14:12 UTC+2.)
+                                    (/^\s*\+/.test(row.text) ? " option-picker-option-action" : "")
                                 }
                                 role="option"
                                 aria-selected={row.value === value}
