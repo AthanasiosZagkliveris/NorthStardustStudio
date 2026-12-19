@@ -4858,12 +4858,26 @@ export function measureJourneyTableColumns() {
             least.set(column, Math.max(least.get(column) ?? 0, word));
             cells.push({ part, column });
         }
+        // (A heading stays whole (Design 2 s11), so a column is never narrower than its heading: where the heading is wider than every word under it
+        // ("SUBCHANNEL" over Instagram and Website, Lumen after its channels were cleaned up, nightly 2026-12-18), the heading sets the column.)
+        for (const head of table.querySelectorAll("thead th[data-col]:not([data-col=\"actions\"])")) {
+            if (!least.has(head.dataset.col)) {
+                continue;
+            }
+            const copy = document.createElement("span");
+            copy.style.cssText = "position:absolute;visibility:hidden;width:max-content;max-width:none;white-space:nowrap";
+            copy.append(...[...head.childNodes].map(node => node.cloneNode(true)));
+            head.appendChild(copy);
+            const whole = copy.getBoundingClientRect().width;
+            copy.remove();
+            least.set(head.dataset.col, Math.max(least.get(head.dataset.col), whole));
+        }
         for (const { part, column } of cells) {
             const cell = part.parentElement;
             const style = getComputedStyle(cell);
             const room = cell.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
             if (room > least.get(column) + 1) {
-                found.push({ rule: RULE, detail: (part.textContent ?? "").trim().slice(0, 40) + ": its column " + Math.round(room) + "px, its longest word " + Math.round(least.get(column)) + "px" });
+                found.push({ rule: RULE, detail: (part.textContent ?? "").trim().slice(0, 40) + ": its column " + Math.round(room) + "px, its longest word or heading " + Math.round(least.get(column)) + "px" });
             }
         }
     }

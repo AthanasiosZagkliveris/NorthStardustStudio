@@ -12,9 +12,9 @@ What was covered: every page of the four systems, every master tile opened, ever
 |---|---|---|---|
 | Brand System / main page | 41 | 2 to 61 | 23 to 1766 |
 | Business System / Financials | 60 | 2 to 37 | 22 to 827 |
-| Business System / Foundation & Engagement | 144 | 2 to 79 | 24 to 1697 |
+| Business System / Foundation & Engagement | 144 | 2 to 84 | 24 to 1794 |
 | Business System / Infrastructure | 62 | 2 to 44 | 20 to 976 |
-| Global Settings | 22 | 2 to 44 | 17 to 981 |
+| Global Settings | 22 | 2 to 44 | 17 to 1026 |
 | Identity System / main page | 36 | 3 to 37 | 41 to 745 |
 | Strategy System / main page | 16 | 3 to 36 | 51 to 1113 |
 
@@ -22,10 +22,10 @@ What was covered: every page of the four systems, every master tile opened, ever
 
 | Opens in | Help texts | Rows | Characters |
 |---|---|---|---|
-| tile dialog | 174 | 2 to 79 | 20 to 1766 |
-| floating card | 179 | 2 to 79 | 22 to 1697 |
+| tile dialog | 176 | 2 to 84 | 20 to 1794 |
+| floating card | 177 | 2 to 84 | 22 to 1794 |
 | page | 6 | 6 to 24 | 114 to 727 |
-| settings page | 22 | 2 to 44 | 17 to 981 |
+| settings page | 22 | 2 to 44 | 17 to 1026 |
 
 ## Warnings
 
@@ -33,10 +33,10 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 
 | Kind | Count |
 |---|---|
-| a point over 160 characters | 62 |
-| an internal word (tile, card, locked, frozen, driver) | 33 |
+| a point over 160 characters | 63 |
+| an internal word (tile, card, locked, frozen, driver) | 34 |
 | an industry code in the text | 1 |
-| the same text under several labels | 48 |
+| the same text under several labels | 46 |
 | a jargon acronym | 2 |
 
 | Kind | Label | Where | Found |
@@ -131,10 +131,10 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | a point over 160 characters (166) | Automation Care Retainer | Business System / Foundation & Engagement / segment-qf3n8d2w:demand | Where this Offering’s customers come from, and so how many sales to expect. One source wit |
 | the same text under 3 labels | Automation Care Retainer | Business System / Foundation & Engagement / segment-qf3n8d2w:demand | AI Workflow Audit, Automation Build, Automation Care Retainer |
 | a point over 160 characters (191) | Customers Buy | Business System / Foundation & Engagement / segment-qf3n8d2w:demand | Every month, until they cancel: A subscription, membership or retainer. The sources give t |
+| an internal word (tile, card, locked, frozen, driver) | Classes & events | Business System / Foundation & Engagement / segment-qf3n8d2w:offerings | card |
 | an internal word (tile, card, locked, frozen, driver) | On what terms do they pay for it? | Business System / Foundation & Engagement / segment-qf3n8d2w:offerings | card |
 | a point over 160 characters (175) | What Business System does | Business System / Foundation & Engagement / the page itself | Foundation & Engagement takes one customer Segment at a time, from its Profiles, competito |
-| the same text under 2 labels | Team & Hours a Month | Business System / Infrastructure / activities | Team & Hours a Month, Team & Hours in All |
-| the same text under 2 labels | Team & Hours in All | Business System / Infrastructure / activities | Team & Hours a Month, Team & Hours in All |
+| a point over 160 characters (177) | Team | Business System / Infrastructure / activities | The hours each person of its Team gives it: for a routine, each time it comes round (a day |
 | a point over 160 characters (164) | AI Workflow Audit | Business System / Infrastructure / delivery | Two interviews, a review of up to eight core workflows and the software stack, a privacy a |
 | the same text under 3 labels | AI Workflow Audit unit | Business System / Infrastructure / delivery | AI Workflow Audit unit, Automation Build unit, Automation Care Retainer unit |
 | the same text under 3 labels | Automation Build unit | Business System / Infrastructure / delivery | AI Workflow Audit unit, Automation Build unit, Automation Care Retainer unit |
@@ -164,9 +164,9 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | a point over 160 characters (178) | Working Hours | Business System / Infrastructure / resources | The hours a month they are paid to work, as the Offerings' delivery needs them. Their acti |
 | a point over 160 characters (182) | Working Hours | Business System / Infrastructure / resources | Federal paid leave: none in law. No federal law requires paid vacation or paid public holi |
 | the same text under 2 labels | Affiliate network or influencer commission | Global Settings / the page itself | Affiliate network or influencer commission, Sales agent or B2B broker commission |
-| a point over 160 characters (175) | Business stages | Global Settings / the page itself | Planning: How long the planning is meant to take, counted back from the Opening Date (the |
+| a point over 160 characters (178) | Business stages | Global Settings / the page itself | Planning: From the Plan Start to the Opening Date: the plan's first month, the earlier of |
 | a point over 160 characters (165) | Business stages | Global Settings / the page itself | Launching: From the Opening Date: the first customers, the MVP, the proof that the market |
-| a point over 160 characters (204) | Business stages | Global Settings / the page itself | Set by the Opening Date and the durations below: planning before the opening, then launchi |
+| a point over 160 characters (236) | Business stages | Global Settings / the page itself | Set by the Plan Start, the Opening Date and the durations below: planning from the Plan St |
 | a point over 160 characters (278) | Channel Fee Table | Global Settings / the page itself | What each channel takes of its sales: revenue x (commission + chargeback allowance) + the |
 | an internal word (tile, card, locked, frozen, driver) | Channel Fee Table | Global Settings / the page itself | cards |
 | a point over 160 characters (167) | Chargebacks | Global Settings / the page itself | A share of the channel's revenue set aside for the payments customers dispute and the prov |
@@ -174,7 +174,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | a point over 160 characters (205) | Income Tax | Global Settings / the page itself | Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LL |
 | a point over 160 characters (183) | Plan Start | Global Settings / the page itself | Worked out: the earlier of the Opening Date's month (set on the Organisation tile) and the |
 | an internal word (tile, card, locked, frozen, driver) | Plan Start | Global Settings / the page itself | tile |
-| a point over 160 characters (165) | Planning duration | Global Settings / the page itself | How long the planning is meant to take, counted back from the Opening Date (the Review say |
+| a point over 160 characters (168) | Planning duration | Global Settings / the page itself | From the Plan Start to the Opening Date: the plan's first month, the earlier of the Openin |
 | an internal word (tile, card, locked, frozen, driver) | Royalty on sales | Global Settings / the page itself | card |
 | the same text under 2 labels | Sales agent or B2B broker commission | Global Settings / the page itself | Affiliate network or influencer commission, Sales agent or B2B broker commission |
 | a jargon acronym | Activities | Identity System / main page / organization | NAICS |
@@ -367,23 +367,23 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Actions per Journey Stage | floating card | 18 | 4 | 371 | What is done through this channel at the selected Journey Stage, and what it is intended to achieve. Actions should explain enough to understand both what happe... |
-| Channel | floating card | 56 | 16 | 1697 | Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected. Community: Spaces where people gather t... |
-| Channel | floating card | 56 | 16 | 1697 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
-| Channel | floating card | 56 | 16 | 1697 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
-| Channel | floating card | 56 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
-| Channel | floating card | 56 | 16 | 1697 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
+| Channel | floating card | 59 | 17 | 1794 | Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected. Community: Spaces where people gather t... |
+| Channel | floating card | 59 | 17 | 1794 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
+| Channel | floating card | 59 | 17 | 1794 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
+| Channel | floating card | 59 | 17 | 1794 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
+| Channel | floating card | 59 | 17 | 1794 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
 | Channels & Journey | tile dialog | 15 | 3 | 269 | Decide which channels are relevant. Place the tiles by Channels, or by Journey to see the subchannels used at each stage. Faded channels and subchannels stand r... |
-| Community | tile dialog | 79 | 16 | 1697 | Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community. Social Media: Social platforms ... |
-| Direct Payment | floating card | 79 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
-| Email | tile dialog | 79 | 16 | 1697 | Email: Communication with customers through email, including direct messages, newsletters and follow-ups. Social Media: Social platforms where people can discov... |
-| File Delivery | tile dialog | 79 | 16 | 1697 | File Delivery: Services or methods used to deliver digital files or downloadable products to customers. Social Media: Social platforms where people can discover... |
-| In Person | floating card | 79 | 16 | 1697 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
+| Community | tile dialog | 84 | 17 | 1794 | Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community. Social Media: Social platforms ... |
+| Direct Payment | floating card | 84 | 17 | 1794 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
+| Email | tile dialog | 84 | 17 | 1794 | Email: Communication with customers through email, including direct messages, newsletters and follow-ups. Social Media: Social platforms where people can discov... |
+| File Delivery | tile dialog | 84 | 17 | 1794 | File Delivery: Services or methods used to deliver digital files or downloadable products to customers. Social Media: Social platforms where people can discover... |
+| In Person | floating card | 84 | 17 | 1794 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
 | Journey Stage | floating card | 10 | 2 | 188 | Journey Stage determines where in the customer journey the channel is relevant. Do not combine Purchase and Delivery. Payment and delivery may happen through co... |
-| Online / Live | floating card | 79 | 16 | 1697 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
-| Referral & Affiliates | tile dialog | 79 | 16 | 1697 | Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring. Social Media: Social platforms where pe... |
-| Samples & Trials | floating card | 79 | 16 | 1697 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
-| Social Media | floating card | 79 | 16 | 1697 | Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected. Community: Spaces where people gather t... |
-| Website | tile dialog | 79 | 16 | 1697 | Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support. Social Media: Social platforms wh... |
+| Online / Live | floating card | 84 | 17 | 1794 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
+| Referral & Affiliates | tile dialog | 84 | 17 | 1794 | Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring. Social Media: Social platforms where pe... |
+| Samples & Trials | floating card | 84 | 17 | 1794 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
+| Social Media | floating card | 84 | 17 | 1794 | Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected. Community: Spaces where people gather t... |
+| Website | tile dialog | 84 | 17 | 1794 | Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support. Social Media: Social platforms wh... |
 
 **segment-qf3n8d2w:competitors**
 
@@ -424,9 +424,9 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | What could you do differently? | floating card | 12 | 2 | 264 | Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text. Your ticks here start the Segment's Differentiation, und... |
 | What could you do differently? | floating card | 21 | 5 | 471 | AI consultancies is hard to beat on quality, so compete elsewhere. AI consultancies is hard to beat on reputation, so compete elsewhere. AI consultancies is har... |
 | What do they charge for a similar offer? | floating card | 17 | 2 | 426 | The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what on... |
-| What do they offer? | floating card | 5 | 1 | 88 | The kinds the app uses for Offerings. A product and a service sold together is a Hybrid. |
+| What do they offer? | floating card | 5 | 1 | 101 | The kinds the app uses for Offerings. For a product and a service sold together, choose the main one. |
 | What does this alternative cost? | floating card | 17 | 2 | 426 | The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what on... |
-| What form does this alternative take? | floating card | 5 | 1 | 88 | The kinds the app uses for Offerings. A product and a service sold together is a Hybrid. |
+| What form does this alternative take? | floating card | 5 | 1 | 101 | The kinds the app uses for Offerings. For a product and a service sold together, choose the main one. |
 | Where are they reviewed, and how are they rated? | floating card | 29 | 7 | 614 | Marketplace: where they sell, such as Etsy, Amazon or eBay. App store: Apple's App Store or Google Play. Trade directory: Checkatrade or TrustATrader in the UK,... |
 | Where can customers get this alternative? | floating card | 3 | 1 | 67 | The widest area they sell in. Write the places by name in the note. |
 | Where do they sell? | floating card | 3 | 1 | 67 | The widest area they sell in. Write the places by name in the note. |
@@ -502,6 +502,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Can your customers buy it today? | floating card | 3 | 1 | 64 | It starts from your business stage; change it for this Offering. |
+| Classes & events | floating card | 11 | 2 | 198 | A product and a service sold together: make one Offering for each. Tick it for a class, workshop, event or course: a group of people at a set time. The card the... |
 | Content & Scope | floating card | 3 | 1 | 50 | What does it include, and what are its boundaries? |
 | Customer Benefit | floating card | 3 | 1 | 54 | Which problem does it solve, in your customers' words? |
 | Function | floating card | 3 | 1 | 51 | What does it do, and what result should it deliver? |
@@ -511,15 +512,14 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | How long until they have it? | floating card | 3 | 1 | 76 | The time from order to having it. How it reaches them is the question above. |
 | Offerings | tile dialog | 12 | 3 | 218 | Turn customer problems and functional needs into practical product features and solutions. Some questions wait until you launch; an answer given to one of them ... |
 | On what terms do they pay for it? | floating card | 25 | 8 | 494 | How often they pay, and on what terms. How they pay (card, invoice) is the Segment's question. Subscription / membership: regular payments until they cancel. Pa... |
-| Purchase & Delivery | floating card | 3 | 1 | 60 | The steps from order to delivery: prices, deposits, timings. |
+| Purchase & Delivery | floating card | 5 | 1 | 83 | The steps from order to delivery and what comes with it: prices, deposits, timings. |
 | Requirements & Conditions | floating card | 3 | 1 | 65 | The details of what they give you, and the conditions that apply. |
-| Support & Communication | floating card | 3 | 1 | 38 | What the help and the updates include. |
+| Support & Communication | tile dialog | 10 | 2 | 202 | How customers reach you for help and hear from you after they buy: the same for every Offering of this Segment. Each way to reach you becomes a channel at Suppo... |
 | What do your customers need to give you? | floating card | 14 | 3 | 308 | What you need from them before or during the work. The details go in the Notes. A place to work: a desk or a room for you to use. Access to their home or site: ... |
-| What form does it take? | floating card | 9 | 2 | 170 | It refines the Type. For a Hybrid, make one Offering for each form, or choose the main one. Online access: a membership area, a course platform or a subscriptio... |
-| What help do you give after they buy? | floating card | 12 | 3 | 208 | The help that comes with it after the sale: tick each kind you give. None stands alone: ticking it clears the others. Tick Other to write another: each becomes ... |
 | When do they pay? | floating card | 2 | 1 | 24 | When the money comes in. |
+| Where can customers reach you for help? | tile dialog | 19 | 5 | 329 | Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement.... |
 | Which conditions of sale apply? | floating card | 9 | 3 | 144 | The terms your customers agree to. Between businesses, your contract terms set the cancellation rules. For an age limit, write it in the Notes. |
-| Which of their worries does it answer? | floating card | 11 | 2 | 222 | The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition. Support is an... |
+| Which of their worries does it answer? | floating card | 12 | 2 | 251 | The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition. Support is an... |
 | Which of what matters most to your customers does it do best? | floating card | 11 | 2 | 228 | The first you tick is the main benefit. The same list as "What matters most" on your Profiles and Competitors, so they can be compared. The Segment's Differenti... |
 
 **segment-qf3n8d2w:relationships**
@@ -554,20 +554,20 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 |---|---|---|---|---|---|
 | Activities | tile dialog | 3 | 1 | 70 | Add activities directly or create them from resources marked Activity. |
 | Resources | floating card | 6 | 1 | 121 | Activities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier. |
-| Team & Hours a Month | floating card | 14 | 3 | 321 | Who does this work: founders, staff, partners or suppliers. The hours each person of its Team gives it: a month while it has no end date, in all when it has one... |
-| Team & Hours in All | floating card | 14 | 3 | 321 | Who does this work: founders, staff, partners or suppliers. The hours each person of its Team gives it: a month while it has no end date, in all when it has one... |
+| Team | floating card | 16 | 3 | 373 | Who does this work: founders, staff, partners or suppliers. The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, ... |
+| Timing | floating card | 12 | 2 | 264 | Routine: work that comes round again and again, at its Frequency, from its Start date (posting on social media, packing orders, the bookkeeping). One-off: work ... |
 
 **delivery**
 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
-| AI Workflow Audit | floating card | 18 | 6 | 401 | Content & Scope Two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated ho... |
+| AI Workflow Audit | floating card | 16 | 4 | 375 | Content & Scope Two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated ho... |
 | AI Workflow Audit unit | floating card | 9 | 2 | 195 | One unit is one sale: one project, one product, one session. For a recurring Offering (a subscription or retainer), one unit is each client, each month: the hou... |
 | AI Workflow Audit uses | tile dialog | 2 | 1 | 23 | Expected: 1.50 a month. |
-| Automation Build | floating card | 18 | 6 | 383 | Content & Scope Two to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately... |
+| Automation Build | floating card | 16 | 4 | 380 | Content & Scope Two to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately... |
 | Automation Build unit | floating card | 9 | 2 | 195 | One unit is one sale: one project, one product, one session. For a recurring Offering (a subscription or retainer), one unit is each client, each month: the hou... |
 | Automation Build uses | tile dialog | 2 | 1 | 23 | Expected: 0.60 a month. |
-| Automation Care Retainer | floating card | 17 | 6 | 338 | Content & Scope Error monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month. Purchase... |
+| Automation Care Retainer | floating card | 15 | 4 | 312 | Content & Scope Error monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month. Purchase... |
 | Automation Care Retainer unit | floating card | 9 | 2 | 195 | One unit is one sale: one project, one product, one session. For a recurring Offering (a subscription or retainer), one unit is each client, each month: the hou... |
 | Automation Care Retainer uses | tile dialog | 2 | 1 | 20 | Expected: 5 clients. |
 | Calendar Time (weeks) | floating card | 8 | 1 | 196 | From start to finish, including waiting for the client: approvals, access, feedback. Not working time: it is not added to the hours, and only sets the pace (hou... |
@@ -648,7 +648,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 |---|---|---|---|---|---|
 | Affiliate network or influencer commission | settings page | 2 | 1 | 17 | The default rate. |
 | Amounts | settings page | 14 | 3 | 299 | Excluding Sales Tax: Registered to collect Sales Tax: amounts exclude it. The tax collected is paid to the state and is not revenue. Including Sales Tax: Amount... |
-| Business stages | settings page | 44 | 7 | 981 | Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning is meant to take 3 months. The four stages are those of the US Small Business Admi... |
+| Business stages | settings page | 44 | 7 | 1026 | Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning started in Aug 2026, the Plan Start. The four stages are those of the US Small Bus... |
 | Capitalisation limit ($) | settings page | 3 | 1 | 63 | A purchase of one unit at or above it is CapEx; below it, OpEx. |
 | Channel Fee Table | settings page | 12 | 1 | 278 | What each channel takes of its sales: revenue x (commission + chargeback allowance) + the fixed fee x orders. The rows shown are your Legal Entity country's, fo... |
 | Chargebacks | settings page | 7 | 1 | 167 | A share of the channel's revenue set aside for the payments customers dispute and the provider takes back, with its fee. It is added to the commission in the fe... |
@@ -661,7 +661,7 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Operational Contingency Fund | settings page | 6 | 1 | 137 | A share of a month's OpEx, 3 to 5%, set aside each month after the launch until the target is reached. A cash set-aside, held as savings. |
 | Plan Length | settings page | 6 | 1 | 131 | How far ahead the plan looks. Lenders usually ask for the first year month by month and a profit and loss forecast for three years. |
 | Plan Start | settings page | 11 | 2 | 257 | Month 1 of the financial plan. Every timeline on Financials runs from it. Worked out: the earlier of the Opening Date's month (set on the Organisation tile) and... |
-| Planning duration | settings page | 7 | 1 | 165 | How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is plan... |
+| Planning duration | settings page | 7 | 1 | 168 | From the Plan Start to the Opening Date: the plan's first month, the earlier of the Opening Date and the earliest cost. A business with no Opening Date yet is p... |
 | Royalty on sales | settings page | 3 | 1 | 58 | The default rate; a card may set its own for its contract. |
 | Sales agent or B2B broker commission | settings page | 2 | 1 | 17 | The default rate. |
 | Settings | settings page | 5 | 1 | 99 | The rates and limits the calculated lines use. Change one here and every line that uses it follows. |

@@ -1370,14 +1370,14 @@
   {
    "label": "Total Funding Need",
    "place": "tile dialog",
-   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,467, By Feb 2027.\nOperating: $16,507, Aug 2026 – Aug 2027.\nThe money that covers it is recorded below, by where it comes from.",
+   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,467, By Feb 2027.\nOperating: $16,432, Aug 2026 – Jul 2027.\nThe money that covers it is recorded below, by where it comes from.",
    "groups": [
     {
      "group": "app",
      "points": [
       "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
       "Establishment: $9,467, By Feb 2027.",
-      "Operating: $16,507, Aug 2026 – Aug 2027.",
+      "Operating: $16,432, Aug 2026 – Jul 2027.",
       "The money that covers it is recorded below, by where it comes from."
      ]
     }
@@ -2715,7 +2715,7 @@
   {
    "label": "Social Media",
    "place": "floating card",
-   "text": "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -2726,6 +2726,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -2739,10 +2740,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1"
    ]
@@ -2802,7 +2803,7 @@
   {
    "label": "Channel",
    "place": "floating card",
-   "text": "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -2813,6 +2814,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -2826,10 +2828,10 @@
      ]
     }
    ],
-   "lines": 56,
-   "points": 16,
+   "lines": 59,
+   "points": 17,
    "w": 540,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1"
    ]
@@ -2837,7 +2839,7 @@
   {
    "label": "Samples & Trials",
    "place": "floating card",
-   "text": "Samples & Trials: Ways for customers to try it before they buy.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Samples & Trials: Ways for customers to try it before they buy.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -2849,6 +2851,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -2861,10 +2864,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
    ]
@@ -2872,7 +2875,7 @@
   {
    "label": "Channel",
    "place": "floating card",
-   "text": "Samples & Trials: Ways for customers to try it before they buy.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Samples & Trials: Ways for customers to try it before they buy.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -2884,6 +2887,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -2896,10 +2900,10 @@
      ]
     }
    ],
-   "lines": 56,
-   "points": 16,
+   "lines": 59,
+   "points": 17,
    "w": 540,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10"
    ]
@@ -2907,7 +2911,7 @@
   {
    "label": "Website",
    "place": "tile dialog",
-   "text": "Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -2918,6 +2922,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -2931,10 +2936,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 2"
    ]
@@ -2942,7 +2947,7 @@
   {
    "label": "Email",
    "place": "tile dialog",
-   "text": "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -2953,6 +2958,7 @@
       "Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.",
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -2966,10 +2972,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 3"
    ]
@@ -2977,7 +2983,7 @@
   {
    "label": "Referral & Affiliates",
    "place": "tile dialog",
-   "text": "Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -2989,6 +2995,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -3001,10 +3008,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 4"
    ]
@@ -3012,7 +3019,7 @@
   {
    "label": "In Person",
    "place": "floating card",
-   "text": "In Person: Physical locations, meetings, events or activities where you interact directly with customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "In Person: Physical locations, meetings, events or activities where you interact directly with customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3023,6 +3030,7 @@
       "Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.",
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -3036,10 +3044,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5"
    ]
@@ -3047,7 +3055,7 @@
   {
    "label": "Channel",
    "place": "floating card",
-   "text": "In Person: Physical locations, meetings, events or activities where you interact directly with customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "In Person: Physical locations, meetings, events or activities where you interact directly with customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3058,6 +3066,7 @@
       "Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.",
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -3071,10 +3080,10 @@
      ]
     }
    ],
-   "lines": 56,
-   "points": 16,
+   "lines": 59,
+   "points": 17,
    "w": 540,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5"
    ]
@@ -3082,7 +3091,7 @@
   {
    "label": "Direct Payment",
    "place": "floating card",
-   "text": "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3094,6 +3103,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
       "Physical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.",
@@ -3106,10 +3116,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6"
    ]
@@ -3117,7 +3127,7 @@
   {
    "label": "Channel",
    "place": "floating card",
-   "text": "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3129,6 +3139,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
       "Physical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.",
@@ -3141,10 +3152,10 @@
      ]
     }
    ],
-   "lines": 56,
-   "points": 16,
+   "lines": 59,
+   "points": 17,
    "w": 540,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6"
    ]
@@ -3152,7 +3163,7 @@
   {
    "label": "Online / Live",
    "place": "floating card",
-   "text": "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3164,6 +3175,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
       "Physical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.",
@@ -3176,10 +3188,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7"
    ]
@@ -3187,7 +3199,7 @@
   {
    "label": "Channel",
    "place": "floating card",
-   "text": "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3199,6 +3211,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
       "Physical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.",
@@ -3211,10 +3224,10 @@
      ]
     }
    ],
-   "lines": 56,
-   "points": 16,
+   "lines": 59,
+   "points": 17,
    "w": 540,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7"
    ]
@@ -3222,7 +3235,7 @@
   {
    "label": "File Delivery",
    "place": "tile dialog",
-   "text": "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3234,6 +3247,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "Physical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.",
@@ -3246,10 +3260,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 8"
    ]
@@ -3257,7 +3271,7 @@
   {
    "label": "Community",
    "place": "tile dialog",
-   "text": "Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
+   "text": "Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nPhone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
    "groups": [
     {
      "group": "app",
@@ -3268,6 +3282,7 @@
       "Marketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
       "In Person: Physical locations, meetings, events or activities where you interact directly with customers.",
       "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.",
+      "Phone & Messaging: Phone calls, text messages and messaging apps, one to one with each customer.",
       "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.",
       "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.",
       "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.",
@@ -3281,10 +3296,10 @@
      ]
     }
    ],
-   "lines": 79,
-   "points": 16,
+   "lines": 84,
+   "points": 17,
    "w": 360,
-   "chars": 1697,
+   "chars": 1794,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 9"
    ]
@@ -3589,19 +3604,19 @@
   {
    "label": "What do they offer?",
    "place": "floating card",
-   "text": "The kinds the app uses for Offerings. A product and a service sold together is a Hybrid.",
+   "text": "The kinds the app uses for Offerings. For a product and a service sold together, choose the main one.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The kinds the app uses for Offerings. A product and a service sold together is a Hybrid."
+      "The kinds the app uses for Offerings. For a product and a service sold together, choose the main one."
      ]
     }
    ],
    "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 88,
+   "chars": 101,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
@@ -4051,19 +4066,19 @@
   {
    "label": "What form does this alternative take?",
    "place": "floating card",
-   "text": "The kinds the app uses for Offerings. A product and a service sold together is a Hybrid.",
+   "text": "The kinds the app uses for Offerings. For a product and a service sold together, choose the main one.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The kinds the app uses for Offerings. A product and a service sold together is a Hybrid."
+      "The kinds the app uses for Offerings. For a product and a service sold together, choose the main one."
      ]
     }
    ],
    "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 88,
+   "chars": 101,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
@@ -5904,6 +5919,62 @@
    ]
   },
   {
+   "label": "Support & Communication",
+   "place": "tile dialog",
+   "text": "How customers reach you for help and hear from you after they buy: the same for every Offering of this Segment.\nEach way to reach you becomes a channel at Support & Follow Up on Foundation & Engagement.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "How customers reach you for help and hear from you after they buy: the same for every Offering of this Segment.",
+      "Each way to reach you becomes a channel at Support & Follow Up on Foundation & Engagement."
+     ]
+    }
+   ],
+   "lines": 10,
+   "points": 2,
+   "w": 360,
+   "chars": 202,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
+   ]
+  },
+  {
+   "label": "Where can customers reach you for help?",
+   "place": "tile dialog",
+   "text": "Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement.\nMessaging apps: WhatsApp, Viber or Telegram\nLive chat: a chat window on your website\nHelp centre / FAQ: pages they read to help themselves\n\nTick Other to write another.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Every way customers can ask for help, for every Offering of this Segment. Each one you tick becomes a channel at Support & Follow Up on Foundation & Engagement.",
+      "Messaging apps: WhatsApp, Viber or Telegram",
+      "Live chat: a chat window on your website",
+      "Help centre / FAQ: pages they read to help themselves"
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "Tick Other to write another."
+     ]
+    }
+   ],
+   "lines": 19,
+   "points": 5,
+   "w": 360,
+   "chars": 329,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
+   ]
+  },
+  {
    "label": "Function",
    "place": "floating card",
    "text": "What does it do, and what result should it deliver?",
@@ -5926,22 +5997,27 @@
    ]
   },
   {
-   "label": "What form does it take?",
+   "label": "Classes & events",
    "place": "floating card",
-   "text": "It refines the Type. For a Hybrid, make one Offering for each form, or choose the main one.\nOnline access: a membership area, a course platform or a subscription library.",
+   "text": "A product and a service sold together: make one Offering for each.\n\nTick it for a class, workshop, event or course: a group of people at a set time. The card then asks its participants and duration.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "It refines the Type. For a Hybrid, make one Offering for each form, or choose the main one.",
-      "Online access: a membership area, a course platform or a subscription library."
+      "A product and a service sold together: make one Offering for each."
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "Tick it for a class, workshop, event or course: a group of people at a set time. The card then asks its participants and duration."
      ]
     }
    ],
-   "lines": 9,
+   "lines": 11,
    "points": 2,
    "w": 360,
-   "chars": 170,
+   "chars": 198,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
@@ -5973,20 +6049,20 @@
   {
    "label": "Which of their worries does it answer?",
    "place": "floating card",
-   "text": "The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.\nSupport is answered by the help after they buy, in Support & Communication.",
+   "text": "The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.\nSupport is answered by the ways customers reach you for help, in the Offerings' Support & Communication.",
    "groups": [
     {
      "group": "app",
      "points": [
       "The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.",
-      "Support is answered by the help after they buy, in Support & Communication."
+      "Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication."
      ]
     }
    ],
-   "lines": 11,
+   "lines": 12,
    "points": 2,
    "w": 360,
-   "chars": 222,
+   "chars": 251,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
@@ -6074,19 +6150,19 @@
   {
    "label": "Purchase & Delivery",
    "place": "floating card",
-   "text": "The steps from order to delivery: prices, deposits, timings.",
+   "text": "The steps from order to delivery and what comes with it: prices, deposits, timings.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The steps from order to delivery: prices, deposits, timings."
+      "The steps from order to delivery and what comes with it: prices, deposits, timings."
      ]
     }
    ],
-   "lines": 3,
+   "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 60,
+   "chars": 83,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
@@ -6233,57 +6309,6 @@
    "points": 1,
    "w": 360,
    "chars": 76,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
-   ]
-  },
-  {
-   "label": "Support & Communication",
-   "place": "floating card",
-   "text": "What the help and the updates include.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "What the help and the updates include."
-     ]
-    }
-   ],
-   "lines": 3,
-   "points": 1,
-   "w": 360,
-   "chars": 38,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
-   ]
-  },
-  {
-   "label": "What help do you give after they buy?",
-   "place": "floating card",
-   "text": "The help that comes with it after the sale: tick each kind you give.\nNone stands alone: ticking it clears the others.\n\nTick Other to write another: each becomes a relationship type on Foundation & Engagement.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The help that comes with it after the sale: tick each kind you give.",
-      "None stands alone: ticking it clears the others."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Tick Other to write another: each becomes a relationship type on Foundation & Engagement."
-     ]
-    }
-   ],
-   "lines": 12,
-   "points": 3,
-   "w": 360,
-   "chars": 208,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
@@ -6792,26 +6817,55 @@
    ]
   },
   {
-   "label": "Team & Hours in All",
+   "label": "Timing",
    "place": "floating card",
-   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nA founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery.",
+   "text": "Routine: work that comes round again and again, at its Frequency, from its Start date (posting on social media, packing orders, the bookkeeping).\nOne-off: work done once, from its Start date to its End date (registering the trade mark, launching the shop, a fair).",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Routine: work that comes round again and again, at its Frequency, from its Start date (posting on social media, packing orders, the bookkeeping).",
+      "One-off: work done once, from its Start date to its End date (registering the trade mark, launching the shop, a fair)."
+     ]
+    }
+   ],
+   "lines": 12,
+   "points": 2,
+   "w": 360,
+   "chars": 264,
+   "scenes": [
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
+    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
+    "Business System / Infrastructure / tile completed / card 1",
+    "Business System / Infrastructure / tile completed / card 2"
+   ]
+  },
+  {
+   "label": "Team",
+   "place": "floating card",
+   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year); for a one-off, in all, spread over its months.\nA founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Who does this work: founders, staff, partners or suppliers.",
-      "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
+      "The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year); for a one-off, in all, spread over its months.",
       "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
      ]
     }
    ],
-   "lines": 14,
+   "lines": 16,
    "points": 3,
    "w": 360,
-   "chars": 321,
+   "chars": 373,
    "scenes": [
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
     "Business System / Infrastructure / tile completed / card 1",
     "Business System / Infrastructure / tile completed / card 2"
@@ -6841,29 +6895,6 @@
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
     "Business System / Infrastructure / tile completed / card 1",
     "Business System / Infrastructure / tile completed / card 2"
-   ]
-  },
-  {
-   "label": "Team & Hours a Month",
-   "place": "floating card",
-   "text": "Who does this work: founders, staff, partners or suppliers.\nThe hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.\nA founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Who does this work: founders, staff, partners or suppliers.",
-      "The hours each person of its Team gives it: a month while it has no end date, in all when it has one, spread over its months.",
-      "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
-     ]
-    }
-   ],
-   "lines": 14,
-   "points": 3,
-   "w": 360,
-   "chars": 321,
-   "scenes": [
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Sales calls & admi",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p"
    ]
   },
   {
@@ -6985,21 +7016,20 @@
   {
    "label": "AI Workflow Audit",
    "place": "floating card",
-   "text": "Content & Scope\n\nTwo interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\n\nPurchase & Delivery\n\nBooked through the website after a free 30-minute call; a recorded walkthrough and a written report.\n\nSupport & Communication\n\nWeekly email updates during the audit; a follow-up call after 30 days.",
+   "text": "Content & Scope\n\nTwo interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\n\nPurchase & Delivery\n\nBooked through the website after a free 30-minute call; a recorded walkthrough and a written report.\nWeekly email updates during the audit; a follow-up call after 30 days.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Content & Scope\n\nTwo interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.",
-      "Purchase & Delivery\n\nBooked through the website after a free 30-minute call; a recorded walkthrough and a written report.",
-      "Support & Communication\n\nWeekly email updates during the audit; a follow-up call after 30 days."
+      "Purchase & Delivery\n\nBooked through the website after a free 30-minute call; a recorded walkthrough and a written report.\nWeekly email updates during the audit; a follow-up call after 30 days."
      ]
     }
    ],
-   "lines": 18,
-   "points": 6,
+   "lines": 16,
+   "points": 4,
    "w": 360,
-   "chars": 401,
+   "chars": 375,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Financials / tile financial-costs / card 1",
@@ -7202,21 +7232,20 @@
   {
    "label": "Automation Build",
    "place": "floating card",
-   "text": "Content & Scope\n\nTwo to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.\n\nPurchase & Delivery\n\nA statement of work; 50% at signing and 50% on handover, about two months later.\n\nSupport & Communication\n\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes after handover.",
+   "text": "Content & Scope\n\nTwo to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.\n\nPurchase & Delivery\n\nA statement of work; 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes and a training session after handover.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Content & Scope\n\nTwo to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.",
-      "Purchase & Delivery\n\nA statement of work; 50% at signing and 50% on handover, about two months later.",
-      "Support & Communication\n\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes after handover."
+      "Purchase & Delivery\n\nA statement of work; 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes and a training session after handover."
      ]
     }
    ],
-   "lines": 18,
-   "points": 6,
+   "lines": 16,
+   "points": 4,
    "w": 360,
-   "chars": 383,
+   "chars": 380,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 2",
     "Business System / Financials / tile financial-costs / card 2",
@@ -7342,21 +7371,20 @@
   {
    "label": "Automation Care Retainer",
    "place": "floating card",
-   "text": "Content & Scope\n\nError monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month.\n\nPurchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).\n\nSupport & Communication\n\nA shared support channel; a monthly review call; emergency fixes for failed automations.",
+   "text": "Content & Scope\n\nError monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month.\n\nPurchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).\nA shared support channel; a monthly review call; emergency fixes for failed automations.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Content & Scope\n\nError monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month.",
-      "Purchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).",
-      "Support & Communication\n\nA shared support channel; a monthly review call; emergency fixes for failed automations."
+      "Purchase & Delivery\n\nBilled monthly through QuickBooks (card or ACH).\nA shared support channel; a monthly review call; emergency fixes for failed automations."
      ]
     }
    ],
-   "lines": 17,
-   "points": 6,
+   "lines": 15,
+   "points": 4,
    "w": 360,
-   "chars": 338,
+   "chars": 312,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 3",
     "Business System / Financials / tile financial-costs / card 3",
@@ -8238,14 +8266,14 @@
   {
    "label": "Business stages",
    "place": "settings page",
-   "text": "Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning is meant to take 3 months.\nThe four stages are those of the US Small Business Administration's business guide.\nPlanning: How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is planning.\nLaunching: From the Opening Date: the first customers, the MVP, the proof that the market accepts it. The Early Positioning Statement is proved or changed within it.\nManaging: After Launching: stabilising, keeping customers, product-market fit. The Core Market Positioning stands for it.\nGrowing: After Managing: scaling and expanding into new markets. The Corporate & Portfolio Positioning looks as far ahead.\n\nSet by the Opening Date and the durations below: planning before the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage.",
+   "text": "Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning started in Aug 2026, the Plan Start.\nThe four stages are those of the US Small Business Administration's business guide.\nPlanning: From the Plan Start to the Opening Date: the plan's first month, the earlier of the Opening Date and the earliest cost. A business with no Opening Date yet is planning.\nLaunching: From the Opening Date: the first customers, the MVP, the proof that the market accepts it. The Early Positioning Statement is proved or changed within it.\nManaging: After Launching: stabilising, keeping customers, product-market fit. The Core Market Positioning stands for it.\nGrowing: After Managing: scaling and expanding into new markets. The Corporate & Portfolio Positioning looks as far ahead.\n\nSet by the Plan Start, the Opening Date and the durations below: planning from the Plan Start to the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning is meant to take 3 months.",
+      "Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning started in Aug 2026, the Plan Start.",
       "The four stages are those of the US Small Business Administration's business guide.",
-      "Planning: How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is planning.",
+      "Planning: From the Plan Start to the Opening Date: the plan's first month, the earlier of the Opening Date and the earliest cost. A business with no Opening Date yet is planning.",
       "Launching: From the Opening Date: the first customers, the MVP, the proof that the market accepts it. The Early Positioning Statement is proved or changed within it.",
       "Managing: After Launching: stabilising, keeping customers, product-market fit. The Core Market Positioning stands for it.",
       "Growing: After Managing: scaling and expanding into new markets. The Corporate & Portfolio Positioning looks as far ahead."
@@ -8254,14 +8282,14 @@
     {
      "group": "before",
      "points": [
-      "Set by the Opening Date and the durations below: planning before the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage."
+      "Set by the Plan Start, the Opening Date and the durations below: planning from the Plan Start to the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage."
      ]
     }
    ],
    "lines": 44,
    "points": 7,
    "w": 360,
-   "chars": 981,
+   "chars": 1026,
    "scenes": [
     "Global Settings"
    ]
@@ -8291,19 +8319,19 @@
   {
    "label": "Planning duration",
    "place": "settings page",
-   "text": "How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is planning.",
+   "text": "From the Plan Start to the Opening Date: the plan's first month, the earlier of the Opening Date and the earliest cost. A business with no Opening Date yet is planning.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is planning."
+      "From the Plan Start to the Opening Date: the plan's first month, the earlier of the Opening Date and the earliest cost. A business with no Opening Date yet is planning."
      ]
     }
    ],
    "lines": 7,
    "points": 1,
    "w": 360,
-   "chars": 165,
+   "chars": 168,
    "scenes": [
     "Global Settings"
    ]
