@@ -390,6 +390,27 @@ html.action-picking .business-channel-table textarea[data-pick-hover]{
 
 .business-channel-pick > .option-picker{ grid-column:control; }
 
+/* THE STAGE'S WORDS AND ITS "i" (owner's screenshot, 2026-12-19 21:52 UTC+2: a stage just added stood with its "i" at the right and its x on a row of its
+   own): one part in the control track, the picker or the record as wide as its words, the "i" right after it, the x in its own track on the same line. */
+.business-channel-pick > .business-channel-stage-word{
+
+    grid-column:control;
+
+    display:flex;
+    align-items:center;
+
+    min-width:0;
+
+}
+
+.business-channel-stage-word > .option-picker{
+
+    flex:0 1 auto;
+
+    min-width:0;
+
+}
+
 /* No × (the only Offering left cannot be removed): the empty column and
    its margin go, so the dropdown ends where the add button under it ends. */
 .business-channel-pick > .business-channel-steps:empty{ display:none; }

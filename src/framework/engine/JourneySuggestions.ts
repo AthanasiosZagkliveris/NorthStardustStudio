@@ -618,7 +618,7 @@ export function stagesFromAnswers(channel: BusinessChannelValue, segment: Busine
 }
 
 /** Stages in the journey's order. */
-const inStageOrder = (stages: readonly string[]) => BUSINESS_JOURNEY_STAGES.map(stage => stage.id).filter(id => stages.includes(id));
+export const inStageOrder = (stages: readonly string[]) => BUSINESS_JOURNEY_STAGES.map(stage => stage.id).filter(id => stages.includes(id));
 
 /**
  * A CHANNEL'S STAGES KEPT IN STEP WITH ITS ANSWERS (the channels plan, C3; owner, 2026-12-19 01:02 UTC+2: "stages from the answers are made automatically and the
