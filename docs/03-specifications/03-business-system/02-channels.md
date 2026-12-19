@@ -35,6 +35,7 @@ Status: **specification**, written 2026-09-27, brought up to date with the app o
 - [19. Core Data Relationship](#19-core-data-relationship)
 - [Channel resources table](#channel-resources-table)
 - [Channel expenses (as built)](#channel-expenses-as-built)
+- [The activity cards the channels make (2026-12-19)](#the-activity-cards-the-channels-make-2026-12-19)
 
 ## Today (2026-12-18)
 
@@ -45,11 +46,12 @@ How the channels work in the app on 2026-12-18 (main `0c4336c3`). The rules that
 - **Made from the answers** (`withAnswerChannels`, `JourneySuggestions.ts`). Each named subchannel the Foundation's answers point to is made as the Segment's own, at every stage its answers give, with no add by hand: the Profiles' social media, communities and events (C2 to C4), the marketplaces and shops (Box 4, 7a and 7b), how they pay (not on a marketplace), how they compare options (D1), how each Offering is received, sent, booked or tried (O1, O6, O20 to O22), where customers reach you for help and how you keep in touch (Support & Communication). An answer of a category alone ("a video call", "messaging apps") stays a faded suggestion until the founder names it. An Offering's own answer makes a channel serving that Offering; a Segment's or Profile's answer, one serving All Offerings. A made subchannel the founder removes stays removed (offered again with All); one still untouched (no action, no link) goes when its answer goes.
 - **Adds.** With All, every category and subchannel shows, faded where not used, with "+ Channel" and "+ Subchannel" (section 7 is the original requirement).
 - **Hidden without a physical item.** Physical Delivery and Retail & Wholesale, and the Free Sample subchannel, while no Offering has a physical item and the Segment holds none.
-- **The subchannel card.** Links; Offerings (All Offerings or each; a subchannel serves an Offering once); "Counted in ..." or "Not counted in any Sales Forecast." for a subchannel at Discover or Purchase; Actions per Journey Stage (numbered across the Segment's table, shareable by number); the expenses (below); for a paying subchannel (Direct Payment, Website, Marketplace) its Fees, read from Settings' Channel Fee Table.
+- **The subchannel card** (since 2026-12-19, the channels plan, Part C). Links (the activity card the subchannel made, "A. <activity>", opening it); Offerings (All Offerings or each; a subchannel serves an Offering once); "Counted in ..." or "Not counted in any Sales Forecast." for a subchannel at Discover or Purchase; Actions per Journey Stage (each row numbered 1., 2. in its subchannel only, a shared action marked); for a paying subchannel (Direct Payment, Website, Marketplace) its Fees, read from Settings' Channel Fee Table; Notes (web addresses and anything else, where the old Links list stood). No Expenses.
 - **Actions made from the answers.** Where customers share what they buy, Customer Referral at Support & Follow Up carries "Ask for a photo or review after each sale" and "Invite them to refer a friend".
 - **Customer Sources.** Each Offering's Sales Forecast sources are made from the channels serving it (one first source by how it is bought, Referrals, Repeat customers; Questions 17, 7.5).
 - **The channels plan, Part A (2026-12-19).** Where they buy is up to three places; Evaluation is carried by five more answers; every channel-making question has a limit; keeping in touch is asked from the start; Online Reviews › Review Sites lists the review sites. The rules: Questions 17, "The channels plan, Part A"; the questions: Questions 12 and 13.
-- **Expenses.** Never made by themselves: "+ Add expense" offers a blank expense, the cost templates that fit the channel's category, and Existing Links (section "Channel expenses (as built)").
+- **Activity cards (the channels plan, Part B, 2026-12-19).** Each subchannel makes, by itself, one of ten activity cards, the work it needs (section "The activity cards the channels make"). The channels make no Resource, Partner or Supplier card; the founder makes those, and a fee card costed as a share of revenue links its channels ("+ Link a channel").
+- **Journey Stages from the answers, kept in step.** The stages a subchannel's answers give are added and kept as the answers change (a stage the answers no longer give goes while it holds no action); a stage the answers give has no x; the founder adds any other stage the category supports.
 
 ## As built
 
@@ -332,29 +334,9 @@ The category should be displayed once above its nested channels.
 
 ## 10. Links
 
-The Links field stores the actual destination or access point for the channel.
+**Since 2026-12-19 (the channels plan, C2).** A subchannel card's Links is a line to the activity card the subchannel made, "A. <activity>", opening it on Infrastructure & Capability; web addresses, profile handles and email addresses are typed in the card's **Notes** (the old list of links, saved under `links`, is read once into the Notes, one line each). The requirement as first written follows, for the record.
 
-Examples:
-
-- Social profile URL
-- Community URL
-- Website URL
-- Product URL
-- Payment URL
-- File-delivery URL
-- Client portal URL
-- Email address
-
-A channel may contain more than one relevant link.
-
-For example, a Marketplace channel may contain:
-
-```text
-Practical Guide product link
-Digital Resource Pack product link
-```
-
-Do not repeat the provider name for each link.
+The Links field stored the actual destination or access point for the channel: a social profile, community, website, product, payment, file-delivery or client-portal URL, or an email address; a channel could hold more than one.
 
 ---
 
@@ -522,19 +504,13 @@ Evaluation
 
 Do not impose unlimited complexity. Keep the interaction simple and suitable for small organisations.
 
-#### Action order numbers, and sharing an action by its number
+#### Action numbers (since 2026-12-19, the channels plan, C4)
 
-Every distinct Action of a Segment has a **total order number** ("#12"): the Actions are counted in the order the table is read (Channel Category, channel, Journey Stage, line), each Action taking the next number the first time it appears. An Action shared by several rows (the same Action, placed in more than one channel or stage) has **one** number, shown on every row it stands in, so the numbers run 1..N without gaps. Folding or isolating rows renumbers nothing.
-
-An Action can be shared by typing "#" and its number in an Action line: the Action with that number is offered as the first (only) suggestion and, chosen with Enter or a click, is placed on that line — the same Action, not a copy — exactly as when it is picked from the suggestions of the Segment's other Actions. A number that refers to nothing (or to an Action the row already holds) offers nothing and the text stays as typed. An Action line left empty disappears when focus leaves it, unless it is the only line of its row (which keeps its one empty line to type the first Action in).
-
-#### Linking a resource to an action of any channel
-
-A resource's "# Link an action" finds an Action of the Segment's **whole** Customer Channel table, not only of its own channel: type its number ("12" or "#12") or words from it, or choose "Link an action" and click any Action line of that Segment's table. A resource linked to an Action that stands only in another channel stays on the channel it was made on and also shows in the cell of every channel whose rows hold that Action, marked "via shared action": "shared action" is a link that goes to the Action's line (one link per Action, "#3 #7", when it is shared through several). The Channel resources table lists those channels under the resource's home channel.
+Each row's Actions are numbered once, 1., 2. in that subchannel; the Segment-wide "#12" numbers, sharing by typing "#" and a number, and the money marks are gone. An Action is shared by picking it from the suggestions of the Segment's other Actions; a shared Action carries the link mark on every row it stands in, and a typed "#3" stays as typed. An Action line left empty disappears when focus leaves it, unless it is the only line of its row.
 
 #### The isolated mode
 
-A click on the link or $ symbol of an Action isolates the rows involved (the others collapse away, and a shared Action shows every resource card linked to it in every channel kept). While a Segment is isolated nothing can be created in its table: every Add button is hidden, Enter in an Action line opens no new line, "Link an action" is inert, and the Links tick of a channel cannot open a new box; text already there stays editable. The isolation ends with a second click on the symbol, Escape, the note in the section's title row, or a click on empty space (anywhere that is not a control or a cell's content).
+A click on the link symbol of a shared Action isolates the rows that hold it (the others collapse away). While a Segment is isolated nothing can be created in its table: every Add button is hidden and Enter in an Action line opens no new line; text already there stays editable. The isolation ends with a second click on the symbol, Escape, the note in the section's title row, or a click on empty space (anywhere that is not a control or a cell's content).
 
 #### Column widths
 
@@ -693,9 +669,13 @@ The interface should make these relationships easy to manage without exposing un
 
 ## Channel resources table
 
+**Retired 2026-12-19 (the channels plan, C1): the subchannel card has no Expenses; a fee card links its channels itself ("+ Link a channel").** The record:
+
 Under the Customer Channel table, a collapsible "Channel resources" subsection (open by default, hidden while the Segment has no channel resource) lists every resource of the Segment in one read-only, auto-generated table. Its columns are Resource (a button to its card on 3. Infrastructure & Capability, in its colour), Cost (price x quantity and how often), Behaviour (Fixed for one-time, monthly and annual costs, Variable for per-unit, per-order and per-project ones, as the Financial Foundation reads them), Channel (the channel it was made on, first, then each other channel it shows in through an action), Offerings (the names of the Offerings the resource's card links, and "—" when it links none or is an Infrastructure or Workspace card, which has no Offerings field; never "All Offerings"), Journey stages and Actions (by total order number, each a button to that action's line). A cell of Channel, Offerings or Journey stages with two or more values lists them one under the other as bullets, all styled alike; a single value is plain text indented to where the bullets' text starts, so the text of a column begins at one x. The Actions cell has no bullets: its buttons sit side by side and wrap between buttons, never inside one. A footer line adds up the rows shown (Fixed per month, Variable by what it varies with, One-time); it is a summary of those rows, not a forecast, and nothing is stored or counted from it: each resource is still counted once, from its card.
 
 ## Channel expenses (as built)
+
+**Retired 2026-12-19 (the channels plan, C1, owner 2026-12-19 01:02 UTC+2): the subchannel card drops Expenses.** Nothing is made or linked from a subchannel's card. A cost card costed as a share of revenue (a payment processor's or marketplace's fee, a commission) shows its channels in its Links, "C. <channel>", each with its × to take the link away, and "+ Link a channel" to add one; the links are the same saved `channelResources`, so the fees read by the Financials' Costs do not move. Cards a channel made before stay as the founder's own: their names are typed, they have their ×, and they keep their place. The record of the retired Expenses follows.
 
 Each subchannel card has one button, **+ Add expense**, that opens a list of the ways to record what the channel costs (`ChannelResources.ts`). Every way writes or links a card on Infrastructure & Capability (the card is the only place the price lives), so nothing is entered twice. Nothing is made without the founder's tap.
 
@@ -724,3 +704,29 @@ The cost of a channel is read by the Financials' Costs (Section 5) from its card
 - **2026-12-15 (owner's yes, 10:03 UTC, to the channel-card proposal B1, B2 and B7).** Under a subchannel card's Offerings, a line for each Customer Source of the Sales Forecast that names the subchannel, "Counted in Homeware Collection, Visitors.", the Offering and source a link that opens that source's card; a subchannel no source names reads "Not counted in any Sales Forecast." (B1; Questions 17 s7.5) -- only where it stands at Discover or Purchase, the stages whose channels count (2026-12-16, owner's screenshot of Customer Location at Delivery: a channel that only delivers, evaluates or follows up has no such line). Where an expense card of a paying subchannel is its fee (its name finds the Channel Fee Table row), the Fees fold gives only what the fee takes from one sale of each Offering, never the rate again (B2). A stage that holds actions is a plain record with its x on every card; a stage just added, still empty, keeps its picker until it is used (B7).
 
 - **2026-12-17 (owner, 15:42 UTC: "ok, Start working on it", the support channels proposal).** A new category, **Phone & Messaging**, after Email (Phone Call, Text / SMS, WhatsApp, Viber, Telegram, Other; at Evaluation, Purchase and Support & Follow Up); the Website gains **Live Chat** and **Help Centre / FAQ**. The Support & Follow Up channels come from the Segment's Support & Communication (where customers reach you for help, how you keep in touch), asked once under its Offering tiles, and serve every Offering: Questions 17, section 5, their one owner; the questions, Questions 16.
+
+## The activity cards the channels make (2026-12-19)
+
+The channels plan, Part B (owner, 2026-12-19 00:27 UTC+2: channels make only the ten activity cards, in their categories, each with three "i"). The one code owner: `channelActivities.ts`.
+
+| Card | Where it stands | Rhythm | Subchannels |
+| --- | --- | --- | --- |
+| A1 Promote on social media and in groups | Offering's Capability, Marketing | Weekly, from the Plan Start | Social Media, Community, Online / Live › Live Stream |
+| A2 Online representation | Offering's Capability, Sales | Weekly, from the Opening | Website (its pages), Marketplace, Online Reviews |
+| A3 Customer communication | Offering's Capability, Sales | Daily, from the Opening | Email, Phone & Messaging, Online / Live (calls, webinars), File Delivery, Samples & Trials (trials, demos), Website › Contact Page and Live Chat, Referral & Affiliates › Customer Referral |
+| A4 Operating a studio or shop | Offering's Capability, Sales; Infrastructure, Operational when its places serve every Offering | Weekly, from the Opening | In Person › Studio / Shop and Pickup / Collection |
+| A5 Markets, fairs and events | Offering's Capability, Marketing | Monthly, from the Plan Start | In Person (markets, fairs, events), Samples & Trials › Taster Session / Free Class |
+| A6 Visit customers and trade buyers | Offering's Capability, Sales | Monthly, from the Opening | Retail & Wholesale, In Person › Sales Visit and Customer Location |
+| A7 Pack and send orders | Offering's Capability, Sales | Weekly, from the Opening | Physical Delivery, Samples & Trials › Free Sample |
+| A8 Bookkeeping | Infrastructure, Operational | Monthly, from the Opening | Direct Payment (invoice, transfer, link, card, cash) |
+| A9 Collaborations | Offering's Capability, Marketing | Monthly, from the Plan Start | Referral & Affiliates (Referral Partner, Affiliate, Influencer) |
+| A10 Run adverts and printed mail | Offering's Capability, Marketing | Monthly, from the Plan Start | Advertising, Print & Mail |
+
+"Other" and a category the founder named make no card.
+
+- **Made by itself, once.** A subchannel makes its card when it appears (from an answer or by hand): a routine named as above, its Description the subchannels it serves ("Instagram and Pinterest"), its Offerings the subchannels' Offerings, its start the Plan Start or the Opening. The card is recorded as made (`channelActivitiesMade`), so one the founder deletes is not made again.
+- **Kept in step while untouched.** While the card keeps its name, its Offerings follow the subchannels' while it has no hours, Team or resources, and its Description while the app wrote it; when the last subchannel under it goes, an untouched card goes with it. A card the founder edited stays, whatever the channels do.
+- **Hours.** A made card asks for its hours: it is incomplete (Review) until they are typed.
+- **The three "i".** The title's "i": the work in one line, each subchannel that made it (a link to its card) and, while untouched, the founder's own cards of the same category it may stand in for. Resources' "i": the resources its channels need, then other common ones. Team's "i": the partners and suppliers its channels need, then other common ones.
+- **Examples (2026-12-19).** Lumen's channel work folded into seven cards (A1, A2, A3, A4 in Infrastructure, A5 the Chelsea stand, A7, A8 its Monthly bookkeeping); Quillfield's into six (A1, A2, A3, A5, A8, A9). No hour total, price or forecast moved.
+

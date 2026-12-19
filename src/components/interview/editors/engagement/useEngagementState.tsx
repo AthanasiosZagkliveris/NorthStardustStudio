@@ -13,20 +13,19 @@ import { moneyText } from "../../../../framework/engine/export/ExportRenderers.t
 
 /** The channel categories that take a fee on a sale: a fee line on their subchannels' cards (Questions 18, section 1.3). */
 import { FEE_CHANNEL_CATEGORIES as FEE_CATEGORIES } from "../../../../framework/engine/channels/ChannelFeeData.ts";
-import { withAnswerServiceCards } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { withChannelActivities } from "../../../../framework/engine/channels/channelActivities.ts";
 import CellRemoveButton from "../../../controls/CellRemoveButton.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessChannelValue, BusinessOfferingRelationshipsValue, BusinessRelationshipInteractionValue, BusinessRelationshipTypeValue, BusinessSegmentEngagementValue, asBusinessEngagementValue, businessFoundationSegments, createBusinessOfferingRelationships, createBusinessRelationshipInteraction, createBusinessRelationshipType, createBusinessSegmentEngagement } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { consumeKey } from "../../fields/consumeKey.ts";
 import NumberedListInput from "../../fields/NumberedListInput.tsx";
-import ChannelResources, { ActionPickService, useLatestEngagement } from "../ChannelResources.tsx";
 import { jumpTo } from "../../tiles/jumpTo.ts";
 import { rowActions, withChosenAction, withRowLines } from "../../../../framework/engine/channels/ChannelActions.ts";
-import { actionAtOrder, actionPlacements, actionRows, channelNamesOf, connectionPaint, markTint, orderAt, orderIn, parseOrderReference, resourceColours, sharedColours } from "../../../../framework/engine/ActionOrder.ts";
+import { actionPlacements, actionRows, channelNamesOf, connectionPaint, markTint, sharedColours } from "../../../../framework/engine/ActionOrder.ts";
 import { useChannelColumns } from "../useChannelColumns.ts";
 import { noPhysicalOffering, offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { type CostCard, actionResourceLinks, capabilityCards, costCardName } from "../../../../framework/engine/channels/ChannelResources.ts";
-import { type ActionIsolation, type ActionLit, ResourceSymbol, SharedSymbol } from "../ActionMarkers.tsx";
-import { asBusinessCapabilityValue, equalOfferingShares } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { type ActionIsolation, type ActionLit, SharedSymbol } from "../ActionMarkers.tsx";
+import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import { BusinessEngagementEditorProps, CONTENT_OF_THE_TABLE } from "./shared.tsx";
@@ -69,7 +68,9 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
 
     asTiles = false,
 
-    identity
+    identity,
+
+    planStartDay = ""
 
 } = props;
 
@@ -80,7 +81,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
        resources are, read by id (ChannelResources.ts). */
     const capabilityValue = useMemo(() => asBusinessCapabilityValue(capability), [capability]);
     const cards = useMemo(() => capabilityCards(capabilityValue), [capabilityValue]);
-    useLatestEngagement(engagement);
     // The Journey Stage and Channel columns of the Customer Channel table fit their dropdowns.
     useChannelColumns();
     /** What pointing at an action or a resource lights (its twins; a resource's actions), and what
@@ -95,10 +95,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
     function toggleIsolation(next: ActionIsolation, symbol?: HTMLElement) {
         if (symbol) {
             isolator.current = symbol;
-        }
-        if (next) {
-            // Nothing is created while the table is isolated: a "Link an action" click-to-pick in progress ends.
-            ActionPickService.finish(null);
         }
         if (next && !isolated) {
             const head = document.querySelector<HTMLElement>(
@@ -184,58 +180,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         jumpTo(["channel-" + channel.id, "channel-category-" + (first?.id ?? channel.id), "engagement-segment-" + segmentId]);
         window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('textarea[data-field-id="' + actionId + '"]')?.focus(), 400);
     }
-    /**
-     * A CHANNEL AND THE CARDS IT MADE SHARE ITS OFFERINGS: when the channel's Offerings change, the Resource, Partner or Provider cards it made in
-     * Offering's Capability take the same ones ("All Offerings" is every Offering), with their shares started equal; on those cards the ticks are locked.
-     */
-    function offeringsOfMadeCards(channelId: string, offerings: readonly string[], every: readonly string[]) {
-        const ids = offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) ? [...every] : [...offerings];
-        const made = new Set(engagement.channelResources.filter(link => link.channelId === channelId).map(link => link.resourceId));
-        if (!onChangeCapability || made.size === 0) {
-            return;
-        }
-        const retag = <T extends { id: string; offeringIds: string[]; offeringShares: Record<string, string> }>(card: T): T => made.has(card.id) ? { ...card, offeringIds: ids, offeringShares: equalOfferingShares(ids) } : card;
-        onChangeCapability({
-            ...capabilityValue,
-            offering: {
-                ...capabilityValue.offering,
-                resources: capabilityValue.offering.resources.map(retag),
-                professionals: capabilityValue.offering.professionals.map(retag),
-                providers: capabilityValue.offering.providers.map(retag)
-            }
-        });
-    }
-    /** A channel's resources, in its cell: its small cards, its summary and "+ Add resource". */
-    function channelResources(answers: BusinessSegmentEngagementValue, channelId: string, what: string, heading?: string) {
-        return (
-            <ChannelResources
-                heading={heading}
-                segment={answers}
-                channelId={channelId}
-                what={what}
-                engagement={engagement}
-                capability={capabilityValue}
-                cards={cards}
-                currency={currency}
-                disabled={disabled || !onChangeCapability}
-                onWrite={(next) => {
-                    if (next.capability) {
-                        onChangeCapability?.(next.capability);
-                    }
-                    if (next.engagement) {
-                        onChange(next.engagement);
-                    }
-                }}
-                actionOrder={(actionId, channelId) => orderIn(actionPlacements(answers), actionId, channelId)}
-                lit={lit}
-                onLit={setLit}
-                isolated={isolated}
-                onIsolate={toggleIsolation}
-                onOpenCard={onOpenCapability ? (card: CostCard) => onOpenCapability(card.anchors) : undefined}
-                onOpenAction={(actionId) => openAction(answers.segmentId, actionId)}
-            />
-        );
-    }
     /** Page 1's Segments, read for reference only. */
     const segments = businessFoundationSegments(foundation);
     /* THE SUBCHANNELS THE ANSWERS MAKE are kept as the Segment's own (withAnswerChannels): made when the page opens or an answer changes, so every document
@@ -284,18 +228,12 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         });
         const others = engagement.segments.filter(entry => !segments.some(segment => segment.id === entry.segmentId));
         let nextEngagement: typeof engagement = changed ? { ...engagement, segments: [...next, ...others], demand } : engagement;
-        // (THE PAYMENT SERVICE CARDS THE OLD QUESTION MADE (Which payment services..., removed; owner, 2026-12-14 09:55 UTC+2): with no service named any more,
-        // withAnswerServiceCards takes away each card it made that is still untouched (no price), and keeps one the founder edited. Written only where the page can
-        // write Infrastructure & Capability too.)
+        // (THE ACTIVITY CARDS THE CHANNELS MAKE (the channels plan, Part B; owner, 2026-12-19 00:27 UTC+2): the ten cards follow the subchannels -- made,
+        // kept in step, removed while untouched (withChannelActivities). Written only where the page can write Infrastructure & Capability too.)
         if (onChangeCapability) {
-            const services = Object.fromEntries(segments.map(segment => [segment.id, [] as string[]]));
-            const made = withAnswerServiceCards(nextEngagement, capabilityValue, services);
-            if (made.capability !== capabilityValue) {
-                onChangeCapability(made.capability);
-            }
-            if (made.engagement !== nextEngagement) {
-                nextEngagement = made.engagement;
-                changed = true;
+            const made = withChannelActivities(nextEngagement, capabilityValue, segments, { planStart: planStartDay, opening: asGlobalSettings(globalSettings).openingDate });
+            if (made !== capabilityValue) {
+                onChangeCapability(made);
             }
         }
         if (changed) {
@@ -443,7 +381,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         // The table read down: each line's total order number, the shared actions' and the resources' colours.
         const placements = actionPlacements(answers);
         const sharedColour = sharedColours(placements);
-        const resourceColour = resourceColours(engagement, segmentId);
         const others = answers.actions.filter(action => !row.ids.includes(action.id) && action.text.trim().length > 0);
         const write = (next: BusinessSegmentEngagementValue) =>
             updateSegment(segmentId, { channels: next.channels, actions: next.actions });
@@ -455,32 +392,17 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
                 /* Isolating: Enter opens no new line (nothing is created); a line's text stays editable. */
                 maxItems={isolatingSegment(segmentId) ? items.length : undefined}
                 disabled={disabled}
+                /* Another action of the Segment's, chosen as it is typed, is shared here: that very action. (No "#12" tags or references any more: the
+                   actions are numbered once, 1, 2, 3 within their stage; the channels plan, C4.) */
                 suggestions={[...new Set(others.map(action => action.text))]}
-                /* "#12" typed in a line offers action number 12 (its total order number) as the one
-                   suggestion -- unless it is on this row already, has no words yet or there is no 12 --
-                   and choosing it shares that very action here, as choosing any other suggestion does.
-                   Anything else typed stays as typed. */
-                reference={(typed) => {
-                    const number = parseOrderReference(typed);
-                    const id = number === undefined ? undefined : actionAtOrder(placements, number);
-                    const action = id === undefined || row.ids.includes(id) ? undefined : answers.actions.find(entry => entry.id === id);
-                    return action && action.text.trim().length > 0 ? action.text : undefined;
-                }}
                 dropEmptyOnBlur
-                onAccept={(line, text, typed) => {
-                    const number = parseOrderReference(typed);
-                    const chosenId = number !== undefined
-                        ? actionAtOrder(placements, number)
-                        : others.find(action => action.text === text)?.id;
+                onAccept={(line, text) => {
+                    const chosenId = others.find(action => action.text === text)?.id;
                     if (chosenId) {
                         write(withChosenAction(answers, channelId, stageId, line, chosenId));
                     }
                 }}
                 onChange={(next, origins) => write(withRowLines(answers, channelId, stageId, next, origins))}
-                lineOrder={(line) => {
-                    const order = orderAt(placements, channelId, stageId, line);
-                    return order === undefined ? null : "#" + order;
-                }}
                 rowProps={(line) => {
                     const id = row.ids[line];
                     const classes: string[] = ["is-action-line"];
@@ -499,19 +421,9 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
                         return { className: classes.join(" ") };
                     }
                     const sharedAt = sharedColour.get(id);
-                    const linked = actionResourceLinks(engagement, segmentId, id, cards);
-                    const hues = [...new Set(linked.map(entry => resourceColour.get(entry.link.resourceId) ?? 0))];
-                    // The connection lines: a resource's colour(s) down the cell's left edge (split into equal
-                    // segments, top to bottom, when there are two or more), a shared action's down its right.
+                    // The connection line: a shared action's colour down its right edge. (No resource's colour any more: a channel holds no expenses; the
+                    // channels plan, C1.)
                     const style: Record<string, string> = {};
-                    if (hues.length > 0) {
-                        // One part of the line per resource; past six resources the hues come round in stripes, then a cross-hatch.
-                        const paint = connectionPaint("resource", hues);
-                        classes.push("has-line-left");
-                        style["--line-left"] = paint.image;
-                        style["--line-left-size"] = paint.size;
-                        style["--line-left-position"] = paint.position;
-                    }
                     if (sharedAt !== undefined) {
                         const paint = connectionPaint("shared", [sharedAt]);
                         classes.push("has-line-right");
@@ -519,14 +431,8 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
                         style["--line-right-size"] = paint.size;
                         style["--line-right-position"] = paint.position;
                     }
-                    const litResource = lit?.kind === "resources"
-                        ? engagement.channelResources.find(entry => lit.ids.includes(entry.id) && entry.actionIds.includes(id))
-                        : undefined;
-                    const lighting = litResource !== undefined || (lit?.kind === "action" && lit.id === id);
-                    if (lighting) {
-                        classes.push("is-lit", litResource
-                            ? markTint("resource", resourceColour.get(litResource.resourceId) ?? 0)
-                            : markTint("shared", sharedAt ?? 0));
+                    if (lit?.kind === "action" && lit.id === id) {
+                        classes.push("is-lit", markTint("shared", sharedAt ?? 0));
                     }
                     return {
                         className: classes.join(" "),
@@ -553,41 +459,20 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
                     }
                     const rowsHolding = actionRows(placements, id).length;
                     const sharedAt = sharedColour.get(id);
-                    const linked = actionResourceLinks(engagement, segmentId, id, cards);
-                    const linkIds = linked.map(entry => entry.link.id);
-                    const resourceIds = [...new Set(linked.map(entry => entry.link.resourceId))];
-                    const resourceNames = [...new Set(linked.map(entry => costCardName(entry.card)))];
                     const sharedPressed = isolated?.kind === "action" && isolated.actionId === id;
-                    const resourcePressed = isolated?.kind === "resource" && isolated.segmentId === segmentId
-                        && isolated.resourceIds.length === resourceIds.length
-                        && resourceIds.every(resourceId => isolated.resourceIds.includes(resourceId));
                     return (
                         <>
-                            {(sharedAt !== undefined || linked.length > 0) && (
+                            {sharedAt !== undefined && (
                                 <span className="action-marks">
-                                    {sharedAt !== undefined && (
-                                        <SharedSymbol
-                                            places={rowsHolding}
-                                            colour={sharedAt}
-                                            pressed={sharedPressed}
-                                            onToggle={(symbol) => toggleIsolation(
-                                                sharedPressed ? null : { kind: "action", segmentId, actionId: id },
-                                                symbol
-                                            )}
-                                        />
-                                    )}
-                                    {linked.length > 0 && (
-                                        <ResourceSymbol
-                                            names={resourceNames}
-                                            colour={resourceColour.get(linked[0].link.resourceId) ?? 0}
-                                            pressed={resourcePressed}
-                                            onHover={(on) => setLit(on ? { kind: "resources", ids: linkIds } : null)}
-                                            onToggle={(symbol) => toggleIsolation(
-                                                resourcePressed ? null : { kind: "resource", segmentId, resourceIds, fromActionId: id },
-                                                symbol
-                                            )}
-                                        />
-                                    )}
+                                    <SharedSymbol
+                                        places={rowsHolding}
+                                        colour={sharedAt}
+                                        pressed={sharedPressed}
+                                        onToggle={(symbol) => toggleIsolation(
+                                            sharedPressed ? null : { kind: "action", segmentId, actionId: id },
+                                            symbol
+                                        )}
+                                    />
                                 </span>
                             )}
                             {/* (The in-cell x, frameless, inside the line at its right end: owner, 2026-11-14 12:38.) */}
@@ -851,6 +736,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         );
     }
 
-    return { feeBand, identity, openingDate, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelResources, channelTileId, clearIsolation, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, isolated, isolatingSegment, isolationNames, offeringRelationshipsOf, offeringsOfMadeCards, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, relatedStages, segmentOf, segments, setLit, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
+    return { feeBand, identity, openingDate, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, clearIsolation, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, isolated, isolatingSegment, isolationNames, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, relatedStages, segmentOf, segments, setLit, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
 
 }

@@ -9,7 +9,6 @@ import { DEMAND_BLOCK_HELP } from "./engagement/shared.tsx";
 import CardBoxes from "../cards/CardBoxes.tsx";
 import { BusinessEmpty } from "../cards/BusinessCardFields.tsx";
 import FoldAllToggle from "../fields/FoldAllToggle.tsx";
-import { ActionPicker } from "./ChannelResources.tsx";
 import { IsolationNote } from "./ActionMarkers.tsx";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { SECTIONS, segmentQuestions } from "./BusinessEngagementModel.ts";
@@ -34,7 +33,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
     const part2 = { ...part1, ...useEngagementChannelBoxes({ ...part1 }) };
     const part3 = { ...part1, ...part2, ...useEngagementRelationships({ ...part1, ...part2 }) };
     const part4 = { ...part1, ...part2, ...part3, ...useEngagementDemand({ ...part1, ...part2, ...part3 }) };
-    const { channelTileId, typeOf, profilesOf, asTiles, channelCategoryFoldKeys, channelResourceTable, channelTiles, channelViewChoice, channelsFor, clearIsolation, collapsed, columnsDivider, demandFor, engagement, engagedOfferingIds, foldingSection, folds, heads, isolated, isolationNames, offeringRelationshipsOf, referenceColumn, relationshipsFor, segmentOf, segments, toggle } = part4;
+    const { channelTileId, typeOf, profilesOf, asTiles, channelCategoryFoldKeys, channelTiles, channelViewChoice, channelsFor, clearIsolation, collapsed, columnsDivider, demandFor, engagement, engagedOfferingIds, foldingSection, folds, heads, isolated, isolationNames, offeringRelationshipsOf, referenceColumn, relationshipsFor, segmentOf, segments, toggle } = part4;
 
     /*
         THE PAGE AS TILES (Questions 17, section 3, step one): one chapter per Segment, in the Segment's colour, as Page 1's, holding three Master Tiles -- Channels &
@@ -263,14 +262,11 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
             for (const segment of segments) {
                 segmentPage.companionTiles.set(segment.id, tilesOf(segment));
             }
-            // (A resource waiting for one of its channel's actions: the table's action lines take a click.)
-            return <ActionPicker />;
+            return null;
         }
 
         return (
             <div className="answer-columns business-foundation business-engagement business-capability column-tiles-page" style={{ "--answer-column-count": 1 } as CSSProperties}>
-                {/* A resource waiting for one of its channel's actions: the table's action lines take a click. */}
-                <ActionPicker />
                 <div className="business-foundation-segment-frames">
                     {segments.map((segment, index) => {
                         const name = (segments.length > 1 ? (index + 1) + ". " : "") + (segment.name.trim() || "Segment");
@@ -302,9 +298,6 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
             className="answer-columns business-foundation business-engagement"
             style={{ "--answer-column-count": 2 } as CSSProperties}
         >
-
-            {/* A resource waiting for one of its channel's actions: the table's action lines take a click. */}
-            <ActionPicker />
 
             {/* Row 1: the two section titles. */}
             {/* (As tiles, each section carries its own title inside the Segment's frame: the same two titles are not said again above it.) */}
@@ -453,7 +446,6 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                                     () => (
                                         <>
                                             {asTiles ? channelTiles(segment) : channelsFor(segment)}
-                                            {channelResourceTable(segment)}
                                         </>
                                     ),
                                     0,

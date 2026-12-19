@@ -419,7 +419,6 @@
    the colour of a shared action -- the same on every row it stands in. Set
    by --line-left / --line-right on the row (BusinessEngagementEditor). The
    box's rounded corners clip them. */
-.numbered-list-row.has-line-left::before,
 .numbered-list-row.has-line-right::after{
 
     content:"";
@@ -436,20 +435,6 @@
 
 /* Each is a list of layers (ActionOrder.ts, connectionPaint): one part of the
    line per colour, and, past six colours, the hue's stripes or cross-hatch. */
-.numbered-list-row.has-line-left::before{
-
-    left:0;
-
-    /* (The box's own left corners: the line keeps inside the rounded card, its edge the card's; owner, 2026-11-16 14:24.) */
-    border-top-left-radius:inherit;
-    border-bottom-left-radius:inherit;
-
-    background-image:var(--line-left);
-    background-size:var(--line-left-size);
-    background-position:var(--line-left-position);
-    background-repeat:no-repeat;
-
-}
 
 .numbered-list-row.has-line-right::after{
 

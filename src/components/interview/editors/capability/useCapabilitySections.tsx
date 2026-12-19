@@ -17,7 +17,7 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import SectionTiles, { ActiveCount, ItemMark, SectionTile, TileAdd, TileLink } from "../../tiles/SectionTiles.tsx";
 import SectionView, { CATEGORY_TILE_MIN_CARDS, SubcategoryBox, SubcategoryBoxes, ViewCategory } from "../../tiles/SectionView.tsx";
-import { InfoPoint } from "../../fields/InfoNote.tsx";
+import InfoNote, { InfoPoint } from "../../fields/InfoNote.tsx";
 import { floorRows, tileLines, tileMarks } from "../../tiles/capabilityFloor.ts";
 import CardNameInput from "../../cards/CardNameInput.tsx";
 import CardFrame from "../../../controls/CardFrame.tsx";
@@ -41,7 +41,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilitySections(earlier: Earlier) {
 
-    const { shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, partnerGroupHidden, resourceCategoryHidden, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById, channelTileIds, channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
+    const { channelActivityInfo, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, partnerGroupHidden, resourceCategoryHidden, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById, channelTileIds, channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
 
     const floor = floorRows(capability, legalExpenses, channelToneIds, channelNamesById, channelFactsById, shareWeights);
     const missingById = new Map(floor.filter(row => row.missing).map(row => [row.id, row.missing!] as const));
@@ -430,6 +430,9 @@ export function useCapabilitySections(earlier: Earlier) {
                 .map(slot => ({ id: slot.id, name: (slot.name.trim() || "Unnamed Resource") }))[0]
             : undefined;
 
+        // (A card the channels made: the three "i", beside its title, its Team and its Resources; channelActivityInfo.)
+        const channelInfo = channelActivityInfo(activity);
+
         const head = (
             <CardHead
                 className="business-capability-activity-head strategy-box-head"
@@ -458,6 +461,7 @@ export function useCapabilitySections(earlier: Earlier) {
                             onChange={(name) => onActivity({ name })}
                         />
                     )}
+                    {channelInfo && <InfoNote label={activity.name.trim() || "Activity " + number} points={channelInfo.title} fullList />}
                 </>}
                 actions={<>
                     {!madeFrom && (
@@ -578,7 +582,8 @@ export function useCapabilitySections(earlier: Earlier) {
                             ...[...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(partner => [partner.id, { noun: partnerNoun(partner.category), open: () => openPair(activity.id, partner.id) }] as const)
                         ]),
                         frozen ? undefined : (kind, rows, position) => newTeamCard(scope, activity.id, activity.offeringIds, kind, rows, position),
-                        !activity.timing || activityHoursPeriod(activity) === null ? undefined : { values: activity.hours ?? {}, period: activityHoursPeriod(activity) ?? "", onChange: (next) => onActivity({ hours: next }) }
+                        !activity.timing || activityHoursPeriod(activity) === null ? undefined : { values: activity.hours ?? {}, period: activityHoursPeriod(activity) ?? "", onChange: (next) => onActivity({ hours: next }) },
+                        channelInfo?.team
                     )}
 
                 </div>

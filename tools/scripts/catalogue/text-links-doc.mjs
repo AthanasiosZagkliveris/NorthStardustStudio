@@ -11,9 +11,9 @@ import { join } from "node:path";
 const WHAT = {
     "business-engagement-link": ["Link in a Business page", "Opens or does something on another place: a Segment's Offering or Profile on the Foundation page, \"Show as table\", \"Review the costs on Financial Foundation\", \"Refresh\", a Funding line's source, a Metric's link."],
     "channel-resource-open": ["Channel resource name", "In the Customer Channel's resources table: opens the resource's card on 3. Infrastructure & Capability."],
-    "notepad-text-button": ["Text button of a note or a channel action", "In the Notes panel and in the channel actions (\"# Link an action\", \"shared action\"): a text that acts."],
+    "notepad-text-button": ["Text button of a note or a channel action", "In the Notes panel: a text that acts."],
     "legal-entity-name-link": ["Card title that is a link", "A Legal expense or requirement whose name is a link to the card it was made from (in the card's head)."],
-    "business-capability-link": ["Related card line", "The name in a card's \"R. / A. / P. / S.\" line: opens the related Resource, Activity, Partner or Supplier card with this one."],
+    "business-capability-link": ["Related card line", "The name in a card's \"R. / A. / P. / S. / C.\" line: opens the related Resource, Activity, Partner, Supplier or Channel card with this one."],
     "business-capability-child-name": ["Name that is a link to its parent card", "The head of a card another card made (an Activity made by a Resource's status, a Customer Channel's card): its name opens the card that made it."],
     "business-capability-responsibility-link": ["A founder's responsibility", "In a founder's Responsibilities and Completed lists: opens the Activity's card under the founder's."]
 };

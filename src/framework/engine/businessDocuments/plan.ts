@@ -1067,11 +1067,11 @@ function sumText(f: Foundation, sums: { oneTime: number; monthly: number }): str
     ].filter(Boolean).join("; ") || f.format(0);
 }
 
-/** Where the organization can be found online: its website channel, if it has one. */
+/** Where the organization can be found online: the first web address in its website channel's Notes, if it has one. */
 export function websiteOf(f: Foundation): string {
     const channels = f.engagement.segments.flatMap(entry => entry.channels);
     const site = channels.find(channel => /website/i.test(channel.category));
-    const link = site?.links.map(text).find(Boolean) ?? "";
+    const link = site?.notes.split(/\s+/).find(word => /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(word)) ?? "";
     return link.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 

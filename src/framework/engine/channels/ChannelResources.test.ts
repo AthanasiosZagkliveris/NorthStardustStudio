@@ -5,11 +5,12 @@ import {
     asBusinessCapabilityValue,
     asBusinessEngagementValue,
     createBusinessChannel,
+    createBusinessResourceSlot,
     createBusinessSegmentEngagement,
     type BusinessCapabilityValue,
     type BusinessEngagementValue
 } from "../answers/AnswerUtils.ts";
-import { businessForecast, readFoundation } from "../BusinessDocuments.ts";
+import { businessForecast } from "../BusinessDocuments.ts";
 import {
     actionResourceLinks,
     actionsServing,
@@ -19,14 +20,28 @@ import {
     channelResourceLinks,
     resourceReach,
     sharedResourceLinks,
-    withNewChannelResource,
-    withRenamedCard,
-    withResourceAction,
-    withoutChannelResource
+    withLinkedExistingCard,
+    withoutChannelLink
 } from "./ChannelResources.ts";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
 import quillText from "../../../data/examples/quillfield-automation-llc.json?raw";
+
+/** A resource card linked to a channel, as the channel's Expenses made one before they were removed (the channels plan, C1): saved links are still read. */
+function withNewChannelResource(engagement: BusinessEngagementValue, capability: BusinessCapabilityValue, segmentId: string, channelId: string, name = "") {
+    const slot = { ...createBusinessResourceSlot(), name };
+    const link = { id: "link-" + slot.id, segmentId, channelId, resourceId: slot.id, actionIds: [] as string[] };
+    return {
+        engagement: { ...engagement, channelResources: [...engagement.channelResources, link] },
+        capability: { ...capability, offering: { ...capability.offering, resources: [...capability.offering.resources, slot] } },
+        link
+    };
+}
+
+/** A saved link to one more action. */
+function withResourceAction(engagement: BusinessEngagementValue, linkId: string, actionId: string, linked: boolean): BusinessEngagementValue {
+    return { ...engagement, channelResources: engagement.channelResources.map(link => link.id !== linkId ? link : { ...link, actionIds: linked ? [...new Set([...link.actionIds, actionId])] : link.actionIds.filter(id => id !== actionId) }) };
+}
 
 /** A Segment with Instagram and Pinterest sharing one action. */
 function engagementWithSharedAction(): BusinessEngagementValue {
@@ -73,60 +88,10 @@ function priced(capability: BusinessCapabilityValue, id: string, price: string, 
 
 describe("a channel's resources", () => {
 
-    test("\"+ Add resource\" makes a blank Resource in Offering's Capability and links it, not in Infrastructure", () => {
-        const made = withNewChannelResource(engagementWithSharedAction(), asBusinessCapabilityValue(undefined), "seg-1", "insta", "Meta ads");
-        const slot = made.capability.offering.resources[0];
-        expect(slot).toMatchObject({ id: made.link.resourceId, name: "Meta ads", status: "", offeringIds: [] });
-        expect(Object.values(made.capability.resources).flat().flatMap(subsection => subsection.slots)).toHaveLength(0);
-        expect(capabilityCards(made.capability).find(card => card.id === slot.id)).toMatchObject({ scope: "offering", place: "Offering's Capability → Resources" });
-        const linked = channelResourceLinks(made.engagement, "seg-1", "insta", capabilityCards(made.capability));
-        expect(linked.map(entry => entry.card.name)).toEqual(["Meta ads"]);
-        // Stored and read back as it was.
-        expect(asBusinessEngagementValue(JSON.parse(JSON.stringify(made.engagement))).channelResources).toEqual(made.engagement.channelResources);
-    });
-
-    test("the new resource is blank: no Status, no Offerings, whatever the channel carries", () => {
-        for (const channelId of ["named", "all", "none"]) {
-            const made = withNewChannelResource(engagementWithOfferings(), asBusinessCapabilityValue(undefined), "seg-1", channelId, "Plan");
-            expect(made.capability.offering.resources[0]).toMatchObject({ name: "Plan", status: "", offeringIds: [] });
-            expect(made.engagement.channelResources).toHaveLength(1);
-        }
-    });
-
-    test("a blank resource is not counted by Financial until the user gives it a Status and Offerings", () => {
-        const example = JSON.parse(lumenText) as { systems: Record<string, Parameters<typeof InterviewSession.fromJSON>[0]> };
-        const responses = (example.systems["3"] as unknown as { responses: { sectionNumber: number; value: unknown }[] }).responses;
-        const engagementResponse = responses.find(response => response.sectionNumber === 2)!;
-        const capabilityResponse = responses.find(response => response.sectionNumber === 3)!;
-        const engagement = asBusinessEngagementValue(engagementResponse.value);
-        const segment = engagement.segments[0];
-        const made = withNewChannelResource(engagement, asBusinessCapabilityValue(capabilityResponse.value), segment.segmentId, segment.channels[0].id, "Card reader subscription");
-        engagementResponse.value = made.engagement;
-        capabilityResponse.value = priced(made.capability, made.link.resourceId, "20", "monthly", "");
-        const sessions = () => ({
-            identity: InterviewSession.fromJSON(example.systems["1"], frameworkRegistry.getFramework("identity")),
-            brand: InterviewSession.fromJSON(example.systems["2"], frameworkRegistry.getFramework("brand")),
-            business: InterviewSession.fromJSON(example.systems["3"], frameworkRegistry.getFramework("business")),
-            strategy: InterviewSession.fromJSON(example.systems["4"], frameworkRegistry.getFramework("strategy")),
-            organisationName: "Lumen"
-        });
-        expect(readFoundation(sessions(), { wholeOnly: true }).lines.filter(line => line.name === "Card reader subscription")).toHaveLength(0);
-        // Chosen on page 3: Costs, linked to an Offering.
-        const foundation = responses.find(response => response.sectionNumber === 1)!.value as { segments: { id: string; offerings: { id: string }[] }[] };
-        const offeringId = foundation.segments.find(entry => entry.id === segment.segmentId)!.offerings[0].id;
-        const chosen = asBusinessCapabilityValue(capabilityResponse.value);
-        capabilityResponse.value = { ...chosen, offering: { ...chosen.offering, resources: chosen.offering.resources.map(slot => slot.id === made.link.resourceId ? { ...slot, status: "costs", startDate: "2026-10-01", offeringIds: [offeringId] } : slot) } };
-        const lines = readFoundation(sessions(), { wholeOnly: true }).lines.filter(line => line.name === "Card reader subscription");
-        expect(lines).toHaveLength(1);
-        expect(lines[0].amount).toBe(20);
-    });
-
-    test("linking or unlinking actions leaves the card as it was", () => {
-        const made = withNewChannelResource(engagementWithOfferings(), asBusinessCapabilityValue(undefined), "seg-1", "named", "Plan");
-        const linkedEngagement = withResourceAction(made.engagement, made.link.id, "any-action", true);
-        expect(linkedEngagement.channelResources[0].actionIds).toEqual(["any-action"]);
-        expect(withResourceAction(linkedEngagement, made.link.id, "any-action", false).channelResources[0].actionIds).toEqual([]);
-        expect(made.capability.offering.resources[0]).toMatchObject({ status: "", offeringIds: [] });
+    test("a fee card is linked to one more channel, and taken off it, the card staying (\"+ Link a channel\")", () => {
+        const linked = withLinkedExistingCard(engagementWithSharedAction(), "seg-1", "pin", "provider-etsy");
+        expect(linked.channelResources).toMatchObject([{ segmentId: "seg-1", channelId: "pin", resourceId: "provider-etsy", existing: true }]);
+        expect(withoutChannelLink(linked, linked.channelResources[0].id).channelResources).toEqual([]);
     });
 
     test("a channel is never without Offerings: new ones carry all, saved ones with none read as all", () => {
@@ -135,39 +100,6 @@ describe("a channel's resources", () => {
         const read = engagementWithOfferings().segments[0].channels;
         expect(read.find(channel => channel.id === "none")!.offerings).toEqual(["*"]);
         expect(read.find(channel => channel.id === "named")!.offerings).toEqual(["off-a"]);
-    });
-
-    test("one name: renamed on the card, it reads so on the channel", () => {
-        const made = withNewChannelResource(engagementWithSharedAction(), asBusinessCapabilityValue(undefined), "seg-1", "insta", "Ads");
-        const renamed = withRenamedCard(made.capability, made.link.resourceId, "Meta ads");
-        expect(channelResourceLinks(made.engagement, "seg-1", "insta", capabilityCards(renamed))[0].card.name).toBe("Meta ads");
-    });
-
-    test("taking it off the channel deletes its card; deleting the card takes it off the channel; undo restores both", () => {
-        const made = withNewChannelResource(engagementWithSharedAction(), asBusinessCapabilityValue(undefined), "seg-1", "insta", "Meta ads");
-        const off = withoutChannelResource(made.engagement, made.capability, made.link.id);
-        expect(off.engagement.channelResources).toHaveLength(0);
-        expect(capabilityCards(off.capability).some(card => card.id === made.link.resourceId)).toBe(false);
-        // Undo: both as they were.
-        expect(channelResourceLinks(made.engagement, "seg-1", "insta", capabilityCards(made.capability))).toHaveLength(1);
-
-        // The card deleted in Offering's Capability: the channel shows it no more, until undone.
-        const cardGone = { ...made.capability, offering: { ...made.capability.offering, resources: [] } };
-        expect(channelResourceLinks(made.engagement, "seg-1", "insta", capabilityCards(cardGone))).toHaveLength(0);
-        expect(channelResourceLinks(made.engagement, "seg-1", "insta", capabilityCards(made.capability))).toHaveLength(1);
-    });
-
-    test("a resource made earlier in Infrastructure still shows on its channel, renames, and goes with it", () => {
-        const base = asBusinessCapabilityValue({ resources: { digital: [{ id: "presence", name: "", slots: [{ id: "resource-old", name: "Squarespace", status: "costs" }] }] } });
-        const link = { id: "link-old", segmentId: "seg-1", channelId: "insta", resourceId: "resource-old", actionIds: [] };
-        const engagement = { ...engagementWithSharedAction(), channelResources: [link] };
-        const cards = capabilityCards(base);
-        expect(channelResourceLinks(engagement, "seg-1", "insta", cards)[0].card).toMatchObject({ name: "Squarespace", scope: "infrastructure" });
-        const renamed = withRenamedCard(base, "resource-old", "Squarespace Business");
-        expect(capabilityCards(renamed).find(card => card.id === "resource-old")?.name).toBe("Squarespace Business");
-        const off = withoutChannelResource(engagement, base, "link-old");
-        expect(off.engagement.channelResources).toHaveLength(0);
-        expect(capabilityCards(off.capability).some(card => card.id === "resource-old")).toBe(false);
     });
 
     test("serves another channel through a shared action: listed there, and in its summary marked shared", () => {
@@ -323,58 +255,6 @@ describe("the examples' channel resources", () => {
         expect(markdown).toContain("| Channel | Resource | Cost | Linked actions |");
     });
 
-});
-
-/* THE EXPENSE CARDS THE ANSWERS MAKE (owner, 2026-11-15 16:35): the payment services named, each its card on the Direct Payment channel, by the subchannels' rule. */
-describe("the payment services' cards, made from the answers", async () => {
-    const { withAnswerServiceCards } = await import("./ChannelResources.ts");
-    const { asBusinessCapabilityValue, asBusinessEngagementValue } = await import("../answers/AnswerUtils.ts");
-    const engagement = asBusinessEngagementValue({ segments: [{ segmentId: "s", channels: [{ id: "card", category: "Direct Payment", name: "Card", offerings: ["*"], stages: ["purchase"] }] }] });
-    const capability = asBusinessCapabilityValue(undefined);
-    const names = (result: { engagement: ReturnType<typeof asBusinessEngagementValue>; capability: ReturnType<typeof asBusinessCapabilityValue> }) =>
-        result.engagement.channelResources.map(link => result.capability.offering.providers.find(card => card.id === link.resourceId)?.name + " on " + link.channelId);
-
-    test("appears once: each service its card on the Card channel, named after it, and a second pass makes nothing more", () => {
-        const made = withAnswerServiceCards(engagement, capability, { s: ["Stripe", "Square"] });
-        expect(names(made)).toEqual(["Stripe on card", "Square on card"]);
-        expect(made.engagement.segments[0].answerCards).toEqual(["stripe", "square"]);
-        const again = withAnswerServiceCards(made.engagement, made.capability, { s: ["Stripe", "Square"] });
-        expect(again.engagement).toBe(made.engagement);
-        expect(again.capability).toBe(made.capability);
-    });
-
-    test("a card the founder removes stays removed while the answer stays", () => {
-        const made = withAnswerServiceCards(engagement, capability, { s: ["Stripe"] });
-        const removed = { ...made.engagement, channelResources: [] };
-        const after = withAnswerServiceCards(removed, made.capability, { s: ["Stripe"] });
-        expect(after.engagement.channelResources).toEqual([]);
-    });
-
-    test("an answer gone takes its untouched card away; an edited one stays", () => {
-        const made = withAnswerServiceCards(engagement, capability, { s: ["Stripe", "PayPal"] });
-        const paypal = made.capability.offering.providers.find(card => card.name === "PayPal")!;
-        const edited = { ...made.capability, offering: { ...made.capability.offering, providers: made.capability.offering.providers.map(card => card.id === paypal.id ? { ...card, cost: { ...card.cost, price: "2.9" } } : card) } };
-        const gone = withAnswerServiceCards(made.engagement, edited, { s: [] });
-        expect(names(gone)).toEqual(["PayPal on card"]);
-        expect(gone.engagement.segments[0].answerCards).toEqual([]);
-    });
-});
-
-describe("one card a payment service for the Organisation (owner, 2026-11-15 16:43)", async () => {
-    const { withAnswerServiceCards } = await import("./ChannelResources.ts");
-    const { asBusinessCapabilityValue, asBusinessEngagementValue } = await import("../answers/AnswerUtils.ts");
-    test("a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link", () => {
-        const engagement = asBusinessEngagementValue({ segments: [
-            { segmentId: "a", channels: [{ id: "card-a", category: "Direct Payment", name: "Card", offerings: ["*"], stages: ["purchase"] }] },
-            { segmentId: "b", channels: [{ id: "card-b", category: "Direct Payment", name: "Card", offerings: ["*"], stages: ["purchase"] }] }
-        ] });
-        const made = withAnswerServiceCards(engagement, asBusinessCapabilityValue(undefined), { a: ["Stripe"], b: ["stripe"] });
-        expect(made.capability.offering.providers.map(card => card.name)).toEqual(["Stripe"]);
-        expect(made.engagement.channelResources.map(link => link.channelId)).toEqual(["card-a", "card-b"]);
-        const gone = withAnswerServiceCards(made.engagement, made.capability, { a: ["Stripe"], b: [] });
-        expect(gone.capability.offering.providers.map(card => card.name)).toEqual(["Stripe"]);
-        expect(gone.engagement.channelResources.map(link => link.channelId)).toEqual(["card-a"]);
-    });
 });
 
 /* Questions 18, section 3, C9 (approved 2026-12-15): what a customer source's channels cost a month. */

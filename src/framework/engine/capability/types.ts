@@ -333,6 +333,12 @@ export interface BusinessActivityValue {
      * hours by date. Set in the Taskbook's Activities; absent until placed (a weekly routine is then spread over the open weekdays, a one-off over its days).
      */
     placements?: Record<string, ActivityPlacementValue>;
+    /**
+     * THE WORK A CUSTOMER CHANNEL NEEDS (the channels plan, Part B; owner, 2026-12-19 00:27 UTC+2: channels make only the ten activity cards): the id of the
+     * one it stands for ("A1" to "A10", CHANNEL_ACTIVITIES in channelActivities.ts), on the card the channels made or on the founder's own card used
+     * instead. Absent on every other card.
+     */
+    channelActivity?: string;
 }
 
 export interface BusinessActivityCategoryValue {
@@ -488,6 +494,9 @@ export interface BusinessCapabilityValue {
     skillsOther?: string[];
     /** The Skills band's Notes (the Legal Entity's Cover text, read once). */
     skillsNotes?: string;
+
+    /** The channel activities ("A1" to "A10") the channels have made, so one the founder deletes is not made again (withChannelActivities). */
+    channelActivitiesMade?: string[];
 
 }
 

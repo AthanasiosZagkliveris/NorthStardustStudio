@@ -966,19 +966,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 }
 
 /* THE EXPENSE'S x (take it off the channel) is small at rest and twice its size under the pointer, so it is easy to hit and its tooltip is read with it. */
-.business-channel-resource-remove {
-
-    transform-origin: right center;
-
-    transition: transform .12s ease;
-
-}
-
-.business-channel-resource-remove:is(:hover, :focus-visible):not(:disabled) {
-
-    transform: scale(2);
-
-}
 
 /* THE JOURNEY STAGES' BAND HAS STRAIGHT LINES TO THE END: no rounded corner at its foot (the card's own foot is the Links and Expenses section's). */
 .business-subchannel-card .business-channel-table tbody > tr:last-child > td.business-channel-td-action,
@@ -1034,86 +1021,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 }
 
-.business-subchannel-card .business-channel-expenses {
-
-    margin: 12px -56px -24px -12px;
-
-    background: var(--part-tint-b);
-
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-
-}
-
-.business-subchannel-card .business-channel-resources-head {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    margin: -12px -44px 12px -12px;
-
-    padding: 12px 12px 6px 12px;
-
-    border-bottom: 1px solid var(--part-line);
-
-}
-
-.business-subchannel-card .business-channel-resources-head > .business-channel-field-label {
-
-    margin: 0;
-
-}
-
-.business-subchannel-card .business-channel-resource-row {
-
-    display: flex;
-
-    align-items: flex-start;
-
-    gap: var(--gap-12);
-
-    margin-right: -44px;
-
-}
-
-.business-subchannel-card .business-channel-resource-row > .business-channel-resource {
-
-    flex: 1 1 auto;
-
-    min-width: 0;
-
-}
-
-.business-subchannel-card .business-channel-resource-row > .business-channel-resource-x {
-
-    flex: none;
-
-    margin: 8px 12px 0 0;
-
-}
-
-.business-subchannel-card .business-channel-resource-head > .business-channel-resource-name {
-
-    width: 100%;
-
-}
-
 /* (A cell's old rule gives everything inside the last cell no left margin; the Expenses' band and its rows need theirs.) */
-.business-subchannel-card .business-channel-td-name .business-channel-name > .business-channel-expenses {
-
-    margin: 12px -56px -24px -12px;
-
-    width: auto;
-
-}
-
-.business-subchannel-card .business-channel-td-name .business-channel-expenses .business-channel-resource-row {
-
-    margin-right: -44px;
-
-}
 
 /* GLOBAL: A STATUS PILL (Total Ownership: short / met / over) has no fill of its own, like a wired button at rest: it takes the ground behind it; its state is told by its line and its ink. */
 .legal-entity-total:is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) {

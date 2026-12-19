@@ -386,6 +386,7 @@ export function readCrossSystem({ session, organizationId, systemNumber, navigat
         businessStage,
         changeOpeningDate,
         businessEngagementValue,
+        businessEngagementSection,
         financialSustainabilityValue,
         openBusinessSection,
         legalEntitySection,

@@ -26,6 +26,7 @@ import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
+import CardLinkLine from "../../cards/CardLinkLine.tsx";
 import { Scope, WARRANTY_GROUPS, paidLeaveInfo } from "../BusinessCapabilityModel.ts";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
@@ -37,7 +38,7 @@ type Earlier = ReturnType<typeof useCapabilityState>;
 
 export function useCapabilityCardFields(earlier: Earlier) {
 
-    const { shareWeights, activityRows, capability, cardDates, legalEntity, channelCategoryText, channelMade, channelTitle, costOptionRows, dateNotice, defaultRateOf, disabled, foundation, latestPaymentOf, linksOpen, offeringCategoryCells, onChange, onOpenFoundation, openPair, organisationCurrency, rentRow, resourceCategoryCells, setDateNotice, setLinksOpen, supplierRows, withDefaultRate } = earlier;
+    const { channelLinks, linkChannelAdd, shareWeights, activityRows, capability, cardDates, legalEntity, costOptionRows, dateNotice, defaultRateOf, disabled, foundation, latestPaymentOf, linksOpen, offeringCategoryCells, onChange, onOpenFoundation, openPair, organisationCurrency, rentRow, resourceCategoryCells, setDateNotice, setLinksOpen, supplierRows, withDefaultRate } = earlier;
 
     /**
      * A price, the currency it is in, and how often it is paid.
@@ -552,7 +553,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                 </> }] },
                 { section: "costs", parts: [{ shared: <>
-                {isCostingStatus(slot.status) && costOptionRows(what, scope, groupId, slot.costOption, (option) => onSlot({ costOption: option, cost: withDefaultRate(costWithOption(slot.cost, scope, groupId, option), scope, groupId, option) }), channelMade(scope, slot.id))}
+                {isCostingStatus(slot.status) && costOptionRows(what, scope, groupId, slot.costOption, (option) => onSlot({ costOption: option, cost: withDefaultRate(costWithOption(slot.cost, scope, groupId, option), scope, groupId, option) }))}
 
                 {isCostingStatus(slot.status) && costFields(
                     what,
@@ -743,28 +744,16 @@ export function useCapabilityCardFields(earlier: Earlier) {
      * it, an activity's to the partners who perform it): "Open Provider “Name”", the name a real link, one line cut by an ellipsis, the whole text its tooltip;
      * a click opens that card with this one (openPair: this card above, that one below).
      */
-    function cardLink(key: string, noun: string, name: string, onOpen: () => void, title?: string) {
-        return (
-            <p
-                key={key}
-                className="business-capability-activity-line business-capability-card-link"
-                title={title ?? "Open " + noun + " “" + name + "”"}
-            >
-                {/* The kind as its first letter (R. Resource, A. Activity, P. Partner, S. Supplier), then the name as the link. */}
-                <span className="business-capability-card-link-kind" aria-hidden="true">{noun.charAt(0).toUpperCase() + "."}</span>
-                <TextLink type="button" className="business-capability-link" aria-label={"Open " + noun + " “" + name + "”"} onClick={onOpen}>
-                    {name}
-                </TextLink>
-            </p>
-        );
+    function cardLink(key: string, noun: string, name: string, onOpen: () => void, title?: string, onRemove?: () => void) {
+        return <CardLinkLine key={key} noun={noun} name={name} onOpen={onOpen} title={title} onRemove={onRemove} />;
     }
     /** The "Open ..." lines of a card, last in it: one is the line itself; several are a folded section named Links (collapsed, its count beside it). */
-    function linksSection(id: string, links: readonly { key: string; noun: string; name: string; onOpen: () => void }[]) {
-        if (links.length === 0) {
+    function linksSection(id: string, links: readonly { key: string; noun: string; name: string; onOpen: () => void; onRemove?: () => void }[], add?: ReactNode) {
+        if (links.length === 0 && !add) {
             return null;
         }
-        if (links.length === 1) {
-            return { section: "links", parts: [{ shared: <>{cardRule()}{cardLink(links[0].key, links[0].noun, links[0].name, links[0].onOpen)}</> }] } as CardPart;
+        if (links.length <= 1) {
+            return { section: "links", parts: [{ shared: <>{cardRule()}{links[0] && cardLink(links[0].key, links[0].noun, links[0].name, links[0].onOpen, undefined, links[0].onRemove)}{add}</> }] } as CardPart;
         }
         const open = linksOpen.has(id);
         // (THE LINKS ARE A BAND OF THEIR OWN COLOUR on a card in bands (owner, 2026-11-18 23:56 UTC+2: "Links should be have a different coloured band"): BandSection
@@ -773,8 +762,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
             {cardRule()}
             {/* The same row as a founder's Responsibilities: the fold arrow, the label, how many (the shared FoldList). */}
             <FoldList label="Links" name="Links of this card" count={links.length} open={open} onToggle={() => setLinksOpen(current => toggledIn(current, id))}>
-                {links.map(link => cardLink(link.key, link.noun, link.name, link.onOpen))}
+                {links.map(link => cardLink(link.key, link.noun, link.name, link.onOpen, undefined, link.onRemove))}
             </FoldList>
+            {add}
             </> }] } as CardPart;
     }
     /** The cards a resource's card links to, apart from its supplier and its activity (those have their symbol beside their picker): the resource a generated Insurances card insures, and the activities that list it. */
@@ -820,13 +810,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 kind="Resource"
                 number={number}
                 name={slot.name}
-                /* A card a Customer Channel made is AUTO-GENERATED: its name is shown, not asked (no name cell), and it has no x -- it is renamed
-                   and removed only from the channel's cell on Foundation & Engagement. */
-                onName={channelMade(scope, slot.id) ? undefined : (next) => onSlot({ name: next })}
-                nameLink={channelMade(scope, slot.id) ? channelTitle(slot.id) : undefined}
+                onName={(next) => onSlot({ name: next })}
                 open
                 disabled={disabled}
-                actions={channelMade(scope, slot.id) ? undefined : (
+                actions={(
                     <BusinessRemove
                         what={"Resource " + number}
                         disabled={disabled}
@@ -845,8 +832,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 // Its category and group (Infrastructure's resources): the group it is filed in and its subsection.
                 { section: "type", parts: [
                     scope === "infrastructure" && { shared: resourceCategoryCells(slot) },
-                    scope === "offering" && !channelMade(scope, slot.id) && { shared: offeringCategoryCells(slot, onSlot) },
-                    scope === "offering" && channelMade(scope, slot.id) && { shared: channelCategoryText(slot) }
+                    scope === "offering" && { shared: offeringCategoryCells(slot, onSlot) }
                 ] },
 
                 // Status first; the Quantity only at Costs, where it is what the cost is counted by (see statusFields). A Quantity kept from another status is kept, hidden.
@@ -1003,13 +989,13 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         .
                     </>,
                     slot.offeringShares,
-                    channelMade(scope, slot.id),
+                    false,
                     [],
                     !costIsShared(slot.cost.frequency, isPurchaseGroup(slot.group))
                 ),
 
                 // THE CARDS THIS ONE LEADS TO OR IS USED BY (the resource it insures, the activities that list it): at the end of the card.
-                linksSection(slot.id, resourceLinks(slot))
+                linksSection(slot.id, [...resourceLinks(slot), ...channelLinks(slot.id)], linkChannelAdd(slot.id, slot.cost.frequency))
 
                 ] }]} />
             </BusinessCard>

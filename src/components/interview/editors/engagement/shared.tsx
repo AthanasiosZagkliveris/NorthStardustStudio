@@ -68,6 +68,9 @@ export interface BusinessEngagementEditorProps {
     /** Page 4's revenue streams: an Offering's price, for the fee on one sale. */
     financialSustainability?: unknown;
 
+    /** The first day of the plan (an ISO date, "" until given): what the marketing activity cards the channels make start with (withChannelActivities). */
+    planStartDay?: string;
+
 }
 
 /**

@@ -4258,4 +4258,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 
 }
 
+    /* A link line with its × (a link the founder made, "+ Link a channel"): the line centred on the 32px ×, the × at the line's end. */
+    .business-capability-card-link.business-capability-card-link[data-removable] {
+        align-items: center;
+    }
+
+    .business-capability-card-link[data-removable] > :last-child {
+        margin-inline-start: auto;
+    }
+
+
 }

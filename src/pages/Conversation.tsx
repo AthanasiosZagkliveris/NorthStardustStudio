@@ -1047,6 +1047,7 @@ export default function Conversation() {
         businessStage,
         changeOpeningDate,
         businessEngagementValue,
+        businessEngagementSection,
         financialSustainabilityValue,
         openBusinessSection,
         legalEntitySection,
@@ -1301,6 +1302,12 @@ export default function Conversation() {
                                 onChangeBusinessCapability={capabilitySection
                                     ? (next: unknown) => {
                                         session.saveResponse(capabilitySection.number, next);
+                                        persistAndRedraw(session);
+                                    }
+                                    : undefined}
+                                onChangeBusinessEngagement={businessEngagementSection
+                                    ? (next: unknown) => {
+                                        session.saveResponse(businessEngagementSection.number, next);
                                         persistAndRedraw(session);
                                     }
                                     : undefined}

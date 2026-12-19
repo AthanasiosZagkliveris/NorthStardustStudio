@@ -65,5 +65,7 @@ export interface BusinessCapabilityEditorProps {
     financialSustainability?: unknown;
     /** Opens Customer Engagement: back to a channel after picking its cost here. */
     onOpenEngagement?: OpenPage;
+    /** Writes Customer Engagement: a fee card's "+ Link a channel" (the channels plan, C1). */
+    onChangeEngagement?: (value: unknown) => void;
 
 }

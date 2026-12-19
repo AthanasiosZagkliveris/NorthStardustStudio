@@ -70,6 +70,24 @@
 
 }
 
+/* A card the channels made (an activity, the channels plan B5): its title's "i" stands inside the end of its name cell, as the number stands inside its start, so the
+   cell keeps its width and every control still ends where it ends; the name's text stops before the "i". */
+.floating-card-body .business-capability-activity-head:has(> .info-note) > :is(.card-name-input, .strategy-name-input) {
+
+    padding-right: calc(1em + var(--gap-12) + var(--info-gap));
+
+}
+
+.floating-card-body .business-capability-activity-head > .info-note {
+
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    margin-right: var(--gap-12);
+
+}
+
 .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head > .strategy-box-remove {
 
     grid-column: 3;

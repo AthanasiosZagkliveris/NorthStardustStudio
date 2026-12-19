@@ -43,7 +43,7 @@ interface ChannelResourceAction {
     text: string;
 }
 
-export interface ChannelResourceRow {
+interface ChannelResourceRow {
     /** The card's id (a row's key). */
     resourceId: string;
     /** The ids of the links that make it a resource of this Segment's channels (for lighting its actions). */

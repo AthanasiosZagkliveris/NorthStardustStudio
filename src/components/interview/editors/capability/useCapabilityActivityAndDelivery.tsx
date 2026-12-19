@@ -17,7 +17,7 @@ import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOffering
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { activityHoursByOffering, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
-import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { moneyFormatter, planStartDayOf, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { chargedFeeFor } from "../../../../framework/engine/financial/CalculatedLines.ts";
 import { createGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
@@ -49,7 +49,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { channelActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
     /** The path that opens an Offering's card on Foundation & Engagement: the Offering, then its Segment. */
     function offeringPath(offeringId: string): string[] {
         const segment = businessFoundationSegments(foundation).find(entry => entry.offerings.some(offering => offering.id === offeringId));
@@ -160,10 +160,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     }
 
     /** The first day of the plan (Plan Start is a month on 4. Finances); "" until it is given. */
-    const planStartDay = (() => {
-        const month = asFinancialFoundationValue(financialFoundation).planStart;
-        return /^\d{4}$/.test(month.year) && /^\d{1,2}$/.test(month.month) ? month.year + "-" + month.month.padStart(2, "0") + "-01" : "";
-    })();
+    const planStartDay = planStartDayOf(financialFoundation);
     /**
      * Who performs an activity: one picker per person, since an
      * activity can take several. A person already chosen is not
@@ -188,7 +185,9 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         onNew?: (kind: TeamKind, rows: string[], position: number) => void,
         /** The hours each person gives it, in a box beside their dropdown (owner, 2026-12-16 07:36 UTC+2: "place the team and their hours next to each
             other"): a routine's each time its Frequency comes round ("a week"), a one-off's "in all" (the time budget, T1; Questions 19 s4.7). */
-        hours?: { values: Record<string, string>; period: string; onChange: (next: Record<string, string>) => void }
+        hours?: { values: Record<string, string>; period: string; onChange: (next: Record<string, string>) => void },
+        /** What a channel-made activity's Team "i" says first (channelActivityInfo): the partners and suppliers its channels need. */
+        teamInfo: readonly InfoPoint[] = []
     ) {
 
         // Always one picker, even before anybody is chosen.
@@ -217,7 +216,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
            this one away (every row after the first). A further performer's row repeats the picker and that place. */
         return (
             <>
-            <CardBody parts={[{ field: "Team", info: hours ? [...TEAM_HELP, ...ACTIVITY_HOURS_HELP] : TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
+            <CardBody parts={[{ field: "Team", info: [...teamInfo, ...TEAM_HELP, ...(hours ? ACTIVITY_HOURS_HELP : [])], inline: true, className: "business-capability-performer-field", by: "business", control: <>
                 {who.length === 0 && !onNew
                     ? (
                         <BusinessEmpty>
@@ -411,7 +410,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             <>
             <OptionalField
                 label="Resources"
-                info={ACTIVITY_RESOURCES_HELP}
+                info={[...(channelActivityInfo(activity)?.resources ?? []), ...ACTIVITY_RESOURCES_HELP]}
                 inline
                 filled={activity.resources.some(entry => entry.id !== "")}
                 onClear={() => onActivity({ resources: [] })}

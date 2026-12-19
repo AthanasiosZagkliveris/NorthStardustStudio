@@ -9,13 +9,15 @@ import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGone
 import { useEffect, useRef, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, PHYSICAL_PARTNER_GROUP_IDS, PHYSICAL_RESOURCE_CATEGORY_IDS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
+import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpenseDates, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { parseAmount } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
 import DateCellInput, { isoToDisplay } from "../../fields/DateCellInput.tsx";
-import { capabilityCards, resourceChannels, resourceReach } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { capabilityCards, resourceChannels, withLinkedExistingCard, withoutChannelLink } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { cardsToUseInstead, channelActivityById, channelActivitySources, untouchedChannelActivity, usedInstead } from "../../../../framework/engine/channels/channelActivities.ts";
 import { channelCards, channelFacts } from "../../tiles/channelInventory.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
@@ -60,7 +62,9 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     openingDate = "",
     globalSettings,
 
-    onOpenEngagement
+    onOpenEngagement,
+
+    onChangeEngagement
 
 } = props;
 
@@ -230,33 +234,101 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         }
     }
     const formatMoney = moneyFormatter(organisationCurrency ?? "");
-    /** A card a Customer Channel MADE (in Offering's Capability; a card of Infrastructure only linked from a channel is the user's own). */
-    const channelMade = (scope: Scope, id: string) => scope === "offering" && channelCardIds.has(id);
     /**
-     * THE TITLE OF A CARD A CUSTOMER CHANNEL MADE is a link to that channel (as an investigated activity's name is a link to its resource): it opens the channel
-     * on its page; the other channels the card serves are in the tooltip.
+     * THE THREE "i" OF AN ACTIVITY CARD THE CHANNELS MADE (the channels plan, B5; owner, 2026-12-19 00:27 UTC+2), undefined on every other card: beside the
+     * title, what the work is and the subchannels it stands for, each a link that opens it on Customer Engagement, then the founder's cards that may stand in
+     * its place ("Use an existing activity"); beside Resources and Team, what its channels need, then the other common ones.
      */
-    function channelTitle(cardId: string): { title: string; onClick: () => void } | undefined {
-        for (const link of resourceChannels(engagementValue, cardId)) {
-            const segment = engagementValue.segments.find(entry => entry.segmentId === link.segmentId);
-            const channel = segment?.channels.find(entry => entry.id === link.channelId);
-            if (!segment || !channel) {
-                continue;
-            }
-            const first = segment.channels.find(entry => entry.category === channel.category);
-            const also = resourceReach(engagementValue, link)
-                .map(id => segment.channels.find(entry => entry.id === id)?.name.trim() || "Unnamed channel");
-            const name = [channel.category, channel.name.trim() || "Unnamed channel"].filter(Boolean).join(" › ");
-            return {
-                title: "Channel “" + name + "”" + (also.length > 0 ? ". Also serves: " + also.join(", ") : ""),
-                onClick: () => {
-                    // (Customer Engagement opened at the Segment, then the channel's card as every link to a channel opens it: openChannelCard.)
-                    onOpenEngagement?.(["engagement-segment-" + segment.segmentId]);
-                    openChannelCard(segment.segmentId, channel.id, first?.id ?? channel.id);
-                }
-            };
+    function channelActivityInfo(activity: BusinessActivityValue): { title: InfoPoint[]; resources: InfoPoint[]; team: InfoPoint[] } | undefined {
+        const made = channelActivityById(activity.channelActivity);
+        if (!made) {
+            return undefined;
         }
-        return undefined;
+        const sources = channelActivitySources(engagementValue, businessFoundationSegments(foundation)).get(made.id) ?? [];
+        const links: InfoPoint[] = sources.map(source => ({
+            title: source.name,
+            text: "(" + source.category + ")",
+            onOpen: () => {
+                const segment = engagementValue.segments.find(entry => entry.segmentId === source.segmentId);
+                const first = segment?.channels.find(entry => entry.category === source.category);
+                onOpenEngagement?.(["engagement-segment-" + source.segmentId]);
+                openChannelCard(source.segmentId, source.channelId, first?.id ?? source.channelId);
+            }
+        }));
+        const instead: InfoPoint[] = untouchedChannelActivity(activity)
+            ? cardsToUseInstead(capability, activity).map(own => ({
+                title: own.name.trim(),
+                text: "(use it instead: this card goes and is not made again)",
+                onOpen: () => onChange(usedInstead(capability, activity.id, own.id))
+            }))
+            : [];
+        const list = (lead: string, entries: { channels: readonly string[]; common: readonly string[] }): InfoPoint[] => [
+            ...(entries.channels.length > 0 ? [lead + " its channels need: " + entries.channels.join(", ") + "."] : []),
+            ...(entries.common.length > 0 ? ["Other common ones: " + entries.common.join(", ") + "."] : [])
+        ];
+        return {
+            title: [made.work, ...links, ...instead],
+            resources: list("Resources", made.resources),
+            team: list("Partners and suppliers", made.team)
+        };
+    }
+    /** The channel a card is linked to, by its link: "Social Media › Instagram", opening the channel's card on Customer Engagement. */
+    function channelOfLink(link: { segmentId: string; channelId: string }) {
+        const segment = engagementValue.segments.find(entry => entry.segmentId === link.segmentId);
+        const channel = segment?.channels.find(entry => entry.id === link.channelId);
+        if (!segment || !channel) {
+            return undefined;
+        }
+        const first = segment.channels.find(entry => entry.category === channel.category);
+        return {
+            name: [channel.category, channel.name.trim() || "Unnamed channel"].filter(Boolean).join(" › "),
+            onOpen: () => {
+                onOpenEngagement?.(["engagement-segment-" + segment.segmentId]);
+                openChannelCard(segment.segmentId, channel.id, first?.id ?? channel.id);
+            }
+        };
+    }
+    /**
+     * THE CHANNELS A CARD IS LINKED TO, in its Links (the channels plan, C1; owner, 2026-12-19 01:02 UTC+2): a fee or commission is charged only on the revenue paid
+     * through them (CalculatedLines.ts). The links a channel's Expenses made before they were removed are read the same way.
+     */
+    function channelLinks(cardId: string): { key: string; noun: string; name: string; onOpen: () => void; onRemove?: () => void }[] {
+        return resourceChannels(engagementValue, cardId).flatMap(link => {
+            const channel = channelOfLink(link);
+            const onRemove = onChangeEngagement && !disabled ? () => onChangeEngagement(withoutChannelLink(engagementValue, link.id)) : undefined;
+            return channel ? [{ key: link.id, noun: "Channel", name: channel.name, onOpen: channel.onOpen, onRemove }] : [];
+        });
+    }
+    /** "+ Link a channel": on a card costed as a share of revenue only, the subchannels it is not linked to yet, each named with its Segment where there are several. */
+    function linkChannelAdd(cardId: string, frequency: string) {
+        if (frequency !== "percent-revenue" || !onChangeEngagement || disabled) {
+            return undefined;
+        }
+        const held = new Set(resourceChannels(engagementValue, cardId).map(link => link.channelId));
+        const segments = businessFoundationSegments(foundation);
+        const choices = engagementValue.segments.flatMap(entry => entry.channels.filter(channel => !held.has(channel.id) && channel.name.trim() !== "").map(channel => {
+            const segmentName = segments.find(segment => segment.id === entry.segmentId)?.name.trim() || "Segment";
+            const name = channel.category + " › " + channel.name.trim();
+            return { segmentId: entry.segmentId, channelId: channel.id, label: engagementValue.segments.length > 1 ? segmentName + ": " + name : name };
+        }));
+        if (choices.length === 0) {
+            return undefined;
+        }
+        return (
+            <OptionPicker
+                label="Link a channel"
+                placeholder="+ Link a channel"
+                fill="fit"
+                options={choices.map(choice => choice.label)}
+                value=""
+                onChange={(label) => {
+                    const choice = choices.find(entry => entry.label === label);
+                    if (choice) {
+                        onChangeEngagement(withLinkedExistingCard(engagementValue, choice.segmentId, choice.channelId, cardId));
+                    }
+                }}
+            />
+        );
     }
     // The amount of a payment being typed (a payment plan's amount and percent are one figure: the text typed stays as typed).
     // The cards whose optional End date is ticked while it is still empty (a date typed keeps it ticked by itself).
@@ -567,25 +639,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                     onNew: () => undefined,
                     onRename: () => undefined
                 })}
-            </>
-        );
-    }
-    /** A card a Customer Channel made files itself: its Category and Group stand where the other cards' cells do, as text (nothing to choose). */
-    function channelCategoryText(slot: BusinessResourceSlotValue) {
-        const category = BUSINESS_OFFERING_RESOURCE_GROUPS.find(entry => entry.id === slot.category);
-        const group = category?.kinds.find(kind => kind.id === slot.group);
-        return (
-            <>
-                {category && (
-                    <CardBody parts={[{ field: "Category", side: true, by: "business", control: <>
-                        <span className="business-capability-static-value" title={category.label}>{category.label}</span>
-                    </> }]} />
-                )}
-                {group && (
-                    <CardBody parts={[{ field: "Group", side: true, by: "business", control: <>
-                        <span className="business-capability-static-value" title={group.label}>{group.label}</span>
-                    </> }]} />
-                )}
             </>
         );
     }
@@ -1014,6 +1067,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return billingOf(place, groupId, optionId) === "percentage" && cost.price.trim() === "" && rate !== "" ? { ...cost, price: rate } : cost;
     }
 
-    return { shareWeights, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelCategoryText, channelFactsById, foundationOfferings, openEngagementAction, channelMade, channelNamesById, channelTitle, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
+    return { channelLinks, linkChannelAdd, channelActivityInfo, shareWeights, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelFactsById, foundationOfferings, openEngagementAction, channelNamesById, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
 
 }

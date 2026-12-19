@@ -25,8 +25,7 @@ import FieldLabel from "../../../controls/FieldLabel.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { Values } from "../ChannelResourceTable.tsx";
 import { MarkIcon } from "../ActionMarkers.tsx";
-import { actionPlacements, orderIn } from "../../../../framework/engine/ActionOrder.ts";
-import { actionResourceLinks, costCardAmountText, costCardName } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { actionPlacements } from "../../../../framework/engine/ActionOrder.ts";
 import { TABLE_SIZES } from "../../tiles/CapabilityOverview.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryHelp, channelCategoryHidden, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessEmpty, BusinessNote, BusinessRemove, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
@@ -62,7 +61,7 @@ export function useEngagementRelationships(earlier: Earlier) {
     const [channelViews, setChannelViews] = useState<Readonly<Record<string, "channels" | "stages">>>({});
     // (A stage's dialog in the Journey Stages view: its subchannels as a table, until Tiles is chosen; owner, 2026-11-12 19:54: "The default should be a table".)
     const [stageViews, setStageViews] = useState<Readonly<Record<string, "tiles" | "table">>>({});
-    const { cards, currency, engagement, channelCategoryFoldKey, channelTileId, channelsFor, disabled, folds, noPhysical, foundationLink, identity, storedOfferingRelationshipsOf, interactionOf, offeringRelationshipsOf, segmentOf, typeOf, updateInteraction, updateOfferingRelationships, updateSegment, updateType } = earlier;
+    const { channelCategoryFoldKey, channelTileId, channelsFor, disabled, folds, noPhysical, foundationLink, identity, storedOfferingRelationshipsOf, interactionOf, offeringRelationshipsOf, segmentOf, typeOf, updateInteraction, updateOfferingRelationships, updateSegment, updateType } = earlier;
 
     /**
      * 1. CUSTOMER CHANNEL AS TILES: a tile for each channel (the group of subchannels under one category), listing its subchannels; pressing it opens that channel's
@@ -288,11 +287,11 @@ export function useEngagementRelationships(earlier: Earlier) {
                     label={"Channels of " + (segment.name.trim() || "this Segment")}
                     hue={segmentHue(segment)}
                     tiles={[...tiles, ...unused]}
-                    // (A subchannel made a moment ago and left with no name, no link and no stage is taken away when its card is closed.)
+                    // (A subchannel made a moment ago and left with no name, no notes and no stage is taken away when its card is closed.)
                     blank={{
                         isBlank: (id: string) => {
                             const found = segmentOf(segment.id).channels.find(entry => entry.id === id);
-                            return !found || (found.name.trim() === "" && found.links.every(link => link.trim() === "") && found.stages.length === 0);
+                            return !found || (found.name.trim() === "" && found.notes.trim() === "" && found.stages.length === 0);
                         },
                         onRemove: (ids: string[]) => updateSegment(segment.id, { channels: segmentOf(segment.id).channels.filter(entry => !ids.includes(entry.id)) })
                     }}
@@ -341,20 +340,14 @@ export function useEngagementRelationships(earlier: Earlier) {
                         || (segment.offerings.length > 1 && segment.offerings.every(offering => channel.offerings.includes(offering.id)))
                         ? [ALL_OFFERINGS_LABEL]
                         : channel.offerings.map(id => segment.offerings.find(offering => offering.id === id)?.name.trim() || "Unnamed Offering");
-                    // (Each action of the stage on a subchannel, as a record: its number in the page's order, its words, the places it is shared in, the expenses
-                    // linked to it with their costs.)
+                    // (Each action of the stage on a subchannel, as a record: its words and the places it is shared in.)
                     const placements = actionPlacements(answers);
                     const recordsOf = (channel: BusinessChannelValue) => (channel.actionIds[stage.id] ?? [])
                         .map(id => ({ id, text: answers.actions.find(action => action.id === id)?.text.trim() ?? "" }))
                         .filter(entry => entry.text !== "")
                         .map(entry => {
                             const places = placements.filter(place => place.actionId === entry.id).length;
-                            return {
-                                ...entry,
-                                order: orderIn(placements, entry.id, channel.id),
-                                shared: places > 1 ? places : 0,
-                                expenses: actionResourceLinks(engagement, segment.id, entry.id, cards).map(({ card }) => ({ id: card.id, name: costCardName(card), cost: costCardAmountText(card, currency) }))
-                            };
+                            return { ...entry, shared: places > 1 ? places : 0 };
                         });
                     // (The stage's subchannels as a table -- the Inventory's table, its look -- or as tiles: Table first; owner, 2026-11-12 19:54.)
                     const view = stageViews[segment.id] ?? "table";
@@ -391,8 +384,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                     <th scope="col" data-col="channel">Channel</th>
                                                     <th scope="col" data-col="subchannel">Subchannel</th>
                                                     <th scope="col" data-col="offerings">Offerings</th>
-                                                    {/* (AS A RECORD: a row for each subchannel, its expenses under its name with their costs; its actions numbered twice -- 1., 2. in
-                                                        the subchannel and #14 in the page -- with their symbols; owner, 2026-11-14 17:44 and 18:06.) */}
+                                                    {/* (AS A RECORD: a row for each subchannel; its actions numbered once, 1., 2. in the subchannel, with the shared mark; owner, 2026-12-19 01:02.) */}
                                                     <th scope="col" data-col="actions">Actions</th>
                                                 </tr>
                                             </thead>
@@ -404,35 +396,25 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                     const subchannels = used.filter(channel => channel.category === category);
                                                     return subchannels.map((channel, at) => {
                                                         const records = recordsOf(channel);
-                                                        // (The subchannel's expenses the stage's actions use, each once.)
-                                                        const expenses = [...new Map(records.flatMap(record => record.expenses).map(entry => [entry.id, entry])).values()];
                                                         return (
                                                             <tr key={channel.id} data-card-row={channel.id} data-band={group % 2 === 1 ? "even" : "odd"} data-follows={at > 0 ? "" : undefined}>
                                                                 {at === 0 && <td data-col="channel" rowSpan={subchannels.length}><span>{category.trim() || "New channel"}</span></td>}
                                                                 <th scope="row" data-col="subchannel">
                                                                     <TextLink className="capability-overview-name" onClick={() => openCard(channel.id)}>{nameOf(channel)}</TextLink>
-                                                                    {expenses.length > 0 && (
-                                                                        <div className="stage-record-expenses" aria-label={"Expenses of " + nameOf(channel)}>
-                                                                            <Values lined items={expenses.map(entry => ({ key: entry.id, node: <><span className="stage-record-expense-name">{entry.name}</span>{entry.cost && <span className="stage-record-expense-cost">{entry.cost}</span>}</> }))} />
-                                                                        </div>
-                                                                    )}
                                                                 </th>
                                                                 <td data-col="offerings"><Values lined items={offeringsOf(channel).map(name => ({ key: name, node: name }))} /></td>
                                                                 <td data-col="actions">
                                                                     <Values numbered items={records.map(record => ({
                                                                         key: record.id,
                                                                         node: (
-                                                                            // (As the subchannel card's action cell: its order at the top left (the list's 1.), its number in the page at the bottom left,
-                                                                            // its words beside them, its symbols in a column at the right, the link above the tag; owner, 2026-11-14 18:12 and 18:14.)
+                                                                            // (As the subchannel card's action cell: its order (the list's 1.), its words beside it, the shared mark at the right.)
                                                                             <span className="stage-record-action">
                                                                                 <span className="stage-record-words">{record.text}</span>
-                                                                                {(record.shared > 0 || record.expenses.length > 0) && (
+                                                                                {record.shared > 0 && (
                                                                                     <span className="stage-record-marks">
-                                                                                        {record.shared > 0 && <span className="stage-record-mark" title={"In " + record.shared + " places"} aria-label={"In " + record.shared + " places"}><MarkIcon kind="link" /></span>}
-                                                                                        {record.expenses.length > 0 && <span className="stage-record-mark" title={"Linked to " + record.expenses.map(entry => entry.name).join(", ")} aria-label={"Linked to " + record.expenses.map(entry => entry.name).join(", ")}><MarkIcon kind="money" /></span>}
+                                                                                        <span className="stage-record-mark" title={"In " + record.shared + " places"} aria-label={"In " + record.shared + " places"}><MarkIcon kind="link" /></span>
                                                                                     </span>
                                                                                 )}
-                                                                                {record.order !== undefined && <span className="notepad-chip-number stage-record-order">{"#" + record.order}</span>}
                                                                             </span>
                                                                         )
                                                                     }))} />

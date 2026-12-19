@@ -67,8 +67,6 @@ The icons' tooltips (the "i", the ×, the +, the arrows, the funnel, the fold ar
 |---|---|---|
 | Exit focus (the button while Focus is on; Focus itself is a Menu row with no tooltip) | Exit focus (Escape) | Click to exit focus, or press Escape |
 | Search button | Search (Ctrl+K) | Click to search, or press Ctrl+K |
-| A card a channel made, in the channel's list | Open the card created by the channel <channel> | Click to open the card created by the channel <channel> |
-| A card taken off a channel | Take it off the channel, and its card off Offering's Capability | Click to take it off the channel, and its card off Offering's Capability |
 | Settings, a group's years | Reset <group> to <n> years | Click to reset <group> to <n> years |
 | A name that opens a card or a page | Open <name> | Click to open <name> |
 | A step of the carousel | Previous <what> (←) / Next <what> (→) | Click to go to the previous <what>, or press ← |

@@ -295,6 +295,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-19, the channels plan's questions (owner, 03:32 UTC+2: "start building it"): "Where do your customers buy?" up to three (Lumen online, its studio and
     the markets; Quillfield online and directly), the Online Reviews subchannel, comparison sites merged into online reviews. No figure moved. WRITE_GOLDEN=1:
     the words written again.
+    2026-12-19, the channels plan's activity cards (B1-B8): the examples' channel work folded into the ten activity cards the channels make (Lumen's four
+    Instagram cards one "Promote on social media and in groups", its packing and post drop one "Pack and send orders"; Quillfield gains Online
+    representation, Markets, fairs and events and Bookkeeping from its calls' hours), shares set so each Offering's hours stay. Only names in the
+    founders' Responsibilities and the hashes moved; no amount changed. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

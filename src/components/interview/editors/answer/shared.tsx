@@ -291,6 +291,8 @@ export interface AnswerRendererProps {
     onOpenBusinessCapability?: OpenPage;
     /** Writes 3. Infrastructure & Capability from another page (a channel's "Create a cost …"). */
     onChangeBusinessCapability?: (value: unknown) => void;
+    /** Writes 2. Customer Engagement from another page (a fee card's "+ Link a channel"). */
+    onChangeBusinessEngagement?: (value: unknown) => void;
     onOpenFinancialFoundation?: OpenPage;
     /** 1. Identity System → 3. Legal Entity, from Financial Foundation's costs and the Founders Profile. */
     onOpenLegalEntity?: OpenPage;
