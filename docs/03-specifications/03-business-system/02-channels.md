@@ -274,7 +274,7 @@ The categories are intentionally limited to cover the main ways small organisati
 2. Each stage an answer gives is on the card from the start, as a record: no dropdown and no ×. Its "i" says what the stage means and which answers gave it.
 3. The **+** beside "Actions per Journey Stage" shows only while the subchannel can cover a stage it does not have yet. Otherwise it is hidden.
 4. The founder presses **+** to add another stage. With two or more stages left, the new stage is a dropdown of those stages only. With one left, the stage is added as a record with its ×, and the **+** goes.
-5. A stage the founder added keeps its ×. On a card the answers made, removing the answer takes away the stages it gave, and the card too while it has no action or note.
+5. A stage the founder added keeps its ×, on the same row as its name and its "i" (owner's screenshot, 2026-12-19 21:52 UTC+2). Stages always stand in journey order: Discover, Evaluation, Purchase, Delivery, Support & Follow Up, wherever one is added. On a card the answers made, removing the answer takes away the stages it gave, and the card too while it has no action or note.
 6. An answer that names only a category ("Social Media", "Community", "Online / Live", "File Delivery", "Physical Delivery", "Website", "Marketplace") makes no card. It waits for the founder to name the subchannel, then its stage is a record on the first subchannel of that category that uses it.
 
 **The answers, by subchannel** (Segment = the Segment card; Profile = a Profile in it; Offering = an Offering card):

@@ -12,7 +12,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { railId } from "../../rails/railItems.ts";
 import SuggestedInput from "../../fields/SuggestedInput.tsx";
 import { journeyStageLabels } from "../../../../framework/engine/channels/ChannelTableColumns.ts";
-import { REVIEW_SITES, answerStageSources, channelKey, journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
+import { REVIEW_SITES, answerStageSources, channelKey, inStageOrder, journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { reviewSitesOf } from "../../../../framework/engine/reviewSites.ts";
 import CardLinkLine from "../../cards/CardLinkLine.tsx";
 import CardBody from "../../cards/CardBody.tsx";
@@ -1174,8 +1174,9 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                     const addStage = () => {
                                         const free = stageOptionsFor(channel.category, channel)
                                             .find(stage => !channel.stages.includes(stage.id));
+                                        // (In the journey's order, as the answers' stages stand: owner's screenshot 2026-12-19 21:52 UTC+2, a Purchase added stood under Support.)
                                         if (free) {
-                                            change({ stages: [...channel.stages, free.id] });
+                                            change({ stages: inStageOrder([...channel.stages, free.id]) });
                                         }
                                     };
                                     const addStageButton = (
@@ -1215,6 +1216,9 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 filed by stage. */}
                                                             {/* A STAGE THAT IS A RECORD -- one its answers give it, or one holding actions -- is its words with its "i" beside them (owner, 2026-12-19
                                                                 14:12 UTC+2): the record cell's own look (option-picker-record), so it stands where a record stands. */}
+                                                            {/* (THE STAGE'S WORDS AND ITS "i" ARE ONE PART of the row's control track, so the x keeps its own track on the same line: owner's
+                                                                screenshot 2026-12-19 21:52 UTC+2, a stage just added stood with its "i" at the right and its x on a row of its own.) */}
+                                                            <div className="business-channel-stage-word">
                                                             {sub !== undefined && stageId !== "" && (lockedStages.includes(stageId) || (channel.actionIds[stageId]?.length ?? 0) > 0 || (channel.actions[stageId]?.length ?? 0) > 0) ? (
                                                                 <div className="option-picker option-picker-record" data-size="hug">
                                                                     <span className="option-picker-record-value" role="textbox" aria-readonly="true" aria-label={"Journey Stage " + (index + 1) + " for Subchannel " + number + ": " + (STAGE_LABELS[stageId] ?? stageId)}>
@@ -1268,10 +1272,10 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                     change({
                                                                         stages: channel.stages.length === 0
                                                                             ? [picked]
-                                                                            : channel.stages.map(
+                                                                            : inStageOrder(channel.stages.map(
                                                                                 (candidate, at) =>
                                                                                     at === index ? picked : candidate
-                                                                            )
+                                                                            ))
                                                                     });
 
                                                                 }}
@@ -1282,6 +1286,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                             {sub !== undefined && stageId !== "" && !(lockedStages.includes(stageId) || (channel.actionIds[stageId]?.length ?? 0) > 0 || (channel.actions[stageId]?.length ?? 0) > 0) && stageInfo(stageId).length > 0 && (
                                                                 <InfoNote label={STAGE_LABELS[stageId] ?? "Journey Stage"} points={stageInfo(stageId)} fullList />
                                                             )}
+                                                            </div>
 
                                                             <div className="business-channel-steps">
 
