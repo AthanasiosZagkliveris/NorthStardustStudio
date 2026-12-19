@@ -12,7 +12,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { railId } from "../../rails/railItems.ts";
 import SuggestedInput from "../../fields/SuggestedInput.tsx";
 import { journeyStageLabels } from "../../../../framework/engine/channels/ChannelTableColumns.ts";
-import { REVIEW_SITES, channelKey, journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
+import { REVIEW_SITES, channelKey, journeySuggestions, stagesFromAnswers } from "../../../../framework/engine/JourneySuggestions.ts";
 import { reviewSitesOf } from "../../../../framework/engine/reviewSites.ts";
 import ListStatic from "../../fields/ListStatic.tsx";
 import CardLinkLine from "../../cards/CardLinkLine.tsx";
@@ -39,7 +39,7 @@ type Earlier = ReturnType<typeof useEngagementState>;
 
 export function useEngagementChannelBoxes(earlier: Earlier) {
 
-    const { capabilityValue, onOpenCapability, identity, feeBand, channelActions, channelCategoryFoldKey, collapsed, disabled, engagement, folds, isolatingSegment, noPhysical, onOpenFoundation, relatedStages, segmentOf, segments, toggle, updateChannel, updateSegment } = earlier;
+    const { capabilityValue, onOpenCapability, identity, channelActions, channelCategoryFoldKey, collapsed, disabled, engagement, folds, noPhysical, onOpenFoundation, segmentOf, segments, toggle, updateChannel, updateSegment } = earlier;
     /** The activity card a subchannel made (channelActivities.ts), or the founder's own card standing in its place: its name, and a press that opens it. */
     function channelActivityCard(channel: BusinessChannelValue): { name: string; onOpen: () => void } | undefined {
         const id = channelActivityOf(channel.category, channel.name);
@@ -448,19 +448,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
         // channel's number is its own position.
         let position = 0;
 
-        /* ISOLATING (a symbol's click): the categories and channels with
-           no isolated action are not drawn, a channel's stage rows with
-           none are not drawn, and no "+ Channel" row stands. A category
-           folded shut stays folded (the fold states are not touched). */
         // (With `only`, the table of ONE channel -- a tile's dialog: its group is drawn open, no other, and no "add" under it.)
-        const isolating = isolatingSegment(segment.id);
-        const keeps = (channel: BusinessChannelValue) => relatedStages(answers, segment.id, channel).length > 0;
-        const keptGroups = groups.filter(group => group.label.trim().length > 0 && group.channels.some(keeps));
-        const lastKept = keptGroups[keptGroups.length - 1];
-        const lastKeptChannel = lastKept && (isolating || folds.isOpen(channelCategoryFoldKey(segment.id, lastKept.key)))
-            ? lastKept.channels.filter(keeps).pop()
-            : undefined;
-
         return (
             <>
 
@@ -479,7 +467,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                 })()}
                 <div className="business-channel-table-wrap">
 
-                    <table className={"business-channel-table" + (isolatingSegment(segment.id) ? " is-isolating" : "")}>
+                    <table className="business-channel-table">
 
                         <thead>
                             <tr>
@@ -536,7 +524,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                             than as empty. It also gives the table a
                             last row to round its bottom corners
                             on. */}
-                        {!isolating && groups.length === 0 && (
+                        {groups.length === 0 && (
                             <tbody>
                                 <tr>
                                     <td
@@ -560,17 +548,9 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                           const categoryFoldKey =
                               channelCategoryFoldKey(segment.id, group.key);
 
-                          /* Isolating shows every category that holds a related row, open
-                             whatever its fold (the folds themselves are untouched). */
-                          const categoryOpen = isolating || only !== undefined || folds.isOpen(categoryFoldKey);
+                          const categoryOpen = only !== undefined || folds.isOpen(categoryFoldKey);
 
                           if (only !== undefined && group.key !== only) {
-                              position += group.label.trim().length > 0 ? group.channels.length : 0;
-                              return null;
-                          }
-
-                          if (isolating && !keptGroups.includes(group)) {
-                              // Counted all the same: the numbers after it stay their own.
                               position += group.label.trim().length > 0 ? group.channels.length : 0;
                               return null;
                           }
@@ -785,7 +765,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                         return null;
                                     }
 
-                                    if (!categoryOpen || (isolating && !keeps(channel))) {
+                                    if (!categoryOpen) {
                                         return null;
                                     }
 
@@ -799,11 +779,11 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                        always shows the dropdown that
                                        chooses one rather than a bare
                                        button. */
-                                    const stageRows = isolating
-                                        ? relatedStages(answers, segment.id, channel)
-                                        : channel.stages.length > 0
-                                            ? channel.stages
-                                            : [""];
+                                    // (The stages its questions give it: no x on them, whoever made the subchannel.)
+                                    const lockedStages = stagesFromAnswers(channel, segment, identity);
+                                    const stageRows = channel.stages.length > 0
+                                        ? channel.stages
+                                        : [""];
 
                                     const span = stageRows.length;
 
@@ -851,7 +831,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                 the one above. */}
                                             <td
                                                 rowSpan={span}
-                                                className={"business-channel-cell business-channel-cell-nested business-channel-td-name" + (lastKeptChannel === channel ? " business-channel-corner-bl" : "")}
+                                                className={"business-channel-cell business-channel-cell-nested business-channel-td-name"}
                                                 data-anchor={"channel-" + channel.id}
                                             >
 
@@ -977,11 +957,10 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                     })()}
 
                                                     {sub !== undefined && (
-                                                        <CardBody parts={[{ note: "Notes", fieldId: "Notes", ariaLabel: "Subchannel " + number + " notes", disabled: disabled || isolating, value: channel.notes, onChange: (notes) => change({ notes }), bare: true }]} />
+                                                        <CardBody parts={[{ note: "Notes", fieldId: "Notes", ariaLabel: "Subchannel " + number + " notes", disabled, value: channel.notes, onChange: (notes) => change({ notes }), bare: true }]} />
                                                     )}
 
                                                     {/* (Its fees, read from the Global Settings: a paying subchannel's card only; Questions 18, section 1.4.) */}
-                                                    {sub !== undefined && feeBand(channel, segment.offerings.map(offering => ({ id: offering.id, name: offering.name })))}
 
                                                 </div>
 
@@ -1159,7 +1138,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 The add goes on its own line under the last pick,
                                                                 as the app's labelled add button (BusinessStep). */}
                                                             {index === offeringRows.length - 1 &&
-                                                                !isolating &&
                                                                 !carriesAll &&
                                                                 channel.offerings.length > 0 &&
                                                                 channel.offerings.length <
@@ -1197,8 +1175,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                     );
 
                                     /* "+ Add Journey Stage": under the last stage -- in a subchannel's card, after the last action, outside the section of the stages. */
-                                    const addStageOk = !isolating &&
-                                        channel.stages.length > 0 &&
+                                    const addStageOk = channel.stages.length > 0 &&
                                         channel.stages.length < stageOptionsFor(channel.category, channel).length;
                                     const addStage = () => {
                                         const free = stageOptionsFor(channel.category, channel)
@@ -1226,12 +1203,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                     return (
                                         <Fragment key={channel.id}>
 
-                                            {stageRows.map((stageId, shown) => ({
-                                                stageId,
-                                                shown,
-                                                // The stage's own place in the channel (the rows drawn may be fewer).
-                                                index: isolating ? channel.stages.indexOf(stageId) : shown
-                                            })).map(({ stageId, shown, index }) => (
+                                            {stageRows.map((stageId, shown) => ({ stageId, shown, index: shown })).map(({ stageId, shown, index }) => (
 
                                                 <tr key={channel.id + "-" + (stageId || "unchosen")}>
 
@@ -1304,8 +1276,8 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
 
                                                             <div className="business-channel-steps">
 
-                                                            {/* (A stage its answers give it has no x while the answer stands: the channels plan, C3.) */}
-                                                            {channel.stages.length > 0 && !(channel.answerStages ?? []).includes(stageId) && (
+                                                            {/* (A stage its questions give it has no x while the answer stands: the channels plan, C3; owner, 2026-12-19 11:46 UTC+2.) */}
+                                                            {channel.stages.length > 0 && !lockedStages.includes(stageId) && (
                                                                 <BusinessStep
                                                                     kind="remove"
                                                                     what="Journey Stage"
@@ -1378,7 +1350,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                     below the table starts a new
                                     category; this one adds to the
                                     category it sits in. */}
-                                {group.label.trim().length > 0 && categoryOpen && !isolating && only === undefined && (
+                                {group.label.trim().length > 0 && categoryOpen && only === undefined && (
                                     <tr>
                                         <td className="business-channel-cell">
                                             <BusinessAddButton
@@ -1413,7 +1385,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                         under. Adding another channel to a category that
                         already exists is done from inside that category,
                         where the button that does it sits. */}
-                    {!isolating && only === undefined && (
+                    {only === undefined && (
                         <BusinessAddButton
                             label="Channel"
                             disabled={disabled}

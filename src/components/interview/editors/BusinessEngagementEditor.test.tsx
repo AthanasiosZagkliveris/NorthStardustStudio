@@ -607,7 +607,7 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
         expect(await cardText("Customer Location")).not.toContain("Not counted in any Sales Forecast.");
     });
 
-    it("lists an answer-made channel the founder removed under Removed, and Restore brings it back (owner, 2026-11-16 16:36)", () => {
+    it("lists no Removed channels: an answer-made subchannel the founder removed is simply gone and is not made again (owner, 2026-12-19 11:46 UTC+2)", () => {
         const base = asBusinessFoundationValue(undefined).segments[0];
         const segment = { ...base, name: "Makers", profiles: [{ ...base.profiles[0], questions: { c2: ["instagram", "facebook"] } }] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
@@ -622,10 +622,10 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
         }
         render(<Host />);
         openTile("Channels & Journey");
-        fireEvent.click(screen.getByRole("button", { name: "Maximise Removed channels" }));
-        fireEvent.click(screen.getByRole("button", { name: "Restore" }));
-        expect(saved.segments[0].dismissedChannels ?? []).toEqual([]);
-        expect(saved.segments[0].channels.map(channel => channel.name)).toEqual(expect.arrayContaining(["Facebook", "Instagram"]));
+        expect(screen.queryByRole("button", { name: /Removed channels/ })).toBeNull();
+        expect(screen.queryByRole("button", { name: "Restore" })).toBeNull();
+        expect(saved.segments[0].dismissedChannels ?? []).toEqual(["social media|instagram"]);
+        expect(saved.segments[0].channels.map(channel => channel.name)).not.toContain("Instagram");
     });
 
     it("makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)", () => {

@@ -1206,15 +1206,6 @@
 
 }
 
-/* A STAGE'S TABLE AS A RECORD (owner, 2026-11-14 17:44): an action's symbols at the words' size, muted. */
-.stage-record-mark{
-
-    display:inline-flex;
-
-    color:var(--text-muted);
-
-}
-
 /* A STAGE'S TABLE, AN ACTION'S CELL AS THE SUBCHANNEL CARD'S (owner, 2026-11-14 18:12: "The numbering at top and bottom cell parts"; 18:14: "The symbols, at
    the cell's right side, vertically"): its order (the list's 1.) at the top left, its number in the page (#14) at the bottom left, small and muted, its words
    beside them, its symbols in a column at the right, the link above the tag. */
@@ -1237,15 +1228,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li{
     display:grid;
     grid-template-columns:minmax(0, 1fr) auto;
     column-gap:var(--gap-8);
-
-}
-
-.stage-record-marks{
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:var(--gap-4);
 
 }
 
@@ -1766,13 +1748,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         grid-row: 1;
 
         color: var(--text-muted);
-
-    }
-
-        .section-tile-overlay table.capability-overview-table[data-record] .stage-record-action > .stage-record-marks {
-
-        grid-column: 3;
-        grid-row: 1;
 
     }
 

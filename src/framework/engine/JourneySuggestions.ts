@@ -552,6 +552,19 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
     return made.length === 0 && kept.length === channels.length && !changed ? channels as BusinessChannelValue[] : [...kept, ...made];
 }
 
+/**
+ * THE STAGES A SUBCHANNEL'S QUESTIONS GIVE IT (owner, 2026-12-19 11:46 UTC+2: "Stages that are direct connected to the question that these subchannel were
+ * created, should not have x"): those the answers made it with (answerStages) and, for one the founder made by hand under the same name, the stages the
+ * answers suggest for that name now. Its card draws no x on them.
+ */
+export function stagesFromAnswers(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): string[] {
+    const key = channelKey(channel.category, channel.name);
+    const suggested = channel.name.trim() === "" ? [] : journeySuggestions(segment, identity)
+        .filter(suggestion => suggestion.name !== "" && channelKey(suggestion.category, suggestion.name) === key)
+        .map(suggestion => suggestion.stage);
+    return inStageOrder([...(channel.answerStages ?? []), ...suggested]);
+}
+
 /** Stages in the journey's order. */
 const inStageOrder = (stages: readonly string[]) => BUSINESS_JOURNEY_STAGES.map(stage => stage.id).filter(id => stages.includes(id));
 

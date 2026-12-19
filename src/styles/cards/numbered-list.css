@@ -206,25 +206,9 @@
 
 }
 
-/* ACTION LINES (Customer Channel; ActionMarkers.tsx, NumberedListInput's
-   data-marks). The cell is TWO LINES high at least (8px + 2 x 27px + 8px =
-   70px), however short its text. Under the list number stands the line's
-   TOTAL ACTION ORDER NUMBER ("#12", small and muted), at the bottom of the
-   cell whatever the text's length. The x stays at the top right (32 x 32,
-   6px in from the top and right) and the line's SYMBOLS stand UNDER it, out
-   of the text's way, so the cell is never taller, nor the text narrower,
-   than the text asks for:
-     one symbol          directly under the x
-     two, 1 or 2 lines   side by side under the x (the text gives up the
-                         16px they reach past it)
-     two, 3+ lines       one under the other under the x
-     two, 1 line that    side by side level with the x (the text gives up
-       fits beside them  their 48px)
-   (data-marks "under" | "pair" | "stack" | "beside", set by the list from
-   the text's measured size.) Each symbol is a 24 x 24 button round a 16px
-   glyph; pointing at it or focusing it shows the app's tooltip above it, a
-   click isolates the related rows (aria-pressed). The symbols are placed
-   (absolute) so nothing moves on hover. */
+/* ACTION LINES (a subchannel's card). The cell is TWO LINES high at least (8px + 2 x 27px + 8px = 70px), however short its text. The number stands on the
+   FIRST line, beside the text's first line, as in every numbered list (owner, 2026-12-19 11:46 UTC+2); the x stays at the top right (32 x 32, 6px in from the
+   top and right). No symbols and no connection lines (owner, 2026-12-19 11:47 UTC+2: no shared or cost tag on an action). */
 .numbered-list-row.is-action-line .numbered-list-input{
 
     /* One text line, as every list line (a longer text grows it). */
@@ -232,34 +216,11 @@
 
 }
 
-/* AN ACTION'S CARD HOLDS TWO LINES, whatever its text (owner, 2026-11-16 14:24: the one-line card's #5 and link mark stood on its bottom edge): the top line
-   holds "1.", the first line of text and the x; the bottom line, the order number (#5) and the marks (top 38px, 24px tall), 8px clear of the card's foot -- so
-   a one-line card is as tall as a two-line one and nothing touches its edge. */
+/* AN ACTION'S CARD HOLDS TWO LINES, whatever its text (owner, 2026-11-16 14:24): the top line holds "1.", the first line of text and the x, so a one-line card
+   is as tall as a two-line one. */
 .numbered-list-row.is-action-line{
 
     min-height:calc(38px + var(--size-cell-x) + 8px);
-
-}
-
-.numbered-list-row.is-action-line > .numbered-list-number{
-
-    flex-direction:column;
-    align-items:flex-end;
-    align-self:stretch;
-
-    padding-bottom:9px;
-
-}
-
-.numbered-list-order{
-
-    margin-top:auto;
-
-    font-size:var(--font-small);
-    line-height:var(--field-line);
-    font-variant-numeric:tabular-nums;
-
-    color:var(--text-subtle);
 
 }
 
@@ -419,49 +380,15 @@
    the colour of a shared action -- the same on every row it stands in. Set
    by --line-left / --line-right on the row (BusinessEngagementEditor). The
    box's rounded corners clip them. */
-.numbered-list-row.has-line-right::after{
-
-    content:"";
-
-    position:absolute;
-    top:0;
-    bottom:0;
-
-    width:4px;
-
-    pointer-events:none;
-
-}
 
 /* Each is a list of layers (ActionOrder.ts, connectionPaint): one part of the
    line per colour, and, past six colours, the hue's stripes or cross-hatch. */
-
-.numbered-list-row.has-line-right::after{
-
-    right:0;
-
-    /* (The box's own right corners: the line keeps inside the rounded card, its edge the card's, so every card of a stage shows one right edge; owner, 2026-11-16 14:24.) */
-    border-top-right-radius:inherit;
-    border-bottom-right-radius:inherit;
-
-    background-image:var(--line-right);
-    background-size:var(--line-right-size);
-    background-position:var(--line-right-position);
-    background-repeat:no-repeat;
-
-}
 
 /* Lit: the twins of the row under the pointer, or the actions of the
    resource under it, on the tint's very light wash. */
 .numbered-list-row{
 
     transition:background-color .15s ease;
-
-}
-
-.numbered-list-row.is-lit{
-
-    background:color-mix(in srgb, var(--tint-wash) 40%, transparent);
 
 }
 
@@ -478,36 +405,12 @@
 
 }
 
-.numbered-list-row.is-collapsed{
-
-    height:0;
-
-    overflow:hidden;
-
-    border-top-width:0;
-
-    opacity:0;
-
-    visibility:hidden;
-
-    pointer-events:none;
-
-    transition:height .2s ease, opacity .15s ease, visibility 0s linear .2s;
-
-}
-
 /* The first line left standing has no hairline above it: the box's own
    border is there. */
-.numbered-list-row.is-first-shown{
-
-    border-top-width:0;
-
-}
 
 @media (prefers-reduced-motion: reduce){
 
     .numbered-list-row,
-    .numbered-list-row.is-collapsed,
     .action-symbol{
 
         transition:none;
@@ -518,19 +421,6 @@
 
 /* The channel table's bottom-left corner while it isolates: its last
    row is a stage row, whose first cell is not always the channel's. */
-.business-channel-table.is-isolating:not(.business-relationship-table)
-    > tbody:last-of-type > tr:last-child > td:first-child{
-
-    border-bottom-left-radius:0;
-
-}
-
-.business-channel-table.is-isolating:not(.business-relationship-table)
-    .business-channel-corner-bl{
-
-    border-bottom-left-radius:var(--radius-lg);
-
-}
 
 /* "Shared: Instagram, Pinterest x" or "Linked: Shopify Basic x", at the far
    end of the section's title row, before "Expand all" (the same quiet text

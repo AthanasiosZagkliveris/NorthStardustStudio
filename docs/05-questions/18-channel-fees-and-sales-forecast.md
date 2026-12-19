@@ -26,6 +26,8 @@ Option A, read only. A subchannel the founder sells through is where the fee is 
 
 ### 1.4 Making the fees easier (owner, 2026-11-14 11:15: "How could it be optimised better the channel fees, so to improve the user experience")
 
+(The Fees fold on a subchannel's card is RETIRED, owner 2026-12-19 11:46 UTC+2: "Remove the Fees part". The fee stays the fee card's on Infrastructure & Capability, read from Settings' Channel Fee Table; the points below are the record.)
+
 - **Start from today's UK rates.** The table's examples are out of date: Stripe's standard UK-card rate is now about 1.5% + 20p (premium cards 1.9% + 20p), not 2% + 25p. Ship the main UK platforms as rows, each with its rate, the date it was checked and its pricing page:
 
   | Platform | What it takes (checked 2026-11-14) | Where from |
