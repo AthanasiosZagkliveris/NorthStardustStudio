@@ -26,6 +26,11 @@ export interface ChannelSuggestion {
     /** A platform or event the Profiles name (their social media, communities, events): that very subchannel, never another of its channel. */
     named?: boolean;
     /**
+     * OFFERED, NOT MADE (owner's pick, 2026-12-19 12:49 UTC+2): a subchannel the answer allows but does not make -- the Text / SMS and WhatsApp of "Phone, text or
+     * messaging apps", the Live Chat of "Live chat or contact form" -- stands as a faded tile in its channel's dialog, added only when pressed.
+     */
+    offered?: boolean;
+    /**
      * THE OFFERINGS WHOSE ANSWERS MADE IT (B3; owner, 2026-11-17 08:38): an Offering's own answers (how it is received, sent, kept in touch about, helped after,
      * booked, tried) make a channel that serves that Offering; absent, the Segment's or its Profiles' answers made it, and it serves every Offering.
      */
@@ -103,7 +108,7 @@ const SETTING: Readonly<Record<string, readonly Pick[]>> = {
 };
 
 /** "Directly from you" (I2): the ways they reach you that a sale can be made through. */
-const DIRECT_WAYS = ["phone", "text", "messaging", "email", "inperson"];
+const DIRECT_WAYS = ["phone", "email", "inperson"];
 
 /** The marketplaces the Segment shops on (Box 4, 7a, `marketplaces`) → that Marketplace subchannel; Other by the name written in. */
 const MARKETPLACES: Readonly<Record<string, string>> = {
@@ -152,14 +157,16 @@ const SENT_OTHER: Readonly<Record<string, string>> = { o20: "Physical Delivery",
  */
 const HELP_REACH: Readonly<Record<string, Pick>> = {
     phone: ["Phone & Messaging", "Phone Call"],
-    text: ["Phone & Messaging", "Text / SMS"],
-    messaging: ["Phone & Messaging", ""],
     email: ["Email", "Direct Email"],
-    livechat: ["Website", "Live Chat"],
     contact: ["Website", "Contact Page"],
     faq: ["Website", "Help Centre / FAQ"],
     video: ["Online / Live", ""],
     inperson: ["In Person", "Studio / Shop"]
+};
+/** The other subchannels a grouped tick allows, offered and not made (owner's pick, 2026-12-19 12:49 UTC+2). */
+const HELP_OFFERED: Readonly<Record<string, readonly Pick[]>> = {
+    phone: [["Phone & Messaging", "Text / SMS"], ["Phone & Messaging", "WhatsApp"]],
+    contact: [["Website", "Live Chat"]]
 };
 
 
@@ -203,10 +210,22 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     const ids = (list: readonly (Record<string, string[] | undefined>)[], key: string) => [...new Set(list.flatMap(entry => entry[key] ?? []))];
 
     const out: ChannelSuggestion[] = [];
+    // (Offered, not made: a faded tile only, never over one the answers make.)
+    const offer = (stage: string, [category, name]: Pick, source: string) => {
+        if (!out.some(entry => entry.stage === stage && entry.category === category && entry.name === name)) {
+            out.push({ stage, category, name, source, named: true, offered: true });
+        }
+    };
     const add = (stage: string, [category, name]: Pick, source: string, named = false, offeringId?: string) => {
         const found = out.find(entry => entry.stage === stage && entry.category === category && entry.name === name);
         if (!found) {
             out.push({ stage, category, name, source, ...(named ? { named: true } : {}), ...(offeringId ? { offeringIds: [offeringId] } : {}) });
+        } else if (found.offered) {
+            // (Made after all by another answer: no longer only offered.)
+            delete found.offered;
+            found.source = source;
+            if (named) { found.named = true; }
+            if (offeringId) { found.offeringIds = [offeringId]; }
         } else if (found.offeringIds) {
             // (One more Offering's answer makes it too; the Segment's own makes it every Offering's.)
             if (!offeringId) {
@@ -405,6 +424,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     // social media are the Profiles' platforms at this stage; the community theirs (any community while they name none); marketplace messages each marketplace they buy on.
     const help = answers.help ?? [];
     help.forEach(id => HELP_REACH[id] && add("support", HELP_REACH[id], "where they reach you for help", HELP_REACH[id][1] !== ""));
+    help.forEach(id => (HELP_OFFERED[id] ?? []).forEach(pick => offer("support", pick, "where they reach you for help")));
     if (help.includes("social")) {
         ids(profiles, "c2").forEach(id => SOCIAL[id] && add("support", ["Social Media", SOCIAL[id]], "where they reach you for help", true));
         writtenIn(profiles, "c2").forEach(name => add("support", ["Social Media", name], "where they reach you for help", true));
@@ -500,7 +520,7 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
     // (A platform the Profiles name is made as named; any other suggestion only where the Segment has no channel of its category at its stage yet -- a website
     // the founder named "Online Store" is the website the search answer means.)
     const covered = (suggestion: ChannelSuggestion) => suggestionCovered(suggestion, channels.filter(channel => !channel.fromAnswers));
-    journeySuggestions(segment, identity).filter(suggestion => suggestion.name !== "" && !covered(suggestion)).forEach(suggestion => {
+    journeySuggestions(segment, identity).filter(suggestion => suggestion.name !== "" && !suggestion.offered && !covered(suggestion)).forEach(suggestion => {
         const key = channelKey(suggestion.category, suggestion.name);
         const entry = wanted.get(key) ?? { category: suggestion.category, name: suggestion.name, stages: [] };
         if (!entry.stages.includes(suggestion.stage)) {
@@ -560,7 +580,7 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
 export function stagesFromAnswers(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): string[] {
     const key = channelKey(channel.category, channel.name);
     const suggested = channel.name.trim() === "" ? [] : journeySuggestions(segment, identity)
-        .filter(suggestion => suggestion.name !== "" && channelKey(suggestion.category, suggestion.name) === key)
+        .filter(suggestion => suggestion.name !== "" && !suggestion.offered && channelKey(suggestion.category, suggestion.name) === key)
         .map(suggestion => suggestion.stage);
     return inStageOrder([...(channel.answerStages ?? []), ...suggested]);
 }

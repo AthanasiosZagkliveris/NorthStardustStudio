@@ -61,8 +61,19 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         const asked = { ...segment, questions: { ...segment.questions, help: ["phone", "messaging", "social", "faq", "other"], "help-other": ["Repair café"], keep: ["offers"] } };
         const support = journeySuggestions(asked).filter(entry => entry.stage === "support");
         expect(support.map(entry => entry.category + (entry.name ? " › " + entry.name : ""))).toEqual(expect.arrayContaining([
-            "Phone & Messaging › Phone Call", "Phone & Messaging", "Social Media › Instagram", "Website › Help Centre / FAQ", "Other › Repair café", "Email › Email Campaign"
+            "Phone & Messaging › Phone Call", "Social Media › Instagram", "Website › Help Centre / FAQ", "Other › Repair café", "Email › Email Campaign"
         ]));
+        // (GROUPED, owner's pick 2026-12-19: a saved Messaging apps reads as the one phone tick; its Text / SMS and WhatsApp are offered, not made.)
+        const offered = support.filter(entry => entry.offered).map(entry => entry.category + " › " + entry.name);
+        expect(offered).toEqual(["Phone & Messaging › Text / SMS", "Phone & Messaging › WhatsApp"]);
+        expect(support.some(entry => entry.category === "Phone & Messaging" && entry.name === "")).toBe(false);
+        const made = withAnswerChannels([], [], asked).map(channel => channel.category + " › " + channel.name);
+        expect(made).toContain("Phone & Messaging › Phone Call");
+        expect(made).not.toContain("Phone & Messaging › Text / SMS");
+        // (Live chat or contact form: the Contact Page made, Live Chat offered; a saved Live chat reads as it.)
+        const chat = { ...segment, questions: { ...segment.questions, setting: ["online"], help: ["livechat"] } };
+        const chatSupport = journeySuggestions(chat).filter(entry => entry.stage === "support" && entry.source === "where they reach you for help");
+        expect(chatSupport.map(entry => entry.name + (entry.offered ? " (offered)" : ""))).toEqual(["Contact Page", "Live Chat (offered)"]);
         // (A tick on one named place makes that place's channel alone.)
         const placed = { ...segment, questions: { ...segment.questions, help: ["social:Instagram", "community:Slack", "marketplace:Etsy"] } };
         expect(journeySuggestions(placed).filter(entry => entry.stage === "support" && entry.source === "where they reach you for help").map(entry => entry.category + " › " + entry.name))
