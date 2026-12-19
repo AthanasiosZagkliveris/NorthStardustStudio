@@ -1,15 +1,13 @@
-import { workspacesOf, WORKSPACE_GROUP_ID, BUSINESS_CHANNEL_CATEGORIES } from "../answers/AnswerUtils.ts";
+import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "../financial/Amounts.ts";
 import {
     type BusinessCapabilityValue,
     type BusinessChannelResourceValue,
     type BusinessCostValue,
     type BusinessEngagementValue,
-    createBusinessResourceSlot,
     isCostingStatus,
     workspaceCardName
 } from "../answers/AnswerUtils.ts";
-import { createBusinessPartner } from "../answers/AnswerUtils.ts";
 import { moneyFormatter } from "../financial/FinancialModel.ts";
 import { randomId } from "../answers/Readers.ts";
 
@@ -281,200 +279,13 @@ export function resourceChannels(engagement: BusinessEngagementValue, resourceId
 }
 
 /**
- * "+ Add expenses": a BLANK Resource card (as 3. Infrastructure &
- * Capability's own "+ Add expenses" makes one: no Status, no Offerings)
- * in Offering's Capability › Resources, linked to the channel. The user
- * chooses its Offerings, Status, Frequency and partner on that page.
+ * A FEE OR COMMISSION CARD LINKED TO ONE MORE CHANNEL ("+ Link a channel" on a card costed as a share of revenue; the channels plan, C1): it is charged on the
+ * revenue paid through the channels it is linked to (CalculatedLines.ts). Nothing is made.
  */
-export function withNewChannelResource(
-    engagement: BusinessEngagementValue,
-    capability: BusinessCapabilityValue,
-    segmentId: string,
-    channelId: string,
-    name = ""
-): { engagement: BusinessEngagementValue; capability: BusinessCapabilityValue; link: BusinessChannelResourceValue } {
-    const slot = { ...createBusinessResourceSlot(), name };
-    const link = { id: randomId("channel-resource"), segmentId, channelId, resourceId: slot.id, actionIds: [] };
-    return {
-        engagement: { ...engagement, channelResources: [...engagement.channelResources, link] },
-        capability: { ...capability, offering: { ...capability.offering, resources: [...capability.offering.resources, slot] } },
-        link
-    };
-}
-
-/** The card renamed, wherever it is (one name, read on both pages). */
-export function withRenamedCard(capability: BusinessCapabilityValue, cardId: string, name: string): BusinessCapabilityValue {
-    const slots = <T extends { id: string; name: string }>(list: T[]) =>
-        list.map(entry => entry.id === cardId ? { ...entry, name } : entry);
-    return {
-        ...capability,
-        resources: Object.fromEntries(Object.entries(capability.resources)
-            .map(([group, subsections]) => [group, subsections.map(subsection => ({ ...subsection, slots: slots(subsection.slots) }))])),
-        professionals: slots(capability.professionals),
-        providers: slots(capability.providers),
-        offering: {
-            ...capability.offering,
-            resources: slots(capability.offering.resources),
-            professionals: slots(capability.offering.professionals),
-            providers: slots(capability.offering.providers)
-        }
-    };
-}
-
-/**
- * A resource taken off its channel: the link goes, and the Resource
- * card with it -- unless another channel holds it too, or it is not a
- * resource made for channels (a partner, the Workspace, linked before),
- * which stays where it is.
- */
-export function withoutChannelResource(
-    engagement: BusinessEngagementValue,
-    capability: BusinessCapabilityValue,
-    linkId: string
-): { engagement: BusinessEngagementValue; capability: BusinessCapabilityValue } {
-    const link = engagement.channelResources.find(entry => entry.id === linkId);
-    const rest = engagement.channelResources.filter(entry => entry.id !== linkId);
-    const next = { ...engagement, channelResources: rest };
-    // (A card the company already had, linked, stays where it is.)
-    if (!link || link.existing || rest.some(entry => entry.resourceId === link.resourceId)) {
-        return { engagement: next, capability };
-    }
-    const without = <T extends { id: string }>(list: T[]) => list.filter(entry => entry.id !== link.resourceId);
-    return {
-        engagement: next,
-        capability: {
-            ...capability,
-            resources: Object.fromEntries(Object.entries(capability.resources)
-                .map(([group, subsections]) => [group, subsections.map(subsection => ({ ...subsection, slots: without(subsection.slots) }))])),
-            offering: {
-                ...capability.offering,
-                resources: without(capability.offering.resources),
-                professionals: without(capability.offering.professionals),
-                providers: without(capability.offering.providers)
-            }
-        }
-    };
-}
-
-/**
- * TYPICAL COSTS FOR THIS CHANNEL (the card structure's templates T1 to T10, T12 and T13; T11 is removed). Each is created in its own group in the Offering
- * place, its price blank so that it is incomplete until priced, and linked to the channel. An item the company already has is offered as Link existing.
- */
-interface ChannelCostTemplate {
-    id: string;
-    label: string;
-    /** A Resource card, a Supplier or a Partner. */
-    kind: "resource" | "supplier" | "partner";
-    category: string;
-    group: string;
-    frequency: string;
-    unit?: string;
-    /** The channel categories (BUSINESS_CHANNEL_CATEGORIES ids) the template makes sense on: a courier is not a cost of an Instagram channel. */
-    categories: readonly string[];
-}
-
-export const CHANNEL_COST_TEMPLATES: readonly ChannelCostTemplate[] = [
-    { id: "T1", categories: ["website","email","phone-messaging","online-live","community","marketplace","file-delivery","social-media"], label: "Platform or tool subscription", kind: "resource", category: "digital", group: "sales-delivery-tools", frequency: "monthly" },
-    { id: "T2", categories: ["website","direct-payment","in-person","online-live"], label: "Payment processing fees", kind: "supplier", category: "suppliers", group: "platforms-payments", frequency: "percent-revenue" },
-    { id: "T3", categories: ["marketplace","retail-wholesale"], label: "Marketplace fees and commission", kind: "supplier", category: "suppliers", group: "platforms-payments", frequency: "percent-revenue" },
-    { id: "T4", categories: ["social-media","website","community","marketplace","referral-affiliates","advertising"], label: "Ads and influencers", kind: "supplier", category: "suppliers", group: "agencies-influencers", frequency: "per-project" },
-    { id: "T5", categories: ["in-person","retail-wholesale"], label: "Stall, pitch, stand or event fee", kind: "resource", category: "workspace", group: "site-hire", frequency: "per-project" },
-    { id: "T6", categories: ["in-person","direct-payment","online-live"], label: "Display kit or hardware", kind: "resource", category: "equipment", group: "devices-tools", frequency: "per-unit", unit: "item" },
-    { id: "T7", categories: ["in-person","physical-delivery"], label: "Travel and van hire", kind: "resource", category: "documents", group: "tickets-trips", frequency: "per-project" },
-    { id: "T8", categories: ["physical-delivery","retail-wholesale","marketplace","website","in-person","samples-trials"], label: "Packaging and samples", kind: "resource", category: "materials", group: "materials-stock", frequency: "per-unit" },
-    { id: "T9", categories: ["physical-delivery","marketplace","website","retail-wholesale"], label: "Courier, postal, fulfilment", kind: "supplier", category: "suppliers", group: "logistics-fulfilment", frequency: "per-unit", unit: "parcel" },
-    { id: "T10", categories: ["referral-affiliates","retail-wholesale"], label: "Referral or reseller commission", kind: "partner", category: "partners", group: "revenue-partners", frequency: "percent-revenue" },
-    { id: "T12", categories: ["in-person","physical-delivery","retail-wholesale"], label: "Event or transit insurance", kind: "resource", category: "documents", group: "insurances", frequency: "per-project" },
-    // (Owner, 2026-11-16 17:38: flyers, posters, letters and catalogues are printed and posted.)
-    { id: "T13", categories: ["print-mail"], label: "Printing and postage", kind: "supplier", category: "suppliers", group: "agencies-influencers", frequency: "per-project" }
-];
-
-/** The templates that fit a channel of this category (by its label); a category of the founder's own, or none, fits them all. */
-export function templatesForCategory(categoryLabel: string): readonly ChannelCostTemplate[] {
-    const known = BUSINESS_CHANNEL_CATEGORIES.find(entry => entry.label === categoryLabel);
-    return known && known.id !== "other" ? CHANNEL_COST_TEMPLATES.filter(template => template.categories.includes(known.id)) : CHANNEL_COST_TEMPLATES;
-}
-
-/** The company's cards of a template's kind and group that this channel does not hold yet: what it may Link existing. */
-export function existingForTemplate(
-    engagement: BusinessEngagementValue,
-    capability: BusinessCapabilityValue,
-    segmentId: string,
-    channelId: string,
-    template: ChannelCostTemplate
-): { id: string; name: string }[] {
-    const held = new Set(engagement.channelResources.filter(link => link.segmentId === segmentId && link.channelId === channelId).map(link => link.resourceId));
-    // (A card named as another template of the same group is that template's item, not this one's.)
-    const otherTemplates = new Set(CHANNEL_COST_TEMPLATES.filter(other => other.id !== template.id && other.group === template.group).map(other => other.label));
-    const named = <T extends { id: string; name: string }>(list: readonly T[]) => list.filter(entry => !held.has(entry.id) && !otherTemplates.has(entry.name)).map(entry => ({ id: entry.id, name: entry.name.trim() || "Unnamed" }));
-    if (template.kind === "resource") {
-        return named([
-            ...capability.offering.resources.filter(slot => slot.category === template.category && slot.group === template.group),
-            ...Object.values(capability.resources).flat().filter(subsection => subsection.id === template.group).flatMap(subsection => subsection.slots)
-        ]);
-    }
-    const list = template.kind === "supplier" ? [capability.offering.providers, capability.providers] : [capability.offering.professionals, capability.professionals];
-    return named(list.flat().filter(partner => partner.group === template.group));
-}
-
-/** A template pressed: its card made in its group, the price blank, linked to the channel. */
-export function withNewTemplateCost(
-    engagement: BusinessEngagementValue,
-    capability: BusinessCapabilityValue,
-    segmentId: string,
-    channelId: string,
-    template: ChannelCostTemplate
-): { engagement: BusinessEngagementValue; capability: BusinessCapabilityValue; link: BusinessChannelResourceValue } {
-    const cost = { ...createBusinessResourceSlot().cost, frequency: template.frequency, unit: template.unit ?? "" };
-    const slot = { ...createBusinessResourceSlot(), name: template.label, status: "costs", category: template.category, group: template.group, cost };
-    const partner = { ...createBusinessPartner(template.label, template.category), group: template.group, cost };
-    const id = template.kind === "resource" ? slot.id : partner.id;
-    const link = { id: randomId("channel-resource"), segmentId, channelId, resourceId: id, actionIds: [] };
-    const offering = template.kind === "resource"
-        ? { ...capability.offering, resources: [...capability.offering.resources, slot] }
-        : template.kind === "supplier"
-            ? { ...capability.offering, providers: [...capability.offering.providers, partner] }
-            : { ...capability.offering, professionals: [...capability.offering.professionals, partner] };
-    return {
-        engagement: { ...engagement, channelResources: [...engagement.channelResources, link] },
-        capability: { ...capability, offering },
-        link
-    };
-}
-
-/** Whether the channel already holds the card a template makes (a card of its group, named as the template). */
-export function holdsTemplate(
-    engagement: BusinessEngagementValue,
-    capability: BusinessCapabilityValue,
-    segmentId: string,
-    channelId: string,
-    template: ChannelCostTemplate
-): boolean {
-    const held = new Set(engagement.channelResources.filter(link => link.segmentId === segmentId && link.channelId === channelId).map(link => link.resourceId));
-    return [...capability.offering.resources, ...capability.offering.providers, ...capability.offering.professionals]
-        .some(card => held.has(card.id) && card.group === template.group && card.name === template.label);
-}
-
-/** A card the company already has, linked to the channel (Link existing): nothing is made, and it stays when taken off. */
 export function withLinkedExistingCard(engagement: BusinessEngagementValue, segmentId: string, channelId: string, cardId: string): BusinessEngagementValue {
     return {
         ...engagement,
         channelResources: [...engagement.channelResources, { id: randomId("channel-resource"), segmentId, channelId, resourceId: cardId, actionIds: [], existing: true }]
-    };
-}
-
-/** A resource linked to one more action of its Segment's table (once), or unlinked from one. */
-export function withResourceAction(engagement: BusinessEngagementValue, linkId: string, actionId: string, linked: boolean): BusinessEngagementValue {
-    return {
-        ...engagement,
-        channelResources: engagement.channelResources.map(link => link.id !== linkId
-            ? link
-            : {
-                ...link,
-                actionIds: linked
-                    ? (link.actionIds.includes(actionId) ? link.actionIds : [...link.actionIds, actionId])
-                    : link.actionIds.filter(id => id !== actionId)
-            })
     };
 }
 
@@ -493,73 +304,7 @@ export function actionResourceLinks(
         });
 }
 
-/**
- * THE EXPENSE CARDS THE ANSWERS MAKE (owner, 2026-11-15 16:26 and 16:35: "skip the + add"): each payment service a Segment names (Which payment services do you take
- * payments with?, segmentPaymentServices) has its "Payment processing fees" card, named after the service, on the Segment's Direct Payment channel (its Card, else
- * its first), so its fees come from the Channel Fee Table. The rule of the subchannels the answers make: a card made from an answer appears once; one the founder
- * removes stays removed (`answerCards` keeps its name; adding it by hand brings it back); an untouched one -- no price entered -- goes when its answer goes; one
- * edited stays. The engagement and the capability are returned as they were where nothing changes.
- */
-export function withAnswerServiceCards(
-    engagement: BusinessEngagementValue,
-    capability: BusinessCapabilityValue,
-    servicesBySegment: Readonly<Record<string, readonly string[]>>
-): { engagement: BusinessEngagementValue; capability: BusinessCapabilityValue } {
-    const template = CHANNEL_COST_TEMPLATES.find(entry => entry.id === "T2")!;
-    let nextEngagement = engagement;
-    let nextCapability = capability;
-    const cardName = (id: string) => capabilityCards(nextCapability).find(card => card.id === id)?.name.trim().toLocaleLowerCase() ?? "";
-    for (const [segmentId, services] of Object.entries(servicesBySegment)) {
-        const entry = nextEngagement.segments.find(candidate => candidate.segmentId === segmentId);
-        if (!entry) {
-            continue;
-        }
-        const payment = entry.channels.find(channel => channel.category.trim() === "Direct Payment" && channel.name.trim() === "Card")
-            ?? entry.channels.find(channel => channel.category.trim() === "Direct Payment");
-        const wanted = services.map(name => name.trim()).filter(name => name !== "");
-        const wantedKeys = wanted.map(name => name.toLocaleLowerCase());
-        const made = entry.answerCards ?? [];
-        const linkedNames = () => nextEngagement.channelResources.filter(link => link.segmentId === segmentId).map(link => cardName(link.resourceId));
-        let madeNext = [...made];
-        // An answer gone: its untouched card goes (no price entered), an edited one stays; either way it may be made again if the answer comes back.
-        for (const key of made.filter(name => !wantedKeys.includes(name))) {
-            const link = nextEngagement.channelResources.find(candidate => candidate.segmentId === segmentId && cardName(candidate.resourceId) === key);
-            const card = link ? nextCapability.offering.providers.find(candidate => candidate.id === link.resourceId) : undefined;
-            if (link && card && card.cost.price.trim() === "") {
-                nextEngagement = { ...nextEngagement, channelResources: nextEngagement.channelResources.filter(candidate => candidate.id !== link.id) };
-                // (The card itself goes only where no other Segment's channel holds it: one card a service, for the Organisation.)
-                if (!nextEngagement.channelResources.some(candidate => candidate.resourceId === card.id)) {
-                    nextCapability = { ...nextCapability, offering: { ...nextCapability.offering, providers: nextCapability.offering.providers.filter(candidate => candidate.id !== card.id) } };
-                }
-            }
-            madeNext = madeNext.filter(name => name !== key);
-        }
-        // An answer that names a service: its card made once, on the payment channel; one made before and removed by the founder is not made again.
-        if (payment) {
-            wanted.forEach((name, at) => {
-                const key = wantedKeys[at];
-                // (A card the Segment's channels already hold under the service's name -- "SumUp card reader" for SumUp -- is that service's card.)
-                if (made.includes(key) || linkedNames().some(held => held.includes(key))) {
-                    return;
-                }
-                // ONE CARD A SERVICE FOR THE ORGANISATION (owner, 2026-11-15 16:43): a card the company already has under its name -- made by another Segment's answer
-                // or by hand -- is linked to this Segment's payment channel; none is made twice. Its fees follow each Segment's sales through its own subchannels.
-                const existing = capabilityCards(nextCapability).find(card => card.name.trim().toLocaleLowerCase().includes(key));
-                if (existing) {
-                    nextEngagement = withLinkedExistingCard(nextEngagement, segmentId, payment.id, existing.id);
-                    madeNext = [...madeNext, key];
-                    return;
-                }
-                const result = withNewTemplateCost(nextEngagement, nextCapability, segmentId, payment.id, template);
-                const id = result.link.resourceId;
-                nextEngagement = result.engagement;
-                nextCapability = { ...result.capability, offering: { ...result.capability.offering, providers: result.capability.offering.providers.map(card => card.id === id ? { ...card, name } : card) } };
-                madeNext = [...madeNext, key];
-            });
-        }
-        if (JSON.stringify(madeNext) !== JSON.stringify(made)) {
-            nextEngagement = { ...nextEngagement, segments: nextEngagement.segments.map(candidate => candidate.segmentId === segmentId ? { ...candidate, answerCards: madeNext } : candidate) };
-        }
-    }
-    return { engagement: nextEngagement, capability: nextCapability };
+/** A card taken off one of its channels: the link goes, the card stays. */
+export function withoutChannelLink(engagement: BusinessEngagementValue, linkId: string): BusinessEngagementValue {
+    return { ...engagement, channelResources: engagement.channelResources.filter(link => link.id !== linkId) };
 }

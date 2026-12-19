@@ -218,7 +218,7 @@ export function createBusinessChannel(): BusinessChannelValue {
         id: randomId("channel"),
         category: "",
         name: "",
-        links: [""],
+        notes: "",
         // A channel always carries Offerings; a new one carries them all.
         offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS],
         stages: [],

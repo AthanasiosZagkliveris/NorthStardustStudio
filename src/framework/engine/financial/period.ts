@@ -33,6 +33,12 @@ export function planLength(value: { planYears?: string }): number {
     return planYears(value) * 12;
 }
 
+/** The first day of the plan (Plan Start is a month on 4. Finances), an ISO date; "" until it is given. */
+export function planStartDayOf(financialFoundation: unknown): string {
+    const month = asFinancialFoundationValue(financialFoundation).planStart;
+    return /^\d{4}$/.test(month.year) && /^\d{1,2}$/.test(month.month) ? month.year + "-" + month.month.padStart(2, "0") + "-01" : "";
+}
+
 /* ==========================================================
    Small readers
 ========================================================== */

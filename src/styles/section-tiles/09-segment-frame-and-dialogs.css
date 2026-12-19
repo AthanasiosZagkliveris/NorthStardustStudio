@@ -70,6 +70,24 @@
 
 }
 
+/* A card the channels made (an activity, the channels plan B5): its title's "i" one --info-gap after the name cell, in the name's column, the cell shortened for it
+   (an "i" never lies on a cell). */
+.floating-card-body .business-capability-activity-head:has(> .info-note) > :is(.card-name-input, .strategy-name-input) {
+
+    grid-row: 1;
+    width: calc(100% - 1em - var(--info-gap));
+
+}
+
+.floating-card-body .business-capability-activity-head > .info-note {
+
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+
+}
+
 .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head > .strategy-box-remove {
 
     grid-column: 3;

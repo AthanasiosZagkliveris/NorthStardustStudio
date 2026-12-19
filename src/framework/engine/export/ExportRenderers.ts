@@ -630,7 +630,7 @@ function businessEngagementBlocks(value: unknown, context: ExportContext): Expor
                 const stages = channel.stages.length > 0 ? channel.stages : [""];
                 return stages.map((stageId, position) => [
                     position === 0 ? channel.category : "",
-                    position === 0 ? channel.name + (channel.links.filter(Boolean).length ? " (" + channel.links.filter(Boolean).join(", ") + ")" : "") : "",
+                    position === 0 ? channel.name : "",
                     position === 0 ? carried : "",
                     stageId ? stage(stageId) : "",
                     (channel.actions[stageId] ?? []).filter(Boolean).join("; ")

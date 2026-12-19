@@ -95,6 +95,8 @@ function activityMissing(activity: BusinessActivityValue, capability: BusinessCa
         ...(activity.timing === "routine" && !activity.frequency ? ["Frequency"] : []),
         ...(filled(activity.startDate) ? [] : ["Start date"]),
         ...(activity.performerIds.some(filled) ? [] : ["Team"]),
+        // (A routine the channels made asks for its hours: the app knows the work, only the founder knows the time it takes; the channels plan, B6.)
+        ...(activity.channelActivity && activity.timing === "routine" && !Object.values(activity.hours ?? {}).some(filled) ? ["Hours"] : []),
         ...(founderIds.length > 0 && !filled(responsible) ? ["Responsible"] : [])
     ];
 }

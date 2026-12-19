@@ -1,5 +1,5 @@
 import type { BusinessCustomerSegmentValue } from "./answers/AnswerBusinessFoundation.ts";
-import { BUSINESS_CHANNEL_ALL_OFFERINGS, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
+import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_JOURNEY_STAGES, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, offeringIsPhysical } from "./answers/EffectiveAnswers.ts";
 import { DEMAND_SOURCES, type DemandValue, createDemand, createDemandSource, demandChannelIds } from "./DemandCapacity.ts";
 import { type HelpPlaces, sellsDirectly, writtenInNames } from "./choices/SegmentQuestions.ts";
@@ -514,7 +514,7 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
         }
         wanted.set(key, entry);
     });
-    const untouched = (channel: BusinessChannelValue) => Object.values(channel.actionIds ?? {}).every(ids => ids.length === 0) && channel.links.every(link => link.trim() === "");
+    const untouched = (channel: BusinessChannelValue) => Object.values(channel.actionIds ?? {}).every(ids => ids.length === 0) && channel.notes.trim() === "";
     const serves = (entry: { offeringIds?: string[]; all?: boolean }) => entry.all || !entry.offeringIds ? [BUSINESS_CHANNEL_ALL_OFFERINGS] : entry.offeringIds;
     // (A channel the answers made keeps the Offerings the answers give it, a record: B3, owner, 2026-11-17 08:38.)
     let changed = false;
@@ -522,9 +522,15 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
         .map(channel => {
             const entry = channel.fromAnswers ? wanted.get(channelKey(channel.category, channel.name)) : undefined;
             const offerings = entry ? serves(entry) : channel.offerings;
-            if (entry && JSON.stringify(offerings) !== JSON.stringify(channel.offerings)) {
+            const stages = channel.fromAnswers ? answerStagesOf(channel, entry?.stages ?? []) : undefined;
+            const next = {
+                ...channel,
+                ...(entry && JSON.stringify(offerings) !== JSON.stringify(channel.offerings) ? { offerings: [...offerings] } : {}),
+                ...(stages && (JSON.stringify(stages.stages) !== JSON.stringify(channel.stages) || JSON.stringify(stages.answerStages) !== JSON.stringify(channel.answerStages)) ? stages : {})
+            };
+            if (next.offerings !== channel.offerings || next.stages !== channel.stages || next.answerStages !== channel.answerStages) {
                 changed = true;
-                return { ...channel, offerings: [...offerings] };
+                return next;
             }
             return channel;
         });
@@ -535,14 +541,31 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
             id: "channel-" + segment.id + "-" + key.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
             category: entry.category,
             name: entry.name,
-            links: [""],
+            notes: "",
             offerings: [...serves(entry)],
-            stages: entry.stages,
+            stages: inStageOrder(entry.stages),
             actionIds: {},
             actions: {},
-            fromAnswers: true
+            fromAnswers: true,
+            answerStages: inStageOrder(entry.stages)
         }));
     return made.length === 0 && kept.length === channels.length && !changed ? channels as BusinessChannelValue[] : [...kept, ...made];
+}
+
+/** Stages in the journey's order. */
+const inStageOrder = (stages: readonly string[]) => BUSINESS_JOURNEY_STAGES.map(stage => stage.id).filter(id => stages.includes(id));
+
+/**
+ * A CHANNEL'S STAGES KEPT IN STEP WITH ITS ANSWERS (the channels plan, C3; owner, 2026-12-19 01:02 UTC+2: "stages from the answers are made automatically and the
+ * founder can add others"): every stage the answers give it is there; a stage the answers gave before and give no more goes, unless it holds actions (the
+ * founder's words stay); a stage the founder added is never touched. A channel saved before the answers' stages were remembered counts as the answers' only
+ * the stages they give now.
+ */
+function answerStagesOf(channel: BusinessChannelValue, wanted: readonly string[]): { stages: string[]; answerStages: string[] } {
+    const before = channel.answerStages ?? channel.stages.filter(stage => wanted.includes(stage));
+    const held = (stage: string) => (channel.actionIds?.[stage] ?? []).length > 0;
+    const stages = inStageOrder([...channel.stages.filter(stage => wanted.includes(stage) || !before.includes(stage) || held(stage)), ...wanted]);
+    return { stages, answerStages: inStageOrder(wanted) };
 }
 
 /**

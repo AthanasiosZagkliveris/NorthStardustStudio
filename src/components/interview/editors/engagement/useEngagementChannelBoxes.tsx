@@ -2,12 +2,12 @@
  * THE CHANNEL BOXES: the reference column, the folding section, the resource table and the channel cards.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
+import { focusCard } from "../../tiles/jumpTo.ts";
 import { Fragment, ReactNode } from "react";
 import AddButton from "../../../controls/AddButton.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_ENGAGEMENT_SECTIONS, BUSINESS_JOURNEY_STAGES, BusinessChannelValue, BusinessCustomerSegmentValue, businessChannelNamePlaceholder, channelCategoryHelp, channelCategoryHidden, channelOptionHelp, createBusinessChannel, subchannelHidden } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessAddButton, BusinessEmpty, OptionalField, BusinessRemove, BusinessStep, BusinessTicks, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessStep, BusinessTicks, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoText } from "../../fields/InfoNote.tsx";
-import NumberedListInput from "../../fields/NumberedListInput.tsx";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { railId } from "../../rails/railItems.ts";
 import SuggestedInput from "../../fields/SuggestedInput.tsx";
@@ -15,6 +15,9 @@ import { journeyStageLabels } from "../../../../framework/engine/channels/Channe
 import { REVIEW_SITES, channelKey, journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { reviewSitesOf } from "../../../../framework/engine/reviewSites.ts";
 import ListStatic from "../../fields/ListStatic.tsx";
+import CardLinkLine from "../../cards/CardLinkLine.tsx";
+import CardBody from "../../cards/CardBody.tsx";
+import { channelActivityOf } from "../../../../framework/engine/channels/channelActivities.ts";
 
 /** The Review sites' "i" (I13): where the list comes from, and how to change it. */
 const REVIEW_SITES_INFO = [
@@ -22,8 +25,6 @@ const REVIEW_SITES_INFO = [
     "Open an account on any of them, or all of them.",
     "To change the list, change the competitors' review sites or your Profiles' answers."
 ];
-import ChannelResourceTable from "../ChannelResourceTable.tsx";
-import { buildChannelResourceTable } from "../../../../framework/engine/channels/ChannelResourceTable.ts";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import SourceNote from "../../fields/SourceNote.tsx";
@@ -38,7 +39,30 @@ type Earlier = ReturnType<typeof useEngagementState>;
 
 export function useEngagementChannelBoxes(earlier: Earlier) {
 
-    const { identity, feeBand, cards, channelActions, channelCategoryFoldKey, channelResources, collapsed, currency, disabled, engagement, folds, isolatingSegment, noPhysical, offeringsOfMadeCards, onOpenCapability, onOpenFoundation, openAction, relatedStages, segmentOf, segments, setLit, toggle, updateChannel, updateSegment } = earlier;
+    const { capabilityValue, onOpenCapability, identity, feeBand, channelActions, channelCategoryFoldKey, collapsed, disabled, engagement, folds, isolatingSegment, noPhysical, onOpenFoundation, relatedStages, segmentOf, segments, toggle, updateChannel, updateSegment } = earlier;
+    /** The activity card a subchannel made (channelActivities.ts), or the founder's own card standing in its place: its name, and a press that opens it. */
+    function channelActivityCard(channel: BusinessChannelValue): { name: string; onOpen: () => void } | undefined {
+        const id = channelActivityOf(channel.category, channel.name);
+        if (!id) {
+            return undefined;
+        }
+        const offering = capabilityValue.offering.activities.find(activity => activity.channelActivity === id);
+        const infrastructure = capabilityValue.activities.flatMap(category => category.activities).find(activity => activity.channelActivity === id);
+        const activity = offering ?? infrastructure;
+        if (!activity) {
+            return undefined;
+        }
+        return {
+            name: activity.name.trim() || "Unnamed activity",
+            // (Its page, then the card itself floated, as a cost's source opens its card: Design 2 s10, every internal link opens the exact card.)
+            onOpen: () => {
+                onOpenCapability?.(offering
+                    ? [activity.id, "section-offering-activities", "capability-offering-capability"]
+                    : [activity.id, "section-infrastructure-activities", "capability-infrastructure"]);
+                focusCard([activity.id]);
+            }
+        };
+    }
 
     /*
         WHERE A CHANNEL'S CUSTOMERS ARE COUNTED (B1, approved 2026-12-15; Questions 17 s7.5): under a subchannel card's Offerings, each Customer Source of the Sales
@@ -270,59 +294,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                 </div>
 
                 {open && body()}
-
-            </div>
-        );
-
-    }
-    /**
-     * CHANNEL RESOURCES: the Segment's channel resources as one
-     * read-only, auto-generated table under its Customer Channel table
-     * (ChannelResourceTable.ts). A fold of its own, open until folded;
-     * not drawn while the Segment has none. Pointing at it lights, and
-     * what the Customer Channel table isolates leaves it as it is: it
-     * lists every resource, whatever the rows above show.
-     */
-    function channelResourceTable(segment: BusinessCustomerSegmentValue) {
-
-        const answers = segmentOf(segment.id);
-        const table = buildChannelResourceTable(
-            engagement,
-            answers,
-            cards,
-            currency,
-            segments.flatMap(entry => entry.offerings)
-        );
-
-        if (table.rows.length === 0) {
-            return null;
-        }
-
-        const tableOf = (
-            <ChannelResourceTable
-                table={table}
-                segmentName={segment.name.trim() || "this Segment"}
-                onOpenCard={onOpenCapability ? (row) => onOpenCapability(row.anchors) : undefined}
-                onOpenAction={(actionId) => openAction(answers.segmentId, actionId)}
-                onLit={setLit}
-            />
-        );
-
-        const key = segment.id + "-channel-resources";
-        const open = !collapsed.has(key);
-
-        return (
-            <div className="business-engagement-section business-channel-resources-section" data-anchor={"engagement-section-" + key}>
-
-                <div className="business-engagement-section-head fold-group-head">
-
-                    <FoldArrow open={open} label="channel expenses" onToggle={() => toggle(key)} />
-
-                    <span className="field-group-title business-foundation-subhead">Channel expenses</span>
-
-                </div>
-
-                {open && tableOf}
 
             </div>
         );
@@ -993,38 +964,24 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                         </div>
                                                     )}
 
-                                                    <div className="business-channel-links">
-                                                        {/* While the table isolates nothing is created: no new Links box, no new line. */}
-                                                        <OptionalField
-                                                            label="Links"
-                                                            inline={sub !== undefined}
-                                                            filled={channel.links.some(link => link.trim() !== "")}
-                                                            onClear={() => change({ links: [] })}
-                                                            disabled={disabled || (isolating && !channel.links.some(link => link.trim() !== ""))}
-                                                        >
-                                                            <NumberedListInput
-                                                                label={"Links for Subchannel " + number}
-                                                                placeholder="A web address, e.g. www.example.com"
-                                                                items={channel.links}
-                                                                maxItems={isolating ? channel.links.length : undefined}
-                                                                disabled={disabled}
-                                                                onChange={(items) => change({ links: items })}
-                                                            />
-                                                        </OptionalField>
-                                                    </div>
-
-                                                    {/* What it needs: its resources, made in
-                                                        3. Offering's Capability. */}
-                                                    {/* (In a channel's card the section has its own heading, "Expenses", with its "+", and a regular x beside each expense.) */}
-                                                    {sub !== undefined
-                                                        ? (
-                                                            <div className="business-channel-expenses">
-                                                                {channelResources(answers, channel.id, "Subchannel " + number, "Expenses")}
-                                                                {/* (Its fees, read from the Global Settings, under its expenses: a paying subchannel's card only; Questions 18, section 1.4.) */}
-                                                                {feeBand(channel, segment.offerings.map(offering => ({ id: offering.id, name: offering.name })))}
+                                                    {/* LINKS: the activity card this subchannel made, a line that opens it on Infrastructure & Capability (the channels plan, C2; owner,
+                                                        2026-12-19 01:02 UTC+2: "as on cost cards"). Its web addresses are kept in its Notes. */}
+                                                    {sub !== undefined && (() => {
+                                                        const made = channelActivityCard(channel);
+                                                        return made && (
+                                                            <div className="business-channel-links">
+                                                                <span className="business-channel-field-label">Links</span>
+                                                                <CardLinkLine noun="Activity" name={made.name} onOpen={made.onOpen} />
                                                             </div>
-                                                        )
-                                                        : channelResources(answers, channel.id, "Subchannel " + number)}
+                                                        );
+                                                    })()}
+
+                                                    {sub !== undefined && (
+                                                        <CardBody parts={[{ note: "Notes", fieldId: "Notes", ariaLabel: "Subchannel " + number + " notes", disabled: disabled || isolating, value: channel.notes, onChange: (notes) => change({ notes }), bare: true }]} />
+                                                    )}
+
+                                                    {/* (Its fees, read from the Global Settings: a paying subchannel's card only; Questions 18, section 1.4.) */}
+                                                    {sub !== undefined && feeBand(channel, segment.offerings.map(offering => ({ id: offering.id, name: offering.name })))}
 
                                                 </div>
 
@@ -1065,15 +1022,11 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                         const free = next.filter(id => id !== BUSINESS_CHANNEL_ALL_OFFERINGS && !takenByOthers.has(id));
                                                                         if (free.length > 0) {
                                                                             change({ offerings: free });
-                                                                            offeringsOfMadeCards(channel.id, free, offeringOptions.map(option => option.id));
                                                                         }
                                                                         return;
                                                                     }
                                                                     const every = offeringOptions.map(option => option.id);
-                                                                    const put = (offerings: string[]) => {
-                                                                        change({ offerings });
-                                                                        offeringsOfMadeCards(channel.id, offerings, every);
-                                                                    };
+                                                                    const put = (offerings: string[]) => change({ offerings });
                                                                     const allShown = carriesAll || (every.length > 0 && every.every(id => channel.offerings.includes(id)));
                                                                     if (allShown) {
                                                                         if (!next.includes(BUSINESS_CHANNEL_ALL_OFFERINGS)) {
@@ -1351,7 +1304,8 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
 
                                                             <div className="business-channel-steps">
 
-                                                            {channel.stages.length > 0 && (
+                                                            {/* (A stage its answers give it has no x while the answer stands: the channels plan, C3.) */}
+                                                            {channel.stages.length > 0 && !(channel.answerStages ?? []).includes(stageId) && (
                                                                 <BusinessStep
                                                                     kind="remove"
                                                                     what="Journey Stage"
@@ -1488,6 +1442,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
     /** Opens the Foundation at a card (an Offering's name in the head of its Customer Engagement card). */
     const openFoundationAt = onOpenFoundation ? (id: string) => onOpenFoundation(foundationPath(id)) : undefined;
 
-    return { channelResourceTable, channelsFor, foldingSection, foundationLink, openFoundationAt, referenceColumn };
+    return { channelsFor, foldingSection, foundationLink, openFoundationAt, referenceColumn };
 
 }

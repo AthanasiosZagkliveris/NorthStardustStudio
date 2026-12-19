@@ -131,8 +131,11 @@ export interface BusinessChannelValue {
      * beside it was two fields for one fact.
      */
     name: string;
-    /** One destination per entry -- a channel may have several. */
-    links: string[];
+    /**
+     * THE CHANNEL'S NOTES (the channels plan, C2; owner, 2026-12-19 01:02 UTC+2): its web addresses and anything else the founder keeps about it. The Links
+     * field of web addresses went (the card's Links now open the activity card the channel made); the addresses saved there are read into the Notes, one a line.
+     */
+    notes: string;
     /** Offering ids, from this Segment's Page 1 Offerings. */
     offerings: string[];
     /** Journey stage ids this channel is used at. */
@@ -152,6 +155,11 @@ export interface BusinessChannelValue {
     actions: Record<string, string[]>;
     /** Made by the Foundation's answers (autoChannels): while untouched, it goes when its answer does. */
     fromAnswers?: boolean;
+    /**
+     * THE STAGES ITS ANSWERS GIVE IT (the channels plan, C3; owner, 2026-12-19 01:02 UTC+2): kept in step with the answers (withAnswerChannels), so a stage the
+     * founder added is told from one the answers gave. Absent on a channel the answers did not make.
+     */
+    answerStages?: string[];
 }
 
 /**
@@ -422,7 +430,7 @@ export function asBusinessChannel(entry: unknown): BusinessChannelValue {
             asText(channel.category)
         ),
         name: asText(channel.name),
-        links: businessNeedList(channel.links, 1),
+        notes: typeof channel.notes === "string" ? channel.notes : businessNeedList(channel.links, 1).map(link => link.trim()).filter(Boolean).join("\n"),
         // A channel is never without Offerings: none saved (older data) reads as every Offering.
         offerings: businessIdList(channel.offerings).length > 0
             ? businessIdList(channel.offerings)
@@ -434,7 +442,8 @@ export function asBusinessChannel(entry: unknown): BusinessChannelValue {
             ? actionIds
             : (null as unknown as Record<string, string[]>),
         actions,
-        ...(channel.fromAnswers === true ? { fromAnswers: true } : {})
+        ...(channel.fromAnswers === true ? { fromAnswers: true } : {}),
+        ...(Array.isArray(channel.answerStages) ? { answerStages: businessIdList(channel.answerStages, BUSINESS_JOURNEY_STAGE_IDS) } : {})
     };
 
 }

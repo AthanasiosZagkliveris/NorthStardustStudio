@@ -158,41 +158,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* THE EXPENSES SECTION OF A CHANNEL CARD follows the card's margins: its content (the heading, the boxes, the x column) is 12px from the card's sides, the divider runs between those two edges (never outside the card), and every block under the heading -- an expense, the shared ones, the cost line -- stands 12px under the one above. */
-.business-subchannel-card .business-channel-expenses {
-
-    padding: 12px 56px 12px 12px !important;
-
-}
-
-.business-subchannel-card .business-channel-expenses .business-channel-resources {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: var(--gap-12);
-
-}
-
-.business-subchannel-card .business-channel-expenses .business-channel-resources > * {
-
-    margin-top: 0;
-
-    margin-bottom: 0;
-
-}
-
-.business-subchannel-card .business-channel-expenses .business-channel-resources > .business-channel-resources-head {
-
-    margin-bottom: 0;
-
-}
-
-.business-subchannel-card .business-channel-expenses .business-channel-resource-row {
-
-    margin-right: -44px;
-
-}
 
 /* THE DIVIDERS OF A CHANNEL CARD (under the Actions heading, between two Journey Stages) HAVE THE CARD'S MARGINS: each runs between two edges 12px from the card's sides, never to its edge. */
 .business-subchannel-card .business-channel-table th.business-channel-th-action {
@@ -248,16 +213,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
-.business-subchannel-card .business-channel-td-name .business-channel-expenses .business-channel-resources-head {
-
-    margin: 0 -56px 0 -12px;
-
-    padding: 0 12px 12px;
-
-    border-bottom: 1px solid var(--part-line) !important;
-
-}
-
 .business-subchannel-card > .business-subchannel-head > :is(.suggested-input, .suggested-input input) {
 
     padding-left: 12px;
@@ -284,26 +239,11 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* Under the Expenses label, a divider only where there is something under it. */
-.business-subchannel-card .business-channel-resources-head:last-child {
-
-    border-bottom: 0;
-
-    padding-bottom: 0;
-
-}
 
 /* A stage picker hugs its longest option (the longest stage name), not the whole track. */
 .business-subchannel-card .business-channel-pick > .option-picker {
 
     flex: 0 0 auto;
-
-}
-
-.business-subchannel-card .business-channel-resources-head:not(:has(~ .business-channel-resource-row, ~ .business-channel-resources-shared)) {
-
-    border-bottom: 0;
-
-    padding-bottom: 0;
 
 }
 
@@ -352,13 +292,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* (Same chain as the rule that draws it, so it wins: no divider under "Expenses" where nothing stands under it.) */
-.business-subchannel-card .business-channel-td-name .business-channel-expenses .business-channel-resources-head:not(:has(~ .business-channel-resource-row, ~ .business-channel-resources-shared)) {
-
-    border-bottom: 0 !important;
-
-    padding-bottom: 0;
-
-}
 
 .business-subchannel-card .business-channel-table:has(td.business-channel-td-addstage) th.business-channel-th-action {
 
@@ -367,11 +300,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* The expense's x is centred on its name cell. */
-.business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource-x {
-
-    margin-top: 22px;
-
-}
 
 /* The card's title, from the review: its text starts at the content edge (12px from the card's side, where the labels start), 12px from the card's top, and the head is as tall as the x beside it, so the Offerings stand 12px under. */
 .business-subchannel-card > .business-subchannel-head > .business-subchannel-name {
@@ -398,57 +326,8 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* The expense's x is centred on its name cell (the same chain as the rule it replaces, so it wins). */
-.business-subchannel-card .business-channel-td-name .business-channel-expenses .business-channel-resource-row > .business-channel-resource-x {
-
-    margin: 14.5px 0 0 0;
-
-}
 
 /* THE ADD-EXPENSE LIST: an option under the pointer gets bolder (a shadow: nothing moves); "Link existing" is ONE group under its own name, its cards in the default blue. */
-.business-channel-cost-add .notepad-suggestion:is(:hover, :focus-visible) .notepad-suggestion-label {
-
-    text-shadow: var(--hover-bold);
-    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
-
-}
-
-.business-channel-cost-add .notepad-suggestion-group {
-
-    margin-top: 6px;
-
-    padding-top: 6px;
-
-    border-top: 1px solid var(--part-line, var(--box-border));
-
-}
-
-.business-channel-cost-add .notepad-suggestion-group > ul {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: var(--gap-2);
-
-    margin: 0;
-
-    padding: 0;
-
-    list-style: none;
-
-}
-
-.business-channel-cost-add .notepad-suggestion-heading {
-
-    display: block;
-
-}
-
-.business-channel-cost-add .notepad-suggestion-existing .notepad-suggestion-label {
-
-    color: var(--text-primary);
-
-}
 
 /* GLOBAL: THE NAME OF A CARD MADE AUTOMATICALLY AND LINKED TO ITS SOURCE (an expense made by a requirement, a card that opens the card it came from) looks one way: the default blue, plain at rest; under the pointer bolder and underlined. */
 .legal-entity-name-link,
@@ -502,43 +381,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* "Existing Links": the heading is a label of the body size; each link has its bullet and its name in the default blue, at the size of the options above it. */
-.business-channel-cost-add .notepad-suggestion-heading {
-
-    padding: 0 8px 4px;
-
-    font-size: var(--font-body);
-
-    font-weight: 500;
-
-    color: var(--text-subtle);
-
-}
-
-.business-channel-cost-add .notepad-suggestion-existing {
-
-    flex-direction: row;
-
-    align-items: baseline;
-
-    gap: var(--gap-8);
-
-}
-
-.business-channel-cost-add .notepad-suggestion-existing::before {
-
-    content: "\2022";
-
-    color: var(--text-primary);
-
-}
-
-.business-channel-cost-add .notepad-suggestion-label {
-
-    font-size: var(--font-body);
-
-    letter-spacing: normal;
-
-}
 
 /* A tick box that cannot be ticked here (an Offering another card of the subchannel already serves): grey, with its reason beside it. */
 .business-foundation-tick-blocked {
@@ -760,11 +602,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* A PAYING SUBCHANNEL'S FEES (Questions 18, section 1.4), under its expenses in the same section, 12px under them; their lines one under another; the heading, Fees, is the link to the Global Settings. */
-.business-subchannel-card .business-channel-expenses > .business-channel-fees {
-
-    margin-top: var(--gap-12);
-
-}
 
 }
 @layer screen {
@@ -817,44 +654,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
    edges"): upright on a phone the x stands in the expense's card, 12px from its top and right edges, and the Expenses' "+" ends at the same edge, over it.
    Wider screens keep the x column. Layout check "expense-x-inside". */
 @layer screen {
-
-    @media (max-width: 600px) and (orientation: portrait) {
-
-        .business-subchannel-card .business-channel-expenses .business-channel-resource-row {
-
-            position: relative;
-
-        }
-
-        .business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource {
-
-            margin-right: calc(var(--card-x-column, 44px));
-
-        }
-
-        .business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource > .business-channel-resource-head {
-
-            padding-right: calc(var(--size-box-button) + var(--space-cell));
-
-        }
-
-        .business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource-x {
-
-            position: absolute;
-            top: var(--space-cell);
-            right: calc(var(--card-x-column, 44px) + var(--space-cell));
-
-            margin: 0;
-
-        }
-
-        .business-subchannel-card .business-channel-expenses .business-channel-resources > .business-channel-resources-head {
-
-            padding-right: calc(var(--card-x-column, 44px) + 2 * var(--space-cell));
-
-        }
-
-    }
 
 }
 

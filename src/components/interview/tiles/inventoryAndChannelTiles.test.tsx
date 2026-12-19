@@ -111,7 +111,7 @@ describe("cards made from a Customer Channel", () => {
         expect(channelPartners.map(tile => tile.classList.contains("section-tile-channel"))).toEqual([true]);
     });
 
-    it("open floating from their tile, as auto-generated cards: the name is the link to the channel, there is no x, and the rest is editable", () => {
+    it("open floating from their tile as the founder's own cards: the name is typed, and the Links line leads back to the channel", () => {
         render(<Harness initial={value} engagement={engagement} />);
 
         openTile("Resources", "Equipment");
@@ -124,13 +124,11 @@ describe("cards made from a Customer Channel", () => {
         const card = screen.getByRole("dialog", { name: "Resources" });
         expect(card.classList.contains("floating-card-host")).toBe(true);
         expect(within(card).queryByRole("button", { name: /^Add (?!Status)/ })).toBeNull();
-        // The card, with the way back to its channel -- auto-generated: its name is plain text (no name cell) and it has no x; the rest is editable.
-        // The card's title is the link to its channel.
-        expect(within(card).getByRole("button", { name: /Open Channel “Online › Shop”/ }).textContent).toBe("Shopify plan");
+        // The card is the founder's own (the plan, C1): its name is typed, it has its x, and its Links line ("C. Online › Shop") is the way back to its channel.
+        expect(within(card).getByRole("button", { name: /Open Channel “Online › Shop”/ }).textContent).toBe("Online › Shop");
         const head = card.querySelector(".business-capability-slot .strategy-box-head")!;
-        expect(head.querySelector("textarea, input")).toBeNull();
-        expect(head.querySelector(".strategy-box-remove")).toBeNull();
-        expect(head.querySelector(".business-capability-child-name")!.textContent).toBe("Shopify plan");
+        expect((head.querySelector("textarea") as HTMLTextAreaElement).value).toBe("Shopify plan");
+        expect(head.querySelector(".business-capability-child-name")).toBeNull();
         const status = card.querySelector<HTMLButtonElement>(".business-capability-slot .option-picker-trigger")!;
         expect(status.disabled).toBe(false);
         closeAllTiles();
@@ -140,7 +138,7 @@ describe("cards made from a Customer Channel", () => {
         closeAllTiles();
 
         openTile("Partners & Suppliers", "Channel", "Agency");
-        expect(screen.getByRole("dialog", { name: "Partners & Suppliers" }).querySelector(".business-capability-child-name")!.textContent).toBe("Agency");
+        expect((screen.getByRole("textbox", { name: "Professional 1 name" }) as HTMLTextAreaElement).value).toBe("Agency");
     });
 
     it("are not tiled in Infrastructure: a card linked from a channel stays where it is", () => {

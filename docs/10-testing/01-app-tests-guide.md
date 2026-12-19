@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,752 tests in 272 files.**
+**2,726 tests in 271 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,145 | 119 |
-| [Business rules](#business-rules-every-test) | 1,117 | 97 |
+| [Screens](#screens-every-test) | 1,120 | 117 |
+| [Business rules](#business-rules-every-test) | 1,116 | 98 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-119 files, 1,145 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+117 files, 1,120 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (21 files, 260 tests)
+### src/components/interview/editors/ (19 files, 240 tests)
 
 #### ActionMarkers.test.tsx (2)
 
@@ -420,36 +420,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the text first, then Emotional and Social Needs side by side, one band each in two columns
 - **BusinessFoundationEditor's Segment title (layout rules, section 9, "Tile title")** (1)
   - carries the full name as its tooltip, and is one line cut by an ellipsis that ends 12px before the x
-
-#### ChannelResources.test.tsx (16)
-
-- **a channel's resources, in its cell** (10)
-  - adds a resource: a BLANK card is made in Offering's Capability, linked to the channel, named in both places at once
-  - links an action by "#", shows it as a chip, and serves the other channel through it
-  - "shared action" is a link that goes to the action's line; one link per action (#N) when the card is shared through several
-  - finds an action of ANOTHER channel of the table by its number or words, and links it (the card then shows in that channel too)
-  - finds an action to link by its number in the table as well as by its words
-  - finds it by the digits alone, with or without the #, the exact number first and selected
-  - has no symbol on the card: its summary says no actions, action or N actions, and the words isolate its actions
-  - links an action picked in the table
-  - picks only an action of its own Segment's table in the click-to-pick
-  - takes a resource off with its card, and the undo toast brings both back
-- **Typical costs for this channel (H4)** (5)
-  - one press makes every template (T1 to T10, T12 and T13, no T11) in its group, the price blank, linked to the channel
-  - pressing again makes nothing twice
-  - an item the company already has is not made but offered as Link existing; linking makes nothing, and taking it off keeps the card
-  - an offered template can still be added as a new card
-  - taking a template-made supplier off the channel removes its card too
-- **Typical costs are filtered by the channel's category** (1)
-  - a Social Media channel is offered only the templates that fit it
-
-#### ChannelResourceTable.test.tsx (4)
-
-- **the Channel resources table (Customer Engagement, 1. Customer Channel)** (4)
-  - lists each channel resource with its cost, behaviour, home channel (and the others it shows in), stages and actions, read-only
-  - opens the card on 3. Infrastructure & Capability from the name, and names each action in a button
-  - is a fold of its own, open until folded, and is not drawn while the Segment has no resources
-  - lists two or more journey stages, offerings or actions one under the other, bulleted alike
 
 #### CountryScenarios.test.tsx (24)
 
@@ -1145,9 +1115,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks an Admin Team card its Working Hours, the saved hours read as Working Hours
   - says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain
 
-### src/components/interview/editors/engagement/ (2 files, 25 tests)
+### src/components/interview/editors/engagement/ (2 files, 20 tests)
 
-#### customerChannels.test.tsx (24)
+#### customerChannels.test.tsx (19)
 
 - **the customer channel categories** (4)
   - are the specification's, in its order, each with its channels and its journey stages
@@ -1161,23 +1131,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lumen-and-loom-studio.json loads with every channel, stage and action kept
   - quillfield-automation-llc.json loads with every channel, stage and action kept
   - draws a stage its category does not usually take with a quiet note, and a usual one without
-- **a Segment's shared channel actions, in the table** (5)
+- **a Segment's shared channel actions, in the table** (4)
   - offers the Segment's other actions as a line is typed, shares the one chosen, and takes a line out of one row only
-  - shares an action by typing # and its total order number in a line: it is offered first, and Enter puts the same action there
-  - leaves a number that refers to nothing, or to an action already on the row, as typed
+  - leaves a typed number as typed: an action is shared by its words, not by a number (the plan, C4)
   - lets an empty line go when focus leaves it, and keeps the one line of an empty row
   - keeps the one empty line of a row with no action, whatever focus does
-- **action markers in the Customer Channel table** (10)
-  - puts a link symbol on every row of a shared action and a $ symbol on a linked one, each in its own colour, with a line at the cell's edge
-  - numbers every placement down the whole table, under its list number, and the resource's chips with the same numbers
+- **action markers in the Customer Channel table** (6)
+  - puts a link symbol on every row of a shared action, in its colour, with a line at the cell's edge; no money marks and no page numbers
   - shows the app's tooltip, one line of words, on hover or focus, and Escape closes it
-  - lights an action's twins when its row is pointed at, and a resource's actions when its card or its symbol is
-  - isolates a shared action by collapsing: only its lines, its channels' rows and the cards linked to it stay, no add button, and the note names the channels
-  - isolating a shared action shows EVERY card linked to it in EVERY channel kept: at home and, by the shared action, in the other
+  - lights an action's twins when its row is pointed at
+  - isolates a shared action by collapsing: only its lines and its channels' rows stay, no add button, and the note names the channels
   - creates nothing while isolated: Enter in an action line opens no new line, a Links box is not opened, and the lines stay editable
   - a click on empty space ends the isolation; a click on a control or a cell's content does not
-  - isolates a resource from an action's symbol: only its card(s), with all its actions as chips and the clicked one highlighted, and the note names the resources
-  - isolates a resource from its own card: its symbol, or the actions part of its summary, and a second click restores
 
 #### EngagementCard.test.tsx (1)
 
@@ -1652,7 +1617,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **cards made from a Customer Channel** (4)
   - a card made from a template lives in its own category and group, in the channel's colour; only blank ones stay in the Channel tile
   - stand among the section's cards as tiles of a hue of their own: the Resources and Partners & Suppliers views, not tiles on the page
-  - open floating from their tile, as auto-generated cards: the name is the link to the channel, there is no x, and the rest is editable
+  - open floating from their tile as the founder's own cards: the name is typed, and the Links line leads back to the channel
   - are not tiled in Infrastructure: a card linked from a channel stays where it is
 - **Inventory: a tile's circle and the legend's circles never add up** (1)
   - shows the provider tile and its connected resources when its circle is pressed, even after a legend circle was pressed; the legend then clears the chip
@@ -2046,7 +2011,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-97 files, 1,117 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+98 files, 1,116 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 504 tests)
 
@@ -3008,7 +2973,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a generated card serve the Offerings of its parent
   - adds, never removes: another connected card's Offerings are added, the user's own stay, and the parent's change does not take them off
 
-### src/framework/engine/channels/ (4 files, 40 tests)
+### src/framework/engine/channels/ (5 files, 39 tests)
 
 #### ChannelActions.test.ts (5)
 
@@ -3019,17 +2984,25 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the fair
 
-#### ChannelResources.test.ts (19)
+#### channelActivities.test.ts (9)
 
-- **a channel's resources** (12)
-  - "+ Add resource" makes a blank Resource in Offering's Capability and links it, not in Infrastructure
-  - the new resource is blank: no Status, no Offerings, whatever the channel carries
-  - a blank resource is not counted by Financial until the user gives it a Status and Offerings
-  - linking or unlinking actions leaves the card as it was
+- **the card each subchannel stands under** (2)
+  - follows the subchannel, then its category
+  - names the subchannels once each, the last after "and"
+- **the cards the channels make** (7)
+  - makes one card for all its subchannels, in its place, with what the app knows
+  - changes nothing when nothing is to change
+  - does not make again a card the founder deleted
+  - follows the subchannels while untouched, and goes with the last of them
+  - keeps a card the founder edited when its last subchannel goes, and its Offerings and Description as they made them
+  - files the studio or shop in Infrastructure when it serves every Offering, else with the Offerings it serves
+  - lets the founder's own card of the same category stand in its place
+
+#### ChannelResources.test.ts (9)
+
+- **a channel's resources** (6)
+  - a fee card is linked to one more channel, and taken off it, the card staying ("+ Link a channel")
   - a channel is never without Offerings: new ones carry all, saved ones with none read as all
-  - one name: renamed on the card, it reads so on the channel
-  - taking it off the channel deletes its card; deleting the card takes it off the channel; undo restores both
-  - a resource made earlier in Infrastructure still shows on its channel, renames, and goes with it
   - serves another channel through a shared action: listed there, and in its summary marked shared
   - is linked to an action of ANOTHER channel of the Segment's table: it shows in that channel, reaches it, and the action lists it
   - cost links saved before become resources on their channel, on the same card; a category's on its first channel
@@ -3037,12 +3010,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the examples' channel resources** (2)
   - lumen: 5 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
   - quillfield: 5 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
-- **the payment services' cards, made from the answers** (3)
-  - appears once: each service its card on the Card channel, named after it, and a second pass makes nothing more
-  - a card the founder removes stays removed while the answer stays
-  - an answer gone takes its untouched card away; an edited one stays
-- **one card a payment service for the Organisation (owner, 2026-11-15 16:43)** (1)
-  - a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link
 - **a customer source's channels' running cost a month** (1)
   - Lumen's throws Visitors: each card once, a month, one-time and per-sale costs left out
 

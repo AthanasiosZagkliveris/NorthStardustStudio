@@ -37,7 +37,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { channelLinks, linkChannelAdd, capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -580,14 +580,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         // (Logistics & Fulfilment is left out while no Offering has a physical item and no card is in it: partnerGroupHidden.)
         const options = (["partners", "suppliers"] as const).flatMap(type => BUSINESS_PARTNER_GROUPS[scope][type].filter(entry => !partnerGroupHidden(entry.id) || entry.id === partner.group).map(entry => ({ id: entry.id, label: entry.label, type })));
         const current = options.find(entry => entry.type === partner.category && entry.id === partner.group);
-        // A card a Customer Channel made files itself: its Group is text where it is known.
-        if (channelMade(scope, partner.id) && current) {
-            return (
-                <CardBody parts={[{ field: "Group", side: true, info: partnerGroupInfo(scope, partner.category, partner.group, organisation.country), by: "business", control: <>
-                    <span className="business-capability-static-value" title={current.label}>{current.label}</span>
-                </> }]} />
-            );
-        }
         return categoryRow({
             owner,
             label: "Group",
@@ -803,12 +795,10 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 kind={kind === "professionals" ? "Professional" : "Provider"}
                 number={number}
                 name={partner.name}
-                /* (A card a Customer Channel made: no name cell and no x -- see resourceCard.) */
-                onName={channelMade(scope, partner.id) ? undefined : (next) => change({ name: next })}
-                nameLink={channelMade(scope, partner.id) ? channelTitle(partner.id) : undefined}
+                onName={(next) => change({ name: next })}
                 open
                 disabled={disabled}
-                actions={channelMade(scope, partner.id) ? undefined : (
+                actions={(
                     <BusinessRemove
                         what={partner.name.trim() || "entry " + number}
                         disabled={disabled}
@@ -837,7 +827,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 {/* Price | Frequency first (the Frequency's label above it, as it was), then
                     Responsible on a row of its own: its label beside its picker, in the
                     short side-label column. */}
-                {costOptionRows(partner.name.trim() || "Entry " + number, scope, partner.group, partner.costOption, (option) => change({ costOption: option, cost: withDefaultRate(costWithOption(partner.cost, scope, partner.group, option), scope, partner.group, option) }), channelMade(scope, partner.id))}
+                {costOptionRows(partner.name.trim() || "Entry " + number, scope, partner.group, partner.costOption, (option) => change({ costOption: option, cost: withDefaultRate(costWithOption(partner.cost, scope, partner.group, option), scope, partner.group, option) }))}
 
                 {costFields(
                     partner.name.trim() || "Entry " + number,
@@ -947,13 +937,13 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     (partner.name.trim() || "Entry " + number) + " linked Offerings",
                     "Define an Offering on Foundation & Engagement first.",
                     partner.offeringShares,
-                    channelMade(scope, partner.id),
+                    false,
                     partner.madeBy !== "" ? connectedOfferings(capability, partner).ids : [],
                     !costIsShared(partner.cost.frequency)
                 ),
 
                 // THE CARDS THAT USE IT (the resources that name it, the activities it performs): at the end of the card, a link each (above this one when opened).
-                linksSection(partner.id, users.map(user => ({ key: user.id, noun: user.noun, name: user.name, onOpen: () => openPair(user.id, partner.id) })))
+                linksSection(partner.id, [...users.map(user => ({ key: user.id, noun: user.noun, name: user.name, onOpen: () => openPair(user.id, partner.id) })), ...channelLinks(partner.id)], linkChannelAdd(partner.id, partner.cost.frequency))
                 ] }]} />
             </BusinessCard>
         );

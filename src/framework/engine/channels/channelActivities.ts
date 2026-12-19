@@ -1,0 +1,314 @@
+/**
+ * THE TEN ACTIVITY CARDS THE CUSTOMER CHANNELS MAKE (the channels plan, Part B; owner, 2026-12-19 00:08 and 00:27 UTC+2: "channels make only the 10 activity
+ * cards, in their proper categories", no resource, partner or supplier card; three "i" on each instead).
+ *
+ * Every subchannel stands under one card (channelActivityOf). One card serves all its subchannels in the Organisation: made when the first of them appears, its
+ * Description naming them, its Offerings the ones they serve. A card the founder deletes is not made again (capability.channelActivitiesMade); a card still
+ * untouched goes with its last subchannel; an edited one stays (the precedent of Questions 12, 8a). The founder's own card of the same category can stand in its
+ * place ("Use an existing activity": usedInstead). The channels document, section 6, holds the research behind the names and the "i" lists.
+ */
+import type { BusinessActivityValue, BusinessCapabilityValue } from "../capability/types.ts";
+import { createBusinessActivity } from "../answers/AnswerBusinessCapability.ts";
+import { BUSINESS_CHANNEL_ALL_OFFERINGS, type BusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
+import { businessChannelCategoryLabel } from "../businessFoundation/channelCategories.ts";
+
+/** Where a channel card stands: Infrastructure's Operational activities, or one of the Offering's Capability categories. */
+type ChannelActivityPlace = { scope: "infrastructure"; category: "operational" } | { scope: "offering"; category: "marketing" | "sales" };
+
+interface ChannelActivity {
+    id: string;
+    name: string;
+    /** What the work is, in one line (the first point of the title "i"). */
+    work: string;
+    /** Where it is filed; A4 moves to Infrastructure when its places serve every Offering (placeOf). */
+    place: ChannelActivityPlace;
+    /** A routine's rhythm as made; the founder may change it. */
+    frequency: "daily" | "weekly" | "monthly";
+    /** What it starts with: marketing runs from the Plan Start, the rest from the Opening Date. */
+    startsOn: "plan" | "opening";
+    /** The Resources "i": what its channels need, then the other common ones. */
+    resources: { channels: readonly string[]; common: readonly string[] };
+    /** The Team "i": the partners and suppliers its channels need, then the other common ones. */
+    team: { channels: readonly string[]; common: readonly string[] };
+}
+
+const MARKETING: ChannelActivityPlace = { scope: "offering", category: "marketing" };
+const SALES: ChannelActivityPlace = { scope: "offering", category: "sales" };
+const OPERATIONAL: ChannelActivityPlace = { scope: "infrastructure", category: "operational" };
+
+export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
+    {
+        id: "A1", name: "Promote on social media and in groups", place: MARKETING, frequency: "weekly", startsOn: "plan",
+        work: "Plan, make and post what you share on your social pages and in groups, and answer comments.",
+        resources: { channels: [], common: ["Phone photo kit", "A design app (often free)", "A scheduler (often free)"] },
+        team: { channels: [], common: ["Advert space (social adverts)", "An influencer", "A photographer"] }
+    },
+    {
+        id: "A2", name: "Online representation", place: SALES, frequency: "weekly", startsOn: "opening",
+        work: "Keep your website, online shop and marketplace listings right: photos, prices, stock, help pages and booking slots.",
+        resources: { channels: ["Website and shop plan", "Domain name"], common: ["Product photography set", "A design app"] },
+        team: { channels: [], common: ["A web designer"] }
+    },
+    {
+        id: "A3", name: "Customer communication", place: SALES, frequency: "daily", startsOn: "opening",
+        work: "Answer questions and bookings, send files and reminders, ask for reviews and referrals, and send your newsletter.",
+        resources: { channels: ["Email inbox (often free)", "Phone line (often free)", "Email marketing tool (often free)", "Video call plan", "Referral rewards"], common: ["Laptop, phone and broadband"] },
+        team: { channels: [], common: ["A copywriter", "A virtual assistant"] }
+    },
+    {
+        id: "A4", name: "Operating a studio or shop", place: SALES, frequency: "weekly", startsOn: "opening",
+        work: "Open and close, serve visitors, take payment and hand over collections in your opening hours.",
+        resources: { channels: ["Studio or shop", "Shop fit-out and signage", "Card reader"], common: ["Utilities", "Cleaning", "Shop insurance"] },
+        team: { channels: ["Landlord (when rented)"], common: ["Staff for opening hours"] }
+    },
+    {
+        id: "A5", name: "Markets, fairs and events", place: MARKETING, frequency: "monthly", startsOn: "plan",
+        work: "Book, prepare, travel to and run your stall or stand, then pack down.",
+        resources: { channels: ["Stall or stand fee", "Venue hire", "Stall kit", "Market trader licence (sometimes)", "Event travel", "Card reader"], common: ["Van hire", "Public liability insurance"] },
+        team: { channels: ["Event organiser", "Venue"], common: [] }
+    },
+    {
+        id: "A6", name: "Visit customers and trade buyers", place: SALES, frequency: "monthly", startsOn: "opening",
+        work: "Travel to meet shops, trade buyers and customers at their place; pitch, take orders and re-orders.",
+        resources: { channels: ["Mileage", "Samples given away", "Printing (a price list)"], common: ["A vehicle", "Parking"] },
+        team: { channels: [], common: [] }
+    },
+    {
+        id: "A7", name: "Pack and send orders", place: SALES, frequency: "weekly", startsOn: "opening",
+        work: "Pack, label and send each order, and sort out lost parcels.",
+        resources: { channels: ["Packaging"], common: ["Label printer", "Scales", "Shipping software"] },
+        team: { channels: ["Courier", "Fulfilment service"], common: [] }
+    },
+    {
+        id: "A8", name: "Bookkeeping", place: OPERATIONAL, frequency: "monthly", startsOn: "opening",
+        work: "Send invoices and payment links, chase late payers, and match payouts and cash to the sales.",
+        resources: { channels: [], common: ["Accounting software"] },
+        team: { channels: [], common: ["A bookkeeper or accountant"] }
+    },
+    {
+        id: "A9", name: "Collaborations", place: MARKETING, frequency: "monthly", startsOn: "plan",
+        work: "Find and brief referral partners, affiliates and influencers, check what they bring and pay them.",
+        resources: { channels: ["Gifted products"], common: [] },
+        team: { channels: ["Influencer", "Referral partner", "Affiliates"], common: [] }
+    },
+    {
+        id: "A10", name: "Run adverts and printed mail", place: MARKETING, frequency: "monthly", startsOn: "plan",
+        work: "Plan and run an advert or a printed mailing, then check what it brought in.",
+        resources: { channels: ["Printing"], common: [] },
+        team: { channels: ["Printer", "Advert space"], common: ["A designer"] }
+    }
+];
+
+export const channelActivityById = (id: string | undefined): ChannelActivity | undefined => CHANNEL_ACTIVITIES.find(entry => entry.id === id);
+
+/** The subchannels that stand under another card than their category's, by category label then name. */
+const BY_NAME: Record<string, Record<string, string>> = {
+    "Website": { "Contact Page": "A3", "Live Chat": "A3" },
+    "In Person": { "Studio / Shop": "A4", "Pickup / Collection": "A4", "Sales Visit": "A6", "Customer Location": "A6" },
+    "Online / Live": { "Live Stream": "A1" },
+    "Referral & Affiliates": { "Customer Referral": "A3" },
+    "Samples & Trials": { "Free Sample": "A7", "Taster Session / Free Class": "A5" }
+};
+
+/** Each category's card, for its other subchannels and for a name the founder typed in it. "Other" makes none. */
+const BY_CATEGORY: Record<string, string> = {
+    "Social Media": "A1", "Community": "A1",
+    "Website": "A2", "Marketplace": "A2", "Online Reviews": "A2",
+    "In Person": "A5",
+    "Email": "A3", "Phone & Messaging": "A3", "Online / Live": "A3", "File Delivery": "A3", "Samples & Trials": "A3",
+    "Direct Payment": "A8",
+    "Physical Delivery": "A7",
+    "Retail & Wholesale": "A6",
+    "Referral & Affiliates": "A9",
+    "Advertising": "A10", "Print & Mail": "A10"
+};
+
+/** The card a subchannel stands under ("A1" to "A10"), "" for a subchannel of "Other" or of a category the founder named. */
+export function channelActivityOf(category: string, name: string): string {
+    const label = businessChannelCategoryLabel(category.trim());
+    return BY_NAME[label]?.[name.trim()] ?? BY_CATEGORY[label] ?? "";
+}
+
+/** A subchannel in the Organisation: its Segment, its channel and the Offerings it serves. */
+interface ChannelActivitySource {
+    segmentId: string;
+    channelId: string;
+    category: string;
+    name: string;
+    offeringIds: string[];
+}
+
+/** The subchannels each card stands for, in the order the Segments and their channels come. */
+export function channelActivitySources(
+    engagement: BusinessEngagementValue,
+    segments: readonly { id: string; offerings: readonly { id: string }[] }[]
+): Map<string, ChannelActivitySource[]> {
+    const sources = new Map<string, ChannelActivitySource[]>();
+    segments.forEach(segment => {
+        const channels = engagement.segments.find(entry => entry.segmentId === segment.id)?.channels ?? [];
+        const segmentOfferings = segment.offerings.map(offering => offering.id);
+        channels.forEach(channel => {
+            const id = channelActivityOf(channel.category, channel.name);
+            if (!id || channel.name.trim() === "") {
+                return;
+            }
+            const offeringIds = channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS)
+                ? segmentOfferings
+                : channel.offerings.filter(offering => segmentOfferings.includes(offering));
+            sources.set(id, [...(sources.get(id) ?? []), { segmentId: segment.id, channelId: channel.id, category: channel.category, name: channel.name.trim(), offeringIds }]);
+        });
+    });
+    return sources;
+}
+
+/** "Instagram", "Instagram and TikTok", "Instagram, TikTok and Facebook": the subchannels a card stands for, each name once. */
+export function subchannelList(names: readonly string[]): string {
+    const unique = [...new Set(names)];
+    return unique.length <= 1 ? (unique[0] ?? "") : unique.slice(0, -1).join(", ") + " and " + unique[unique.length - 1];
+}
+
+/** Every activity card of the page, in both places. */
+const allActivities = (capability: BusinessCapabilityValue): BusinessActivityValue[] =>
+    [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+
+/** A card the channels made that the founder has not touched: its name as made, no hours, no Team, no Resources, not completed. */
+export function untouchedChannelActivity(activity: BusinessActivityValue): boolean {
+    const made = channelActivityById(activity.channelActivity);
+    return made !== undefined
+        && activity.name.trim() === made.name
+        && Object.values(activity.hours ?? {}).every(hours => hours.trim() === "")
+        && activity.performerIds.length === 0
+        && activity.resources.length === 0
+        && !activity.completed;
+}
+
+/** A4's place: Infrastructure's Operational activities when its places serve every Offering the Organisation has, else the Offering's Sales & Customer. */
+function placeOf(made: ChannelActivity, sources: readonly ChannelActivitySource[], allOfferings: readonly string[]): ChannelActivityPlace {
+    if (made.id !== "A4") {
+        return made.place;
+    }
+    const served = new Set(sources.flatMap(source => source.offeringIds));
+    return allOfferings.length > 0 && allOfferings.every(offering => served.has(offering)) ? OPERATIONAL : made.place;
+}
+
+/** The capability with one activity changed wherever it is. */
+function withActivityChanged(capability: BusinessCapabilityValue, id: string, change: (activity: BusinessActivityValue) => BusinessActivityValue | undefined): BusinessCapabilityValue {
+    const apply = (list: BusinessActivityValue[]) => list.flatMap(activity => {
+        if (activity.id !== id) {
+            return [activity];
+        }
+        const next = change(activity);
+        return next ? [next] : [];
+    });
+    return {
+        ...capability,
+        activities: capability.activities.map(category => ({ ...category, activities: apply(category.activities) })),
+        offering: { ...capability.offering, activities: apply(capability.offering.activities) }
+    };
+}
+
+/**
+ * THE CARDS THE CHANNELS MAKE, kept in step with the subchannels (B2-B4). For each of the ten cards:
+ * - a subchannel stands under it and no card holds it: made once (and remembered in channelActivitiesMade), routine, at its frequency, starting with the Plan
+ *   Start (marketing) or the Opening Date, its Description naming the subchannels, the Offerings they serve ticked (Offering's Capability only);
+ * - one made before that the founder deleted is not made again;
+ * - while it stands: its Offerings follow the subchannels' while it is untouched, its Description while it is still the list the app wrote;
+ * - its last subchannel gone: an untouched card goes, an edited one stays.
+ * The founder's own card standing in its place (usedInstead) is never changed. The capability is returned as it was where nothing changes.
+ */
+export function withChannelActivities(
+    engagement: BusinessEngagementValue,
+    capability: BusinessCapabilityValue,
+    segments: readonly { id: string; offerings: readonly { id: string }[] }[],
+    dates: { planStart: string; opening: string } = { planStart: "", opening: "" }
+): BusinessCapabilityValue {
+    const sources = channelActivitySources(engagement, segments);
+    const allOfferings = [...new Set(segments.flatMap(segment => segment.offerings.map(offering => offering.id)))];
+    const madeBefore = capability.channelActivitiesMade ?? [];
+    const madeNext = [...madeBefore];
+    let next = capability;
+    const knownNames = new Set(engagement.segments.flatMap(entry => entry.channels.map(channel => channel.name.trim())));
+    /** The Description is still the app's: empty, or a list of subchannel names only. */
+    const writtenByApp = (text: string) => text.trim() === "" || text.split(/, | and /).every(name => knownNames.has(name.trim()));
+    for (const made of CHANNEL_ACTIVITIES) {
+        const standing = sources.get(made.id) ?? [];
+        const cards = allActivities(next).filter(activity => activity.channelActivity === made.id);
+        if (standing.length === 0) {
+            cards.filter(untouchedChannelActivity).forEach(card => {
+                next = withActivityChanged(next, card.id, () => undefined);
+            });
+            continue;
+        }
+        const offeringIds = [...new Set(standing.flatMap(source => source.offeringIds))].filter(offering => allOfferings.includes(offering));
+        const description = subchannelList(standing.map(source => source.name));
+        if (cards.length === 0) {
+            if (madeBefore.includes(made.id)) {
+                continue;
+            }
+            const place = placeOf(made, standing, allOfferings);
+            const startDate = made.startsOn === "plan" ? dates.planStart : dates.opening;
+            const activity: BusinessActivityValue = {
+                ...createBusinessActivity(place.category),
+                name: made.name,
+                description,
+                timing: "routine",
+                frequency: made.frequency,
+                startsOn: made.startsOn,
+                ...(startDate ? { startDate } : {}),
+                offeringIds: place.scope === "offering" ? offeringIds : [],
+                channelActivity: made.id
+            };
+            next = place.scope === "offering"
+                ? { ...next, offering: { ...next.offering, activities: [...next.offering.activities, activity] } }
+                : withInfrastructureActivity(next, activity);
+            madeNext.push(made.id);
+            continue;
+        }
+        // (Kept in step: the card the channels made, still under its name, never the founder's own card standing in its place.)
+        cards.filter(card => card.name.trim() === made.name).forEach(card => {
+            const inOffering = next.offering.activities.some(activity => activity.id === card.id);
+            // (Its Offerings follow while it is untouched: once the founder has given it hours or a Team, its shares of the Offerings' costs are theirs.)
+            const nextOfferings = inOffering && untouchedChannelActivity(card) ? offeringIds : card.offeringIds;
+            const nextDescription = writtenByApp(card.description) ? description : card.description;
+            if (nextDescription !== card.description || JSON.stringify(nextOfferings) !== JSON.stringify(card.offeringIds)) {
+                next = withActivityChanged(next, card.id, activity => ({ ...activity, description: nextDescription, offeringIds: nextOfferings }));
+            }
+        });
+    }
+    if (madeNext.length !== madeBefore.length) {
+        next = { ...next, channelActivitiesMade: madeNext };
+    }
+    return next;
+}
+
+/** The capability with an activity in Infrastructure's Operational activities (the category made when it is not there yet). */
+function withInfrastructureActivity(capability: BusinessCapabilityValue, activity: BusinessActivityValue): BusinessCapabilityValue {
+    const has = capability.activities.some(category => category.id === "operational");
+    return {
+        ...capability,
+        activities: has
+            ? capability.activities.map(category => category.id === "operational" ? { ...category, activities: [...category.activities, activity] } : category)
+            : [...capability.activities, { id: "operational", name: "", activities: [activity] }]
+    };
+}
+
+/**
+ * "USE AN EXISTING ACTIVITY" (B2): the founder's own card stands in the place of the card the channels made. The made card goes, the founder's card takes its
+ * id ("A1" to "A10"), and the card is not made again (it stays in channelActivitiesMade).
+ */
+export function usedInstead(capability: BusinessCapabilityValue, madeId: string, ownId: string): BusinessCapabilityValue {
+    const made = allActivities(capability).find(activity => activity.id === madeId);
+    if (!made?.channelActivity || madeId === ownId) {
+        return capability;
+    }
+    const id = made.channelActivity;
+    const without = withActivityChanged(capability, madeId, () => undefined);
+    const swapped = withActivityChanged(without, ownId, activity => ({ ...activity, channelActivity: id }));
+    const remembered = swapped.channelActivitiesMade ?? [];
+    return remembered.includes(id) ? swapped : { ...swapped, channelActivitiesMade: [...remembered, id] };
+}
+
+/** The founder's cards that may stand in a made card's place: the same category, not made by the channels, not completed. */
+export function cardsToUseInstead(capability: BusinessCapabilityValue, made: BusinessActivityValue): BusinessActivityValue[] {
+    return allActivities(capability).filter(activity => activity.id !== made.id && activity.category === made.category && !activity.channelActivity && !activity.completed && activity.name.trim() !== "");
+}

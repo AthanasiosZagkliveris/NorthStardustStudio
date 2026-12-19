@@ -65,11 +65,6 @@ export function actionPlacements(segment: BusinessSegmentEngagementValue): Actio
     return placements;
 }
 
-/** Every distinct action of the table, each once, in the table's order (its total order numbers 1..N). */
-export function tableActionIds(placements: readonly ActionPlacement[]): string[] {
-    return [...new Set(placements.map(entry => entry.actionId))];
-}
-
 /** The number of one line of the table. */
 export function orderAt(placements: readonly ActionPlacement[], channelId: string, stage: string, line: number): number | undefined {
     return placements.find(entry => entry.channelId === channelId && entry.stage === stage && entry.line === line)?.order;

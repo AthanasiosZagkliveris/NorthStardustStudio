@@ -150,24 +150,6 @@ export function SharedSymbol({
 }
 
 /**
- * The $ symbol, on every action linked to a resource ("Linked to
- * Shopify Basic", or "Linked to 2 resources"). A resource's own card
- * has none: its summary line says "N actions" in words.
- */
-export function ResourceSymbol({
-    names, colour, pressed, onToggle, onHover
-}: {
-    names: readonly string[];
-    colour: number;
-    pressed: boolean;
-    onToggle: (symbol: HTMLButtonElement) => void;
-    onHover?: (on: boolean) => void;
-}) {
-    const text = names.length === 1 ? "Linked to " + names[0] : "Linked to " + names.length + " resources";
-    return <ActionSymbol kind="resource" colour={colour} label={text} text={text} pressed={pressed} onToggle={onToggle} onHover={onHover} />;
-}
-
-/**
  * "Shared: Instagram, Pinterest x" or "Linked: Shopify Basic x", in the
  * section's title row while the table isolates something: the channels
  * that hold the action, or the resources. Every name, wrapping where it

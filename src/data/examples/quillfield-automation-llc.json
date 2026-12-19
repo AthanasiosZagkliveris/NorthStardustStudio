@@ -1195,9 +1195,7 @@
                     "id": "segment-qf3n8d2w-channel",
                     "category": "Social Media",
                     "name": "LinkedIn",
-                    "links": [
-                      "linkedin.com/in/jordanellis-quillfield"
-                    ],
+                    "notes": "linkedin.com/in/jordanellis-quillfield",
                     "offerings": [
                       "*"
                     ],
@@ -1239,9 +1237,7 @@
                     "id": "channel-w8e2b5sq",
                     "category": "Website",
                     "name": "Main Website",
-                    "links": [
-                      "https://quillfieldautomation.com"
-                    ],
+                    "notes": "https://quillfieldautomation.com",
                     "offerings": [
                       "*"
                     ],
@@ -1279,9 +1275,7 @@
                     "id": "channel-qfbook01",
                     "category": "Website",
                     "name": "Booking Page",
-                    "links": [
-                      "quillfieldautomation.com/book"
-                    ],
+                    "notes": "quillfieldautomation.com/book",
                     "offerings": [
                       "offering-a4k9r2td",
                       "offering-b7w3m5qx"
@@ -1304,9 +1298,7 @@
                     "id": "channel-n6l3t9rd",
                     "category": "Email",
                     "name": "Newsletter",
-                    "links": [
-                      "quillfieldautomation.com/newsletter"
-                    ],
+                    "notes": "quillfieldautomation.com/newsletter",
                     "offerings": [
                       "*"
                     ],
@@ -1335,9 +1327,7 @@
                     "id": "channel-qfemail01",
                     "category": "Email",
                     "name": "Direct Email",
-                    "links": [
-                      "jordan@quillfieldautomation.com"
-                    ],
+                    "notes": "jordan@quillfieldautomation.com",
                     "offerings": [
                       "*"
                     ],
@@ -1373,9 +1363,7 @@
                     "id": "channel-r4f7p1xk",
                     "category": "Referral & Affiliates",
                     "name": "Referral Partner",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "offering-a4k9r2td",
                       "offering-b7w3m5qx"
@@ -1411,9 +1399,7 @@
                     "id": "channel-m2u5e8gv",
                     "category": "In Person",
                     "name": "Event / Talk",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "offering-a4k9r2td"
                     ],
@@ -1444,9 +1430,7 @@
                     "id": "channel-s9t3r6pw",
                     "category": "Direct Payment",
                     "name": "Invoice",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -1470,9 +1454,7 @@
                     "id": "channel-qfzoom01",
                     "category": "Online / Live",
                     "name": "Zoom",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "offering-a4k9r2td",
                       "offering-b7w3m5qx",
@@ -1512,9 +1494,7 @@
                     "id": "channel-qfportal1",
                     "category": "File Delivery",
                     "name": "Client Portal",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "offering-a4k9r2td",
                       "offering-b7w3m5qx"
@@ -1539,9 +1519,7 @@
                     "id": "channel-qf-slack",
                     "category": "Community",
                     "name": "Slack",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "offering-a4k9r2td"
                     ],
@@ -1563,9 +1541,7 @@
                     "id": "channel-segment-qf3n8d2w-referral-affiliates-customer-referral",
                     "category": "Referral & Affiliates",
                     "name": "Customer Referral",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -1588,9 +1564,7 @@
                     "id": "channel-agencyfc1",
                     "category": "Community",
                     "name": "Agency founder communities",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -1612,9 +1586,7 @@
                     "id": "channel-attach01",
                     "category": "File Delivery",
                     "name": "Email Attachment",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -1636,9 +1608,7 @@
                     "id": "channel-contact03",
                     "category": "Website",
                     "name": "Contact Page",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -1660,9 +1630,7 @@
                     "id": "channel-demo01",
                     "category": "Samples & Trials",
                     "name": "Demo",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -1684,9 +1652,7 @@
                     "id": "channel-segment-qf3n8d2w-online-reviews-review-sites",
                     "category": "Online Reviews",
                     "name": "Review Sites",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -1701,9 +1667,7 @@
                     "id": "channel-segment-qf3n8d2w-website-help-centre-faq",
                     "category": "Website",
                     "name": "Help Centre / FAQ",
-                    "links": [
-                      ""
-                    ],
+                    "notes": "",
                     "offerings": [
                       "*"
                     ],
@@ -2267,52 +2231,6 @@
                 "extras": {}
               }
             ],
-            "openingHours": {
-              "from": "09:00",
-              "to": "17:00",
-              "days": {
-                "mon": {
-                  "open": true,
-                  "from": "",
-                  "to": ""
-                },
-                "tue": {
-                  "open": true,
-                  "from": "",
-                  "to": ""
-                },
-                "wed": {
-                  "open": true,
-                  "from": "",
-                  "to": ""
-                },
-                "thu": {
-                  "open": true,
-                  "from": "",
-                  "to": ""
-                },
-                "fri": {
-                  "open": true,
-                  "from": "",
-                  "to": ""
-                },
-                "sat": {
-                  "open": false,
-                  "from": "",
-                  "to": ""
-                },
-                "sun": {
-                  "open": false,
-                  "from": "",
-                  "to": ""
-                }
-              },
-              "special": [],
-              "openOnHolidays": false
-            },
-            "usualStarts": {
-              "founder-q7m2x4ke": "09:00"
-            },
             "resources": {
               "workspace": [
                 {
@@ -3275,8 +3193,8 @@
                   {
                     "id": "activity-qf-calls-admin",
                     "category": "operational",
-                    "name": "Sales calls & admin",
-                    "description": "Discovery calls and proposals (25 hours a month), invoices, email and bookkeeping with the accountant (8).",
+                    "name": "Discovery calls and proposals",
+                    "description": "Discovery calls with prospects and the proposals that follow, about 29 hours a month.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3287,20 +3205,46 @@
                     "madeBy": "",
                     "timing": "routine",
                     "frequency": "monthly",
-                    "startsOn": "opening",
                     "startDate": "2027-02-01",
                     "endDate": "",
+                    "startsOn": "opening",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
-                      "founder-q7m2x4ke": "33"
+                      "founder-q7m2x4ke": "29"
                     },
                     "placements": {
                       "founder-q7m2x4ke": {
                         "on": "first-working"
                       }
                     }
+                  },
+                  {
+                    "id": "activity-qf-books",
+                    "category": "operational",
+                    "name": "Bookkeeping",
+                    "description": "Invoice. Invoices out on the first working day, late payers chased, payouts matched in QuickBooks with the accountant.",
+                    "performerIds": [
+                      "founder-q7m2x4ke"
+                    ],
+                    "responsibleId": "founder-q7m2x4ke",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "routine",
+                    "frequency": "monthly",
+                    "startDate": "2027-02-01",
+                    "endDate": "",
+                    "startsOn": "opening",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "4"
+                    },
+                    "channelActivity": "A8"
                   }
                 ]
               }
@@ -4112,8 +4056,8 @@
                 {
                   "id": "activity-l8i3n6kd",
                   "category": "marketing",
-                  "name": "LinkedIn content plan",
-                  "description": "Three posts a week for the first six months: demos, teardowns and lessons learned.",
+                  "name": "Promote on social media and in groups",
+                  "description": "LinkedIn, Slack and Agency founder communities. Three LinkedIn posts a week for the first six months: demos, teardowns and lessons learned; answers in the communities.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4144,19 +4088,20 @@
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-q7m2x4ke": "10"
+                    "founder-q7m2x4ke": "6"
                   },
                   "placements": {
                     "founder-q7m2x4ke": {
                       "on": "2-thu"
                     }
-                  }
+                  },
+                  "channelActivity": "A1"
                 },
                 {
                   "id": "activity-n4e1w7zo",
-                  "category": "marketing",
-                  "name": "Start the monthly newsletter",
-                  "description": "First issue in February 2027; sign-up on the website and LinkedIn.",
+                  "category": "sales",
+                  "name": "Customer communication",
+                  "description": "Newsletter, Direct Email, Zoom, Client Portal, Customer Referral, Email Attachment, Contact Page and Demo. The monthly newsletter, first issue in February 2027 (6 hours), and client email (2).",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4171,9 +4116,9 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "monthly",
-                  "startsOn": "opening",
                   "startDate": "2027-02-01",
                   "endDate": "",
+                  "startsOn": "opening",
                   "offeringShares": {
                     "offering-a4k9r2td": "34",
                     "offering-b7w3m5qx": "33",
@@ -4194,7 +4139,8 @@
                     "founder-q7m2x4ke": {
                       "on": "1-tue"
                     }
-                  }
+                  },
+                  "channelActivity": "A3"
                 },
                 {
                   "id": "activity-c1s4e7yb",
@@ -4254,7 +4200,7 @@
                 },
                 {
                   "id": "activity-k9r5f2vm",
-                  "category": "sales",
+                  "category": "marketing",
                   "name": "Recruit referral partners",
                   "description": "Three partners: bookkeepers and managed IT providers serving small NYC firms.",
                   "performerIds": [
@@ -4276,7 +4222,78 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-q7m2x4ke": "12"
-                  }
+                  },
+                  "channelActivity": "A9"
+                },
+                {
+                  "id": "activity-qf-online",
+                  "category": "sales",
+                  "name": "Online representation",
+                  "description": "Main Website, Booking Page, Review Sites and Help Centre / FAQ. Booking slots, prices and help pages kept right; new reviews answered.",
+                  "performerIds": [
+                    "founder-q7m2x4ke"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-a4k9r2td",
+                    "offering-b7w3m5qx",
+                    "offering-c2p8j6nv"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "monthly",
+                  "startDate": "2027-02-01",
+                  "endDate": "",
+                  "startsOn": "opening",
+                  "offeringShares": {
+                    "offering-a4k9r2td": "34",
+                    "offering-b7w3m5qx": "33",
+                    "offering-c2p8j6nv": "33",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "2"
+                  },
+                  "channelActivity": "A2"
+                },
+                {
+                  "id": "activity-qf-events",
+                  "category": "marketing",
+                  "name": "Markets, fairs and events",
+                  "description": "Event / Talk. A talk at a small-business meetup in Brooklyn: prepare, travel and present.",
+                  "performerIds": [
+                    "founder-q7m2x4ke"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-a4k9r2td",
+                    "offering-b7w3m5qx",
+                    "offering-c2p8j6nv"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "monthly",
+                  "startDate": "2027-01-01",
+                  "endDate": "",
+                  "startsOn": "plan",
+                  "offeringShares": {
+                    "offering-a4k9r2td": "34",
+                    "offering-b7w3m5qx": "33",
+                    "offering-c2p8j6nv": "33",
+                    "~basis": "own"
+                  },
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-q7m2x4ke": "2"
+                  },
+                  "channelActivity": "A5"
                 }
               ],
               "professionals": [
@@ -4474,6 +4491,52 @@
                 "period": ""
               }
             },
+            "openingHours": {
+              "from": "09:00",
+              "to": "17:00",
+              "days": {
+                "mon": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "tue": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "wed": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "thu": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "fri": {
+                  "open": true,
+                  "from": "",
+                  "to": ""
+                },
+                "sat": {
+                  "open": false,
+                  "from": "",
+                  "to": ""
+                },
+                "sun": {
+                  "open": false,
+                  "from": "",
+                  "to": ""
+                }
+              },
+              "special": [],
+              "openOnHolidays": false
+            },
+            "usualStarts": {
+              "founder-q7m2x4ke": "09:00"
+            },
             "skillsNeeded": [
               "bookkeeping",
               "legal",
@@ -4484,7 +4547,15 @@
             "skillsOther": [
               "Cover for holidays or illness"
             ],
-            "skillsNotes": "Bookkeeping and taxes are covered by our Brooklyn CPA practice and contracts by a small-business attorney. A freelance automation specialist, trained on our templates, will cover urgent Care Retainer work when Jordan is away, and Jordan meets a SCORE mentor monthly on sales and marketing."
+            "skillsNotes": "Bookkeeping and taxes are covered by our Brooklyn CPA practice and contracts by a small-business attorney. A freelance automation specialist, trained on our templates, will cover urgent Care Retainer work when Jordan is away, and Jordan meets a SCORE mentor monthly on sales and marketing.",
+            "channelActivitiesMade": [
+              "A1",
+              "A2",
+              "A3",
+              "A5",
+              "A8",
+              "A9"
+            ]
           }
         },
         {
@@ -4528,6 +4599,8 @@
                 ],
                 "conditions": "Application submitted December 2026. Requires a business plan, a personal guarantee and business training with the intermediary; about 8% fixed over 36 months (SBA microloans: up to $50,000, at 8–13%).",
                 "equity": "",
+                "fees": "",
+                "share": "",
                 "loan": {
                   "rate": "8",
                   "interestType": "fixed",
@@ -4542,9 +4615,7 @@
                   "frequency": "monthly",
                   "payments": "36",
                   "method": "annuity"
-                },
-                "fees": "",
-                "share": ""
+                }
               }
             ],
             "founderCapital": {},

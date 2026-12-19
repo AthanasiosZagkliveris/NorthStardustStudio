@@ -442,7 +442,7 @@ describe("3.2: Visitors from where they buy", () => {
 
     it("makes a Visitors row from a Purchase channel of a marketplace, a shop or an online store", () => {
         const segment = segmentOf([{ id: "kit", category: "Product", questions: { o1: ["physical"] } }]);
-        const etsy = { id: "etsy", category: "Marketplace", name: "Etsy", links: [""], offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS], stages: ["purchase"], actionIds: {}, actions: {} };
+        const etsy = { id: "etsy", category: "Marketplace", name: "Etsy", notes: "", offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS], stages: ["purchase"], actionIds: {}, actions: {} };
         const rows = demandSuggestions(segment, "kit", [etsy], { sources: [] }, people);
         expect(rows.map(row => row.type)).toContain("marketplace");
     });

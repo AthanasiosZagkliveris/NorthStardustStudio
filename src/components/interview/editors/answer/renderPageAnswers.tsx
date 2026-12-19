@@ -12,6 +12,7 @@ import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerU
 import type { FoundersProfileValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import type { AnswerScope } from "./scope.ts";
 import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.ts";
+import { planStartDayOf } from "../../../../framework/engine/financial/FinancialModel.ts";
 
 /*
  * THE BUSINESS SYSTEM'S FIVE EDITORS LOAD WHEN THEY ARE FIRST NEEDED (Research 12 s4; owner, 2026-12-14: tasks of the December 13 round left undone,
@@ -101,7 +102,7 @@ export function renderBusinessFoundation(scope: AnswerScope) {
 
 export function renderBusinessEngagement(scope: AnswerScope) {
 
-    const { value, onChange, disabled, businessFoundation, onOpenBusinessFoundation, organisationCurrency, businessCapability, onOpenBusinessCapability, onChangeBusinessCapability, onOpenFinancialFoundation, columnsDivider, showInstructions, legalEntity, businessStage, globalSettings, financialSustainability } = scope;
+    const { value, onChange, disabled, businessFoundation, onOpenBusinessFoundation, organisationCurrency, businessCapability, onOpenBusinessCapability, onChangeBusinessCapability, onOpenFinancialFoundation, columnsDivider, showInstructions, legalEntity, businessStage, globalSettings, financialSustainability, financialFoundation } = scope;
 
     return (
 
@@ -120,6 +121,7 @@ export function renderBusinessEngagement(scope: AnswerScope) {
             notTaxRegistered={asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes"}
             globalSettings={globalSettings}
             financialSustainability={financialSustainability}
+            planStartDay={planStartDayOf(financialFoundation)}
             asTiles
             onChange={onChange}
             disabled={disabled}
@@ -131,7 +133,7 @@ export function renderBusinessEngagement(scope: AnswerScope) {
 
 export function renderBusinessCapability(scope: AnswerScope) {
 
-    const { value, onChange, disabled, legalEntityPrefill, businessFoundation, onOpenBusinessFoundation, organisationCurrency, legalEntityFounders, foundersProfile, legalEntity, onChangeLegalEntity, financialFoundation, openingDate, globalSettings, businessEngagement, onOpenBusinessEngagement, onOpenLegalEntity, columnsDivider, showInstructions, financialSustainability } = scope;
+    const { value, onChange, disabled, legalEntityPrefill, businessFoundation, onOpenBusinessFoundation, organisationCurrency, legalEntityFounders, foundersProfile, legalEntity, onChangeLegalEntity, financialFoundation, openingDate, globalSettings, businessEngagement, onOpenBusinessEngagement, onChangeBusinessEngagement, onOpenLegalEntity, columnsDivider, showInstructions, financialSustainability } = scope;
 
     return (
 
@@ -155,6 +157,7 @@ export function renderBusinessCapability(scope: AnswerScope) {
             globalSettings={globalSettings}
             financialSustainability={financialSustainability}
             onOpenEngagement={onOpenBusinessEngagement}
+            onChangeEngagement={onChangeBusinessEngagement}
             onChange={onChange}
             disabled={disabled}
         />
