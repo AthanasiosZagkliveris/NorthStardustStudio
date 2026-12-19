@@ -70,12 +70,11 @@
 
 }
 
-/* A card the channels made (an activity, the channels plan B5): its title's "i" one --info-gap after the name cell, in the name's column, the cell shortened for it
-   (an "i" never lies on a cell). */
+/* A card the channels made (an activity, the channels plan B5): its title's "i" stands inside the end of its name cell, as the number stands inside its start, so the
+   cell keeps its width and every control still ends where it ends; the name's text stops before the "i". */
 .floating-card-body .business-capability-activity-head:has(> .info-note) > :is(.card-name-input, .strategy-name-input) {
 
-    grid-row: 1;
-    width: calc(100% - 1em - var(--info-gap));
+    padding-right: calc(1em + var(--gap-12) + var(--info-gap));
 
 }
 
@@ -85,6 +84,7 @@
     grid-row: 1;
     justify-self: end;
     align-self: center;
+    margin-right: var(--gap-12);
 
 }
 
