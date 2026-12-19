@@ -566,7 +566,9 @@
                     "researcher"
                   ],
                   "setting": [
-                    "mobile"
+                    "online",
+                    "own",
+                    "markets"
                   ],
                   "pay": [
                     "card",
@@ -1614,6 +1616,24 @@
                         "Answer questions about sizes, care and delivery from the contact form"
                       ]
                     }
+                  },
+                  {
+                    "id": "channel-segment-8lu427u5-online-reviews-review-sites",
+                    "category": "Online Reviews",
+                    "name": "Review Sites",
+                    "links": [
+                      ""
+                    ],
+                    "offerings": [
+                      "*"
+                    ],
+                    "stages": [
+                      "discovery",
+                      "evaluation"
+                    ],
+                    "actionIds": {},
+                    "actions": {},
+                    "fromAnswers": true
                   }
                 ],
                 "actions": [
@@ -1872,7 +1892,8 @@
                       "channel-xrenzwzk",
                       "channel-lnstudio1",
                       "segment-8lu427u5-channel",
-                      "channel-lnfair1"
+                      "channel-lnfair1",
+                      "channel-segment-8lu427u5-online-reviews-review-sites"
                     ]
                   },
                   {
@@ -1919,7 +1940,8 @@
                     "channelIds": [
                       "channel-xrenzwzk",
                       "segment-8lu427u5-channel",
-                      "channel-lnstudio1"
+                      "channel-lnstudio1",
+                      "channel-segment-8lu427u5-online-reviews-review-sites"
                     ]
                   },
                   {

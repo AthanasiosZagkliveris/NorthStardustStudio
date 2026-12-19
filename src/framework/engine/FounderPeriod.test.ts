@@ -292,6 +292,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     unchanged. WRITE_GOLDEN=all: written again.
     2026-12-18 21:5x UTC+2, the class's kind removed (owner: "Remove it") and the Min floor reaching the card: Lumen's workshops 5 to 8 (5 covers
     a session's costs), planned on 7: Workshops £48 -> £46, Throws £309 -> £311. WRITE_GOLDEN=all: written again.
+    2026-12-19, the channels plan's questions (owner, 03:32 UTC+2: "start building it"): "Where do your customers buy?" up to three (Lumen online, its studio and
+    the markets; Quillfield online and directly), the Online Reviews subchannel, comparison sites merged into online reviews. No figure moved. WRITE_GOLDEN=1:
+    the words written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

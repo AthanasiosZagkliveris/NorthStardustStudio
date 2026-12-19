@@ -25,8 +25,8 @@ describe("the Profile's starts from the Segment's work answers", () => {
     it("starts E3 at the price for students, and C1 at a smartphone on the road", () => {
         expect(profileShown({}, { work: ["notworking"], work2: ["student"] }, PEOPLE).e3).toEqual(["the-price-or-their-budget"]);
         expect(profileShown({}, { work: ["working"], workenv: ["field"] }, PEOPLE).c1).toEqual(["phone"]);
-        // (Where they shop starts C1 first.)
-        expect(profileShown({}, { work: ["working"], workenv: ["field"], setting: ["desktop"] }, PEOPLE).c1).toEqual(["computer"]);
+        // (Where they buy starts C1 first: online, a smartphone and a laptop (I2, 2026-12-19).)
+        expect(profileShown({}, { work: ["working"], workenv: ["field"], setting: ["online"] }, PEOPLE).c1).toEqual(["phone", "computer"]);
     });
 
     it("orders D1 by the buying role (A5): a user tries it, the decider asks for a quote", () => {

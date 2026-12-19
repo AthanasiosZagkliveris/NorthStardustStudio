@@ -4,7 +4,7 @@ Status: **specification**, written 2026-11-01. Every question of the Segment car
 
 Related: Questions 13 (the Profile's questions, in the same form), Questions 2 (6.3a, the Segment card in the specification), Research 5 (the age terms), Questions 4 (the first version; its section 15 holds the thoughts), `src/framework/engine/choices/SegmentQuestions.ts` (where these words are kept; where the two differ, the latest dated decision wins, `standard.md`, section 3).
 
-The rules that hold for all of them: a radio is one choice, ticks are several (with a limit where stated); an option says its few words, and what is added in brackets or after a colon (an example, a range, an explanation, a platform or brand) is in the "i" of the question; a box has no free-text note; where they buy on a phone ("On a phone") and no way of paying is chosen yet, "Digital wallets" starts ticked, a starting value the App User can change; a question that the answers above settle is **answered for the App User and not shown** (owner, 2026-11-01): the Positioning scale of a business buyer sets the organisation's type and size; a self-employed customer decides alone; a retiree is not working and retired; an end user's age sets the school stage and removes the work and tool questions that do not apply. A question with only one option left is likewise not shown (there is nothing to choose) and its answer is that option; an answer to a question that is no longer asked, or to an option no longer offered, is removed when the next choice is made. Where Identity chose both relationships (or none), there is no Business Data tick (owner, 2026-11-02): a Segment of people has no Business Data and a Segment of businesses has it and no Demographics. Where Positioning chose both B2C and B2B, the first two Segment cards are made for the App User, with no question: the first of people (B2C), the second of businesses (B2B); one "+ Segment" button adds more, and a Segment added after them has one question that opens its first box, "Who is this Segment's customer?" (People (B2C), Businesses (B2B)). The kind is kept as the presence of the Business Data key in the Segment's Description and is asked the business's questions only (a Segment is one group, never both). What Positioning or the answers above have set in a box is said in one small line under its title ("Set for you from Positioning and your answers above: Size: no employees."), so an answer that is not asked is never silent. A radio of 2 to 6 options whose options are short (each of 24 characters or fewer, 90 in all) stands in one row where the whole row fits its column and in one column where it does not, never in a row that wraps; the others stand in one column. The starting values (the work situation from the age group, a wallet from a phone) are said in the "i". Where Identity chose no relationship, the buyer is read from the buyer's category, then from the audience (a business scale is a business buyer, a life stage a person). Choosing an age term starts the work situation with the one that goes with it (a minor or a young adult: Student; an established, peak or mature adult: Employed; a retiree: Retired) where none is chosen; the App User changes it freely. The two columns are of nearly one height: the boxes are shared between them by their length, each column keeping the order of the boxes. The card is laid out as the Positioning card is (two columns with a divider, each question a band, a double rule between boxes). The box titles are in capitals. **The documents word each question as the card does** (owner, 2026-11-16): on a Proxy or Dual-Intent Segment the end user's questions say "your end users" and the buyer's "your buyers" in the Business Plan and the export too (`segmentAnswerLines` with the Segment's context, `segmentWho`).
+The rules that hold for all of them: a radio is one choice, ticks are several (with a limit where stated; every question that makes channels has one, "Choose up to N." in its "i", a name written under Other counting as one, and a saved answer over its limit stays and is listed on the Review: I10, 2026-12-19); an option says its few words, and what is added in brackets or after a colon (an example, a range, an explanation, a platform or brand) is in the "i" of the question; a box has no free-text note; where they buy online ("Online"; "On a phone" until 2026-12-19) and no way of paying is chosen yet, "Digital wallets" starts ticked, a starting value the App User can change; a question that the answers above settle is **answered for the App User and not shown** (owner, 2026-11-01): the Positioning scale of a business buyer sets the organisation's type and size; a self-employed customer decides alone; a retiree is not working and retired; an end user's age sets the school stage and removes the work and tool questions that do not apply. A question with only one option left is likewise not shown (there is nothing to choose) and its answer is that option; an answer to a question that is no longer asked, or to an option no longer offered, is removed when the next choice is made. Where Identity chose both relationships (or none), there is no Business Data tick (owner, 2026-11-02): a Segment of people has no Business Data and a Segment of businesses has it and no Demographics. Where Positioning chose both B2C and B2B, the first two Segment cards are made for the App User, with no question: the first of people (B2C), the second of businesses (B2B); one "+ Segment" button adds more, and a Segment added after them has one question that opens its first box, "Who is this Segment's customer?" (People (B2C), Businesses (B2B)). The kind is kept as the presence of the Business Data key in the Segment's Description and is asked the business's questions only (a Segment is one group, never both). What Positioning or the answers above have set in a box is said in one small line under its title ("Set for you from Positioning and your answers above: Size: no employees."), so an answer that is not asked is never silent. A radio of 2 to 6 options whose options are short (each of 24 characters or fewer, 90 in all) stands in one row where the whole row fits its column and in one column where it does not, never in a row that wraps; the others stand in one column. The starting values (the work situation from the age group, a wallet from Online) are said in the "i". Where Identity chose no relationship, the buyer is read from the buyer's category, then from the audience (a business scale is a business buyer, a life stage a person). Choosing an age term starts the work situation with the one that goes with it (a minor or a young adult: Student; an established, peak or mature adult: Employed; a retiree: Retired) where none is chosen; the App User changes it freely. The two columns are of nearly one height: the boxes are shared between them by their length, each column keeping the order of the boxes. The card is laid out as the Positioning card is (two columns with a divider, each question a band, a double rule between boxes). The box titles are in capitals. **The documents word each question as the card does** (owner, 2026-11-16): on a Proxy or Dual-Intent Segment the end user's questions say "your end users" and the buyer's "your buyers" in the Business Plan and the export too (`segmentAnswerLines` with the Segment's context, `segmentWho`).
 
 
 
@@ -443,16 +443,17 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Comes from:* Nothing.
   - *Read by (built):* The Market document and the export; "Online communities / forums" makes the Profile ask C3 (Questions 13).
   - *Read by (built):* each option its Discover channel (Questions 17); the order of its options (comfort and reach, 2026-11-16). *Not built yet:* the Profile's related platforms first. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
+- **The channels plan (2026-12-19):** Media, reviews & comparison sites → Online Reviews › Review Sites at Discover (I13: one subchannel listing Google and the competitors' review sites that fit, Questions 17); Events / trade shows makes no channel of its own, the Profiles' events (C4) make theirs (I12, owner 2026-12-19 02:00 UTC+2); Feeds, ads & marketplace suggestions also makes each marketplace they buy on (question 7a) a channel at Discover (I12).
 - **Added 2026-11-16 (owner, 16:31):** Partner businesses → Referral & Affiliates › Referral Partner; Affiliate sites / blogs → Affiliate; Other, written in as a numbered list → a channel of the Other category at Discover per name. The "i" adds: Partner businesses: a shop, venue or firm that sends its customers to you. The most ticks stay three.
 
 - **Added 2026-11-16 (owner, 17:38):** Adverts in newspapers, magazines, radio or TV → Box 4, 3a; Flyers or posters → Print & Mail › Flyers / Posters; Letters or catalogues in the post → Print & Mail › Direct Mail; Free samples, tasters or trials → Samples & Trials, one subchannel per Offering's form (a physical item Free Sample, an app or online access Free Trial, a live or in-person session Taster Session / Free Class, otherwise Demo); each named at Discover (Questions 17).
 
 ### 3a. Where do they see adverts?
 
-- **Control:** ticks, as many as apply. **Asked when:** Box 4, 3 is Adverts in newspapers, magazines, radio or TV (owner, 2026-11-16 17:38); its answer goes when that tick goes.
+- **Control:** ticks, up to two (I10, 2026-12-19). **Asked when:** Box 4, 3 is Adverts in newspapers, magazines, radio or TV (owner, 2026-11-16 17:38); its answer goes when that tick goes.
 - **Options:** Newspapers / magazines · Radio · TV · Billboards / outdoor.
   - Journals / trade magazines (for a Postgraduate Segment, and a business Segment whose industry is chosen; owner, 2026-11-17)
-- **The "i" says:** The adverts that reach them: each becomes a channel on Customer Engagement.
+- **The "i" says:** The adverts that reach them: each becomes a channel on Foundation & Engagement. · Choose up to two.
 - **Connections:** *Read by (built):* each tick its Advertising subchannel (Newspaper / Magazine, Radio, TV, Billboard / Outdoor), named, at Discover (Questions 17).
 
 ### 6. How do your customers usually decide to buy?
@@ -504,45 +505,50 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Read by (built):* the Contracts or tenders row of Sales Forecast and Direct Payment › Invoice at Purchase (formal procurement); the time to buy (`monthsToClose`); the relationship types (`autoRelationshipTypes`); the Profiles' A5 and D2 starts (Questions 17). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 - **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Formal procurement for a public body or a large organisation, One person decides for a micro or self-employed one, worked out each time from Box 3, 1 and 2 until answered (Micro then Large: Formal procurement); a saved copy unchanged since was taken out once.
 
-### 7. Where do your customers usually shop?
+### 7. Where do your customers buy?
 
-- **Control:** one choice (a radio).
+- **Control:** ticks, up to three (owner, 2026-12-19 01:38 UTC+2, the channels plan I2: "up to 3"; until then one choice, "Where do your customers usually shop?").
 - **Asked when:** Always.
 - **Options:**
-  - Online, on a phone
-  - Online, on a computer
-  - In a shop
-  - Both online & in shops
+  - Online
+  - Your own shop or studio
+  - Other shops or sellers
+  - Markets, fairs & events
   - On a marketplace, such as Etsy or Amazon
+  - Directly from you (by phone, message, email or in person)
 - **The "i" says:**
-  - Where most of their purchases start and finish. Choose Both online & in shops when they mix the two about equally.
+  - Where most of their purchases happen. The devices they buy on are asked on each Profile.
+  - A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay.
+  - Choose up to three.
+- **Devices are the Profile's** (I2): the phone or computer they buy on is C1 on each Profile (Questions 13); Online starts each Profile's C1 at Smartphone and Laptop or desktop, and Digital wallets on How do you take payments? (question 8).
+- **A saved answer of the old question reads as** (`asSegmentAnswers`): Online, on a phone or on a computer, as Online; In a shop as Your own shop or studio (or Other shops or sellers where the saved shops held only others); Both online & in shops as Online with those; Your own shop or studio saved under question 7b moves here.
 - **Connections:**
   - *Comes from:* Nothing.
-  - *Read by (built):* The Market document and the export; the Profile's C1 (devices) starts from this answer (Questions 13).
-  - *Read by (built):* Customer Engagement's Purchase channels (Website › Online Store, In Person › Studio / Shop, the Marketplace channel; Questions 17).
+  - *Read by (built):* The Market document and the export; the Profile's C1 (devices) starts from Online (Questions 13).
+  - *Read by (built):* Customer Engagement's Purchase channels (Questions 17): Online, Website › Online Store where an Offering is a product (or none is known), else Website › Main Website; Your own shop or studio, In Person › Studio / Shop at Discover, Evaluation, Purchase and Delivery; Markets, fairs & events, the Profiles' market or fair events (C4) or In Person › Market / Pop-up; a marketplace, the Marketplace channel; Directly from you, Purchase on the ways they reach you for help (a call, a text, a messaging app, an email, in person) and on the Main Website or Booking Page where one is suggested. How they pay (question 8) is asked only where they buy from you yourself (`sellsDirectly`).
   - *Read by (not built yet):* the customer journey. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
 ### 7a. Which marketplaces do your customers shop on?
 
-- **Control:** ticks, as many as apply, ending in Other, written in as a numbered list (one name a row).
-- **Asked when:** question 7 is On a marketplace (owner, 2026-11-15 16:26).
+- **Control:** ticks, up to two (I10, 2026-12-19), ending in Other, written in as a numbered list (one name a row); a name written under Other counts as one.
+- **Asked when:** question 7 has On a marketplace (owner, 2026-11-15 16:26).
 - **Options:** Etsy · Amazon · eBay · Not On The High Street · Folksy · Gumroad · Fiverr · Upwork · Other.
-- **The "i" says:** The marketplaces where they find and buy what you sell: each becomes a channel on Customer Engagement, with its fees. · Tick Other to write another.
+- **The "i" says:** The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees. · Tick Other to write another. · Choose up to two. A name written under Other counts as one.
 - **Filtered (owner, 2026-11-17):** by the forms of the Segment's Offerings (O1): a physical item, Etsy, Folksy, Not On The High Street, Amazon, eBay; a digital file, Gumroad and Etsy; a service, Fiverr and Upwork; Other always; every one while no form is known. A marketplace saved before stays.
 - **Connections:** *Read by (built):* each tick, and each name written in, is the Marketplace subchannel of that name at Purchase (Questions 17); its fees are the Channel Fee Table's row for the Legal Entity's country ([Settings](../03-specifications/07-settings/README.md#the-settings-screen)).
 
 ### 7b. Which shops or sellers do they buy from?
 
-- **Control:** ticks, as many as apply (no Other: the kinds are closed).
-- **Asked when:** question 7 is In a shop, or Both online & in shops.
-- **Options:** Your own shop or studio · Shops that stock your products · A space inside another shop · Distributors or wholesalers · Resellers, online or in shops (added 2026-11-16).
-- **The "i" says:** The shops where they buy what you sell: each becomes a channel on Customer Engagement. · A space inside another shop is a concession or shop-in-shop.
-- **Connections:** *Read by (built):* In Person › Studio / Shop; Retail & Wholesale › Retail Stockist (a people Segment) or Wholesale Account (a business Segment), Concession / Shop-in-shop, Distributor, Reseller, at Purchase (Questions 17).
+- **Control:** ticks, up to two (I10, 2026-12-19; no Other: the kinds are closed).
+- **Asked when:** question 7 has Other shops or sellers.
+- **Options:** Shops that stock your products · A space inside another shop · Distributors or wholesalers · Resellers, online or in shops (added 2026-11-16). Your own shop or studio moved to question 7 (I2, 2026-12-19); a saved one reads there.
+- **The "i" says:** The shops where they buy what you sell: each becomes a channel on Foundation & Engagement. · A space inside another shop is a concession or shop-in-shop. · Choose up to two.
+- **Connections:** *Read by (built):* Retail & Wholesale › Retail Stockist (a people Segment) or Wholesale Account (a business Segment), Concession / Shop-in-shop, Distributor, Reseller, at Purchase (Questions 17).
 
 ### 8. How do you take payments?
 
 - **Control:** ticks, as many as apply.
-- **Asked when:** they do not shop on a marketplace (owner, 2026-12-14 09:25 UTC+2: "there is no point to set a segment's payment method, if it is not supported by the marketplace"; the founder chooses the ways their own shop, website or invoices take). "Buy Now, Pay Later or financing" is not offered to Minors; "Invoice or purchase order" is not offered when the buyer is people only.
+- **Asked when:** they buy from you yourself: question 7 is empty or has Online, Your own shop or studio, Markets, fairs & events or Directly from you (I2, 2026-12-19; `sellsDirectly`). Before that: they do not shop on a marketplace (owner, 2026-12-14 09:25 UTC+2: "there is no point to set a segment's payment method, if it is not supported by the marketplace"; the founder chooses the ways their own shop, website or invoices take). "Buy Now, Pay Later or financing" is not offered to Minors; "Invoice or purchase order" is not offered when the buyer is people only.
 - **Options:**
   - Credit / debit card
   - Digital wallets
@@ -556,18 +562,18 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.
   - Cash is still about one payment in ten in the UK (UK Finance, 2024) [PAY-06].
   - Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.
-  - Choosing a phone as where they buy starts Digital wallets here; change it freely.
+  - Choosing Online as where they buy starts Digital wallets here; change it freely.
   - Select all that apply.
 - **Connections:**
   - *Comes from:* This Segment's age (credit and Buy Now, Pay Later not for Minors) and Early Positioning's relationship (invoicing for business).
   - *Read by (built):* The Market document and the export; the Offering's O3, whose options it orders (Invoice or purchase order puts A project or contract first; the settled answer is read, 2026-11-08; Questions 16, O3).
   - *Read by (built):* Customer Engagement's Direct Payment channels (Card, Payment Link, Cash, Invoice, Bank Transfer; Questions 17).
   - *Read by (not built yet):* The Offering's payment plan (instalments, invoicing). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
-- **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Digital wallets while they buy on a phone, until answered; a saved copy unchanged since was taken out once.
-- **Invoice or purchase order starts** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8) where a manager signs off or a formal procurement decides (Who decides to buy, itself possibly a start), beside Digital wallets on a phone; a start, following its source until answered (`segmentAnswerStarts`).
-- **Online, no Cash** (owner, 2026-12-14): where they shop online, on a phone or a computer, Cash is not offered; a saved Cash stays ticked with the usual note until it is unticked.
+- **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Digital wallets while they buy online (on a phone until I2, 2026-12-19), until answered; a saved copy unchanged since was taken out once.
+- **Invoice or purchase order starts** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8) where a manager signs off or a formal procurement decides (Who decides to buy, itself possibly a start), beside Digital wallets online; a start, following its source until answered (`segmentAnswerStarts`).
+- **Online, no Cash** (owner, 2026-12-14; I2, 2026-12-19): where they buy online only (Online, with or without a marketplace), Cash is not offered; a saved Cash stays ticked with the usual note until it is unticked.
 - **On a marketplace, not asked** (owner, 2026-12-14 09:25 UTC+2): the marketplace sets how they pay (each one's ways: Research 1, PAY-07 to PAY-14), so the question and its saved answer leave the Segment there (the settling drops an answer no longer asked).
-- **In a shop, only where it is your own** (2026-12-14, the conflicts found after the payment services question went): where they buy in a shop and the shops they buy from leave out Your own shop or studio (stockists, a concession, distributors or resellers only), those shops take the payment, so the question and its saved answer leave the Segment there. Both online & in shops still asks it, for the online part.
+- **Only where they buy from you yourself** (2026-12-14, the conflicts found after the payment services question went; I2, 2026-12-19): where they buy only in other shops or on a marketplace, those shops or the marketplace take the payment, so the question and its saved answer leave the Segment there. Any of Online, your own shop, markets or directly from you still asks it, for that part.
 - **On a marketplace, no Direct Payment channel** (owner, 2026-12-14, keep Customer Engagement to what the founder uses): the marketplace takes the payment, so how they pay makes no Card, Payment Link, Cash, Bank Transfer or Invoice subchannel there (Questions 17).
 - **A start unticked to none stays none** (owner, 2026-11-18: a start follows its source until edited, and unticking every tick is an edit): the empty answer is saved and read back (`SEGMENT_TICK_STARTS`: How they pay, Who decides to buy), so neither start comes back when its source changes.
 
@@ -588,7 +594,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - Telling friends and family includes private chats, such as WhatsApp. "They keep what they buy to themselves" excludes the other two.
 - **Connections:**
   - *Comes from:* Early Positioning: the relationship (people).
-  - *Read by (built):* The Market document and the export. **Posting publicly** and **telling friends and family** make Customer Referral a channel at Discover (so a Referrals Customer Source, the introductions) and at Support & Follow Up, where the answers make one action each, once: "Ask for a photo or review after each sale", "Invite them to refer a friend" (`withAnswerActions`). **Keeping it to themselves** makes no referral channel, and Discover (Box 4, 3) puts search, reviews and adverts first.
+  - *Read by (built):* The Market document and the export. **Posting publicly** and **telling friends and family** make Customer Referral a channel at Support & Follow Up (at Discover it comes from "Friends, family & colleagues" on where they discover, so the Referrals Customer Source stays; I8, 2026-12-19), where the answers make one action each, once: "Ask for a photo or review after each sale", "Invite them to refer a friend" (`withAnswerActions`). **Keeping it to themselves** makes no referral channel, and Discover (Box 4, 3) puts search, reviews and adverts first.
 - **Asked before where they discover** (built; owner, 2026-11-18 00:46, the review's second batch, 1.6): its answer orders that list (keeping it to themselves puts search, reviews and adverts first). The code stays Box 4, 4. Its "i" matches the three options: telling friends includes private chat apps; keeping it to themselves stands alone.
 
 ## Box 5. Market Size & Industry Outlook

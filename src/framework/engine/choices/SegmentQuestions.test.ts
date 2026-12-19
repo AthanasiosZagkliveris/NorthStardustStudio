@@ -153,16 +153,23 @@ describe("the Segment's questions", () => {
         expect(segmentSettle({ work: ["working"], work2: ["student"], workenv: ["remote"] }, people)).toEqual({ work: ["working"], workenv: ["remote"] });
     });
 
-    it("starts the way of paying from where they buy: Digital wallets on a phone, and leaves a chosen way alone", () => {
+    it("starts the way of paying from where they buy: Digital wallets online, and leaves a chosen way alone", () => {
         const pay = (saved: SegmentAnswers) => ({ ...saved, ...segmentAnswerStarts(saved, saved) }).pay;
-        expect(pay({ setting: ["mobile"] })).toEqual(["wallet"]);
-        expect(pay({ setting: ["desktop"] })).toBeUndefined();
-        expect(pay({ setting: ["mobile"], pay: ["card"] })).toEqual(["card"]);
-        // (It follows where they shop until answered: on a phone, then in a shop, no wallet.)
-        expect(pay({ setting: ["store"] })).toBeUndefined();
+        expect(pay({ setting: ["online"] })).toEqual(["wallet"]);
+        expect(pay({ setting: ["direct"] })).toBeUndefined();
+        expect(pay({ setting: ["online"], pay: ["card"] })).toEqual(["card"]);
+        // (It follows where they buy until answered: online, then in your own shop, no wallet.)
+        expect(pay({ setting: ["own"] })).toBeUndefined();
         // (A wallet copied by the old choice is taken out once, so it follows again; one changed is kept.)
-        expect(withoutCopiedStarts({ setting: ["mobile"], pay: ["wallet"], age: ["minor"], work: ["notworking"], work2: ["student"] })).toEqual({ setting: ["mobile"], age: ["minor"] });
-        expect(withoutCopiedStarts({ setting: ["mobile"], pay: ["card"], age: ["peak"], work: ["notworking"] })).toEqual({ setting: ["mobile"], pay: ["card"], age: ["peak"], work: ["notworking"] });
+        expect(withoutCopiedStarts({ setting: ["online"], pay: ["wallet"], age: ["minor"], work: ["notworking"], work2: ["student"] })).toEqual({ setting: ["online"], age: ["minor"] });
+        expect(withoutCopiedStarts({ setting: ["online"], pay: ["card"], age: ["peak"], work: ["notworking"] })).toEqual({ setting: ["online"], pay: ["card"], age: ["peak"], work: ["notworking"] });
+    });
+
+    it("reads an older saved Where do your customers usually shop? as where they buy (I2, 2026-12-19)", () => {
+        expect(asSegmentAnswers({ setting: ["mobile"] }).setting).toEqual(["online"]);
+        expect(asSegmentAnswers({ setting: ["desktop"] }).setting).toEqual(["online"]);
+        expect(asSegmentAnswers({ setting: ["store"], shops: ["own"] }).setting).toEqual(["own"]);
+        expect(asSegmentAnswers({ setting: ["store"], shops: ["stockists"] }).setting).toEqual(["shops"]);
     });
 
     it("reads an older saved work situation as working or not, and the situation", () => {
@@ -358,14 +365,14 @@ describe("the questions held back while Planning", () => {
 /* WHERE THEY SHOP, NAMED (owner, 2026-11-15 16:08 and 16:26): the marketplaces and the shops follow Where do your customers usually shop?. */
 describe("the follow-ups of Where do your customers usually shop?", () => {
 
-    it("asks Which marketplaces on a marketplace, Which shops in a shop or both, and neither online", () => {
+    it("asks Which marketplaces on a marketplace, Which shops in other shops, and neither online or in your own shop", () => {
         const asked = (setting: string) => ids(segmentQuestionsOf("purchasing", { setting: [setting] }, OPEN));
         expect(asked("marketplace")).toContain("marketplaces");
         expect(asked("marketplace")).not.toContain("shops");
-        expect(asked("store")).toContain("shops");
-        expect(asked("multi")).toContain("shops");
-        expect(asked("mobile")).not.toEqual(expect.arrayContaining(["marketplaces"]));
-        expect(asked("mobile")).not.toContain("shops");
+        expect(asked("shops")).toContain("shops");
+        expect(asked("own")).not.toContain("shops");
+        expect(asked("online")).not.toEqual(expect.arrayContaining(["marketplaces"]));
+        expect(asked("online")).not.toContain("shops");
     });
 
     it("keeps the marketplace written in under Other while Other is ticked, and reads it back as saved", () => {
@@ -374,7 +381,7 @@ describe("the follow-ups of Where do your customers usually shop?", () => {
         expect(asSegmentAnswers(answers)["marketplaces-other"]).toEqual(["Vinted"]);
         expect(segmentSettle({ ...answers, marketplaces: ["etsy"] }, OPEN)["marketplaces-other"]).toBeUndefined();
         // (Another place to shop: the follow-up goes, with its words.)
-        expect(segmentSettle({ ...answers, setting: ["mobile"] }, OPEN).marketplaces).toBeUndefined();
+        expect(segmentSettle({ ...answers, setting: ["online"] }, OPEN).marketplaces).toBeUndefined();
     });
 
 });
@@ -414,7 +421,7 @@ describe("2.8: how they pay, from who decides; no payment service where they buy
     it("starts Invoice or purchase order where a manager signs off or a formal procurement decides", () => {
         expect(segmentAnswerStarts({ authorise: ["executive"] }, { authorise: ["executive"] }).pay).toEqual(["invoicepo"]);
         expect(segmentAnswerStarts({}, { orgtype: ["public"] }).pay).toEqual(["invoicepo"]);
-        expect(segmentAnswerStarts({}, { setting: ["mobile"], authorise: ["procurement"] }).pay).toEqual(["wallet", "invoicepo"]);
+        expect(segmentAnswerStarts({}, { setting: ["online"], authorise: ["procurement"] }).pay).toEqual(["wallet", "invoicepo"]);
         expect(segmentAnswerStarts({ authorise: ["solo"] }, { authorise: ["solo"] }).pay).toBeUndefined();
     });
     it("asks no payment service any more: its fees are an expense card on the sales place (owner, 2026-12-14)", () => {
@@ -428,19 +435,21 @@ describe("how you take payments: your choice, not asked on a marketplace (owner,
 
     it("is not asked where they shop on a marketplace, which sets how they pay", () => {
         expect(segmentQuestionAsked(question("pay"), { setting: ["marketplace"] }, business)).toBe(false);
-        expect(segmentQuestionAsked(question("pay"), { setting: ["store"] }, business)).toBe(true);
+        expect(segmentQuestionAsked(question("pay"), { setting: ["own"] }, business)).toBe(true);
         expect(segmentSettle({ setting: ["marketplace"], pay: ["card"] }, business).pay).toBeUndefined();
     });
-    it("is asked in a shop only where they buy from your own shop", () => {
-        expect(segmentQuestionAsked(question("pay"), { setting: ["store"], shops: ["stockists", "resellers"] }, business)).toBe(false);
-        expect(segmentQuestionAsked(question("pay"), { setting: ["store"], shops: ["own", "stockists"] }, business)).toBe(true);
-        expect(segmentQuestionAsked(question("pay"), { setting: ["multi"], shops: ["stockists"] }, business)).toBe(true);
-        expect(segmentSettle({ setting: ["store"], shops: ["concession"], pay: ["card"] }, business).pay).toBeUndefined();
+    it("is asked only where they buy from you yourself: online, in your own shop, at markets or directly (I2, 2026-12-19)", () => {
+        expect(segmentQuestionAsked(question("pay"), { setting: ["shops"], shops: ["stockists", "resellers"] }, business)).toBe(false);
+        expect(segmentQuestionAsked(question("pay"), { setting: ["shops", "own"], shops: ["stockists"] }, business)).toBe(true);
+        expect(segmentQuestionAsked(question("pay"), { setting: ["shops", "markets"] }, business)).toBe(true);
+        expect(segmentQuestionAsked(question("pay"), { setting: ["direct"] }, business)).toBe(true);
+        expect(segmentSettle({ setting: ["shops"], shops: ["concession"], pay: ["card"] }, business).pay).toBeUndefined();
     });
-    it("offers no Cash online, and every way in a shop", () => {
-        expect(pays({ setting: ["mobile"] })).not.toContain("cash");
-        expect(pays({ setting: ["store"] })).toEqual(["card", "wallet", "cash", "bnpl", "invoicepo", "transfer"]);
-        expect(pays({ setting: ["multi"] })).toContain("cash");
+    it("offers no Cash online only, and every way in your own shop", () => {
+        expect(pays({ setting: ["online"] })).not.toContain("cash");
+        expect(pays({ setting: ["online", "marketplace"] })).not.toContain("cash");
+        expect(pays({ setting: ["own"] })).toEqual(["card", "wallet", "cash", "bnpl", "invoicepo", "transfer"]);
+        expect(pays({ setting: ["online", "own"] })).toContain("cash");
     });
 });
 
@@ -454,18 +463,19 @@ describe("the Segment's Support & Communication", () => {
         expect(SEGMENT_QUESTIONS.filter(entry => entry.box === "support").map(entry => entry.id)).toEqual(["help", "reply", "keep"]);
         expect(segmentQuestionsOf("support", {}, { ...people, stage: "launch" }).map(entry => entry.id)).toEqual(["help", "reply", "keep"]);
     });
-    it("holds back the reply time and keeping in touch while Planning, as O16 and O23 were", () => {
-        expect(segmentQuestionsOf("support", {}, { ...people, stage: "plan" }).map(entry => entry.id)).toEqual(["help"]);
+    it("holds back the reply time while Planning, as O16 was; keeping in touch is asked from the start (I4, 2026-12-19)", () => {
+        expect(segmentQuestionsOf("support", {}, { ...people, stage: "plan" }).map(entry => entry.id)).toEqual(["help", "keep"]);
         expect(segmentSettle({ reply: ["oneday"] }, { ...people, stage: "plan" }).reply).toEqual(["oneday"]);
     });
     it("always offers a phone, texts, messaging apps, email and Other; the rest where the Segment's answers fit them", () => {
         expect(help({}, { ...people, help: reach })).toEqual(["phone", "text", "messaging", "email", "other"]);
-        expect(help({ setting: ["mobile"] }, { ...people, help: { ...reach, social: true } })).toEqual(["phone", "text", "messaging", "email", "social", "livechat", "contact", "faq", "other"]);
+        expect(help({ setting: ["online"] }, { ...people, help: { ...reach, social: true } })).toEqual(["phone", "text", "messaging", "email", "social", "livechat", "contact", "faq", "other"]);
         expect(help({ setting: ["marketplace"] }, { ...people, help: { ...reach, community: true } })).toEqual(["phone", "text", "messaging", "email", "community", "marketplace", "other"]);
         // (A video call for a live online session or a business buyer; in person for a session in person, a collection or a shop.)
         expect(help({}, { ...people, help: { ...reach, video: true } })).toContain("video");
         expect(help({}, { ...people, frame: "business", help: reach })).toContain("video");
-        expect(help({ setting: ["store"] }, { ...people, help: reach })).toContain("inperson");
+        expect(help({ setting: ["own"] }, { ...people, help: reach })).toContain("inperson");
+        expect(help({ setting: ["markets"] }, { ...people, help: reach })).toContain("inperson");
         // (Nothing known yet: every way.)
         expect(help({}, people)).toHaveLength(13);
     });

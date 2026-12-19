@@ -22,7 +22,7 @@ import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUser
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { NUMBER_LIMITS } from "../../fields/numberInput.ts";
 import { type ProfileBox, type ProfilePart, type ProfileQuestion, DUAL_USER, OWN_TASKS_INFO, PROFILE_NOTE_HINTS, profileAgeRange, profileChoose, profileOutcomeLimit, profileRate, profileRatings, profileWho, profileQuestionsOf, profileSettle, profileUserAgeRange, profileUserQuestionsOf, profileUserSettle, profileUserWho, profileUserName, profileOptionsShown, proposedBusinessProfiles, segmentNeedTicks } from "../../../../framework/engine/choices/ProfileQuestions.ts";
-import { type SegmentBox, type SegmentQuestion, SEGMENT_QUESTIONS, writtenInNames, writtenInRows, segmentChoose, segmentOptions, segmentQuestionsOf, segmentRowChoice, segmentSettleSaved } from "../../../../framework/engine/choices/SegmentQuestions.ts";
+import { type SegmentBox, type SegmentQuestion, SEGMENT_QUESTIONS, writtenInNames, writtenInRows, segmentChoose, segmentOptions, segmentQuestionsOf, segmentRowChoice, segmentSettleSaved, ticksUsed } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { DIFFERENTIATIONS, INFO as POSITIONING_INFO, choiceLimit, differentiationOptionsFor, stageLimitLine, userOutcomeOptionsFor, withStageLine } from "../legal/shared.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -336,7 +336,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                         ? (
                             <>
                                 <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={label}>
-                                    <BusinessTicks name={label} disabled={disabled} options={options} chosen={chosen} max={max} onChange={choose} />
+                                    <BusinessTicks name={label} disabled={disabled} options={options} chosen={chosen} max={max} used={question.other ? ticksUsed(segment.questions, question.id) : undefined} onChange={choose} />
                                 </div>
                                 {/* (Other written in, as a Profile's: one name a row of the numbered list; owner, 2026-11-15 16:43.) */}
                                 {question.other && chosen.includes("other") && (
@@ -555,7 +555,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                             ? (
                                 <>
                                     <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={label}>
-                                        <BusinessTicks name={label} disabled={disabled} options={options} chosen={chosen} max={question.max} onChange={choose} />
+                                        <BusinessTicks name={label} disabled={disabled} options={options} chosen={chosen} max={question.max} used={question.other ? ticksUsed(shown, question.id) : undefined} onChange={choose} />
                                     </div>
                                     {/* (Other, written in: one name a row of the numbered list, each its own channel; owner, 2026-11-15 16:43.) */}
                                     {question.other && chosen.includes("other") && (

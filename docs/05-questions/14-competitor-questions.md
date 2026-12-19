@@ -173,6 +173,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Connections:**
   - *Comes from:* the Organisation's country and first activity (Legal Entity, `AnswerLegal.ts`), which order the rows. The order by industry and country rests on directory and vendor lists [FUN-64, FUN-65], not on a survey of how many people use each site; the use of Google and Apple Maps and the 4-star threshold rest on BrightLocal's survey of US consumers [FUN-62], Trustpilot in the UK on Littlechild [FUN-63]. The SBA asks what customers and prospects say about competitors [FUN-50].
   - *Read by (built):* K10 ("Win over their unhappy customers", for a platform rated below 4).
+  - *Read by (built, I13, 2026-12-19):* the Online Reviews › Review Sites card on Customer Engagement lists, after Google, each site ticked here on any of the Segment's Competitors that fits the founder's Offerings and channels, then the names written under Other (`reviewSitesOf`, Questions 17, "The channels plan, Part A").
   - *Read by (not built yet):* the Review.
 - **Starts from K5** (built; owner, 2026-11-18 00:46, the review's second batch, 2.15): a Marketplace channel ticks the Marketplace row, a Facebook subchannel the Facebook row, ticked but never rated, while K6 was never answered (`competitorReviewStarts`). Only rated rows are printed, so a start prints nothing.
 - **Its starts unticked to none stay none** (owner, 2026-11-18: a start follows its source until edited, and unticking every tick is an edit): the empty K6 is kept by the settle step.
