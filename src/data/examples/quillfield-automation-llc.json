@@ -2207,26 +2207,6 @@
                     "kind": "training"
                   }
                 ],
-                "tasks": [
-                  {
-                    "id": "task-jordan-domain",
-                    "name": "Renew the domain name",
-                    "due": "2026-12-20",
-                    "done": true
-                  },
-                  {
-                    "id": "task-jordan-testimonials",
-                    "name": "Ask three past clients for a testimonial",
-                    "due": "2027-01-15",
-                    "done": false
-                  },
-                  {
-                    "id": "task-jordan-accountant",
-                    "name": "Book the accountant's first-quarter check-in",
-                    "due": "2027-03-01",
-                    "done": false
-                  }
-                ],
                 "startDate": "2027-01-01",
                 "extras": {}
               }
@@ -3245,6 +3225,69 @@
                       "founder-q7m2x4ke": "4"
                     },
                     "channelActivity": "A8"
+                  },
+                  {
+                    "id": "activity-task-jordan-domain",
+                    "category": "operational",
+                    "name": "Renew the domain name",
+                    "description": "",
+                    "performerIds": [
+                      "founder-q7m2x4ke"
+                    ],
+                    "responsibleId": "founder-q7m2x4ke",
+                    "completed": true,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2026-12-10",
+                    "endDate": "2026-12-10",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
+                  },
+                  {
+                    "id": "activity-task-jordan-testimonials",
+                    "category": "operational",
+                    "name": "Ask three past clients for a testimonial",
+                    "description": "",
+                    "performerIds": [
+                      "founder-q7m2x4ke"
+                    ],
+                    "responsibleId": "founder-q7m2x4ke",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2027-01-15",
+                    "endDate": "2027-01-15",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
+                  },
+                  {
+                    "id": "activity-task-jordan-accountant",
+                    "category": "operational",
+                    "name": "Book the accountant's first-quarter check-in",
+                    "description": "",
+                    "performerIds": [
+                      "founder-q7m2x4ke"
+                    ],
+                    "responsibleId": "founder-q7m2x4ke",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2027-03-01",
+                    "endDate": "2027-03-01",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
                   }
                 ]
               }

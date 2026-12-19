@@ -2050,26 +2050,6 @@
                     "kind": "holiday"
                   }
                 ],
-                "tasks": [
-                  {
-                    "id": "task-maya-confirmation-2026",
-                    "name": "File the 2026 confirmation statement",
-                    "due": "2026-03-02",
-                    "done": true
-                  },
-                  {
-                    "id": "task-maya-chelsea-2027",
-                    "name": "Book the Handmade Chelsea stand for 2027",
-                    "due": "2027-01-29",
-                    "done": false
-                  },
-                  {
-                    "id": "task-maya-confirmation-2027",
-                    "name": "File the 2027 confirmation statement",
-                    "due": "2027-03-02",
-                    "done": false
-                  }
-                ],
                 "startDate": "2025-04-01",
                 "extras": {}
               },
@@ -2118,20 +2098,6 @@
                     "from": "2028-01-24",
                     "to": "2028-01-28",
                     "kind": "holiday"
-                  }
-                ],
-                "tasks": [
-                  {
-                    "id": "task-oliver-workshop-dates",
-                    "name": "Send the spring workshop dates to the mailing list",
-                    "due": "2027-01-08",
-                    "done": false
-                  },
-                  {
-                    "id": "task-oliver-ico-2027",
-                    "name": "Pay the ICO data protection fee",
-                    "due": "2027-02-17",
-                    "done": false
                   }
                 ],
                 "startDate": "2025-04-01",
@@ -3100,6 +3066,111 @@
                         "on": "last-fri"
                       }
                     }
+                  },
+                  {
+                    "id": "activity-task-maya-confirmation-2026",
+                    "category": "operational",
+                    "name": "File the 2026 confirmation statement",
+                    "description": "",
+                    "performerIds": [
+                      "founder-3aux8uyh"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": true,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2026-03-02",
+                    "endDate": "2026-03-02",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
+                  },
+                  {
+                    "id": "activity-task-maya-chelsea-2027",
+                    "category": "operational",
+                    "name": "Book the Handmade Chelsea stand for 2027",
+                    "description": "",
+                    "performerIds": [
+                      "founder-3aux8uyh"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2027-01-29",
+                    "endDate": "2027-01-29",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
+                  },
+                  {
+                    "id": "activity-task-maya-confirmation-2027",
+                    "category": "operational",
+                    "name": "File the 2027 confirmation statement",
+                    "description": "",
+                    "performerIds": [
+                      "founder-3aux8uyh"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2027-03-02",
+                    "endDate": "2027-03-02",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
+                  },
+                  {
+                    "id": "activity-task-oliver-workshop-dates",
+                    "category": "operational",
+                    "name": "Send the spring workshop dates to the mailing list",
+                    "description": "",
+                    "performerIds": [
+                      "founder-z2jgpf8v"
+                    ],
+                    "responsibleId": "founder-z2jgpf8v",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2027-01-08",
+                    "endDate": "2027-01-08",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
+                  },
+                  {
+                    "id": "activity-task-oliver-ico-2027",
+                    "category": "operational",
+                    "name": "Pay the ICO data protection fee",
+                    "description": "",
+                    "performerIds": [
+                      "founder-z2jgpf8v"
+                    ],
+                    "responsibleId": "founder-z2jgpf8v",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2027-02-17",
+                    "endDate": "2027-02-17",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {}
                   }
                 ]
               }

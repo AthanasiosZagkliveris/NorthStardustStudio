@@ -300,13 +300,15 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     /* Employer on-costs (X3): the gross salaries x the coefficient; and the headcount that key-person or health cover is for. */
     const isPay = (line: CostLine) =>
         (line.id.startsWith("salary-") && !input.drawings) ||
-        (line.place !== undefined && (BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(line.groupId ?? "") && line.frequency === "monthly");
+        (line.place !== undefined && (BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(line.groupId ?? "") && line.frequency === "monthly") ||
+        // (The Taskbook's extra staff hours and holiday hours are pay too: taskbookCosts.)
+        line.id.includes(":taskbook-staff-");
     const salaries = zeros();
     const headcount = zeros();
     counted.filter(isPay).forEach(line => {
         const paid = costSchedule(line, start);
         // (A Staff card's overtime is more of its pay, never another person: holidays 9, Questions 19 s4.20.)
-        const people = line.id.endsWith(":overtime") ? 0 : line.id.startsWith("salary-") ? 1 : Math.max(1, line.quantity ?? 1);
+        const people = line.id.endsWith(":overtime") || line.id.includes(":taskbook-staff-") ? 0 : line.id.startsWith("salary-") ? 1 : Math.max(1, line.quantity ?? 1);
         paid.forEach((amount, index) => {
             salaries[index] += amount;
             headcount[index] += amount > 0 ? people : 0;

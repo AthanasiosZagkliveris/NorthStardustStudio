@@ -6,6 +6,8 @@ import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValu
 import { BUSINESS_EXTRAS, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
 import { founderMonthlySalary, needQuantity } from "../DemandCapacity.ts";
 import { overtimeOf } from "../legal/LegalFigures.ts";
+import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../legal/PublicHolidays.ts";
+import { taskbookCosts } from "./taskbookCosts.ts";
 
 import { survivalMinimum } from "../answers/AnswerLegal.ts";
 import { survivalDay, survivalResult } from "./survivalBudget.ts";
@@ -587,6 +589,34 @@ export function consolidateCosts(
                 extraLines(partner.id, partner.name, "offering-capability", label, partner.extras, partnerExtraKeys(partner.group, connections), partner.cost.currency, "offering", partner.offeringIds, path, partner.offeringShares, partner.cost);
             });
         });
+
+    /* WHAT THE TASKBOOK'S ARRANGING ADDS (taskbookCosts; the organisation planner, section 7): staff hours past their Working Hours, a public holiday worked,
+       a supplier's or a utility's added Hrs. One line a card a month, in the month the hours fall in, filed with the card it is on. */
+    const firstMonth = monthOrdinal(value.planStart);
+    if (firstMonth !== null) {
+        const iso = (ordinal: number, day: number) => String(Math.floor(ordinal / 12)) + "-" + String((ordinal % 12) + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+        const from = iso(firstMonth, 1);
+        const last = new Date(Date.UTC(Math.floor((firstMonth + MODEL_MONTHS) / 12), (firstMonth + MODEL_MONTHS) % 12, 0)).toISOString().slice(0, 10);
+        const place = holidayPlaceOfOrganisation(sources.legalEntity.organisation);
+        const holidays = new Set(place ? publicHolidaysBetween(place.lists, from, last).map(holiday => holiday.date) : []);
+        const paths = new Map<string, string[]>(lines.map(line => [line.id, line.sourcePath]));
+        const origins = new Map<string, Pick<CostLine, "origin" | "sourceLabel">>(lines.map(line => [line.id, { origin: line.origin, sourceLabel: line.sourceLabel }]));
+        taskbookCosts(capability, sources.legalEntity.organisation.country, holidays, from, last).forEach(cost => {
+            const forOffering = cost.offeringIds.length > 0 || capability.offering.resources.some(slot => slot.id === cost.cardId)
+                || capability.offering.professionals.some(partner => partner.id === cost.cardId) || capability.offering.providers.some(partner => partner.id === cost.cardId);
+            const own = origins.get(cost.cardId);
+            read(
+                cost.cardId + ":taskbook-" + cost.kind + ":" + cost.month, cost.name, own?.origin ?? "infrastructure", (own?.sourceLabel ?? "Infrastructure") + " → Taskbook",
+                String(Math.round(cost.amount * 100) / 100), "", "one-time", "", forOffering ? "offering" : "operating", cost.offeringIds, null,
+                { month: cost.month.slice(5, 7), year: cost.month.slice(0, 4) }, paths.get(cost.cardId) ?? []
+            );
+            // (A one-time line is filed under Establishment unless it says otherwise: these are running costs.)
+            const line = lines[lines.length - 1];
+            if (line.group === "establishment" && !value.classified[line.id]?.group) {
+                line.group = "operating";
+            }
+        });
+    }
 
     /* A Technical Support service named by an asset card is bundled into that asset. */
     const bundled = serviceAssetLinks(capability);
