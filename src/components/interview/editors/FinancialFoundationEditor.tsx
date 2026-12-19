@@ -150,7 +150,8 @@ export default function FinancialFoundationEditor({
         asFinancialSustainabilityValue(sustainabilityValue),
         asBusinessEngagementValue(engagementValue).demand,
         foundation,
-        openingDate
+        openingDate,
+        start
     );
 
     // (Kept in the answer too, so that the documents and the Sustainability page read the same month.)

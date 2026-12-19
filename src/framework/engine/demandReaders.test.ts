@@ -71,6 +71,29 @@ describe("Ready from", () => {
     });
 });
 
+describe("the time to buy moves the first sales (P1)", () => {
+    const signed = (o2: string) => ({
+        segments: [{ id: "s", name: "Firms", questions: { authorise: ["executive"] }, profiles: [], offerings: [{ id: "o", name: "Audit", category: "Service", questions: { o2: [o2] } }] }]
+    });
+    const page = { streams: [{ offeringId: "o", start: { month: "", year: "" } }] } as never;
+    const funnel = { o: { ...createDemand(), readyFrom: { month: "6", year: "2027" }, sources: [{ id: "f", type: "funnel", calculate: true, estimate: "", inputs: {}, basis: "", channelId: "" }] } };
+    const start = (o2: string, demand: object, planStart?: { month: string; year: string }) =>
+        (withDemand(page, demand as never, signed(o2), "2027-02-01", planStart) as { streams: { start: { month: string; year: string } }[] }).streams[0].start;
+    it("starts a Sales funnel's sales the shorter time to buy after the plan's first month, where the plan starts with the business", () => {
+        expect(start("now", funnel, { month: "01", year: "2027" })).toEqual({ month: "03", year: "2027" });
+        // (A sooner first contact gives no earlier sales than the opening.)
+        expect(start("now", funnel, { month: "10", year: "2026" })).toEqual({ month: "02", year: "2027" });
+    });
+    it("moves nothing where the plan starts after the opening, the buyers decide at once, or no funnel or tender wins it", () => {
+        expect(start("now", funnel, { month: "05", year: "2027" })).toEqual({ month: "02", year: "2027" });
+        expect(start("now", funnel)).toEqual({ month: "02", year: "2027" });
+        expect(start("now", { o: { ...createDemand(), sources: [{ id: "v", type: "marketplace", calculate: true, estimate: "", inputs: {}, basis: "", channelId: "" }] } }, { month: "01", year: "2027" })).toEqual({ month: "02", year: "2027" });
+    });
+    it("starts an Offering not ready yet the time to buy after its Ready From", () => {
+        expect(start("idea", funnel, { month: "01", year: "2027" })).toEqual({ month: "08", year: "2027" });
+    });
+});
+
 describe("Per from the Offering's answers", () => {
     const units = (questions: Record<string, string[]>) => offeringStartsById(asBusinessFoundationValue({
         segments: [{ id: "s", name: "Makers", questions: {}, profiles: [], offerings: [{ id: "o", name: "Kit", category: "Product", questions }] }]

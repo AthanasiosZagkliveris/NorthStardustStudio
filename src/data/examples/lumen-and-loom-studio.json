@@ -1897,6 +1897,23 @@
                     "byPlace": true
                   },
                   {
+                    "id": "source-lumen-store-recommended",
+                    "type": "recommended",
+                    "calculate": true,
+                    "estimate": "",
+                    "inputs": {
+                      "recommend": "8",
+                      "buy": "25"
+                    },
+                    "basis": "About one buyer in twelve tells a friend or posts the throw, and a quarter of the people they tell buy one, often as a gift.",
+                    "channelId": "",
+                    "fromAnswers": true,
+                    "group": "Recommended by customers",
+                    "channelIds": [
+                      "channel-segment-8lu427u5-referral-affiliates-customer-referral"
+                    ]
+                  },
+                  {
                     "id": "source-lumen-store-repeat",
                     "type": "repeat",
                     "calculate": true,
