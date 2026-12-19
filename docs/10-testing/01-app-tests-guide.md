@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,721 tests in 270 files.**
+**2,731 tests in 272 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,113 | 116 |
-| [Business rules](#business-rules-every-test) | 1,118 | 98 |
+| [Business rules](#business-rules-every-test) | 1,128 | 100 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1985,11 +1985,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### Taskbook.test.tsx (12)
 
 - **the Taskbook** (12)
-  - lists each person's activities, tasks by Due day and leave on one page, the Plan, one card a person
-  - saves a new task on the person, and the Calendar shows it on its Due day
-  - ticks a task Done, and the funnel can leave the done ones out
+  - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
+  - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
+  - keeps the people's tasks as One-off Activity cards on their dates
   - reads the people where their rows always were: the founders' own card values
-  - shows the Opening Hours and each person's activities with their rhythm and start time on the Plan
+  - shows the Opening Hours, folded at first, with the shop-hours law in its "i"
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
   - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn
   - writes each passed day into the Log once, so a later change to the plan never rewrites it
@@ -2000,7 +2000,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-98 files, 1,118 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+100 files, 1,128 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 504 tests)
 
@@ -2867,7 +2867,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (7 files, 31 tests)
+### src/framework/engine/capability/ (8 files, 37 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2914,14 +2914,24 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
 
-#### tasks.test.ts (5)
+#### taskbookPlan.test.ts (9)
 
-- **tasks** (5)
-  - keeps each task's words, Due day and Done tick as saved
-  - starts a new task due today, open
-  - orders the rows by Due, a row with no day last
-  - reads a founder's and a Staff card's tasks, and drops an empty list
-  - lays each task on the Calendar on its Due day, whose and done said, its link the row in the Taskbook
+- **the organisation planner** (9)
+  - stands Daily work on every open day untimed, and keeps Weekly work waiting until arranged
+  - reads a placing saved before the slots as slots, timed
+  - splits a row's Hrs into its Times, spread over the day from its Start
+  - never takes a time twice: the next work starts when the earlier ends, and splits around what is taken
+  - follows the row's choice at closing time
+  - removes the work of a holiday and of leave, moves nothing, and flags due work
+  - lets a later section change earlier work, never the other way round, and says when the work above changed since
+  - gives staff the country's breaks inside the working day
+  - puts the Hrs taken off a row in a row directly below
+
+#### tasks.test.ts (2)
+
+- **tasks** (2)
+  - keeps each saved task's words, Due day and Done tick
+  - makes a founder's and a Staff card's tasks One-off Activity cards, once, and drops the list
 
 #### timelineWindow.test.ts (3)
 
@@ -3328,7 +3338,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (15 files, 193 tests)
+### src/framework/engine/financial/ (16 files, 197 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3622,6 +3632,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts living expenses at each country's own least, turned into a month, and none in Canada
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
+
+#### taskbookCosts.test.ts (4)
+
+- **the Taskbook's costs** (4)
+  - costs nothing with no staff and no added Hrs (both examples)
+  - pays a staff week's hours past the card's Working Hours at the hourly pay
+  - adds nothing for a week within the card's Working Hours
+  - pays a supplier by the hour for the Hrs a change adds, and a partner nothing
 
 ### src/framework/engine/legal/ (10 files, 70 tests)
 
