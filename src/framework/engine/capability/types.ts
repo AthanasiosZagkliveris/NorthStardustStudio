@@ -4,6 +4,7 @@
 import type { DateAwayValue } from "./datesAway.ts";
 import type { TaskValue } from "./tasks.ts";
 import type { OpeningHoursValue } from "./openingHours.ts";
+import type { TaskbookChange } from "./taskbookPlan.ts";
 import type { ActivityPlacementValue, SessionPlacementValue } from "./activityPlacement.ts";
 import { type DeliveryValue, type FounderPeriod } from "../DemandCapacity.ts";
 
@@ -456,6 +457,9 @@ export interface BusinessCapabilityValue {
 
     /** Each session Offering's day in the week and whether its people take it by turn, by Offering id (the Taskbook; activityPlacement.ts). */
     sessions?: Record<string, SessionPlacementValue>;
+
+    /** The Taskbook's changes to work that comes down from an earlier section, or to one date's work (the organisation planner, taskbookPlan.ts). */
+    taskbookChanges?: TaskbookChange[];
 
     /** C-F, by group id (and the Workspace category: its cards are read through `workspacesOf`). */
     resources: Record<string, BusinessResourceSubsectionValue[]>;

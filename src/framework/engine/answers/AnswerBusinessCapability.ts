@@ -6,6 +6,7 @@ import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
 import { asOpeningHours } from "../capability/openingHours.ts";
 import { asPlacements, asSessionPlacements } from "../capability/activityPlacement.ts";
+import { asTaskbookChanges } from "../capability/taskbookPlan.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { asObject, asText, randomId } from "./Readers.ts";
 import { type FounderPeriod, asDeliveryMap, asFounderPeriod, asHoursPeriod } from "../DemandCapacity.ts";
@@ -1424,6 +1425,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         ...(source.openingHours !== undefined && source.openingHours !== null ? { openingHours: asOpeningHours(source.openingHours) } : {}),
         ...(Object.keys(timesByPerson(source.usualStarts)).length > 0 ? { usualStarts: timesByPerson(source.usualStarts) } : {}),
         ...(asSessionPlacements(source.sessions) ? { sessions: asSessionPlacements(source.sessions) } : {}),
+        ...(asTaskbookChanges(source.taskbookChanges) ? { taskbookChanges: asTaskbookChanges(source.taskbookChanges) } : {}),
 
         // (LC1: kept only once saved, so the Legal Entity's Gaps and Cover are read in until then: skillsOf.)
         ...(Array.isArray(source.skillsNeeded) ? { skillsNeeded: [...new Set(source.skillsNeeded.map(asText).filter(Boolean))] } : {}),

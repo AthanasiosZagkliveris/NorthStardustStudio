@@ -13,7 +13,8 @@ import { asObject, asText, randomId } from "../framework/engine/answers/Readers.
 import { asGlobalSettings } from "../framework/engine/GlobalSettings.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../framework/engine/legal/PublicHolidays.ts";
 import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
-import { addDays, dayHours, leaveDays, minutes, placeActivity, placeSessions, timeTheDays, workingDay, type ActivityPlacementValue, type PlacedDay, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
+import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
+import { breakRuleOf, planPerson, type PlanBlock } from "../framework/engine/capability/taskbookPlan.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
 /**
@@ -265,32 +266,41 @@ function placingOf(found: NonNullable<ReturnType<typeof capabilityOf>>, from: st
     };
 }
 
-/** A day of work in the plan: a placed day of an activity or a session, its name and what it is. */
-export interface PlannedDay extends PlacedDay {
+/** A day of work in the plan: a block of an activity or a session, its name and what it is. */
+export interface PlannedDay extends PlanBlock {
     name: string;
     kind: "activity" | "session";
 }
 
+/** The staff of the Organisation, by id: the people whose breaks and extra hours the law sets (the staff rights document). */
+function staffIds(capability: BusinessCapabilityValue): Set<string> {
+    return new Set(staffOf(capability).map(({ slot }) => slot.id));
+}
+
 /**
- * THE PLAN'S DAYS (the Taskbook, T8, T9, R1): every day of every activity and session Offering for each person between two dates, both included, with its start
- * and end; a day on leave or a closed holiday is kept, marked Skipped. The working days follow the Opening Hours and the public holidays of the Organisation's
- * place (Questions 19 s4.16).
+ * THE PLANNER'S BLOCKS (the organisation planner, taskbookPlan.ts): every block of every activity for each person between two dates, both included, in the
+ * section order and fitted after the time taken, with the staff's breaks, the removed and not-placed work and the flags; then the session Offerings. The
+ * working days follow the Opening Hours and the public holidays of the Organisation's place (Questions 19 s4.16).
  */
-export function taskbookPlanDays(organizationId: string, from: string, to: string): PlannedDay[] {
+export function taskbookPlanBlocks(organizationId: string, from: string, to: string): (PlanBlock & { name: string; kind: "activity" | "session" | "break" })[] {
     const found = capabilityOf(organizationId);
     if (!found || from > to) {
         return [];
     }
-    const { capability, session } = found;
+    const { capability, session, organisation } = found;
     const { context, away } = placingOf(found, from, to);
     const activities = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
-    const keyDays = new Set(activities.filter(activity => activity.timing === "routine" && ["monthly", "quarterly", "annually"].includes(activity.frequency)).map(activity => activity.id));
     const names = new Map(activities.map(activity => [activity.id, activity.name.trim() || "Unnamed activity"]));
-    const people = new Set(activities.flatMap(activity => activity.performerIds));
-    const out: PlannedDay[] = [];
-    for (const person of people) {
-        const placed = activities.flatMap(activity => placeActivity(activity, person, from, to, context, away(person)));
-        out.push(...timeTheDays(placed, activities, capability.usualStarts?.[person] ?? "", context, keyDays).map(day => ({ ...day, name: names.get(day.activityId) ?? "", kind: "activity" as const })));
+    const partners = new Set([...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers].map(partner => partner.id));
+    const staff = staffIds(capability);
+    const rule = breakRuleOf(organisation.country);
+    const out: (PlanBlock & { name: string; kind: "activity" | "session" | "break" })[] = [];
+    for (const person of new Set(activities.flatMap(activity => activity.performerIds))) {
+        const blocks = planPerson({
+            personId: person, activities, changes: capability.taskbookChanges ?? [], context, away: away(person),
+            partner: partners.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null
+        }, from, to);
+        out.push(...blocks.map(block => ({ ...block, name: block.isBreak ? "Break" : names.get(block.activityId) ?? "", kind: block.isBreak ? "break" as const : "activity" as const })));
     }
     // (The sessions, from the Opening Date: before it no session is sold.)
     const opening = asGlobalSettings(OrganizationService.getGlobalSettings(organizationId)).openingDate;
@@ -298,10 +308,19 @@ export function taskbookPlanDays(organizationId: string, from: string, to: strin
     for (const offering of sessionOfferings(session, capability)) {
         const placement = capability.sessions?.[offering.id];
         if (placement) {
-            out.push(...placeSessions(offering.id, placement, offering.hours, sessionsFrom, to, context, away).map(day => ({ ...day, name: offering.name, kind: "session" as const })));
+            out.push(...placeSessions(offering.id, placement, offering.hours, sessionsFrom, to, context, away).map(day => ({ ...day, section: "weekly" as const, slotId: "session", name: offering.name, kind: "session" as const })));
         }
     }
     return out.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+}
+
+/**
+ * THE PLAN'S DAYS (the Taskbook, T8, T9, R1): the planner's blocks of work, without the breaks and the work a change removed or that was not placed; a day on
+ * leave or a closed holiday is kept, marked Skipped.
+ */
+export function taskbookPlanDays(organizationId: string, from: string, to: string): PlannedDay[] {
+    return taskbookPlanBlocks(organizationId, from, to)
+        .filter((block): block is PlanBlock & { name: string; kind: "activity" | "session" } => block.kind !== "break" && !block.removed && block.hours > 0);
 }
 
 /** Writes a session Offering's day or turn onto Infrastructure & Capability and saves the Business System. */
