@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import NumberCell from "../../controls/NumberCell.tsx";
 import OptionPicker from "../fields/OptionPicker.tsx";
-import { BusinessEmpty, BusinessField, BusinessTicks } from "./BusinessCardFields.tsx";
+import { BusinessEmpty, BusinessField, BusinessTicks, useMissingFor } from "./BusinessCardFields.tsx";
 import { OFFERING_BASIS_KEY, SHARE_BASES, SHARE_BASIS_HELP, offeringFractions, offeringSharesFor, offeringSharesTotal, shareBasisOf, type ShareWeights } from "../../../framework/engine/answers/AnswerUtils.ts";
 
 /**
@@ -43,11 +43,14 @@ export default function OfferingsField({ current, onNext, name, empty, shares, c
     const fractions = offeringFractions(current, shares, shareWeights);
     const percentOf = (id: string) => Math.round((fractions[id] ?? 0) * 100);
     const left = 100 - total;
+    // AN INCOMPLETE CARD THAT LACKS ITS OFFERINGS (no Offering ticked, or shares short of 100%): the ticks flash red as any lacking cell does (MissingScope;
+    // AI 9 s9, "A floating card lacking an answer says so in the FIELD it lacks ... the ticks of Offerings").
+    const lacks = useMissingFor("Offerings");
     return (
         // (Its section, titled OFFERINGS, is the caller's: a BandSection counts where it stands straight in the card's body (EngagementBands), so the card's helper
         // wraps this field in it (offeringsField). The title band names it; the ticks stand under it with no label of their own.)
         <>
-        <div className="business-foundation-field business-offering-field" role="group" aria-label="Offerings">
+        <div className={"business-foundation-field business-offering-field" + (lacks ? " business-field-missing" : "")} role="group" aria-label="Offerings">
             {/* The user's own split: the percent each carries, totalled first, above the numbers; what is left to share said while it is short. */}
             {split && own && (
                 <p className={"business-capability-total" + (total === 100 ? "" : " business-capability-alarm")}>
