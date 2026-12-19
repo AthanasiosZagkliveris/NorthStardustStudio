@@ -382,11 +382,6 @@ export function foreignFixedFee(row: ChannelFeeRow, organisationCurrency: string
     return (settingNumber(row.fixedFee) ?? 0) > 0 && code !== "" && organisationCurrency.trim() !== "" && code !== organisationCurrency.trim().toUpperCase();
 }
 
-/** What a channel takes of its sales as the totals count it: channelFeeOf, with a fixed fee in another currency left out (foreignFixedFee). */
-export function chargedFeeOf(row: ChannelFeeRow, revenue: number, orders: number, organisationCurrency: string): number {
-    return channelFeeOf(foreignFixedFee(row, organisationCurrency) ? { ...row, fixedFee: "" } : row, revenue, orders);
-}
-
 /** A currency's name in the plural, for a sentence: "US dollars", "euros". */
 function currencyWords(code: string): string {
     let name = code;

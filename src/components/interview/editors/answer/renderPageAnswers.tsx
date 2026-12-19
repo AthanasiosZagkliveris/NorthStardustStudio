@@ -102,7 +102,7 @@ export function renderBusinessFoundation(scope: AnswerScope) {
 
 export function renderBusinessEngagement(scope: AnswerScope) {
 
-    const { value, onChange, disabled, businessFoundation, onOpenBusinessFoundation, organisationCurrency, businessCapability, onOpenBusinessCapability, onChangeBusinessCapability, onOpenFinancialFoundation, columnsDivider, showInstructions, legalEntity, businessStage, globalSettings, financialSustainability, financialFoundation } = scope;
+    const { value, onChange, disabled, businessFoundation, onOpenBusinessFoundation, organisationCurrency, businessCapability, onOpenBusinessCapability, onChangeBusinessCapability, onOpenFinancialFoundation, columnsDivider, showInstructions, legalEntity, businessStage, globalSettings, financialFoundation } = scope;
 
     return (
 
@@ -118,9 +118,7 @@ export function renderBusinessEngagement(scope: AnswerScope) {
             onOpenCapability={onOpenBusinessCapability}
             onOpenFinancialFoundation={onOpenFinancialFoundation}
             currency={organisationCurrency}
-            notTaxRegistered={asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes"}
             globalSettings={globalSettings}
-            financialSustainability={financialSustainability}
             planStartDay={planStartDayOf(financialFoundation)}
             asTiles
             onChange={onChange}

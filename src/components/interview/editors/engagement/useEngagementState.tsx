@@ -1,38 +1,25 @@
 /**
- * THE EDITOR'S STATE: the isolation of one channel, the folds, the reads of the other pages and what is worked out from them.
+ * THE EDITOR'S STATE: the folds, the reads of the other pages and what is worked out from them.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
 import { channelTileId, openChannelCard } from "../../tiles/openChannel.ts";
-import { CSSProperties, FocusEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import GlobalSettingsLink from "../../fields/GlobalSettingsLink.tsx";
-import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
+import { useEffect, useMemo, useState } from "react";
 import { asGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
-import { asFinancialSustainabilityValue } from "../../../../framework/engine/financial/revenueStored.ts";
-import { channelFeeFor } from "../../../../framework/engine/financial/CalculatedLines.ts";
-import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
-
-/** The channel categories that take a fee on a sale: a fee line on their subchannels' cards (Questions 18, section 1.3). */
-import { FEE_CHANNEL_CATEGORIES as FEE_CATEGORIES } from "../../../../framework/engine/channels/ChannelFeeData.ts";
 import { withChannelActivities } from "../../../../framework/engine/channels/channelActivities.ts";
 import CellRemoveButton from "../../../controls/CellRemoveButton.tsx";
-import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessChannelValue, BusinessOfferingRelationshipsValue, BusinessRelationshipInteractionValue, BusinessRelationshipTypeValue, BusinessSegmentEngagementValue, asBusinessEngagementValue, businessFoundationSegments, createBusinessOfferingRelationships, createBusinessRelationshipInteraction, createBusinessRelationshipType, createBusinessSegmentEngagement } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { consumeKey } from "../../fields/consumeKey.ts";
+import { BusinessChannelValue, BusinessOfferingRelationshipsValue, BusinessRelationshipInteractionValue, BusinessRelationshipTypeValue, BusinessSegmentEngagementValue, asBusinessEngagementValue, businessFoundationSegments, createBusinessOfferingRelationships, createBusinessRelationshipInteraction, createBusinessRelationshipType, createBusinessSegmentEngagement } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import NumberedListInput from "../../fields/NumberedListInput.tsx";
 import { jumpTo } from "../../tiles/jumpTo.ts";
 import { rowActions, withChosenAction, withRowLines } from "../../../../framework/engine/channels/ChannelActions.ts";
-import { actionPlacements, actionRows, channelNamesOf, connectionPaint, markTint, sharedColours } from "../../../../framework/engine/ActionOrder.ts";
 import { useChannelColumns } from "../useChannelColumns.ts";
 import { noPhysicalOffering, offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
-import { type CostCard, actionResourceLinks, capabilityCards, costCardName } from "../../../../framework/engine/channels/ChannelResources.ts";
-import { type ActionIsolation, type ActionLit, SharedSymbol } from "../ActionMarkers.tsx";
+import { capabilityCards } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { BusinessEngagementEditorProps, CONTENT_OF_THE_TABLE } from "./shared.tsx";
+import { BusinessEngagementEditorProps } from "./shared.tsx";
 import { dismissedAfter, relationshipTypesOf, withAnswerChannels, withAnswerSources , withAnswerActions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { businessRelationshipInteractions } from "../../../../framework/engine/businessFoundation/engagementPage.ts";
-import { chargedFeeOf, feeTaxFactor, feeTaxNote, foreignFeeNote } from "../../../../framework/engine/GlobalSettings.ts";
-import { offeringChannelRevenue } from "../../../../framework/engine/DemandCapacity.ts";
 
 export function useEngagementState(props: BusinessEngagementEditorProps) {
 
@@ -60,11 +47,7 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
 
     currency = "",
 
-    notTaxRegistered = false,
-
     globalSettings,
-
-    financialSustainability,
 
     asTiles = false,
 
@@ -83,85 +66,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
     const cards = useMemo(() => capabilityCards(capabilityValue), [capabilityValue]);
     // The Journey Stage and Channel columns of the Customer Channel table fit their dropdowns.
     useChannelColumns();
-    /** What pointing at an action or a resource lights (its twins; a resource's actions), and what
-     *  the Customer Channel table isolates (a symbol's click: the others dim). View state: never saved. */
-    const [lit, setLit] = useState<ActionLit>(null);
-    const [isolated, setIsolated] = useState<ActionIsolation>(null);
-    /** The symbol that isolated, to give the keyboard back to when everything is restored. */
-    const isolator = useRef<HTMLElement | null>(null);
-    /** Isolates (or, given null, restores everything). Starting an isolation takes the top of
-     *  that Segment's Customer Channel section (its title row, with the note) to the top of the
-     *  window, under the app header -- smoothly, unless motion is reduced; ending one scrolls nothing. */
-    function toggleIsolation(next: ActionIsolation, symbol?: HTMLElement) {
-        if (symbol) {
-            isolator.current = symbol;
-        }
-        if (next && !isolated) {
-            const head = document.querySelector<HTMLElement>(
-                '[data-anchor~="engagement-section-' + CSS.escape(next.segmentId + "-channels") + '"] > .business-engagement-section-head'
-            );
-            if (head) {
-                const header = document.querySelector<HTMLElement>(".app-header")?.getBoundingClientRect().height ?? 0;
-                // The rows above the window that close would move the page under the scroll (scroll
-                // anchoring): off while it settles, so the scroll lands where it was aimed.
-                const root = document.documentElement;
-                root.style.overflowAnchor = "none";
-                window.setTimeout(() => { root.style.overflowAnchor = ""; }, 900);
-                window.scrollTo({
-                    top: Math.max(0, head.getBoundingClientRect().top + window.scrollY - header),
-                    left: 0,
-                    behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-                });
-            }
-        }
-        setIsolated(next);
-    }
-    /** Restores everything (Escape, the title row's note) and puts the keyboard back on the symbol. */
-    function clearIsolation() {
-        setIsolated(null);
-        const symbol = isolator.current;
-        window.setTimeout(() => {
-            if (symbol?.isConnected) {
-                // The keyboard goes back to the symbol; the page does not move to it.
-                symbol.focus({ preventScroll: true });
-            }
-        }, 0);
-    }
-    useEffect(() => {
-        if (!isolated) {
-            return;
-        }
-        const clear = (event: globalThis.KeyboardEvent) => {
-            if (event.key === "Escape" && !event.defaultPrevented) {
-                // Escape is Back for the page (consumeKey): this press only restores the rows.
-                consumeKey(event);
-                clearIsolation();
-            }
-        };
-        document.addEventListener("keydown", clear);
-        // A click on EMPTY SPACE -- the page's background, a table's blank area, anywhere that is not a
-        // control or a cell's content -- restores everything too. It must also have PRESSED on empty
-        // space, so a drag that began in a text and ended outside it is not a click on empty space.
-        let pressedOnEmpty = false;
-        const emptySpace = (target: EventTarget | null) => target instanceof Element && target.closest(CONTENT_OF_THE_TABLE) === null;
-        const press = (event: MouseEvent) => {
-            pressedOnEmpty = event.button === 0 && emptySpace(event.target);
-        };
-        const click = (event: MouseEvent) => {
-            if (pressedOnEmpty && !event.defaultPrevented && emptySpace(event.target)) {
-                pressedOnEmpty = false;
-                clearIsolation();
-            }
-        };
-        document.addEventListener("mousedown", press, true);
-        document.addEventListener("click", click);
-        return () => {
-            document.removeEventListener("keydown", clear);
-            document.removeEventListener("mousedown", press, true);
-            document.removeEventListener("click", click);
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isolated]);
     /** The id of the tile of one channel (the group of subchannels of a category), for opening it. */
     /** Goes to an action's first line in the table, and puts the caret in it. */
     function openAction(segmentId: string, actionId: string) {
@@ -302,39 +206,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
     function toggle(key: string) {
         setCollapsed(current => toggledIn(current, key));
     }
-    /** The Customer Channel table is isolating something of this Segment. */
-    function isolatingSegment(segmentId: string): boolean {
-        return isolated !== null && isolated.segmentId === segmentId;
-    }
-    /** Whether an action is part of what is isolated (everything is, while nothing is). */
-    function isRelated(segmentId: string, actionId: string): boolean {
-        if (!isolated || isolated.segmentId !== segmentId) {
-            return true;
-        }
-        if (isolated.kind === "action") {
-            return isolated.actionId === actionId;
-        }
-        return actionResourceLinks(engagement, segmentId, actionId, cards)
-            .some(entry => isolated.resourceIds.includes(entry.link.resourceId));
-    }
-    /** The note's names: the channels that hold the shared action, or the isolated resources, each once. */
-    function isolationNames(): string[] {
-        if (!isolated) {
-            return [];
-        }
-        if (isolated.kind === "action") {
-            const answers = segmentOf(isolated.segmentId);
-            return channelNamesOf(answers, actionPlacements(answers), isolated.actionId);
-        }
-        return [...new Set(isolated.resourceIds
-            .flatMap(id => cards.filter(card => card.id === id))
-            .map(card => costCardName(card)))];
-    }
-    /** The stages of a channel that hold an isolated action. */
-    function relatedStages(answers: BusinessSegmentEngagementValue, segmentId: string, channel: BusinessChannelValue): string[] {
-        return channel.stages.filter(stage => rowActions(answers, channel.id, stage).ids
-            .some(actionId => isRelated(segmentId, actionId)));
-    }
     function updateSegment(
         segmentId: string,
         patch: Partial<BusinessSegmentEngagementValue>
@@ -378,9 +249,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
     ) {
         const row = rowActions(answers, channelId, stageId);
         const items = row.texts.length > 0 ? row.texts : [""];
-        // The table read down: each line's total order number, the shared actions' and the resources' colours.
-        const placements = actionPlacements(answers);
-        const sharedColour = sharedColours(placements);
         const others = answers.actions.filter(action => !row.ids.includes(action.id) && action.text.trim().length > 0);
         const write = (next: BusinessSegmentEngagementValue) =>
             updateSegment(segmentId, { channels: next.channels, actions: next.actions });
@@ -389,8 +257,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
                 label={label}
                 items={items}
                 lineIds={row.ids}
-                /* Isolating: Enter opens no new line (nothing is created); a line's text stays editable. */
-                maxItems={isolatingSegment(segmentId) ? items.length : undefined}
                 disabled={disabled}
                 /* Another action of the Segment's, chosen as it is typed, is shared here: that very action. (No "#12" tags or references any more: the
                    actions are numbered once, 1, 2, 3 within their stage; the channels plan, C4.) */
@@ -406,50 +272,9 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
                 rowProps={(line) => {
                     const id = row.ids[line];
                     const classes: string[] = ["is-action-line"];
-                    // Isolating: the lines that are not part of it collapse away.
-                    if (isolatingSegment(segmentId)) {
-                        if (!id || !isRelated(segmentId, id)) {
-                            classes.push("is-collapsed");
-                        } else if (row.ids.slice(0, line).length > 0) {
-                            // The first line left standing has no hairline above it (the box's border is there).
-                            if (row.ids.slice(0, line).every(earlier => !isRelated(segmentId, earlier))) {
-                                classes.push("is-first-shown");
-                            }
-                        }
-                    }
-                    if (!id) {
-                        return { className: classes.join(" ") };
-                    }
-                    const sharedAt = sharedColour.get(id);
-                    // The connection line: a shared action's colour down its right edge. (No resource's colour any more: a channel holds no expenses; the
-                    // channels plan, C1.)
-                    const style: Record<string, string> = {};
-                    if (sharedAt !== undefined) {
-                        const paint = connectionPaint("shared", [sharedAt]);
-                        classes.push("has-line-right");
-                        style["--line-right"] = paint.image;
-                        style["--line-right-size"] = paint.size;
-                        style["--line-right-position"] = paint.position;
-                    }
-                    if (lit?.kind === "action" && lit.id === id) {
-                        classes.push("is-lit", markTint("shared", sharedAt ?? 0));
-                    }
                     return {
                         className: classes.join(" "),
-                        style: style as CSSProperties,
-                        "data-action-id": id,
-                        ...(sharedAt !== undefined
-                            ? {
-                                onMouseEnter: () => setLit({ kind: "action", id }),
-                                onMouseLeave: () => setLit(null),
-                                onFocus: () => setLit({ kind: "action", id }),
-                                onBlur: (event: FocusEvent<HTMLDivElement>) => {
-                                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                                        setLit(null);
-                                    }
-                                }
-                            }
-                            : {})
+                        ...(id ? { "data-action-id": id } : {})
                     };
                 }}
                 lineEnd={(line) => {
@@ -457,24 +282,9 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
                     if (!id) {
                         return null;
                     }
-                    const rowsHolding = actionRows(placements, id).length;
-                    const sharedAt = sharedColour.get(id);
-                    const sharedPressed = isolated?.kind === "action" && isolated.actionId === id;
+                    // (No shared mark and no connection line: an action is one line of words and its x; owner, 2026-12-19 11:47 UTC+2.)
                     return (
                         <>
-                            {sharedAt !== undefined && (
-                                <span className="action-marks">
-                                    <SharedSymbol
-                                        places={rowsHolding}
-                                        colour={sharedAt}
-                                        pressed={sharedPressed}
-                                        onToggle={(symbol) => toggleIsolation(
-                                            sharedPressed ? null : { kind: "action", segmentId, actionId: id },
-                                            symbol
-                                        )}
-                                    />
-                                </span>
-                            )}
                             {/* (The in-cell x, frameless, inside the line at its right end: owner, 2026-11-14 12:38.) */}
                             <CellRemoveButton
                                 aria-label={"Remove action " + (line + 1) + " from " + label}
@@ -667,75 +477,10 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
 
     }
 
-    /*
-        THE FEES A SUBCHANNEL PAYS (Questions 18, section 1.4; owner, 2026-11-14 12:00: "For the proposed changes (Fees, Demand recheck) check the best solution and apply
-        them"): on a Direct Payment, Website or Marketplace subchannel's card, read only, the row of the Global Settings' Channel Fee Table its name -- or one of its
-        expense cards' names -- takes, the date it was checked, and what it takes from one sale of each Offering it serves; the Global Settings stay the one place
-        to change it.
-    */
-    const feeTable = useMemo(() => asGlobalSettings(globalSettings).channelFees, [globalSettings]);
     // (The Opening Date (Global Settings): Ready From starts at its month; 2.5, the second batch of the review.)
     const openingDate = asGlobalSettings(globalSettings).openingDate;
-    const streams = useMemo(() => asFinancialSustainabilityValue(financialSustainability).streams, [financialSustainability]);
-    // (Each Offering's revenue a month through each subchannel: which Offerings a subchannel's Fees line speaks of.)
-    const channelRevenue = useMemo(() => offeringChannelRevenue(engagement.demand, streams, engagement.segments.flatMap(segment => segment.channels)), [engagement, streams]);
-    function feeBand(channel: BusinessChannelValue, offerings: readonly { id: string; name: string }[]): ReactNode {
-        if (!FEE_CATEGORIES.includes(channel.category.trim())) {
-            return null;
-        }
-        const cardNames = engagement.channelResources
-            .filter(link => link.channelId === channel.id)
-            .map(link => cards.find(card => card.id === link.resourceId))
-            .filter((card): card is CostCard => card !== undefined)
-            .map(card => costCardName(card));
-        const found = channelFeeFor([channel.name, ...cardNames], feeTable, identity?.country ?? "");
-        const money = (amount: number) => moneyText(String(Math.round(amount * 100) / 100), currency);
-        const served = channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) ? offerings : offerings.filter(offering => channel.offerings.includes(offering.id));
-        // (An Offering that sells nothing through this subchannel has no line, where a Customer Source names the subchannel: owner, 2026-11-16.)
-        const placeKey = channel.category.trim() + "\u0001" + channel.name.trim();
-        const named = Object.values(channelRevenue).some(byPlace => (byPlace[placeKey] ?? 0) > 0);
-        const selling = named ? served.filter(offering => (channelRevenue[offering.id]?.[placeKey] ?? 0) > 0) : served;
-        const sales = found ? selling.flatMap(offering => {
-            const stream = streams.find(entry => entry.offeringId === offering.id);
-            const price = Number.parseFloat(stream?.price ?? "");
-            const items = Number.parseFloat(stream?.itemsPerOrder ?? "") || 1;
-            return Number.isFinite(price) && price > 0 ? [{ name: offering.name.trim() || "Offering", sale: price * items }] : [];
-        }) : [];
-        const rate = found ? [
-            (found.row.commission || "0") + "%",
-            // (The fixed fee in the row's own currency: Gumroad's is in US dollars wherever it sells.)
-            ...(Number.parseFloat(found.row.fixedFee) > 0 ? [moneyText(found.row.fixedFee, found.row.currency || currency) + " an order"] : []),
-            ...(Number.parseFloat(found.row.chargeback) > 0 ? [found.row.chargeback + "% for chargebacks"] : [])
-        ].join(" + ") : "";
-        // (FOLDED AT FIRST, under a fold arrow as a card's Links are (owner, 2026-11-14 17:44: "In the Channels & Journey, fee's section, add a folded arrow"): the
-        // page's folds start open, so this one's key is held the other way round.)
-        const feeFold = "fees:" + channel.id;
-        const feesOpen = !folds.isOpen(feeFold);
-        // (THE SHARED FOLD of a card's Links and Responsibilities: the arrow, the label -- Fees, the link to the Global Settings' Channel Fee Table, landing on the
-        // row it reads (owner, 2026-11-14 13:54) --, the lines under it at the Links' gaps, each whole; owner, 2026-11-14 18:11: "The Fees too".)
-        // (The fee as the totals charge it: commission and chargebacks on the sale, the fixed fee per order; a fixed fee in another currency left out, and said so.)
-        const foreign = found ? foreignFeeNote(found.row, currency) : null;
-        // (The VAT or GST a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
-        const tax = found ? feeTaxNote(found.row, notTaxRegistered) : null;
-        // (FEES ONCE (B2, approved 2026-12-15): where an expense card of the subchannel is the fee -- it already reads "1.69% of revenue" --, the fold gives only
-        // what it takes from one sale, never the rate a second time.)
-        const feeCard = Boolean(found) && cardNames.length > 0 && channelFeeFor(cardNames, feeTable, identity?.country ?? "")?.row.id === found?.row.id;
-        const lines = found
-            ? [...(feeCard ? [] : [rate + " (" + found.row.channel + ")", ...(found.row.note.trim() ? [found.row.note.trim()] : [])]), ...(foreign ? [foreign] : []), ...(tax ? [tax] : []), ...sales.map(sale => "On a " + money(sale.sale) + " " + sale.name + " sale: about " + money(chargedFeeOf(found.row, sale.sale, 1, currency) * feeTaxFactor(found.row, notTaxRegistered)))]
-            : ["No fee is set for " + (channel.name.trim() || "this subchannel") + " yet: add its row to the Channel Fee Table."];
-        return (
-            <FoldList
-                className="business-channel-fees"
-                label={<GlobalSettingsLink className="business-channel-fee-link" land={found ? "channel-fee-" + found.row.id : "channel-fees"}>Fees</GlobalSettingsLink>}
-                name={"Fees of " + (channel.name.trim() || "this subchannel")}
-                open={feesOpen}
-                onToggle={() => folds.toggle(feeFold)}
-            >
-                {lines.map((line, at) => <FoldListLine key={at} wrap>{line}</FoldListLine>)}
-            </FoldList>
-        );
-    }
+    // (No Fees fold on a subchannel's card: the fee is the fee card's on Infrastructure & Capability, read from the Channel Fee Table; owner, 2026-12-19 11:46 UTC+2.)
 
-    return { feeBand, identity, openingDate, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, clearIsolation, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, isolated, isolatingSegment, isolationNames, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, relatedStages, segmentOf, segments, setLit, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
+    return { identity, openingDate, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, segmentOf, segments, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
 
 }

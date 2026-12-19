@@ -208,7 +208,9 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
      * in the category they belong to; the cards in the channel's colour; the channels each card is under, by name (channelInventory.ts, shared with Customer
      * Engagement's Inventory).
      */
-    const { cardIds: channelCardIds, toneIds: channelToneIds, names: channelNamesById } = channelCards(engagementValue, capability);
+    const { cardIds: channelCardIds, toneIds: channelCostToneIds, names: channelNamesById } = channelCards(engagementValue, capability);
+    /** (The activity cards the channels made are in the channel's colour too, as a card a channel made always is: Infrastructure & Capability s4, "Channel-made cards"; owner, 2026-12-19 11:46 UTC+2.) */
+    const channelToneIds: ReadonlySet<string> = new Set([...channelCostToneIds, ...[...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].filter(activity => channelActivityById(activity.channelActivity)).map(activity => activity.id)]);
     /** The Organisation's Offerings (Page 1), in its order: the Inventory's Offerings list and its channel expenses' Offerings. */
     const foundationOfferings = businessFoundationSegments(foundation).flatMap(segment => segment.offerings);
     // (A DELETED OFFERING TAKES ITS SHARE WITH IT: the cards keep the Offerings Page 1 still has; written once, when one is gone.)

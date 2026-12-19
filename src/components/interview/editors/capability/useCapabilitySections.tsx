@@ -20,6 +20,7 @@ import SectionView, { CATEGORY_TILE_MIN_CARDS, SubcategoryBox, SubcategoryBoxes,
 import InfoNote, { InfoPoint } from "../../fields/InfoNote.tsx";
 import { floorRows, tileLines, tileMarks } from "../../tiles/capabilityFloor.ts";
 import CardNameInput from "../../cards/CardNameInput.tsx";
+import NameCell from "../../cards/NameCell.tsx";
 import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
@@ -452,6 +453,19 @@ export function useCapabilitySections(earlier: Earlier) {
                             {activity.name.trim() || "Unnamed activity"}
                         </TextLink>
                     )
+                    : channelInfo
+                    ? (
+                        /* Made by the channels: its name is the channels' own, shown and not typed (as every card a channel makes: Infrastructure &
+                           Capability s4, "Channel-made cards"; owner, 2026-12-19 11:46 UTC+2), its "i" glued to the last word. */
+                        <NameCell
+                            editing={false}
+                            value={activity.name}
+                            ariaLabel={"Activity " + number + " name"}
+                            placeholder="Activity name"
+                            empty={"Activity " + number}
+                            info={<InfoNote label={activity.name.trim() || "Activity " + number} points={channelInfo.title} fullList />}
+                        />
+                    )
                     : (
                         <CardNameInput
                             ariaLabel={"Activity " + number + " name"}
@@ -461,7 +475,6 @@ export function useCapabilitySections(earlier: Earlier) {
                             onChange={(name) => onActivity({ name })}
                         />
                     )}
-                    {channelInfo && <InfoNote label={activity.name.trim() || "Activity " + number} points={channelInfo.title} fullList />}
                 </>}
                 actions={<>
                     {!madeFrom && (

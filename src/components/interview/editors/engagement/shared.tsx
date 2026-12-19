@@ -59,14 +59,8 @@ export interface BusinessEngagementEditorProps {
     /** The organisation's currency, for what a channel's resources cost. */
     currency?: string;
 
-    /** Whether the Legal Entity is not registered for VAT or GST: a marketplace's fee then carries the tax it adds (feeTaxFactor). */
-    notTaxRegistered?: boolean;
-
-    /** The Global Settings: their Channel Fee Table, read (never written) by the Fees line of a paying subchannel's card (Questions 18, section 1.4). */
+    /** The Global Settings: the Opening Date the activity cards the channels make start on (withChannelActivities). */
     globalSettings?: unknown;
-
-    /** Page 4's revenue streams: an Offering's price, for the fee on one sale. */
-    financialSustainability?: unknown;
 
     /** The first day of the plan (an ISO date, "" until given): what the marketing activity cards the channels make start with (withChannelActivities). */
     planStartDay?: string;
@@ -91,19 +85,6 @@ export interface BusinessEngagementEditorProps {
  * Segment, drawn in that Segment's own colour -- the same card, on
  * the next page, continuing the same work.
  */
-/**
- * What is NOT empty space while the Customer Channel table isolates something
- * (a click on it keeps the isolation): any control, a field, a line of an
- * action list (its number, text and symbols), a resource card or chip, a
- * floating list, tooltip or note, and a label.
- */
-export const CONTENT_OF_THE_TABLE = [
-    "button", "a", "input", "textarea", "select", "label", "summary",
-    "[role='button']", "[role='option']", "[role='listbox']", "[role='tooltip']", "[role='dialog']", "[role='status']", "[role='alert']",
-    "[contenteditable='true']",
-    ".numbered-list-row", ".business-channel-resource", ".notepad-chip", ".option-picker", ".app-tooltip", ".info-note"
-].join(", ");
-
 /** What the Sales Forecast block is for, and where its result goes: its title's "i". */
 export const DEMAND_BLOCK_HELP: InfoPoint[] = [
     "Where this Offering\u2019s customers come from, and so how many sales to expect. One source with a figure is enough; add more, or calculate them, as the business develops.",

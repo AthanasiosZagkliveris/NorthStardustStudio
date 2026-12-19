@@ -95,7 +95,7 @@ export function orderIn(placements: readonly ActionPlacement[], actionId: string
 }
 
 /** The rows (channel at a stage) that hold an action. */
-export function actionRows(placements: readonly ActionPlacement[], actionId: string): ActionPlacement[] {
+function actionRows(placements: readonly ActionPlacement[], actionId: string): ActionPlacement[] {
     const seen = new Set<string>();
     return placements.filter(entry => {
         const key = entry.channelId + "|" + entry.stage;
@@ -180,22 +180,3 @@ export function resourceColours(engagement: BusinessEngagementValue, segmentId: 
     return new Map(ids.map((id, index) => [id, index]));
 }
 
-/** The names of the channels that hold an action, each once, in table order. */
-export function channelNamesOf(
-    segment: BusinessSegmentEngagementValue,
-    placements: readonly ActionPlacement[],
-    actionId: string
-): string[] {
-    const names: string[] = [];
-    for (const placement of placements) {
-        if (placement.actionId !== actionId) {
-            continue;
-        }
-        const channel = segment.channels.find(candidate => candidate.id === placement.channelId);
-        const name = channel?.name.trim() || "Unnamed channel";
-        if (!names.includes(name)) {
-            names.push(name);
-        }
-    }
-    return names;
-}

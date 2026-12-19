@@ -1,4 +1,4 @@
-import { FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import TextField from "../../controls/TextField.tsx";
 import { consumeKey } from "./consumeKey.ts";
@@ -178,13 +178,6 @@ interface NumberedListInputProps {
     rowProps?: (index: number) => HTMLAttributes<HTMLDivElement> & { [mark: `data-${string}`]: string | undefined };
 
     /**
-     * A small muted note UNDER a line's number, at the bottom of the
-     * line however many lines its text runs to (the Customer Channel's
-     * total action order number, "#12"). Omitted, a line is its number.
-     */
-    lineOrder?: (index: number) => ReactNode;
-
-    /**
      * Entries already recorded elsewhere that this list could
      * reasonably repeat -- offered as you type, matched on what
      * has been typed so far.
@@ -274,7 +267,6 @@ export default function NumberedListInput({
 
     rowProps,
 
-    lineOrder,
 
     suggestions = [],
 
@@ -364,82 +356,7 @@ export default function NumberedListInput({
 
     }
 
-    /* WHERE AN ACTION LINE'S SYMBOLS STAND (ActionMarkers.tsx), set on
-       the row as data-marks and drawn by numbered-list.css: one symbol
-       under the x; two side by side under it; two stacked under it when
-       the text runs to three lines or more; or, when the text is one line
-       and both fit beside the x, level with it. The aim is a cell no
-       taller, and a text no narrower, than the text itself asks for.
-       Decided from the text's measured width and height, which do not
-       depend on where the symbols stand, so the choice cannot flip back
-       and forth. */
-    const rows = useRef<(HTMLDivElement | null)[]>([]);
-    const measure = useRef<CanvasRenderingContext2D | null>(null);
-
-    const arrange = useCallback(() => {
-        for (const row of rows.current) {
-            if (!row || !row.classList.contains("is-action-line")) {
-                continue;
-            }
-            const marks = row.querySelectorAll(".action-symbol").length;
-            const field = row.querySelector<HTMLTextAreaElement>("textarea");
-            let shape = marks === 0 ? "none" : marks === 1 ? "under" : "pair";
-            if (marks === 2 && field && field.clientWidth > 0) {
-                const style = getComputedStyle(field);
-                const number = row.querySelector<HTMLElement>(".numbered-list-number");
-                const end = row.querySelector<HTMLElement>(".numbered-list-line-end");
-                const lineHeight = parseFloat(style.lineHeight) || 27;
-                // Its height as the text alone asks for it, at the width two symbols under the x leave it
-                // (whatever the line is drawn at now, so the choice cannot flip back and forth).
-                const height = field.style.height;
-                const least = field.style.minHeight;
-                const padding = field.style.paddingRight;
-                field.style.height = "auto";
-                field.style.minHeight = "0";
-                field.style.paddingRight = "26px";
-                const lines = Math.round((field.scrollHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) / lineHeight);
-                field.style.height = height;
-                field.style.minHeight = least;
-                field.style.paddingRight = padding;
-                if (!measure.current) {
-                    measure.current = document.createElement("canvas").getContext("2d");
-                }
-                const context = measure.current;
-                let fitsBeside = false;
-                if (context && !/\n/.test(field.value)) {
-                    context.font = style.fontStyle + " " + style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
-                    const wanted = context.measureText(field.value).width;
-                    // The text's room with both symbols beside the x: the row less its number, its end column, the symbols and the text's own padding.
-                    const room = row.clientWidth - (number?.offsetWidth ?? 0) - (end?.offsetWidth ?? 0) - 48
-                        - parseFloat(style.paddingLeft) - 10;
-                    fitsBeside = wanted + 4 <= room;
-                }
-                shape = fitsBeside ? "beside" : lines >= 3 ? "stack" : "pair";
-            }
-            if (row.dataset.marks !== shape) {
-                row.dataset.marks = shape;
-                // The text's width changed with it (padding, not size): its height is fitted again.
-                const field = row.querySelector<HTMLTextAreaElement>("textarea");
-                if (field) {
-                    field.style.height = "auto";
-                    field.style.height = `${field.scrollHeight}px`;
-                }
-            }
-        }
-    }, []);
-
-    useLayoutEffect(arrange);
-
     const listRef = useRef<HTMLDivElement | null>(null);
-    useEffect(() => {
-        const list = listRef.current;
-        if (!list || typeof ResizeObserver === "undefined") {
-            return;
-        }
-        const observer = new ResizeObserver(() => arrange());
-        observer.observe(list);
-        return () => observer.disconnect();
-    }, [arrange]);
 
     // Which line to put the caret in after the next render -- Enter
     // opens the line below and moves to it, which only works once
@@ -598,7 +515,6 @@ export default function NumberedListInput({
 
                     <div
                         key={index}
-                        ref={(element) => { rows.current[index] = element; }}
                         {...extra}
                         className={`numbered-list-row ${row.className}` + (extra.className ? " " + extra.className : "")}
                         draggable={row.draggable}
@@ -609,14 +525,7 @@ export default function NumberedListInput({
                     >
 
                         <span className="numbered-list-number" {...drag.handleProps}>
-                            {lineOrder?.(index)
-                                ? (
-                                    <>
-                                        <span>{index + 1}.</span>
-                                        <span className="numbered-list-order">{lineOrder(index)}</span>
-                                    </>
-                                )
-                                : <>{index + 1}.</>}
+                            {index + 1}.
                         </span>
 
                         <ListLine

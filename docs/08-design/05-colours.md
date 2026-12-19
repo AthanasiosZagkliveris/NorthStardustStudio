@@ -293,7 +293,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-short-ink` | Text | #732406 | #f6bc9d | #75201a | 1 | 6 |
 | `--text-soft` | Text | #303339 | #d9dbdd | #494135 | 3 |  |
 | `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 17 | 5, 6 |
-| `--text-subtle` | Text | #5f6672 | #acafb5 | #75614e | 29 | 5, 6 |
+| `--text-subtle` | Text | #5f6672 | #acafb5 | #75614e | 28 | 5, 6 |
 | `--text-totals-ok` | Text | #0f662f | #76c788 | #2a633a | 1 |  |
 | `--text-warn` | Text | #732406 | #f6bc9d | #6a2f05 | 3 | 6 |
 | `--bg-add` | Backgrounds | #25984d | #25984d | #578f63 | 1 | 7 |
@@ -640,7 +640,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `cards/card-frame.css` | `--line-primary` |
 | `cards/card-tile.css` | `--bg-add`, `--bg-budget`, `--bg-card-tint`, `--bg-danger-strong`, `--bg-info`, `--bg-page`, `--bg-surface`, `--line-danger-strong`, `--line-faint`, `--line-rule`, `--text-danger`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper` |
 | `cards/fold-head.css` | `--line-rule`, `--text-default`, `--text-subtle` |
-| `cards/numbered-list.css` | `--line-primary`, `--text-subtle` |
+| `cards/numbered-list.css` | `--line-primary` |
 | `cards/section-band.css` | `--bg-primary`, `--line-rule`, `--text-on-fill` |
 | `cards/sum-steps.css` | `--line-rule`, `--text-danger-deep`, `--text-secondary`, `--text-strong` |
 | `cards/title-band.css` | `--bg-hover`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper` |
@@ -725,5 +725,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (26).
+**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (25).
 <!-- /colours:register -->

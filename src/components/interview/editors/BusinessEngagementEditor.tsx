@@ -9,7 +9,6 @@ import { DEMAND_BLOCK_HELP } from "./engagement/shared.tsx";
 import CardBoxes from "../cards/CardBoxes.tsx";
 import { BusinessEmpty } from "../cards/BusinessCardFields.tsx";
 import FoldAllToggle from "../fields/FoldAllToggle.tsx";
-import { IsolationNote } from "./ActionMarkers.tsx";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { SECTIONS, segmentQuestions } from "./BusinessEngagementModel.ts";
 import { BusinessEngagementEditorProps } from "./engagement/shared.tsx";
@@ -33,7 +32,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
     const part2 = { ...part1, ...useEngagementChannelBoxes({ ...part1 }) };
     const part3 = { ...part1, ...part2, ...useEngagementRelationships({ ...part1, ...part2 }) };
     const part4 = { ...part1, ...part2, ...part3, ...useEngagementDemand({ ...part1, ...part2, ...part3 }) };
-    const { channelTileId, typeOf, profilesOf, asTiles, channelCategoryFoldKeys, channelTiles, channelViewChoice, channelsFor, clearIsolation, collapsed, columnsDivider, demandFor, engagement, engagedOfferingIds, foldingSection, folds, heads, isolated, isolationNames, offeringRelationshipsOf, referenceColumn, relationshipsFor, segmentOf, segments, toggle } = part4;
+    const { channelTileId, typeOf, profilesOf, asTiles, channelCategoryFoldKeys, channelTiles, channelViewChoice, channelsFor, collapsed, columnsDivider, demandFor, engagement, engagedOfferingIds, foldingSection, folds, heads, offeringRelationshipsOf, referenceColumn, relationshipsFor, segmentOf, segments, toggle } = part4;
 
     /*
         THE PAGE AS TILES (Questions 17, section 3, step one): one chapter per Segment, in the Segment's colour, as Page 1's, holding three Master Tiles -- Channels &
@@ -215,8 +214,8 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     // (Each item a link to what it names, as the other Master Tiles' items: a stage opens its tile in the dialog; owner, 2026-11-14 11:15.)
                     links: BUSINESS_JOURNEY_STAGES.map(stage => ({ box: channelTileId(segment.id, "stage-" + stage.id) })),
                     content: () => dialog("Channels & Journey", [...SECTIONS.channels.instructions, "Faded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.", "Place the tiles by Channels, or by Journey to see the subchannels used at each stage."], channelTiles(segment), (
-                        // (The isolation note while one stands; the choice of how the tiles are placed stands on the title band.)
-                        isolated && isolated.segmentId === segment.id ? <IsolationNote kind={isolated.kind === "action" ? "shared" : "linked"} names={isolationNames()} onClear={clearIsolation} /> : null
+                        // (The choice of how the tiles are placed stands on the title band.)
+                        null
                     ), channelViewChoice(segment))
                 },
                 {
@@ -450,13 +449,6 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                                     ),
                                     0,
                                     <>
-                                        {isolated && isolated.segmentId === segment.id && (
-                                            <IsolationNote
-                                                kind={isolated.kind === "action" ? "shared" : "linked"}
-                                                names={isolationNames()}
-                                                onClear={clearIsolation}
-                                            />
-                                        )}
                                         <FoldAllToggle
                                             ids={channelCategoryFoldKeys(segment.id)}
                                             folds={folds}

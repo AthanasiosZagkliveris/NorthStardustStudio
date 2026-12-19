@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,726 tests in 271 files.**
+**2,719 tests in 270 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,120 | 117 |
+| [Screens](#screens-every-test) | 1,113 | 116 |
 | [Business rules](#business-rules-every-test) | 1,116 | 98 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-117 files, 1,120 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,113 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,13 +279,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (19 files, 240 tests)
+### src/components/interview/editors/answer/ (1 file, 3 tests)
 
-#### ActionMarkers.test.tsx (2)
+#### renderPageAnswers.test.tsx (3)
 
-- **MarkIcon** (2)
-  - marks an action linked to a resource with the Finance System's $, filled, never the old tag
-  - draws the $ solid: its outline stroked in the same ink, at least the link's line weight (owner, 2026-12-16 16:13 UTC: Make it solid)
+- **a part that loads when first needed** (3)
+  - hides the page's rails while it waits, and until the rails have followed it
+  - draws at once, with no mark, once its code has arrived
+  - the page's rails, bullets and arrows, are not shown while the mark is on the page
+
+### src/components/interview/editors/ (18 files, 238 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -368,7 +371,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
   - says "Not counted in any Sales Forecast." only on a channel that could bring customers (Discover or Purchase; owner's screenshot 2026-12-16 15:14 UTC)
-  - lists an answer-made channel the founder removed under Removed, and Restore brings it back (owner, 2026-11-16 16:36)
+  - lists no Removed channels: an answer-made subchannel the founder removed is simply gone and is not made again (owner, 2026-12-19 11:46 UTC+2)
   - makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)
 - **every Offering has at least one relationship type (owner, 2026-11-13 00:29)** (2)
   - gives an Offering with no answers Personal Assistance, its card with no x while it is the only type; a second type is a card of its own, with its x
@@ -665,15 +668,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - writes a ticked suggestion into its quadrant's list and keeps the founder's own lines (Questions 21, section 10)
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
-
-### src/components/interview/editors/answer/ (1 file, 3 tests)
-
-#### renderPageAnswers.test.tsx (3)
-
-- **a part that loads when first needed** (3)
-  - hides the page's rails while it waits, and until the rails have followed it
-  - draws at once, with no mark, once its code has arrived
-  - the page's rails, bullets and arrows, are not shown while the mark is on the page
 
 ### src/components/interview/editors/capability/ (23 files, 276 tests)
 
@@ -1115,9 +1109,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks an Admin Team card its Working Hours, the saved hours read as Working Hours
   - says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain
 
-### src/components/interview/editors/engagement/ (2 files, 20 tests)
+### src/components/interview/editors/engagement/ (2 files, 15 tests)
 
-#### customerChannels.test.tsx (19)
+#### customerChannels.test.tsx (14)
 
 - **the customer channel categories** (4)
   - are the specification's, in its order, each with its channels and its journey stages
@@ -1136,13 +1130,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - leaves a typed number as typed: an action is shared by its words, not by a number (the plan, C4)
   - lets an empty line go when focus leaves it, and keeps the one line of an empty row
   - keeps the one empty line of a row with no action, whatever focus does
-- **action markers in the Customer Channel table** (6)
-  - puts a link symbol on every row of a shared action, in its colour, with a line at the cell's edge; no money marks and no page numbers
-  - shows the app's tooltip, one line of words, on hover or focus, and Escape closes it
-  - lights an action's twins when its row is pointed at
-  - isolates a shared action by collapsing: only its lines and its channels' rows stay, no add button, and the note names the channels
-  - creates nothing while isolated: Enter in an action line opens no new line, a Links box is not opened, and the lines stay editable
-  - a click on empty space ends the isolation; a click on a control or a cell's content does not
+- **action markers in the Customer Channel table** (1)
+  - draws an action cell as its number on the first line, its words and its x: no shared or cost tag, no line at its edge, no page number (owner, 2026-12-19 11:47 UTC+2)
 
 #### EngagementCard.test.tsx (1)
 

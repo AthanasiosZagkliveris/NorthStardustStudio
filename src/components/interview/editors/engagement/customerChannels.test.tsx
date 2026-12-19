@@ -235,8 +235,8 @@ describe("a Segment's shared channel actions, in the table", () => {
         const [insta, pin] = segment.channels;
         expect(pin.actionIds.discovery).toEqual(insta.actionIds.discovery);
         expect(segment.actions).toHaveLength(1);
-        // A shared symbol on both rows (a name for assistive technology), in place of the old note.
-        expect(screen.getAllByRole("button", { name: "Shared in 2 places" })).toHaveLength(2);
+        // No shared mark on either row (owner, 2026-12-19 11:47 UTC+2), and no note.
+        expect(screen.queryByRole("button", { name: /^Shared in/ })).toBeNull();
         expect(screen.queryByText(/^also in/)).toBeNull();
 
         // Out of Pinterest's row: still in Instagram's.
@@ -363,141 +363,25 @@ describe("action markers in the Customer Channel table", () => {
     }
 
     const rowOf = (id: string) => [...document.querySelectorAll(`.numbered-list-row[data-action-id="${id}"]`)];
-    const shared = () => screen.getAllByRole("button", { name: "Shared in 2 places" });
-    const collapsed = (id: string) => rowOf(id).map(row => row.classList.contains("is-collapsed"));
-    // (The Relationship Types' own Add is not the table's: it is open now that the page starts open.)
-    const adds = () => [...document.querySelectorAll(".business-channel-table-wrap .strategy-add-button")].filter(button => !/Relationship Type/.test(button.textContent ?? ""));
 
-    it("puts a link symbol on every row of a shared action, in its colour, with a line at the cell's edge; no money marks and no page numbers", () => {
+    it("draws an action cell as its number on the first line, its words and its x: no shared or cost tag, no line at its edge, no page number (owner, 2026-12-19 11:47 UTC+2)", () => {
         renderTable();
-        // "Post reels" stands in two rows: the shared symbol on each; the cost cards linked to the channel are not marked here (the plan, C4).
-        expect(shared()).toHaveLength(2);
-        expect(screen.queryByRole("button", { name: /^Linked to / })).toBeNull();
-        for (const row of rowOf("a-reels")) {
-            expect(row.querySelectorAll(".numbered-list-line-end .action-symbol")).toHaveLength(1);
-            expect(row.classList.contains("has-line-right")).toBe(true);
-            expect(row.classList.contains("has-line-left")).toBe(false);
-            expect((row as HTMLElement).style.getPropertyValue("--line-right")).toContain("--shared-hue-1");
+        // "Post reels" stands in two rows and is still one action; neither row carries a mark.
+        expect(rowOf("a-reels")).toHaveLength(2);
+        expect(document.querySelector(".action-symbol, .action-marks")).toBeNull();
+        expect(screen.queryByRole("button", { name: /^Shared in|^Linked to / })).toBeNull();
+        for (const row of document.querySelectorAll(".numbered-list-row.is-action-line")) {
+            expect(row.classList.contains("has-line-right") || row.classList.contains("has-line-left")).toBe(false);
+            expect(row.querySelector(".numbered-list-number")?.textContent).toMatch(/^\d+\.$/);
         }
-        expect(shared()[0].className).toMatch(/tint-shared-1/);
-        // A plain action (in one row) has neither symbol nor lines.
-        expect(rowOf("a-pins")[0].querySelector(".action-symbol")).toBeNull();
-        expect(rowOf("a-news")[0].classList.contains("has-line-left") || rowOf("a-news")[0].classList.contains("has-line-right")).toBe(false);
-        // Numbered once: no "#n" of the page beside the list's own number.
-        expect([...document.querySelectorAll(".numbered-list-order")].filter(node => /#/.test(node.textContent ?? ""))).toHaveLength(0);
-        // The channel card holds no Expenses: no cost cards, no "Add expense".
+        expect(document.querySelector(".numbered-list-order")).toBeNull();
+        // The channel card holds no Expenses and no Fees.
         expect(document.querySelector("[data-channel-resource]")).toBeNull();
         expect(screen.queryByRole("button", { name: /Add expense to/ })).toBeNull();
-        expect(document.querySelector(".action-chip, .channel-action-tags, .action-filter")).toBeNull();
-    });
-
-    it("shows the app's tooltip, one line of words, on hover or focus, and Escape closes it", () => {
-        renderTable();
-        const symbol = shared()[0];
-        fireEvent.focus(symbol);
-        expect(screen.getByRole("tooltip").textContent).toBe("Shared in 2 places");
-        expect(screen.getByRole("tooltip").className).toMatch(/app-tooltip/);
-        fireEvent.keyDown(symbol, { key: "Escape" });
-        expect(screen.queryByRole("tooltip")).toBeNull();
-    });
-
-    it("lights an action's twins when its row is pointed at", () => {
-        renderTable();
-        const [first, second] = rowOf("a-reels");
-        fireEvent.mouseEnter(first);
-        expect(first.classList.contains("is-lit") && second.classList.contains("is-lit")).toBe(true);
-        expect(rowOf("a-pins")[0].classList.contains("is-lit")).toBe(false);
-        fireEvent.mouseLeave(first);
-        expect(document.querySelectorAll(".numbered-list-row.is-lit")).toHaveLength(0);
-    });
-
-    it("isolates a shared action by collapsing: only its lines and its channels' rows stay, no add button, and the note names the channels", () => {
-        renderTable();
-        const channelInputs = () => document.querySelectorAll(".business-channel-category-row").length;
-        expect(channelInputs()).toBe(2);
-        const rowsBefore = document.querySelectorAll(".business-channel-table tbody tr").length;
-        expect(adds().length).toBeGreaterThan(0);
-
-        fireEvent.click(shared()[0]);
-        expect(shared().every(button => button.getAttribute("aria-pressed") === "true")).toBe(true);
-        expect(collapsed("a-reels")).toEqual([false, false]);
-        expect(collapsed("a-plain").every(Boolean)).toBe(true);
-        expect(collapsed("a-pins")).toEqual([true]);
-        // The Email category held nothing of it: its band and row are gone; Social Media stays.
-        expect(channelInputs()).toBe(1);
-        expect(document.querySelectorAll(".business-channel-table tbody tr").length).toBeLessThan(rowsBefore);
-        expect(adds()).toHaveLength(0);
-        // "Shared: <the channels that hold it>", every name.
-        expect(screen.getByRole("button", { name: /Show every action again/ }).textContent).toBe("Shared: Instagram, Pinterest ×");
-
-        // Second click on the same symbol.
-        fireEvent.click(shared()[0]);
-        expect(document.querySelectorAll(".numbered-list-row.is-collapsed")).toHaveLength(0);
-        expect(channelInputs()).toBe(2);
-        expect(document.querySelectorAll(".business-channel-table tbody tr")).toHaveLength(rowsBefore);
-        expect(screen.queryByText(/^Shared:/)).toBeNull();
-        expect(adds().length).toBeGreaterThan(0);
-
-        // Escape.
-        fireEvent.click(shared()[0]);
-        expect(document.querySelectorAll(".numbered-list-row.is-collapsed").length).toBeGreaterThan(0);
-        fireEvent.keyDown(document, { key: "Escape" });
-        expect(document.querySelectorAll(".numbered-list-row.is-collapsed")).toHaveLength(0);
-        expect(channelInputs()).toBe(2);
-
-        // The title row's note.
-        fireEvent.click(shared()[0]);
-        fireEvent.click(screen.getByRole("button", { name: /Show every action again/ }));
-        expect(document.querySelectorAll(".numbered-list-row.is-collapsed")).toHaveLength(0);
-        expect(document.querySelector(".business-channel-table")?.classList.contains("is-isolating")).toBe(false);
-    });
-
-    it("creates nothing while isolated: Enter in an action line opens no new line, a Links box is not opened, and the lines stay editable", () => {
-        renderTable();
-        const line = () => document.querySelector('.numbered-list-row[data-action-id="a-reels"] textarea') as HTMLTextAreaElement;
-        const linesIn = () => document.querySelectorAll(".business-channel-table textarea[data-field-id]").length;
-        const before = linesIn();
-        fireEvent.keyDown(line(), { key: "Enter" });
-        expect(linesIn()).toBe(before + 1);
-        fireEvent.click(shared()[0]);
-        const isolated = linesIn();
-        fireEvent.keyDown(line(), { key: "Enter" });
-        expect(linesIn()).toBe(isolated);
-        // Text can still be edited.
-        fireEvent.change(line(), { target: { value: "Post reels weekly" } });
-        expect(line().value).toBe("Post reels weekly");
-        // The Links tick (it opens a new box) is shut.
-        for (const tick of document.querySelectorAll<HTMLInputElement>(".business-channel-links input[type=checkbox]")) {
-            expect(tick.disabled).toBe(true);
-        }
-    });
-
-    it("a click on empty space ends the isolation; a click on a control or a cell's content does not", () => {
-        renderTable();
-        const isolating = () => document.querySelector(".business-channel-table")?.classList.contains("is-isolating");
-        const press = (target: Element) => {
-            fireEvent.mouseDown(target);
-            fireEvent.mouseUp(target);
-            fireEvent.click(target);
-        };
-        fireEvent.click(shared()[0]);
-        expect(isolating()).toBe(true);
-        // Controls and content: the line's text and its row.
-        press(rowOf("a-reels")[0].querySelector("textarea")!);
-        press(rowOf("a-reels")[0]);
-        expect(isolating()).toBe(true);
-        // A drag that began on a text and ended outside it is no click on empty space.
-        fireEvent.mouseDown(rowOf("a-reels")[0].querySelector("textarea")!);
-        fireEvent.click(document.body);
-        expect(isolating()).toBe(true);
-        // Empty space: the table's head, the page.
-        press(document.querySelector(".business-channel-table thead th")!);
-        expect(isolating()).toBe(false);
-        expect(document.querySelectorAll(".numbered-list-row.is-collapsed")).toHaveLength(0);
-        fireEvent.click(shared()[0]);
-        expect(isolating()).toBe(true);
-        press(document.body);
-        expect(isolating()).toBe(false);
+        expect(screen.queryByText("Fees")).toBeNull();
+        // Pointing at a row lights nothing, and nothing isolates.
+        fireEvent.mouseEnter(rowOf("a-reels")[0]);
+        expect(document.querySelector(".numbered-list-row.is-lit, .business-channel-table.is-isolating")).toBeNull();
     });
 
 });

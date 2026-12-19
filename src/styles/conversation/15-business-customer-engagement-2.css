@@ -152,12 +152,6 @@
 
 }
 
-.business-channel-resource.is-lit{
-
-    background:var(--tint-wash);
-
-}
-
 /* A chip reads "#12 Post reels" on ONE line, the words cut with an ellipsis
    (the full text is its title). */
 

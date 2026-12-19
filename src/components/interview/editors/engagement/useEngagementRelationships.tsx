@@ -24,8 +24,6 @@ import RadioChoice from "../../../controls/RadioChoice.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { Values } from "../ChannelResourceTable.tsx";
-import { MarkIcon } from "../ActionMarkers.tsx";
-import { actionPlacements } from "../../../../framework/engine/ActionOrder.ts";
 import { TABLE_SIZES } from "../../tiles/CapabilityOverview.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryHelp, channelCategoryHidden, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessEmpty, BusinessNote, BusinessRemove, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
@@ -88,31 +86,8 @@ export function useEngagementRelationships(earlier: Earlier) {
            Each is added only when pressed, at its stage. */
         // (A subchannel the answers made is the Segment's own; one the founder removed is offered again with All only.)
         const dismissed = answers.dismissedChannels ?? [];
-        /*
-            THE WAY BACK (owner, 2026-11-16 16:36): with no "All", a channel the answers made and the founder removed comes back here -- at the foot of the dialog, the
-            shared FoldList (folded at first) "Removed", each removed channel or subchannel with Restore, which takes it off the removed list so the answer makes it
-            again. Only what the answers still make is listed; nothing shows while nothing is removed.
-        */
-        const removedOf = (category?: string) => journeySuggestions(segment, identity)
-            .filter(suggestion => dismissed.includes(channelKey(suggestion.category, suggestion.name)) && (category === undefined || suggestion.category === category))
-            .filter((suggestion, at, list) => list.findIndex(other => channelKey(other.category, other.name) === channelKey(suggestion.category, suggestion.name)) === at);
-        const removedList = (category?: string) => {
-            const removed = removedOf(category);
-            if (removed.length === 0) {
-                return null;
-            }
-            const foldKey = "removed:" + segment.id + ":" + (category ?? "all");
-            return (
-                <FoldList label="Removed" name={"Removed channels" + (category ? " of " + category : "")} count={removed.length} open={!folds.isOpen(foldKey)} onToggle={() => folds.toggle(foldKey)}>
-                    {removed.map(suggestion => (
-                        <FoldListLine key={channelKey(suggestion.category, suggestion.name)} wrap>
-                            {(category ? "" : suggestion.category + (suggestion.name ? " › " : "")) + suggestion.name}{" "}
-                            <TextLink type="button" disabled={disabled} onClick={() => updateSegment(segment.id, { dismissedChannels: dismissed.filter(key => key !== channelKey(suggestion.category, suggestion.name)) })}>Restore</TextLink>
-                        </FoldListLine>
-                    ))}
-                </FoldList>
-            );
-        };
+        // (NO "REMOVED" LIST: a subchannel the answers made and the founder removed is simply gone; its key stays in dismissedChannels so the answer does not make it
+        // again, and the founder can still add it by hand from its channel; owner, 2026-12-19 11:46 UTC+2, replacing the Restore list of 2026-11-16.)
         const open = journeySuggestions(segment, identity).filter(suggestion => !suggestionCovered(suggestion, answers.channels)
             && !dismissed.includes(channelKey(suggestion.category, suggestion.name)));
         const suggestedIn = (category: string) => open.filter(suggestion => suggestion.category === category);
@@ -250,7 +225,6 @@ export function useEngagementRelationships(earlier: Earlier) {
                                 autoStart={false}
                                 items={[...group.channels.map(tileOf).filter((entry): entry is CardBox => entry !== null), ...spare]}
                             />
-                            {removedList(group.label)}
                         </div>
                     );
                 }
@@ -296,7 +270,6 @@ export function useEngagementRelationships(earlier: Earlier) {
                         onRemove: (ids: string[]) => updateSegment(segment.id, { channels: segmentOf(segment.id).channels.filter(entry => !ids.includes(entry.id)) })
                     }}
                 />
-                {removedList()}
             </>
         );
     }
@@ -340,15 +313,10 @@ export function useEngagementRelationships(earlier: Earlier) {
                         || (segment.offerings.length > 1 && segment.offerings.every(offering => channel.offerings.includes(offering.id)))
                         ? [ALL_OFFERINGS_LABEL]
                         : channel.offerings.map(id => segment.offerings.find(offering => offering.id === id)?.name.trim() || "Unnamed Offering");
-                    // (Each action of the stage on a subchannel, as a record: its words and the places it is shared in.)
-                    const placements = actionPlacements(answers);
+                    // (Each action of the stage on a subchannel, as a record: its words.)
                     const recordsOf = (channel: BusinessChannelValue) => (channel.actionIds[stage.id] ?? [])
                         .map(id => ({ id, text: answers.actions.find(action => action.id === id)?.text.trim() ?? "" }))
-                        .filter(entry => entry.text !== "")
-                        .map(entry => {
-                            const places = placements.filter(place => place.actionId === entry.id).length;
-                            return { ...entry, shared: places > 1 ? places : 0 };
-                        });
+                        .filter(entry => entry.text !== "");
                     // (The stage's subchannels as a table -- the Inventory's table, its look -- or as tiles: Table first; owner, 2026-11-12 19:54.)
                     const view = stageViews[segment.id] ?? "table";
                     return (
@@ -384,7 +352,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                     <th scope="col" data-col="channel">Channel</th>
                                                     <th scope="col" data-col="subchannel">Subchannel</th>
                                                     <th scope="col" data-col="offerings">Offerings</th>
-                                                    {/* (AS A RECORD: a row for each subchannel; its actions numbered once, 1., 2. in the subchannel, with the shared mark; owner, 2026-12-19 01:02.) */}
+                                                    {/* (AS A RECORD: a row for each subchannel; its actions numbered once, 1., 2. in the subchannel; owner, 2026-12-19 01:02 and 11:47 UTC+2.) */}
                                                     <th scope="col" data-col="actions">Actions</th>
                                                 </tr>
                                             </thead>
@@ -407,14 +375,9 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                                     <Values numbered items={records.map(record => ({
                                                                         key: record.id,
                                                                         node: (
-                                                                            // (As the subchannel card's action cell: its order (the list's 1.), its words beside it, the shared mark at the right.)
+                                                                            // (As the subchannel card's action cell: its order (the list's 1.), its words beside it; no shared mark, owner 2026-12-19 11:47 UTC+2.)
                                                                             <span className="stage-record-action">
                                                                                 <span className="stage-record-words">{record.text}</span>
-                                                                                {record.shared > 0 && (
-                                                                                    <span className="stage-record-marks">
-                                                                                        <span className="stage-record-mark" title={"In " + record.shared + " places"} aria-label={"In " + record.shared + " places"}><MarkIcon kind="link" /></span>
-                                                                                    </span>
-                                                                                )}
                                                                             </span>
                                                                         )
                                                                     }))} />
