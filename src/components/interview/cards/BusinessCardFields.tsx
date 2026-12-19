@@ -78,7 +78,11 @@ const MISSING_LABELS: Record<string, readonly string[]> = {
     "Payment Plan": ["payment plan"],
     "Category": ["category", "group"],
     "Group": ["group"],
-    "Team": ["performer"],
+    // (The Team field is labelled "Team"; a routine the channels made that lacks its Hours lacks the hours cells in it.)
+    "Team": ["team", "performer"],
+    "Hours": ["team"],
+    "Timing": ["timing"],
+    "Frequency": ["frequency"],
     "Responsible": ["responsible"],
     "Linked Offerings": ["linked to", "offerings"],
     "Offering shares": ["linked to", "offerings"],
@@ -91,6 +95,15 @@ const MISSING_LABELS: Record<string, readonly string[]> = {
 export function missingFor(lacking: readonly string[], label: string): string {
     const text = label.trim().toLowerCase();
     return lacking.find(item => (MISSING_LABELS[item] ?? []).some(start => text.startsWith(start))) ?? "";
+}
+
+/**
+ * What the card lacks that a field of this label stands for ("" when nothing): for a field drawn without a BusinessField of its own, such as the ticks of
+ * Offerings (OfferingsField), so its cells flash exactly as a BusinessField's do.
+ */
+export function useMissingFor(label: string): string {
+    const lacking = useContext(MissingFieldsContext);
+    return lacking.length > 0 ? missingFor(lacking, label) : "";
 }
 
 /** The tick box next to a BusinessField's label (see BusinessField's `tick`). */
