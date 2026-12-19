@@ -1689,6 +1689,15 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     @media (max-width: 600px) and (orientation: portrait) {
 
+    /* (No name sizer on an upright phone: the stage's rows stack, each subchannel's Offerings beside its name, and the name wraps to the room it has. Layout
+       check "stage-offerings-beside".) */
+        .section-tile-overlay table.capability-overview-table[data-record] .journey-name-sizer {
+
+        display: none;
+
+    }
+
+
     /* (The first action as far under the line as each next action under its own.) */
 
         .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="actions"] > .channel-resource-list {
