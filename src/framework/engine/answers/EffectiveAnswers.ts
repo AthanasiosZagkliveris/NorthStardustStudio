@@ -288,24 +288,6 @@ export function offeringStartsById(segments: readonly BusinessCustomerSegmentVal
     return segment && offering ? offeringStarts(offering, segment, identity) : {};
 }
 
-/** O20's ways of sending an item that reach the customer at a distance: by courier, by post, or through a fulfilment service. */
-const SENT_WAYS: readonly string[] = ["courier", "postal", "fulfilment"];
-
-/**
- * Whether an Offering is goods sent to the customer (Questions 4, section 18; owner, 2026-12-19): a physical product (its Type, or O1) posted or shipped (O6)
- * or sent a way O20 names. Its customers can send it back, and the forecast does not take returns off: the Revenue Stream warns so.
- */
-export function offeringIsSentGoods(segments: readonly BusinessCustomerSegmentValue[], offeringId: string, identity?: SegmentIdentity): boolean {
-    const segment = segments.find(entry => entry.offerings.some(offering => offering.id === offeringId));
-    const offering = segment?.offerings.find(entry => entry.id === offeringId);
-    if (!segment || !offering) {
-        return false;
-    }
-    const answers = effectiveOfferingAnswers(offering, segment, identity);
-    const goods = offering.category === "Physical product" || (answers.o1 ?? []).includes("physical");
-    return goods && ((answers.o6 ?? []).includes("shipped") || (answers.o20 ?? []).some(way => SENT_WAYS.includes(way)));
-}
-
 /** O6's ways a customer receives a physical item: posted or shipped, or collected. */
 const PHYSICAL_RECEIVE: readonly string[] = ["shipped", "collect"];
 

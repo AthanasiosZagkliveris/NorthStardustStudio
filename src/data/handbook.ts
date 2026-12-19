@@ -178,7 +178,7 @@ export const SPECS_AND_LIMITATIONS: readonly HandbookPart[] = [
                 "Expected Sales count every sale as kept: the goods customers send back are not taken off the revenue.",
                 "No refund is paid back in a later month, and the stock that comes back is not counted again.",
                 "Handling a return, such as the postage back, checking and repacking, is not costed for you.",
-                "Expected Sales on the Revenue Stream warn where an Offering is goods sent to the customer. To allow for returns, add a cost card for refunds with the Frequency % of Rev, at the share you expect back.",
+                "To allow for returns, add a cost card for refunds with the Frequency % of Rev, at the share you expect back.",
                 "This matters most to online shops sending clothing, footwear and other goods by post. Services, digital products and anything bought in person are hardly affected."
             ] }
         ]
@@ -230,7 +230,7 @@ export const FUTURE_FEATURES: readonly HandbookPart[] = [
                 "Templates and examples by kind of business.",
                 "Accounting software links, and reminders you can add to your own calendar.",
                 "What comes with an Offering: guarantees, repairs, updates, training and refills, with the time and cost each one takes.",
-                "Returns and refunds: the share of sales sent back taken off the revenue, the refund paid in the month after the sale, and the stock put back."
+                "Returns and refunds: a warning on Expected Sales for goods sent to the customer, the share of sales sent back taken off the revenue, the refund paid in the month after the sale, and the stock put back."
             ] },
             { text: "None of these is built yet. They are listed so you know what is coming; the order may change." }
         ]
