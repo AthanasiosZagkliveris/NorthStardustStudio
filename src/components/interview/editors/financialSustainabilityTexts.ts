@@ -24,6 +24,16 @@ export const STREAM_HELP: Record<"price" | "volume" | "timing", InfoPoint[]> = {
     ]
 };
 
+/**
+ * RETURNS ARE NOT TAKEN OFF (Questions 4, section 18; owner, 2026-12-19 16:30 UTC+2, "add a warning"): the warning on Expected Sales where the Offering is
+ * goods sent to the customer (offeringIsSentGoods), whom the law lets send them back.
+ */
+export const RETURNS_WARNING: InfoPoint[] = [
+    "Returns are not taken off: these sales count every product as kept.",
+    "Customers who buy at a distance can send goods back, in the UK within 14 days of delivery. Online clothing and footwear see the most returns.",
+    "To allow for them, add a cost card for refunds with the Frequency % of Rev, at the share you expect back."
+];
+
 /** Orders & Delivery's "i": asked only where the Offering has a cost per order. */
 export const ORDERS_HELP: InfoPoint[] = [
     "Asked because this Offering has a cost per order, such as delivery, on Infrastructure & Capability.",
