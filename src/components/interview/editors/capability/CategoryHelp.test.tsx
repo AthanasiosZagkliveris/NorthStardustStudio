@@ -18,10 +18,11 @@ function noteOf(name: string): string {
 
 describe("the help of a category's header", () => {
 
-    it("Equipment (one group in Infrastructure) says the text of Devices & Tools, not a general sentence", () => {
+    it("Equipment (one group in Infrastructure): the path ends on Devices & Tools, and its \"i\" says that group's text, not a general sentence", () => {
         show();
         openTile("Equipment");
-        const text = noteOf("Equipment");
+        expect(document.querySelector(".dialog-heading-part-current")?.textContent).toMatch(/Devices & Tools/);
+        const text = noteOf("Devices & Tools");
         expect(text).toMatch(/The devices and tools the team uses for its own work, bought or leased/);
         expect(text).not.toMatch(/Physical and digital resources the organization needs to operate/);
     });

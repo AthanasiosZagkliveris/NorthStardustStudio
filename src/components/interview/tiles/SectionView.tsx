@@ -337,7 +337,17 @@ export function SubcategoryBoxes({
         }
     }, []);
 
-    useDialogInnerBack(open ? () => setOpenId(null) : null, open ? plainTitle(open.title) : undefined, open?.crumbInfo);
+    // (A blank, unnamed group of the user's own is no tile; the one just made is open, so it is never in the grid.)
+    const shown = items.filter(item => !item.blankUnnamed);
+
+    // (A CATEGORY OF ONE GROUP SHOWS THAT GROUP'S CARDS AT ONCE (owner, 2026-12-09 11:14 UTC+2, Resources › Equipment, Devices & Tools alone: "One group category
+    // should skip the intermediate step/tile."; it replaces "a category with one group has that group's tile too"): the dialog opens on the group's cards, with
+    // no group tile to press first; Back goes back to the categories. Where the founder can add a group of their own ("Other"), the groups stay tiles.)
+    const sole = !open && !add && shown.length === 1 ? shown[0] : null;
+    const showing = open ?? sole;
+
+    // (The path names the group shown, the sole one too: "Resources / Equipment / Devices & Tools" -- owner, 2026-12-20. The sole group has no way back of its own.)
+    useDialogInnerBack(open ? () => setOpenId(null) : null, showing ? plainTitle(showing.title) : undefined, showing?.crumbInfo);
     // The arrows keep to this level: with a group open they go to the next group of its category.
     useDialogInnerStep(open && items.length > 1
         ? (direction) => {
@@ -352,15 +362,6 @@ export function SubcategoryBoxes({
         : null,
         // (The rail follows the names of the groups while one is open.)
         open && items.length > 1 ? { items: items.filter(item => !item.blankUnnamed).map(item => ({ id: item.id, label: plainTitle(item.title) })), current: items.filter(item => !item.blankUnnamed).findIndex(item => item.id === open.id), go: (id: string) => setOpenId(id) } : null);
-
-    // (A blank, unnamed group of the user's own is no tile; the one just made is open, so it is never in the grid.)
-    const shown = items.filter(item => !item.blankUnnamed);
-
-    // (A CATEGORY OF ONE GROUP SHOWS THAT GROUP'S CARDS AT ONCE (owner, 2026-12-09 11:14 UTC+2, Resources › Equipment, Devices & Tools alone: "One group category
-    // should skip the intermediate step/tile."; it replaces "a category with one group has that group's tile too"): the dialog opens on the group's cards, with
-    // no group tile to press first; Back goes back to the categories. Where the founder can add a group of their own ("Other"), the groups stay tiles.)
-    const sole = !open && !add && shown.length === 1 ? shown[0] : null;
-    const showing = open ?? sole;
 
     if (showing) {
         // (A card opened inside a group goes through that group's cards alone: its arrows and rail never step out of the box the dialog shows.)

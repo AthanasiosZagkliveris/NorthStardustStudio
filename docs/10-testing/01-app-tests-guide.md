@@ -862,7 +862,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### CategoryHelp.test.tsx (2)
 
 - **the help of a category's header** (2)
-  - Equipment (one group in Infrastructure) says the text of Devices & Tools, not a general sentence
+  - Equipment (one group in Infrastructure): the path ends on Devices & Tools, and its "i" says that group's text, not a general sentence
   - Vehicles (two groups) says one line for each
 
 #### costInGroup.test.ts (4)
