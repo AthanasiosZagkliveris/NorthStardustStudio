@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,737 tests in 272 files.**
+**2,741 tests in 272 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,113 | 116 |
+| [Screens](#screens-every-test) | 1,117 | 116 |
 | [Business rules](#business-rules-every-test) | 1,134 | 100 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,113 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,117 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -221,9 +221,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - stands above its control, on its left edge, whatever stands there
   - stands under its control only where there is no room above
 
-### src/components/interview/cards/ (6 files, 26 tests)
+### src/components/interview/cards/ (6 files, 28 tests)
 
-#### BusinessCardFields.test.tsx (11)
+#### BusinessCardFields.test.tsx (13)
 
 - **the business card** (4)
   - **BusinessCard summary** (2)
@@ -232,10 +232,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - **BusinessCard name** (2)
     - shows the name as text while folded and as a box once open
     - names an unnamed folded card by its kind
-- **the missing scope** (2)
-  - **a card's fields show what it lacks exactly when its tile flashes** (2)
+- **the missing scope** (4)
+  - **a card's fields show what it lacks exactly when its tile flashes** (4)
     - shows what a card lacks, its Name included, once it is not a card just made
     - is quiet while the card is a card just made and still open, and speaks when it is closed
+    - names a field for every thing a card can lack (the field it flashes in)
+    - has a field for every name the completeness rules give
 - **an optional field** (5)
   - **an optional field opened by its tick box** (5)
     - shows only its tick box and label until ticked, then the field, focused
@@ -1466,7 +1468,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (13 files, 208 tests)
+### src/components/interview/tiles/ (13 files, 210 tests)
 
 #### AllLinks.test.tsx (3)
 
@@ -1545,7 +1547,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **pageTileSide** (1)
   - measures the first master tile shown, not a hidden Segment's
 
-#### FloatingCards.test.tsx (43)
+#### FloatingCards.test.tsx (45)
 
 - **the lists on the page tiles are real controls** (11)
   - makes each item a button of its own, the tile's own button still opening the section
@@ -1569,7 +1571,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives each group tile of a resource category a + that makes a blank resource in THAT group and opens it floating, under the Resources name
   - takes the blank resource of a group's + away again when it is left blank, and leaves the group
   - adds a partner, a provider and a resource the same way
-- **a resource's links to the cards it is connected with** (10)
+- **a resource's links to the cards it is connected with** (12)
   - shows, under the Status, one line per connected card (the activity it made, the partner or provider it uses); a click opens that card above/below this one
   - shows, on a provider's card, one line per resource that uses it; a click opens that resource with the card
   - gives a Partners & Suppliers card no Category row (its tile says Partner or Supplier): its Group comes first
@@ -1577,6 +1579,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a resource that is Partners & Suppliers picks a Group (of any of the two types) and then a Name from that group; changing the Group above clears the name
   - a resource at the status Activity shows, below its Status, the activity it chose with its category, and the link symbol that opens it
   - gives an Infrastructure resource a Category and a Group; moving it files the card there and it stays open
+  - shows what a floated card lacks in the field itself: its Offerings ticks flash
+  - shows what a floated Activity lacks in its fields: Timing and Team flash
   - flags an incomplete card: its tile glows (with what it lacks in its tooltip), its line in the page tile is red and first
   - passes an incomplete card up: its group tile, its category tile, its section tile and the Inventory tile glow and open with a red first line
   - offers, beside the providers, only the workspace type chosen on a Workspace card (none when none is chosen)

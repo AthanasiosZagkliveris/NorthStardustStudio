@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { BusinessCard, MissingScope, OptionalNote } from "./BusinessCardFields";
+import { BusinessCard, MissingScope, OptionalNote, missingFor } from "./BusinessCardFields";
 import { freshCards } from "./freshCards";
 import { useState } from "react";
 import { UndoService } from "../../../services/UndoService";
@@ -113,6 +113,24 @@ describe("the missing scope", () => {
             freshCards.remove("card-1");
             view.rerender(<MissingScope lacking={["Name", "Price"]} cardId="card-1">{(shown) => <p>{"[" + shown.join(",") + "]"}</p>}</MissingScope>);
             expect(screen.getByText("[Name,Price]")).toBeTruthy();
+        });
+
+        it("names a field for every thing a card can lack (the field it flashes in)", () => {
+            // (Each with the label its card draws: an Activity's Team, Timing and Frequency, a Resource's Offerings ticks.)
+            expect(missingFor(["Team"], "Team")).toBe("Team");
+            expect(missingFor(["Hours"], "Team")).toBe("Hours");
+            expect(missingFor(["Timing"], "Timing")).toBe("Timing");
+            expect(missingFor(["Frequency"], "Frequency")).toBe("Frequency");
+            expect(missingFor(["Linked Offerings"], "Offerings")).toBe("Linked Offerings");
+            expect(missingFor(["Offering shares"], "Offerings")).toBe("Offering shares");
+            expect(missingFor(["Price"], "Team")).toBe("");
+        });
+
+        it("has a field for every name the completeness rules give", () => {
+            // (Every name CardCompleteness.ts gives but the Name, which flashes in the card's head: data-lacks.)
+            const names = ["Activity", "Amortisation period", "Category", "Cost option", "Frequency", "Group", "Hours", "Linked Offerings", "Offering shares", "Partner or Supplier", "Payment Frequency", "Payment Plan", "Price", "Rent", "Responsible", "Salary", "Start date", "Status", "Team", "Timing", "Working Hours", "Delivery Hours"];
+            const labelled = [...names].filter(name => ["start date", "status", "activity", "name", "rent", "cost option", "amortisation", "price", "frequency", "payment plan", "category", "group", "team", "responsible", "offerings", "salary", "working hrs", "delivery hrs", "timing"].some(label => missingFor([name], label) === name));
+            expect(labelled).toEqual(names);
         });
 
     });

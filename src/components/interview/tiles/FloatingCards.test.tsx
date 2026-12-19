@@ -514,6 +514,26 @@ describe("a resource's links to the cards it is connected with", () => {
         expect(group().getAttribute("aria-label")).toMatch(/Devices & Tools$/);
     });
 
+    it("shows what a floated card lacks in the field itself: its Offerings ticks flash", () => {
+        const base = asBusinessCapabilityValue(undefined);
+        const slot = filed({ ...createBusinessResourceSlot(), name: "Machine", status: "exists", startDate: "2027-01-01" });
+        render(<Harness initial={{ ...base, offering: { ...base.offering, resources: [slot] } }} />);
+        openOfferingResource("Machine");
+        const offerings = () => document.querySelector<HTMLElement>(".business-offering-field")!;
+        expect(offerings().classList.contains("business-field-missing")).toBe(true);
+        expect(stylesheet("cards/card-tile.css")).toMatch(/\.business-field-missing :is\([^)]*\.brand-tick-box[^)]*\)\s*\{\s*animation: card-incomplete-glow/);
+    });
+
+    it("shows what a floated Activity lacks in its fields: Timing and Team flash", () => {
+        render(<Harness initial={seededTwo()} />);
+        fireEvent.click(tileButton("Activities", infrastructureCard()));
+        fireEvent.click(tileButton("Operational", document.querySelector<HTMLElement>(".section-tile-dialog")!));
+        openCard("First");
+        const lacking = [...document.querySelectorAll<HTMLElement>(".business-field-missing > :first-child")].map(node => node.querySelector(".business-foundation-label")?.textContent?.trim());
+        // (A label's text ends with its "i"'s.)
+        expect(["Timing", "Team"].every(label => lacking.some(text => text?.startsWith(label)))).toBe(true);
+    });
+
     it("flags an incomplete card: its tile glows (with what it lacks in its tooltip), its line in the page tile is red and first", () => {
         const base = asBusinessCapabilityValue(undefined);
         const done = { ...createBusinessResourceSlot(), name: "Complete one", status: "exists", startDate: "2027-01-01" };
