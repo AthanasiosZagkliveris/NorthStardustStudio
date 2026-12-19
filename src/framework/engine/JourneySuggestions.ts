@@ -802,10 +802,22 @@ function repeatMade(segment: BusinessCustomerSegmentValue, identity?: SegmentIde
     return (effectiveSegmentAnswers(segment, identity).path ?? []).includes("habit");
 }
 
-/** The kinds of source the answers make for an Offering today: its first source, Referrals, Contracts and Repeat where their rules apply. */
+/**
+ * Recommended by customers, where the answers say customers pass it on (Questions 18, section 3, P2; owner, 2026-12-19 15:35 UTC+2): they tell friends and family
+ * (`share`), or they buy on a recommendation (`path`).
+ */
+function recommendedMade(segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): boolean {
+    const answers = effectiveSegmentAnswers(segment, identity);
+    return (answers.share ?? []).includes("friends") || (answers.path ?? []).includes("validator");
+}
+
+/** The kinds of source the answers make for an Offering today: its first source, Referrals, Contracts, Recommended by customers and Repeat where their rules apply. */
 function madeKinds(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], sources: readonly { type: string }[], identity?: SegmentIdentity): string[] {
     const first = firstSourceKind(segment, offeringId, identity);
-    return [first, ...(referralsOwn(segment, offeringId, channels, sources, identity) ? ["referrals"] : []), ...(repeatMade(segment, identity) ? ["repeat"] : [])];
+    const referrals = referralsOwn(segment, offeringId, channels, sources, identity);
+    // (Recommended by customers never beside a Referrals source: the people introduced are counted there.)
+    const recommended = recommendedMade(segment, identity) && !referrals && !sources.some(source => source.type === "referrals");
+    return [first, ...(referrals ? ["referrals"] : []), ...(recommended ? ["recommended"] : []), ...(repeatMade(segment, identity) ? ["repeat"] : [])];
 }
 
 /** A Discover channel's category → the Customer Source its customers come by (Questions 2, 7.5). */
@@ -836,7 +848,7 @@ export const demandSourceOf = (category: string, name = "") =>
 export function demandSuggestions(segment: BusinessCustomerSegmentValue, offeringId: string, channels: readonly BusinessChannelValue[], demand: { sources: readonly { type: string; channelId: string; group?: string }[]; recurring?: boolean }, identity?: SegmentIdentity): DemandSuggestion[] {
     const out: DemandSuggestion[] = [];
     // (The channels that already bring its customers: those its sources name, demandChannelIds -- Repeat customers' aside, as they bring back the ones won.)
-    const used = demandChannelIds({ sources: demand.sources.filter(source => source.type !== "repeat") } as never);
+    const used = demandChannelIds({ sources: demand.sources.filter(source => source.type !== "repeat" && source.type !== "recommended") } as never);
     const open = servingChannels(channels, offeringId).filter(channel => !used.includes(channel.id));
     const ownReferrals = referralsOwn(segment, offeringId, channels, demand.sources, identity);
     const referral = (channel: BusinessChannelValue) => ownReferrals && demandSourceOf(channel.category, channel.name) === "referrals";
@@ -855,6 +867,20 @@ export function demandSuggestions(segment: BusinessCustomerSegmentValue, offerin
     if (referrals.length > 0) {
         const named = DEMAND_SOURCES.find(entry => entry.id === "referrals")?.label ?? "Referrals";
         out.push({ type: "referrals", channelId: "", label: named, source: "the referral channels that serve it", group: named, channelIds: referrals });
+    }
+    // RECOMMENDED BY CUSTOMERS, where the answers say customers pass it on (P2): one source, worked out from the customers won. ITS CHANNELS: the Referral &
+    // Affiliates channels that serve the Offering after Discover (a Customer Referral at Evaluation or Support & Follow Up, also where it serves Discover too),
+    // read, never picked. NEVER THE SAME PEOPLE TWICE: an Offering with a Referrals source counts the people its customers introduce there, and none is made.
+    const recommended = demand.sources.filter(source => source.type === "recommended");
+    if (recommendedMade(segment, identity) && recommended.length <= 1 && ![...demand.sources, ...out].some(source => source.type === "referrals")) {
+        const listed = recommended[0] ? [recommended[0].channelId, ...((recommended[0] as { channelIds?: readonly string[] }).channelIds ?? [])] : [];
+        const passing = channels.filter(channel => channel.stages.some(stage => stage !== "discovery") && demandSourceOf(channel.category, channel.name) === "referrals"
+            && (channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) || channel.offerings.includes(offeringId))).map(channel => channel.id);
+        const fresh = passing.filter(id => !listed.includes(id));
+        if (!recommended[0] || fresh.length > 0 || !recommended[0].group) {
+            const named = DEMAND_SOURCES.find(entry => entry.id === "recommended")?.label ?? "Recommended by customers";
+            out.push({ type: "recommended", channelId: "", label: named, source: "your customers pass it on", group: named, channelIds: fresh });
+        }
     }
     // REPEAT CUSTOMERS, where the answers say they come back: customers who buy out of habit (the Segment's `path`), or an Offering kept up after the sale --
     // repairs and maintenance, replacements and refills (O17). A subscription keeps its clients and is never offered it (DEMAND_SOURCES, oneOffOnly).

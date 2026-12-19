@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,719 tests in 270 files.**
+**2,725 tests in 270 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,113 | 116 |
-| [Business rules](#business-rules-every-test) | 1,116 | 98 |
+| [Business rules](#business-rules-every-test) | 1,122 | 98 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2000,9 +2000,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-98 files, 1,116 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+98 files, 1,122 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 504 tests)
+### src/framework/engine/ (44 files, 510 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2261,7 +2261,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (52)
+#### DemandCapacity.test.ts (53)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2276,11 +2276,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - subscription: 1 new at 5% cancelling levels at 20 active in about 45 months
   - subscription with no cancellation has no level
   - a direct estimate becomes an Other figure; a funnel stays calculated
-- **demandResult: several customer sources** (7)
+- **demandResult: several customer sources** (8)
   - adds the sources: a funnel of 0.9 and referrals of 0.6 give 1.5
   - a source can be a figure, whatever its type
   - an incomplete source is left out, the others still count
   - repeat customers come from the customers the other sources bring
+  - the recommended come from the customers the other sources win, and join the base repeat purchases come from (P2)
   - repeat customers need another source to count
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
@@ -2331,7 +2332,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
 
-#### demandReaders.test.ts (9)
+#### demandReaders.test.ts (12)
 
 - **the typical ranges in a rate's i** (3)
   - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
@@ -2345,6 +2346,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is asked of an Offering still an idea or being built, with its note
   - moves Begins to the month it is ready, only while O2 says it is not
   - makes Begins a record: an Offering on sale now from the Opening Date's month, Almost ready from its Ready From
+- **the time to buy moves the first sales (P1)** (3)
+  - starts a Sales funnel's sales the shorter time to buy after the plan's first month, where the plan starts with the business
+  - moves nothing where the plan starts after the opening, the buyers decide at once, or no funnel or tender wins it
+  - starts an Offering not ready yet the time to buy after its Ready From
 - **Per from the Offering's answers** (1)
   - leaves one unit where the answers say it, a choice only where they leave one
 
@@ -2460,7 +2465,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (38)
+#### JourneySuggestions.test.ts (40)
 
 - **the channels the Foundation suggests, stage by stage** (6)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2515,6 +2520,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a made source no longer made goes while untouched; one with a figure stays
   - Repeat customers where they buy out of habit
   - Repeat customers list the Support & Follow Up channels that serve the Offering, a referral one left out, and a saved one takes them
+- **Recommended by customers** (2)
+  - made where customers tell friends and family, or buy on a recommendation; its channels the referral channels at Support & Follow Up
+  - none beside a Referrals source, which counts the people introduced; a referral channel at Discover and Support & Follow Up is listed
 - **both examples hold their sources as the rules make them** (1)
   - no made source is added or taken away, every channel that serves an Offering already brings its customers
 

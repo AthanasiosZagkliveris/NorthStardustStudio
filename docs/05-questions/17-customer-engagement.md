@@ -244,14 +244,15 @@ Age is not used to pick a channel by rule (section 11.4). The channel categories
 - **Which channels count:** those at the Discover stage, and those at Purchase that bring Visitors (where people come and buy: a marketplace, an Online Store, a Studio / Shop, a stockist; owner, 2026-11-17 08:38).
 - **Repeat customers** for a one-off Offering where the Segment buys out of habit (`path`) (also where O17 ticked repairs or replacements, until O17 retired on 2026-12-17); never for a recurring Offering, whose clients stay rather than buy again (`oneOffOnly`). Its channels are the Support & Follow Up channels that serve the Offering, how the founder keeps in touch and helps after the sale, read and never picked; a Referral & Affiliates channel there brings new customers and is left out (owner's screenshot 2026-12-16 16:32 UTC, a Repeat customers card asking for a Channel).
 - **Contracts or tenders** where the Segment's buyer decides by formal tender (`authorise`) or the organisation sells to government (Identity, I3 B2G).
+- **Recommended by customers** (owner, 2026-12-19 15:35 UTC+2, "ok, lets do like this"; Questions 18, section 3, P2) where the Segment shares with friends (`share`) or buys on a recommendation (`path`). Its Channels That Bring Them are the Referral & Affiliates channels that serve the Offering after Discover (how customers pass it on once they know it, a Customer Referral at Evaluation or Support & Follow Up), read and never picked. **Never beside a Referrals source**, which already counts the people customers introduce (Lumen's Workshops): the same people are never counted twice. It is worked out from the customers the first sources win, so it adds nothing alone.
 
 | Field | Component | Status | Options |
 |---|---|---|---|
 | Customers Buy | Dropdown | keep, **derived** from O3 | One sale at a time; Every month, until they cancel |
 | Cancel / Month (%) | Number | keep, recurring only | |
-| Customer Source | Dropdown | keep, **made by the answers** (above) | Referrals; Sales funnel; Repeat customers; Contracts or tenders; Visitors; Other |
+| Customer Source | Dropdown | keep, **made by the answers** (above) | Referrals; Sales funnel; Repeat customers; Recommended by customers; Contracts or tenders; Visitors; Other |
 | Estimated | Dropdown | keep | Enter a figure; Calculate |
-| The source's figures | Number | keep | by kind (`DEMAND_SOURCES` in `DemandCapacity.ts`): Visitors / Month and Buy (%); Prospects / Month, Qualified (%) (Tried it (%) where the Profiles compare by a trial, Questions 18 s2.5) and Buy (%); Introductions / Month and Buy (%); Buy Again (%) and Comes Back (Weekly, Monthly, Quarterly, Semiannually, Annually; Questions 18, section 3, R1); Bids, Won (%) and Units; Other a figure |
+| The source's figures | Number | keep | by kind (`DEMAND_SOURCES` in `DemandCapacity.ts`): Visitors / Month and Buy (%); Prospects / Month, Qualified (%) (Tried it (%) where the Profiles compare by a trial, Questions 18 s2.5) and Buy (%); Introductions / Month and Buy (%); Buy Again (%) and Comes Back (Weekly, Monthly, Quarterly, Semiannually, Annually; Questions 18, section 3, R1); Recommend (%) and Buy (%) (Questions 18, section 3, P2); Bids, Won (%) and Units; Other a figure |
 | Basis, Assumptions | Text | keep (notes) | |
 | Channels That Bring Them | read-only list | the source's channels, each a link to its card | |
 | Expected Sales | read-only | keep | the sum of the sources, with the capacity and market-size checks (Questions 18 s2.6) |

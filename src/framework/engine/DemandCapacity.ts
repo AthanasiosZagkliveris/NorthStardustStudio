@@ -122,6 +122,18 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         ]
     },
     {
+        // (RECOMMENDED BY CUSTOMERS (Questions 18, section 3, P2; owner, 2026-12-19 15:35 UTC+2): the people the customers already won recommend, worked out
+        // from those customers as Repeat customers are, so they grow with them; introductions by partners or a network stay with Referrals.)
+        id: "recommended",
+        label: "Recommended by customers",
+        explanation: "New customers your customers recommend you to. They are worked out from the customers the other sources win, so they grow with them. Introductions by partners or your network stay in Referrals.",
+        alwaysCalculated: true,
+        fields: [
+            { key: "recommend", label: "Recommend (%)", kind: "percent", placeholder: "e.g. 10", help: "The share of your customers who recommend you to someone." },
+            { key: "buy", label: "Buy (%)", kind: "percent", placeholder: "e.g. 30", help: "The share of the people recommended who buy." }
+        ]
+    },
+    {
         id: "contracts",
         label: "Contracts or tenders",
         explanation: "Work won by bidding or proposing: tenders, pitches, framework contracts.",
@@ -210,10 +222,14 @@ const TYPICAL: readonly { type: string; key: string; channel?: (channel: { categ
  */
 export function demandFieldShown(type: string, field: { key: string; help: string; placeholder: string }, channels: readonly { category: string; name: string }[]): { help: string[]; placeholder: string } {
     const typical = TYPICAL.find(entry => entry.type === type && entry.key === field.key && (!entry.channel || (channels.length > 0 && channels.every(entry.channel))));
+    const own = type === "marketplace" && field.key === "visitors" ? [field.help, VISITORS_OF_SEGMENT] : [field.help];
     return typical
-        ? { help: [field.help, typical.text, typical.source], placeholder: typical.placeholder ?? field.placeholder }
-        : { help: [field.help], placeholder: field.placeholder };
+        ? { help: [...own, typical.text, typical.source], placeholder: typical.placeholder ?? field.placeholder }
+        : { help: own, placeholder: field.placeholder };
 }
+
+/** A Visitors figure is the Segment's own (Questions 18, section 3, P4): a place two Segments share is not counted in full twice. */
+export const VISITORS_OF_SEGMENT = "Count only this Segment's visitors: a place shared with another Segment splits its visitors between them.";
 
 /** O2's answers of an Offering not ready to sell (owner, 2026-11-17), and the note each gives on its Demand card. */
 export const NOT_READY_NOTES: Readonly<Record<string, string>> = {
@@ -522,6 +538,13 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
             return done(expected, "of the " + round(base) + " a month won through the other sources, " + round(again * 100) + "% buy again" +
                 (often ? ", " + often.label.toLowerCase() + " through their first year" : times === 1 ? "" : ", " + times + " times each") + ": about " + expected + " a month");
         }
+        case "recommended": {
+            const [recommend, buy] = [pct("recommend"), pct("buy")];
+            if (recommend === null || buy === null || base === null || base <= 0) return done(null, "");
+            const expected = round(base * recommend * buy);
+            return done(expected, "of the " + round(base) + per + " won through the other sources, " + round(recommend * 100) + "% recommend you and " +
+                round(buy * 100) + "% of those recommended buy: about " + expected + per);
+        }
         case "contracts": {
             const [bids, win] = [n("bids"), pct("win")];
             const units = atLeastOne("units");
@@ -585,8 +608,10 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
         !(recurring && DEMAND_SOURCES.find(type => type.id === source.type)?.oneOffOnly)
     );
 
-    // Every source but repeat customers first: they are the base repeat purchases come from.
+    // Every source but repeat customers and the recommended first: they are the base both are worked out from. (The recommended join that base for repeat
+    // purchases: they are customers won too.)
     const isRepeat = (source: DemandSource) => source.type === "repeat";
+    const isRecommended = (source: DemandSource) => source.type === "recommended";
     // (After another Offering: that Offering's sales a month -- its new clients a month where it is bought every month --, read from the plan's other entries;
     // none where it would lead back here.)
     const before = (source: DemandSource): number | null => {
@@ -597,10 +622,15 @@ export function demandResult(demand: DemandValue | undefined, all?: Readonly<Rec
         const result = demandResult(other, all, [...seen, demand]);
         return result.recurring ? result.joining : result.expected;
     };
-    const firstResults = counted.filter(source => !isRepeat(source)).map(source => sourceResult(source, recurring, null, before(source)));
-    const complete = firstResults.filter(result => result.expected !== null);
-    const base = complete.length > 0 ? round(complete.reduce((sum, result) => sum + result.expected!, 0)) : null;
-    const byId = new Map(firstResults.map(result => [result.id, result]));
+    const sumOf = (results: readonly DemandSourceResult[]) => {
+        const complete = results.filter(result => result.expected !== null);
+        return complete.length > 0 ? round(complete.reduce((sum, result) => sum + result.expected!, 0)) : null;
+    };
+    const firstResults = counted.filter(source => !isRepeat(source) && !isRecommended(source)).map(source => sourceResult(source, recurring, null, before(source)));
+    const won = sumOf(firstResults);
+    const recommendedResults = counted.filter(isRecommended).map(source => sourceResult(source, recurring, won));
+    const base = won === null ? null : round(won + (sumOf(recommendedResults) ?? 0));
+    const byId = new Map([...firstResults, ...recommendedResults].map(result => [result.id, result]));
     const sources = counted.map(source => byId.get(source.id) ?? sourceResult(source, recurring, base));
 
     const counts = sources.filter(result => result.expected !== null);
