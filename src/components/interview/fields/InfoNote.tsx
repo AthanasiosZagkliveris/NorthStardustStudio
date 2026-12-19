@@ -309,7 +309,11 @@ export default function InfoNote({
 
     // THE ORDER OF AN "i" (owner, 2026-12-15; Interface 9, section 8): app information, from previous parts, from following parts, instructions, references
     // (references last: owner, 2026-11-12, "That is a rule"), a hairline between two groups. The cap of three is taken on the points as written.
-    const picked = fullList ? points : points.slice(0, 3);
+    // (A Watch out and the references are parts of their own, not among the three points: kept whatever the cap, one Watch out at most; section 8.8.)
+    const own = (point: InfoPoint) => ["watch", "references"].includes(groupOf(point));
+    const watch = points.filter(point => groupOf(point) === "watch").slice(0, 1);
+    const rest = points.filter(point => !own(point));
+    const picked = [...(fullList ? rest : rest.slice(0, 3)), ...watch, ...points.filter(point => groupOf(point) === "references")];
     // (The lead: the first point, a sentence of app information, drawn as plain text over the list; owner, 2026-11-16 17:38.)
     const leadText = lead && picked.length > 1 && typeof picked[0] === "string" && groupOf(picked[0]) === "app" ? picked[0] : undefined;
     const groups = inGroups(leadText === undefined ? picked : picked.slice(1));
@@ -383,6 +387,22 @@ export default function InfoNote({
 
 /** One group of a note's points: one sentence is a sentence, more are a list (and a note drawn `asReference` keeps its headings over its answers). */
 function PointGroup({ group, points, asReference }: { group: InfoGroup; points: InfoPoint[]; asReference?: boolean }) {
+
+    if (group === "watch") {
+        // A WATCH OUT (owner, 2026-12-19; Interface 9, section 8.8): its label in small spaced capitals, then the mistake, its lead phrase bold.
+        return (
+            <div className="info-note-watch" data-info-group={group}>
+                <p className="info-note-watch-label">Watch out</p>
+                {points.map((point, at) => (
+                    <p key={at} className="info-note-single">
+                        {typeof point === "string" ? pointText(point) : "text" in point
+                            ? <><strong className="info-note-point-title">{point.title + ":"}</strong>{" "}{withKeyValues(point.text)}</>
+                            : null}
+                    </p>
+                ))}
+            </div>
+        );
+    }
 
     if (points.length === 1 && typeof points[0] === "string") {
         return (

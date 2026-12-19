@@ -2,6 +2,7 @@ import { BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_JOURNEY_S
 import { SOURCES } from "../../../framework/engine/Sources.ts";
 import { BusinessTickOption, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { InfoPoint } from "../fields/InfoNote.tsx";
+import { watchOut } from "../fields/infoGroups.ts";
 import { NUMBER_LIMITS, NumberLimit } from "../fields/numberInput.ts";
 
 /** The pure part of the Customer Engagement page (page 2): its texts, limits and the functions that read a channel; the editor (BusinessEngagementEditor.tsx) draws it. */
@@ -88,8 +89,8 @@ export const SECTIONS = {
         ],
         stages: [
             "Journey Stage determines where in the customer journey the channel is relevant.",
-            "Do not combine Purchase and Delivery. Payment and delivery may happen through completely different channels."
-        ],
+            watchOut("Purchase and Delivery as one stage", "payment and delivery may happen through completely different channels.")
+        ] as InfoPoint[],
         actions: [
             "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.",
             "Actions should explain enough to understand both what happens and why it happens."

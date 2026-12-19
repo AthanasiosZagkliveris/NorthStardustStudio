@@ -14,6 +14,8 @@ import { jurisdictionProfile } from "../../../framework/engine/legal/LegalEntity
 
 import { settingAnchor } from "../../menu/settingsIndex.ts";
 import InfoNote, { type InfoPoint } from "../fields/InfoNote.tsx";
+import { watchOut } from "../fields/infoGroups.ts";
+import { SOURCES } from "../../../framework/engine/Sources.ts";
 import { lawReference } from "../../../framework/engine/legal/LawSources.ts";
 import { NUMBER_LIMITS, limitedNumberText } from "../fields/numberInput.ts";
 import OptionPicker from "../fields/OptionPicker.tsx";
@@ -86,7 +88,13 @@ export default function FinancialPlanSettings({
 
             {row(
                 "Amounts",
-                [...taxBases.map(entry => entry.label + ": " + entry.explanation), "Use the same basis for every amount on Financials.", "Whether the company is registered is answered once, on the Legal Entity (Tax & business registration)."],
+                [
+                    ...taxBases.map(entry => entry.label + ": " + entry.explanation),
+                    "Use the same basis for every amount on Financials.",
+                    "Whether the company is registered is answered once, on the Legal Entity (Tax & business registration).",
+                    watchOut("Tax counted as income", "the " + taxName + " charged on a sale is collected for the government and is not revenue."),
+                    { title: "Based on", source: SOURCES.ifrs15Revenue }
+                ],
                 registered
                     ? (
                         <OptionPicker

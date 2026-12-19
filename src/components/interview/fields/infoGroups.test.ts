@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { groupOf, inGroup, inGroups, keyValueRuns } from "./infoGroups";
+import { groupOf, inGroup, inGroups, keyValueRuns, watchOut } from "./infoGroups";
 
 describe("the order of an \"i\" (Interface 9, section 8)", () => {
 
@@ -37,6 +37,11 @@ describe("the order of an \"i\" (Interface 9, section 8)", () => {
         expect(groups.map(entry => entry.group)).toEqual(["app", "how", "references"]);
         expect(groups[0].points).toEqual(["What it is.", "What else it is."]);
         expect(groups[1].points).toEqual(["Choose one.", "Optional."]);
+    });
+
+    it("puts a Watch out after the instructions and before the references", () => {
+        const groups = inGroups(["Based on: a work.", watchOut("Tax counted as income", "it is not revenue."), "Choose one.", "What it is."]);
+        expect(groups.map(entry => entry.group)).toEqual(["app", "how", "watch", "references"]);
     });
 
     it("finds the key values: money, shares, figures with units, marked words", () => {

@@ -305,7 +305,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-danger-deep` | Backgrounds | #c2162a | #b6322c | #75201a | 1 |  |
 | `--bg-danger-pressed` | Backgrounds | #7f0917 | #b6322c | #75201a | 1 |  |
 | `--bg-danger-strong` | Backgrounds | #c2162a | #b6322c | #a34a40 | 4 | 5, 8 |
-| `--bg-danger-tint` | Backgrounds | #fef2f1 | #2f3338 | #e3d9cb | 2 |  |
+| `--bg-danger-tint` | Backgrounds | #fef2f1 | #2f3338 | #e3d9cb | 3 |  |
 | `--bg-danger-tint-alt` | Backgrounds | #ffebe9 | #3f4348 | #d2c9bb | 2 |  |
 | `--bg-financial-good` | Backgrounds | #0ca30c | #019c03 | #50934c | 1 |  |
 | `--bg-financial-in` | Backgrounds | #2a78d6 | #2a78d6 | #4b75ab | 1 |  |
@@ -332,7 +332,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-primary-hover-alt` | The neutral card ground | #023a94 | #337aef | #3a5a78 | 1 |  |
 | `--bg-primary-selected` | The neutral card ground | #d7e6fe | #2f3338 | #e3d9cb | 4 |  |
 | `--bg-primary-selected-hover` | The neutral card ground | #c8dcfd | #3f4348 | #d2c9bb | 2 |  |
-| `--bg-primary-tint` | The neutral card ground | #f0f5ff | #2f3338 | #e3d9cb | 9 |  |
+| `--bg-primary-tint` | The neutral card ground | #f0f5ff | #2f3338 | #e3d9cb | 10 |  |
 | `--bg-primary-tint-head` | The neutral card ground | #e8f1ff | #3f4348 | #e3d9cb | 1 |  |
 | `--bg-primary-tint-hover` | The neutral card ground | #e8f1ff | #3f4348 | #d2c9bb | 3 |  |
 | `--bg-quiet` | The neutral card ground | #9498a0 | #7a7f87 | #85796a | 1 |  |
@@ -678,7 +678,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `conversation/09-brand-style-cards.css` | `--bg-card-tint`, `--bg-help`, `--bg-panel`, `--bg-primary`, `--line-primary`, `--text-default`, `--text-on-fill`, `--text-subtle`, `--theme-bg-bar`, `--theme-bg-bar-hover`, `--theme-bg-bar-open`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-bar-open`, `--theme-line-edge`, `--theme-text-bar-ink` |
 | `conversation/10-remove-buttons.css` | `--bg-danger-strong`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-default`, `--text-faint`, `--text-on-fill`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-accent-deeper` |
 | `conversation/11-legal-entity.css` | `--bg-card-tint`, `--bg-caution`, `--bg-danger`, `--bg-met`, `--bg-met-tint`, `--bg-over`, `--bg-panel`, `--bg-short-tint`, `--bg-surface`, `--bg-warn`, `--line-card`, `--line-danger`, `--line-met`, `--line-rule`, `--line-short`, `--line-warn`, `--text-danger-alt`, `--text-default`, `--text-met-ink`, `--text-muted`, `--text-on-fill`, `--text-short-ink`, `--text-strong`, `--text-subtle`, `--text-warn` |
-| `conversation/12-info-note.css` | `--bg-danger`, `--bg-primary`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-danger`, `--line-primary`, `--line-rule`, `--text-danger`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-secondary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-text-ink` |
+| `conversation/12-info-note.css` | `--bg-danger`, `--bg-danger-tint`, `--bg-primary`, `--bg-primary-tint`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-danger`, `--line-primary`, `--line-rule`, `--text-danger`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-secondary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-text-ink` |
 | `conversation/13-business-foundation.css` | `--bg-card-tint`, `--bg-primary`, `--bg-surface`, `--line-card`, `--line-rule`, `--text-default`, `--text-muted`, `--text-on-fill`, `--text-primary`, `--text-subtle`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink`, `--title-ink` |
 | `conversation/14-business-customer-engagement-1.css` | `--line-rule`, `--text-default`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-bg-wash`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
 | `conversation/15-business-customer-engagement-2.css` | `--bg-panel`, `--line-primary`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-ink`, `--theme-text-ink` |
