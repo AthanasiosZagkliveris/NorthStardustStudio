@@ -124,7 +124,7 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         id: "marketplace",
         label: "Marketplace",
         description: "Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
-        stages: ["discovery", "evaluation", "purchase", "delivery"],
+        stages: ["discovery", "evaluation", "purchase", "delivery", "support"],
         channels: [
             { label: "Etsy", description: "A marketplace for creative, handmade, personalised and physical products." },
             { label: "Amazon", description: "A large marketplace for physical and digital products." },
@@ -274,7 +274,7 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         id: "referral-affiliates",
         label: "Referral & Affiliates",
         description: "People and partners who send customers to you and are rewarded for the sales or leads they bring.",
-        stages: ["discovery", "evaluation", "purchase"],
+        stages: ["discovery", "evaluation", "purchase", "support"],
         channels: [
             { label: "Referral Partner", description: "A business or person that recommends you to their own contacts." },
             { label: "Affiliate", description: "A website or creator paid for the sales that come through their link." },
