@@ -10,7 +10,6 @@ import { CalendarTaskAnnotation, OrganizationService } from "../../services/Orga
 import { NotepadService, noteIsUnwritten, noteTitle } from "../../services/NotepadService";
 import { NoteCard } from "../notepad/Notepad.tsx";
 import { CalendarTask, getCalendarTasks, getUserCalendarTasks } from "../../services/CalendarTaskService";
-import { setTaskDone } from "../../services/TaskbookService";
 import { DateFormat, PreferencesService, type WeekStart } from "../../services/PreferencesService.ts";
 import { isoToDisplay } from "../interview/fields/DateCellInput.tsx";
 import CalendarFunnel, { CALENDAR_INCLUDES } from "./CalendarFunnel.tsx";
@@ -669,12 +668,6 @@ export default function OrganizationCalendarPanel({
                                             setOpenNote(null);
                                         } : undefined}
                                         onOpen={!task.noteId && onOpenTask && task.open ? () => onOpenTask(task) : undefined}
-                                        done={task.open?.kind === "taskbook" && task.open.tab === "tasks" ? task.label === "Task done" : undefined}
-                                        onDone={task.open?.kind === "taskbook" && task.open.tab === "tasks" && organizationId && organizationId !== USER_CALENDAR_ID ? (done) => {
-                                            const place = task.open as { person: string; row: string };
-                                            setTaskDone(organizationId, place.person, place.row, done);
-                                            reloadTasks();
-                                        } : undefined}
                                         onTime={(time) => handleTimeChange(task, time)}
                                         text={note ? noteTitle(note) : annotation.notes ?? ""}
                                         onText={(next) => task.noteId ? NotepadService.setText(task.noteId, next) : updateAnnotation(task.taskId, { notes: next })} />

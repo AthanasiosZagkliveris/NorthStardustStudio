@@ -1,7 +1,7 @@
 import CardFrame from "../controls/CardFrame.tsx";
 import CardTitleRow from "../controls/CardTitleRow.tsx";
 import TextLink from "../interview/fields/TextLink.tsx";
-import TickCell, { TimeTick } from "../controls/TickCell.tsx";
+import { TimeTick } from "../controls/TickCell.tsx";
 import NotesField from "../interview/fields/NotesField.tsx";
 import type { CalendarTask } from "../../services/CalendarTaskService";
 
@@ -26,9 +26,6 @@ interface CalendarEntryProps {
     /** A note's words, or a card date's own note. */
     text: string;
     onText: (next: string) => void;
-    /** A task's Done tick (the Taskbook, T4): ticked here, it is ticked in the Taskbook too; absent for any other entry. */
-    done?: boolean;
-    onDone?: (done: boolean) => void;
 }
 
 /** What the link says: where it lands. */
@@ -39,15 +36,15 @@ function openWords(task: CalendarTask): string {
             return "Open card";
         case "setting":
             return "Open Settings";
-        // (A task opens its row in the Taskbook; a day of leave, the person's Leave there.)
+        // (A day of leave opens the person's Leave in the Taskbook; a day of work, its activity there.)
         case "taskbook":
-            return task.open.tab === "tasks" ? "Open task" : "Open leave";
+            return task.open.tab === "leave" ? "Open leave" : "Open Taskbook";
         default:
             return "Open page";
     }
 }
 
-export default function CalendarEntry({ task, time, open, onToggle, onRemove, onOpen, onTime, text, onText, done, onDone }: CalendarEntryProps) {
+export default function CalendarEntry({ task, time, open, onToggle, onRemove, onOpen, onTime, text, onText }: CalendarEntryProps) {
     return (
         <CardFrame framed={open} className={"org-calendar-task" + (open ? " org-calendar-task-open" : "")} style={{ "--capability-color": task.color } as React.CSSProperties}>
 
@@ -70,9 +67,6 @@ export default function CalendarEntry({ task, time, open, onToggle, onRemove, on
                 <div className={"org-calendar-task-annotation" + (task.noteId ? " org-calendar-note-open" : "")}>
 
                     {onOpen && <TextLink className="org-calendar-task-page" onClick={onOpen}>{openWords(task)}</TextLink>}
-
-                    {/* A task's Done tick, the Taskbook's own (TickCell, as the Time's). */}
-                    {onDone && <TickCell label="Done" on={done === true} onTick={onDone}>{null}</TickCell>}
 
                     {/* The time of day: optional, a tick with its label beside its cell (TickCell, as a note's). */}
                     <TimeTick ariaLabel={"Time of " + (task.name ?? task.description)} value={time ?? ""} onChange={onTime} />

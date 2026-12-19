@@ -256,6 +256,8 @@ export interface PersonPlanInput {
     usualStart?: string;
     /** A staff member's break rule (section 6), or none. */
     breaks?: BreakRule | null;
+    /** The times already taken by the person's sessions, by date (a session runs at its own hours: the work is laid around it). */
+    busy?: ReadonlyMap<string, readonly { start: string; end: string }[]>;
 }
 
 /** A break rule: after `after` Hrs worked in a day, a break of `minutes`, paid or not (the staff rights document, section 1). */
@@ -366,7 +368,7 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
             continue;
         }
         // (The day is fitted: untimed work stands in the strip; timed work in the section order, each part after the time taken.)
-        const taken: Span[] = [];
+        const taken: Span[] = (input.busy?.get(date) ?? []).filter(span => span.start && span.end).map(span => ({ from: minutes(span.start), to: minutes(span.end) }));
         const openMin = minutes(opening);
         const closeMin = partner ? DAY_END : minutes(closing);
         const timedHours = raw.filter(block => !block.untimed).reduce((sum, block) => sum + block.hours, 0);
@@ -418,7 +420,7 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
             for (const piece of pieces) {
                 taken.push(piece);
                 out.push({
-                    ...stripUntimed(block), hours: (piece.to - piece.from) / 60, start: clock(piece.from), end: clock(piece.to),
+                    ...stripUntimed(block), hours: Math.round((piece.to - piece.from) / 60 * 10000) / 10000, start: clock(piece.from), end: clock(piece.to),
                     ...(!partner && piece.to > closeMin + 0.01 && choice !== "split" ? { pastClosing: true } : {}),
                     ...(!partner && piece.to > closeMin + 0.01 && choice === "split" ? { outside: true } : {}),
                     ...(!partner && piece.from < openMin - 0.01 ? { outside: true } : {})

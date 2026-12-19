@@ -3,7 +3,6 @@ import { AnswerType } from "../framework/enums/AnswerType.ts";
 import { asBusinessCapabilityValue, withLegalEntityFounders, type BusinessCapabilityValue } from "../framework/engine/answers/AnswerBusinessCapability.ts";
 import { asLegalEntityValue } from "../framework/engine/answers/AnswerLegal.ts";
 import type { DateAwayValue } from "../framework/engine/capability/datesAway.ts";
-import type { TaskValue } from "../framework/engine/capability/tasks.ts";
 import type { OpeningHoursValue } from "../framework/engine/capability/openingHours.ts";
 import type { BusinessActivityValue } from "../framework/engine/capability/types.ts";
 import { todayIsoDate } from "../framework/engine/answers/AnswerProcess.ts";
@@ -21,8 +20,9 @@ import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } 
 
 /**
  * THE TASKBOOK'S PEOPLE (the Taskbook, T1 to T3; owner, 2026-12-17 09:50 UTC+2, "Proposal go"; Workbook spec, "The section: Taskbook"): every founder, then the
- * Delivery Team, then the Admin Team, each with their Leave and their tasks. Both are kept on the person's own card value on Infrastructure & Capability
- * (`datesAway`, `tasks`), so the Calendar, the examples and every saved answer read them where they always were; the Workbook is where they are written.
+ * Delivery Team, then the Admin Team, each with their Leave, kept on the person's own card value on Infrastructure & Capability (`datesAway`), so the
+ * Calendar, the examples and every saved answer read it where it always was; the Workbook is where it is written. (Their tasks became One-off Activity cards,
+ * 2026-12-19.)
  */
 
 const BUSINESS_SYSTEM = 3;
@@ -35,7 +35,6 @@ export interface TaskbookPerson {
     name: string;
     group: TaskbookGroup;
     leave: DateAwayValue[];
-    tasks: TaskValue[];
 }
 
 function load(organizationId: string, systemNumber: number): InterviewSession | null {
@@ -81,19 +80,19 @@ export function taskbookPeople(organizationId: string): TaskbookPerson[] {
     }
     const { capability } = found;
     return [
-        ...capability.founders.map(founder => ({ id: founder.id, name: founder.name.trim() || "Founder", group: "Founder" as const, leave: founder.datesAway ?? [], tasks: founder.tasks ?? [] })),
-        ...staffOf(capability).map(({ slot, group }) => ({ id: slot.id, name: slot.name.trim() || "Unnamed staff", group, leave: slot.datesAway ?? [], tasks: slot.tasks ?? [] }))
+        ...capability.founders.map(founder => ({ id: founder.id, name: founder.name.trim() || "Founder", group: "Founder" as const, leave: founder.datesAway ?? [] })),
+        ...staffOf(capability).map(({ slot, group }) => ({ id: slot.id, name: slot.name.trim() || "Unnamed staff", group, leave: slot.datesAway ?? [] }))
     ];
 }
 
-/** Writes one person's Leave or tasks onto their card value and saves the Business System. An empty list is taken away, as the page does. */
-export function saveTaskbookPerson(organizationId: string, personId: string, patch: { leave?: DateAwayValue[]; tasks?: TaskValue[] }): void {
+/** Writes one person's Leave onto their card value and saves the Business System. An empty list is taken away, as the page does. */
+export function saveTaskbookPerson(organizationId: string, personId: string, patch: { leave?: DateAwayValue[] }): void {
     const found = capabilityOf(organizationId);
     if (!found) {
         return;
     }
     const { session, sectionNumber, capability } = found;
-    const apply = <T extends { id: string; datesAway?: DateAwayValue[]; tasks?: TaskValue[] }>(entry: T): T => {
+    const apply = <T extends { id: string; datesAway?: DateAwayValue[] }>(entry: T): T => {
         if (entry.id !== personId) {
             return entry;
         }
@@ -103,13 +102,6 @@ export function saveTaskbookPerson(organizationId: string, personId: string, pat
                 next.datesAway = patch.leave;
             } else {
                 delete next.datesAway;
-            }
-        }
-        if (patch.tasks) {
-            if (patch.tasks.length) {
-                next.tasks = patch.tasks;
-            } else {
-                delete next.tasks;
             }
         }
         return next;
@@ -122,14 +114,6 @@ export function saveTaskbookPerson(organizationId: string, personId: string, pat
     };
     session.saveResponse(sectionNumber, updated);
     StorageService.saveInterview(organizationId, session);
-}
-
-/** A task's Done tick, from the Calendar: the person's task by its id. */
-export function setTaskDone(organizationId: string, personId: string, taskId: string, done: boolean): void {
-    const person = taskbookPeople(organizationId).find(entry => entry.id === personId);
-    if (person) {
-        saveTaskbookPerson(organizationId, personId, { tasks: person.tasks.map(task => task.id === taskId ? { ...task, done } : task) });
-    }
 }
 
 /** A person of the Taskbook's Activities: a founder, a member of staff, or a partner that is in an activity's Team (the review, A5). */
@@ -299,21 +283,29 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     const staff = staffIds(capability);
     const rule = breakRuleOf(organisation.country);
     const out: (PlanBlock & { name: string; kind: "activity" | "session" | "break" })[] = [];
-    for (const person of new Set(activities.flatMap(activity => activity.performerIds))) {
-        const blocks = planPerson({
-            personId: person, activities, changes: capability.taskbookChanges ?? [], context, away: away(person),
-            partner: partners.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null
-        }, from, to);
-        out.push(...blocks.map(block => ({ ...block, name: block.isBreak ? "Break" : names.get(block.activityId) ?? "", kind: block.isBreak ? "break" as const : "activity" as const })));
-    }
-    // (The sessions, from the Opening Date: before it no session is sold.)
+    // (The sessions first, from the Opening Date (before it no session is sold): each runs at its own hours, and the person's other work is laid around it.)
+    const sessions: (PlanBlock & { name: string; kind: "session" })[] = [];
     const opening = asGlobalSettings(OrganizationService.getGlobalSettings(organizationId)).openingDate;
     const sessionsFrom = opening && opening > from ? opening : from;
     for (const offering of sessionOfferings(session, capability)) {
         const placement = capability.sessions?.[offering.id];
         if (placement) {
-            out.push(...placeSessions(offering.id, placement, offering.hours, sessionsFrom, to, context, away).map(day => ({ ...day, section: "weekly" as const, slotId: "session", name: offering.name, kind: "session" as const })));
+            sessions.push(...placeSessions(offering.id, placement, offering.hours, sessionsFrom, to, context, away).map(day => ({ ...day, section: "weekly" as const, slotId: "session", name: offering.name, kind: "session" as const })));
         }
+    }
+    out.push(...sessions);
+    const busy = new Map<string, Map<string, { start: string; end: string }[]>>();
+    for (const day of sessions.filter(entry => !entry.skipped)) {
+        const person = busy.get(day.personId) ?? new Map<string, { start: string; end: string }[]>();
+        person.set(day.date, [...(person.get(day.date) ?? []), { start: day.start, end: day.end }]);
+        busy.set(day.personId, person);
+    }
+    for (const person of new Set(activities.flatMap(activity => activity.performerIds))) {
+        const blocks = planPerson({
+            personId: person, activities, changes: capability.taskbookChanges ?? [], context, away: away(person),
+            partner: partners.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null, busy: busy.get(person)
+        }, from, to);
+        out.push(...blocks.map(block => ({ ...block, name: block.isBreak ? "Break" : names.get(block.activityId) ?? "", kind: block.isBreak ? "break" as const : "activity" as const })));
     }
     return out.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 }
@@ -388,11 +380,6 @@ export function taskbookLog(organizationId: string, today: string = todayIsoDate
         .filter(day => !day.skipped && day.hours > 0)
         .map(day => ({ id: randomId("record"), personId: day.personId, date: day.date, kind: day.kind, ref: day.activityId, name: day.name, planned: Math.round(day.hours * 100) / 100, hours: hoursText(day.hours), start: day.start, end: day.end, done: true, note: "" }));
     for (const person of taskbookPeople(organizationId)) {
-        for (const task of person.tasks) {
-            if (task.due && task.due >= from && task.due <= yesterday) {
-                records.push({ id: randomId("record"), personId: person.id, date: task.due, kind: "task", ref: task.id, name: task.name.trim(), planned: 0, hours: "", start: "", end: "", done: task.done, note: "" });
-            }
-        }
         for (const row of person.leave) {
             for (const date of leaveDays([row])) {
                 if (date >= from && date <= yesterday) {
