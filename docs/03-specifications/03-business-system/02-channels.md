@@ -63,7 +63,7 @@ How the channels work in the app on 2026-12-18 (main `0c4336c3`). The rules that
 
 **As built, 19:54 (2026-11-12; Questions 17, section 3, "The owner's points of 19:54").** Each chapter holds three large Master Tiles (Channels & Journey, Customer's Relationship, Sales Forecast); the Channel Costs tile is gone (the channel expenses are the Inventory's, on Infrastructure & Capability). The page has no Sections rail. Each dialog's head offers From your answers or All; with All the adds are on the tiles. A stage's dialog is a table first.
 
-**As built, Channels That Bring Them (2026-11-12; Questions 17, section 3).** Each Customer Source names its channel (the Segment's channels); an Offering's Channels That Bring Them are its sources' channels, shown read only, each a link to its channel. The ticks saved before are read but no longer shown.
+**As built, Channels That Bring Them (2026-11-12; Questions 17, section 3).** Each Customer Source names its channel (the Segment's channels); an Offering's Channels That Bring Them are its sources' channels, shown read only, each a link to its channel. Since 2026-12-19 they stand on each source card as its Links. The ticks saved before are read but no longer shown.
 
 **As built, 23:16 (2026-11-12; Questions 17, section 3).** A relationship type is a box of the card with its x on its light title band. What the Foundation suggests -- a relationship type, a Customer Source -- is a faded line on the Offering's tile that adds it and opens the card; the cards carry no add.
 

@@ -75,6 +75,8 @@ interface DemandSourceType {
     oneOffOnly?: boolean;
     /** Always worked out from its inputs: no figure entered instead (After another Offering). */
     alwaysCalculated?: boolean;
+    /** Its short words, where its label is longer than its picker shows (Design 2 s4, "Column": a chosen option shows whole). */
+    short?: string;
 }
 
 /**
@@ -126,6 +128,7 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
         // from those customers as Repeat customers are, so they grow with them; introductions by partners or a network stay with Referrals.)
         id: "recommended",
         label: "Recommended by customers",
+        short: "Recommended",
         explanation: "New customers your customers recommend you to. They are worked out from the customers the other sources win, so they grow with them. Introductions by partners or your network stay in Referrals.",
         alwaysCalculated: true,
         fields: [

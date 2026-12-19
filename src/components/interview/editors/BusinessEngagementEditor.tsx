@@ -79,7 +79,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
             /*
                 AN OFFERING'S DEMAND AS A DIALOG OF CARDS (owner, 2026-11-13 16:12: "Make the offering tiles, as a dialogue card, with each Source as an individual Nested
                 Tile"): each Offering is a tile -- its expected sales, then its sources --, opening a dialog of card tiles: Expected Sales (how its customers buy, the
-                result, the Channels That Bring Them), then a tile per Customer Source, each opening that source's card; with All, the sources the Foundation suggests
+                result), then a tile per Customer Source, each opening that source's card; with All, the sources the Foundation suggests
                 stand faded after them (pressing one adds it, with its channel, and opens its card) and the Add Card tile adds a blank one.
             */
             const demCardId = (offeringId: string, part: string) => "dems:" + offeringId + "|" + part;
@@ -116,7 +116,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                         return part ? floatingOf(demandFor(segment, offeringId, name, true, part)) : null;
                     },
                     // (Expected Sales a section of the dialog itself -- how its customers buy, the result --, the sources its tiles under it: owner, 2026-11-13 16:35. The
-                    // Channels That Bring Them are each source's, on its tile and in its card: owner, 2026-11-18 12:41.)
+                    // channels that bring them are each source's, on its tile and as its card's Links: owner, 2026-11-18 12:41 and 2026-12-19 21:57 UTC+2.)
                     content: () => dialog(name, [...DEMAND_BLOCK_HELP.map(point => typeof point === "string" ? point : "")].filter(Boolean) as string[], (
                         <>
                         {demandFor(segment, offeringId, name, true, "expected")}
@@ -131,8 +131,9 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                                     number: index + 1,
                                     name: sourceName(source),
                                     unnamed: "Source " + (index + 1),
-                                    // (Its channels, then what it gives.)
-                                    lines: [...sourceChannels(source), sourceLine(offeringId, source.id)].filter(Boolean),
+                                    // (What it gives first, then its channels, as the Offering tiles show their figure before their sources: a tile with many
+                                    // channels keeps its figure in sight; owner's review ask, 2026-12-19 21:57 UTC+2.)
+                                    lines: [sourceLine(offeringId, source.id), ...sourceChannels(source)].filter(Boolean),
                                     own: true,
                                     content: () => null
                                 }))

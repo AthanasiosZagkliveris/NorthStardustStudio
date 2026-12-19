@@ -12,9 +12,10 @@ import NumberCell from "../../../controls/NumberCell.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessCustomerSegmentValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, demandBasisDraft, limitWords } from "../../../../framework/engine/DemandCapacity.ts";
-import TextLink from "../../fields/TextLink.tsx";
 import { BusinessAddButton, BusinessEmpty, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
+import CardLinkLine from "../../cards/CardLinkLine.tsx";
+import FoldList from "../../fields/FoldList.tsx";
 import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberStep } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
@@ -86,7 +87,7 @@ export function useEngagementDemand(earlier: Earlier) {
         asCard = false,
         /**
          * THE OFFERING'S DIALOG OF CARDS (owner, 2026-11-13 16:12: "Make the offering tiles, as a dialogue card, with each Source as an individual Nested Tile"):
-         * "expected", the Offering's own card -- how its customers buy, its Expected Sales, the Channels That Bring Them --; a source's id, that source's card.
+         * "expected", the Offering's own card -- how its customers buy, its Expected Sales --; a source's id, that source's card.
          */
         part?: string
     ) {
@@ -248,6 +249,8 @@ export function useEngagementDemand(earlier: Earlier) {
                         placeholder="Select"
                         hug={!own}
                         options={availableFor(source).map(entry => entry.label)}
+                        // (A label longer than the card's column shows its short words in the box, whole in the list: Design 2 s4, "Column".)
+                        shortOption={(option) => DEMAND_SOURCES.find(entry => entry.label === option)?.short ?? option}
                         disabled={disabled}
                         value={type?.label ?? ""}
                         /* The inputs are kept when the source changes: several share keys ("buy"). */
@@ -493,23 +496,22 @@ export function useEngagementDemand(earlier: Earlier) {
                                     basis
                                 ]
                             },
-                            // (THE CHANNELS THAT BRING THEM, THIS SOURCE'S (owner, 2026-11-18 12:41: "Channels That Bring Them in their floated cards"; 18:01: "I do not want
-                            // the Channels that bring them as Tiles"): a list, one band a channel -- its name a link that opens it, its group beside it --, the bands'
-                            // lines running edge to edge.)
-                            {
-                                key: "channels",
-                                title: "Channels That Bring Them",
-                                // (Folded until opened, its ▷ before the title (owner, 2026-12-15: "Add a folded arrow, and fold that part").)
-                                fold: sectionFold("source-channels-" + source.id, "Channels That Bring Them", true),
-                                bands: sourceChannels.length > 0
-                                    ? sourceChannels.map(channel => (
-                                        <SourceNote key={channel.id}>
-                                            <TextLink className="business-engagement-link" onClick={() => openChannel(segment, channel.id)}>{channel.name.trim() || "Unnamed channel"}</TextLink>
-                                            {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
-                                        </SourceNote>
-                                    ))
-                                    // (Repeat customers list the Support & Follow Up channels that serve the Offering, made by the answers: Questions 17, 7.5.)
-                                    : [<BusinessEmpty key="none">{type?.id === "repeat" ? "The channels you keep in touch through after the sale (Support & Follow Up) are listed here." : type?.id === "recommended" ? "The referral channels your customers pass you on through, after they find you, are listed here." : "Choose the source's channel to list it here."}</BusinessEmpty>]
+                            // (ITS LINKS, THE CHANNELS THAT BRING THEM (owner, 2026-12-19 21:57 UTC+2: "Channels That Bring Them, change it to Links, and make it to look like
+                            // it"): the Links of every card -- the links' blue band, one line "C. <channel>" (CardLinkLine) that opens the channel; several fold under
+                            // "Links" with their count (FoldList), folded until opened. None, no Links.)
+                            sourceChannels.length > 0 && {
+                                key: "links",
+                                sections: ["links"],
+                                bands: [sourceChannels.length === 1
+                                    ? <CardLinkLine key="link" noun="Channel" name={sourceChannels[0].name.trim() || "Unnamed channel"} onOpen={() => openChannel(segment, sourceChannels[0].id)} />
+                                    : (() => {
+                                        const fold = sectionFold("source-channels-" + source.id, "Links of this card", true);
+                                        return (
+                                            <FoldList key="links" label="Links" name="Links of this card" count={sourceChannels.length} open={fold.open} onToggle={fold.onToggle}>
+                                                {sourceChannels.map(channel => <CardLinkLine key={channel.id} noun="Channel" name={channel.name.trim() || "Unnamed channel"} onOpen={() => openChannel(segment, channel.id)} />)}
+                                            </FoldList>
+                                        );
+                                    })()]
                             }
                         ] }]} />
                     </EngagementCard>
