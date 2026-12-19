@@ -427,3 +427,275 @@ button.taskbook-timeline-cell{ cursor:pointer; }
     margin-right:0;
 
 }
+
+/* ==========================================================
+   THE TIME GRID (TimeGrid.tsx; the organisation planner, section 8, "The screen"; Shared components, "TimeGrid"; Layout rules, "The time grid"): a
+   grid a section, under its rows. The days side by side (one a phone), the hours down the side, a lane a person in each day. Its sizes: the side
+   --control-xs wide (the XS cell, 80px), a day never under the Date cell (160px), an hour's height the zoom's (--time-grid-hour). Text is the
+   captions' size (--font-small). A block takes its person's hue (Colours s3, "A person's colour"), the mark ink as its edge, the hover ground as
+   its fill; faded = an earlier section's work, grey = a break, the danger ring = outside the opening hours or extra staff hours. Closed hours
+   and days take the Overview's closed grey; leave is the Overview's dashed frame.
+========================================================== */
+.taskbook .time-grid{
+
+    --time-grid-side:var(--control-xs);
+    --time-grid-day:var(--control-date);
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+    min-width:0;
+
+}
+
+.taskbook .time-grid-tools{
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .time-grid-tools:empty{ display:none; }
+
+/* (The grid scrolls sideways inside the card when its days don't fit; the page scrolls it down.) */
+.taskbook .time-grid-scroll{
+
+    max-width:100%;
+    overflow-x:auto;
+
+}
+
+.taskbook .time-grid-table{
+
+    display:grid;
+    align-items:stretch;
+    min-width:min-content;
+
+    font-size:var(--font-small);
+
+}
+
+.taskbook .time-grid-head{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-6);
+    padding:4px;
+
+    border-left:1px solid var(--line-rule);
+    font-weight:600;
+    text-align:center;
+
+}
+
+.taskbook .time-grid-note{
+
+    color:var(--text-muted);
+    font-weight:400;
+
+}
+
+.taskbook .time-grid-lane-heads{
+
+    display:grid;
+    grid-template-columns:repeat(var(--time-grid-lanes), minmax(0, 1fr));
+
+}
+
+.taskbook .time-grid-lane-head{
+
+    overflow:hidden;
+    color:hsl(var(--tint-hue, 0) var(--theme-mark-ink));
+    text-overflow:clip;
+    white-space:nowrap;
+
+}
+
+/* (The strip of untimed work at the top of each day, and every block of a day at the Whole day zoom.) */
+.taskbook .time-grid-strip{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-6);
+    min-height:var(--gap-12);
+    padding:4px;
+
+    border-left:1px solid var(--line-rule);
+    border-bottom:1px solid var(--line-rule);
+
+}
+
+.taskbook .time-grid-strip-side{ border-bottom:1px solid var(--line-rule); }
+
+.taskbook .time-grid-side{
+
+    position:relative;
+
+}
+
+.taskbook .time-grid-mark{
+
+    position:absolute;
+    right:4px;
+
+    color:var(--text-secondary);
+    line-height:1;
+    transform:translateY(-50%);
+
+}
+
+.taskbook .time-grid-mark:first-child{ transform:none; }
+
+.taskbook .time-grid-day{
+
+    position:relative;
+
+    border-left:1px solid var(--line-rule);
+    background:var(--bg-surface);
+
+}
+
+.taskbook .time-grid-rule{
+
+    position:absolute;
+    right:0;
+    left:0;
+
+    border-top:1px solid color-mix(in srgb, var(--line-rule) 35%, transparent);
+
+}
+
+.taskbook .time-grid-day[data-closed],
+.taskbook .time-grid-strip[data-closed],
+.taskbook .time-grid-shut{
+
+    background:color-mix(in srgb, var(--text-muted) 22%, var(--bg-surface));
+
+}
+
+.taskbook .time-grid-shut{
+
+    position:absolute;
+    right:0;
+    left:0;
+
+}
+
+.taskbook .time-grid-away{
+
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:calc(100% / var(--time-grid-lanes) * var(--time-grid-lane));
+    width:calc(100% / var(--time-grid-lanes));
+
+    border:2px dashed var(--text-default);
+    box-sizing:border-box;
+
+}
+
+/* A BLOCK: in a day, in its person's lane; in the strip, the strip's width. */
+.taskbook .time-grid-block{
+
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:2px 4px;
+    overflow:hidden;
+
+    border:1px solid hsl(var(--tint-hue, 0) var(--theme-mark-ink));
+    border-left-width:4px;
+    border-radius:var(--radius-sm);
+    background:hsl(var(--tint-hue, 0) var(--theme-bg-hover));
+    box-sizing:border-box;
+    cursor:pointer;
+    line-height:1.25;
+    touch-action:pan-x pan-y;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-touch-callout:none;
+
+}
+
+.taskbook .time-grid-day .time-grid-block{
+
+    position:absolute;
+    left:calc(100% / var(--time-grid-lanes) * var(--time-grid-lane, 0));
+    width:calc(100% / var(--time-grid-lanes));
+
+}
+
+.taskbook .time-grid-block[data-editable]{ cursor:grab; }
+.taskbook .time-grid-block[data-moving]{ z-index:2; cursor:grabbing; box-shadow:var(--shadow-tile-lift); }
+.taskbook .time-grid-block[data-faded]{ opacity:0.55; }
+.taskbook .time-grid-block[data-break]{ border-color:var(--text-muted); background:color-mix(in srgb, var(--text-muted) 22%, var(--bg-surface)); }
+.taskbook .time-grid-block[data-flag]{ outline:2px solid var(--text-danger); outline-offset:-2px; }
+
+.taskbook .time-grid-block:focus-visible{ outline:2px solid var(--focus-ring-ink); outline-offset:1px; }
+
+.taskbook .time-grid-block-name{
+
+    overflow:hidden;
+    font-weight:600;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+
+}
+
+.taskbook .time-grid-block-meta{
+
+    color:var(--text-secondary);
+    white-space:nowrap;
+
+}
+
+/* (The x stands at the block's top right, seen under the pointer or the focus, and on a touch screen always.) */
+.taskbook .time-grid-block .cell-remove{
+
+    position:absolute;
+    top:0;
+    right:0;
+
+    visibility:hidden;
+
+}
+
+.taskbook .time-grid-block:hover .cell-remove,
+.taskbook .time-grid-block:focus-within .cell-remove{ visibility:visible; }
+
+@media (hover: none) and (pointer: coarse){
+    .taskbook .time-grid-block .cell-remove{ visibility:visible; }
+}
+
+/* (The lower edge's handle: an 8px band, 16px on a touch screen with a grip line, that stretches the block.) */
+.taskbook .time-grid-handle{
+
+    position:absolute;
+    right:0;
+    bottom:0;
+    left:0;
+    height:8px;
+
+    cursor:ns-resize;
+    touch-action:none;
+
+}
+
+@media (hover: none) and (pointer: coarse){
+    .taskbook .time-grid-handle{
+
+        height:16px;
+        background:linear-gradient(transparent 6px, hsl(var(--tint-hue, 0) var(--theme-mark-ink)) 6px 8px, transparent 8px);
+        background-size:24px 100%;
+        background-position:center;
+        background-repeat:no-repeat;
+
+    }
+}
+
+.taskbook .time-grid-block[data-size="short"]{ flex-direction:row; gap:var(--gap-6); padding-block:0; }
+.taskbook .time-grid-block[data-size="short"] .time-grid-block-meta{ display:none; }
+.taskbook .time-grid-block[data-size="tiny"] > span:not(.time-grid-handle){ display:none; }

@@ -274,7 +274,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-black` | Text | #000000 | #e6e8eb | #2c251c | 4 |  |
 | `--text-body` | Text | #242424 | #e3e5e8 | #3b2f25 | 4 | 6 |
 | `--text-button-hover` | Text | #0b57d0 | #e6e8eb | #3a5a78 | 1 |  |
-| `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 9 | 6, 8 |
+| `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 10 | 6, 8 |
 | `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 2 | 6 |
 | `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 2 |  |
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
@@ -380,7 +380,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #85b1fc | #043c8f | #91b5d8 | 2 |  |
 | `--line-quiet` | Its tint | #9498a0 | #7a7f87 | #85796a | 4 |  |
 | `--line-retention` | Its tint | #f4e1cc | #3f4348 | #d2c9bb | 1 |  |
-| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 37 | 2, 3, 4, 6 |
+| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 38 | 2, 3, 4, 6 |
 | `--line-short` | Its tint | #b13d10 | #ef675b | #a34a40 | 2 |  |
 | `--line-totals` | Its tint | #c8cbcf | #3f4348 | #b9b0a2 | 1 |  |
 | `--line-warn` | Its tint | #e8c399 | #873d06 | #b9b0a2 | 1 |  |
@@ -704,7 +704,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `pages/library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `pages/review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
 | `pages/system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
-| `pages/taskbook.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted`, `--text-secondary`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-mark-ink` |
+| `pages/taskbook.css` | `--bg-surface`, `--line-grid`, `--line-rule`, `--text-danger`, `--text-default`, `--text-muted`, `--text-secondary`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-mark-ink` |
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
@@ -726,5 +726,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (34), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
+**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
 <!-- /colours:register -->

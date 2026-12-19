@@ -123,12 +123,14 @@ export interface TaskbookActivityPerson {
     group: TaskbookGroup | "Partner";
     /** Their Usual Start ("HH:MM", "" not set). */
     usualStart: string;
+    /** A member of staff's Working Hours a week (the Staff card's hours a month x 12 / 52); none for a founder or a partner. */
+    weekHours?: number;
     /** The activities whose Team they are in, still running (not Completed, a one-off not ended), in the cards' order: Infrastructure's, then the Offerings'. */
     activities: BusinessActivityValue[];
 }
 
 /** THE TASKBOOK'S ACTIVITIES (T6, T7, T9): the Opening Hours, the section that holds them, and each person with their running activities. */
-export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[]; changes: TaskbookChange[]; country: string } | null {
+export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[]; changes: TaskbookChange[]; country: string; holidays: Record<string, string> } | null {
     const found = capabilityOf(organizationId);
     if (!found) {
         return null;
@@ -141,7 +143,10 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
     const partners = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
     const people: Omit<TaskbookActivityPerson, "usualStart" | "activities">[] = [
         ...capability.founders.map(founder => ({ id: founder.id, name: founder.name.trim() || "Founder", group: "Founder" as const })),
-        ...staffOf(capability).map(({ slot, group }) => ({ id: slot.id, name: slot.name.trim() || "Unnamed staff", group })),
+        ...staffOf(capability).map(({ slot, group }) => {
+            const week = Math.round((Number.parseFloat(slot.hoursAvailable) || 0) * 12 / 52 * 100) / 100;
+            return { id: slot.id, name: slot.name.trim() || "Unnamed staff", group, ...(week > 0 ? { weekHours: week } : {}) };
+        }),
         ...partners.filter(partner => running.some(activity => activity.performerIds.includes(partner.id)))
             .map(partner => ({ id: partner.id, name: partner.name.trim() || "Unnamed partner", group: "Partner" as const }))
     ];
@@ -150,6 +155,8 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
         sectionNumber,
         changes: capability.taskbookChanges ?? [],
         country: found.organisation.country,
+        // (The public holidays of the Organisation's place in the year ahead, by date: the planner's grids shade them and name them.)
+        holidays: Object.fromEntries(placingOf(found, today, addDays(today, 365)).holidayNames),
         people: people.map(person => ({
             ...person,
             usualStart: capability.usualStarts?.[person.id] ?? "",
