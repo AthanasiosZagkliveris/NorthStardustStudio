@@ -466,7 +466,7 @@ export function TileDialog({
     const innerBack = useRef<(() => void) | null>(null);
     const [subtitle, setSubtitle] = useState<string | undefined>(undefined);
     const [crumbs, setCrumbs] = useState<readonly Crumb[]>([]);
-    const levels = useRef<({ back: () => void; name?: string; note?: CrumbNote } | null)[]>([]);
+    const levels = useRef<({ back: (() => void) | null; name?: string; note?: CrumbNote } | null)[]>([]);
     const innerStep = useRef<((direction: 1 | -1) => boolean) | null>(null);
     const stepLevels = useRef<(((direction: 1 | -1) => boolean) | null)[]>([]);
     const railLevels = useRef<(DialogRail | null)[]>([]);
@@ -492,24 +492,27 @@ export function TileDialog({
     // (Back to the view at `depth` (-1: the dialog's own content): every view opened after it closes, the deepest first.)
     const goTo = (depth: number) => {
         for (let at = levels.current.length - 1; at > depth; at--) {
-            levels.current[at]?.back();
+            levels.current[at]?.back?.();
         }
     };
     const goRoot = useRef(() => goTo(-1));
     const innerContext = useRef<InnerBackApi>({
         set: (depth, back, name, note) => {
-            levels.current[depth] = back ? { back, name, note } : null;
-            const shown = levels.current.filter((level): level is { back: () => void; name?: string; note?: CrumbNote } => level !== null);
+            // (A view with a name and no way back of its own -- a category's sole group, shown at once -- is still a part of the path; Back and Escape pass it by.)
+            levels.current[depth] = back || (name && name.trim().length > 0) ? { back, name, note } : null;
+            const shown = levels.current.filter((level): level is { back: () => void; name?: string; note?: CrumbNote } => !!level && !!level.back);
             innerBack.current = shown.length > 0 ? shown[shown.length - 1].back : null;
             const named = levels.current
                 .map((level, depth) => (level && !!level.name && level.name.trim().length > 0 ? { ...level, depth } : null))
-                .filter((level): level is { back: () => void; name?: string; note?: CrumbNote; depth: number } => level !== null);
+                .filter((level): level is { back: (() => void) | null; name?: string; note?: CrumbNote; depth: number } => level !== null);
             setSubtitle(named.length > 0 ? named.map(level => level.name).join(", ") : undefined);
             // (Kept as it was where nothing changed: a view registers again on every render, and a new array each time would loop.)
             // (Each earlier part of the header goes back to its view: the views opened after it close, the deepest first -- owner, 2026-12-09.)
-            setCrumbs(previous => previous.length === named.length && previous.every((crumb, at) => crumb.name === named[at].name && crumb.depth === named[at].depth && JSON.stringify(crumb.note) === JSON.stringify(named[at].note))
+            // (A part with nothing to close after it -- the category before its sole group -- is no link: it would go nowhere.)
+            const linked = named.map(level => levels.current.some((later, at) => at > level.depth && !!later?.back));
+            setCrumbs(previous => previous.length === named.length && previous.every((crumb, at) => crumb.name === named[at].name && crumb.depth === named[at].depth && !!crumb.go === linked[at] && JSON.stringify(crumb.note) === JSON.stringify(named[at].note))
                 ? previous
-                : named.map(level => ({ name: level.name as string, note: level.note, depth: level.depth, go: () => goTo(level.depth) })));
+                : named.map((level, at) => ({ name: level.name as string, note: level.note, depth: level.depth, go: linked[at] ? () => goTo(level.depth) : undefined })));
         },
         onClose: (fn) => {
             closing.current.add(fn);
