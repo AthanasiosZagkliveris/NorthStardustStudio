@@ -13,8 +13,10 @@ import { asObject, asText, randomId } from "../framework/engine/answers/Readers.
 import { asGlobalSettings } from "../framework/engine/GlobalSettings.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../framework/engine/legal/PublicHolidays.ts";
 import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
+import { WEEKDAYS } from "../framework/engine/capability/openingHours.ts";
+import { leastTimeOffWeeks } from "../framework/engine/legal/LegalFigures.ts";
 import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
-import { breakRuleOf, planPerson, type PlanBlock } from "../framework/engine/capability/taskbookPlan.ts";
+import { breakRuleOf, planPerson, type PlanBlock, type PlacementSlot, type TaskbookChange } from "../framework/engine/capability/taskbookPlan.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
 /**
@@ -142,7 +144,7 @@ export interface TaskbookActivityPerson {
 }
 
 /** THE TASKBOOK'S ACTIVITIES (T6, T7, T9): the Opening Hours, the section that holds them, and each person with their running activities. */
-export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[] } | null {
+export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[]; changes: TaskbookChange[]; country: string } | null {
     const found = capabilityOf(organizationId);
     if (!found) {
         return null;
@@ -162,6 +164,8 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
     return {
         openingHours: capability.openingHours,
         sectionNumber,
+        changes: capability.taskbookChanges ?? [],
+        country: found.organisation.country,
         people: people.map(person => ({
             ...person,
             usualStart: capability.usualStarts?.[person.id] ?? "",
@@ -474,4 +478,46 @@ export function taskbookOverview(organizationId: string, from: string, to: strin
         });
     }
     return { people, days };
+}
+
+/** Writes a person's rows of an activity (the organisation planner, section 3); none takes the person's placing away (the defaults come back). */
+export function saveActivitySlots(organizationId: string, activityId: string, personId: string, slots: PlacementSlot[] | null): void {
+    saveActivityPlacement(organizationId, activityId, personId, slots ? { slots } : {});
+}
+
+/** Writes the planner's changes (section 2) onto Infrastructure & Capability and saves the Business System; none takes them away. */
+export function saveTaskbookChanges(organizationId: string, changes: TaskbookChange[]): void {
+    const found = capabilityOf(organizationId);
+    if (!found) {
+        return;
+    }
+    const { session, sectionNumber, capability } = found;
+    const next: BusinessCapabilityValue = { ...capability, taskbookChanges: changes };
+    if (!changes.length) {
+        delete next.taskbookChanges;
+    }
+    session.saveResponse(sectionNumber, next);
+    StorageService.saveInterview(organizationId, session);
+}
+
+/**
+ * THE PLANNER'S LEAVE (section 5): each founder and member of staff with their Leave; a member of staff with the days the law gives a year (the least paid
+ * leave, in weeks of their working week: the open days a week) and the days of Holiday they have used this year on working days.
+ */
+export function taskbookLeave(organizationId: string, today: string = todayIsoDate()): { id: string; name: string; leave: DateAwayValue[]; allowance: { days: number; used: number } | null }[] {
+    const found = capabilityOf(organizationId);
+    if (!found) {
+        return [];
+    }
+    const year = today.slice(0, 4);
+    const { context } = placingOf(found, year + "-01-01", year + "-12-31");
+    const weeks = leastTimeOffWeeks(found.organisation.country, today);
+    const openDays = WEEKDAYS.filter(day => found.capability.openingHours ? found.capability.openingHours.days[day.id].open : day.id !== "sat" && day.id !== "sun").length;
+    return taskbookPeople(organizationId).map(person => {
+        const used = [...leaveDays(person.leave.filter(row => row.kind === "holiday"))].filter(date => date.startsWith(year) && workingDay(date, context)).length;
+        return {
+            id: person.id, name: person.name, leave: person.leave,
+            allowance: person.group !== "Founder" && weeks !== null && weeks > 0 ? { days: Math.round(weeks * openDays * 10) / 10, used } : null
+        };
+    });
 }

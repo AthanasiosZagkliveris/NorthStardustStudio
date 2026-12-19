@@ -1346,7 +1346,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         return { ...read, category, group: groups.some(group => group.id === read.group) ? read.group : soleGroupOf(groups) };
     };
 
-    return withDepositsOnLandlords({
+    return withTasksAsActivities(withDepositsOnLandlords({
 
         formatVersion: BUSINESS_CAPABILITY_FORMAT_VERSION,
 
@@ -1434,8 +1434,52 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         // (The channel activities made so far (the channels plan, Part B): kept only once one is made.)
         ...(Array.isArray(source.channelActivitiesMade) && source.channelActivitiesMade.length > 0 ? { channelActivitiesMade: [...new Set(source.channelActivitiesMade.map(asText).filter(Boolean))] } : {})
 
-    });
+    }));
 
+}
+
+/**
+ * TASKS BECOME ONE-OFF ACTIVITY CARDS (the organisation planner, section 9; owner, 2026-12-19 12:46 UTC+2: "the Taskbook only arranges the hrs of existing
+ * cards, not creating its own; only Leave is an exception"): each task saved on a founder's or a staff card becomes a One-off activity of the Operational group,
+ * its name, its Due day as Start and End, its person in the Team (no Hrs), Completed where it was Done; the task leaves the person's card. Its id is kept
+ * ("activity-" + the task's), so a value read twice makes it once.
+ */
+function withTasksAsActivities(value: BusinessCapabilityValue): BusinessCapabilityValue {
+    const people = [...value.founders, ...Object.values(value.resources).flat().flatMap(subsection => subsection.slots), ...value.offering.resources];
+    const tasks = people.flatMap(person => (person.tasks ?? []).map(task => ({ task, person: person.id })));
+    if (tasks.length === 0) {
+        return value;
+    }
+    const have = new Set([...value.activities.flatMap(category => category.activities), ...value.offering.activities].map(activity => activity.id));
+    const made = tasks.filter(({ task }) => !have.has("activity-" + task.id)).map(({ task, person }): BusinessActivityValue => ({
+        ...createBusinessActivity("operational"),
+        id: "activity-" + task.id,
+        name: task.name.trim(),
+        performerIds: [person],
+        responsibleId: person,
+        timing: "one-off",
+        startDate: task.due,
+        endDate: task.due,
+        completed: task.done,
+        hours: {}
+    }));
+    const drop = <T extends { tasks?: unknown }>(entry: T): T => {
+        if (!("tasks" in entry)) {
+            return entry;
+        }
+        const { tasks: _tasks, ...rest } = entry;
+        return rest as T;
+    };
+    const into = value.activities.some(category => category.id === "operational")
+        ? value.activities.map(category => category.id === "operational" ? { ...category, activities: [...category.activities, ...made] } : category)
+        : [...value.activities, { id: "operational", name: "", activities: made }];
+    return {
+        ...value,
+        founders: value.founders.map(drop),
+        resources: Object.fromEntries(Object.entries(value.resources).map(([group, subsections]) => [group, subsections.map(subsection => ({ ...subsection, slots: subsection.slots.map(drop) }))])),
+        offering: { ...value.offering, resources: value.offering.resources.map(drop) },
+        activities: into
+    };
 }
 
 /**

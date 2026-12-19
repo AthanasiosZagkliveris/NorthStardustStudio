@@ -12,11 +12,13 @@ import { DATE_AWAY_KINDS, type DateAwayKind, type DateAwayValue } from "../../..
  * two columns, each taking today when it appears, as every date field; "+ Add Leave" under them, alone with none yet. Information only (s4.21): no figure
  * reads them. The card that holds them has no x of its own, so a row's x stands on the content's edge.
  */
-export default function DatesAway({ what, rows, disabled, onChange }: {
+export default function DatesAway({ what, rows, disabled, planned = false, onChange }: {
     /** Whose ("Maya Patel"), for the cells' names. */
     what: string;
     rows: readonly DateAwayValue[] | undefined;
     disabled?: boolean;
+    /** The planned kinds only (the organisation planner, section 5: "Planned kinds only"; sickness is recorded in the Log once it has happened): a saved Sick row keeps its kind. */
+    planned?: boolean;
     onChange: (next: DateAwayValue[]) => void;
 }) {
     const saved = rows ?? [];
@@ -45,7 +47,7 @@ export default function DatesAway({ what, rows, disabled, onChange }: {
                     <OptionPicker
                         label={cellLabel + " kind"}
                         placeholder="Select"
-                        options={DATE_AWAY_KINDS.map(kind => kind.label)}
+                        options={DATE_AWAY_KINDS.filter(kind => !planned || kind.id !== "sick" || row.kind === "sick").map(kind => kind.label)}
                         disabled={disabled}
                         value={label(row.kind)}
                         onChange={(next) => set(row.id, { kind: DATE_AWAY_KINDS.find(kind => kind.label === next)?.id ?? "holiday" })}

@@ -477,8 +477,13 @@ export function breakRuleOf(country: string): BreakRule | null {
 
 /** A section's rows as "Pack and send orders: 2.40 Hrs" (the section head's tip and an activity row): the card's Hrs for the person, two decimals where any. */
 export function hrsText(hours: number): string {
+    return hrsFigure(hours) + (Math.round(hours * 100) === 100 ? " Hr" : " Hrs");
+}
+
+/** Hrs as a figure: whole where whole, else two decimals (Design 2: a decimal always shows 2 digits). */
+export function hrsFigure(hours: number): string {
     const rounded = Math.round(hours * 100) / 100;
-    return (Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2)) + " Hrs";
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
 }
 
 /** The weekday ids of a section's grid columns: Monday to Sunday, the closed ones kept (shaded). */

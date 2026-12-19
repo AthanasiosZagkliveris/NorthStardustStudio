@@ -391,8 +391,8 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--shadow-ink-16` | Shadows and their tints | rgba(22, 24, 28, 0.16) | rgba(0, 0, 0, 0.4) | rgba(73, 65, 53, 0.16) | 3 | 2 |
 | `--shadow-ink-18` | Shadows and their tints | rgba(22, 24, 28, 0.18) | rgba(0, 0, 0, 0.45) | rgba(73, 65, 53, 0.18) | 2 |  |
 | `--pattern-alt` | The second colour of a striped / cross-hatched action mark | #1b1d21 | #eff0f1 | #262118 | 2 | 7 |
-| `--theme-ground-weight` | A system ground -- a card, a tint inside it, a roadmap bar -- | 100% | 100% | 62% | 31 | 2 |
-| `--theme-ground-paper` | A system ground -- a card, a tint inside it, a roadmap bar -- | #ffffff | #ffffff | #f4ebdd | 31 | 2 |
+| `--theme-ground-weight` | A system ground -- a card, a tint inside it, a roadmap bar -- | 100% | 100% | 62% | 32 | 2 |
+| `--theme-ground-paper` | A system ground -- a card, a tint inside it, a roadmap bar -- | #ffffff | #ffffff | #f4ebdd | 32 | 2 |
 | `--capability-ink-weight` | A capability or system colour used as text or a thin line is | 100% | 45% | 100% | 3 | 2, 7 |
 | `--capability-ink-base` | A capability or system colour used as text or a thin line is | #ffffff | #ffffff | #ffffff | 3 |  |
 | `--capability-title-weight` | The same for a system's title | 100% | 20% | 80% | 4 | 2, 6 |
@@ -408,7 +408,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-bg-bar-open` | Card-tint family | hue 62% 20% | hue 62% 20% | hue 40% 24% | 1 |  |
 | `--theme-bg-ground` | Card-tint family | hue 62% 96% | hue 28% 17.2% | hue 62% 96% | 18 | 3, 6 |
 | `--theme-bg-ground-alt` | Card-tint family | hue 62% 95% | hue 28% 17.8% | hue 62% 95% | 1 | 3 |
-| `--theme-bg-hover` | Card-tint family | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 8 | 3 |
+| `--theme-bg-hover` | Card-tint family | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 9 | 3 |
 | `--theme-bg-ink` | Card-tint family | hue 28% 34% | hue 28% 34% | hue 24% 33% | 7 | 3, 4 |
 | `--theme-bg-inner` | Card-tint family | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 24 | 2, 3 |
 | `--theme-bg-wash` | Card-tint family | hue 62% 98% | hue 28% 16.1% | hue 62% 98% | 2 | 2, 3 |
@@ -418,7 +418,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-line-edge` | Card-tint family | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 21 | 3 |
 | `--theme-line-edge-soft` | Card-tint family | hue 24% 62% | hue 24% 50.8% | hue 20% 58% | **never drawn** |  |
 | `--theme-line-ink` | Card-tint family | hue 28% 34% | hue 28% 67.6% | hue 24% 33% | 6 |  |
-| `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 6 | 3, 6, 7 |
+| `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 7 | 3, 6, 7 |
 | `--theme-line-meter` | Card-tint family | hue 30% 84% | hue 18% 33.6% | hue 24% 78% | 1 |  |
 | `--theme-line-result-edge` | Card-tint family | hue 40% 44% | hue 40% 61.6% | hue 30% 44% | 1 |  |
 | `--theme-line-rule-light` | Card-tint family | hue 24% 42% | hue 14% 50% | hue 20% 40% | 1 |  |
@@ -703,7 +703,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `pages/library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `pages/review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
 | `pages/system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
-| `pages/taskbook.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted`, `--text-secondary`, `--theme-bg-inner`, `--theme-line-accent` |
+| `pages/taskbook.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted`, `--text-secondary`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-mark-ink` |
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
@@ -725,5 +725,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (25).
+**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (33), `--text-primary` (32), `--theme-ground-paper` (31), `--text-subtle` (25).
 <!-- /colours:register -->
