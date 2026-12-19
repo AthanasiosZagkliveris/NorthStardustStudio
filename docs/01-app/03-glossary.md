@@ -54,6 +54,8 @@ One-line definitions, so that terminology is the same in every document and Skil
 
 **Harvard reference / citation** — how every source the app shows is written: in the text the author and year ("(Gupta et al., 2006)"), in an "i" note and on the References tab the full reference (author, year, title in italics, place and publisher or journal details, "Available at:" and "Accessed:"). *Owner: Research 1, 2.1; `Sources.ts`.*
 
+**Taskbook / Plan / Log / Overview** — the Workbook's section that sets WHEN the Activity cards' hours happen (the Plan: sections Daily to Events & one-time, each with its rows and a time grid, then Leave and the Opening Hours), keeps each passed day (the Log) and shows everyone's time on one timeline (the Overview). It never changes a card; Leave is the only thing created there. **Slot** — one row of a placing (When, Total Hrs, Times, Start). **Change** — a later section's adjustment of earlier work on a weekday, key day or date (`taskbookChanges`). *Owner: Workbook spec, "The section: Taskbook"; Questions 19 s4.23.*
+
 **Review / Calendar / Notes** — the Workbook's Review (the open items of the organisation, with the key dates), the Calendar (every card date, in the left rail of System Selection and from the header's Menu) and Notes (the user's own notes, from the header's Menu; every card's Notes text by page is the Workbook's Card Notes). *Owner: Foundation 1, C.2.*
 
 ## 3. The questionnaire and the first version

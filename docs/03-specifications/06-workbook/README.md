@@ -118,7 +118,7 @@ The header is the Landing page's (the Menu and the Handbook button); every Organ
 
 ## The section: Taskbook
 
-**The Taskbook** (owner, 2026-12-17 08:14 UTC+2, "Let's create a Taskbook in the workbook. There could add the leaves, and the tasks. No need to have the holidays in the founders card. The taskbook should be connected with the organization calendar."; the proposal "Taskbook in the Workbook", his go 09:50 UTC+2; Questions 19 s4.22): each person's tasks and leave, in one place, on the Organisation Calendar too. Since 2026-12-19 one organisation planner that arranges the Activity cards' hours (below).
+**The Taskbook** (owner, 2026-12-17 08:14 UTC+2, "Let's create a Taskbook in the workbook. There could add the leaves, and the tasks. No need to have the holidays in the founders card. The taskbook should be connected with the organization calendar."; the proposal "Taskbook in the Workbook", his go 09:50 UTC+2; Questions 19 s4.22): the organisation's planner. Its **Plan** sets when the Activity cards' hours happen (rows and a time grid a section) and holds each person's Leave; its **Log** keeps each passed day; its **Overview** shows everyone's time on one timeline; work and leave stand on the Organisation Calendar too. Was each person's tasks and leave (2026-12-17); one organisation planner since 2026-12-19, its tasks now One-off Activity cards.
 
 ### What it shows
 
