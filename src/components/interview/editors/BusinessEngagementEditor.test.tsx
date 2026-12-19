@@ -783,8 +783,8 @@ describe("a Customer Source's kind narrows its channels (owner, 2026-11-14 11:15
         // (The saved Visitors source is the Offering's first source: every channel that serves it feeds it, the website too -- never a second first source;
         // Questions 17, 7.5, approved 2026-12-15.)
         expect(channels).toBeTypeOf("function");
-        // (Channels That Bring Them opens folded: owner, 2026-12-15.)
-        fireEvent.click(screen.getByRole("button", { name: /^Maximise Channels That Bring Them/ }));
+        // (Its channels are the card's Links, folded with their count while several: owner, 2026-12-19 21:57 UTC+2.)
+        fireEvent.click(screen.getByRole("button", { name: /^Maximise Links of this card/ }));
         const card = document.querySelector(".floating-card-host")?.textContent ?? "";
         expect(card).toContain("Studio");
         expect(card).toContain("Main Website");

@@ -2364,6 +2364,10 @@ export function measurePartTints() {
         } else if (node.matches(".section-band, .section-band-stacked")) {
             kind = "Section band";
             allowed = [resolve(node, ink), resolve(node, "var(--card-band-ink, var(--bg-primary))")];
+        } else if (node.matches('.legal-entity-org-section[data-section="links"]')) {
+            // (A card's Links: the links' own blue band at a card band's strength, 13-business-foundation.css; owner, 2026-11-18 23:56 UTC+2: "Links should be have a different coloured band".)
+            kind = "Links band";
+            allowed = [resolve(node, "color-mix(in srgb, var(--text-primary) 12%, transparent)")];
         } else if (bar || node.matches(BOX)) {
             kind = "box title";
             allowed = [mix(step("title"))];
