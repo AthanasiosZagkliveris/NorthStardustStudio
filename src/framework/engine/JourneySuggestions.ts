@@ -534,6 +534,13 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
         }
         wanted.set(key, entry);
     });
+    // (EVERY STAGE ITS QUESTIONS GIVE IT, ON A SUBCHANNEL THE FOUNDER MADE UNDER THE SAME NAME TOO (owner, 2026-12-19 14:12 UTC+2: "Stages that were created by the
+    // questions, should be as recording"): added where missing, never taken away -- the founder made the card, its other stages are theirs.)
+    const named = new Map<string, string[]>();
+    journeySuggestions(segment, identity).filter(suggestion => suggestion.name !== "" && !suggestion.offered).forEach(suggestion => {
+        const key = channelKey(suggestion.category, suggestion.name);
+        named.set(key, [...(named.get(key) ?? []), suggestion.stage]);
+    });
     const untouched = (channel: BusinessChannelValue) => Object.values(channel.actionIds ?? {}).every(ids => ids.length === 0) && channel.notes.trim() === "";
     const serves = (entry: { offeringIds?: string[]; all?: boolean }) => entry.all || !entry.offeringIds ? [BUSINESS_CHANNEL_ALL_OFFERINGS] : entry.offeringIds;
     // (A channel the answers made keeps the Offerings the answers give it, a record: B3, owner, 2026-11-17 08:38.)
@@ -542,7 +549,10 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
         .map(channel => {
             const entry = channel.fromAnswers ? wanted.get(channelKey(channel.category, channel.name)) : undefined;
             const offerings = entry ? serves(entry) : channel.offerings;
-            const stages = channel.fromAnswers ? answerStagesOf(channel, entry?.stages ?? []) : undefined;
+            const given = channel.fromAnswers || channel.name.trim() === "" ? [] : (named.get(channelKey(channel.category, channel.name)) ?? []);
+            const stages = channel.fromAnswers
+                ? answerStagesOf(channel, entry?.stages ?? [])
+                : given.some(stage => !channel.stages.includes(stage)) ? { stages: inStageOrder([...channel.stages, ...given]), answerStages: channel.answerStages } : undefined;
             const next = {
                 ...channel,
                 ...(entry && JSON.stringify(offerings) !== JSON.stringify(channel.offerings) ? { offerings: [...offerings] } : {}),
@@ -573,16 +583,38 @@ export function withAnswerChannels(channels: readonly BusinessChannelValue[], di
 }
 
 /**
- * THE STAGES A SUBCHANNEL'S QUESTIONS GIVE IT (owner, 2026-12-19 11:46 UTC+2: "Stages that are direct connected to the question that these subchannel were
- * created, should not have x"): those the answers made it with (answerStages) and, for one the founder made by hand under the same name, the stages the
- * answers suggest for that name now. Its card draws no x on them.
+ * THE STAGES A SUBCHANNEL'S QUESTIONS GIVE IT, each with the answers that give it (owner, 2026-12-19 11:46 UTC+2: "Stages that are direct connected to the
+ * question that these subchannel were created, should not have x"; 14:12 UTC+2: they are "as recording", with no dropdown): those the answers made it with
+ * (answerStages), the stages the answers suggest for its name now -- also for one the founder made by hand under that name --, and a stage a suggestion of
+ * its category alone gives ("Online / Live" at Evaluation), on the first of the Segment's channels of that category used there (`channels`). Its card draws
+ * these as records, with no x and no dropdown, and its stage "i" says which answer gave each.
  */
-export function stagesFromAnswers(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): string[] {
+export function answerStageSources(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity, channels: readonly BusinessChannelValue[] = []): Record<string, string[]> {
     const key = channelKey(channel.category, channel.name);
-    const suggested = channel.name.trim() === "" ? [] : journeySuggestions(segment, identity)
-        .filter(suggestion => suggestion.name !== "" && !suggestion.offered && channelKey(suggestion.category, suggestion.name) === key)
-        .map(suggestion => suggestion.stage);
-    return inStageOrder([...(channel.answerStages ?? []), ...suggested]);
+    const out: Record<string, string[]> = {};
+    const put = (stage: string, source?: string) => {
+        const list = out[stage] ?? (out[stage] = []);
+        if (source && !list.includes(source)) {
+            list.push(source);
+        }
+    };
+    (channel.answerStages ?? []).forEach(stage => put(stage));
+    if (channel.name.trim() !== "") {
+        journeySuggestions(segment, identity).filter(suggestion => !suggestion.offered).forEach(suggestion => {
+            if (suggestion.name !== "" && channelKey(suggestion.category, suggestion.name) === key) {
+                put(suggestion.stage, suggestion.source);
+            } else if (suggestion.name === "" && suggestion.category === channel.category && channel.stages.includes(suggestion.stage) &&
+                channels.find(other => other.category === channel.category && other.stages.includes(suggestion.stage))?.id === channel.id) {
+                put(suggestion.stage, suggestion.source);
+            }
+        });
+    }
+    return Object.fromEntries(inStageOrder(Object.keys(out)).map(stage => [stage, out[stage]]));
+}
+
+/** The stages a subchannel's questions give it (answerStageSources), in the journey's order. */
+export function stagesFromAnswers(channel: BusinessChannelValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity, channels: readonly BusinessChannelValue[] = []): string[] {
+    return Object.keys(answerStageSources(channel, segment, identity, channels));
 }
 
 /** Stages in the journey's order. */

@@ -1415,7 +1415,8 @@
                       "discovery",
                       "evaluation",
                       "purchase",
-                      "delivery"
+                      "delivery",
+                      "support"
                     ],
                     "actionIds": {
                       "discovery": [
@@ -1429,6 +1430,9 @@
                       ],
                       "delivery": [
                         "action-channel-lnstudio1-delivery-1"
+                      ],
+                      "support": [
+                        "action-channel-lnstudio1-support-1"
                       ]
                     },
                     "actions": {
@@ -1443,6 +1447,9 @@
                       ],
                       "delivery": [
                         "Saturday workshops held in the studio; local collection of orders"
+                      ],
+                      "support": [
+                        "Mend a throw brought back to the studio, free for life"
                       ]
                     }
                   },
@@ -1562,16 +1569,23 @@
                       "*"
                     ],
                     "stages": [
+                      "evaluation",
                       "support"
                     ],
                     "actionIds": {
                       "support": [
                         "action-channel-lnemail01-support-1"
+                      ],
+                      "evaluation": [
+                        "action-channel-lnemail01-evaluation-1"
                       ]
                     },
                     "actions": {
                       "support": [
                         "Answer a repair, care or workshop question by email within one working day"
+                      ],
+                      "evaluation": [
+                        "Answer questions about wool, sizes and care before they buy"
                       ]
                     }
                   },
@@ -1730,6 +1744,14 @@
                   {
                     "id": "action-channel-contact01-evaluation-1",
                     "text": "Answer questions about sizes, care and delivery from the contact form"
+                  },
+                  {
+                    "id": "action-channel-lnstudio1-support-1",
+                    "text": "Mend a throw brought back to the studio, free for life"
+                  },
+                  {
+                    "id": "action-channel-lnemail01-evaluation-1",
+                    "text": "Answer questions about wool, sizes and care before they buy"
                   }
                 ],
                 "offerings": [

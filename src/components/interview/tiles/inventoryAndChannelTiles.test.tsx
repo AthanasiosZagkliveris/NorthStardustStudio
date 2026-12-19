@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { useState } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import BusinessCapabilityEditor from "../editors/BusinessCapabilityEditor";
-import { closeAllTiles, closeTile, infrastructureCard, offeringCard, openBox, openTile, tileButton, topDialog } from "../../../test/interviewTestUtils";
+import { closeAllTiles, infrastructureCard, offeringCard, openBox, openTile, tileButton, topDialog } from "../../../test/interviewTestUtils";
 import { asBusinessCapabilityValue, createBusinessPartner, createBusinessResourceSlot } from "../../../framework/engine/answers/AnswerUtils";
 import { stylesheet } from "../../../test/stylesheet";
 import { tableRows } from "./CapabilityOverview";
@@ -32,10 +32,6 @@ function Harness({ initial, engagement, founders }: { initial?: unknown; engagem
 const tilesOf = (label: string) => [...screen.getByRole("group", { name: label }).querySelectorAll<HTMLElement>(".section-tile")]
     // (The drawn title joins an "&" to the word after it with a no-break space; the tile's list and "+" are its slot's other parts.)
     .map(tile => tile.querySelector(".section-tile-title")?.textContent?.replace(/ /g, " "));
-
-/** How many tiles stand across in the group named `label` (the shape's number). */
-
-const across = (label: string) => (screen.getByRole("group", { name: label }) as HTMLElement).style.getPropertyValue("--tile-columns");
 
 describe("cards made from a Customer Channel", () => {
 
@@ -73,42 +69,20 @@ describe("cards made from a Customer Channel", () => {
         expect(categories.map(tile => tile.getAttribute("aria-label")).some(label => label?.startsWith("Channel"))).toBe(false);
     });
 
-    it("stand among the section's cards as tiles of a hue of their own: the Resources and Partners & Suppliers views, not tiles on the page", () => {
+    it("stand with the founder's own cards: no Channel tile and no channel colour (owner, 2026-12-19 14:12 UTC+2: \"old channels cards in resources and suppliers\")", () => {
         render(<Harness initial={value} engagement={engagement} />);
-        // (Offering keeps its four tiles; the channel's cards stand in a 'Channel' category inside the views.)
         expect(tilesOf("Offering's Capability sections")).toEqual(["Resources", "Activities", "Partners & Suppliers", "Capacity & Delivery"]);
-        expect(across("Offering's Capability sections")).toBe("2");
-        // The page tile lists the categories (cut after the first few: "and more"); the channel's own is in the view.
-        expect(tileButton("Resources").getAttribute("aria-label")).toBe("Resources, Workspace, Utilities, Workstation, Equipment, Vehicles, Digital Infrastructure, and more");
         openTile("Resources");
-        // The view: the nine categories (the user's own card stands in Equipment) and the Channel category (the cards a Customer Channel made), in the channel's hue.
+        // (The nine categories, and the card with no category yet in "No category", as any card: the channels make no cost card.)
         const categories = [...topDialog().querySelectorAll<HTMLElement>("button.section-tile-category")];
         expect(categories.map(tile => tile.getAttribute("aria-label"))).toEqual([
-            "Workspace", "Utilities", "Workstation", "Equipment, Own stall", "Vehicles", "Digital Infrastructure", "Materials & Inventory", "Documents & Rights", "Human Resources", "Channel, Shopify plan"
+            "Workspace", "Utilities", "Workstation", "Equipment, Own stall", "Vehicles", "Digital Infrastructure", "Materials & Inventory", "Documents & Rights", "Human Resources", "No category, Shopify plan"
         ]);
-        expect(categories.map(tile => tile.classList.contains("section-tile-channel"))).toEqual([false, false, false, false, false, false, false, false, false, true]);
-        expect(categories[9].parentElement!.getAttribute("style")).toMatch(/--strategy-theme-hue: 172/);
-        openBox("Equipment");
-        openBox("Production Machinery");
-        // (The group holds the one card, so it floats at once.)
-        expect((screen.getByRole("textbox", { name: "Resource 1 name" }) as HTMLTextAreaElement).value).toBe("Own stall");
+        expect(categories.some(tile => tile.classList.contains("section-tile-channel"))).toBe(false);
         closeAllTiles();
-        openTile("Resources");
-        openBox("Channel");
-        const tiles = [...topDialog().querySelectorAll<HTMLElement>("button.card-tile")];
-        expect(tiles.map(tile => tile.getAttribute("aria-label"))).toEqual(["Resource 1: Shopify plan"]);
-        expect(tiles.map(tile => tile.classList.contains("section-tile-channel"))).toEqual([true]);
-        closeTile();
-        closeTile();
         openTile("Partners & Suppliers");
-        openBox("Partners");
-        const partners = [...topDialog().querySelectorAll<HTMLElement>("button.card-tile")];
-        expect(partners.map(tile => tile.getAttribute("aria-label"))).toEqual(["Partner 1: Courier"]);
-        closeTile();
-        openBox("Channel");
-        const channelPartners = [...topDialog().querySelectorAll<HTMLElement>("button.card-tile")];
-        expect(channelPartners.map(tile => tile.getAttribute("aria-label"))).toEqual(["Partner 1: Agency"]);
-        expect(channelPartners.map(tile => tile.classList.contains("section-tile-channel"))).toEqual([true]);
+        const partnerCategories = [...topDialog().querySelectorAll<HTMLElement>("button.section-tile-category")].map(tile => tile.getAttribute("aria-label") ?? "");
+        expect(partnerCategories.some(label => label.startsWith("Channel"))).toBe(false);
     });
 
     it("open floating from their tile as the founder's own cards: the name is typed, and the Links line leads back to the channel", () => {
@@ -120,7 +94,7 @@ describe("cards made from a Customer Channel", () => {
         expect((screen.getByRole("textbox", { name: "Resource 1 name" }) as HTMLTextAreaElement).value).toBe("Own stall");
         closeAllTiles();
 
-        openTile("Resources", "Channel", "Shopify plan");
+        openTile("Resources", "No category", "Shopify plan");
         const card = screen.getByRole("dialog", { name: "Resources" });
         expect(card.classList.contains("floating-card-host")).toBe(true);
         expect(within(card).queryByRole("button", { name: /^Add (?!Status)/ })).toBeNull();
@@ -135,10 +109,6 @@ describe("cards made from a Customer Channel", () => {
 
         openTile("Partners & Suppliers", "Partners", "Courier");
         expect((screen.getByRole("textbox", { name: "Professional 1 name" }) as HTMLTextAreaElement).value).toBe("Courier");
-        closeAllTiles();
-
-        openTile("Partners & Suppliers", "Channel", "Agency");
-        expect((screen.getByRole("textbox", { name: "Professional 1 name" }) as HTMLTextAreaElement).value).toBe("Agency");
     });
 
     it("are not tiled in Infrastructure: a card linked from a channel stays where it is", () => {
@@ -308,7 +278,7 @@ describe("the Inventory table", () => {
 
 describe("the lines of channel-made cards", () => {
 
-    it("sets the line of a card a Customer Channel made (its text and bullet) in the channel teal in a category tile's list, and not the others", () => {
+    it("draws the line of a card a Customer Channel links to as the founder's own: no channel teal (the channels make only activity cards)", () => {
         const base = asBusinessCapabilityValue(undefined);
         const partners = [1, 2].map(index => ({ ...createBusinessPartner("Courier " + index), category: "suppliers", group: "contractors-advisers" }));
         const engagement = {
@@ -318,11 +288,7 @@ describe("the lines of channel-made cards", () => {
         render(<Harness initial={{ ...base, offering: { ...base.offering, providers: partners } }} engagement={engagement} />);
         fireEvent.click(tileButton("Partners & Suppliers", offeringCard()));
         const lines = [...document.querySelectorAll<HTMLElement>(".section-tile-dialog .section-tile-category ~ .section-tile-links-layer .section-tile-list > li")];
-        const teal = lines.filter(line => line.classList.contains("section-tile-list-teal")).map(line => line.textContent);
-        expect(teal).toContain("Courier 2");
-        expect(teal).not.toContain("Courier 1");
-        const css = stylesheet("section-tiles.css");
-        expect(css.includes(".section-tile-list > li.section-tile-list-teal:not(.section-tile-list-alert) { color: var(--channel-marker);") || css.includes(".section-tile-list > li.section-tile-list-teal:not(.section-tile-list-alert), .section-tile-list > li.section-tile-list-teal:not(.section-tile-list-alert) .section-tile-link { color: var(--channel-marker);")).toBe(true);
+        expect(lines.some(line => line.classList.contains("section-tile-list-teal"))).toBe(false);
     });
 
 });

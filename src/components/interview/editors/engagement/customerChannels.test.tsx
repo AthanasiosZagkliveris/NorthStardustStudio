@@ -52,7 +52,7 @@ const SPEC: [string, string[], string[]][] = [
     ["Marketplace", ["Etsy", "Amazon", "eBay", "Not On The High Street", "Folksy", "Gumroad", "Fiverr", "Upwork"], ["Discover", "Evaluation", "Purchase", "Delivery"]],
     ["Online Reviews", ["Review Sites"], ["Discover", "Evaluation", "Support & Follow Up"]],
     ["In Person", ["Studio / Shop", "Market / Pop-up", "Trade Fair / Exhibition", "Workshop / Class", "Event / Talk", "Sales Visit", "Customer Location", "Pickup / Collection"], ["Discover", "Evaluation", "Purchase", "Delivery", "Support & Follow Up"]],
-    ["Email", ["Direct Email", "Newsletter", "Email Campaign", "Automated Email"], ["Evaluation", "Delivery", "Support & Follow Up"]],
+    ["Email", ["Direct Email", "Newsletter", "Email Campaign", "Automated Email"], ["Evaluation", "Purchase", "Delivery", "Support & Follow Up"]],
     // (Support channels defined, owner 2026-12-17.)
     ["Phone & Messaging", ["Phone Call", "Text / SMS", "WhatsApp", "Viber", "Telegram"], ["Evaluation", "Purchase", "Support & Follow Up"]],
     ["Online / Live", ["Zoom", "Google Meet", "Microsoft Teams", "Live Stream"], ["Evaluation", "Delivery", "Support & Follow Up"]],
@@ -104,12 +104,12 @@ describe("the customer channel categories", () => {
     });
 
     it("loses nothing saved before: a channel named outside the list keeps its name, and a stage its category does not take is kept, marked as not usual", () => {
-        const old = { ...createBusinessChannel(), category: "Email", name: "Monthly newsletter (Klaviyo)", stages: ["evaluation", "purchase"] };
+        const old = { ...createBusinessChannel(), category: "Email", name: "Monthly newsletter (Klaviyo)", stages: ["evaluation", "discovery"] };
         // The name is offered back as it was, beside the category's own.
         expect(channelNameOptions("Email", [old])).toContain("Monthly newsletter (Klaviyo)");
         // The stage stays on offer and chosen; it is only called not usual.
-        expect(stageOptionsFor("Email", old).map(stage => stage.id)).toContain("purchase");
-        expect(stageIsUsual("Email", "purchase")).toBe(false);
+        expect(stageOptionsFor("Email", old).map(stage => stage.id)).toContain("discovery");
+        expect(stageIsUsual("Email", "discovery")).toBe(false);
         expect(stageIsUsual("Email", "evaluation")).toBe(true);
         expect(stageIsUsual("A category of my own", "purchase")).toBe(true);
     });
@@ -118,10 +118,9 @@ describe("the customer channel categories", () => {
 
 describe("the channel help", () => {
 
-    it("explains every category, the chosen one first", () => {
-        const help = channelCategoryHelp("File Delivery");
-        expect(help[0]).toEqual({ title: "File Delivery", text: "Services or methods used to deliver digital files or downloadable products to customers." });
-        expect(help.map(point => point.title).sort()).toEqual(SPEC.map(([label]) => label).sort());
+    it("explains a channel's own category alone, and every category for one not chosen yet", () => {
+        expect(channelCategoryHelp("File Delivery")).toEqual([{ title: "File Delivery", text: "Services or methods used to deliver digital files or downloadable products to customers." }]);
+        expect(channelCategoryHelp("").map(point => point.title).sort()).toEqual(SPEC.map(([label]) => label).sort());
     });
 
     it("explains a category's channels and its Other, the chosen one first, and nothing for a category of one's own", () => {
@@ -172,7 +171,7 @@ describe("the examples, on the new categories", () => {
                         segments: [{
                             ...createBusinessSegmentEngagement(segment.id),
                             channels: [
-                                { ...createBusinessChannel(), id: "email", category: "Email", name: "Newsletter", stages: ["purchase"] },
+                                { ...createBusinessChannel(), id: "email", category: "Email", name: "Newsletter", stages: ["discovery"] },
                                 { ...createBusinessChannel(), id: "web", category: "Website", name: "Main Website", stages: ["purchase"] }
                             ]
                         }]

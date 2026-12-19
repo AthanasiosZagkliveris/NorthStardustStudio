@@ -1206,6 +1206,18 @@
 
 }
 
+/* A CHANNEL'S OR SUBCHANNEL'S NAME ON TWO LINES AT MOST (owner, 2026-12-19 14:12 UTC+2: "try to fit the channel and subchannel names in 2 rows only"): the
+   name's longer half (longerHalf), unseen and unwrapped, holds its column at least that wide. Layout check "journey-table-columns". */
+.capability-overview-table[data-record] .journey-name-sizer {
+
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    white-space: nowrap;
+
+}
+
 /* A STAGE'S TABLE, AN ACTION'S CELL AS THE SUBCHANNEL CARD'S (owner, 2026-11-14 18:12: "The numbering at top and bottom cell parts"; 18:14: "The symbols, at
    the cell's right side, vertically"): its order (the list's 1.) at the top left, its number in the page (#14) at the bottom left, small and muted, its words
    beside them, its symbols in a column at the right, the link above the tag. */
