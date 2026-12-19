@@ -380,7 +380,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
         }
 
         // (The subchannels the Profiles name -- a social media or community written under "Other": their names are the Profiles', said on the card as a title.)
-        const namedByProfiles = new Set(journeySuggestions(segment, identity).filter(suggestion => suggestion.name !== "").map(suggestion => channelKey(suggestion.category, suggestion.name)));
+        const namedByProfiles = new Set(journeySuggestions(segment, identity).filter(suggestion => suggestion.name !== "" && !suggestion.offered).map(suggestion => channelKey(suggestion.category, suggestion.name)));
         /* THE HEAD OF A SUBCHANNEL'S CARD: its name (typed, with the category's own places offered), its "i" and its x -- said once, here. It is the card's
            title part (`data-part="card-title"`, Design 2 s8, the title band): a channel with one subchannel opens that card alone, its head the layer's top band
            (Quillfield's Social Media, tablet upright, 2026-12-17, walk row "title-band-owner"). */
