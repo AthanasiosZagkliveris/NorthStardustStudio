@@ -2,9 +2,9 @@ import { asObject, asText, randomId } from "../answers/Readers.ts";
 import { isoDateText } from "./paymentPlans.ts";
 
 /**
- * A PERSON'S TASKS (the Taskbook, T3; owner, 2026-12-17 09:50 UTC+2, "Proposal go"; Workbook spec, "The section: Taskbook"): what a founder or a member of
- * staff has to do, each with its Due day and its Done tick. Kept on the person, as their Leave (`datesAway`), and shown in the Workbook's Taskbook and on the
- * Calendars. No hours and no cost: work that takes hours is an Activity (Questions 19 s4.7).
+ * A PERSON'S TASKS AS SAVED BEFORE 2026-12-19 (the Taskbook, T3, 2026-12-17): what a founder or a member of staff had to do, each with its Due day and its
+ * Done tick, kept on the person. Since the organisation planner (owner, 2026-12-19 12:46 UTC+2: the Taskbook only arranges card hours) a task is a One-off
+ * Activity card, its Start and End dates the Due day: the reader turns each saved task into one (AnswerBusinessCapability, withTasksAsActivities).
  */
 export interface TaskValue {
     id: string;
@@ -13,11 +13,6 @@ export interface TaskValue {
     /** ISO "YYYY-MM-DD", or "" not yet given. */
     due: string;
     done: boolean;
-}
-
-/** A new task: no words yet, due today (every date field takes today when it appears, layout rules s15). */
-export function newTask(today: string): TaskValue {
-    return { id: randomId("task"), name: "", due: today, done: false };
 }
 
 /** The rows as saved: each with an id, its words, its Due day (ISO or "") and its Done tick. */
@@ -31,11 +26,4 @@ export function asTasks(value: unknown): TaskValue[] {
             done: row.done === true
         };
     });
-}
-
-/** The rows in their order: by Due day (a list with a date is ordered by it, layout rules s15), a row with no day last; the order kept between equals. */
-export function tasksByDue<T extends { due: string }>(rows: readonly T[]): T[] {
-    return rows.map((row, at) => ({ row, at }))
-        .sort((a, b) => (a.row.due || "9999") < (b.row.due || "9999") ? -1 : (a.row.due || "9999") > (b.row.due || "9999") ? 1 : a.at - b.at)
-        .map(entry => entry.row);
 }

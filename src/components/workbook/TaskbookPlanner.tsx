@@ -1,0 +1,442 @@
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+
+import CardFrame from "../controls/CardFrame.tsx";
+import CardTitleRow from "../controls/CardTitleRow.tsx";
+import FoldHead from "../controls/FoldHead.tsx";
+import NumberCell from "../controls/NumberCell.tsx";
+import PressRow from "../controls/PressRow.tsx";
+import TimeCell from "../controls/TimeCell.tsx";
+import { useAboveTip } from "../controls/Tooltip.tsx";
+import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
+import DatesAway from "../interview/cards/DatesAway.tsx";
+import MilestoneRows from "../interview/cards/MilestoneRows.tsx";
+import DateCellInput from "../interview/fields/DateCellInput.tsx";
+import FoldArrow from "../interview/fields/FoldArrow.tsx";
+import OptionPicker from "../interview/fields/OptionPicker.tsx";
+import TextLink from "../interview/fields/TextLink.tsx";
+import { openPlace } from "../interview/tiles/openPlace.ts";
+import { PALETTE } from "../../framework/engine/Palette.ts";
+import { randomId } from "../../framework/engine/answers/Readers.ts";
+import { WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
+import { keyDayOptions, QUARTER_MONTHS, YEAR_MONTHS } from "../../framework/engine/capability/activityPlacement.ts";
+import { hoursLeft, hrsFigure, hrsText, lowerSlot, placedHours, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, type PlacementSlot, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
+import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
+import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
+import type { DateAwayValue } from "../../framework/engine/capability/datesAway.ts";
+import type { TaskbookActivityPerson } from "../../services/TaskbookService.ts";
+
+const BUSINESS_SYSTEM = 3;
+
+/** A person of the planner with their colour: one of the seven palette hues, in the order founders, staff, partners (Colours s3). */
+interface PlannerPerson extends TaskbookActivityPerson {
+    hue: number;
+}
+
+export const withHues = (people: readonly TaskbookActivityPerson[]): PlannerPerson[] => people.map((person, index) => ({ ...person, hue: PALETTE[index % PALETTE.length].hue }));
+
+/** A person's Leave, with the allowance the law gives staff ("12 of 28 days used"; the staff rights document, section 2). */
+interface PlannerLeave {
+    id: string;
+    name: string;
+    leave: DateAwayValue[];
+    /** Staff: the days the law gives a year and the days used this year; null for a founder. */
+    allowance: { days: number; used: number } | null;
+}
+
+function number(text: string | undefined): number {
+    const value = Number.parseFloat(text ?? "");
+    return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+/** An hours cell of the planner: a day's hours, up to 24, two decimals. */
+function HrsCell({ ariaLabel, value, onChange }: { ariaLabel: string; value: string; onChange: (next: string) => void }) {
+    return <NumberCell limits={NUMBER_LIMITS.hoursDay} className="taskbook-hours" aria-label={ariaLabel} placeholder="0" value={value} onChange={(event) => onChange(limitedNumberText(event.target.value, value, NUMBER_LIMITS.hoursDay))} />;
+}
+
+/** The Times cell: how many parts that day. */
+function TimesCell({ ariaLabel, value, onChange }: { ariaLabel: string; value: string; onChange: (next: string) => void }) {
+    return <NumberCell limits={NUMBER_LIMITS.timesDay} className="taskbook-hours" aria-label={ariaLabel} placeholder="1" value={value} onChange={(event) => onChange(limitedNumberText(event.target.value, value, NUMBER_LIMITS.timesDay))} />;
+}
+
+/** The "when" cell of a row: a weekday (Weekly), a key day (Monthly, with the month for Quarterly and Annually), a date (Events & one-time); Daily has none. */
+function WhenCell({ section, label, value, openingHours, onChange }: {
+    section: TaskbookSectionId;
+    label: string;
+    value: { day?: WeekdayId; on?: string; month?: string; date?: string };
+    openingHours: OpeningHoursValue | undefined;
+    onChange: (patch: { day?: WeekdayId; on?: string; month?: string; date?: string }) => void;
+}) {
+    if (section === "daily") {
+        return <span className="taskbook-when">Every open day</span>;
+    }
+    if (section === "weekly") {
+        return <OptionPicker label={label + " day"} hug keepWidth placeholder="Day" options={WEEKDAYS.map(day => day.label)} value={WEEKDAYS.find(day => day.id === value.day)?.label ?? ""} onChange={(next) => onChange({ day: WEEKDAYS.find(day => day.label === next)?.id })} />;
+    }
+    if (section === "events") {
+        return <DateCellInput ariaLabel={label + " date"} value={value.date ?? ""} onChange={(date) => onChange({ date })} />;
+    }
+    const options = keyDayOptions(openingHours);
+    const months = section === "quarterly" ? QUARTER_MONTHS : section === "annually" ? YEAR_MONTHS : null;
+    return (
+        <span className="taskbook-when">
+            {months && <OptionPicker label={label + " month"} hug keepWidth placeholder="Month" options={months.map(month => month.label)} value={months.find(month => month.id === value.month)?.label ?? ""} onChange={(next) => onChange({ month: months.find(month => month.label === next)?.id })} />}
+            <OptionPicker label={label + " key day"} hug keepWidth placeholder="Day" options={options.map(option => option.label)} value={options.find(option => option.id === value.on)?.label ?? ""} onChange={(next) => onChange({ on: options.find(option => option.label === next)?.id })} />
+        </span>
+    );
+}
+
+/** The cells' heads over a person's rows: Total Hrs, Times, Start. */
+function RowHeads() {
+    return (
+        <div className="taskbook-slot-values taskbook-slot-heads" aria-hidden="true">
+            <span /><span /><span>Total Hrs</span><span>Times</span><span>Start</span>
+        </div>
+    );
+}
+
+/**
+ * ONE PERSON'S ROWS OF AN ACTIVITY (section 3): on a ground of their colour, a row each (its "when", then Total Hrs, Times, Start), the "+" and the x, the row
+ * below that takes the Hrs a lowered Total gives up, the cap (a section never places more than the card's Hrs) and "Placed 4.50 of 5 Hrs".
+ */
+function PersonRows({ activity, person, section, openingHours, slots, blocks, onSlots }: {
+    activity: BusinessActivityValue;
+    person: PlannerPerson;
+    section: TaskbookSectionId;
+    openingHours: OpeningHoursValue | undefined;
+    slots: PlacementSlot[];
+    /** The person's blocks of this activity in the year ahead (flags). */
+    blocks: readonly PlanBlock[];
+    onSlots: (slots: PlacementSlot[]) => void;
+}) {
+    const card = number(activity.hours?.[person.id]);
+    const name = activity.name.trim() || "Unnamed activity";
+    const what = name + " for " + person.name;
+    const rows = slots.length ? slots : [{ id: "new", hours: "", times: "", start: "" } as PlacementSlot];
+    const write = (next: PlacementSlot[]) => onSlots(next.filter(slot => slot.id !== "new" || slot.hours || slot.day || slot.on || slot.date || slot.start).map(slot => slot.id === "new" ? { ...slot, id: randomId("slot") } : slot));
+    const set = (id: string, patch: Partial<PlacementSlot>) => write(rows.map(slot => slot.id === id ? { ...slot, ...patch } : slot));
+    const setHours = (id: string, text: string) => {
+        // (The cap: the rows never place more than the card's Hrs; lowering one puts the rest in a row below.)
+        const capped = Math.min(number(text), hoursLeft(card, rows, id));
+        const value = text === "" ? "" : number(text) > capped ? String(Math.round(capped * 100) / 100) : text;
+        write(lowerSlot(rows, id, value, randomId("slot")));
+    };
+    const placed = placedHours(rows);
+    const due = blocks.filter(block => block.due).map(block => dayWords(block.date));
+    const late = blocks.filter(block => block.pastClosing);
+    const lost = blocks.filter(block => block.notPlaced).reduce((sum, block) => sum + (block.notPlaced ?? 0), 0);
+    const lines = [
+        "Placed " + hrsFigure(placed) + " of " + hrsText(card),
+        ...(due.length ? ["Due on leave or a closed day: " + due.slice(0, 3).join(", ") + (due.length > 3 ? " and " + (due.length - 3) + " more" : "")] : []),
+        ...(late.length ? ["Runs past closing: choose below"] : []),
+        ...(lost > 0 ? [hrsText(lost) + " not placed in the year ahead"] : [])
+    ];
+    const lateIds = new Set(late.map(block => block.slotId));
+    return (
+        <div className="taskbook-person-rows" style={{ "--tint-hue": person.hue } as CSSProperties} data-person={person.id}>
+            <p className="taskbook-person-name">{person.name}</p>
+            <RowHeads />
+            <MilestoneRows
+                what={what}
+                rows={rows.map(slot => ({ ...slot, title: "" }))}
+                noun="row"
+                placeholder=""
+                maxRows={14}
+                onTitle={() => undefined}
+                onAdd={() => write([...rows, { id: randomId("slot"), hours: "", times: "", start: "" }])}
+                onRemove={(id) => write(rows.filter(slot => slot.id !== id))}
+                head={(row, label) => <WhenCell section={section} label={label} value={row} openingHours={openingHours} onChange={(patch) => set(row.id, patch)} />}
+                values={(row, label) => (
+                    <div key={row.id + ":values"} className="taskbook-slot-values">
+                        <span aria-hidden="true" />
+                        <span aria-hidden="true" />
+                        <HrsCell ariaLabel={label + " Total Hrs"} value={row.hours} onChange={(value) => setHours(row.id, value)} />
+                        <TimesCell ariaLabel={label + " Times"} value={row.times} onChange={(times) => set(row.id, { times })} />
+                        <TimeCell ariaLabel={label + " Start"} value={row.start} onChange={(start) => set(row.id, { start })} />
+                        {lateIds.has(row.id) || row.atClosing ? (
+                            <span className="taskbook-closing">
+                                <OptionPicker label={label + " at closing"} hug keepWidth placeholder="At closing" options={CLOSING.map(option => option.label)} value={CLOSING.find(option => option.id === row.atClosing)?.label ?? ""} onChange={(next) => set(row.id, { atClosing: CLOSING.find(option => option.label === next)?.id ?? "" })} />
+                                {row.atClosing === "move" && <DateCellInput ariaLabel={label + " move to"} value={row.moveTo ?? ""} onChange={(moveTo) => set(row.id, { moveTo })} />}
+                            </span>
+                        ) : null}
+                    </div>
+                )}
+            />
+            {lines.map(line => <p className="business-capability-total" key={line}>{line}</p>)}
+        </div>
+    );
+}
+
+const CLOSING = [
+    { id: "earlier", label: "Start earlier" },
+    { id: "split", label: "Split it" },
+    { id: "drop", label: "Drop the rest" },
+    { id: "move", label: "Move the rest" }
+] as const;
+
+/** The section head with its list under the pointer: each activity as "Pack and send orders: 2.40 Hrs" (Interface 6, P4: the tip of a few lines). */
+function SectionHead({ section, open, rows, onToggle }: { section: { id: string; label: string }; open: boolean; rows: readonly string[]; onToggle: () => void }) {
+    const tip = useAboveTip<HTMLDivElement>(rows.join("\n"));
+    return (
+        <div className="taskbook-section-head" {...tip.props} data-section={section.id}>
+            <FoldHead open={open} label={section.label} name={section.label} count={rows.length} onToggle={onToggle} />
+            {tip.node}
+        </div>
+    );
+}
+
+/** An activity's total Hrs on its card, all its people. */
+const cardHours = (activity: BusinessActivityValue): number => Object.values(activity.hours ?? {}).reduce((sum, text) => sum + number(text), 0);
+
+/**
+ * THE CHANGES OF A SECTION to earlier work (section 2): each row names the activity and person, when (a weekday, a key day, or a date in Events & one-time),
+ * the new Total Hrs ("0" removes the work that day) and its Start. "Changed since" where the work above changed after the change was made.
+ */
+function ChangeRows({ section, targets, changes, openingHours, stale, onChanges }: {
+    section: Exclude<TaskbookSectionId, "daily">;
+    /** The activities and people of earlier sections this section may change. */
+    targets: readonly { activity: BusinessActivityValue; person: PlannerPerson; hours: number }[];
+    changes: readonly TaskbookChange[];
+    openingHours: OpeningHoursValue | undefined;
+    stale: ReadonlySet<string>;
+    onChanges: (next: TaskbookChange[]) => void;
+}) {
+    const own = changes.filter(change => change.section === section && !change.date);
+    if (!targets.length) {
+        return null;
+    }
+    const nameOf = (target: { activity: BusinessActivityValue; person: PlannerPerson }) => (target.activity.name.trim() || "Unnamed activity") + ": " + target.person.name;
+    const set = (id: string, patch: Partial<TaskbookChange>) => onChanges(changes.map(change => change.id === id ? { ...change, ...patch } : change));
+    const add = () => onChanges([...changes, { id: randomId("change"), section, activityId: targets[0].activity.id, personId: targets[0].person.id, hours: "", start: "", basis: targets[0].hours }]);
+    const label = "Changes to earlier work in " + TASKBOOK_SECTIONS.find(entry => entry.id === section)!.label;
+    return (
+        <div className="taskbook-changes">
+            <p className="taskbook-person-name">Changes to earlier work</p>
+            {own.length === 0 ? (
+                <AddChange label={label} onAdd={add} />
+            ) : (
+                <>
+                    <MilestoneRows
+                        what={label}
+                        rows={own.map(change => ({ ...change, title: "" }))}
+                        noun="change"
+                        placeholder=""
+                        addBelow
+                        onTitle={() => undefined}
+                        onAdd={add}
+                        onRemove={(id) => onChanges(changes.filter(change => change.id !== id))}
+                        head={(row, cell) => (
+                            <OptionPicker label={cell + " activity"} options={targets.map(nameOf)} value={(() => { const hit = targets.find(target => target.activity.id === row.activityId && target.person.id === row.personId); return hit ? nameOf(hit) : ""; })()}
+                                onChange={(next) => { const hit = targets.find(target => nameOf(target) === next); if (hit) set(row.id, { activityId: hit.activity.id, personId: hit.person.id, basis: hit.hours }); }} />
+                        )}
+                        values={(row, cell) => (
+                            <div key={row.id + ":values"} className="taskbook-slot-values">
+                                <span aria-hidden="true" />
+                                <WhenCell section={section} label={cell} value={row} openingHours={openingHours} onChange={(patch) => set(row.id, patch)} />
+                                <HrsCell ariaLabel={cell + " Total Hrs"} value={row.hours} onChange={(hours) => set(row.id, { hours })} />
+                                <span aria-hidden="true" />
+                                <TimeCell ariaLabel={cell + " Start"} value={row.start} onChange={(start) => set(row.id, { start })} />
+                            </div>
+                        )}
+                    />
+                    {own.filter(change => stale.has(change.id)).map(change => <p className="business-capability-total" key={change.id + ":stale"}>{"Row " + (own.indexOf(change) + 1) + ": " + TASKBOOK_SECTIONS.find(entry => entry.id === sectionOfTarget(targets, change))?.label + " changed since"}</p>)}
+                </>
+            )}
+        </div>
+    );
+}
+
+const sectionOfTarget = (targets: readonly { activity: BusinessActivityValue }[], change: TaskbookChange): TaskbookSectionId | undefined =>
+    sectionOf(targets.find(target => target.activity.id === change.activityId)?.activity ?? { timing: "", frequency: "" } as BusinessActivityValue) ?? undefined;
+
+function AddChange({ label, onAdd }: { label: string; onAdd: () => void }) {
+    return <TextLink aria-label={"Add a change to " + label} onClick={onAdd}>+ Change earlier work</TextLink>;
+}
+
+/** "Name: 2.40 Hrs" (owner, 2026-12-19 13:07 UTC+2); a card with no Hrs (a task made a One-off card) is its name alone. */
+function withHrs(name: string, hours: number): string {
+    return hours > 0 ? name + ": " + hrsText(hours) : name;
+}
+
+/**
+ * EVENTS & ONE-TIME, ONE DATE (section 2: "Choose the date, click the activity, and adjust it"): the date's work, every section's, a line a person; pressing one
+ * opens its Total Hrs, Start and Move to, kept as a change of that date only. Total Hrs 0 removes it; more than it had adds Hrs (costed, section 7).
+ */
+function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
+    date: string;
+    onDate: (date: string) => void;
+    blocks: readonly (PlanBlock & { name: string })[];
+    people: readonly PlannerPerson[];
+    changes: readonly TaskbookChange[];
+    onChanges: (next: TaskbookChange[]) => void;
+}) {
+    const [open, setOpen] = useState("");
+    const day = blocks.filter(block => block.date === date && !block.isBreak);
+    const keys = [...new Set(day.map(block => block.activityId + "|" + block.personId))];
+    const put = (activityId: string, personId: string, patch: Partial<TaskbookChange>, basis: number) => {
+        const found = changes.find(change => change.section === "events" && change.date === date && change.activityId === activityId && change.personId === personId);
+        onChanges(found
+            ? changes.map(change => change === found ? { ...change, ...patch } : change)
+            : [...changes, { id: randomId("change"), section: "events", activityId, personId, date, hours: "", start: "", basis, ...patch }]);
+    };
+    return (
+        <div className="taskbook-changes taskbook-date-changes">
+            <div className="taskbook-date-pick">
+                <span className="taskbook-person-name">Date</span>
+                <DateCellInput ariaLabel="Events & one-time date" value={date} onChange={onDate} />
+            </div>
+            {date && !keys.length && <p className="business-capability-total">No work on {dayWords(date)}.</p>}
+            {keys.map(key => {
+                const [activityId, personId] = key.split("|");
+                const own = day.filter(block => block.activityId === activityId && block.personId === personId);
+                const person = people.find(entry => entry.id === personId);
+                const change = changes.find(entry => entry.section === "events" && entry.date === date && entry.activityId === activityId && entry.personId === personId);
+                const hours = own.reduce((sum, block) => sum + block.hours, 0);
+                const basis = change ? change.basis : hours;
+                const when = own.filter(block => block.start).map(block => block.start + " to " + block.end).join(", ");
+                const shown = (own[0]?.name || "Unnamed activity") + ": " + hrsText(hours) + (when ? ", " + when : "") + (own.some(block => block.skipped) ? ", on leave or a closed day" : "");
+                const isOpen = open === key;
+                return (
+                    <div className="taskbook-person-rows" style={{ "--tint-hue": person?.hue ?? 0 } as CSSProperties} key={key}>
+                        <PressRow className="taskbook-activity-row" pressed={isOpen} onPress={() => setOpen(isOpen ? "" : key)} aria-label={(isOpen ? "Close " : "Open ") + shown + " for " + (person?.name ?? "")}>
+                            <FoldArrow open={isOpen} label={shown} onToggle={() => setOpen(isOpen ? "" : key)} />
+                            <span>{shown}</span>
+                            <span className="taskbook-person-dot" aria-hidden="true" />
+                            <span className="taskbook-person-tag">{person?.name}</span>
+                        </PressRow>
+                        {isOpen && (
+                            <div className="taskbook-slot-values">
+                                <span aria-hidden="true" />
+                                <span aria-hidden="true" />
+                                <HrsCell ariaLabel={shown + " Total Hrs"} value={change?.hours ?? ""} onChange={(next) => put(activityId, personId, { hours: next }, basis)} />
+                                <DateCellInput ariaLabel={shown + " move to"} value={change?.moveTo ?? ""} onChange={(moveTo) => put(activityId, personId, { moveTo }, basis)} />
+                                <TimeCell ariaLabel={shown + " Start"} value={change?.start ?? ""} onChange={(start) => put(activityId, personId, { start }, basis)} />
+                            </div>
+                        )}
+                        {isOpen && change && (
+                            <TextLink aria-label={"Undo the change to " + shown} onClick={() => onChanges(changes.filter(entry => entry.id !== change.id))}>Undo this change</TextLink>
+                        )}
+                        {own.some(block => block.changedSince) && <p className="business-capability-total">The work above changed since</p>}
+                        {own.some(block => (block.added ?? 0) > 0) && <p className="business-capability-total">{"Added: " + hrsText(own.reduce((sum, block) => sum + (block.added ?? 0), 0))}</p>}
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
+/**
+ * THE ORGANISATION PLANNER (the Taskbook Plan v4, sections 2, 3 and 8): one card, the sections in their order (hidden when empty, folded at first, the list under
+ * the pointer), an activity a row ("Name: 2.40 Hrs" and a dot in each person's colour), opened into each person's rows; each later section's changes to earlier
+ * work; Events & one-time's date; then Leave, the only thing created here.
+ */
+export default function TaskbookPlanner({ organizationId, sectionNumber, people, openingHours, changes, blocks, leave, sessions, onSlots, onChanges, onLeave }: {
+    organizationId: string;
+    sectionNumber: number;
+    people: readonly PlannerPerson[];
+    openingHours: OpeningHoursValue | undefined;
+    changes: readonly TaskbookChange[];
+    /** The planner's blocks in the year ahead. */
+    blocks: readonly (PlanBlock & { name: string })[];
+    leave: readonly PlannerLeave[];
+    /** The session Offerings' rows, shown in Weekly. */
+    sessions: ReactNode;
+    onSlots: (activityId: string, personId: string, slots: PlacementSlot[] | null) => void;
+    onChanges: (next: TaskbookChange[]) => void;
+    onLeave: (personId: string, leave: DateAwayValue[]) => void;
+}) {
+    const navigate = useNavigate();
+    const [openSections, setOpenSections] = useState<ReadonlySet<string>>(new Set());
+    const [openRows, setOpenRows] = useState<ReadonlySet<string>>(new Set());
+    const [date, setDate] = useState("");
+    const flip = (set: (update: (current: ReadonlySet<string>) => ReadonlySet<string>) => void, key: string) => set(current => {
+        const next = new Set(current);
+        if (!next.delete(key)) next.add(key);
+        return next;
+    });
+    const activities = [...new Map(people.flatMap(person => person.activities).map(activity => [activity.id, activity])).values()];
+    const context = { openingHours, holidays: new Set<string>() };
+    const stale = new Set(blocks.filter(block => block.changedSince && block.changeId).map(block => block.changeId!));
+    const peopleOf = (activity: BusinessActivityValue) => people.filter(person => activity.performerIds.includes(person.id) && number(activity.hours?.[person.id]) > 0);
+
+    return (
+        <CardFrame className="taskbook-card taskbook-planner" data-anchor="planner">
+            <CardTitleRow className="taskbook-card-title">
+                <h3 className="taskbook-card-name">Plan</h3>
+            </CardTitleRow>
+            <div className="taskbook-rows">
+                {TASKBOOK_SECTIONS.map(section => {
+                    const own = activities.filter(activity => sectionOf(activity) === section.id);
+                    const targets = section.id === "daily" ? [] : activities
+                        .filter(activity => { const of = sectionOf(activity); return of && sectionBefore(of, section.id); })
+                        .flatMap(activity => peopleOf(activity).map(person => ({ activity, person, hours: number(activity.hours?.[person.id]) })));
+                    const hasChanges = changes.some(change => change.section === section.id);
+                    if (!own.length && !hasChanges && !(section.id === "weekly" && sessions)) {
+                        return null;
+                    }
+                    const open = openSections.has(section.id);
+                    return (
+                        <div className="taskbook-group" data-group={section.id} key={section.id}>
+                            <SectionHead section={section} open={open} rows={own.map(activity => withHrs(activity.name.trim() || "Unnamed activity", cardHours(activity)))} onToggle={() => flip(setOpenSections, section.id)} />
+                            {open && (
+                                <>
+                                    {own.map(activity => {
+                                        const name = activity.name.trim() || "Unnamed activity";
+                                        const key = section.id + ":" + activity.id;
+                                        const rowOpen = openRows.has(key);
+                                        const crew = peopleOf(activity);
+                                        return (
+                                            <div className="taskbook-activity" key={activity.id} data-activity={activity.id}>
+                                                <PressRow className="taskbook-activity-row" pressed={rowOpen} onPress={() => flip(setOpenRows, key)} aria-label={(rowOpen ? "Close " : "Open ") + name}>
+                                                    <FoldArrow open={rowOpen} label={name} onToggle={() => flip(setOpenRows, key)} />
+                                                    <span className="taskbook-activity-name">{withHrs(name, cardHours(activity))}</span>
+                                                    {crew.map(person => <span key={person.id} className="taskbook-person-dot" style={{ "--tint-hue": person.hue } as CSSProperties} title={person.name} aria-label={person.name} />)}
+                                                </PressRow>
+                                                {rowOpen && (
+                                                    <>
+                                                        {crew.map(person => (
+                                                            <PersonRows
+                                                                key={person.id}
+                                                                activity={activity}
+                                                                person={person}
+                                                                section={section.id}
+                                                                openingHours={openingHours}
+                                                                slots={activity.placements?.[person.id]?.slots ?? slotsOf(activity, person.id, context)}
+                                                                blocks={blocks.filter(block => block.activityId === activity.id && block.personId === person.id)}
+                                                                onSlots={(slots) => onSlots(activity.id, person.id, slots)}
+                                                            />
+                                                        ))}
+                                                        {/* (The "Open ..." link of a part is last in it: Layout rules s11.) */}
+                                                        <TextLink aria-label={"Open " + name} onClick={() => openPlace(navigate, { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber, card: activity.id })}>Open the Activity card</TextLink>
+                                                    </>
+                                                )}
+                                            </div>
+                                        );
+                                    })}
+                                    {section.id === "weekly" && sessions}
+                                    {section.id === "events" ? (
+                                        <DateChanges date={date} onDate={setDate} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
+                                    ) : section.id !== "daily" && (
+                                        <ChangeRows section={section.id} targets={targets} changes={changes} openingHours={openingHours} stale={stale} onChanges={onChanges} />
+                                    )}
+                                </>
+                            )}
+                        </div>
+                    );
+                })}
+                {leave.length > 0 && (
+                    <div className="taskbook-group" data-group="leave">
+                        <FoldHead open={openSections.has("leave")} label="Leave" name="Leave" count={leave.reduce((sum, person) => sum + person.leave.length, 0)} onToggle={() => flip(setOpenSections, "leave")} />
+                        {openSections.has("leave") && leave.map(person => (
+                            <div className="taskbook-person-rows" key={person.id} style={{ "--tint-hue": people.find(entry => entry.id === person.id)?.hue ?? 0 } as CSSProperties} data-anchor={person.id}>
+                                <p className="taskbook-person-name">{person.name}</p>
+                                <DatesAway what={person.name} rows={person.leave} planned onChange={(rows) => onLeave(person.id, rows)} />
+                                {person.allowance && <p className="business-capability-total">{person.allowance.used + " of " + person.allowance.days + " days used this year"}</p>}
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </CardFrame>
+    );
+}

@@ -299,6 +299,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     Instagram cards one "Promote on social media and in groups", its packing and post drop one "Pack and send orders"; Quillfield gains Online
     representation, Markets, fairs and events and Bookkeeping from its calls' hours), shares set so each Offering's hours stay. Only names in the
     founders' Responsibilities and the hashes moved; no amount changed. WRITE_GOLDEN=all: written again.
+    2026-12-19, the organisation planner (owner, 15:45 UTC+2: "start building it"): each person's tasks are One-off Activity cards (Lumen's five, Quillfield's
+    three), so they join the founders' Responsibilities; the Taskbook's costs add nothing (no staff, no added Hrs). Only names, their years and the hashes
+    moved; no amount changed. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

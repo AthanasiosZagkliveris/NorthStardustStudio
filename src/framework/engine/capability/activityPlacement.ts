@@ -12,6 +12,54 @@ import type { BusinessActivityValue } from "./types.ts";
  * day there moves to the nearest working day (the pay-day rule: "first" after, the rest before). Kept on the activity, by person (`placements`).
  */
 
+/** What to do with the Hrs that run past closing time (section 4): start earlier, split them (highlighted), drop them, or move them to a chosen date. */
+export type AtClosing = "" | "earlier" | "split" | "drop" | "move";
+
+/**
+ * ONE ROW OF A PLACING: where (a weekday for Weekly; a key day for Monthly, with the month of the quarter or of the year for Quarterly and Annually; a date for
+ * Events & one-time; nothing for Daily, every open day), the Total Hrs that day, the Times (how many equal parts that day) and the Start of the first part.
+ * Every cell is as typed ("" not typed); a row whose Total Hrs is empty places nothing.
+ */
+export interface PlacementSlot {
+    id: string;
+    day?: WeekdayId;
+    on?: string;
+    month?: string;
+    date?: string;
+    hours: string;
+    times: string;
+    start: string;
+    atClosing?: AtClosing;
+    /** The date the Hrs past closing go to, with "move". */
+    moveTo?: string;
+}
+
+const weekdayId = (text: string): WeekdayId | undefined => WEEKDAYS.some(day => day.id === text) ? text as WeekdayId : undefined;
+
+const isoDateText = (text: string): string | undefined => /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : undefined;
+
+/** The slots as saved: only what was typed. */
+export function asSlots(value: unknown): PlacementSlot[] | undefined {
+    if (!Array.isArray(value)) {
+        return undefined;
+    }
+    return value.map((entry, index) => {
+        const row = asObject(entry);
+        const slot: PlacementSlot = { id: asText(row.id) || "slot-" + index, hours: asText(row.hours), times: asText(row.times), start: asText(row.start) };
+        const day = weekdayId(asText(row.day));
+        if (day) slot.day = day;
+        if (asText(row.on)) slot.on = asText(row.on);
+        if (asText(row.month)) slot.month = asText(row.month);
+        const date = isoDateText(asText(row.date));
+        if (date) slot.date = date;
+        const closing = asText(row.atClosing);
+        if (closing === "earlier" || closing === "split" || closing === "drop" || closing === "move") slot.atClosing = closing;
+        const moveTo = isoDateText(asText(row.moveTo));
+        if (moveTo) slot.moveTo = moveTo;
+        return slot;
+    });
+}
+
 /** Where one person's hours of an activity go: a weekly routine's hours by weekday, a key day and its month, a one-off's hours by date (each "" or absent: not placed). */
 export interface ActivityPlacementValue {
     days?: Partial<Record<WeekdayId, string>>;
@@ -20,6 +68,8 @@ export interface ActivityPlacementValue {
     /** A quarterly routine's month of the quarter ("1" to "3"), an annual one's month ("1" to "12"). */
     month?: string;
     dates?: Record<string, string>;
+    /** The Taskbook's rows (the organisation planner, taskbookPlan.ts): once arranged there, they are the placing. */
+    slots?: PlacementSlot[];
 }
 
 /** The placements as saved: by person id, only what was typed. */
@@ -38,6 +88,8 @@ export function asPlacements(value: unknown): Record<string, ActivityPlacementVa
         if (asText(row.month)) placement.month = asText(row.month);
         const dates = Object.fromEntries(Object.entries(asObject(row.dates)).map(([date, hours]) => [date, asText(hours)]).filter(([date, hours]) => /^\d{4}-\d{2}-\d{2}$/.test(date) && hours !== ""));
         if (Object.keys(dates).length) placement.dates = dates;
+        const slots = asSlots(row.slots);
+        if (slots) placement.slots = slots;
         out[person] = placement;
     }
     return Object.keys(out).length ? out : undefined;
@@ -89,16 +141,16 @@ export function addDays(iso: string, days: number): string {
 }
 
 /** The weekday of a date (Monday first, as WEEKDAYS). */
-function weekdayOf(iso: string): WeekdayId {
+export function weekdayOf(iso: string): WeekdayId {
     return WEEKDAYS[(new Date(utc(iso)).getUTCDay() + 6) % 7].id;
 }
 
-function weekdayOpen(day: WeekdayId, hours: OpeningHoursValue | undefined): boolean {
+export function weekdayOpen(day: WeekdayId, hours: OpeningHoursValue | undefined): boolean {
     return hours ? hours.days[day].open : day !== "sat" && day !== "sun";
 }
 
 /** Whether a date is a public holiday the business is closed on, or a Closed special day: a day a routine skips. */
-function closedDay(date: string, context: PlacingContext): boolean {
+export function closedDay(date: string, context: PlacingContext): boolean {
     const special = context.openingHours?.special.find(row => row.date === date);
     if (special) {
         return special.closed;
@@ -125,11 +177,11 @@ export function dayHours(date: string, hours: OpeningHoursValue | undefined): { 
     return { from: special?.from || day.from || hours.from || "09:00", to: special?.to || day.to || hours.to || "17:00" };
 }
 
-function iso(year: number, month: number, day: number): string {
+export function iso(year: number, month: number, day: number): string {
     return year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
 }
 
-function daysIn(year: number, month: number): number {
+export function daysIn(year: number, month: number): number {
     return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
 
@@ -171,7 +223,7 @@ export function keyDayIn(on: string, year: number, month: number, context: Placi
 }
 
 /** One day of an activity's hours for one person. */
-export interface PlacedDay {
+interface PlacedDay {
     date: string;
     activityId: string;
     personId: string;
@@ -204,7 +256,7 @@ function number(text: string | undefined): number {
 }
 
 /** A weekly routine's hours on each weekday: as placed, else spread evenly over the open weekdays. */
-export function weeklyDays(hours: number, placement: ActivityPlacementValue | undefined, openingHours: OpeningHoursValue | undefined): Partial<Record<WeekdayId, number>> {
+function weeklyDays(hours: number, placement: ActivityPlacementValue | undefined, openingHours: OpeningHoursValue | undefined): Partial<Record<WeekdayId, number>> {
     const placed = Object.entries(placement?.days ?? {}).map(([day, text]) => [day, number(text)] as const).filter(([, value]) => value > 0);
     if (placed.length) {
         return Object.fromEntries(placed);
@@ -235,7 +287,7 @@ export function oneOffDates(activity: Pick<BusinessActivityValue, "startDate" | 
 }
 
 /** A routine's key day as placed (the First working day where none is), and the month it comes in for a quarterly or annual routine. */
-export function keyDayOf(activity: Pick<BusinessActivityValue, "frequency" | "startDate">, placement: ActivityPlacementValue | undefined): { on: string; month: number } {
+function keyDayOf(activity: Pick<BusinessActivityValue, "frequency" | "startDate">, placement: ActivityPlacementValue | undefined): { on: string; month: number } {
     const fallback = activity.frequency === "annually" ? Number(activity.startDate.slice(5, 7)) || 1 : 1;
     const month = Number(placement?.month) || fallback;
     return { on: placement?.on || "first-working", month: activity.frequency === "quarterly" ? Math.min(3, month) : month };

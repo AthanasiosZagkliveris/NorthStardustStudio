@@ -98,3 +98,22 @@ export function asOpeningHours(value: unknown): OpeningHoursValue | undefined {
 export function openDaysAWeek(hours: OpeningHoursValue | undefined): number {
     return hours ? WEEKDAYS.filter(day => hours.days[day.id].open).length : 5;
 }
+
+/**
+ * THE SHOP-HOURS LAW BY COUNTRY, for the Opening Hours' "i" (the organisation planner, section 9; owner, 2026-12-19 11:35 UTC+2: "operating hours should
+ * include all days of the week ... do online research regarding regulations and laws per country"). Information only: the hours stay the founder's.
+ */
+export function shopHoursLaw(country: string): string[] {
+    switch (country) {
+        case "GB": return [
+            "England and Wales: a shop over 280 m² may open for 6 hours on a Sunday, between 10:00 and 18:00, and must close on Easter Sunday and Christmas Day (Sunday Trading Act 1994). Smaller shops and services set their own hours.",
+            "Scotland and Northern Ireland have their own rules: Scotland sets no Sunday limit; in Northern Ireland a large shop opens 13:00 to 18:00 on a Sunday."
+        ];
+        case "IE": return ["No law sets shop opening hours: you choose them. Staff working on a Sunday are owed a premium, paid time off or a higher rate (Organisation of Working Time Act 1997, s14)."];
+        case "US": return ["No federal law sets opening hours. Some states and counties keep Sunday or holiday limits for some trades (often car dealers and alcohol sales): check your state and city."];
+        case "CA": return ["Ontario: most shops must close on the nine retail holidays, such as Christmas Day, unless an exemption applies (small stores, pharmacies, tourist areas: Retail Business Holidays Act). Other provinces set their own rules."];
+        case "AU": return ["Each state sets trading hours: most shops close on Christmas Day, Good Friday and Anzac Day morning, and some states limit Sunday and evening trading for large shops. Check your state's rules."];
+        case "NZ": return ["Most shops must close on Good Friday, Easter Sunday, Christmas Day and until 13:00 on Anzac Day, with exemptions for small shops such as dairies and for some towns (Shop Trading Hours Act 1990). Your council may allow Easter Sunday trading."];
+        default: return [];
+    }
+}

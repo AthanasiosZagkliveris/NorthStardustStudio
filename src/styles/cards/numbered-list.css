@@ -447,14 +447,15 @@
 }
 
 /* The tooltip a symbol shows (the app's tooltip, global.css): above the
-   symbol, one line, as wide as its words. */
+   symbol, one line, as wide as its words; a list (the Taskbook's section
+   head: Interface 6, P4, a few lines as the Roadmap's bar) a line each. */
 .app-tooltip.action-tip{
 
     width:max-content;
     min-width:0;
     max-width:calc(100vw - 16px);
 
-    white-space:nowrap;
+    white-space:pre;
 
 }
 

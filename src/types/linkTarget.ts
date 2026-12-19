@@ -15,4 +15,4 @@ export type LinkTarget =
     | { kind: "field"; organizationId?: string; key: string; anchors?: readonly string[] }
     | { kind: "setting"; organizationId?: string; label: string }
     | { kind: "page"; organizationId?: string; systemNumber: number; sectionNumber: number }
-    | { kind: "taskbook"; organizationId?: string; tab: "tasks" | "leave" | "activities" | "log"; person: string; row: string };
+    | { kind: "taskbook"; organizationId?: string; tab: "leave" | "activities" | "log"; person: string; row: string };

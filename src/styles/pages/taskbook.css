@@ -19,7 +19,7 @@
 }
 
 /* A PERSON'S CARD: the card frame (its 12px room, its title band), edged and grounded as the Workbook's rows, in the Workbook's own hue; its x column is a
-   row's (the rows' x stands on the content's edge: DatesAway, TaskRows). */
+   row's (the rows' x stands on the content's edge: DatesAway, the planner's rows). */
 .taskbook .taskbook-card{
 
     --capability-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
@@ -62,7 +62,6 @@
    and its Start Time on one row, wrapping under where there is no room. */
 .taskbook .taskbook-times,
 .taskbook .taskbook-activity,
-.taskbook .taskbook-days,
 .taskbook .taskbook-record{
 
     display:inline-flex;
@@ -275,5 +274,156 @@ button.taskbook-timeline-cell{ cursor:pointer; }
         min-width:0;
 
     }
+
+}
+
+/* THE ORGANISATION PLANNER (TaskbookPlanner.tsx; the Taskbook Plan v4, sections 3 and 8): a section's head with its list under the pointer (FoldHead), an
+   activity a row (PressRow: --theme-bg-hover under the pointer, "a hovered row", Colours), its name then a dot in each person's colour; opened, each person's rows
+   on their colour's wash (one of the seven palette hues: .tint-person, global.css), their name over them, the rows the Leave rows' (MilestoneRows) and under each
+   row its cells on the plan's columns: Total Hrs and Times the XS step, Start the date step (TimeCell). */
+.taskbook .taskbook-planner .taskbook-group,
+.taskbook .taskbook-activity{
+
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:var(--gap-12);
+
+    text-align:left;
+
+}
+
+.taskbook .taskbook-activity > .text-link{
+
+    align-self:flex-start;
+
+}
+
+.taskbook .taskbook-activity-row{
+
+    display:flex;
+    align-items:center;
+    gap:var(--gap-12);
+    min-height:var(--size-target, 24px);
+    border-radius:var(--radius-sm);
+    cursor:pointer;
+
+}
+
+.taskbook .taskbook-activity-row:hover,
+.taskbook .taskbook-activity-row[aria-pressed="true"]{
+
+    background:hsl(var(--strategy-theme-hue, 0) var(--theme-bg-hover));
+
+}
+
+.taskbook .taskbook-person-dot{
+
+    flex:none;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:hsl(var(--tint-hue, 0) var(--theme-mark-ink));
+
+}
+
+.taskbook .taskbook-person-tag{
+
+    color:var(--text-secondary);
+    font-size:var(--font-small);
+
+}
+
+.taskbook .taskbook-person-rows{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+    padding:var(--gap-12);
+    border-radius:var(--radius-sm);
+    background:color-mix(in srgb, hsl(var(--tint-hue, 0) var(--theme-bg-hover)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+}
+
+.taskbook .taskbook-person-name{
+
+    margin:0;
+    font-weight:600;
+
+}
+
+.taskbook .taskbook-slot-values{
+
+    display:grid;
+    grid-template-columns:18px minmax(0, 1fr) var(--control-xs) var(--control-xs) var(--control-date);
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-slot-heads{
+
+    color:var(--text-secondary);
+    font-size:var(--font-small);
+
+}
+
+.taskbook .taskbook-slot-values > .taskbook-closing{
+
+    grid-column:2 / -1;
+    display:flex;
+    flex-wrap:wrap;
+    gap:var(--gap-12);
+
+}
+
+/* (On a phone a row's cells take the whole width under its When, as the Leave rows' From and To do (Layout rules s4, "Milestones"): the number and spacer
+   columns go, Total Hrs and Times keep the XS step and Start takes the rest, so the row's "+" or x stays inside the person's ground.) */
+@media (max-width: 600px){
+
+    .taskbook .taskbook-slot-values{
+
+        grid-template-columns:var(--control-xs) var(--control-xs) minmax(0, 1fr);
+
+    }
+
+    .taskbook .taskbook-slot-values > span[aria-hidden="true"]:nth-child(-n+2),
+    .taskbook .taskbook-slot-heads > span:nth-child(-n+2){
+
+        display:none;
+
+    }
+
+    .taskbook .taskbook-slot-values > .taskbook-closing{
+
+        grid-column:1 / -1;
+
+    }
+
+}
+
+.taskbook .taskbook-when,
+.taskbook .taskbook-date-pick{
+
+    display:inline-flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-changes{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+
+}
+
+/* (A person's rows stand in their own ground with no x column of their own: a row's x on the ground's inner edge, as a Founder's Dates Away rows.) */
+.taskbook .taskbook-person-rows .business-capability-plan-row.business-capability-plan-stage,
+.taskbook .taskbook-changes .business-capability-plan-row.business-capability-plan-stage{
+
+    margin-right:0;
 
 }
