@@ -362,7 +362,7 @@ describe("relationship types and Customer Sources from the answers", () => {
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };
         const board = { ...createBusinessChannel(), id: "board", category: "Other", name: "Church noticeboard", stages: ["discovery"] };
         // (Profiles who try it first -- a free sample --, so a sales funnel comes first.)
-        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, profiles: base.profiles.map(profile => ({ ...profile, questions: { ...profile.questions, d1: ["a-free-sample"] } })), offerings: [offering] };
+        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [], share: [] }, profiles: base.profiles.map(profile => ({ ...profile, questions: { ...profile.questions, d1: ["a-free-sample"] } })), offerings: [offering] };
         const made = withAnswerSources(undefined, segment, offering.id, [site, board], false)!;
         // (One first source, every channel feeding it -- the noticeboard too; Questions 17, 7.5, approved 2026-12-15.)
         expect(made.sources.map(source => [source.type, source.group ?? source.channelId, source.channelIds, source.fromAnswers])).toEqual([["funnel", "Sales funnel", ["site", "board"], true]]);
@@ -392,7 +392,7 @@ describe("one source of a kind", () => {
     test("a saved source of a kind takes the kind's channels, its figures kept; two saved of a kind stay apart and none is made", () => {
         const base = lumen.foundation.segments[0];
         const offering = base.offerings[0];
-        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [] }, offerings: [offering] };
+        const segment = { ...base, questions: { ...base.questions, path: ["researcher"], authorise: [], share: [] }, offerings: [offering] };
         const insta = { ...createBusinessChannel(), id: "insta", category: "Social Media", name: "Instagram", stages: ["discovery"] };
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };
         const saved = { ...createDemandSource("funnel", "insta"), id: "mine", calculate: true, inputs: { prospects: "40", qualified: "15", buy: "25" } };
@@ -462,7 +462,7 @@ describe("3.2: Visitors from where they buy", () => {
 /* Questions 17, 7.5 (approved 2026-12-15): sources by route to a sale. */
 describe("sources by route to a sale", () => {
     const base = lumen.foundation.segments[0];
-    const shopper = { ...base, profiles: [], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[] } };
+    const shopper = { ...base, profiles: [], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[], share: [] as string[] } };
     const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"] } };
     const segment = { ...shopper, offerings: [item] };
     const channel = (id: string, category: string, name: string, stages = ["discovery"]) => ({ ...createBusinessChannel(), id, category, name, stages, offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS] });
@@ -524,6 +524,36 @@ describe("sources by route to a sale", () => {
         const again = withAnswerSources(saved, kept, "item", [store, news, shares], false)!;
         expect(again.sources.map(source => [source.id, source.group, source.channelIds, source.inputs.again])).toContainEqual(["mine", "Repeat customers", ["news"], "25"]);
         expect(withAnswerSources(again, kept, "item", [store, news, shares], false)).toBe(again);
+    });
+});
+
+/* Questions 18, section 3, P2 (owner, 2026-12-19): Recommended by customers, from the sharing answers. */
+describe("Recommended by customers", () => {
+    const base = lumen.foundation.segments[0];
+    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"] } };
+    const quiet = { ...base, profiles: [], offerings: [item], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[], share: [] as string[] } };
+    const channel = (id: string, category: string, name: string, stages: string[]) => ({ ...createBusinessChannel(), id, category, name, stages, offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS] });
+    const store = channel("store", "Website", "Online Store", ["purchase"]);
+    const shares = channel("shares", "Referral & Affiliates", "Customer Referral", ["support"]);
+    const partner = channel("partner", "Referral & Affiliates", "Referral Partner", ["discovery"]);
+
+    test("made where customers tell friends and family, or buy on a recommendation; its channels the referral channels at Support & Follow Up", () => {
+        expect(withAnswerSources(undefined, quiet, "item", [store, shares], false)!.sources.map(source => source.type)).toEqual(["marketplace"]);
+        const telling = { ...quiet, questions: { ...quiet.questions, share: ["friends"] } };
+        const made = withAnswerSources(undefined, telling, "item", [store, shares, partner], false)!;
+        expect(made.sources.map(source => [source.type, source.group, source.channelIds])).toEqual([["marketplace", "Visitors", ["store", "partner"]], ["recommended", "Recommended by customers", ["shares"]]]);
+        expect(withAnswerSources(made, telling, "item", [store, shares, partner], false)).toBe(made);
+        const validating = { ...quiet, questions: { ...quiet.questions, path: ["validator"] } };
+        expect(withAnswerSources(undefined, validating, "item", [store], true)!.sources.map(source => source.type)).toEqual(["marketplace", "recommended"]);
+    });
+
+    test("none beside a Referrals source, which counts the people introduced; a referral channel at Discover and Support & Follow Up is listed", () => {
+        const telling = { ...quiet, questions: { ...quiet.questions, share: ["friends"] } };
+        const typed = { ...createDemandSource("referrals"), id: "typed", calculate: true, inputs: { referrals: "15", buy: "60" }, group: "Referrals", channelIds: ["shares"] };
+        const held = { ...createDemand(), sources: [{ ...createDemandSource("marketplace"), id: "first", group: "Visitors", channelIds: ["store"] }, typed] };
+        expect(withAnswerSources(held, telling, "item", [store, shares], false)).toBe(held);
+        const both = channel("both", "Referral & Affiliates", "Customer Referral", ["discovery", "support"]);
+        expect(withAnswerSources(undefined, telling, "item", [store, both], false)!.sources.find(source => source.type === "recommended")?.channelIds).toEqual(["both"]);
     });
 });
 

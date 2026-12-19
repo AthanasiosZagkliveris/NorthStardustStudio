@@ -120,6 +120,21 @@ describe("demandResult: several customer sources", () => {
         expect(result.expected).toBe(25.6);
     });
 
+    it("the recommended come from the customers the other sources win, and join the base repeat purchases come from (P2)", () => {
+        const result = demandResult({
+            ...createDemand(),
+            sources: [
+                source("recommended", { inputs: { recommend: "10", buy: "50" } }),
+                source("marketplace", { calculate: true, inputs: { visitors: "1000", buy: "2" } }),
+                source("repeat", { calculate: true, inputs: { again: "50", often: "annually" } })
+            ]
+        });
+        // 20 a month won, 10% recommend and half of those buy: 1 more; repeat from the 21: 10.5.
+        expect(result.sources.map(entry => entry.expected)).toEqual([1, 20, 10.5]);
+        expect(result.expected).toBe(31.5);
+        expect(demandResult({ ...createDemand(), sources: [source("recommended", { inputs: { recommend: "10", buy: "50" } })] }).expected).toBeNull();
+    });
+
     it("repeat customers need another source to count", () => {
         const result = demandResult({ ...createDemand(), sources: [source("repeat", { calculate: true, inputs: { again: "30" } })] });
         expect(result.expected).toBeNull();

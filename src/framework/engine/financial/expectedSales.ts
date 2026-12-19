@@ -1,7 +1,7 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
 import { activityHoursByPerson, steadyActivityHours } from "../capability/activityHours.ts";
-import { type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
+import { type BusinessCapabilityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, equipmentLimit } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
@@ -12,6 +12,7 @@ import { businessFoundationSegments } from "../answers/AnswerBusinessFoundation.
 import { offeringStartsById } from "../answers/EffectiveAnswers.ts";
 import { monthOrdinal } from "./period.ts";
 import { monthIndexOf } from "./CalculatedLines.ts";
+import { monthsToClose } from "../JourneySuggestions.ts";
 
 /* ==========================================================
    Expected sales from Sales Forecast
@@ -49,7 +50,9 @@ export function withDemand(
     demand: Record<string, DemandValue> | undefined,
     foundation?: unknown,
     /** The Opening Date (Settings, "YYYY-MM-DD"): an Offering on sale now sells from its month. */
-    opening = ""
+    opening = "",
+    /** The plan's first month (derivedPlanStart): where the plan starts with the business, a Sales funnel's or a tender's first sales wait the time to buy. */
+    planStart?: StrategyMonthValue
 ): FinancialSustainabilityValue {
     // WHEN THEY PAY HAS ONE OWNER, the Offering's O3t (owner, 2026-11-16): where it is answered, each stream's Payment Timing is its record.
     const segments = foundation === undefined ? [] : businessFoundationSegments(foundation);
@@ -75,11 +78,32 @@ export function withDemand(
         }
         const ready = starts.notReady ? demand?.[stream.offeringId]?.readyFrom : undefined;
         if (ready && monthOrdinal(ready) !== null) {
-            return { ...paid, start: { month: ready.month, year: ready.year } };
+            return { ...paid, start: afterTimeToBuy(stream.offeringId, { month: ready.month, year: ready.year }, ready) };
         }
         // (On sale now: the Opening Date's month -- the plan's first where it is earlier --; with no Opening Date, the month saved before, else the plan's first.)
         const opened = /^\d{4}-\d{2}/.test(opening) ? { month: opening.slice(5, 7), year: opening.slice(0, 4) } : null;
-        return starts.notReady ? paid : { ...paid, start: opened ?? (monthOrdinal(paid.start) !== null ? paid.start : { month: "", year: "" }) };
+        if (starts.notReady) {
+            return paid;
+        }
+        const start = opened ?? (monthOrdinal(paid.start) !== null ? paid.start : { month: "", year: "" });
+        // (Where the plan starts with the business -- its first month no later than the Opening Date --, the first contact is the plan's first month.)
+        const withBusiness = planStart && opened && monthOrdinal(planStart) !== null && monthOrdinal(planStart)! <= monthOrdinal(opened)! ? planStart : null;
+        return { ...paid, start: withBusiness ? afterTimeToBuy(stream.offeringId, start, withBusiness) : start };
+    };
+    // (THE TIME TO BUY MOVES THE FIRST SALES (Questions 18, section 3, P1; owner, 2026-12-19 15:35 UTC+2, "ok, lets do like this"): an Offering won by a Sales
+    // funnel or by tender, whose buyers take months to decide (monthsToClose: "Who decides to buy?", "How do your customers usually decide to buy?"), sells
+    // from the first contact plus the shorter time to buy, never earlier than its Begins. The first contact is the plan's first month where the plan starts
+    // with the business, or the Ready From of an Offering not ready yet. A plan that starts after the opening has buyers in progress: nothing moves.)
+    const afterTimeToBuy = (offeringId: string, start: StrategyMonthValue, contact: StrategyMonthValue): StrategyMonthValue => {
+        const segment = segments.find(entry => entry.offerings.some(offering => offering.id === offeringId));
+        const won = (demand?.[offeringId]?.sources ?? []).some(source => source.type === "funnel" || source.type === "contracts");
+        const close = segment && won ? monthsToClose(segment) : null;
+        const [from, begins] = [monthOrdinal(contact), monthOrdinal(start)];
+        if (!close || from === null || begins === null || from + close.low <= begins) {
+            return start;
+        }
+        const first = from + close.low;
+        return { month: String(first % 12 + 1).padStart(2, "0"), year: String(Math.floor(first / 12)) };
     };
     if (!demand && segments.length === 0) {
         return page;

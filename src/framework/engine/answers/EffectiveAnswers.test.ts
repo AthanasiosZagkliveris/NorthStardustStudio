@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sameTask } from "./sameTask";
 import { asBusinessFoundationValue } from "./AnswerBusinessFoundation";
-import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, noPhysicalOffering, offeringIsPhysical, offeringStarts, offeringStartsById, segmentForms, segmentTrials, withFieldSet } from "./EffectiveAnswers";
+import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, noPhysicalOffering, offeringIsPhysical, offeringIsSentGoods, offeringStarts, offeringStartsById, segmentForms, segmentTrials, withFieldSet } from "./EffectiveAnswers";
 import { SEGMENT_QUESTIONS, segmentAnswerLines, segmentAnswerStarts, segmentQuestionsOf, segmentSettle } from "../choices/SegmentQuestions";
 import { segmentContextFor, settledSegmentAnswers, type SegmentIdentity } from "../SegmentContext";
 import { offeringChoose, offeringShown, valuePropositionOpenItems } from "../choices/OfferingQuestions";
@@ -334,3 +334,18 @@ describe("sameTask: one answer per draw", () => {
 
 });
 
+
+/* Questions 4, section 18 (owner, 2026-12-19): goods sent to the customer can come back, and Expected Sales warns so. */
+describe("goods sent to the customer", () => {
+    const sent = (category: string, questions: Record<string, string[]>) => offeringIsSentGoods(asBusinessFoundationValue({
+        segments: [{ id: "s", name: "Buyers", questions: {}, profiles: [], offerings: [{ id: "o", name: "Thing", category, questions }] }]
+    }).segments, "o");
+    it("a physical product posted, shipped or sent by courier or a fulfilment service; never a service, nor goods collected or bought in person", () => {
+        expect(sent("Physical product", { o6: ["shipped"] })).toBe(true);
+        expect(sent("Physical product", { o20: ["fulfilment"] })).toBe(true);
+        expect(sent("Physical product", { o6: ["collect"] })).toBe(false);
+        expect(sent("Service", { o6: ["shipped"] })).toBe(false);
+        const segments = businessFoundationSegments(lumen.systems["3"].responses.find(response => response.sectionNumber === 1)!.value);
+        expect(segments.flatMap(segment => segment.offerings).filter(offering => offeringIsSentGoods(segments, offering.id)).map(offering => offering.name)).toEqual(["Handwoven Throws"]);
+    });
+});

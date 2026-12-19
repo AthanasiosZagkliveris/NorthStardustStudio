@@ -253,6 +253,22 @@ In real life the warranty money sits with makers: in 2024 US manufacturers' warr
 **Later:** Guide 3, section 10, "What comes with an Offering".
 
 
+## 18. Returns and refunds: not counted (owner, 2026-12-19)
+
+*Owner, 2026-12-19 16:30 UTC+2 ("Place it in the think to do, highlighting the issues, and add a warning"), on P3 of the proposal "Expected Sales from the other customer journeys" (Returned (%) on the Revenue Stream), which waits.*
+
+**The issues.**
+- **Revenue counts every sale as kept.** Expected Sales and the Revenue Stream take no returns off. Accounting standards book revenue net of the returns expected (IFRS 15 and ASC 606; FRS 102 from 2026) and keep a refund liability; the app does neither.
+- **No refund in a later month.** A refund is paid after the return arrives (in the UK, the customer has 14 days to cancel, 14 more to send the goods back, and the seller 14 days to refund), so the cash goes out a month or so after the sale. The forecast has no such line.
+- **No stock back.** Goods returned in a state to sell again are not added back to stock.
+- **No handling cost.** The postage back, checking and repacking (often a fifth to two fifths of the price) are not costed.
+
+**The warning (built).** Where an Offering is goods sent to the customer (a physical product, by its Type or O1, posted or shipped (O6) or sent by courier, post or a fulfilment service (O20): `offeringIsSentGoods` in `EffectiveAnswers.ts`), the Revenue Stream's Expected Sales "i" turns to a warning and adds `RETURNS_WARNING` (`financialSustainabilityTexts.ts`): returns are not taken off; customers at a distance can send goods back (UK 14 days); add a cost card for refunds with the Frequency % of Rev at the share expected back. Lumen's Throws (posted) shows it; Quillfield sells no goods.
+
+**The kinds of business it touches.** Online shops sending clothing and footwear most (online returns are about one sale in five), then other goods sent by post. Services and digital products have a cancellation window, not returns; anything bought in person is hardly affected. Most of the app's core audience (services, makers selling in person, digital) meets it little.
+
+**Later:** Guide 3, section 10, "Returns and refunds" (P3: Returned (%) on the Revenue Stream for goods sent, the refund a month after the sale, a refund liability and the stock put back).
+
 ## 17. Kinds of business the Offering card does not cover (owner, 2026-12-18)
 
 *Owner, 2026-12-18: "check the specs and limitations of this app, so it may not cover some industries"; 14:09 UTC+2 "remove food and drinks"; 14:17 UTC+2: coverage is judged by the Offering card. The review behind it: the Claude Doc "Describe each Offering on its card" and its companion "Why Tiles leaves some industries out".*

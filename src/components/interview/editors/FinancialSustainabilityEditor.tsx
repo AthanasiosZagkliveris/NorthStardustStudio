@@ -16,7 +16,7 @@ import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts"
 import CardShell from "../cards/CardShell.tsx";
 import SectionTiles, { DialogHeading, stackedFace, type FaceRow, type SectionTile } from "../tiles/SectionTiles.tsx";
 import { type LegalEntityValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { offeringStartsById } from "../../../framework/engine/answers/EffectiveAnswers.ts";
+import { offeringIsSentGoods, offeringStartsById } from "../../../framework/engine/answers/EffectiveAnswers.ts";
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines.ts";
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
@@ -43,7 +43,7 @@ import { FINANCIAL_SUSTAINABILITY_SECTIONS } from "../../../framework/engine/fin
 import { useItemFolds } from "../fields/useItemFolds.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import TextLink from "../fields/TextLink.tsx";
-import { ASSUMPTIONS_HELP, ORDERS_HELP, SECTIONS, SECTION_HUES, STREAM_HELP } from "./financialSustainabilityTexts.ts";
+import { ASSUMPTIONS_HELP, ORDERS_HELP, SECTIONS, SECTION_HUES, RETURNS_WARNING, STREAM_HELP } from "./financialSustainabilityTexts.ts";
 
 /** A Revenue Stream card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 /** A month's short name, for Begins: "Apr 2025". */
@@ -152,7 +152,7 @@ export default function FinancialSustainabilityEditor({
        every figure uses them (withDemand); the page shows them, and
        keeps asking only where there is none. */
     const demand = asBusinessEngagementValue(engagement).demand;
-    const effective = withDemand(page, demand, foundation, openingDate);
+    const effective = withDemand(page, demand, foundation, openingDate, start);
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings
@@ -289,10 +289,12 @@ export default function FinancialSustainabilityEditor({
         info?: InfoPoint[],
         inline = false,
         /** A number box: what it accepts. */
-        limits?: NumberLimit
+        limits?: NumberLimit,
+        /** Its "i" as a warning (red), where the figure leaves something out. */
+        infoTone?: "warning"
     ) {
         return (
-            <CardBody parts={[{ field: label, info: info, inline: inline, by: "business", control: <>
+            <CardBody parts={[{ field: label, info: info, infoTone: infoTone, inline: inline, by: "business", control: <>
                 {limits
                     ? (
                         <NumberCell
@@ -443,6 +445,8 @@ export default function FinancialSustainabilityEditor({
         const timingAnswered = !!starts.paymentTimingAnswered;
         const timing = timingAnswered ? (starts.paymentTiming ?? "") : stream.paymentTiming;
         const splitPayment = timing === "split" || timing === "milestone";
+        // (GOODS SENT TO THE CUSTOMER can come back, and the forecast keeps every sale: Expected Sales warns so (Questions 4, section 18).)
+        const returns = offeringIsSentGoods(businessFoundationSegments(foundation), stream.offeringId) ? RETURNS_WARNING : [];
         const delayedPayment = splitPayment || timing === "completion";
 
         // (THE COMPETITORS' RANGE BESIDE THE PRICE (P7, owner, 2026-11-18 03:01 and 03:08; on the card since 2026-11-20, owner 12:49 UTC+2, "proceed"): what the
@@ -648,7 +652,8 @@ export default function FinancialSustainabilityEditor({
                         ? (
                             /* Taken from Sales Forecast: shown, and
                                changed there, never entered twice. */
-                            <CardBody parts={[{ field: recurring ? "Active " + capitalized(plural(unit, 2)) : "Expected Sales", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working], inline: true, by: "business", control: <>
+                            <CardBody parts={[{ field: recurring ? "Active " + capitalized(plural(unit, 2)) : "Expected Sales", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working, ...returns],
+                                ...(returns.length > 0 ? { infoTone: "warning" as const } : {}), inline: true, by: "business", control: <>
                                 <span className="financial-derived">
                                     <strong className="business-demand-pill">{formatUnits(fromDemand.expected)}</strong>
                                     {recurring ? "" : " a month"}
@@ -673,10 +678,12 @@ export default function FinancialSustainabilityEditor({
                                 recurring
                                     ? "How many " + plural(unit, 2) + " are paying at the normal operating level. The price is spread evenly over the months it covers."
                                     : "How many " + plural(unit, 2) + " are sold in a month at the normal operating level.",
-                                "To work it out from where customers come from (referrals, a sales funnel, repeat customers and more), fill in Sales Forecast for this Offering on Foundation & Engagement: it then fills this in."
+                                "To work it out from where customers come from (referrals, a sales funnel, repeat customers and more), fill in Sales Forecast for this Offering on Foundation & Engagement: it then fills this in.",
+                                ...returns
                             ],
                             true,
-                            NUMBER_LIMITS.volume
+                            NUMBER_LIMITS.volume,
+                            returns.length > 0 ? "warning" : undefined
                         )}
                     {/* (ONE OWNER FOR THE BUILD-UP (Questions 20, 15.1): where Sales Forecast works it out -- a recurring Offering's clients joining and
                         cancelling --, it is shown here and changed there; the stream's own Build-up is asked only where it is silent.) */}
