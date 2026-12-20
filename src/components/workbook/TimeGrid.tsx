@@ -49,7 +49,7 @@ export interface TimeGridBlock {
     /** Work that comes down from an earlier section: faded, not moved here. */
     faded?: boolean;
     /** Outside the opening hours, or past a member of staff's Working Hours. */
-    flag?: "outside" | "extra";
+    flag?: "outside" | "extra" | "clash";
     isBreak?: boolean;
     /** Moved, stretched and removed here: the section's own work. */
     editable?: boolean;
@@ -326,7 +326,7 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
         const who = person(block.lane);
         const when = start !== null && end !== null ? clockText(start) + " to " + clockText(end) : "untimed";
         const hours = start !== null && end !== null && moved ? (end - start) / 60 : block.hours;
-        const words = block.name + ", " + (who?.name ?? "") + ", " + when + ", " + hrs(hours) + (block.faded ? ", from an earlier section" : "") + (block.flag === "outside" ? ", outside the opening hours" : block.flag === "extra" ? ", extra hours" : "");
+        const words = block.name + ", " + (who?.name ?? "") + ", " + when + ", " + hrs(hours) + (block.faded ? ", from an earlier section" : "") + (block.flag === "outside" ? ", outside the opening hours" : block.flag === "extra" ? ", extra hours" : block.flag === "clash" ? ", the Unit is busy with another card then" : "");
         const style: CSSProperties & Record<string, string | number> = { "--tint-hue": who?.hue ?? 0 };
         // (A block shorter than two lines of text keeps one: its name and the person's initials and Hrs side by side; under one line, its colour alone.)
         let size: "short" | "tiny" | undefined;

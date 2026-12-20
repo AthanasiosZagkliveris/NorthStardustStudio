@@ -163,7 +163,7 @@ describe("the Taskbook", () => {
             render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
             fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
             const timeline = screen.getByRole("grid", { name: "Timeline from Tue 1 Dec 2026 to Thu 31 Dec 2026" });
-            expect(within(timeline).getAllByRole("rowheader").map(cell => cell.textContent)).toEqual(["Organisation", "Maya Chen", "Oliver Grant", "Accountant – Hale & Co"]);
+            expect(within(timeline).getAllByRole("rowheader").map(cell => cell.textContent)).toEqual(["Organisation", "Maya Chen", "Oliver Grant", "Accountant – Hale & Co", "Second-hand floor looms"]);
             fireEvent.click(within(timeline).getByRole("gridcell", { name: /^Oliver Grant, Mon 21 Dec 2026:/ }));
             const day = document.querySelector<HTMLElement>(".taskbook-overview-day")!;
             expect(within(day).getByRole("heading").textContent).toBe("Mon 21 Dec 2026");

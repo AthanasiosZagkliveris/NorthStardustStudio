@@ -187,7 +187,7 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
         name: block.name,
         hours: block.hours,
         faded: block.section !== section && !block.isBreak,
-        ...(block.outside || block.pastClosing ? { flag: "outside" as const } : extra.has(block) ? { flag: "extra" as const } : {}),
+        ...(block.clash ? { flag: "clash" as const } : block.outside || block.pastClosing ? { flag: "outside" as const } : extra.has(block) ? { flag: "extra" as const } : {}),
         ...(block.isBreak ? { isBreak: true } : {}),
         editable: editable(block),
         ...(section === "weekly" && ownSlot(block) ? { across: true } : {})

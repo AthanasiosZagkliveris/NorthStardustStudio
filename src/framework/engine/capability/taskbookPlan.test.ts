@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { asBusinessCapabilityValue } from "../answers/AnswerUtils.ts";
 import type { PlacingContext } from "./activityPlacement.ts";
 import { newOpeningHours } from "./openingHours.ts";
-import { breakRuleOf, keyDayDate, lowerSlot, planPerson, slotsOf, type PersonPlanInput, type PlacementSlot, type TaskbookChange } from "./taskbookPlan.ts";
+import { breakRuleOf, keyDayDate, lowerSlot, planPerson, slotsOf, withUnitLane, type PersonPlanInput, type PlacementSlot, type TaskbookChange } from "./taskbookPlan.ts";
 import type { BusinessActivityValue } from "./types.ts";
 
 /* THE ORGANISATION PLANNER (the Taskbook Plan v4): defaults by section, slots and Times, the time taken not taken twice, closing time, leave and holidays,
@@ -85,4 +85,15 @@ describe("the organisation planner", () => {
         const rows: PlacementSlot[] = [{ id: "a", day: "mon", hours: "3", times: "1", start: "" }, { id: "b", day: "tue", hours: "1", times: "1", start: "" }];
         expect(lowerSlot(rows, "a", "2", "n").map(slot => slot.id + " " + slot.hours)).toEqual(["a 2", "n 1", "b 1"]);
     });
+
+    it("places a Production card's Unit in its own lane with the section's Hrs, any time of day, and flags a run another card pushes (P4, 2026-12-20)", () => {
+        const production = { unitId: "printer", hours: "6", rateUnits: "1", rateHours: "4", inputs: [] };
+        const shades = withUnitLane(activity("shades", { category: "production", performerIds: [], hours: {}, production, placements: { printer: { slots: [{ id: "s", day: "mon", hours: "6", times: "1", start: "20:00" }] } } }));
+        const vases = withUnitLane(activity("vases", { category: "production", performerIds: [], hours: {}, production: { ...production, hours: "2" }, placements: { printer: { slots: [{ id: "s", day: "mon", hours: "2", times: "1", start: "21:00" }] } } }));
+        expect([shades.performerIds, shades.hours]).toEqual([["printer"], { printer: "6" }]);
+        const blocks = planPerson({ personId: "printer", activities: [shades, vases], changes: [], context, away: new Set(), partner: true, unit: true }, "2027-03-01", "2027-03-01");
+        // (The shades run 20:00 to midnight, past closing, and 2 Hrs do not fit the day; the vases wanted 21:00, when the Unit is busy: a clash, 2 Hrs not placed.)
+        expect(blocks.map(block => [block.activityId, block.start, block.end, !!block.clash, block.notPlaced ?? 0].join(" "))).toEqual(["shades 20:00 23:59 false 0", "shades   false 2", "vases   true 2"]);
+    });
+
 });

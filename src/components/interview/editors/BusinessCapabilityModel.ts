@@ -130,15 +130,10 @@ export const DELIVERY_HELP = {
     batch: [
         "The time one batch takes to set up (warping a loom, firing a kiln, preparing a kitchen) and the units it makes. Bigger batches spread the set-up over more units."
     ],
-    /** DV7 and DV8. */
-    equipment: [
-        "The equipment or room each unit needs while it runs, and how many units it holds at once. A loom, a kiln or a treatment room often sets the pace.",
-        "Based on: Little's Law {littlesLaw}; Choo, Project Production Institute (2016)."
-    ],
     /** What one sale uses, and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2). */
     limit: [
         { title: "Formula", text: "Sales a month it allows = What it can give a month ÷ What one sale uses" },
-        "Each resource one sale uses, on its own: a staff member's working hours or a partner's hours a month, and the equipment's places over the weeks each sale holds one. The smallest is the limit, as if this were the only Offering. A founder sets none: their month is the hours their work takes.",
+        "Each resource one sale uses, on its own: a staff member's working hours or a partner's hours a month, and what the machines of its Production activity cards make a month. The smallest is the limit, as if this were the only Offering. A founder sets none: their month is the hours their work takes.",
         "Use the limit for the Offerings that earn most per hour of it first. Add to it (more hours, a second machine) only after that, and in step with confirmed sales.",
         { title: "Based on", source: SOURCES.throughputConstraints }
     ] as InfoPoint[]
@@ -202,7 +197,7 @@ export function deliveryIsEmpty(delivery: DeliveryValue): boolean {
         delivery.effort.trim() === "" &&
         delivery.duration.trim() === "" &&
         delivery.constraints.trim() === "" &&
-        [delivery.perSession, delivery.sessionLeast, delivery.sessionHours, delivery.batchSetup, delivery.batchUnits, delivery.equipmentId, delivery.holdsAtOnce, delivery.supplierId].every(text => text.trim() === "") &&
+        [delivery.perSession, delivery.sessionLeast, delivery.sessionHours, delivery.batchSetup, delivery.batchUnits, delivery.supplierId].every(text => text.trim() === "") &&
         Object.keys(delivery.needs).length === 0 &&
         delivery.holdUps.length === 0 && delivery.holdUpsOther.every(row => row.trim() === "");
 }
@@ -357,12 +352,13 @@ export const withBreak = (label: string): string => SUBCATEGORY_BREAKS[label] ??
 /**
  * AN ACTIVITY'S RHYTHM AND HOURS, in a line (the Taskbook review, A3; owner's go 2026-12-18 10:06 UTC+2): its Team's hours added up for the period it is typed
  * for, after its Frequency ("Weekly, 3 hours"), or "12 hours in all" for a one-off; "" while Routine or One-off, the Frequency or the hours are not given. The
- * activity's tile and its row in the Taskbook's Activities say it.
+ * activity's tile and its row in the Taskbook's Activities say it. A Production card with no Team says its Unit's Hrs (Questions 19 s4.24).
  */
-export function activityRhythmText(activity: Pick<BusinessActivityValue, "timing" | "frequency" | "hours" | "performerIds">): string {
-    const total = Object.entries(activity.hours ?? {})
+export function activityRhythmText(activity: Pick<BusinessActivityValue, "timing" | "frequency" | "hours" | "performerIds" | "production">): string {
+    const team = Object.entries(activity.hours ?? {})
         .filter(([id]) => activity.performerIds.includes(id))
         .reduce((sum, [, text]) => sum + (Number.parseFloat(text) || 0), 0);
+    const total = team > 0 ? team : Number.parseFloat(activity.production?.hours ?? "") || 0;
     if (total <= 0 || !activity.timing) {
         return "";
     }

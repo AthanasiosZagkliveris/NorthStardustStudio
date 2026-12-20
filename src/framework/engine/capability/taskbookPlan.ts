@@ -34,6 +34,19 @@ export function sectionOf(activity: Pick<BusinessActivityValue, "timing" | "freq
     return activity.timing === "routine" && activity.frequency in RANK && activity.frequency !== "events" ? activity.frequency as TaskbookSectionId : null;
 }
 
+/**
+ * A PRODUCTION CARD'S UNIT AS A LANE (owner's go 2026-12-20 03:58 UTC+2, "Resources that run by themselves" s7, P4): the Taskbook places the Unit's Hrs like a
+ * person's, in the Unit's own lane, so the card reads as if the Unit were in its Team with the Production section's Hrs. Only the Taskbook reads it this way:
+ * the card, its costs and the founders' hours keep the Team as typed.
+ */
+export function withUnitLane(activity: BusinessActivityValue): BusinessActivityValue {
+    const unitId = activity.production?.unitId ?? "";
+    if (!unitId || activity.performerIds.includes(unitId)) {
+        return activity;
+    }
+    return { ...activity, performerIds: [...activity.performerIds, unitId], hours: { ...(activity.hours ?? {}), [unitId]: activity.production?.hours ?? "" } };
+}
+
 /** Whether a section comes before another (Daily before Weekly ... before Events & one-time). */
 export const sectionBefore = (a: TaskbookSectionId, b: TaskbookSectionId): boolean => RANK[a] < RANK[b];
 
@@ -150,6 +163,8 @@ export interface PlanBlock {
     due?: boolean;
     /** Past closing time and not yet decided (start earlier, split, drop or move): highlighted. */
     pastClosing?: boolean;
+    /** A Unit's run that cannot start when it was placed: another card holds the Unit then (P4). */
+    clash?: boolean;
     /** Hrs past closing dropped ("1 Hr not placed"). */
     notPlaced?: number;
     /** On a weekday the Opening Hours keep closed. */
@@ -253,6 +268,8 @@ export interface PersonPlanInput {
     away: ReadonlySet<string>;
     /** A partner works at their own place: opening hours don't limit them (section 4). */
     partner?: boolean;
+    /** A Production card's Unit: it runs any time of the day, as a partner does, and a run another card pushes later is flagged (P4). */
+    unit?: boolean;
     /** The person's Usual Start ("" none): where an arranged slot with no Start begins. */
     usualStart?: string;
     /** A staff member's break rule (section 6), or none. */
@@ -396,6 +413,8 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
             const duration = block.hours * 60;
             const slot = ordered.find(entry => entry.activity.id === block.activityId)?.slots.find(entry => entry.id === block.slotId);
             let pieces = lay(want, duration, taken);
+            // (A Unit runs one job at a time: a run that cannot start when placed clashes with another card's; one that does not fit the day is not placed.)
+            const clash = !!input.unit && (pieces.length === 0 || pieces[0].from > want + 0.01);
             const late = pieces.some(piece => piece.to > closeMin + 0.01);
             const choice = slot?.atClosing ?? "";
             if (late && !partner) {
@@ -424,8 +443,13 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
                     ...stripUntimed(block), hours: Math.round((piece.to - piece.from) / 60 * 10000) / 10000, start: clock(piece.from), end: clock(piece.to),
                     ...(!partner && piece.to > closeMin + 0.01 && choice !== "split" ? { pastClosing: true } : {}),
                     ...(!partner && piece.to > closeMin + 0.01 && choice === "split" ? { outside: true } : {}),
-                    ...(!partner && piece.from < openMin - 0.01 ? { outside: true } : {})
+                    ...(!partner && piece.from < openMin - 0.01 ? { outside: true } : {}),
+                    ...(clash ? { clash: true } : {})
                 });
+            }
+            const laid = pieces.reduce((sum, piece) => sum + piece.to - piece.from, 0);
+            if (input.unit && laid < duration - 0.01) {
+                out.push({ ...stripUntimed(block), hours: 0, start: "", end: "", notPlaced: (duration - laid) / 60, ...(clash ? { clash: true } : {}) });
             }
         }
     }

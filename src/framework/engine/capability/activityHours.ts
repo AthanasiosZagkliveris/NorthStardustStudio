@@ -7,6 +7,7 @@ import { ACTIVITY_FREQUENCIES, type BusinessActivityValue, type BusinessCapabili
 import { openDaysAWeek, type OpeningHoursValue } from "./openingHours.ts";
 import { offeringLimits } from "../DemandCapacity.ts";
 import { offeringFractions } from "./offeringShares.ts";
+import { productionLimit } from "./production.ts";
 
 type PlanMonth = { month: string; year: string };
 type TimedActivity = Pick<BusinessActivityValue, "performerIds" | "startDate" | "endDate" | "hours"> & Partial<Pick<BusinessActivityValue, "timing" | "frequency" | "completed">>;
@@ -172,7 +173,7 @@ export function activityHoursByOffering(
 /**
  * WHAT LIMITS AN OFFERING'S SALES, FROM THE ANSWER AS IT IS HELD (K7 of the merged time & cost plan, 2026-12-16): `offeringLimits` with what Capacity &
  * Delivery reads -- no founder (their month is the hours their work takes, Questions 19 s4.19), each Staff, Partner or Supplier's hours a month (less their activities; no
- * Weeks Off, s4.21), and the equipment the Delivery card names. Expected Sales' Capacity source and its note read it, so they say the same limit as
+ * Weeks Off, s4.21), and what its Production activity cards make (production.ts). Expected Sales' Capacity source and its note read it, so they say the same limit as
  * the Delivery card. Smallest first.
  */
 export function offeringLimitsOf(capability: BusinessCapabilityValue, offeringId: string): ReturnType<typeof offeringLimits> {
@@ -191,7 +192,5 @@ export function offeringLimitsOf(capability: BusinessCapabilityValue, offeringId
             hoursAvailable: Number.isFinite(given) && given > 0 ? Math.max(0, given - (steady[person.id] ?? 0)) : null
         };
     });
-    const linked = capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && (card.category === "equipment" || card.category === "workspace"));
-    const equipment = linked.find(card => card.id === delivery?.equipmentId) ?? (linked.length === 1 ? linked[0] : undefined);
-    return offeringLimits(delivery, external, equipment?.name.trim() ?? "");
+    return offeringLimits(delivery, external, productionLimit(capability, offeringId));
 }

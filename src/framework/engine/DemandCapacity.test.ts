@@ -341,11 +341,13 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
     });
 
     it("what can hold up delivery is read and said (DV12); a saved Constraints text is kept as saved until the card moves it", () => {
+        // (DV7 and DV8 retired 2026-12-20: a saved equipment hold-up is read as an Other row in the founder's words.)
         const saved = asDeliveryMap({ o1: { holdUps: ["equipment", "materials", "nonsense"], equipmentId: "loom", holdsAtOnce: "3", supplierId: "yarn", holdUpsOther: ["Hand fringing"] } }).o1;
-        expect(saved.holdUps).toEqual(["equipment", "materials"]);
-        const names: Record<string, string> = { loom: "Floor looms", yarn: "Linen yarn" };
-        expect(holdUpsText(saved, id => names[id] ?? "")).toBe("Floor looms, holds 3 at once; Linen yarn");
-        expect(holdUpsText({ ...saved, holdUps: ["other"] }, () => "")).toBe("Hand fringing");
+        expect(saved.holdUps).toEqual(["materials", "other"]);
+        expect(saved.holdUpsOther).toEqual(["Equipment or a workspace, holds 3 at once", "Hand fringing"]);
+        const names: Record<string, string> = { yarn: "Linen yarn" };
+        expect(holdUpsText(saved, id => names[id] ?? "")).toBe("Linen yarn; Equipment or a workspace, holds 3 at once; Hand fringing");
+        expect(holdUpsText({ ...saved, holdUps: ["other"] }, () => "")).toBe("Equipment or a workspace, holds 3 at once; Hand fringing");
         expect(holdUpsText({ ...createDelivery(), constraints: "Three floor looms." }, () => "")).toBe("Three floor looms.");
     });
 
@@ -382,8 +384,9 @@ describe("one owner for the build-up (Questions 20, 15.1; 2026-11-21)", () => {
 describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () => {
 
     it("lists each resource one sale uses with the sales a month it allows, the smallest first; a founder sets no limit (Questions 19 s4.19)", () => {
-        const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" }, duration: "2", holdUps: ["equipment"], holdsAtOnce: "1" };
-        const limits = offeringLimits(delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: 40 }], "Loom");
+        const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" }, duration: "2" };
+        // (A machine: what its Production activity cards make a month (Questions 19 s4.24).)
+        const limits = offeringLimits(delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: 40 }], { name: "Loom", sales: 2 });
         expect(limits.map(entry => [entry.kind, entry.name, entry.sales])).toEqual([
             ["equipment", "Loom", 2],
             ["person", "Maker Yard", 20]
@@ -391,8 +394,8 @@ describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () =
     });
 
     it("leaves out a resource whose figures are not given", () => {
-        const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" }, holdUps: ["equipment"] };
-        expect(offeringLimits(delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: null }], "Loom").map(entry => entry.kind)).toEqual([]);
+        const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" } };
+        expect(offeringLimits(delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: null }], null).map(entry => entry.kind)).toEqual([]);
     });
 
 });

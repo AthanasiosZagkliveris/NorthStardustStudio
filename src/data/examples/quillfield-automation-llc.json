@@ -4596,8 +4596,6 @@
                 "holdUps": [
                   "other"
                 ],
-                "equipmentId": "",
-                "holdsAtOnce": "",
                 "supplierId": "",
                 "holdUpsOther": [
                   "Needs two workshop sessions with the client team; booked around their calendar."
@@ -4623,8 +4621,6 @@
                 "holdUps": [
                   "other"
                 ],
-                "equipmentId": "",
-                "holdsAtOnce": "",
                 "supplierId": "",
                 "holdUpsOther": [
                   "The external developer takes the custom-code part (about 20 hours); Jordan designs, configures and hands over (about 40 hours)."
@@ -4649,8 +4645,6 @@
                 "holdUps": [
                   "other"
                 ],
-                "equipmentId": "",
-                "holdsAtOnce": "",
                 "supplierId": "",
                 "holdUpsOther": [
                   "Monitoring and fixes each month per client; response within one working day."
