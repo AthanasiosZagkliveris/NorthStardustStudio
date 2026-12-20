@@ -18,7 +18,6 @@ import TextLink from "../interview/fields/TextLink.tsx";
 import { openPlace } from "../interview/tiles/openPlace.ts";
 import { land } from "../interview/tiles/jumpTo.ts";
 import TaskbookSectionGrid from "./TaskbookSectionGrid.tsx";
-import type { TimeGridZoom } from "./TimeGrid.tsx";
 import { PALETTE } from "../../framework/engine/Palette.ts";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
@@ -358,8 +357,6 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     const [openSections, setOpenSections] = useState<ReadonlySet<string>>(new Set());
     const [openRows, setOpenRows] = useState<ReadonlySet<string>>(new Set());
     const [date, setDate] = useState(today);
-    // (One zoom for every grid: 2-hour marks at first, as the side's 08:00 to 20:00.)
-    const [zoom, setZoom] = useState<TimeGridZoom>("120");
     // (A block pressed on a grid: its activity's rows opened, then that person's rows brought into view.)
     const [reach, setReach] = useState<{ activity: string; person: string } | null>(null);
     useEffect(() => {
@@ -420,8 +417,6 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         openingHours={openingHours}
                                         holidays={holidays}
                                         awayOf={awayOf}
-                                        zoom={zoom}
-                                        onZoom={setZoom}
                                         onSlots={(activity, person, slots) => onSlots(activity, person, slots)}
                                         onChanges={onChanges}
                                         onOpen={(activity, person) => {

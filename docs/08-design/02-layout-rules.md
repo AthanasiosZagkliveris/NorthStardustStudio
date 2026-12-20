@@ -344,11 +344,13 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   A **Leave** row (holidays 4; in the Workbook's Taskbook since 2026-12-17) is one too: its Kind's dropdown in the name's place, then its From and To on the last two columns, each the Date step
   (on an upright phone, half the row each). A **planner row** (the Taskbook's Plan, 2026-12-19) is one as well: its When in the name's place (a weekday, key day or month
   picker that hugs its words, or a date at the Date step), then Total Hrs and Times (XS) and Start (the Date step), the heads over them once a person; the rows stand on the person's colour wash.
-- **The time grid** (the Taskbook Plan, 2026-12-19; `TimeGrid`): the hours' side the XS step (80px) wide, each day never under the Date step (160px), its lanes sharing the day
-  equally; text the captions' size. An hour's height is the zoom's (2-hour marks 48px, the first zoom; 1 hour 64px; 30 minutes 96px; 15 minutes 128px; Whole day lists a
-  day's blocks under it). The side runs 08:00 to 20:00 until the Opening Hours are set, then from the earliest opening to the latest closing of its days, wider only where
+- **The time grid** (the Taskbook Plan, 2026-12-19; `TimeGrid`): the hours' side the XS step (80px) wide, the days sharing the rest of the card equally (owner, 2026-12-20:
+  "the time grid should fit properly in the screen, without the need of scrolling it"), its lanes sharing the day equally; text the captions' size. An hour's height
+  fits the side's hours into the box the grid is seen in (the Workbook's dialog, or the window under the app header), less the days' heads and 12px over and under,
+  never under two lines of captions (36px); the hours run from the earliest at the top, a mark at every hour (Google Calendar, Outlook, FullCalendar's time grid).
+  A block has the large corner (`--radius-lg`); its start and length are shown in 10-minute steps, never under 10 minutes; every time is hours and minutes ("02:30 Hrs"). The side runs 08:00 to 20:00 until the Opening Hours are set, then from the earliest opening to the latest closing of its days, wider only where
   work stands outside them. A block shorter than two lines keeps one (its name), under one line its colour alone; its full words are its name and tooltip. The grid
-  scrolls sideways inside its card where its days don't fit; a phone (upright or sideways) shows one day with its own arrows. Checked by `taskbook-time-grid`.
+  never scrolls sideways; a phone (upright or sideways) shows one day with its own arrows. Checked by `taskbook-time-grid`.
 - **A table card with no x** (a Relationship Type's stages) runs on to its own padding: that edge is a line too.
 - **A Relationship's stages** (owner, 2026-12-11: "Remove the word Stages from these cards, and adjust the headings/titles and the column spacing
   (Customer's Relationship)"): the heads are Journey, Goals and Approach, and the Channels & Journey view choice is Channels / Journey. The Journey
