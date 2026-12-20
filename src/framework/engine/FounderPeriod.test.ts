@@ -306,6 +306,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     the looms" card (two looms, 36 Hrs each, 1 in 12) in place of DV7/DV8 (retired; its "holds 2 at once" left the export). Only a name in Maya's
     Responsibilities, one export figure, the Business Plan's new Production table (6 a week, about 26 a month) and the hashes moved; the forecast's hash
     and every amount stayed. WRITE_GOLDEN=all: written again.
+    2026-12-20, Lumen's Yarn priced by the kg (owner, 05:48 UTC+2, "All the inputs are 1"): £85 a kg, 0.75 kg a throw (£63.75), was £63.24 a "piece";
+    the throws' materials go from £1,796.04 to £1,805.22 a month at full sales, and the figures after them follow. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
