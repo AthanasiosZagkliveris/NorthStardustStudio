@@ -32,6 +32,7 @@ import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
+import { productionAllowed } from "../../../../framework/engine/capability/production.ts";
 import { activityHoursPeriod, routineMonthFactor } from "../../../../framework/engine/capability/activityHours.ts";
 import type { OpeningHoursValue } from "../../../../framework/engine/capability/openingHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
@@ -42,7 +43,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilitySections(earlier: Earlier) {
 
-    const { channelActivityInfo, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, partnerGroupHidden, resourceCategoryHidden, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById,  channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
+    const { channelActivityInfo, productionSection, shareWeights, newTeamCard, staffOf, activityAdd, activityCategoryCell, partnerGroupHidden, resourceCategoryHidden, activityResources, capability, cardDates, cardRule, categoryActivityList, categoryInfo, channelFactsById, channelNamesById,  channelToneIds, completedActivities, deliveryCard, deliverySection, disabled, discard, formatMoney, founderCard, founderChoices, founderIds, founderItems, founders, groupSlots, legalExpenses, linksSection, offeringAdd, offeringChoices, offeringNumberOf, offeringSlotsIn, offeringsField, onChange, openPair, openingDate, organisationCurrency, partnerAddIn, partnerCard, partnerCardFor, partnersOf, performerChoices, performerCosts, performerFields, planStartDay, resourceCard, responsibilityField, setCategoryActivities, setResponsibilityFolds, subAdd, tileSection, update } = earlier;
 
     const floor = floorRows(capability, legalExpenses, channelToneIds, channelNamesById, channelFactsById, shareWeights);
     const missingById = new Map(floor.filter(row => row.missing).map(row => [row.id, row.missing!] as const));
@@ -574,6 +575,10 @@ export function useCapabilitySections(earlier: Earlier) {
                 {categoryCell}
                 </> }] },
 
+                /* (THE PRODUCTION SECTION, before the Team: with a Unit the Team may stay empty; a Production activity of Offering's Capability only.) */
+                ...(scope === "offering" && productionAllowed(activity) ? [{ section: "team" as const, parts: [{ shared: <>
+                {productionSection(activity, number, onActivity)}
+                </> }] }] : []),
                 { section: "team", parts: [{ shared: <>
                 {/* Team and Responsibility, one under the other, their dropdowns at one x
                     (business-capability-activity-fields). */}

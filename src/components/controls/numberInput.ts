@@ -106,6 +106,9 @@ export const NUMBER_LIMITS = {
     timesDay: { max: 24, decimals: 0 },
     hoursMonth: { max: 730, decimals: 1 },
     hoursYear: { max: 8760, decimals: 1 },
+    /** The hours a Production run takes (its Rate, owner 2026-12-20 03:36 UTC+2: "place 2 inputs for the rate"): 25 minutes is 0.42, so two decimals, up to
+     *  730 (a month), the XS cell. */
+    runHours: { max: 730, decimals: 2 },
     /** Hours one unit or client takes, by person. */
     unitHours: { max: 730, decimals: 1 },
     /** Number of payments or periods. */

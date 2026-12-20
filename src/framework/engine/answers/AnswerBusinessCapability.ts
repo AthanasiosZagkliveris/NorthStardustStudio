@@ -2,6 +2,7 @@
  * THE BUSINESS SYSTEM, INFRASTRUCTURE AND CAPABILITY (page 3): resources, activities, partners, costs and responsibilities.
  * Split out of AnswerUtils.ts (still importable from there).
  */
+import { asProduction } from "../capability/production.ts";
 import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
 import { asOpeningHours } from "../capability/openingHours.ts";
@@ -1092,7 +1093,12 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
             return placements ? { placements } : {};
         })(),
         // (The channel work it stands for (the channels plan, Part B): kept only when it names one.)
-        ...(/^A\d{1,2}$/.test(asText(activity.channelActivity)) ? { channelActivity: asText(activity.channelActivity) } : {})
+        ...(/^A\d{1,2}$/.test(asText(activity.channelActivity)) ? { channelActivity: asText(activity.channelActivity) } : {}),
+        // (Its Production section (production.ts): kept only on a Production activity while its tick is on.)
+        ...(() => {
+            const production = asProduction(activity.production);
+            return production && (asText(activity.category) || fallbackCategory) === "production" ? { production } : {};
+        })()
     };
 
 }
