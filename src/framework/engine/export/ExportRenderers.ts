@@ -936,7 +936,7 @@ function exportCalculated(context: ExportContext, page: FinancialFoundationValue
     }, incomeTaxRate(page));
     const launched = launchNeedOf(
         lines,
-        { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings), assetUnitCosts: assetUnitCostsOf(capability) },
+        { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(capability) },
         settings,
         Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined])),
         calculated

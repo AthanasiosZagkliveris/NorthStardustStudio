@@ -290,7 +290,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     const flows = offeringFlows(input.revenuePage, start);
     const context: NatureContext = {
         openingDate,
-        capitalisationLimit: capitalisationLimitOf(settings),
+        capitalisationLimit: capitalisationLimitOf(settings, input.country ?? ""),
         assetUnitCosts: assetUnitCostsOf(capability)
     };
     const natureOf = (line: CostLine) => natureSplitOf(line, context, foundation.classified[line.id]?.nature ?? "");

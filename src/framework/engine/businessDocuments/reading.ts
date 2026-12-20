@@ -289,7 +289,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement }, incomeTaxRate(financial))
         : undefined;
     // The cash to raise before the opening, which the Establishment need is (ContingencyFunds.ts).
-    const natureContext = settings ? { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings), assetUnitCosts: assetUnitCostsOf(capability) } : undefined;
+    const natureContext = settings ? { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(capability) } : undefined;
     const chosenNatures = Object.fromEntries(Object.entries(financial.classified).map(([id, entry]) => [id, entry.nature || undefined]));
     const launched = settings && natureContext ? launchNeedOf(lines, natureContext, settings, chosenNatures, calculated) : undefined;
     // The contingency funds, once there is an Opening Date (as the Funding tile showed them; the Funding Request says them now: Questions 20, section 14).

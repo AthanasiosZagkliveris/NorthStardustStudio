@@ -39,14 +39,15 @@ export function inventoryClassification(
     financial: FinancialFoundationValue,
     currency: string,
     openingDate: string,
-    settings: GlobalSettingsValue = createGlobalSettings()
+    settings: GlobalSettingsValue = createGlobalSettings(),
+    country = ""
 ): Map<string, InventoryClassification> {
     const result = new Map<string, InventoryClassification>();
     const counted = countedCapability(capability);
     const legalEntity = { ...asLegalEntityValue(undefined), founders: [...founders], expenses: [...expenses] };
     const page = withPlanStart(financial, undefined, derivedPlanStart(openingDate, [...costStartDates(counted), ...legalExpenseDates(legalEntity)], withPlanStart(financial).planStart));
     const lines = consolidateCosts(page, costSourcesFor(legalEntity, counted, currency));
-    const context = { openingDate, capitalisationLimit: capitalisationLimitOf(settings), assetUnitCosts: assetUnitCostsOf(counted) };
+    const context = { openingDate, capitalisationLimit: capitalisationLimitOf(settings, country), assetUnitCosts: assetUnitCostsOf(counted) };
     lines.forEach(line => {
         if (result.has(line.id) || !line.counted) {
             return;

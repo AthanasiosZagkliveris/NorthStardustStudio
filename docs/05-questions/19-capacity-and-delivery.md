@@ -412,7 +412,7 @@ Supersedes the place of s4.17's rows (Founder and Staff cards) and the Calendar 
 - **The Business Plan** (PR 2, P5): Operations has a Production table, a row a running Production card: Activity, Unit (× its Qty), Makes ("6 Handwoven Throws a week, about 26 a month"), in the card's own words (`productionMakesText`, one owner with the card's line).
 - **The activity's rhythm line** (its tile, the Inventory): a Production card with no Team says its Unit's Hrs ("Weekly, 36 hours").
 - **Example:** Lumen's "Weaving on the looms" (weekly, the two second-hand floor looms 36 Hrs each, 1 throw in 12 hours: 6 a week, about 26 a month; yarn, labels and packaging as Inputs), placed Monday to Thursday 8 Hrs and Friday 4 Hrs from 09:00 in the looms' lane. Maya and Oliver's weaving hours stay on the Throws' Delivery card, so the card's Team is empty and no hour is counted twice.
-- Next (PR 3 of the proposal): a default capitalisation limit by country.
+- **Small machines and devices** (PR 3, P6): the Settings capitalisation limit, left empty, takes the country's low-value limit (US $2,500, CA $500, NZ $1,000; GB, IE and AU the founder's), so a cheap device is OpEx and a dearer machine an asset written off over its life; the field shows it and its "i" says where it comes from (Costs, Funding & Position spec, 30.6). Quillfield (US) now leaves it to the default: only the "Capitalisation limit" line moved, $500 to $2,500, no amount.
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

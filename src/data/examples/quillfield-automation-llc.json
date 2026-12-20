@@ -6722,7 +6722,7 @@
     "royaltyRate": "10",
     "affiliateRate": "15",
     "agentRate": "10",
-    "capitalisationLimit": "500",
+    "capitalisationLimit": "",
     "usefulLife": {
       "furniture-fittings": "10",
       "devices-tools": "6",
