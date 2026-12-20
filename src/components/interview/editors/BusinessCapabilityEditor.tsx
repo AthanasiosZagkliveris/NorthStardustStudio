@@ -251,7 +251,7 @@ export default function BusinessCapabilityEditor(props: BusinessCapabilityEditor
             },
             content: () => {
                 const classes = inventoryClassification(
-                    capability, legalEntityFounders, legalExpenses, asFinancialFoundationValue(financialFoundation), organisationCurrency, openingDate, globalSettings
+                    capability, legalEntityFounders, legalExpenses, asFinancialFoundationValue(financialFoundation), organisationCurrency, openingDate, globalSettings, asLegalEntityValue(legalEntity).organisation.country
                 );
                 return <CapabilityOverview rows={rows.map(row => {
                     // (The Financial Foundation's nature and behaviour; where it gives no behaviour, the row keeps its own -- a channel expense's, as the channels' table reads it.)

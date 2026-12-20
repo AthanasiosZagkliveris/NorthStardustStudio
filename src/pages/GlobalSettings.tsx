@@ -18,6 +18,7 @@ import { limitedNumberText, NUMBER_LIMITS, type NumberLimit } from "../component
 import {
     asGlobalSettings,
     capitalisationLimitOf,
+    COUNTRY_CAPITALISATION_LIMITS,
     createChannelFeeRow,
     createGlobalSettings,
     defaultStageDurationTexts,
@@ -82,6 +83,18 @@ const LAST_SECTION_KEY = "northstardust-settings-section";
  * GLOBAL SETTINGS: the rates and limits the calculated lines read (GlobalSettings.ts), on a screen of their own, reached from the header. Every figure is
  * kept as it is typed, and saved at once. Back, and Escape, return to where it was opened from.
  */
+
+/**
+ * THE CAPITALISATION LIMIT'S "i" BY COUNTRY (P6, 2026-12-20): where the country's default stands (GlobalSettings.ts COUNTRY_CAPITALISATION_LIMITS) and where the
+ * limit is the founder's own.
+ */
+const CAPITALISATION_LIMIT_HELP: Readonly<Record<string, string>> = {
+    US: "Set at $2,500 for you: the IRS de minimis safe harbour lets a business without audited accounts expense an item or invoice up to it. Type another to change it.",
+    CA: "Set at $500 for you: the CRA lets small tools under it be written off in the year they are bought (Class 12). Type another to change it.",
+    NZ: "Set at $1,000 for you: Inland Revenue lets low-value assets under it be expensed when bought. Type another to change it.",
+    "": "Your country sets no limit for the accounts: type the one your accountant uses. With none, every bought item is an asset."
+};
+
 export default function GlobalSettings() {
 
     const navigate = useNavigate();
@@ -223,7 +236,7 @@ export default function GlobalSettings() {
 
     /** The asset cards of a group that carry a useful life: bought, and at or above the capitalisation limit. */
     function assetsOf(groupId: string): BusinessResourceSlotValue[] {
-        const limit = capitalisationLimitOf(settings);
+        const limit = capitalisationLimitOf(settings, legalEntity.organisation.country);
         const own = Object.values(capabilityValue.resources).flat().filter(subsection => subsection.id === groupId).flatMap(subsection => subsection.slots);
         const offered = capabilityValue.offering.resources.filter(slot => slot.group === groupId);
         return [...own, ...offered].filter(slot =>
@@ -535,7 +548,8 @@ export default function GlobalSettings() {
 
                 <section className="settings-section" aria-label="Assets" data-rail={railId("Assets")}>
                     {sectionTitle("Assets")}
-                    {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), "A purchase of one unit at or above it is CapEx; below it, OpEx.", settings.capitalisationLimit, (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.settingsMoney) }), NUMBER_LIMITS.settingsMoney)}
+                    {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), ["A purchase of one unit at or above it is CapEx; below it, OpEx.", CAPITALISATION_LIMIT_HELP[legalEntity.organisation.country.toUpperCase()] ?? CAPITALISATION_LIMIT_HELP[""]],
+                        settings.capitalisationLimit || String(COUNTRY_CAPITALISATION_LIMITS[legalEntity.organisation.country.toUpperCase()] ?? ""), (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.settingsMoney) }), NUMBER_LIMITS.settingsMoney)}
                     <div className="settings-table-wrap">
                         <table className="settings-table settings-assets-table" aria-label="Assets">
                             <colgroup>

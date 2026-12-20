@@ -325,8 +325,18 @@ export function stageDurationsOf(settings: GlobalSettingsValue): StageDurations 
 /** A figure as a number; null where it is not set. */
 export const settingNumber = (text: string): number | null => text.trim() === "" ? null : parseAmount(text);
 
-/** The capitalisation limit; null while the user has not set one (then no purchase is tested against it). */
-export const capitalisationLimitOf = (settings: GlobalSettingsValue): number | null => settingNumber(settings.capitalisationLimit);
+/**
+ * THE COUNTRY'S DEFAULT CAPITALISATION LIMIT (owner's go 2026-12-20 03:58 UTC+2, "Resources that run by themselves" s7, P6): where the tax authority sets a
+ * low-value limit a small purchase may be expensed under, it stands while the user types none: the United States' de minimis safe harbour, US$2,500 an item
+ * or invoice without audited statements (26 CFR 1.263(a)-1(f)); Canada's Class 12 tools under C$500 (CRA); New Zealand's low-value assets under NZ$1,000
+ * (Inland Revenue). The United Kingdom, Ireland and Australia set none for the accounts (capital allowances, the instant asset write-off are tax relief), so
+ * the limit stays the founder's there.
+ */
+export const COUNTRY_CAPITALISATION_LIMITS: Readonly<Record<string, number>> = { US: 2500, CA: 500, NZ: 1000 };
+
+/** The capitalisation limit: the user's, else the country's default (above); null while neither says (then no purchase is tested against it). */
+export const capitalisationLimitOf = (settings: GlobalSettingsValue, country = ""): number | null =>
+    settingNumber(settings.capitalisationLimit) ?? COUNTRY_CAPITALISATION_LIMITS[country.toUpperCase()] ?? null;
 
 /** The default useful life of an asset group, in years; null where none is set. */
 export const usefulLifeOf = (settings: GlobalSettingsValue, groupId: string): number | null => settingNumber(settings.usefulLife[groupId] ?? "");

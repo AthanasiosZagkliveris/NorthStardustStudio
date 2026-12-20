@@ -172,7 +172,7 @@ export default function FinancialFoundationEditor({
     /* The funds (rules F1 to F6): the budget before the opening, the Startup Contingency, the cash to raise; and the Operational Contingency. */
     const settings = globalSettings ?? createGlobalSettings();
     const countedCards = countedCapability(capability);
-    const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings), assetUnitCosts: assetUnitCostsOf(countedCards) };
+    const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(countedCards) };
     const chosenNatures = Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined]));
     const calculated = calculatedLines(
         { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagementValue) },
@@ -658,7 +658,7 @@ export default function FinancialFoundationEditor({
                     From Settings:
                     <ul className="financial-list">
                         <li>{"Opening Date: " + (openingDate.trim() ? isoToDisplay(openingDate.trim(), PreferencesService.getDateFormat()) : "not set")}</li>
-                        <li>{"Capitalisation limit: " + ((limit => limit === null ? setting(settings.capitalisationLimit) : format(limit))(parseAmount(settings.capitalisationLimit)))}</li>
+                        <li>{"Capitalisation limit: " + ((limit => limit === null ? setting(settings.capitalisationLimit) : format(limit))(capitalisationLimitOf(settings, legalEntity.organisation.country)))}</li>
                         <li>{"Startup contingency: " + setting(settings.startupContingencyRate) + (settings.startupContingencyRate.trim() ? "%" : "")}</li>
                         <li>{"Operational contingency: " + setting(settings.operationalContingencyRate) + (settings.operationalContingencyRate.trim() ? "%" : "")}</li>
                         <li>{"Target reserve: " + setting(settings.targetReserveMonths) + (settings.targetReserveMonths.trim() ? " months" : "")}</li>
