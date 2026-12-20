@@ -1,8 +1,5 @@
 import type { ReactNode } from "react";
 
-import CardFrame from "../controls/CardFrame.tsx";
-import CardTitleRow from "../controls/CardTitleRow.tsx";
-import FoldArrow from "../interview/fields/FoldArrow.tsx";
 import FoldHead from "../controls/FoldHead.tsx";
 import TickCell from "../controls/TickCell.tsx";
 import TickField from "../controls/TickField.tsx";
@@ -30,7 +27,7 @@ function TimeSpan({ what, from, to, onChange }: { what: string; from: string; to
 }
 
 /**
- * THE OPENING HOURS (the Taskbook, T6; owner, 2026-12-18 09:59 UTC+2: "could be set as default and the change on the idividual day (as part of the operational
+ * THE OPENING HOURS (the Taskbook, T6; the Plan's first group, before the sections, owner 2026-12-20: "Opening hours should exist before the plan"; owner, 2026-12-18 09:59 UTC+2: "could be set as default and the change on the idividual day (as part of the operational
  * shedule or as special specific day)"): the Usual Hours for every open weekday, each weekday with its Open tick and its own From and To (the Usual Hours until
  * changed), Open on Public Holidays, then the Special Days (a date, its name, Closed or its own hours). Shown with Monday to Friday, 09:00 to 17:00, until the
  * first change saves them.
@@ -56,12 +53,13 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
     const addSpecial = () => onChange({ ...hours, special: [...hours.special, newSpecialDay(todayIsoDate())] });
 
     return (
-        <CardFrame className="taskbook-card taskbook-opening-hours" data-anchor="opening-hours">
-            <CardTitleRow className="taskbook-card-title">
-                <FoldArrow open={open} label="Opening Hours" controls="taskbook-opening-hours-body" onToggle={onToggle} />
-                <h3 className="taskbook-card-name">Opening Hours</h3>
-                {shopHoursLaw(country).length > 0 && <InfoNote label="Opening Hours" points={shopHoursLaw(country)} fullList />}
-            </CardTitleRow>
+        <div className="taskbook-group taskbook-opening-hours" data-anchor="opening-hours">
+            <FoldHead open={open} label="Opening Hours" onToggle={onToggle} name={(
+                <>
+                    Opening Hours
+                    {shopHoursLaw(country).length > 0 && <span className="taskbook-head-info" onClick={(event) => event.stopPropagation()}><InfoNote label="Opening Hours" points={shopHoursLaw(country)} fullList /></span>}
+                </>
+            )} />
             {open && <div className="taskbook-rows" id="taskbook-opening-hours-body">
                 <CardBody parts={[
                     { field: "Usual Hours", side: true, by: "business", control: <TimeSpan what="Usual Hours" from={hours.from} to={hours.to} onChange={(patch) => onChange({ ...hours, ...patch })} /> },
@@ -108,7 +106,7 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                 <BusinessAddButton label="Special Day" disabled={hours.special.length >= 50} onAdd={addSpecial} />
                 {sessions}
             </div>}
-        </CardFrame>
+        </div>
     );
 }
 

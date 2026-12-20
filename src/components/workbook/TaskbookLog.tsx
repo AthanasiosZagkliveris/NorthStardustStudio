@@ -53,6 +53,7 @@ export default function PersonLog({ personId, personName, records, today, onChan
         const work = record.kind === "activity" || record.kind === "session" || record.kind === "added";
         parts.push({
             field: record.kind === "added" ? "Added work" : recordWord(record) + name,
+            id: record.id,
             side: true,
             by: "business",
             control: (

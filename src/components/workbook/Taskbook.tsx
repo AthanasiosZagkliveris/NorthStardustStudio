@@ -9,12 +9,14 @@ import { land } from "../interview/tiles/jumpTo.ts";
 import { OpeningHoursCard, SessionsParts } from "./TaskbookActivities.tsx";
 import TaskbookPlanner, { withHues } from "./TaskbookPlanner.tsx";
 import PersonLog from "./TaskbookLog.tsx";
+import { EarlierLeave } from "./TaskbookLeave.tsx";
 import TaskbookOverview from "./TaskbookOverview.tsx";
+import TaskbookYear from "./TaskbookYear.tsx";
 import { saveActivitySlots, saveTaskbookActivities, saveTaskbookChanges, saveTaskbookLog, saveTaskbookPerson, saveTaskbookSession, taskbookActivities, taskbookLeave, taskbookLog, taskbookPeople, taskbookOverview, taskbookPlanBlocks, taskbookPlanDays, taskbookSessions, type PlannedDay, type TaskbookPerson } from "../../services/TaskbookService.ts";
 import { addDays, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { stepWindow, windowOf, type TimelineZoom } from "../../framework/engine/capability/timelineWindow.ts";
 import type { LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
-import { sectionOf, TASKBOOK_SECTIONS } from "../../framework/engine/capability/taskbookPlan.ts";
+import { sectionOf, TASKBOOK_SECTIONS, TYPICAL_YEAR } from "../../framework/engine/capability/taskbookPlan.ts";
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
 
 /** Where a link lands: an activity's or a leave row's place on the Plan (a saved link to a task lands there too), the Log or the Overview. */
@@ -36,6 +38,11 @@ function planAhead(organizationId: string, today: string): PlannedDay[] {
 function planBlocks(organizationId: string, today: string) {
     const monday = addDays(today, -((new Date(today + "T00:00:00Z").getUTCDay() + 6) % 7));
     return taskbookPlanBlocks(organizationId, monday, addDays(today, 365));
+}
+
+/** The typical plan (TYPICAL_YEAR): the grids of Daily to Annually, never dated. */
+function typicalBlocks(organizationId: string) {
+    return taskbookPlanBlocks(organizationId, TYPICAL_YEAR + "-01-01", TYPICAL_YEAR + "-12-31", true);
 }
 
 /** The Overview funnel's first set: the kinds of work on the timeline (owner, 2026-12-18 14:03 UTC+2: "Use filters"). */
@@ -62,12 +69,19 @@ export default function Taskbook({ organizationId, landing }: {
     const [sessions, setSessions] = useState(() => taskbookSessions(organizationId));
     const [plan, setPlan] = useState(() => planAhead(organizationId, today));
     const [blocks, setBlocks] = useState(() => planBlocks(organizationId, today));
+    const [typical, setTypical] = useState(() => typicalBlocks(organizationId));
     const [leave, setLeave] = useState(() => taskbookLeave(organizationId, today));
     // (The Log: brought up to yesterday when the Taskbook opens, then as edited.)
     const [log, setLog] = useState(() => taskbookLog(organizationId, today).records);
     // (The Overview's timeline: its zoom and window, this month at first; "period" where From and To were chosen.)
     const [zoom, setZoom] = useState<TimelineZoom | "period">("month");
     const [span, setSpan] = useState(() => windowOf("month", today));
+    // (The Overview's Year: this year at first, and the day pressed on it.)
+    const [year, setYear] = useState(() => Number(today.slice(0, 4)));
+    const [chosen, setChosen] = useState("");
+    const yearDays = useMemo(() => tab === "overview" ? taskbookOverview(organizationId, year + "-01-01", year + "-12-31", today)?.days ?? [] : [],
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [tab, year, organizationId, plan, log]);
     const overview = useMemo(() => tab === "overview" ? taskbookOverview(organizationId, span.from, span.to, today) : null,
         // (Read again when the tab opens, the window changes or the plan or the Log changes.)
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -84,6 +98,7 @@ export default function Taskbook({ organizationId, landing }: {
         setSessions(taskbookSessions(organizationId));
         setPlan(planAhead(organizationId, now));
         setBlocks(planBlocks(organizationId, now));
+        setTypical(typicalBlocks(organizationId));
         setLeave(taskbookLeave(organizationId, now));
     };
 
@@ -161,7 +176,20 @@ export default function Taskbook({ organizationId, landing }: {
             <div className="taskbook-page" role="tabpanel" aria-label="Overview">
                 {!overview && <p className="glossary-empty">Nothing to show yet. The timeline of the activities of 3. Business System → Infrastructure & Capability shows here.</p>}
                 {overview && work && (
+                    <TaskbookYear
+                        year={year}
+                        days={yearDays}
+                        shown={new Set(workPeople.map(person => person.id))}
+                        kinds={{ activities: !off.has(ACTIVITIES), sessions: !off.has(SESSIONS), leave: !off.has(LEAVE) }}
+                        today={today}
+                        picked={chosen}
+                        onYear={setYear}
+                        onPick={(date) => { setChosen(date); setZoom("week"); setSpan(windowOf("week", date)); }}
+                    />
+                )}
+                {overview && work && (
                     <TaskbookOverview
+                        chosen={chosen}
                         organizationId={organizationId}
                         sectionNumber={work.sectionNumber}
                         zoom={zoom}
@@ -189,6 +217,7 @@ export default function Taskbook({ organizationId, landing }: {
                         </CardTitleRow>
                         <div className="taskbook-rows">
                             <PersonLog personId={person.id} personName={person.name} records={log.filter(record => record.personId === person.id)} today={today} onChange={(records) => saveLog(person.id, records)} />
+                            {leave.filter(entry => entry.id === person.id).map(entry => <EarlierLeave key={entry.id} person={entry} today={today} />)}
                         </div>
                     </CardFrame>
                 ))}
@@ -196,6 +225,15 @@ export default function Taskbook({ organizationId, landing }: {
             ) : (
             <div className="taskbook-page" role="tabpanel" aria-label="Plan">
                 {!work && <p className="glossary-empty">No one to show yet. The founders and the staff of 3. Business System → Infrastructure & Capability show here.</p>}
+                {work && (
+                    <OpeningHoursCard
+                        value={work.openingHours}
+                        onChange={(openingHours) => saveWork({ openingHours })}
+                        open={hoursOpen}
+                        onToggle={() => setHoursOpen(current => !current)}
+                        country={work.country}
+                    />
+                )}
                 {work && (
                     <TaskbookPlanner
                         organizationId={organizationId}
@@ -207,20 +245,12 @@ export default function Taskbook({ organizationId, landing }: {
                         hidden={off}
                         changes={work.changes}
                         blocks={blocks}
+                        typical={typical}
                         leave={leave.filter(person => !off.has(person.name))}
                         sessions={sessions.length ? <SessionsParts sessions={sessions} plan={plan} onChange={saveSession} /> : null}
                         onSlots={(activity, person, slots) => { saveActivitySlots(organizationId, activity, person, slots); refresh(); }}
                         onChanges={(changes) => { saveTaskbookChanges(organizationId, changes); refresh(); }}
                         onLeave={(person, rows) => { saveTaskbookPerson(organizationId, person, { leave: rows }); refresh(); }}
-                    />
-                )}
-                {work && (
-                    <OpeningHoursCard
-                        value={work.openingHours}
-                        onChange={(openingHours) => saveWork({ openingHours })}
-                        open={hoursOpen}
-                        onToggle={() => setHoursOpen(current => !current)}
-                        country={work.country}
                     />
                 )}
             </div>

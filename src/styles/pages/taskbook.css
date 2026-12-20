@@ -19,7 +19,7 @@
 }
 
 /* A PERSON'S CARD: the card frame (its 12px room, its title band), edged and grounded as the Workbook's rows, in the Workbook's own hue; its x column is a
-   row's (the rows' x stands on the content's edge: DatesAway, the planner's rows). */
+   row's (the rows' x stands on the content's edge: the Special Days, the planner's rows). */
 .taskbook .taskbook-card{
 
     --capability-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
@@ -281,6 +281,22 @@ button.taskbook-timeline-cell{ cursor:pointer; }
    activity a row (PressRow: --theme-bg-hover under the pointer, "a hovered row", Colours), its name then a dot in each person's colour; opened, each person's rows
    on their colour's wash (one of the seven palette hues: .tint-person, global.css), their name over them, the rows the Leave rows' (MilestoneRows) and under each
    row its cells on the plan's columns: Total Hrs and Times the XS step, Start the date step (TimeCell). */
+/* (The "i" beside a group's name, as a card title's: Layout rules s5, "An i".) */
+.taskbook .taskbook-head-info{
+
+    display:inline-flex;
+    margin-left:var(--gap-6);
+    vertical-align:middle;
+
+}
+
+/* (The Plan is the page itself, no card of its own (owner, 2026-12-20): its rows keep the card's x column.) */
+.taskbook .taskbook-planner{
+
+    --card-x-column:44px;
+
+}
+
 .taskbook .taskbook-planner .taskbook-group,
 .taskbook .taskbook-activity{
 
@@ -705,3 +721,116 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 .taskbook .time-grid-block[data-size="short"]{ flex-direction:row; gap:var(--gap-6); padding-block:0; }
 .taskbook .time-grid-block[data-size="short"] .time-grid-block-meta{ display:none; }
 .taskbook .time-grid-block[data-size="tiny"] > span:not(.time-grid-handle){ display:none; }
+
+/* ==========================================================
+   A PERSON'S LEAVE (TaskbookLeave.tsx; owner, 2026-12-20): each kind's name, then its rows numbered under it, a row on one line: its number (18px, as a
+   milestone's), From and To (the Date step), its days, then the "+" and the x (the card's x column each). A row already taken is frozen: its cells disabled,
+   its days in the muted ink, no x. On a phone From and To share the row under the number, the days, "+" and x on the line under them.
+========================================================== */
+.taskbook .taskbook-leave,
+.taskbook .taskbook-leave-kind{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-leave-kind-name{
+
+    margin:0;
+
+    font-weight:600;
+
+}
+
+.taskbook .taskbook-leave-row{
+
+    display:grid;
+    grid-template-columns:18px var(--control-date) var(--control-date) minmax(0, 1fr) var(--card-x-column) var(--card-x-column);
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-leave-row > .business-capability-plan-order{ justify-self:end; }
+
+.taskbook .taskbook-leave-row > .taskbook-leave-add,
+.taskbook .taskbook-leave-row > :last-child:not(.taskbook-leave-days):not(.taskbook-leave-add){ justify-self:center; }
+
+.taskbook .taskbook-leave-days{ white-space:nowrap; }
+
+.taskbook .taskbook-leave-row[data-frozen] .taskbook-leave-days,
+.taskbook .taskbook-leave-row[data-frozen] .business-capability-plan-order{ color:var(--text-muted); }
+
+@media (max-width: 600px){
+    .taskbook .taskbook-leave-row{
+
+        grid-template-columns:18px minmax(0, 1fr) minmax(0, 1fr);
+
+    }
+
+    /* (Row two: the days under From, the + and x side by side under To, at its two ends.) */
+    .taskbook .taskbook-leave-row > .taskbook-leave-days{ grid-column:2; grid-row:2; }
+
+    .taskbook .taskbook-leave-row > .taskbook-leave-add{ grid-column:3; grid-row:2; justify-self:start; }
+
+    .taskbook .taskbook-leave-row > :last-child:not(.taskbook-leave-days):not(.taskbook-leave-add){ grid-column:3; grid-row:2; justify-self:end; }
+}
+
+/* ==========================================================
+   THE YEAR (TaskbookYear.tsx; owner, 2026-12-20: "The overview should have the proper annual calendar"): twelve month blocks as many to a row as fit at
+   the least width of seven 24px days (WCAG 2.5.8) and their gaps, so the year fits every screen without scrolling sideways; each day a DayButton shaded as
+   the timeline's days (data-level 1 to 4, closed grey, leave framed); today framed by the DayButton itself.
+========================================================== */
+.taskbook .taskbook-year{
+
+    --year-hue:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
+
+}
+
+.taskbook .taskbook-year-months{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(calc(7 * 32px + 6 * var(--gap-2)), 1fr));
+    gap:var(--gap-24) var(--gap-12);
+
+}
+
+.taskbook .taskbook-year-month-name{
+
+    margin:0 0 var(--gap-6);
+
+    font-weight:600;
+
+}
+
+.taskbook .taskbook-year-days{
+
+    display:grid;
+    grid-template-columns:repeat(7, minmax(24px, 1fr));
+    gap:var(--gap-2);
+
+    font-size:var(--font-small);
+    text-align:center;
+
+}
+
+.taskbook .taskbook-year-head{ color:var(--text-muted); }
+
+.taskbook .taskbook-year-day{
+
+    min-width:24px;
+    min-height:24px;
+    padding:0;
+
+    font-size:var(--font-small);
+
+}
+
+.taskbook .taskbook-year-day[data-level="1"]{ background:color-mix(in srgb, var(--year-hue) 22%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="2"]{ background:color-mix(in srgb, var(--year-hue) 38%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="3"]{ background:color-mix(in srgb, var(--year-hue) 54%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-level="4"]{ background:color-mix(in srgb, var(--year-hue) 70%, var(--bg-surface)); }
+.taskbook .taskbook-year-day[data-closed]{ background:color-mix(in srgb, var(--text-muted) 22%, var(--bg-surface)); color:var(--text-muted); }
+.taskbook .taskbook-year-day[data-leave]{ outline:2px dashed var(--text-default); outline-offset:-2px; }

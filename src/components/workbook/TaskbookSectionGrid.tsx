@@ -1,12 +1,9 @@
-import { useState } from "react";
-
-import NavArrow from "../controls/NavArrow.tsx";
 import TimeGrid, { clockText, durationText, STEP, type TimeGridBlock, type TimeGridColumn } from "./TimeGrid.tsx";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
-import { addDays, dayHours, minutes, weekdayOf, workingDay, type PlacementSlot, type PlacingContext } from "../../framework/engine/capability/activityPlacement.ts";
-import { hoursLeft, lowerSlot, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
+import { dayHours, keyDayLabel, minutes, QUARTER_MONTHS, weekdayOf, weekdayOpen, workingDay, YEAR_MONTHS, type PlacementSlot, type PlacingContext } from "../../framework/engine/capability/activityPlacement.ts";
+import { hoursLeft, keyDayDate, lowerSlot, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, TYPICAL_YEAR, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
-import type { OpeningHoursValue } from "../../framework/engine/capability/openingHours.ts";
+import { WEEKDAYS, type OpeningHoursValue } from "../../framework/engine/capability/openingHours.ts";
 import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
 
 /** A planner block, its name and its kind (an activity's work, a session, a staff break). */
@@ -19,8 +16,6 @@ interface GridPerson {
     hue: number;
     weekHours?: number;
 }
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 function number(text: string | undefined): number {
     const value = Number.parseFloat(text ?? "");
@@ -35,69 +30,47 @@ function initialsOf(name: string): string {
     return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]!.toUpperCase()).join("") || "?";
 }
 
-/** The Monday of a date's week. */
-function mondayOf(date: string): string {
-    const day = new Date(date + "T00:00:00Z");
-    return addDays(date, -((day.getUTCDay() + 6) % 7));
-}
-
-/** A section's window from a date in it: its first and last day. */
-function windowOf(section: TaskbookSectionId, anchor: string): { from: string; to: string } {
-    const year = Number(anchor.slice(0, 4));
-    const month = Number(anchor.slice(5, 7));
-    const end = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
-    const start = (y: number, m: number) => y + "-" + String(m).padStart(2, "0") + "-01";
-    if (section === "weekly") {
-        const monday = mondayOf(anchor);
-        return { from: monday, to: addDays(monday, 6) };
-    }
-    if (section === "monthly") {
-        return { from: start(year, month), to: end(year, month) };
-    }
-    if (section === "quarterly") {
-        const first = Math.floor((month - 1) / 3) * 3 + 1;
-        return { from: start(year, first), to: end(year, first + 2) };
-    }
-    if (section === "annually") {
-        return { from: start(year, 1), to: end(year, 12) };
-    }
-    return { from: anchor, to: anchor };
-}
-
-/** A step of a section's window: a day, a week, a month, a quarter, a year. */
-function stepOf(section: TaskbookSectionId, anchor: string, direction: -1 | 1): string {
-    if (section === "weekly") return addDays(mondayOf(anchor), 7 * direction);
-    if (section === "daily" || section === "events") return addDays(anchor, direction);
-    const months = section === "monthly" ? 1 : section === "quarterly" ? 3 : 12;
-    const date = new Date(Date.UTC(Number(anchor.slice(0, 4)), Number(anchor.slice(5, 7)) - 1 + months * direction, 1));
-    return date.toISOString().slice(0, 10);
-}
-
-/** A window's words: "Week of 4 January 2027", "January 2027", "January to March 2027", "2027", a day's. */
-function windowWords(section: TaskbookSectionId, from: string, to: string): string {
-    const month = (date: string) => MONTHS[Number(date.slice(5, 7)) - 1];
-    if (section === "weekly") return "Week of " + dayWords(from).replace(/^\w+ /, "");
-    if (section === "monthly") return month(from) + " " + from.slice(0, 4);
-    if (section === "quarterly") return month(from) + " to " + month(to) + " " + to.slice(0, 4);
-    if (section === "annually") return from.slice(0, 4);
-    return dayWords(from);
-}
-
-/** The step's name for the arrows. */
-const UNIT: Record<TaskbookSectionId, string> = { daily: "day", weekly: "week", monthly: "month", quarterly: "quarter", annually: "year", events: "day" };
+/** The first week of the typical year: Monday to Sunday. */
+const TYPICAL_WEEK = WEEKDAYS.map((day, index) => ({ id: day.id, label: day.label, date: TYPICAL_YEAR + "-01-0" + (index + 1) }));
 
 /**
- * A SECTION'S TIME GRID (the organisation planner, section 8): the section's window (a day for Daily, a week for Weekly, the key days in use of a month, a quarter
- * or a year, the date chosen for Events & one-time), with its arrows; its own work and, faded, the work that comes down from the sections before it. What the grid
- * changes is written as the rows' cells (the person's slots) or, for earlier work, as a change of this section (Weekly: that weekday; Events & one-time: that
- * date), so the rows stay the keyboard way to do the same.
+ * A TYPICAL SECTION'S DAYS (owner, 2026-12-20): Daily one open day ("Every open day"); Weekly Monday to Sunday; Monthly the key days its work is on ("First
+ * Tuesday", "Day 15"); Quarterly the month of the quarter and the key day ("2nd month, Last Friday"); Annually the month and the key day ("March, Day 1"). Each
+ * stands on its date in the typical year, which is never shown.
  */
-export default function TaskbookSectionGrid({ section, today, date, blocks, people, activities, changes, openingHours, holidays, awayOf, onSlots, onChanges, onOpen }: {
+function typicalColumns(section: Exclude<TaskbookSectionId, "events">, slots: readonly { slot: PlacementSlot; month: number }[], context: PlacingContext): { date: string; label: string }[] {
+    if (section === "daily") {
+        const open = TYPICAL_WEEK.find(day => weekdayOpen(day.id, context.openingHours)) ?? TYPICAL_WEEK[0];
+        return [{ date: open.date, label: "Every open day" }];
+    }
+    if (section === "weekly") {
+        return TYPICAL_WEEK.map(day => ({ date: day.date, label: day.label }));
+    }
+    const byDate = new Map<string, string[]>();
+    for (const { slot, month } of slots) {
+        if (!slot.on) continue;
+        const date = keyDayDate(slot.on, TYPICAL_YEAR, month, context);
+        const words = (section === "quarterly" ? (QUARTER_MONTHS[month - 1]?.label.replace(" of the quarter", "") ?? "") + ", " : section === "annually" ? (YEAR_MONTHS[month - 1]?.label ?? "") + ", " : "") + keyDayLabel(slot.on);
+        if (date) byDate.set(date, [...new Set([...(byDate.get(date) ?? []), words])]);
+    }
+    return [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, labels]) => ({ date, label: labels.join(" / ") }));
+}
+
+/**
+ * A SECTION'S TIME GRID (the organisation planner, section 8): Daily to Annually a TYPICAL day, week or month, never a date (owner, 2026-12-20; `typical`, the
+ * plan of the typical year: no public holiday, special day, leave or change of one date); Events & one-time the date chosen. Its own work and, faded, the work
+ * that comes down from the sections before it. What the grid changes is written as the rows' cells (the person's slots) or, for earlier work, as a change of
+ * this section (Weekly: that weekday; Events & one-time: that date), so the rows stay the keyboard way to do the same.
+ */
+export default function TaskbookSectionGrid({ section, today, date, blocks, typical, people, activities, changes, openingHours, holidays, awayOf, onSlots, onChanges, onOpen }: {
     section: TaskbookSectionId;
     today: string;
     /** Events & one-time: the date chosen. */
     date: string;
+    /** The planner's blocks of the dated plan (Events & one-time). */
     blocks: readonly GridPlanBlock[];
+    /** The typical plan's blocks (Daily to Annually). */
+    typical: readonly GridPlanBlock[];
     people: readonly GridPerson[];
     /** Every running activity (the cards' Hrs and slots). */
     activities: readonly BusinessActivityValue[];
@@ -111,29 +84,33 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
     onChanges: (next: TaskbookChange[]) => void;
     onOpen: (activityId: string, personId: string) => void;
 }) {
-    const [anchor, setAnchor] = useState(today);
-    const context: PlacingContext = { openingHours, holidays: new Set(Object.keys(holidays)) };
-    const span = section === "events" ? { from: date || today, to: date || today } : windowOf(section, anchor);
-    const last = addDays(today, 365);
     const shownIds = new Set(people.map(person => person.id));
+    const dated = section === "events";
+    const context: PlacingContext = dated ? { openingHours, holidays: new Set(Object.keys(holidays)) } : { openingHours: openingHours ? { ...openingHours, special: [] } : undefined, holidays: new Set<string>() };
+    const source = dated ? blocks : typical;
 
-    // (The work this grid shows: its section's own and, faded, the sections' before it; never a later section's, nor what was removed or not worked.)
-    const inWindow = blocks.filter(block => block.date >= span.from && block.date <= span.to && shownIds.has(block.personId));
-    const counted = inWindow.filter(block => !block.removed && !block.skipped && block.hours > 0 && (block.section === section || sectionBefore(block.section, section) || section === "events"));
-    // (The days: Daily and Events one; Weekly its seven; Monthly and later the dates of the key days in use, where the section's own work stands.)
-    const dates = section === "weekly"
-        ? Array.from({ length: 7 }, (_, index) => addDays(span.from, index))
-        : section === "daily" || section === "events" ? [span.from]
-            : [...new Set(inWindow.filter(block => block.section === section && !block.removed).map(block => block.date))].sort();
-    const columns: TimeGridColumn[] = dates.map(day => {
-        const open = workingDay(day, context) ? dayHours(day, openingHours) : null;
+    // (The days: Events & one-time its date; the others their typical days, each named, never dated.)
+    const own = activities.filter(activity => sectionOf(activity) === section);
+    const slots = dated ? [] : own.flatMap(activity => people.filter(person => activity.performerIds.includes(person.id)).flatMap(person => {
+        const fallback = section === "annually" ? Number(activity.startDate.slice(5, 7)) || 1 : 1;
+        return (activity.placements?.[person.id]?.slots ?? slotsOf(activity, person.id, context)).map(slot => ({ slot, month: Number(slot.month) || fallback }));
+    }));
+    const days = dated ? [{ date: date || today, label: dayWords(date || today) }] : typicalColumns(section, slots, context);
+    const dates = days.map(day => day.date);
+    const columns: TimeGridColumn[] = days.map(day => {
+        const open = workingDay(day.date, context) ? dayHours(day.date, context.openingHours) : null;
         return {
-            id: day,
-            label: section === "daily" || section === "events" ? dayWords(day) : dayWords(day).split(" ").slice(0, 3).join(" "),
+            id: day.date,
+            label: day.label,
             open: open ? { from: minutes(open.from), to: minutes(open.to) } : null,
-            ...(holidays[day] ? { note: holidays[day] } : {})
+            ...(dated && holidays[day.date] ? { note: holidays[day.date] } : {})
         };
     });
+    const span = { from: dates[0] ?? today, to: dates[dates.length - 1] ?? today };
+
+    // (The work this grid shows: its section's own and, faded, the sections' before it; never a later section's, nor what was removed or not worked.)
+    const inWindow = source.filter(block => dates.includes(block.date) && shownIds.has(block.personId));
+    const counted = inWindow.filter(block => !block.removed && !block.skipped && block.hours > 0 && (block.section === section || sectionBefore(block.section, section) || dated));
     const onDates = counted.filter(block => dates.includes(block.date));
 
     // (The side: 08:00 to 20:00 until the Opening Hours are set, then theirs; wider where work stands outside them.)
@@ -151,7 +128,7 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
     const lines: string[] = [];
     if (section === "weekly") {
         for (const person of people.filter(entry => entry.weekHours)) {
-            const week = blocks.filter(block => block.personId === person.id && block.date >= span.from && block.date <= span.to && !block.removed && !block.skipped && block.hours > 0 && (!block.isBreak || block.paid))
+            const week = source.filter(block => block.personId === person.id && block.date >= span.from && block.date <= span.to && !block.removed && !block.skipped && block.hours > 0 && (!block.isBreak || block.paid))
                 .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
             let sum = 0;
             for (const block of week) {
@@ -271,16 +248,7 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
         putChange(block, { hours: "0" });
     };
 
-    const label = TASKBOOK_SECTIONS.find(entry => entry.id === section)!.label + ", " + windowWords(section, span.from, span.to);
-    const before = section !== "events" && span.from <= today;
-    const after = section !== "events" && stepOf(section, span.from, 1) > last;
-    const tools = section === "events" ? null : (
-        <span className="org-calendar-month-nav">
-            <NavArrow className="page-arrow org-calendar-month-arrow" direction="previous" label={"Previous " + UNIT[section]} disabled={before} onClick={() => setAnchor(stepOf(section, span.from, -1))} />
-            <span className="org-calendar-month-label">{windowWords(section, span.from, span.to)}</span>
-            <NavArrow className="page-arrow org-calendar-month-arrow" direction="next" label={"Next " + UNIT[section]} disabled={after} onClick={() => setAnchor(stepOf(section, span.from, 1))} />
-        </span>
-    );
+    const label = TASKBOOK_SECTIONS.find(entry => entry.id === section)!.label + ", " + (dated ? dayWords(span.from) : section === "daily" ? "a typical day" : section === "weekly" ? "a typical week" : "its key days");
 
     return (
         <div className="taskbook-section-grid" data-grid={section}>
@@ -291,8 +259,7 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
                 blocks={gridBlocks}
                 from={from}
                 to={to}
-                tools={tools}
-                lines={columns.length ? lines : [...lines, "Nothing arranged in " + windowWords(section, span.from, span.to) + " yet: choose a day in the rows below."]}
+                lines={columns.length ? lines : [...lines, "Nothing arranged yet: choose a day in the rows below."]}
                 away={away}
                 onMove={move}
                 onResize={resize}

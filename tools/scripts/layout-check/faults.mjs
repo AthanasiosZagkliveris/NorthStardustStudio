@@ -265,6 +265,8 @@ export const FAULTS = [
     { rules: ["system-symbol"], size: "laptop", css: ".section-tile-title-mark { width: 10px !important; }" },
     { rules: ["taskbook-planner-rows"], size: "phone", css: ".taskbook .taskbook-slot-values { grid-template-columns: 18px 120px 80px 80px 160px !important; }" },
     { rules: ["taskbook-time-grid"], size: "phone", css: ".taskbook .time-grid-table { grid-template-columns: var(--time-grid-side) repeat(7, var(--control-date)) !important; }" },
+    { rules: ["taskbook-leave-rows"], size: "phone", css: ".taskbook .taskbook-leave-row { grid-template-columns: 18px 160px 160px 80px 44px 44px !important; }" },
+    { rules: ["taskbook-year"], size: "phone", css: ".taskbook .taskbook-year-months { grid-template-columns: repeat(3, 260px) !important; }" },
     { rules: ["workbook-back"], size: "laptop", js: force(".workspace-footer .back-link", { "margin-left": "32px" }) },
     { rules: ["workbook-top-band"], size: "laptop", css: ".workbook-panel *, .workbook-panel::before, .workbook-panel::after { background-color: transparent !important; background-image: none !important; box-shadow: none !important; } .workbook-panel { box-shadow: none !important; background-image: none !important; }" },
     { rules: ["band-heights"], size: "laptop", js: "const head = document.querySelector('.workbook-panel > .workbook-head'); if (head) for (const name of ['height', 'min-height']) head.style.setProperty(name, head.textContent.length % 2 ? '80px' : '56px', 'important');" },
