@@ -431,7 +431,8 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 /* ==========================================================
    THE TIME GRID (TimeGrid.tsx; the organisation planner, section 8, "The screen"; Shared components, "TimeGrid"; Layout rules, "The time grid"): a
    grid a section, under its rows. The days side by side (one a phone), the hours down the side, a lane a person in each day. Its sizes: the side
-   --control-xs wide (the XS cell, 80px), a day never under the Date cell (160px), an hour's height the zoom's (--time-grid-hour). Text is the
+   --control-xs wide (the XS cell, 80px), the days sharing the rest of the card, an hour's height fitted to the window (--time-grid-hour, set by
+   TimeGrid), so the grid is never scrolled; a mark at every hour, the earliest at the top. Text is the
    captions' size (--font-small). A block takes its person's hue (Colours s3, "A person's colour"), the mark ink as its edge, the hover ground as
    its fill; faded = an earlier section's work, grey = a break, the danger ring = outside the opening hours or extra staff hours. Closed hours
    and days take the Overview's closed grey; leave is the Overview's dashed frame.
@@ -439,7 +440,6 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 .taskbook .time-grid{
 
     --time-grid-side:var(--control-xs);
-    --time-grid-day:var(--control-date);
 
     display:flex;
     flex-direction:column;
@@ -459,11 +459,11 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 .taskbook .time-grid-tools:empty{ display:none; }
 
-/* (The grid scrolls sideways inside the card when its days don't fit; the page scrolls it down.) */
+/* (The grid fits the card: its days share the width, never scrolled sideways.) */
 .taskbook .time-grid-scroll{
 
     max-width:100%;
-    overflow-x:auto;
+    min-width:0;
 
 }
 
@@ -471,7 +471,7 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
     display:grid;
     align-items:stretch;
-    min-width:min-content;
+    min-width:0;
 
     font-size:var(--font-small);
 
@@ -482,10 +482,12 @@ button.taskbook-timeline-cell{ cursor:pointer; }
     display:flex;
     flex-direction:column;
     gap:var(--gap-6);
-    padding:4px;
+    min-width:0;
+    padding:var(--gap-4);
 
     border-left:1px solid var(--line-rule);
     font-weight:600;
+    overflow-wrap:anywhere;
     text-align:center;
 
 }
@@ -520,7 +522,8 @@ button.taskbook-timeline-cell{ cursor:pointer; }
     flex-direction:column;
     gap:var(--gap-6);
     min-height:var(--gap-12);
-    padding:4px;
+    min-width:0;
+    padding:var(--gap-4);
 
     border-left:1px solid var(--line-rule);
     border-bottom:1px solid var(--line-rule);
@@ -538,7 +541,7 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 .taskbook .time-grid-mark{
 
     position:absolute;
-    right:4px;
+    right:var(--gap-4);
 
     color:var(--text-secondary);
     line-height:1;
@@ -546,11 +549,14 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* (The first hour's mark stands under the top line, the last over the bottom one, so both are seen whole.) */
 .taskbook .time-grid-mark:first-child{ transform:none; }
+.taskbook .time-grid-mark:last-child:not(:first-child){ transform:translateY(-100%); }
 
 .taskbook .time-grid-day{
 
     position:relative;
+    min-width:0;
 
     border-left:1px solid var(--line-rule);
     background:var(--bg-surface);
@@ -603,12 +609,12 @@ button.taskbook-timeline-cell{ cursor:pointer; }
     display:flex;
     flex-direction:column;
     min-width:0;
-    padding:2px 4px;
+    padding:var(--gap-2) var(--gap-4);
     overflow:hidden;
 
     border:1px solid hsl(var(--tint-hue, 0) var(--theme-mark-ink));
     border-left-width:4px;
-    border-radius:var(--radius-sm);
+    border-radius:var(--radius-lg);
     background:hsl(var(--tint-hue, 0) var(--theme-bg-hover));
     box-sizing:border-box;
     cursor:pointer;

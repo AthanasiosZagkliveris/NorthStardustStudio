@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import CellRemoveButton from "../controls/CellRemoveButton.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
-import CardBody from "../interview/cards/CardBody.tsx";
-import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import { usePhoneLayer } from "../../hooks/useVerticalLayout.ts";
 
 /**
@@ -13,11 +11,15 @@ import { usePhoneLayer } from "../../hooks/useVerticalLayout.ts";
  * a staff break grey, a part outside the opening hours or past a member of staff's Working Hours highlighted. Closed hours and closed days are shaded; untimed
  * work stands in a strip at the top of its day.
  *
- * ADJUSTING: drag a block to move it in 15-minute steps (to another day only where its `across` allows), drag its lower edge to change its Hrs, press its x to
- * remove it; each change goes back through `onMove`, `onResize`, `onRemove`, which write the rows' cells (still the keyboard way). A click, or a tap, opens the
- * block's rows (`onOpen`; WCAG 2.5.7, a way without dragging). On a touch screen a block is picked up by touching and holding about half a second; moving the
- * finger before then scrolls the page. Near the window's edge a drag scrolls it. ZOOM: the zoom picker or Ctrl and the mouse wheel, from 15-minute marks to
- * whole days (a day's blocks in a list). A phone shows one day at a time, with its own day arrows.
+ * THE HOURS run down from the earliest at the top to the latest at the bottom, a mark at every hour, as every calendar's day and week views (Google Calendar,
+ * Outlook, FullCalendar's time grid). THE GRID FITS THE SCREEN (owner, 2026-12-20): its days share the card's width and its hours the window's height under the
+ * app header, so it is never scrolled, sideways or down (the room is the box it scrolls in, the Workbook's dialog, or the window under the header); an hour is never under two lines of captions.
+ *
+ * ADJUSTING: drag a block to move it in 10-minute steps (to another day only where its `across` allows), drag its lower edge to change its time, never under 10
+ * minutes, press its x to remove it; each change goes back through `onMove`, `onResize`, `onRemove`, which write the rows' cells (still the keyboard way). A click,
+ * or a tap, opens the block's rows (`onOpen`; WCAG 2.5.7, a way without dragging). On a touch screen a block is picked up by touching and holding about half a
+ * second; moving the finger before then scrolls the page. Near the window's edge a drag scrolls it. A phone shows one day at a time, with its own day arrows.
+ * Times are hours and minutes, "02:30 Hrs", never decimals.
  */
 
 /** A day of the grid: its open hours in minutes from midnight, or null where it is closed (a closed weekday, a public holiday, a Closed special day). */
@@ -57,30 +59,19 @@ export interface TimeGridBlock {
     across?: boolean;
 }
 
-/** The zoom steps: an hour's height and the marks down the side, from 15 minutes to whole days. */
-const TIME_GRID_ZOOMS = [
-    { id: "15", label: "15 minutes", hour: 128, mark: 15 },
-    { id: "30", label: "30 minutes", hour: 96, mark: 30 },
-    { id: "60", label: "1 hour", hour: 64, mark: 60 },
-    { id: "120", label: "2 hours", hour: 48, mark: 120 },
-    { id: "day", label: "Whole day", hour: 0, mark: 0 }
-] as const;
-
-export type TimeGridZoom = typeof TIME_GRID_ZOOMS[number]["id"];
-
-/** Work is moved and stretched in 15-minute steps. */
-const STEP = 15;
+/** Work is moved and stretched in 10-minute steps, and a block is never shorter than one (owner, 2026-12-20). */
+export const STEP = 10;
 /** A finger held this long picks a block up (about half a second). */
 const HOLD_MS = 500;
 /** Before it is picked up, a finger that travels this far is scrolling. */
 const SLOP = 8;
-/** A pinch or Ctrl and the mouse wheel add up to this much travel for one zoom step (the Overview's and the Strategic Roadmap's step). */
-const WHEEL_STEP = 50;
 /** A block's heights for two lines of caption text and for one (the captions' line, 12 to 14px, and the block's 2px room). */
 const TWO_LINES = 36;
 const ONE_LINE = 18;
 /** A drag this near the window's edge scrolls it. */
 const EDGE = 48;
+/** The common gap (12px, Layout rules s3): the room kept over and under the grid when it is fitted to the window. */
+const GAP = 12;
 
 const snap = (value: number) => Math.round(value / STEP) * STEP;
 
@@ -89,10 +80,14 @@ export function clockText(total: number): string {
     return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
 }
 
-const hrs = (hours: number) => {
-    const text = (Math.round(hours * 100) / 100).toFixed(2);
-    return text + (text === "1.00" ? " Hr" : " Hrs");
-};
+/** A length of time in hours and minutes, to the minute: "02:30 Hrs", "01:00 Hr" (owner, 2026-12-20: "no decimals for the time. Like 00:00"). */
+export function durationText(hours: number): string {
+    const total = Math.max(0, Math.round(hours * 60));
+    const text = String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+    return text + (total === 60 ? " Hr" : " Hrs");
+}
+
+const hrs = durationText;
 
 /** A drag under way: the block, what it does, where it started, and where it is now. */
 interface Drag {
@@ -110,7 +105,7 @@ interface Drag {
     across: boolean;
 }
 
-export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom, tools, lines, away, onZoom, onMove, onResize, onRemove, onOpen }: {
+export default function TimeGrid({ label, columns, lanes, blocks, from, to, tools, lines, away, onMove, onResize, onRemove, onOpen }: {
     /** The grid's name for a screen reader ("Weekly, 4 to 10 January"). */
     label: string;
     columns: readonly TimeGridColumn[];
@@ -119,14 +114,12 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
     /** The hours down the side, in minutes from midnight. */
     from: number;
     to: number;
-    zoom: TimeGridZoom;
-    /** The section's own arrows and pickers, before the zoom. */
+    /** The section's own arrows and pickers, over the grid. */
     tools?: ReactNode;
     /** Lines under the grid: "39 of 37.50 Hrs this week". */
     lines?: readonly string[];
     /** The person and day pairs on leave ("column|lane"): the lane shaded. */
     away?: ReadonlySet<string>;
-    onZoom: (zoom: TimeGridZoom) => void;
     onMove?: (key: string, column: string, start: number) => void;
     onResize?: (key: string, hours: number) => void;
     onRemove?: (key: string) => void;
@@ -143,10 +136,34 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
     const drag = useRef<Drag | null>(null);
     const bodies = useRef(new Map<string, HTMLDivElement>());
     const root = useRef<HTMLDivElement | null>(null);
-    const travel = useRef(0);
-    const step = TIME_GRID_ZOOMS.find(entry => entry.id === zoom) ?? TIME_GRID_ZOOMS[3];
-    const hour = step.hour;
+    const table = useRef<HTMLDivElement | null>(null);
+    const [hour, setHour] = useState(TWO_LINES);
     const shown = phone && columns.length > 1 ? [columns[Math.min(day, columns.length - 1)]] : columns;
+    const span = Math.max(1, (to - from) / 60);
+
+    // (The hours share the window's height under the app header and the grid's own heads: the grid is seen whole, never scrolled.)
+    useLayoutEffect(() => {
+        const fit = () => {
+            const element = table.current;
+            if (!element) {
+                return;
+            }
+            // (The room: the box the grid scrolls in (the Workbook's dialog), or the window under the app header.)
+            let scroller = element.parentElement;
+            while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+            const header = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-header-height")) || 0;
+            const seen = scroller && scroller !== document.documentElement && scroller !== document.body ? scroller.clientHeight : window.innerHeight - header;
+            // (The days' heads and the strip of untimed work stand over the hours.)
+            const body = element.querySelector<HTMLElement>(".time-grid-day");
+            const heads = body ? body.getBoundingClientRect().top - element.getBoundingClientRect().top : 0;
+            const room = Math.min(seen, window.innerHeight - header) - heads - GAP * 2;
+            const next = Math.max(TWO_LINES, Math.floor(room / span));
+            setHour(current => current === next ? current : next);
+        };
+        fit();
+        window.addEventListener("resize", fit);
+        return () => window.removeEventListener("resize", fit);
+    }, [span, shown.length, blocks.length]);
 
     // (A held finger: once a block is picked up, the page must not scroll under it; touchmove is the only event whose default stops that.)
     useEffect(() => {
@@ -159,19 +176,8 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
                 event.preventDefault();
             }
         };
-        // (Ctrl and the wheel zoom the grid, not the page: a listener that may stop the page's own zoom.)
-        const zoomWheel = (event: globalThis.WheelEvent) => {
-            if (event.ctrlKey) {
-                event.preventDefault();
-                wheelRef.current(event.deltaY);
-            }
-        };
         element.addEventListener("touchmove", hold, { passive: false });
-        element.addEventListener("wheel", zoomWheel, { passive: false });
-        return () => {
-            element.removeEventListener("touchmove", hold);
-            element.removeEventListener("wheel", zoomWheel);
-        };
+        return () => element.removeEventListener("touchmove", hold);
     }, []);
 
     useEffect(() => {
@@ -179,21 +185,6 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
             setDay(0);
         }
     }, [columns.length, day]);
-
-    const wheel = (delta: number) => {
-        travel.current += delta;
-        if (Math.abs(travel.current) < WHEEL_STEP) {
-            return;
-        }
-        const index = TIME_GRID_ZOOMS.findIndex(entry => entry.id === zoom);
-        const next = TIME_GRID_ZOOMS[index + (travel.current < 0 ? -1 : 1)];
-        travel.current = 0;
-        if (next) {
-            onZoom(next.id);
-        }
-    };
-    const wheelRef = useRef(wheel);
-    wheelRef.current = wheel;
 
     // (Where the pointer is: the day under it, and the minutes there.)
     const columnAt = (x: number, fallback: string): string => {
@@ -207,7 +198,7 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
     };
     const minutesAt = (column: string, y: number): number => {
         const body = bodies.current.get(column);
-        return body && hour ? from + (y - body.getBoundingClientRect().top) / hour * 60 : from;
+        return body ? from + (y - body.getBoundingClientRect().top) / hour * 60 : from;
     };
 
     const follow = (event: PointerEvent) => {
@@ -370,15 +361,15 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
         );
     };
 
+    // (A mark at every hour, the earliest at the top.)
     const marks: number[] = [];
-    if (hour) {
-        for (let at = from; at <= to; at += step.mark) marks.push(at);
-    }
-    const height = hour ? (to - from) / 60 * hour : 0;
-    const style = { "--time-grid-lanes": Math.max(1, lanes.length), "--time-grid-hour": hour + "px", gridTemplateColumns: "var(--time-grid-side) repeat(" + shown.length + ", minmax(var(--time-grid-day), 1fr))" } as CSSProperties;
+    for (let at = Math.ceil(from / 60) * 60; at <= to; at += 60) marks.push(at);
+    const height = span * hour;
+    const untimed = blocks.some(block => block.start === null && shown.some(column => column.id === block.column));
+    const style = { "--time-grid-lanes": Math.max(1, lanes.length), "--time-grid-hour": hour + "px", gridTemplateColumns: "var(--time-grid-side) repeat(" + shown.length + ", minmax(0, 1fr))" } as CSSProperties;
 
     return (
-        <div className="time-grid" ref={root} data-zoom={zoom} aria-label={label} role="group">
+        <div className="time-grid" ref={root} aria-label={label} role="group">
             <div className="time-grid-tools">
                 {tools}
                 {phone && columns.length > 1 && (
@@ -389,14 +380,8 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
                     </span>
                 )}
             </div>
-            <CardBody parts={[{ field: "Zoom", side: true, by: "business", control: (
-                <OptionPicker label={"Zoom, " + label} hug keepWidth placeholder="Zoom" options={TIME_GRID_ZOOMS.map(entry => entry.label)} value={step.label} onChange={(next) => {
-                    const picked = TIME_GRID_ZOOMS.find(entry => entry.label === next);
-                    if (picked) onZoom(picked.id);
-                }} />
-            ) }]} />
             <div className="time-grid-scroll">
-                <div className="time-grid-table" style={style}>
+                <div className="time-grid-table" ref={table} style={style}>
                     <span className="time-grid-corner" />
                     {shown.map(column => (
                         <span className="time-grid-head" key={column.id} data-closed={column.open ? undefined : "true"}>
@@ -407,38 +392,34 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, zoom
                             </span>
                         </span>
                     ))}
-                    {(!hour || blocks.some(block => block.start === null && shown.some(column => column.id === block.column))) && <span className="time-grid-side time-grid-strip-side" />}
-                    {(!hour || blocks.some(block => block.start === null && shown.some(column => column.id === block.column))) && shown.map(column => {
-                        const own = blocks.filter(block => block.column === column.id && (!hour || block.start === null));
+                    {untimed && <span className="time-grid-side time-grid-strip-side" />}
+                    {untimed && shown.map(column => {
+                        const own = blocks.filter(block => block.column === column.id && block.start === null);
                         return (
                             <div className="time-grid-strip" key={column.id} data-closed={column.open ? undefined : "true"}>
                                 {own.map(block => blockView(block, false))}
                             </div>
                         );
                     })}
-                    {hour > 0 && (
-                        <>
-                            <div className="time-grid-side" style={{ height }}>
-                                {marks.map(at => <span key={at} className="time-grid-mark" style={{ top: (at - from) / 60 * hour }}>{clockText(at)}</span>)}
-                            </div>
-                            {shown.map(column => (
-                                <div
-                                    className="time-grid-day"
-                                    key={column.id}
-                                    ref={(element) => { if (element) bodies.current.set(column.id, element); else bodies.current.delete(column.id); }}
-                                    style={{ height }}
-                                    data-closed={column.open ? undefined : "true"}
-                                    data-column={column.id}
-                                >
-                                    {marks.map(at => <span key={at} className="time-grid-rule" style={{ top: (at - from) / 60 * hour }} />)}
-                                    {column.open && column.open.from > from && <span className="time-grid-shut" style={{ top: 0, height: (Math.min(column.open.from, to) - from) / 60 * hour }} />}
-                                    {column.open && column.open.to < to && <span className="time-grid-shut" style={{ top: (Math.max(column.open.to, from) - from) / 60 * hour, bottom: 0 }} />}
-                                    {lanes.map((lane, index) => away?.has(column.id + "|" + lane.id) ? <span key={lane.id} className="time-grid-away" style={{ "--time-grid-lane": index } as CSSProperties} title={lane.name + ": leave"} /> : null)}
-                                    {blocks.filter(block => (preview?.key === block.key ? preview.column : block.column) === column.id && (block.start !== null || preview?.key === block.key)).map(block => blockView(block, true))}
-                                </div>
-                            ))}
-                        </>
-                    )}
+                    <div className="time-grid-side" style={{ height }}>
+                        {marks.map(at => <span key={at} className="time-grid-mark" style={{ top: (at - from) / 60 * hour }}>{clockText(at)}</span>)}
+                    </div>
+                    {shown.map(column => (
+                        <div
+                            className="time-grid-day"
+                            key={column.id}
+                            ref={(element) => { if (element) bodies.current.set(column.id, element); else bodies.current.delete(column.id); }}
+                            style={{ height }}
+                            data-closed={column.open ? undefined : "true"}
+                            data-column={column.id}
+                        >
+                            {marks.map(at => <span key={at} className="time-grid-rule" style={{ top: (at - from) / 60 * hour }} />)}
+                            {column.open && column.open.from > from && <span className="time-grid-shut" style={{ top: 0, height: (Math.min(column.open.from, to) - from) / 60 * hour }} />}
+                            {column.open && column.open.to < to && <span className="time-grid-shut" style={{ top: (Math.max(column.open.to, from) - from) / 60 * hour, bottom: 0 }} />}
+                            {lanes.map((lane, index) => away?.has(column.id + "|" + lane.id) ? <span key={lane.id} className="time-grid-away" style={{ "--time-grid-lane": index } as CSSProperties} title={lane.name + ": leave"} /> : null)}
+                            {blocks.filter(block => (preview?.key === block.key ? preview.column : block.column) === column.id && (block.start !== null || preview?.key === block.key)).map(block => blockView(block, true))}
+                        </div>
+                    ))}
                 </div>
             </div>
             {lines?.map(line => <p className="business-capability-total" key={line}>{line}</p>)}

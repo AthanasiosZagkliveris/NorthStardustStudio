@@ -1955,12 +1955,12 @@ export async function taskbookPlannerRows(page, ctx) {
     return found.map(item => ({ page: where, ...item }));
 }
 
-const TIME_GRID = "a Taskbook time grid: its side the XS step, each day the Date step or wider, each block inside its day, one day on a phone, the grid inside the Plan";
+const TIME_GRID = "a Taskbook time grid: its side the XS step, its days sharing the card (no sideways scroll), its hours fitting the box it is seen in, each block inside its day, one day on a phone";
 
 /**
  * The Taskbook Plan's time grid (Layout rules s4, "The time grid"; the organisation planner, section 8, 2026-12-19): the first section the example holds opened,
- * its grid's side is the XS step (80px), each day at least the Date step (160px), every block inside its day and its lane, the grid (its scroller) inside the
- * Plan and the screen, and a phone (upright or sideways) shows one day at a time.
+ * its grid's side is the XS step (80px), its days share the card's width (nothing to scroll sideways), its hours fit the box it scrolls in (owner, 2026-12-20:
+ * "the time grid should fit properly in the screen, without the need of scrolling it"), every block inside its day, and a phone shows one day at a time.
  */
 export async function taskbookTimeGrid(page, ctx) {
     const where = "Workbook › Taskbook › Plan › grid";
@@ -1999,7 +1999,21 @@ export async function taskbookTimeGrid(page, ctx) {
             out.push({ rule, detail: "the grid ends at " + Math.round(scroller.right) + ", past the Plan's edge " + Math.round(edge) });
         }
         const xs = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-xs")) || 80;
-        const date = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-date")) || 160;
+        const holder = grid?.querySelector(".time-grid-scroll");
+        if (holder && holder.scrollWidth > holder.clientWidth + 1) {
+            out.push({ rule, detail: "the grid scrolls sideways: " + holder.scrollWidth + "px in " + holder.clientWidth + "px" });
+        }
+        // (Its hours fit the box it scrolls in, or the window under the header: the grid is seen whole.)
+        const table = grid?.querySelector(".time-grid-table");
+        let box = table?.parentElement;
+        while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+        const header = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-header-height")) || 0;
+        const seen = Math.min(box && box !== document.documentElement && box !== document.body ? box.clientHeight : innerHeight, innerHeight - header);
+        const hourHeight = Number.parseFloat(table ? getComputedStyle(table).getPropertyValue("--time-grid-hour") : "") || 0;
+        const tall = table?.getBoundingClientRect().height ?? 0;
+        if (table && tall > seen + 1 && hourHeight > 36) {
+            out.push({ rule, detail: "the grid is " + Math.round(tall) + "px high, past the " + Math.round(seen) + "px it is seen in" });
+        }
         const side = grid?.querySelector(".time-grid-side:not(.time-grid-strip-side)")?.getBoundingClientRect();
         if (side && Math.abs(side.width - xs) > 1) {
             out.push({ rule, detail: "the hours' side is " + Math.round(side.width) + "px, not the XS step " + xs });
@@ -2009,14 +2023,11 @@ export async function taskbookTimeGrid(page, ctx) {
             out.push({ rule, detail: "a phone shows " + days.length + " days, not one" });
         }
         for (const day of days) {
-            const box = day.getBoundingClientRect();
-            if (box.width < date - 1) {
-                out.push({ rule, detail: (day.dataset.column ?? "a day") + " is " + Math.round(box.width) + "px, under the Date step " + date });
-            }
+            const own = day.getBoundingClientRect();
             for (const block of day.querySelectorAll(".time-grid-block")) {
                 const rect = block.getBoundingClientRect();
-                if (rect.left < box.left - 1 || rect.right > box.right + 1) {
-                    out.push({ rule, detail: (block.getAttribute("aria-label") || "a block") + ": " + Math.round(rect.left) + " to " + Math.round(rect.right) + ", its day " + Math.round(box.left) + " to " + Math.round(box.right) });
+                if (rect.left < own.left - 1 || rect.right > own.right + 1) {
+                    out.push({ rule, detail: (block.getAttribute("aria-label") || "a block") + ": " + Math.round(rect.left) + " to " + Math.round(rect.right) + ", its day " + Math.round(own.left) + " to " + Math.round(own.right) });
                 }
             }
         }

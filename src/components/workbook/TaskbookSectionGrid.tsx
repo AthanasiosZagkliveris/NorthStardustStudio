@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import NavArrow from "../controls/NavArrow.tsx";
-import TimeGrid, { clockText, type TimeGridBlock, type TimeGridColumn, type TimeGridZoom } from "./TimeGrid.tsx";
+import TimeGrid, { clockText, durationText, STEP, type TimeGridBlock, type TimeGridColumn } from "./TimeGrid.tsx";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { addDays, dayHours, minutes, weekdayOf, workingDay, type PlacementSlot, type PlacingContext } from "../../framework/engine/capability/activityPlacement.ts";
 import { hoursLeft, lowerSlot, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
@@ -27,7 +27,8 @@ function number(text: string | undefined): number {
     return Number.isFinite(value) && value > 0 ? value : 0;
 }
 
-const figure = (hours: number) => (Math.round(hours * 100) / 100).toFixed(2);
+/** A time in 10-minute steps (owner, 2026-12-20: "round the activities in the timegrid, and set a min of 10 mins"). */
+const toStep = (value: number) => Math.round(value / STEP) * STEP;
 
 /** A person's initials: the first letters of their first two words ("Maya Okafor": MO). */
 function initialsOf(name: string): string {
@@ -91,7 +92,7 @@ const UNIT: Record<TaskbookSectionId, string> = { daily: "day", weekly: "week", 
  * changes is written as the rows' cells (the person's slots) or, for earlier work, as a change of this section (Weekly: that weekday; Events & one-time: that
  * date), so the rows stay the keyboard way to do the same.
  */
-export default function TaskbookSectionGrid({ section, today, date, blocks, people, activities, changes, openingHours, holidays, awayOf, zoom, onZoom, onSlots, onChanges, onOpen }: {
+export default function TaskbookSectionGrid({ section, today, date, blocks, people, activities, changes, openingHours, holidays, awayOf, onSlots, onChanges, onOpen }: {
     section: TaskbookSectionId;
     today: string;
     /** Events & one-time: the date chosen. */
@@ -106,8 +107,6 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
     holidays: Readonly<Record<string, string>>;
     /** A person's days of leave. */
     awayOf: (personId: string) => ReadonlySet<string>;
-    zoom: TimeGridZoom;
-    onZoom: (zoom: TimeGridZoom) => void;
     onSlots: (activityId: string, personId: string, slots: PlacementSlot[]) => void;
     onChanges: (next: TaskbookChange[]) => void;
     onOpen: (activityId: string, personId: string) => void;
@@ -159,7 +158,7 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
                 sum += block.hours;
                 if (sum > person.weekHours! + 0.005) extra.add(block);
             }
-            lines.push(person.name + ": " + figure(sum) + " of " + figure(person.weekHours!) + " Hrs this week");
+            lines.push(person.name + ": " + durationText(sum).replace(/ Hrs?$/, "") + " of " + durationText(person.weekHours!) + " this week");
         }
     }
 
@@ -178,14 +177,27 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
     const ownSlot = (block: GridPlanBlock) => !block.changeId && block.section === section;
     const keyed = onDates.map((block, index) => ({ key: block.activityId + "|" + block.personId + "|" + block.slotId + "|" + block.date + "|" + index, block }));
     const byKey = new Map(keyed.map(entry => [entry.key, entry.block]));
+    // (On the grid, each block's start and length are rounded to 10 minutes, never under 10; in a person's day a block starts where the one before it ends.)
+    const shownTime = new Map<string, { start: number | null; end: number | null; hours: number }>();
+    const order = [...keyed].sort((a, b) => a.block.date.localeCompare(b.block.date) || a.block.personId.localeCompare(b.block.personId) || (a.block.start ? minutes(a.block.start) : -1) - (b.block.start ? minutes(b.block.start) : -1));
+    const ends = new Map<string, number>();
+    for (const { key, block } of order) {
+        const length = Math.max(STEP, toStep(block.start && block.end ? minutes(block.end) - minutes(block.start) : block.hours * 60));
+        if (!block.start) {
+            shownTime.set(key, { start: null, end: null, hours: length / 60 });
+            continue;
+        }
+        const lane = block.date + "|" + block.personId;
+        const start = Math.max(toStep(minutes(block.start)), ends.get(lane) ?? 0);
+        ends.set(lane, start + length);
+        shownTime.set(key, { start, end: start + length, hours: length / 60 });
+    }
     const gridBlocks: TimeGridBlock[] = keyed.map(({ key, block }) => ({
         key,
         column: block.date,
         lane: block.personId,
-        start: block.start ? minutes(block.start) : null,
-        end: block.start ? (block.end ? minutes(block.end) : minutes(block.start) + block.hours * 60) : null,
+        ...shownTime.get(key)!,
         name: block.name,
-        hours: block.hours,
         faded: block.section !== section && !block.isBreak,
         ...(block.clash ? { flag: "clash" as const } : block.outside || block.pastClosing ? { flag: "outside" as const } : extra.has(block) ? { flag: "extra" as const } : {}),
         ...(block.isBreak ? { isBreak: true } : {}),
@@ -224,7 +236,8 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
         const block = byKey.get(key);
         if (!block) return;
         const first = block.start ? firstStart(block) : start;
-        const next = clockText(Math.max(0, (Number.isFinite(first) ? first : start) + start - (block.start ? minutes(block.start) : start)));
+        const shown = shownTime.get(key)?.start;
+        const next = clockText(toStep(Math.max(0, (Number.isFinite(first) ? first : start) + start - (typeof shown === "number" ? shown : start))));
         if (ownSlot(block)) {
             writeSlot(block, (slot, rows) => rows.map(entry => entry.id === slot.id ? { ...entry, start: next, ...(section === "weekly" && column !== block.date ? { day: weekdayOf(column) } : {}) } : entry));
             return;
@@ -278,11 +291,9 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, peop
                 blocks={gridBlocks}
                 from={from}
                 to={to}
-                zoom={zoom}
                 tools={tools}
                 lines={columns.length ? lines : [...lines, "Nothing arranged in " + windowWords(section, span.from, span.to) + " yet: choose a day in the rows below."]}
                 away={away}
-                onZoom={onZoom}
                 onMove={move}
                 onResize={resize}
                 onRemove={remove}
