@@ -756,10 +756,12 @@ export interface DeliveryValue {
     /** DV9 and DV10: the hours one batch takes to set up, and the units it makes; set-up adds DV9 / DV10 to each unit. */
     batchSetup: string;
     batchUnits: string;
-    /** DV12, what can hold up delivery: "equipment" (DV7 equipmentId, DV8 holdsAtOnce), "materials" (DV13 supplierId), "other" (holdUpsOther, one a row). */
+    /**
+     * DV12, what can hold up delivery: "materials" (DV13 supplierId), "other" (holdUpsOther, one a row). DV7 and DV8 (equipment and how many it holds at
+     * once) RETIRED 2026-12-20 (owner's go 03:58 UTC+2, "Resources that run by themselves" s7.3): a machine, device, room or space is the Unit of a
+     * Production activity card, and limits the sales by what it makes (production.ts). A saved "equipment" hold-up is read once as an Other row.
+     */
     holdUps: string[];
-    equipmentId: string;
-    holdsAtOnce: string;
     supplierId: string;
     holdUpsOther: string[];
     /** Before effort was split by person: one total, and who delivered it. */
@@ -777,7 +779,7 @@ export interface DeliveryValue {
 }
 
 export function createDelivery(): DeliveryValue {
-    return { hours: {}, duration: "", constraints: "", perSession: "", sessionLeast: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], equipmentId: "", holdsAtOnce: "", supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
+    return { hours: {}, duration: "", constraints: "", perSession: "", sessionLeast: "", sessionHours: "", needs: {}, batchSetup: "", batchUnits: "", holdUps: [], supplierId: "", holdUpsOther: [], effort: "", deliverers: [], mode: "", period: "" };
 }
 
 export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
@@ -804,11 +806,19 @@ export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
             needs: Object.fromEntries(Object.entries(asObject(source.needs)).map(([id, text]) => [id, asText(text)]).filter(([id, text]) => id.length > 0 && text.length > 0)),
             batchSetup: asText(source.batchSetup),
             batchUnits: asText(source.batchUnits),
-            holdUps: Array.isArray(source.holdUps) ? [...new Set(source.holdUps.map(asText).filter(id => HOLD_UP_IDS.includes(id)))] : [],
-            equipmentId: asText(source.equipmentId),
-            holdsAtOnce: asText(source.holdsAtOnce),
-            supplierId: asText(source.supplierId),
-            holdUpsOther: Array.isArray(source.holdUpsOther) ? source.holdUpsOther.map(asText) : [],
+            ...(() => {
+                // (A saved DV7/DV8, retired: kept as an Other row in the founder's words, "Equipment or a workspace, holds 2 at once".)
+                const saved = Array.isArray(source.holdUps) ? source.holdUps.map(asText) : [];
+                const other = Array.isArray(source.holdUpsOther) ? source.holdUpsOther.map(asText) : [];
+                const equipment = saved.includes("equipment")
+                    ? ["Equipment or a workspace" + (asText(source.holdsAtOnce).trim() ? ", holds " + asText(source.holdsAtOnce).trim() + " at once" : "")]
+                    : [];
+                return {
+                    holdUps: [...new Set([...saved.filter(id => HOLD_UP_IDS.includes(id)), ...(equipment.length > 0 ? ["other"] : [])])],
+                    supplierId: asText(source.supplierId),
+                    holdUpsOther: [...equipment, ...other]
+                };
+            })(),
             effort: asText(source.effort),
             deliverers: Array.isArray(source.deliverers)
                 ? [...new Set(source.deliverers.map(asText).filter(Boolean))]
@@ -822,7 +832,6 @@ export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
 
 /** DV12's options, in order (owner, 2026-11-17): partners' time, seasons, skills, licences and money are read elsewhere (the bars, Busy times, Skills, Registrations, Financial Position). */
 export const HOLD_UPS = [
-    { id: "equipment", label: "Equipment or a workspace" },
     { id: "materials", label: "Materials or stock from a supplier" },
     { id: "other", label: "Other" }
 ] as const;
@@ -839,10 +848,9 @@ export function offeringCount(count: number, name: string): string {
     return figure + " " + (plural ? (one ? name.trim().replace(/s$/i, "") : name.trim()) : name.trim() + (one ? " order" : " orders"));
 }
 
-/** What can hold up an Offering's delivery, in words (DV12): the equipment and what it holds, the supplier, and the rows written under Other. */
+/** What can hold up an Offering's delivery, in words (DV12): the supplier, and the rows written under Other. */
 export function holdUpsText(delivery: DeliveryValue, nameOf: (id: string) => string): string {
     return [
-        ...(delivery.holdUps.includes("equipment") ? [(nameOf(delivery.equipmentId) || "Equipment or a workspace") + (delivery.holdsAtOnce.trim() ? ", holds " + delivery.holdsAtOnce.trim() + " at once" : "")] : []),
         ...(delivery.holdUps.includes("materials") ? [(nameOf(delivery.supplierId) || "Materials or stock from a supplier")] : []),
         ...(delivery.holdUps.includes("other") ? delivery.holdUpsOther.map(row => row.trim()).filter(Boolean) : []),
         // (A card not opened since DV5 retired: its Constraints text, as saved.)
@@ -853,7 +861,7 @@ export function holdUpsText(delivery: DeliveryValue, nameOf: (id: string) => str
 /** The planning ceiling (Questions 19, 4.1): a plan holds best with each person's delivery hours at 85% or less (Choo, 2016, after Kingman). */
 export const PLANNING_CEILING = 0.85;
 
-/** DV6 as a number: the most customers one session serves (one where it is not said). The room's limit: the equipment reads it. */
+/** DV6 as a number: the most customers one session serves (one where it is not said). */
 function mostPerSession(delivery: DeliveryValue | undefined): number {
     const typed = readNumber(delivery?.perSession ?? "");
     return delivery && delivery.mode !== "monthly" && typed !== null && typed > 1 ? typed : 1;
@@ -978,13 +986,13 @@ export function limitWords(limit: OfferingLimit): string {
 /**
  * WHAT LIMITS AN OFFERING'S SALES (the limiting factor: CIMA, "Limiting factor analysis"; owner, 2026-12-14 07:40 UTC+2): each resource one sale uses, and
  * the sales a month it allows on its own -- a Staff, Partner or Supplier's hours
- * a month they can give over their hours a unit; the equipment's units at once over the weeks each takes (DV7, DV8, Calendar Time; a session serves several).
+ * a month they can give over their hours a unit; what the Units of its Production activity cards make a month (production.ts).
  * Smallest first: the first is the limit. Nothing here is asked anew; a resource whose figures are not given is left out.
  */
 export function offeringLimits(
     delivery: DeliveryValue | undefined,
     external: readonly { id: string; name: string; hoursAvailable: number | null }[],
-    equipmentName: string
+    machine: { name: string; sales: number } | null
 ): OfferingLimit[] {
     // (No founders' limit: a founder's month is the hours their work takes (owner's pick 2026-12-16 14:10 UTC+2, "From their Activities and sales").)
     const limits: OfferingLimit[] = [];
@@ -995,20 +1003,11 @@ export function offeringLimits(
             limits.push({ kind: "person", name: person.name, sales: Math.floor(person.hoursAvailable / perUnit) });
         }
     }
-    const equipment = equipmentLimit(delivery);
-    if (equipment !== null) {
-        limits.push({ kind: "equipment", name: equipmentName || "The equipment", sales: equipment });
+    // (WHAT ITS PRODUCTION CARDS MAKE (owner's go 2026-12-20 03:58 UTC+2; Questions 19 s4.24): the Units of its running Production activities, what they make a month.)
+    if (machine !== null && delivery?.mode !== "monthly") {
+        limits.push({ kind: "equipment", name: machine.name, sales: machine.sales });
     }
     return limits.sort((a, b) => a.sales - b.sales);
-}
-
-/** The sales a month the equipment allows (DV7, DV8, Calendar Time): its units at once over the weeks each takes, a session serving several; null where not said. */
-export function equipmentLimit(delivery: DeliveryValue | undefined): number | null {
-    const holds = readNumber(delivery?.holdsAtOnce ?? "");
-    const weeks = readNumber(delivery?.duration ?? "");
-    return delivery && delivery.mode !== "monthly" && delivery.holdUps.includes("equipment") && holds !== null && holds > 0 && weeks !== null && weeks > 0
-        ? Math.floor(holds * mostPerSession(delivery) * WEEKS_PER_MONTH / weeks)
-        : null;
 }
 
 /**

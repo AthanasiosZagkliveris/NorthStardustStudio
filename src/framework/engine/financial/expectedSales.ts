@@ -2,7 +2,8 @@
 
 import { activityHoursByPerson, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
-import { type CapacityCheck, type DemandValue, capacityCheck, demandResult, equipmentLimit } from "../DemandCapacity.ts";
+import { productionLimit } from "../capability/production.ts";
+import { type CapacityCheck, type DemandValue, capacityCheck, demandResult } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
 import { type FinancialFoundationValue } from "./stored.ts";
@@ -173,17 +174,12 @@ export function salesCapacity(
         return at !== null && at >= 0 ? [[person.id, at]] : [];
     }));
     const check = capacityCheck(capability.founders, volumesByOffering, capability.delivery, planLength(foundation), recurring, names, available, starts, ends);
-    // (THE EQUIPMENT TOO (K5, 2026-12-16): an Offering whose expected sales pass what its equipment allows at once, named, with the first month over.)
+    // (THE MACHINES TOO (K5, 2026-12-16; Production cards since 2026-12-20): an Offering whose expected sales pass what its Production cards make a month, named,
+    // with the first month over.)
     const equipment = Object.entries(volumesByOffering).flatMap(([offeringId, volumes]) => {
-        const delivery = capability.delivery[offeringId];
-        const allows = equipmentLimit(delivery);
-        const firstShort = allows === null ? -1 : volumes.slice(0, planLength(foundation)).findIndex(volume => volume > allows + 0.05);
-        if (allows === null || firstShort < 0 || !delivery) {
-            return [];
-        }
-        const linked = capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && (card.category === "equipment" || card.category === "workspace"));
-        const card = linked.find(entry => entry.id === delivery.equipmentId) ?? (linked.length === 1 ? linked[0] : undefined);
-        return [{ name: card?.name.trim() || "The equipment", allows, peak: Math.max(...volumes.slice(0, planLength(foundation))), firstShort }];
+        const machine = productionLimit(capability, offeringId);
+        const firstShort = machine === null ? -1 : volumes.slice(0, planLength(foundation)).findIndex(volume => volume > machine.sales + 0.05);
+        return machine === null || firstShort < 0 ? [] : [{ name: machine.name, allows: machine.sales, peak: Math.max(...volumes.slice(0, planLength(foundation))), firstShort }];
     });
     return check && equipment.length > 0 ? { ...check, equipment } : check;
 }

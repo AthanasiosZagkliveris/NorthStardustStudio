@@ -4253,6 +4253,49 @@
                   }
                 },
                 {
+                  "id": "activity-lm-weaving",
+                  "category": "production",
+                  "name": "Weaving on the looms",
+                  "description": "The two floor looms through the week, Maya at hers and Oliver at his: about 12 hours a throw (warping, weaving and finishing). Their hours are on the Throws' Delivery card.",
+                  "performerIds": [],
+                  "responsibleId": "founder-3aux8uyh",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-07-15",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "production": {
+                    "unitId": "resource-m3zilp7e",
+                    "hours": "36",
+                    "rateUnits": "1",
+                    "rateHours": "12",
+                    "inputs": [
+                      "resource-c1ehnp3b",
+                      "resource-lm-labels",
+                      "resource-packaging"
+                    ]
+                  },
+                  "placements": {
+                    "resource-m3zilp7e": {
+                      "slots": [
+                        { "id": "slot-lm-weave-mon", "day": "mon", "hours": "8", "times": "1", "start": "09:00" },
+                        { "id": "slot-lm-weave-tue", "day": "tue", "hours": "8", "times": "1", "start": "09:00" },
+                        { "id": "slot-lm-weave-wed", "day": "wed", "hours": "8", "times": "1", "start": "09:00" },
+                        { "id": "slot-lm-weave-thu", "day": "thu", "hours": "8", "times": "1", "start": "09:00" },
+                        { "id": "slot-lm-weave-fri", "day": "fri", "hours": "4", "times": "1", "start": "09:00" }
+                      ]
+                    }
+                  }
+                },
+                {
                   "id": "activity-lm-shop",
                   "category": "sales",
                   "name": "Pack and send orders",
@@ -4496,11 +4539,8 @@
                 "batchSetup": "",
                 "batchUnits": "",
                 "holdUps": [
-                  "equipment",
                   "other"
                 ],
-                "equipmentId": "resource-m3zilp7e",
-                "holdsAtOnce": "2",
                 "supplierId": "",
                 "holdUpsOther": [
                   "Two looms, one weaver at each: Maya at hers all day, Oliver at his when the business work allows.",
@@ -4531,8 +4571,6 @@
                 "holdUps": [
                   "other"
                 ],
-                "equipmentId": "",
-                "holdsAtOnce": "",
                 "supplierId": "",
                 "holdUpsOther": [
                   "One Saturday workshop a week: 4 hours of teaching and an hour of preparation, run by Maya or Oliver, who swap each week."

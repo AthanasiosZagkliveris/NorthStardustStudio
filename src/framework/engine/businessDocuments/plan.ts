@@ -22,6 +22,7 @@ import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
 import { neededSkillLine, neededSkills, skillsOf } from "../capability/skills.ts";
+import { productionMakesText } from "../capability/production.ts";
 import { strategySwotShown } from "../answers/AnswerStrategy.ts";
 import { withRatedLines } from "../choices/StrategyChoices.ts";
 import { competitorTable } from "../choices/CompetitorQuestions.ts";
@@ -392,6 +393,15 @@ function operationsBlocks(f: Foundation): ExportBlock[] {
             .flatMap(subsection => subsection.slots.filter(slot => slot.name.trim()).map(slot =>
                 slot.name.trim() + (isCostingStatus(slot.status) && slot.quantity && slot.quantity !== "1" ? " × " + slot.quantity : "") + " (" +
                 (BUSINESS_RESOURCE_STATUSES.find(status => status.id === slot.status)?.label ?? "status not set") + ")"))))),
+        // PRODUCTION (owner's go 2026-12-20 03:58 UTC+2, "Resources that run by themselves" s7, P5): each running Production card with its Unit, what it makes
+        // in the card's words (Questions 19 s4.24), as a plan's operations section names the equipment and the output it gives.
+        ...titled("Production", table(["Activity", "Unit", "Makes"], capability.offering.activities
+            .filter(activity => !activity.completed && activity.name.trim() && activity.offeringIds.length === 1)
+            .flatMap(activity => {
+                const unit = capability.offering.resources.find(slot => slot.id === activity.production?.unitId);
+                const makes = productionMakesText(activity, unit, offeringNames(f.foundationValue, activity.offeringIds), capability.openingHours);
+                return unit && makes ? [[activity.name.trim(), unit.name.trim() + (unit.quantity && unit.quantity !== "1" ? " × " + unit.quantity : ""), makes.replace(/^Makes /, "").replace(/\.$/, "")]] : [];
+            }))),
         ...titled("Launch and Setup Tasks", table(["Task", "Category", "State"], [
             ...capability.activities.flatMap(category => category.activities
                 .filter(activity => activity.name.trim())

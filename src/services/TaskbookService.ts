@@ -15,7 +15,8 @@ import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
 import { WEEKDAYS } from "../framework/engine/capability/openingHours.ts";
 import { leastTimeOffWeeks } from "../framework/engine/legal/LegalFigures.ts";
 import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
-import { breakRuleOf, planPerson, type PlanBlock, type PlacementSlot, type TaskbookChange } from "../framework/engine/capability/taskbookPlan.ts";
+import { breakRuleOf, planPerson, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange } from "../framework/engine/capability/taskbookPlan.ts";
+import { PRODUCTION_UNIT_GROUPS } from "../framework/engine/capability/production.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
 /**
@@ -120,7 +121,7 @@ export function saveTaskbookPerson(organizationId: string, personId: string, pat
 export interface TaskbookActivityPerson {
     id: string;
     name: string;
-    group: TaskbookGroup | "Partner";
+    group: TaskbookGroup | "Partner" | "Unit";
     /** Their Usual Start ("HH:MM", "" not set). */
     usualStart: string;
     /** A member of staff's Working Hours a week (the Staff card's hours a month x 12 / 52); none for a founder or a partner. */
@@ -139,8 +140,10 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
     // (From today on: a one-off whose End date has passed is the Log's, not the plan's.)
     const today = todayIsoDate();
     const running = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]
-        .filter(activity => !activity.completed && !(activity.timing === "one-off" && activity.endDate !== "" && activity.endDate < today));
+        .filter(activity => !activity.completed && !(activity.timing === "one-off" && activity.endDate !== "" && activity.endDate < today))
+        .map(withUnitLane);
     const partners = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
+    const units = unitsOf(capability);
     const people: Omit<TaskbookActivityPerson, "usualStart" | "activities">[] = [
         ...capability.founders.map(founder => ({ id: founder.id, name: founder.name.trim() || "Founder", group: "Founder" as const })),
         ...staffOf(capability).map(({ slot, group }) => {
@@ -148,7 +151,10 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
             return { id: slot.id, name: slot.name.trim() || "Unnamed staff", group, ...(week > 0 ? { weekHours: week } : {}) };
         }),
         ...partners.filter(partner => running.some(activity => activity.performerIds.includes(partner.id)))
-            .map(partner => ({ id: partner.id, name: partner.name.trim() || "Unnamed partner", group: "Partner" as const }))
+            .map(partner => ({ id: partner.id, name: partner.name.trim() || "Unnamed partner", group: "Partner" as const })),
+        // (The Production cards' Units, each in its own lane after the people (P4).)
+        ...units.filter(unit => running.some(activity => activity.production?.unitId === unit.id))
+            .map(unit => ({ id: unit.id, name: unit.name.trim() || "Unnamed Resource", group: "Unit" as const }))
     ];
     return {
         openingHours: capability.openingHours,
@@ -267,6 +273,11 @@ export interface PlannedDay extends PlanBlock {
     kind: "activity" | "session";
 }
 
+/** The cards a Production section can name as its Unit (production.ts): the Offerings' machines, devices, sites and spaces. */
+function unitsOf(capability: BusinessCapabilityValue): BusinessCapabilityValue["offering"]["resources"] {
+    return capability.offering.resources.filter(slot => PRODUCTION_UNIT_GROUPS.includes(slot.group));
+}
+
 /** The staff of the Organisation, by id: the people whose breaks and extra hours the law sets (the staff rights document). */
 function staffIds(capability: BusinessCapabilityValue): Set<string> {
     return new Set(staffOf(capability).map(({ slot }) => slot.id));
@@ -284,9 +295,10 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     }
     const { capability, session, organisation } = found;
     const { context, away } = placingOf(found, from, to);
-    const activities = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+    const activities = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].map(withUnitLane);
     const names = new Map(activities.map(activity => [activity.id, activity.name.trim() || "Unnamed activity"]));
     const partners = new Set([...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers].map(partner => partner.id));
+    const units = new Set(unitsOf(capability).map(unit => unit.id));
     const staff = staffIds(capability);
     const rule = breakRuleOf(organisation.country);
     const out: (PlanBlock & { name: string; kind: "activity" | "session" | "break" })[] = [];
@@ -310,7 +322,7 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     for (const person of new Set(activities.flatMap(activity => activity.performerIds))) {
         const blocks = planPerson({
             personId: person, activities, changes: capability.taskbookChanges ?? [], context, away: away(person),
-            partner: partners.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null, busy: busy.get(person)
+            partner: partners.has(person) || units.has(person), unit: units.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null, busy: busy.get(person)
         }, from, to);
         out.push(...blocks.map(block => ({ ...block, name: block.isBreak ? "Break" : names.get(block.activityId) ?? "", kind: block.isBreak ? "break" as const : "activity" as const })));
     }

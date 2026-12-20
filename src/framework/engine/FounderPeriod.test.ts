@@ -302,6 +302,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-19, the organisation planner (owner, 15:45 UTC+2: "start building it"): each person's tasks are One-off Activity cards (Lumen's five, Quillfield's
     three), so they join the founders' Responsibilities; the Taskbook's costs add nothing (no staff, no added Hrs). Only names, their years and the hashes
     moved; no amount changed. WRITE_GOLDEN=all: written again.
+    2026-12-20, Production on activity cards (owner, 03:58 UTC+2, "Resources that run by themselves" s7): Lumen's throws are limited by a weekly "Weaving on
+    the looms" card (two looms, 36 Hrs each, 1 in 12) in place of DV7/DV8 (retired; its "holds 2 at once" left the export). Only a name in Maya's
+    Responsibilities, one export figure, the Business Plan's new Production table (6 a week, about 26 a month) and the hashes moved; the forecast's hash
+    and every amount stayed. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

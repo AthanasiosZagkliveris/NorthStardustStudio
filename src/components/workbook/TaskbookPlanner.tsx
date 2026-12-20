@@ -132,6 +132,7 @@ function PersonRows({ activity, person, section, openingHours, slots, blocks, on
         "Placed " + hrsFigure(placed) + " of " + hrsText(card),
         ...(due.length ? ["Due on leave or a closed day: " + due.slice(0, 3).join(", ") + (due.length > 3 ? " and " + (due.length - 3) + " more" : "")] : []),
         ...(late.length ? ["Runs past closing: choose below"] : []),
+        ...(blocks.some(block => block.clash) ? ["The Unit is busy with another card then: change a Start"] : []),
         ...(lost > 0 ? [hrsText(lost) + " not placed in the year ahead"] : [])
     ];
     const lateIds = new Set(late.map(block => block.slotId));

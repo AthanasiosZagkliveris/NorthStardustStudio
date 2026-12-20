@@ -16,7 +16,7 @@ import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { activityHoursByOffering, activityHoursPeriod, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
-import { PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionMakes } from "../../../../framework/engine/capability/production.ts";
+import { PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText } from "../../../../framework/engine/capability/production.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { moneyFormatter, planStartDayOf, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -545,8 +545,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const rows = production.inputs.length > 0 ? production.inputs : [""];
         const canAdd = rows.every(id => id !== "") && rows.length < inputs.length;
         const delivery = offeringId ? capability.delivery[offeringId] : undefined;
-        const makes = productionMakes(activity, unit, capability.openingHours);
-        const offeringName = offeringChoices.find(choice => choice.id === offeringId)?.label ?? "units";
+        const makes = productionMakesText(activity, unit, offeringChoices.find(choice => choice.id === offeringId)?.label ?? "units", capability.openingHours);
         const amountLimits = (slot: BusinessResourceSlotValue) => businessUnitIsMeasured(slot.cost.unit) || ["kg", "metre", "litre", "m³"].includes(slot.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.rowCount;
         return (
             <OptionalField
@@ -671,8 +670,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             </> }]} />
                             {makes && (
                                 <p className="business-capability-total">
-                                    {"Makes " + formatHours(makes.perPeriod) + " " + offeringName + " " + (period ?? "a month")
-                                        + (makes.perMonth !== null && period !== "a month" ? ", about " + formatHours(Math.round(makes.perMonth)) + " a month" : "") + "."}
+                                    {makes}
                                 </p>
                             )}
                         </div>
@@ -928,12 +926,9 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         return places.length === 1 && offeringStartsById(businessFoundationSegments(foundation), offeringId).sessions ? { perSession: String(Number.parseFloat(places[0].quantity)) } : {};
     }
     function holdUpStarts(offeringId: string): Partial<DeliveryValue> {
-        const equipment = capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && (card.category === "equipment" || card.category === "workspace"));
         const suppliers = capability.offering.providers.filter(card => card.offeringIds.includes(offeringId) && card.leadWeeks.trim() !== "");
-        const holdUps = [...(equipment.length > 0 ? ["equipment"] : []), ...(suppliers.length > 0 ? ["materials"] : [])];
-        return holdUps.length === 0 ? {} : {
-            holdUps,
-            ...(equipment.length === 1 ? { equipmentId: equipment[0].id } : {}),
+        return suppliers.length === 0 ? {} : {
+            holdUps: ["materials"],
             ...(suppliers.length === 1 ? { supplierId: suppliers[0].id } : {})
         };
     }
@@ -1055,8 +1050,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const external = perPerson.filter(row => row.external && !row.staff).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
         // (Units running at once, Little's Law: what starts a month x the weeks each takes; a session serves several customers.)
         const running = expected ? Math.max(0.1, Math.round(expected.volume / perSession * weeks / WEEKS_PER_MONTH * 10) / 10) : 0;
-        const equipment = delivery && delivery.holdUps.includes("equipment") ? soleOr(capability.offering.resources, delivery.equipmentId) : undefined;
-        const holds = readHours(delivery?.holdsAtOnce) ?? 0;
+        // (What its Production activity cards make a month: their Units limit the sales (Questions 19 s4.24).)
+        const machine = productionLimit(capability, offeringId);
 
         // (WHAT ONE SALE USES AND WHAT LIMITS THE SALES (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product"): each resource one sale
         // draws on, and the one that allows the fewest sales a month; Questions 19 s4.4. No new question: read from the hours, the people's hours a month and
@@ -1064,7 +1059,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const uses = [
             ...(founders > 0 ? ["Founders " + hoursText(Math.round(founders * 100) / 100)] : []),
             ...perPerson.filter(row => row.external).map(row => row.label + " " + hoursText(Math.round((allocation[row.id] ?? 0) * 100) / 100)),
-            ...(!recurring && equipment && weeks > 0 ? [(equipment.name.trim() || "the equipment") + " for " + formatHours(readHours(delivery?.duration) ?? 0) + " weeks"] : [])
         ];
         const pays = oneSaleUses([
             ...capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && isCostingStatus(card.status))
@@ -1088,14 +1082,11 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 const given = readHours(card?.hoursAvailable);
                 return { id: row.id, name: row.label, hoursAvailable: given === null ? null : Math.max(0, given - (steadyHours[row.id] ?? 0)) };
             }),
-            equipment?.name.trim() ?? ""
+            machine
         );
         const limit = limits[0];
         const unit = recurring ? " clients" : " a month";
-        const crowded = Boolean(expected && !recurring && weeks > 0 && equipment && holds > 0 && running > holds);
-        // (Where the equipment limits and DV7/DV8's own note below already says so, that note stands alone.)
-        const short = limit && expected && expected.volume > limit.sales && !(limit.kind === "equipment" && running > holds);
-        const equipmentName = equipment?.name.trim() || "the equipment";
+        const short = limit && expected && expected.volume > limit.sales;
 
         /* THE RESULTS IN THE ORDER A FOUNDER READS THEM (owner, 2026-12-15, "review the content optimise, organise, and restructure it"; Questions 19 s4.4):
            first ONE SALE -- what it uses, its pace while it runs, what it pays for --, then THE MONTH at the expected sales (and the hours the Offering carries),
@@ -1142,8 +1133,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
                                     // (The sessions the expected customers fill at the average of the Min and the Max.)
                                     ...(!recurring && perSession > 1 ? ["About " + formatHours(expected.volume / perSession) + " sessions a month, " + formatHours(perSession) + " in each"] : []),
-                                    ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
-                                    ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "The equipment") + ": room for " + formatHours(holds) + " at once"] : [])
+                                    ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : [])
                                 ].map(line => <li key={line}>{line}</li>)}
                             </ul>
                         </>
@@ -1201,12 +1191,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     </p>
                 )}
 
-                {/* (DV7 and DV8: more running at once than the equipment holds; owner, 2026-11-17. The figures stand in the list above.) */}
-                {crowded && (
-                    <p className="delivery-muted" role="note">
-                        {"More run at once than there is room for on " + equipmentName + ". Plan for a longer Calendar Time, or add to " + equipmentName + "."}
-                    </p>
-                )}
 
                 {/* (DV13: the supplier's lead time, added to the calendar time.) */}
                 {supplier && lead > 0 && (
@@ -1551,7 +1535,7 @@ batches && (
                             <TickField key={option.id} className="business-foundation-tick" disabled={disabled} checked={delivery.holdUps.includes(option.id)}
                                 onChange={(event) => changeDelivery(offering.id, {
                                     holdUps: event.currentTarget.checked ? [...delivery.holdUps, option.id] : delivery.holdUps.filter(id => id !== option.id),
-                                    ...(event.currentTarget.checked ? {} : option.id === "equipment" ? { equipmentId: "", holdsAtOnce: "" } : option.id === "materials" ? { supplierId: "" } : { holdUpsOther: [] })
+                                    ...(event.currentTarget.checked ? {} : option.id === "materials" ? { supplierId: "" } : { holdUpsOther: [] })
                                 })}>
                                 {option.label}
                             </TickField>
@@ -1570,43 +1554,6 @@ batches && (
                     )}
                 </> }]} />
 </Fragment>,
-                            delivery.holdUps.includes("equipment") && (() => {
-                    const owned = uniqueChoices(capability.offering.resources.filter(card => card.offeringIds.includes(offering.id)), "Unnamed resource");
-                    return (
-                        <>
-                            {/* (Beside their labels, each cell as wide as its content -- the picker its longest option, the units a count (XS): owner, 2026-12-09, "The
-                                drop-down cell is too long. Check if its largest option, could fit next to its label" and "It could fit also, next to its label"; Design 2 s4,
-                                a count is XS. "Which supplier?" below the same.) */}
-                            <CardBody parts={[{ field: "Which one?", info: DELIVERY_HELP.equipment, side: true, by: "business", control: <>
-                                {owned.length === 0
-                                    ? <span className="delivery-muted">Add this Offering's equipment or workspace under Resources.</span>
-                                    : (
-                                        <OptionPicker
-                                            label={offering.label + " equipment that holds up delivery"}
-                                            placeholder="Select"
-                                            hug
-                                            keepWidth
-                                            options={owned.map(choice => choice.label)}
-                                            disabled={disabled}
-                                            value={owned.find(choice => choice.id === delivery.equipmentId)?.label ?? ""}
-                                            onChange={(next) => changeDelivery(offering.id, { equipmentId: owned.find(choice => choice.label === next)?.id ?? "" })}
-                                        />
-                                    )}
-                            </> }]} />
-                            <CardBody parts={[{ field: "How many units can it hold at once?", side: true, by: "business", control: <>
-                                <NumberCell
- limits={NUMBER_LIMITS.perItem} kind="int"
-                                    className="delivery-number"
-                                    aria-label={offering.label + " units the equipment holds at once"}
-                                    placeholder="1"
-                                    disabled={disabled}
-                                    value={delivery.holdsAtOnce}
-                                    onChange={(event) => changeDelivery(offering.id, { holdsAtOnce: limitedNumberText(event.target.value, delivery.holdsAtOnce, NUMBER_LIMITS.perItem) })}
-                                />
-                            </> }]} />
-                        </>
-                    );
-                })(),
                             delivery.holdUps.includes("materials") && (() => {
                     const suppliers = uniqueChoices(capability.offering.providers.filter(card => card.offeringIds.includes(offering.id)), "Unnamed supplier");
                     return (

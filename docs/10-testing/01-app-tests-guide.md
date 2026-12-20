@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,745 tests in 273 files.**
+**2,746 tests in 273 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,117 | 116 |
-| [Business rules](#business-rules-every-test) | 1,138 | 101 |
+| [Business rules](#business-rules-every-test) | 1,139 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2004,7 +2004,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-101 files, 1,138 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+101 files, 1,139 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 510 tests)
 
@@ -2879,7 +2879,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (9 files, 41 tests)
+### src/framework/engine/capability/ (9 files, 42 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2934,9 +2934,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
 
-#### taskbookPlan.test.ts (9)
+#### taskbookPlan.test.ts (10)
 
-- **the organisation planner** (9)
+- **the organisation planner** (10)
   - stands Daily work on every open day untimed, and keeps Weekly work waiting until arranged
   - reads a placing saved before the slots as slots, timed
   - splits a row's Hrs into its Times, spread over the day from its Start
@@ -2946,6 +2946,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lets a later section change earlier work, never the other way round, and says when the work above changed since
   - gives staff the country's breaks inside the working day
   - puts the Hrs taken off a row in a row directly below
+  - places a Production card's Unit in its own lane with the section's Hrs, any time of day, and flags a run another card pushes (P4, 2026-12-20)
 
 #### tasks.test.ts (2)
 

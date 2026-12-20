@@ -176,11 +176,10 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         openCard("Rugs");
         expect(screen.queryByLabelText("Rugs most participants in one session")).toBeNull();
         expect(screen.getByLabelText("Rugs set-up hours for a batch")).toBeTruthy();
-        fireEvent.click(within(screen.getByRole("group", { name: "Rugs what can hold up delivery" })).getByLabelText("Equipment or a workspace"));
-        expect(asBusinessCapabilityValue(saved).delivery["o-rug"].holdUps).toEqual(["equipment"]);
-        // (One resource: the picker is its record.)
-        expect(screen.getByRole("textbox", { name: "Rugs equipment that holds up delivery: Floor loom" }).getAttribute("aria-readonly")).toBe("true");
-        expect(screen.getByLabelText("Rugs units the equipment holds at once")).toBeTruthy();
+        // (Machines limit sales through Production activity cards now: no Equipment tick, DV7/DV8 retired; Questions 19 s4.24.)
+        expect(within(screen.getByRole("group", { name: "Rugs what can hold up delivery" })).queryByLabelText("Equipment or a workspace")).toBeNull();
+        fireEvent.click(within(screen.getByRole("group", { name: "Rugs what can hold up delivery" })).getByLabelText("Materials or stock from a supplier"));
+        expect(asBusinessCapabilityValue(saved).delivery["o-rug"].holdUps).toContain("materials");
     });
 
     it("shows the session's facts from the Offering card, plans on the average of its Min and Max and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)", () => {
@@ -214,15 +213,20 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         const base = asBusinessCapabilityValue(undefined);
         const initial = {
             ...base,
-            offering: { ...base.offering, resources: [{ ...createBusinessResourceSlot(), id: "loom", name: "Floor loom", offeringIds: ["o-rug"] }] },
-            delivery: { "o-rug": { ...asBusinessCapabilityValue({ delivery: { "o-rug": {} } }).delivery["o-rug"], hours: { f1: "6" }, duration: "2", holdUps: ["equipment"], equipmentId: "loom", holdsAtOnce: "1" } }
+            offering: {
+                ...base.offering,
+                resources: [{ ...createBusinessResourceSlot(), id: "loom", name: "Floor loom", group: "production-machinery", offeringIds: ["o-rug"] }],
+                // (The loom's Production activity card limits the sales: 12 h a week at 1 rug in 6 h = 2 a week, about 8 a month; Questions 19 s4.24.)
+                activities: [{ ...createBusinessActivity(), id: "weave", name: "Weave rugs", category: "production", timing: "routine", frequency: "weekly", offeringIds: ["o-rug"], production: { unitId: "loom", hours: "12", rateUnits: "1", rateHours: "6", inputs: [] } }]
+            },
+            delivery: { "o-rug": { ...asBusinessCapabilityValue({ delivery: { "o-rug": {} } }).delivery["o-rug"], hours: { f1: "6" }, duration: "2" } }
         };
         render(<Harness initial={initial} />);
         openTile("Capacity & Delivery");
         openCard("Rugs");
         const card = document.querySelector(".floating-card-host")!.textContent ?? "";
-        expect(card).toContain("One sale uses:Founders 6 hoursFloor loom for 2 weeks");
-        expect(card).toMatch(/Limited by(i)?: Floor loom, about 2 a month/);
+        expect(card).toContain("One sale uses:Founders 6 hours");
+        expect(card).toMatch(/Limited by(i)?: Floor loom, about 8 a month/);
     });
 
     it("draws the 85% mark on every bar", () => {
