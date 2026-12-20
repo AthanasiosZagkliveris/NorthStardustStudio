@@ -1,6 +1,6 @@
 # User guide: the app's tools and the Foundation
 
-Status: **playbook**, written 2026-11-09. How a founder uses the app, step by step: the Organisations screen, the tools (Workbook, Notes, Search, Settings, Focus, the reading modes, the Calendar) and the Foundation with its Identity System and Business System.
+Status: **playbook**, written 2026-11-09. How a founder uses the app, step by step: the Organisations screen, the tools (Workbook with its Taskbook, Notes, Search, Settings, Focus, the reading modes, the Calendar) and the Foundation with its Identity System and Business System.
 
 Related: `01-app/01-contents.md` (the map of the app, for the team), `01-app/02-index.md` (every place in the app), `01-app/03-glossary.md` (the terms). The app's own help is the "i" beside a title or a question: it says what the question is for and how to answer it.
 
@@ -85,12 +85,30 @@ Everything you have written and everything the app explains, on one page.
 2. **Business Documents**: the Business Plan and the Business Model Canvas, a tab each (section 3.5). **Export**, at the right of the title, downloads the one shown.
 3. **Financial Documents**: the Financial Forecast, the Funding Request and the Financial Plan, a tab each, with the same Export.
 4. **Review**: Still open, Worth a second look, Missing from the documents and Key dates. "Go there" opens the page or card an item is about.
-5. **Glossary**: every term from A to Z, the app's words in blue (with their meaning and sources) and the names you gave in terracotta (with "Open the …"). The funnel chooses the kinds and the letter ranges, All first.
-6. **Card Notes**: the Notes field of every card, page by page. The funnel chooses the pages, All first; press a note to open its card.
+5. **Taskbook**: when the work on your Activity cards happens, who is away, and what was done (section 4.1.1).
+6. **Glossary**: every term from A to Z, the app's words in blue (with their meaning and sources) and the names you gave in terracotta (with "Open the …"). The funnel chooses the kinds and the letter ranges, All first.
+7. **Card Notes**: the Notes field of every card, page by page. The funnel chooses the pages, All first; press a note to open its card.
 
 A citation in the Glossary, or a source in an "i", opens the **Handbook's References** (the Organisations screen's book: section 2).
 
 Back or Escape returns you to where you opened the Workbook.
+
+#### 4.1.1 Taskbook
+
+Your Activity cards say what the work is, who does it and how many Hrs it takes. The Taskbook says **when**. It never changes a card, and the only thing you create in it is Leave.
+
+1. Open the **Workbook** and go to **Taskbook**. It has three tabs: **Plan**, **Log** and **Overview**.
+2. **Plan** lists your activities by how often they happen: **Daily**, **Weekly**, **Monthly**, **Quarterly**, **Annually**, then **Events & one-time**. Point at a section to see its activities and their Hrs; click it to open it.
+3. An open section shows its **grid**: the days side by side, the hours down the side, and a lane for each person in their colour, with their initials. Work from the sections above is faded. Closed hours and days are grey, leave is framed, and anything outside your opening hours is ringed red.
+4. **Arrange the work on the grid.** Drag a block to move it, in 15-minute steps (on Weekly, to another day too). Drag its lower edge to change its Hrs. Press its x to remove it. On a phone or tablet, touch and hold a block for about half a second to pick it up. The arrows over the grid move to the previous or next day, week, month, quarter or year; **Zoom** goes from 15 minutes to a whole day (Ctrl and the mouse wheel do the same). A phone shows one day at a time.
+5. **Or type it in the rows.** Click a block or an activity to open its rows: for each person, the **Day**, **Total Hrs**, **Times** (how many parts that day) and **Start**. Lowering Total Hrs puts the rest on a new row below. "Placed 4.50 of 5 Hrs" shows what is left to place.
+6. **Change one day only** in **Events & one-time**: choose the date, open the work, and give it new Hrs, a new Start, or **Move to** another date. A change that repeats goes in its own section's "+ Change earlier work" (every Saturday in Weekly, every last working day in Monthly).
+7. **Leave**, at the end of the Plan: each person's holidays and time away. Leave and public holidays replace the work of their days; nothing moves on its own, and work that is due that day is flagged "Due on leave or a closed day" for you to move.
+8. **Opening Hours**, under the Plan: your usual hours, each weekday, public holidays and special days. The grids follow them.
+9. **Log**: each day that has passed, a record per piece of work, to correct: the hours, the start and end, Done, and notes. **+ Add Record** adds unplanned work.
+10. **Overview**: everyone's time on one timeline. Zoom to a week, month, quarter or year, or choose From and To; press a day to see its work.
+
+The funnel at the top chooses the people and, on the Plan, the sections. For staff, hours placed past their Working Hours are shown ("39.00 of 37.50 Hrs this week") and costed in the financial documents. Work and leave also stand on the **Calendar**.
 
 ### 4.2 Notes
 
