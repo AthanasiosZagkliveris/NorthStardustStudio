@@ -3403,13 +3403,13 @@
                   "name": "Yarn",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about £63.24 a throw.",
+                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about 0.75 kg a throw (£63.75).",
                   "status": "costs",
                   "cost": {
-                    "price": "63.24",
+                    "price": "85",
                     "frequency": "per-unit",
                     "frequencyOther": "",
-                    "unit": "piece",
+                    "unit": "kg",
                     "currency": ""
                   },
                   "providerId": "",
@@ -4532,7 +4532,7 @@
                 "sessionLeast": "",
                 "sessionHours": "",
                 "needs": {
-                  "resource-c1ehnp3b": "1",
+                  "resource-c1ehnp3b": "0.75",
                   "resource-lm-labels": "1",
                   "resource-packaging": "1"
                 },
