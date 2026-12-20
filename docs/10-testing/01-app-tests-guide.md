@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,746 tests in 273 files.**
+**2,747 tests in 273 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,117 | 116 |
-| [Business rules](#business-rules-every-test) | 1,139 | 101 |
+| [Business rules](#business-rules-every-test) | 1,140 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2004,9 +2004,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-101 files, 1,139 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+101 files, 1,140 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 510 tests)
+### src/framework/engine/ (44 files, 511 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2441,7 +2441,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps a tick when the item's words are edited, and matches the Profile by id
   - keeps each line's id through an edit, a new line, a split and a removal
 
-#### GlobalSettings.test.ts (19)
+#### GlobalSettings.test.ts (20)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -2451,7 +2451,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - cleans a figure to digits and one point
   - is idempotent
   - keeps only the useful life of the known asset groups
-- **the readers** (2)
+- **the readers** (3)
+  - takes the country's low-value limit while no capitalisation limit is typed: US 2,500, CA 500, NZ 1,000, none in GB, IE or AU (P6, 2026-12-20)
   - give the useful life of a group, the capitalisation limit and the reserve
   - work out the channel fee of the cost model: Stripe (UK cards, checked 14/11/2026) on 100,000 and 4,000 orders is 2,800
 - **the channel fee data** (6)

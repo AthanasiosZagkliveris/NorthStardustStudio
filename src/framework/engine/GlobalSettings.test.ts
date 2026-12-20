@@ -82,6 +82,12 @@ describe("reading what was saved", () => {
 
 describe("the readers", () => {
 
+    it("takes the country's low-value limit while no capitalisation limit is typed: US 2,500, CA 500, NZ 1,000, none in GB, IE or AU (P6, 2026-12-20)", () => {
+        const empty = createGlobalSettings();
+        expect(["US", "CA", "NZ", "GB", "IE", "AU"].map(country => capitalisationLimitOf(empty, country))).toEqual([2500, 500, 1000, null, null, null]);
+        expect(capitalisationLimitOf({ ...empty, capitalisationLimit: "750" }, "US")).toBe(750);
+    });
+
     it("give the useful life of a group, the capitalisation limit and the reserve", () => {
         const settings = { ...createGlobalSettings(), capitalisationLimit: "500", targetReserveMonths: "6" };
         expect(usefulLifeOf(settings, "production-machinery")).toBe(15);
