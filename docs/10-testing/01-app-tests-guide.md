@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,741 tests in 272 files.**
+**2,745 tests in 273 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,117 | 116 |
-| [Business rules](#business-rules-every-test) | 1,134 | 100 |
+| [Business rules](#business-rules-every-test) | 1,138 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2004,7 +2004,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-100 files, 1,134 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+101 files, 1,138 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 510 tests)
 
@@ -2879,7 +2879,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (8 files, 37 tests)
+### src/framework/engine/capability/ (9 files, 41 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2914,6 +2914,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives a supplier group that does no part of the job no staff line
   - gives a partner the partners' rule and no staff line
   - leaves the source out for a country without a status test, and gives nothing without a type
+
+#### production.test.ts (4)
+
+- **Production on an activity card (Questions 19 s4.24)** (4)
+  - makes whole runs only, times the Rate's units and the Unit's Qty
+  - gives a one-off its whole period and no month
+  - makes nothing while the Unit, its Hrs or the Rate are missing
+  - reads a saved section, keeping numbers only and each input once
 
 #### skills.test.ts (6)
 

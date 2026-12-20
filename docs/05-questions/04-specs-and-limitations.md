@@ -271,7 +271,7 @@ In real life the warranty money sits with makers: in 2024 US manufacturers' warr
 
 ## 17. Kinds of business the Offering card does not cover (owner, 2026-12-18)
 
-*Owner, 2026-12-18: "check the specs and limitations of this app, so it may not cover some industries"; 14:09 UTC+2 "remove food and drinks"; 14:17 UTC+2: coverage is judged by the Offering card. The review behind it: the Claude Doc "Describe each Offering on its card" and its companion "Why Tiles leaves some industries out".*
+*Owner, 2026-12-18: "check the specs and limitations of this app, so it may not cover some industries"; 2026-12-20: making run by machines left this list (the Production section of a Production activity card, Questions 19 s4.24); 14:09 UTC+2 "remove food and drinks"; 14:17 UTC+2: coverage is judged by the Offering card. The review behind it: the Claude Doc "Describe each Offering on its card" and its companion "Why Tiles leaves some industries out".*
 
 **The Offering card's Types** are Physical product, Digital product and Service; a Service ticks Classes & events when it is a class, workshop, event or course (Questions 16). A product and a service sold together are two Offerings. The kinds below fit none of them well, and the app does not ask what they would need.
 
@@ -282,10 +282,9 @@ In real life the warranty money sits with makers: in 2024 US manufacturers' warr
 | Selling to government by tender | Tender rules, payment terms set by the buyer (Guide 3, 8.1, items 6 and 7) | 8.1, 6-7 |
 | Charities, co-operatives and work paid by donations or grants | The payer is not the customer; legal forms left out (Questions 4, section 14) | 8.4, 2 |
 | Rentals, hire and stays | A unit is lent for a time and comes back: no stock sold, occupancy in place of sales | 8.4, 3 |
-| Making run by machines (factories, print runs, 3D-print farms) | The capacity is the machines' hours, not people's | 8.4, 4 |
 | Seasonal farming and growing | Money and work far apart in time; every month counts the same since seasons left (2026-12-17) | 8.4, 5 |
 | Offers whose terms a regulator sets (financial advice, insurance, medicines, care homes) | An outside body sets the price or the service | 8.4, 6 |
 | Gift vouchers and prepaid credit | Money in long before delivery; part never redeemed | 8.4, 7 |
 | A product and a service taxed together (supplied and installed) | One VAT rate for the whole supply; the app has no VAT per Offering | 8.4, 8 |
 
-**What they share:** the capacity is not people's hours; more than one side pays; an outside body sets the terms; money and delivery are far apart in time; or the buyer or the legal form is outside the questions the app asks.
+**What they share:** more than one side pays; an outside body sets the terms; money and delivery are far apart in time; or the buyer or the legal form is outside the questions the app asks.

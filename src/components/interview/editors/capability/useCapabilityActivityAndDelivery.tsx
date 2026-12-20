@@ -15,7 +15,8 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { activityHoursByOffering, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { activityHoursByOffering, activityHoursPeriod, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionMakes } from "../../../../framework/engine/capability/production.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { moneyFormatter, planStartDayOf, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -32,7 +33,7 @@ import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { ACTIVITY_HOURS_HELP, ACTIVITY_RESOURCES_HELP, DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { ACTIVITY_HOURS_HELP, ACTIVITY_RESOURCES_HELP, PRODUCTION_HELP, PRODUCTION_INPUTS_HELP, PRODUCTION_RATE_HELP, DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -518,6 +519,165 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 </div>
             )}
             </>
+        );
+    }
+    /**
+     * THE PRODUCTION SECTION of a Production activity (owner, 2026-12-20 03:00-03:58 UTC+2; "Resources that run by themselves" s7): its tick, the Unit and
+     * its Hrs for the card's period, the Rate (units in hours), the inputs (rows with + and x, as the Resources'), and what it makes. A material's amount a
+     * unit is the linked Offering's Delivery card `needs` (DV17), the one figure its cost reads.
+     */
+    function productionSection(
+        activity: BusinessActivityValue,
+        number: number,
+        onActivity: (patch: Partial<BusinessActivityValue>) => void
+    ) {
+        const what = "Activity " + number;
+        const production = activity.production ?? emptyProduction();
+        const offeringId = activity.offeringIds.length === 1 ? activity.offeringIds[0] : "";
+        const nameOf = (slot: BusinessResourceSlotValue) => slot.name.trim() || "Unnamed Resource";
+        const ofOffering = (slot: BusinessResourceSlotValue) => slot.offeringIds.includes(offeringId);
+        const units = capability.offering.resources.filter(slot => PRODUCTION_UNIT_GROUPS.includes(slot.group) && ofOffering(slot));
+        const inputs = capability.offering.resources.filter(slot => PRODUCTION_INPUT_GROUPS.includes(slot.group) && ofOffering(slot));
+        const unit = units.find(slot => slot.id === production.unitId);
+        const set = (patch: Partial<typeof production>) => onActivity({ production: { ...production, ...patch } });
+        const period = activityHoursPeriod(activity);
+        const hoursLimits = period === "a day" ? NUMBER_LIMITS.hoursDay : period === "a week" ? NUMBER_LIMITS.hoursWeek : period === "a month" ? NUMBER_LIMITS.hoursMonth : NUMBER_LIMITS.hoursYear;
+        const rows = production.inputs.length > 0 ? production.inputs : [""];
+        const canAdd = rows.every(id => id !== "") && rows.length < inputs.length;
+        const delivery = offeringId ? capability.delivery[offeringId] : undefined;
+        const makes = productionMakes(activity, unit, capability.openingHours);
+        const offeringName = offeringChoices.find(choice => choice.id === offeringId)?.label ?? "units";
+        const amountLimits = (slot: BusinessResourceSlotValue) => businessUnitIsMeasured(slot.cost.unit) || ["kg", "metre", "litre", "m³"].includes(slot.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.rowCount;
+        return (
+            <OptionalField
+                label="Production"
+                info={PRODUCTION_HELP}
+                filled={activity.production !== undefined}
+                onClear={() => onActivity({ production: undefined })}
+                disabled={disabled}
+            >
+                {offeringId === ""
+                    ? <BusinessEmpty>Link one Offering below first.</BusinessEmpty>
+                    : (
+                        <div className="business-capability-stack business-capability-activity-fields">
+                            <CardBody parts={[{ field: "Unit", side: true, by: "business", control: <>
+                                {units.length === 0
+                                    ? <BusinessEmpty>Add a machine, device, site or space under Resources and link it to this Offering.</BusinessEmpty>
+                                    : (
+                                            <OptionPicker
+                                                label={what + " production unit"}
+                                                keepChoice
+                                                placeholder="Select"
+                                                fill="fit"
+                                                options={units.map(nameOf)}
+                                                disabled={disabled}
+                                                value={unit ? nameOf(unit) : ""}
+                                                onChange={(next) => set({ unitId: units.find(slot => nameOf(slot) === next)?.id ?? "" })}
+                                            />
+                                    )}
+                            </> }]} />
+                            <CardBody parts={[{ field: "Hrs " + (period ?? "a month"), side: true, by: "business", control: <>
+                                <NumberCell
+                                    limits={hoursLimits}
+                                    className="business-capability-people"
+                                    aria-label={what + " production hours " + (period ?? "a month")}
+                                    placeholder="0"
+                                    disabled={disabled}
+                                    value={production.hours}
+                                    onChange={(event) => set({ hours: limitedNumberText(event.target.value, production.hours, hoursLimits) })}
+                                />
+                            </> }]} />
+                            <CardBody parts={[{ field: "Rate: units", info: PRODUCTION_RATE_HELP, side: true, by: "business", control: <>
+                                <NumberCell
+                                    limits={NUMBER_LIMITS.atOnce}
+                                    className="business-capability-people"
+                                    aria-label={what + " rate, units a run"}
+                                    placeholder="1"
+                                    disabled={disabled}
+                                    value={production.rateUnits}
+                                    onChange={(event) => set({ rateUnits: limitedNumberText(event.target.value, production.rateUnits, NUMBER_LIMITS.atOnce) })}
+                                />
+                            </> }]} />
+                            <CardBody parts={[{ field: "Rate: in hours", side: true, by: "business", control: <>
+                                <NumberCell
+                                    limits={NUMBER_LIMITS.runHours}
+                                    className="business-capability-people"
+                                    aria-label={what + " rate, hours a run"}
+                                    placeholder="1"
+                                    disabled={disabled}
+                                    value={production.rateHours}
+                                    onChange={(event) => set({ rateHours: limitedNumberText(event.target.value, production.rateHours, NUMBER_LIMITS.runHours) })}
+                                />
+                            </> }]} />
+                            <CardBody parts={[{ field: "Inputs", info: PRODUCTION_INPUTS_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
+                                {inputs.length === 0
+                                    ? <BusinessEmpty>Add Materials &amp; Stock or Process Utilities under Resources and link them to this Offering.</BusinessEmpty>
+                                    : (
+                                        <div className="business-capability-performers business-capability-resource-rows">
+                                            {rows.map((id, position) => {
+                                                const slot = inputs.find(candidate => candidate.id === id);
+                                                const material = slot !== undefined && slot.group === "materials-stock";
+                                                const anyAmount = rows.some(row => inputs.find(candidate => candidate.id === row)?.group === "materials-stock");
+                                                const setRows = (next: string[]) => set({ inputs: next });
+                                                return (
+                                                    <div className="business-capability-performer business-capability-resource-row" key={position}>
+                                                        <OptionPicker
+                                                            label={what + " production input " + (position + 1)}
+                                                            keepChoice
+                                                            placeholder="Select"
+                                                            fill="fit"
+                                                            options={inputs.filter(candidate => candidate.id === id || !rows.includes(candidate.id)).map(nameOf)}
+                                                            disabled={disabled}
+                                                            value={slot ? nameOf(slot) : ""}
+                                                            onChange={(next) => setRows(rows.map((row, at) => at === position ? inputs.find(candidate => nameOf(candidate) === next)?.id ?? "" : row))}
+                                                        />
+                                                        {/* A material's amount a unit, in its card's unit (the Delivery card's DV17 figure); a utility takes none. */}
+                                                        {anyAmount && !material && <span className="business-capability-row-spacer business-capability-row-spacer-units" aria-hidden="true" />}
+                                                        {slot && material && (
+                                                            <NumberCell
+                                                                limits={amountLimits(slot)}
+                                                                className="business-capability-people"
+                                                                aria-label={what + " " + nameOf(slot) + " a unit, in " + (slot.cost.unit || "units")}
+                                                                placeholder="1"
+                                                                title={(slot.cost.unit || "unit") + " a unit"}
+                                                                disabled={disabled}
+                                                                value={delivery?.needs[slot.id] ?? ""}
+                                                                onChange={(event) => {
+                                                                    const shown = delivery?.needs ?? {};
+                                                                    const text = limitedNumberText(event.target.value, shown[slot.id] ?? "", amountLimits(slot));
+                                                                    const needs = { ...shown };
+                                                                    if (text.trim()) {
+                                                                        needs[slot.id] = text;
+                                                                    } else {
+                                                                        delete needs[slot.id];
+                                                                    }
+                                                                    changeDelivery(offeringId, { needs });
+                                                                }}
+                                                            />
+                                                        )}
+                                                        {slot
+                                                            ? <LinkSymbol noun="Resource" name={nameOf(slot)} onOpen={() => openPair(activity.id, slot.id)} />
+                                                            : <span className="business-capability-row-spacer" aria-hidden="true" />}
+                                                        {position > 0
+                                                            ? <BusinessRemove cell what={what + " production input " + (position + 1)} disabled={disabled} onRemove={() => setRows(rows.filter((_, at) => at !== position))} />
+                                                            : canAdd
+                                                                ? <AddButton shape="box" small aria-label={"Add an input to " + what} title="Add input" disabled={disabled} onClick={() => setRows([...rows, ""])} />
+                                                                : <span className="business-capability-performer-slot" aria-hidden="true" />}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                            </> }]} />
+                            {makes && (
+                                <p className="business-capability-total">
+                                    {"Makes " + formatHours(makes.perPeriod) + " " + offeringName + " " + (period ?? "a month")
+                                        + (makes.perMonth !== null && period !== "a month" ? ", about " + formatHours(Math.round(makes.perMonth)) + " a month" : "") + "."}
+                                </p>
+                            )}
+                        </div>
+                    )}
+            </OptionalField>
         );
     }
     /** One activity category's activities, as stored (none until written). */
@@ -1663,6 +1823,6 @@ batches && (
 
     }
 
-    return { newTeamCard, activityAdd, activityResources, categoryActivityList, categoryInfo, completedActivities, deliveryCard, deliverySection, foldingGroup, founderItems, groupSlots, offeringAdd, partnerAddIn, performerCosts, performerFields, planStartDay, tileSection };
+    return { newTeamCard, activityAdd, activityResources, productionSection, categoryActivityList, categoryInfo, completedActivities, deliveryCard, deliverySection, foldingGroup, founderItems, groupSlots, offeringAdd, partnerAddIn, performerCosts, performerFields, planStartDay, tileSection };
 
 }

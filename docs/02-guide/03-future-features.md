@@ -231,7 +231,7 @@ The reasons are in Questions 4, section 17.
 | 1 | Food and drink: expiry dates, stock thrown away, sale-or-return from shops, date checks, food waste collection, allergen lists by country, food business registration | Not covered: no "Food or drink" on the Offering card |
 | 2 | Charities, co-operatives, donations and grants as income | A customer pays |
 | 3 | Rentals, hire and stays: units lent and returned, occupancy | Products are sold |
-| 4 | Machine hours as capacity | People's hours and equipment counts |
+| 4 | Machine hours as capacity | Built 2026-12-20: the Production section of a Production activity card (Questions 19 s4.24) |
 | 5 | Seasons of work and money | Every month counts the same |
 | 6 | Offers whose terms a regulator sets | Not checked |
 | 7 | Gift vouchers and prepaid credit | Not asked |

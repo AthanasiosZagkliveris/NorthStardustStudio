@@ -340,6 +340,29 @@ export interface BusinessActivityValue {
      * instead. Absent on every other card.
      */
     channelActivity?: string;
+    /**
+     * PRODUCTION (owner, 2026-12-20 03:58 UTC+2, the Production section of a Production activity; "Resources that run by themselves" s7): the machine,
+     * device, booked room or space the run takes (the Unit), its hours for the card's period, its Rate (units made in hours) and the inputs a run uses.
+     * Absent while the Production tick is off. Offering's Capability only, with one linked Offering (production.ts).
+     */
+    production?: BusinessActivityProduction;
+}
+
+/**
+ * The Production section of an activity card. The materials' amounts a unit are not kept here: they are the linked Offering's Delivery card `needs`
+ * (DV17), one place for the amount every cost reads.
+ */
+export interface BusinessActivityProduction {
+    /** The Unit's card id (an Offering's Production Machinery, Devices & Tools, Site Hire or Workshop & Storage card); "" until chosen. */
+    unitId: string;
+    /** The Unit's hours for the card's period (a day, a week ... or in all), as typed. */
+    hours: string;
+    /** The Rate: units made ... */
+    rateUnits: string;
+    /** ... in these hours (set-up, warm-up and cooling included; good units only). */
+    rateHours: string;
+    /** The inputs a run uses: Materials & Stock and Process Utilities card ids, one a row ("" is a row waiting for its card). */
+    inputs: string[];
 }
 
 export interface BusinessActivityCategoryValue {

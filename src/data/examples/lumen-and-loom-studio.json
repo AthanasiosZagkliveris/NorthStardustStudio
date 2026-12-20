@@ -4005,7 +4005,7 @@
                   "id": "activity-l7ai37v1",
                   "category": "production",
                   "name": "Weave the first throws",
-                  "description": "The first 15 throws of the catalogue, in its set patterns and three sizes.",
+                  "description": "The first 12 throws of the catalogue, in its set patterns and three sizes: Maya and Oliver at a loom each.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -4036,6 +4036,17 @@
                   "hours": {
                     "founder-3aux8uyh": "120",
                     "founder-z2jgpf8v": "40"
+                  },
+                  "production": {
+                    "unitId": "resource-m3zilp7e",
+                    "hours": "80",
+                    "rateUnits": "1",
+                    "rateHours": "12",
+                    "inputs": [
+                      "resource-c1ehnp3b",
+                      "resource-lm-labels",
+                      "resource-packaging"
+                    ]
                   }
                 },
                 {
@@ -4477,7 +4488,11 @@
                 "perSession": "",
                 "sessionLeast": "",
                 "sessionHours": "",
-                "needs": {},
+                "needs": {
+                  "resource-c1ehnp3b": "1",
+                  "resource-lm-labels": "1",
+                  "resource-packaging": "1"
+                },
                 "batchSetup": "",
                 "batchUnits": "",
                 "holdUps": [
