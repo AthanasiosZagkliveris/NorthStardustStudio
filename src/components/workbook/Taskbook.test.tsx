@@ -190,4 +190,29 @@ describe("the Taskbook", () => {
         expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 3 hours");
     });
 
+
+    it("draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
+        const week = document.querySelector<HTMLElement>("[data-grid='weekly']")!;
+        expect([...week.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
+        expect(within(week).queryByRole("button", { name: /Previous|Next week/ })).toBeNull();
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
+        const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
+        expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First working day", "First Tuesday", "Second Wednesday", "Last Friday"]);
+    });
+
+    it("lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Leave" })); });
+        const maya = document.querySelector<HTMLElement>("[data-group='leave'] [data-anchor='founder-cnwm32cw']") ?? document.querySelectorAll<HTMLElement>("[data-group='leave'] .taskbook-person-rows")[0];
+        expect(within(maya).getAllByText("Holiday")).toHaveLength(1);
+        const rows = maya.querySelectorAll(".taskbook-leave-row");
+        expect(rows.length).toBeGreaterThan(0);
+        expect(rows[0].querySelector(".taskbook-leave-days")?.textContent).toMatch(/^\d+ days?$/);
+        expect(within(maya).getAllByText(/^Total in \d{4}: /)[0].textContent).toMatch(/^Total in \d{4}: \d+ days?$/);
+        const year = new Date().getUTCFullYear() + "-01-01";
+        const earlier = taskbookPeople(id)[0].leave.filter(row => (row.to || row.from) < year).length;
+        expect(rows.length).toBe(taskbookPeople(id)[0].leave.length - earlier);
+    });
 });

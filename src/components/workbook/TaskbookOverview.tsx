@@ -1,4 +1,4 @@
-import { useRef, useState, type WheelEvent } from "react";
+import { useEffect, useRef, useState, type WheelEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import AddButton from "../controls/AddButton.tsx";
@@ -41,7 +41,7 @@ function level(hours: number, unit: "day" | "week"): number {
  * and the wheel or a pinch; the arrows move the window a step, **Today** brings it back, **From** and **To** choose any period. A day pressed shows its work
  * under the timeline, by person; a week pressed (a Year) zooms to it. Read only: the hours are set on the Plan and kept in the Log.
  */
-export default function TaskbookOverview({ organizationId, sectionNumber, zoom, from, to, onZoom, onWindow, onStep, onToday, days, people, shown, kinds, today }: {
+export default function TaskbookOverview({ organizationId, sectionNumber, zoom, from, to, onZoom, onWindow, onStep, onToday, days, people, shown, kinds, today, chosen = "" }: {
     organizationId: string;
     sectionNumber: number;
     /** The zoom, or "period" where From and To were chosen. */
@@ -60,9 +60,14 @@ export default function TaskbookOverview({ organizationId, sectionNumber, zoom, 
     /** The kinds of work the funnel shows: Activities, Sessions, Leave. */
     kinds: { activities: boolean; sessions: boolean; leave: boolean };
     today: string;
+    /** A day chosen on the Year above: shown with its work. */
+    chosen?: string;
 }) {
     const navigate = useNavigate();
-    const [picked, setPicked] = useState("");
+    const [picked, setPicked] = useState(chosen);
+    useEffect(() => {
+        if (chosen) setPicked(chosen);
+    }, [chosen]);
     const travel = useRef(0);
     const { unit, columns } = timelineColumns(from, to);
     const byDate = new Map(days.map(day => [day.date, day]));

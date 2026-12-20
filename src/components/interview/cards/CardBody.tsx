@@ -15,6 +15,8 @@ import { BusinessField, OptionalNote } from "./BusinessCardFields.tsx";
  */
 export interface CardField {
     field: string;
+    /** Its React key where one label repeats on a card (the Taskbook Log's records, one a day); the label otherwise. */
+    id?: string;
     control: ReactNode;
     by?: "row" | "business" | "band";
     info?: InfoPoint[];
@@ -150,7 +152,7 @@ function drawn(part: CardPart, at: number): ReactNode {
     if ("field" in part) {
         if (part.by === "band") {
             return (
-                <FieldBand key={"field-" + part.field} bare className={part.className}>
+                <FieldBand key={"field-" + (part.id ?? part.field)} bare className={part.className}>
                     <FieldHead label={part.field} info={part.info} keyLabel={part.keyLabel} labelClass="legal-entity-label" infoClass="legal-entity-label-info" statusAfter />
                     {part.control}
                 </FieldBand>
@@ -158,13 +160,13 @@ function drawn(part: CardPart, at: number): ReactNode {
         }
         if (part.by === "business") {
             return (
-                <BusinessField key={"field-" + part.field} label={part.field} info={part.info} infoTone={part.infoTone} inline={part.inline} side={part.side} fieldId={part.keyLabel} tick={part.tick} className={part.className}>
+                <BusinessField key={"field-" + (part.id ?? part.field)} label={part.field} info={part.info} infoTone={part.infoTone} inline={part.inline} side={part.side} fieldId={part.keyLabel} tick={part.tick} className={part.className}>
                     {part.control}
                 </BusinessField>
             );
         }
         return (
-            <FieldRow key={"field-" + part.field} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} pair={part.pair} infoLead={part.infoLead} labelNote={part.labelNote} nested={part.nested} remove={part.remove}>
+            <FieldRow key={"field-" + (part.id ?? part.field)} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} pair={part.pair} infoLead={part.infoLead} labelNote={part.labelNote} nested={part.nested} remove={part.remove}>
                 {part.control}
             </FieldRow>
         );

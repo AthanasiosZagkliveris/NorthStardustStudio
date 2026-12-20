@@ -48,6 +48,13 @@ export function withUnitLane(activity: BusinessActivityValue): BusinessActivityV
 }
 
 /** Whether a section comes before another (Daily before Weekly ... before Events & one-time). */
+/**
+ * THE TYPICAL PLAN'S YEAR (owner, 2026-12-20: "The day and week time grid does not need to belong to any date. It is just a typical day and week. Same for the
+ * monthly. Which dates of the month are important? No need to have a specific month."): the grids of Daily to Annually are drawn on this year, with no public
+ * holiday, special day or leave, and never show its dates: its 1 January is a Monday, so its first week is a typical Monday to Sunday.
+ */
+export const TYPICAL_YEAR = 2029;
+
 export const sectionBefore = (a: TaskbookSectionId, b: TaskbookSectionId): boolean => RANK[a] < RANK[b];
 
 /**

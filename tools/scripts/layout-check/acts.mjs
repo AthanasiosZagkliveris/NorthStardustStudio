@@ -1977,11 +1977,6 @@ export async function taskbookTimeGrid(page, ctx) {
         const head = page.getByRole("button", { name: "Maximise " + name, exact: true });
         if (!(await head.count())) continue;
         opened = await head.first().click({ timeout: 3000 }).then(() => page.waitForTimeout(500)).then(() => true, () => false);
-        // (A month with no key day yet shows no day: the next one is tried.)
-        for (let step = 0; opened && step < 3 && !(await page.locator(".taskbook-planner .time-grid-day").count()); step++) {
-            await page.locator(".taskbook-planner .taskbook-section-grid button[aria-label^='Next']").first().click({ timeout: 3000 }).catch(() => undefined);
-            await page.waitForTimeout(300);
-        }
         break;
     }
     if (!opened || !(await page.locator(".taskbook-planner .time-grid-day").count())) {
@@ -2033,5 +2028,91 @@ export async function taskbookTimeGrid(page, ctx) {
         }
         return out.slice(0, 6);
     }, TIME_GRID);
+    return found.map(item => ({ page: where, ...item }));
+}
+
+const LEAVE_ROWS = "a Taskbook Leave row's number, dates, days, + and x stand inside the person's ground, the ground inside the Plan";
+
+/**
+ * The Taskbook Plan's Leave (Layout rules s4, "Leave rows"; owner, 2026-12-20 18:02 UTC+2: "All the holiday leaves should be numbered under the same category ...
+ * Place a + and x buttons next to the relative rows"): the Leave group opened, every cell, "+" and x of each person's leave rows stands inside that person's ground,
+ * and the ground inside the Plan, at every size.
+ */
+export async function taskbookLeaveRows(page, ctx) {
+    const where = "Workbook › Taskbook › Plan › Leave";
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(900);
+    await page.evaluate(() => {
+        const state = { usr: { tab: "taskbook" }, key: "layout" };
+        window.history.pushState(state, "", "/workbook");
+        window.dispatchEvent(new PopStateEvent("popstate", { state }));
+    });
+    await page.waitForTimeout(1200);
+    const head = page.getByRole("button", { name: "Maximise Leave", exact: true });
+    const opened = await head.count() && await head.first().click({ timeout: 3000 }).then(() => page.waitForTimeout(500)).then(() => true, () => false);
+    if (!opened || !(await page.locator(".taskbook-planner .taskbook-leave-row").count())) {
+        return [{ page: where, rule: LEAVE_ROWS, detail: "no leave row to measure" }];
+    }
+    const found = await page.evaluate(rule => {
+        const out = [];
+        const card = document.querySelector(".taskbook-planner")?.getBoundingClientRect();
+        const edge = Math.min(card?.right ?? Infinity, document.documentElement.clientWidth);
+        for (const ground of document.querySelectorAll(".taskbook-planner .taskbook-leave")) {
+            const box = ground.getBoundingClientRect();
+            if (box.right > edge + 1) {
+                out.push({ rule, detail: "a person's leave ends at " + Math.round(box.right) + ", past the Plan's edge " + Math.round(edge) });
+            }
+            for (const part of ground.querySelectorAll(".taskbook-leave-row input, .taskbook-leave-row button, .taskbook-leave-days, .taskbook-leave-row .business-capability-plan-order")) {
+                const rect = part.getBoundingClientRect();
+                if (!rect.width || !part.getClientRects().length) continue;
+                if (rect.left < box.left - 1 || rect.right > box.right + 1) {
+                    out.push({ rule, detail: (part.getAttribute("aria-label") || part.textContent.trim() || part.tagName) + ": " + Math.round(rect.left) + " to " + Math.round(rect.right) + ", the ground " + Math.round(box.left) + " to " + Math.round(box.right) });
+                }
+            }
+        }
+        return out.slice(0, 6);
+    }, LEAVE_ROWS);
+    return found.map(item => ({ page: where, ...item }));
+}
+
+const YEAR_CALENDAR = "the Taskbook's Year: twelve months sharing the card (no sideways scroll), each day at least 24px wide";
+
+/**
+ * The Taskbook Overview's Year (Layout rules s4, "The year"; owner, 2026-12-20 18:02 UTC+2: "The overview should have the proper annual calendar"): its months
+ * wrap inside the card (nothing scrolls sideways), and each day button is at least 24px wide (WCAG 2.2 target size, 2.5.8), at every size.
+ */
+export async function taskbookYear(page, ctx) {
+    const where = "Workbook › Taskbook › Overview › Year";
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(900);
+    await page.evaluate(() => {
+        const state = { usr: { tab: "taskbook" }, key: "layout" };
+        window.history.pushState(state, "", "/workbook");
+        window.dispatchEvent(new PopStateEvent("popstate", { state }));
+    });
+    await page.waitForTimeout(1200);
+    await page.getByRole("tab", { name: "Overview", exact: true }).first().click({ timeout: 3000 }).catch(() => undefined);
+    await page.waitForTimeout(800);
+    if (!(await page.locator(".taskbook-year-day").count())) {
+        return [{ page: where, rule: YEAR_CALENDAR, detail: "no Year to measure" }];
+    }
+    const found = await page.evaluate(rule => {
+        const out = [];
+        const months = document.querySelector(".taskbook-year-months");
+        const card = document.querySelector(".taskbook-year")?.getBoundingClientRect();
+        if (months && months.scrollWidth > months.clientWidth + 1) {
+            out.push({ rule, detail: "the months scroll sideways: " + months.scrollWidth + "px in " + months.clientWidth + "px" });
+        }
+        const edge = Math.min(card?.right ?? Infinity, document.documentElement.clientWidth);
+        for (const month of document.querySelectorAll(".taskbook-year-month")) {
+            const rect = month.getBoundingClientRect();
+            if (rect.right > edge + 1) out.push({ rule, detail: month.getAttribute("aria-label") + " ends at " + Math.round(rect.right) + ", past the card's edge " + Math.round(edge) });
+        }
+        for (const day of document.querySelectorAll(".taskbook-year-day")) {
+            const width = day.getBoundingClientRect().width;
+            if (width && width < 24 - 0.5) { out.push({ rule, detail: (day.getAttribute("aria-label") || "a day") + " is " + width.toFixed(1) + "px wide, under 24" }); break; }
+        }
+        return out.slice(0, 6);
+    }, YEAR_CALENDAR);
     return found.map(item => ({ page: where, ...item }));
 }

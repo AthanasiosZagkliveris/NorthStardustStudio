@@ -306,6 +306,28 @@ function uncoveredSkills(input: ReviewInput): ReviewItem[] {
         }));
 }
 
+/**
+ * AN ACTIVITY WITH NO HRS (owner, 2026-12-20: "There are activities without hrs. Actually, that should be a warning already"): a running Activity card with a
+ * Team and no Hrs for anyone (a task made a One-off card, a card left half filled) counts no time and cannot be arranged in the Taskbook: a warning, as the
+ * Taskbook's "!" beside it says.
+ */
+function activitiesWithoutHrs(input: ReviewInput): ReviewItem[] {
+    const page = pageOf(input.sessions[3], AnswerType.BusinessCapability);
+    if (!page) {
+        return [];
+    }
+    const { capability } = readFoundation(foundationSessions(input));
+    return [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]
+        .filter(activity => !activity.completed && activity.name.trim() && activity.performerIds.length > 0 && !activity.production
+            && !Object.values(activity.hours ?? {}).some(text => (Number.parseFloat(text) || 0) > 0))
+        .map(activity => ({
+            group: "second-look" as const,
+            capability: "foundation",
+            text: input.titles[3] + " → " + pageName(page) + ": " + activity.name.trim() + " has no Hrs yet, so it counts no time and the Taskbook cannot arrange it.",
+            place: { systemNumber: 3, sectionNumber: page.number, anchors: [activity.id] }
+        }));
+}
+
 function missing(input: ReviewInput): ReviewItem[] {
 
     const plan = businessPlan(foundationSessions(input), { gaps: true });
@@ -409,7 +431,7 @@ function limitItems(input: ReviewInput): ReviewItem[] {
 
 /** Everything left to look at, in the Review page's order. */
 export function reviewItems(input: ReviewInput): ReviewItem[] {
-    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
+    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...activitiesWithoutHrs(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
 }
 
 /** Whether nothing is left to answer: nothing still open or missing from the documents. */

@@ -1,23 +1,22 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
-import CardFrame from "../controls/CardFrame.tsx";
-import CardTitleRow from "../controls/CardTitleRow.tsx";
 import FoldHead from "../controls/FoldHead.tsx";
 import NumberCell from "../controls/NumberCell.tsx";
 import PressRow from "../controls/PressRow.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
 import { useAboveTip } from "../controls/Tooltip.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
-import DatesAway from "../interview/cards/DatesAway.tsx";
 import MilestoneRows from "../interview/cards/MilestoneRows.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
 import FoldArrow from "../interview/fields/FoldArrow.tsx";
+import InfoNote from "../interview/fields/InfoNote.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import TextLink from "../interview/fields/TextLink.tsx";
 import { openPlace } from "../interview/tiles/openPlace.ts";
 import { land } from "../interview/tiles/jumpTo.ts";
 import TaskbookSectionGrid from "./TaskbookSectionGrid.tsx";
+import TaskbookLeaveRows, { earlierYear } from "./TaskbookLeave.tsx";
 import { PALETTE } from "../../framework/engine/Palette.ts";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
@@ -26,7 +25,7 @@ import { hoursLeft, hrsFigure, hrsText, lowerSlot, placedHours, sectionBefore, s
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
 import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
 import type { DateAwayValue } from "../../framework/engine/capability/datesAway.ts";
-import type { TaskbookActivityPerson } from "../../services/TaskbookService.ts";
+import type { TaskbookActivityPerson, TaskbookLeave } from "../../services/TaskbookService.ts";
 
 const BUSINESS_SYSTEM = 3;
 
@@ -36,15 +35,6 @@ interface PlannerPerson extends TaskbookActivityPerson {
 }
 
 export const withHues = (people: readonly TaskbookActivityPerson[]): PlannerPerson[] => people.map((person, index) => ({ ...person, hue: PALETTE[index % PALETTE.length].hue }));
-
-/** A person's Leave, with the allowance the law gives staff ("12 of 28 days used"; the staff rights document, section 2). */
-interface PlannerLeave {
-    id: string;
-    name: string;
-    leave: DateAwayValue[];
-    /** Staff: the days the law gives a year and the days used this year; null for a founder. */
-    allowance: { days: number; used: number } | null;
-}
 
 function number(text: string | undefined): number {
     const value = Number.parseFloat(text ?? "");
@@ -329,11 +319,12 @@ function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
 }
 
 /**
- * THE ORGANISATION PLANNER (the Taskbook Plan v4, sections 2, 3 and 8): one card, the sections in their order (hidden when empty, folded at first, the list under
+ * THE ORGANISATION PLANNER (the Taskbook Plan v4, sections 2, 3 and 8): the Plan page itself (owner, 2026-12-20: "there is a plan card in a plan page, simplify
+ * it": no card of its own, under the Opening Hours), the sections in their order (hidden when empty, folded at first, the list under
  * the pointer), an activity a row ("Name: 2.40 Hrs" and a dot in each person's colour), opened into each person's rows; each later section's changes to earlier
  * work; Events & one-time's date; then Leave, the only thing created here.
  */
-export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, changes, blocks, leave, sessions, onSlots, onChanges, onLeave }: {
+export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, changes, blocks, typical, leave, sessions, onSlots, onChanges, onLeave }: {
     organizationId: string;
     sectionNumber: number;
     today: string;
@@ -346,7 +337,9 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     changes: readonly TaskbookChange[];
     /** The planner's blocks in the year ahead. */
     blocks: readonly (PlanBlock & { name: string; kind?: "activity" | "session" | "break" })[];
-    leave: readonly PlannerLeave[];
+    /** The typical plan's blocks: the grids of Daily to Annually (TYPICAL_YEAR). */
+    typical: readonly (PlanBlock & { name: string; kind?: "activity" | "session" | "break" })[];
+    leave: readonly TaskbookLeave[];
     /** The session Offerings' rows, shown in Weekly. */
     sessions: ReactNode;
     onSlots: (activityId: string, personId: string, slots: PlacementSlot[] | null) => void;
@@ -386,10 +379,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     const peopleOf = (activity: BusinessActivityValue) => people.filter(person => activity.performerIds.includes(person.id) && number(activity.hours?.[person.id]) > 0);
 
     return (
-        <CardFrame className="taskbook-card taskbook-planner" data-anchor="planner">
-            <CardTitleRow className="taskbook-card-title">
-                <h3 className="taskbook-card-name">Plan</h3>
-            </CardTitleRow>
+        <div className="taskbook-planner" data-anchor="planner">
             <div className="taskbook-rows">
                 {TASKBOOK_SECTIONS.map(section => {
                     const own = activities.filter(activity => sectionOf(activity) === section.id);
@@ -411,6 +401,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         today={today}
                                         date={date}
                                         blocks={blocks}
+                                        typical={typical}
                                         people={people}
                                         activities={activities}
                                         changes={changes}
@@ -439,6 +430,11 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                                 <PressRow className="taskbook-activity-row" pressed={rowOpen} onPress={() => flip(setOpenRows, key)} aria-label={(rowOpen ? "Close " : "Open ") + name}>
                                                     <FoldArrow open={rowOpen} label={name} onToggle={() => flip(setOpenRows, key)} />
                                                     <span className="taskbook-activity-name">{withHrs(name, cardHours(activity))}</span>
+                                                    {cardHours(activity) === 0 && !activity.production && (
+                                                        <span className="taskbook-head-info" onClick={(event) => event.stopPropagation()}>
+                                                            <InfoNote tone="warning" label={name} points={["No Hrs on its Activity card yet: it counts no time and cannot be arranged here. Type its Hrs on the card."]} />
+                                                        </span>
+                                                    )}
                                                     {crew.map(person => <span key={person.id} className="taskbook-person-dot" style={{ "--tint-hue": person.hue } as CSSProperties} title={person.name} aria-label={person.name} />)}
                                                 </PressRow>
                                                 {rowOpen && (
@@ -475,17 +471,16 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                 })}
                 {leave.length > 0 && (
                     <div className="taskbook-group" data-group="leave">
-                        <FoldHead open={openSections.has("leave")} label="Leave" name="Leave" count={leave.reduce((sum, person) => sum + person.leave.length, 0)} onToggle={() => flip(setOpenSections, "leave")} />
+                        <FoldHead open={openSections.has("leave")} label="Leave" name="Leave" count={leave.reduce((sum, person) => sum + person.leave.filter(row => !earlierYear(row, today)).length, 0)} onToggle={() => flip(setOpenSections, "leave")} />
                         {openSections.has("leave") && leave.map(person => (
                             <div className="taskbook-person-rows" key={person.id} style={{ "--tint-hue": people.find(entry => entry.id === person.id)?.hue ?? 0 } as CSSProperties} data-anchor={person.id}>
                                 <p className="taskbook-person-name">{person.name}</p>
-                                <DatesAway what={person.name} rows={person.leave} planned onChange={(rows) => onLeave(person.id, rows)} />
-                                {person.allowance && <p className="business-capability-total">{person.allowance.used + " of " + person.allowance.days + " days used this year"}</p>}
+                                <TaskbookLeaveRows person={person} today={today} onChange={(rows) => onLeave(person.id, rows)} />
                             </div>
                         ))}
                     </div>
                 )}
             </div>
-        </CardFrame>
+        </div>
     );
 }

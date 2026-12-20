@@ -112,7 +112,7 @@ export function keyDayOptions(openingHours: OpeningHoursValue | undefined): { id
 }
 
 /** A key day's words ("Second Wednesday", "Day 7"), whatever the Opening Hours. */
-function keyDayLabel(on: string): string {
+export function keyDayLabel(on: string): string {
     const nth = /^(1|2|3|4|last)-(mon|tue|wed|thu|fri|sat|sun)$/.exec(on);
     if (nth) {
         return ORDINALS.find(ordinal => ordinal.id === nth[1])!.word + " " + WEEKDAYS.find(day => day.id === nth[2])!.label;

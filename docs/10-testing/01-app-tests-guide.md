@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,747 tests in 273 files.**
+**2,749 tests in 273 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,117 | 116 |
+| [Screens](#screens-every-test) | 1,119 | 116 |
 | [Business rules](#business-rules-every-test) | 1,140 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-116 files, 1,117 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+116 files, 1,119 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1976,7 +1976,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (2 files, 16 tests)
+### src/components/workbook/ (2 files, 18 tests)
 
 #### FinancialDocuments.test.tsx (4)
 
@@ -1986,9 +1986,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
-#### Taskbook.test.tsx (12)
+#### Taskbook.test.tsx (14)
 
-- **the Taskbook** (12)
+- **the Taskbook** (14)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -2001,6 +2001,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps the example's edited records and writes the other days around them
   - shows the organisation on a linear timeline: a row a person, zoomed by Week, Month, Quarter or Year, moved by the arrows, any period by From and To
   - says where an activity's hours go in one line for its card
+  - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
+  - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
 
 ## Business rules: every test
 
