@@ -438,7 +438,7 @@ export default function GlobalSettings() {
                                             <td data-label="Start">{window[0] === "" ? "" : dayWords(window[0])}</td>
                                             <td data-label="End">{window[1] === "" ? "" : dayWords(window[1])}</td>
                                             <td className="settings-number-column" data-label={"Duration (" + row.unit + ")"}>
-                                                {row.field === "planning" ? <span>{opening === "" ? "" : monthsBetweenIso(planStartIso, opening)}</span> : <NumberCell
+                                                {row.field === "planning" ? <span className="settings-figure-square">{opening === "" ? "" : monthsBetweenIso(planStartIso, opening)}</span> : <NumberCell
                                                     className="settings-number"
                                                     limits={{ max: row.max, decimals: 0, unit: row.unit }}
                                                     aria-label={row.label + " duration (" + row.unit + ")"}

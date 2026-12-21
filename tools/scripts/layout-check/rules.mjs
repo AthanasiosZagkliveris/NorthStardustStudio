@@ -439,6 +439,8 @@ export const RULES = [
     { id: "settings-no-table-reset", rule: "no table-wide Reset in a Settings table", doc: "Design 2 s4, \"Settings' row Resets (round 22)\"", sizes: ["phone", "laptop"], on: "place", by: acts.settingsSheet },
     { id: "settings-row-reset-gap", rule: "a row's Reset stands 6px after its name and its \"i\"", doc: "Design 2 s4, \"Settings' row Resets (round 22)\"", sizes: ["phone", "laptop"], on: "place", by: acts.settingsSheet },
 
+    { id: "settings-last-row-no-line", rule: "a Settings section's last row has no line under it", doc: "Design 2 s4, \"Settings as one sheet (round 20)\" (owner, 2026-12-21)", sizes: ["phone", "sideways", "tablet", "laptop"], on: "place", by: acts.settingsSheet },
+    { id: "settings-rows-one-height", rule: "every one-line Settings row is one height", doc: "Design 2 s4, \"Settings as one sheet (round 20)\" (owner, 2026-12-21)", sizes: ["sideways", "tablet", "laptop"], on: "place", by: acts.settingsSheet },
     { id: "settings-one-set-of-columns", rule: "Settings' tables share one set of columns", doc: "Design 2 s4, \"Settings' columns (round 19)\"", sizes: ["laptop"], on: "place", by: acts.settingsSheet },
     { id: "settings-cell-12-in", rule: "a Settings cell's content stands 12px in from its column's edge", doc: "Design 2 s4, \"Settings' columns (round 19)\"", sizes: ["laptop"], on: "place", by: acts.settingsSheet },
 
