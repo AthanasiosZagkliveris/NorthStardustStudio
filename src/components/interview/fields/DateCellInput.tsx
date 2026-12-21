@@ -1,6 +1,6 @@
 import DayButton from "../../controls/DayButton.tsx";
 import { QuietInput } from "../../controls/useQuietInput.tsx";
-import { useEffect, useRef, useState } from "react";
+import { KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { DatePopupHead, useDatePopup } from "./DatePopup.tsx";
 import { DateFormat, PreferencesService, type WeekStart } from "../../../services/PreferencesService.ts";
@@ -103,6 +103,67 @@ function displayToIso(display: string, format: DateFormat): string | null {
 
 }
 
+/**
+ * THE SLASHES OF A DATE CELL ARE FIXED (owner, 2026-12-21: "the / in the calendar date cells should not be able to be deleted"),
+ * as in the browser's own date box, MUI X's DateField and React Aria's DateField, where the separators are part of the cell and
+ * only the figures are typed. What is typed is written again as day, month and year (or month, day and year), two, two and four
+ * figures: a slash follows as soon as a part is full; a slash typed after one figure pads it ("1/" gives "01/"); any other
+ * letter is left out. A pasted "1-2-2027" or "01.02.2027" comes in the same way. Without `pad` (a figure typed over a part,
+ * a figure taken out) a short part stays short until the cell is left ("05/1/2027" takes a "2" to "05/12/2027").
+ */
+export function maskDateText(raw: string, pad = true): string {
+
+    const parts = ["", "", ""];
+    const most = [2, 2, 4];
+    let index = 0;
+
+    for (const letter of raw) {
+
+        if (/\d/.test(letter)) {
+
+            if (parts[index].length === most[index] && index < 2) {
+                index += 1;
+            }
+
+            if (parts[index].length < most[index]) {
+                parts[index] += letter;
+            }
+
+            if (parts[index].length === most[index] && index < 2) {
+                index += 1;
+            }
+
+        } else if (/[/.\-\s]/.test(letter) && index < 2 && parts[index].length > 0) {
+
+            if (pad) {
+                parts[index] = parts[index].padStart(2, "0");
+            }
+
+            index += 1;
+
+        }
+
+    }
+
+    let text = parts[0];
+
+    if (index >= 1) {
+        text += "/" + parts[1];
+    }
+
+    if (index >= 2) {
+        text += "/" + parts[2];
+    }
+
+    return text;
+
+}
+
+/** A slash typed, or a date pasted or dropped in, pads a one-figure part; a figure typed or taken out does not. */
+function padsPart(input: InputEvent): boolean {
+    return input.inputType === "insertFromPaste" || input.inputType === "insertFromDrop" || /[/.\-\s]/.test(input.data ?? "");
+}
+
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 /** The week's day names from the first day the person chose (Research 21, C1). */
 export const weekdaysFrom = (start: WeekStart) => start === "sunday" ? ["Su", ...WEEKDAYS.slice(0, 6)] : WEEKDAYS;
@@ -145,6 +206,59 @@ export default function DateCellInput({
     const [shown, setShown] = useState<{ year: number; month: number }>(() => monthOf(value));
 
     const cellRef = useRef<HTMLDivElement | null>(null);
+    const inputRef = useRef<HTMLInputElement | null>(null);
+
+    // Where the caret goes once the written-again text is in the box.
+    const caret = useRef<number | null>(null);
+
+    useLayoutEffect(() => {
+
+        if (caret.current !== null && inputRef.current && document.activeElement === inputRef.current) {
+            inputRef.current.setSelectionRange(caret.current, caret.current);
+        }
+
+        caret.current = null;
+
+    }, [text]);
+
+    /** Writes what is in the box again with its fixed slashes. */
+    function type(raw: string, at: number, pad = false) {
+
+        const masked = maskDateText(raw, pad);
+
+        // (The caret stands where what stood before it ends once written again: "1/" gives "01/", the caret after the slash.)
+        caret.current = Math.min(maskDateText(raw.slice(0, at), pad).length, masked.length);
+        setText(masked);
+
+        // (The same text: React writes nothing, so the box is set back here.)
+        if (masked === text && inputRef.current) {
+            inputRef.current.value = masked;
+            inputRef.current.setSelectionRange(caret.current, caret.current);
+        }
+
+    }
+
+    /** Backspace just after a slash takes the figure before it; Delete just before a slash takes the figure after it. The slash stays. */
+    function keyDown(event: KeyboardEvent<HTMLInputElement>) {
+
+        const box = event.currentTarget;
+        const start = box.selectionStart ?? 0;
+
+        if (start !== (box.selectionEnd ?? 0)) {
+            return;
+        }
+
+        if (event.key === "Backspace" && start > 0 && text[start - 1] === "/") {
+            event.preventDefault();
+            // (At the end the slash goes with the figure; "17/12/" gives "17/1".)
+            const rest = text.slice(start);
+            type(text.slice(0, start - 2) + (rest ? "/" + rest : ""), Math.max(0, start - 2));
+        } else if (event.key === "Delete" && text[start] === "/") {
+            event.preventDefault();
+            type(text.slice(0, start + 1) + text.slice(start + 2), start + 1);
+        }
+
+    }
 
     const { open, close, toggle: togglePopup, containerRef, panelRef, panelStyle } = useDatePopup(cellRef);
 
@@ -265,11 +379,17 @@ export default function DateCellInput({
 
                     placeholder={format === "US" ? "MM/DD/YYYY" : "DD/MM/YYYY"}
 
+                    maxLength={10}
+
                     disabled={disabled}
+
+                    ref={inputRef}
 
                     value={text}
 
-                    onChange={(event) => setText(event.target.value)}
+                    onChange={(event) => type(event.target.value, event.target.selectionStart ?? event.target.value.length, padsPart(event.nativeEvent as InputEvent))}
+
+                    onKeyDown={keyDown}
 
                     onBlur={commit}
 
