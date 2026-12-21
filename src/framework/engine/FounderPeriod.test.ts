@@ -311,6 +311,11 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-21, planning examples (owner, 08:30 UTC: "Add a daily activity in the examples"): Customer communication is Daily in both (Lumen half an hour
     each open day, Monday to Saturday; Quillfield a quarter of an hour each working day). Only the plan's words and one figure of the weekly fixture moved (34 -> 35);
     the forecast's hash and every amount stayed. WRITE_GOLDEN=all: written again.
+    2026-12-21, Lumen's studio taken a month before the opening (owner, 11:50 UTC+2: "the rent contract and payment started and signed a month before the
+    opening"): the lease and its first rent on 1 Mar 2025, the fit-out on 3 Mar, the looms, warping mill, shuttles and the first 9 kg of yarn (with 12 labels
+    and boxes) on 10 Mar, "Weave the first throws" 10-31 Mar and "Weaving on the looms" from 1 Apr. The looms are bought in March, the rent of March is a
+    pre-operating cost, the yarn is opening stock -- bought as the card's price times its Qty (9 kg at £85, £765; it read 9 throws' worth, £573.75) --, so the
+    opening stock is £797.40; the Establishment need £6,128 -> £11,947, the funding need £28,952 -> £31,990. WRITE_GOLDEN=all: written again.
     2026-12-21, an event over several days (owner, 10:13 UTC: "Events could be more that one day"): Lumen's "Run the Handmade Chelsea stand", 5 and
     6 November 2027 (Oliver 8 Hrs, Maya 5). Only the founders' Responsibilities, the plan's and export's words and two counts of the weekly fixture
     moved (36 -> 37, 35 -> 37); the forecast's hash and every amount stayed. WRITE_GOLDEN=all: written again.

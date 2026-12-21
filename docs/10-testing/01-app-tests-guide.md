@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,756 tests in 274 files.**
+**2,757 tests in 274 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,126 | 117 |
-| [Business rules](#business-rules-every-test) | 1,140 | 101 |
+| [Business rules](#business-rules-every-test) | 1,141 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2017,9 +2017,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-101 files, 1,140 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+101 files, 1,141 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 511 tests)
+### src/framework/engine/ (44 files, 512 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2248,7 +2248,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - without a minimum the cost follows the units sold
   - buys the minimum when a purchase is needed, carries the excess, and buys nothing while stock covers the demand
 
-#### CostNature.test.ts (19)
+#### CostNature.test.ts (20)
 
 - **rule C1: a card split around the Opening Date** (4)
   - rent of 1,500 from 3 months before the opening is 4,500 of Pre-Operating Expense, then OpEx
@@ -2273,8 +2273,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - an Offering card with a Per unit or Per project driver, or in Materials, Delivery Team, Delivery Running Costs or Site Hire, is COGS
   - a recurring fixed cost is OpEx, in Infrastructure and in the Offering
   - an Infrastructure card with a Per unit driver is OpEx (C15)
-- **rule C14: opening stock** (1)
+- **rule C14: opening stock** (2)
   - a Materials & Stock card dated before the opening is a separate cash line outside the budget
+  - a card priced per unit is bought as its price times its Qty, also where each sale uses part of it (DV17): 9 kg at £85 a kg is £765, 12 boxes at £2.20 are £26.40
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
@@ -2879,7 +2880,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £307 before, £6,128 with the costs at the opening)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,582 before, £11,947 with the costs at the opening)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
