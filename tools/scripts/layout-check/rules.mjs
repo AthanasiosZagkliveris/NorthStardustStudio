@@ -58,6 +58,8 @@ const TINTS = "Design 2 s8, \"Every tint has a reason\"";
 const LAPTOP_ROUND = "Design 2 s4, \"A Capability's Systems on a laptop\"; owner 2026-12-03 laptop round";
 const FRAME = "Design 2 s3, \"The card frame\"; owner 2026-12-07 (\"Should not all the cards ... have specific (12px, etc) margins?\")";
 const PHONE_RAIL = "Design 2 s4, \"The phone rail\"";
+const CORNERS = "Design 2 s3, \"The card frame\" (round corners: nothing shows past them)";
+const CORNER_SIZES = ["phone", "sideways", "tablet", "laptop", "window-2560x1440"];
 const SIDEWAYS = "Design 2 s4, \"A phone in landscape\" (Records 2 s5.14)";
 
 export const RULES = [
@@ -391,6 +393,11 @@ export const RULES = [
     { id: "system-symbol", rule: "a grown System's symbol on its drawn size, the tiles one size and level, the title's help an \"i\"", doc: "Design 2 s4, \"A System's symbol on a laptop's grown tiles\"", sizes: LAPTOPS, on: "place", by: acts.foundationSystems },
     { id: "workbook-back", rule: "the page's Back arrow starts on the logo's left edge", doc: LAPTOP_ROUND + " (item 1, the Workbook)", sizes: LAPTOPS, on: "place", by: acts.workbookBand, same: "back-under-logo" },
     { id: "workbook-top-band", rule: "a card has its top title band", doc: LAPTOP_ROUND + " (item 2, the Workbook)", sizes: LAPTOPS, on: "place", by: acts.workbookBand, same: "card-top-band" },
+    // (No colour past a round corner (owner, 2026-12-21, the Handbook's App Guide band: "Check for colour leaking"): every round box on every page, in every
+    // layer and in the places outside the System pages.)
+    { id: "corner-leak-page", parts: "shared", rule: "no colour shows past a round corner", doc: CORNERS, sizes: CORNER_SIZES, on: "page", by: measures.measureCornerLeak },
+    { id: "corner-leak-layer", parts: "shared", rule: "no colour shows past a round corner", doc: CORNERS, sizes: CORNER_SIZES, on: "layer", by: measures.measureCornerLeak },
+    { id: "corner-leak-places", parts: "shared", rule: "no colour shows past a round corner", doc: CORNERS, sizes: CORNER_SIZES, on: "place", by: acts.cornerLeakPlaces },
     { id: "band-heights", rule: "the Workbook's and Handbook's title bands are one height", doc: "Design 2 s4, \"The Workbook and the Handbook\"; owner 2026-12-03", sizes: LAPTOPS, on: "place", by: acts.bandHeights },
     { id: "settings-cell-width-step", rule: "a number cell is one of the width steps or fills its column", doc: "Design 2 s4, the width steps (Design 7, VAR019); owner 2026-12-08, the Settings cells", sizes: ["phone", "sideways", "laptop", "tablet"], on: "place", by: acts.settingsCells },
     { id: "settings-values-one-column", rule: "every value of Settings starts on the one control column", doc: "Design 2 s14, \"Settings\" (owner, 2026-12-13: \"fix the columns layout and cells alignment\"; 2026-12-02: \"Why 2 columns?\")", sizes: ["phone", "phone-narrow"], on: "place", by: acts.settingsValuesOneColumn },

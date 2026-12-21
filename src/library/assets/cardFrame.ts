@@ -3,12 +3,13 @@ import type { AssetContract } from "../contract.ts";
 /**
  * The card frame (CardFrame.tsx, card-frame.css; Design 2 s3, "The card frame"; owner, 2026-12-07 09:45 UTC+2: "Should not all the cards, automatically (as part
  * of the design/modular system) have specific (12px, etc) margins?"): the one box every card stands in. Data only; the layout walk's rows card-frame-owner,
- * card-frame-room, card-frame-x and card-frame-band measure every card of every layer against it.
+ * card-frame-room, card-frame-x and card-frame-band measure every card of every layer against it; corner-leak-page, corner-leak-layer and corner-leak-places
+ * read its round corners (owner, 2026-12-21: "Check for colour leaking").
  */
 export const cardFrame: AssetContract = {
     name: "Card frame",
     kind: "card",
-    summary: "The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.",
+    summary: "The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. A band that meets its edge, at its top or its foot, is rounded as the frame is, inside its 1px edge, so no colour shows past its round corners. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.",
     component: "src/components/controls/CardFrame.tsx",
     stylesheet: "src/styles/cards/card-frame.css",
     alsoStylesheets: ["src/styles/cards/title-band.css", "src/styles/cards/card-title-row.css"],
@@ -24,7 +25,7 @@ export const cardFrame: AssetContract = {
         { id: "activity", context: ".business-capability-activity", note: "an Activity's card on Infrastructure & Capability" },
         { id: "calendar-entry", context: ".org-calendar-task.org-calendar-task-open", note: "an open Calendar entry: its CardTitleRow on the frame's band in its colour" }
     ],
-    tokens: ["--card-padding", "--card-frame-band", "--capability-color", "--line-primary", "--tint-step-title"],
+    tokens: ["--card-padding", "--card-frame-band", "--radius-lg", "--capability-color", "--line-primary", "--tint-step-title"],
     geometry: {
         /** The room inside the frame's edge on every side (--card-padding). */
         room: 12,

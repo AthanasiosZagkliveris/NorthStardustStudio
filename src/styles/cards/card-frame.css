@@ -32,3 +32,38 @@
     background-color:var(--card-frame-band, color-mix(in srgb, var(--capability-color, var(--line-primary)) var(--tint-step-title), transparent));
 
 }
+
+/* NO COLOUR PAST THE FRAME'S ROUND CORNERS (owner, 2026-12-21, the Handbook's App Guide band: "Check for colour leaking"; Design 2 s3, "The card frame"): a
+   band that meets the frame's edge -- the title band at its top, a Notes or section band at its foot -- is rounded as the frame is, inside its 1px edge, so
+   its square corner never shows past the frame's curve. Where the frame has round corners: not on a phone, where a card has no frame (Design 2 s4). Layout
+   walk rows corner-leak-page, corner-leak-layer and corner-leak-places. */
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    [data-card-frame]{
+
+        --frame-inner-corner:calc(var(--radius-lg) - 1px);
+
+    }
+
+    [data-card-frame] > :is(.strategy-box-head, .fold-card-head, .card-x-row):first-child,
+    [data-card-frame] > .business-capability-frozen:first-child > .strategy-box-head:first-child{
+
+        border-top-left-radius:var(--frame-inner-corner);
+        border-top-right-radius:var(--frame-inner-corner);
+
+    }
+
+    /* (The foot band: the last thing in the frame, however deep it is held -- a Notes band in its field and grid, in a Segment box, or a Brand card's last
+       field in its list.) */
+    [data-card-frame] > :is(.legal-entity-org-section, .business-foundation-field):last-child,
+    [data-card-frame] > :last-child > :is(.legal-entity-org-section, .business-foundation-field):last-child,
+    [data-card-frame] > :last-child > :last-child > :is(.legal-entity-org-section, .business-foundation-field):last-child,
+    [data-card-frame] > :last-child > :last-child > :last-child > :is(.legal-entity-org-section, .business-foundation-field):last-child,
+    [data-card-frame] > :last-child > :last-child > :last-child > :last-child > :is(.legal-entity-org-section, .business-foundation-field):last-child{
+
+        border-bottom-left-radius:var(--frame-inner-corner);
+        border-bottom-right-radius:var(--frame-inner-corner);
+
+    }
+
+}
