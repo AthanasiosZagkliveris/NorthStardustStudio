@@ -546,7 +546,8 @@ export async function settingsStages(page, ctx) {
         const out = [];
         for (const row of document.querySelectorAll(".settings-stages-table tbody tr")) {
             const starts = [...row.querySelectorAll("td[data-label]")].map(cell => {
-                const box = cell.querySelector("input");
+                // (Planning's months stand in a square box's place, so its place counts as the box: owner, 2026-12-21.)
+                const box = cell.querySelector("input, .settings-figure-square");
                 if (box) {
                     return Math.round(box.getBoundingClientRect().left);
                 }
@@ -626,6 +627,26 @@ export async function settingsSheet(page, ctx) {
                 if (gap < 5 || gap > 7) {
                     out.push({ rule: "a row's Reset stands 6px after its name and its \"i\"", detail: (button.getAttribute("aria-label") ?? "").slice(0, 40) + ": " + gap + "px" });
                 }
+            }
+        }
+        // (Owner, 2026-12-21: "No need to have a dividing line at the last row of each section. Check the alignment of the rows.": the sheet's line only
+        // between two rows; a setting's row as tall as a table's row beside it, a value with no box standing on a box's line.)
+        const lineUnder = node => [node, ...(node.cells ?? [])].some(part => parseFloat(getComputedStyle(part).borderBottomWidth) > 0);
+        for (const section of [...document.querySelectorAll(".settings-page .settings-section")].filter(node => node.getClientRects().length)) {
+            const rows = [...section.querySelectorAll(":scope > .settings-field, :scope > .settings-table-wrap > .settings-table > :is(thead, tbody) > tr")].filter(node => node.getClientRects().length);
+            const last = rows.at(-1);
+            if (last && lineUnder(last)) {
+                out.push({ rule: "a Settings section's last row has no line under it", detail: (section.querySelector(".review-group-title")?.textContent ?? "").trim().slice(0, 30) });
+            }
+        }
+        if (!matchMedia("(max-width: 600px) and (orientation: portrait)").matches) {
+            const oneLine = [...document.querySelectorAll(".settings-page .settings-section > .settings-field, .settings-page .settings-stages-table tbody tr")]
+                .filter(node => node.getClientRects().length && Math.round((node.querySelector(".settings-label, th")?.getBoundingClientRect().height ?? 0)) <= 28)
+                // (A setting with a note under it -- where its value is set -- is two lines tall on purpose.)
+                .filter(node => !(node.querySelector(".settings-hint")?.textContent ?? "").trim());
+            const heights = [...new Set(oneLine.map(node => Math.round(node.getBoundingClientRect().height - (lineUnder(node) ? 1 : 0))))];
+            if (heights.length > 1) {
+                out.push({ rule: "every one-line Settings row is one height", detail: heights.join(", ") + "px" });
             }
         }
         // (Round 19, a window wider than 900px: one set of columns for every table -- the labels' column one width, the columns after it one width, the

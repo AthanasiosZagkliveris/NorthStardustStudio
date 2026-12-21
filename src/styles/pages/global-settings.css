@@ -1649,3 +1649,86 @@
     }
 
 }
+
+/* (THE LAST ROW OF A SECTION HAS NO LINE, EVERY ROW ONE HEIGHT (owner, 2026-12-21, Settings: "No need to have a dividing line at the last row of each section.
+   Check the alignment of the rows."; Design 2 s4, "Settings as one sheet (round 20)"): the sheet's line stands only BETWEEN two rows, the section's last row
+   (a setting or a table's last row) ends on the page's 24px to the next band, on every screen; a setting with nothing written under it keeps no empty second
+   line (its row was 8px taller than a table's); a value without a box (the Plan Start, the Opening Date, Planning's months) stands on a box's line, so every
+   row is as tall as a row with a box, and Planning's months sit in a square box's place, its figure and unit level with the boxes' under it.
+   Check `settings-last-row-no-line`, `settings-rows-one-height`.) */
+@layer screen {
+
+    .settings-page .settings-section > .settings-field:last-child,
+    .settings-page .settings-section > .settings-table-wrap:last-child > .settings-table > tbody > tr:last-child,
+    .settings-page .settings-section > .settings-table-wrap:last-child > .settings-table > tbody > tr:last-child > :is(th, td),
+    .settings-page .settings-section > .settings-table-wrap:last-child > .settings-table:not(:has(> tbody > tr)) > thead > tr,
+    .settings-page .settings-section > .settings-table-wrap:last-child > .settings-table:not(:has(> tbody > tr)) > thead > tr > th {
+
+        border-bottom: 0;
+
+    }
+
+    .settings-page .settings-hint:empty {
+
+        display: none;
+
+    }
+
+    .settings-page .settings-field .settings-control {
+
+        min-height: var(--card-cell-height);
+
+    }
+
+    /* (An app fee's name is a row's name: it starts on the labels' line, as Planning or Plan Start, not 4px in as a box's text.) */
+    .settings-page .settings-fee-name {
+
+        padding-inline: 0;
+
+    }
+
+    .settings-page .settings-figure-square {
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--control-square);
+        min-height: var(--card-cell-height);
+
+        vertical-align: middle;
+
+    }
+
+    /* (A stage's figure and its unit on one line on every screen with the unit beside it -- a tablet and a phone on its side too, where the unit
+       wrapped under its box -- so the units stand level down the column.) */
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .settings-page .settings-stages-table td:has(> .settings-unit) {
+
+            white-space: nowrap;
+
+        }
+
+        .settings-page .settings-stages-table td:has(> .settings-unit) > * {
+
+            display: inline-block;
+            vertical-align: middle;
+
+        }
+
+        .settings-page .settings-stages-table td > .settings-unit {
+
+            min-width: 0;
+            margin-left: var(--gap-8);
+
+        }
+
+        .settings-page .settings-stages-table td:has(> .settings-unit) > .settings-figure-square {
+
+            display: inline-flex;
+
+        }
+
+    }
+
+}
