@@ -4237,7 +4237,7 @@
                   "id": "activity-n4e1w7zo",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Newsletter, Direct Email, Zoom, Client Portal, Customer Referral, Email Attachment, Contact Page and Demo. The monthly newsletter, first issue in February 2027 (6 hours), and client email (2).",
+                  "description": "Newsletter, Direct Email, Zoom, Client Portal, Customer Referral, Email Attachment, Contact Page and Demo. First thing each working day, a quarter of an hour: client email and portal messages, and from February 2027 a few lines a day towards the monthly newsletter.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4251,7 +4251,7 @@
                   "type": "",
                   "madeBy": "",
                   "timing": "routine",
-                  "frequency": "monthly",
+                  "frequency": "daily",
                   "startDate": "2027-02-01",
                   "endDate": "",
                   "startsOn": "opening",
@@ -4269,15 +4269,14 @@
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-q7m2x4ke": "6"
+                    "founder-q7m2x4ke": "0.25"
                   },
                   "placements": {
                     "founder-q7m2x4ke": {
                       "slots": [
                         {
                           "id": "slot-qf-comms-1",
-                          "on": "3-tue",
-                          "hours": "6",
+                          "hours": "0.25",
                           "times": "1",
                           "start": ""
                         }
@@ -4695,8 +4694,18 @@
                   "to": ""
                 }
               },
-              "special": [],
-              "openOnHolidays": false
+              "special": [
+                {
+                  "id": "special-qf-thanksgiving-fri",
+                  "name": "Day after Thanksgiving",
+                  "date": "2027-11-26",
+                  "closed": true,
+                  "from": "",
+                  "to": ""
+                }
+              ],
+              "openOnHolidays": false,
+              "holidays": {}
             },
             "usualStarts": {
               "founder-q7m2x4ke": "09:00"

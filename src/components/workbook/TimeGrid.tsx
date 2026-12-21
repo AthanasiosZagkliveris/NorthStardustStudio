@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import CellRemoveButton from "../controls/CellRemoveButton.tsx";
+import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
 import { usePhoneLayer } from "../../hooks/useVerticalLayout.ts";
 
@@ -68,6 +69,20 @@ const SLOP = 8;
 /** A block's heights for two lines of caption text and for one (the captions' line, 12 to 14px, and the block's 2px room). */
 const TWO_LINES = 36;
 const ONE_LINE = 18;
+/**
+ * THE GRID'S SIZE (owner, 2026-12-21: "The time grids look very stretched; check how other timegrids look like, also, create a control to arrange it"): an
+ * hour's height. Medium is the calendars' own (Google Calendar's week view, 48px an hour); Small keeps two lines of captions (36px), Large a third more
+ * (64px); Fit shares the window's height, as before.
+ */
+export const TIME_GRID_SIZES = [
+    { id: "small", label: "Small", hour: TWO_LINES },
+    { id: "medium", label: "Medium", hour: 48 },
+    { id: "large", label: "Large", hour: 64 },
+    { id: "fit", label: "Fit to the screen", hour: 0 }
+] as const;
+
+export type TimeGridSize = typeof TIME_GRID_SIZES[number]["id"];
+
 /** A drag this near the window's edge scrolls it. */
 const EDGE = 48;
 /** The common gap (12px, Layout rules s3): the room kept over and under the grid when it is fitted to the window. */
@@ -105,7 +120,7 @@ interface Drag {
     across: boolean;
 }
 
-export default function TimeGrid({ label, columns, lanes, blocks, from, to, tools, lines, away, onMove, onResize, onRemove, onOpen }: {
+export default function TimeGrid({ label, columns, lanes, blocks, from, to, tools, lines, away, size = "medium", onSize, onMove, onResize, onRemove, onOpen }: {
     /** The grid's name for a screen reader ("Weekly, 4 to 10 January"). */
     label: string;
     columns: readonly TimeGridColumn[];
@@ -120,6 +135,9 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, tool
     lines?: readonly string[];
     /** The person and day pairs on leave ("column|lane"): the lane shaded. */
     away?: ReadonlySet<string>;
+    /** An hour's height (`TIME_GRID_SIZES`), chosen by the Size picker over the grid where `onSize` is given. */
+    size?: TimeGridSize;
+    onSize?: (size: TimeGridSize) => void;
     onMove?: (key: string, column: string, start: number) => void;
     onResize?: (key: string, hours: number) => void;
     onRemove?: (key: string) => void;
@@ -137,12 +155,16 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, tool
     const bodies = useRef(new Map<string, HTMLDivElement>());
     const root = useRef<HTMLDivElement | null>(null);
     const table = useRef<HTMLDivElement | null>(null);
-    const [hour, setHour] = useState(TWO_LINES);
+    const [fitted, setFitted] = useState(TWO_LINES);
     const shown = phone && columns.length > 1 ? [columns[Math.min(day, columns.length - 1)]] : columns;
     const span = Math.max(1, (to - from) / 60);
+    const hour = size === "fit" ? fitted : TIME_GRID_SIZES.find(entry => entry.id === size)?.hour ?? 48;
 
-    // (The hours share the window's height under the app header and the grid's own heads: the grid is seen whole, never scrolled.)
+    // (Fit to the screen: the hours share the window's height under the app header and the grid's own heads, so the grid is seen whole.)
     useLayoutEffect(() => {
+        if (size !== "fit") {
+            return;
+        }
         const fit = () => {
             const element = table.current;
             if (!element) {
@@ -158,12 +180,12 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, tool
             const heads = body ? body.getBoundingClientRect().top - element.getBoundingClientRect().top : 0;
             const room = Math.min(seen, window.innerHeight - header) - heads - GAP * 2;
             const next = Math.max(TWO_LINES, Math.floor(room / span));
-            setHour(current => current === next ? current : next);
+            setFitted(current => current === next ? current : next);
         };
         fit();
         window.addEventListener("resize", fit);
         return () => window.removeEventListener("resize", fit);
-    }, [span, shown.length, blocks.length]);
+    }, [size, span, shown.length, blocks.length]);
 
     // (A held finger: once a block is picked up, the page must not scroll under it; touchmove is the only event whose default stops that.)
     useEffect(() => {
@@ -372,6 +394,10 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, tool
         <div className="time-grid" ref={root} aria-label={label} role="group">
             <div className="time-grid-tools">
                 {tools}
+                {onSize && (
+                    <OptionPicker label={label + " size"} hug keepWidth options={TIME_GRID_SIZES.map(entry => entry.label)} value={TIME_GRID_SIZES.find(entry => entry.id === size)?.label ?? "Medium"}
+                        onChange={(next) => { const found = TIME_GRID_SIZES.find(entry => entry.label === next); if (found) onSize(found.id); }} />
+                )}
                 {phone && columns.length > 1 && (
                     <span className="org-calendar-month-nav time-grid-day-nav">
                         <NavArrow className="page-arrow org-calendar-month-arrow" direction="previous" label="Previous day" disabled={day <= 0} onClick={() => setDay(current => Math.max(0, current - 1))} />
@@ -423,6 +449,29 @@ export default function TimeGrid({ label, columns, lanes, blocks, from, to, tool
                 </div>
             </div>
             {lines?.map(line => <p className="business-capability-total" key={line}>{line}</p>)}
+            <TimeGridLegend lanes={lanes} blocks={blocks} columns={shown} away={away} from={from} to={to} />
         </div>
+    );
+}
+
+/**
+ * THE GRID'S LEGEND (owner, 2026-12-21: "Place legends in the time grids"): each person's colour and initials, then what the grid shows of the rest, each with
+ * a sample drawn by the grid's own classes: work from an earlier section (faded), a break, work outside the opening hours or past Working Hours (ringed red),
+ * closed hours, leave. Only what the grid holds is named.
+ */
+function TimeGridLegend({ lanes, blocks, columns, away, from, to }: { lanes: readonly TimeGridLane[]; blocks: readonly TimeGridBlock[]; columns: readonly TimeGridColumn[]; away?: ReadonlySet<string>; from: number; to: number }) {
+    const hue = lanes[0]?.hue ?? 0;
+    const items: { key: string; words: string; sample: ReactNode }[] = [
+        ...lanes.map(lane => ({ key: "lane:" + lane.id, words: lane.initials + ": " + lane.name, sample: <span className="time-grid-block time-grid-legend-sample" style={{ "--tint-hue": lane.hue } as CSSProperties} /> })),
+        ...(blocks.some(block => block.faded) ? [{ key: "faded", words: "From an earlier section", sample: <span className="time-grid-block time-grid-legend-sample" data-faded="true" style={{ "--tint-hue": hue } as CSSProperties} /> }] : []),
+        ...(blocks.some(block => block.isBreak) ? [{ key: "break", words: "Break", sample: <span className="time-grid-block time-grid-legend-sample" data-break="true" /> }] : []),
+        ...(blocks.some(block => block.flag) ? [{ key: "flag", words: "Outside the opening hours, extra hours or a busy Unit", sample: <span className="time-grid-block time-grid-legend-sample" data-flag="outside" style={{ "--tint-hue": hue } as CSSProperties} /> }] : []),
+        ...(columns.some(column => !column.open || column.open.from > from || column.open.to < to) ? [{ key: "shut", words: "Closed", sample: <span className="time-grid-legend-sample time-grid-legend-shut" /> }] : []),
+        ...(away && away.size > 0 ? [{ key: "away", words: "Leave", sample: <span className="time-grid-legend-sample time-grid-legend-away" /> }] : [])
+    ];
+    return (
+        <ul className="time-grid-legend" aria-label="Legend">
+            {items.map(item => <li key={item.key}>{item.sample}<span>{item.words}</span></li>)}
+        </ul>
     );
 }

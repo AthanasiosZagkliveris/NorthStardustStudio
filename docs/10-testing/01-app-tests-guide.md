@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,755 tests in 274 files.**
+**2,763 tests in 275 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,125 | 117 |
-| [Business rules](#business-rules-every-test) | 1,140 | 101 |
+| [Screens](#screens-every-test) | 1,132 | 118 |
+| [Business rules](#business-rules-every-test) | 1,141 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-117 files, 1,125 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+118 files, 1,132 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1276,7 +1276,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (14 files, 74 tests)
+### src/components/interview/fields/ (15 files, 76 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1398,6 +1398,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the page arrows** (2)
   - are named Previous page and Next page, drawn with their character as the fallback
   - let ← and → turn the page only where nothing else uses the arrows
+
+#### PeriodCell.test.tsx (2)
+
+- **the period cell (owner, 2026-12-21: "a single field, similar to the booking apps")** (2)
+  - writes a period in few words
+  - books the days with two presses: the first day, then the last, in either order
 
 #### textLinks.test.ts (2)
 
@@ -1986,7 +1992,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (2 files, 18 tests)
+### src/components/workbook/ (2 files, 23 tests)
 
 #### FinancialDocuments.test.tsx (4)
 
@@ -1996,9 +2002,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
-#### Taskbook.test.tsx (14)
+#### Taskbook.test.tsx (19)
 
-- **the Taskbook** (14)
+- **the Taskbook** (19)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -2013,12 +2019,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says where an activity's hours go in one line for its card
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
+  - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
+  - opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs
+  - keeps partners and suppliers out of the Taskbook: their card holds their Hrs and cost (owner, 2026-12-21)
+  - lists each public holiday with its date, closed and without hours until ticked, then open with the usual hours
+  - shows Events & one-time over the days booked, an event of several days a column a day (owner, 2026-12-21: "Events could be more that one day")
 
 ## Business rules: every test
 
-101 files, 1,140 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+101 files, 1,141 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 511 tests)
+### src/framework/engine/ (44 files, 512 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2247,7 +2258,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - without a minimum the cost follows the units sold
   - buys the minimum when a purchase is needed, carries the excess, and buys nothing while stock covers the demand
 
-#### CostNature.test.ts (19)
+#### CostNature.test.ts (20)
 
 - **rule C1: a card split around the Opening Date** (4)
   - rent of 1,500 from 3 months before the opening is 4,500 of Pre-Operating Expense, then OpEx
@@ -2272,8 +2283,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - an Offering card with a Per unit or Per project driver, or in Materials, Delivery Team, Delivery Running Costs or Site Hire, is COGS
   - a recurring fixed cost is OpEx, in Infrastructure and in the Offering
   - an Infrastructure card with a Per unit driver is OpEx (C15)
-- **rule C14: opening stock** (1)
+- **rule C14: opening stock** (2)
   - a Materials & Stock card dated before the opening is a separate cash line outside the budget
+  - a card priced per unit is bought as its price times its Qty, also where each sale uses part of it (DV17): 9 kg at £85 a kg is £765, 12 boxes at £2.20 are £26.40
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
@@ -2878,7 +2890,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £307 before, £6,128 with the costs at the opening)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,582 before, £11,947 with the costs at the opening)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3673,7 +3685,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - costs nothing with no staff and no added Hrs (both examples)
   - pays a staff week's hours past the card's Working Hours at the hourly pay
   - adds nothing for a week within the card's Working Hours
-  - pays a supplier by the hour for the Hrs a change adds, and a partner nothing
+  - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
 ### src/framework/engine/legal/ (10 files, 70 tests)
 

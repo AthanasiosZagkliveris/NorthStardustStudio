@@ -48,3 +48,14 @@
     height:var(--card-cell-height);
 
 }
+
+/* (A time cell turned off (a closed weekday or public holiday in the Opening Hours): the option picker's off look, its words faint, owner 2026-12-21: "When a
+   usual or public holiday day is not ticked it should look deactivated".) */
+.tick-cell-time.tick-cell-time:disabled{
+
+    color:var(--neutral-text-faint);
+    border-color:var(--line-card);
+
+    cursor:not-allowed;
+
+}

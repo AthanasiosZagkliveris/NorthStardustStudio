@@ -241,6 +241,7 @@ How each state reacts is Interface 4; the colours each state takes are these. Ev
 | A field under the pointer | A 4px glow at 18% x 1.2 of `--glow-color`, the edge unchanged (R1) | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
 | A field with the focus | The primary edge and a 3px ring at 70% of `--glow-color` (R2) | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
 | A field that cannot change | Flat, its words faint | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
+| A day turned off (the Taskbook's Opening Hours, 2026-12-21) | A weekday or public holiday not ticked: its name, date and hours in the page's own faint ink, kept where a hued card (the Workbook) writes its faint ink in its hue; `--neutral-text-faint` is `--text-faint` read on `:root` (colors.css) | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | A tick box, unticked | The cell's fill, recessed (24px, `--tick-radius`) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A tick box, ticked | Flat, filled with the choice fill (`--choice-fill`: the blue; in dark the lighter blue line), the check in `--choice-mark` (white; in dark the dark surface) | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | A round, unchosen | The cell's fill, its edge in the muted ink so it holds 3:1 | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
@@ -280,10 +281,10 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
 | `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 62 | 6, 7, 8 |
 | `--text-completed-ink` | Text | #3f4249 | #d9dbdd | #5c5448 | 9 | 3 |
-| `--text-faint` | Text | #666d7a | #acafb5 | #7a6653 | 20 | 6, 7, 8 |
+| `--text-faint` | Text | #666d7a | #acafb5 | #7a6653 | 21 | 6, 7, 8 |
 | `--text-good` | Text | #067e39 | #76c788 | #2a633a | 1 | 6 |
 | `--text-met-ink` | Text | #025122 | #a6daaf | #144f27 | 1 | 6 |
-| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 46 | 3, 4, 6, 8 |
+| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 47 | 3, 4, 6, 8 |
 | `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
 | `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
@@ -356,7 +357,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-track` | Tooltip | #e3e4e7 | #2f3338 | #d2c9bb | 4 | 3 |
 | `--bg-warn` | Tooltip | #fbf4ec | #2f3338 | #e3d9cb | 3 | 3 |
 | `--line-add` | Lines | #25984d | #45b164 | #578f63 | 1 |  |
-| `--line-card` | Lines | #c8cbcf | #52565b | #b9b0a2 | 15 | 3 |
+| `--line-card` | Lines | #c8cbcf | #52565b | #b9b0a2 | 16 | 3 |
 | `--line-caution` | Lines | #b13d10 | #e07839 | #9a5328 | 1 |  |
 | `--line-chart` | Lines | #fafafa | #212121 | #f8efe0 | 1 |  |
 | `--line-danger` | Lines | #b00020 | #ef675b | #8d3837 | 6 |  |
@@ -645,7 +646,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `cards/section-band.css` | `--bg-primary`, `--line-rule`, `--text-on-fill` |
 | `cards/sum-steps.css` | `--line-rule`, `--text-danger-deep`, `--text-secondary`, `--text-strong` |
 | `cards/title-band.css` | `--bg-hover`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper` |
-| `colors.css` | `--text-body`, `--text-default`, `--text-muted`, `--text-secondary`, `--text-strong`, `--text-subtle`, `--theme-mark-ink`, `--theme-text-ink`, `--theme-text-ink-deep`, `--title-ink` |
+| `colors.css` | `--text-body`, `--text-default`, `--text-faint`, `--text-muted`, `--text-secondary`, `--text-strong`, `--text-subtle`, `--theme-mark-ink`, `--theme-text-ink`, `--theme-text-ink-deep`, `--title-ink` |
 | `controls/accent-button.css` | `--line-card`, `--text-faint` |
 | `controls/add-button.css` | `--bg-surface`, `--text-default`, `--theme-line-edge` |
 | `controls/amount-slider.css` | `--line-primary`, `--text-default`, `--text-muted` |
@@ -658,6 +659,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `controls/menu-option.css` | `--text-muted` |
 | `controls/nav-arrow.css` | `--bg-surface`, `--line-primary`, `--text-default` |
 | `controls/option-picker.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary` |
+| `controls/period-cell.css` | `--text-muted` |
 | `controls/radio-choice.css` | `--line-primary`, `--line-rule`, `--text-default`, `--text-muted` |
 | `controls/remove-button.css` | `--bg-danger-strong`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-danger`, `--text-default`, `--text-faint`, `--text-on-fill` |
 | `controls/search.css` | `--bg-overlay`, `--bg-primary-tint`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-text-ink` |
@@ -666,6 +668,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `controls/tab-list.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted` |
 | `controls/text-field.css` | `--line-primary` |
 | `controls/text-links.css` | `--text-completed-ink`, `--text-faint`, `--text-muted`, `--text-primary`, `--text-primary-ink`, `--text-secondary`, `--theme-text-ink-deep`, `--title-ink` |
+| `controls/tick-cell.css` | `--line-card` |
 | `controls/title-arrow.css` | `--bg-help`, `--bg-page`, `--line-primary`, `--text-strong`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-text-ink` |
 | `controls/undo-toast.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-primary` |
 | `conversation/01-interview.css` | `--bg-page`, `--bg-panel`, `--bg-primary`, `--bg-primary-hover`, `--bg-surface`, `--bg-track`, `--capability-ink-base`, `--capability-title-base`, `--line-primary`, `--line-rule`, `--text-default`, `--text-primary`, `--text-soft`, `--text-strong`, `--text-subtle` |
@@ -726,5 +729,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 89 stylesheets. The most shared: `--text-default` (58), `--text-muted` (43), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
+**147 colour tokens** are drawn by 91 stylesheets. The most shared: `--text-default` (58), `--text-muted` (44), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
 <!-- /colours:register -->

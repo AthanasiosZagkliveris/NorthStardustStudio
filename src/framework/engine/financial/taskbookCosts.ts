@@ -21,9 +21,9 @@ interface TaskbookCostLine {
     /** "YYYY-MM". */
     month: string;
     amount: number;
-    /** The card the cost is on: a Staff card, a supplier's, a utility's. */
+    /** The card the cost is on: a Staff card or a utility's. */
     cardId: string;
-    kind: "staff-extra" | "staff-holiday" | "supplier" | "utility";
+    kind: "staff-extra" | "staff-holiday" | "utility";
     offeringIds: string[];
 }
 
@@ -109,22 +109,18 @@ export function taskbookCosts(capability: BusinessCapabilityValue, country: stri
         }
     }
 
-    // (Hrs a change adds: a supplier paid by the hour or the day; the Offering utilities an activity takes by use.)
+    // (Hrs a change adds: the Offering utilities an activity takes by use.)
     if (adds) {
         const resources = new Map<string, BusinessResourceSlotValue>(capability.offering.resources.map(slot => [slot.id, slot]));
         const people = new Set(changes.filter(change => number(change.hours) > change.basis + 0.005).map(change => change.personId));
         for (const person of people) {
-            const partner = partners.find(entry => entry.id === person);
+            // (A partner's hours are theirs, not the organisation's: out of the Taskbook, owner 2026-12-21: "Partners no need to be in the taskbook, once their
+            // hours does not effect the organization"; what they cost is their card's.)
+            if (partners.some(entry => entry.id === person)) continue;
             const blocks = plan(person, staff.some(slot => slot.id === person)).filter(block => (block.added ?? 0) > 0);
             for (const block of blocks) {
                 const added = block.added ?? 0;
                 const activity = activities.find(entry => entry.id === block.activityId);
-                if (partner && partner.category === "suppliers" && partner.cost.frequency === "per-unit") {
-                    const price = number(partner.cost.price);
-                    const unit = partner.cost.unit;
-                    const amount = unit === "hour" ? added * price : unit === "day" ? price : 0;
-                    add({ id: partner.id + ":taskbook-added", name: (partner.name.trim() || "Supplier") + ": added hours", month: block.date.slice(0, 7), amount, cardId: partner.id, kind: "supplier", offeringIds: partner.offeringIds });
-                }
                 if (activity) {
                     const cardHours = Object.values(activity.hours ?? {}).reduce((sum, text) => sum + number(text), 0);
                     for (const use of activity.resources ?? []) {

@@ -31,8 +31,11 @@ export default function ResponsibilityFilter({
     groups,
     allOption = false,
     content,
+    after,
     active
 }: {
+    /** A CHOICE OF ANOTHER KIND AFTER THE TICKS (the Taskbook Plan's order of the activities, owner 2026-12-21): a 1px line, then it (a radio group). */
+    after?: ReactNode;
     /** CHOICES OF ANOTHER KIND IN THE SAME FUNNEL (owner, 2026-12-15, the Financial Forecast's Period and years: "Create a funnel and place them in"): given, they
      *  take the place of the ticks (radio groups, a line between them); `active` then says whether the funnel is filled. */
     content?: ReactNode;
@@ -171,7 +174,7 @@ export default function ResponsibilityFilter({
     if (inline) {
         return (
             <div className="responsibility-filter responsibility-filter-inline" role="group" aria-label={label}>
-                {choices}
+                {choices}{after !== undefined && <><hr className="responsibility-filter-rule" />{after}</>}
             </div>
         );
     }
@@ -189,7 +192,7 @@ export default function ResponsibilityFilter({
 
             {open && (
                 <div className="responsibility-filter-panel" role="group" aria-label={label} ref={panelRef} style={panelStyle}>
-                    {choices}
+                    {choices}{after !== undefined && <><hr className="responsibility-filter-rule" />{after}</>}
                 </div>
             )}
 

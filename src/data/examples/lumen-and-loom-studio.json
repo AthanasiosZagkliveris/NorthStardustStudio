@@ -2109,12 +2109,6 @@
                     "from": "2027-08-31",
                     "to": "2027-09-03",
                     "kind": "holiday"
-                  },
-                  {
-                    "id": "away-maya-6",
-                    "from": "2028-01-24",
-                    "to": "2028-01-28",
-                    "kind": "holiday"
                   }
                 ],
                 "startDate": "2025-04-01",
@@ -2159,12 +2153,6 @@
                     "from": "2027-08-31",
                     "to": "2027-09-03",
                     "kind": "holiday"
-                  },
-                  {
-                    "id": "away-oliver-6",
-                    "from": "2028-01-24",
-                    "to": "2028-01-28",
-                    "kind": "holiday"
                   }
                 ],
                 "startDate": "2025-04-01",
@@ -2198,7 +2186,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-01",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "",
@@ -2248,7 +2236,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-01",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "",
@@ -2290,7 +2278,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-01",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "",
@@ -2332,7 +2320,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-01",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "",
@@ -2374,7 +2362,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-01",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "",
@@ -2424,7 +2412,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-03",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "3",
@@ -2466,7 +2454,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-03",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "3",
@@ -2508,7 +2496,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-03",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "",
@@ -2550,7 +2538,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-03",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "3",
@@ -2943,7 +2931,7 @@
                       "professional-accountant": "5"
                     },
                     "startTimes": {
-                      "founder-z2jgpf8v": "10:00"
+                      "founder-z2jgpf8v": "13:00"
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
@@ -2953,12 +2941,9 @@
                             "on": "1-tue",
                             "hours": "3",
                             "times": "1",
-                            "start": ""
+                            "start": "13:00"
                           }
                         ]
-                      },
-                      "professional-accountant": {
-                        "on": "first-working"
                       }
                     },
                     "channelActivity": "A8"
@@ -3022,9 +3007,15 @@
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
-                        "days": {
-                          "mon": "0.5"
-                        }
+                        "slots": [
+                          {
+                            "id": "slot-lm-order-mon",
+                            "day": "mon",
+                            "hours": "0.5",
+                            "times": "1",
+                            "start": "10:30"
+                          }
+                        ]
                       }
                     }
                   },
@@ -3059,14 +3050,26 @@
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
-                        "days": {
-                          "fri": "1"
-                        }
+                        "slots": [
+                          {
+                            "id": "slot-lm-upkeep-o",
+                            "day": "fri",
+                            "hours": "1",
+                            "times": "1",
+                            "start": "15:30"
+                          }
+                        ]
                       },
                       "founder-3aux8uyh": {
-                        "days": {
-                          "fri": "1"
-                        }
+                        "slots": [
+                          {
+                            "id": "slot-lm-upkeep-m",
+                            "day": "fri",
+                            "hours": "1",
+                            "times": "1",
+                            "start": "15:30"
+                          }
+                        ]
                       }
                     }
                   },
@@ -3101,14 +3104,26 @@
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
-                        "days": {
-                          "fri": "0.5"
-                        }
+                        "slots": [
+                          {
+                            "id": "slot-lm-tidy-o",
+                            "day": "fri",
+                            "hours": "0.5",
+                            "times": "1",
+                            "start": "16:30"
+                          }
+                        ]
                       },
                       "founder-3aux8uyh": {
-                        "days": {
-                          "fri": "0.5"
-                        }
+                        "slots": [
+                          {
+                            "id": "slot-lm-tidy-m",
+                            "day": "fri",
+                            "hours": "0.5",
+                            "times": "1",
+                            "start": "16:30"
+                          }
+                        ]
                       }
                     },
                     "channelActivity": "A4"
@@ -3348,10 +3363,10 @@
                 },
                 "offeringShares": {},
                 "madeBy": "",
-                "startDate": "2025-04-01",
+                "startDate": "2025-03-01",
                 "endDate": "",
                 "name": "Landlord – Maker Yard",
-                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year, £1,250 a month, the service charge included: it pays the heating, the water and shared kitchenette, and the electricity up to a fair-use limit. A deposit of three months' rent. Room for the two looms, the finishing table and the Saturday workshop table.",
+                "description": "Hackney Wick Maker Yard, the unit: about 450 sq ft at about £33 a sq ft a year, £1,250 a month, the service charge included: it pays the heating, the water and shared kitchenette, and the electricity up to a fair-use limit. A deposit of three months' rent. Room for the two looms, the finishing table and the Saturday workshop table. The lease was signed and the first month paid on 1 March 2025, a month before the opening, to fit out the studio and weave the first throws.",
                 "responsibleId": "founder-z2jgpf8v",
                 "cost": {
                   "price": "1250",
@@ -3380,7 +3395,7 @@
                 },
                 "offeringShares": {},
                 "madeBy": "resource-lm-fitout",
-                "startDate": "2025-04-01",
+                "startDate": "2025-03-03",
                 "endDate": "",
                 "name": "Electrician – Sparks",
                 "description": "Hackney Sparks: wiring for the shop-front lighting and the sockets at the looms, installed with the studio fit-out.",
@@ -3401,9 +3416,9 @@
                 {
                   "id": "resource-c1ehnp3b",
                   "name": "Yarn",
-                  "quantity": "1",
+                  "quantity": "9",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about 0.75 kg a throw (£63.75).",
+                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about 0.75 kg a throw (£63.75). Opening stock 9 kg, bought in March for the first 12 throws.",
                   "status": "costs",
                   "cost": {
                     "price": "85",
@@ -3421,7 +3436,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3579,9 +3594,9 @@
                 {
                   "id": "resource-packaging",
                   "name": "Packaging & care card",
-                  "quantity": "1",
+                  "quantity": "12",
                   "hoursAvailable": "",
-                  "description": "Recycled tissue, a kraft box and a printed care card with the maker's name.",
+                  "description": "Recycled tissue, a kraft box and a printed care card with the maker's name. Opening stock 12, one for each of the first throws.",
                   "status": "costs",
                   "cost": {
                     "price": "2.20",
@@ -3599,7 +3614,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3625,9 +3640,9 @@
                 {
                   "id": "resource-lm-labels",
                   "name": "Woven fibre labels",
-                  "quantity": "1",
+                  "quantity": "12",
                   "hoursAvailable": "",
-                  "description": "A sewn-in woven label with the fibre (100% wool) and the weaver's name, the law for every textile sold in the UK: Dutch Label Shop, £15 for 30, £0.50 a throw.",
+                  "description": "A sewn-in woven label with the fibre (100% wool) and the weaver's name, the law for every textile sold in the UK: Dutch Label Shop, £15 for 30, £0.50 a throw. Opening stock 12, one for each of the first throws.",
                   "status": "costs",
                   "cost": {
                     "price": "0.50",
@@ -3645,7 +3660,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3691,7 +3706,7 @@
                   "deposit": "",
                   "category": "equipment",
                   "group": "production-machinery",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "3",
@@ -3735,7 +3750,7 @@
                   "deposit": "",
                   "category": "equipment",
                   "group": "production-machinery",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "activity-wbylnmmc",
                   "usefulLife": "3",
@@ -3779,7 +3794,7 @@
                   "deposit": "",
                   "category": "equipment",
                   "group": "production-machinery",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "activity-wbylnmmc",
                   "usefulLife": "3",
@@ -3961,8 +3976,8 @@
                   "madeBy": "resource-25sgrc67",
                   "timing": "one-off",
                   "frequency": "",
-                  "startDate": "2025-04-05",
-                  "endDate": "2025-04-16",
+                  "startDate": "2025-03-03",
+                  "endDate": "2025-03-07",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
@@ -3987,8 +4002,8 @@
                   "madeBy": "",
                   "timing": "one-off",
                   "frequency": "",
-                  "startDate": "2025-04-01",
-                  "endDate": "2025-04-30",
+                  "startDate": "2025-03-03",
+                  "endDate": "2025-03-07",
                   "offeringShares": {},
                   "resources": [
                     {
@@ -4005,7 +4020,7 @@
                   "id": "activity-l7ai37v1",
                   "category": "production",
                   "name": "Weave the first throws",
-                  "description": "The first 12 throws of the catalogue, in its set patterns and three sizes: Maya and Oliver at a loom each.",
+                  "description": "The first 12 throws of the catalogue, woven in March before the opening, in its set patterns and three sizes: Maya and Oliver at a loom each.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -4019,8 +4034,8 @@
                   "madeBy": "",
                   "timing": "one-off",
                   "frequency": "",
-                  "startDate": "2025-04-12",
-                  "endDate": "2025-07-15",
+                  "startDate": "2025-03-10",
+                  "endDate": "2025-03-31",
                   "offeringShares": {},
                   "resources": [
                     {
@@ -4145,17 +4160,47 @@
                     "founder-z2jgpf8v": "6"
                   },
                   "startTimes": {
-                    "founder-z2jgpf8v": "10:00"
+                    "founder-z2jgpf8v": "09:30"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
-                      "days": {
-                        "mon": "0.92",
-                        "tue": "2.42",
-                        "wed": "1.42",
-                        "thu": "0.42",
-                        "fri": "0.84"
-                      }
+                      "slots": [
+                        {
+                          "id": "slot-lm-ig-mon",
+                          "day": "mon",
+                          "hours": "0.92",
+                          "times": "1",
+                          "start": "09:30"
+                        },
+                        {
+                          "id": "slot-lm-ig-tue",
+                          "day": "tue",
+                          "hours": "2.42",
+                          "times": "1",
+                          "start": "09:30"
+                        },
+                        {
+                          "id": "slot-lm-ig-wed",
+                          "day": "wed",
+                          "hours": "1.42",
+                          "times": "1",
+                          "start": "09:30"
+                        },
+                        {
+                          "id": "slot-lm-ig-thu",
+                          "day": "thu",
+                          "hours": "0.42",
+                          "times": "1",
+                          "start": "09:30"
+                        },
+                        {
+                          "id": "slot-lm-ig-fri",
+                          "day": "fri",
+                          "hours": "0.84",
+                          "times": "1",
+                          "start": "09:30"
+                        }
+                      ]
                     }
                   },
                   "channelActivity": "A1"
@@ -4248,7 +4293,15 @@
                   },
                   "placements": {
                     "founder-3aux8uyh": {
-                      "on": "2-wed"
+                      "slots": [
+                        {
+                          "id": "slot-lm-patterns-1",
+                          "on": "2-wed",
+                          "hours": "4",
+                          "times": "1",
+                          "start": "13:00"
+                        }
+                      ]
                     }
                   }
                 },
@@ -4267,7 +4320,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "weekly",
-                  "startDate": "2025-07-15",
+                  "startDate": "2025-04-01",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [],
@@ -4286,11 +4339,41 @@
                   "placements": {
                     "resource-m3zilp7e": {
                       "slots": [
-                        { "id": "slot-lm-weave-mon", "day": "mon", "hours": "8", "times": "1", "start": "09:00" },
-                        { "id": "slot-lm-weave-tue", "day": "tue", "hours": "8", "times": "1", "start": "09:00" },
-                        { "id": "slot-lm-weave-wed", "day": "wed", "hours": "8", "times": "1", "start": "09:00" },
-                        { "id": "slot-lm-weave-thu", "day": "thu", "hours": "8", "times": "1", "start": "09:00" },
-                        { "id": "slot-lm-weave-fri", "day": "fri", "hours": "4", "times": "1", "start": "09:00" }
+                        {
+                          "id": "slot-lm-weave-mon",
+                          "day": "mon",
+                          "hours": "8",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-tue",
+                          "day": "tue",
+                          "hours": "8",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-wed",
+                          "day": "wed",
+                          "hours": "8",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-thu",
+                          "day": "thu",
+                          "hours": "8",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-fri",
+                          "day": "fri",
+                          "hours": "4",
+                          "times": "1",
+                          "start": "09:00"
+                        }
                       ]
                     }
                   }
@@ -4325,13 +4408,43 @@
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
-                      "days": {
-                        "mon": "0.62",
-                        "tue": "0.28",
-                        "wed": "0.61",
-                        "thu": "0.28",
-                        "fri": "0.61"
-                      }
+                      "slots": [
+                        {
+                          "id": "slot-lm-pack-mon",
+                          "day": "mon",
+                          "hours": "0.62",
+                          "times": "1",
+                          "start": "11:00"
+                        },
+                        {
+                          "id": "slot-lm-pack-tue",
+                          "day": "tue",
+                          "hours": "0.28",
+                          "times": "1",
+                          "start": "12:00"
+                        },
+                        {
+                          "id": "slot-lm-pack-wed",
+                          "day": "wed",
+                          "hours": "0.61",
+                          "times": "1",
+                          "start": "11:00"
+                        },
+                        {
+                          "id": "slot-lm-pack-thu",
+                          "day": "thu",
+                          "hours": "0.28",
+                          "times": "1",
+                          "start": "10:00"
+                        },
+                        {
+                          "id": "slot-lm-pack-fri",
+                          "day": "fri",
+                          "hours": "0.61",
+                          "times": "1",
+                          "start": "10:30"
+                        }
+                      ]
                     }
                   },
                   "channelActivity": "A7"
@@ -4362,13 +4475,19 @@
                     "founder-z2jgpf8v": "0.7"
                   },
                   "startTimes": {
-                    "founder-z2jgpf8v": "14:00"
+                    "founder-z2jgpf8v": "11:10"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
-                      "days": {
-                        "fri": "0.7"
-                      }
+                      "slots": [
+                        {
+                          "id": "slot-lm-listings-fri",
+                          "day": "fri",
+                          "hours": "0.7",
+                          "times": "1",
+                          "start": "11:10"
+                        }
+                      ]
                     }
                   },
                   "channelActivity": "A2"
@@ -4377,7 +4496,7 @@
                   "id": "activity-lm-care",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Newsletter, Customer Referral and Direct Email. Each weekday, 09:00 to 09:30: emails, questions from customers, the workshop bookings, vouchers and reminders.",
+                  "description": "Newsletter, Customer Referral and Direct Email. First thing each open day, half an hour: emails, questions from customers, the workshop bookings, vouchers and reminders; on Saturday, the workshop fills the day, so they wait for Monday.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4390,7 +4509,7 @@
                   "type": "",
                   "madeBy": "",
                   "timing": "routine",
-                  "frequency": "weekly",
+                  "frequency": "daily",
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "startsOn": "opening",
@@ -4398,17 +4517,18 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-z2jgpf8v": "2.5"
+                    "founder-z2jgpf8v": "0.5"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
-                      "days": {
-                        "mon": "0.5",
-                        "tue": "0.5",
-                        "wed": "0.5",
-                        "thu": "0.5",
-                        "fri": "0.5"
-                      }
+                      "slots": [
+                        {
+                          "id": "slot-lm-care-1",
+                          "hours": "0.5",
+                          "times": "1",
+                          "start": ""
+                        }
+                      ]
                     }
                   },
                   "channelActivity": "A3"
@@ -4440,6 +4560,63 @@
                   "hours": {
                     "founder-z2jgpf8v": "10",
                     "founder-3aux8uyh": "6"
+                  }
+                },
+                {
+                  "id": "activity-lm-fair-2027",
+                  "category": "marketing",
+                  "name": "Run the Handmade Chelsea stand",
+                  "description": "Two days at Handmade Chelsea in early November 2027, a loom for live weaving and the throws to touch: Oliver sets up and runs the Friday, his studio work that day put aside; Maya takes the Saturday while Oliver runs the workshop.",
+                  "performerIds": [
+                    "founder-z2jgpf8v",
+                    "founder-3aux8uyh"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
+                  "startDate": "2027-11-05",
+                  "endDate": "2027-11-06",
+                  "offeringShares": {},
+                  "resources": [
+                    {
+                      "id": "resource-lnfair",
+                      "units": ""
+                    }
+                  ],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "8",
+                    "founder-3aux8uyh": "5"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-fair-fri",
+                          "date": "2027-11-05",
+                          "hours": "8",
+                          "times": "1",
+                          "start": "09:00"
+                        }
+                      ]
+                    },
+                    "founder-3aux8uyh": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-fair-sat",
+                          "date": "2027-11-06",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "10:00"
+                        }
+                      ]
+                    }
                   }
                 }
               ],
@@ -4631,7 +4808,8 @@
                   "to": "13:00"
                 }
               ],
-              "openOnHolidays": false
+              "openOnHolidays": false,
+              "holidays": {}
             },
             "usualStarts": {
               "founder-3aux8uyh": "09:00",
@@ -4691,6 +4869,76 @@
                 "start": "",
                 "moveTo": "2027-03-25",
                 "basis": 1
+              },
+              {
+                "id": "change-lm-fair-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5
+              },
+              {
+                "id": "change-lm-fair-ig-make",
+                "section": "events",
+                "activityId": "activity-lm-ig-make",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.84
+              },
+              {
+                "id": "change-lm-fair-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.61
+              },
+              {
+                "id": "change-lm-fair-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.7
+              },
+              {
+                "id": "change-lm-fair-upkeep",
+                "section": "events",
+                "activityId": "activity-lm-upkeep",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 1
+              },
+              {
+                "id": "change-lm-fair-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5
+              },
+              {
+                "id": "change-lm-care-sat",
+                "section": "weekly",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "day": "sat",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5
               }
             ]
           }
@@ -4926,7 +5174,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen and Oliver Grant, a couple who weave together, and opened its Hackney Wick studio in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November; the online shop opens once the first throws are woven. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each; with the rent the studio costs about £4,600 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in February 2026, once the online shop, the first Christmas and the Saturday workshops have built the sales.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen and Oliver Grant, a couple who weave together, took its Hackney Wick studio in March 2025, wove the first 12 throws there and opened in April 2025. We handweave wool throws on two second-hand floor looms, in a small catalogue of set patterns and three sizes, and teach a needle-weaving workshop every Saturday. Customers find us through Instagram stories, the workshops, the Christmas open studio and Handmade Chelsea in November; the online shop opens once the first throws are woven. We are funded by £10,000 of the founders' own capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). The two founders take £1,500 a month each; with the rent the studio costs about £4,600 a month to run, and a throw is priced by the square metre to cover it. Break even is expected in February 2026, once the online shop, the first Christmas and the Saturday workshops have built the sales.",
             "situationSource": "",
             "swot": {
               "strengths": [

@@ -30,11 +30,9 @@ The walk opens every page of the four systems, every master tile and the first t
 | Business System / Financials / tile Funding | 1. Identity System → Definition & Purpose → Founders & Owner | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
 | Business System / Financials / tile Funding / card 1 | Show repayment schedule | `text-link.business-engagement-link` | rgb(71, 55, 98) | 400 |
 | Business System / Financials / tile Revenue Streams / card 1 | from Sales Forecast | `text-link.business-engagement-link.financial-cost-link` | rgb(80, 62, 111) | 400 |
-| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | # Link an action | `text-link.notepad-text-button` | rgb(62, 95, 111) | 400 |
-| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | shared action | `text-link.notepad-text-button.business-channel-via-link` | rgb(62, 95, 111) | 400 |
-| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | AI Workflow Audit, Sales funnel | `text-link.business-engagement-link` | rgb(62, 95, 111) | 400 |
-| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | Automation Build, After another Offering | `text-link.business-engagement-link` | rgb(62, 95, 111) | 400 |
-| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | Automation Care Retainer, After another Offering | `text-link.business-engagement-link` | rgb(62, 95, 111) | 400 |
+| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | A.Promote on social media and in groups | `business-capability-activity-line.business-capability-card-link` | rgb(55, 84, 98) | 400 |
+| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | A. | `business-capability-card-link-kind` | rgb(55, 84, 98) | 600 |
+| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | Promote on social media and in groups | `text-link.business-capability-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Channels &Journey / card 2 | Channels & Journey | `text-link.dialog-heading-sub.dialog-heading-crumb` | rgb(55, 84, 98) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | Automation agencies | `text-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | AI consultancies | `text-link` | rgb(62, 95, 111) | 400 |
