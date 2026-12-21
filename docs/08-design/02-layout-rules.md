@@ -350,7 +350,9 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   Code for 8760:00. Its side padding is 8px, so 3 digits of hours stand whole in the XS cell at the monitor's 18px text. Hours written as text, the totals under
   the cells and every hours line that reads them ("Total: 00:30 hours a day, about 10:50 hours a month", "Weekly, 06:00 hours", "16:00 hours in all"), are
   hh:mm too, with the word "hours" (`hoursText`; owner, 2026-12-21: "yes", to the totals in hh:mm). A clock time is the time-of-day
-  cell (`TimeCell`), not this one. Checked by `cell-width-step`.
+  cell (`TimeCell`), not this one: its step follows the device's clock, Code (128) for a 24-hour clock ("17:00" and its clock symbol), Date (160) for a 12-hour one
+  ("10:30 AM"), the root's `data-clock` (`deviceClock.ts`) setting `--control-time` for the cell and every column that holds one (owner, 2026-12-21: "fix the time
+  cells to fit enough. Right now they have too much space"). Checked by `cell-width-step`.
 - **A Payment Plan's type** without the Instalments' number fills its control cell, the left line and width of the dropdowns above it (Group, Frequency;
   owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width cell as their above. The installments should stay as it is."); with the
   number, the Instalments keep their columns. On an upright phone, where the Payment Plan's tick stands alone on its row, the type starts on the dropdowns'
@@ -372,7 +374,8 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   (`PeriodCell`: the calendar button, the days in words beside it, "26 to 30 Jan 2027"), its working days ("5 days") and x in the card's x column; under the last row a
   waiting row, the calendar button alone with "Book the days", which adds a row. A row whose last day has passed is frozen (its calendar disabled, its words muted, no x).
   On an upright phone the days take a second line under the period. Checked by `taskbook-leave-rows`. A **planner row** (the Taskbook's Plan, 2026-12-19) is one as well: its When in the name's place (a weekday, key day or month
-  picker that hugs its words, or a date at the Date step), then Total Hrs and Times (XS) and Start (the Date step), and its + (first row) or x (the others) in the card's x column at the end of the same line (owner, 2026-12-21: "Place the + contol next to the row with the cells"; `.taskbook-slot-row`; a Daily row has no When, a lone one no number), the heads over them once a person; on an upright phone the When and number take the first line, the + or x at its end, the cells the next; the rows stand on the person's colour wash. An activity's team stands side by side (owner, 2026-12-21: "there is enough space to fit 2 or more team members, per activity, next to each other"): each
+  picker that hugs its words, or a date at the Date step), then Total Hrs and Times (XS) and Start (the time step), and its + (first row) or x (the others) in the card's x column at the end of the same line (owner, 2026-12-21: "Place the + contol next to the row with the cells"; `.taskbook-slot-row`; a Daily row has no When, a lone one no number), every row from the left in the same columns, the person's ground the grid and each row its
+  columns (subgrid; owner, 2026-12-21: "At the daily task, align them to the left"), the When column as wide as the widest When, none in Daily, the heads over them once a person; on an upright phone the When and number take the first line, the + or x at its end, the cells the next; the rows stand on the person's colour wash. An activity's team stands side by side (owner, 2026-12-21: "there is enough space to fit 2 or more team members, per activity, next to each other"): each
   person's rows a column as wide as one planner row needs, as many as the card holds (`.taskbook-crew`), one under the other on a phone. Its Responsible is a line of
   words under them, never rows (owner, 2026-12-21: "Responsible is someone as a supervisor ... It should not count in the taskbook").
   **Opening Hours** (the Taskbook, 2026-12-21; owner: "Place the boxes in front of each day", "When a usual or public holiday day is not ticked it should look
@@ -381,8 +384,11 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   control's height (`--control-square`) so the rows stand evenly. **Public Holidays** is a subsection of the card (`BusinessGroup`) in place of the old "Open on
   Public Holidays" tick: each public holiday once, its tick, its name (wrapping inside the side-label column), its next date (fixed, not typed) and, ticked, its
   hours like the usual ones; every holiday's date and hours in the same columns ("align properly the columns"). **Special Days** is a subsection of its own, under
-  the week (the **Public Holidays** in a column beside the week and the Special Days where the card holds both, 24px apart, under them where it does not: owner,
-  2026-12-21 17:38 UTC, "There is enough space, place Public holidays next to the Opening Hours"; `.taskbook-opening-columns`) (a day of the founder's own, such as Christmas Eve, is not a public holiday: "If christmas eve is not holiday, why is it there?"): ONE row a day as a
+  the week and the Public Holidays, across the card (the three parts, the week, the **Public Holidays** and the Special Days, each as wide as its own rows, a
+  single line (`Line`) between each: owner, 2026-12-21 20:14 UTC, "Add dividing lines between the usual hours, Public holidays, and Special days. Adjust each
+  subsection width"; the Public Holidays in a column beside the week where the Opening Hours are 1000px wide or more, 24px either side of an upright line, under
+  it with a line across where they are not: 17:38 UTC, "There is enough space, place Public holidays next to the Opening Hours"; `.taskbook-opening-columns`, a
+  container query) (a day of the founder's own, such as Christmas Eve, is not a public holiday: "If christmas eve is not holiday, why is it there?"): ONE row a day as a
   holiday's ("Closed - no point!, No need to repeat the same information"): its tick in front of its typed name in the side-label column (ticked = open; unticked
   = closed, no "Closed" word), its date in the holidays' date column and, ticked, its From and To beside it with no second label, its x in the x column;
   "+ Add Special Day" (a new one unticked). **Leave** (the Plan's last section): the people side by side as the sections' team (`.taskbook-crew`; "there is

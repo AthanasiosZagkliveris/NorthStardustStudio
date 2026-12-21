@@ -1101,7 +1101,9 @@ export const containerBreakpoints: readonly Boundary[] = [
     // (The Inventory's bar short of room: the count and the funnel on its first row -- owner, 2026-11-26, "Priority has the filter button".)
     { axis: "width", wideFrom: 900, queries: { "max-width: 899.98px": 1 } },
     { axis: "width", wideFrom: 915, queries: { "max-width: 914.98px": 1 } },
-    { axis: "width", wideFrom: 1000, queries: { "max-width: 999px": 1 } },
+    // (The Taskbook's Opening Hours: the week and the Public Holidays side by side from 1000px, each at its rows' width, with a line between -- owner, 2026-12-21,
+    // "Add dividing lines between the usual hours, Public holidays, and Special days. Adjust each subsection width"; Design 2, "Opening Hours".)
+    { axis: "width", wideFrom: 1000, queries: { "max-width: 999px": 1, "min-width: 1000px": 1 } },
     { axis: "width", wideFrom: 1100, queries: { "max-width: 1099.98px": 2, "max-width: 1099px": 1 } },
     { axis: "width", wideFrom: 1224, queries: { "max-width: 1223.98px": 1 } },
     { axis: "width", wideFrom: 1300, queries: { "min-width: 1300px": 2, "max-width: 1299px": 1 } },

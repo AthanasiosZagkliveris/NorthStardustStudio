@@ -107,10 +107,12 @@ export default function TaskbookLeaveRows({ person, today, onChange }: {
                 )}
             </div>
             <Line className="taskbook-leave-rule" />
-            {years.map(year => {
+            {years.map((year, at) => {
                 const holiday = person.leave.filter(row => row.kind === "holiday" && yearOf(row) === year).reduce((sum, row) => sum + (person.days[row.id] ?? 0), 0);
                 return (
                     <div className="taskbook-leave-year" key={year} data-year={year}>
+                        {/* (A line between the years; owner, 2026-12-21: "Place dividing lines between the years".) */}
+                        {at > 0 && <Line className="taskbook-leave-rule" />}
                         <BusinessGroup title={year}>
                         {kinds.map(kind => (
                             <KindRows

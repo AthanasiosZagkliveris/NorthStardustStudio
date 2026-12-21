@@ -3187,7 +3187,10 @@
                     "endDate": "2026-03-02",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "0.5"
+                    }
                   },
                   {
                     "id": "activity-task-maya-chelsea-2027",
@@ -3208,7 +3211,10 @@
                     "endDate": "2027-01-29",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "1"
+                    }
                   },
                   {
                     "id": "activity-task-maya-confirmation-2027",
@@ -3229,7 +3235,10 @@
                     "endDate": "2027-03-02",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "0.5"
+                    }
                   },
                   {
                     "id": "activity-task-oliver-workshop-dates",
@@ -3250,7 +3259,10 @@
                     "endDate": "2027-01-08",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-z2jgpf8v": "1"
+                    }
                   },
                   {
                     "id": "activity-task-oliver-ico-2027",
@@ -3271,7 +3283,10 @@
                     "endDate": "2027-02-17",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-z2jgpf8v": "0.25"
+                    }
                   }
                 ]
               }

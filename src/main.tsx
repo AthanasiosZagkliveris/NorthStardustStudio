@@ -14,6 +14,7 @@ import { installFocusClearOfStickyTitle } from "./components/interview/stickyFoc
 import { installConfirmationFocus } from "./components/shell/confirmationFocus.ts";
 import { installStrayKeyFocus } from "./components/shell/strayKeyFocus.ts";
 import { installNoFocusZoom } from "./components/shell/iosFocusZoom.ts";
+import { installDeviceClock } from "./components/controls/deviceClock.ts";
 import { ErrorBoundary } from "./components/shell/ErrorBoundary";
 import { isStalePartError, reloadForStalePart } from "./components/shell/staleChunk.ts";
 import { ThemeService } from "./services/ThemeService";
@@ -36,6 +37,7 @@ installConfirmationFocus();
 installStrayKeyFocus();
 // (On an iPhone or iPad a tap on a 14px cell no longer zooms the page; the pinch still does: iosFocusZoom.ts.)
 installNoFocusZoom();
+installDeviceClock();
 
 // A PART FROM AN OLDER RELEASE that Vite's preloader could not fetch (a tab opened before a new release): the page reloads itself once, as the new
 // release, before the part is needed (staleChunk.ts); a second failure soon after goes on to the error screen.
