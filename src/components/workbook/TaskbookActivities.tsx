@@ -77,11 +77,12 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                     { field: "Usual Hours", side: true, by: "business", control: <TimeSpan what="Usual Hours" from={hours.from} to={hours.to} onChange={(patch) => onChange({ ...hours, ...patch })} /> },
                     ...WEEKDAYS.map(day => {
                         const row = hours.days[day.id];
-                        // (The tick before the day, no "Open" word: an unticked day's hours stand disabled; owner, 2026-12-21.)
+                        // (The tick before the day, no "Open" word; only a ticked day has opening hours, the tick brings them; owner, 2026-12-21: "only ticked (active) days should get
+                        // opening hours".)
                         return {
                             field: day.label, side: true, by: "business" as const, className: row.open ? undefined : "taskbook-day-off",
                             tick: { on: row.open, onChange: (on: boolean) => setDay(day.id, { open: on }), ariaLabel: day.label + " open" },
-                            control: <TimeSpan what={day.label} from={row.from || hours.from} to={row.to || hours.to} disabled={!row.open} onChange={(patch) => setDay(day.id, patch)} />
+                            control: row.open ? <TimeSpan what={day.label} from={row.from || hours.from} to={row.to || hours.to} onChange={(patch) => setDay(day.id, patch)} /> : null
                         };
                     })
                 ]} />
@@ -95,13 +96,16 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                                 control: (
                                     <span className="taskbook-holiday-hours">
                                         <span className="taskbook-holiday-date">{dayWords(date)}</span>
-                                        <TimeSpan what={name} from={row.from || hours.from} to={row.to || hours.to} disabled={!row.open} onChange={(patch) => setHoliday(name, patch)} />
+                                        {row.open && <TimeSpan what={name} from={row.from || hours.from} to={row.to || hours.to} onChange={(patch) => setHoliday(name, patch)} />}
                                     </span>
                                 )
                             };
                         })} />
                     </BusinessGroup>
                 )}
+                {/* (The Special Days under their own title, apart from the Public Holidays: a day of the founder's own, such as Christmas Eve; owner, 2026-12-21: "If christmas eve is not
+                    holiday, why is it there?".) */}
+                <BusinessGroup title="Special Days">
                 {hours.special.length > 0 && (
                     <div className="business-dates-away business-dates-away-own-edge taskbook-special-days">
                         <MilestoneRows
@@ -129,6 +133,7 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                     </div>
                 )}
                 <BusinessAddButton label="Special Day" disabled={hours.special.length >= 50} onAdd={addSpecial} />
+                </BusinessGroup>
                 {sessions}
             </div>}
         </div>

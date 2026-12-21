@@ -72,9 +72,9 @@ describe("the Taskbook", () => {
         const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
         expect(within(opening).getByLabelText("Usual Hours from")).toHaveProperty("value", "09:00");
         expect(within(opening).getByLabelText("Saturday from")).toHaveProperty("value", "10:00");
-        // (Sunday closed: its tick off, its hours shown turned off (owner, 2026-12-21: "When a usual or public holiday day is not ticked it should look deactivated").)
+        // (Sunday closed: its tick off and no hours: only a ticked day has opening hours (owner, 2026-12-21: "only ticked (active) days should get opening hours").)
         expect(within(opening).getByLabelText("Sunday open")).toHaveProperty("checked", false);
-        expect(within(opening).getByLabelText("Sunday from")).toHaveProperty("disabled", true);
+        expect(within(opening).queryByLabelText("Sunday from")).toBeNull();
         // (The public holidays, each with its date, closed until ticked.)
         expect(within(opening).getByText("Public Holidays")).toBeTruthy();
         expect(within(opening).getByLabelText("Christmas Day open")).toHaveProperty("checked", false);
@@ -252,15 +252,37 @@ describe("the Taskbook", () => {
         expect(taskbookPlanDays(id, "2027-01-01", "2027-01-31").some(day => day.personId === "professional-accountant")).toBe(false);
     });
 
-    it("lists each public holiday with its date, closed until ticked, then open with the usual hours", () => {
+    it("lists each public holiday with its date, closed and without hours until ticked, then open with the usual hours", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         fireEvent.click(screen.getByRole("button", { name: "Maximise Opening Hours" }));
         const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
         const tick = within(opening).getByLabelText("Boxing Day open");
-        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("disabled", true);
+        expect(within(opening).queryByLabelText("Boxing Day from")).toBeNull();
         act(() => { fireEvent.click(tick); });
         expect(within(opening).getByLabelText("Boxing Day open")).toHaveProperty("checked", true);
-        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("disabled", false);
+        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("value", "09:00");
+        act(() => { fireEvent.click(within(opening).getByLabelText("Boxing Day open")); });
+        expect(within(opening).queryByLabelText("Boxing Day from")).toBeNull();
+        act(() => { fireEvent.click(within(opening).getByLabelText("Boxing Day open")); });
         expect(taskbookOverview(id, "2026-12-26", "2026-12-26", "2026-12-21")!.days[0].closed).toBe(false);
+    });
+
+    it("shows Events & one-time over the days booked, an event of several days a column a day (owner, 2026-12-21: \"Events could be more that one day\")", () => {
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2026-12-21T09:00:00"));
+        try {
+            render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+            act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Events & one-time" })); });
+            act(() => { fireEvent.click(screen.getByRole("button", { name: /^Events & one-time days/ })); });
+            const popup = screen.getByRole("dialog", { name: "Events & one-time days" });
+            act(() => { fireEvent.click(within(popup).getByRole("button", { name: "Next month" })); });
+            act(() => { fireEvent.click(within(popup).getByRole("button", { name: /^4\b/ })); });
+            act(() => { fireEvent.click(within(popup).getByRole("button", { name: /^6\b/ })); });
+            const grid = document.querySelector<HTMLElement>("[data-grid='events']")!;
+            expect([...grid.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["Mon 4 Jan 2027", "Tue 5 Jan 2027", "Wed 6 Jan 2027"]);
+            expect([...document.querySelectorAll(".taskbook-date-day")].map(day => day.getAttribute("data-date"))).toEqual(["2027-01-04", "2027-01-05", "2027-01-06"]);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });

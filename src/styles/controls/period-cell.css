@@ -28,6 +28,7 @@
 
 .period-cell-words{
 
+    font-size:var(--font-body);
     white-space:nowrap;
 
 }

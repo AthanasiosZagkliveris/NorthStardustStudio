@@ -316,6 +316,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     and boxes) on 10 Mar, "Weave the first throws" 10-31 Mar and "Weaving on the looms" from 1 Apr. The looms are bought in March, the rent of March is a
     pre-operating cost, the yarn is opening stock -- bought as the card's price times its Qty (9 kg at £85, £765; it read 9 throws' worth, £573.75) --, so the
     opening stock is £797.40; the Establishment need £6,128 -> £11,947, the funding need £28,952 -> £31,990. WRITE_GOLDEN=all: written again.
+    2026-12-21, an event over several days (owner, 10:13 UTC: "Events could be more that one day"): Lumen's "Run the Handmade Chelsea stand", 5 and
+    6 November 2027 (Oliver 8 Hrs, Maya 5). Only the founders' Responsibilities, the plan's and export's words and two counts of the weekly fixture
+    moved (36 -> 37, 35 -> 37); the forecast's hash and every amount stayed. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
