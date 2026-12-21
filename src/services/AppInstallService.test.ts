@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { AppInstallService, watchForUpdates } from "./AppInstallService";
+import { AppInstallService, takeUpdateOrReload, UPDATE_TAKEOVER_MS, watchForUpdates } from "./AppInstallService";
 
 describe("AppInstallService", () => {
 
@@ -45,6 +45,16 @@ describe("AppInstallService", () => {
         Object.defineProperty(window, "location", { configurable: true, value: original });
     });
 
+
+    it("reloads anyway when the waiting version does not take over in time (it was replaced by a newer one)", async () => {
+        vi.useFakeTimers();
+        const reload = vi.fn();
+        await takeUpdateOrReload(async () => {}, reload, UPDATE_TAKEOVER_MS);
+        expect(reload).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(UPDATE_TAKEOVER_MS);
+        expect(reload).toHaveBeenCalledOnce();
+        vi.useRealTimers();
+    });
 
     it("keeps the fonts for offline use as woff2 only, not their older .woff copies (Research 12, s4)", () => {
         const config = readFileSync("vite.config.ts", "utf8");

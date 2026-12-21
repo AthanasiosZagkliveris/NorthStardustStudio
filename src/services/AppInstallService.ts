@@ -48,6 +48,21 @@ function appleTouchDevice(): boolean {
     return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 }
 
+/** How long Reload waits for the new version's service worker to take over before it reloads the page anyway. */
+export const UPDATE_TAKEOVER_MS = 3_000;
+
+/** Takes the waiting version, then reloads once it controls the page; when it does not take over in time (it was replaced by a newer one, or
+ *  another window already took it), the page reloads anyway, so Reload never leaves the page as it is. */
+export async function takeUpdateOrReload(apply: () => Promise<void>, reload: () => void = () => window.location.reload(), waitMs: number = UPDATE_TAKEOVER_MS): Promise<void> {
+    const fallback = window.setTimeout(reload, waitMs);
+    try {
+        await apply();
+    } catch {
+        window.clearTimeout(fallback);
+        reload();
+    }
+}
+
 /** How often an app left open looks for a new version. */
 const UPDATE_CHECK_EVERY_MS = 60 * 60 * 1000;
 
@@ -118,7 +133,7 @@ export const AppInstallService = {
     /** Reloads the app, with the new version when one waits. */
     async reload(): Promise<void> {
         if (state.updateReady && applyUpdate) {
-            await applyUpdate();
+            await takeUpdateOrReload(applyUpdate);
             return;
         }
         window.location.reload();
