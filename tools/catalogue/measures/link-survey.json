@@ -93,11 +93,25 @@
    ]
   },
   {
-   "tag": "button",
-   "cls": "text-link.notepad-text-button",
-   "text": "# Link an action",
-   "colour": "rgb(62, 95, 111)",
+   "tag": "p",
+   "cls": "business-capability-activity-line.business-capability-card-link",
+   "text": "A.Promote on social media and in groups",
+   "colour": "rgb(55, 84, 98)",
    "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "normal",
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
+   ]
+  },
+  {
+   "tag": "span",
+   "cls": "business-capability-card-link-kind",
+   "text": "A.",
+   "colour": "rgb(55, 84, 98)",
+   "weight": "600",
    "size": 18,
    "underlined": false,
    "spacing": "0.9px",
@@ -108,50 +122,8 @@
   },
   {
    "tag": "button",
-   "cls": "text-link.notepad-text-button.business-channel-via-link",
-   "text": "shared action",
-   "colour": "rgb(62, 95, 111)",
-   "weight": "400",
-   "size": 18,
-   "underlined": false,
-   "spacing": "0.9px",
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
-   ]
-  },
-  {
-   "tag": "button",
-   "cls": "text-link.business-engagement-link",
-   "text": "AI Workflow Audit, Sales funnel",
-   "colour": "rgb(62, 95, 111)",
-   "weight": "400",
-   "size": 18,
-   "underlined": false,
-   "spacing": "0.9px",
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
-   ]
-  },
-  {
-   "tag": "button",
-   "cls": "text-link.business-engagement-link",
-   "text": "Automation Build, After another Offering",
-   "colour": "rgb(62, 95, 111)",
-   "weight": "400",
-   "size": 18,
-   "underlined": false,
-   "spacing": "0.9px",
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Channels &Journey / card 1"
-   ]
-  },
-  {
-   "tag": "button",
-   "cls": "text-link.business-engagement-link",
-   "text": "Automation Care Retainer, After another Offering",
+   "cls": "text-link.business-capability-link",
+   "text": "Promote on social media and in groups",
    "colour": "rgb(62, 95, 111)",
    "weight": "400",
    "size": 18,
