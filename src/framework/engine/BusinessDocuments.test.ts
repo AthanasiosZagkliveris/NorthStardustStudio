@@ -104,11 +104,12 @@ describe("business documents", () => {
         expect(closing.every(amount => amount >= 0)).toBe(true);
         expect(forecast.balanceSheet.rows.some(entry => entry.label === "Cash shortfall (unfunded)")).toBe(false);
         // The looms and furniture are assets, spread over three years.
-        // The plan starts in Feb 2025 (the trade mark and ICO fees); the looms and furniture are bought in Apr 2025, when the studio opens.
+        // The plan starts in Feb 2025 (the trade mark and ICO fees); the looms and furniture are bought in Mar 2025, the month before the opening, when the
+        // studio is taken and the first throws are woven (owner, 2026-12-21 11:50 UTC+2: the rent contract signed and paid a month before the opening).
         const opens = forecast.months.indexOf("Apr 2025");
         expect(opens).toBe(2);
-        expect(sheet("Equipment (net of depreciation)")[opens - 1]).toBe(0);
-        expect(sheet("Equipment (net of depreciation)")[opens]).toBeGreaterThan(3000);
+        expect(sheet("Equipment (net of depreciation)")[opens - 2]).toBe(0);
+        expect(sheet("Equipment (net of depreciation)")[opens - 1]).toBeGreaterThan(3000);
         expect(forecast.profitAndLoss.rows.some(entry => entry.label === "Other income (grants)")).toBe(true);
 
         const csv = forecastCsv(forecastView(forecast, "monthly", 1), { organization: "Lumen & Loom", currency: "GBP", notes: forecast.notes });
