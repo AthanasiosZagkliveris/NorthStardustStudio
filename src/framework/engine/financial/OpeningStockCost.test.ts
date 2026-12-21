@@ -1,0 +1,44 @@
+import { describe, expect, test } from "vitest";
+import { InterviewSession } from "../../interview";
+import { readFoundation } from "../BusinessDocuments.ts";
+import { frameworkRegistry } from "../FrameworkRegistry.ts";
+import { productionDateFaults } from "../capability/production.ts";
+import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
+import quillfieldText from "../../../data/examples/quillfield-automation-llc.json?raw";
+
+function foundationOf(text: string) {
+    const example = JSON.parse(text) as { name: string; globalSettings?: unknown; systems: Record<string, Parameters<typeof InterviewSession.fromJSON>[0]> };
+    const load = (number: number, id: string) => InterviewSession.fromJSON(example.systems[String(number)], frameworkRegistry.getFramework(id));
+    return readFoundation({ identity: load(1, "identity"), brand: load(2, "brand"), business: load(3, "business"), strategy: load(4, "strategy"), organisationName: example.name, globalSettings: example.globalSettings });
+}
+
+const sum = (values: readonly number[]) => Math.round(values.reduce((total, amount) => total + amount, 0) * 100) / 100;
+
+describe("the opening stock at cost (the opening stock plan, C3)", () => {
+    test("Lumen: 12 throws, £797.40 of materials and £557.26 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
+        const f = foundationOf(lumenText);
+        const inventory = f.calculated!.inventory;
+        expect(sum(inventory.purchased)).toBe(797.4);
+        expect(sum(inventory.absorbed)).toBe(557.26);
+        expect(sum(inventory.released)).toBe(1354.66);
+        // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, 12 throws.)
+        expect(sum(inventory.covered)).toBe(797.4);
+        // (Moved on the opening month, April 2025.)
+        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(557.26);
+    });
+    test("Lumen's studio deposit is an asset returned later, apart from the launch budget", () => {
+        const f = foundationOf(lumenText);
+        expect(f.funds?.schedule.deposits).toBe(3750);
+        expect(f.funds?.schedule.startup).toBe(1057.93);
+    });
+    test("neither example has a date that cannot work (C7)", () => {
+        expect(productionDateFaults(foundationOf(lumenText).capability, "2025-04-01")).toEqual([]);
+        expect(productionDateFaults(foundationOf(quillfieldText).capability, "2027-02-01")).toEqual([]);
+    });
+    test("Quillfield sells no physical product: no stock, nothing moved", () => {
+        const f = foundationOf(quillfieldText);
+        expect(sum(f.calculated!.inventory.absorbed)).toBe(0);
+        expect(sum(f.calculated!.inventory.covered)).toBe(0);
+        expect(f.funds?.schedule.deposits).toBe(0);
+    });
+});

@@ -739,6 +739,8 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
                 ["Total Pre-operational Budget", format(f.funds.schedule.total)],
                 ["Startup Contingency Fund", format(f.funds.startupFund)],
                 ["Opening inventory", format(f.funds.schedule.openingInventory)],
+                // (A deposit is returned later: an asset, never an expense; shown only where one is paid. The opening stock plan, X1.)
+                ...(f.funds.schedule.deposits > 0.005 ? [["Deposits", format(f.funds.schedule.deposits)]] : []),
                 ["Total", format(f.funds.cashToRaise)]
             ])),
             // (What this table counts, beside the Establishment need above it: the need adds the one-time costs paid at or after the opening, which this

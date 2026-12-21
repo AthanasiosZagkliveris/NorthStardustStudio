@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asProduction, madeBeforeOpening, openingStock, productionMakes, salesBeyondStock } from "./production.ts";
+import { asProduction, madeBeforeOpening, openingStock, productionDateFaults, productionMakes, salesBeyondStock } from "./production.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {
@@ -83,5 +83,30 @@ describe("Opening stock (the opening stock plan, C1, C1b and C2)", () => {
         expect(salesBeyondStock([0, 18.88, 18.88, 18.88], 12)).toEqual([0, 6.88, 18.88, 18.88]);
         expect(salesBeyondStock([5, 5, 5], 12)).toEqual([0, 0, 3]);
         expect(salesBeyondStock([5, 5], 0)).toEqual([5, 5]);
+    });
+});
+
+describe("Dates that cannot work (the opening stock plan, C7)", () => {
+    const slot = (id: string, name: string, group: string, startDate: string, extra: object = {}) =>
+        ({ id, name, group, startDate, quantity: "1", offeringIds: ["throws"], providerId: "", ...extra } as unknown as BusinessResourceSlotValue);
+    const weave = (startDate: string) => ({ id: "weave", name: "Weave the first throws", category: "production", offeringIds: ["throws"], startDate, endDate: "2025-03-31",
+        timing: "one-off", production: { unitId: "looms", hours: "80", rateUnits: "1", rateHours: "12", inputs: ["yarn"] } } as unknown as BusinessActivityValue);
+    const capability = (startDate: string, yarn: BusinessResourceSlotValue, leadWeeks = "") => ({
+        offering: { activities: [weave(startDate)], resources: [slot("looms", "Floor looms", "production-machinery", "2025-03-10"), yarn], providers: [] },
+        providers: [{ id: "mill", name: "Yarn mill", leadWeeks }],
+        resources: { workspace: [{ slots: [slot("studio", "Studio", "", "2025-03-01")] }] }
+    });
+    it("finds a Production card that starts before its Unit, its Inputs or the workspace", () => {
+        expect(productionDateFaults(capability("2025-03-10", slot("yarn", "Yarn", "materials-stock", "2025-03-10")), "2025-04-01")).toEqual([]);
+        const early = productionDateFaults(capability("2025-03-05", slot("yarn", "Yarn", "materials-stock", "2025-03-10")), "2025-04-01");
+        expect(early).toEqual([{ id: "weave", text: "“Weave the first throws” starts on 05/03/2025, before “Floor looms” (10/03/2025) and “Yarn” (10/03/2025) start: change the dates." }]);
+        expect(productionDateFaults(capability("2025-02-20", slot("yarn", "Yarn", "materials-stock", "2025-02-20")), "2025-04-01").map(fault => fault.text))
+            .toEqual(["“Weave the first throws” starts on 20/02/2025, before “Floor looms” (10/03/2025) and “Studio” (01/03/2025) start: change the dates."]);
+    });
+    it("finds stock that its supplier's lead time has arrive after the work that uses it", () => {
+        const ordered = slot("yarn", "Yarn", "materials-stock", "2025-03-01", { providerId: "mill" });
+        expect(productionDateFaults(capability("2025-03-10", ordered, "1"), "2025-04-01")).toEqual([]);
+        expect(productionDateFaults(capability("2025-03-10", ordered, "3"), "2025-04-01")).toEqual([{ id: "yarn",
+            text: "“Yarn” arrives about 12 days after “Weave the first throws” starts, with “Yarn mill”'s lead time of 3 weeks: order it earlier." }]);
     });
 });

@@ -330,6 +330,11 @@ export function financialForecast(
         add(received, revenue.received);
         add(variable, streamVolumes(entry.stream, start).map(units => units * entry.variable));
     });
+    // (C3: the materials of the units sold from the opening stock were bought before the opening, so their cost of sales is the stock released, not again
+    // a variable cost.)
+    if (calc) {
+        calc.inventory.covered.forEach((amount, index) => { variable[index] -= amount; });
+    }
     // THE MINIMUM ORDER (X6): each month the demand is first met from the stock carried over; if a purchase is still needed and it is below the minimum, the
     // month buys the minimum (its cost of sales and cash use it), and the excess is carried over as stock that reduces the next month's demand.
     lines.filter(line => line.counted && line.amount !== null && line.minimumOrder !== undefined && isPerUnitFrequency(line.frequency)).forEach(line => {
@@ -445,6 +450,8 @@ export function financialForecast(
     // Startup and Pre-Operating Expenses paid before the opening: held, then written off in the first operating month (one row of the profit and loss).
     const prelaunchHeld = zeros();
     const accumulatedWrittenOff = zeros();
+    // (C3, by days: what of the payments before the opening covers days from it on, out of the write-off and into the first trading month.)
+    const prelaunchMoved = zeros();
     const paidByNature = Object.fromEntries(EXPENSE_NATURES.map(nature => [nature, zeros()])) as Record<ExpenseNature, number[]>;
     const expensedByNature = Object.fromEntries(EXPENSE_NATURES.map(nature => [nature, zeros()])) as Record<ExpenseNature, number[]>;
     calc?.assets.forEach(asset => {
@@ -479,6 +486,12 @@ export function financialForecast(
                     expensedByNature[nature][index] += amount;
                 }
             });
+            const prepaid = calc?.prepaidAtOpening[line.id] ?? 0;
+            if (prepaid > 0) {
+                accumulatedWrittenOff[writtenOffAt] -= prepaid;
+                prelaunchMoved[writtenOffAt] += prepaid;
+                expensedByNature[nature][writtenOffAt] += prepaid;
+            }
             return;
         }
         // A Per project card: the whole price is a cost in the month of its Start date; the money leaves by its payment plan. The difference is held:
@@ -539,6 +552,9 @@ export function financialForecast(
         : [];
     const inventoryPurchased = calc ? calc.inventory.purchased : zeros();
     const inventoryReleased = calc ? calc.inventory.released : zeros();
+    // (C3: the production overhead moved into the opening stock on the opening month is no longer written off then.)
+    const inventoryAbsorbed = calc ? calc.inventory.absorbed : zeros();
+    const writtenOffExpense = accumulatedWrittenOff.map((amount, index) => amount - inventoryAbsorbed[index]);
 
     const negative = (values: number[]) => cut(values).map(amount => -amount);
     const some = (values: number[]) => values.some(amount => Math.abs(amount) > 0.005);
@@ -563,7 +579,7 @@ export function financialForecast(
     const opexOnly = (values: number[] | undefined, cogs: number[] | undefined) => cut(values ?? zeros()).map((amount, index) => amount - (cogs ? cogs[index] ?? 0 : 0));
     const expenseRows = [
         ...EXPENSE_NATURES.map(nature => flow(nature, cut(expensedByNature[nature]))),
-        ...(some(cut(accumulatedWrittenOff)) ? [flow("Accumulated Start-up & Pre-Operating Expenses", cut(accumulatedWrittenOff))] : []),
+        ...(some(cut(writtenOffExpense)) ? [flow("Accumulated Start-up & Pre-Operating Expenses", cut(writtenOffExpense))] : []),
         ...calculatedCosts.map(entry => flow(entry.label, cut(entry.values))),
         flow("Depreciation of equipment", calc ? opexOnly(calc.depreciation.opex, undefined) : cut(depreciation)),
         ...(calc && some(cut(calc.amortisation.opex)) ? [flow("Amortisation of intangible assets", cut(calc.amortisation.opex))] : [])
@@ -726,8 +742,8 @@ export function financialForecast(
     const receivables = running(cut(earned).map((amount, index) => amount - received[index]));
     const equipment = running(cut(assetsBought).map((amount, index) => amount - (calc ? calc.depreciation.opex[index] + calc.depreciation.cogs[index] : depreciation[index])));
     const intangibles = running(cut(intangiblesBought).map((amount, index) => amount - amortisation[index]));
-    const inventory = running(cut(inventoryPurchased).map((amount, index) => amount - inventoryReleased[index]));
-    const prelaunch = running(cut(prelaunchHeld).map((amount, index) => amount - accumulatedWrittenOff[index]));
+    const inventory = running(cut(inventoryPurchased).map((amount, index) => amount + inventoryAbsorbed[index] - inventoryReleased[index]));
+    const prelaunch = running(cut(prelaunchHeld).map((amount, index) => amount - accumulatedWrittenOff[index] - prelaunchMoved[index]));
     const deposits = running(cut(depositsPaid));
     // Held cost: positive is paid ahead (an asset), negative is owed under a payment plan (a liability).
     const heldCost = running(cut(prepaidChange));
