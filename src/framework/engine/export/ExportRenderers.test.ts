@@ -56,6 +56,13 @@ describe("exporting the Foundation capability", () => {
         expect(outputs.identity).toContain("Formation Date: 2 March 2025");
     });
 
+    test("with the Global Settings, as the app exports it, the Business System's Total Funding Need is the documents' own (the opening stock plan, X2)", () => {
+        const session = InterviewSession.fromJSON(example.systems["3"], frameworkRegistry.getFramework("business"));
+        const globalSettings = asGlobalSettings((JSON.parse(exampleText) as { globalSettings?: unknown }).globalSettings);
+        const content = buildExportContent(session, "Foundation", undefined, undefined, { legalEntity, currency: "GBP", globalSettings });
+        expect(new MarkdownExporter().toMarkdown(session, "Foundation", content)).toContain("Total Funding Need: £31,613");
+    });
+
     test("the Funding Need table uses an em dash, not \"n/a\", for a $0 need's When", () => {
         const blocks = financialFoundationBlocks(undefined, { legalEntity: asLegalEntityValue(undefined), currency: "USD" });
         const table = blocks.find((block): block is Extract<typeof block, { kind: "table" }> =>

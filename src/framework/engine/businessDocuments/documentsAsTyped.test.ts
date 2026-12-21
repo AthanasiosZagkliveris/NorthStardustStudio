@@ -143,6 +143,16 @@ describe("each figure says what it counts", () => {
         expect(documents).toContain("This table counts what is paid before the opening. The Establishment need, £11,570, adds £365 of one-time costs paid at or after the opening.");
     });
 
+    test("the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,355; Quillfield has none) (the opening stock plan, C4)", () => {
+        const { text: lumen } = documentsOf(JSON.parse(lumenText) as Example);
+        expect(lumen).toMatch(/^\| Offering \| Units \| From \|/m);
+        expect(lumen).toMatch(/^\| Handwoven Throws \| 12 \| Made before the opening \|/m);
+        expect(lumen).toContain("Starting inventory at cost: £1,355, the stock bought (£797) and the production costs before the opening it carries (£557), moved from the Pre-Operating Expenses.");
+        const { text: quillfield } = documentsOf(JSON.parse(quillfieldText) as Example);
+        expect(quillfield).not.toContain("Ready at the Opening");
+        expect(quillfield).not.toContain("Starting inventory at cost");
+    });
+
     test("the Appendix shows the logo, the icon and each brand image once", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         const appendix = documents.slice(documents.indexOf("### Brand Style Guide"));

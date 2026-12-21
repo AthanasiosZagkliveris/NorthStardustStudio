@@ -602,3 +602,11 @@ The Funding dialog ends with a titled section, "What Funders Check": a figure ti
 - **Against competitors:** each priced option has its own line under the competitors' range: below, within or above what competitors charge per the same unit (s12.2).
 - **Documents:** the Business Plan's Expected Sales lists each Offering's options under the table, as the card holds them (`optionsSentence`): "Its price is the average of its options: Starter £8.00 for 70% of the sales, Pro £14.00 for 30%."
 - Checks: `FinancialModel.test.ts` (average, three at most, words), `FinancialEditors.test.tsx` (two options, the average, back to one price).
+
+## 30. Starting inventory in the documents (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles", PR 3: C4, X2)
+
+- **Why:** a business plan's start-up costs name the starting inventory as an asset, apart from the start-up expenses, and its operations say what is ready on the first day (Questions 19 s4.25).
+- **Business Plan, Operations:** "Ready at the Opening", a table of each Physical product's opening stock (`openingStock`): the Offering, its units, and "Made before the opening" (a Production card linked to it alone) or "Bought before the opening". Placed after Production, before Launch and Setup Tasks. With no opening stock the table is not printed (Quillfield).
+- **Funding Request, Cash to Raise Before the Opening:** one sentence under the table (`startingInventoryNote`): "Starting inventory at cost: £1,355, the stock bought (£797) and the production costs before the opening it carries (£557), moved from the Pre-Operating Expenses." With stock bought only: "..., the stock bought before the opening." The figures are the forecast's (`inventory.purchased`, `inventory.absorbed`; Foundation 1, C14).
+- **One figure everywhere (X2):** the export's Total Funding Need reads the Global Settings as the documents do (£31,613 for Lumen).
+- Checks: `documentsAsTyped.test.ts`, `ExportRenderers.test.ts`.
