@@ -6180,3 +6180,159 @@ export function measureCellNotLogin() {
     return found;
 }
 
+
+/**
+ * NO COLOUR PAST A ROUND CORNER (owner, 2026-12-21, the Handbook's App Guide band: "Check for colour leaking"; Design 2 s3, "The card frame"): wherever a box
+ * is drawn with round corners -- a card, a dialog, a tile, a panel, a cell -- nothing inside it paints a square corner past its curve. A band, a head or a
+ * row carried to the box's edge (by its own colour, its border or a shadow that lifts it) is either rounded as the box is, inside its border, or clipped by
+ * the box. Read at each corner of every shown round box, at two points: one just outside the box's outer curve, one inside its border but outside the
+ * inner curve. A descendant that paints either point, unclipped on the way, is a leak.
+ */
+export function measureCornerLeak() {
+    const transparent = colour => !colour || colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour);
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && s.opacity !== "0" && node.getClientRects().length > 0; };
+    const name = node => node.tagName.toLowerCase() + (node.classList.length ? "." + [...node.classList].slice(0, 3).join(".") : "") + (node.getAttribute("aria-label") ? " \"" + node.getAttribute("aria-label").slice(0, 30) + "\"" : "");
+    const radii = (style, rect) => ["TopLeft", "TopRight", "BottomRight", "BottomLeft"].map(corner => {
+        const [x, y = x] = style["border" + corner + "Radius"].split(" ").map(value => value.endsWith("%") ? parseFloat(value) / 100 * (/Left|Right/.test(corner) ? rect.width : rect.height) : parseFloat(value) || 0);
+        return [Math.min(x, rect.width / 2), Math.min(y, rect.height / 2)];
+    });
+    // (Whether a point falls inside a rect with these corner radii.)
+    const inside = (p, r, rad) => {
+        if (p.x < r.left || p.x > r.right || p.y < r.top || p.y > r.bottom) {
+            return false;
+        }
+        const corners = [[r.left, r.top, 1, 1], [r.right, r.top, -1, 1], [r.right, r.bottom, -1, -1], [r.left, r.bottom, 1, -1]];
+        return corners.every(([cx, cy, sx, sy], at) => {
+            const [rx, ry] = rad[at];
+            if (rx <= 0 || ry <= 0) {
+                return true;
+            }
+            const ox = cx + sx * rx;
+            const oy = cy + sy * ry;
+            if ((p.x - ox) * sx >= 0 || (p.y - oy) * sy >= 0) {
+                return true;
+            }
+            return ((p.x - ox) / rx) ** 2 + ((p.y - oy) / ry) ** 2 <= 1;
+        });
+    };
+    const shrink = (r, by) => ({ left: r.left + by.left, top: r.top + by.top, right: r.right - by.right, bottom: r.bottom - by.bottom });
+    const widths = style => ({ left: parseFloat(style.borderLeftWidth) || 0, top: parseFloat(style.borderTopWidth) || 0, right: parseFloat(style.borderRightWidth) || 0, bottom: parseFloat(style.borderBottomWidth) || 0 });
+    const innerRadii = (rad, w) => rad.map(([x, y], at) => [Math.max(0, x - (at === 0 || at === 3 ? w.left : w.right)), Math.max(0, y - (at < 2 ? w.top : w.bottom))]);
+    const clips = style => style.overflowX !== "visible" || style.overflowY !== "visible" || style.contain.includes("paint");
+    // (What a node paints: its border box with its own corners where it has a colour, a picture or a border; and each outer shadow, moved and spread.)
+    const paints = node => {
+        const style = getComputedStyle(node);
+        const rect = node.getBoundingClientRect();
+        const rad = radii(style, rect);
+        const shapes = [];
+        const bordered = ["Top", "Right", "Bottom", "Left"].some(side => parseFloat(style["border" + side + "Width"]) > 0 && style["border" + side + "Style"] !== "none" && !transparent(style["border" + side + "Color"]));
+        if (!transparent(style.backgroundColor) || style.backgroundImage !== "none" || bordered) {
+            shapes.push({ rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom }, rad, what: "its colour" });
+        }
+        if (style.boxShadow && style.boxShadow !== "none") {
+            for (const shadow of style.boxShadow.split(/,(?![^(]*\))/)) {
+                if (/inset/.test(shadow)) {
+                    continue;
+                }
+                const colour = (shadow.match(/(?:rgba?|color|hsla?|oklch|lab)\([^)]*\)/) ?? [""])[0];
+                if (transparent(colour)) {
+                    continue;
+                }
+                const [ox = 0, oy = 0, blur = 0, spread = 0] = (shadow.replace(/(?:rgba?|color|hsla?|oklch|lab)\([^)]*\)/, "").match(/-?[\d.]+px/g) ?? []).map(parseFloat);
+                // (A soft shadow -- a blur -- is the card's shade, not a band: only a hard one, which draws a shape, is read.)
+                if (blur > 0) {
+                    continue;
+                }
+                shapes.push({ rect: { left: rect.left + ox - spread, top: rect.top + oy - spread, right: rect.right + ox + spread, bottom: rect.bottom + oy + spread }, rad: rad.map(([x, y]) => [x > 0 ? x + spread : 0, y > 0 ? y + spread : 0]), what: "its shadow" });
+            }
+        }
+        return shapes;
+    };
+    const found = [];
+    const seen = new Set();
+    const boxes = [...document.querySelectorAll("body *")].filter(node => !(node instanceof SVGElement) && shown(node));
+    for (const box of boxes) {
+        const style = getComputedStyle(box);
+        if (clips(style)) {
+            continue;
+        }
+        const rect = box.getBoundingClientRect();
+        const rad = radii(style, rect);
+        if (rad.every(([x, y]) => x < 2 || y < 2)) {
+            continue;
+        }
+        // (A box with no ground and no line of its own has no corner to see.)
+        const own = paints(box).filter(shape => shape.what === "its colour");
+        if (!own.length) {
+            continue;
+        }
+        const w = widths(style);
+        const inner = innerRadii(rad, w);
+        const outer = { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+        const padding = shrink(outer, w);
+        const points = [];
+        [[outer.left, outer.top, 1, 1], [outer.right, outer.top, -1, 1], [outer.right, outer.bottom, -1, -1], [outer.left, outer.bottom, 1, -1]].forEach(([cx, cy, sx, sy], at) => {
+            const [rx, ry] = rad[at];
+            if (rx < 2 || ry < 2) {
+                return;
+            }
+            const r = Math.min(rx, ry);
+            // (Just outside the outer curve, on the corner's diagonal.)
+            const k0 = r * (1 - Math.SQRT1_2) / 2;
+            points.push({ at, x: cx + sx * k0, y: cy + sy * k0, past: "outer" });
+            // (Inside the border, outside the inner curve.)
+            const b = Math.max(at === 0 || at === 3 ? w.left : w.right, at < 2 ? w.top : w.bottom);
+            const [ix, iy] = inner[at];
+            const ri = Math.min(ix, iy);
+            const far = b + ri * (1 - Math.SQRT1_2);
+            if (b > 0 && far - b > 0.6) {
+                const k1 = (b + far) / 2;
+                points.push({ at, x: cx + sx * k1, y: cy + sy * k1, past: "inner" });
+            }
+        });
+        if (!points.length) {
+            continue;
+        }
+        for (const node of box.querySelectorAll("*")) {
+            if (node instanceof SVGElement && node.ownerSVGElement) {
+                continue;
+            }
+            if (!shown(node)) {
+                continue;
+            }
+            const nodeStyle = getComputedStyle(node);
+            // (A pop-up laid over the page -- a list, a tooltip, a help card -- is not part of the box's face.)
+            if (nodeStyle.position === "fixed" || node.matches("[role=tooltip], [role=listbox], [role=menu], [popover], dialog") || node.closest("[role=tooltip], [role=listbox], [role=menu], [popover]")) {
+                continue;
+            }
+            const shapes = paints(node);
+            if (!shapes.length) {
+                continue;
+            }
+            // (Clipped on the way by a box between them: its padding box, its inner corners.)
+            const clippers = [];
+            for (let up = node.parentElement; up && up !== box; up = up.parentElement) {
+                const upStyle = getComputedStyle(up);
+                if (clips(upStyle)) {
+                    const upRect = up.getBoundingClientRect();
+                    const upW = widths(upStyle);
+                    clippers.push({ rect: shrink({ left: upRect.left, top: upRect.top, right: upRect.right, bottom: upRect.bottom }, upW), rad: innerRadii(radii(upStyle, upRect), upW) });
+                }
+            }
+            for (const point of points) {
+                const hit = shapes.find(shape => inside(point, shape.rect, shape.rad) && clippers.every(clip => inside(point, clip.rect, clip.rad)));
+                if (!hit) {
+                    continue;
+                }
+                const key = name(box) + "|" + name(node) + "|" + point.at;
+                if (seen.has(key)) {
+                    continue;
+                }
+                seen.add(key);
+                const corner = ["top left", "top right", "bottom right", "bottom left"][point.at];
+                found.push({ rule: "no colour shows past a round corner", detail: name(node) + " (" + hit.what + ") shows past the " + corner + " corner of " + name(box) + (point.past === "outer" ? "" : ", inside its border") });
+            }
+        }
+    }
+    return found;
+}
