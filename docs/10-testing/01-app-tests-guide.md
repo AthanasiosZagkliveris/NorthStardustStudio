@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,757 tests in 274 files.**
+**2,762 tests in 275 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,126 | 117 |
+| [Screens](#screens-every-test) | 1,131 | 118 |
 | [Business rules](#business-rules-every-test) | 1,141 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-117 files, 1,126 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+118 files, 1,131 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1266,7 +1266,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (15 files, 76 tests)
+### src/components/interview/fields/ (16 files, 81 tests)
+
+#### DateCellInput.test.ts (5)
+
+- **maskDateText** (4)
+  - puts a slash after each full part
+  - keeps the slashes when they are taken out
+  - pads one figure when a slash is typed after it
+  - leaves out letters, extra slashes and extra figures
+- **maskDateText without padding** (1)
+  - keeps a short part short so the next figure joins it
 
 #### DynamicTable.test.tsx (5)
 
