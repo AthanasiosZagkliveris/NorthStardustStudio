@@ -4496,7 +4496,7 @@
                   "id": "activity-lm-care",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Newsletter, Customer Referral and Direct Email. First thing each open day, half an hour: emails, questions from customers, the workshop bookings, vouchers and reminders.",
+                  "description": "Newsletter, Customer Referral and Direct Email. First thing each open day, half an hour: emails, questions from customers, the workshop bookings, vouchers and reminders; on Saturday, the workshop fills the day, so they wait for Monday.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4560,6 +4560,63 @@
                   "hours": {
                     "founder-z2jgpf8v": "10",
                     "founder-3aux8uyh": "6"
+                  }
+                },
+                {
+                  "id": "activity-lm-fair-2027",
+                  "category": "marketing",
+                  "name": "Run the Handmade Chelsea stand",
+                  "description": "Two days at Handmade Chelsea in early November 2027, a loom for live weaving and the throws to touch: Oliver sets up and runs the Friday, his studio work that day put aside; Maya takes the Saturday while Oliver runs the workshop.",
+                  "performerIds": [
+                    "founder-z2jgpf8v",
+                    "founder-3aux8uyh"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
+                  "startDate": "2027-11-05",
+                  "endDate": "2027-11-06",
+                  "offeringShares": {},
+                  "resources": [
+                    {
+                      "id": "resource-lnfair",
+                      "units": ""
+                    }
+                  ],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "8",
+                    "founder-3aux8uyh": "5"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-fair-fri",
+                          "date": "2027-11-05",
+                          "hours": "8",
+                          "times": "1",
+                          "start": "09:00"
+                        }
+                      ]
+                    },
+                    "founder-3aux8uyh": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-fair-sat",
+                          "date": "2027-11-06",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "10:00"
+                        }
+                      ]
+                    }
                   }
                 }
               ],
@@ -4812,6 +4869,76 @@
                 "start": "",
                 "moveTo": "2027-03-25",
                 "basis": 1
+              },
+              {
+                "id": "change-lm-fair-care",
+                "section": "events",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5
+              },
+              {
+                "id": "change-lm-fair-ig-make",
+                "section": "events",
+                "activityId": "activity-lm-ig-make",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.84
+              },
+              {
+                "id": "change-lm-fair-shop",
+                "section": "events",
+                "activityId": "activity-lm-shop",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.61
+              },
+              {
+                "id": "change-lm-fair-listings",
+                "section": "events",
+                "activityId": "activity-lm-listings",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.7
+              },
+              {
+                "id": "change-lm-fair-upkeep",
+                "section": "events",
+                "activityId": "activity-lm-upkeep",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 1
+              },
+              {
+                "id": "change-lm-fair-tidy",
+                "section": "events",
+                "activityId": "activity-lm-tidy",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5
+              },
+              {
+                "id": "change-lm-care-sat",
+                "section": "weekly",
+                "activityId": "activity-lm-care",
+                "personId": "founder-z2jgpf8v",
+                "day": "sat",
+                "hours": "0",
+                "start": "",
+                "basis": 0.5
               }
             ]
           }

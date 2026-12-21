@@ -263,6 +263,22 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 .taskbook .taskbook-day-off .business-foundation-label,
 .taskbook .taskbook-day-off .taskbook-holiday-date{ color:var(--neutral-text-faint); }
 
+/* (A Special Day's date and Closed tick stand in the hours' columns -- the date under the From, Closed under the To -- not at the row's far end as a payment plan's
+   dates do; beside the labels, so not on a phone; owner, 2026-12-21: "align properly the columns".) */
+@media (min-width: 601px){
+    .taskbook .taskbook-special-days .business-capability-plan-row-dates{ display:flex; align-items:center; column-gap:var(--side-label-gap); }
+    .taskbook .taskbook-special-days .business-capability-plan-row-dates > :first-child{ flex:none; width:var(--side-label-short); }
+    .taskbook .taskbook-special-days .business-capability-plan-row-dates > :not(:first-child){ flex:none; width:var(--control-date); }
+}
+
+/* (An unticked day has no From and To -- only a ticked day has opening hours, owner 2026-12-21 -- yet its row keeps a control's height, so the rows stand evenly.) */
+.taskbook .taskbook-opening-hours .taskbook-day-off{ min-height:var(--control-square); }
+
+/* (A holiday's name wraps inside the side-label column, so every holiday's date and hours stand in the same columns as the weekdays' hours; a holiday has no "i" to
+   keep on its words' line; owner, 2026-12-21: "align properly the columns".) */
+.taskbook .taskbook-holiday.taskbook-holiday > .business-foundation-label-info.business-foundation-label-info :is(.business-foundation-tick-inline, .business-foundation-label),
+.taskbook .taskbook-holiday.taskbook-holiday > .business-foundation-label-info.business-foundation-label-info{ white-space:normal; }
+
 .taskbook .taskbook-holiday-hours{
 
     display:inline-flex;
@@ -469,7 +485,8 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
-.taskbook .taskbook-changes{
+.taskbook .taskbook-changes,
+.taskbook .taskbook-date-day{
 
     display:flex;
     flex-direction:column;

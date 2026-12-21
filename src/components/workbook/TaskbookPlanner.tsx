@@ -10,6 +10,7 @@ import { useAboveTip } from "../controls/Tooltip.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
 import MilestoneRows from "../interview/cards/MilestoneRows.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
+import PeriodCell from "../interview/fields/PeriodCell.tsx";
 import FoldArrow from "../interview/fields/FoldArrow.tsx";
 import InfoNote from "../interview/fields/InfoNote.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
@@ -22,7 +23,7 @@ import TaskbookLeaveRows, { earlierYear } from "./TaskbookLeave.tsx";
 import { PALETTE } from "../../framework/engine/Palette.ts";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
-import { keyDayOptions, leaveDays, QUARTER_MONTHS, YEAR_MONTHS } from "../../framework/engine/capability/activityPlacement.ts";
+import { addDays, keyDayOptions, leaveDays, QUARTER_MONTHS, YEAR_MONTHS } from "../../framework/engine/capability/activityPlacement.ts";
 import { hoursLeft, hrsFigure, hrsText, lowerSlot, placedHours, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, type PlacementSlot, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
 import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
@@ -272,12 +273,38 @@ function withHrs(name: string, hours: number): string {
 }
 
 /**
- * EVENTS & ONE-TIME, ONE DATE (section 2: "Choose the date, click the activity, and adjust it"): the date's work, every section's, a line a person; pressing one
- * opens its Total Hrs, Start and Move to, kept as a change of that date only. Total Hrs 0 removes it; more than it had adds Hrs (costed, section 7).
+ * EVENTS & ONE-TIME, THE DAYS CHOSEN (section 2: "Choose the date, click the activity, and adjust it"; owner, 2026-12-21: "Events could be more that one day"):
+ * a period booked with the period cell, then each of its days with its work, every section's, a line a person; pressing one opens its Total Hrs, Start and
+ * Move to, kept as a change of that date only. Total Hrs 0 removes it; more than it had adds Hrs (costed, section 7).
  */
-function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
+function PeriodChanges({ from, to, onPeriod, blocks, people, changes, onChanges }: {
+    from: string;
+    to: string;
+    onPeriod: (from: string, to: string) => void;
+    blocks: readonly (PlanBlock & { name: string })[];
+    people: readonly PlannerPerson[];
+    changes: readonly TaskbookChange[];
+    onChanges: (next: TaskbookChange[]) => void;
+}) {
+    const days: string[] = [];
+    for (let day = from; day <= to && days.length < 62; day = addDays(day, 1)) days.push(day);
+    return (
+        <div className="taskbook-changes taskbook-date-changes">
+            <div className="taskbook-date-pick">
+                <span className="taskbook-person-name">Days</span>
+                <PeriodCell ariaLabel="Events & one-time days" from={from} to={to} onChange={onPeriod} />
+            </div>
+            {days.map(date => (
+                <DateChanges key={date} date={date} titled={days.length > 1} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
+            ))}
+        </div>
+    );
+}
+
+/** One day of the period: its work, a line a person (above). */
+function DateChanges({ date, titled, blocks, people, changes, onChanges }: {
     date: string;
-    onDate: (date: string) => void;
+    titled: boolean;
     blocks: readonly (PlanBlock & { name: string })[];
     people: readonly PlannerPerson[];
     changes: readonly TaskbookChange[];
@@ -293,11 +320,8 @@ function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
             : [...changes, { id: randomId("change"), section: "events", activityId, personId, date, hours: "", start: "", basis, ...patch }]);
     };
     return (
-        <div className="taskbook-changes taskbook-date-changes">
-            <div className="taskbook-date-pick">
-                <span className="taskbook-person-name">Date</span>
-                <DateCellInput ariaLabel="Events & one-time date" value={date} onChange={onDate} />
-            </div>
+        <div className="taskbook-date-day" data-date={date}>
+            {titled && keys.length > 0 && <p className="taskbook-person-name">{dayWords(date)}</p>}
             {date && !keys.length && <p className="business-capability-total">No work on {dayWords(date)}.</p>}
             {keys.map(key => {
                 const [activityId, personId] = key.split("|");
@@ -372,7 +396,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     const navigate = useNavigate();
     const [openSections, setOpenSections] = useState<ReadonlySet<string>>(new Set());
     const [openRows, setOpenRows] = useState<ReadonlySet<string>>(new Set());
-    const [date, setDate] = useState(today);
+    const [period, setPeriod] = useState({ from: today, to: today });
     const [gridSize, setGridSize] = useState<TimeGridSize>("medium");
     // (A block pressed on a grid: its activity's rows opened, then that person's rows brought into view.)
     const [reach, setReach] = useState<{ activity: string; person: string } | null>(null);
@@ -423,7 +447,8 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                     <TaskbookSectionGrid
                                         section={section.id}
                                         today={today}
-                                        date={date}
+                                        date={period.from}
+                                        until={period.to}
                                         blocks={blocks}
                                         typical={typical}
                                         people={people}
@@ -494,7 +519,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                     })}
                                     {section.id === "weekly" && sessions}
                                     {section.id === "events" ? (
-                                        <DateChanges date={date} onDate={setDate} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
+                                        <PeriodChanges from={period.from} to={period.to} onPeriod={(from, to) => setPeriod({ from, to })} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
                                     ) : section.id !== "daily" && (
                                         <ChangeRows section={section.id} targets={targets} changes={changes} openingHours={openingHours} stale={stale} onChanges={onChanges} />
                                     )}

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useState } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import BusinessCapabilityEditor from "../BusinessCapabilityEditor";
 import { openTile, topDialog } from "../../../../test/interviewTestUtils";
@@ -243,7 +243,13 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         fireEvent.click(screen.getByRole("button", { name: /^Activity 1 timing/ }));
         fireEvent.click(screen.getByRole("option", { name: "One-off" }));
         expect(latest!.activities[0].activities[0]).toMatchObject({ timing: "one-off", frequency: "", endDate: "2027-03-01" });
-        expect(screen.getByRole("textbox", { name: "Activity 1 end date" })).toBeTruthy();
+        // (Its Start and End, one period: "1 Mar 2027" in words beside the calendar; pressing two days books them.)
+        expect(screen.getByRole("button", { name: "Activity 1 dates: 1 Mar 2027" })).toBeTruthy();
+        fireEvent.click(screen.getByRole("button", { name: "Activity 1 dates: 1 Mar 2027" }));
+        const popup = screen.getByRole("dialog", { name: "Activity 1 dates" });
+        fireEvent.click(within(popup).getByRole("button", { name: /^3\b/ }));
+        fireEvent.click(within(popup).getByRole("button", { name: /^5\b/ }));
+        expect(latest!.activities[0].activities[0]).toMatchObject({ startDate: "2027-03-03", endDate: "2027-03-05" });
     });
 
     it("a Routine ticked Completed ends on a day, Ended on, beside the tick (owner, 2026-12-18 09:59 UTC+2); unticked, it runs on", () => {

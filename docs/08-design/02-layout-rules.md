@@ -367,8 +367,12 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   words under them, never rows (owner, 2026-12-21: "Responsible is someone as a supervisor ... It should not count in the taskbook").
   **Opening Hours** (the Taskbook, 2026-12-21; owner: "Place the boxes in front of each day", "When a usual or public holiday day is not ticked it should look
   deactivated"): each day's tick in front of its name, no "Open" word; a day not ticked is turned off, its name in the neutral faint ink (`--neutral-text-faint`)
-  and its hours disabled. **Public Holidays** is a subsection of the card (`BusinessGroup`) in place of the old "Open on Public Holidays" tick: each public holiday
-  once, its tick, its name, its next date (fixed, not typed) and its hours like the usual ones.
+  and it has no hours: only a ticked day shows its From and To (owner, 2026-12-21 11:30 UTC: "only ticked (active) days should get opening hours"), its row keeping a
+  control's height (`--control-square`) so the rows stand evenly. **Public Holidays** is a subsection of the card (`BusinessGroup`) in place of the old "Open on
+  Public Holidays" tick: each public holiday once, its tick, its name (wrapping inside the side-label column), its next date (fixed, not typed) and, ticked, its
+  hours like the usual ones; every holiday's date and hours in the same columns ("align properly the columns"). **Special Days** is a subsection of its own, after
+  the holidays (a day of the founder's own, such as Christmas Eve, is not a public holiday: "If christmas eve is not holiday, why is it there?"): a name, then its
+  date under the hours' From column and Closed under the To (beside the labels; a phone keeps its own stacking), then its hours unless Closed; "+ Add Special Day".
 - **The time grid** (the Taskbook Plan, 2026-12-19; `TimeGrid`): the hours' side the XS step (80px) wide, the days sharing the rest of the card equally (owner, 2026-12-20:
   "the time grid should fit properly in the screen, without the need of scrolling it"), its lanes sharing the day equally; text the captions' size. An hour's height
   is chosen by the **Size** picker over the grids, one for every grid of the Plan (owner, 2026-12-21: "The time grids look very stretched; check how other timegrids

@@ -77,7 +77,9 @@ describe("Start date and End date, straight after the name", () => {
         expect(screen.queryByRole("textbox", { name: "Activity 1 end date" })).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: /^Activity 1 timing/ }));
         fireEvent.click(screen.getByRole("option", { name: "One-off" }));
-        expect(screen.getByRole("textbox", { name: "Activity 1 end date" })).toBeTruthy();
+        // (A one-off's Start and End are one period, booked by the period cell: an event can last several days, owner 2026-12-21.)
+        expect(screen.queryByRole("textbox", { name: "Activity 1 start date" })).toBeNull();
+        expect(screen.getByRole("button", { name: /^Activity 1 dates/ })).toBeTruthy();
     });
 
     it("is read as a real day or not at all; a founder has a start date only", () => {
