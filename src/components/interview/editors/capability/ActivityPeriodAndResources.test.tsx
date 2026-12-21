@@ -220,7 +220,7 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         render(<Harness initial={{ ...base(), activities: [{ id: "operational", name: "", activities: [activity({ timing: "one-off", frequency: "", endDate: "2027-05-31", hours: { f1: "30" } })] }] }} />);
         openTile("Operational", undefined, "Weave");
         expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).title).toBe("Hours in all");
-        expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).value).toBe("30");
+        expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).value).toBe("30:00");
         expect(topDialog().textContent).toContain("Total: 30 hours in all");
     });
 

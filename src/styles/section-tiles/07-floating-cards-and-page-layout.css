@@ -3119,6 +3119,37 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 
     }
 
+    /* (A ONE-OFF'S OR AN ANNUAL ROUTINE'S HOURS (owner, 2026-12-21, the Time cell): up to 8760:00, 4 digits of hours, so the Code step (hoursStep). Beside the
+       dropdown they would leave it a few letters of a name; they stand under it, from the same x, as on an upright phone, at every size.) */
+    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours[data-size="code"]) {
+
+        flex-wrap: wrap;
+        row-gap: var(--gap-12);
+
+    }
+
+    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-performer-hours[data-size="code"] {
+
+        order: 10;
+        flex-basis: var(--control-code);
+        width: var(--control-code);
+
+    }
+
+    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours[data-size="code"]) > .business-capability-row-spacer-hours {
+
+        display: none;
+
+    }
+
+    :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-performer-hours[data-size="code"]) > .option-picker {
+
+        flex: 0 0 calc(100% - var(--card-x-column, 44px));
+        width: auto;
+        max-width: none;
+
+    }
+
     @media (max-width: 600px) and (orientation: portrait) {
 
         /* (On an upright phone a Team row's hours stand under its dropdown, from the same x, as a resource's units do: beside it the dropdown would keep

@@ -99,18 +99,13 @@ export const NUMBER_LIMITS = {
     /** A competitor's price for a similar offer, From and To (K15): a price a start-up compares with its own, up to 9,999,999.99, so its cells are the Code step
      *  and the range stands on one row (owner, 2026-12-09: "From, and To. Their cells need alignment, and they seem too large."). */
     competitorPrice: { max: 9_999_999, decimals: 2 },
-    hoursWeek: { max: 168, decimals: 1 },
-    /** A day's hours of an activity in the Taskbook (T8): up to 24, two decimals (0.42 of an hour), the XS cell. */
+    /** A day's hours in the Taskbook (T8): up to 24, two decimals, the XS cell. (The Taskbook's own cells move to the Time cell, HoursCell, with HOURS_LIMITS.day.) */
     hoursDay: { max: 24, decimals: 2 },
     /** How many parts a row of the Taskbook's planner takes that day (Times, the organisation planner): a whole count up to 24, the XS cell. */
     timesDay: { max: 24, decimals: 0 },
-    hoursMonth: { max: 730, decimals: 1 },
-    hoursYear: { max: 8760, decimals: 1 },
-    /** The hours a Production run takes (its Rate, owner 2026-12-20 03:36 UTC+2: "place 2 inputs for the rate"): 25 minutes is 0.42, so two decimals, up to
-     *  730 (a month), the XS cell. */
-    runHours: { max: 730, decimals: 2 },
-    /** Hours one unit or client takes, by person. */
-    unitHours: { max: 730, decimals: 1 },
+    /** What each participant of a session uses of a material, in its own unit (DV17): up to 730, one decimal, the XS cell. (Hours are typed in the Time cell,
+     *  HoursCell, hoursInput.ts.) */
+    perParticipant: { max: 730, decimals: 1 },
     /** Number of payments or periods. */
     payments: { max: 600, decimals: 0 },
     months: { max: 60, decimals: 0, unit: "months" },
