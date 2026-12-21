@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns, measureCellNotLogin, measureJourneyTableColumns, measureCornerLeak } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -2115,4 +2115,35 @@ export async function taskbookYear(page, ctx) {
         return out.slice(0, 6);
     }, YEAR_CALENDAR);
     return found.map(item => ({ page: where, ...item }));
+}
+
+/** NO COLOUR PAST A ROUND CORNER, OUTSIDE THE SYSTEM PAGES (owner, 2026-12-21, the Handbook's App Guide band: "Check for colour leaking"): the Landing, every
+ *  page of the Handbook and of the Workbook, the Settings and the Capabilities page, each read by measureCornerLeak. */
+export async function cornerLeakPlaces(page, ctx) {
+    const found = [];
+    const read = async where => (await page.evaluate(measureCornerLeak)).forEach(item => found.push({ page: where, ...item }));
+    const bookPages = async where => {
+        const dots = await page.locator(".workbook .bullet-rail-dot").count();
+        if (!dots) {
+            return read(where);
+        }
+        for (let at = 0; at < dots; at += 1) {
+            await page.locator(".workbook .bullet-rail-dot").nth(at).click({ timeout: 3000 }).catch(() => {});
+            await page.waitForTimeout(500);
+            await read(where + " › " + at);
+        }
+    };
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(1200);
+    await read("Landing");
+    if (await page.getByRole("button", { name: /^Handbook/ }).first().click({ timeout: 3000 }).then(() => true, () => false)) {
+        await page.waitForTimeout(900);
+        await bookPages("Handbook");
+    }
+    for (const [where, address] of [["Workbook", "/workbook"], ["Settings", "/settings"], ["Capabilities", "/assistant"]]) {
+        await page.goto(ctx.base + address);
+        await page.waitForTimeout(1200);
+        await (where === "Workbook" ? bookPages(where) : read(where));
+    }
+    return found;
 }
