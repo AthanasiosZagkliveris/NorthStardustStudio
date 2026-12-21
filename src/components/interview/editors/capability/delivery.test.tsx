@@ -196,7 +196,7 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         const delivery = asBusinessCapabilityValue(saved).delivery["o-class"];
         expect(delivery.needs).toEqual({ yarn: "0.1" });
         // (The hours a participant read the average of 4 and 6: 5 hours for 5 people.)
-        expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 1 hour a participant");
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 01:00 hours a participant");
         // (Each participant pays for 0.10 kg of a card priced 56 a kg; no currency in this test.)
         expect(document.querySelector(".floating-card-host")!.textContent).toContain("Yarn 5.60");
     });
@@ -225,7 +225,7 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         openTile("Capacity & Delivery");
         openCard("Rugs");
         const card = document.querySelector(".floating-card-host")!.textContent ?? "";
-        expect(card).toContain("One sale uses:Founders 6 hours");
+        expect(card).toContain("One sale uses:Founders 06:00 hours");
         expect(card).toMatch(/Limited by(i)?: Floor loom, about 8 a month/);
     });
 

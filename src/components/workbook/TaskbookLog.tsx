@@ -4,11 +4,11 @@ import CardBody, { type CardPart } from "../interview/cards/CardBody.tsx";
 import { BusinessAddButton, OptionalNote } from "../interview/cards/BusinessCardFields.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
 import TextLink from "../interview/fields/TextLink.tsx";
-import NumberCell from "../controls/NumberCell.tsx";
+import HoursCell from "../controls/HoursCell.tsx";
+import { HOURS_LIMITS } from "../controls/hoursInput.ts";
 import TextField from "../controls/TextField.tsx";
 import TickField from "../controls/TickField.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
-import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
 import { addDays } from "../../framework/engine/capability/activityPlacement.ts";
 import { dayWords, newLogRecord, recordsNewestFirst, type LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
 
@@ -68,7 +68,7 @@ export default function PersonLog({ personId, personName, records, today, onChan
                         <>
                             <label className="taskbook-day">
                                 <span className="taskbook-day-name">Hours</span>
-                                <NumberCell limits={NUMBER_LIMITS.hoursDay} className="taskbook-hours" aria-label={what + " hours worked"} title={record.planned ? "Planned " + record.planned : undefined} placeholder="0" value={record.hours} onChange={(event) => set(record.id, { hours: limitedNumberText(event.target.value, record.hours, NUMBER_LIMITS.hoursDay) })} />
+                                <HoursCell maxHours={HOURS_LIMITS.day} className="taskbook-hours" aria-label={what + " hours worked"} title={record.planned ? "Planned " + record.planned : undefined} value={record.hours} onChange={(hours) => set(record.id, { hours })} />
                             </label>
                             <label className="taskbook-day">
                                 <span className="taskbook-day-name">Start</span>

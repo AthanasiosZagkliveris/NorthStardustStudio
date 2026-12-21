@@ -195,18 +195,8 @@
 }
 
 /* (The rows of Dates Away keep the card's own column: their rows' cells and text stand in it, one under another, as the card's fields.) */
-.business-dates-away {
-
-    display: contents;
-
-}
 
 /* (On a card with no x of its own (a Founder's), a Dates Away row's x stands on the content's edge, over the To's end: there is no x column to reach into.) */
-.business-dates-away-own-edge .business-capability-plan-row.business-capability-plan-stage {
-
-    margin-right: 0;
-
-}
 
 .business-capability-plan-row-numbered > .business-capability-plan-order {
 

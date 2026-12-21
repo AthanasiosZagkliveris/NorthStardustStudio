@@ -5,6 +5,8 @@
 import { givesWorkingHours } from "../../../../framework/engine/capability/partnerGroups.ts";
 import AddButton from "../../../controls/AddButton.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import HoursCell from "../../../controls/HoursCell.tsx";
+import { HOURS_LIMITS, hoursLimitOfPeriod } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useEffect } from "react";
 import TickField from "../../../controls/TickField.tsx";
 import TextLink from "../../fields/TextLink.tsx";
@@ -277,18 +279,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     {hours && (id !== ""
                                         ? (() => {
                                             const label = who.find(choice => choice.id === id)?.label ?? "Unnamed";
-                                            const limits = hours.period === "in all" || hours.period === "a year" ? NUMBER_LIMITS.hoursYear : NUMBER_LIMITS.hoursMonth;
                                             const value = hours.values[id] ?? "";
                                             return (
-                                                <NumberCell
-                                                    limits={limits}
+                                                <HoursCell
+                                                    maxHours={hoursLimitOfPeriod(hours.period)}
                                                     className="business-capability-performer-hours"
                                                     aria-label={what + " hours of " + label}
                                                     title={"Hours " + hours.period}
-                                                    placeholder="0"
                                                     disabled={disabled}
                                                     value={value}
-                                                    onChange={(event) => hours.onChange({ ...hours.values, [id]: limitedNumberText(event.target.value, value, limits) })}
+                                                    onChange={(next) => hours.onChange({ ...hours.values, [id]: next })}
                                                 />
                                             );
                                         })()
@@ -541,7 +541,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const unit = units.find(slot => slot.id === production.unitId);
         const set = (patch: Partial<typeof production>) => onActivity({ production: { ...production, ...patch } });
         const period = activityHoursPeriod(activity);
-        const hoursLimits = period === "a day" ? NUMBER_LIMITS.hoursDay : period === "a week" ? NUMBER_LIMITS.hoursWeek : period === "a month" ? NUMBER_LIMITS.hoursMonth : NUMBER_LIMITS.hoursYear;
         const rows = production.inputs.length > 0 ? production.inputs : [""];
         const canAdd = rows.every(id => id !== "") && rows.length < inputs.length;
         const delivery = offeringId ? capability.delivery[offeringId] : undefined;
@@ -581,14 +580,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     )}
                             </> }]} />
                             <CardBody parts={[{ field: "Hrs " + (period ?? "a month"), side: true, by: "business", control: <>
-                                <NumberCell
-                                    limits={hoursLimits}
+                                <HoursCell
+                                    maxHours={hoursLimitOfPeriod(period)}
                                     className="business-capability-people"
                                     aria-label={what + " production hours " + (period ?? "a month")}
-                                    placeholder="0"
                                     disabled={disabled}
                                     value={production.hours}
-                                    onChange={(event) => set({ hours: limitedNumberText(event.target.value, production.hours, hoursLimits) })}
+                                    onChange={(next) => set({ hours: next })}
                                 />
                             </> }]} />
                             <CardBody parts={[{ field: "Rate: units", info: PRODUCTION_RATE_HELP, side: true, by: "business", control: <>
@@ -603,14 +601,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 />
                             </> }]} />
                             <CardBody parts={[{ field: "Rate: in hours", side: true, by: "business", control: <>
-                                <NumberCell
-                                    limits={NUMBER_LIMITS.runHours}
+                                <HoursCell
+                                    maxHours={HOURS_LIMITS.month}
                                     className="business-capability-people"
                                     aria-label={what + " rate, hours a run"}
-                                    placeholder="1"
                                     disabled={disabled}
                                     value={production.rateHours}
-                                    onChange={(event) => set({ rateHours: limitedNumberText(event.target.value, production.rateHours, NUMBER_LIMITS.runHours) })}
+                                    onChange={(next) => set({ rateHours: next })}
                                 />
                             </> }]} />
                         </div>
@@ -1372,16 +1369,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                         <span className="delivery-person-name" title={row.label + (row.staff ? " (staff)" : row.external ? " (external)" : " (founder)")}>
                                             {row.label}
                                         </span>
-                                        <NumberCell
-                                            limits={NUMBER_LIMITS.unitHours}
+                                        <HoursCell
+                                            maxHours={HOURS_LIMITS.month}
                                             className="delivery-number delivery-person-hours"
                                             aria-label={row.label + " hours" + perUnit + " of " + offering.label + (row.staff ? " (staff)" : row.external ? " (external)" : " (founder)")}
-                                            placeholder="0"
                                             disabled={disabled}
                                             value={shownHours[row.id] ?? ""}
-                                            onChange={(event) => setHours(
-                                                row.id, limitedNumberText(event.target.value, shownHours[row.id] ?? "", NUMBER_LIMITS.unitHours)
-                                            )}
+                                            onChange={(next) => setHours(row.id, next)}
                                         />
                                     </div>
                                 ))}
@@ -1474,14 +1468,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 batches && (
                     <>
                         <CardBody parts={[{ field: "Set-up for a batch (hours)", info: DELIVERY_HELP.batch, side: true, by: "business", control: <>
-                            <NumberCell
-                                limits={NUMBER_LIMITS.unitHours}
+                            <HoursCell
+                                maxHours={HOURS_LIMITS.month}
                                 className="delivery-number"
                                 aria-label={offering.label + " set-up hours for a batch"}
-                                placeholder="0"
                                 disabled={disabled}
                                 value={delivery.batchSetup}
-                                onChange={(event) => changeDelivery(offering.id, { batchSetup: limitedNumberText(event.target.value, delivery.batchSetup, NUMBER_LIMITS.unitHours) })}
+                                onChange={(next) => changeDelivery(offering.id, { batchSetup: next })}
                             />
                         </> }]} />
                         <CardBody parts={[{ field: "Units in a batch", side: true, by: "business", control: <>
@@ -1510,14 +1503,14 @@ batches && (
                                                 <div className="delivery-person" key={card.id}>
                                                     <span className="delivery-person-name">{(card.name.trim() || "Material") + (card.cost.unit.trim() ? " (" + card.cost.unit.trim() + ")" : "")}</span>
                                                     <NumberCell
-                                                        limits={NUMBER_LIMITS.unitHours}
+                                                        limits={NUMBER_LIMITS.perParticipant}
                                                         className="delivery-number delivery-person-hours"
                                                         aria-label={(card.name.trim() || "Material") + " each participant uses, in " + (card.cost.unit.trim() || "units")}
                                                         placeholder="1"
                                                         disabled={disabled}
                                                         value={delivery.needs[card.id] ?? ""}
                                                         onChange={(event) => {
-                                                            const text = limitedNumberText(event.target.value, delivery.needs[card.id] ?? "", NUMBER_LIMITS.unitHours);
+                                                            const text = limitedNumberText(event.target.value, delivery.needs[card.id] ?? "", NUMBER_LIMITS.perParticipant);
                                                             const needs = { ...delivery.needs };
                                                             if (text.trim()) {
                                                                 needs[card.id] = text;

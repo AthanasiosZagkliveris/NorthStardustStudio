@@ -364,7 +364,7 @@ describe("the Activity card's rows", () => {
     it("sets the Team label beside its dropdown, the person's hours after it, then the + box in the x's own column; Completed is the last tick on the left", () => {
         const card = open();
         const row = card.querySelector(".business-capability-performer")!;
-        expect([...row.children].map(child => [...child.classList].find(name => name !== "interview-input" && name !== "number-cell"))).toEqual(["option-picker", "business-capability-performer-hours", "business-link-symbol", "plus-box"]);
+        expect([...row.children].map(child => [...child.classList].find(name => name !== "interview-input" && name !== "number-cell" && name !== "hours-cell"))).toEqual(["option-picker", "business-capability-performer-hours", "business-link-symbol", "plus-box"]);
         expect(card.querySelector(".business-capability-performer-field")!.classList.contains("business-field-inline")).toBe(true);
         expect(row.querySelector(".option-picker")!.getAttribute("data-size")).toBe("fit");
         const plus = row.querySelector(".plus-box") as HTMLElement;

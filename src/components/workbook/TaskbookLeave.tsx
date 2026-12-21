@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { BusinessRemove } from "../interview/cards/BusinessCardFields.tsx";
+import { BusinessGroup, BusinessRemove } from "../interview/cards/BusinessCardFields.tsx";
 import PeriodCell from "../interview/fields/PeriodCell.tsx";
 import Line from "../interview/tiles/Line.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
@@ -51,7 +51,7 @@ function KindRows({ who, kind, rows, days, today, year, frozenAll = false, onAdd
     const first = year ? (year + "-01-01" > today ? year + "-01-01" : today) : undefined;
     return (
         <div className="taskbook-leave-kind" data-kind={kind}>
-            <p className="taskbook-leave-kind-name">{name}</p>
+            <p className="field-label business-foundation-label taskbook-leave-kind-name">{name}</p>
             {rows.map((row, index) => {
                 const label = who + " " + name + " " + (index + 1);
                 const frozen = frozenAll || (lastDay(row) !== "" && lastDay(row) < today);
@@ -111,7 +111,7 @@ export default function TaskbookLeaveRows({ person, today, onChange }: {
                 const holiday = person.leave.filter(row => row.kind === "holiday" && yearOf(row) === year).reduce((sum, row) => sum + (person.days[row.id] ?? 0), 0);
                 return (
                     <div className="taskbook-leave-year" key={year} data-year={year}>
-                        <p className="taskbook-leave-year-name">{year}</p>
+                        <BusinessGroup title={year}>
                         {kinds.map(kind => (
                             <KindRows
                                 key={kind.id}
@@ -128,6 +128,7 @@ export default function TaskbookLeaveRows({ person, today, onChange }: {
                         ))}
                         <p className="business-capability-total">{"Total in " + year + ": " + daysText(totals.find(entry => entry.year === year)?.days ?? 0)}</p>
                         {person.allowance && <p className="business-capability-total">{"Holiday by law: " + daysText(person.allowance.days) + " a year. Remaining in " + year + ": " + daysText(Math.max(0, person.allowance.days - holiday))}</p>}
+                        </BusinessGroup>
                     </div>
                 );
             })}

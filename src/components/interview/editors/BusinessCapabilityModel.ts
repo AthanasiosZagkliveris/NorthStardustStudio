@@ -1,3 +1,4 @@
+import { hoursMinutesText } from "../../controls/hoursInput.ts";
 import { BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
@@ -176,10 +177,12 @@ export function paidLeaveInfo(country: string): InfoPoint[] {
     ];
 }
 
-/** Hours said as a word, never "h" (Design 2 s16, "Reading for everyone", item 4): "1 hour", "2.50 hours". */
+/**
+ * A length of time as the Time cell shows it, hh:mm, with the word (Design 2 s16, "Reading for everyone", item 4; owner, 2026-12-21: the totals under the
+ * Time cells in hh:mm as well): "00:30 hours", "13:00 hours".
+ */
 export function hoursText(hours: number): string {
-    const shown = formatHours(hours);
-    return shown + (shown === "1" ? " hour" : " hours");
+    return hoursMinutesText(hours * 60) + " hours";
 }
 
 /**
