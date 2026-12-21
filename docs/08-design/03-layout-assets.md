@@ -489,13 +489,13 @@ One entry of a day: closed, a row; open, a card with 12px room on every side, it
 
 ### Card frame
 
-The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.
+The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. A band that meets its edge, at its top or its foot, is rounded as the frame is, inside its 1px edge, so no colour shows past its round corners. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.
 
 - **Kind:** card. **Code:** `src/components/controls/CardFrame.tsx`. **Stylesheet:** `src/styles/cards/card-frame.css` (also `src/styles/cards/title-band.css`, `src/styles/cards/card-title-row.css`).
 - **Parts:** frame (its edge and ground, the kind's); title row on its band (CardHead, or CardTitleRow for a card with no fold, number or name cell), the frame's first child; body (CardBody: fields, bands, lines, Notes).
 - **States:** rest, open, closed.
 - **Used in:** every card of every page (CardShell, the Activity card); an open Calendar entry.
-- **Custom properties it reads:** `--card-padding`, `--card-frame-band`, `--capability-color`, `--line-primary`, `--tint-step-title`.
+- **Custom properties it reads:** `--card-padding`, `--card-frame-band`, `--radius-lg`, `--capability-color`, `--line-primary`, `--tint-step-title`.
 
 | Variant | Where | Note |
 |---|---|---|
