@@ -40,12 +40,12 @@ describe("the Taskbook's costs", () => {
         expect(taskbookCosts(capability, "GB", none, "2027-03-01", "2027-03-07")).toEqual([]);
     });
 
-    it("pays a supplier by the hour for the Hrs a change adds, and a partner nothing", () => {
+    it("costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)", () => {
         const supplier = { ...empty.offering.providers[0], id: "sup", name: "Photographer", category: "suppliers", offeringIds: [], cost: { price: "40", frequency: "per-unit", frequencyOther: "", unit: "hour", currency: "" } } as unknown as BusinessPartnerValue;
         const shoot = activity("shoot", "sup", { frequency: "weekly", hours: { sup: "2" }, placements: { sup: { slots: [{ id: "a", day: "wed", hours: "2", times: "1", start: "10:00" }] } } });
         const change = { id: "c", section: "events" as const, activityId: "shoot", personId: "sup", date: "2027-03-03", hours: "5", start: "10:00", basis: 2 };
         const capability = capabilityWith({ taskbookChanges: [change] }, { providers: [supplier], activities: [shoot] });
-        expect(taskbookCosts(capability, "GB", none, "2027-03-01", "2027-03-07").map(line => [line.id, line.amount])).toEqual([["sup:taskbook-added", 120]]);
+        expect(taskbookCosts(capability, "GB", none, "2027-03-01", "2027-03-07").map(line => [line.id, line.amount])).toEqual([]);
         const partner = { ...supplier, category: "partners" } as BusinessPartnerValue;
         expect(taskbookCosts({ ...capability, offering: { ...capability.offering, providers: [partner] } }, "GB", none, "2027-03-01", "2027-03-07")).toEqual([]);
     });

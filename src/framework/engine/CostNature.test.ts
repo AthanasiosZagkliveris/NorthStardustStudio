@@ -213,6 +213,21 @@ describe("rule C14: opening stock", () => {
         expect(preOperationalSchedule(found.lines, ctx)).toMatchObject({ openingInventory: 8000, total: 0 });
     });
 
+    it("a card priced per unit is bought as its price times its Qty, also where each sale uses part of it (DV17): 9 kg at £85 a kg is £765, 12 boxes at £2.20 are £26.40", () => {
+        // (Each throw uses 0.75 kg of the yarn: the cost of a sale is £63.75, but the stock bought is the card's 9 kg.)
+        const found = linesOf({
+            ...offering([
+                slot("yarn", "materials", "materials-stock", { quantity: "9", offeringIds: ["throws"], startDate: "2027-03-10", cost: cost("85", "per-unit", "kg") }),
+                slot("boxes", "materials", "materials-stock", { quantity: "12", offeringIds: ["throws"], startDate: "2027-03-10", cost: cost("2.20", "per-unit", "item") })
+            ]),
+            delivery: { throws: { needs: { yarn: "0.75", boxes: "1" } } }
+        });
+        expect(found.line("yarn").amount).toBe(63.75);
+        const ctx = context(found.value, "2027-04-01", 500);
+        expect(natureSplitOf(found.line("yarn"), ctx, "").before).toEqual({ nature: "inventory", amount: 765 });
+        expect(natureSplitOf(found.line("boxes"), ctx, "").before).toEqual({ nature: "inventory", amount: 26.4 });
+    });
+
 });
 
 describe("rule F1: the Total Pre-operational Budget", () => {

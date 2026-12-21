@@ -1,5 +1,5 @@
 import { asObject, asText } from "../answers/Readers.ts";
-import { WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "./openingHours.ts";
+import { holidayHours, WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "./openingHours.ts";
 import type { DateAwayValue } from "./datesAway.ts";
 import type { BusinessActivityValue } from "./types.ts";
 
@@ -128,6 +128,8 @@ export const YEAR_MONTHS = ["January", "February", "March", "April", "May", "Jun
 export interface PlacingContext {
     openingHours?: OpeningHoursValue;
     holidays: ReadonlySet<string>;
+    /** Each public holiday's name by its date: its own line of the Opening Hours (open, its hours) is found by it. */
+    holidayNames?: ReadonlyMap<string, string>;
 }
 
 const DAY = 86_400_000;
@@ -155,7 +157,7 @@ export function closedDay(date: string, context: PlacingContext): boolean {
     if (special) {
         return special.closed;
     }
-    return context.holidays.has(date) && !context.openingHours?.openOnHolidays;
+    return context.holidays.has(date) && !holidayHours(context.openingHours, context.holidayNames?.get(date) ?? "").open;
 }
 
 /** Whether a date is a working day: an open weekday (or an open special day) that is not closed. */
@@ -164,15 +166,24 @@ export function workingDay(date: string, context: PlacingContext): boolean {
     if (special) {
         return !special.closed;
     }
+    // (A public holiday is as its own tick says, on any weekday.)
+    if (context.holidays.has(date)) {
+        return !closedDay(date, context);
+    }
     return weekdayOpen(weekdayOf(date), context.openingHours) && !closedDay(date, context);
 }
 
 /** A day's opening and closing ("HH:MM"): its special day's, its weekday's, the Usual Hours (09:00 to 17:00 where none are set). */
-export function dayHours(date: string, hours: OpeningHoursValue | undefined): { from: string; to: string } {
+export function dayHours(date: string, hours: OpeningHoursValue | undefined, holiday = ""): { from: string; to: string } {
     if (!hours) {
         return { from: "09:00", to: "17:00" };
     }
     const special = hours.special.find(row => row.date === date && !row.closed);
+    // (An open public holiday keeps its own hours, else the Usual Hours: not its weekday's.)
+    const own = holiday && !special ? holidayHours(hours, holiday) : null;
+    if (own?.open) {
+        return { from: own.from || hours.from || "09:00", to: own.to || hours.to || "17:00" };
+    }
     const day = hours.days[weekdayOf(date)];
     return { from: special?.from || day.from || hours.from || "09:00", to: special?.to || day.to || hours.to || "17:00" };
 }
@@ -375,7 +386,7 @@ export function clock(total: number): string {
  */
 export function timeTheDays(days: readonly PlacedDay[], order: readonly BusinessActivityValue[], usualStart: string, context: PlacingContext, keyDayIds: ReadonlySet<string>): PlacedDay[] {
     const rank = new Map(order.map((activity, index) => [activity.id, index]));
-    const startOf = (entry: PlacedDay) => order[rank.get(entry.activityId) ?? -1]?.startTimes?.[entry.personId] || usualStart || dayHours(entry.date, context.openingHours).from;
+    const startOf = (entry: PlacedDay) => order[rank.get(entry.activityId) ?? -1]?.startTimes?.[entry.personId] || usualStart || dayHours(entry.date, context.openingHours, context.holidayNames?.get(entry.date)).from;
     const carried: PlacedDay[] = [];
     const out: PlacedDay[] = [];
     const byDate = new Map<string, PlacedDay[]>();
@@ -384,7 +395,7 @@ export function timeTheDays(days: readonly PlacedDay[], order: readonly Business
     }
     for (const [date, entries] of [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b))) {
         const next = new Map<string, number>();
-        const close = minutes(dayHours(date, context.openingHours).to);
+        const close = minutes(dayHours(date, context.openingHours, context.holidayNames?.get(date)).to);
         for (const entry of [...entries].sort((a, b) => (rank.get(a.activityId) ?? 0) - (rank.get(b.activityId) ?? 0))) {
             if (entry.skipped) {
                 out.push({ ...entry, start: "", end: "" });
@@ -400,7 +411,7 @@ export function timeTheDays(days: readonly PlacedDay[], order: readonly Business
                 // (On to the next working days, each from its opening to its closing, until the hours are placed.)
                 for (let on = date, guard = 0; rest > 0 && guard < 60; guard++) {
                     on = nearest(addDays(on, 1), true, candidate => workingDay(candidate, context));
-                    const { from: opening, to: closing } = dayHours(on, context.openingHours);
+                    const { from: opening, to: closing } = dayHours(on, context.openingHours, context.holidayNames?.get(on));
                     const room = Math.max(0.25, (minutes(closing) - minutes(opening)) / 60);
                     const part = Math.min(rest, room);
                     carried.push({ ...entry, date: on, hours: part, carried: true, start: opening, end: clock(minutes(opening) + part * 60) });
@@ -454,7 +465,7 @@ export function placeSessions(offeringId: string, session: SessionPlacementValue
     let date = from;
     while (weekdayOf(date) !== session.day) date = addDays(date, 1);
     for (let guard = 0; date <= to && guard < 600; date = addDays(date, 7), guard++) {
-        const opening = dayHours(date, context.openingHours).from;
+        const opening = dayHours(date, context.openingHours, context.holidayNames?.get(date)).from;
         const takers = session.byTurn && people.length > 1 ? [[people[weekNumber(date) % people.length][0], total] as const] : people;
         for (const [person, value] of takers) {
             const skipped = closedDay(date, context) ? "holiday" as const : away(person).has(date) ? "leave" as const : undefined;

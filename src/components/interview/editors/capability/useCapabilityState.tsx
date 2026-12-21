@@ -16,6 +16,7 @@ import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { parseAmount } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
 import DateCellInput, { isoToDisplay } from "../../fields/DateCellInput.tsx";
+import PeriodCell from "../../fields/PeriodCell.tsx";
 import { capabilityCards, resourceChannels, withLinkedExistingCard, withoutChannelLink } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { cardsToUseInstead, channelActivityById, channelActivitySources, untouchedChannelActivity, usedInstead } from "../../../../framework/engine/channels/channelActivities.ts";
 import { channelCards, channelFacts } from "../../tiles/channelInventory.ts";
@@ -358,6 +359,22 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     ) {
         if (planDriven) {
             return null;
+        }
+        // (A one-off runs from one day to another, like an event of several days: its Start and End are one period, booked with the period cell
+        // (owner, 2026-12-21: "Events could be more that one day"); one day is the same day pressed twice.)
+        if (endAsked && !startOnly) {
+            return (
+                <CardBody parts={[{ field: "Dates", side: true, by: "business", control: <>
+                    <PeriodCell
+                        ariaLabel={what + " dates"}
+                        disabled={disabled}
+                        from={startDate}
+                        to={endDate || startDate}
+                        words="Book the days"
+                        onChange={(from, to) => onDates({ startDate: from, endDate: to })}
+                    />
+                </> }]} />
+            );
         }
         return (
             <>

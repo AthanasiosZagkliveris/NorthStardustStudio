@@ -1238,6 +1238,20 @@
 
 }
 
+/* (And since that body does not clip, the title band at its top -- carried up to the dialog's top edge by its shadow -- takes the dialog's round corners itself,
+   inside its 1px edge, so its square corner does not show past the dialog's curve (owner, 2026-12-21: "Check for colour leaking"; Value Proposition at a tablet
+   and a monitor; walk row corner-leak-layer).) */
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    .section-tile-dialog > .section-tile-dialog-body:has(.legal-entity-field[data-divider-run]) > .column-tile-content > .business-engagement-section-head:first-child {
+
+        border-top-left-radius: calc(var(--radius-lg) - 1px);
+        border-top-right-radius: calc(var(--radius-lg) - 1px);
+
+    }
+
+}
+
 .legal-entity-field[data-divider-run]::after {
 
     content: "";

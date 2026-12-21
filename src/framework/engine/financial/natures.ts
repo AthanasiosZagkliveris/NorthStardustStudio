@@ -194,13 +194,14 @@ export function splitAtOpening(line: CostLine, openingDate: string): { before: n
     const endDay = dayNumber(end);
     const endsBefore = endDay !== null && endDay < openingDay;
     const runsPast = line.frequency !== "one-time" && line.frequency !== "per-project" && !endsBefore;
-    // (Opening stock, a Materials & Stock card dated before the opening, is bought whole on its Start date, whatever its driver.)
+    // (Opening stock, a Materials & Stock card dated before the opening, is bought whole on its Start date, whatever its driver: the card's own price
+    // times its Qty -- 9 kg of yarn at £85 a kg is £765 --, never the cost of one sale times the Qty (owner, 2026-12-21: Lumen's first throws' yarn).)
     const stock = line.place === "offering" && line.groupId === "materials-stock" && line.frequency === "per-unit";
     if (line.frequency === "one-time" || line.frequency === "per-project" || stock) {
         if (isProjectPayment(line)) {
             return { before: projectTotal(line), startsBefore: true, runsPast: false };
         }
-        return { before: stock ? Math.round(line.amount * Math.max(1, parseDecimal(line.cardQuantity ?? "") ?? 1) * 100) / 100 : line.amount, startsBefore: true, runsPast: false };
+        return { before: stock ? Math.round((line.unitAmount ?? line.amount) * Math.max(1, parseDecimal(line.cardQuantity ?? "") ?? 1) * 100) / 100 : line.amount, startsBefore: true, runsPast: false };
     }
     if (line.frequency === "monthly" || line.frequency === "quarterly" || line.frequency === "annually" || line.frequency === "biennially") {
         const lastMonthEnd = endsBefore ? end : openingDate;

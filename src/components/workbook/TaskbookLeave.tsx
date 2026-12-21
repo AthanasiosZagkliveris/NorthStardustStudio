@@ -1,6 +1,8 @@
-import AddButton from "../controls/AddButton.tsx";
+import { useState } from "react";
+
 import { BusinessRemove } from "../interview/cards/BusinessCardFields.tsx";
-import DateCellInput from "../interview/fields/DateCellInput.tsx";
+import PeriodCell from "../interview/fields/PeriodCell.tsx";
+import Line from "../interview/tiles/Line.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { DATE_AWAY_KINDS, type DateAwayKind, type DateAwayValue } from "../../framework/engine/capability/datesAway.ts";
@@ -26,24 +28,27 @@ export function yearTotals(rows: readonly DateAwayValue[], days: Readonly<Record
 }
 
 /**
- * ONE KIND OF LEAVE'S ROWS, NUMBERED UNDER ITS NAME (owner, 2026-12-20: "All the holiday leaves should be numbered under the same category, no need to repeat
- * every time the type of leave. Place a + and x buttons next to the relative rows. Also, next to the dates should exist the sum of that leave"): a row is its
- * number, From, To, its working days, then the "+" (a row of the same kind under it) and the x. A row already taken (its last day before today) is frozen:
- * its cells disabled and greyed, its x gone (it is the Log's record of what happened).
+ * ONE KIND OF LEAVE'S ROWS IN A YEAR, NUMBERED UNDER ITS NAME (owner, 2026-12-20: "All the holiday leaves should be numbered under the same category"; 2026-12-21:
+ * "a new period calendar control ... similar to the booking apps ... Remove the + control next to each input, instead add a calendar control under the last row,
+ * as a waiting"): a row is its number, its period (`PeriodCell`: the calendar button, the days in words), its working days and its x; under the last row a
+ * waiting period cell books the next. A row already taken (its last day before today) is frozen: its button off, its words faint, no x.
  */
-function KindRows({ who, kind, rows, days, today, frozenAll = false, onAdd, onSet, onRemove }: {
+function KindRows({ who, kind, rows, days, today, year, frozenAll = false, onAdd, onSet, onRemove }: {
     who: string;
     kind: DateAwayKind;
     rows: readonly DateAwayValue[];
     days: Readonly<Record<string, number>>;
     today: string;
+    /** The year the rows are booked in: the waiting cell takes its days only. */
+    year?: string;
     /** The Log's earlier years: every row read only. */
     frozenAll?: boolean;
-    onAdd?: (afterId: string) => void;
+    onAdd?: (from: string, to: string) => void;
     onSet?: (id: string, patch: Partial<DateAwayValue>) => void;
     onRemove?: (id: string) => void;
 }) {
     const name = DATE_AWAY_KINDS.find(entry => entry.id === kind)?.label ?? "Holiday";
+    const first = year ? (year + "-01-01" > today ? year + "-01-01" : today) : undefined;
     return (
         <div className="taskbook-leave-kind" data-kind={kind}>
             <p className="taskbook-leave-kind-name">{name}</p>
@@ -53,63 +58,79 @@ function KindRows({ who, kind, rows, days, today, frozenAll = false, onAdd, onSe
                 return (
                     <div className="taskbook-leave-row" key={row.id} data-frozen={frozen ? "true" : undefined}>
                         <span className="business-capability-plan-order">{(index + 1) + "."}</span>
-                        <DateCellInput ariaLabel={label + " from"} disabled={frozen} value={row.from} onChange={(from) => onSet?.(row.id, { from })} />
-                        <DateCellInput ariaLabel={label + " to"} disabled={frozen} value={row.to} min={row.from || undefined} onChange={(to) => onSet?.(row.id, { to })} />
+                        <PeriodCell ariaLabel={label} disabled={frozen} from={row.from} to={row.to} min={first} max={year ? year + "-12-31" : undefined} onChange={(from, to) => onSet?.(row.id, { from, to })} />
                         <span className="taskbook-leave-days">{row.from ? daysText(days[row.id] ?? 0) : ""}</span>
-                        {!frozenAll && <AddButton shape="box" small className="taskbook-leave-add" aria-label={"Add " + name + " for " + who + " under row " + (index + 1)} title={"Add " + name} onClick={() => onAdd?.(row.id)} />}
-                        {!frozen && <BusinessRemove cell what={label} onRemove={() => onRemove?.(row.id)} />}
+                        {!frozen ? <BusinessRemove cell what={label} onRemove={() => onRemove?.(row.id)} /> : <span aria-hidden="true" />}
                     </div>
                 );
             })}
+            {!frozenAll && onAdd && (
+                <div className="taskbook-leave-row taskbook-leave-waiting">
+                    <span aria-hidden="true" />
+                    <PeriodCell ariaLabel={"Book " + name + " for " + who + (year ? " in " + year : "")} from="" to="" min={first} max={year ? year + "-12-31" : undefined} words="Book the days" onChange={onAdd} />
+                </div>
+            )}
         </div>
     );
 }
 
+/** The kinds a person can request (owner, 2026-12-21: "remove the Other option"; Sick is written in the Log or on the Calendar). */
+const REQUESTED: readonly DateAwayKind[] = ["holiday", "parental", "training"];
+
 /**
- * A PERSON'S LEAVE ON THE PLAN (the organisation planner, section 5; owner, 2026-12-20): this year's and later rows, by kind (Holiday, Parental, Training,
- * Other; a Sick row kept from before stays under Sick), each kind's rows numbered under its name; then the days a year ("Total in 2026: 18 days") and, for a
- * member of staff, the Holiday the law gives and what remains. Earlier years' rows are the Log's (`EarlierLeave`). "Add leave" opens a kind not listed yet.
+ * A PERSON'S LEAVE ON THE PLAN (the organisation planner, section 5; owner, 2026-12-20 and 2026-12-21: "The leave section, should present each year separetly,
+ * showing the current and following one. Place a hairline under the teammember's name, and next to it the add leave. Rename it to Request Leave, and remove the
+ * Other option. If all type of leave are already selected, then there hide the request leave button."): the name, **Request Leave** beside it (a kind not
+ * listed yet) and a hairline; then this year and the next, each its kinds' rows (`KindRows`, a waiting cell under each), its total ("Total in 2026: 9 days")
+ * and, for staff, the Holiday the law gives and what remains of it that year. Earlier years are the Log's (`EarlierLeave`); a row of a later year is kept
+ * as it is, not shown.
  */
 export default function TaskbookLeaveRows({ person, today, onChange }: {
     person: TaskbookLeave;
     today: string;
-    /** Every row of the person, the earlier years' kept as they are. */
+    /** Every row of the person, the rows not shown kept as they are. */
     onChange: (rows: DateAwayValue[]) => void;
 }) {
-    const year = today.slice(0, 4);
-    const earlier = person.leave.filter(row => earlierYear(row, today));
-    const shown = person.leave.filter(row => !earlierYear(row, today));
-    const write = (rows: DateAwayValue[]) => onChange([...earlier, ...rows]);
-    const blank = (kind: DateAwayKind): DateAwayValue => ({ id: randomId("away"), from: "", to: "", kind });
-    const kinds = DATE_AWAY_KINDS.filter(kind => shown.some(row => row.kind === kind.id));
-    const addable = DATE_AWAY_KINDS.filter(kind => kind.id !== "sick" && !kinds.some(entry => entry.id === kind.id));
-    const totals = yearTotals(shown, person.days);
-    const thisYear = totals.find(entry => entry.year === year)?.days ?? 0;
+    const [requested, setRequested] = useState<readonly DateAwayKind[]>([]);
+    const years = [today.slice(0, 4), String(Number(today.slice(0, 4)) + 1)];
+    const yearOf = (row: DateAwayValue) => (row.from || row.to || today).slice(0, 4);
+    const kinds = DATE_AWAY_KINDS.filter(kind => requested.includes(kind.id) || person.leave.some(row => row.kind === kind.id && !earlierYear(row, today)));
+    const addable = DATE_AWAY_KINDS.filter(kind => REQUESTED.includes(kind.id) && !kinds.some(entry => entry.id === kind.id));
+    const totals = yearTotals(person.leave, person.days);
     return (
         <div className="taskbook-leave">
-            {kinds.map(kind => (
-                <KindRows
-                    key={kind.id}
-                    who={person.name}
-                    kind={kind.id}
-                    rows={shown.filter(row => row.kind === kind.id)}
-                    days={person.days}
-                    today={today}
-                    onAdd={(afterId) => {
-                        const at = shown.findIndex(row => row.id === afterId);
-                        write([...shown.slice(0, at + 1), blank(kind.id), ...shown.slice(at + 1)]);
-                    }}
-                    onSet={(id, patch) => write(shown.map(row => row.id === id ? { ...row, ...patch } : row))}
-                    onRemove={(id) => write(shown.filter(row => row.id !== id))}
-                />
-            ))}
-            {addable.length > 0 && (
-                <OptionPicker label={"Add leave for " + person.name} hug keepWidth placeholder="Add leave" options={addable.map(kind => kind.label)} value=""
-                    onChange={(label) => { const kind = addable.find(entry => entry.label === label); if (kind) write([...shown, blank(kind.id)]); }} />
-            )}
-            {(shown.length > 0 || person.allowance) && <p className="business-capability-total">{"Total in " + year + ": " + daysText(thisYear)}</p>}
-            {totals.filter(entry => entry.year > year).map(entry => <p className="business-capability-total" key={entry.year}>{"Total in " + entry.year + ": " + daysText(entry.days)}</p>)}
-            {person.allowance && <p className="business-capability-total">{"Holiday by law: " + daysText(person.allowance.days) + " a year. Remaining in " + year + ": " + daysText(Math.max(0, person.allowance.days - person.allowance.used))}</p>}
+            <div className="taskbook-leave-head">
+                <p className="taskbook-person-name">{person.name}</p>
+                {addable.length > 0 && (
+                    <OptionPicker label={"Request Leave for " + person.name} hug keepWidth placeholder="Request Leave" options={addable.map(kind => kind.label)} value=""
+                        onChange={(label) => { const kind = addable.find(entry => entry.label === label); if (kind) setRequested(current => [...current, kind.id]); }} />
+                )}
+            </div>
+            <Line className="taskbook-leave-rule" />
+            {years.map(year => {
+                const holiday = person.leave.filter(row => row.kind === "holiday" && yearOf(row) === year).reduce((sum, row) => sum + (person.days[row.id] ?? 0), 0);
+                return (
+                    <div className="taskbook-leave-year" key={year} data-year={year}>
+                        <p className="taskbook-leave-year-name">{year}</p>
+                        {kinds.map(kind => (
+                            <KindRows
+                                key={kind.id}
+                                who={person.name}
+                                kind={kind.id}
+                                year={year}
+                                rows={person.leave.filter(row => row.kind === kind.id && yearOf(row) === year).sort((a, b) => a.from.localeCompare(b.from))}
+                                days={person.days}
+                                today={today}
+                                onAdd={(from, to) => onChange([...person.leave, { id: randomId("away"), from, to, kind: kind.id }])}
+                                onSet={(id, patch) => onChange(person.leave.map(row => row.id === id ? { ...row, ...patch } : row))}
+                                onRemove={(id) => onChange(person.leave.filter(row => row.id !== id))}
+                            />
+                        ))}
+                        <p className="business-capability-total">{"Total in " + year + ": " + daysText(totals.find(entry => entry.year === year)?.days ?? 0)}</p>
+                        {person.allowance && <p className="business-capability-total">{"Holiday by law: " + daysText(person.allowance.days) + " a year. Remaining in " + year + ": " + daysText(Math.max(0, person.allowance.days - holiday))}</p>}
+                    </div>
+                );
+            })}
         </div>
     );
 }

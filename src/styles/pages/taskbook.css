@@ -258,6 +258,43 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* THE OPENING HOURS' DAYS (owner, 2026-12-21): each weekday and each public holiday ticked before its name; unticked, its name, date and hours faint (the
+   option picker's off look, tick-cell.css). A holiday's date, the law's and never typed, stands as a plain value before its From and To. */
+.taskbook .taskbook-day-off .business-foundation-label,
+.taskbook .taskbook-day-off .taskbook-holiday-date{ color:var(--neutral-text-faint); }
+
+/* (A Special Day's date and Closed tick stand in the hours' columns -- the date under the From, Closed under the To -- not at the row's far end as a payment plan's
+   dates do; beside the labels, so not on a phone; owner, 2026-12-21: "align properly the columns".) */
+@media (min-width: 601px){
+    .taskbook .taskbook-special-days .business-capability-plan-row-dates{ display:flex; align-items:center; column-gap:var(--side-label-gap); }
+    .taskbook .taskbook-special-days .business-capability-plan-row-dates > :first-child{ flex:none; width:var(--side-label-short); }
+    .taskbook .taskbook-special-days .business-capability-plan-row-dates > :not(:first-child){ flex:none; width:var(--control-date); }
+}
+
+/* (An unticked day has no From and To -- only a ticked day has opening hours, owner 2026-12-21 -- yet its row keeps a control's height, so the rows stand evenly.) */
+.taskbook .taskbook-opening-hours .taskbook-day-off{ min-height:var(--control-square); }
+
+/* (A holiday's name wraps inside the side-label column, so every holiday's date and hours stand in the same columns as the weekdays' hours; a holiday has no "i" to
+   keep on its words' line; owner, 2026-12-21: "align properly the columns".) */
+.taskbook .taskbook-holiday.taskbook-holiday > .business-foundation-label-info.business-foundation-label-info :is(.business-foundation-tick-inline, .business-foundation-label),
+.taskbook .taskbook-holiday.taskbook-holiday > .business-foundation-label-info.business-foundation-label-info{ white-space:normal; }
+
+.taskbook .taskbook-holiday-hours{
+
+    display:inline-flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-holiday-date{
+
+    min-width:var(--control-date);
+    white-space:nowrap;
+
+}
+
 /* (A From and To stay side by side on a phone too: each takes half the row (Design 2 s4, "Cells paired in one step"), by its flex basis.) */
 @media (max-width: 600px){
 
@@ -361,6 +398,26 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* (An activity's people side by side, each on their own ground (owner, 2026-12-21: "there is enough space to fit 2 or more team members, per activity, next to
+   each other"): as many to a row as fit at the width their cells need, one under another where they do not.) */
+.taskbook .taskbook-crew{
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:var(--gap-12);
+
+}
+
+/* (Each person's rows as wide as their cells need (the When as its picker or date, Total Hrs, Times, Start), sharing what is left; one that does not fit beside
+   the others wraps under them and takes the whole row.) */
+.taskbook .taskbook-crew > *{
+
+    flex:1 1 max-content;
+    min-width:0;
+
+}
+
 .taskbook .taskbook-person-name{
 
     margin:0;
@@ -428,7 +485,8 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
-.taskbook .taskbook-changes{
+.taskbook .taskbook-changes,
+.taskbook .taskbook-date-day{
 
     display:flex;
     flex-direction:column;
@@ -674,6 +732,46 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* THE GRID'S LEGEND: each person's colour and initials, then the marks the grid holds, one sample beside each name, in a row that wraps. */
+.taskbook .time-grid-legend{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:var(--gap-4) var(--gap-12);
+    margin:0;
+    padding:0;
+
+    color:var(--text-secondary);
+    font-size:var(--font-small);
+    list-style:none;
+
+}
+
+.taskbook .time-grid-legend li{
+
+    display:inline-flex;
+    align-items:center;
+    gap:var(--gap-4);
+
+}
+
+.taskbook .time-grid-legend-sample{
+
+    display:inline-block;
+    flex:none;
+    width:var(--gap-24);
+    height:var(--gap-12);
+    padding:0;
+
+    border-radius:var(--radius-sm);
+    box-sizing:border-box;
+    cursor:default;
+
+}
+
+.taskbook .time-grid-legend-shut{ background:color-mix(in srgb, var(--text-muted) 22%, var(--bg-surface)); border:1px solid var(--line-rule); }
+.taskbook .time-grid-legend-away{ border:2px dashed var(--text-default); }
+
 /* (The x stands at the block's top right, seen under the pointer or the focus, and on a touch screen always.) */
 .taskbook .time-grid-block .cell-remove{
 
@@ -744,10 +842,37 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* (A person's head: the name, Request Leave at the row's end, a hairline under them; then a year at a time, its name as the kinds' (owner, 2026-12-21).) */
+.taskbook .taskbook-leave-head{
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-leave-year{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-leave-year-name{
+
+    margin:0;
+
+    font-weight:600;
+
+}
+
+/* (A row: its number, the period cell (its calendar button and the days in words), its working days, its x in the card's x column.) */
 .taskbook .taskbook-leave-row{
 
     display:grid;
-    grid-template-columns:18px var(--control-date) var(--control-date) minmax(0, 1fr) var(--card-x-column) var(--card-x-column);
+    grid-template-columns:18px minmax(0, max-content) minmax(0, 1fr) var(--card-x-column);
     align-items:center;
     gap:var(--gap-12);
 
@@ -755,27 +880,23 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 .taskbook .taskbook-leave-row > .business-capability-plan-order{ justify-self:end; }
 
-.taskbook .taskbook-leave-row > .taskbook-leave-add,
-.taskbook .taskbook-leave-row > :last-child:not(.taskbook-leave-days):not(.taskbook-leave-add){ justify-self:center; }
+.taskbook .taskbook-leave-row > :last-child:not(.taskbook-leave-days):not(.period-cell){ justify-self:center; }
 
 .taskbook .taskbook-leave-days{ white-space:nowrap; }
 
-.taskbook .taskbook-leave-row[data-frozen] .taskbook-leave-days,
-.taskbook .taskbook-leave-row[data-frozen] .business-capability-plan-order{ color:var(--text-muted); }
+.taskbook .taskbook-leave-row[data-frozen] :is(.taskbook-leave-days, .business-capability-plan-order, .period-cell-words){ color:var(--neutral-text-faint); }
 
+/* (A phone: the days under the period, the x at the row's end.) */
 @media (max-width: 600px){
     .taskbook .taskbook-leave-row{
 
-        grid-template-columns:18px minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns:18px minmax(0, 1fr) var(--card-x-column);
 
     }
 
-    /* (Row two: the days under From, the + and x side by side under To, at its two ends.) */
     .taskbook .taskbook-leave-row > .taskbook-leave-days{ grid-column:2; grid-row:2; }
 
-    .taskbook .taskbook-leave-row > .taskbook-leave-add{ grid-column:3; grid-row:2; justify-self:start; }
-
-    .taskbook .taskbook-leave-row > :last-child:not(.taskbook-leave-days):not(.taskbook-leave-add){ grid-column:3; grid-row:2; justify-self:end; }
+    .taskbook .taskbook-leave-row .period-cell-words{ white-space:normal; }
 }
 
 /* ==========================================================
