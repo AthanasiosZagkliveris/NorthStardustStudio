@@ -93,7 +93,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | The Strategy cards (2026-12-09) | `strategy-head-name-under-label`, `strategy-one-right-edge`, `strategy-tag-edge`, `date-cell-whole`, `strategy-nested-cards` |  |
 | s4 | Settings on every screen (round 18) | `settings-section-band`, `settings-asset-band` |  |
 | s4 | Settings' columns (round 19) | `settings-one-set-of-columns`, `settings-cell-12-in` |  |
-| s4 | Settings as one sheet (round 20) | `settings-band-48`, `settings-order`, `settings-last-row-no-line`, `settings-rows-one-height` |  |
+| s4 | Settings as one sheet (round 20) | `settings-band-48`, `settings-order`, `settings-last-row-no-line`, `settings-last-row-gap`, `settings-rows-one-height` |  |
 | s4 | Settings' tables, one structure (round 21) | `settings-stages` |  |
 | s4 | Settings' row Resets (round 22) | `settings-no-table-reset`, `settings-row-reset-gap` |  |
 | s4 | 1. Page | `text-group-tokens`, `text-level-weight` |  |
