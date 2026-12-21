@@ -488,6 +488,53 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* A PERSON'S ROW IN THE PLANNER (owner, 2026-12-21: "Place the + contol next to the row with the cells"): ONE line -- its number and When, Total Hrs, Times, Start,
+   then its "+" (the first row) or x in the card's x column; the heads over the same columns. A Daily row has no When and, alone, no number. */
+.taskbook .taskbook-slot{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-slot-row{
+
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) var(--control-xs) var(--control-xs) var(--control-date) var(--card-x-column);
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-slot-row > :last-child{ justify-self:center; }
+
+.taskbook .taskbook-slot-lead{
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:var(--gap-12);
+    min-width:0;
+
+}
+
+.taskbook .taskbook-slot-lead > .business-capability-plan-order{ flex:none; width:18px; text-align:right; }
+
+/* (A warning under a person's rows: time not placed, leave, closing, a clash -- the app's warning note, said only when there is one.) */
+.taskbook .taskbook-warning{ margin:0; }
+
+/* (A phone: the number and When with the "+" or x on the first line, the cells under them across the row.) */
+@media (max-width: 600px){
+    .taskbook .taskbook-slot-row{ grid-template-columns:var(--control-xs) var(--control-xs) minmax(0, 1fr) var(--card-x-column); }
+    .taskbook .taskbook-slot-row > .taskbook-slot-lead{ grid-column:1 / 4; grid-row:1; }
+    .taskbook .taskbook-slot-row > :last-child{ grid-column:4; grid-row:1; }
+    .taskbook .taskbook-slot-row:has(> .taskbook-slot-lead:empty) > :last-child{ grid-row:auto; }
+    .taskbook .taskbook-slot-row:has(> .taskbook-slot-lead:empty) > .taskbook-slot-lead{ display:none; }
+    .taskbook .taskbook-slot-heads > :first-child{ display:none; }
+    .taskbook .taskbook-slot-heads > :nth-child(2){ grid-column:1; }
+}
+
 .taskbook .taskbook-slot-heads{
 
     color:var(--text-secondary);
@@ -514,8 +561,7 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
     }
 
-    .taskbook .taskbook-slot-values > span[aria-hidden="true"]:nth-child(-n+2),
-    .taskbook .taskbook-slot-heads > span:nth-child(-n+2){
+    .taskbook .taskbook-slot-values > span[aria-hidden="true"]:nth-child(-n+2){
 
         display:none;
 

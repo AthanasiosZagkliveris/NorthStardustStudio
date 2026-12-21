@@ -10,7 +10,9 @@ import PressRow from "../controls/PressRow.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
 import { useAboveTip } from "../controls/Tooltip.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../controls/numberInput.ts";
+import AddButton from "../controls/AddButton.tsx";
 import MilestoneRows from "../interview/cards/MilestoneRows.tsx";
+import { BusinessRemove } from "../interview/cards/BusinessCardFields.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
 import PeriodCell from "../interview/fields/PeriodCell.tsx";
 import FoldArrow from "../interview/fields/FoldArrow.tsx";
@@ -20,13 +22,13 @@ import TextLink from "../interview/fields/TextLink.tsx";
 import { openPlace } from "../interview/tiles/openPlace.ts";
 import { land } from "../interview/tiles/jumpTo.ts";
 import TaskbookSectionGrid from "./TaskbookSectionGrid.tsx";
-import type { TimeGridSize } from "./TimeGrid.tsx";
+import { durationText, type TimeGridSize } from "./TimeGrid.tsx";
 import TaskbookLeaveRows, { earlierYear } from "./TaskbookLeave.tsx";
 import { PALETTE } from "../../framework/engine/Palette.ts";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { WEEKDAYS, type OpeningHoursValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
 import { addDays, keyDayOptions, leaveDays, QUARTER_MONTHS, YEAR_MONTHS } from "../../framework/engine/capability/activityPlacement.ts";
-import { hoursLeft, hrsFigure, hrsText, lowerSlot, placedHours, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, type PlacementSlot, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
+import { hoursLeft, hrsText, lowerSlot, placedHours, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, type PlacementSlot, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
 import type { BusinessActivityValue } from "../../framework/engine/capability/types.ts";
 import type { DateAwayValue } from "../../framework/engine/capability/datesAway.ts";
@@ -56,7 +58,7 @@ function TimesCell({ ariaLabel, value, onChange }: { ariaLabel: string; value: s
     return <NumberCell limits={NUMBER_LIMITS.timesDay} className="taskbook-hours" aria-label={ariaLabel} placeholder="1" value={value} onChange={(event) => onChange(limitedNumberText(event.target.value, value, NUMBER_LIMITS.timesDay))} />;
 }
 
-/** The "when" cell of a row: a weekday (Weekly), a key day (Monthly, with the month for Quarterly and Annually), a date (Events & one-time); Daily has none. */
+/** The "when" cell of a row: a weekday (Weekly), a key day (Monthly, with the month for Quarterly and Annually), a date (Events & one-time); Daily has none (nothing drawn). */
 function WhenCell({ section, label, value, openingHours, onChange }: {
     section: TaskbookSectionId;
     label: string;
@@ -65,7 +67,8 @@ function WhenCell({ section, label, value, openingHours, onChange }: {
     onChange: (patch: { day?: WeekdayId; on?: string; month?: string; date?: string }) => void;
 }) {
     if (section === "daily") {
-        return <span className="taskbook-when">Every open day</span>;
+        // (Daily is every open day: no words for it; owner, 2026-12-21: "1. Every open day - Is not necessary".)
+        return null;
     }
     if (section === "weekly") {
         return <OptionPicker label={label + " day"} hug keepWidth placeholder="Day" options={WEEKDAYS.map(day => day.label)} value={WEEKDAYS.find(day => day.id === value.day)?.label ?? ""} onChange={(next) => onChange({ day: WEEKDAYS.find(day => day.label === next)?.id })} />;
@@ -83,18 +86,19 @@ function WhenCell({ section, label, value, openingHours, onChange }: {
     );
 }
 
-/** The cells' heads over a person's rows: Total Hrs, Times, Start. */
+/** The cells' heads over a person's rows: Total Hrs, Times, Start, over the rows' own columns. */
 function RowHeads() {
     return (
-        <div className="taskbook-slot-values taskbook-slot-heads" aria-hidden="true">
-            <span /><span /><span>Total Hrs</span><span>Times</span><span>Start</span>
+        <div className="taskbook-slot-row taskbook-slot-heads" aria-hidden="true">
+            <span /><span>Total Hrs</span><span>Times</span><span>Start</span><span />
         </div>
     );
 }
 
 /**
  * ONE PERSON'S ROWS OF AN ACTIVITY (section 3): on a ground of their colour, a row each (its "when", then Total Hrs, Times, Start), the "+" and the x, the row
- * below that takes the Hrs a lowered Total gives up, the cap (a section never places more than the card's Hrs) and "Placed 4.50 of 5 Hrs".
+ * below that takes the Hrs a lowered Total gives up, the cap (a section never places more than the card's Hrs); a warning only for time not placed ("00:30 Hrs of the
+ * card's 02:30 Hrs not placed yet"), leave, closing or clashes.
  */
 function PersonRows({ activity, person, section, openingHours, slots, blocks, onSlots }: {
     activity: BusinessActivityValue;
@@ -122,45 +126,50 @@ function PersonRows({ activity, person, section, openingHours, slots, blocks, on
     const due = blocks.filter(block => block.due).map(block => dayWords(block.date));
     const late = blocks.filter(block => block.pastClosing);
     const lost = blocks.filter(block => block.notPlaced).reduce((sum, block) => sum + (block.notPlaced ?? 0), 0);
-    const lines = [
-        "Placed " + hrsFigure(placed) + " of " + hrsText(card),
+    // (Only what needs the founder is said, each a warning; owner, 2026-12-21: "There is no reason for a Placed 0.5 of 0.5 hrs (1. it should follow the app's time
+    // style, 2. only if was missing some time, should be presented as a warning)".)
+    const warnings = [
+        ...(card - placed > 0.005 ? [durationText(card - placed) + " of the card's " + durationText(card) + " not placed yet"] : []),
         ...(due.length ? ["Due on leave or a closed day: " + due.slice(0, 3).join(", ") + (due.length > 3 ? " and " + (due.length - 3) + " more" : "")] : []),
         ...(late.length ? ["Runs past closing: choose below"] : []),
         ...(blocks.some(block => block.clash) ? ["The Unit is busy with another card then: change a Start"] : []),
-        ...(lost > 0 ? [hrsText(lost) + " not placed in the year ahead"] : [])
+        ...(lost > 0 ? [durationText(lost) + " not placed in the year ahead"] : [])
     ];
     const lateIds = new Set(late.map(block => block.slotId));
+    // (Daily's one row needs no number: there is nothing to tell apart.)
+    const numbered = section !== "daily" || rows.length > 1;
     return (
         <div className="taskbook-person-rows" style={{ "--tint-hue": person.hue } as CSSProperties} data-person={person.id}>
             <p className="taskbook-person-name">{person.name}</p>
             <RowHeads />
-            <MilestoneRows
-                what={what}
-                rows={rows.map(slot => ({ ...slot, title: "" }))}
-                noun="row"
-                placeholder=""
-                maxRows={14}
-                onTitle={() => undefined}
-                onAdd={() => write([...rows, { id: randomId("slot"), hours: "", times: "", start: "" }])}
-                onRemove={(id) => write(rows.filter(slot => slot.id !== id))}
-                head={(row, label) => <WhenCell section={section} label={label} value={row} openingHours={openingHours} onChange={(patch) => set(row.id, patch)} />}
-                values={(row, label) => (
-                    <div key={row.id + ":values"} className="taskbook-slot-values">
-                        <span aria-hidden="true" />
-                        <span aria-hidden="true" />
-                        <HrsCell ariaLabel={label + " Total Hrs"} value={row.hours} onChange={(value) => setHours(row.id, value)} />
-                        <TimesCell ariaLabel={label + " Times"} value={row.times} onChange={(times) => set(row.id, { times })} />
-                        <TimeCell ariaLabel={label + " Start"} value={row.start} onChange={(start) => set(row.id, { start })} />
-                        {lateIds.has(row.id) || row.atClosing ? (
+            {rows.map((row, at) => {
+                const label = what + " row " + (at + 1);
+                return (
+                    <div className="taskbook-slot" key={row.id} data-slot={row.id}>
+                        {/* (ONE row: its number and When, its Total Hrs, Times and Start, then its "+" (the first) or x, on the cells' line; owner, 2026-12-21: "Place the
+                            + contol next to the row with the cells".) */}
+                        <div className="taskbook-slot-row">
+                            <span className="taskbook-slot-lead">
+                                {numbered && <span className="business-capability-plan-order">{(at + 1) + "."}</span>}
+                                <WhenCell section={section} label={label} value={row} openingHours={openingHours} onChange={(patch) => set(row.id, patch)} />
+                            </span>
+                            <HrsCell ariaLabel={label + " Total Hrs"} value={row.hours} onChange={(value) => setHours(row.id, value)} />
+                            <TimesCell ariaLabel={label + " Times"} value={row.times} onChange={(times) => set(row.id, { times })} />
+                            <TimeCell ariaLabel={label + " Start"} value={row.start} onChange={(start) => set(row.id, { start })} />
+                            {at === 0
+                                ? <AddButton shape="box" small aria-label={"Add row to " + what} title="Add row" disabled={rows.length >= 14} onClick={() => write([...rows, { id: randomId("slot"), hours: "", times: "", start: "" }])} />
+                                : <BusinessRemove cell what={label} onRemove={() => write(rows.filter(slot => slot.id !== row.id))} />}
+                        </div>
+                        {(lateIds.has(row.id) || row.atClosing) && (
                             <span className="taskbook-closing">
                                 <OptionPicker label={label + " at closing"} hug keepWidth placeholder="At closing" options={CLOSING.map(option => option.label)} value={CLOSING.find(option => option.id === row.atClosing)?.label ?? ""} onChange={(next) => set(row.id, { atClosing: CLOSING.find(option => option.label === next)?.id ?? "" })} />
                                 {row.atClosing === "move" && <DateCellInput ariaLabel={label + " move to"} value={row.moveTo ?? ""} onChange={(moveTo) => set(row.id, { moveTo })} />}
                             </span>
-                        ) : null}
+                        )}
                     </div>
-                )}
-            />
-            {lines.map(line => <p className="business-capability-total" key={line}>{line}</p>)}
+                );
+            })}
+            {warnings.map(line => <p className="legal-entity-note-line legal-entity-note-warn taskbook-warning" key={line}>{line}</p>)}
         </div>
     );
 }

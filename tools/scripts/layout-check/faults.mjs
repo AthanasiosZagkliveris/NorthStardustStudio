@@ -263,7 +263,7 @@ export const FAULTS = [
     { rules: ["capability-title-centred"], size: "laptop", js: force(".conversation-card > .interview-header > .interview-header-title-row", { "justify-content": "flex-start" }) },
     { rules: ["systems-fill"], size: "laptop", css: ".capability-systems-frame .section-tile { height: 100px !important; }" },
     { rules: ["system-symbol"], size: "laptop", css: ".section-tile-title-mark { width: 10px !important; }" },
-    { rules: ["taskbook-planner-rows"], size: "phone", css: ".taskbook .taskbook-slot-values { grid-template-columns: 18px 120px 80px 80px 160px !important; }" },
+    { rules: ["taskbook-planner-rows"], size: "phone", css: ".taskbook .taskbook-slot-row { grid-template-columns: 120px 80px 80px 160px 44px !important; }" },
     { rules: ["taskbook-time-grid"], size: "phone", css: ".taskbook .time-grid-table { grid-template-columns: var(--time-grid-side) repeat(7, var(--control-date)) !important; }" },
     { rules: ["taskbook-leave-rows"], size: "phone", css: ".taskbook .taskbook-leave-row { grid-template-columns: 18px 360px 160px 44px !important; }" },
     { rules: ["taskbook-year"], size: "phone", css: ".taskbook .taskbook-year-months { grid-template-columns: repeat(3, 260px) !important; }" },

@@ -4278,7 +4278,7 @@
                           "id": "slot-qf-comms-1",
                           "hours": "0.25",
                           "times": "1",
-                          "start": ""
+                          "start": "09:00"
                         }
                       ]
                     }
@@ -4795,6 +4795,17 @@
                 "start": "",
                 "moveTo": "2027-11-15",
                 "basis": 6
+              },
+              {
+                "id": "change-qf-events-thanksgiving",
+                "section": "events",
+                "activityId": "activity-qf-events",
+                "personId": "founder-q7m2x4ke",
+                "date": "2027-11-26",
+                "hours": "",
+                "start": "",
+                "moveTo": "2027-11-24",
+                "basis": 2
               }
             ]
           }
