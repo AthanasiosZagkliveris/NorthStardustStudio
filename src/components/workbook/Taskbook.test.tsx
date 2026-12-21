@@ -252,6 +252,19 @@ describe("the Taskbook", () => {
         expect(taskbookPlanDays(id, "2027-01-01", "2027-01-31").some(day => day.personId === "professional-accountant")).toBe(false);
     });
 
+    it("adds a Special Day as one row: closed (unticked, no hours) until ticked, then its hours beside its date, no Closed word (owner, 2026-12-21: \"Closed - no point!\")", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        fireEvent.click(screen.getByRole("button", { name: "Maximise Opening Hours" }));
+        const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
+        act(() => { fireEvent.click(within(opening).getByRole("button", { name: /Special Day/ })); });
+        const row = opening.querySelector<HTMLElement>(".taskbook-special-row:last-of-type")!;
+        expect(within(row).queryByText("Closed")).toBeNull();
+        expect(within(row).getByLabelText("Special day open")).toHaveProperty("checked", false);
+        expect(within(row).queryByLabelText("Special day from")).toBeNull();
+        act(() => { fireEvent.click(within(row).getByLabelText("Special day open")); });
+        expect(within(row).getByLabelText("Special day from")).toHaveProperty("value", "09:00");
+    });
+
     it("lists each public holiday with its date, closed and without hours until ticked, then open with the usual hours", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         fireEvent.click(screen.getByRole("button", { name: "Maximise Opening Hours" }));

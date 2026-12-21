@@ -531,11 +531,17 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                 {leave.length > 0 && (
                     <div className="taskbook-group" data-group="leave">
                         <FoldHead open={openSections.has("leave")} label="Leave" name="Leave" count={leave.reduce((sum, person) => sum + person.leave.filter(row => !earlierYear(row, today)).length, 0)} onToggle={() => flip(setOpenSections, "leave")} />
-                        {openSections.has("leave") && leave.map(person => (
-                            <div className="taskbook-person-rows" key={person.id} style={{ "--tint-hue": people.find(entry => entry.id === person.id)?.hue ?? 0 } as CSSProperties} data-anchor={person.id}>
-                                <TaskbookLeaveRows person={person} today={today} onChange={(rows) => onLeave(person.id, rows)} />
+                        {/* (The people side by side, as many as the card holds, as the sections' team: owner, 2026-12-21: "there is space so that more than 1 team member can
+                            sit next to each other".) */}
+                        {openSections.has("leave") && (
+                            <div className="taskbook-crew taskbook-leave-crew">
+                                {leave.map(person => (
+                                    <div className="taskbook-person-rows" key={person.id} style={{ "--tint-hue": people.find(entry => entry.id === person.id)?.hue ?? 0 } as CSSProperties} data-anchor={person.id}>
+                                        <TaskbookLeaveRows person={person} today={today} onChange={(rows) => onLeave(person.id, rows)} />
+                                    </div>
+                                ))}
                             </div>
-                        ))}
+                        )}
                     </div>
                 )}
             </div>

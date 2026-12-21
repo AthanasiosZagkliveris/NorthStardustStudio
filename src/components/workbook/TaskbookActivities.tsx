@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
 import FoldHead from "../controls/FoldHead.tsx";
-import TickCell from "../controls/TickCell.tsx";
+import TickBox from "../controls/TickBox.tsx";
 import TickField from "../controls/TickField.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
 import CardBody from "../interview/cards/CardBody.tsx";
-import MilestoneRows, { MilestoneValues } from "../interview/cards/MilestoneRows.tsx";
-import { BusinessAddButton, BusinessGroup } from "../interview/cards/BusinessCardFields.tsx";
+import CardNameInput from "../interview/cards/CardNameInput.tsx";
+import { BusinessAddButton, BusinessGroup, BusinessRemove } from "../interview/cards/BusinessCardFields.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
 import InfoNote from "../interview/fields/InfoNote.tsx";
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
@@ -29,7 +29,7 @@ function TimeSpan({ what, from, to, disabled, onChange }: { what: string; from: 
 /**
  * THE OPENING HOURS (the Taskbook, T6; the Plan's first group, before the sections, owner 2026-12-20: "Opening hours should exist before the plan"; owner, 2026-12-18 09:59 UTC+2: "could be set as default and the change on the idividual day (as part of the operational
  * shedule or as special specific day)"): the Usual Hours for every open weekday, each weekday with its Open tick and its own From and To (the Usual Hours until
- * changed), Open on Public Holidays, then the Special Days (a date, its name, Closed or its own hours). Shown with Monday to Friday, 09:00 to 17:00, until the
+ * changed), Open on Public Holidays, then the Special Days (one row each: its open tick, its name, its date and, ticked, its hours). Shown with Monday to Friday, 09:00 to 17:00, until the
  * first change saves them.
  */
 export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, country = "", holidays = {} }: {
@@ -106,32 +106,25 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                 {/* (The Special Days under their own title, apart from the Public Holidays: a day of the founder's own, such as Christmas Eve; owner, 2026-12-21: "If christmas eve is not
                     holiday, why is it there?".) */}
                 <BusinessGroup title="Special Days">
-                {hours.special.length > 0 && (
-                    <div className="business-dates-away business-dates-away-own-edge taskbook-special-days">
-                        <MilestoneRows
-                            what="Opening Hours"
-                            rows={hours.special.map(row => ({ ...row, title: row.name }))}
-                            noun="special day"
-                            placeholder="A special day, e.g. Christmas Eve"
-                            maxRows={50}
-                            onTitle={(id, name) => setSpecial(id, { name })}
-                            addBelow
-                            onAdd={addSpecial}
-                            onRemove={(id) => onChange({ ...hours, special: hours.special.filter(row => row.id !== id) })}
-                            values={(row, cellLabel) => (
-                                <MilestoneValues dates key={row.id + ":day"}>
-                                    <DateCellInput ariaLabel={cellLabel + " date"} value={row.date} onChange={(date) => setSpecial(row.id, { date })} />
-                                    <TickCell className="taskbook-closed" label="Closed" on={row.closed} onTick={(closed) => setSpecial(row.id, { closed })}>{null}</TickCell>
-                                </MilestoneValues>
-                            )}
-                        />
-                        {hours.special.filter(row => !row.closed).map(row => (
-                            <CardBody key={row.id + ":hours"} parts={[{ field: (row.name.trim() || "Special day") + " hours", side: true, by: "business", control: (
-                                <TimeSpan what={row.name.trim() || "Special day"} from={row.from || hours.from} to={row.to || hours.to} onChange={(patch) => setSpecial(row.id, patch)} />
-                            ) }]} />
-                        ))}
-                    </div>
-                )}
+                {hours.special.map(row => {
+                    const name = row.name.trim() || "Special day";
+                    // (A Special Day is ONE row, as a public holiday is: its tick in front (open that day; unticked, closed, no "Closed" word: owner, 2026-12-21:
+                    // "Closed - no point!"), its name typed in the label's column, its date, and, ticked, its From and To with no second label ("No need to repeat the
+                    // same information"); its x at the row's end.)
+                    return (
+                        <div className={"taskbook-special-row" + (row.closed ? " taskbook-day-off" : "")} key={row.id} data-special={row.id}>
+                            <span className="taskbook-special-name">
+                                <TickBox aria-label={name + " open"} checked={!row.closed} onChange={(event) => setSpecial(row.id, { closed: !event.target.checked })} />
+                                <CardNameInput ariaLabel={name + " name"} placeholder="e.g. Christmas Eve" value={row.name} onChange={(next) => setSpecial(row.id, { name: next })} />
+                            </span>
+                            <span className="taskbook-holiday-hours">
+                                <DateCellInput ariaLabel={name + " date"} value={row.date} onChange={(date) => setSpecial(row.id, { date })} />
+                                {!row.closed && <TimeSpan what={name} from={row.from || hours.from} to={row.to || hours.to} onChange={(patch) => setSpecial(row.id, patch)} />}
+                            </span>
+                            <BusinessRemove cell what={name} onRemove={() => onChange({ ...hours, special: hours.special.filter(entry => entry.id !== row.id) })} />
+                        </div>
+                    );
+                })}
                 <BusinessAddButton label="Special Day" disabled={hours.special.length >= 50} onAdd={addSpecial} />
                 </BusinessGroup>
                 {sessions}

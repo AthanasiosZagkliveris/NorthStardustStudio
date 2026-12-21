@@ -263,12 +263,43 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 .taskbook .taskbook-day-off .business-foundation-label,
 .taskbook .taskbook-day-off .taskbook-holiday-date{ color:var(--neutral-text-faint); }
 
-/* (A Special Day's date and Closed tick stand in the hours' columns -- the date under the From, Closed under the To -- not at the row's far end as a payment plan's
-   dates do; beside the labels, so not on a phone; owner, 2026-12-21: "align properly the columns".) */
-@media (min-width: 601px){
-    .taskbook .taskbook-special-days .business-capability-plan-row-dates{ display:flex; align-items:center; column-gap:var(--side-label-gap); }
-    .taskbook .taskbook-special-days .business-capability-plan-row-dates > :first-child{ flex:none; width:var(--side-label-short); }
-    .taskbook .taskbook-special-days .business-capability-plan-row-dates > :not(:first-child){ flex:none; width:var(--control-date); }
+/* A SPECIAL DAY (owner, 2026-12-21: "Fix the lay out of the special days. Closed - no point!, No need to repeat the same information"): one row as a public holiday's --
+   its tick in front of its typed name in the side-label column (the tick 8px before the words, as every tick field), its date and, ticked, its From and To in the
+   holidays' columns, its x in the card's x column. */
+.taskbook .taskbook-special-row{
+
+    --card-x-column:44px;
+
+    display:grid;
+    grid-template-columns:var(--side-label-short) minmax(0, 1fr) var(--card-x-column);
+    column-gap:var(--side-label-gap);
+    align-items:center;
+
+}
+
+.taskbook .taskbook-special-name{
+
+    display:flex;
+    align-items:center;
+    gap:var(--gap-8);
+    min-width:0;
+
+}
+
+.taskbook .taskbook-special-name > :not(.brand-tick-box){ flex:1 1 auto; min-width:0; width:100%; }
+
+.taskbook .taskbook-special-row > :last-child{ justify-self:center; }
+
+/* (A phone: the tick and name on the first line with the x, the date and hours under them across the row, wrapping as the weekdays' hours do.) */
+@media (max-width: 600px){
+    .taskbook .taskbook-special-row{ grid-template-columns:minmax(0, 1fr) var(--card-x-column); row-gap:var(--gap-12); }
+    .taskbook .taskbook-special-row > .taskbook-special-name{ grid-column:1; grid-row:1; }
+    .taskbook .taskbook-special-row > :last-child{ grid-column:2; grid-row:1; }
+    .taskbook .taskbook-special-row > .taskbook-holiday-hours{ grid-column:1 / -1; grid-row:2; }
+
+    /* (A ticked holiday: its date stays beside its name, its From and To on the line under them across the row, as the weekdays' hours stand.) */
+    .taskbook .taskbook-holiday > .taskbook-holiday-hours{ display:contents; }
+    .taskbook .taskbook-holiday > .taskbook-holiday-hours > .taskbook-times{ grid-column:1 / -1; }
 }
 
 /* (An unticked day has no From and To -- only a ticked day has opening hours, owner 2026-12-21 -- yet its row keeps a control's height, so the rows stand evenly.) */
@@ -834,13 +865,9 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
-.taskbook .taskbook-leave-kind-name{
-
-    margin:0;
-
-    font-weight:600;
-
-}
+/* (A kind's name is a field's label under the year's section title: the person's name, then the year, then the kind, each a step down; owner, 2026-12-21: "Make sure
+   the task book follows the app's design system".) */
+.taskbook .taskbook-leave-kind-name{ margin:0; }
 
 /* (A person's head: the name, Request Leave at the row's end, a hairline under them; then a year at a time, its name as the kinds' (owner, 2026-12-21).) */
 .taskbook .taskbook-leave-head{
@@ -857,14 +884,6 @@ button.taskbook-timeline-cell{ cursor:pointer; }
     display:flex;
     flex-direction:column;
     gap:var(--gap-12);
-
-}
-
-.taskbook .taskbook-leave-year-name{
-
-    margin:0;
-
-    font-weight:600;
 
 }
 
