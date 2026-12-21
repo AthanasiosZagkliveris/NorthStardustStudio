@@ -1223,7 +1223,10 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-        .card-box-open .business-capability-activity-fields > .optional-field-inline > .optional-field-body:has(> .business-capability-resource-rows) {
+        /* (A Production card's Inputs (a field of its own, not an optional one) take the same place: their rows under the label, as the Resources'; nightly
+           layout check 2026-12-20, issues 664 and 666.) */
+        .card-box-open .business-capability-activity-fields > .optional-field-inline > .optional-field-body:has(> .business-capability-resource-rows),
+        .card-box-open .business-capability-activity-fields > .business-field-inline > .business-capability-resource-rows {
 
         grid-column: 1 / -1;
 
