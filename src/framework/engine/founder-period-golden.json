@@ -2,9 +2,9 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; File the 2026 confirmation statement (completed); Book the Handmade Chelsea stand for 2027; File the 2027 confirmation statement; Investigate Warping mill (completed); Source yarns (completed); Weave the first throws (completed); Run first workshops (completed); New colourways on published drafts; Weaving on the looms |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant (completed); Monthly bookkeeping; Set up Product photography (completed); Order yarn, frames, tea and cake; Operating a studio or shop; Send the spring workshop dates to the mailing list; Pay the ICO data protection fee; Launch the online shop (completed); Plan the Handmade Chelsea stand (completed); Promote on social media and in groups; Set up repair service (completed); Pack and send orders; Online representation; Customer communication; Christmas open studio weekend (completed); Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Shopify Payments |\n\n",
     "forecast": "18e74dcc0aac3e:14204",
-    "plan": "7f8a060c08733:143701",
+    "plan": "1006acbf2a4be7:143701",
     "exported": "14508cede31884:37103",
-    "planSettings": "d1505919c98fb:143699",
+    "planSettings": "1797c5bc27928c:143699",
     "forecastSettings": "185026e8243ed4:14858"
   },
   "quillfield": {
@@ -2146,7 +2146,7 @@
       0,
       0
     ],
-    "planShape": "1c55011707bb00:140478",
+    "planShape": "768e2365a66d9:140478",
     "planNumbers": [
       64,
       2,
@@ -2384,7 +2384,7 @@
       1500,
       50,
       5000,
-      34,
+      35,
       1500,
       120000,
       380000,

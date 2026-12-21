@@ -139,6 +139,9 @@
     --neutral-text-secondary: var(--text-secondary);
     --neutral-text-muted: var(--text-muted);
     --neutral-text-subtle: var(--text-subtle);
+    /* (The faint (disabled) ink as the page has it: a part that names its inks again (a hue's card, the business cards' faint as subtle) draws a turned-off
+       field's words with it, Design 5's "Faint text".) */
+    --neutral-text-faint: var(--text-faint);
 
 }
 

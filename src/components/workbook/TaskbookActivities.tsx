@@ -6,22 +6,22 @@ import TickField from "../controls/TickField.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
 import CardBody from "../interview/cards/CardBody.tsx";
 import MilestoneRows, { MilestoneValues } from "../interview/cards/MilestoneRows.tsx";
-import { BusinessAddButton } from "../interview/cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessGroup } from "../interview/cards/BusinessCardFields.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
 import InfoNote from "../interview/fields/InfoNote.tsx";
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
-import { newOpeningHours, newSpecialDay, shopHoursLaw, WEEKDAYS, type OpeningHoursValue, type SpecialDayValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
+import { holidayHours, newOpeningHours, newSpecialDay, shopHoursLaw, WEEKDAYS, type OpeningHoursValue, type SpecialDayValue, type WeekdayId } from "../../framework/engine/capability/openingHours.ts";
 import type { PlannedDay, TaskbookSession } from "../../services/TaskbookService.ts";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import type { SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
 
 /** A From and To, side by side. */
-function TimeSpan({ what, from, to, onChange }: { what: string; from: string; to: string; onChange: (patch: { from?: string; to?: string }) => void }) {
+function TimeSpan({ what, from, to, disabled, onChange }: { what: string; from: string; to: string; disabled?: boolean; onChange: (patch: { from?: string; to?: string }) => void }) {
     return (
         <span className="taskbook-times">
-            <TimeCell ariaLabel={what + " from"} value={from} onChange={(next) => onChange({ from: next })} />
-            <TimeCell ariaLabel={what + " to"} value={to} onChange={(next) => onChange({ to: next })} />
+            <TimeCell ariaLabel={what + " from"} value={from} disabled={disabled} onChange={(next) => onChange({ from: next })} />
+            <TimeCell ariaLabel={what + " to"} value={to} disabled={disabled} onChange={(next) => onChange({ to: next })} />
         </span>
     );
 }
@@ -32,7 +32,7 @@ function TimeSpan({ what, from, to, onChange }: { what: string; from: string; to
  * changed), Open on Public Holidays, then the Special Days (a date, its name, Closed or its own hours). Shown with Monday to Friday, 09:00 to 17:00, until the
  * first change saves them.
  */
-export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, country = "" }: {
+export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, country = "", holidays = {} }: {
     value: OpeningHoursValue | undefined;
     onChange: (next: OpeningHoursValue) => void;
     /** Shown or folded (folded at first: set once and rarely changed; the Taskbook review, owner's go 2026-12-18 13:48 UTC+2). */
@@ -42,6 +42,8 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
     sessions?: ReactNode;
     /** The Organisation's country: its shop-hours law in the title's "i". */
     country?: string;
+    /** The public holidays of the year ahead, by date (the Organisation Calendar's): listed under Public Holidays, each once. */
+    holidays?: Readonly<Record<string, string>>;
 }) {
     const hours = value ?? newOpeningHours();
     const setDay = (day: WeekdayId, patch: { open?: boolean; from?: string; to?: string }) => {
@@ -50,6 +52,16 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
         onChange({ ...hours, days: { ...hours.days, [day]: { open: row.open, from: row.from === hours.from ? "" : row.from, to: row.to === hours.to ? "" : row.to } } });
     };
     const setSpecial = (id: string, patch: Partial<SpecialDayValue>) => onChange({ ...hours, special: hours.special.map(row => row.id === id ? { ...row, ...patch } : row) });
+    const setHoliday = (name: string, patch: { open?: boolean; from?: string; to?: string }) => {
+        const row = { ...holidayHours(hours, name), ...patch };
+        onChange({ ...hours, holidays: { ...hours.holidays, [name]: { open: row.open, from: row.from === hours.from ? "" : row.from, to: row.to === hours.to ? "" : row.to } } });
+    };
+    // (Each holiday once, on its next date: the dates are the law's, never typed.)
+    const today = todayIsoDate();
+    const holidayRows: { name: string; date: string }[] = [];
+    for (const [date, name] of Object.entries(holidays).filter(([date]) => date >= today).sort(([a], [b]) => a.localeCompare(b))) {
+        if (!holidayRows.some(row => row.name === name)) holidayRows.push({ name, date });
+    }
     const addSpecial = () => onChange({ ...hours, special: [...hours.special, newSpecialDay(todayIsoDate())] });
 
     return (
@@ -65,18 +77,31 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                     { field: "Usual Hours", side: true, by: "business", control: <TimeSpan what="Usual Hours" from={hours.from} to={hours.to} onChange={(patch) => onChange({ ...hours, ...patch })} /> },
                     ...WEEKDAYS.map(day => {
                         const row = hours.days[day.id];
+                        // (The tick before the day, no "Open" word: an unticked day's hours stand disabled; owner, 2026-12-21.)
                         return {
-                            field: day.label, side: true, by: "business" as const, control: (
-                                <TickCell className="taskbook-open" label="Open" on={row.open} onTick={(open) => setDay(day.id, { open })}>
-                                    <TimeSpan what={day.label} from={row.from || hours.from} to={row.to || hours.to} onChange={(patch) => setDay(day.id, patch)} />
-                                </TickCell>
-                            )
+                            field: day.label, side: true, by: "business" as const, className: row.open ? undefined : "taskbook-day-off",
+                            tick: { on: row.open, onChange: (on: boolean) => setDay(day.id, { open: on }), ariaLabel: day.label + " open" },
+                            control: <TimeSpan what={day.label} from={row.from || hours.from} to={row.to || hours.to} disabled={!row.open} onChange={(patch) => setDay(day.id, patch)} />
                         };
                     })
                 ]} />
-                <TickField className="taskbook-holidays" checked={hours.openOnHolidays} onChange={(event) => onChange({ ...hours, openOnHolidays: event.target.checked })}>
-                    <span>Open on Public Holidays</span>
-                </TickField>
+                {holidayRows.length > 0 && (
+                    <BusinessGroup title="Public Holidays">
+                        <CardBody parts={holidayRows.map(({ name, date }) => {
+                            const row = holidayHours(hours, name);
+                            return {
+                                field: name, side: true, by: "business" as const, className: "taskbook-holiday" + (row.open ? "" : " taskbook-day-off"),
+                                tick: { on: row.open, onChange: (on: boolean) => setHoliday(name, { open: on }), ariaLabel: name + " open" },
+                                control: (
+                                    <span className="taskbook-holiday-hours">
+                                        <span className="taskbook-holiday-date">{dayWords(date)}</span>
+                                        <TimeSpan what={name} from={row.from || hours.from} to={row.to || hours.to} disabled={!row.open} onChange={(patch) => setHoliday(name, patch)} />
+                                    </span>
+                                )
+                            };
+                        })} />
+                    </BusinessGroup>
+                )}
                 {hours.special.length > 0 && (
                     <div className="business-dates-away business-dates-away-own-edge taskbook-special-days">
                         <MilestoneRows

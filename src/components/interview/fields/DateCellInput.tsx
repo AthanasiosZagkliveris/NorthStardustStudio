@@ -105,11 +105,11 @@ function displayToIso(display: string, format: DateFormat): string | null {
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 /** The week's day names from the first day the person chose (Research 21, C1). */
-const weekdaysFrom = (start: WeekStart) => start === "sunday" ? ["Su", ...WEEKDAYS.slice(0, 6)] : WEEKDAYS;
-const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const weekdaysFrom = (start: WeekStart) => start === "sunday" ? ["Su", ...WEEKDAYS.slice(0, 6)] : WEEKDAYS;
+export const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const isoOf = (year: number, month: number, day: number) => `${year}-${pad(month)}-${pad(day)}`;
+export const isoOf = (year: number, month: number, day: number) => `${year}-${pad(month)}-${pad(day)}`;
 
 /**
  * A date cell: one long cell with

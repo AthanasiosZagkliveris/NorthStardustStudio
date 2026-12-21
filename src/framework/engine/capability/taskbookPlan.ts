@@ -403,6 +403,11 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
                 out.push(breakBlock);
             }
         }
+        // (Work with no Start of its own begins at the person's Usual Start; on a day the place opens later than its usual hours (a short Saturday), a Usual Start
+        // kept with the usual opening moves with it, so the day's first work is not laid before the door opens.)
+        const usual = minutes(input.usualStart || opening);
+        const usualOpening = minutes(context.openingHours?.from || opening);
+        const dayStart = usual >= usualOpening ? Math.max(usual, openMin) : usual;
         const partsSeen = new Map<string, number>();
         for (const block of raw) {
             if (block.untimed) {
@@ -413,7 +418,7 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
             const index = partsSeen.get(key) ?? 0;
             partsSeen.set(key, index + 1);
             const siblings = raw.filter(other => other.activityId === block.activityId && other.slotId === block.slotId).length;
-            const first = block.start ? minutes(block.start) : minutes(input.usualStart || opening);
+            const first = block.start ? minutes(block.start) : dayStart;
             // (Times: the parts spread over the rest of the day from the first part's Start.)
             const step = siblings > 1 ? Math.max(0, (closeMin - first) / siblings) : 0;
             const want = first + index * step;
