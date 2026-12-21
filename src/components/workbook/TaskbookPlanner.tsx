@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 
 import FoldHead from "../controls/FoldHead.tsx";
 import { responsibleIsOff } from "../../framework/engine/capability/responsibilities.ts";
+import HoursCell from "../controls/HoursCell.tsx";
 import NumberCell from "../controls/NumberCell.tsx";
+import { HOURS_LIMITS } from "../controls/hoursInput.ts";
 import PressRow from "../controls/PressRow.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
 import { useAboveTip } from "../controls/Tooltip.tsx";
@@ -46,7 +48,7 @@ function number(text: string | undefined): number {
 
 /** An hours cell of the planner: a day's hours, up to 24, two decimals. */
 function HrsCell({ ariaLabel, value, onChange }: { ariaLabel: string; value: string; onChange: (next: string) => void }) {
-    return <NumberCell limits={NUMBER_LIMITS.hoursDay} className="taskbook-hours" aria-label={ariaLabel} placeholder="0" value={value} onChange={(event) => onChange(limitedNumberText(event.target.value, value, NUMBER_LIMITS.hoursDay))} />;
+    return <HoursCell maxHours={HOURS_LIMITS.day} className="taskbook-hours" aria-label={ariaLabel} value={value} onChange={onChange} />;
 }
 
 /** The Times cell: how many parts that day. */
@@ -531,11 +533,17 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                 {leave.length > 0 && (
                     <div className="taskbook-group" data-group="leave">
                         <FoldHead open={openSections.has("leave")} label="Leave" name="Leave" count={leave.reduce((sum, person) => sum + person.leave.filter(row => !earlierYear(row, today)).length, 0)} onToggle={() => flip(setOpenSections, "leave")} />
-                        {openSections.has("leave") && leave.map(person => (
-                            <div className="taskbook-person-rows" key={person.id} style={{ "--tint-hue": people.find(entry => entry.id === person.id)?.hue ?? 0 } as CSSProperties} data-anchor={person.id}>
-                                <TaskbookLeaveRows person={person} today={today} onChange={(rows) => onLeave(person.id, rows)} />
+                        {/* (The people side by side, as many as the card holds, as the sections' team: owner, 2026-12-21: "there is space so that more than 1 team member can
+                            sit next to each other".) */}
+                        {openSections.has("leave") && (
+                            <div className="taskbook-crew taskbook-leave-crew">
+                                {leave.map(person => (
+                                    <div className="taskbook-person-rows" key={person.id} style={{ "--tint-hue": people.find(entry => entry.id === person.id)?.hue ?? 0 } as CSSProperties} data-anchor={person.id}>
+                                        <TaskbookLeaveRows person={person} today={today} onChange={(rows) => onLeave(person.id, rows)} />
+                                    </div>
+                                ))}
                             </div>
-                        ))}
+                        )}
                     </div>
                 )}
             </div>

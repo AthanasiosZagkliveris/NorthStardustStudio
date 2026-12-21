@@ -99,8 +99,6 @@ export const NUMBER_LIMITS = {
     /** A competitor's price for a similar offer, From and To (K15): a price a start-up compares with its own, up to 9,999,999.99, so its cells are the Code step
      *  and the range stands on one row (owner, 2026-12-09: "From, and To. Their cells need alignment, and they seem too large."). */
     competitorPrice: { max: 9_999_999, decimals: 2 },
-    /** A day's hours in the Taskbook (T8): up to 24, two decimals, the XS cell. (The Taskbook's own cells move to the Time cell, HoursCell, with HOURS_LIMITS.day.) */
-    hoursDay: { max: 24, decimals: 2 },
     /** How many parts a row of the Taskbook's planner takes that day (Times, the organisation planner): a whole count up to 24, the XS cell. */
     timesDay: { max: 24, decimals: 0 },
     /** What each participant of a session uses of a material, in its own unit (DV17): up to 730, one decimal, the XS cell. (Hours are typed in the Time cell,

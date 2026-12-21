@@ -70,7 +70,6 @@ describe("limitedNumberText", () => {
         expect(numberStep(NUMBER_LIMITS.years)).toBe("square");
         expect(numberStep(NUMBER_LIMITS.percent)).toBe("xs");
         expect(numberStep(NUMBER_LIMITS.ownership)).toBe("xs");
-        expect(numberStep(NUMBER_LIMITS.hoursDay)).toBe("xs");
         expect(numberStep(NUMBER_LIMITS.payments)).toBe("xs");
         expect(numberStep(NUMBER_LIMITS.moneyExtra)).toBe("code");
         expect(numberStep(NUMBER_LIMITS.volume)).toBe("code");
