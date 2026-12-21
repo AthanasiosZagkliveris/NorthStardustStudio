@@ -2012,7 +2012,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
   - opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs
   - keeps partners and suppliers out of the Taskbook: their card holds their Hrs and cost (owner, 2026-12-21)
-  - lists each public holiday with its date, closed until ticked, then open with the usual hours
+  - lists each public holiday with its date, closed and without hours until ticked, then open with the usual hours
   - shows Events & one-time over the days booked, an event of several days a column a day (owner, 2026-12-21: "Events could be more that one day")
 
 ## Business rules: every test

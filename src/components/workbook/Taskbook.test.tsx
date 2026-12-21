@@ -72,9 +72,9 @@ describe("the Taskbook", () => {
         const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
         expect(within(opening).getByLabelText("Usual Hours from")).toHaveProperty("value", "09:00");
         expect(within(opening).getByLabelText("Saturday from")).toHaveProperty("value", "10:00");
-        // (Sunday closed: its tick off, its hours shown turned off (owner, 2026-12-21: "When a usual or public holiday day is not ticked it should look deactivated").)
+        // (Sunday closed: its tick off and no hours: only a ticked day has opening hours (owner, 2026-12-21: "only ticked (active) days should get opening hours").)
         expect(within(opening).getByLabelText("Sunday open")).toHaveProperty("checked", false);
-        expect(within(opening).getByLabelText("Sunday from")).toHaveProperty("disabled", true);
+        expect(within(opening).queryByLabelText("Sunday from")).toBeNull();
         // (The public holidays, each with its date, closed until ticked.)
         expect(within(opening).getByText("Public Holidays")).toBeTruthy();
         expect(within(opening).getByLabelText("Christmas Day open")).toHaveProperty("checked", false);
@@ -252,15 +252,18 @@ describe("the Taskbook", () => {
         expect(taskbookPlanDays(id, "2027-01-01", "2027-01-31").some(day => day.personId === "professional-accountant")).toBe(false);
     });
 
-    it("lists each public holiday with its date, closed until ticked, then open with the usual hours", () => {
+    it("lists each public holiday with its date, closed and without hours until ticked, then open with the usual hours", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         fireEvent.click(screen.getByRole("button", { name: "Maximise Opening Hours" }));
         const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
         const tick = within(opening).getByLabelText("Boxing Day open");
-        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("disabled", true);
+        expect(within(opening).queryByLabelText("Boxing Day from")).toBeNull();
         act(() => { fireEvent.click(tick); });
         expect(within(opening).getByLabelText("Boxing Day open")).toHaveProperty("checked", true);
-        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("disabled", false);
+        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("value", "09:00");
+        act(() => { fireEvent.click(within(opening).getByLabelText("Boxing Day open")); });
+        expect(within(opening).queryByLabelText("Boxing Day from")).toBeNull();
+        act(() => { fireEvent.click(within(opening).getByLabelText("Boxing Day open")); });
         expect(taskbookOverview(id, "2026-12-26", "2026-12-26", "2026-12-21")!.days[0].closed).toBe(false);
     });
 
