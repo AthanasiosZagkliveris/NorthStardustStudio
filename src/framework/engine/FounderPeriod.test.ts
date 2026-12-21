@@ -308,6 +308,11 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     and every amount stayed. WRITE_GOLDEN=all: written again.
     2026-12-20, Lumen's Yarn priced by the kg (owner, 05:48 UTC+2, "All the inputs are 1"): £85 a kg, 0.75 kg a throw (£63.75), was £63.24 a "piece";
     the throws' materials go from £1,796.04 to £1,805.22 a month at full sales, and the figures after them follow. WRITE_GOLDEN=all: written again.
+    2026-12-21, Lumen's studio taken a month before the opening (owner, 11:50 UTC+2: "the rent contract and payment started and signed a month before the
+    opening"): the lease and its first rent on 1 Mar 2025, the fit-out on 3 Mar, the looms, warping mill, shuttles and the first 9 kg of yarn (with 12 labels
+    and boxes) on 10 Mar, "Weave the first throws" 10-31 Mar and "Weaving on the looms" from 1 Apr. The looms are bought in March, the rent of March is a
+    pre-operating cost, the yarn is opening stock -- bought as the card's price times its Qty (9 kg at £85, £765; it read 9 throws' worth, £573.75) --, so the
+    opening stock is £797.40; the Establishment need £6,128 -> £11,947, the funding need £28,952 -> £31,990. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
