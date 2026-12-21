@@ -514,15 +514,12 @@ export function breakRuleOf(country: string): BreakRule | null {
     }
 }
 
-/** A section's rows as "Pack and send orders: 2.40 Hrs" (the section head's tip and an activity row): the card's Hrs for the person, two decimals where any. */
+/** A section's rows as "Pack and send orders: 02:24 Hrs" (the section head's tip, an activity row and the planner's warnings): hours and minutes, the app's time style. */
 export function hrsText(hours: number): string {
-    return hrsFigure(hours) + (Math.round(hours * 100) === 100 ? " Hr" : " Hrs");
-}
-
-/** Hrs as a figure: whole where whole, else two decimals (Design 2: a decimal always shows 2 digits). */
-export function hrsFigure(hours: number): string {
-    const rounded = Math.round(hours * 100) / 100;
-    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+    // (The app's time style, hours and minutes: "02:24 Hrs", "01:00 Hr"; owner, 2026-12-20: "no decimals for the time. Like 00:00", and 2026-12-21: "it should
+    // follow the app's time style".)
+    const total = Math.max(0, Math.round(hours * 60));
+    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0") + (total === 60 ? " Hr" : " Hrs");
 }
 
 /** Lowering a row's Total Hrs (section 3): the row keeps the new Hrs and a row directly below takes the Hrs taken off, its other cells empty. */

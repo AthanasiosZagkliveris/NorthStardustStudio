@@ -37,7 +37,7 @@ describe("the Taskbook", () => {
         const plan = document.querySelector<HTMLElement>(".taskbook-planner")!;
         expect([...plan.querySelectorAll(".taskbook-group > .taskbook-section-head .fold-head-name, .taskbook-group > .fold-head .fold-head-name")].map(head => head.textContent)).toEqual(["Daily", "Weekly", "Monthly", "Events & one-time", "Leave"]);
         act(() => { fireEvent.click(within(plan).getByRole("button", { name: "Maximise Weekly" })); });
-        expect(within(plan).getByRole("button", { name: "Open Pack and send orders" }).textContent).toContain("Pack and send orders: 2.40 Hrs");
+        expect(within(plan).getByRole("button", { name: "Open Pack and send orders" }).textContent).toContain("Pack and send orders: 02:24 Hrs");
     });
 
     it("opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below", () => {
@@ -46,11 +46,15 @@ describe("the Taskbook", () => {
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Open Pack and send orders" })); });
         const row = document.querySelector<HTMLElement>("[data-activity='activity-lm-shop']")!;
         expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs")).toHaveProperty("value", "00:37");
-        expect(within(row).getByText("Placed 2.40 of 2.40 Hrs")).toBeTruthy();
+        // (All of it placed: no line; owner, 2026-12-21: "only if was missing some time, should be presented as a warning".)
+        expect(row.querySelector(".taskbook-warning")).toBeNull();
         act(() => { fireEvent.change(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs"), { target: { value: "00:18" } }); });
         expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 2 Total Hrs")).toHaveProperty("value", "00:19");
         const post = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!.activities.find(activity => activity.id === "activity-lm-shop")!;
         expect(post.placements?.["founder-z2jgpf8v"].slots?.map(slot => [slot.day ?? "", slot.hours])).toEqual([["mon", "0.3"], ["", "0.32"], ["tue", "0.28"], ["wed", "0.61"], ["thu", "0.28"], ["fri", "0.61"]]);
+        // (A row taken away leaves time not placed: said as a warning, in hours and minutes.)
+        act(() => { fireEvent.click(within(row).getByRole("button", { name: "Remove Pack and send orders for Oliver Grant row 2" })); });
+        expect(row.querySelector(".taskbook-warning")?.textContent).toBe("00:19 Hrs of the card's 02:24 Hrs not placed yet");
     });
 
     it("keeps the people's tasks as One-off Activity cards on their dates", () => {

@@ -372,7 +372,7 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   (`PeriodCell`: the calendar button, the days in words beside it, "26 to 30 Jan 2027"), its working days ("5 days") and x in the card's x column; under the last row a
   waiting row, the calendar button alone with "Book the days", which adds a row. A row whose last day has passed is frozen (its calendar disabled, its words muted, no x).
   On an upright phone the days take a second line under the period. Checked by `taskbook-leave-rows`. A **planner row** (the Taskbook's Plan, 2026-12-19) is one as well: its When in the name's place (a weekday, key day or month
-  picker that hugs its words, or a date at the Date step), then Total Hrs and Times (XS) and Start (the Date step), the heads over them once a person; the rows stand on the person's colour wash. An activity's team stands side by side (owner, 2026-12-21: "there is enough space to fit 2 or more team members, per activity, next to each other"): each
+  picker that hugs its words, or a date at the Date step), then Total Hrs and Times (XS) and Start (the Date step), and its + (first row) or x (the others) in the card's x column at the end of the same line (owner, 2026-12-21: "Place the + contol next to the row with the cells"; `.taskbook-slot-row`; a Daily row has no When, a lone one no number), the heads over them once a person; on an upright phone the When and number take the first line, the + or x at its end, the cells the next; the rows stand on the person's colour wash. An activity's team stands side by side (owner, 2026-12-21: "there is enough space to fit 2 or more team members, per activity, next to each other"): each
   person's rows a column as wide as one planner row needs, as many as the card holds (`.taskbook-crew`), one under the other on a phone. Its Responsible is a line of
   words under them, never rows (owner, 2026-12-21: "Responsible is someone as a supervisor ... It should not count in the taskbook").
   **Opening Hours** (the Taskbook, 2026-12-21; owner: "Place the boxes in front of each day", "When a usual or public holiday day is not ticked it should look
@@ -380,8 +380,9 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   and it has no hours: only a ticked day shows its From and To (owner, 2026-12-21 11:30 UTC: "only ticked (active) days should get opening hours"), its row keeping a
   control's height (`--control-square`) so the rows stand evenly. **Public Holidays** is a subsection of the card (`BusinessGroup`) in place of the old "Open on
   Public Holidays" tick: each public holiday once, its tick, its name (wrapping inside the side-label column), its next date (fixed, not typed) and, ticked, its
-  hours like the usual ones; every holiday's date and hours in the same columns ("align properly the columns"). **Special Days** is a subsection of its own, after
-  the holidays (a day of the founder's own, such as Christmas Eve, is not a public holiday: "If christmas eve is not holiday, why is it there?"): ONE row a day as a
+  hours like the usual ones; every holiday's date and hours in the same columns ("align properly the columns"). **Special Days** is a subsection of its own, under
+  the week (the **Public Holidays** in a column beside the week and the Special Days where the card holds both, 24px apart, under them where it does not: owner,
+  2026-12-21 17:38 UTC, "There is enough space, place Public holidays next to the Opening Hours"; `.taskbook-opening-columns`) (a day of the founder's own, such as Christmas Eve, is not a public holiday: "If christmas eve is not holiday, why is it there?"): ONE row a day as a
   holiday's ("Closed - no point!, No need to repeat the same information"): its tick in front of its typed name in the side-label column (ticked = open; unticked
   = closed, no "Closed" word), its date in the holidays' date column and, ticked, its From and To beside it with no second label, its x in the x column;
   "+ Add Special Day" (a new one unticked). **Leave** (the Plan's last section): the people side by side as the sections' team (`.taskbook-crew`; "there is
