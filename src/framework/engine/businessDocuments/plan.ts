@@ -383,7 +383,7 @@ function operationsBlocks(f: Foundation): ExportBlock[] {
     const { capability } = f;
     const people = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
     // Once, here: the Financial Plan leaves it out.
-    const capacity = capacityBlocks(salesCapacity(f.revenuePage, f.financial, capability), f.financial.planStart, 1);
+    const capacity = capacityBlocks(salesCapacity(f.revenuePage, f.financial, capability, f.openingStock), f.financial.planStart, 1);
     return [
         ...workspacesOf(capability).flatMap((workspace, index) => titled(workspaceCardName(index), paragraph(withNote(
             BUSINESS_WORKSPACE_KINDS.find(kind => kind.id === workspace.kind)?.label ?? "",

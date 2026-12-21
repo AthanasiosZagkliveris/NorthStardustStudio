@@ -88,6 +88,7 @@ import {
     planLength,
     withDemand,
     salesCapacity,
+    openingStockInputOf,
     revenueModelLabel,
     REVENUE_FREQUENCIES,
     asFinancialFoundationValue,
@@ -1129,7 +1130,8 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
         ...(document ? [] : list(result.signals.map(signal => signal.title + ": " + signal.text))),
         ...(document ? [] : capacityBlocks(
             salesCapacity(withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart), foundationPage,
-                capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context)),
+                capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context),
+                openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate)),
             foundationPage.planStart
         ))
     ];

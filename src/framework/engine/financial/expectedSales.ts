@@ -2,7 +2,7 @@
 
 import { activityHoursByPerson, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
-import { productionLimit } from "../capability/production.ts";
+import { openingStock, productionLimit, salesBeyondStock } from "../capability/production.ts";
 import { type CapacityCheck, type DemandValue, capacityCheck, demandResult } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
@@ -128,6 +128,22 @@ export function withDemand(
     };
 }
 
+/** The Opening Date and the Offerings whose Type is Physical product: what the opening stock (openingStock) needs to be counted. */
+interface OpeningStockInput {
+    date: string;
+    physical: ReadonlySet<string>;
+}
+
+/** The OpeningStockInput from Page 1's answers and the Opening Date (Settings); undefined without an Opening Date. */
+export function openingStockInputOf(businessFoundation: unknown, openingDate: string | undefined): OpeningStockInput | undefined {
+    if (!openingDate || openingDate.trim() === "" || businessFoundation === undefined || businessFoundation === null) {
+        return undefined;
+    }
+    const physical = new Set(businessFoundationSegments(businessFoundation).flatMap(segment => segment.offerings)
+        .filter(offering => offering.category === "Physical product").map(offering => offering.id));
+    return { date: openingDate, physical };
+}
+
 /**
  * The hours the expected sales need, for the plan: each Offering's volumes month by month (as withDemand gives them) through capacityCheck -- each
  * founder's share, and a Staff, Partner or Supplier's beside their own hours. The pages and the documents all read it from here.
@@ -135,7 +151,8 @@ export function withDemand(
 export function salesCapacity(
     revenuePage: FinancialSustainabilityValue,
     foundation: FinancialFoundationValue,
-    capability: BusinessCapabilityValue
+    capability: BusinessCapabilityValue,
+    opening?: OpeningStockInput
 ): CapacityCheck | null {
     const volumesByOffering: Record<string, number[]> = {};
     revenuePage.streams.forEach(stream => {
@@ -143,6 +160,14 @@ export function salesCapacity(
         const into = volumesByOffering[stream.offeringId] ?? new Array<number>(volumes.length).fill(0);
         volumes.forEach((volume, index) => { into[index] += volume; });
         volumesByOffering[stream.offeringId] = into;
+    });
+    // (SALES FROM THE OPENING STOCK FIRST (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C2): what is ready on the opening day serves the
+    // first sales, so the hours and the Production cards' limit count only the units beyond it.)
+    const stock = opening ? openingStock(capability, opening.physical, opening.date) : {};
+    Object.entries(stock).forEach(([offeringId, units]) => {
+        if (volumesByOffering[offeringId]) {
+            volumesByOffering[offeringId] = salesBeyondStock(volumesByOffering[offeringId], units);
+        }
     });
     // Subscriptions and retainers are served every month: they use founders' hours first.
     const recurring = new Set([
@@ -219,9 +244,10 @@ export function founderMonths(
 export function foundersMonthsOf(
     revenuePage: FinancialSustainabilityValue,
     foundation: FinancialFoundationValue,
-    capability: BusinessCapabilityValue
+    capability: BusinessCapabilityValue,
+    opening?: OpeningStockInput
 ): Record<string, FounderMonth[]> {
-    return founderMonths(salesCapacity(revenuePage, foundation, capability), capability, foundation.planStart, planLength(foundation));
+    return founderMonths(salesCapacity(revenuePage, foundation, capability, opening), capability, foundation.planStart, planLength(foundation));
 }
 
 /** The month a founder works the most hours in, from `founderMonths`; null where they have no hours at all. */
