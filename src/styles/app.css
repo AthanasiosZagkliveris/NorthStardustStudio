@@ -38,6 +38,7 @@
 @import "./shell/app-header.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./shell/workspace.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./controls/day-button.css" layer(app);
+@import "./controls/period-cell.css" layer(app); /* a period chosen as in a booking: the calendar button and its days in words (2026-12-21) */
 @import "./controls/nav-arrow.css" layer(app);
 @import "./controls/text-field.css" layer(app);
 @import "./controls/radio-choice.css" layer(app);

@@ -1955,7 +1955,7 @@ export async function taskbookPlannerRows(page, ctx) {
     return found.map(item => ({ page: where, ...item }));
 }
 
-const TIME_GRID = "a Taskbook time grid: its side the XS step, its days sharing the card (no sideways scroll), its hours fitting the box it is seen in, each block inside its day, one day on a phone";
+const TIME_GRID = "a Taskbook time grid: its side the XS step, its days sharing the card (no sideways scroll), its hours at a size of the Size picker (Fit: the box it is seen in), each block inside its day, its legend inside the card, one day on a phone";
 
 /**
  * The Taskbook Plan's time grid (Layout rules s4, "The time grid"; the organisation planner, section 8, 2026-12-19): the first section the example holds opened,
@@ -2006,12 +2006,19 @@ export async function taskbookTimeGrid(page, ctx) {
         const seen = Math.min(box && box !== document.documentElement && box !== document.body ? box.clientHeight : innerHeight, innerHeight - header);
         const hourHeight = Number.parseFloat(table ? getComputedStyle(table).getPropertyValue("--time-grid-hour") : "") || 0;
         const tall = table?.getBoundingClientRect().height ?? 0;
-        if (table && tall > seen + 1 && hourHeight > 36) {
+        // (Small, Medium and Large are steps of their own (36, 48, 64px an hour) that may run past the window; anything else is Fit, which must be seen whole.)
+        if (table && tall > seen + 1 && ![36, 48, 64].includes(hourHeight)) {
             out.push({ rule, detail: "the grid is " + Math.round(tall) + "px high, past the " + Math.round(seen) + "px it is seen in" });
         }
         const side = grid?.querySelector(".time-grid-side:not(.time-grid-strip-side)")?.getBoundingClientRect();
         if (side && Math.abs(side.width - xs) > 1) {
             out.push({ rule, detail: "the hours' side is " + Math.round(side.width) + "px, not the XS step " + xs });
+        }
+        const legend = grid?.querySelector(".time-grid-legend")?.getBoundingClientRect();
+        if (!legend) {
+            out.push({ rule, detail: "the grid has no legend" });
+        } else if (legend.right > edge + 1) {
+            out.push({ rule, detail: "the legend ends at " + Math.round(legend.right) + ", past the Plan's edge " + Math.round(edge) });
         }
         const days = [...(grid?.querySelectorAll(".time-grid-day") ?? [])];
         if (phone && days.length !== 1) {
@@ -2031,7 +2038,7 @@ export async function taskbookTimeGrid(page, ctx) {
     return found.map(item => ({ page: where, ...item }));
 }
 
-const LEAVE_ROWS = "a Taskbook Leave row's number, dates, days, + and x stand inside the person's ground, the ground inside the Plan";
+const LEAVE_ROWS = "a Taskbook Leave row's number, period, days and x, and the waiting calendar under the last row, stand inside the person's ground, the ground inside the Plan";
 
 /**
  * The Taskbook Plan's Leave (Layout rules s4, "Leave rows"; owner, 2026-12-20 18:02 UTC+2: "All the holiday leaves should be numbered under the same category ...
@@ -2062,7 +2069,7 @@ export async function taskbookLeaveRows(page, ctx) {
             if (box.right > edge + 1) {
                 out.push({ rule, detail: "a person's leave ends at " + Math.round(box.right) + ", past the Plan's edge " + Math.round(edge) });
             }
-            for (const part of ground.querySelectorAll(".taskbook-leave-row input, .taskbook-leave-row button, .taskbook-leave-days, .taskbook-leave-row .business-capability-plan-order")) {
+            for (const part of ground.querySelectorAll(".taskbook-leave-row input, .taskbook-leave-row button, .taskbook-leave-days, .period-cell-words, .taskbook-leave-row .business-capability-plan-order")) {
                 const rect = part.getBoundingClientRect();
                 if (!rect.width || !part.getClientRects().length) continue;
                 if (rect.left < box.left - 1 || rect.right > box.right + 1) {

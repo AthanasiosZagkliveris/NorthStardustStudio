@@ -35,7 +35,7 @@ describe("the Taskbook", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         expect(screen.getAllByRole("tab").map(tab => tab.textContent)).toEqual(["Plan", "Log", "Overview"]);
         const plan = document.querySelector<HTMLElement>(".taskbook-planner")!;
-        expect([...plan.querySelectorAll(".taskbook-group > .taskbook-section-head .fold-head-name, .taskbook-group > .fold-head .fold-head-name")].map(head => head.textContent)).toEqual(["Weekly", "Monthly", "Events & one-time", "Leave"]);
+        expect([...plan.querySelectorAll(".taskbook-group > .taskbook-section-head .fold-head-name, .taskbook-group > .fold-head .fold-head-name")].map(head => head.textContent)).toEqual(["Daily", "Weekly", "Monthly", "Events & one-time", "Leave"]);
         act(() => { fireEvent.click(within(plan).getByRole("button", { name: "Maximise Weekly" })); });
         expect(within(plan).getByRole("button", { name: "Open Pack and send orders" }).textContent).toContain("Pack and send orders: 2.40 Hrs");
     });
@@ -63,7 +63,7 @@ describe("the Taskbook", () => {
 
     it("reads the people where their rows always were: the founders' own card values", () => {
         const people = taskbookPeople(id);
-        expect(people.map(person => [person.name, person.group, person.leave.length])).toEqual([["Maya Chen", "Founder", 6], ["Oliver Grant", "Founder", 6]]);
+        expect(people.map(person => [person.name, person.group, person.leave.length])).toEqual([["Maya Chen", "Founder", 5], ["Oliver Grant", "Founder", 5]]);
     });
     it("shows the Opening Hours, folded at first, with the shop-hours law in its \"i\"", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
@@ -72,7 +72,12 @@ describe("the Taskbook", () => {
         const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
         expect(within(opening).getByLabelText("Usual Hours from")).toHaveProperty("value", "09:00");
         expect(within(opening).getByLabelText("Saturday from")).toHaveProperty("value", "10:00");
-        expect(within(opening).queryByLabelText("Sunday from")).toBeNull();
+        // (Sunday closed: its tick off, its hours shown turned off (owner, 2026-12-21: "When a usual or public holiday day is not ticked it should look deactivated").)
+        expect(within(opening).getByLabelText("Sunday open")).toHaveProperty("checked", false);
+        expect(within(opening).getByLabelText("Sunday from")).toHaveProperty("disabled", true);
+        // (The public holidays, each with its date, closed until ticked.)
+        expect(within(opening).getByText("Public Holidays")).toBeTruthy();
+        expect(within(opening).getByLabelText("Christmas Day open")).toHaveProperty("checked", false);
         expect(screen.getByRole("button", { name: "Opening Hours: what this means" })).toBeTruthy();
     });
 
@@ -81,7 +86,7 @@ describe("the Taskbook", () => {
         const activity = { ...base.offering.activities[0], id: "a", name: "Emails", performerIds: ["p"], timing: "routine" as const, frequency: "daily", startDate: "2026-01-01", endDate: "", completed: false, hours: { p: "1" } };
         const capability = { ...base, offering: { ...base.offering, activities: [activity] } };
         expect(steadyActivityHours(capability).p).toBeCloseTo(21.67, 2);
-        const six = { ...capability, openingHours: { from: "09:00", to: "17:00", special: [], openOnHolidays: false, days: { mon: { open: true, from: "", to: "" }, tue: { open: true, from: "", to: "" }, wed: { open: true, from: "", to: "" }, thu: { open: true, from: "", to: "" }, fri: { open: true, from: "", to: "" }, sat: { open: true, from: "10:00", to: "15:00" }, sun: { open: false, from: "", to: "" } } } };
+        const six = { ...capability, openingHours: { from: "09:00", to: "17:00", special: [], openOnHolidays: false, holidays: {}, days: { mon: { open: true, from: "", to: "" }, tue: { open: true, from: "", to: "" }, wed: { open: true, from: "", to: "" }, thu: { open: true, from: "", to: "" }, fri: { open: true, from: "", to: "" }, sat: { open: true, from: "10:00", to: "15:00" }, sun: { open: false, from: "", to: "" } } } };
         expect(steadyActivityHours(six).p).toBeCloseTo(26, 2);
         expect(steadyActivityHours({ ...capability, offering: { ...base.offering, activities: [{ ...activity, completed: true, endDate: "2026-03-10" }] } }).p).toBeUndefined();
     });
@@ -92,15 +97,15 @@ describe("the Taskbook", () => {
         vi.setSystemTime(new Date("2026-12-18T12:00:00"));
         try {
             const post = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!.activities.find(activity => activity.id === "activity-lm-shop")!;
-            expect(post.placements?.["founder-z2jgpf8v"].days).toEqual({ mon: "0.62", tue: "0.28", wed: "0.61", thu: "0.28", fri: "0.61" });
+            // (Arranged as a planner would: each activity one block a day, one after the other (owner, 2026-12-21: "gather all the same activities in a day together").)
+            expect(post.placements?.["founder-z2jgpf8v"].slots?.map(slot => [slot.day, slot.hours, slot.start])).toEqual([["mon", "0.62", "11:00"], ["tue", "0.28", "12:00"], ["wed", "0.61", "11:00"], ["thu", "0.28", "10:00"], ["fri", "0.61", "10:30"]]);
         } finally {
             vi.useRealTimers();
         }
-        // (Friday 1 January 2027 is New Year's Day: the accountant's bookkeeping moves to the next working day, Saturday 2 January (the studio opens on Saturdays),
-        // from the day's opening; Oliver's is arranged on the First Tuesday, 5 January, laid after the work already in that time (never the same time twice), so it
-        // is split around his morning's work and stays inside the opening hours; the workshop Saturdays go to one of them a week.)
+        // (Oliver's bookkeeping is arranged on the First Tuesday, 5 January, from 13:00, after his morning's work, in one block; the accountant, a partner, is not
+        // in the Taskbook (owner, 2026-12-21); the workshop Saturdays go to one of the founders a week.)
         const days = taskbookPlanDays(id, "2027-01-01", "2027-01-10");
-        expect(days.filter(day => day.activityId === "activity-lm-bookkeeping").map(day => [day.personId, day.date, day.start, day.end])).toEqual([["professional-accountant", "2027-01-02", "10:00", "15:00"], ["founder-z2jgpf8v", "2027-01-05", "09:30", "10:00"], ["founder-z2jgpf8v", "2027-01-05", "12:42", "15:12"]]);
+        expect(days.filter(day => day.activityId === "activity-lm-bookkeeping").map(day => [day.personId, day.date, day.start, day.end])).toEqual([["founder-z2jgpf8v", "2027-01-05", "13:00", "16:00"]]);
         expect(days.some(day => day.activityId === "activity-lm-bookkeeping" && day.pastClosing)).toBe(false);
         expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-09", 5]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
@@ -111,13 +116,13 @@ describe("the Taskbook", () => {
         expect(first.loggedTo).toBe("2026-12-17");
         const thursday = first.records.filter(record => record.date === "2026-12-17" && record.personId === "founder-z2jgpf8v" && record.kind === "activity");
         expect(thursday.find(record => record.ref === "activity-lm-care")).toMatchObject({ planned: 0.5, hours: "0.5", start: "09:00", end: "09:30", done: true });
-        saveActivityPlacement(id, "activity-lm-care", "founder-z2jgpf8v", { days: { thu: "2" } });
+        saveActivityPlacement(id, "activity-lm-shop", "founder-z2jgpf8v", { days: { thu: "2" } });
         const again = taskbookLog(id, "2026-12-18");
         expect(again.records.length).toBe(first.records.length);
-        expect(again.records.find(record => record.date === "2026-12-17" && record.ref === "activity-lm-care")?.planned).toBe(0.5);
+        expect(again.records.find(record => record.date === "2026-12-17" && record.ref === "activity-lm-shop")?.planned).toBe(0.28);
         // (The next day adds that day only, with the plan as it stands.)
         const next = taskbookLog(id, "2026-12-19");
-        expect(next.records.find(record => record.date === "2026-12-18" && record.ref === "activity-lm-care")).toBeUndefined();
+        expect(next.records.find(record => record.date === "2026-12-18" && record.ref === "activity-lm-shop")).toBeUndefined();
     });
 
     it("shows the Log's records to edit, and each placed day on the Calendar", () => {
@@ -133,7 +138,7 @@ describe("the Taskbook", () => {
             fireEvent.click(within(oliver).getByRole("button", { name: /Record/ }));
             expect(taskbookLog(id, "2026-12-18").records.filter(record => record.kind === "added" && record.personId === "founder-z2jgpf8v").map(record => record.date)).toEqual(["2026-12-17"]);
             const calendar = getCalendarTasks(id).filter(task => task.kind === "activity");
-            expect(calendar.find(task => task.date === "2026-12-21" && task.name === "Oliver Grant: Pack and send orders")?.label).toBe("11:25 to 12:02");
+            expect(calendar.find(task => task.date === "2026-12-21" && task.name === "Oliver Grant: Pack and send orders")?.label).toBe("11:00 to 11:37");
             expect(calendar.find(task => task.date === "2026-12-17" && task.name === "Oliver Grant: Pack and send orders")?.label).toBe("Done, 0.75 h");
         } finally {
             vi.useRealTimers();
@@ -163,7 +168,7 @@ describe("the Taskbook", () => {
             render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
             fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
             const timeline = screen.getByRole("grid", { name: "Timeline from Tue 1 Dec 2026 to Thu 31 Dec 2026" });
-            expect(within(timeline).getAllByRole("rowheader").map(cell => cell.textContent)).toEqual(["Organisation", "Maya Chen", "Oliver Grant", "Accountant – Hale & Co", "Second-hand floor looms"]);
+            expect(within(timeline).getAllByRole("rowheader").map(cell => cell.textContent)).toEqual(["Organisation", "Maya Chen", "Oliver Grant", "Second-hand floor looms"]);
             fireEvent.click(within(timeline).getByRole("gridcell", { name: /^Oliver Grant, Mon 21 Dec 2026:/ }));
             const day = document.querySelector<HTMLElement>(".taskbook-overview-day")!;
             expect(within(day).getByRole("heading").textContent).toBe("Mon 21 Dec 2026");
@@ -185,9 +190,9 @@ describe("the Taskbook", () => {
     it("says where an activity's hours go in one line for its card", () => {
         const oliver = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!;
         const find = (activity: string) => oliver.activities.find(entry => entry.id === activity)!;
-        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 0.92 hours, Tuesday 2.42 hours, Wednesday 1.42 hours, Thursday 0.42 hours, Friday 0.84 hours, from 10:00");
+        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 0.92 hours from 09:30, Tuesday 2.42 hours from 09:30, Wednesday 1.42 hours from 09:30, Thursday 0.42 hours from 09:30, Friday 0.84 hours from 09:30");
         // (Arranged in the Taskbook's rows: each row's day, its Hrs and its own Start.)
-        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 3 hours");
+        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 3 hours from 13:00");
     });
 
 
@@ -199,20 +204,63 @@ describe("the Taskbook", () => {
         expect(within(week).queryByRole("button", { name: /Previous|Next week/ })).toBeNull();
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
-        expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First working day", "First Tuesday", "Second Wednesday", "Last Friday"]);
+        expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First Tuesday", "Second Wednesday", "Last Friday"]);
     });
 
     it("lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Leave" })); });
         const maya = document.querySelector<HTMLElement>("[data-group='leave'] [data-anchor='founder-cnwm32cw']") ?? document.querySelectorAll<HTMLElement>("[data-group='leave'] .taskbook-person-rows")[0];
-        expect(within(maya).getAllByText("Holiday")).toHaveLength(1);
-        const rows = maya.querySelectorAll(".taskbook-leave-row");
+        // (Each year its own block, this one and the next (owner, 2026-12-21), each kind once in it; the waiting row under the last books more.)
+        expect(within(maya).getAllByText("Holiday")).toHaveLength(2);
+        const rows = maya.querySelectorAll(".taskbook-leave-row:not(.taskbook-leave-waiting)");
         expect(rows.length).toBeGreaterThan(0);
         expect(rows[0].querySelector(".taskbook-leave-days")?.textContent).toMatch(/^\d+ days?$/);
         expect(within(maya).getAllByText(/^Total in \d{4}: /)[0].textContent).toMatch(/^Total in \d{4}: \d+ days?$/);
-        const year = new Date().getUTCFullYear() + "-01-01";
-        const earlier = taskbookPeople(id)[0].leave.filter(row => (row.to || row.from) < year).length;
-        expect(rows.length).toBe(taskbookPeople(id)[0].leave.length - earlier);
+        const year = new Date().getFullYear();
+        const shown = taskbookPeople(id)[0].leave.filter(row => Number(row.from.slice(0, 4)) <= year + 1 && Number((row.to || row.from).slice(0, 4)) >= year).length;
+        expect(rows.length).toBe(shown);
+        expect(maya.querySelectorAll(".taskbook-leave-waiting").length).toBeGreaterThan(0);
+        expect(within(maya.closest<HTMLElement>(".taskbook-leave-person") ?? maya).queryByRole("button", { name: /Request Leave/ })).toBeTruthy();
+    });
+
+    it("orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
+        const names = () => [...document.querySelectorAll<HTMLElement>("[data-group='weekly'] [data-activity]")].map(row => row.getAttribute("data-activity"));
+        expect(names()[0]).toBe("activity-lm-studio-admin");
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Choose which sections and people show" })); });
+        act(() => { fireEvent.click(screen.getByRole("radio", { name: "Most Hrs first" })); });
+        expect(names()[0]).toBe("activity-lm-weaving");
+        act(() => { fireEvent.click(screen.getByRole("radio", { name: "A to Z" })); });
+        expect(names()[0]).toBe("activity-lm-upkeep");
+    });
+
+    it("opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
+        const row = () => document.querySelector<HTMLElement>("[data-group='weekly'] [data-activity='activity-lm-upkeep']")!;
+        act(() => { fireEvent.click(within(row()).getByRole("button", { name: "Maximise Loom and warping-mill upkeep" })); });
+        expect(within(row()).getByRole("button", { name: "Minimise Loom and warping-mill upkeep" })).toBeTruthy();
+        expect(row().querySelector(".taskbook-crew")?.children.length).toBe(2);
+        expect(row().querySelector(".taskbook-responsible")?.textContent).toMatch(/^Responsible: .+, overseeing \(no Hrs placed\)$/);
+    });
+
+    it("keeps partners and suppliers out of the Taskbook: their card holds their Hrs and cost (owner, 2026-12-21)", () => {
+        const people = taskbookActivities(id)!.people.map(person => person.id);
+        expect(people).not.toContain("professional-accountant");
+        expect(taskbookPlanDays(id, "2027-01-01", "2027-01-31").some(day => day.personId === "professional-accountant")).toBe(false);
+    });
+
+    it("lists each public holiday with its date, closed until ticked, then open with the usual hours", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        fireEvent.click(screen.getByRole("button", { name: "Maximise Opening Hours" }));
+        const opening = document.querySelector<HTMLElement>(".taskbook-opening-hours")!;
+        const tick = within(opening).getByLabelText("Boxing Day open");
+        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("disabled", true);
+        act(() => { fireEvent.click(tick); });
+        expect(within(opening).getByLabelText("Boxing Day open")).toHaveProperty("checked", true);
+        expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("disabled", false);
+        expect(taskbookOverview(id, "2026-12-26", "2026-12-26", "2026-12-21")!.days[0].closed).toBe(false);
     });
 });

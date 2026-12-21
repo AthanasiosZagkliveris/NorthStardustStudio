@@ -354,15 +354,29 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
 - **Milestones** (a Payment Plan's and a Funding Source's) are one part, `MilestoneRows`, on the Payment Plan's columns: the order number and the name with
   its "+" or x in the card's x column, then the amount, the percent (empty for funding) and the date.
   **Leave rows** (holidays 4; in the Workbook's Taskbook since 2026-12-17; by kind since 2026-12-20, owner: "All the holiday leaves should be numbered under the same
-  category, no need to repeat every time the type of leave. Place a + and x buttons next to the relative rows"): each kind's name once (Holiday, Parental, Training, Other),
-  its rows under it numbered; a row is its number, From and To (each the Date step), its working days ("5 days"), then its "+" (adds a row of that kind under it) and x,
-  each in the card's x column. A row whose last day has passed is frozen (its dates disabled and muted, no x). On an upright phone From and To take half the row each and
-  the days, "+" and x take a second line under them. Checked by `taskbook-leave-rows`. A **planner row** (the Taskbook's Plan, 2026-12-19) is one as well: its When in the name's place (a weekday, key day or month
-  picker that hugs its words, or a date at the Date step), then Total Hrs and Times (XS) and Start (the Date step), the heads over them once a person; the rows stand on the person's colour wash.
+  category, no need to repeat every time the type of leave"; booked by period since 2026-12-21, owner: "a new period calendar control ... similar to the booking apps",
+  "Remove the + control next to each input, instead add a calendar control under the last row, as a waiting", "present each year separetly, showing the current and
+  following one", "Place a hairline under the teammember's name, and next to it the add leave. Rename it to Request Leave, and remove the Other option"): the person's
+  name with **Request Leave** (an `OptionPicker` of the kinds not yet shown: Holiday, Parental, Training; hidden once all are) beside it, a hairline (`Line`) under them;
+  then this year and the next, each its own block under its year: each kind's name once, its rows under it numbered by date; a row is its number, its period
+  (`PeriodCell`: the calendar button, the days in words beside it, "26 to 30 Jan 2027"), its working days ("5 days") and x in the card's x column; under the last row a
+  waiting row, the calendar button alone with "Book the days", which adds a row. A row whose last day has passed is frozen (its calendar disabled, its words muted, no x).
+  On an upright phone the days take a second line under the period. Checked by `taskbook-leave-rows`. A **planner row** (the Taskbook's Plan, 2026-12-19) is one as well: its When in the name's place (a weekday, key day or month
+  picker that hugs its words, or a date at the Date step), then Total Hrs and Times (XS) and Start (the Date step), the heads over them once a person; the rows stand on the person's colour wash. An activity's team stands side by side (owner, 2026-12-21: "there is enough space to fit 2 or more team members, per activity, next to each other"): each
+  person's rows a column as wide as one planner row needs, as many as the card holds (`.taskbook-crew`), one under the other on a phone. Its Responsible is a line of
+  words under them, never rows (owner, 2026-12-21: "Responsible is someone as a supervisor ... It should not count in the taskbook").
+  **Opening Hours** (the Taskbook, 2026-12-21; owner: "Place the boxes in front of each day", "When a usual or public holiday day is not ticked it should look
+  deactivated"): each day's tick in front of its name, no "Open" word; a day not ticked is turned off, its name in the neutral faint ink (`--neutral-text-faint`)
+  and its hours disabled. **Public Holidays** is a subsection of the card (`BusinessGroup`) in place of the old "Open on Public Holidays" tick: each public holiday
+  once, its tick, its name, its next date (fixed, not typed) and its hours like the usual ones.
 - **The time grid** (the Taskbook Plan, 2026-12-19; `TimeGrid`): the hours' side the XS step (80px) wide, the days sharing the rest of the card equally (owner, 2026-12-20:
   "the time grid should fit properly in the screen, without the need of scrolling it"), its lanes sharing the day equally; text the captions' size. An hour's height
-  fits the side's hours into the box the grid is seen in (the Workbook's dialog, or the window under the app header), less the days' heads and 12px over and under,
-  never under two lines of captions (36px); the hours run from the earliest at the top, a mark at every hour (Google Calendar, Outlook, FullCalendar's time grid).
+  is chosen by the **Size** picker over the grids, one for every grid of the Plan (owner, 2026-12-21: "The time grids look very stretched; check how other timegrids
+  look like, also, create a control to arrange it"): Small 36px (two lines of captions), Medium 48px (the default, Google Calendar's week), Large 64px, or Fit to the
+  screen (the side's hours in the box the grid is seen in, the Workbook's dialog or the window under the app header, less the days' heads and 12px over and under, never
+  under 36px); the hours run from the earliest at the top, a mark at every hour (Google Calendar, Outlook, FullCalendar's time grid). Under the grid its **legend**
+  (owner, 2026-12-21: "Place legends in the time grids"), in a row that wraps, captions' size: each person's colour with initials and name, then only the marks the grid
+  holds (from an earlier section, a break, outside the hours or past Working Hours, closed, leave), each with a sample drawn by the grid's own classes.
   A block has the large corner (`--radius-lg`); its start and length are shown in 10-minute steps, never under 10 minutes; every time is hours and minutes ("02:30 Hrs"). The side runs 08:00 to 20:00 until the Opening Hours are set, then from the earliest opening to the latest closing of its days, wider only where
   work stands outside them. A block shorter than two lines keeps one (its name), under one line its colour alone; its full words are its name and tooltip. The grid
   never scrolls sideways; a phone (upright or sideways) shows one day with its own arrows. A routine section's grid is a typical one, tied to no date (owner, 2026-12-20:

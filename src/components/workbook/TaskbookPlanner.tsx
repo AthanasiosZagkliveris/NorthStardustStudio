@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
 import FoldHead from "../controls/FoldHead.tsx";
+import { responsibleIsOff } from "../../framework/engine/capability/responsibilities.ts";
 import NumberCell from "../controls/NumberCell.tsx";
 import PressRow from "../controls/PressRow.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
@@ -16,6 +17,7 @@ import TextLink from "../interview/fields/TextLink.tsx";
 import { openPlace } from "../interview/tiles/openPlace.ts";
 import { land } from "../interview/tiles/jumpTo.ts";
 import TaskbookSectionGrid from "./TaskbookSectionGrid.tsx";
+import type { TimeGridSize } from "./TimeGrid.tsx";
 import TaskbookLeaveRows, { earlierYear } from "./TaskbookLeave.tsx";
 import { PALETTE } from "../../framework/engine/Palette.ts";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
@@ -246,6 +248,24 @@ function AddChange({ label, onAdd }: { label: string; onAdd: () => void }) {
     return <TextLink aria-label={"Add a change to " + label} onClick={onAdd}>+ Change earlier work</TextLink>;
 }
 
+/** The orders of a section's activities (owner, 2026-12-21): the least Hrs first by default, the most first, A to Z, Z to A. */
+export const PLANNER_ORDERS = [
+    { id: "least", label: "Least Hrs first" },
+    { id: "most", label: "Most Hrs first" },
+    { id: "az", label: "A to Z" },
+    { id: "za", label: "Z to A" }
+] as const;
+
+export type PlannerOrder = typeof PLANNER_ORDERS[number]["id"];
+
+/** A section's activities in the order chosen; equal Hrs by name. */
+function ordered(activities: readonly BusinessActivityValue[], order: PlannerOrder): BusinessActivityValue[] {
+    const name = (activity: BusinessActivityValue) => activity.name.trim() || "Unnamed activity";
+    const byName = (a: BusinessActivityValue, b: BusinessActivityValue) => name(a).localeCompare(name(b));
+    return [...activities].sort((a, b) => order === "az" ? byName(a, b) : order === "za" ? byName(b, a)
+        : (order === "most" ? cardHours(b) - cardHours(a) : cardHours(a) - cardHours(b)) || byName(a, b));
+}
+
 /** "Name: 2.40 Hrs" (owner, 2026-12-19 13:07 UTC+2); a card with no Hrs (a task made a One-off card) is its name alone. */
 function withHrs(name: string, hours: number): string {
     return hours > 0 ? name + ": " + hrsText(hours) : name;
@@ -291,8 +311,9 @@ function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
                 const isOpen = open === key;
                 return (
                     <div className="taskbook-person-rows" style={{ "--tint-hue": person?.hue ?? 0 } as CSSProperties} key={key} data-activity={activityId} data-person={personId}>
-                        <PressRow className="taskbook-activity-row" pressed={isOpen} onPress={() => setOpen(isOpen ? "" : key)} aria-label={(isOpen ? "Close " : "Open ") + shown + " for " + (person?.name ?? "")}>
-                            <FoldArrow open={isOpen} label={shown} onToggle={() => setOpen(isOpen ? "" : key)} />
+                        <PressRow className="taskbook-activity-row" ownKeysOnly pressed={isOpen} onPress={() => setOpen(isOpen ? "" : key)} aria-label={(isOpen ? "Close " : "Open ") + shown + " for " + (person?.name ?? "")}>
+                            {/* (The arrow's press reaches the row, which folds it: folding in both turned it back, owner 2026-12-21.) */}
+                            <FoldArrow open={isOpen} label={shown} onToggle={() => undefined} />
                             <span>{shown}</span>
                             <span className="taskbook-person-dot" aria-hidden="true" />
                             <span className="taskbook-person-tag">{person?.name}</span>
@@ -324,7 +345,7 @@ function DateChanges({ date, onDate, blocks, people, changes, onChanges }: {
  * the pointer), an activity a row ("Name: 2.40 Hrs" and a dot in each person's colour), opened into each person's rows; each later section's changes to earlier
  * work; Events & one-time's date; then Leave, the only thing created here.
  */
-export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, changes, blocks, typical, leave, sessions, onSlots, onChanges, onLeave }: {
+export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, order = "least", changes, blocks, typical, leave, sessions, onSlots, onChanges, onLeave }: {
     organizationId: string;
     sectionNumber: number;
     today: string;
@@ -332,6 +353,8 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     holidays: Readonly<Record<string, string>>;
     /** The sections the funnel hides, by label. */
     hidden: ReadonlySet<string>;
+    /** The order of each section's activities (the funnel's). */
+    order?: PlannerOrder;
     people: readonly PlannerPerson[];
     openingHours: OpeningHoursValue | undefined;
     changes: readonly TaskbookChange[];
@@ -350,6 +373,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     const [openSections, setOpenSections] = useState<ReadonlySet<string>>(new Set());
     const [openRows, setOpenRows] = useState<ReadonlySet<string>>(new Set());
     const [date, setDate] = useState(today);
+    const [gridSize, setGridSize] = useState<TimeGridSize>("medium");
     // (A block pressed on a grid: its activity's rows opened, then that person's rows brought into view.)
     const [reach, setReach] = useState<{ activity: string; person: string } | null>(null);
     useEffect(() => {
@@ -372,7 +396,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
         return next;
     });
     const activities = [...new Map(people.flatMap(person => person.activities).map(activity => [activity.id, activity])).values()];
-    const context = { openingHours, holidays: new Set(Object.keys(holidays)) };
+    const context = { openingHours, holidays: new Set(Object.keys(holidays)), holidayNames: new Map(Object.entries(holidays)) };
     // (A person's days of leave: a one-off's Hrs are spread over the days they are there.)
     const awayOf = (personId: string) => leaveDays(leave.find(person => person.id === personId)?.leave);
     const stale = new Set(blocks.filter(block => block.changedSince && block.changeId).map(block => block.changeId!));
@@ -382,7 +406,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
         <div className="taskbook-planner" data-anchor="planner">
             <div className="taskbook-rows">
                 {TASKBOOK_SECTIONS.map(section => {
-                    const own = activities.filter(activity => sectionOf(activity) === section.id);
+                    const own = ordered(activities.filter(activity => sectionOf(activity) === section.id), order);
                     const targets = section.id === "daily" ? [] : activities
                         .filter(activity => { const of = sectionOf(activity); return of && sectionBefore(of, section.id); })
                         .flatMap(activity => peopleOf(activity).map(person => ({ activity, person, hours: number(activity.hours?.[person.id]) })));
@@ -408,6 +432,8 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         openingHours={openingHours}
                                         holidays={holidays}
                                         awayOf={awayOf}
+                                        size={gridSize}
+                                        onSize={setGridSize}
                                         onSlots={(activity, person, slots) => onSlots(activity, person, slots)}
                                         onChanges={onChanges}
                                         onOpen={(activity, person) => {
@@ -427,8 +453,9 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         const crew = peopleOf(activity);
                                         return (
                                             <div className="taskbook-activity" key={activity.id} data-activity={activity.id}>
-                                                <PressRow className="taskbook-activity-row" pressed={rowOpen} onPress={() => flip(setOpenRows, key)} aria-label={(rowOpen ? "Close " : "Open ") + name}>
-                                                    <FoldArrow open={rowOpen} label={name} onToggle={() => flip(setOpenRows, key)} />
+                                                <PressRow className="taskbook-activity-row" ownKeysOnly pressed={rowOpen} onPress={() => flip(setOpenRows, key)} aria-label={(rowOpen ? "Close " : "Open ") + name}>
+                                                    {/* (The arrow's press reaches the row, which folds it: folding in both turned it back, owner 2026-12-21.) */}
+                                                    <FoldArrow open={rowOpen} label={name} onToggle={() => undefined} />
                                                     <span className="taskbook-activity-name">{withHrs(name, cardHours(activity))}</span>
                                                     {cardHours(activity) === 0 && !activity.production && (
                                                         <span className="taskbook-head-info" onClick={(event) => event.stopPropagation()}>
@@ -439,6 +466,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                                 </PressRow>
                                                 {rowOpen && (
                                                     <>
+                                                        <div className="taskbook-crew">
                                                         {crew.map(person => (
                                                             <PersonRows
                                                                 key={person.id}
@@ -451,6 +479,12 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                                                 onSlots={(slots) => onSlots(activity.id, person.id, slots)}
                                                             />
                                                         ))}
+                                                        </div>
+                                                        {/* (Responsible oversees the work: carried as information, never placed or counted (owner, 2026-12-21: "Respnonsible is someone as a
+                                                            supervisor, to control and overview. It should not count in the taskbook, but could be carried as an information").) */}
+                                                        {!responsibleIsOff(activity) && activity.responsibleId && (
+                                                            <p className="business-capability-total taskbook-responsible">{"Responsible: " + (people.find(person => person.id === activity.responsibleId)?.name ?? "Founder") + ", overseeing (no Hrs placed)"}</p>
+                                                        )}
                                                         {/* (The "Open ..." link of a part is last in it: Layout rules s11.) */}
                                                         <TextLink aria-label={"Open " + name} onClick={() => openPlace(navigate, { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber, card: activity.id })}>Open the Activity card</TextLink>
                                                     </>
@@ -474,7 +508,6 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                         <FoldHead open={openSections.has("leave")} label="Leave" name="Leave" count={leave.reduce((sum, person) => sum + person.leave.filter(row => !earlierYear(row, today)).length, 0)} onToggle={() => flip(setOpenSections, "leave")} />
                         {openSections.has("leave") && leave.map(person => (
                             <div className="taskbook-person-rows" key={person.id} style={{ "--tint-hue": people.find(entry => entry.id === person.id)?.hue ?? 0 } as CSSProperties} data-anchor={person.id}>
-                                <p className="taskbook-person-name">{person.name}</p>
                                 <TaskbookLeaveRows person={person} today={today} onChange={(rows) => onLeave(person.id, rows)} />
                             </div>
                         ))}

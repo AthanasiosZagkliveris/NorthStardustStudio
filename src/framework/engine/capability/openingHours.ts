@@ -44,8 +44,13 @@ export interface OpeningHoursValue {
     to: string;
     days: Record<WeekdayId, OpeningDayValue>;
     special: SpecialDayValue[];
-    /** Off: the public holidays of the Organisation Calendar are closed days. */
+    /** Off: the public holidays of the Organisation Calendar are closed days. Read for a holiday with no line of its own in `holidays` (saved before 2026-12-21). */
     openOnHolidays: boolean;
+    /**
+     * Each public holiday by its name ("Christmas Day"), so it holds every year: open (ticked) with its own From and To ("" follows the Usual Hours), or
+     * closed (owner, 2026-12-21: "a ticked box in front of each one, and opening hours after like the usual hours").
+     */
+    holidays: Record<string, { open: boolean; from: string; to: string }>;
 }
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -62,7 +67,8 @@ export function newOpeningHours(): OpeningHoursValue {
         to: "17:00",
         days: Object.fromEntries(WEEKDAYS.map(day => [day.id, { open: day.id !== "sat" && day.id !== "sun", from: "", to: "" }])) as Record<WeekdayId, OpeningDayValue>,
         special: [],
-        openOnHolidays: false
+        openOnHolidays: false,
+        holidays: {}
     };
 }
 
@@ -90,8 +96,17 @@ export function asOpeningHours(value: unknown): OpeningHoursValue | undefined {
             const row = asObject(entry);
             return { id: asText(row.id) || randomId("special"), name: asText(row.name), date: isoDateText(row.date), closed: row.closed === true, from: timeText(row.from), to: timeText(row.to) };
         }),
-        openOnHolidays: saved.openOnHolidays === true
+        openOnHolidays: saved.openOnHolidays === true,
+        holidays: Object.fromEntries(Object.entries(asObject(saved.holidays)).filter(([name]) => name.trim()).map(([name, entry]) => {
+            const row = asObject(entry);
+            return [name, { open: row.open === true, from: timeText(row.from), to: timeText(row.to) }];
+        }))
     };
+}
+
+/** A public holiday's line: its own, else open or closed as Open on Public Holidays was (the Usual Hours either way). */
+export function holidayHours(hours: OpeningHoursValue | undefined, name: string): { open: boolean; from: string; to: string } {
+    return hours?.holidays[name] ?? { open: hours?.openOnHolidays === true, from: "", to: "" };
 }
 
 /** How many weekdays are open (5 where no Opening Hours are set: Monday to Friday). */
