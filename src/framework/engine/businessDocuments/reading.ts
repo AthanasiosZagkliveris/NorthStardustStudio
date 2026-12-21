@@ -8,7 +8,7 @@ import { type ExportSectionContent } from "../export/ExportContentBuilder.ts";
 import { sessionExportContext } from "../export/ExportContentBuilder.ts";
 import { ownersTakeDrawings } from "../financial/FinancialForecast.ts";
 import { capabilityOf, costLines, heading, labelled } from "../export/ExportRenderers.ts";
-import { planLength, withDemand, allFunding, asFinancialFoundationValue, asFinancialSustainabilityValue, financialPosition, fundingType, isNonCash, statusStanding, parseAmount, moneyFormatter, planMonthLabel, incomeTaxRate, assetUnitCostsOf, sustainability, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, fairPayTopUp, foundersMonthsOf, type CostLine, type RevenueStreamValue } from "../financial/FinancialModel.ts";
+import { planLength, withDemand, allFunding, asFinancialFoundationValue, asFinancialSustainabilityValue, financialPosition, fundingType, isNonCash, statusStanding, parseAmount, moneyFormatter, planMonthLabel, incomeTaxRate, assetUnitCostsOf, sustainability, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, fairPayTopUp, foundersMonthsOf, openingStockInputOf, type CostLine, type RevenueStreamValue } from "../financial/FinancialModel.ts";
 import { calculatedLines } from "../financial/CalculatedLines.ts";
 import { contingencyFunds, launchNeedOf } from "../financial/ContingencyFunds.ts";
 import { asGlobalSettings, capitalisationLimitOf, stageDurationsOf } from "../GlobalSettings.ts";
@@ -300,7 +300,9 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const position = financialPosition(financial, lines, legalEntity, currency, format, revenuePage, launched?.launch);
     // (With the break even where each founder is paid at least the adult minimum wage for their hours, the hours their work takes (Questions 19 s4.19):
     // the Revenue Streams dialog's "Break even with a fair pay".)
-    const founderHours = foundersMonthsOf(revenuePage, financial, capability);
+    // (What is ready on the opening day serves the first sales: Plan C2.)
+    const openingStock = openingStockInputOf(foundationValue, settings?.openingDate);
+    const founderHours = foundersMonthsOf(revenuePage, financial, capability, openingStock);
     const outlook = sustainability(revenuePage, financial, lines, legalEntity, format, calculated,
         fairPayTopUp(capability.founders, founderHours, lines, legalEntity.organisation.country, financial.planStart, subdivisionOption(legalEntity.organisation.country, legalEntity.organisation.subdivision)?.code));
 
@@ -315,6 +317,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         capability, engagement, financial, lines, position, revenuePage, outlook, name, calculated,
         // (Each founder's hours month by month, from their work: Questions 19 s4.19.)
         founderHours,
+        openingStock,
         // The contingency funds worked out from the Global Settings (the rates and the target are inputs there), for the Funding Request.
         funds,
         definition: responseByTitle(sessions.identity, /^definition$/i),
