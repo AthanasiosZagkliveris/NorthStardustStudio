@@ -33,7 +33,7 @@ function minutesOf(text: string): number | null {
 }
 
 /** A length of time in minutes as the cell shows it: hours of at least 2 digits, a colon, 2 digits of minutes (90 is 01:30, 7,500 is 125:00). */
-function hoursMinutesText(minutes: number): string {
+export function hoursMinutesText(minutes: number): string {
     const whole = Math.max(0, Math.round(minutes));
     return String(Math.floor(whole / 60)).padStart(2, "0") + ":" + String(whole % 60).padStart(2, "0");
 }

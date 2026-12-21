@@ -221,7 +221,7 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         openTile("Operational", undefined, "Weave");
         expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).title).toBe("Hours in all");
         expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).value).toBe("30:00");
-        expect(topDialog().textContent).toContain("Total: 30 hours in all");
+        expect(topDialog().textContent).toContain("Total: 30:00 hours in all");
     });
 
     it("is a Routine at a Frequency, or a One-off from its Start date to its End date, its hours for that period (owner, 2026-12-18 09:18 UTC+2)", () => {
@@ -239,7 +239,7 @@ describe("the hours an activity takes, by person (the time budget, T1; Questions
         expect(latest!.activities[0].activities[0].frequency).toBe("weekly");
         expect((screen.getByLabelText("Activity 1 hours of Ann") as HTMLInputElement).title).toBe("Hours a week");
         expect(screen.queryByRole("textbox", { name: "Activity 1 end date" })).toBeNull();
-        expect(topDialog().textContent).toContain("Total: 6 hours a week, about 26 a month");
+        expect(topDialog().textContent).toContain("Total: 06:00 hours a week, about 26:00 hours a month");
         fireEvent.click(screen.getByRole("button", { name: /^Activity 1 timing/ }));
         fireEvent.click(screen.getByRole("option", { name: "One-off" }));
         expect(latest!.activities[0].activities[0]).toMatchObject({ timing: "one-off", frequency: "", endDate: "2027-03-01" });

@@ -347,7 +347,9 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   typed is the Time cell (`HoursCell`): whole hours and minutes, no decimals; minutes of 60 or more go into the hours once the cell is left. Its most hours
   (`HOURS_LIMITS`): a day 24, a week 168, a month 730 (also Working Hours, the hours a partner can give, hours by person, a session, a batch's set-up, a
   run), a year or a one-off in all 8,760. Its width step counts the digits of its most hours, the colon and 2 minutes, as a number cell's: XS up to 730:00,
-  Code for 8760:00. Its side padding is 8px, so 3 digits of hours stand whole in the XS cell at the monitor's 18px text. A clock time is the time-of-day
+  Code for 8760:00. Its side padding is 8px, so 3 digits of hours stand whole in the XS cell at the monitor's 18px text. Hours written as text, the totals under
+  the cells and every hours line that reads them ("Total: 00:30 hours a day, about 10:50 hours a month", "Weekly, 06:00 hours", "16:00 hours in all"), are
+  hh:mm too, with the word "hours" (`hoursText`; owner, 2026-12-21: "yes", to the totals in hh:mm). A clock time is the time-of-day
   cell (`TimeCell`), not this one. Checked by `cell-width-step`.
 - **A Payment Plan's type** without the Instalments' number fills its control cell, the left line and width of the dropdowns above it (Group, Frequency;
   owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width cell as their above. The installments should stay as it is."); with the
