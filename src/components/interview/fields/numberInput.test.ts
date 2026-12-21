@@ -40,7 +40,7 @@ describe("limitedNumberText", () => {
     it("rounds more decimals than the field takes, typed or pasted; a whole number takes no point", () => {
         expect(limitedNumberText("39.258", "39.25", percent)).toBe("39.26");
         expect(limitedNumberText("33.333", "33.33", NUMBER_LIMITS.ownership)).toBe("33.33");
-        expect(limitedNumberText("8.25", "8.2", NUMBER_LIMITS.unitHours)).toBe("8.3");
+        expect(limitedNumberText("8.25", "8.2", NUMBER_LIMITS.perParticipant)).toBe("8.3");
         expect(limitedNumberText("99.999", "99.99", percent)).toBe("100.00");
         expect(limitedNumberText("1.", "1", NUMBER_LIMITS.payments)).toBe("1");
     });
@@ -48,7 +48,7 @@ describe("limitedNumberText", () => {
     it("rounds what was typed to the field's decimals, never more than 2 (owner, 2026-12-08: 39.258 turns into 39.26)", () => {
         expect(roundedNumberText("39.258", percent)).toBe("39.26");
         expect(roundedNumberText("33.3333", NUMBER_LIMITS.ownership)).toBe("33.33");
-        expect(roundedNumberText("8.25", NUMBER_LIMITS.unitHours)).toBe("8.3");
+        expect(roundedNumberText("8.25", NUMBER_LIMITS.perParticipant)).toBe("8.3");
         expect(roundedNumberText("1.005", percent)).toBe("1.01");
         expect(roundedNumberText("99.999", percent)).toBe("100.00");
         expect(roundedNumberText("12.", percent)).toBe("12");
@@ -70,7 +70,6 @@ describe("limitedNumberText", () => {
         expect(numberStep(NUMBER_LIMITS.years)).toBe("square");
         expect(numberStep(NUMBER_LIMITS.percent)).toBe("xs");
         expect(numberStep(NUMBER_LIMITS.ownership)).toBe("xs");
-        expect(numberStep(NUMBER_LIMITS.hoursWeek)).toBe("xs");
         expect(numberStep(NUMBER_LIMITS.payments)).toBe("xs");
         expect(numberStep(NUMBER_LIMITS.moneyExtra)).toBe("code");
         expect(numberStep(NUMBER_LIMITS.volume)).toBe("code");

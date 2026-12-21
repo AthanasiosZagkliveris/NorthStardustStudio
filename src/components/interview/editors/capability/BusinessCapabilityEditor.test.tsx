@@ -234,7 +234,7 @@ describe("BusinessCapabilityEditor legacy numbers", () => {
         openCard("Offering One");
 
         const line = document.body.querySelector(".delivery-total")?.textContent ?? "";
-        expect(line).toContain("Total: 2.50 hours per unit");
+        expect(line).toContain("Total: 02:30 hours per unit");
 
     });
 

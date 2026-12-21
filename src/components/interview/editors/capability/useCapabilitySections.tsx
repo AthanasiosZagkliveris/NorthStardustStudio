@@ -26,7 +26,7 @@ import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import TaskbookLink from "../../fields/TaskbookLink.tsx";
 import { placementText } from "../../../../framework/engine/capability/activityPlacement.ts";
-import { formatHours, hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
+import { hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
@@ -1274,7 +1274,7 @@ const ACTIVITY_TIMING_HELP = [
     "One-off: work done once, from its Start date to its End date (registering the trade mark, launching the shop, a fair)."
 ];
 
-/** The Team's hours added up for the card's period ("Total: 6 hours a week, about 26 a month"); null while none is typed. */
+/** The Team's hours added up for the card's period ("Total: 06:00 hours a week, about 26:00 hours a month"); null while none is typed. */
 function teamHoursLine(activity: BusinessActivityValue, openingHours: OpeningHoursValue | undefined): string | null {
     const period = activity.timing ? activityHoursPeriod(activity) : null;
     const total = Object.entries(activity.hours ?? {})
@@ -1284,6 +1284,6 @@ function teamHoursLine(activity: BusinessActivityValue, openingHours: OpeningHou
         return null;
     }
     const frequency = ACTIVITY_FREQUENCIES.find(entry => entry.id === activity.frequency);
-    const month = frequency && frequency.id !== "monthly" ? ", about " + formatHours(total * routineMonthFactor(activity, openingHours)) + " a month" : "";
+    const month = frequency && frequency.id !== "monthly" ? ", about " + hoursText(total * routineMonthFactor(activity, openingHours)) + " a month" : "";
     return "Total: " + hoursText(total) + " " + period + month;
 }

@@ -6,6 +6,8 @@ import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.t
 import ListStatic from "../../fields/ListStatic.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import HoursCell from "../../../controls/HoursCell.tsx";
+import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import { connectedOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
@@ -895,13 +897,12 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     holds an answer keeps showing it.) */}
                 {scope === "offering" && (givesWorkingHours(partner) || partner.hoursAvailable.trim() !== "") && (
                     <CardBody parts={[{ field: "Hours a month they can give", keyLabel: "Hours a month they can give", side: true, by: "business", control: <>
-                        <NumberCell
- limits={NUMBER_LIMITS.hoursMonth} kind="decimal"
+                        <HoursCell
+                            maxHours={HOURS_LIMITS.month}
                             aria-label={(partner.name.trim() || "Entry " + number) + " hours a month they can give"}
-                            placeholder="hours"
                             disabled={disabled}
                             value={partner.hoursAvailable}
-                            onChange={(event) => change({ hoursAvailable: limitedNumberText(event.target.value, partner.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
+                            onChange={(next) => change({ hoursAvailable: next })}
                         />
                     </> }]} />
                 )}

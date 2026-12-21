@@ -45,10 +45,10 @@ describe("the Taskbook", () => {
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Open Pack and send orders" })); });
         const row = document.querySelector<HTMLElement>("[data-activity='activity-lm-shop']")!;
-        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs")).toHaveProperty("value", "0.62");
+        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs")).toHaveProperty("value", "00:37");
         expect(within(row).getByText("Placed 2.40 of 2.40 Hrs")).toBeTruthy();
-        act(() => { fireEvent.change(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs"), { target: { value: "0.3" } }); });
-        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 2 Total Hrs")).toHaveProperty("value", "0.32");
+        act(() => { fireEvent.change(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs"), { target: { value: "00:18" } }); });
+        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 2 Total Hrs")).toHaveProperty("value", "00:19");
         const post = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!.activities.find(activity => activity.id === "activity-lm-shop")!;
         expect(post.placements?.["founder-z2jgpf8v"].slots?.map(slot => [slot.day ?? "", slot.hours])).toEqual([["mon", "0.3"], ["", "0.32"], ["tue", "0.28"], ["wed", "0.61"], ["thu", "0.28"], ["fri", "0.61"]]);
     });
@@ -133,7 +133,7 @@ describe("the Taskbook", () => {
             fireEvent.click(screen.getByRole("tab", { name: "Log" }));
             const oliver = document.querySelector<HTMLElement>("[data-anchor='founder-z2jgpf8v']")!;
             const hours = within(oliver).getByLabelText("Pack and send orders on Thu 17 Dec 2026 for Oliver Grant hours worked");
-            fireEvent.change(hours, { target: { value: "0.75" } });
+            fireEvent.change(hours, { target: { value: "00:45" } });
             expect(taskbookLog(id, "2026-12-18").records.find(record => record.date === "2026-12-17" && record.ref === "activity-lm-shop")?.hours).toBe("0.75");
             fireEvent.click(within(oliver).getByRole("button", { name: /Record/ }));
             expect(taskbookLog(id, "2026-12-18").records.filter(record => record.kind === "added" && record.personId === "founder-z2jgpf8v").map(record => record.date)).toEqual(["2026-12-17"]);

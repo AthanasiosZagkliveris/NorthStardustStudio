@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 
 import FoldHead from "../controls/FoldHead.tsx";
 import { responsibleIsOff } from "../../framework/engine/capability/responsibilities.ts";
+import HoursCell from "../controls/HoursCell.tsx";
 import NumberCell from "../controls/NumberCell.tsx";
+import { HOURS_LIMITS } from "../controls/hoursInput.ts";
 import PressRow from "../controls/PressRow.tsx";
 import TimeCell from "../controls/TimeCell.tsx";
 import { useAboveTip } from "../controls/Tooltip.tsx";
@@ -46,7 +48,7 @@ function number(text: string | undefined): number {
 
 /** An hours cell of the planner: a day's hours, up to 24, two decimals. */
 function HrsCell({ ariaLabel, value, onChange }: { ariaLabel: string; value: string; onChange: (next: string) => void }) {
-    return <NumberCell limits={NUMBER_LIMITS.hoursDay} className="taskbook-hours" aria-label={ariaLabel} placeholder="0" value={value} onChange={(event) => onChange(limitedNumberText(event.target.value, value, NUMBER_LIMITS.hoursDay))} />;
+    return <HoursCell maxHours={HOURS_LIMITS.day} className="taskbook-hours" aria-label={ariaLabel} value={value} onChange={onChange} />;
 }
 
 /** The Times cell: how many parts that day. */
