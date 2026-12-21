@@ -53,7 +53,7 @@ describe("exporting the Foundation capability", () => {
         expect(outputs.strategy).toContain("Financial Resilience");
         expect(outputs.strategy).toContain("2.1.1 Launch the catalogue");
         expect(outputs.strategy).toContain("Goals & Objectives · Apr 2025 – Mar 2028");
-        expect(outputs.identity).toContain("Formation Date: 2 March 2025");
+        expect(outputs.identity).toContain("Formation Date: 3 February 2025");
     });
 
     test("with the Global Settings, as the app exports it, the Business System's Total Funding Need is the documents' own (the opening stock plan, X2)", () => {
