@@ -16,8 +16,10 @@ import { dayNumber, isOfferingProjectCost, isProjectPayment, monthsBetween, proj
  * - "opex": an operating expense.
  * - "cogs": a cost of goods sold, or of delivering the offering.
  * - "inventory": opening stock, a separate cash line outside the contingency base; it reaches COGS as it is sold.
+ * - "deposit": a deposit paid before the opening (a lease's): an asset returned later, never an expense; a separate cash line outside the contingency base
+ *   (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" X1).
  */
-export const COST_NATURES = ["startup", "pre-operating", "capex", "opex", "cogs", "inventory"] as const;
+export const COST_NATURES = ["startup", "pre-operating", "capex", "opex", "cogs", "inventory", "deposit"] as const;
 
 export type CostNature = typeof COST_NATURES[number];
 
@@ -27,7 +29,8 @@ export const COST_NATURE_LABELS: Record<CostNature, string> = {
     capex: "CapEx",
     opex: "OpEx",
     cogs: "COGS",
-    inventory: "Opening inventory"
+    inventory: "Opening inventory",
+    deposit: "Deposit"
 };
 
 /** What the cost nature rules need that is not on a line. */
@@ -92,6 +95,9 @@ function natureBeforeOpening(line: CostLine, context: NatureContext): CostNature
     if (line.groupId === "materials-stock" && line.place === "offering") {
         return "inventory";
     }
+    if (line.asset === "deposit") {
+        return "deposit";
+    }
     if (line.capitalisedInto) {
         return "capex";
     }
@@ -144,11 +150,13 @@ export interface PreOperationalSchedule {
     total: number;
     /** The cash for opening stock, added after the contingency calculation. */
     openingInventory: number;
+    /** The deposits paid before the opening (returned later): added after the contingency calculation too. */
+    deposits: number;
     /** Percentage costs are COGS and never charged to the fund: left out. */
 }
 
 export function preOperationalSchedule(lines: readonly CostLine[], context: NatureContext, chosen: Readonly<Record<string, CostNature | undefined>> = {}): PreOperationalSchedule {
-    const totals = { capex: 0, startup: 0, preOperating: 0, openingInventory: 0 };
+    const totals = { capex: 0, startup: 0, preOperating: 0, openingInventory: 0, deposits: 0 };
     lines.forEach(line => {
         const part = natureSplitOf(line, context, chosen[line.id] ?? "").before;
         if (!part) {
@@ -159,6 +167,7 @@ export function preOperationalSchedule(lines: readonly CostLine[], context: Natu
             case "startup": totals.startup += part.amount; break;
             case "pre-operating": totals.preOperating += part.amount; break;
             case "inventory": totals.openingInventory += part.amount; break;
+            case "deposit": totals.deposits += part.amount; break;
             default: break;
         }
     });
@@ -168,8 +177,23 @@ export function preOperationalSchedule(lines: readonly CostLine[], context: Natu
         startup: round(totals.startup),
         preOperating: round(totals.preOperating),
         total: round(totals.capex + totals.startup + totals.preOperating),
-        openingInventory: round(totals.openingInventory)
+        openingInventory: round(totals.openingInventory),
+        deposits: round(totals.deposits)
     };
+}
+
+/** An ISO date a number of months later, on the same day, or the month's last day where it has fewer (31 January and a month is 28 or 29 February). */
+function addMonths(iso: string, months: number): string {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!match) {
+        return "";
+    }
+    const total = Number(match[1]) * 12 + Number(match[2]) - 1 + months;
+    const year = Math.floor(total / 12);
+    const month = total % 12;
+    const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    const day = Math.min(Number(match[3]), last);
+    return String(year).padStart(4, "0") + "-" + String(month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
 }
 
 /**
@@ -204,10 +228,23 @@ export function splitAtOpening(line: CostLine, openingDate: string): { before: n
         return { before: stock ? Math.round((line.unitAmount ?? line.amount) * Math.max(1, parseDecimal(line.cardQuantity ?? "") ?? 1) * 100) / 100 : line.amount, startsBefore: true, runsPast: false };
     }
     if (line.frequency === "monthly" || line.frequency === "quarterly" || line.frequency === "annually" || line.frequency === "biennially") {
-        const lastMonthEnd = endsBefore ? end : openingDate;
-        // (A month counts when any of it falls before the opening: from the Start date's month up to the month the opening or the End date falls in.)
-        const months = Math.max(1, monthsBetween(start, lastMonthEnd) + (endsBefore ? 1 : 0));
         const perMonth = monthlyEquivalent(line.amount, line.frequency);
+        if (endsBefore) {
+            // (Ended before the opening: every month from the Start date's to the End date's.)
+            return { before: Math.round(perMonth * Math.max(1, monthsBetween(start, end) + 1) * 100) / 100, startsBefore: true, runsPast };
+        }
+        // (BY DAYS (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C3): each month from the Start date is paid on its day, and covers the
+        // month to the same day of the next; one that straddles the opening counts only its days before it, the rest is the first trading month's. Rent of
+        // 1,250 from 17 March with the opening on 1 April is 604.84 before it (15 of 31 days); from 1 March, 1,250.)
+        let months = 0;
+        for (let month = 0; month < 1200; month++) {
+            const paid = dayNumber(addMonths(start, month));
+            const next = dayNumber(addMonths(start, month + 1));
+            if (paid === null || next === null || paid >= openingDay) {
+                break;
+            }
+            months += next <= openingDay ? 1 : (openingDay - paid) / (next - paid);
+        }
         return { before: Math.round(perMonth * months * 100) / 100, startsBefore: true, runsPast };
     }
     // (Per unit, per order and % of Rev follow the sales, not the calendar: the forecast places them.)

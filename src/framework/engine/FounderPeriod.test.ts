@@ -319,6 +319,12 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-21, an event over several days (owner, 10:13 UTC: "Events could be more that one day"): Lumen's "Run the Handmade Chelsea stand", 5 and
     6 November 2027 (Oliver 8 Hrs, Maya 5). Only the founders' Responsibilities, the plan's and export's words and two counts of the weekly fixture
     moved (36 -> 37, 35 -> 37); the forecast's hash and every amount stayed. WRITE_GOLDEN=all: written again.
+    2026-12-21, the opening stock at cost (owner's go 13:45 UTC+2, "Plan: opening stock in Tiles" C3, X1): each Offering's stock reaches the cost of sales
+    at its own unit cost (it was an average of every stock card over every sale); the materials of a unit sold from stock are no longer a variable cost
+    again (Lumen counted the first 12 throws' £797.40 twice); Lumen's March studio costs at normal capacity, £557.26, move into the throws on the opening
+    month; a monthly payment that straddles the opening counts its days before it (Quillfield's annual Domain and Cyber insurance, -$12); a deposit is an
+    asset apart from the budget and its contingency (Lumen's £3,750: Startup Expenses £4,808 -> £1,058, cash to raise £11,582 -> £11,205, Establishment
+    £11,947 -> £11,570, funding need £31,990 -> £31,613; Quillfield's funding need $25,899 -> $25,885). WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

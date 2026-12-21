@@ -933,7 +933,8 @@ function exportCalculated(context: ExportContext, page: FinancialFoundationValue
     const calculated = calculatedLines({
         foundation: page, revenuePage, lines, capability, settings, openingDate: settings.openingDate,
         drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes",
-        engagement: asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement))
+        engagement: asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement)),
+        physicalOfferings: openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), settings.openingDate)?.physical
     }, incomeTaxRate(page));
     const launched = launchNeedOf(
         lines,

@@ -13,7 +13,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, openingStockInputOf, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, loanCover, matchFunding, allFunding, fundingYouCanApplyFor, paidPeople, tradingMonthsAt } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
@@ -175,7 +175,7 @@ export default function FinancialFoundationEditor({
     const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(countedCards) };
     const chosenNatures = Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined]));
     const calculated = calculatedLines(
-        { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagementValue) },
+        { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
         incomeTaxRate(page)
     );
     const funds = contingencyFunds(lines, natureContext, settings, chosenNatures, calculated);
@@ -465,7 +465,7 @@ export default function FinancialFoundationEditor({
         const groupOf = (row: CostRow) => row.bucket === "launch"
             ? COST_NATURE_LABELS[row.nature as keyof typeof COST_NATURE_LABELS] ?? "Other expenses"
             : expenseNature(row.line);
-        const grouped = (bucket: CostRow["bucket"]) => costGroups(rows.filter(row => row.bucket === bucket && row.nature !== "inventory").map(row => ({ name: row.line.name.trim() || "A cost", group: groupOf(row), amount: row.amount })));
+        const grouped = (bucket: CostRow["bucket"]) => costGroups(rows.filter(row => row.bucket === bucket && row.nature !== "inventory" && row.nature !== "deposit").map(row => ({ name: row.line.name.trim() || "A cost", group: groupOf(row), amount: row.amount })));
         const launchGroups = grouped("launch");
         const runningGroups = grouped("running");
         // (THE LARGEST EXPENSES (owner, 2026-12-13 22:35 and 22:55 UTC+2: "point out the highest expenses so the founder can look for cheaper alternatives"): the three
@@ -501,12 +501,14 @@ export default function FinancialFoundationEditor({
                         label: "Launch budget",
                         value: format(funds.schedule.total),
                         anchor: "financial-pre-operational-budget",
-                        ...(openingDate !== "" && (funds.schedule.openingInventory > 0 || funds.cashToRaise > 0) ? { detail: [
+                        ...(openingDate !== "" && (funds.schedule.openingInventory > 0 || funds.schedule.deposits > 0 || funds.cashToRaise > 0) ? { detail: [
                             ...(funds.schedule.openingInventory > 0 ? ["Opening stock " + format(funds.schedule.openingInventory) + " is apart"] : []),
+                            // (A deposit is returned later: an asset, never a launch expense; the opening stock plan, X1.)
+                            ...(funds.schedule.deposits > 0 ? ["Deposits " + format(funds.schedule.deposits) + " are apart"] : []),
                             ...(funds.cashToRaise > 0 ? [format(funds.cashToRaise) + " to raise before the opening, with the contingency"] : [])
                         ] } : {}),
                         info: [
-                            "What is spent before the opening, the Total Pre-operational Budget. Opening stock is apart.",
+                            "What is spent before the opening, the Total Pre-operational Budget. Opening stock and deposits are apart: a deposit is returned later.",
                             "- Capital expenditure, the assets: " + format(funds.schedule.capex) + ".",
                             "- Startup expenses: " + format(funds.schedule.startup) + ".",
                             "- Pre-operating expenses: " + format(funds.schedule.preOperating) + ".",

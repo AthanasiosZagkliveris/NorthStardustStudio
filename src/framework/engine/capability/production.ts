@@ -222,3 +222,72 @@ export function salesBeyondStock(volumes: readonly number[], stock: number): num
         return Math.round((volume - drawn) * 1e6) / 1e6;
     });
 }
+
+/** An ISO date as the app writes it in a sentence: 10/03/2025. */
+const dateText = (iso: string): string => {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+    return match ? match[3] + "/" + match[2] + "/" + match[1] : iso;
+};
+
+/**
+ * DATES THAT CANNOT WORK (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C7): what a Production card uses must be there when it starts.
+ * - C7a: a running or completed Production card that starts before its Unit, one of its Inputs or the earliest Workspace card does.
+ * - C7b: a Materials & Stock card whose Supplier's lead time (Lead weeks, DV13) has it arrive after the first Production card that uses it starts, or, for
+ *   an Offering with no Production card, after the Opening Date.
+ * Each finding names the card to change, by its id, in one sentence.
+ */
+export function productionDateFaults(
+    capability: {
+        offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[]; providers: readonly { id: string; name: string; leadWeeks?: string }[] };
+        providers: readonly { id: string; name: string; leadWeeks?: string }[];
+        resources: Readonly<Record<string, readonly { slots: readonly BusinessResourceSlotValue[] }[]>>;
+    },
+    openingDate: string
+): { id: string; text: string }[] {
+    const faults: { id: string; text: string }[] = [];
+    const named = (name: string, fallback: string) => "“" + (name.trim() || fallback) + "”";
+    const cards = capability.offering.activities.filter(activity => productionAllowed(activity) && activity.production && dayOf(activity.startDate) !== null);
+    const workspaces = (capability.resources["workspace"] ?? []).flatMap(subsection => subsection.slots).filter(slot => dayOf(slot.startDate) !== null);
+    const firstWorkspace = workspaces.length > 0 ? workspaces.reduce((first, slot) => (dayOf(slot.startDate) ?? 0) < (dayOf(first.startDate) ?? 0) ? slot : first) : undefined;
+    cards.forEach(activity => {
+        const starts = dayOf(activity.startDate) ?? 0;
+        const uses = [
+            capability.offering.resources.find(slot => slot.id === activity.production?.unitId),
+            ...(activity.production?.inputs ?? []).map(id => capability.offering.resources.find(slot => slot.id === id)),
+            firstWorkspace
+        ];
+        const late = uses.filter((slot): slot is BusinessResourceSlotValue => slot !== undefined && (dayOf(slot.startDate) ?? -Infinity) > starts);
+        // (One finding a card, naming everything it starts before: "before “Floor looms” (10/03/2025) and “Yarn” (10/03/2025) start".)
+        const each = late.filter((slot, at) => late.indexOf(slot) === at).map(slot => named(slot.name, "a resource") + " (" + dateText(slot.startDate) + ")");
+        if (each.length > 0) {
+            const list = each.length === 1 ? each[0] : each.slice(0, -1).join(", ") + " and " + each[each.length - 1];
+            faults.push({
+                id: activity.id,
+                text: named(activity.name, "A Production card") + " starts on " + dateText(activity.startDate) + ", before " + list
+                    + (each.length === 1 ? " starts" : " start") + ": change the dates."
+            });
+        }
+    });
+    const suppliers = [...capability.providers, ...capability.offering.providers];
+    const opening = dayOf(openingDate);
+    capability.offering.resources.filter(slot => slot.group === "materials-stock" && slot.providerId && dayOf(slot.startDate) !== null).forEach(slot => {
+        const supplier = suppliers.find(entry => entry.id === slot.providerId);
+        const weeks = positive(supplier?.leadWeeks ?? "");
+        if (!supplier || weeks === null) {
+            return;
+        }
+        const arrives = (dayOf(slot.startDate) ?? 0) + weeks * 7;
+        const users = cards.filter(activity => activity.production?.inputs.includes(slot.id));
+        const needed = users.length > 0 ? Math.min(...users.map(activity => dayOf(activity.startDate) ?? Infinity))
+            : slot.offeringIds.length > 0 && opening !== null ? opening : null;
+        if (needed !== null && arrives > needed + 1e-9) {
+            const by = users.length > 0 ? named(users.find(activity => dayOf(activity.startDate) === needed)?.name ?? "", "its Production card") + " starts" : "the opening";
+            faults.push({
+                id: slot.id,
+                text: named(slot.name, "A stock card") + " arrives about " + Math.ceil(arrives - needed) + " days after " + by + ", with " + named(supplier.name, "its supplier")
+                    + "'s lead time of " + weeks + (weeks === 1 ? " week" : " weeks") + ": order it earlier."
+            });
+        }
+    });
+    return faults;
+}

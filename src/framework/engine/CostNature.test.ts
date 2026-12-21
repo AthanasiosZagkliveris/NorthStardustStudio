@@ -63,6 +63,24 @@ describe("rule C1: a card split around the Opening Date", () => {
         expect(natureSplitOf(line("legal-inc"), context(value, "", null))).toEqual({ before: null, after: "opex" });
     });
 
+    it("a monthly payment that straddles the opening counts only its days before it (the opening stock plan, C3): 1,250 from 17 March is 604.84 before 1 April; from 1 March, 1,250", () => {
+        const rent = (startDate: string) => linesOf(infra("utilities", "premises-utilities", [slot("rent", "utilities", "premises-utilities", { startDate, cost: cost("1250", "monthly") })]));
+        const late = rent("2027-03-17");
+        expect(natureSplitOf(late.line("rent"), context(late.value, "2027-04-01", null)).before).toEqual({ nature: "pre-operating", amount: 604.84 });
+        const early = rent("2027-03-01");
+        expect(natureSplitOf(early.line("rent"), context(early.value, "2027-04-01", null)).before).toEqual({ nature: "pre-operating", amount: 1250 });
+        // (Two payments before an opening on the 15th: 1 March whole, 1 April for its 14 of 30 days.)
+        expect(natureSplitOf(early.line("rent"), context(early.value, "2027-04-15", null)).before).toEqual({ nature: "pre-operating", amount: 1833.33 });
+    });
+
+    it("a deposit paid before the opening is an asset returned later, outside the budget and its contingency (the opening stock plan, X1)", () => {
+        const { value, line, lines } = linesOf(infra("utilities", "premises-utilities", [slot("rent", "utilities", "premises-utilities", { startDate: "2027-03-01", cost: cost("1250", "monthly") })]));
+        const deposit = { ...line("rent"), id: "deposit", amount: 3750, frequency: "one-time", asset: "deposit" } as CostLine;
+        const ctx = context(value, "2027-04-01", null);
+        expect(natureSplitOf(deposit, ctx).before).toEqual({ nature: "deposit", amount: 3750 });
+        expect(preOperationalSchedule([...lines, deposit], ctx)).toMatchObject({ preOperating: 1250, total: 1250, deposits: 3750 });
+    });
+
     it("a manual change applies from the opening only: the months before it stay in the budget (C13)", () => {
         const { value, line } = linesOf(infra("utilities", "premises-utilities", [slot("rent", "utilities", "premises-utilities", { startDate: "2027-01-01", cost: cost("1500", "monthly") })]));
         const split = natureSplitOf(line("rent"), context(value, "2027-04-01", null), "cogs");

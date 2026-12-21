@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,767 tests in 275 files.**
+**2,775 tests in 276 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,131 | 118 |
-| [Business rules](#business-rules-every-test) | 1,146 | 101 |
+| [Business rules](#business-rules-every-test) | 1,154 | 102 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2027,9 +2027,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-101 files, 1,146 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+102 files, 1,154 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 512 tests)
+### src/framework/engine/ (44 files, 514 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2258,12 +2258,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - without a minimum the cost follows the units sold
   - buys the minimum when a purchase is needed, carries the excess, and buys nothing while stock covers the demand
 
-#### CostNature.test.ts (20)
+#### CostNature.test.ts (22)
 
-- **rule C1: a card split around the Opening Date** (4)
+- **rule C1: a card split around the Opening Date** (6)
   - rent of 1,500 from 3 months before the opening is 4,500 of Pre-Operating Expense, then OpEx
   - a one-time cost dated before the opening is wholly a Startup Expense
   - the same one-time cost dated from the opening is OpEx (C15), and a cost with no date follows the rules from the opening
+  - a monthly payment that straddles the opening counts only its days before it (the opening stock plan, C3): 1,250 from 17 March is 604.84 before 1 April; from 1 March, 1,250
+  - a deposit paid before the opening is an asset returned later, outside the budget and its contingency (the opening stock plan, X1)
   - a manual change applies from the opening only: the months before it stay in the budget (C13)
 - **rule C4 and the capitalisation limit on one unit** (3)
   - a laptop at 1,500 with a limit of 500 is CapEx; 3 stools at 120 each are OpEx
@@ -2890,7 +2892,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
-  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,582 before, £11,947 with the costs at the opening)
+  - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,205 before, £11,570 with the costs at the opening)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -2904,7 +2906,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (9 files, 47 tests)
+### src/framework/engine/capability/ (9 files, 49 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2940,7 +2942,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives a partner the partners' rule and no staff line
   - leaves the source out for a country without a status test, and gives nothing without a type
 
-#### production.test.ts (9)
+#### production.test.ts (11)
 
 - **Production on an activity card (Questions 19 s4.24)** (4)
   - makes whole runs only, times the Rate's units and the Unit's Qty
@@ -2953,6 +2955,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts a routine card started before the opening at its rate over the days before it, and nothing from a card that starts at the opening
   - gives each Physical product its stock: made by its Production cards, or bought in as the fewest sales its stock cards serve
   - serves the first sales from the stock and carries the rest
+- **Dates that cannot work (the opening stock plan, C7)** (2)
+  - finds a Production card that starts before its Unit, its Inputs or the workspace
+  - finds stock that its supplier's lead time has arrive after the work that uses it
 
 #### skills.test.ts (6)
 
@@ -3390,7 +3395,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (16 files, 197 tests)
+### src/framework/engine/financial/ (17 files, 201 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3647,6 +3652,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
   - reads a fee the Channel Fee Table charges as charged: its rate and its fixed fee an order (owner, 2026-12-17)
+
+#### OpeningStockCost.test.ts (4)
+
+- **the opening stock at cost (the opening stock plan, C3)** (4)
+  - Lumen: 12 throws, £797.40 of materials and £557.26 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen's studio deposit is an asset returned later, apart from the launch budget
+  - neither example has a date that cannot work (C7)
+  - Quillfield sells no physical product: no stock, nothing moved
 
 #### priceRange.test.ts (6)
 

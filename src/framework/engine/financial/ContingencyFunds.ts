@@ -76,7 +76,7 @@ export function contingencyFunds(
     const schedule = preOperationalSchedule(lines, context, chosen);
     const startupRate = settingNumber(settings.startupContingencyRate) ?? 0;
     const startupFund = round(schedule.total * startupRate / 100);
-    const cashToRaise = round(schedule.total + startupFund + schedule.openingInventory);
+    const cashToRaise = round(schedule.total + startupFund + schedule.openingInventory + schedule.deposits);
 
     const monthlyOpEx = monthlyOpExOf(lines, context, chosen, calculated);
     const targetMonths = targetReserveMonthsOf(settings);
@@ -142,7 +142,7 @@ export function launchNeedOf(
     const budgetLineIds = new Set(lines
         .filter(line => {
             const before = natureSplitOf(line, context, chosen[line.id] ?? "").before;
-            return before !== null && before.amount > 0 && (before.nature === "capex" || before.nature === "startup" || before.nature === "pre-operating" || before.nature === "inventory");
+            return before !== null && before.amount > 0 && (before.nature === "capex" || before.nature === "startup" || before.nature === "pre-operating" || before.nature === "inventory" || before.nature === "deposit");
         })
         .map(line => line.id));
     if (funds.cashToRaise <= 0 && budgetLineIds.size === 0) {
@@ -159,7 +159,8 @@ export function launchNeedOf(
                 { name: "Startup Expenses", amount: funds.schedule.startup },
                 { name: "Pre-Operating Expenses", amount: funds.schedule.preOperating },
                 { name: "Startup Contingency Fund (" + funds.startupRate + "%)", amount: funds.startupFund },
-                { name: "Opening inventory", amount: funds.schedule.openingInventory }
+                { name: "Opening inventory", amount: funds.schedule.openingInventory },
+                { name: "Deposits", amount: funds.schedule.deposits }
             ]
         }
     };

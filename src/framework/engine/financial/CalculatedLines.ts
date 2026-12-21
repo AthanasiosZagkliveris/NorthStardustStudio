@@ -7,7 +7,9 @@ import {
 import {
     assetUnitCostsOf,
     costSchedule,
+    isPerUnitFrequency,
     MODEL_MONTHS,
+    monthlyEquivalent,
     natureSplitOf,
     streamRevenue,
     streamVolumes,
@@ -24,7 +26,8 @@ import {
     usefulLifeOf,
     amortisationOfCostOption
 } from "../GlobalSettings.ts";
-import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
+import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
+import { openingStock, productionLimit, PRODUCTION_UNIT_GROUPS } from "../capability/production.ts";
 import type { BusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
 import { BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER } from "../businessFoundation/channelCategories.ts";
 import { FEE_CHANNEL_CATEGORIES, marketplacePlan } from "../channels/ChannelFeeData.ts";
@@ -78,10 +81,15 @@ export interface CalculatedResult {
     depreciation: { opex: number[]; cogs: number[] };
     /** Amortisation of the intangible assets (non-cash), to OpEx and to COGS. */
     amortisation: { opex: number[]; cogs: number[] };
-    /** The cash paid for opening stock, by month, and what of it reaches COGS as it is sold. */
-    inventory: { purchased: number[]; released: number[] };
+    /**
+     * The cash paid for opening stock, by month; what of it reaches COGS as it is sold; the production overhead moved into it from the Pre-Operating
+     * Expenses on the opening month; and the materials drawn from it, taken off the sales' variable costs (C3).
+     */
+    inventory: { purchased: number[]; released: number[]; absorbed: number[]; covered: number[] };
     /** The ids of the lines whose cost before the opening is a Startup or Pre-Operating Expense: written off in the first operating month. */
     startupLineIds: string[];
+    /** By line id, the part of a Startup or Pre-Operating line's payments before the opening month that covers days from the opening on: expensed then (C3). */
+    prepaidAtOpening: Record<string, number>;
     /** The ids of the lines that are opening stock: their cash is inventory, not an expense. */
     inventoryLineIds: string[];
     /** The ids of the lines the calculated lines replace (a key-person insurance card, whose price is worked out per employee). */
@@ -231,7 +239,12 @@ interface CalculationInput {
     engagement?: BusinessEngagementValue;
     /** Whether the Legal Entity is not registered for VAT or GST: a marketplace's fee then carries the tax it adds (feeTaxFactor). */
     notTaxRegistered?: boolean;
+    /** The Offerings whose Type is Physical product: only they have opening stock in units (openingStock, the opening stock plan C1). */
+    physicalOfferings?: ReadonlySet<string>;
 }
+
+/** The Infrastructure groups whose recurring costs are the space's: rent, service charge and the premises' utilities (production overhead, C3). */
+const OVERHEAD_GROUPS: readonly string[] = ["property-vehicles-facilities", "premises-utilities"];
 
 /**
  * THE PART OF EACH OFFERING'S REVENUE A SHARE OF REVENUE IS CHARGED ON (owner, 2026-11-14 23:30: "A SHARE OF REVENUE IS A RATE, NOT A SPLIT"; 20:25: a
@@ -539,25 +552,78 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         }
     });
 
-    /* Opening stock (C14, X11): cash before the opening, which becomes Inventory and reaches COGS as the units are sold. */
+    /*
+        OPENING STOCK AT COST (C14, X11; owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C3). The cash of the stock cards dated before the
+        opening is bought on their Start dates. Each Offering's stock reaches COGS by its own unit cost, never an average of every stock card:
+        - Materials: what one sale uses of each stock card linked to it (the line's own cost a sale, DV17), drawn from what was bought until it runs out.
+        - Made units (openingStock, C1) also carry the production overhead of the weeks before the opening at normal capacity: the space and the Unit's
+          monthly costs, the Offering's share by delivery hours, over what its routine Production cards make in an average month. It is moved out of the
+          Pre-Operating Expenses into the stock on the opening month (`absorbed`), never more than was paid before the opening.
+        - The materials drawn from the stock are taken off the sales' variable costs (`covered`), so a unit sold from stock never pays for its materials twice.
+    */
     const purchased = zeros();
     const released = zeros();
-    let held = 0;
+    const absorbed = zeros();
+    const covered = zeros();
     const stockLines = counted.filter(line => natureOf(line).before?.nature === "inventory");
     stockLines.forEach(line => {
         const at = Math.max(0, monthIndexOf(line.startDate ?? "", start) ?? 0);
         purchased[at] += natureOf(line).before?.amount ?? 0;
     });
-    const stockUnitCost = stockLines.length > 0 ? stockLines.reduce((sum, line) => sum + (line.unitAmount ?? line.amount ?? 0), 0) / stockLines.length : 0;
     const firstSale = Math.max(0, openingIndex ?? 0);
-    for (let index = 0; index < MODEL_MONTHS; index++) {
-        held += purchased[index];
-        if (index >= firstSale && held > 0) {
-            const sold = [...flows.values()].reduce((sum, flow) => sum + flow.units[index], 0) * stockUnitCost;
-            const reaching = Math.min(held, sold);
-            released[index] = round(reaching);
-            held -= reaching;
+    const units = input.physicalOfferings ? openingStock(capability, input.physicalOfferings, openingDate) : {};
+    const weights = input.engagement ? offeringShareWeights(capability.delivery, input.engagement.demand, input.revenuePage.streams).hours : {};
+    const totalWeight = Object.values(weights).reduce((sum, hours) => sum + hours, 0);
+    // (The production overhead: the space and the Unit cards' recurring costs paid before the opening, written off as Pre-Operating Expenses.)
+    const overheadLines = counted.filter(line => natureOf(line).before?.nature === "pre-operating" && (
+        (line.place === "infrastructure" && OVERHEAD_GROUPS.includes(line.groupId ?? "")) ||
+        (line.place === "offering" && PRODUCTION_UNIT_GROUPS.includes(line.groupId ?? ""))));
+    const overheadMonth = overheadLines.reduce((sum, line) => sum + monthlyEquivalent(line.amount ?? 0, line.frequency), 0);
+    const overheadBefore = overheadLines.reduce((sum, line) => sum + (natureOf(line).before?.amount ?? 0), 0);
+    const offeringIds = new Set<string>([...stockLines.flatMap(line => line.offeringIds.filter(id => id !== "*")), ...Object.keys(units)]);
+    let absorbedTotal = 0;
+    offeringIds.forEach(offeringId => {
+        const own = stockLines.filter(line => line.offeringIds.includes(offeringId));
+        // (A stock card's cash is shared by the Offerings it is linked to; what one sale uses of it is each Offering's in full, as the forecast's own.)
+        let materialsHeld = own.reduce((sum, line) => sum + (natureOf(line).before?.amount ?? 0) / Math.max(1, line.offeringIds.length), 0);
+        // (A card priced a unit costs each sale its own cost a sale, which the sales' variable costs also carry; a card bought whole, its card price.)
+        const perSale = (line: CostLine) => isPerUnitFrequency(line.frequency) ? line.amount ?? 0 : line.unitAmount ?? line.amount ?? 0;
+        const materialsPerUnit = own.reduce((sum, line) => sum + perSale(line), 0);
+        const runningPast = own.filter(line => isPerUnitFrequency(line.frequency)).reduce((sum, line) => sum + perSale(line), 0);
+        let stock = units[offeringId] ?? 0;
+        const share = totalWeight > 0 ? (weights[offeringId] ?? 0) / totalWeight : 1;
+        const normal = productionLimit(capability, offeringId)?.sales ?? 0;
+        const made = capability.offering.activities.some(activity => activity.category === "production" && activity.offeringIds.length === 1 && activity.offeringIds[0] === offeringId);
+        const overheadPerUnit = made && stock > 0 && normal > 0 ? overheadMonth * share / normal : 0;
+        // (Moved on the opening month, which must be inside the plan and after its first month: the Pre-Operating Expenses are written off then.)
+        const opens = openingIndex !== null && openingIndex > 0 && openingIndex < MODEL_MONTHS ? openingIndex : null;
+        let overheadHeld = opens === null ? 0 : Math.min(stock * overheadPerUnit, Math.max(0, overheadBefore * share - absorbedTotal));
+        if (opens !== null && overheadHeld > 0.005) {
+            absorbedTotal += overheadHeld;
+            absorbed[opens] += overheadHeld;
+        } else {
+            overheadHeld = 0;
         }
+        const sold = flows.get(offeringId)?.units ?? zeros();
+        for (let index = firstSale; index < MODEL_MONTHS; index++) {
+            const unitsSold = sold[index];
+            if (unitsSold <= 0 || (materialsHeld <= 0.005 && overheadHeld <= 0.005)) {
+                continue;
+            }
+            const fromStock = Math.min(stock, unitsSold);
+            stock -= fromStock;
+            const materials = Math.min(materialsHeld, unitsSold * materialsPerUnit);
+            const overhead = Math.min(overheadHeld, fromStock * overheadPerUnit);
+            materialsHeld -= materials;
+            overheadHeld -= overhead;
+            released[index] += materials + overhead;
+            covered[index] += materialsPerUnit > 0 ? materials * runningPast / materialsPerUnit : 0;
+        }
+    });
+    for (let index = 0; index < MODEL_MONTHS; index++) {
+        released[index] = round(released[index]);
+        absorbed[index] = round(absorbed[index]);
+        covered[index] = round(covered[index]);
     }
 
     /* The Startup and Pre-Operating Expenses written off in the first operating month (X12). */
@@ -565,6 +631,19 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         const before = natureOf(line).before;
         return before !== null && (before.nature === "startup" || before.nature === "pre-operating");
     }).map(line => line.id);
+
+    // (C3, BY DAYS: the part of a Startup or Pre-Operating line paid before the opening month that covers days from the opening on -- rent paid on 17 March
+    // for 17 March to 16 April -- is the first trading month's cost, not written off with the rest.)
+    const prepaidAtOpening: Record<string, number> = {};
+    if (openingIndex !== null && openingIndex > 0) {
+        counted.filter(line => startupLineIds.includes(line.id) && line.frequency === "monthly").forEach(line => {
+            const paidBefore = costSchedule(line, start).slice(0, openingIndex).reduce((sum, amount) => sum + amount, 0);
+            const prepaid = round(paidBefore - (natureOf(line).before?.amount ?? paidBefore));
+            if (prepaid > 0.005) {
+                prepaidAtOpening[line.id] = prepaid;
+            }
+        });
+    }
 
     const replaced = keyPersonCards.map(line => line.id);
     // (Wholly before the opening: a stock line that runs on after it is a cost like any other from then.)
@@ -578,8 +657,9 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         assets,
         depreciation: { opex: depreciation.opex.map(round), cogs: depreciation.cogs.map(round) },
         amortisation: { opex: amortisation.opex.map(round), cogs: amortisation.cogs.map(round) },
-        inventory: { purchased, released },
+        inventory: { purchased, released, absorbed, covered },
         startupLineIds,
+        prepaidAtOpening,
         inventoryLineIds,
         replaced,
         // (Page 4's Plan Settings own the rate: Records 2, section 5.5.6.)
@@ -593,8 +673,8 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
  * HOW LONG THE OPENING STOCK LASTS (owner, 2026-12-14 07:40 UTC+2, point 4, "keep stock small"): the months from the first sale until the stock bought before
  * the opening has all reached the cost of sales at the expected sales; null where none is bought, or where it is not used up within the plan.
  */
-export function openingStockMonths(inventory: { purchased: readonly number[]; released: readonly number[] }): number | null {
-    const bought = inventory.purchased.reduce((sum, amount) => sum + amount, 0);
+export function openingStockMonths(inventory: { purchased: readonly number[]; released: readonly number[]; absorbed?: readonly number[] }): number | null {
+    const bought = inventory.purchased.reduce((sum, amount) => sum + amount, 0) + (inventory.absorbed ?? []).reduce((sum, amount) => sum + amount, 0);
     if (bought <= 0.005) {
         return null;
     }
