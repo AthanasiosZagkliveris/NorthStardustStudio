@@ -469,7 +469,8 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
-.taskbook .taskbook-changes{
+.taskbook .taskbook-changes,
+.taskbook .taskbook-date-day{
 
     display:flex;
     flex-direction:column;

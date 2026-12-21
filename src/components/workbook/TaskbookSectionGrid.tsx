@@ -1,6 +1,6 @@
 import TimeGrid, { clockText, durationText, STEP, type TimeGridBlock, type TimeGridColumn, type TimeGridSize } from "./TimeGrid.tsx";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
-import { dayHours, keyDayLabel, minutes, QUARTER_MONTHS, weekdayOf, weekdayOpen, workingDay, YEAR_MONTHS, type PlacementSlot, type PlacingContext } from "../../framework/engine/capability/activityPlacement.ts";
+import { addDays, dayHours, keyDayLabel, minutes, QUARTER_MONTHS, weekdayOf, weekdayOpen, workingDay, YEAR_MONTHS, type PlacementSlot, type PlacingContext } from "../../framework/engine/capability/activityPlacement.ts";
 import { hoursLeft, keyDayDate, lowerSlot, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, TYPICAL_YEAR, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
 import { WEEKDAYS, type OpeningHoursValue } from "../../framework/engine/capability/openingHours.ts";
@@ -62,11 +62,12 @@ function typicalColumns(section: Exclude<TaskbookSectionId, "events">, slots: re
  * that comes down from the sections before it. What the grid changes is written as the rows' cells (the person's slots) or, for earlier work, as a change of
  * this section (Weekly: that weekday; Events & one-time: that date), so the rows stay the keyboard way to do the same.
  */
-export default function TaskbookSectionGrid({ section, today, date, blocks, typical, people, activities, changes, openingHours, holidays, awayOf, size, onSize, onSlots, onChanges, onOpen }: {
+export default function TaskbookSectionGrid({ section, today, date, until, blocks, typical, people, activities, changes, openingHours, holidays, awayOf, size, onSize, onSlots, onChanges, onOpen }: {
     section: TaskbookSectionId;
     today: string;
-    /** Events & one-time: the date chosen. */
+    /** Events & one-time: the period chosen, its first and last day (an event can last several days, owner 2026-12-21). */
     date: string;
+    until: string;
     /** The planner's blocks of the dated plan (Events & one-time). */
     blocks: readonly GridPlanBlock[];
     /** The typical plan's blocks (Daily to Annually). */
@@ -98,7 +99,7 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, typi
         const fallback = section === "annually" ? Number(activity.startDate.slice(5, 7)) || 1 : 1;
         return (activity.placements?.[person.id]?.slots ?? slotsOf(activity, person.id, context)).map(slot => ({ slot, month: Number(slot.month) || fallback }));
     }));
-    const days = dated ? [{ date: date || today, label: dayWords(date || today) }] : typicalColumns(section, slots, context);
+    const days = dated ? periodDays(date || today, until || date || today).map(day => ({ date: day, label: dayWords(day) })) : typicalColumns(section, slots, context);
     const dates = days.map(day => day.date);
     const columns: TimeGridColumn[] = days.map(day => {
         const open = workingDay(day.date, context) ? dayHours(day.date, context.openingHours, holidays[day.date]) : null;
@@ -273,4 +274,11 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, typi
             />
         </div>
     );
+}
+
+/** The days of a period, its first to its last, both included (a week at most two months long is plenty for an event; longer is cut). */
+function periodDays(from: string, to: string): string[] {
+    const out: string[] = [];
+    for (let day = from; day <= to && out.length < 62; day = addDays(day, 1)) out.push(day);
+    return out;
 }

@@ -263,4 +263,23 @@ describe("the Taskbook", () => {
         expect(within(opening).getByLabelText("Boxing Day from")).toHaveProperty("disabled", false);
         expect(taskbookOverview(id, "2026-12-26", "2026-12-26", "2026-12-21")!.days[0].closed).toBe(false);
     });
+
+    it("shows Events & one-time over the days booked, an event of several days a column a day (owner, 2026-12-21: \"Events could be more that one day\")", () => {
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2026-12-21T09:00:00"));
+        try {
+            render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+            act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Events & one-time" })); });
+            act(() => { fireEvent.click(screen.getByRole("button", { name: /^Events & one-time days/ })); });
+            const popup = screen.getByRole("dialog", { name: "Events & one-time days" });
+            act(() => { fireEvent.click(within(popup).getByRole("button", { name: "Next month" })); });
+            act(() => { fireEvent.click(within(popup).getByRole("button", { name: /^4\b/ })); });
+            act(() => { fireEvent.click(within(popup).getByRole("button", { name: /^6\b/ })); });
+            const grid = document.querySelector<HTMLElement>("[data-grid='events']")!;
+            expect([...grid.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["Mon 4 Jan 2027", "Tue 5 Jan 2027", "Wed 6 Jan 2027"]);
+            expect([...document.querySelectorAll(".taskbook-date-day")].map(day => day.getAttribute("data-date"))).toEqual(["2027-01-04", "2027-01-05", "2027-01-06"]);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
 });
