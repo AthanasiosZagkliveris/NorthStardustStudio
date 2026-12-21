@@ -391,7 +391,7 @@ describe("BusinessCapabilityEditor a founder's month, from their work (Questions
         renderAnn({ activities: [{ id: "operational", name: "", activities: [{ id: "a1", name: "Bookkeeping", startDate: "", performerIds: ["f1"], hours: { f1: "10" } }] }] });
         expect(screen.getByText(/^Ann's busiest month/)).toBeTruthy();
         const sum = screen.getByText(/^Ann's busiest month/).closest("div")?.parentElement?.textContent ?? "";
-        expect(sum).toMatch(/Activities take.*10 hours.*Hours that month10 hours/);
+        expect(sum).toMatch(/Activities take.*10:00 hours.*Hours that month10:00 hours/);
     });
 
     it("keeps no Leave on the card: a founder's Leave and tasks are the Workbook's Taskbook's (owner, 2026-12-17; Questions 19 s4.17)", () => {

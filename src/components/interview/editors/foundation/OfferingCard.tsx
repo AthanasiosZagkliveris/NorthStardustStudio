@@ -16,6 +16,8 @@ import NumberedListInput from "../../fields/NumberedListInput.tsx";
 import { writtenInNames, writtenInRows } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { CATEGORY_OTHER, SUBSECTIONS } from "./shared.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import HoursCell from "../../../controls/HoursCell.tsx";
+import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerBusinessCapability.ts";
@@ -196,16 +198,28 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 // long one lasts.)
                 const number = (label: string, key: "sessionLeast" | "perSession" | "sessionHours", info: readonly string[] | undefined, placeholder: string, value: string, onBlur?: () => void, side = true) => (
                     <CardBody key={key} parts={[{ field: label, ...(info ? { info: [...info] } : {}), ...(side ? { side: true } : {}), by: "business", control: <>
+                        {key === "sessionHours" ? (
+                            <HoursCell
+                                maxHours={HOURS_LIMITS.month}
+                                className="delivery-number"
+                                aria-label={whose + " " + label.toLowerCase()}
+                                disabled={disabled || !offeringFacts?.onChangeCapability}
+                                value={value}
+                                onChange={(next) => changeDelivery({ sessionHours: next })}
+                                onBlur={onBlur}
+                            />
+                        ) : (
                         <NumberCell
-                            limits={key === "sessionHours" ? NUMBER_LIMITS.unitHours : NUMBER_LIMITS.atOnce}
+                            limits={NUMBER_LIMITS.atOnce}
                             className="delivery-number"
                             aria-label={whose + " " + (side ? "" : "participants ") + label.toLowerCase()}
                             placeholder={placeholder}
                             disabled={disabled || !offeringFacts?.onChangeCapability}
                             value={value}
-                            onChange={(event) => changeDelivery({ [key]: limitedNumberText(event.target.value, delivery[key], key === "sessionHours" ? NUMBER_LIMITS.unitHours : NUMBER_LIMITS.atOnce) })}
+                            onChange={(event) => changeDelivery({ [key]: limitedNumberText(event.target.value, delivery[key], NUMBER_LIMITS.atOnce) })}
                             onBlur={onBlur}
                         />
+                        )}
                     </> }]} />
                 );
                 const fewestShown = raisedFewest(delivery.sessionLeast, least);

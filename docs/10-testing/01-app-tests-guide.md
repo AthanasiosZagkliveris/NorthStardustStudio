@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,767 tests in 275 files.**
+**2,773 tests in 276 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,131 | 118 |
+| [Screens](#screens-every-test) | 1,137 | 119 |
 | [Business rules](#business-rules-every-test) | 1,146 | 101 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-118 files, 1,131 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,137 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -145,7 +145,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)
 
-### src/components/controls/ (8 files, 40 tests)
+### src/components/controls/ (9 files, 46 tests)
 
 #### backWord.test.ts (2)
 
@@ -158,6 +158,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a card's title row places its x itself (owner, 2026-12-07)** (2)
   - draws the x last, after every part of the title, and none without onRemove
   - pushes the x to the right end of the line, on the title's middle (card-title-row.css)
+
+#### HoursCell.test.tsx (6)
+
+- **the Time cell, hh:mm (owner, 2026-12-21)** (6)
+  - shows the kept hours as hours and minutes, the hours of at least 2 digits
+  - takes digits and one colon before at most 2 digits of minutes; whole hours only, no more than the field's most
+  - keeps the length in hours; minutes over 59 go into the hours; never past the most
+  - takes the most hours of its period and the width step they need
+  - rolls minutes over 59 into the hours once it is left, and a point on a phone's keypad stands for the colon
+  - is not a login field and takes its width step from its most hours
 
 #### keys.test.tsx (5)
 

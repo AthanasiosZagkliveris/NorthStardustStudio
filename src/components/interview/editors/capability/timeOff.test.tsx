@@ -33,7 +33,7 @@ describe("Time Off, weeks a year", () => {
         openBox("Delivery Team");
         openCard("Weaver");
         expect(screen.queryByLabelText(/time off, weeks a year/)).toBeNull();
-        expect((screen.getByLabelText(/working hours a month/) as HTMLInputElement).value).toBe("52");
+        expect((screen.getByLabelText(/working hours a month/) as HTMLInputElement).value).toBe("52:00");
     });
 
     // (D2 and D3, the merged time plan (owner's go 2026-12-16 11:00 UTC+2; Questions 19 s4.13): every Staff card asks Working Hours, the Admin Team's too,
@@ -47,7 +47,7 @@ describe("Time Off, weeks a year", () => {
         openBox("Human Resources");
         openBox("Admin Team");
         openCard("Bookkeeper");
-        expect((screen.getByLabelText(/working hours a month/) as HTMLInputElement).value).toBe("60");
+        expect((screen.getByLabelText(/working hours a month/) as HTMLInputElement).value).toBe("60:00");
         expect(screen.queryByLabelText(/hours a month they can give/)).toBeNull();
         expect(screen.queryByLabelText(/time off, weeks a year/)).toBeNull();
     });

@@ -15,3 +15,7 @@
    (44px) high"), whatever the text size of the screen group: the text sizes of 2026-12-08 left a cell its padding and its line only (41px on a laptop,
    38px on a phone). Nightly layout check, "a founder's cells each at their width step and 45px high" and "control width is a size step". */
 .number-cell { min-height: var(--card-cell-height); }
+
+/* THE TIME CELL (HoursCell, hh:mm; owner, 2026-12-21): its side padding is 8px, so 3 digits of hours and their minutes ("730:00") stand whole in the XS step
+   at the monitor's 18px text as at every other size (with a number cell's 10/12px they were cut by up to 4px there). */
+.number-cell.hours-cell { padding-left: 8px; padding-right: 8px; }

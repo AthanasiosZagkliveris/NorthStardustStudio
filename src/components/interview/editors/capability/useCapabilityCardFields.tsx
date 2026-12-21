@@ -15,6 +15,8 @@ const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mo
 import AddButton from "../../../controls/AddButton.tsx";
 import FoldList from "../../fields/FoldList.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import HoursCell from "../../../controls/HoursCell.tsx";
+import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
@@ -936,13 +938,12 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             "Based on: the apprenticeship off-the-job training guidance {ukApprenticeOffTheJob}."
                         ],
                         control: (
-                            <NumberCell
- limits={NUMBER_LIMITS.hoursMonth} kind="decimal"
+                            <HoursCell
+                                maxHours={HOURS_LIMITS.month}
                                 aria-label={"Resource " + number + " working hours a month"}
-                                placeholder="hours"
                                 disabled={disabled}
                                 value={slot.hoursAvailable}
-                                onChange={(event) => onSlot({ hoursAvailable: limitedNumberText(event.target.value, slot.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
+                                onChange={(next) => onSlot({ hoursAvailable: next })}
                             />
                         )
                     },
