@@ -27,7 +27,13 @@
 
 }
 
-/* The time cell: as wide as the date cell beside it (--control-date), "10:30 AM" and its clock in full. */
+/* THE TIME CELL'S STEP (owner, 2026-12-21: "fix the time cells to fit enough. Right now they have too much space"): the device's clock decides it
+   (deviceClock.ts sets the root's data-clock): a 24-hour clock, "17:00" and its clock symbol, takes the Code step; a 12-hour clock, "10:30 AM", the Date step.
+   Every time cell and every column that holds one uses --control-time. */
+:root{ --control-time:var(--control-date); }
+:root[data-clock="24"]{ --control-time:var(--control-code); }
+
+/* The time cell: its device's step (--control-time), its time and its clock in full. */
 .tick-cell-time{
 
     width:auto;
@@ -35,11 +41,11 @@
 
 }
 
-/* (Every time cell, in a TickCell or standing alone as the Taskbook's From and To, Usual Start and Start Times: one size, the date cell's.) */
+/* (Every time cell, in a TickCell or standing alone as the Taskbook's From and To, Usual Start and Start Times: one size, the time step.) */
 :is(.tick-cell, .taskbook-times, .taskbook-activity, .taskbook-record, .business-field-side) > .tick-cell-time.tick-cell-time{
 
     flex:none;
-    width:var(--control-date);
+    width:var(--control-time);
     box-sizing:border-box;
     padding:0 12px;
 

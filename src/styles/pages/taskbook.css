@@ -265,26 +265,53 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 /* THE OPENING HOURS IN TWO COLUMNS (owner, 2026-12-21: "There is enough space, place Public holidays next to the Opening Hours"): the week and the Special Days, then
    the Public Holidays beside them, 24px apart, each column its rows 12px apart; where the card cannot hold both, the holidays go under them. */
+/* THE OPENING HOURS' THREE PARTS (owner, 2026-12-21: "Add dividing lines between the usual hours, Public holidays, and Special days. Adjust each subsection
+   width"): the week, then the Public Holidays, then the Special Days, a line (the Line part) between each, each part as wide as its own rows. Where the Opening
+   Hours hold both, the week and the Public Holidays stand side by side (owner, 2026-12-21: "There is enough space, place Public holidays next to the Opening
+   Hours") and the line between them stands upright; the Special Days under them across the card. */
+.taskbook .taskbook-opening-hours > .taskbook-rows{ container:taskbook-opening / inline-size; }
+
 .taskbook .taskbook-opening-columns{
 
     display:flex;
-    flex-wrap:wrap;
+    flex-direction:column;
     align-items:flex-start;
-    gap:var(--gap-12) var(--gap-24);
+    gap:var(--gap-12);
 
 }
+
+.taskbook .taskbook-opening-columns > .taskbook-opening-rule{ align-self:stretch; }
 
 .taskbook .taskbook-opening-column{
 
     display:flex;
     flex-direction:column;
     gap:var(--gap-12);
-    flex:0 1 auto;
     min-width:0;
+    max-width:100%;
 
 }
 
-.taskbook .taskbook-opening-holidays{ flex:1 1 var(--control-m); }
+@container taskbook-opening (min-width: 1000px){
+
+    .taskbook .taskbook-opening-columns{
+
+        flex-direction:row;
+        align-items:stretch;
+        gap:var(--gap-24);
+
+    }
+
+    .taskbook .taskbook-opening-columns > .taskbook-opening-rule.taskbook-opening-rule{
+
+        flex:none;
+        width:1px;
+        height:auto;
+        margin:0;
+
+    }
+
+}
 
 /* A SPECIAL DAY (owner, 2026-12-21: "Fix the lay out of the special days. Closed - no point!, No need to repeat the same information"): one row as a public holiday's --
    its tick in front of its typed name in the side-label column (the tick 8px before the words, as every tick field), its date and, ticked, its From and To in the
@@ -294,8 +321,9 @@ button.taskbook-timeline-cell{ cursor:pointer; }
     --card-x-column:44px;
 
     display:grid;
-    grid-template-columns:var(--side-label-short) minmax(0, 1fr) var(--card-x-column);
-    column-gap:var(--side-label-gap);
+    grid-template-columns:max-content max-content var(--card-x-column);
+    justify-content:start;
+    column-gap:var(--gap-12);
     align-items:center;
 
 }
@@ -309,7 +337,9 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
-.taskbook .taskbook-special-name > :not(.brand-tick-box){ flex:1 1 auto; min-width:0; width:100%; }
+/* (The name cell at the S step, a day's name in full on one line, "Christmas Eve", "Stocktake day"; owner, 2026-12-21: "Make the Special Day's name cell
+   wider".) */
+.taskbook .taskbook-special-name > :not(.brand-tick-box){ flex:none; width:var(--control-s); max-width:100%; }
 
 .taskbook .taskbook-special-row > :last-child{ justify-self:center; }
 
@@ -317,6 +347,7 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 @media (max-width: 600px){
     .taskbook .taskbook-special-row{ grid-template-columns:minmax(0, 1fr) var(--card-x-column); row-gap:var(--gap-12); }
     .taskbook .taskbook-special-row > .taskbook-special-name{ grid-column:1; grid-row:1; }
+    .taskbook .taskbook-special-name > :not(.brand-tick-box){ flex:1 1 auto; width:auto; min-width:0; }
     .taskbook .taskbook-special-row > :last-child{ grid-column:2; grid-row:1; }
     .taskbook .taskbook-special-row > .taskbook-holiday-hours{ grid-column:1 / -1; grid-row:2; }
 
@@ -482,37 +513,53 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 .taskbook .taskbook-slot-values{
 
     display:grid;
-    grid-template-columns:18px minmax(0, 1fr) var(--control-xs) var(--control-xs) var(--control-date);
+    grid-template-columns:18px minmax(0, 1fr) var(--control-xs) var(--control-xs) var(--control-time);
     align-items:center;
     gap:var(--gap-12);
 
 }
 
-/* A PERSON'S ROW IN THE PLANNER (owner, 2026-12-21: "Place the + contol next to the row with the cells"): ONE line -- its number and When, Total Hrs, Times, Start,
-   then its "+" (the first row) or x in the card's x column; the heads over the same columns. A Daily row has no When and, alone, no number. */
+/* A PERSON'S ROW IN THE PLANNER (owner, 2026-12-21: "Place the + contol next to the row with the cells"; "At the daily task, align them to the left"): ONE
+   line -- its number and When, Total Hrs, Times, Start, then its "+" (the first row) or x -- from the left, every row and the heads in the same columns: the
+   person's ground is the grid, each row takes its columns (subgrid). The When column is as wide as the widest When; a section with no When (Daily) has none. */
+.taskbook .taskbook-person-rows:has(> .taskbook-slot){
+
+    display:grid;
+    grid-template-columns:max-content var(--control-xs) var(--control-xs) var(--control-time) var(--control-square);
+    justify-content:start;
+    align-items:center;
+
+}
+
+.taskbook .taskbook-person-rows:not(:has(.taskbook-slot-lead:not(:empty))){ grid-template-columns:var(--control-xs) var(--control-xs) var(--control-time) var(--control-square); }
+
+.taskbook .taskbook-person-rows > :not(.taskbook-slot, .taskbook-slot-row){ grid-column:1 / -1; }
+
 .taskbook .taskbook-slot{
 
-    display:flex;
-    flex-direction:column;
-    gap:var(--gap-12);
+    display:grid;
+    grid-column:1 / -1;
+    grid-template-columns:subgrid;
+    row-gap:var(--gap-12);
 
 }
 
 .taskbook .taskbook-slot-row{
 
     display:grid;
-    grid-template-columns:minmax(0, 1fr) var(--control-xs) var(--control-xs) var(--control-date) var(--card-x-column);
+    grid-column:1 / -1;
+    grid-template-columns:subgrid;
     align-items:center;
-    gap:var(--gap-12);
 
 }
 
-.taskbook .taskbook-slot-row > :last-child{ justify-self:center; }
+.taskbook .taskbook-slot > :not(.taskbook-slot-row){ grid-column:1 / -1; }
+
+.taskbook .taskbook-person-rows:not(:has(.taskbook-slot-lead:not(:empty))) :is(.taskbook-slot-lead, .taskbook-slot-heads > :first-child){ display:none; }
 
 .taskbook .taskbook-slot-lead{
 
     display:flex;
-    flex-wrap:wrap;
     align-items:center;
     gap:var(--gap-12);
     min-width:0;
@@ -526,13 +573,44 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 /* (A phone: the number and When with the "+" or x on the first line, the cells under them across the row.) */
 @media (max-width: 600px){
-    .taskbook .taskbook-slot-row{ grid-template-columns:var(--control-xs) var(--control-xs) minmax(0, 1fr) var(--card-x-column); }
+    .taskbook .taskbook-person-rows:has(> .taskbook-slot),
+    .taskbook .taskbook-person-rows:not(:has(.taskbook-slot-lead:not(:empty))){ grid-template-columns:var(--control-xs) var(--control-xs) minmax(0, 1fr) var(--control-square); }
     .taskbook .taskbook-slot-row > .taskbook-slot-lead{ grid-column:1 / 4; grid-row:1; }
     .taskbook .taskbook-slot-row > :last-child{ grid-column:4; grid-row:1; }
     .taskbook .taskbook-slot-row:has(> .taskbook-slot-lead:empty) > :last-child{ grid-row:auto; }
     .taskbook .taskbook-slot-row:has(> .taskbook-slot-lead:empty) > .taskbook-slot-lead{ display:none; }
     .taskbook .taskbook-slot-heads > :first-child{ display:none; }
     .taskbook .taskbook-slot-heads > :nth-child(2){ grid-column:1; }
+}
+
+/* AN EVENTS & ONE-TIME DAY'S WORK, OPEN (owner, 2026-12-21: "what is this tab for? the cells does not show anything"): its Total Hrs, Move to and Start, each under
+   its head as the planner rows' heads stand, from the left, the planned values shown until changed. On a phone Move to and Start share the second line. */
+.taskbook .taskbook-change-cells{
+
+    display:grid;
+    grid-template-columns:var(--control-xs) var(--control-date) var(--control-time);
+    grid-template-areas:"hours-head move-head start-head" "hours move start";
+    justify-content:start;
+    align-items:center;
+    gap:var(--gap-12);
+
+}
+
+.taskbook .taskbook-change-cells > [data-cell]{ display:flex; min-width:0; }
+.taskbook .taskbook-change-cells > [data-cell] > *{ width:100%; min-width:0; }
+.taskbook .taskbook-change-cells > .taskbook-change-head{ color:var(--text-secondary); font-size:var(--font-small); }
+.taskbook .taskbook-change-cells > [data-cell="hours"]:not(.taskbook-change-head){ grid-area:hours; }
+.taskbook .taskbook-change-cells > [data-cell="move"]:not(.taskbook-change-head){ grid-area:move; }
+.taskbook .taskbook-change-cells > [data-cell="start"]:not(.taskbook-change-head){ grid-area:start; }
+.taskbook .taskbook-change-cells > .taskbook-change-head[data-cell="hours"]{ grid-area:hours-head; }
+.taskbook .taskbook-change-cells > .taskbook-change-head[data-cell="move"]{ grid-area:move-head; }
+.taskbook .taskbook-change-cells > .taskbook-change-head[data-cell="start"]{ grid-area:start-head; }
+
+@media (max-width: 600px){
+    .taskbook .taskbook-change-cells{
+        grid-template-columns:var(--control-xs) minmax(0, 1fr);
+        grid-template-areas:"hours-head start-head" "hours start" "move-head move-head" "move move";
+    }
 }
 
 .taskbook .taskbook-slot-heads{

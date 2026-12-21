@@ -353,13 +353,16 @@ function DateChanges({ date, titled, blocks, people, changes, onChanges }: {
                             <span className="taskbook-person-dot" aria-hidden="true" />
                             <span className="taskbook-person-tag">{person?.name}</span>
                         </PressRow>
+                        {/* (Open: the day's work in its cells, each under its head, showing what is planned until changed (owner, 2026-12-21: "what is this tab for? the
+                            cells does not show anything"): Total Hrs, Move to (another date) and Start. A change is written only when a cell is changed.) */}
                         {isOpen && (
-                            <div className="taskbook-slot-values">
-                                <span aria-hidden="true" />
-                                <span aria-hidden="true" />
-                                <HrsCell ariaLabel={shown + " Total Hrs"} value={change?.hours ?? ""} onChange={(next) => put(activityId, personId, { hours: next }, basis)} />
-                                <DateCellInput ariaLabel={shown + " move to"} value={change?.moveTo ?? ""} onChange={(moveTo) => put(activityId, personId, { moveTo }, basis)} />
-                                <TimeCell ariaLabel={shown + " Start"} value={change?.start ?? ""} onChange={(start) => put(activityId, personId, { start }, basis)} />
+                            <div className="taskbook-change-cells">
+                                <span className="taskbook-change-head" data-cell="hours" aria-hidden="true">Total Hrs</span>
+                                <span className="taskbook-change-head" data-cell="move" aria-hidden="true">Move to</span>
+                                <span className="taskbook-change-head" data-cell="start" aria-hidden="true">Start</span>
+                                <span data-cell="hours"><HrsCell ariaLabel={shown + " Total Hrs"} value={change?.hours || String(Math.round(hours * 100) / 100)} onChange={(next) => put(activityId, personId, { hours: next }, basis)} /></span>
+                                <span data-cell="move"><DateCellInput keepEmpty ariaLabel={shown + " move to"} value={change?.moveTo ?? ""} onChange={(moveTo) => put(activityId, personId, { moveTo }, basis)} /></span>
+                                <span data-cell="start"><TimeCell ariaLabel={shown + " Start"} value={change?.start || own.find(block => block.start)?.start || ""} onChange={(start) => put(activityId, personId, { start }, basis)} /></span>
                             </div>
                         )}
                         {isOpen && change && (

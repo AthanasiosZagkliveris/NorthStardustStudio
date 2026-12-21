@@ -3330,7 +3330,10 @@
                     "endDate": "2026-12-10",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "0.25"
+                    }
                   },
                   {
                     "id": "activity-task-jordan-testimonials",
@@ -3351,7 +3354,10 @@
                     "endDate": "2027-01-15",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "1"
+                    }
                   },
                   {
                     "id": "activity-task-jordan-accountant",
@@ -3372,7 +3378,10 @@
                     "endDate": "2027-03-01",
                     "offeringShares": {},
                     "resources": [],
-                    "performerPeople": {}
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "0.25"
+                    }
                   }
                 ]
               }

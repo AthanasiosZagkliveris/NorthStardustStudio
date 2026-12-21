@@ -28,6 +28,12 @@ interface DateCellInputProps {
      */
     ariaLabel?: string;
 
+    /**
+     * Stays empty until a day is chosen, where an empty date means "not changed" (the Taskbook's Move to: today there would move the work; owner, 2026-12-21:
+     * "the cells does not show anything"). Every other date field shows today at first.
+     */
+    keepEmpty?: boolean;
+
 }
 
 /**
@@ -194,7 +200,9 @@ export default function DateCellInput({
 
     min,
 
-    ariaLabel
+    ariaLabel,
+
+    keepEmpty = false
 
 }: DateCellInputProps) {
 
@@ -280,7 +288,7 @@ export default function DateCellInput({
     // A date field shows the current day by default: an empty one takes today (or the nearest day it allows) when it appears.
     useEffect(() => {
 
-        if (value || disabled) {
+        if (value || disabled || keepEmpty) {
             return;
         }
 
