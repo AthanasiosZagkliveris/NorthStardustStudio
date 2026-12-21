@@ -311,6 +311,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-21, planning examples (owner, 08:30 UTC: "Add a daily activity in the examples"): Customer communication is Daily in both (Lumen half an hour
     each open day, Monday to Saturday; Quillfield a quarter of an hour each working day). Only the plan's words and one figure of the weekly fixture moved (34 -> 35);
     the forecast's hash and every amount stayed. WRITE_GOLDEN=all: written again.
+    2026-12-21, an event over several days (owner, 10:13 UTC: "Events could be more that one day"): Lumen's "Run the Handmade Chelsea stand", 5 and
+    6 November 2027 (Oliver 8 Hrs, Maya 5). Only the founders' Responsibilities, the plan's and export's words and two counts of the weekly fixture
+    moved (36 -> 37, 35 -> 37); the forecast's hash and every amount stayed. WRITE_GOLDEN=all: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
