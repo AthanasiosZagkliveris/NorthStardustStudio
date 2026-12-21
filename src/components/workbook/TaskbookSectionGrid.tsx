@@ -1,4 +1,4 @@
-import TimeGrid, { clockText, durationText, STEP, type TimeGridBlock, type TimeGridColumn } from "./TimeGrid.tsx";
+import TimeGrid, { clockText, durationText, STEP, type TimeGridBlock, type TimeGridColumn, type TimeGridSize } from "./TimeGrid.tsx";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { dayHours, keyDayLabel, minutes, QUARTER_MONTHS, weekdayOf, weekdayOpen, workingDay, YEAR_MONTHS, type PlacementSlot, type PlacingContext } from "../../framework/engine/capability/activityPlacement.ts";
 import { hoursLeft, keyDayDate, lowerSlot, sectionBefore, sectionOf, slotsOf, TASKBOOK_SECTIONS, TYPICAL_YEAR, type PlanBlock, type TaskbookChange, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
@@ -62,7 +62,7 @@ function typicalColumns(section: Exclude<TaskbookSectionId, "events">, slots: re
  * that comes down from the sections before it. What the grid changes is written as the rows' cells (the person's slots) or, for earlier work, as a change of
  * this section (Weekly: that weekday; Events & one-time: that date), so the rows stay the keyboard way to do the same.
  */
-export default function TaskbookSectionGrid({ section, today, date, blocks, typical, people, activities, changes, openingHours, holidays, awayOf, onSlots, onChanges, onOpen }: {
+export default function TaskbookSectionGrid({ section, today, date, blocks, typical, people, activities, changes, openingHours, holidays, awayOf, size, onSize, onSlots, onChanges, onOpen }: {
     section: TaskbookSectionId;
     today: string;
     /** Events & one-time: the date chosen. */
@@ -80,13 +80,16 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, typi
     holidays: Readonly<Record<string, string>>;
     /** A person's days of leave. */
     awayOf: (personId: string) => ReadonlySet<string>;
+    /** An hour's height, one for every grid of the planner. */
+    size: TimeGridSize;
+    onSize: (size: TimeGridSize) => void;
     onSlots: (activityId: string, personId: string, slots: PlacementSlot[]) => void;
     onChanges: (next: TaskbookChange[]) => void;
     onOpen: (activityId: string, personId: string) => void;
 }) {
     const shownIds = new Set(people.map(person => person.id));
     const dated = section === "events";
-    const context: PlacingContext = dated ? { openingHours, holidays: new Set(Object.keys(holidays)) } : { openingHours: openingHours ? { ...openingHours, special: [] } : undefined, holidays: new Set<string>() };
+    const context: PlacingContext = dated ? { openingHours, holidays: new Set(Object.keys(holidays)), holidayNames: new Map(Object.entries(holidays)) } : { openingHours: openingHours ? { ...openingHours, special: [] } : undefined, holidays: new Set<string>() };
     const source = dated ? blocks : typical;
 
     // (The days: Events & one-time its date; the others their typical days, each named, never dated.)
@@ -98,7 +101,7 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, typi
     const days = dated ? [{ date: date || today, label: dayWords(date || today) }] : typicalColumns(section, slots, context);
     const dates = days.map(day => day.date);
     const columns: TimeGridColumn[] = days.map(day => {
-        const open = workingDay(day.date, context) ? dayHours(day.date, context.openingHours) : null;
+        const open = workingDay(day.date, context) ? dayHours(day.date, context.openingHours, holidays[day.date]) : null;
         return {
             id: day.date,
             label: day.label,
@@ -261,6 +264,8 @@ export default function TaskbookSectionGrid({ section, today, date, blocks, typi
                 to={to}
                 lines={columns.length ? lines : [...lines, "Nothing arranged yet: choose a day in the rows below."]}
                 away={away}
+                size={size}
+                onSize={onSize}
                 onMove={move}
                 onResize={resize}
                 onRemove={remove}

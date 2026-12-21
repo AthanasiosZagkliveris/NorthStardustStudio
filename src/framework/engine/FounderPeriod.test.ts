@@ -308,6 +308,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     and every amount stayed. WRITE_GOLDEN=all: written again.
     2026-12-20, Lumen's Yarn priced by the kg (owner, 05:48 UTC+2, "All the inputs are 1"): £85 a kg, 0.75 kg a throw (£63.75), was £63.24 a "piece";
     the throws' materials go from £1,796.04 to £1,805.22 a month at full sales, and the figures after them follow. WRITE_GOLDEN=all: written again.
+    2026-12-21, planning examples (owner, 08:30 UTC: "Add a daily activity in the examples"): Customer communication is Daily in both (Lumen half an hour
+    each open day, Monday to Saturday; Quillfield a quarter of an hour each working day). Only the plan's words and one figure of the weekly fixture moved (34 -> 35);
+    the forecast's hash and every amount stayed. WRITE_GOLDEN=all: written again.
     2026-12-21, Lumen's studio taken a month before the opening (owner, 11:50 UTC+2: "the rent contract and payment started and signed a month before the
     opening"): the lease and its first rent on 1 Mar 2025, the fit-out on 3 Mar, the looms, warping mill, shuttles and the first 9 kg of yarn (with 12 labels
     and boxes) on 10 Mar, "Weave the first throws" 10-31 Mar and "Weaving on the looms" from 1 Apr. The looms are bought in March, the rent of March is a

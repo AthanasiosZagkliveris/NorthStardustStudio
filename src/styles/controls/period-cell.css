@@ -1,0 +1,48 @@
+/* THE PERIOD CELL (PeriodCell.tsx; owner, 2026-12-21: "similar to the booking apps ... only the calendar icon, and next to it would be recorded the day/s"):
+   the date cell's calendar button standing alone (02-dynamic-tables.css: the "+" box, 32px), the period in words 12px beside it on one centre line; its
+   popup is the date cell's, the days between the first and last of the period on the day button's chosen ground (day-button.css), without its line. */
+.period-cell{
+
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:var(--gap-12);
+    min-height:var(--card-cell-height);
+    min-width:0;
+
+}
+
+.period-cell-field{
+
+    display:inline-flex;
+    align-items:center;
+
+}
+
+.period-cell .period-cell-button{
+
+    position:static;
+    transform:none;
+
+}
+
+.period-cell-words{
+
+    white-space:nowrap;
+
+}
+
+.date-cell-popup-day[data-range="between"]{
+
+    background:var(--accent-ground-hover);
+
+}
+
+.date-cell-popup-note{
+
+    margin:0;
+    color:var(--text-muted);
+    font-size:var(--font-small);
+    text-align:center;
+
+}

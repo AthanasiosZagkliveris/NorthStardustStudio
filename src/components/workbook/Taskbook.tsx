@@ -7,7 +7,8 @@ import ResponsibilityFilter from "../interview/fields/ResponsibilityFilter.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
 import { land } from "../interview/tiles/jumpTo.ts";
 import { OpeningHoursCard, SessionsParts } from "./TaskbookActivities.tsx";
-import TaskbookPlanner, { withHues } from "./TaskbookPlanner.tsx";
+import TaskbookPlanner, { PLANNER_ORDERS, withHues, type PlannerOrder } from "./TaskbookPlanner.tsx";
+import RadioChoice from "../controls/RadioChoice.tsx";
 import PersonLog from "./TaskbookLog.tsx";
 import { EarlierLeave } from "./TaskbookLeave.tsx";
 import TaskbookOverview from "./TaskbookOverview.tsx";
@@ -88,6 +89,9 @@ export default function Taskbook({ organizationId, landing }: {
         [tab, span, organizationId, plan, log]);
     // (The funnel: the people ticked off, by name, and on the Overview the kinds of work; every one shows at first.)
     const [off, setOff] = useState<ReadonlySet<string>>(new Set());
+    // (The Plan's order of the activities in a section: the least Hrs first at first (owner, 2026-12-21: "The default sequence should be from least to most
+    // hours activity. There should be option to arrange the order most, least, A-Z, Z-A").)
+    const [order, setOrder] = useState<PlannerOrder>("least");
     const section = useRef<HTMLElement | null>(null);
 
     // (Everything read again after a change, so every part shows what was saved.)
@@ -151,7 +155,7 @@ export default function Taskbook({ organizationId, landing }: {
     return (
         <section className="glossary-section taskbook" aria-label="Taskbook" ref={section}>
 
-            {sets.length > 0 && people.length > 0 && (
+            {(sets.length > 0 || (tab === "plan" && work)) && people.length > 0 && (
                 <WorkbookTools>
                     <ResponsibilityFilter
                         key={tab}
@@ -159,6 +163,17 @@ export default function Taskbook({ organizationId, landing }: {
                         sets={sets}
                         label={tab === "plan" ? "Choose which sections and people show" : tab === "log" ? "Choose whose records show" : "Choose which work and people show"}
                         allOption
+                        active={off.size > 0 || (tab === "plan" && order !== "least")}
+                        after={tab === "plan" ? (
+                            <RadioChoice
+                                className="workbook-forecast-choice"
+                                label="Order of the activities"
+                                group="taskbook-order"
+                                options={PLANNER_ORDERS.map(entry => ({ id: entry.id, label: entry.label }))}
+                                value={order}
+                                onChange={(next) => setOrder(next as PlannerOrder)}
+                            />
+                        ) : undefined}
                         onToggle={(option) => setOff(current => {
                             const next = new Set(current);
                             if (!next.delete(option)) {
@@ -232,6 +247,7 @@ export default function Taskbook({ organizationId, landing }: {
                         open={hoursOpen}
                         onToggle={() => setHoursOpen(current => !current)}
                         country={work.country}
+                        holidays={work.holidays}
                     />
                 )}
                 {work && (
@@ -243,6 +259,7 @@ export default function Taskbook({ organizationId, landing }: {
                         openingHours={work.openingHours}
                         holidays={work.holidays}
                         hidden={off}
+                        order={order}
                         changes={work.changes}
                         blocks={blocks}
                         typical={typical}

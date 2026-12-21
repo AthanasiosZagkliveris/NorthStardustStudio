@@ -117,7 +117,7 @@ export function saveTaskbookPerson(organizationId: string, personId: string, pat
     StorageService.saveInterview(organizationId, session);
 }
 
-/** A person of the Taskbook's Activities: a founder, a member of staff, or a partner that is in an activity's Team (the review, A5). */
+/** A person of the Taskbook's Activities: a founder or a member of staff (a partner's hours are the partner's, out of the Taskbook since 2026-12-21), or a Production card's Unit. */
 export interface TaskbookActivityPerson {
     id: string;
     name: string;
@@ -142,7 +142,6 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
     const running = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]
         .filter(activity => !activity.completed && !(activity.timing === "one-off" && activity.endDate !== "" && activity.endDate < today))
         .map(withUnitLane);
-    const partners = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
     const units = unitsOf(capability);
     const people: Omit<TaskbookActivityPerson, "usualStart" | "activities">[] = [
         ...capability.founders.map(founder => ({ id: founder.id, name: founder.name.trim() || "Founder", group: "Founder" as const })),
@@ -150,8 +149,6 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
             const week = Math.round((Number.parseFloat(slot.hoursAvailable) || 0) * 12 / 52 * 100) / 100;
             return { id: slot.id, name: slot.name.trim() || "Unnamed staff", group, ...(week > 0 ? { weekHours: week } : {}) };
         }),
-        ...partners.filter(partner => running.some(activity => activity.performerIds.includes(partner.id)))
-            .map(partner => ({ id: partner.id, name: partner.name.trim() || "Unnamed partner", group: "Partner" as const })),
         // (The Production cards' Units, each in its own lane after the people (P4).)
         ...units.filter(unit => running.some(activity => activity.production?.unitId === unit.id))
             .map(unit => ({ id: unit.id, name: unit.name.trim() || "Unnamed Resource", group: "Unit" as const }))
@@ -260,10 +257,11 @@ function placingOf(found: NonNullable<ReturnType<typeof capabilityOf>>, from: st
         ...capability.founders.map(founder => [founder.id, leaveDays(founder.datesAway)] as const),
         ...staffOf(capability).map(({ slot }) => [slot.id, leaveDays(slot.datesAway)] as const)
     ]);
+    const holidayNames = new Map(holidays.map(holiday => [holiday.date, holiday.name]));
     return {
-        context: { openingHours: capability.openingHours, holidays: new Set(holidays.map(holiday => holiday.date)) },
+        context: { openingHours: capability.openingHours, holidays: new Set(holidays.map(holiday => holiday.date)), holidayNames },
         away: (person: string) => leaveOf.get(person) ?? new Set<string>(),
-        holidayNames: new Map(holidays.map(holiday => [holiday.date, holiday.name]))
+        holidayNames
     };
 }
 
@@ -327,7 +325,8 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
         person.set(day.date, [...(person.get(day.date) ?? []), { start: day.start, end: day.end }]);
         busy.set(day.personId, person);
     }
-    for (const person of new Set(activities.flatMap(activity => activity.performerIds))) {
+    // (A partner's hours are not the organisation's: they stay on the Activity card, out of the Taskbook (owner, 2026-12-21).)
+    for (const person of new Set(activities.flatMap(activity => activity.performerIds).filter(id => !partners.has(id)))) {
         const blocks = planPerson({
             personId: person, activities, changes, context, away: away(person),
             partner: partners.has(person) || units.has(person), unit: units.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null, busy: busy.get(person)
@@ -480,7 +479,7 @@ export function taskbookOverview(organizationId: string, from: string, to: strin
     for (let date = from; date <= to; date = addDays(date, 1)) {
         const closed = !workingDay(date, context);
         const leave = people.filter(person => away(person.id).has(date)).map(person => person.id);
-        const span = dayHours(date, context.openingHours);
+        const span = dayHours(date, context.openingHours, holidayNames.get(date));
         const length = Math.max(0, (minutes(span.to) - minutes(span.from)) / 60);
         days.push({
             date,
@@ -521,8 +520,8 @@ export interface TaskbookLeave {
     leave: DateAwayValue[];
     /** Each row's days away: its working days (open, not a public holiday the business is closed on), by row id. */
     days: Record<string, number>;
-    /** Staff: the days the law gives a year and the days of Holiday used this year; null for a founder. */
-    allowance: { days: number; used: number } | null;
+    /** Staff: the days the law gives a year; null for a founder. */
+    allowance: { days: number } | null;
 }
 
 /**
@@ -546,10 +545,9 @@ export function taskbookLeave(organizationId: string, today: string = todayIsoDa
     const openDays = WEEKDAYS.filter(day => found.capability.openingHours ? found.capability.openingHours.days[day.id].open : day.id !== "sat" && day.id !== "sun").length;
     return people.map(person => {
         const days = Object.fromEntries(person.leave.map(row => [row.id, [...leaveDays([row])].filter(date => workingDay(date, context)).length]));
-        const used = [...leaveDays(person.leave.filter(row => row.kind === "holiday"))].filter(date => date.startsWith(year) && workingDay(date, context)).length;
         return {
             id: person.id, name: person.name, leave: person.leave, days,
-            allowance: person.group !== "Founder" && weeks !== null && weeks > 0 ? { days: Math.round(weeks * openDays * 10) / 10, used } : null
+            allowance: person.group !== "Founder" && weeks !== null && weeks > 0 ? { days: Math.round(weeks * openDays * 10) / 10 } : null
         };
     });
 }
