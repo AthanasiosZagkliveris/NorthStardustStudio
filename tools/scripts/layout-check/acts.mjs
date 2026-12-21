@@ -639,6 +639,36 @@ export async function settingsSheet(page, ctx) {
                 out.push({ rule: "a Settings section's last row has no line under it", detail: (section.querySelector(".review-group-title")?.textContent ?? "").trim().slice(0, 30) });
             }
         }
+        // (Owner, 2026-12-21: "Fix the gaps of the last rows.": every section's last words or box stand one distance over the next band.)
+        const gaps = [];
+        const allSections = [...document.querySelectorAll(".settings-page .settings-section")].filter(node => node.getClientRects().length);
+        for (const [at, section] of allSections.entries()) {
+            const band = allSections[at + 1]?.querySelector(".review-group-title");
+            const rows = [...section.querySelectorAll(":scope > .settings-field, :scope > .settings-table-wrap > .settings-table > tbody > tr")].filter(node => node.getClientRects().length);
+            if (!band || !rows.length || section.lastElementChild.matches(".settings-table-wrap") && !section.querySelector(":scope > .settings-table-wrap tbody tr")) {
+                continue;
+            }
+            const row = rows.at(-1);
+            let low = 0;
+            for (const box of row.querySelectorAll("input, .option-picker-trigger, .settings-figure-square")) {
+                low = Math.max(low, box.getBoundingClientRect().bottom);
+            }
+            const texts = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+            for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+                if (!text.textContent.trim() || text.parentElement.closest("input, .option-picker-sizer, .info-note")) {
+                    continue;
+                }
+                const range = document.createRange();
+                range.selectNodeContents(text);
+                for (const rect of range.getClientRects()) {
+                    low = Math.max(low, rect.bottom);
+                }
+            }
+            gaps.push([(section.querySelector(".review-group-title")?.textContent ?? "").trim().slice(0, 24), Math.round(band.getBoundingClientRect().top - low)]);
+        }
+        if (gaps.length && Math.max(...gaps.map(([, gap]) => gap)) - Math.min(...gaps.map(([, gap]) => gap)) > 1) {
+            out.push({ rule: "every Settings section's last row stands one gap over the next band", detail: gaps.map(([name, gap]) => name + " " + gap + "px").join(", ") });
+        }
         if (!matchMedia("(max-width: 600px) and (orientation: portrait)").matches) {
             const oneLine = [...document.querySelectorAll(".settings-page .settings-section > .settings-field, .settings-page .settings-stages-table tbody tr")]
                 .filter(node => node.getClientRects().length && Math.round((node.querySelector(".settings-label, th")?.getBoundingClientRect().height ?? 0)) <= 28)

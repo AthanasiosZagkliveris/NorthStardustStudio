@@ -1699,6 +1699,60 @@
 
     }
 
+    /* (THE GAP UNDER A SECTION'S LAST ROW IS ONE GAP (owner, 2026-12-21: "Fix the gaps of the last rows."): what a row holds -- a box, a label's
+       words, a fee's note -- stands the row's 8px (12px on an upright phone) from the row's edge, so every section's last content stands the same
+       distance over the next band: a label's line keeps no extra room under its last words (half its leading, as a box keeps none), and a fee's
+       note keeps no padding under it. Check `settings-last-row-gap`.) */
+    .settings-page .settings-section > .settings-field > .settings-label {
+
+        margin-block: calc((1.25em - var(--label-line)) / 2);
+
+    }
+
+    .settings-page .settings-fee-report {
+
+        padding-bottom: 0;
+
+    }
+
+    /* (A table's row keeps a setting's 8px above and below its box too: the stages on a phone on its side, the Channel Fee Table on a tablet; a phone on
+       its side stacks a fee's figures as a phone does, in a row 8px from its lines like its settings.) */
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .settings-page .settings-section .settings-assets-table > tbody > tr:not(.settings-assets-category) > :is(th, td) {
+
+            padding-block: 8px;
+
+        }
+
+    }
+
+    @media (min-width: 601px) and (min-height: 480px) {
+
+        .settings-page .settings-section .settings-fee-table > tbody > tr > :is(th, td) {
+
+            padding-block: 8px;
+
+        }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .settings-page .settings-section .settings-fee-table > tbody > tr {
+
+            padding-block: 8px;
+
+        }
+
+        .settings-page .settings-section .settings-fee-table > tbody > tr > td:last-child {
+
+            padding-bottom: 0;
+
+        }
+
+    }
+
     /* (A stage's figure and its unit on one line on every screen with the unit beside it -- a tablet and a phone on its side too, where the unit
        wrapped under its box -- so the units stand level down the column.) */
     @media not ((max-width: 600px) and (orientation: portrait)) {
