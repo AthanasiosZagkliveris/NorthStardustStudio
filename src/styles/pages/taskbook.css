@@ -263,6 +263,29 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 .taskbook .taskbook-day-off .business-foundation-label,
 .taskbook .taskbook-day-off .taskbook-holiday-date{ color:var(--neutral-text-faint); }
 
+/* THE OPENING HOURS IN TWO COLUMNS (owner, 2026-12-21: "There is enough space, place Public holidays next to the Opening Hours"): the week and the Special Days, then
+   the Public Holidays beside them, 24px apart, each column its rows 12px apart; where the card cannot hold both, the holidays go under them. */
+.taskbook .taskbook-opening-columns{
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:var(--gap-12) var(--gap-24);
+
+}
+
+.taskbook .taskbook-opening-column{
+
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap-12);
+    flex:0 1 auto;
+    min-width:0;
+
+}
+
+.taskbook .taskbook-opening-holidays{ flex:1 1 var(--control-m); }
+
 /* A SPECIAL DAY (owner, 2026-12-21: "Fix the lay out of the special days. Closed - no point!, No need to repeat the same information"): one row as a public holiday's --
    its tick in front of its typed name in the side-label column (the tick 8px before the words, as every tick field), its date and, ticked, its From and To in the
    holidays' columns, its x in the card's x column. */

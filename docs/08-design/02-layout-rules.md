@@ -380,8 +380,9 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   and it has no hours: only a ticked day shows its From and To (owner, 2026-12-21 11:30 UTC: "only ticked (active) days should get opening hours"), its row keeping a
   control's height (`--control-square`) so the rows stand evenly. **Public Holidays** is a subsection of the card (`BusinessGroup`) in place of the old "Open on
   Public Holidays" tick: each public holiday once, its tick, its name (wrapping inside the side-label column), its next date (fixed, not typed) and, ticked, its
-  hours like the usual ones; every holiday's date and hours in the same columns ("align properly the columns"). **Special Days** is a subsection of its own, after
-  the holidays (a day of the founder's own, such as Christmas Eve, is not a public holiday: "If christmas eve is not holiday, why is it there?"): ONE row a day as a
+  hours like the usual ones; every holiday's date and hours in the same columns ("align properly the columns"). **Special Days** is a subsection of its own, under
+  the week (the **Public Holidays** in a column beside the week and the Special Days where the card holds both, 24px apart, under them where it does not: owner,
+  2026-12-21 17:38 UTC, "There is enough space, place Public holidays next to the Opening Hours"; `.taskbook-opening-columns`) (a day of the founder's own, such as Christmas Eve, is not a public holiday: "If christmas eve is not holiday, why is it there?"): ONE row a day as a
   holiday's ("Closed - no point!, No need to repeat the same information"): its tick in front of its typed name in the side-label column (ticked = open; unticked
   = closed, no "Closed" word), its date in the holidays' date column and, ticked, its From and To beside it with no second label, its x in the x column;
   "+ Add Special Day" (a new one unticked). **Leave** (the Plan's last section): the people side by side as the sections' team (`.taskbook-crew`; "there is

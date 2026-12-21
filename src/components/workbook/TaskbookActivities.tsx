@@ -73,6 +73,10 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                 </>
             )} />
             {open && <div className="taskbook-rows" id="taskbook-opening-hours-body">
+                {/* (Two columns where the card holds them: the week and the Special Days, then the Public Holidays beside them; owner, 2026-12-21: "There is enough space,
+                    place Public holidays next to the Opening Hours". Under each other where it does not.) */}
+                <div className="taskbook-opening-columns">
+                <div className="taskbook-opening-column">
                 <CardBody parts={[
                     { field: "Usual Hours", side: true, by: "business", control: <TimeSpan what="Usual Hours" from={hours.from} to={hours.to} onChange={(patch) => onChange({ ...hours, ...patch })} /> },
                     ...WEEKDAYS.map(day => {
@@ -86,23 +90,6 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                         };
                     })
                 ]} />
-                {holidayRows.length > 0 && (
-                    <BusinessGroup title="Public Holidays">
-                        <CardBody parts={holidayRows.map(({ name, date }) => {
-                            const row = holidayHours(hours, name);
-                            return {
-                                field: name, side: true, by: "business" as const, className: "taskbook-holiday" + (row.open ? "" : " taskbook-day-off"),
-                                tick: { on: row.open, onChange: (on: boolean) => setHoliday(name, { open: on }), ariaLabel: name + " open" },
-                                control: (
-                                    <span className="taskbook-holiday-hours">
-                                        <span className="taskbook-holiday-date">{dayWords(date)}</span>
-                                        {row.open && <TimeSpan what={name} from={row.from || hours.from} to={row.to || hours.to} onChange={(patch) => setHoliday(name, patch)} />}
-                                    </span>
-                                )
-                            };
-                        })} />
-                    </BusinessGroup>
-                )}
                 {/* (The Special Days under their own title, apart from the Public Holidays: a day of the founder's own, such as Christmas Eve; owner, 2026-12-21: "If christmas eve is not
                     holiday, why is it there?".) */}
                 <BusinessGroup title="Special Days">
@@ -127,6 +114,25 @@ export function OpeningHoursCard({ value, onChange, open, onToggle, sessions, co
                 })}
                 <BusinessAddButton label="Special Day" disabled={hours.special.length >= 50} onAdd={addSpecial} />
                 </BusinessGroup>
+                </div>
+                {holidayRows.length > 0 && <div className="taskbook-opening-column taskbook-opening-holidays">
+                    <BusinessGroup title="Public Holidays">
+                        <CardBody parts={holidayRows.map(({ name, date }) => {
+                            const row = holidayHours(hours, name);
+                            return {
+                                field: name, side: true, by: "business" as const, className: "taskbook-holiday" + (row.open ? "" : " taskbook-day-off"),
+                                tick: { on: row.open, onChange: (on: boolean) => setHoliday(name, { open: on }), ariaLabel: name + " open" },
+                                control: (
+                                    <span className="taskbook-holiday-hours">
+                                        <span className="taskbook-holiday-date">{dayWords(date)}</span>
+                                        {row.open && <TimeSpan what={name} from={row.from || hours.from} to={row.to || hours.to} onChange={(patch) => setHoliday(name, patch)} />}
+                                    </span>
+                                )
+                            };
+                        })} />
+                    </BusinessGroup>
+                </div>}
+                </div>
                 {sessions}
             </div>}
         </div>
