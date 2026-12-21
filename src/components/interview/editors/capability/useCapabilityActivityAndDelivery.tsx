@@ -558,6 +558,11 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 {offeringId === ""
                     ? <BusinessEmpty>Link one Offering below first.</BusinessEmpty>
                     : (
+                        <div className="business-capability-stack">
+                        {/* (Two stacks, one field gap apart in a plain stack, as the Team's and the Responsible's are: the side rows (Unit, Hrs, Rate) in one with no x, so they end at the name
+                            cell's edge, and the Inputs' rows in one of their own, beside their label with the link symbol in the label's column and the + or x
+                            in the x column. In one stack the side rows took the Inputs' label above them and their link symbols out of the card; nightly
+                            layout check 2026-12-20, issues 664 and 666.) */}
                         <div className="business-capability-stack business-capability-activity-fields">
                             <CardBody parts={[{ field: "Unit", side: true, by: "business", control: <>
                                 {units.length === 0
@@ -608,6 +613,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     onChange={(event) => set({ rateHours: limitedNumberText(event.target.value, production.rateHours, NUMBER_LIMITS.runHours) })}
                                 />
                             </> }]} />
+                        </div>
+                        <div className="business-capability-stack business-capability-activity-fields">
                             <CardBody parts={[{ field: "Inputs", info: PRODUCTION_INPUTS_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
                                 {inputs.length === 0
                                     ? <BusinessEmpty>Add Materials &amp; Stock or Process Utilities under Resources and link them to this Offering.</BusinessEmpty>
@@ -673,6 +680,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     {makes}
                                 </p>
                             )}
+                        </div>
                         </div>
                     )}
             </OptionalField>
