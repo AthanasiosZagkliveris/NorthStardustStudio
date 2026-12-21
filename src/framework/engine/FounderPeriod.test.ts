@@ -325,6 +325,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     month; a monthly payment that straddles the opening counts its days before it (Quillfield's annual Domain and Cyber insurance, -$12); a deposit is an
     asset apart from the budget and its contingency (Lumen's £3,750: Startup Expenses £4,808 -> £1,058, cash to raise £11,582 -> £11,205, Establishment
     £11,947 -> £11,570, funding need £31,990 -> £31,613; Quillfield's funding need $25,899 -> $25,885). WRITE_GOLDEN=all: written again.
+    2026-12-21, the starting inventory in the documents (the same plan, C4): Lumen's Business Plan gains "Ready at the Opening" and the starting inventory
+    at cost (£1,355) under Cash to Raise; every figure as it was. WRITE_GOLDEN=1: the documents' words written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

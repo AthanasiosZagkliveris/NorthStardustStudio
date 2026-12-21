@@ -22,7 +22,7 @@ import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
 import { neededSkillLine, neededSkills, skillsOf } from "../capability/skills.ts";
-import { productionMakesText } from "../capability/production.ts";
+import { openingStock, productionMakesText } from "../capability/production.ts";
 import { strategySwotShown } from "../answers/AnswerStrategy.ts";
 import { withRatedLines } from "../choices/StrategyChoices.ts";
 import { competitorTable } from "../choices/CompetitorQuestions.ts";
@@ -379,6 +379,19 @@ export function isEngaged(person: BusinessPartnerValue): boolean {
     );
 }
 
+/** The starting inventory at cost, in one sentence, where there is one: what was bought and the production costs it carries. */
+function startingInventoryNote(f: Foundation, format: (amount: number) => string): ExportBlock[] {
+    const inventory = f.calculated?.inventory;
+    const bought = inventory ? inventory.purchased.reduce((sum, amount) => sum + amount, 0) : 0;
+    const carried = inventory ? inventory.absorbed.reduce((sum, amount) => sum + amount, 0) : 0;
+    if (bought + carried <= 0.005) {
+        return [];
+    }
+    return paragraph("Starting inventory at cost: " + format(bought + carried) + (carried > 0.005
+        ? ", the stock bought (" + format(bought) + ") and the production costs before the opening it carries (" + format(carried) + "), moved from the Pre-Operating Expenses."
+        : ", the stock bought before the opening."));
+}
+
 function operationsBlocks(f: Foundation): ExportBlock[] {
     const { capability } = f;
     const people = [...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers];
@@ -402,6 +415,15 @@ function operationsBlocks(f: Foundation): ExportBlock[] {
                 const makes = productionMakesText(activity, unit, offeringNames(f.foundationValue, activity.offeringIds), capability.openingHours);
                 return unit && makes ? [[activity.name.trim(), unit.name.trim() + (unit.quantity && unit.quantity !== "1" ? " × " + unit.quantity : ""), makes.replace(/^Makes /, "").replace(/\.$/, "")]] : [];
             }))),
+        // READY AT THE OPENING (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C4): each Physical product's opening stock, as a plan's
+        // operations say what is ready on day one (Questions 19 s4.25), made by its Production cards or bought before the opening.
+        ...titled("Ready at the Opening", table(["Offering", "Units", "From"], Object.entries(f.openingStock ? openingStock(capability, f.openingStock.physical, f.openingStock.date) : {})
+            .map(([offeringId, units]) => [
+                offeringName(f.foundationValue, offeringId) || "An Offering",
+                String(units),
+                capability.offering.activities.some(activity => activity.category === "production" && activity.offeringIds.length === 1 && activity.offeringIds[0] === offeringId)
+                    ? "Made before the opening" : "Bought before the opening"
+            ]))),
         ...titled("Launch and Setup Tasks", table(["Task", "Category", "State"], [
             ...capability.activities.flatMap(category => category.activities
                 .filter(activity => activity.name.trim())
@@ -743,6 +765,9 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
                 ...(f.funds.schedule.deposits > 0.005 ? [["Deposits", format(f.funds.schedule.deposits)]] : []),
                 ["Total", format(f.funds.cashToRaise)]
             ])),
+            // (STARTING INVENTORY AT COST (the opening stock plan, C4): the stock bought and the production costs before the opening that it carries (C3), as
+            // a plan's start-up assets name the starting inventory apart from the start-up expenses.)
+            ...startingInventoryNote(f, format),
             // (What this table counts, beside the Establishment need above it: the need adds the one-time costs paid at or after the opening, which this
             // table leaves out, so the two figures say why they differ; Questions 20 s9, "The documents print what the app holds", 2026-12-13.)
             ...establishmentNote(f, position.needs.find(need => need.id === "establishment")?.amount ?? 0, format),

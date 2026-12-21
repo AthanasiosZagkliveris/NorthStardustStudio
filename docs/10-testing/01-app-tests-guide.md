@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,782 tests in 277 files.**
+**2,784 tests in 277 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,138 | 119 |
-| [Business rules](#business-rules-every-test) | 1,154 | 102 |
+| [Business rules](#business-rules-every-test) | 1,156 | 102 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 186 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2038,7 +2038,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-102 files, 1,154 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+102 files, 1,156 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 514 tests)
 
@@ -2889,9 +2889,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
 
-### src/framework/engine/businessDocuments/ (1 file, 21 tests)
+### src/framework/engine/businessDocuments/ (1 file, 22 tests)
 
-#### documentsAsTyped.test.ts (21)
+#### documentsAsTyped.test.ts (22)
 
 - **the documents print what the app holds** (5)
   - Lumen & Loom Studio: typed names keep their capitals
@@ -2899,11 +2899,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: each Offering's price as typed is in every row that prices it
   - Quillfield Automation: each Offering's price as typed is in every row that prices it
   - the check finds a changed name and a hidden price (it is not run on nothing)
-- **each figure says what it counts** (16)
+- **each figure says what it counts** (17)
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,205 before, £11,570 with the costs at the opening)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,355; Quillfield has none) (the opening stock plan, C4)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3362,16 +3363,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the Segment's widest reach today, with its Segment
   - writes the Business Plan's sentence from PB7's phrases, joined with commas and "and", and PB8's
 
-### src/framework/engine/export/ (1 file, 13 tests)
+### src/framework/engine/export/ (1 file, 14 tests)
 
-#### ExportRenderers.test.ts (13)
+#### ExportRenderers.test.ts (14)
 
-- **exporting the Foundation capability** (6)
+- **exporting the Foundation capability** (7)
   - System 1 (identity) has no empty page
   - System 2 (brand) has no empty page
   - System 3 (business) has no empty page
   - System 4 (strategy) has no empty page
   - the custom pages carry their answers
+  - with the Global Settings, as the app exports it, the Business System's Total Funding Need is the documents' own (the opening stock plan, X2)
   - the Funding Need table uses an em dash, not "n/a", for a $0 need's When
 - **the Legal Entity's address, one box of lines** (3)
   - a saved Address 2, City and Postcode are read as the Address's next lines, and exported as its parts
