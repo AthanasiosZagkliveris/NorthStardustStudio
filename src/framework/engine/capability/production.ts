@@ -113,3 +113,112 @@ export function productionLimit(
         sales: Math.floor(parts.reduce((sum, part) => sum + part.perMonth, 0) + 1e-9)
     };
 }
+
+/** An ISO date's day number (days since 1970), or null where it is not a date. */
+function dayOf(iso: string): number | null {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+    return match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) / 86_400_000 : null;
+}
+
+/** The days in an average month (365.25 / 12). */
+const DAYS_A_MONTH = 30.4375;
+
+/**
+ * WHAT ONE PRODUCTION CARD HAS READY BY THE OPENING (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C1): its runs spread evenly over the
+ * card's days; a run's units are ready when the run has ended and the Delivery card's Calendar Time has passed since it started, whichever comes later. A
+ * one-off counts the runs ready by the Opening Date; a routine that starts before the opening counts what it makes a month over the days before it, less the
+ * Calendar Time. Whole units only.
+ */
+export function madeBeforeOpening(
+    activity: Pick<BusinessActivityValue, "timing" | "frequency" | "startDate" | "endDate" | "production">,
+    unit: Pick<BusinessResourceSlotValue, "quantity"> | undefined,
+    openingDate: string,
+    calendarWeeks: number,
+    openingHours?: OpeningHoursValue
+): number {
+    const opening = dayOf(openingDate);
+    const start = dayOf(activity.startDate);
+    const makes = productionMakes(activity, unit, openingHours);
+    if (opening === null || start === null || makes === null || start >= opening) {
+        return 0;
+    }
+    const calendar = Math.max(0, calendarWeeks) * 7;
+    if (activity.timing === "one-off") {
+        // (The card's days, its End date's included: 10 to 31 March is 22 days.)
+        const span = Math.max(1, (dayOf(activity.endDate) ?? start) - start + 1);
+        const each = makes.runs > 0 ? makes.perPeriod / makes.runs : 0;
+        let ready = 0;
+        for (let run = 0; run < makes.runs; run++) {
+            const runStart = start + run * span / makes.runs;
+            const runEnd = start + (run + 1) * span / makes.runs;
+            if (Math.max(runStart + calendar, runEnd) <= opening + 1e-9) {
+                ready += each;
+            }
+        }
+        return Math.floor(ready + 1e-9);
+    }
+    const days = opening - calendar - start;
+    return makes.perMonth === null || days <= 0 ? 0 : Math.floor(makes.perMonth * days / DAYS_A_MONTH + 1e-9);
+}
+
+/**
+ * EACH OFFERING'S OPENING STOCK, in units (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C1 and C1b): only for an Offering whose Type is
+ * Physical product (`physical`). Made: what its Production cards (linked to it alone) have ready by the Opening Date. Bought in or made by a supplier (it has
+ * no Production card): the sales its Materials & Stock cards dated before the opening can serve, each card's Qty over what one sale needs of it (DV17, one
+ * where not said), the fewest of them -- 120 raincoats and 100 boxes serve 100 sales. Materials a Production card uses are never stock of their own: their
+ * cost goes into the units made. Offerings with none are left out.
+ */
+export function openingStock(
+    capability: {
+        offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[] };
+        delivery: Readonly<Record<string, { duration?: string; needs?: Record<string, string> } | undefined>>;
+        openingHours?: OpeningHoursValue;
+    },
+    physical: ReadonlySet<string>,
+    openingDate: string
+): Record<string, number> {
+    const opening = dayOf(openingDate);
+    if (opening === null) {
+        return {};
+    }
+    const stock: Record<string, number> = {};
+    physical.forEach(offeringId => {
+        const delivery = capability.delivery[offeringId];
+        const calendarWeeks = positive(delivery?.duration ?? "") ?? 0;
+        const cards = capability.offering.activities.filter(activity => productionAllowed(activity) && activity.production?.unitId
+            && activity.offeringIds.length === 1 && activity.offeringIds[0] === offeringId);
+        if (cards.length > 0) {
+            const made = cards.reduce((sum, activity) => sum + madeBeforeOpening(activity,
+                capability.offering.resources.find(slot => slot.id === activity.production?.unitId), openingDate, calendarWeeks, capability.openingHours), 0);
+            if (made > 0) {
+                stock[offeringId] = made;
+            }
+            return;
+        }
+        const serves = capability.offering.resources
+            .filter(slot => slot.group === "materials-stock" && slot.offeringIds.includes(offeringId) && (dayOf(slot.startDate) ?? opening) < opening)
+            .map(slot => {
+                const quantity = positive(slot.quantity) ?? 0;
+                const need = positive(delivery?.needs?.[slot.id] ?? "") ?? 1;
+                return Math.floor(quantity / need + 1e-9);
+            });
+        const least = serves.length > 0 ? Math.min(...serves) : 0;
+        if (least > 0) {
+            stock[offeringId] = least;
+        }
+    });
+    return stock;
+}
+
+/**
+ * SALES FROM THE STOCK FIRST (C2): each month's units, less what the opening stock still holds; what is left of the stock carries to the next month. The
+ * months' units beyond the stock are what the hours and the Production cards must make.
+ */
+export function salesBeyondStock(volumes: readonly number[], stock: number): number[] {
+    let held = Math.max(0, stock);
+    return volumes.map(volume => {
+        const drawn = Math.min(held, Math.max(0, volume));
+        held -= drawn;
+        return Math.round((volume - drawn) * 1e6) / 1e6;
+    });
+}

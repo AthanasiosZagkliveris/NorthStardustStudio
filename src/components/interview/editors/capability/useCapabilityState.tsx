@@ -11,7 +11,7 @@ import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
 import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpenseDates, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpenseDates, openingStockInputOf, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { parseAmount } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -191,7 +191,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     // (THE PLAN'S MONTHS AT THE EXPECTED SALES, as Sustainability reads them: when each founder passes the planning ceiling; Questions 19, 4.3; owner, 2026-11-17.)
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
-    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart), rampPlan, capability);
+    const capacityRamp = salesCapacity(withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart), rampPlan, capability,
+        openingStockInputOf(foundation, openingDate));
     /*
         NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
         Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group are hidden where they hold no card: never deleted, back when a Type or form changes.

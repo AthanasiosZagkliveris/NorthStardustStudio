@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { asProduction, productionMakes } from "./production.ts";
+import { asProduction, madeBeforeOpening, openingStock, productionMakes, salesBeyondStock } from "./production.ts";
+import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {
     const routine = (frequency: string) => ({ timing: "routine" as const, frequency });
@@ -28,5 +29,59 @@ describe("Production on an activity card (Questions 19 s4.24)", () => {
         expect(asProduction({ unitId: "u", hours: "8", rateUnits: "x", rateHours: 2, inputs: ["a", "a", "", "b"] }))
             .toEqual({ unitId: "u", hours: "8", rateUnits: "", rateHours: "2", inputs: ["a", "", "b"] });
         expect(asProduction(undefined)).toBeUndefined();
+    });
+});
+
+describe("Opening stock (the opening stock plan, C1, C1b and C2)", () => {
+    const production = (hours: string, rateUnits: string, rateHours: string) => ({ unitId: "unit", hours, rateUnits, rateHours, inputs: [] as string[] });
+    const oneOff = (startDate: string, endDate: string, made: ReturnType<typeof production>) => ({ timing: "one-off" as const, frequency: "", startDate, endDate, production: made });
+    it("counts a one-off's runs ready by the opening: Lumen's first throws, 10 to 31 March, are all 12 ready on 1 April", () => {
+        const first = oneOff("2025-03-10", "2025-03-31", production("80", "1", "12"));
+        expect(madeBeforeOpening(first, { quantity: "2" }, "2025-04-01", 0.4)).toBe(12);
+        // (The same card ending on the opening day: its last runs are not ready.)
+        expect(madeBeforeOpening(oneOff("2025-03-12", "2025-04-01", production("80", "1", "12")), { quantity: "2" }, "2025-04-01", 0.4)).toBe(10);
+    });
+    it("waits the Delivery card's Calendar Time: hot sauce that matures 4 weeks counts from runs 6 weeks before, not 2", () => {
+        const kitchen = { quantity: "1" };
+        expect(madeBeforeOpening(oneOff("2026-04-20", "2026-04-20", production("8", "120", "8")), kitchen, "2026-06-01", 4)).toBe(120);
+        expect(madeBeforeOpening(oneOff("2026-05-18", "2026-05-18", production("8", "120", "8")), kitchen, "2026-06-01", 4)).toBe(0);
+    });
+    it("counts a routine card started before the opening at its rate over the days before it, and nothing from a card that starts at the opening", () => {
+        const weekly = { timing: "routine" as const, frequency: "weekly", startDate: "2025-03-01", endDate: "", production: production("36", "1", "12") };
+        const made = madeBeforeOpening(weekly, { quantity: "2" }, "2025-04-01", 0);
+        expect(made).toBeGreaterThanOrEqual(26);
+        expect(made).toBeLessThanOrEqual(27);
+        expect(madeBeforeOpening({ ...weekly, startDate: "2025-04-01" }, { quantity: "2" }, "2025-04-01", 0)).toBe(0);
+    });
+
+    const slot = (id: string, group: string, quantity: string, startDate: string, offeringIds: string[]) =>
+        ({ id, group, quantity, startDate, offeringIds } as unknown as BusinessResourceSlotValue);
+    const card = (offeringIds: string[], startDate: string, endDate: string) =>
+        ({ category: "production", offeringIds, ...oneOff(startDate, endDate, production("80", "1", "12")) } as unknown as BusinessActivityValue);
+    it("gives each Physical product its stock: made by its Production cards, or bought in as the fewest sales its stock cards serve", () => {
+        const capability = {
+            offering: {
+                activities: [card(["throws"], "2025-03-10", "2025-03-31")],
+                resources: [
+                    { ...slot("unit", "production-machinery", "2", "2025-03-10", ["throws"]) },
+                    // (Yarn a Production card uses is not stock of its own.)
+                    slot("yarn", "materials-stock", "9", "2025-03-10", ["throws"]),
+                    slot("coats", "materials-stock", "120", "2025-03-20", ["raincoats"]),
+                    slot("boxes", "materials-stock", "100", "2025-03-20", ["raincoats"]),
+                    slot("late", "materials-stock", "50", "2025-04-02", ["mugs"]),
+                    slot("kits", "materials-stock", "30", "2025-03-20", ["classes"])
+                ]
+            },
+            delivery: { throws: { duration: "0.4", needs: { yarn: "0.75" } } }
+        };
+        expect(openingStock(capability, new Set(["throws", "raincoats", "mugs"]), "2025-04-01")).toEqual({ throws: 12, raincoats: 100 });
+        // (A Service's kits are never stock; without an Opening Date nothing is counted.)
+        expect(openingStock(capability, new Set<string>(), "2025-04-01")).toEqual({});
+        expect(openingStock(capability, new Set(["throws"]), "")).toEqual({});
+    });
+    it("serves the first sales from the stock and carries the rest", () => {
+        expect(salesBeyondStock([0, 18.88, 18.88, 18.88], 12)).toEqual([0, 6.88, 18.88, 18.88]);
+        expect(salesBeyondStock([5, 5, 5], 12)).toEqual([0, 0, 3]);
+        expect(salesBeyondStock([5, 5], 0)).toEqual([5, 5]);
     });
 });
