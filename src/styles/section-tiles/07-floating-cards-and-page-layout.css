@@ -4298,9 +4298,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
         margin-inline-start: auto;
     }
 
-
-}
-
 /* (A PRODUCTION CARD'S UNIT QTY ON A FLOATED CARD (owner, 2026-12-22 12:42 UTC, Questions 19 s4.26): the 494px card leaves the Unit's list a few letters
    between its Qty and Hrs, so the list runs from the controls' x to the x column, its + beside it, and the Qty and Hrs stand on the row under it: the
    Qty first, from the same x, the Hrs in the Hrs column of the rows below. Its helper rows keep no room for a Qty.) */
@@ -4344,5 +4341,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 :is(.floating-card-host, .section-tile-overlay) .business-capability-resource-row > .business-capability-row-spacer-qty {
 
     display: none;
+
+}
 
 }
