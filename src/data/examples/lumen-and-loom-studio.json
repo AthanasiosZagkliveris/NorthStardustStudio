@@ -3721,6 +3721,7 @@
                   "deposit": "",
                   "category": "equipment",
                   "group": "production-machinery",
+                  "machine": {"powered": false, "uses": [], "works": "one", "crew": "", "upTo": "", "mixed": "", "rated": true, "rates": {"offering-nvfuu2km": {"units": "1", "time": "12", "per": "hrs"}}, "floor": "2.5"},
                   "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "",
@@ -4069,7 +4070,7 @@
                   },
                   "production": {
                     "unitId": "resource-m3zilp7e",
-                    "hours": "80",
+                    "hours": "",
                     "rateUnits": "1",
                     "rateHours": "12",
                     "inputs": [
@@ -4324,8 +4325,8 @@
                   "id": "activity-lm-weaving",
                   "category": "production",
                   "name": "Weaving on the looms",
-                  "description": "The two floor looms through the week, Maya at hers and Oliver at his: about 12 hours a throw (warping, weaving and finishing). Their hours are on the Throws' Delivery card.",
-                  "performerIds": [],
+                  "description": "The two floor looms through the week, Maya at hers and Oliver at his: about 12 hours a throw (warping, weaving and finishing).",
+                  "performerIds": ["founder-3aux8uyh", "founder-z2jgpf8v"],
                   "responsibleId": "founder-3aux8uyh",
                   "completed": false,
                   "offeringIds": [
@@ -4349,9 +4350,10 @@
                     }
                   ],
                   "performerPeople": {},
+ "hours": {"founder-3aux8uyh": "36", "founder-z2jgpf8v": "24"},
                   "production": {
                     "unitId": "resource-m3zilp7e",
-                    "hours": "36",
+                    "hours": "",
                     "rateUnits": "1",
                     "rateHours": "12",
                     "inputs": [
@@ -4361,45 +4363,7 @@
                     ]
                   },
                   "placements": {
-                    "resource-m3zilp7e": {
-                      "slots": [
-                        {
-                          "id": "slot-lm-weave-mon",
-                          "day": "mon",
-                          "hours": "8",
-                          "times": "1",
-                          "start": "09:00"
-                        },
-                        {
-                          "id": "slot-lm-weave-tue",
-                          "day": "tue",
-                          "hours": "8",
-                          "times": "1",
-                          "start": "09:00"
-                        },
-                        {
-                          "id": "slot-lm-weave-wed",
-                          "day": "wed",
-                          "hours": "8",
-                          "times": "1",
-                          "start": "09:00"
-                        },
-                        {
-                          "id": "slot-lm-weave-thu",
-                          "day": "thu",
-                          "hours": "8",
-                          "times": "1",
-                          "start": "09:00"
-                        },
-                        {
-                          "id": "slot-lm-weave-fri",
-                          "day": "fri",
-                          "hours": "4",
-                          "times": "1",
-                          "start": "09:00"
-                        }
-                      ]
-                    }
+                    "founder-3aux8uyh": {"slots": [{"id": "slot-lm-weave-maya-mon", "day": "mon", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-tue", "day": "tue", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-wed", "day": "wed", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-thu", "day": "thu", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-fri", "day": "fri", "hours": "4", "times": "1", "start": "09:00"}]}, "founder-z2jgpf8v": {"slots": [{"id": "slot-lm-weave-oliver-mon", "day": "mon", "hours": "6", "times": "1", "start": "13:00"}, {"id": "slot-lm-weave-oliver-wed", "day": "wed", "hours": "6", "times": "1", "start": "13:00"}, {"id": "slot-lm-weave-oliver-thu", "day": "thu", "hours": "6", "times": "1", "start": "13:00"}, {"id": "slot-lm-weave-oliver-fri", "day": "fri", "hours": "6", "times": "1", "start": "13:00"}]}
                   }
                 },
                 {
