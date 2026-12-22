@@ -253,6 +253,10 @@ describe("a Physical product's kind, Which? and Is it made for children? (Questi
         const shown = offeringShown({}, { ...physical, activityCodes: ["13921"] });
         expect([shown.o31, shown.o32, shown.o36]).toEqual([["home"], ["soft"], ["no"]]);
         expect(offeringShown({}, { ...physical, activityCodes: ["32120"] }).o31).toEqual(["jewellery"]);
+        // (GB splits precious from imitation jewellery; Quillfield's NAICS 541512 starts Work made for them.)
+        expect(offeringShown({ o31: ["jewellery"] }, { ...physical, activityCodes: ["32120"] }).o32).toEqual(["precious"]);
+        expect(offeringShown({ o31: ["jewellery"] }, { ...physical, activityCodes: ["32130"] }).o32).toEqual(["fashion"]);
+        expect(offeringShown({}, { type: "Service", country: "US", activityCodes: ["541512"] }).o34).toEqual(["work"]);
         // (A general online shop starts nothing.)
         expect(offeringShown({}, { ...physical, activityCodes: ["47910"] }).o31).toBeUndefined();
         expect(offeringShown({ o31: ["clothing"], o32: ["clothes"] }, { ...physical, children: "child" }).o36).toEqual(["yes"]);
@@ -261,7 +265,7 @@ describe("a Physical product's kind, Which? and Is it made for children? (Questi
         expect(offeringShown({ o31: ["clothing"], o32: ["clothes"] }, { ...physical, country: "US", children: "minor" }).o36).toEqual(["no"]);
         expect(offeringOptions("o31", { ...physical, children: "baby" })[0].id).toBe("toys");
         expect(offeringOptions("o32", { ...physical, children: "baby" }, { o31: ["toys"] })[0].id).toBe("baby");
-        expect(offeringOptions("o32", { ...physical, frame: "business", workenv: "onsite" }, { o31: ["sport"] })[0].id).toBe("safety");
+        expect(offeringOptions("o32", { ...physical, frame: "business", industry: "construction" }, { o31: ["sport"] })[0].id).toBe("safety");
     });
     it("orders the later options by the Which?", () => {
         expect(offeringShown({ o31: ["craft"], o32: ["yarn"] }, physical).o25).toEqual(["amount"]);
@@ -296,6 +300,28 @@ describe("a Digital product's and a Service's order from the Segment (the plan, 
     });
     it("keeps the activity code's first", () => {
         expect(ids(offeringOptions("o34", { type: "Service", country: "GB", activityCodes: ["85520"], frame: "business" }))[0]).toBe("skill");
+    });
+});
+
+describe("a clear activity code narrows a Physical product (owner, 2026-12-22 14:23 UTC)", () => {
+    const physical = { type: "Physical product", country: "GB" };
+    const ids = (options: readonly { id: string }[]) => options.map(option => option.id);
+    it("keeps the one kind and Which? a soft furnishings code names, and asks the next question", () => {
+        const lumen = { ...physical, activityCodes: ["13921", "85520"] };
+        const shown = offeringShown({}, lumen);
+        expect([shown.o31, shown.o32]).toEqual([["home"], ["soft"]]);
+        expect([offeringAsks("o31", lumen, shown), offeringAsks("o32", lumen, shown), offeringAsks("o36", lumen, shown)]).toEqual([false, false, true]);
+    });
+    it("offers only the kinds the codes name, and every Which? where a code names the kind alone", () => {
+        expect(ids(offeringOptions("o31", { ...physical, activityCodes: ["13921", "32120"] }))).toEqual(["home", "jewellery"]);
+        const us = { ...physical, country: "US", activityCodes: ["339910"] };
+        expect(offeringShown({}, us).o31).toEqual(["jewellery"]);
+        expect(offeringAsks("o32", us, { o31: ["jewellery"] })).toBe(true);
+    });
+    it("leaves every option where a goods code names nothing: an online shop, other manufacturing", () => {
+        expect(offeringOptions("o31", { ...physical, activityCodes: ["13921", "47910"] })).toHaveLength(10);
+        expect(offeringOptions("o31", { ...physical, activityCodes: ["32990"] })).toHaveLength(10);
+        expect(offeringOptions("o31", physical)).toHaveLength(10);
     });
 });
 

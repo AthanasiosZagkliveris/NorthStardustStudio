@@ -185,7 +185,10 @@ const PHYSICAL_STARTS: readonly CodeStart[] = [
     { sic: ["2341"], naics: ["327110"], answers: ["home:tableware"] },
     { sic: ["274"], naics: ["33513"], answers: ["home:lighting"] },
     { sic: ["31", "4759"], naics: ["337", "449110"], anzsic: ["251", "4211"], answers: ["home:furniture"] },
-    { sic: ["3212", "3213", "4777"], naics: ["339910", "458310"], anzsic: ["2591", "4253"], answers: ["jewellery"] },
+    // (GB and Ireland split precious from imitation jewellery: 32.12 and 32.13; NAICS and ANZSIC hold both in one.)
+    { sic: ["3212"], answers: ["jewellery:precious"] },
+    { sic: ["3213"], answers: ["jewellery:fashion"] },
+    { sic: ["4777"], naics: ["339910", "458310"], anzsic: ["2591", "4253"], answers: ["jewellery"] },
     { sic: ["3230", "4764"], naics: ["339920", "459110"], anzsic: ["4241"], answers: ["sport"] },
     { sic: ["3240", "4765"], naics: ["339930", "459120"], anzsic: ["4243"], answers: ["toys"] },
     // (Australia's 2592 holds toys and sporting goods alike: both, in the table's order.)
@@ -199,7 +202,7 @@ const PHYSICAL_STARTS: readonly CodeStart[] = [
 /** A Service's end result and where it is given in person (section 14): `end`, or `end:theirs` / `end:yours` for Where? first. */
 const SERVICE_STARTS: readonly CodeStart[] = [
     { sic: ["741"], naics: ["541430"], anzsic: ["6924"], answers: ["work"] },
-    { sic: ["6201"], naics: ["541511"], anzsic: ["700020"], answers: ["work"] },
+    { sic: ["6201"], naics: ["541511", "541512"], anzsic: ["700020"], answers: ["work"] },
     // (Canada's 541514 and Australia's 7000 hold all computer work: both answers, in the table's order.)
     { naics: ["541514"], anzsic: ["7000"], answers: ["work", "task:theirs"] },
     { sic: ["743"], naics: ["541930"], anzsic: ["699950"], answers: ["work"] },
