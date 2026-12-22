@@ -9,8 +9,9 @@ import { DEFAULT_STAGE_DURATIONS, addMonthsIso, dayWords, daysBetween, stageEnds
 import { figureOn } from "./legal/LegalFigures.ts";
 import { paysAnyone } from "./legal/LegalStarts.ts";
 import { subdivisionOption } from "./legal/LegalEntityJurisdictions.ts";
+import { namedSafetyKinds } from "./legal/ProductSafety.ts";
 
-type KeyDateKind = "plan-start" | "registered" | "opening" | "launching-ends" | "managing-ends" | "growing-ends" | "confirmation-statement" | "minimum-wage-changes";
+type KeyDateKind = "plan-start" | "registered" | "opening" | "launching-ends" | "managing-ends" | "growing-ends" | "confirmation-statement" | "minimum-wage-changes" | "small-batch-registration" | "importer-details";
 
 interface KeyDate {
     id: KeyDateKind;
@@ -74,7 +75,7 @@ export function keyDateText(entry: KeyDate, today: Date = new Date()): string {
  * within 14 days of it, Companies House), and, where the business pays anyone, the next day the minimum wage of its country (or state or province) changes, as
  * the figures register holds it. Each only where its facts are answered.
  */
-export function legalKeyDates(input: { country: string; subdivision: string; legalForm: string; registrationDate: string; paysStaff: boolean }, today: Date): Omit<KeyDate, "when">[] {
+export function legalKeyDates(input: { country: string; subdivision: string; legalForm: string; registrationDate: string; paysStaff: boolean; activityCodes?: readonly string[] }, today: Date): Omit<KeyDate, "when">[] {
     const now = todayIso(today);
     const out: Omit<KeyDate, "when">[] = [];
     if (input.country === "GB" && /Limited by Shares|Limited by Guarantee|Community Interest Company|\(LLP\)/.test(input.legalForm) && ISO.test(input.registrationDate)) {
@@ -92,6 +93,16 @@ export function legalKeyDates(input: { country: string; subdivision: string; leg
             out.push({ id: "minimum-wage-changes", date: next, label: "Minimum wage changes", detail: "check the pay of everyone on the payroll" });
         }
     }
+    // PRODUCT SAFETY DATES, from the activity codes (the safety document, section 7): a United States maker of children's products registers as a small batch maker
+    // every calendar year to keep its testing relief (saferproducts.gov); in Great Britain, a shop's or wholesaler's importer details may stand on the packaging of a
+    // toy or protective equipment brought in from the EEA only until 31 December 2027 (the Toys (Safety) Regulations guidance).
+    const safety = namedSafetyKinds(input.country, input.activityCodes ?? []);
+    if (input.country === "US" && safety.making && safety.kinds.some(kind => kind === "toys" || kind === "children")) {
+        out.push({ id: "small-batch-registration", date: (today.getFullYear() + 1) + "-01-01", label: "Small batch registration", detail: "register with the CPSC for the new year to keep the testing relief" });
+    }
+    if (input.country === "GB" && safety.trade && safety.kinds.some(kind => kind === "toys" || kind === "protective") && now <= "2027-12-31") {
+        out.push({ id: "importer-details", date: "2027-12-31", label: "Importer details on the product", detail: "after this day your name and address go on the product itself, not only its packaging" });
+    }
     return out;
 }
 
@@ -103,7 +114,7 @@ export function keyDatesOfSessions(sessions: FoundationSessions, today: Date = n
     const formation = foundation.legalEntity.formation;
     const { country, subdivision, legalForm } = foundation.legalEntity.organisation;
     const now = todayIso(today);
-    const legal = legalKeyDates({ country, subdivision, legalForm, registrationDate: formation.date, paysStaff: paysAnyone(foundation.capability) }, today)
+    const legal = legalKeyDates({ country, subdivision, legalForm, registrationDate: formation.date, paysStaff: paysAnyone(foundation.capability), activityCodes: foundation.legalEntity.organisation.activities.map(activity => activity.code) }, today)
         .map(entry => ({ ...entry, when: entry.date < now ? "past" as const : entry.date === now ? "today" as const : "ahead" as const }));
     return [...keyDates({
         planStart,

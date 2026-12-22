@@ -1,17 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { COMPANY_FORM, musicFromCode, personalDataFromCode, productKindsFromCode, professionFromCode } from "./LegalFacts.ts";
+import { COMPANY_FORM, musicFromCode, personalDataFromCode, professionFromCode } from "./LegalFacts.ts";
 import { registrationDateApplies } from "./LegalEntityJurisdictions.ts";
 
 /* THE FACTS READ FROM WHAT IS ALREADY ANSWERED (Questions 10, stage 4; owner, 2026-11-19 20:59 and 21:05 UTC+2). */
 describe("the legal facts read from the activity code", () => {
-
-    it("say what a product is where the code does, in each scheme family", () => {
-        expect(productKindsFromCode("GB", "10710")).toEqual(["food"]);
-        expect(productKindsFromCode("GB", "32.40")).toEqual(["toys"]);
-        expect(productKindsFromCode("US", "311811")).toEqual(["food"]);
-        expect(productKindsFromCode("GB", "13921")).toEqual([]);
-        expect(productKindsFromCode("GB", "")).toEqual([]);
-    });
 
     it("suggest the music licence for PPL PRS's sectors only, never online-only retail", () => {
         expect(musicFromCode("GB", "56101")).toBe(true);

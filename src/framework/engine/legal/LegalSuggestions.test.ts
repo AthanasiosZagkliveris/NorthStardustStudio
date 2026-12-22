@@ -89,4 +89,14 @@ describe("the legal suggestions", () => {
         expect(music(Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(saved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])))).toBe(true);
     });
 
+    // PRODUCT SAFETY FROM THE ACTIVITY CODE (Questions 10, section 8): it replaces GB16, in every country of the six.
+    test("say each kind's safety rules the activity code names, and the maker's duties, in place of GB16", () => {
+        const lines = legal("Lumen", new Date("2026-12-22T12:00:00")).map(item => item.text.replace("1. Identity System → ", "").replace(/^[^:]*: /, ""));
+        expect(lines.some(text => text.startsWith("Clothing, textiles and footwear: Clothing and textiles carry a fibre content label."))).toBe(true);
+        expect(lines.some(text => text.startsWith("Upholstered furniture and mattresses: "))).toBe(true);
+        expect(lines.some(text => text.startsWith("Product safety duties: The maker carries these duties"))).toBe(true);
+        expect(lines.some(text => text.includes("UKCA or CE marking: toys"))).toBe(false);
+        expect(legal("Quillfield", new Date("2026-12-22T12:00:00")).some(item => item.text.includes("Product safety"))).toBe(false);
+    });
+
 });

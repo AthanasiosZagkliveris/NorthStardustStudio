@@ -12,6 +12,8 @@ import RemoveButton from "../../../controls/RemoveButton.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { FIRST_VERSION_COUNTRIES } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
+import InfoNote from "../../fields/InfoNote.tsx";
+import { safetyNote } from "../../../../framework/engine/legal/ProductSafety.ts";
 import { MAX_ACTIVITIES, type LegalEntityActivityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import {
     SCHEME_CODE_LABEL,
@@ -178,6 +180,7 @@ function ClassifiedActivities({ country, activities, onChange, disabled = false 
                                     {name}
                                 </FieldLabel>
                                 {row.code !== "" && <b className="legal-entity-fold-code">{SCHEME_CODE_LABEL[key]} {row.code}</b>}
+                                {row.code !== "" && <SafetyInfo country={country} code={row.code} />}
                             </span>
                             {index > 0
                                 ? <RemoveButton aria-label={"Remove " + name.toLowerCase() + " activity"} disabled={disabled} onClick={() => remove(index)} />
@@ -220,6 +223,15 @@ function ClassifiedActivities({ country, activities, onChange, disabled = false 
             })}
         </div>
     );
+}
+
+/**
+ * THE SAFETY "i" beside a code (the Offering cards plan, section 10; owner, 2026-12-22 04:11 UTC+2: "listed codes get an 'i' beside the activity code"): a code that
+ * names one of the ten kinds with rules of their own gives that kind's rules in the organisation's country; a code that leaves it open lists the kinds it can hold.
+ */
+function SafetyInfo({ country, code }: { country: string; code: string }) {
+    const note = safetyNote(country, code);
+    return note ? <InfoNote label={"Product safety for " + code} lead fullList points={[note.lead, ...note.points]} /> : null;
 }
 
 /** The dropdowns of a row: one per level down to the first level whose choice is not made (or is a final code). */

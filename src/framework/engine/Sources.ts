@@ -120,6 +120,7 @@ const ACCEPTED_DOMAINS = [
     "ontario.ca",         // Government of Ontario (its e-Laws)
     "un.org",             // United Nations, incl. its Statistics Division
     "canada.ca",          // Government of Canada (incl. Corporations Canada, ised-isde.canada.ca; Questions 10)
+    "ccpc.ie",            // Competition and Consumer Protection Commission, Ireland's product safety authority (Questions 10, section 8)
     "cro.ie",             // Companies Registration Office, Ireland (Questions 10)
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
     "ico.org.uk",         // Information Commissioner's Office, the UK data protection regulator (Questions 10)

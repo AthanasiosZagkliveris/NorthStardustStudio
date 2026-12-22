@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,791 tests in 278 files.**
+**2,797 tests in 279 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,159 | 103 |
+| [Business rules](#business-rules-every-test) | 1,165 | 104 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,9 +2041,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-103 files, 1,159 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+104 files, 1,165 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 512 tests)
+### src/framework/engine/ (44 files, 513 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2569,11 +2569,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **both examples hold their sources as the rules make them** (1)
   - no made source is added or taken away, every channel that serves an Offering already brings its customers
 
-#### KeyDates.test.ts (2)
+#### KeyDates.test.ts (3)
 
-- **the key dates the law sets** (2)
+- **the key dates the law sets** (3)
   - give a UK company's next confirmation statement, on its registration's anniversary
   - give the next change of the minimum wage where the business pays anyone, the state's or province's where it has one
+  - give the product safety dates the activity codes start
 
 #### longLists.test.ts (6)
 
@@ -3727,7 +3728,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (10 files, 70 tests)
+### src/framework/engine/legal/ (11 files, 75 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3744,10 +3745,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - cites nothing where the app holds no page for the country
   - cites the least to live on from the register's own source
 
-#### LegalFacts.test.ts (7)
+#### LegalFacts.test.ts (6)
 
-- **the legal facts read from the activity code** (5)
-  - say what a product is where the code does, in each scheme family
+- **the legal facts read from the activity code** (4)
   - suggest the music licence for PPL PRS's sectors only, never online-only retail
   - read a regulated profession from the code, and leave it open without one
   - settle the personal details where the activity keeps more than staff, marketing and accounts
@@ -3784,15 +3784,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - make each item once, by its rule or its name, and never one the founder removed
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
 
-#### LegalSuggestions.test.ts (6)
+#### LegalSuggestions.test.ts (7)
 
-- **the legal suggestions** (6)
+- **the legal suggestions** (7)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
   - say nothing for Quillfield, a New York sole proprietorship, a year on, and the fees' check once over a year old
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)
+  - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
 
 #### OfferingActivities.test.ts (3)
 
@@ -3800,6 +3801,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads what each code fits, in each scheme family
   - finds Lumen's Workshops outside SIC 13921, and fits them once 85520 is added; Quillfield's Offerings all fit NAICS 541512
   - orders the Types, the fitting first, and starts where only one fits
+
+#### ProductSafety.test.ts (5)
+
+- **product safety read from the activity code** (5)
+  - names a kind and the kinds its products often are, by the scheme of each country
+  - lists every kind an open code can hold, and gives the seller's duties to a shop
+  - says nothing for a code outside the ten kinds, an empty code or a country without rules here
+  - writes the i: a lead, a point a kind in the country's words, and the duties of the kind of code
+  - gathers the organisation's named kinds for the Legal lines
 
 #### PublicHolidays.test.ts (17)
 
