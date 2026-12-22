@@ -57,6 +57,26 @@
 
 }
 
+/* AN OPTION WITH WHAT IT OPENS BESIDE IT (RadioChoice `beside`; owner, 2026-12-21 23:20 UTC+2, "a numbered cell should be appeared next to it"): the round and
+   its words, then its cells and "i", 12px apart, centred on the cells' line; on a narrow card the cells wrap under the words. */
+.radio-choice-line {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--gap-12);
+    row-gap: var(--gap-8);
+
+}
+
+/* THE OPTIONS NOT CHOSEN, IN THE OFF LOOK (RadioChoice `dim`; owner, 2026-12-21 23:20 UTC+2: "radio choice should deactivate the other options"): their words
+   faint, as an unticked day of the Opening Hours (tick-cell.css), still a choice the pointer and the keys reach. */
+.radio-choice-dim .radio-choice-option:has(> input[type="radio"]:not(:checked)) > span {
+
+    color: var(--neutral-text-faint);
+
+}
+
 /* An option not open yet (a stage's lock): grey, as a blocked tick is. */
 .radio-choice-option-locked {
 

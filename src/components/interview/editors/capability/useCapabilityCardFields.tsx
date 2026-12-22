@@ -8,7 +8,10 @@ import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { figureNote, hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
-import type { InfoPoint } from "../../fields/InfoNote.tsx";
+import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
+import { MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, emptyMachine } from "../../../../framework/engine/capability/production.ts";
+import type { BusinessMachineValue } from "../../../../framework/engine/capability/types.ts";
+import { MACHINE_FLOOR_HELP, MACHINE_POWER_HELP, MACHINE_RATE_HELP, MACHINE_WORKS_HELP } from "./machineHelp.ts";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: the Employers' Liability (Compulsory Insurance) Act 1969 {employersLiability}."];
@@ -18,8 +21,8 @@ import NumberCell from "../../../controls/NumberCell.tsx";
 import HoursCell from "../../../controls/HoursCell.tsx";
 import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useState } from "react";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, costFrequencyLabel, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, costFrequencyLabel, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount, createBusinessResourceSlot, equalOfferingShares } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BusinessCard, BusinessEmpty, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -786,6 +789,121 @@ export function useCapabilityCardFields(earlier: Earlier) {
     }
     /* ---------- 1. Resources ---------- */
     /** One recorded resource, wherever it is filed. */
+    /**
+     * HOW THE MACHINE WORKS (owner's go 2026-12-22 03:29 UTC+2, "Production activity cards: improvement plan" rules 1 to 5): on a Production Machinery or
+     * Devices & Tools card of an Offering, each field its own line between dividing lines, what explains it in its "i":
+     * - "Needs electricity, gas or fuel to work": ticked, rows that select a Process Utility or make a new one, with what an hour of running uses;
+     * - "Who works it?": four answers, the ones not chosen faint, the chosen one opening its cell beside it (a crew's number, "Up to", "Mixed runs?");
+     * - "Production rate": ticked, a row for each Offering the card is linked to; clear for a helper that makes nothing itself (a kiln vent);
+     * - "Floor space (m²)".
+     */
+    function machineParts(
+        slot: BusinessResourceSlotValue,
+        number: number,
+        applySlot: (base: BusinessCapabilityValue, patch: Partial<BusinessResourceSlotValue>) => BusinessCapabilityValue
+    ): CardPart[] {
+        const what = "Resource " + number;
+        const machine = slot.machine ?? emptyMachine();
+        const setMachine = (patch: Partial<BusinessMachineValue>) => onChange(applySlot(capability, { machine: { ...machine, ...patch } }));
+        const utilities = capability.offering.resources.filter(other => other.group === "process-utilities");
+        const nameOf = (other: BusinessResourceSlotValue) => other.name.trim() || "Unnamed Resource";
+        const NEW_UTILITY = "+ New Process Utility";
+        const rows = machine.uses.length > 0 ? machine.uses : [{ id: "", amount: "" }];
+        const setRows = (next: BusinessMachineValue["uses"]) => setMachine({ uses: next, powered: true });
+        // (A new Process Utility: a blank card linked to the machine's Offerings, put in the row at once -- one write, the card and the row together.)
+        const newUtility = (position: number) => {
+            const fresh = { ...createBusinessResourceSlot(), category: "utilities", group: "process-utilities", offeringIds: [...slot.offeringIds], offeringShares: equalOfferingShares([...slot.offeringIds]) };
+            const uses = rows.map((row, at) => at === position ? { ...row, id: fresh.id } : row);
+            onChange(applySlot({ ...capability, offering: { ...capability.offering, resources: [...capability.offering.resources, fresh] } }, { machine: { ...machine, uses, powered: true } }));
+        };
+        const offerings = offeringChoices.filter(choice => slot.offeringIds.includes(choice.id));
+        const cell = (label: string, value: string, onNext: (next: string) => void, limits = NUMBER_LIMITS.rowCount, placeholder = "1") => (
+            <NumberCell limits={limits} className="business-capability-people" aria-label={what + " " + label} placeholder={placeholder} disabled={disabled} value={value}
+                onChange={(event) => onNext(limitedNumberText(event.target.value, value, limits))} />
+        );
+        const works = MACHINE_WORKS.map(entry => ({
+            id: entry.id,
+            label: entry.label,
+            beside: entry.id === "crew" ? (machine.works === "crew" ? cell("people in the crew", machine.crew, next => setMachine({ crew: next })) : undefined)
+                : entry.id === "shared" ? <>
+                    <InfoNote label={entry.label} points={["Several people work at it at the same time, each making their own pieces: glassblowers at the benches of one furnace."]} />
+                    {machine.works === "shared" && <><span>Up to</span>{cell("most people at once", machine.upTo, next => setMachine({ upTo: next }))}</>}
+                </>
+                : entry.id === "self" && machine.works === "self" && offerings.length > 1 ? <>
+                    <span>Mixed runs?</span>
+                    <InfoNote label="Mixed runs" points={["Yes when one run can hold several Offerings, as a kiln firing mugs and plates together: they share its hours.", "No when it takes one Offering a run."]} />
+                    <RadioChoice label={what + " mixed runs"} group={"mixed-" + slot.id} disabled={disabled} value={machine.mixed}
+                        onChange={(next) => setMachine({ mixed: next })} options={[{ id: "yes" as const, label: "Yes" }, { id: "no" as const, label: "No" }]} />
+                </>
+                : undefined
+        }));
+        return [
+            { shared: (
+                <OptionalField label="Needs electricity, gas or fuel to work" info={MACHINE_POWER_HELP} filled={machine.powered}
+                    onClear={() => setMachine({ powered: false, uses: [] })} disabled={disabled}>
+                    <CardBody parts={[{ field: "", inline: true, className: "business-capability-performer-field", by: "business", control: (
+                        <div className="business-capability-performers business-capability-resource-rows">
+                            {rows.map((row, position) => {
+                                const chosen = utilities.find(other => other.id === row.id);
+                                const offered = utilities.filter(other => other.id === row.id || !rows.some(taken => taken.id === other.id));
+                                return (
+                                    <div className="business-capability-performer business-capability-resource-row" key={position}>
+                                        <OptionPicker label={what + " utility " + (position + 1)} keepChoice placeholder="Select" fill="fit"
+                                            options={[...offered.map(nameOf), NEW_UTILITY]} disabled={disabled} value={chosen ? nameOf(chosen) : ""}
+                                            onChange={(next) => next === NEW_UTILITY
+                                                ? newUtility(position)
+                                                : setRows(rows.map((entry, at) => at === position ? { ...entry, id: offered.find(other => nameOf(other) === next)?.id ?? "" } : entry))} />
+                                        <NumberCell limits={NUMBER_LIMITS.measured} className="business-capability-people" aria-label={what + " " + (chosen ? nameOf(chosen) : "utility") + " an hour"}
+                                            placeholder="0" disabled={disabled} value={row.amount}
+                                            onChange={(event) => setRows(rows.map((entry, at) => at === position ? { ...entry, amount: limitedNumberText(event.target.value, entry.amount, NUMBER_LIMITS.measured) } : entry))} />
+                                        <span className="business-capability-row-unit">{chosen?.cost.unit ?? ""}</span>
+                                        {position > 0
+                                            ? <BusinessRemove cell what={what + " utility " + (position + 1)} disabled={disabled} onRemove={() => setRows(rows.filter((_, at) => at !== position))} />
+                                            : <AddButton shape="box" small aria-label={"Add a utility to " + what} title="Add utility" disabled={disabled || rows.some(entry => entry.id === "")}
+                                                onClick={() => setRows([...rows, { id: "", amount: "" }])} />}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    ) }]} />
+                </OptionalField>
+            ) },
+            { shared: (
+                <CardBody parts={[{ field: "Who works it?", info: MACHINE_WORKS_HELP, by: "business", control: (
+                    <RadioChoice label={what + " who works it"} group={"works-" + slot.id} className="legal-entity-radio-stack" dim disabled={disabled}
+                        value={machine.works} onChange={(next) => setMachine({ works: next })} options={works} />
+                ) }]} />
+            ) },
+            { shared: (
+                <OptionalField label="Production rate" info={MACHINE_RATE_HELP} filled={machine.rated}
+                    onClear={() => setMachine({ rated: false, rates: {} })} disabled={disabled}>
+                    {offerings.length === 0
+                        ? <BusinessEmpty>Link an Offering below first.</BusinessEmpty>
+                        : <CardBody parts={offerings.map(offering => {
+                            const rate = machine.rates[offering.id] ?? { units: "", time: "", per: "hrs" as const };
+                            const setRate = (patch: Partial<typeof rate>) => setMachine({ rated: true, rates: { ...machine.rates, [offering.id]: { ...rate, ...patch } } });
+                            return { field: offering.label, by: "business" as const, control: (
+                                <span className="business-capability-rate">
+                                    {cell(offering.label + " units a run", rate.units, next => setRate({ units: next }), NUMBER_LIMITS.atOnce)}
+                                    <span>in</span>
+                                    {cell(offering.label + " time a run", rate.time, next => setRate({ time: next }), NUMBER_LIMITS.measured)}
+                                    <OptionPicker label={what + " " + offering.label + " time"} keepChoice tight options={RATE_TIMES.map(time => time.label)} disabled={disabled}
+                                        value={RATE_TIMES.find(time => time.id === rate.per)?.label ?? "Hrs"}
+                                        onChange={(next) => setRate({ per: RATE_TIMES.find(time => time.label === next)?.id ?? "hrs" })} />
+                                </span>
+                            ) };
+                        })} />}
+                </OptionalField>
+            ) },
+            { shared: (
+                <CardBody parts={[{ field: "Floor space (m²)", side: true, info: MACHINE_FLOOR_HELP, by: "business", control: (
+                    <NumberCell limits={NUMBER_LIMITS.measured} aria-label={what + " floor space"} placeholder="0" disabled={disabled} value={machine.floor}
+                        onChange={(event) => setMachine({ floor: limitedNumberText(event.target.value, machine.floor, NUMBER_LIMITS.measured) })} />
+                ) }]} />
+            ) }
+        ];
+    }
+
     function resourceCard(
         scope: Scope,
         slot: BusinessResourceSlotValue,
@@ -892,6 +1010,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         </p>
                     );
                 })() }] },
+
+                // (How the machine works: an Offering's machine or device only -- the production plan's rules 1 to 5.)
+                ...(scope === "offering" && MACHINE_GROUPS.includes(groupId) ? [{ section: "team" as const, parts: machineParts(slot, number, applySlot) }] : []),
 
                 /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
                    that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,

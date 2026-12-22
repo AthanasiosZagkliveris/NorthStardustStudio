@@ -116,8 +116,16 @@ export function unitCount(slot: Pick<BusinessResourceSlotValue, "quantity"> | un
  * WHETHER A UNIT HAS HRS OF ITS OWN (the plan's rule 7): a powered machine or device, a booked room or a space does; a machine worked by hand or foot (its
  * card says how it works, and needs no electricity, gas or fuel) does not -- the people of the card's Team carry it.
  */
-export function unitHasHours(slot: Pick<BusinessResourceSlotValue, "machine"> | undefined): boolean {
-    return !(slot?.machine && !slot.machine.powered);
+export function unitHasHours(slot: (Pick<BusinessResourceSlotValue, "machine"> & Partial<Pick<BusinessResourceSlotValue, "group">>) | undefined): boolean {
+    return !(slot?.machine && !slot.machine.powered) && !(slot && SPACE_UNIT_GROUPS.includes(slot.group ?? ""));
+}
+
+/** A Unit that is a space, not a machine (a drying room, a cellar of casks): it holds the work the whole run, so it takes no Hrs (the plan's "Settled" 1). */
+const SPACE_UNIT_GROUPS: readonly string[] = ["workshop-storage"];
+
+/** A Unit busy the whole period with nobody at it: a machine that runs by itself and needs nothing to work, or a space. */
+function holdsTheWholePeriod(unit: Pick<BusinessResourceSlotValue, "machine"> & Partial<Pick<BusinessResourceSlotValue, "group">>): boolean {
+    return unit.machine?.works === "self" || SPACE_UNIT_GROUPS.includes(unit.group ?? "");
 }
 
 /** A Unit row as the card holds it: the first (the Unit), then the further rows; a linked helper's Hrs are the first row's. */
@@ -168,6 +176,12 @@ export function productionRate(
     return units !== null && hours !== null && !unit?.machine ? { units, hours, fromCard: false } : null;
 }
 
+/** A machine card's run time for an Offering, in words: "12 Hrs", "3 Days" ("" where it has none). */
+export function rateTimeWords(unit: Pick<BusinessResourceSlotValue, "machine">, offeringId: string): string {
+    const rate = unit.machine?.rates[offeringId];
+    return rate && rate.time.trim() ? rate.time.trim() + " " + (RATE_TIMES.find(entry => entry.id === rate.per)?.label ?? "Hrs") : "";
+}
+
 /** What the figures read of a Production card. */
 type ProductionCard = Pick<BusinessActivityValue, "timing" | "frequency" | "production"> & Partial<Pick<BusinessActivityValue, "startDate" | "endDate" | "offeringIds" | "performerIds" | "hours">>;
 
@@ -194,7 +208,7 @@ const runsIn = (hours: number, runHours: number): number => runHours > hours + 1
  */
 export function productionMakes(
     activity: ProductionCard,
-    unit: Pick<BusinessResourceSlotValue, "quantity" | "machine"> | undefined,
+    unit: (Pick<BusinessResourceSlotValue, "quantity" | "machine"> & Partial<Pick<BusinessResourceSlotValue, "group">>) | undefined,
     openingHours?: OpeningHoursValue
 ): { runs: number; perPeriod: number; perMonth: number | null } | null {
     const production = activity.production;
@@ -217,7 +231,7 @@ export function productionMakes(
         if (!unit.machine && rows.length === 1) {
             count = unitCount(unit);
         }
-    } else if (unit.machine?.works === "self") {
+    } else if (holdsTheWholePeriod(unit)) {
         runs = periodHours(activity) / rate.hours;
         count = unitCount(unit);
     } else {
@@ -289,6 +303,7 @@ export function utilityUseAMonth(
 }
 
 /** A count as the card says it: whole, or with two decimals (Design 2, decimals app-wide). */
+export const countWords = (count: number): string => countText(count);
 const countText = (count: number): string => Number.isInteger(count)
     ? count.toLocaleString("en-GB")
     : count.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -299,7 +314,7 @@ const countText = (count: number): string => Number.isInteger(count)
  */
 export function productionMakesText(
     activity: ProductionCard,
-    unit: Pick<BusinessResourceSlotValue, "quantity" | "machine"> | undefined,
+    unit: (Pick<BusinessResourceSlotValue, "quantity" | "machine"> & Partial<Pick<BusinessResourceSlotValue, "group">>) | undefined,
     offeringName: string,
     openingHours?: OpeningHoursValue
 ): string {
@@ -313,9 +328,9 @@ export function productionMakesText(
 }
 
 /**
- * WHAT AN OFFERING'S PRODUCTION CARDS MAKE A MONTH, as its sales limit (owner's go 2026-12-20 03:58 UTC+2, the proposal's s7.3): every running routine
- * Production activity linked to it alone, with a Unit, Hrs and a Rate, added up (two printers' cards make as much as both); their Units' names. Null where
- * none says.
+ * WHAT AN OFFERING'S PRODUCTION CARDS LET IT SELL A MONTH (the plan's rule 14, "Limited by is the lowest card"): every running routine Production card linked
+ * to it alone, each a step of the making (a bisque firing, then a glaze firing), and the Offering can sell no more than its slowest step makes. More of the
+ * same machine are rows of one card, so a card already holds all of them. The slowest card's Unit names the limit. Null where none says.
  */
 export function productionLimit(
     capability: { offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[] }; openingHours?: OpeningHoursValue },
@@ -328,10 +343,11 @@ export function productionLimit(
             const makes = productionMakes(activity, unit, capability.openingHours);
             return makes && makes.perMonth !== null && unit ? [{ name: unit.name.trim() || "Unnamed Resource", perMonth: makes.perMonth }] : [];
         });
-    return parts.length === 0 ? null : {
-        name: [...new Set(parts.map(part => part.name))].join(", "),
-        sales: Math.floor(parts.reduce((sum, part) => sum + part.perMonth, 0) + 1e-9)
-    };
+    if (parts.length === 0) {
+        return null;
+    }
+    const lowest = parts.reduce((low, part) => part.perMonth < low.perMonth ? part : low);
+    return { name: lowest.name, sales: Math.floor(lowest.perMonth + 1e-9) };
 }
 
 /** An ISO date's day number (days since 1970), or null where it is not a date. */

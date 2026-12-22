@@ -102,7 +102,7 @@ function activityMissing(activity: BusinessActivityValue, capability: BusinessCa
         ...(filled(activity.startDate) ? [] : ["Start date"]),
         // (A Production section with its Unit runs with no one: its Team may stay empty; owner, 2026-12-20 03:00 UTC+2.)
         // (A hand machine is carried by its people, so its card asks for the Team; one that runs by itself, or a Unit with Hrs, does not -- the production plan's rule 7.)
-        ...(activity.performerIds.some(filled) || (unit !== undefined && (unitHasHours(unit) || unit.machine?.works === "self")) ? [] : ["Team"]),
+        ...(activity.performerIds.some(filled) || (unit !== undefined && (unitHasHours(unit) || unit.machine?.works === "self" || unit.group === "workshop-storage")) ? [] : ["Team"]),
         // (A Production section with a Unit says what it makes: the Unit's rate for its Offering and the hours that drive it. One with no Unit is worked by its Team alone.)
         ...(activity.production && activity.production.unitId && productionMakes(activity, unit, capability.openingHours) === null ? ["Production"] : []),
         // (A routine the channels made asks for its hours: the app knows the work, only the founder knows the time it takes; the channels plan, B6.)

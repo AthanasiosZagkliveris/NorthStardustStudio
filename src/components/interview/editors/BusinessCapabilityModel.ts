@@ -69,18 +69,22 @@ export const ACTIVITY_RESOURCES_HELP = ["Activities do not record costs directly
  * THE PRODUCTION SECTION'S "i" (owner, 2026-12-20 03:58 UTC+2, "i where it is necessary"): its purpose, the Rate's meaning, and what the inputs carry.
  */
 export const PRODUCTION_HELP = [
-    "The machine, device, booked room or space a run of this Offering takes, and its hours: what it can make follows from them, whole runs only.",
-    "Its Hrs are each one's when its card holds several: two looms 80 hours each.",
-    "With a Unit, the Team may stay empty: a machine that runs alone needs no one. Loading, unloading and finishing are their own activity cards."
+    "The Unit that makes this Offering, its hours and what each unit uses: what the card makes follows from them, whole runs only.",
+    "Loading, unloading and finishing are their own activity cards."
+];
+export const PRODUCTION_UNIT_HELP = [
+    "The machine, device, booked room or space that makes this Offering, with its Hrs for the card's period.",
+    "More of the same machine are rows of their own, each with its Hrs, up to its Qty; a helper that makes nothing itself, as a fume extractor, runs in the Unit's Hrs or its own.",
+    "Its rate, who works it and what it uses are on its own card."
 ];
 export const PRODUCTION_RATE_HELP = [
-    "The units one run makes, in the hours it takes: 1 in 4 for a print, 40 in 32 for a dryer load.",
+    "The units one run makes, in the time it takes: 1 in 4 for a print, 40 in 32 for a dryer load.",
     "Count good units only, and include set-up, warm-up and cooling in the hours."
 ];
 export const PRODUCTION_INPUTS_HELP = [
-    "The materials a unit uses, in the unit of their card, and the Process Utilities a run takes.",
+    "What each unit uses up: materials in the unit of their card, the platforms and APIs it runs through, and the licences it copies.",
     "A material's amount includes what failed runs use. It is the same figure as on the Offering's Delivery card, and its cost a sale follows it.",
-    "A utility takes no amount here: its own consumption and price set its cost."
+    "What a machine burns or draws comes from its own card, under the Unit rows."
 ];
 
 /** The Team of an activity (owner, 2026-11-16 20:22: "Team" for "Performer"), its "i". */
