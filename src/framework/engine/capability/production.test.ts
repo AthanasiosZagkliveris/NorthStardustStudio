@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asMachine, asProduction, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
+import { asMachine, asProduction, bookedHours, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {
@@ -141,6 +141,20 @@ describe("Machines on Production cards (the production plan, rules 5 to 11)", ()
     it("gives each row with Hrs of its own a Taskbook lane: another kiln is <id>#2, a linked helper none", () => {
         const lanes = productionLanes({ unitId: "kiln", hours: "24", rateUnits: "", rateHours: "", inputs: [], more: [{ id: "kiln", hours: "12" }, { id: "vent", hours: "", linked: true }] }, [kiln, vent]);
         expect(lanes.map(lane => lane.lane)).toEqual(["kiln", "kiln#2"]);
+    });
+    it("gives a space no Hrs and a steady flow from its typed rate", () => {
+        const room = { id: "room", quantity: "1", group: "workshop-storage" };
+        // (A drying room: 600 bars in 1,008 Hrs (6 weeks), busy the whole week: 100 a week.)
+        expect(productionMakes(card({ unitId: "room", hours: "", rateUnits: "600", rateHours: "1008" }), room)?.perPeriod).toBe(100);
+    });
+    it("limits an Offering by its slowest card, and books a machine's hours across its cards", () => {
+        const resources = [{ ...kiln, name: "Gas kiln" }, { id: "bisque", name: "Bisque kiln", quantity: "1", machine: machine({ powered: true, works: "self" as const, rated: true, rates: { mugs: { units: "40", time: "12", per: "hrs" as const } } }) }];
+        const glaze = { id: "a1", completed: false, ...card({}) };
+        const bisque = { id: "a2", completed: false, ...card({ unitId: "bisque" }) };
+        const capability = { offering: { activities: [glaze, bisque], resources } } as unknown as Parameters<typeof productionLimit>[0];
+        // (Glaze 160 a week, bisque 80 a week: the bisque kiln limits the mugs.)
+        expect(productionLimit(capability, "mugs")?.name).toBe("Bisque kiln");
+        expect(bookedHours(capability, "kiln")).toEqual({ booked: 104, of: 1460 });
     });
     it("reads a saved machine, keeping only known answers", () => {
         expect(asMachine({ powered: true, works: "crew", crew: "2", mixed: "maybe", rates: { o: { units: "3", time: "x", per: "years" } } }))

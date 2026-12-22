@@ -302,6 +302,30 @@ export function utilityUseAMonth(
     return used ? Math.round(total * 100) / 100 : null;
 }
 
+/**
+ * A MACHINE'S HOURS BOOKED ACROSS ITS CARDS (the plan's task 8, one machine on several cards): every running routine Production card's rows of it -- a
+ * helper's linked row counts its Unit's hours -- an average month, against what its Qty can run in a month (730 Hrs each). Null where no card books it.
+ */
+export function bookedHours(
+    capability: { offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[] }; openingHours?: OpeningHoursValue },
+    unitId: string
+): { booked: number; of: number } | null {
+    let used = false;
+    const booked = capability.offering.activities
+        .filter(activity => !activity.completed && activity.timing === "routine" && activity.production)
+        .reduce((sum, activity) => {
+            const rows = productionRows(activity.production as BusinessActivityProduction).filter(row => row.id === unitId);
+            const hours = rows.reduce((total, row) => total + (positive(row.hours) ?? 0), 0);
+            if (rows.length === 0) {
+                return sum;
+            }
+            used = true;
+            return sum + hours * routineMonthFactor(activity, capability.openingHours);
+        }, 0);
+    const unit = capability.offering.resources.find(slot => slot.id === unitId);
+    return used ? { booked: Math.round(booked * 100) / 100, of: unitCount(unit) * 730 } : null;
+}
+
 /** A count as the card says it: whole, or with two decimals (Design 2, decimals app-wide). */
 export const countWords = (count: number): string => countText(count);
 const countText = (count: number): string => Number.isInteger(count)

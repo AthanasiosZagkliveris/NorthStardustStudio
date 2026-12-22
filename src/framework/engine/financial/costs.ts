@@ -1,6 +1,6 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
-import { utilityUseAMonth } from "../capability/production.ts";
+import { PRODUCTION_UNIT_GROUPS, bookedHours, utilityUseAMonth } from "../capability/production.ts";
 import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
@@ -566,13 +566,16 @@ export function consolidateCosts(
         }
         // (WHAT THE MACHINES USE (the production plan's rule 11): a Process Utility that a machine uses is priced on what every running Production card's
         // Units use of it a month, at its price a unit -- a monthly cost that follows the hours, in place of the card's own Qty.)
-        const used = slot.group === "process-utilities" && slot.cost.frequency === "per-unit" ? utilityUseAMonth(capability, slot.id) : null;
+        // (HIRED BY THE HOUR (task 9): a machine, device or site priced an hour costs the hours every running Production card books of it, a month.)
+        const hourly = slot.cost.frequency === "per-unit" && slot.cost.unit === "hour" && PRODUCTION_UNIT_GROUPS.includes(slot.group);
+        const used = slot.group === "process-utilities" && slot.cost.frequency === "per-unit" ? utilityUseAMonth(capability, slot.id)
+            : hourly ? bookedHours(capability, slot.id)?.booked ?? null : null;
         fromCost(
             slot.id, slot.name, "offering-capability",
             "Offering's Capability → Resources",
             used !== null ? { ...slot.cost, frequency: "monthly" } : slot.cost, "offering", slot.offeringIds, used !== null ? String(used) : needOf(slot) ?? slot.quantity,
             [slot.id, "section-offering-resources", "capability-offering-capability"],
-            isPurchaseGroup(slot.group), slot.offeringShares, needOf(slot) !== null
+            isPurchaseGroup(slot.group) && !hourly, slot.offeringShares, needOf(slot) !== null
         );
         extraLines(
             slot.id, slot.name, "offering-capability", "Offering's Capability → Resources",

@@ -9,7 +9,7 @@ import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { figureNote, hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
-import { MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, emptyMachine } from "../../../../framework/engine/capability/production.ts";
+import { MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, bookedHours, countWords, emptyMachine, unitHasHours } from "../../../../framework/engine/capability/production.ts";
 import type { BusinessMachineValue } from "../../../../framework/engine/capability/types.ts";
 import { MACHINE_FLOOR_HELP, MACHINE_POWER_HELP, MACHINE_RATE_HELP, MACHINE_WORKS_HELP } from "./machineHelp.ts";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -895,6 +895,11 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         })} />}
                 </OptionalField>
             ) },
+            // (What its Production cards book of it: "Booked 104 of 1,460 Hrs a month."; task 8.)
+            ...(() => {
+                const booked = unitHasHours(slot) ? bookedHours(capability, slot.id) : null;
+                return booked ? [{ shared: <p className="business-capability-total">{"Booked " + countWords(booked.booked) + " of " + countWords(booked.of) + " Hrs a month."}</p> }] : [];
+            })(),
             { shared: (
                 <CardBody parts={[{ field: "Floor space (m²)", side: true, info: MACHINE_FLOOR_HELP, by: "business", control: (
                     <NumberCell limits={NUMBER_LIMITS.measured} aria-label={what + " floor space"} placeholder="0" disabled={disabled} value={machine.floor}
