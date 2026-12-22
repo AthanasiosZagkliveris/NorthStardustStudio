@@ -608,7 +608,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                         {askQty && first && unit && (
                                                             <NumberCell
                                                                 limits={NUMBER_LIMITS.rowCount}
-                                                                className="business-capability-people"
+                                                                className="business-capability-people business-capability-production-qty"
                                                                 aria-label={what + " " + nameOf(unit) + " Qty, up to " + unitCount(unit)}
                                                                 title={"Qty, up to " + unitCount(unit)}
                                                                 placeholder="1"
@@ -621,7 +621,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                                 }}
                                                             />
                                                         )}
-                                                        {askQty && !first && <span className="business-capability-row-spacer business-capability-row-spacer-units" aria-hidden="true" />}
+                                                        {askQty && !first && <span className="business-capability-row-spacer business-capability-row-spacer-units business-capability-row-spacer-qty" aria-hidden="true" />}
                                                         <OptionPicker
                                                             label={what + " production unit" + (first ? "" : " " + (position + 1))}
                                                             keepChoice
