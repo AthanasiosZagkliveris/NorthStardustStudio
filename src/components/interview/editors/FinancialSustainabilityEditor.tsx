@@ -3,7 +3,7 @@ import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../fr
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { costGroups } from "../../../framework/engine/financial/costShares.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
-import { floorOf, priceRange, raisedPrice } from "../../../framework/engine/financial/priceRange.ts";
+import { priceFloorOf, priceRange, raisedStream } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
@@ -198,10 +198,9 @@ export default function FinancialSustainabilityEditor({
             .map(stream => ({ stream, orphan: true }))
     ];
 
-    /** A stream's floor: the full cost of one sale, its fees taken on the floor itself (floorOf, P5), less the delivery charge its price counts (Questions 20 s12.5); null while its economics are not known. */
+    /** A stream's floor (priceFloorOf: the same floor the documents read). */
     function priceFloor(streamId: string): number | null {
-        const row = economics.rows.find(entry => entry.streamId === streamId);
-        return row && row.price !== null && row.sales > 0 ? floorOf(row) - row.delivery : null;
+        return priceFloorOf(economics.rows.find(entry => entry.streamId === streamId));
     }
 
     /** The costs the full cost of an Offering leaves out (P4, Questions 20 s12.5): its own and the shared ones with no amount yet, or in another currency. */
@@ -209,31 +208,12 @@ export default function FinancialSustainabilityEditor({
         return lines.filter(line => (!line.counted || line.amount === null) && (line.offeringIds.length === 0 || line.offeringIds.includes(offeringId))).length;
     }
 
-    /** A stream's price, or each of its price options, raised to its floor where typed under it; null where every price stands. */
-    function raisedStream(stream: RevenueStreamValue): Partial<RevenueStreamValue> | null {
-        const floor = priceFloor(stream.id);
-        const options = stream.options ?? [];
-        if (options.length > 0) {
-            const next = options.map(option => {
-                const raised = raisedPrice(option.price, floor);
-                return raised === null ? option : { ...option, price: raised };
-            });
-            if (next.every((option, at) => option === options[at])) {
-                return null;
-            }
-            const average = optionsAverage(next);
-            return { options: next, ...(average === null ? {} : { price: String(average) }) };
-        }
-        const raised = raisedPrice(stream.price, floor);
-        return raised === null ? null : { price: raised };
-    }
-
     // (A PRICE CHANGES WITH ITS COST (owner, 2026-12-15 11:02 UTC+2: "price cannot be lower that its cost, it should change automatically"): when a cost moves the
     // full cost over a price -- a hire, a dearer material --, the price rises to it, as it does when one is typed under it. Only where the running costs are
     // shared by delivery hours: shared by revenue, the full cost moves with the price itself, so it is raised only where typed.)
     const raises = disabled ? [] : shownStreams
         .filter(entry => !entry.orphan && economics.rows.find(row => row.streamId === entry.stream.id)?.sharedBy === "hours")
-        .map(entry => ({ id: entry.stream.id, known: page.streams.some(stream => stream.id === entry.stream.id), patch: raisedStream(entry.stream) }))
+        .map(entry => ({ id: entry.stream.id, known: page.streams.some(stream => stream.id === entry.stream.id), patch: raisedStream(entry.stream, priceFloor(entry.stream.id)) }))
         .filter(entry => entry.known && entry.patch !== null);
     const raisesKey = JSON.stringify(raises);
     useEffect(() => {
@@ -530,7 +510,7 @@ export default function FinancialSustainabilityEditor({
                             ...(floor !== null ? ["Never under its full cost, " + format(floor) + (options.length > 0 ? " each" : "") + ": a price typed under it is raised to it, and it rises when a cost does."] : [])
                         ],
                         options.length > 0,
-                        () => { const patch = raisedStream(stream); if (patch) changeStream(stream.id, patch); })}
+                        () => { const patch = raisedStream(stream, priceFloor(stream.id)); if (patch) changeStream(stream.id, patch); })}
                     {/* (PER FOLLOWS CHARGED, U1: only the units a price charged this way can be per; and FOLLOWS THE OFFERING (owner, 2026-12-16 17:12 UTC: "the revenue
                         stream cards requires already given information"): only those its terms and form leave, one a record.) */}
                     {listPicker("Per", what + " unit", unitsFor, unitsFor.includes(stream.unit) ? stream.unit : "",
@@ -568,7 +548,7 @@ export default function FinancialSustainabilityEditor({
                                                 value={option.price}
                                                 onChange={(event) => setOptions(options.map(entry => entry.id === option.id
                                                     ? { ...entry, price: limitedNumberText(event.target.value, option.price, NUMBER_LIMITS.cardMoney) } : entry))}
-                                                onBlur={() => { const patch = raisedStream(stream); if (patch) changeStream(stream.id, patch); }}
+                                                onBlur={() => { const patch = raisedStream(stream, priceFloor(stream.id)); if (patch) changeStream(stream.id, patch); }}
                                             />
                                             <PlanPercentCell
                                                 label={label + " share of the sales"}

@@ -4669,7 +4669,7 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "name": "Card fees – Shopify Payments",
-                  "description": "Card payments through Shopify Payments, online and in person: online 2% + 25p an order (about £6.45 on a £310 throw), in person with Shopify POS and Tap to Pay on the phone 1.7%, no card reader needed. The forecast takes the rates from the Channel Fee Table: 2% + 25p an order and a 0.5% allowance for chargebacks.",
+                  "description": "Card payments through Shopify Payments, online and in person: online 2% + 25p an order (about £6.50 on a £312.35 throw), in person with Shopify POS and Tap to Pay on the phone 1.7%, no card reader needed. The forecast takes the rates from the Channel Fee Table: 2% + 25p an order and a 0.5% allowance for chargebacks.",
                   "responsibleId": "founder-z2jgpf8v",
                   "cost": {
                     "price": "2",
@@ -5100,7 +5100,7 @@
                 "offeringId": "offering-nvfuu2km",
                 "model": "Product Sale",
                 "modelOther": "",
-                "price": "310",
+                "price": "312.35",
                 "unit": "Product",
                 "unitOther": "",
                 "frequency": "per-sale",
@@ -5119,7 +5119,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "The average throw before VAT, priced by the square metre: about £208 a m² before VAT, £250 with it, covering 8 hours of work, the yarn, the studio's running costs, the one-time costs over three years and the loan. With VAT: lap 80 × 125 cm (1.00 m²) £250, single 80 × 180 cm (1.44 m²) £360, full 130 × 180 cm (2.34 m²) £585; about 30%, 50% and 20% of the sales, an average throw 1.49 m², £310 before VAT. Handwoven UK throws sell at about £124 to £244 a m² (Bella Nunn, Rhian Wyman, Hem Handwoven)."
+                "description": "The average throw before VAT, priced by the square metre: about £208 a m² before VAT, £250 with it, covering 8 hours of work, the yarn, the studio's running costs, the one-time costs over three years and the loan. With VAT: lap 80 × 125 cm (1.00 m²) £250, single 80 × 180 cm (1.44 m²) £360, full 130 × 180 cm (2.34 m²) £585; about 30%, 50% and 20% of the sales, an average throw 1.49 m², £310 before VAT, raised to its full cost of £312.35 once the two looms made 5 throws a week. Handwoven UK throws sell at about £124 to £244 a m² (Bella Nunn, Rhian Wyman, Hem Handwoven)."
               },
               {
                 "id": "stream-2bibg9vb",

@@ -1,4 +1,5 @@
 /* Part of FinancialModel.ts's financial engine: an Offering's suggested price range (Questions 20 s12). */
+import { optionsAverage, type FinancialSustainabilityValue, type RevenueStreamValue } from "./revenueStored.ts";
 
 /** One Offering's sale as the price range reads it (offeringEconomics' row). */
 interface PricedRow {
@@ -92,4 +93,51 @@ export function raisedPrice(typed: string, floor: number | null): string | null 
         return null;
     }
     return (Math.ceil(floor * 100 - 1e-6) / 100).toFixed(2);
+}
+
+/** One Offering's sale as the raise reads it: offeringEconomics' row. */
+interface RaisedRow extends PricedRow {
+    streamId: string;
+    delivery: number;
+    sharedBy: "hours" | "revenue";
+}
+
+/** A stream's floor: the full cost of one sale, its fees taken on the floor itself (floorOf, P5), less the delivery charge its price counts (Questions 20 s12.5); null while its economics are not known. */
+export function priceFloorOf(row: RaisedRow | undefined): number | null {
+    return row && row.price !== null && row.sales > 0 ? floorOf(row) - row.delivery : null;
+}
+
+/** A stream's price, or each of its price options, raised to its floor where it stands under it; null where every price stands. */
+export function raisedStream(stream: RevenueStreamValue, floor: number | null): Partial<RevenueStreamValue> | null {
+    const options = stream.options ?? [];
+    if (options.length > 0) {
+        const next = options.map(option => {
+            const raised = raisedPrice(option.price, floor);
+            return raised === null ? option : { ...option, price: raised };
+        });
+        if (next.every((option, at) => option === options[at])) {
+            return null;
+        }
+        const average = optionsAverage(next);
+        return { options: next, ...(average === null ? {} : { price: String(average) }) };
+    }
+    const raised = raisedPrice(stream.price, floor);
+    return raised === null ? null : { price: raised };
+}
+
+/**
+ * A PRICE CHANGES WITH ITS COST (owner, 2026-12-15 11:02 UTC+2: "price cannot be lower that its cost, it should change automatically"): every stream whose
+ * running costs are shared by delivery hours, raised to its floor. The Revenue Streams page writes it; the documents read the page through it, so a price
+ * the page would raise is never printed under its cost (owner, 2026-12-13: "Values, and texts should be the same"). Shared by revenue, the full cost moves
+ * with the price itself, so it is raised only where typed.
+ */
+export function streamsRaisedToCost(page: FinancialSustainabilityValue, rows: readonly RaisedRow[]): { page: FinancialSustainabilityValue; raised: { id: string; patch: Partial<RevenueStreamValue> }[] } {
+    const raised = page.streams.flatMap(stream => {
+        const row = rows.find(entry => entry.streamId === stream.id);
+        const patch = row?.sharedBy === "hours" ? raisedStream(stream, priceFloorOf(row)) : null;
+        return patch ? [{ id: stream.id, patch }] : [];
+    });
+    return raised.length === 0
+        ? { page, raised }
+        : { page: { ...page, streams: page.streams.map(stream => ({ ...stream, ...(raised.find(entry => entry.id === stream.id)?.patch ?? {}) })) }, raised };
 }
