@@ -2580,7 +2580,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### longLists.test.ts (6)
 
 - **the Segment's long lists** (1)
-  - offers the marketplaces the Offerings' forms sell on, Other always
+  - offers every marketplace that sells in the country, whatever the Offerings' forms (owner, 2026-12-23: the Segment narrows the Offering), Other always
 - **the Profile's social media (C2)** (1)
   - puts LinkedIn first for a business Segment, TikTok and Instagram for customers under 25
 - **the Offering's How do they get it? (O29), O20 and O15 (the Offering cards plan, 2026-12-22)** (3)
@@ -2594,7 +2594,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **C1: the app stores** (3)
   - two Marketplace subchannels, each with a fee row
-  - offered on the Segment only for a phone or tablet app; the household income puts its store first
+  - a phone or tablet app is the app form; the Segment offers both stores whatever its Offerings (owner, 2026-12-23), the household income orders the two
   - the Competitors' Marketplace list is the Segment's, a saved one kept; Not On The High Street moves; an app store starts the App store row
 - **C2: where they download it names the Delivery channel** (3)
   - T1, a Wellington habit-tracker app: the app store the income points to, the other offered faded

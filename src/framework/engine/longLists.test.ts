@@ -12,13 +12,12 @@ const segmentQuestion = (id: string) => SEGMENT_QUESTIONS.find(entry => entry.id
 
 describe("the Segment's long lists", () => {
 
-    it("offers the marketplaces the Offerings' forms sell on, Other always", () => {
+    it("offers every marketplace that sells in the country, whatever the Offerings' forms (owner, 2026-12-23: the Segment narrows the Offering), Other always", () => {
         const offered = (forms: string[]) => ids(segmentOptions(segmentQuestion("marketplaces"), {}, { ...OPEN, forms }, false));
-        expect(offered(["physical"])).toEqual(["etsy", "amazon", "ebay", "noths", "folksy", "other"]);
-        expect(offered(["digital"])).toEqual(["etsy", "gumroad", "bandcamp", "leanpub", "steam", "cgtrader", "vimeo", "substack", "other"]);
-        expect(offered(["service"])).toEqual(["fiverr", "upwork", "treatwell", "airtasker", "madpaws", "mytutor", "other"]);
-        expect(offered(["classes"])).toEqual(["classbento", "mytutor", "other"]);
-        expect(offered([])).toHaveLength(20);
+        expect(offered(["physical"])).toEqual(offered([]));
+        expect(offered(["service"])).toEqual(offered([]));
+        expect(offered([])).toHaveLength(22);
+        expect(offered([])[offered([]).length - 1]).toBe("other");
     });
 
 });

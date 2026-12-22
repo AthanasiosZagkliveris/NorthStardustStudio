@@ -963,16 +963,16 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             return [...groups, ...offered.filter(option => option.id === "other")];
         }
         case "marketplaces": {
-            // (FILTERED BY THE OFFERINGS' FORMS (O1; owner, 2026-11-17): a maker's marketplaces, a digital file's, a service's; Other always; every one while no form is known.)
-            const fit = [...new Set((context.forms ?? []).flatMap(form => MARKETPLACES_OF_FORM[form] ?? []))];
-            // (And those that sell in the Organisation's country: providerOffered; owner, 2026-11-17 07:16.)
-            // (The app stores only for a phone or tablet app, also while another Offering has no Type yet; the one the household income points to first.)
-            const app = (id: string) => MARKETPLACES_OF_FORM.app.includes(id);
-            const offered = question.options.filter(option => keep(option, (fit.length === 0 ? !app(option.id) : option.id === "other" || fit.includes(option.id))
-                && providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)
+            // (FILTERED BY THE COUNTRY ONLY (owner, 2026-12-23 00:05 UTC+2: "The segment narrows the options of the offering, Not the opposite"): every marketplace that sells
+            // in the Organisation's country (providerOffered; owner, 2026-11-17 07:16), Other always; the Offerings' Types no longer filter it.)
+            const offered = question.options.filter(option => keep(option, providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)
                 && (!context.country || !MARKETPLACE_COUNTRIES[option.id] || MARKETPLACE_COUNTRIES[option.id].includes(context.country))));
-            const stores = appStoresByIncome((answers.income ?? [])[0]);
-            return [...offered.filter(option => stores.made.includes(option.id)), ...offered.filter(option => !stores.made.includes(option.id))];
+            // (The household income orders the two app stores between themselves: 4 or 5, Apple first; 1 or 2, Google Play first.)
+            const order = appStoresByIncome((answers.income ?? [])[0]).made;
+            const stores = offered.filter(option => MARKETPLACES_OF_FORM.app.includes(option.id));
+            const ordered = [...stores.filter(option => order.includes(option.id)), ...stores.filter(option => !order.includes(option.id))];
+            let next = 0;
+            return offered.map(option => MARKETPLACES_OF_FORM.app.includes(option.id) ? ordered[next++] : option);
         }
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)
