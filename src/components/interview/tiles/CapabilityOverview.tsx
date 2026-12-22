@@ -12,7 +12,7 @@ import FoldArrow from "../fields/FoldArrow.tsx";
 import MenuHead from "./MenuHead.tsx";
 import TileGrid from "./TileGrid.tsx";
 import ReportFrame from "./ReportFrame.tsx";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_STATUSES } from "../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_STATUSES, COST_FREQUENCY_COLUMN } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { OpenCardContext, plainTitle, tileName } from "./SectionTiles.tsx";
 import CardTile, { Dots, SYMBOLS, inwardOrigin, toneHue } from "./CardTile.tsx";
 import { BusinessTicks } from "../cards/BusinessCardFields.tsx";
@@ -154,7 +154,7 @@ export const TABLE_COLUMNS = [
     { id: "category", label: "Category" },
     { id: "group", label: "Group" },
     { id: "cost", label: "Cost" },
-    { id: "frequency", label: "Frequency" },
+    { id: "frequency", label: COST_FREQUENCY_COLUMN },
     { id: "nature", label: "Cost Nature" },
     { id: "behaviour", label: "Behaviour" },
     { id: "status", label: "Status" },
@@ -486,9 +486,9 @@ export default function CapabilityOverview({ rows, format = String, currency = "
                         />
                     </label>
                     <label>
-                        Frequency
+                        {COST_FREQUENCY_COLUMN}
                         <FunnelPicker
-                            label="Frequency"
+                            label={COST_FREQUENCY_COLUMN}
                             options={[...BUSINESS_COST_FREQUENCIES.map(entry => ({ id: entry.id as string, label: entry.label as string })), { id: "other", label: "Other" }].filter(option => option.id === filter.frequency || reaches({ frequency: option.id }))}
                             value={filter.frequency}
                             onChange={(frequency) => patch({ frequency })}

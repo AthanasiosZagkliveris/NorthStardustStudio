@@ -75,7 +75,7 @@ describe("the cost row of a card", () => {
         openBox("Equipment");
         openBox("Devices & Tools");
         openCard("Loom");
-        fireEvent.click(screen.getByLabelText(/Resource 1 payment frequency: /));
+        fireEvent.click(screen.getByLabelText(/Resource 1 (payment frequency|charged): /));
         expect(options()).toContain("Every two years");
         // (The saved answer is never moved to another frequency.)
         expect(JSON.stringify(saved ?? "")).not.toMatch(/"frequency":"(annually|per-unit)"/);
@@ -88,7 +88,7 @@ describe("the cost row of a card", () => {
         openBox("Equipment");
         openBox("Devices & Tools");
         openCard("Loom");
-        fireEvent.click(screen.getByLabelText(/Resource 1 payment frequency: /));
+        fireEvent.click(screen.getByLabelText(/Resource 1 (payment frequency|charged): /));
         // (Per unit is one option for each unit of the group; the plain "Per unit" is not among them where the group has its own.)
         expect(options()).toEqual(["Annually", "Per item", "Per set"]);
     });
@@ -98,14 +98,14 @@ describe("the cost row of a card", () => {
         render(<Harness initial={{ ...value, resources: { utilities: [{ id: "premises-utilities", name: "", slots: [card("Power")] }] } }} />);
         openTile("Utilities");
         openCard("Power");
-        expect(screen.queryByLabelText(/payment frequency/)).toBeNull();
+        expect(screen.queryByLabelText(/payment frequency| charged/)).toBeNull();
         expect([...document.querySelectorAll(".business-capability-static-value")].map(node => node.textContent)).toContain("Monthly");
         cleanup();
         render(<Harness initial={{ ...value, resources: { workspace: [{ id: "premises", name: "", slots: [card("Studio", { status: "buy" })] }] } }} />);
         openTile("Workspace");
         openCard("Studio");
         expect(screen.getByLabelText("Resource 1 price")).toBeTruthy();
-        expect(screen.queryByLabelText(/payment frequency/)).toBeNull();
+        expect(screen.queryByLabelText(/payment frequency| charged/)).toBeNull();
         expect(screen.queryByText("One-time")).toBeNull();
     });
 
@@ -119,12 +119,12 @@ describe("the cost row of a card", () => {
         openTile("Workstation");
         openCard("Desk");
         expect(screen.queryByLabelText(/Resource 1 unit: /)).toBeNull();
-        fireEvent.click(screen.getByLabelText(/Resource 1 payment frequency: /));
+        fireEvent.click(screen.getByLabelText(/Resource 1 (payment frequency|charged): /));
         expect(options()).toContain("Per item");
         expect(options()).toContain("Per set");
         fireEvent.click(screen.getByRole("option", { name: "Per set" }));
         expect(latest!.resources.workstation[0].slots[0].cost).toMatchObject({ frequency: "per-unit", unit: "set" });
-        expect(screen.getByLabelText(/Resource 1 payment frequency: /).getAttribute("aria-label")).toMatch(/Per set$/);
+        expect(screen.getByLabelText(/Resource 1 (payment frequency|charged): /).getAttribute("aria-label")).toMatch(/Per set$/);
     });
 
     it("one unit besides \"unit\" is text", () => {
@@ -148,7 +148,7 @@ describe("the cost row of a card", () => {
         openCard("Diesel");
         fireEvent.change(screen.getByLabelText("Resource 1 quantity"), { target: { value: "2.5" } });
         expect(latest!.resources.vehicles[0].slots[0].quantity).toBe("2.5");
-        fireEvent.click(screen.getByLabelText(/Resource 1 payment frequency: /));
+        fireEvent.click(screen.getByLabelText(/Resource 1 (payment frequency|charged): /));
         fireEvent.click(screen.getByRole("option", { name: "Per km" }));
         fireEvent.change(screen.getByLabelText("Resource 1 quantity"), { target: { value: "3.5" } });
         expect(latest!.resources.vehicles[0].slots[0].quantity).toBe("35");

@@ -178,7 +178,7 @@ export const SPECS_AND_LIMITATIONS: readonly HandbookPart[] = [
                 "Expected Sales count every sale as kept: the goods customers send back are not taken off the revenue.",
                 "No refund is paid back in a later month, and the stock that comes back is not counted again.",
                 "Handling a return, such as the postage back, checking and repacking, is not costed for you.",
-                "To allow for returns, add a cost card for refunds with the Frequency % of Rev, at the share you expect back.",
+                "To allow for returns, add a cost card for refunds charged at % of Rev, at the share you expect back.",
                 "This matters most to online shops sending clothing, footwear and other goods by post. Services, digital products and anything bought in person are hardly affected."
             ] }
         ]

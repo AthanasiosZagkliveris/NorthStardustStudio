@@ -381,7 +381,7 @@ describe("BusinessCapabilityEditor Frequency and Responsibility side labels", ()
         expect(sideLabels()).toEqual(["Start date", "End date", "Group", "Responsible", "Hours a month they can give"]);
         // The partner's Frequency keeps its label above the dropdown, on the Price's row (the dropdown hugs its longest option too).
         const partnerFrequency = [...document.querySelectorAll('.floating-card-host .business-foundation-field')]
-            .find(field => field.querySelector(":scope > .field-label")?.textContent?.startsWith("Frequency"))!;
+            .find(field => field.querySelector(":scope > .field-label")?.textContent?.match(/^(Frequency|Charged)/))!;
         expect(partnerFrequency.classList.contains("business-field-side")).toBe(false);
         expectLabelThenHuggingDropdown();
     });

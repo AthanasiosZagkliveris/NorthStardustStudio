@@ -713,7 +713,7 @@ describe("a list of cards as closed square boxes", () => {
         const box = topDialog().querySelector(".card-tile") as HTMLElement;
         expect(box.getAttribute("data-opens")).toBe("");
         // (An incomplete card says what it lacks after its name.)
-        expect(box.getAttribute("title")).toMatch(/^Card 1. Missing: Price, Payment Frequency/);
+        expect(box.getAttribute("title")).toMatch(/^Card 1. Missing: Price, Charged/);
         expect(box.classList.contains("section-tile")).toBe(true);
         // Its lines: the dates and the cost only (owner, 2026-12-17: "Just keep the date and the costs"); no price yet, so the dates alone.
         expect([...box.querySelectorAll(".section-tile-list > li")].map(item => item.textContent).slice(1)).toEqual([]);
@@ -810,6 +810,7 @@ describe("a Workspace is one tidy resource card", () => {
         expect(labels()).toEqual(expect.arrayContaining(["Price", "Commercial property tax", "Service charge"]));
         expect(labels()).not.toContain("Deposit");
         expect(labels()).not.toContain("Frequency");
+        expect(labels()).not.toContain("Charged");
         fireEvent.click(within(card).getByRole("checkbox", { name: "Commercial property tax" }));
         expect(within(card).getByLabelText("Resource 1 commercial property tax")).toBeTruthy();
     });

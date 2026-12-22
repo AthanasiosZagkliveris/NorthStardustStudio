@@ -331,7 +331,7 @@ describe("the table mode: surface, columns, sizes", () => {
         render(<Harness initial={{ ...base, resources: { equipment: [{ id: "devices-tools", name: "", slots: [priced] }] } }} />);
         const table = openTable();
         // (No card is linked: no Linked column, and none to choose; owner, 2026-11-14 13:54.)
-        expect(heads(table)).toEqual(["Name", "Type", "Section", "Category", "Group", "Cost", "Frequency", "Cost Nature", "Behaviour", "Status"]);
+        expect(heads(table)).toEqual(["Name", "Type", "Section", "Category", "Group", "Cost", "Frequency / Charged", "Cost Nature", "Behaviour", "Status"]);
         fireEvent.click(screen.getByRole("button", { name: /Sort all tiles/i }));
         const menu = document.querySelector<HTMLElement>(".strategy-sort-menu-wide")!;
         fireEvent.click(within(menu).getByRole("button", { name: "Unfold Columns" }));

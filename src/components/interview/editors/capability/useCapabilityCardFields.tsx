@@ -18,7 +18,7 @@ import NumberCell from "../../../controls/NumberCell.tsx";
 import HoursCell from "../../../controls/HoursCell.tsx";
 import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useState } from "react";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, costFrequencyLabel, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, businessUnitIsMeasured, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -136,6 +136,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
             ? perUnitLabel(cost.unit)
             : BUSINESS_COST_FREQUENCIES.find(entry => entry.id === cost.frequency)?.label ?? "");
         const unitControl = null;
+        // (The row's label says what it holds: "Frequency" for a time, "Charged" for per unit, per project or a rate; costOptions.ts.)
+        const frequencyLabel = costFrequencyLabel(soleChoice ? soleChoice.frequency : cost.frequency, offered);
 
         const count = resourceUnitCount(quantity, cost.frequency, purchase);
         const unitPrice = parseAmount(cost.price) ?? NaN;
@@ -177,13 +179,13 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     </> }]} />
 
                     {!(soleFrequency && soleFrequency.id === "one-time") && (
-                        <CardBody parts={[{ field: "Frequency", className: "business-capability-cost-frequency", by: "business", control: <>
+                        <CardBody parts={[{ field: frequencyLabel, className: "business-capability-cost-frequency", by: "business", control: <>
                             {(() => {
                                 const picker = soleFrequency
                                     ? <span className="business-capability-static-value" title={soleFrequency.label}>{soleFrequency.label}</span>
                                     : (
                                         <OptionPicker
-                                            label={what + " payment frequency"}
+                                            label={what + (frequencyLabel === "Charged" ? " charged" : " payment frequency")}
                                             placeholder="Select"
                                             options={frequencyChoices.map(choice => choice.label)}
                                             disabled={disabled}

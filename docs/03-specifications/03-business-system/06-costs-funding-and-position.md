@@ -20,7 +20,7 @@ Status: **specification**, written 2026-09-27. The requirement as written (secti
 - [5. Cost Analysis](#5-cost-analysis)
 - [5.1 Cost Group](#51-cost-group)
 - [5.2 Cost Behaviour](#52-cost-behaviour)
-- [5.3 Payment Frequency / Timing](#53-payment-frequency--timing)
+- [5.3 Frequency and Charged](#53-frequency-and-charged)
 - [6. Cost Record](#6-cost-record)
 - [7. Section 2 — Funding Need](#7-section-2--funding-need)
 - [7.1 Funding Need Categories](#71-funding-need-categories)
@@ -235,20 +235,22 @@ Where possible, semi-variable costs should be separated into their fixed and var
 
 This classification supports the later Break-Even model.
 
-### 5.3 Payment Frequency / Timing
+### 5.3 Frequency and Charged
 
-Possible values:
+How a cost is paid, chosen on its card's cost row (`BUSINESS_COST_FREQUENCIES`, saved as `frequency`). The choices:
 
 - One-time
 - Monthly
 - Quarterly
 - Annually
+- Every two years
+- Per unit, one choice per unit of the group (Per hour, Per kg, Per parcel)
 - Per project
-- Per unit
-- Usage-based
-- Other
+- % of Rev
 
-Do not confuse Cost Group with Payment Frequency.
+**The label names what the list holds** (owner, 2026-12-21 23:35 UTC+2: "Whatever does not express any time (one time, period, etc) name it as Charged"). A cost row holding a time (One-time, Monthly, Quarterly, Annually, Every two years) is labelled **Frequency**; one holding a choice that is no time (Per unit, Per project, % of Rev) is labelled **Charged**, the word the Revenue Stream card uses for the same kind of list (`costFrequencyLabel`); the label follows the choice as it changes. A row with nothing chosen yet reads Frequency where every choice offered is a time, else Charged, and the missing-detail tooltip names it the same way. A table that holds the costs of every card, times and the rest (the Costs table's column and filter, the Plan's and the export's cost tables), reads **Frequency / Charged** (`COST_FREQUENCY_COLUMN`); Settings' Assets table holds bought items, priced per unit, so it reads **Charged**. A Legal Entity expense (One time, Monthly, Annually, Every two years) and a founder's salary period (Weekly, Monthly, Annually) are times alone and keep **Frequency**, as an Activity's Frequency does.
+
+Do not confuse Cost Group with Frequency or Charged.
 
 ---
 
@@ -262,7 +264,7 @@ A cost record should contain, where applicable:
 | Source | Identify where the cost originates |
 | Cost Group | Establishment / Operating / Offering / Other |
 | Amount | Cost value |
-| Frequency | When/how often it is paid |
+| Frequency or Charged | How often it is paid, or per what (5.3) |
 | Cost Behaviour | Fixed / Variable / Semi-variable |
 | Offering | Relevant Offering, if applicable |
 | Description | Optional additional information |
@@ -843,7 +845,7 @@ A Per project card with a Start date or a ticked payment plan is a dated payment
 ### 30.6 Dates, rates and floors
 
 - **Dates place the cost.** A card's Start date puts a one-time cost in its month, starts a recurring one (monthly, quarterly, annually) in that month, and its End date stops it; a Per project card with a Start date or a plan is one dated payment.
-- **A rate is shown as a rate**: a Percentage cost (a payment fee, a royalty, a commission) reads "4%" under "Amount" and "% of Rev" under Frequency, never as money.
+- **A rate is shown as a rate**: a Percentage cost (a payment fee, a royalty, a commission) reads "4%" under "Amount" and "% of Rev" under Charged, never as money.
 - **Rate and floor extras**: Customs duty and Other duties add a line of the goods' own kind (price times the rate); a person's Commission is a calculated line of the revenue it follows; a Minimum order makes a month's purchases at least that many units, the excess carried as stock.
 - **The examples** (Lumen & Loom, Quillfield) are in the current structure: every card in its category and group, dated, linked to its Offerings, with their suppliers, activities, Opening Date and Settings.
 
