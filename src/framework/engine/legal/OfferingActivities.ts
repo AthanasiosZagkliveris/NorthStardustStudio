@@ -170,6 +170,32 @@ const DIGITAL_STARTS: readonly CodeStart[] = [
     { sic: ["5829"], naics: ["5132"], anzsic: ["5420"], answers: ["software"] }
 ];
 
+/**
+ * A Physical product's kind and its Which? (the plan "Physical product: Function questions", owner's go 2026-12-22 12:25 UTC): `kind:which`, or the kind alone. The
+ * makers' codes, then the shops' and wholesalers' of one kind; a general shop or a code of other making (47.91, 32.99) starts nothing.
+ */
+const PHYSICAL_STARTS: readonly CodeStart[] = [
+    { sic: ["131", "132", "4751"], naics: ["3131", "3132", "459130"], anzsic: ["131"], answers: ["craft:yarn"] },
+    { sic: ["1392"], naics: ["31412"], anzsic: ["1333", "4214"], answers: ["home:soft"] },
+    { sic: ["14", "4771"], naics: ["315", "458110"], anzsic: ["1351", "4251"], answers: ["clothing:clothes"] },
+    { sic: ["152", "4772"], naics: ["3162", "458210"], anzsic: ["1352", "4252"], answers: ["clothing:shoes"] },
+    { sic: ["1512"], answers: ["clothing:bags"] },
+    { sic: ["2041"], naics: ["325611"], answers: ["beauty:soap"] },
+    { sic: ["2042", "4775"], naics: ["32562", "456120"], anzsic: ["1852"], answers: ["beauty"] },
+    { sic: ["2341"], naics: ["327110"], answers: ["home:tableware"] },
+    { sic: ["274"], naics: ["33513"], answers: ["home:lighting"] },
+    { sic: ["31", "4759"], naics: ["337", "449110"], anzsic: ["251", "4211"], answers: ["home:furniture"] },
+    { sic: ["3212", "3213", "4777"], naics: ["339910", "458310"], anzsic: ["2591", "4253"], answers: ["jewellery"] },
+    { sic: ["3230", "4764"], naics: ["339920", "459110"], anzsic: ["4241"], answers: ["sport"] },
+    { sic: ["3240", "4765"], naics: ["339930", "459120"], anzsic: ["4243"], answers: ["toys"] },
+    // (Australia's 2592 holds toys and sporting goods alike: both, in the table's order.)
+    { anzsic: ["2592"], answers: ["toys", "sport"] },
+    { sic: ["5811", "4761"], naics: ["513130", "459210"], anzsic: ["5413", "4244"], answers: ["art:books"] },
+    { sic: ["1723", "4762"], naics: ["322230", "459410"], answers: ["art:cards"] },
+    { sic: ["26", "474"], naics: ["334", "449210"], anzsic: ["242", "4221"], answers: ["electronics"] },
+    { naics: ["459910"], answers: ["pets"] }
+];
+
 /** A Service's end result and where it is given in person (section 14): `end`, or `end:theirs` / `end:yours` for Where? first. */
 const SERVICE_STARTS: readonly CodeStart[] = [
     { sic: ["741"], naics: ["541430"], anzsic: ["6924"], answers: ["work"] },
@@ -226,5 +252,7 @@ function codeOrder(table: readonly CodeStart[], country: string, codes: readonly
 export const roleFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(ROLE_STARTS, country, codes);
 /** A Digital product's kind and Which? the codes start, as `kind:which` or `kind`. */
 export const digitalFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(DIGITAL_STARTS, country, codes);
+/** A Physical product's kind and Which? the codes start, as `kind:which` or `kind`. */
+export const physicalFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(PHYSICAL_STARTS, country, codes);
 /** A Service's end result the codes start, with Where? first as `end:theirs` or `end:yours`. */
 export const serviceFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(SERVICE_STARTS, country, codes);

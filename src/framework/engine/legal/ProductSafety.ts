@@ -9,7 +9,7 @@ import { schemeKeyOf } from "../ActivityClassification.ts";
     document, "Toys, electrical, cosmetics and protective equipment: what the law requires", and the plan's section 10.1).
 */
 
-type SafetyKind = "toys" | "children" | "electrical" | "cosmetics" | "protective" | "textiles" | "furniture" | "chemicals" | "food-contact" | "jewellery";
+export type SafetyKind = "toys" | "children" | "electrical" | "cosmetics" | "protective" | "textiles" | "furniture" | "chemicals" | "food-contact" | "jewellery";
 
 /** The ten kinds, in the order every list gives them. */
 export const SAFETY_KINDS: readonly SafetyKind[] = ["toys", "children", "electrical", "cosmetics", "protective", "textiles", "furniture", "chemicals", "food-contact", "jewellery"];

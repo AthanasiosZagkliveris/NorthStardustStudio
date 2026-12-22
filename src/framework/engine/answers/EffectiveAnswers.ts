@@ -137,7 +137,11 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
         }
         return out;
     };
-    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    // (Children in the Segment, for a Physical product's kind and Is it made for children?: the user's age, a parent or family buyer, customers who are minors.)
+    const userAge = settled["u-age"]?.[0] ?? "";
+    const parent = (context.relations ?? []).some(id => ["rel:parent", "rel:caregiver", "rel:family"].includes(id));
+    const children = userAge === "baby" ? "baby" as const : ["child", "teen"].includes(userAge) || parent ? "child" as const : (settled.age ?? []).includes("minor") ? "minor" as const : undefined;
+    return { ...(children ? { children } : {}), reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */

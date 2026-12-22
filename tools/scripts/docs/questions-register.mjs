@@ -195,9 +195,10 @@ const COMPETITOR_RETIRED = [
 
 /** The Offering (Questions 16): saved id -> [code, asked when, starts]. */
 const OFFERING_CODES = {
-    o31: ["O31", "a Digital product", "from the activity code (section 14 of the plan \"Offering cards\")"],
-    o32: ["O32", "a Digital product, once O31 is chosen", "from the activity code where it names one"],
+    o31: ["O31", "a Digital or Physical product", "from the activity code (section 14 of the plan \"Offering cards\"; a Physical product's from Questions 16, O31 and O32), ordered by the Segment"],
+    o32: ["O32", "a Digital or Physical product, once O31 is chosen", "from the activity code where it names one"],
     o33: ["O33", "a Digital product, once O31 is chosen"],
+    o36: ["O36", "a Physical product whose Which? may be made for children (Questions 16, O36)", "Yes where the Segment's people are babies or children (minors in GB and Ireland); else No"],
     o34: ["O34", "a Service", "from the activity code (section 14 of the plan)"],
     o4: ["O4", "always", "from the Segment's Differentiation (K14), then the buyer's outcome saved on Positioning before 2026-11-08, through the value crosswalk (up to three)"],
     o8: ["O8", "a Profile of the Segment ticked a worry in E3 other than Support"],

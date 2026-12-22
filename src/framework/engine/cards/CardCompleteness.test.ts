@@ -132,8 +132,8 @@ describe("a card's tile", () => {
         expect(profileFaceLines(homes.profiles[0], homes, undefined)).toEqual(["36 years old", "Professional", "Expression"]);
     });
 
-    it("says an Offering's Type, what it is and what one sale is (the Offering cards plan, 2026-12-22)", () => {
-        expect(offeringFaceLines(homes.offerings[0], homes, undefined)).toEqual(["Physical product", "A single item"]);
+    it("says an Offering's Type, what it is (started from the activity code) and what one sale is (the Offering cards plan, 2026-12-22)", () => {
+        expect(offeringFaceLines(homes.offerings[0], homes, undefined)).toEqual(["Physical product", "Cushions, throws & bedding", "A single item"]);
     });
 
     it("says a Competitor's Type, reach and size, leaving out what is not answered", () => {

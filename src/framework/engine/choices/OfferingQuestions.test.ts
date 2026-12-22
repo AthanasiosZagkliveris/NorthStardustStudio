@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { asBusinessFoundationValue } from "../answers/AnswerBusinessFoundation";
 import { OUTCOME_IDS } from "../PositioningIds";
-import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, draftOffered, highestRated, offeringAsks, offeringFormOf, offeringInfo, offeringInSessions, offeringKept, offeringOptions, offeringShown, offeringWho, valueMismatch, valuePropositionDraft, valuePropositionOpenItems } from "./OfferingQuestions";
+import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, draftOffered, highestRated, offeringAsks, offeringFormOf, offeringInfo, offeringInSessions, offeringKept, offeringOptions, offeringShown, offeringWho, valueMismatch, valuePropositionDraft, valuePropositionOpenItems, physicalSafetyKinds } from "./OfferingQuestions";
 import { offeringTypeRead } from "../businessFoundation/offeringTypes";
 
 const segment = asBusinessFoundationValue({
@@ -19,8 +19,11 @@ describe("the Offering's questions (Questions 16; owner, 2026-11-07)", () => {
     it("asks each Type its own questions, and O8 only when a Profile has worries (the Offering cards plan, 2026-12-22)", () => {
         const asked = (type: string, answers: Record<string, string[]> = {}) => OFFERING_QUESTIONS.map(question => question.id).filter(id => offeringAsks(id, { type, worries: ["the-price-or-their-budget"] }, answers));
         // (Made before the order and sent by you, in one country, a Physical product is theirs at once and paid before: both kept, not asked.)
-        expect(asked("Physical product")).toEqual(["o8", "o4", "o25", "o26", "o27", "o28", "o29"]);
-        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o8", "o4", "o25", "o26", "o27", "o28", "o29", "o30", "o15"]);
+        expect(asked("Physical product")).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29"]);
+        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29", "o30", "o15"]);
+        // (Which? once the kind is chosen; Is it made for children? where the Which? leaves it open: Questions 16, O31, O32 and O36.)
+        expect(asked("Physical product", { o31: ["home"], o32: ["soft"] }).slice(0, 3)).toEqual(["o31", "o32", "o36"]);
+        expect(asked("Physical product", { o31: ["toys"], o32: ["toys"] }).slice(0, 3)).toEqual(["o31", "o32", "o8"]);
         expect(asked("Digital product")).toEqual(["o31", "o8", "o4", "o25", "o28", "o29", "o30"]);
         // (Which? and where it is used once its kind is chosen; a Digital product is theirs at once: How long is kept.)
         expect(asked("Digital product", { o31: ["software"] })).toEqual(["o31", "o32", "o33", "o8", "o4", "o25", "o28", "o29", "o30"]);
@@ -96,7 +99,7 @@ describe("the Value Proposition's draft and open items (Questions 15)", () => {
 describe("the Offering's boxes (the Offering cards plan, 2026-12-22)", () => {
     it("asks what it is in Function, O8 then O4 in Customer Benefit, what one sale is and who makes it in Content & Scope, and how they buy, get it and pay in Purchase & Delivery", () => {
         expect(OFFERING_BOX_QUESTIONS).toEqual({
-            function: ["o31", "o32", "o33", "o34"],
+            function: ["o31", "o32", "o36", "o33", "o34"],
             benefit: ["o8", "o4"],
             scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
             delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o30", "o15"]
@@ -235,3 +238,45 @@ describe("the Offering's words (kept from the review of 2026-11-08)", () => {
     });
 
 });
+
+describe("a Physical product's kind, Which? and Is it made for children? (Questions 16, O31, O32 and O36)", () => {
+    const physical = { type: "Physical product", country: "GB" };
+    it("lists ten kinds and each kind's Which?, and asks O36 only where the Which? leaves it open", () => {
+        expect(offeringOptions("o31", physical).map(option => option.id)).toEqual(["clothing", "jewellery", "home", "art", "toys", "beauty", "craft", "electronics", "sport", "pets"]);
+        expect(offeringOptions("o32", physical, { o31: ["home"] }).map(option => option.label)).toEqual(["Furniture", "Cushions, throws & bedding", "Kitchen & tableware",
+            "Candles & home fragrance", "Lamps & lighting", "Decor & ornaments"]);
+        expect(offeringAsks("o36", physical, { o31: ["home"], o32: ["soft"] })).toBe(true);
+        expect(offeringAsks("o36", physical, { o31: ["toys"], o32: ["toys"] })).toBe(false);
+        expect(offeringAsks("o36", physical, { o31: ["beauty"], o32: ["soap"] })).toBe(false);
+    });
+    it("starts the kind and Which? from the activity code, and O36 from the Segment's children", () => {
+        const shown = offeringShown({}, { ...physical, activityCodes: ["13921"] });
+        expect([shown.o31, shown.o32, shown.o36]).toEqual([["home"], ["soft"], ["no"]]);
+        expect(offeringShown({}, { ...physical, activityCodes: ["32120"] }).o31).toEqual(["jewellery"]);
+        // (A general online shop starts nothing.)
+        expect(offeringShown({}, { ...physical, activityCodes: ["47910"] }).o31).toBeUndefined();
+        expect(offeringShown({ o31: ["clothing"], o32: ["clothes"] }, { ...physical, children: "child" }).o36).toEqual(["yes"]);
+        // (Minors, 13 to 17: under 14 in GB and Ireland only.)
+        expect(offeringShown({ o31: ["clothing"], o32: ["clothes"] }, { ...physical, children: "minor" }).o36).toEqual(["yes"]);
+        expect(offeringShown({ o31: ["clothing"], o32: ["clothes"] }, { ...physical, country: "US", children: "minor" }).o36).toEqual(["no"]);
+        expect(offeringOptions("o31", { ...physical, children: "baby" })[0].id).toBe("toys");
+        expect(offeringOptions("o32", { ...physical, children: "baby" }, { o31: ["toys"] })[0].id).toBe("baby");
+        expect(offeringOptions("o32", { ...physical, frame: "business", workenv: "onsite" }, { o31: ["sport"] })[0].id).toBe("safety");
+    });
+    it("orders the later options by the Which?", () => {
+        expect(offeringShown({ o31: ["craft"], o32: ["yarn"] }, physical).o25).toEqual(["amount"]);
+        expect(offeringOptions("o25m", physical, { o31: ["craft"], o32: ["yarn"] }).map(option => option.id).slice(0, 2)).toEqual(["length", "weight"]);
+        expect(offeringShown({ o31: ["craft"], o32: ["kits"] }, physical).o25).toEqual(["pack"]);
+        expect(offeringShown({ o31: ["home"], o32: ["furniture"], o26: ["make"] }, physical).o27).toEqual(["after"]);
+        expect(offeringOptions("o20", physical, { o31: ["jewellery"], o32: ["precious"] })[0].id).toBe("postal");
+    });
+    it("gives each Which?'s safety kinds, the children's with O36, and soap in the US under the general rules", () => {
+        expect(physicalSafetyKinds("GB", { o31: ["home"], o32: ["soft"], o36: ["no"] }).kinds).toEqual(["textiles", "furniture"]);
+        expect(physicalSafetyKinds("GB", { o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).kinds).toEqual(["textiles", "children"]);
+        expect(physicalSafetyKinds("GB", { o31: ["beauty"], o32: ["soap"] }).kinds).toEqual(["cosmetics"]);
+        expect(physicalSafetyKinds("US", { o31: ["beauty"], o32: ["soap"] }).kinds).toEqual([]);
+        expect(physicalSafetyKinds("GB", { o31: ["pets"], o32: ["collars"] })).toEqual({ kinds: [], named: true, precious: false, liability: false });
+        expect(physicalSafetyKinds("GB", { o31: ["toys"], o32: ["baby"] }).liability).toBe(true);
+    });
+});
+
