@@ -431,6 +431,19 @@ button.taskbook-timeline-cell{ cursor:pointer; }
 
 }
 
+/* (The Plan's sections and Leave: the rule stands ABOVE each head, between the parts, not under it, so an open section's last row and the next head are
+   divided (owner, 2026-12-22: "The dividing line should have been above the leave, now it is bolow").) */
+.taskbook .taskbook-planner .taskbook-group > .fold-head,
+.taskbook .taskbook-planner .taskbook-group > .taskbook-section-head > .fold-head{
+
+    border-top:1px solid var(--line-rule);
+    border-bottom:0;
+
+}
+
+/* (The Opening Hours stand first, under the tabs' line: no line of their own; the Daily head's line divides them from the sections.) */
+.taskbook .taskbook-opening-hours > .fold-head{ border-bottom:0; }
+
 .taskbook .taskbook-activity > .text-link{
 
     align-self:flex-start;

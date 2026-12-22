@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
 import FoldHead from "../controls/FoldHead.tsx";
+import Line from "../interview/tiles/Line.tsx";
 import { responsibleIsOff } from "../../framework/engine/capability/responsibilities.ts";
 import HoursCell from "../controls/HoursCell.tsx";
 import NumberCell from "../controls/NumberCell.tsx";
@@ -288,8 +289,10 @@ function withHrs(name: string, hours: number): string {
  * a period booked with the period cell, then each of its days with its work, every section's, a line a person; pressing one opens its Total Hrs, Start and
  * Move to, kept as a change of that date only. Total Hrs 0 removes it; more than it had adds Hrs (costed, section 7).
  */
-function PeriodChanges({ from, to, blocks, people, changes, onChanges }: {
+function PeriodChanges({ from, to, own, blocks, people, changes, onChanges }: {
     from: string;
+    /** The section's own one-offs: set in their own rows above, so not listed again under their day (review, 2026-12-22: "The set up is very weird"). */
+    own: ReadonlySet<string>;
     to: string;
     blocks: readonly (PlanBlock & { name: string })[];
     people: readonly PlannerPerson[];
@@ -301,23 +304,25 @@ function PeriodChanges({ from, to, blocks, people, changes, onChanges }: {
     return (
         <div className="taskbook-changes taskbook-date-changes">
             {days.map(date => (
-                <DateChanges key={date} date={date} titled blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
+                <DateChanges key={date} date={date} titled own={own} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
             ))}
         </div>
     );
 }
 
 /** One day of the period: its work, a line a person (above). */
-function DateChanges({ date, titled, blocks, people, changes, onChanges }: {
+function DateChanges({ date, titled, own, blocks, people, changes, onChanges }: {
     date: string;
     titled: boolean;
+    own: ReadonlySet<string>;
     blocks: readonly (PlanBlock & { name: string })[];
     people: readonly PlannerPerson[];
     changes: readonly TaskbookChange[];
     onChanges: (next: TaskbookChange[]) => void;
 }) {
     const [open, setOpen] = useState("");
-    const day = blocks.filter(block => block.date === date && !block.isBreak);
+    const all = blocks.filter(block => block.date === date && !block.isBreak);
+    const day = all.filter(block => !own.has(block.activityId));
     const keys = [...new Set(day.map(block => block.activityId + "|" + block.personId))];
     const put = (activityId: string, personId: string, patch: Partial<TaskbookChange>, basis: number) => {
         const found = changes.find(change => change.section === "events" && change.date === date && change.activityId === activityId && change.personId === personId);
@@ -328,7 +333,7 @@ function DateChanges({ date, titled, blocks, people, changes, onChanges }: {
     return (
         <div className="taskbook-date-day" data-date={date}>
             {titled && keys.length > 0 && <p className="taskbook-person-name">{dayWords(date)}</p>}
-            {date && !keys.length && <p className="business-capability-total">No work on {dayWords(date)}.</p>}
+            {date && !all.length && <p className="business-capability-total">No work on {dayWords(date)}.</p>}
             {keys.map(key => {
                 const [activityId, personId] = key.split("|");
                 const own = day.filter(block => block.activityId === activityId && block.personId === personId);
@@ -541,8 +546,10 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         );
                                     })}
                                     {section.id === "weekly" && sessions}
+                                    {/* (A line between the section's one-offs and the chosen days' other work: two parts, Layout rules s11.) */}
+                                    {section.id === "events" && own.length > 0 && <Line className="taskbook-part-rule" />}
                                     {section.id === "events" ? (
-                                        <PeriodChanges from={period.from} to={period.to} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
+                                        <PeriodChanges from={period.from} to={period.to} own={new Set(own.map(activity => activity.id))} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
                                     ) : section.id !== "daily" && (
                                         <ChangeRows section={section.id} targets={targets} changes={changes} openingHours={openingHours} stale={stale} onChanges={onChanges} />
                                     )}
