@@ -124,6 +124,7 @@ const ACCEPTED_DOMAINS = [
     "cro.ie",             // Companies Registration Office, Ireland (Questions 10)
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
     "irishstatutebook.ie", // Irish Statute Book, the Office of the Attorney General's official text of Irish Acts (the Hallmarking Act 1981; Questions 10, section 9)
+    "dataprotection.ie",  // Ireland's Data Protection Commission (children online, Questions 10 s10)
     "ico.org.uk",         // Information Commissioner's Office, the UK data protection regulator (Questions 10)
     "floridarevenue.com", // Florida Department of Revenue, the state's tax authority (UsStates.ts; Questions 10)
     // The Canadian provinces' and territories' own governments (their minimum wages, LegalFigures.ts; Research 25):

@@ -6,6 +6,8 @@ import { usStateOf } from "./UsStates.ts";
 import { COMPANY_FORM, musicFromCode, personalDataFromCode, professionFromCode } from "./LegalFacts.ts";
 import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_SAID, SAFETY_SOURCES, safetyRoleText, safetyRule } from "./ProductSafety.ts";
 import { organisationSafety } from "./OfferingSafety.ts";
+import { organisationOfferingFacts } from "./OfferingLines.ts";
+import { holidayPlaceOfOrganisation } from "./PublicHolidays.ts";
 import { streamRevenue } from "../financial/revenue.ts";
 import { planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
@@ -128,6 +130,54 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     }
     if (safety.liability && !insured(f, /products?( and [a-z]+)? liabilit/i)) {
         out.push({ rule: "product-liability", text: "Product liability: the maker or importer answers for harm a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. Add an Insurances card for product liability cover.", source: "" });
+    }
+
+    // DIGITAL PRODUCTS AND SERVICES: CHILDREN, E-PUBLICATIONS AND INSURANCE (Questions 10, section 10; the plan "Physical product: Function questions", its review R3, R5, R6).
+    const offered = organisationOfferingFacts(f);
+    const childrenOnline = offered.childrenOnline;
+    if (childrenOnline && !said(f, /children'?s code|age appropriate design|coppa|children'?s online privacy/i)) {
+        const line = country === "GB"
+            ? { text: "Children online: an app, game, learning site or online shop likely to be used by under-18s follows the ICO's Children's code: privacy set high by default, no nudging to share more, location off.", source: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/services-covered-by-this-code/" }
+            : country === "IE"
+                ? { text: "Children online: an online service used by under-18s follows the Data Protection Commission's Fundamentals for a Child-Oriented Approach to Data Processing: privacy set high by default, no profiling for marketing.", source: "https://www.dataprotection.ie/en/dpc-guidance/fundamentals-child-oriented-approach-data-processing" }
+                : country === "US" && childrenOnline === "child"
+                    ? { text: "Children online (COPPA): an online service aimed at children under 13 gets a parent's verifiable consent before it collects a child's details, and says how it uses them.", source: "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule" }
+                    : country === "AU"
+                        ? { text: "Children online: from 10 December 2027 the Children's Online Privacy Code covers online services likely to be used by under-18s, such as games and learning apps.", source: "https://www.oaic.gov.au/privacy/privacy-registers/privacy-codes/childrens-online-privacy-code" }
+                        : null;
+        if (line) {
+            out.push({ rule: country + "-children-online", ...line });
+        }
+    }
+    if (offered.childrenChecks && !said(f, /\bDBS\b|\bPVG\b|accessni|garda vetting|working with children/i)) {
+        const nation = country === "GB" ? holidayPlaceOfOrganisation(f.legalEntity.organisation)?.lists[0] ?? "GB-ENG" : "";
+        const line = nation === "GB-SCT"
+            ? { text: "Working with children: teaching, coaching or caring for children is a regulated role in Scotland, and doing one without PVG scheme membership is an offence since 1 April 2025. Join the PVG scheme through Disclosure Scotland.", source: "https://www.legislation.gov.uk/asp/2020/13/section/73/2025-04-01" }
+            : nation === "GB-NIR"
+                ? { text: "Working with children: teaching or coaching under-18s often is regulated activity in Northern Ireland. A self-employed person can get an enhanced AccessNI check.", source: "https://www.nidirect.gov.uk/articles/checks-self-employed-or-personal-employees" }
+                : country === "GB"
+                    ? { text: "Working with children: teaching, coaching or instructing under-18s on more than 3 days in 30, or overnight, is regulated activity. It calls for an enhanced DBS check with the children's barred list, which a self-employed person can apply for.", source: "https://www.gov.uk/government/publications/dbs-guidance-leaflets/regulated-activity-with-children" }
+                    : country === "IE"
+                        ? { text: "Working with children: relevant work with children calls for Garda vetting first, made through a registered organisation.", source: "https://www.irishstatutebook.ie/2012/en/act/pub/0047/print.html" }
+                        : country === "AU"
+                            ? { text: "Working with children: work with children calls for the Working with Children Check of the state or territory where you work; its screening unit says who needs one.", source: "https://www.acic.gov.au/working-children-checks" }
+                            : null;
+        if (line) {
+            out.push({ rule: country + "-children-checks", ...line });
+        }
+    }
+    if (country === "GB" && offered.ePublications) {
+        out.push({ rule: "GB-e-publications", text: "The zero rate: e-books, e-newspapers and e-magazines carry 0% VAT since 1 May 2020 once you are registered, so their prices have no VAT to add.", source: "https://www.gov.uk/guidance/zero-rate-of-vat-for-electronic-publications" });
+    }
+    if (offered.professional && !insured(f, /professional (indemnity|liabilit)|errors (and|&) omissions|\bE&O\b/i)) {
+        out.push({ rule: "professional-indemnity", text: country === "US"
+            ? "Errors and omissions: a client can claim for a mistake in the work or advice you give them. Add an Insurances card for errors and omissions cover."
+            : "Professional indemnity: a client can claim for a mistake in the work or advice you give them. Add an Insurances card for professional indemnity cover.", source: "" });
+    }
+    if (offered.publicLiability && !insured(f, /(public|general) liabilit/i)) {
+        out.push({ rule: "public-liability", text: (country === "US" || country === "CA" ? "General liability" : "Public liability")
+            + ": a customer or member of the public can claim for an injury or damage during a class, a treatment or work at their place. Add an Insurances card for "
+            + (country === "US" || country === "CA" ? "general" : "public") + " liability cover.", source: "" });
     }
 
     if (country === "GB") {

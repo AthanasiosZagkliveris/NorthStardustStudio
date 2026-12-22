@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,803 tests in 279 files.**
+**2,807 tests in 279 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,171 | 104 |
+| [Business rules](#business-rules-every-test) | 1,175 | 104 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,7 +2041,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-104 files, 1,171 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+104 files, 1,175 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 513 tests)
 
@@ -3119,7 +3119,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 174 tests)
+### src/framework/engine/choices/ (8 files, 177 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3180,7 +3180,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
 
-#### OfferingQuestions.test.ts (31)
+#### OfferingQuestions.test.ts (34)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
   - asks each Type its own questions, and O8 only when a Profile has worries (the Offering cards plan, 2026-12-22)
@@ -3224,6 +3224,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts the kind and Which? from the activity code, and O36 from the Segment's children
   - orders the later options by the Which?
   - gives each Which?'s safety kinds, the children's with O36, and soap in the US under the general rules
+- **a Digital product's and a Service's order from the Segment (the plan, "Digital product and Service: the same check")** (3)
+  - puts the kind, the software and the end the Profiles' goals weigh most first
+  - puts Learning and Games, and A skill they learn, first for children; Software and Files, and Advice, Work and Task, for a business
+  - keeps the activity code's first
 
 #### ProfileQuestions.test.ts (44)
 
@@ -3733,7 +3737,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (11 files, 77 tests)
+### src/framework/engine/legal/ (11 files, 78 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3789,9 +3793,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - make each item once, by its rule or its name, and never one the founder removed
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
 
-#### LegalSuggestions.test.ts (9)
+#### LegalSuggestions.test.ts (10)
 
-- **the legal suggestions** (9)
+- **the legal suggestions** (10)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
@@ -3801,6 +3805,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
   - follow each Physical product's kind once every one names it: Lumen's throws drop the children's and protective lines
   - say the hallmark, the zero rate and product liability from the Offering's kind
+  - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
 
 #### OfferingActivities.test.ts (3)
 
