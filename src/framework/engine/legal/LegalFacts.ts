@@ -20,26 +20,6 @@ const familyOf = (country: string): Family => {
     return scheme === "us" || scheme === "ca" ? "naics" : scheme === "au" || scheme === "nz" ? "anzsic" : "sic";
 };
 
-const PRODUCT_CODES: Readonly<Record<Family, Readonly<Record<string, readonly string[]>>>> = {
-    // (SIC 2007 / NACE Rev. 2: 10 food, 11 beverages, 47.2 food retail, 56 food service; 32.40 games and toys; 26 computer and electronic, 27 electrical equipment;
-    // 20.42 perfumes and toilet preparations.)
-    sic: { food: ["10", "11", "472", "56"], toys: ["3240"], electrical: ["26", "27"], cosmetics: ["2042"] },
-    // (NAICS 2022: 311 food, 312 beverage, 445 food and beverage retailers, 722 food services; 339930 dolls, toys and games; 334 computer and electronic, 335 electrical
-    // equipment; 325620 toilet preparations.)
-    naics: { food: ["311", "312", "445", "722"], toys: ["339930"], electrical: ["334", "335"], cosmetics: ["325620"] },
-    // (ANZSIC 2006: 11 food product manufacturing, 12 beverage, 45 food and beverage services.)
-    anzsic: { food: ["11", "12", "45"] }
-};
-
-/** What the activity code says the products are (O24's start); empty where it says nothing. */
-export function productKindsFromCode(country: string, code: string): string[] {
-    if (!code.trim()) {
-        return [];
-    }
-    const table = PRODUCT_CODES[familyOf(country)];
-    return Object.entries(table).filter(([, prefixes]) => starts(code, prefixes)).map(([kind]) => kind);
-}
-
 const MUSIC_CODES: Readonly<Record<Family, readonly string[]>> = {
     // (PPL PRS's sectors (pplprs.co.uk/themusiclicence), UK SIC the reference: 47 retail with premises, 55 accommodation, 56 food and drink, 90 arts, 93 sport and
     // recreation (93.13 gyms), 85.52 dance and cultural education, 96.02 hair and beauty, 82.3 events and trade shows, 49.3 taxis and land transport; NAICS 44 and

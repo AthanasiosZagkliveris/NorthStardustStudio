@@ -279,7 +279,7 @@ Codes are permanent: a retired code is never used again (Questions 6 lists them)
 - **O10** What do your customers need to give you?: O29w (their home or site, At their home or site).
 - **O14** How is it offered?: O27 (made to order, After the order) and the Price Options.
 - **O18** Conditions of sale: the Purchase & Delivery Notes and the Legal lines (the right to cancel for a Digital product and a Service, with the leisure services on a set date that have none, CCR reg 28(1)(h); VAT on digital sales abroad).
-- **O24** Is it any of these kinds of product?: the activity code alone, with its "i".
+- **O24** Is it any of these kinds of product?: the activity code alone, with its "i" and the product safety lines (Questions 10, section 8).
 - Earlier: O5, O7, O9, O11, O13, O16, O17, O23 (see Questions 6).
 
 ## What changes when an answer above changes

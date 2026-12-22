@@ -3,7 +3,8 @@ import { legalFeesChecked, paidStaffOf } from "./LegalStarts.ts";
 import { effectiveOfferingAnswers } from "../answers/EffectiveAnswers.ts";
 import { segmentIdentityOf, segmentIsBusiness } from "../SegmentContext.ts";
 import { usStateOf } from "./UsStates.ts";
-import { COMPANY_FORM, musicFromCode, personalDataFromCode, productKindsFromCode, professionFromCode } from "./LegalFacts.ts";
+import { COMPANY_FORM, musicFromCode, personalDataFromCode, professionFromCode } from "./LegalFacts.ts";
+import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_SAID, SAFETY_SOURCES, namedSafetyKinds, safetyRoleText, safetyRule } from "./ProductSafety.ts";
 import { streamRevenue } from "../financial/revenue.ts";
 import { planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
@@ -87,6 +88,22 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         out.push({ rule: "professional", text: "Professional registration: a regulated profession works under its body's registration: an accountant's, a solicitor's, an architect's, a financial adviser's, a health professional's. Add it under Additional Legal Requirements with its number.", source: "" });
     }
 
+    // PRODUCT SAFETY, from the activity codes, in each of the six countries (the Offering cards plan, section 10; it replaces GB16, which named only four kinds,
+    // only in Great Britain, and gave cosmetics a UKCA mark they don't carry): one line a kind a code names, else one line for a code that leaves it open, and one
+    // line of the duties the kind of code gives (the maker's, or the seller's with the importer's). A kind the founder has already added is not said again.
+    const safety = namedSafetyKinds(country, f.legalEntity.organisation.activities.map(activity => activity.code));
+    if (safety.kinds.length > 0 || safety.open) {
+        const source = SAFETY_SOURCES[country as keyof typeof SAFETY_SOURCES];
+        safety.kinds.filter(kind => !said(f, SAFETY_SAID[kind])).forEach(kind => {
+            out.push({ rule: country + "-safety-" + kind, text: SAFETY_KIND_NAMES[kind] + ": " + safetyRule(country, kind), source });
+        });
+        if (safety.kinds.length === 0) {
+            const names = SAFETY_KINDS.map(kind => SAFETY_KIND_NAMES[kind].toLowerCase());
+            out.push({ rule: country + "-safety-open", text: "Product safety: some products have safety rules of their own (" + names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + "). Before you sell one, check its rules: the “i” beside your activity code lists them.", source });
+        }
+        out.push({ rule: country + "-safety-duties", text: "Product safety duties: " + (safety.making ? safetyRoleText(country, false) : "") + (safety.making && safety.trade ? " " : "") + (safety.trade ? safetyRoleText(country, true) : ""), source });
+    }
+
     if (country === "GB") {
         // (c) THE DATA PROTECTION FEE, where customers' details are kept: a people Segment, or an Offering sold or delivered online; exempt only where the data serves
         // the business's own staff, marketing and accounts -- the ICO's self-assessment settles it.
@@ -95,12 +112,6 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         // its exemption named; the question that asked it is withdrawn: owner, 2026-11-19 21:44 UTC+2, "What is the point of the: What do you keep people's details for?".)
         if ((online || personalDataFromCode(country, code) === "other") && !said(f, /\bICO\b|data protection/i)) {
             out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£52 at the smallest tier, £5 less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response" });
-        }
-        // A SAFETY MARKING (GB16), from the activity code (Questions 10, stage 4; the Offering's O24 left on 2026-12-22: the code's "i" says it). (Food registration, GB20, left on 2026-12-18 with food itself:
-        // Tiles does not cover food, Questions 4 s17.)
-        const kinds = new Set(f.legalEntity.organisation.activities.flatMap(activity => productKindsFromCode(country, activity.code)));
-        if (["toys", "electrical", "cosmetics", "protective"].some(kind => kinds.has(kind)) && !said(f, /UKCA|CE marking/i)) {
-            out.push({ rule: "GB16", text: "UKCA or CE marking: toys, electrical goods, cosmetics and protective equipment carry their marking and meet their own safety rules before they are sold.", source: "https://www.gov.uk/guidance/using-the-ukca-marking" });
         }
         // MUSIC (GB18; owner, 2026-11-19 21:05 UTC+2: "Use it only wherever is required"): no question; the licence is suggested where it is required in practice --
         // an activity code of PPL PRS's sectors (musicFromCode), or an In Person channel of public gatherings, Event / Talk or Market / Pop-up.

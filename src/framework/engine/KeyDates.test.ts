@@ -19,4 +19,13 @@ describe("the key dates the law sets", () => {
         expect(legalKeyDates({ ...facts, country: "CA", subdivision: "Prince Edward Island", registrationDate: "", paysStaff: true }, today)[0].date).toBe("2027-04-01");
         expect(legalKeyDates({ ...facts, country: "NZ", registrationDate: "", paysStaff: true }, today)).toEqual([]);
     });
+
+    it("give the product safety dates the activity codes start", () => {
+        const none = { ...facts, legalForm: "Sole Trader" };
+        expect(legalKeyDates({ ...none, country: "US", activityCodes: ["339930"] }, today).map(entry => entry.id + " " + entry.date)).toEqual(["small-batch-registration 2027-01-01"]);
+        expect(legalKeyDates({ ...none, country: "US", activityCodes: ["459120"] }, today)).toEqual([]);
+        expect(legalKeyDates({ ...none, activityCodes: ["47650"] }, today).map(entry => entry.id + " " + entry.date)).toEqual(["importer-details 2027-12-31"]);
+        expect(legalKeyDates({ ...none, activityCodes: ["47650"] }, new Date("2028-01-02T12:00:00"))).toEqual([]);
+        expect(legalKeyDates({ ...none, activityCodes: ["13921"] }, today)).toEqual([]);
+    });
 });
