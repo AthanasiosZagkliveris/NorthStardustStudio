@@ -119,10 +119,14 @@ describe("Machines on Production cards (the production plan, rules 5 to 11)", ()
         timing: "routine" as const, frequency: "weekly", startDate: "2025-04-01", endDate: "", offeringIds: ["mugs"],
         production: { unitId: "kiln", hours: "24", rateUnits: "", rateHours: "", inputs: [], ...production }, ...patch
     });
-    it("reads the rate from the machine's card and adds up each row of the same Unit; helpers add nothing", () => {
+    it("reads the rate from the machine's card and runs the Unit's Hrs on each of its Qty, never more than its card holds; helpers add nothing", () => {
         expect(productionMakes(card({}), kiln)?.perPeriod).toBe(160);
-        // (A second kiln of the same card, 12 Hrs: one more run, 80 more mugs; the vent makes none.)
-        expect(productionMakes(card({ more: [{ id: "kiln", hours: "12" }, { id: "vent", hours: "", linked: true }] }), kiln)?.perPeriod).toBe(240);
+        // (Both kilns, 24 Hrs each (owner, 2026-12-22: "place a Qty in front of the cell"): four runs, 320 mugs; the vent makes none.)
+        expect(productionMakes(card({ qty: "2", more: [{ id: "vent", hours: "", linked: true }] }), kiln)?.perPeriod).toBe(320);
+        // (5 typed, 2 on the card: never above what the machine card holds.)
+        expect(productionMakes(card({ qty: "5" }), kiln)?.perPeriod).toBe(320);
+        // (A saved second row of the same Unit, as cards held it until then, reads as a Qty of 2.)
+        expect(asProduction({ unitId: "kiln", hours: "24", more: [{ id: "kiln", hours: "12" }, { id: "vent", hours: "", linked: true }] })).toMatchObject({ qty: "2", more: [{ id: "vent", hours: "", linked: true }] });
     });
     it("gives a hand machine its people's runs, a crew's runs over the crew, and a machine that needs no one a steady flow", () => {
         const looms = { id: "looms", quantity: "2", machine: machine({ works: "one" as const, rated: true, rates: { mugs: { units: "1", time: "12", per: "hrs" as const } } }) };
@@ -138,8 +142,8 @@ describe("Machines on Production cards (the production plan, rules 5 to 11)", ()
         const uses = productionUses(card({ more: [{ id: "vent", hours: "", linked: true }] }), [kiln, vent]);
         expect(uses).toEqual({ gas: { hourly: 2, amount: 48 }, elec: { hourly: 0.27, amount: 6.48 } });
     });
-    it("gives each row with Hrs of its own a Taskbook lane: another kiln is <id>#2, a linked helper none", () => {
-        const lanes = productionLanes({ unitId: "kiln", hours: "24", rateUnits: "", rateHours: "", inputs: [], more: [{ id: "kiln", hours: "12" }, { id: "vent", hours: "", linked: true }] }, [kiln, vent]);
+    it("gives each of the Unit's Qty a Taskbook lane: the second kiln is <id>#2, a linked helper none", () => {
+        const lanes = productionLanes({ unitId: "kiln", hours: "24", rateUnits: "", rateHours: "", inputs: [], qty: "2", more: [{ id: "vent", hours: "", linked: true }] }, [kiln, vent]);
         expect(lanes.map(lane => lane.lane)).toEqual(["kiln", "kiln#2"]);
     });
     it("gives a space no Hrs and a steady flow from its typed rate", () => {

@@ -2974,10 +2974,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - finds a Production card that starts before its Unit, its Inputs or the workspace
   - finds stock that its supplier's lead time has arrive after the work that uses it
 - **Machines on Production cards (the production plan, rules 5 to 11)** (9)
-  - reads the rate from the machine's card and adds up each row of the same Unit; helpers add nothing
+  - reads the rate from the machine's card and runs the Unit's Hrs on each of its Qty, never more than its card holds; helpers add nothing
   - gives a hand machine its people's runs, a crew's runs over the crew, and a machine that needs no one a steady flow
   - adds up what every Unit row uses an hour, over its Hrs, with a linked helper's Hrs following the first row
-  - gives each row with Hrs of its own a Taskbook lane: another kiln is <id>#2, a linked helper none
+  - gives each of the Unit's Qty a Taskbook lane: the second kiln is <id>#2, a linked helper none
   - gives a space no Hrs and a steady flow from its typed rate
   - limits an Offering by its slowest card, and books a machine's hours across its cards
   - flags in the Taskbook: Team hours outside the runs, a short crew, too many sharing, mixed runs and too many at hand machines

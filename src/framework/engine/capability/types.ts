@@ -405,6 +405,11 @@ export interface BusinessActivityProduction {
      * rate is clear (a kiln vent), whose Hrs follow the first row's while `linked` is on.
      */
     more?: { id: string; hours: string; linked?: boolean }[];
+    /**
+     * HOW MANY OF THE UNIT THE CARD RUNS (owner, 2026-12-22: "place a Qty in front of the cell, if the machine card has more than 1. Its amount cannot go
+     * above the available numbers of the machines"): each runs the Unit's Hrs; empty is one. Asked only where the Unit's card has a Qty over 1.
+     */
+    qty?: string;
 }
 
 export interface BusinessActivityCategoryValue {

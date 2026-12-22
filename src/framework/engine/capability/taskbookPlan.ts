@@ -40,7 +40,7 @@ export function sectionOf(activity: Pick<BusinessActivityValue, "timing" | "freq
  * person's, in the Unit's own lane, so the card reads as if the Unit were in its Team with the Production section's Hrs. Only the Taskbook reads it this way:
  * the card, its costs and the founders' hours keep the Team as typed.
  */
-export function withUnitLane(activity: BusinessActivityValue, resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine">[] = []): BusinessActivityValue {
+export function withUnitLane(activity: BusinessActivityValue, resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine" | "quantity">[] = []): BusinessActivityValue {
     if (!activity.production?.unitId) {
         return activity;
     }
