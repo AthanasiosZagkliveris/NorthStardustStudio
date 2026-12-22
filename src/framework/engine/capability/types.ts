@@ -217,6 +217,8 @@ export interface BusinessResourceSlotValue {
      * card only, absent until one of its fields is answered (production.ts reads it).
      */
     machine?: BusinessMachineValue;
+    /** A Workspace's or a Workshop & Storage card's floor, in m² (the plan's task 11): what the machines' Floor space is measured against. */
+    floorArea?: string;
 }
 
 /** The ways a machine is worked ("Who works it?"): one person at a time, a crew together, shared by several each making their own, or by itself. */

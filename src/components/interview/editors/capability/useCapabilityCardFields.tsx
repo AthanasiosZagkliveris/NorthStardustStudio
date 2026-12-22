@@ -9,9 +9,9 @@ import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { figureNote, hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
-import { MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, bookedHours, countWords, emptyMachine, unitHasHours } from "../../../../framework/engine/capability/production.ts";
+import { FLOOR_GROUPS, MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, bookedHours, countWords, emptyMachine, floorFit, unitHasHours } from "../../../../framework/engine/capability/production.ts";
 import type { BusinessMachineValue } from "../../../../framework/engine/capability/types.ts";
-import { MACHINE_FLOOR_HELP, MACHINE_POWER_HELP, MACHINE_RATE_HELP, MACHINE_WORKS_HELP } from "./machineHelp.ts";
+import { MACHINE_FLOOR_HELP, MACHINE_POWER_HELP, MACHINE_RATE_HELP, MACHINE_WORKS_HELP, SPACE_FLOOR_HELP } from "./machineHelp.ts";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: the Employers' Liability (Compulsory Insurance) Act 1969 {employersLiability}."];
@@ -1018,6 +1018,17 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                 // (How the machine works: an Offering's machine or device only -- the production plan's rules 1 to 5.)
                 ...(scope === "offering" && MACHINE_GROUPS.includes(groupId) ? [{ section: "team" as const, parts: machineParts(slot, number, applySlot) }] : []),
+                // (A space's floor and whether the machines fit it: a Workspace or a Workshop & Storage card; the plan's task 11.)
+                ...(FLOOR_GROUPS.includes(groupId) ? [{ section: "team" as const, parts: [{ shared: (() => {
+                    const fit = floorFit(capability);
+                    return <>
+                        <CardBody parts={[{ field: "Floor area (m²)", side: true, info: SPACE_FLOOR_HELP, by: "business", control: (
+                            <NumberCell limits={NUMBER_LIMITS.measured} aria-label={"Resource " + number + " floor area"} placeholder="0" disabled={disabled} value={slot.floorArea ?? ""}
+                                onChange={(event) => onSlot({ floorArea: limitedNumberText(event.target.value, slot.floorArea ?? "", NUMBER_LIMITS.measured) })} />
+                        ) }]} />
+                        {fit && <p className={"business-capability-total" + (fit.machines > fit.area ? " business-capability-alarm" : "")}>{"Machines take " + countWords(fit.machines) + " of " + countWords(fit.area) + " m²."}</p>}
+                    </>;
+                })() }] }] : []),
 
                 /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
                    that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,

@@ -326,6 +326,23 @@ export function bookedHours(
     return used ? { booked: Math.round(booked * 100) / 100, of: unitCount(unit) * 730 } : null;
 }
 
+/** The spaces whose card holds a Floor area: the Workspaces (premises) and the Offerings' Workshop & Storage. */
+export const FLOOR_GROUPS: readonly string[] = ["premises", "workshop-storage"];
+
+/** The room walkways and working space take beside the machines: a quarter more than their own floor (the plan's task 11). */
+const WALKWAYS = 1.25;
+
+/**
+ * WHETHER THE MACHINES FIT (the plan's task 11): the floor every machine and device takes (its Floor space × Qty, and a quarter more for walkways and working
+ * room) against the floor of every Workspace and Workshop & Storage card. Null until a machine has Floor space and a space has a Floor area.
+ */
+export function floorFit(capability: { resources: Record<string, readonly { slots: readonly BusinessResourceSlotValue[] }[]>; offering: { resources: readonly BusinessResourceSlotValue[] } }): { machines: number; area: number } | null {
+    const machines = capability.offering.resources.reduce((sum, slot) => sum + (positive(slot.machine?.floor ?? "") ?? 0) * unitCount(slot), 0) * WALKWAYS;
+    const spaces = [...Object.values(capability.resources).flat().flatMap(entry => entry.slots), ...capability.offering.resources];
+    const area = spaces.filter(slot => FLOOR_GROUPS.includes(slot.group)).reduce((sum, slot) => sum + (positive(slot.floorArea ?? "") ?? 0), 0);
+    return machines > 0 && area > 0 ? { machines: Math.round(machines * 100) / 100, area: Math.round(area * 100) / 100 } : null;
+}
+
 /** A count as the card says it: whole, or with two decimals (Design 2, decimals app-wide). */
 export const countWords = (count: number): string => countText(count);
 const countText = (count: number): string => Number.isInteger(count)

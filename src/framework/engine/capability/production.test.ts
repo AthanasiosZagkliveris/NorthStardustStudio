@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asMachine, asProduction, bookedHours, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
+import { asMachine, asProduction, bookedHours, floorFit, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {
@@ -168,6 +168,11 @@ describe("Machines on Production cards (the production plan, rules 5 to 11)", ()
         const looms = { id: "looms", name: "Looms", quantity: "1", machine: machine({ works: "one" as const }) };
         const weave = { id: "w", ...card({ unitId: "looms", hours: "" }), performerIds: ["a", "b"], hours: { a: "10", b: "10" } };
         expect(productionFlags(weave, [weave], [looms], [block("w", "a", "09:00", "12:00"), block("w", "b", "10:00", "11:00")])).toEqual(["2 people at the Looms at once: it has 1"]);
+    });
+    it("measures the machines' floor, with a quarter more for walkways, against the spaces' floor", () => {
+        const kilns = { ...kiln, machine: { ...kiln.machine, floor: "1.8" } };
+        const capability = { resources: { workspace: [{ slots: [{ group: "premises", floorArea: "45" }] }] }, offering: { resources: [kilns, { group: "workshop-storage", quantity: "1", floorArea: "5" }] } } as unknown as Parameters<typeof floorFit>[0];
+        expect(floorFit(capability)).toEqual({ machines: 4.5, area: 50 });
     });
     it("reads a saved machine, keeping only known answers", () => {
         expect(asMachine({ powered: true, works: "crew", crew: "2", mixed: "maybe", rates: { o: { units: "3", time: "x", per: "years" } } }))
