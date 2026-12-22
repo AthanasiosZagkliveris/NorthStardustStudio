@@ -165,7 +165,8 @@ export default function TaskbookSectionGrid({ section, today, date, until, block
     for (const { key, block } of order) {
         const length = Math.max(STEP, toStep(block.start && block.end ? minutes(block.end) - minutes(block.start) : block.hours * 60));
         if (!block.start) {
-            shownTime.set(key, { start: null, end: null, hours: length / 60 });
+            // (Untimed work has no place on the hours to round to: its Hrs stay as they are, as the rows below say them.)
+            shownTime.set(key, { start: null, end: null, hours: block.hours });
             continue;
         }
         const lane = block.date + "|" + block.personId;

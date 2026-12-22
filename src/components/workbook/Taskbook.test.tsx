@@ -303,4 +303,14 @@ describe("the Taskbook", () => {
             vi.useRealTimers();
         }
     });
+    it("lists a one-off in its own row only, not again under its day, its untimed Hrs on the grid unrounded (owner, 2026-12-22: \"The set up is very weird\")", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Events & one-time" })); });
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Open Pay the ICO data protection fee" })); });
+        const day = document.querySelector<HTMLElement>(".taskbook-date-day[data-date='2027-02-17']")!;
+        expect(day.querySelector("[data-activity='activity-task-oliver-ico-2027']")).toBeNull();
+        expect(day.querySelectorAll(".taskbook-day-work").length).toBeGreaterThan(0);
+        const block = [...document.querySelectorAll("[data-grid='events'] .time-grid-block")].find(entry => entry.getAttribute("aria-label")?.startsWith("Pay the ICO"));
+        expect(block?.getAttribute("aria-label")).toContain("00:15 Hrs");
+    });
 });
