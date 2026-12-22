@@ -9,7 +9,7 @@ import { schemeKeyOf } from "../ActivityClassification.ts";
     document, "Toys, electrical, cosmetics and protective equipment: what the law requires", and the plan's section 10.1).
 */
 
-export type SafetyKind = "toys" | "children" | "electrical" | "cosmetics" | "protective" | "textiles" | "furniture" | "chemicals" | "food-contact" | "jewellery";
+type SafetyKind = "toys" | "children" | "electrical" | "cosmetics" | "protective" | "textiles" | "furniture" | "chemicals" | "food-contact" | "jewellery";
 
 /** The ten kinds, in the order every list gives them. */
 export const SAFETY_KINDS: readonly SafetyKind[] = ["toys", "children", "electrical", "cosmetics", "protective", "textiles", "furniture", "chemicals", "food-contact", "jewellery"];
@@ -228,7 +228,7 @@ const TRADE: Readonly<Record<Family, readonly string[]>> = {
     anzsic: ["33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43"]
 };
 
-export interface CodeSafety {
+interface CodeSafety {
     /** The kinds whose rules apply, named kinds first, then the ones its products often are; empty when the code touches none. */
     kinds: SafetyKind[];
     /** The code names a kind (its rules) or leaves it open (the kinds it can hold). */
@@ -268,7 +268,7 @@ export function safetyRoleText(country: string, trade: boolean): string {
         : "The maker carries these duties: the safety checks, the file, and the marks and labels, before the first sale.";
 }
 
-export interface SafetyPoint {
+interface SafetyPoint {
     title: string;
     text: string;
 }
