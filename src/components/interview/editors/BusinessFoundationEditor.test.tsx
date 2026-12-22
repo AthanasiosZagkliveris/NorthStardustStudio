@@ -355,7 +355,7 @@ describe("BusinessFoundationEditor places the Segment's End user part", () => {
 /* Phase 5, P6 (owner, 2026-11-08): the Functional Needs Addressed open the Offering's Customer Benefit box, before O8 and O4. */
 describe("BusinessFoundationEditor's Offering card order", () => {
 
-    it("draws the needs addressed as the first band of Customer Benefit, then O8 and O4; Function asks O1 alone; O2 opens Purchase & Delivery", () => {
+    it("draws the needs addressed as the first band of Customer Benefit, then O8 and O4; Function asks the end result; How do they buy it? opens Purchase & Delivery", () => {
         const segment = createBusinessCustomerSegment([]);
         const profile = { ...createBusinessCustomerProfile(), name: "Parent", needs: { functional: ["Book a lesson"], emotional: [], social: [] }, questions: { e3: ["the-price-or-their-budget"] } };
         render(<Harness initial={{ ...asBusinessFoundationValue(undefined), segments: [{ ...segment, profiles: [profile], offerings: [{ ...createBusinessOffering(), name: "Tutoring", category: "Service" }] }] }} />);
@@ -367,13 +367,15 @@ describe("BusinessFoundationEditor's Offering card order", () => {
         expect(at("Functional Needs Addressed")).toBeGreaterThan(0);
         expect(at("Functional Needs Addressed")).toBeLessThan(at("Which of their worries does it answer?"));
         expect(at("Which of their worries does it answer?")).toBeLessThan(at("Which of what matters most to your customers does it do best?"));
+        // (The Offering cards plan, 2026-12-22: a Service's Function asks what they have at the end; Content & Scope what one sale is, then who does the work.)
         const fn = labels(boxOf("Function"));
-        expect(fn.some(band => band.includes("Classes & events"))).toBe(true);
-        expect(fn.some(band => band.includes("Can your customers buy it today?"))).toBe(false);
+        expect(fn.some(band => band.includes("What do they have at the end?"))).toBe(true);
+        const scope = labels(boxOf("Content & Scope"));
+        expect(scope.findIndex(band => band.includes("What is one sale?"))).toBeLessThan(scope.findIndex(band => band.includes("Who does the work?")));
         const delivery = labels(boxOf("Purchase & Delivery"));
-        expect(delivery.findIndex(band => band.includes("Can your customers buy it today?"))).toBe(1);
-        // (How they receive it before how long until they have it, which starts from it: 1.7, the second batch of the review; owner, 2026-11-18 00:46.)
-        expect(delivery.findIndex(band => band.includes("receive it?"))).toBeLessThan(delivery.findIndex(band => band.includes("How long until they have it?")));
+        expect(delivery.findIndex(band => band.includes("How do they buy it?"))).toBe(1);
+        // (How they get it before how long until they have it, which follows from it.)
+        expect(delivery.findIndex(band => band.includes("How do they get it?"))).toBeLessThan(delivery.findIndex(band => band.includes("How long until they have it?")));
     });
 
     /* Owner, 2026-11-09: two sections, as the Profile's; the questions and the saved keys stay. */
@@ -396,7 +398,9 @@ describe("BusinessFoundationEditor's Offering card order", () => {
             expect(at(box)).toBeGreaterThan(at("Description"));
             expect(at(box)).toBeLessThan(terms);
         }
-        for (const box of ["Purchase & Delivery", "Support & Communication", "Requirements & Conditions"]) {
+        // (Requirements & Conditions left on 2026-12-22, the plan, section 5.7.)
+        expect(titles).not.toContain("Requirements & Conditions");
+        for (const box of ["Purchase & Delivery", "Support & Communication"]) {
             expect(at(box)).toBeGreaterThan(terms);
         }
         expect((screen.getByLabelText(/Purchase & Delivery notes$/) as HTMLTextAreaElement).value).toBe("Booked online");

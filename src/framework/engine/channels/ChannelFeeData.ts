@@ -47,6 +47,8 @@ const CHECKED = "checked 15/11/2026";
 const CHECKED_17 = "checked 17/11/2026";
 /** The marketplace rows checked again on 2026-12-14 against each marketplace's own page (owner, 2026-12-14 10:27 UTC+2: "find a way to calculate the fees per marketplace"). */
 const CHECKED_14 = "checked 14/12/2026";
+/** The booking sites and digital platforms checked on 2026-12-22 against each one's own page (the Offering cards plan, S9). */
+const CHECKED_22 = "checked 22/12/2026";
 /** HMRC's monthly exchange rates for December 2026 (trade-tariff.service.gov.uk, per £1: USD 1.3158, EUR 1.2003, CAD 1.8828, AUD 1.9556, NZD 2.3947): a fee a
  *  marketplace prices in US dollars is held in each country's own currency at these (owner, 2026-12-14 11:00 UTC+2: "Local amount at the official rate"). */
 const AT_HMRC_RATE = "US dollar amounts at HMRC's December 2026 rate";
@@ -238,6 +240,19 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Fiverr", country, "20", "0", "0", "20% of the order, in every country; " + CHECKED_17 + " (fiverr.com, Fiverr's own guide)")),
 
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Upwork", country, "15", "0", "0", "0% to 15% by plan, 15% the rate to use; " + CHECKED_17 + " (upwork.com/i/pricing)")),
+
+    // (The booking sites and digital platforms joined the marketplaces on 2026-12-22, the Offering cards plan; checked that day against each one's own page.)
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => ["GB", "IE"].includes(country) ? notChecked("Treatwell", country, "A finder's fee on a new client's first booking, its rate not published; repeat bookings free (treatwell.co.uk/partners)") : notAvailable("Treatwell", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => ["AU", "GB", "US"].includes(country) ? checked("ClassBento", country, "20", "0", "0", "20% of a booking made on the marketplace; " + CHECKED_22 + " (classbento.co.uk/class-booking-system/pricing)") : notAvailable("ClassBento", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => country !== "CA" ? checked("Airtasker", country, "20", "0", "0", "12.5% to 20% of the task price by the Tasker's tier, plus tax, 20% the rate to use; " + CHECKED_22 + " (support.airtasker.com 200294499)") : notAvailable("Airtasker", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => country === "AU" ? notChecked("Mad Paws", country) : notAvailable("Mad Paws", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => country === "GB" ? notChecked("MyTutor", country, "MyTutor sets the tutor's pay for each lesson; no share of a price is published") : notAvailable("MyTutor", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Bandcamp", country, "15", "0", "0", "15% on digital items, 10% on physical goods; digital 10% after US$5,000 of sales; " + CHECKED_22 + " (get.bandcamp.help, What are Bandcamp's fees)")),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Leanpub", country, "20", "0", "0", "Authors keep 80% from US$7.99, 80% minus 50 cents below it; " + CHECKED_22 + " (leanpub.com/help, product pricing)")),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => notChecked("Steam", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => notChecked("CGTrader", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => notChecked("Vimeo On Demand", country)),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Substack", country, "10", "0", "0", "10% of paid subscriptions, and Stripe's card fee and 0.5% billing fee on top; " + CHECKED_22 + " (faq.substack.com, paid subscriptions)")),
 
     checked("TikTok Shop", "GB", "9", "0", "0", "9% including VAT, varying by category; " + CHECKED_17),
     checked("TikTok Shop", "IE", "9", "0", "0", "9% from 08/01/2026 (7% in some categories); " + CHECKED_14 + " (TikTok Shop seller notice, via ChannelX 12/2025)"),

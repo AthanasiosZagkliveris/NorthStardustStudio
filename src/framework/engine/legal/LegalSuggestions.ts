@@ -64,8 +64,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     const tax = CONSUMPTION_TAXES[country];
     const threshold = tax ? figureOn<Record<string, number>>("consumption-tax-threshold", country, today) : null;
     if (tax && threshold && f.legalEntity.tax.consumptionTaxStatus !== "yes") {
-        const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
-        const goods = f.segments.some(segment => segment.offerings.some(offering => (effectiveOfferingAnswers(offering, segment, identity).o1 ?? []).includes("physical")));
+        const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
         const amount = (goods ? threshold.value.goods : undefined) ?? threshold.value.services ?? threshold.value["0"];
         const earned = new Array<number>(120).fill(0);
         f.outlook.streams.forEach(entry => streamRevenue(entry.stream, f.financial.planStart).earned.forEach((value, index) => { earned[index] += value; }));
@@ -91,15 +90,15 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     if (country === "GB") {
         // (c) THE DATA PROTECTION FEE, where customers' details are kept: a people Segment, or an Offering sold or delivered online; exempt only where the data serves
         // the business's own staff, marketing and accounts -- the ICO's self-assessment settles it.
-        const online = f.segments.some(segment => !segmentIsBusiness(segment) || segment.offerings.some(offering => (offering.questions?.o6 ?? []).some(way => ["shipped", "auto", "byyou", "access"].includes(way))));
+        const online = f.segments.some(segment => !segmentIsBusiness(segment) || segment.offerings.some(offering => (effectiveOfferingAnswers(offering, segment, identityOf(f)).o29 ?? []).some(way => ["delivered", "download", "online", "byyou"].includes(way))));
         // (Wherever customers' details may be kept -- a people Segment, an Offering sold online -- or the activity keeps people's details (the code), the fee is suggested with
         // its exemption named; the question that asked it is withdrawn: owner, 2026-11-19 21:44 UTC+2, "What is the point of the: What do you keep people's details for?".)
         if ((online || personalDataFromCode(country, code) === "other") && !said(f, /\bICO\b|data protection/i)) {
             out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£52 at the smallest tier, £5 less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response" });
         }
-        // A SAFETY MARKING (GB16), from the activity code or the Offering's O24 (Questions 10, stage 4). (Food registration, GB20, left on 2026-12-18 with food itself:
+        // A SAFETY MARKING (GB16), from the activity code (Questions 10, stage 4; the Offering's O24 left on 2026-12-22: the code's "i" says it). (Food registration, GB20, left on 2026-12-18 with food itself:
         // Tiles does not cover food, Questions 4 s17.)
-        const kinds = new Set([...productKindsFromCode(country, code), ...f.segments.flatMap(segment => segment.offerings.flatMap(offering => effectiveOfferingAnswers(offering, segment, identityOf(f)).o24 ?? []))]);
+        const kinds = new Set(f.legalEntity.organisation.activities.flatMap(activity => productKindsFromCode(country, activity.code)));
         if (["toys", "electrical", "cosmetics", "protective"].some(kind => kinds.has(kind)) && !said(f, /UKCA|CE marking/i)) {
             out.push({ rule: "GB16", text: "UKCA or CE marking: toys, electrical goods, cosmetics and protective equipment carry their marking and meet their own safety rules before they are sold.", source: "https://www.gov.uk/guidance/using-the-ukca-marking" });
         }
@@ -133,11 +132,29 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         }
     }
 
+    // SELLING DIGITAL PRODUCTS AND SERVICES TO PEOPLE (the plan "Offering cards", section 13, 2026-12-22; GB and Ireland, other countries checked at build): the right to
+    // cancel, and VAT on digital sales to people abroad. Said where a Segment of people buys them.
+    if (country === "GB" || country === "IE") {
+        const toPeople = (category: string) => f.segments.some(segment => !segmentIsBusiness(segment) && segment.offerings.some(offering => offering.category === category));
+        const where = country === "GB" ? "the UK" : "Ireland and the EU";
+        const law = country === "GB" ? "Consumer Contracts Regulations 2013" : "Consumer Rights Directive 2011/83/EU";
+        if (toPeople("Digital product") && !said(f, /right to cancel|cooling.off/i)) {
+            out.push({ rule: country + "-cancel-digital", text: "Right to cancel digital products: people in " + where + " who buy online have 14 days to cancel, unless they agree at checkout to lose it once the download or access starts. Ask for that agreement before they get it (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/37" : "https://eur-lex.europa.eu/eli/dir/2011/83/oj" });
+        }
+        if (toPeople("Service") && !said(f, /right to cancel|cooling.off/i)) {
+            out.push({ rule: country + "-cancel-service", text: "Right to cancel services: people in " + where + " who book online, by phone or away from your place have 14 days to cancel; where they ask you to start sooner and then cancel, they pay for the work done. A leisure activity booked for a set date, such as a class, a course or an event, has no right to cancel (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28" : "https://eur-lex.europa.eu/eli/dir/2011/83/oj" });
+        }
+        if (toPeople("Digital product") && !said(f, /\bOSS\b|one stop shop/i)) {
+            out.push({ rule: country + "-digital-vat", text: country === "GB"
+                ? "VAT on digital sales abroad: VAT on digital products sold to people in the EU is due where they live, with no threshold. Register for the non-Union One Stop Shop, or in each EU country you sell to."
+                : "VAT on digital sales abroad: past €10,000 a year of sales to people in other EU countries, VAT is due where they live. The Union One Stop Shop pays it from Ireland.", source: country === "GB" ? "https://www.gov.uk/guidance/the-vat-rules-if-you-supply-digital-services-to-private-consumers" : "https://www.revenue.ie/en/vat/vat-one-stop-shop/index.aspx" });
+        }
+    }
+
     // EVERY US STATE FROM ITS ROW (owner, 2026-11-19 21:44 UTC+2: "the whole USA, not only NY"; UsStates.ts): the state's sales tax registration where the business
     // sells goods and the state has a sales tax; where the row holds no confirmed filing for the legal form, the founder checks the state's own page.
     if (country === "US" && legalForm.trim()) {
-        const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
-        const goods = f.segments.some(segment => segment.offerings.some(offering => (effectiveOfferingAnswers(offering, segment, identity).o1 ?? []).includes("physical")));
+        const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
         out.push(...usStateSuggestions(subdivision, legalForm, goods, f.legalEntity.tax.consumptionTaxStatus === "yes" || said(f, /sales tax|seller'?s permit/i)));
     }
 

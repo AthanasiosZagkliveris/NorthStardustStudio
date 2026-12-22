@@ -635,7 +635,7 @@ describe("Customer Engagement follows the Foundation (Questions 17, section 3)",
 
     it("makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)", () => {
         // (Paid per project: bought by enquiry, so a Sales funnel; Questions 17, 7.5, approved 2026-12-15.)
-        const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [{ ...createBusinessOffering(), name: "Audit", questions: { o3: ["project"] } }, { ...createBusinessOffering(), name: "Payroll" }] };
+        const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [{ ...createBusinessOffering(), name: "Audit", category: "Service", questions: { o34: ["work"], o25: ["project"] } }, { ...createBusinessOffering(), name: "Payroll" }] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
         const site = { ...createBusinessChannel(), category: "Website", name: "Main Website", stages: ["discovery"] };
         const flyers = { ...createBusinessChannel(), category: "Other", name: "Church noticeboard", stages: ["discovery"] };
@@ -809,7 +809,7 @@ describe("no Removed lists on Customer's Relationship and Sales Forecast", () =>
     });
 
     it("makes a source again while its answer stands, with no Removed list or x; a relationship dialog lists no removed type", () => {
-        const offering = { ...createBusinessOffering(), name: "Audit", questions: { o7: ["personal", "dedicated"], o3: ["project"] } };
+        const offering = { ...createBusinessOffering(), name: "Audit", category: "Service", questions: { o7: ["personal", "dedicated"], o34: ["work"], o25: ["project"] } };
         const segment = { ...createBusinessCustomerSegment([]), name: "Firms", offerings: [offering] };
         const foundation = { ...asBusinessFoundationValue(undefined), segments: [segment] };
         const site = { ...createBusinessChannel(), id: "site", category: "Website", name: "Main Website", stages: ["discovery"] };

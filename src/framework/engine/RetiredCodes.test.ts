@@ -21,14 +21,14 @@ describe("answers saved under retired codes load", () => {
         }]
     };
 
-    it("the Competitor's K6 (attract) and K11 read under today's numbers; the Offering's O5, O9 and O13 stay unread beside its live answers", () => {
+    it("the Competitor's K6 (attract) and K11 read under today's numbers; the Offering's retired O1 is read into today's answers", () => {
         const value = asBusinessFoundationValue(older);
         const segment = value.segments[0];
         // K6 (attract) dropped, K7 read as K6, K11 as K10 (the older layout is told by the k11 key).
         expect(segment.competitors[0].questions?.k6).toEqual(["google"]);
         expect(segment.competitors[0].questions?.k10).toEqual(["better:speed"]);
-        // O1 is read as it is; the retired keys stay in the saved answer, read by nothing.
-        expect(segment.offerings[0].questions?.o1).toEqual(["product"]);
+        // O1 retired on 2026-12-22 (the Offering cards plan): its Classes & events tick is read into O34 and O25 for a Service, else dropped.
+        expect(segment.offerings[0].questions?.o1).toBeUndefined();
     });
 
     it("DV5's Constraints text is still read as what can hold up delivery", () => {

@@ -334,6 +334,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-22, the pages and the documents read one price (coordinator's find; owner, 2026-12-15, "price cannot be lower that its cost"): Lumen's throw
     saved at its raised price, £312.35 (was £310, under its full cost once the looms made 5 a week); the documents' funding need £31,613 -> £31,352, as
     the pages read it. WRITE_GOLDEN=all.
+    2026-12-22, the Offering cards plan (owner, "Build the plan for now"): "Conditions of sale" leaves the Business Plan and the export, the new Offering
+    answers print in their place (WRITE_GOLDEN=1). Quillfield's forecast with its Global Settings written again by hand: this fixture's Customer Engagement
+    page (founder-period-engagement.json) holds no Ready From, and an Offering not on sale yet now sells from the Opening Date unless its Ready From is later
+    (before, it kept the stream's saved month); the examples themselves keep Ready From May and July 2027, and their every figure is as it was.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

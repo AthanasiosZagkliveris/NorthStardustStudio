@@ -2,6 +2,8 @@
 
 Status: **specification**, written 2026-11-14. Channel fees on Customer Engagement and what Sales Forecast adds, built as recommended (1.4, 2.5, 2.6): the UK fee rows (PayPal marked not checked), the match by name (`channelFeeFor`), the Fees line on a paying subchannel's card with the fee on each Offering's sale and the link to Settings; "Tried it (%)" (`funnelIsTrial`), the read-only time to buy (`monthsToClose`), the typical ranges, the market-size check, Ready From and the Identity answers in the source suggestions. The time to buy is shown and kept out of the forecast (Sustainability's ramp starts sales slowly); the seasons wait for step 7. The dates of each step are in the log.
 
+**The Offering's answers since 2026-12-22** (the plan "Offering cards: Physical, Digital and Service"): O1, O2, O3, O3b, O6, O10, O14, O18 and O24 are retired, and the readers here read their successors: one sale (O25) and how they buy it (O28, O28f) for the terms, Customers Buy, Charged and Per; how they pay (O30) for the Payment Timing; how they get it (O29 and its follow-ups) for the channels; Ready From on the Sales Forecast for every Offering in place of O2. Questions 16, "Retired codes", maps each old answer to the new one; a mention of a retired code below is the design as it stood when written.
+
 Related: Questions 17 (Customer Engagement), Questions 20 (the Financial pages), `src/framework/engine/GlobalSettings.ts` (the Channel Fee Table), `src/framework/engine/financial/CalculatedLines.ts` (`channelFeeRowFor`), `src/framework/engine/DemandCapacity.ts` (`DEMAND_SOURCES`).
 
 ## 1. The Channel Fee Table on Customer Engagement

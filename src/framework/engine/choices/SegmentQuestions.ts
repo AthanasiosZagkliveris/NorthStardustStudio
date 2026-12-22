@@ -26,14 +26,22 @@ export interface SegmentOption {
 
 /** Each marketplace option's provider in the Channel Fee data (providerOffered). */
 const MARKETPLACE_PROVIDER: Readonly<Record<string, string>> = {
-    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork"
+    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork", treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack"
+};
+
+/**
+ * WHERE EACH BOOKING SITE WORKS (checked 2026-12-22 on each one's own pages: Airtasker's "Is Airtasker available world wide?", ClassBento's sites, Treatwell's,
+ * Mad Paws' and MyTutor's): a marketplace not listed sells in every country.
+ */
+const MARKETPLACE_COUNTRIES: Readonly<Record<string, readonly string[]>> = {
+    treatwell: ["GB", "IE"], classbento: ["AU", "GB", "US"], airtasker: ["AU", "NZ", "GB", "IE", "US"], madpaws: ["AU"], mytutor: ["GB"]
 };
 
 /** The marketplaces each Offering form sells on (owner, 2026-11-17): a physical item, a digital file, a service. */
 const MARKETPLACES_OF_FORM: Readonly<Record<string, readonly string[]>> = {
     physical: ["etsy", "folksy", "noths", "amazon", "ebay"],
-    digital: ["gumroad", "etsy"],
-    classes: ["fiverr", "upwork"], service: ["fiverr", "upwork"]
+    digital: ["gumroad", "etsy", "bandcamp", "leanpub", "steam", "cgtrader", "vimeo", "substack"],
+    classes: ["classbento", "mytutor"], service: ["fiverr", "upwork", "treatwell", "airtasker", "madpaws", "mytutor"]
 };
 
 /** Discover's two groups (owner, 2026-11-17): the online ways, then those in person, in print and on air; Other after them. */
@@ -523,6 +531,17 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "gumroad", label: "Gumroad" },
             { id: "fiverr", label: "Fiverr" },
             { id: "upwork", label: "Upwork" },
+            { id: "treatwell", label: "Treatwell" },
+            { id: "classbento", label: "ClassBento" },
+            { id: "airtasker", label: "Airtasker" },
+            { id: "madpaws", label: "Mad Paws" },
+            { id: "mytutor", label: "MyTutor" },
+            { id: "bandcamp", label: "Bandcamp" },
+            { id: "leanpub", label: "Leanpub" },
+            { id: "steam", label: "Steam" },
+            { id: "cgtrader", label: "CGTrader" },
+            { id: "vimeo", label: "Vimeo On Demand" },
+            { id: "substack", label: "Substack" },
             { id: "other", label: "Other" }
         ],
         other: true,
@@ -928,7 +947,8 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // (FILTERED BY THE OFFERINGS' FORMS (O1; owner, 2026-11-17): a maker's marketplaces, a digital file's, a service's; Other always; every one while no form is known.)
             const fit = [...new Set((context.forms ?? []).flatMap(form => MARKETPLACES_OF_FORM[form] ?? []))];
             // (And those that sell in the Organisation's country: providerOffered; owner, 2026-11-17 07:16.)
-            return question.options.filter(option => keep(option, (fit.length === 0 || option.id === "other" || fit.includes(option.id)) && providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)));
+            return question.options.filter(option => keep(option, (fit.length === 0 || option.id === "other" || fit.includes(option.id)) && providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)
+                && (!context.country || !MARKETPLACE_COUNTRIES[option.id] || MARKETPLACE_COUNTRIES[option.id].includes(context.country))));
         }
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)

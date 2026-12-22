@@ -181,20 +181,24 @@ describe("the Review page's items", () => {
         expect(reviewItems({ sessions, titles, organisationName: "Quillfield" }).filter(item => item.group === "open" && /Register the trademark: responsible/.test(item.text))).toEqual([]);
     });
 
-    test("an Offering with no Type, or no terms (O3), is open, as the later pages read them (phase 5f)", () => {
+    test("an Offering with no Type is open; with a Type and no answer to what one sale is (O25), that is open (the Offering cards plan, 2026-12-22)", () => {
         const sessions = load("Quillfield");
         const business = sessions[3]!;
         const page = pageOf(business, AnswerType.BusinessFoundation);
         const foundation = asBusinessFoundationValue(business.getResponse(page.number));
         const segment = foundation.segments[0];
         const [first, ...rest] = segment.offerings;
-        const { o3: _terms, ...questions } = first.questions ?? {};
-        business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, offerings: [{ ...first, category: "", questions }, ...rest] }, ...foundation.segments.slice(1)] });
+        // (A Service's one sale starts from its end result (O34), so both are cleared for nothing to start it.)
+        const { o25: _sale, o34: _end, ...questions } = first.questions ?? {};
         const at = "3. Business System → " + page.number + ". Foundation: ";
         const place = { systemNumber: 3, sectionNumber: page.number, key: "3." + page.number + ":offering", anchors: [first.id] };
+        business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, offerings: [{ ...first, category: "", questions }, ...rest] }, ...foundation.segments.slice(1)] });
         expect(reviewItems({ sessions, titles, organisationName: "Quillfield" }).filter(item => item.group === "open")).toEqual([
-            { group: "open", capability: "foundation", text: at + first.name.trim() + ": Type: not chosen yet.", place },
-            { group: "open", capability: "foundation", text: at + first.name.trim() + ": the terms they pay on: not chosen yet.", place }
+            { group: "open", capability: "foundation", text: at + first.name.trim() + ": Type: not chosen yet.", place }
+        ]);
+        business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, offerings: [{ ...first, questions }, ...rest] }, ...foundation.segments.slice(1)] });
+        expect(reviewItems({ sessions, titles, organisationName: "Quillfield" }).filter(item => item.group === "open")).toEqual([
+            { group: "open", capability: "foundation", text: at + first.name.trim() + ": what one sale is: not chosen yet.", place }
         ]);
     });
 

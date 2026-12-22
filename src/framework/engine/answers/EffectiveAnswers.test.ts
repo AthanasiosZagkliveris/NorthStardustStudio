@@ -44,16 +44,13 @@ describe("the Profile's starts follow the Segment until the field is set", () =>
 });
 
 describe("the Offering's starts follow their sources until the field is set", () => {
-    it("starts O2 from the stage and O4 from the Differentiation, and an answer to O1 freezes neither", () => {
-        const segment = segmentWith("3", { o1: ["physical"] });
+    it("starts O4 from the Differentiation, and an answer to what one sale is (O25) freezes nothing", () => {
+        const segment = segmentWith("3", { o25: ["item"] });
         const offering = segment.offerings[0];
-        expect(effectiveOfferingAnswers(offering, segment, people)).toMatchObject({ o2: ["building"], o6: ["shipped"] });
         const grown = effectiveOfferingAnswers(offering, segment, { ...people, stage: "grow", differentiation: ["premium"] });
-        expect(grown.o2).toEqual(["now"]);
         expect(grown.o4).not.toEqual(effectiveOfferingAnswers(offering, segment, people).o4);
-        // O6 follows O1 while O6 is not set.
-        const digital = segmentWith("3", { o1: ["digital"] });
-        expect(effectiveOfferingAnswers(digital.offerings[0], digital, people).o6).toEqual(["auto"]);
+        // (A Physical product is sold one item at a time until O25 is set: its start.)
+        expect(effectiveOfferingAnswers({ ...offering, questions: {} }, segment, people).o25).toEqual(["item"]);
     });
 });
 
@@ -62,13 +59,13 @@ describe("O4 keeps the order ticked (Questions 16, O4: the first ticked is the m
         expect(offeringChoose("o4", ["quality-and-results"], ["speed", "quality-and-results"])).toEqual(["quality-and-results", "speed"]);
         expect(offeringChoose("o4", ["quality-and-results", "speed"], ["speed"])).toEqual(["speed"]);
         // Another question keeps the list's order.
-        expect(offeringChoose("o14", ["packages"], ["range", "packages"])).toEqual(["range", "packages"]);
+        expect(offeringChoose("o29", ["pickup"], ["delivered", "pickup"])).toEqual(["delivered", "pickup"]);
     });
 });
 
 describe("the readers read the answers as the card shows them", () => {
     it("raises a starting worry the Offerings leave open, before it is ever saved", () => {
-        const segment = segmentWith("1", { o1: ["physical"] });
+        const segment = segmentWith("1", { o25: ["item"] });
         const offerings = segment.offerings.map(offering => effectiveOfferingAnswers(offering, segment, people));
         const profiles = segment.profiles.map(profile => effectiveProfileAnswers(profile, segment, people));
         expect(valuePropositionOpenItems(segment, offerings, profiles).some(item => item.kind === "Worry left open")).toBe(true);
@@ -135,83 +132,87 @@ describe("the Differentiation and the end user's outcome start from the Position
 });
 
 /* What the later pages start from (specifications/03-business-system/README.md, "What each later page reads from Page 1"; phase 5f, 2026-11-09). */
-describe("the later pages' starts follow the Offering's O3, O3b, O10 and O15", () => {
+describe("the later pages' starts follow the Offering's O25, O28, O30 and O15 (the Offering cards plan, 2026-12-22)", () => {
     const offeringWith = (questions: Record<string, string[]>, category = "Service") => {
         const segment = asBusinessFoundationValue({ segments: [{ id: "s", name: "Firms", offerings: [{ id: "o", name: "Audit", category, questions }] }] }).segments[0];
         return offeringStarts(segment.offerings[0], segment, undefined);
     };
 
-    it("maps every O3 term to Customers Buy, Delivered and Charged", () => {
-        const cases: [string, boolean, "unit" | "monthly", string][] = [
-            ["once", false, "unit", "per-sale"], ["session", false, "unit", "per-sale"], ["rent", false, "unit", "per-sale"], ["commission", false, "unit", "per-sale"],
-            ["project", false, "unit", "per-project"],
-            ["subscription", true, "monthly", "monthly"], ["retainer", true, "monthly", "monthly"], ["payg", true, "monthly", "monthly"], ["licence", true, "monthly", "annually"]
-        ];
-        for (const [terms, recurring, deliveryMode, charged] of cases) {
-            expect(offeringWith({ o3: [terms] }), terms).toMatchObject({ recurring, deliveryMode, charged });
-        }
-        // Free to them, or no answer, starts nothing.
-        expect(offeringWith({ o3: ["free"] })).toEqual({});
-        expect(offeringWith({})).toEqual({});
-        // A saved membership is a subscription (merged 2026-11-08).
-        expect(offeringWith({ o3: ["membership"] })).toMatchObject({ recurring: true, charged: "monthly" });
+    it("maps one sale (O25) and how often they buy (O28, O28f) to Customers Buy, Delivered and Charged", () => {
+        expect(offeringWith({ o34: ["work"], o25: ["session"], o28: ["once"] })).toMatchObject({ recurring: false, deliveryMode: "unit", charged: "per-sale" });
+        expect(offeringWith({ o34: ["work"], o25: ["project"], o28: ["once"] })).toMatchObject({ recurring: false, deliveryMode: "unit", charged: "per-project" });
+        // (A retainer renews each month: kept, not asked.)
+        expect(offeringWith({ o34: ["task"], o25: ["retainer"] })).toMatchObject({ recurring: true, deliveryMode: "monthly", charged: "monthly" });
+        expect(offeringWith({ o34: ["work"], o25: ["session"], o28: ["subscription"], o28f: ["week"] })).toMatchObject({ recurring: true, charged: "weekly" });
+        expect(offeringWith({ o31: ["software"], o25: ["access"], o28: ["subscription"], o28f: ["year"] }, "Digital product")).toMatchObject({ recurring: true, charged: "annually" });
+        // (No Type: nothing starts.)
+        expect(offeringWith({}, "")).toEqual({});
     });
 
-    it("maps O3b to the Payment Timing: instalments are Milestones on a charge paid once, and no start on a monthly one", () => {
-        expect(offeringWith({ o3: ["project"], o3t: ["before"] }).paymentTiming).toBe("upfront");
-        expect(offeringWith({ o3: ["project"], o3t: ["deposit"] }).paymentTiming).toBe("split");
-        expect(offeringWith({ o3: ["project"], o3t: ["after"] }).paymentTiming).toBe("completion");
+    it("maps when they pay (O30) to the Payment Timing: in stages is Milestones on a charge paid once, and no start on a recurring one", () => {
+        const project = { o34: ["work"], o25: ["project"], o28: ["once"] };
+        expect(offeringWith({ ...project, o30: ["before"] }).paymentTiming).toBe("upfront");
+        expect(offeringWith({ ...project, o30: ["deposit"] }).paymentTiming).toBe("split");
+        expect(offeringWith({ ...project, o30: ["after"] }).paymentTiming).toBe("completion");
+        expect(offeringWith({ ...project, o30: ["stages"] }).paymentTiming).toBe("milestone");
         // (Invoice terms only where the Segment takes invoices: a business Segment that ticks Invoice or purchase order; 2026-12-14.)
-        const invoiced = asBusinessFoundationValue({ segments: [{ id: "s", name: "Firms", questions: { pay: ["invoicepo"] }, offerings: [{ id: "o", name: "Audit", category: "Service", questions: { o3: ["project"], o3t: ["invoice"] } }] }] }).segments[0];
-        expect(offeringStarts(invoiced.offerings[0], invoiced, { ...people, relationships: ["b2b"] }).paymentTiming).toBe("completion");
-        expect(offeringWith({ o3: ["project"], o3t: ["invoice"] }).paymentTiming).toBeUndefined();
-        expect(offeringWith({ o3: ["project"], o3t: ["monthly"] }).paymentTiming).toBe("milestone");
-        expect(offeringWith({ o3: ["retainer"], o3t: ["monthly"] }).paymentTiming).toBeUndefined();
+        const invoiced = asBusinessFoundationValue({ segments: [{ id: "s", name: "Firms", questions: { pay: ["invoicepo"] }, offerings: [{ id: "o", name: "Audit", category: "Service", questions: { ...project, o30: ["invoice"] } }] }] }).segments[0];
+        expect(offeringStarts(invoiced.offerings[0], invoiced, { ...people, relationships: ["b2b"] })).toMatchObject({ paymentTiming: "completion", paymentDelay: "1" });
+        // (Elsewhere a saved invoice is not offered: the card's start shows in its place.)
+        expect(offeringWith({ ...project, o30: ["invoice"] }).paymentDelay).toBeUndefined();
+        // (A retainer is paid before each month: kept.)
+        expect(offeringWith({ o34: ["task"], o25: ["retainer"] }).paymentTiming).toBe("upfront");
     });
 
-    it("starts Calendar Time from O15's band for an Offering delivered per unit only, and Constraints from O10's words", () => {
-        expect(offeringWith({ o3: ["project"], o15: ["week"] }).duration).toBe("1");
-        expect(offeringWith({ o3: ["project"], o15: ["weeks"] }).duration).toBe("4");
-        expect(offeringWith({ o3: ["project"], o15: ["months"] }).duration).toBe("13");
-        expect(offeringWith({ o3: ["project"], o15: ["now"] }).duration).toBeUndefined();
-        expect(offeringWith({ o3: ["project"], o15: ["longer"] }).duration).toBeUndefined();
-        expect(offeringWith({ o3: ["retainer"], o15: ["weeks"] }).duration).toBeUndefined();
+    it("starts Calendar Time from O15's band for an Offering delivered per unit only", () => {
+        const project = { o34: ["work"], o25: ["project"], o28: ["once"] };
+        expect(offeringWith({ ...project, o15: ["week"] }).duration).toBe("1");
+        expect(offeringWith({ ...project, o15: ["weeks"] }).duration).toBe("4");
+        expect(offeringWith({ ...project, o15: ["months"] }).duration).toBe("13");
+        expect(offeringWith({ ...project, o15: ["now"] }).duration).toBeUndefined();
+        expect(offeringWith({ ...project, o15: ["longer"] }).duration).toBeUndefined();
+        expect(offeringWith({ o34: ["task"], o25: ["retainer"], o15: ["weeks"] }).duration).toBeUndefined();
     });
 
     it("finds an Offering by its id in any Segment, and gives nothing for an id not on Page 1", () => {
-        const segments = asBusinessFoundationValue({ segments: [{ id: "a", name: "A", offerings: [] }, { id: "b", name: "B", offerings: [{ id: "o2", name: "Care", category: "Service", questions: { o3: ["retainer"] } }] }] }).segments;
+        const segments = asBusinessFoundationValue({ segments: [{ id: "a", name: "A", offerings: [] }, { id: "b", name: "B", offerings: [{ id: "o2", name: "Care", category: "Service", questions: { o34: ["task"], o25: ["retainer"] } }] }] }).segments;
         expect(offeringStartsById(segments, "o2").recurring).toBe(true);
         expect(offeringStartsById(segments, "gone")).toEqual({});
+    });
+
+    it("reads an answer saved before under O3 and O3t as today's (offeringTypeRead)", () => {
+        expect(offeringWith({ o3: ["retainer"], o3t: ["monthly"] })).toMatchObject({ recurring: true, charged: "monthly", paymentTiming: "upfront" });
+        expect(offeringWith({ o3: ["project"], o3t: ["deposit"] })).toMatchObject({ charged: "per-project", paymentTiming: "split" });
     });
 });
 
 describe("an Offering without a physical item (Questions 2, 11.7)", () => {
-    const segmentOf = (offerings: { category: string; o1?: string }[]) => asBusinessFoundationValue({
-        segments: [{ id: "s", name: "Firms", offerings: offerings.map((entry, at) => ({ id: "o" + at, name: "O" + at, category: entry.category, questions: entry.o1 ? { o1: [entry.o1] } : {} })) }]
+    const segmentOf = (categories: string[]) => asBusinessFoundationValue({
+        segments: [{ id: "s", name: "Firms", offerings: categories.map((category, at) => ({ id: "o" + at, name: "O" + at, category, questions: {} })) }]
     }).segments;
 
-    it("is a Service, or a form with no physical item; an Offering with no Type or form may have one", () => {
-        const [segment] = segmentOf([{ category: "Service" }, { category: "Product", o1: "digital" }, { category: "Product", o1: "physical" }, { category: "Product" }, { category: "" }, { category: "Hybrid", o1: "project" }]);
-        expect(segment.offerings.map(offering => offeringIsPhysical(offering, segment))).toEqual([false, false, true, true, true, false]);
+    it("is a Service or a Digital product; an Offering with no Type may have one", () => {
+        const [segment] = segmentOf(["Service", "Digital product", "Physical product", ""]);
+        expect(segment.offerings.map(offering => offeringIsPhysical(offering, segment))).toEqual([false, false, true, true]);
     });
 
     it("hides the physical groups only when every Offering is without one, and not when there are no Offerings", () => {
-        expect(noPhysicalOffering(segmentOf([{ category: "Service" }, { category: "Product", o1: "app" }]))).toBe(true);
-        expect(noPhysicalOffering(segmentOf([{ category: "Service" }, { category: "Product", o1: "physical" }]))).toBe(false);
+        expect(noPhysicalOffering(segmentOf(["Service", "Digital product"]))).toBe(true);
+        expect(noPhysicalOffering(segmentOf(["Service", "Physical product"]))).toBe(false);
         expect(noPhysicalOffering(segmentOf([]))).toBe(false);
     });
 });
 
-describe("1.5: lists filtered by O1 show everything until every Offering has its form", () => {
-    const segmentOf = (offerings: { id: string; category: string; questions?: Record<string, string[]> }[], questions: Record<string, string[]> = {}, profile: Record<string, string[]> = {}) => asBusinessFoundationValue({
-        segments: [{ id: "s", name: "Makers", questions, profiles: [{ id: "p", name: "A", questions: profile }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
+describe("1.5: lists filtered by the Offerings' forms show everything until every Offering has its Type", () => {
+    const segmentOf = (offerings: { id: string; category: string; questions?: Record<string, string[]> }[]) => asBusinessFoundationValue({
+        segments: [{ id: "s", name: "Makers", questions: {}, profiles: [{ id: "p", name: "A", questions: {} }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
     }).segments[0];
 
-    it("filters by the forms only once each Offering has one", () => {
+    it("filters by the forms only once each Offering has one; a class is a Service teaching a skill by the session or course", () => {
         expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "" }]))).toEqual([]);
         expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service" }]))).toEqual(["physical", "service"]);
-        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service", questions: { o1: ["classes"] } }]))).toEqual(["physical", "classes"]);
-        expect(segmentForms(segmentOf([{ id: "a", category: "Product", questions: { o1: ["physical"] } }]))).toEqual(["physical"]);
+        expect(segmentForms(segmentOf([{ id: "a", category: "Physical product" }, { id: "b", category: "Service", questions: { o34: ["skill"], o25: ["course"] } }]))).toEqual(["physical", "classes"]);
+        expect(segmentForms(segmentOf([{ id: "a", category: "Digital product" }]))).toEqual(["digital"]);
     });
 });
 
@@ -259,14 +260,15 @@ describe("a start unticked to none stays none (owner, 2026-11-18: starts follow 
 
 describe("B1: Calendar Time starts from O15 less the sending", () => {
     const people: SegmentIdentity = { relationships: ["b2c"], marketType: "single", audience: ["adult"], stage: "manage" };
-    const segmentOf = (offerings: { id: string; category: string; questions?: Record<string, string[]> }[], questions: Record<string, string[]> = {}) => asBusinessFoundationValue({
-        segments: [{ id: "s", name: "Makers", questions, profiles: [{ id: "p", name: "A", questions: {} }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
+    const segmentOf = (offerings: { id: string; category: string; questions?: Record<string, string[]> }[]) => asBusinessFoundationValue({
+        segments: [{ id: "s", name: "Makers", questions: {}, profiles: [{ id: "p", name: "A", questions: {} }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
     }).segments[0];
 
     it("takes the sending weeks off O15's upper end, a week at least", () => {
+        const made = { o25: ["item"], o26: ["make"], o26m: ["own"], o27: ["after"], o28: ["once"], o29: ["delivered"], o29d: ["address"], o20: ["courier"] };
         const segment = segmentOf([
-            { id: "kit", category: "Product", questions: { o1: ["physical"], o6: ["shipped"], o15: ["weeks"], o20: ["courier"] } },
-            { id: "cushion", category: "Product", questions: { o1: ["physical"], o6: ["shipped"], o15: ["week"], o20: ["courier"] } }
+            { id: "kit", category: "Physical product", questions: { ...made, o15: ["weeks"] } },
+            { id: "cushion", category: "Physical product", questions: { ...made, o15: ["week"] } }
         ]);
         expect(offeringStartsById([segment], "kit", people).duration).toBe("3");
         expect(offeringStartsById([segment], "cushion", people).duration).toBe("1");
@@ -283,19 +285,20 @@ describe("B2: every way to try it first while no Offering says what it is", () =
         expect(segmentTrials(segmentOf([{ id: "x", category: "" }]))).toBeUndefined();
         // (A Service not ticked as a class or event: a demo or a taster; 2026-12-18, no groups.)
         expect(segmentTrials(segmentOf([{ id: "x", category: "Service" }]))).toEqual(["demo", "taster"]);
-        expect(segmentTrials(segmentOf([{ id: "x", category: "Product", questions: { o1: ["physical"] } }]))).toEqual(["sample", "catalogue"]);
+        expect(segmentTrials(segmentOf([{ id: "x", category: "Physical product" }]))).toEqual(["sample", "catalogue"]);
     });
 });
 
-describe("3.4, 3.7, 3.9: O3, O15 and O20 start from the answers above them", () => {
+describe("3.4, 3.7, 3.9: O15 and O20 start from the answers above them", () => {
+    const sent = { o25: ["item"], o26: ["make"], o26m: ["own"], o27: ["before"], o29: ["delivered"], o29d: ["address"] };
     it("starts O20 with one way from the Segment's reach", () => {
-        expect(offeringShown({ o1: ["physical"], o6: ["shipped"] }, { type: "Product", reach: ["country"] }).o20).toEqual(["postal"]);
-        expect(offeringShown({ o1: ["physical"], o6: ["shipped"] }, { type: "Product", reach: ["countries"] }).o20).toEqual(["courier"]);
-        expect(offeringShown({ o1: ["physical"], o6: ["shipped"], o20: [] }, { type: "Product", reach: ["country"] }).o20).toBeUndefined();
+        expect(offeringShown(sent, { type: "Physical product", reach: ["country"] }).o20).toEqual(["postal"]);
+        expect(offeringShown(sent, { type: "Physical product", reach: ["countries"] }).o20).toEqual(["courier"]);
+        expect(offeringShown({ ...sent, o20: [] }, { type: "Physical product", reach: ["country"] }).o20).toBeUndefined();
     });
-    it("starts O15 from how they receive it", () => {
-        expect(offeringShown({ o1: ["digital"], o6: ["auto"] }, { type: "Product" }).o15).toEqual(["now"]);
-        expect(offeringShown({ o1: ["physical"], o6: ["shipped"] }, { type: "Product", reach: ["countries"] }).o15).toEqual(["weeks"]);
+    it("keeps O15 from how they get it: a download at once, a product made before the order and sent abroad in weeks", () => {
+        expect(offeringShown({ o31: ["files"], o25: ["copy"], o29: ["download"] }, { type: "Digital product" }).o15).toEqual(["now"]);
+        expect(offeringShown(sent, { type: "Physical product", reach: ["countries"] }).o15).toEqual(["weeks"]);
     });
 });
 

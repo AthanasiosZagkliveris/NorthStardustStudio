@@ -52,7 +52,7 @@ describe("K15 and P7: what competitors charge", () => {
         expect(competitorsPriceRange(rivals, [])).toMatchObject({ low: 15, high: 6000, byNeeds: false });
         // PER (owner, 2026-12-15): kept through saving; beside a price per a unit, only ranges per that unit (or typed before Per was asked) count.
         expect(competitorSettle({ k15: ["30", "80", "Product"] }, "direct").k15).toEqual(["30", "80", "Product"]);
-        expect(competitorSettle({ k15: ["30", "80", "Metre"] }, "direct").k15).toEqual(["30", "80"]);
+        expect(competitorSettle({ k15: ["30", "80", "Furlong"] }, "direct").k15).toEqual(["30", "80"]);
         const perUnit = [
             { type: "direct", name: "Mill, an order", questions: { k15: ["1500", "6000", "Project"] } },
             { type: "direct", name: "Mill, a piece", questions: { k15: ["30", "80", "Product"] } },

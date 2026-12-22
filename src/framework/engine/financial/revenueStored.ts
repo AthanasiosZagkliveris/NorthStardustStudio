@@ -11,7 +11,10 @@ import { asList, asMonth, oneOf } from "./period.ts";
 
 export const REVENUE_UNITS = [
     "Product", "Project", "Session", "Participant", "Hour", "Day",
-    "Client", "User", "Order", "Other"
+    "Client", "User", "Order",
+    // (By the word, page or image, and by an amount in its measure: What is one sale? (O25), the Offering cards plan, 2026-12-22.)
+    "Word", "Page", "Image", "Kilogram", "Metre", "Square Metre", "Litre", "Pound", "Yard", "Square Foot", "Gallon",
+    "Other"
 ] as const;
 
 /**
@@ -21,12 +24,12 @@ export const REVENUE_UNITS = [
  */
 export function revenueUnitsFor(charge: string): readonly string[] {
     if (charge === "per-sale") {
-        return ["Product", "Order", "Session", "Participant", "Hour", "Day", "Other"];
+        return ["Product", "Order", "Session", "Participant", "Hour", "Day", "Word", "Page", "Image", "Kilogram", "Metre", "Square Metre", "Litre", "Pound", "Yard", "Square Foot", "Gallon", "Other"];
     }
     if (charge === "per-project") {
         return ["Project", "Day", "Hour", "Other"];
     }
-    if (charge === "monthly" || charge === "quarterly" || charge === "annually") {
+    if (charge === "weekly" || charge === "monthly" || charge === "quarterly" || charge === "annually") {
         return ["Client", "User", "Other"];
     }
     return REVENUE_UNITS;
@@ -45,6 +48,8 @@ export function asRevenueUnit(saved: string): string {
 export const REVENUE_CHARGES = [
     { id: "per-sale", label: "Per sale", model: "Sale" },
     { id: "per-project", label: "Per project", model: "Project / Contract" },
+    // (Weekly: a subscription that renews every week, How often? on the Offering card (the plan "Offering cards", section 16, S3).)
+    { id: "weekly", label: "Weekly", model: "Subscription / Retainer" },
     { id: "monthly", label: "Monthly", model: "Subscription / Retainer" },
     { id: "quarterly", label: "Quarterly", model: "Subscription / Retainer" },
     { id: "annually", label: "Annually", model: "Subscription / Licence" }
@@ -69,6 +74,8 @@ function asCharge(frequency: string): RevenueFrequency | "" {
 export const REVENUE_FREQUENCIES = [
     { id: "one-time", label: "One-time", factor: 1 },
     { id: "per-sale", label: "Per sale", factor: 1 },
+    // (A week's price a month: 52 weeks over 12 months.)
+    { id: "weekly", label: "Weekly", factor: 52 / 12 },
     { id: "monthly", label: "Monthly", factor: 1 },
     { id: "quarterly", label: "Quarterly", factor: 1 / 3 },
     { id: "annually", label: "Annually", factor: 1 / 12 },
@@ -82,7 +89,7 @@ type RevenueFrequency = typeof REVENUE_FREQUENCIES[number]["id"];
 
 /** A recurring charge: its volume is how many are ACTIVE, not sold. */
 export function isRecurringRevenue(frequency: string): boolean {
-    return frequency === "monthly" || frequency === "quarterly" || frequency === "annually";
+    return frequency === "weekly" || frequency === "monthly" || frequency === "quarterly" || frequency === "annually";
 }
 
 export const REVENUE_DEVELOPMENTS = [

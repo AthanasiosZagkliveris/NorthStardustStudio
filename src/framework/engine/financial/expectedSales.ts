@@ -27,7 +27,7 @@ export function chargesAllowed(fromTerms: string | undefined): readonly string[]
     if (!fromTerms) {
         return null;
     }
-    return isRecurringRevenue(fromTerms) ? ["monthly", "quarterly", "annually"] : [fromTerms];
+    return isRecurringRevenue(fromTerms) ? ["weekly", "monthly", "quarterly", "annually"] : [fromTerms];
 }
 
 /** The charge a stream counts: its own where the Offering's terms allow it, else what the terms start. */
@@ -71,25 +71,27 @@ export function withDemand(
             ...(starts.units && !starts.units.includes(stream.unit) ? { unit: starts.units[0] } : stream.unit === "" && starts.unit ? { unit: starts.unit } : {}),
             ...(stream.paymentDelay === "" && starts.paymentDelay ? { paymentDelay: starts.paymentDelay } : {})
         };
-        // (BEGINS IS A RECORD (Questions 20, 15.7; owner, 2026-12-16 17:30 UTC, his card "Record, Ready From sets later starts"): an Offering on sale now (O2) sells
-        // from the plan's first month; one not ready yet (Almost ready, Still being built, Just an idea) from its Ready From on Sales Forecast, the plan's first month
-        // until one is chosen. A stream whose Offering is gone keeps its own.)
+        // (BEGINS IS A RECORD (Questions 20, 15.7; owner, 2026-12-16 17:30 UTC, his card "Record, Ready From sets later starts"): an Offering sells from the Opening
+        // Date's month, or from its Ready From on Sales Forecast where that is later (since 2026-12-22 every Offering has one: the plan "Offering cards", section 5.8).
+        // A stream whose Offering is gone keeps its own. After a free trial, paying customers come once it ends: its days, to the nearest month, move the start.)
         if (!segments.some(segment => segment.offerings.some(offering => offering.id === stream.offeringId))) {
             return paid;
         }
-        const ready = starts.notReady ? demand?.[stream.offeringId]?.readyFrom : undefined;
-        if (ready && monthOrdinal(ready) !== null) {
-            return { ...paid, start: afterTimeToBuy(stream.offeringId, { month: ready.month, year: ready.year }, ready) };
-        }
-        // (On sale now: the Opening Date's month -- the plan's first where it is earlier --; with no Opening Date, the month saved before, else the plan's first.)
+        const trial = (start: StrategyMonthValue): StrategyMonthValue => {
+            const months = Math.round((starts.trialDays ?? 0) / 30);
+            const at = monthOrdinal(start);
+            return months > 0 && at !== null ? { month: String((at + months) % 12 + 1).padStart(2, "0"), year: String(Math.floor((at + months) / 12)) } : start;
+        };
         const opened = /^\d{4}-\d{2}/.test(opening) ? { month: opening.slice(5, 7), year: opening.slice(0, 4) } : null;
-        if (starts.notReady) {
-            return paid;
+        const ready = demand?.[stream.offeringId]?.readyFrom;
+        const readyAt = ready ? monthOrdinal(ready) : null;
+        if (ready && readyAt !== null && (!opened || readyAt > monthOrdinal(opened)!)) {
+            return { ...paid, start: trial(afterTimeToBuy(stream.offeringId, { month: ready.month, year: ready.year }, ready)) };
         }
         const start = opened ?? (monthOrdinal(paid.start) !== null ? paid.start : { month: "", year: "" });
         // (Where the plan starts with the business -- its first month no later than the Opening Date --, the first contact is the plan's first month.)
         const withBusiness = planStart && opened && monthOrdinal(planStart) !== null && monthOrdinal(planStart)! <= monthOrdinal(opened)! ? planStart : null;
-        return { ...paid, start: withBusiness ? afterTimeToBuy(stream.offeringId, start, withBusiness) : start };
+        return { ...paid, start: trial(withBusiness ? afterTimeToBuy(stream.offeringId, start, withBusiness) : start) };
     };
     // (THE TIME TO BUY MOVES THE FIRST SALES (Questions 18, section 3, P1; owner, 2026-12-19 15:35 UTC+2, "ok, lets do like this"): an Offering won by a Sales
     // funnel or by tender, whose buyers take months to decide (monthsToClose: "Who decides to buy?", "How do your customers usually decide to buy?"), sells

@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,799 tests in 278 files.**
+**2,791 tests in 278 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,167 | 103 |
+| [Business rules](#business-rules-every-test) | 1,159 | 103 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -426,7 +426,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **BusinessFoundationEditor places the Segment's End user part** (1)
   - right after Demographics on a people Segment, and right after Business Data on a business Segment (the boxes of each column in their order)
 - **BusinessFoundationEditor's Offering card order** (3)
-  - draws the needs addressed as the first band of Customer Benefit, then O8 and O4; Function asks O1 alone; O2 opens Purchase & Delivery
+  - draws the needs addressed as the first band of Customer Benefit, then O8 and O4; Function asks the end result; How do they buy it? opens Purchase & Delivery
   - draws two sections, Description (Function, Customer Benefit, Content & Scope) and Terms & Service (the other three boxes), and keeps the Notes in the one Description
   - titles the Competitor's SWOT section SWOT Analysis
 - **BusinessFoundationEditor holds questions back while Planning** (1)
@@ -500,7 +500,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - stand as boxes of the shared bands, Begins & Payment then Orders & Delivery
   - ask about orders only where the Offering has a cost per order
 - **FinancialSustainabilityEditor starts from Page 1 (phase 5f, 2026-11-09)** (2)
-  - starts Charged from O3, and shows Customer Pays as the record of O3's second row (When do they pay?)
+  - starts Charged from one sale and how often (O25, O28f), and shows the Payment Timing as the record of When do they pay? (O30)
   - keeps the page's own stream over the starts, and saves the starts with the first thing written
 - **Financials' chapters** (2)
   - draws Revenue & Pricing as Financial Foundation, writing nothing until a field is changed
@@ -2041,9 +2041,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-103 files, 1,167 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+103 files, 1,159 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 514 tests)
+### src/framework/engine/ (44 files, 512 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2376,7 +2376,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **demandResult: Visitors by place** (1)
   - adds a line for each place: visitors x Buy (%), or stockists x orders x units
 
-#### demandReaders.test.ts (12)
+#### demandReaders.test.ts (11)
 
 - **the typical ranges in a rate's i** (3)
   - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
@@ -2386,16 +2386,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says the customers a year as a share of the market's band, never changing a figure
 - **the Identity answers in the source suggestions** (1)
   - proposes Contracts or tenders where the business sells to government
-- **Ready from** (3)
-  - is asked of an Offering still an idea or being built, with its note
-  - moves Begins to the month it is ready, only while O2 says it is not
-  - makes Begins a record: an Offering on sale now from the Opening Date's month, Almost ready from its Ready From
+- **Ready from (every Offering has one since 2026-12-22, the Offering cards plan, section 5.8)** (2)
+  - moves Begins to the month it is ready where that is later than the opening, else the Opening Date's month
+  - starts paying customers once a free trial ends, its days to the nearest month
 - **the time to buy moves the first sales (P1)** (3)
   - starts a Sales funnel's sales the shorter time to buy after the plan's first month, where the plan starts with the business
   - moves nothing where the plan starts after the opening, the buyers decide at once, or no funnel or tender wins it
-  - starts an Offering not ready yet the time to buy after its Ready From
+  - starts an Offering ready after the opening the time to buy after its Ready From
 - **Per from the Offering's answers** (1)
-  - leaves one unit where the answers say it, a choice only where they leave one
+  - leaves one unit where what one sale is (O25) says it, a choice only where it leaves one
 
 #### DemandRecheck.test.ts (5)
 
@@ -2418,26 +2417,25 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lets a saved K14 win, even cleared, and Positioning's saved answer start it first
   - starts nothing from openings that argue for no Differentiation
 
-#### FoundationShaping.test.ts (16)
+#### FoundationShaping.test.ts (15)
 
 - **the words follow who the question is about** (3)
   - asks a Proxy or Dual Segment's market size in buyers, as the rest of the buyer's boxes
-  - asks a Proxy Segment's Offering how the end user receives it, has it and what they give, and how the buyer pays; a Dual or Direct one as written
+  - asks a Proxy Segment's Offering how the end user gets it and has it, and how the buyer buys and pays; a Dual or Direct one as written
   - names the end user by the relationship, else the end user
 - **a Dual-Intent buyer uses it too** (1)
   - starts the buyer's role in buying with Uses it, Places the order and Makes the final decision
 - **a minor end user of a Proxy buyer is asked what fits a minor** (2)
   - offers no adult goals (E1) nor the cost (E2), and keeps a saved one shown
   - asks a baby or child how they want to be seen with friends and in style only, a teenager all but a legacy
-- **orders by earlier answers (never a lock)** (4)
+- **orders by earlier answers (never a lock)** (3)
   - puts the buyer's household of the relationship first (A7)
   - puts the worries the values ticked in B1 point to first, the highest rated first (B1 → E3)
   - orders how they decide to buy by what makes them go shopping (Box 4, 5 → 6)
-  - puts the end user's needs first in what they give you by the form (O1 → O10)
 - **starts from earlier answers (a saved answer wins)** (6)
-  - starts how they receive it from the form, the clearest way only (O1 → O6)
-  - starts how long until they have it from a digital form (O1 → O15)
-  - starts the terms from the form (O1 → O3), and when they pay from the terms (O3 → O3b)
+  - starts how they get it from the Type and one sale, the clearest way only (O29)
+  - keeps how long until they have it where the card can work it out (O15)
+  - starts how often they buy from one sale (O25 → O28), and when they pay from it (O25 → O30)
   - shows no answer to what comes with it (O17): the question retired on 2026-12-17
   - starts the help before buying from how they compare options, only where nothing else starts it (D1 → D2)
   - starts who decides to buy from the kind and size of organisation (Box 3, 1 and 2 → Box 4, 9)
@@ -2583,10 +2581,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers the marketplaces the Offerings' forms sell on, Other always
 - **the Profile's social media (C2)** (1)
   - puts LinkedIn first for a business Segment, TikTok and Instagram for customers under 25
-- **the Offering's O3, O6, O20 and O15** (3)
-  - offers O6 by the form; a saved way outside it stays, with its note
-  - orders O6 and O20 by the Segment's reach, the post and couriers first for a rural area; several countries starts O15 at One to four weeks
-  - notes customers far away for an Offering given only in person or collected
+- **the Offering's How do they get it? (O29), O20 and O15 (the Offering cards plan, 2026-12-22)** (3)
+  - offers O29 by the Type and, for a Service, by what one sale is; a saved way outside the Type waits unseen
+  - orders O20 by the Segment's reach, the post and couriers first for a rural area; several countries keeps O15 at One to four weeks
+  - notes customers far away for an Offering given only in person or picked up
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
 
@@ -2766,7 +2764,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### RetiredCodes.test.ts (3)
 
 - **answers saved under retired codes load** (3)
-  - the Competitor's K6 (attract) and K11 read under today's numbers; the Offering's O5, O9 and O13 stay unread beside its live answers
+  - the Competitor's K6 (attract) and K11 read under today's numbers; the Offering's retired O1 is read into today's answers
   - DV5's Constraints text is still read as what can hold up delivery
   - a stray key on a revenue stream (never saved as RV2) is ignored
 
@@ -2786,7 +2784,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - income tax, asked on Costs, Funding & Position, is said as itself
   - with several founders, an activity nobody is responsible for is open
   - an activity whose Responsible tick is off is not open: no responsible by choice
-  - an Offering with no Type, or no terms (O3), is open, as the later pages read them (phase 5f)
+  - an Offering with no Type is open; with a Type and no answer to what one sale is (O25), that is open (the Offering cards plan, 2026-12-22)
   - a second named Segment with no Offering and no competitor of its own is open; one with either is not (phase 5f)
   - lists nothing the Foundation never asks for
 - **Review across the whole app** (2)
@@ -2836,7 +2834,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - tells two lines of the same words apart by a suffix only
   - reads no Values as none
 
-### src/framework/engine/answers/ (2 files, 31 tests)
+### src/framework/engine/answers/ (2 files, 32 tests)
 
 #### dynamicSources.test.ts (4)
 
@@ -2847,14 +2845,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a page's name** (1)
   - leaves out the period placeholder
 
-#### EffectiveAnswers.test.ts (27)
+#### EffectiveAnswers.test.ts (28)
 
 - **a field set saves that field only** (1)
   - takes the field, its ratings and its Other from the answers shown, and nothing else
 - **the Profile's starts follow the Segment until the field is set** (1)
   - starts the worry about price from a low household income, and follows a change of income while E3 is not set
 - **the Offering's starts follow their sources until the field is set** (1)
-  - starts O2 from the stage and O4 from the Differentiation, and an answer to O1 freezes neither
+  - starts O4 from the Differentiation, and an answer to what one sale is (O25) freezes nothing
 - **O4 keeps the order ticked (Questions 16, O4: the first ticked is the main benefit)** (1)
   - keeps the ticks already there in their place and puts a new one last
 - **the readers read the answers as the card shows them** (1)
@@ -2865,16 +2863,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks the end user's outcome only where the Segment has an end user
   - starts O4 from the Segment's own Differentiation (the old one where none is saved), then from the buyer's outcome saved before
   - gives the documents and the exports the Segment's answers with the starts (settledSegmentAnswers), worded under the Segment
-- **the later pages' starts follow the Offering's O3, O3b, O10 and O15** (4)
-  - maps every O3 term to Customers Buy, Delivered and Charged
-  - maps O3b to the Payment Timing: instalments are Milestones on a charge paid once, and no start on a monthly one
-  - starts Calendar Time from O15's band for an Offering delivered per unit only, and Constraints from O10's words
+- **the later pages' starts follow the Offering's O25, O28, O30 and O15 (the Offering cards plan, 2026-12-22)** (5)
+  - maps one sale (O25) and how often they buy (O28, O28f) to Customers Buy, Delivered and Charged
+  - maps when they pay (O30) to the Payment Timing: in stages is Milestones on a charge paid once, and no start on a recurring one
+  - starts Calendar Time from O15's band for an Offering delivered per unit only
   - finds an Offering by its id in any Segment, and gives nothing for an id not on Page 1
+  - reads an answer saved before under O3 and O3t as today's (offeringTypeRead)
 - **an Offering without a physical item (Questions 2, 11.7)** (2)
-  - is a Service, or a form with no physical item; an Offering with no Type or form may have one
+  - is a Service or a Digital product; an Offering with no Type may have one
   - hides the physical groups only when every Offering is without one, and not when there are no Offerings
-- **1.5: lists filtered by O1 show everything until every Offering has its form** (1)
-  - filters by the forms only once each Offering has one
+- **1.5: lists filtered by the Offerings' forms show everything until every Offering has its Type** (1)
+  - filters by the forms only once each Offering has one; a class is a Service teaching a skill by the session or course
 - **a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)** (4)
   - keeps the Segment's How they pay and Who decides empty, through a reload and a change of their source
   - keeps a Profile's D1 and D3, and an Offering's O20, empty through a reload and a change of their source
@@ -2884,9 +2883,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the sending weeks off O15's upper end, a week at least
 - **B2: every way to try it first while no Offering says what it is** (1)
   - gives no list of ways (so all show) until an Offering has a Type or a form
-- **3.4, 3.7, 3.9: O3, O15 and O20 start from the answers above them** (2)
+- **3.4, 3.7, 3.9: O15 and O20 start from the answers above them** (2)
   - starts O20 with one way from the Segment's reach
-  - starts O15 from how they receive it
+  - keeps O15 from how they get it: a download at once, a product made before the order and sent abroad in weeks
 - **a revenue stream's Per starts from the Offering's terms and form** (1)
   - says what one sale is, as Lumen's own streams say it
 - **sameTask: one answer per draw** (1)
@@ -3037,7 +3036,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a new Activity or Partner / Provider (no category yet) lacks its Category first, and is kept as stored; the cards of a chosen category do not
 - **a card's tile** (3)
   - says a Profile's age, kind of work and first goal
-  - says an Offering's Type, form, whether it can be bought today and how it is paid for
+  - says an Offering's Type, what it is and what one sale is (the Offering cards plan, 2026-12-22)
   - says a Competitor's Type, reach and size, leaving out what is not answered
 - **what a card of the Identity, Brand, Foundation and Strategy Systems still lacks** (2)
   - a card that holds nothing is not flagged; one that holds something but not what it needs is
@@ -3119,7 +3118,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 177 tests)
+### src/framework/engine/choices/ (8 files, 170 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3180,11 +3179,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
 
-#### OfferingQuestions.test.ts (34)
+#### OfferingQuestions.test.ts (27)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
-  - asks O1 (the Classes & events tick) and O10 of a Service only, O8 only when a Profile has worries (the Types of 2026-12-18)
-  - starts O2 from the stage, O4 from the differentiation, O6 from O1, never over an answer
+  - asks each Type its own questions, and O8 only when a Profile has worries (the Offering cards plan, 2026-12-22)
+  - starts O4 from the differentiation, never over an answer
   - starts O4 from Performance & Innovation and Ecosystem & Integration through the nearest L1 options (Research 3, 5.2a; owner, 2026-11-08)
   - starts O4 from the buyer's outcome saved on Positioning before 2026-11-08 (O4 owns it now), through the crosswalk, after the differentiation's ticks (Research 3, 5.2a)
 - **the Value Proposition's draft and open items (Questions 15)** (4)
@@ -3192,43 +3191,33 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - ends the draft with what the Offering stands out for: a value a Profile rates Essential that every Competitor is weak on (owner, 2026-11-09)
   - lists what is open: values, needs by id, worries
   - counts an unwanted benefit only from O4 ticks the user saved, not from its starting ticks (owner, 2026-11-08)
-- **no question asked twice (owner, 2026-11-07: "avoid overlapping and repetition")** (1)
-  - asks the terms in O3, leaves the payment terms out of O10, and lets the Segment's ways to reach it for help answer the Support worry
-- **O2, O3, O10 and O18 from the research (2026-11-08)** (6)
-  - starts O2 at Yes, now while launching
-  - reads a saved A membership as A subscription / membership, and keeps A project or contract first for an invoice
-  - says only the Organisation country's cancellation rule in O18's "i"
-  - keeps every new point of O3 and O10 within 160 characters
+- **the Offering's boxes (the Offering cards plan, 2026-12-22)** (2)
+  - asks what it is in Function, O8 then O4 in Customer Benefit, what one sale is and who makes it in Content & Scope, and how they buy, get it and pay in Purchase & Delivery
+  - keeps the retired codes out of today's questions: codes are never reused
+- **what one sale is (O25) and the follow-ups it opens** (4)
+  - offers each Type its own sales
+  - asks by what for an amount, who makes it for one made by another, and how often for a subscription
+  - tells a class from any other service: a skill taught by the session or the course
+  - names the Organisation's country in made outside, and the end user in how they get it on a Proxy Segment
+- **an answer the card works out is kept, not shown (owner, 2026-12-21 22:48 UTC+2)** (4)
+  - keeps how often and when they pay for a retainer and a share, and access used online
+  - keeps the money at the order and one sale at a time on a marketplace that sells once
+  - offers invoice terms only where the Segment takes invoices
+  - does not ask how you send the files where every marketplace hands them over
+- **the activity codes start the answers (the plan, sections 6 and 14)** (2)
+  - starts making from a maker's code and reselling from a shop's
+  - starts a Digital product's kind and Which? from a publisher's code, and a Service's end result from a design code
+- **the "i" names the Organisation country's law** (1)
+  - names the UK's subscription rules for people, and the standing order between businesses
+- **answers saved before are read as today's (offeringTypeRead)** (3)
+  - reads a Physical product's terms, how they receive it and its range
+  - reads a Digital product's licence and access
+  - reads a Service's Classes & events tick, its terms and where it is given, then lets the old codes go
+- **1.13: the Offering's orders** (1)
+  - orders O4 and O8 by the Profiles' ratings, the rest in their own order
+- **the Offering's words (kept from the review of 2026-11-08)** (2)
   - starts O4 from Personal Service & Relationship with Personalisation and Support
   - drafts the new goals in their phrases
-- **the Offering's boxes** (3)
-  - asks O1 then O24 in Function, O8 then O4 in Customer Benefit (after the needs addressed), and O2, O3, O6, O20 to O22, then O15 in Purchase & Delivery
-  - asks O24 of a physical product only where the activity code does not say what it is; None of these stands alone (Questions 10, stage 4)
-  - points O8's and O15's "i" where the other question stands now
-- **O17 retired** (1)
-  - is no longer a question of the Offering, at any stage
-- **O18 between businesses and O3's order from the settled pay** (2)
-  - says on a business Segment that consumer cancellation rights do not apply, instead of the country's consumer rule
-  - orders O3 by the Segment's settled pay: a stale invoice on a people Segment no longer puts A project or contract first
-- **O6 is ticks (2026-11-09: one Offering is often delivered several ways)** (2)
-  - asks it as ticks with no limit, and reads a saved single answer as one tick
-  - no longer asks or prints the help after the sale (O7): the Segment's ways to reach it for help answer the Support worry (2026-12-17)
-- **O6's follow-ups** (1)
-  - asks O20 when it is posted, O21 when it is sent online, O22 for a live session, and keeps Other's words while Other is ticked
-- **1.13, 2.11 and 2.13: the Offering's orders and starts** (3)
-  - puts the Ongoing terms first for a fixed salary, Per session first for hourly or variable pay
-  - orders O4 and O8 by the Profiles' ratings, the rest in their own order
-  - starts O3t from O3: per session and a licence before they get it, commission when it is done
-- **2.8: a batch's set-up is asked of a physical item only** (1)
-  - asks it of a physical Product, not of a digital one
-- **an Offering sold on a marketplace offers what the marketplace offers (2026-12-14)** (4)
-  - lists only the terms the marketplaces ticked take, keeping the groups' headings
-  - takes no deposit or invoice terms on a marketplace, and invoice terms only where the Segment takes invoices
-  - gives no start that is not offered
-  - does not ask how you send the files where every marketplace hands them over
-- **the Types of 2026-12-18 (Physical product, Digital product, Service; Hybrid and Food or drink gone)** (2)
-  - reads what was saved before as today's Types and service groups
-  - asks a Service one tick, Classes & events; no groups (owner, 2026-12-18 16:21 UTC+2)
 
 #### ProfileQuestions.test.ts (44)
 

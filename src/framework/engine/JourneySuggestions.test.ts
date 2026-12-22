@@ -38,8 +38,9 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         expect(named(list, "evaluation")).toEqual(["Samples & Trials › Demo", "Online Reviews › Review Sites", "Email › Direct Email", "Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities", "Online / Live", "Website › Help Centre / FAQ", "Website › Contact Page"]);
         // Purchase: online, a service, so the Main Website, not an Online Store (I2); they pay by invoice; directly from you, by email (I2).
         expect(named(list, "purchase")).toEqual(["Website › Main Website", "Direct Payment › Invoice", "Direct Payment › Bank Transfer", "Email › Direct Email", "Website › Main Website"].filter((entry, at, all) => all.indexOf(entry) === at));
-        // Delivery: sent by you online, live online sessions (the audit's video calls), ongoing online access (O6); the files and the meeting tool (O21, O22).
-        expect(named(list, "delivery")).toEqual(["File Delivery", "Online / Live", "Website", "File Delivery › Email Attachment", "File Delivery › Client Portal", "Online / Live › Zoom"]);
+        // Delivery: sent by you online, live online sessions (the audit's video calls) (O29); the files and the meeting tool (O21, O22). (The Care Retainer is
+        // work sent by you since 2026-12-22, the Offering cards plan: no longer ongoing online access, so no Website at Delivery.)
+        expect(named(list, "delivery")).toEqual(["File Delivery", "Online / Live", "File Delivery › Email Attachment", "File Delivery › Client Portal", "Online / Live › Zoom"]);
         // Support: where they reach you for help, the Segment's Support & Communication (owner, 2026-12-17): an email and a video call; the help wanted before
         // buying (D2) carries Evaluation (I1, 2026-12-19); keeping in touch, asked from the start (I4), a newsletter and personal messages.
         expect(named(list, "support")).toEqual(["Email › Direct Email", "Online / Live", "Email › Newsletter"]);
@@ -267,7 +268,7 @@ describe("the delivery channels the Offering names (O20 to O22; owner, 2026-11-1
         const offering = (questions: Record<string, string[]>) => ({ ...base.offerings[0], id: "o-" + Object.keys(questions).join(""), category: "Physical product", questions });
         const segment = { ...base, id: "d", profiles: [], questions: {}, offerings: [
             offering({ o20: ["courier", "fulfilment", "other"], "o20-other": ["Cargo bike"] }),
-            { ...offering({ o6: ["byyou"], o21: ["link", "portal"] }), category: "Digital product" }
+            { ...offering({ o29: ["byyou"], o21: ["link", "portal"] }), category: "Service" }
         ] } as never;
         expect(named(journeySuggestions(segment), "delivery")).toEqual(["Physical Delivery", "File Delivery", "Physical Delivery › Courier", "Physical Delivery › Third-party Fulfilment", "Physical Delivery › Cargo bike", "File Delivery › Client Portal"]);
     });
@@ -288,7 +289,7 @@ describe("Other as a list (owner, 2026-11-15 16:43: \"Other could be more than 1
 /* Owner, 2026-11-16 17:38: the traditional ways of being found, and letting them try it first (Box 4, 3 and 3a; D1). */
 describe("discovery and trial options", () => {
     const base = lumen.foundation.segments[0];
-    const withForms = (forms: readonly (readonly [string, string])[]) => ({ ...base, offerings: forms.map(([category, form], at) => ({ ...base.offerings[0], id: "o-" + at, category, questions: (form ? { o1: [form] } : {}) as Record<string, string[]> })) });
+    const withForms = (forms: readonly (readonly [string, string])[]) => ({ ...base, offerings: forms.map(([category, form], at) => ({ ...base.offerings[0], id: "o-" + at, category, questions: (form === "classes" ? { o34: ["skill"], o25: ["session"] } : {}) as Record<string, string[]> })) });
     const discovering = (segment: typeof base, discover: string[], extra: Record<string, string[]> = {}) => ({ ...segment, questions: { ...segment.questions, discover, ...extra } });
 
     test("adverts by where they are seen, flyers and post: each named at Discover", () => {
@@ -463,7 +464,7 @@ describe("3.2: Visitors from where they buy", () => {
 describe("sources by route to a sale", () => {
     const base = lumen.foundation.segments[0];
     const shopper = { ...base, profiles: [], questions: { ...base.questions, path: ["researcher"], authorise: [] as string[], share: [] as string[] } };
-    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o3: ["once"] } };
+    const item = { ...base.offerings[0], id: "item", questions: { ...(base.offerings[0].questions ?? {}), o28: ["once"] } };
     const segment = { ...shopper, offerings: [item] };
     const channel = (id: string, category: string, name: string, stages = ["discovery"]) => ({ ...createBusinessChannel(), id, category, name, stages, offerings: [BUSINESS_CHANNEL_ALL_OFFERINGS] });
     const store = channel("store", "Website", "Online Store", ["purchase"]);
@@ -473,7 +474,7 @@ describe("sources by route to a sale", () => {
     test("the route: where people come, by enquiry, by tender", () => {
         expect(offeringRoute(segment, "item")).toBe("visit");
         expect(firstSourceKind(segment, "item")).toBe("marketplace");
-        const project = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o3: ["project"] } }] };
+        const project = { ...segment, offerings: [{ ...item, category: "Service", questions: { ...item.questions, o25: ["project"] } }] };
         expect(offeringRoute(project, "item")).toBe("enquiry");
         expect(firstSourceKind(project, "item")).toBe("funnel");
         const signed = { ...segment, questions: { ...segment.questions, authorise: ["executive"] } };
@@ -489,7 +490,7 @@ describe("sources by route to a sale", () => {
     });
 
     test("bought by enquiry: a Sales funnel, and Referrals of its own", () => {
-        const project = { ...segment, offerings: [{ ...item, questions: { ...item.questions, o3: ["project"] } }] };
+        const project = { ...segment, offerings: [{ ...item, category: "Service", questions: { ...item.questions, o25: ["project"] } }] };
         const made = withAnswerSources(undefined, project, "item", [store, insta, friend], false)!;
         expect(made.sources.map(source => [source.type, source.channelIds])).toEqual([["funnel", ["store", "insta"]], ["referrals", ["friend"]]]);
     });

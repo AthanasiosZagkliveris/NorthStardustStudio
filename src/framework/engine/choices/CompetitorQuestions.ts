@@ -614,7 +614,7 @@ export function competitorPriceText(answers: CompetitorAnswers, symbol: string):
 interface CompetitorPriceBasis {
     unit: string;
     unitOther?: string;
-    /** The stream's Charged: "per-sale", "per-project", "monthly", "quarterly", "annually". */
+    /** The stream's Charged: "per-sale", "per-project", "weekly", "monthly", "quarterly", "annually". */
     frequency?: string;
     /** Where the plan's prices are without VAT and the Offering is sold to consumers: the rate (%) taken off the competitors' prices, which customers see with it. */
     taxOff?: number;
@@ -622,7 +622,7 @@ interface CompetitorPriceBasis {
 
 /** Months one charge covers: a month 1, a quarter 3, a year 12; null for a price paid once. */
 function monthsOf(frequency: string): number | null {
-    return frequency === "monthly" ? 1 : frequency === "quarterly" ? 3 : frequency === "annually" ? 12 : null;
+    return frequency === "weekly" ? 12 / 52 : frequency === "monthly" ? 1 : frequency === "quarterly" ? 3 : frequency === "annually" ? 12 : null;
 }
 
 /**

@@ -3,7 +3,7 @@
 import { currencyMark } from "../financial/Currencies.ts";
 import { asVisionAmbitions, asVisionReach, visionChoicesSentence } from "../choices/VisionChoices.ts";
 import { ambassadorShown, asAmbassadorChoices, brandVoiceLine } from "../choices/AmbassadorChoices.ts";
-import { OFFERING_QUESTIONS, offeringAnswerLines, offeringOptions } from "../choices/OfferingQuestions.ts";
+import { OFFERING_QUESTIONS, offeringAnswerLines } from "../choices/OfferingQuestions.ts";
 import { workspacesOf, WORKSPACE_GROUP_ID, COST_FREQUENCY_COLUMN } from "../answers/AnswerUtils.ts";
 import { offeringRelationshipsFor } from "../JourneySuggestions.ts";
 import { activitiesLine, positioningDocumentTitle } from "../ActivityClassification.ts";
@@ -230,6 +230,9 @@ function marketBlocks(f: Foundation): ExportBlock[] {
     ];
 }
 
+/** The Function box's questions, as their lines are labelled: "What it does" prints the first one answered. */
+const FUNCTION_LABELS: readonly string[] = ["o32", "o31", "o34"].map(id => OFFERING_QUESTIONS.find(question => question.id === id)?.label ?? "");
+
 function offeringBlocks(f: Foundation): ExportBlock[] {
     return [
         ...f.segments.flatMap(segment => [
@@ -241,21 +244,15 @@ function offeringBlocks(f: Foundation): ExportBlock[] {
                 const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
                 const lines = offeringAnswerLines(effectiveOfferingAnswers(offering, segment, identity), offeringContextOf(offering, segment, identity));
                 return [
-                    // What it does and its benefit: the Notes, else the answers (owner, 2026-11-07: the Notes are optional), O1's form and O4's values.
+                    // What it does and its benefit: the Notes, else the answers (owner, 2026-11-07: the Notes are optional), the Function box's (Which?, What kind is it?,
+                    // What do they have at the end?) and O4's values.
                     offering.name, offering.category,
-                    (offering.description.function ?? "").trim() || lines.find(line => line.label === OFFERING_QUESTIONS.find(question => question.id === "o1")?.label)?.value || "",
+                    (offering.description.function ?? "").trim() || lines.find(line => FUNCTION_LABELS.includes(line.label))?.value || "",
                     (offering.description.benefit ?? "").trim() || lines.find(line => line.label === OFFERING_QUESTIONS.find(question => question.id === "o4")?.label)?.value || "",
                     priceText(stream, f.formatPrice), stream ? revenueModelLabel(stream) : ""
                 ];
-            })),
-            // (THE CONDITIONS OF SALE (O18), each Offering's, as its card shows them; owner, 2026-11-17.)
-            ...titled2("Conditions of sale", list(segment.offerings.flatMap(offering => {
-                const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
-                const context = offeringContextOf(offering, segment, identity);
-                const conditions = (effectiveOfferingAnswers(offering, segment, identity).o18 ?? [])
-                    .map(id => offeringOptions("o18", context).find(option => option.id === id)?.label ?? "").filter(Boolean);
-                return conditions.length > 0 ? [(offering.name.trim() || "An Offering") + ": " + conditions.join("; ")] : [];
-            })))
+            }))
+            // (The conditions of sale (O18) left on 2026-12-22 with the Requirements box: a seller's terms go in the Notes, the plan "Offering cards", section 5.7.)
         ]),
         // Intellectual property and where each Offering is in its life: not asked for.
         ...notCovered("Intellectual Property and Product Lifecycle")

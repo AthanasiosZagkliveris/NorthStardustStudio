@@ -2,7 +2,8 @@
 
 import { type Foundation, type FoundationSessions, readFoundation, swotStartsOf } from "./reading.ts";
 import { segmentIdentityOf, settledSegmentAnswers } from "../SegmentContext.ts";
-import { effectiveOfferingAnswers, effectiveProfileAnswers } from "../answers/EffectiveAnswers.ts";
+import { effectiveProfileAnswers } from "../answers/EffectiveAnswers.ts";
+import { readyAfterOpening } from "../DemandCapacity.ts";
 import { COMPETITOR_VALUES, clearOpenings, competitorRatings, valueInSentence } from "../choices/CompetitorQuestions.ts";
 import { DIFFERENTIATION_WORDS } from "../ActivityClassification.ts";
 import { VISION_REACH, asVisionReach, reachRank, widestSegmentReach } from "../choices/VisionChoices.ts";
@@ -60,9 +61,9 @@ export function swotSuggestionsOf(f: Foundation): SwotSuggestions {
     if (f.stage !== "plan") {
         for (const segment of f.segments) {
             for (const offering of segment.offerings) {
-                const ready = effectiveOfferingAnswers(offering, segment, identity).o2?.[0];
-                if ((ready === "building" || ready === "idea") && offering.name.trim()) {
-                    s.weaknesses.push(offering.name.trim() + " is still being built");
+                // (Ready later than the opening, its Ready From on Sales Forecast: the plan "Offering cards", section 5.8.)
+                if (readyAfterOpening(f.engagement.demand, offering.id, f.openingDate) && offering.name.trim()) {
+                    s.weaknesses.push(offering.name.trim() + " is not on sale yet");
                 }
             }
         }

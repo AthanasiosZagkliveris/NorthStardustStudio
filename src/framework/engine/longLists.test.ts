@@ -15,9 +15,10 @@ describe("the Segment's long lists", () => {
     it("offers the marketplaces the Offerings' forms sell on, Other always", () => {
         const offered = (forms: string[]) => ids(segmentOptions(segmentQuestion("marketplaces"), {}, { ...OPEN, forms }, false));
         expect(offered(["physical"])).toEqual(["etsy", "amazon", "ebay", "noths", "folksy", "other"]);
-        expect(offered(["digital"])).toEqual(["etsy", "gumroad", "other"]);
-        expect(offered(["service"])).toEqual(["fiverr", "upwork", "other"]);
-        expect(offered([])).toHaveLength(9);
+        expect(offered(["digital"])).toEqual(["etsy", "gumroad", "bandcamp", "leanpub", "steam", "cgtrader", "vimeo", "substack", "other"]);
+        expect(offered(["service"])).toEqual(["fiverr", "upwork", "treatwell", "airtasker", "madpaws", "mytutor", "other"]);
+        expect(offered(["classes"])).toEqual(["classbento", "mytutor", "other"]);
+        expect(offered([])).toHaveLength(20);
     });
 
 });
@@ -30,31 +31,34 @@ describe("the Profile's social media (C2)", () => {
     });
 });
 
-describe("the Offering's O3, O6, O20 and O15", () => {
+describe("the Offering's How do they get it? (O29), O20 and O15 (the Offering cards plan, 2026-12-22)", () => {
 
-    it("offers O6 by the form; a saved way outside it stays, with its note", () => {
-        const o6 = (form: string, chosen: string[] = []) => offeringOptionsWith("o6", { type: "Physical product" }, chosen, { o1: [form] });
-        expect(ids(o6("physical"))).toEqual(["inperson", "shipped", "collect"]);
-        expect(ids(o6("digital"))).toEqual(["auto", "byyou", "access"]);
-        expect(ids(o6("classes"))).toEqual(["live", "inperson"]);
-        expect(o6("projects")).toHaveLength(7);
-        const kept = o6("digital", ["shipped"]).find(option => option.id === "shipped") as { note?: string };
-        expect(kept.note).toBe("Kept from your earlier answer. It sits outside the usual ways to receive this kind of Offering.");
+    it("offers O29 by the Type and, for a Service, by what one sale is; a saved way outside the Type waits unseen", () => {
+        const o29 = (type: string, answers: Record<string, string[]> = {}, chosen: string[] = []) => offeringOptionsWith("o29", { type }, chosen, answers);
+        expect(ids(o29("Physical product"))).toEqual(["delivered", "pickup"]);
+        expect(ids(o29("Digital product"))).toEqual(["download", "online"]);
+        expect(ids(o29("Service"))).toEqual(["byyou", "live", "inperson"]);
+        expect(ids(o29("Service", { o25: ["session"] }))).toEqual(["live", "inperson"]);
+        expect(ids(o29("Service", { o25: ["retainer"] }))).toEqual(["byyou", "inperson"]);
+        // (A saved way the Type no longer offers is not shown: switching Type back shows it again.)
+        expect(offeringShown({ o29: ["delivered"] }, { type: "Digital product" }).o29 ?? []).not.toContain("delivered");
+        expect(offeringShown({ o29: ["delivered"] }, { type: "Physical product" }).o29).toEqual(["delivered"]);
     });
 
-    it("orders O6 and O20 by the Segment's reach, the post and couriers first for a rural area; several countries starts O15 at One to four weeks", () => {
-        expect(ids(offeringOptionsWith("o6", { type: "Product", reach: ["city"] }, [], { o1: ["physical"] })).slice(0, 2)).toEqual(["inperson", "collect"]);
-        expect(ids(offeringOptionsWith("o20", { type: "Product", reach: ["countries"] })).slice(0, 2)).toEqual(["courier", "fulfilment"]);
-        expect(ids(offeringOptionsWith("o20", { type: "Product", reach: ["city"] }))[0]).toBe("local");
-        expect(ids(offeringOptionsWith("o20", { type: "Product", area: "1" })).slice(0, 2)).toEqual(["postal", "courier"]);
-        expect(offeringShown({}, { type: "Product", reach: ["countries"] }).o15).toEqual(["weeks"]);
+    it("orders O20 by the Segment's reach, the post and couriers first for a rural area; several countries keeps O15 at One to four weeks", () => {
+        expect(ids(offeringOptionsWith("o20", { type: "Physical product", reach: ["countries"] })).slice(0, 2)).toEqual(["courier", "fulfilment"]);
+        expect(ids(offeringOptionsWith("o20", { type: "Physical product", reach: ["city"] }))[0]).toBe("local");
+        expect(ids(offeringOptionsWith("o20", { type: "Physical product", area: "1" })).slice(0, 2)).toEqual(["postal", "courier"]);
+        expect(offeringShown({ o27: ["before"], o29: ["delivered"] }, { type: "Physical product", reach: ["countries"] }).o15).toEqual(["weeks"]);
     });
 
-    it("notes customers far away for an Offering given only in person or collected", () => {
-        expect(offeringReachNote({ o6: ["inperson"] }, { type: "Service", reach: ["countries"] }))
-            .toBe("Your customers live in several countries, and this Offering is given in person. Add a live online session or shipping, or narrow where your customers are.");
-        expect(offeringReachNote({ o6: ["inperson", "shipped"] }, { type: "Service", reach: ["countries"] })).toBeNull();
-        expect(offeringReachNote({ o6: ["inperson"] }, { type: "Service", reach: ["city"] })).toBeNull();
+    it("notes customers far away for an Offering given only in person or picked up", () => {
+        expect(offeringReachNote({ o29: ["inperson"] }, { type: "Service", reach: ["countries"] }))
+            .toBe("Your customers live in several countries, and this Offering is given in person. Add a live online session or delivery, or narrow where your customers are.");
+        expect(offeringReachNote({ o29: ["pickup"] }, { type: "Physical product", reach: ["online"] }))
+            .toBe("Your customers are anywhere online, and this Offering is picked up. Add a live online session or delivery, or narrow where your customers are.");
+        expect(offeringReachNote({ o29: ["inperson", "live"] }, { type: "Service", reach: ["countries"] })).toBeNull();
+        expect(offeringReachNote({ o29: ["inperson"] }, { type: "Service", reach: ["city"] })).toBeNull();
     });
 
 });
