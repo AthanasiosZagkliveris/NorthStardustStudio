@@ -328,6 +328,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-21, the starting inventory in the documents (the same plan, C4): Lumen's Business Plan gains "Ready at the Opening" and the starting inventory
     at cost (£1,355) under Cash to Raise; every figure as it was. WRITE_GOLDEN=1: the documents' words written again.    2026-12-21, Lumen's company registered before its lease (owner, 23:54 UTC+2, "yes do"; the documents and dates proposal, D8): incorporated 3 Feb 2025
     (was 2 Mar, the day after the studio's lease), its £50 fee in February; the totals as they were. WRITE_GOLDEN=all: written again.
+    2026-12-22, Lumen's looms as hand machines (owner, "did you add team members?"): "Weaving on the looms" has Maya 36 and Oliver 24 Hrs a week, the looms
+    1 throw in 12 Hrs a weaver, so 5 throws a week (was 6, the looms' own 36 Hrs); a founder's month counts the weaving once, on the Delivery card. With the
+    Global Settings' normal capacity the studio costs share moves (Throws £307 -> £317, Workshops £46 -> £37, funding need £31,613 -> £31,352). WRITE_GOLDEN=all.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

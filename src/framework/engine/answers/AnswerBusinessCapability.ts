@@ -2,7 +2,7 @@
  * THE BUSINESS SYSTEM, INFRASTRUCTURE AND CAPABILITY (page 3): resources, activities, partners, costs and responsibilities.
  * Split out of AnswerUtils.ts (still importable from there).
  */
-import { asProduction } from "../capability/production.ts";
+import { FLOOR_GROUPS, MACHINE_GROUPS, asMachine, asProduction } from "../capability/production.ts";
 import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
 import { asOpeningHours } from "../capability/openingHours.ts";
@@ -999,7 +999,14 @@ function asBusinessResourceSlot(
             };
         }),
         insuranceId: asText(slot.insuranceId),
-        insuresId: asText(slot.insuresId)
+        insuresId: asText(slot.insuresId),
+        // (How the machine works (production.ts, asMachine): a machine's or a device's card only, kept once one of its fields is answered.)
+        ...(() => {
+            const machine = MACHINE_GROUPS.includes(asText(slot.group) || groupId) ? asMachine(slot.machine) : undefined;
+            return machine ? { machine } : {};
+        })(),
+        // (A space's floor, m²: a Workspace's or a Workshop & Storage card's only, kept once typed (production.ts, FLOOR_GROUPS).)
+        ...(FLOOR_GROUPS.includes(asText(slot.group) || groupId) && asText(slot.floorArea).trim() ? { floorArea: asText(slot.floorArea).trim() } : {})
     };
 
 }

@@ -368,6 +368,13 @@
 
 }
 
+/* A link turned off (LinkSymbol `pressed` false: a helper's own Hrs): the off look, as an unchosen option's words. */
+.business-link-symbol[aria-pressed="false"] {
+
+    color: var(--neutral-text-faint);
+
+}
+
 .business-link-symbol-icon {
 
     display: block;
@@ -422,6 +429,31 @@
     width: var(--control-xs);
 
 }
+
+/* A UTILITY ROW's UNIT (the machine card's "Needs electricity, gas or fuel to work"): the utility card's unit after the amount an hour, in the body text, as a
+   price's unit follows its Frequency; one square wide on every row ("m³", "kWh", "litre"), so the rows' dropdowns end at one x. */
+.business-capability-row-unit {
+
+    flex: none;
+
+    min-width: var(--control-square);
+
+}
+
+/* A MACHINE's RATE (its Production rate rows): "[units] in [time] [Hrs]", the cells and words side by side a cell gap apart, each only as wide as it is (a
+   grid of columns: the floated card's push of an XS cell to the row's start does not spread them). */
+.business-capability-rate {
+
+    display: inline-grid;
+    grid-auto-flow: column;
+
+    align-items: center;
+    justify-content: start;
+
+    gap: var(--space-cell);
+
+}
+
 
 /* The Frequency and, when it is Per unit, its Unit side by side (the Unit has no label, like the currency). */
 .business-capability-frequency-unit {

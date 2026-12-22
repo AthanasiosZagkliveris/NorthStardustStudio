@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,787 tests in 277 files.**
+**2,796 tests in 277 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,140 | 119 |
-| [Business rules](#business-rules-every-test) | 1,156 | 102 |
+| [Business rules](#business-rules-every-test) | 1,165 | 102 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2040,7 +2040,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-102 files, 1,156 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+102 files, 1,165 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 514 tests)
 
@@ -2906,7 +2906,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,205 before, £11,570 with the costs at the opening)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,355; Quillfield has none) (the opening stock plan, C4)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,487; Quillfield has none) (the opening stock plan, C4)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -2920,7 +2920,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/capability/ (9 files, 49 tests)
+### src/framework/engine/capability/ (9 files, 58 tests)
 
 #### activityHours.test.ts (5)
 
@@ -2956,7 +2956,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives a partner the partners' rule and no staff line
   - leaves the source out for a country without a status test, and gives nothing without a type
 
-#### production.test.ts (11)
+#### production.test.ts (20)
 
 - **Production on an activity card (Questions 19 s4.24)** (4)
   - makes whole runs only, times the Rate's units and the Unit's Qty
@@ -2972,6 +2972,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Dates that cannot work (the opening stock plan, C7)** (2)
   - finds a Production card that starts before its Unit, its Inputs or the workspace
   - finds stock that its supplier's lead time has arrive after the work that uses it
+- **Machines on Production cards (the production plan, rules 5 to 11)** (9)
+  - reads the rate from the machine's card and adds up each row of the same Unit; helpers add nothing
+  - gives a hand machine its people's runs, a crew's runs over the crew, and a machine that needs no one a steady flow
+  - adds up what every Unit row uses an hour, over its Hrs, with a linked helper's Hrs following the first row
+  - gives each row with Hrs of its own a Taskbook lane: another kiln is <id>#2, a linked helper none
+  - gives a space no Hrs and a steady flow from its typed rate
+  - limits an Offering by its slowest card, and books a machine's hours across its cards
+  - flags in the Taskbook: Team hours outside the runs, a short crew, too many sharing, mixed runs and too many at hand machines
+  - measures the machines' floor, with a quarter more for walkways, against the spaces' floor
+  - reads a saved machine, keeping only known answers
 
 #### skills.test.ts (6)
 
@@ -3671,7 +3681,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 12 throws, £797.40 of materials and £557.26 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 12 throws, £797.40 of materials and £689.94 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved

@@ -376,8 +376,9 @@ export function minutes(time: string): number {
 }
 
 export function clock(total: number): string {
-    const bounded = Math.max(0, Math.min(total, 24 * 60 - 1));
-    return String(Math.floor(bounded / 60)).padStart(2, "0") + ":" + String(Math.round(bounded % 60)).padStart(2, "0");
+    // (Rounded to the minute first, so 12:59.6 reads 13:00, never "12:60".)
+    const bounded = Math.max(0, Math.min(Math.round(total), 24 * 60 - 1));
+    return String(Math.floor(bounded / 60)).padStart(2, "0") + ":" + String(bounded % 60).padStart(2, "0");
 }
 
 /**

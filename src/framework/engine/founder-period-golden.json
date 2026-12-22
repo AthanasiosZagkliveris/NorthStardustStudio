@@ -2,10 +2,10 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; File the 2026 confirmation statement (completed); Book the Handmade Chelsea stand for 2027; File the 2027 confirmation statement; Investigate Warping mill (completed); Source yarns (completed); Weave the first throws (completed); Run first workshops (completed); New colourways on published drafts; Weaving on the looms |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant (completed); Monthly bookkeeping; Set up Product photography (completed); Order yarn, frames, tea and cake; Operating a studio or shop; Send the spring workshop dates to the mailing list; Pay the ICO data protection fee; Launch the online shop (completed); Plan the Handmade Chelsea stand (completed); Promote on social media and in groups; Set up repair service (completed); Pack and send orders; Online representation; Customer communication; Christmas open studio weekend (completed); Run the Handmade Chelsea stand; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Shopify Payments |\n\n",
     "forecast": "125419df8243d:14248",
-    "plan": "dc247a0a27589:143964",
-    "exported": "11a58956a4bd5f:37211",
-    "planSettings": "1ed7bff381fafc:144089",
-    "forecastSettings": "1d409d8bb3ce24:15196"
+    "plan": "15ed42730e9d0:143964",
+    "exported": "b4029aee50787:37234",
+    "planSettings": "c1b0464e4c4bd:144089",
+    "forecastSettings": "1120271205d395:15204"
   },
   "quillfield": {
     "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Discovery calls and proposals; Bookkeeping; Renew the domain name; Ask three past clients for a testimonial; Book the accountant's first-quarter check-in; Build component library; Create audit guide; Define handover pack; Set up monitoring; Promote on social media and in groups; Customer communication; Publish three case studies; Proposal templates; Recruit referral partners; Online representation; Markets, fairs and events; Accountant; Lawyer; Web designer; Coworking desk; Referral partners; Developer; Card fees – QuickBooks |\n\n",
@@ -2327,8 +2327,8 @@
       6,
       8,
       2,
-      6,
-      26,
+      5,
+      22,
       2026,
       2027,
       2027,
@@ -15489,7 +15489,7 @@
       4,
       5
     ],
-    "exportedShape": "64223afeb7a60:36157",
+    "exportedShape": "136478b76ead8a:36180",
     "exportedNumbers": [
       3,
       1,
