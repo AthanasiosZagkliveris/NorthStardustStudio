@@ -234,12 +234,17 @@ export function demandFieldShown(type: string, field: { key: string; help: strin
 /** A Visitors figure is the Segment's own (Questions 18, section 3, P4): a place two Segments share is not counted in full twice. */
 export const VISITORS_OF_SEGMENT = "Count only this Segment's visitors: a place shared with another Segment splits its visitors between them.";
 
-/** O2's answers of an Offering not ready to sell (owner, 2026-11-17), and the note each gives on its Demand card. */
-export const NOT_READY_NOTES: Readonly<Record<string, string>> = {
-    almost: "This Offering is almost ready. Its sales start once it is ready.",
-    idea: "This Offering is still an idea. Its sales start once it is ready.",
-    building: "This Offering is still being built. Its sales start once it is ready."
-};
+/**
+ * WHETHER AN OFFERING IS READY LATER THAN THE OPENING (the plan "Offering cards", section 5.8, 2026-12-22: "Can your customers buy it today?" left the card, its readers
+ * moved to Ready From): its Ready From on Sales Forecast, where it is after the Opening Date's month; null where it is not, or either is not said.
+ */
+export function readyAfterOpening(demand: Readonly<Record<string, DemandValue>> | undefined, offeringId: string, openingDate: string): { month: string; year: string } | null {
+    const ready = demand?.[offeringId]?.readyFrom;
+    if (!ready || !/^\d{4}-\d{2}/.test(openingDate) || !Number(ready.year) || !Number(ready.month)) {
+        return null;
+    }
+    return Number(ready.year) * 12 + Number(ready.month) > Number(openingDate.slice(0, 4)) * 12 + Number(openingDate.slice(5, 7)) ? ready : null;
+}
 
 /** The upper end of each band of "How many potential customers are there?" (`tam`); the mass market's lower end, its only figure. */
 const MARKET_SIZE: Readonly<Record<string, number>> = { micro: 1000, boutique: 50000, mid: 500000, mass: 500000 };
@@ -750,6 +755,8 @@ export interface DeliveryValue {
     sessionLeast: string;
     /** Duration (hr), how long one class or event lasts (owner, 2026-12-18 14:36 UTC+2), asked on the Offering card with the participants. */
     sessionHours: string;
+    /** Sessions in the course (the plan "Offering cards", section 12): one sale of a course is this many sessions, so each customer carries the hours of all of them. */
+    courseSessions?: string;
     /** DV17, what each customer needs (owner, 2026-12-18 07:49 UTC+2: "Each participant needs a loom frame, a hot beverage ... and 100 g of yarn"): a
      *  Materials & Stock card's id and the quantity one customer uses, in the card's own unit; a card left out uses one. */
     needs: Record<string, string>;
@@ -803,6 +810,7 @@ export function asDeliveryMap(value: unknown): Record<string, DeliveryValue> {
             perSession: asText(source.perSession),
             sessionLeast: asText(source.sessionLeast),
             sessionHours: asText(source.sessionHours),
+            ...(asText(source.courseSessions) ? { courseSessions: asText(source.courseSessions) } : {}),
             needs: Object.fromEntries(Object.entries(asObject(source.needs)).map(([id, text]) => [id, asText(text)]).filter(([id, text]) => id.length > 0 && text.length > 0)),
             batchSetup: asText(source.batchSetup),
             batchUnits: asText(source.batchUnits),
@@ -899,9 +907,11 @@ export function sessionFactsLine(delivery: DeliveryValue | undefined): string {
     const number = (value: number) => String(Math.round(value * 100) / 100);
     const people = least !== null && most !== null ? number(least) + " to " + number(most) + " people"
         : most !== null ? "up to " + number(most) + " people" : least !== null ? "at least " + number(least) + " people" : "";
+    const course = readNumber(delivery.courseSessions ?? "");
     const parts = [people, usual !== null && people ? number(usual) + " on average" : "", hours !== null && hours > 0 ? number(hours) + (hours === 1 ? " hour" : " hours") : ""].filter(Boolean);
     // (What kind it is -- Class, Workshop, Event or Course -- was removed the same day: it changed only this word (owner, 21:51 UTC+2, "Remove it").)
-    return parts.length === 0 ? "" : "Each session: " + parts.join(", ");
+    const courseWords = course !== null && course >= 1 ? "A course of " + number(course) + (course === 1 ? " session." : " sessions.") : "";
+    return [courseWords, parts.length === 0 ? "" : "Each session: " + parts.join(", ")].filter(Boolean).join(" ");
 }
 
 /** DV17 as a number: what one customer uses of a Materials & Stock card, in its unit; null where the card does not say (it then counts one). */
@@ -930,11 +940,14 @@ export function deliveryAllocation(delivery: DeliveryValue | undefined): Record<
         return result;
     }
     const per = customersPerSession(delivery);
+    // (A course: one sale is all its sessions, each session's hours shared by its customers.)
+    const course = readNumber(delivery.courseSessions ?? "");
+    const sessions = course !== null && course >= 1 ? course : 1;
     for (const [personId, text] of Object.entries(delivery.hours)) {
         const hours = readNumber(text);
         if (hours !== null && hours > 0) {
             // Monthly work given a week is converted; a unit's hours stand as they are.
-            result[personId] = monthlyHours(hours, delivery.mode === "monthly" ? delivery.period : "") / per;
+            result[personId] = monthlyHours(hours, delivery.mode === "monthly" ? delivery.period : "") * sessions / per;
         }
     }
     if (Object.keys(result).length === 0) {

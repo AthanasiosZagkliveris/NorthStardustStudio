@@ -7,16 +7,6 @@ import { schemeKeyOf } from "../ActivityClassification.ts";
     people's details beyond its own staff, marketing and accounts. A question is asked only where the code does not settle it (LegalFacts' `settled...`).
 */
 
-/** The kinds of product a law turns on (O24's options; Questions 10, LF6 merged with LF1). "none" stands alone. */
-export const PRODUCT_KINDS = [
-    { id: "food", label: "Food or drink" },
-    { id: "toys", label: "Toys" },
-    { id: "electrical", label: "Electrical or electronic" },
-    { id: "cosmetics", label: "Cosmetics" },
-    { id: "protective", label: "Protective equipment" },
-    { id: "none", label: "None of these" }
-] as const;
-
 /** A code's digits, its dots and spaces left out ("13.92" and "1392" read alike). */
 const digits = (code: string) => code.replace(/\D/g, "");
 

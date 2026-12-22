@@ -133,7 +133,18 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
             { label: "Folksy", description: "A UK marketplace for handmade goods and craft supplies." },
             { label: "Gumroad", description: "A platform for digital products, memberships and creator offerings." },
             { label: "Fiverr", description: "A marketplace for freelance and creative services." },
-            { label: "Upwork", description: "A freelance marketplace for professional services." }
+            { label: "Upwork", description: "A freelance marketplace for professional services." },
+            { label: "Treatwell", description: "A booking marketplace for hair, beauty and wellbeing appointments." },
+            { label: "ClassBento", description: "A marketplace for workshops and classes, in person and online." },
+            { label: "Airtasker", description: "A marketplace for local tasks: cleaning, repairs, removals and odd jobs." },
+            { label: "Mad Paws", description: "An Australian marketplace for pet sitting, dog walking and pet care." },
+            { label: "MyTutor", description: "A UK marketplace for online tutoring with school pupils." },
+            { label: "Bandcamp", description: "A marketplace where artists sell music and merchandise directly to fans." },
+            { label: "Leanpub", description: "A platform for publishing and selling ebooks and courses." },
+            { label: "Steam", description: "A store for PC games and software." },
+            { label: "CGTrader", description: "A marketplace for 3D models." },
+            { label: "Vimeo On Demand", description: "A platform for selling or renting films and video series." },
+            { label: "Substack", description: "A platform for paid newsletters and subscriptions." }
         ],
         otherDescription: "Another marketplace."
     },
@@ -252,7 +263,8 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
             { label: "Courier", description: "A product delivered through a courier or parcel service." },
             { label: "Postal Service", description: "A product sent through a national or international postal service." },
             { label: "Local Delivery", description: "A product delivered within a local area." },
-            { label: "Third-party Fulfilment", description: "An outside provider stores, prepares and ships your products." }
+            { label: "Third-party Fulfilment", description: "An outside provider stores, prepares and ships your products." },
+            { label: "Pallet / Freight", description: "Larger orders sent on a pallet or by a freight service to a business's premises." }
         ],
         otherDescription: "Another physical delivery method."
     },

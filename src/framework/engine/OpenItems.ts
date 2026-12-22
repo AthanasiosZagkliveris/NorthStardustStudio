@@ -287,15 +287,15 @@ export function openItemsOf(
                     named.filter(segment => !segment.offerings.some(offering => !blank(offering.name)) && !segment.competitors.some(competitor => !blank(competitor.name))).forEach(segment =>
                         add(segment.name.trim() + ": a named Offering and a named competitor or alternative.", { key: key(sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[0])), anchors: [segment.id] }));
                 }
-                // What the later pages read of each Offering (specifications/03-business-system/README.md): its Type (Page 3 hides stock for a service) and its terms, O3 (Pages 2, 3 and 5 start from them).
+                // What the later pages read of each Offering (specifications/03-business-system/README.md): its Type (Page 3 hides stock for a service) and what one sale is (Pages 2, 3 and 5 start from it).
                 foundation.segments.forEach(segment => segment.offerings.forEach((offering, at) => {
                     const name = offering.name.trim() || "Offering " + (at + 1);
                     const place = { key: key(sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[2])), anchors: [offering.id] };
                     if (blank(offering.category)) {
                         add(name + ": Type: not chosen yet.", place);
                     }
-                    if ((effectiveOfferingAnswers(offering, segment, undefined).o3 ?? []).length === 0) {
-                        add(name + ": the terms they pay on: not chosen yet.", place);
+                    if (!blank(offering.category) && (effectiveOfferingAnswers(offering, segment, undefined).o25 ?? []).length === 0) {
+                        add(name + ": what one sale is: not chosen yet.", place);
                     }
                 }));
                 named.filter(segment => blank(segment.valueProposition)).forEach(segment =>

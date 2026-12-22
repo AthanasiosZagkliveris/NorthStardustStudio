@@ -374,19 +374,19 @@ describe("FinancialSustainabilityEditor starts from Page 1 (phase 5f, 2026-11-09
             id: "s",
             name: "Firms",
             offerings: [
-                { id: "offering-1", name: "Build", category: "Service", questions: { o3: ["project"], o3t: ["deposit"] } },
-                { id: "offering-2", name: "Care", category: "Service", questions: { o3: ["licence"], o3t: ["before"] } }
+                { id: "offering-1", name: "Build", category: "Service", questions: { o34: ["work"], o25: ["project"], o28: ["once"], o30: ["deposit"] } },
+                { id: "offering-2", name: "Care", category: "Digital product", questions: { o31: ["software"], o25: ["access"], o28: ["subscription"], o28f: ["year"], o30: ["before"] } }
             ]
         }]
     };
 
-    it("starts Charged from O3, and shows Customer Pays as the record of O3's second row (When do they pay?)", () => {
+    it("starts Charged from one sale and how often (O25, O28f), and shows the Payment Timing as the record of When do they pay? (O30)", () => {
         render(<FinancialSustainabilityEditor value={asFinancialSustainabilityValue(undefined)} foundation={foundation} onChange={() => {}} />);
         openTile("Revenue Streams");
         openStream(1);
         // (A one-off term leaves its one charge: a record, read only (owner, 2026-11-22 20:35 UTC+2; Questions 20, 15.7).)
         expect(screen.getByRole("textbox", { name: "Revenue Stream 1 charged: Per project" }).getAttribute("aria-readonly")).toBe("true");
-        // (WHEN THEY PAY HAS ONE OWNER, the Offering's O3t: one option, a record, read only; owner, 2026-11-16.)
+        // (WHEN THEY PAY HAS ONE OWNER, the Offering's O30: one option, a record, read only; owner, 2026-11-16.)
         const timing = (stream: number, words: string) => screen.getByRole("textbox", { name: "Revenue Stream " + stream + " payment timing: " + words });
         expect(timing(1, "Split").getAttribute("aria-readonly")).toBe("true");
         openStream(2);
@@ -402,7 +402,7 @@ describe("FinancialSustainabilityEditor starts from Page 1 (phase 5f, 2026-11-09
         openStream(1);
         // (A charge saved outside the Offering's terms counts as the terms' own: a project is charged per project (Questions 20, 15.7).)
         expect(screen.getByRole("textbox", { name: "Revenue Stream 1 charged: Per project" }).getAttribute("aria-readonly")).toBe("true");
-        // (The page's own timing gives way to O3t's record: the Offering is paid by a deposit, so Split.)
+        // (The page's own timing gives way to O30's record: the Offering is paid by a deposit, so Split.)
         expect(screen.getByRole("textbox", { name: "Revenue Stream 1 payment timing: Split" }).getAttribute("aria-readonly")).toBe("true");
         openStream(2);
         fireEvent.change(screen.getByLabelText("Revenue Stream 2 price"), { target: { value: "90" } });

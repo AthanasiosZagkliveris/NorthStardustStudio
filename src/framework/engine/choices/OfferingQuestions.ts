@@ -1,22 +1,28 @@
 /**
- * THE OFFERING'S QUESTIONS (Questions 16; owner, 2026-11-07: "Update the Value Proposition and Offering card according to their docs"): O1 to O18 in the doc's
- * order, their options, when each is asked and where each starts from; and the Value Proposition's draft and open items (Questions 15), which read them.
+ * THE OFFERING'S QUESTIONS (Questions 16; the plan "Offering cards: Physical, Digital and Service", owner's go 2026-12-22 05:26 UTC: "Build the plan for now"): each
+ * Type asks its own questions, in the boxes of the card, with options that follow the answers before them; an answer the card can work out from earlier ones is kept
+ * without being shown and still feeds the app (owner, 2026-12-21 22:48 UTC+2). The Value Proposition's draft and open items (Questions 15) read them too.
  * Answers are kept on the Offering under `questions`, question id to the option ids chosen, as the Profile's and the Competitor's are.
  */
 import type { SegmentOption } from "./SegmentQuestions.ts";
 export { offeringTypeRead } from "../businessFoundation/offeringTypes.ts";
-import { PRODUCT_KINDS, productKindsFromCode } from "../legal/LegalFacts.ts";
 import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQuestions.ts";
 import { PROFILE_QUESTIONS, profileRatings } from "./ProfileQuestions.ts";
 import type { BusinessCustomerSegmentValue, BusinessOfferingValue } from "../answers/AnswerBusinessFoundation.ts";
 import { businessSegmentFunctionalItems } from "../answers/AnswerBusinessFoundation.ts";
+import { digitalFromCodes, roleFromCodes, serviceFromCodes } from "../legal/OfferingActivities.ts";
 
 export type OfferingAnswers = Record<string, string[]>;
-// (O7, O16 and O23 retired on 2026-12-17: the help, the reply time and keeping in touch are the Segment's Support & Communication, asked once in its Offerings dialog
-// (SegmentQuestions.ts, help, reply, keep). Their codes are not reused.)
-// (O17, What comes with it?, retired on 2026-12-17 (owner: "remove it"): it mixed what is free in the price with what is sold later, and fed no cost. A promise goes in
-// the Offering's Notes; a plan sold after the sale is an Offering of its own (Specifications 3.3, 01-foundation.md, "What the Offering does not ask"). Its code is not reused.)
-export type OfferingQuestionId = "o1" | "o2" | "o3" | "o3t" | "o4" | "o6" | "o8" | "o10" | "o14" | "o15" | "o18" | "o20" | "o21" | "o22" | "o24";
+/*
+    RETIRED CODES, never reused: O7, O16 and O23 (2026-12-17: the Segment's Support & Communication); O17 (2026-12-17: a promise goes in the Notes); and on 2026-12-22
+    (the plan, sections 2, 11 and 12): O1 (Classes & events: a skill they learn in a session or a course), O2 (Can your customers buy it today?: Ready From on the
+    Sales Forecast), O3 and O3t (the terms and when they pay: What is one sale?, How do they buy it? and How do they pay?), O6 (How they receive it: How do they get
+    it?, per Type), O10 (What they give you: Where?), O14 (How is it offered?: When is it made?), O18 (Conditions of sale: the Notes) and O24 (Is it any of these?: the
+    activity code's "i"). A saved one is read as today's by offeringTypeRead (offeringTypes.ts).
+*/
+export type OfferingQuestionId =
+    "o4" | "o8" | "o15" | "o20" | "o21" | "o22"
+    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35";
 
 interface OfferingQuestion {
     id: OfferingQuestionId;
@@ -33,36 +39,40 @@ interface OfferingQuestion {
 export interface OfferingContext {
     /** The Offering's Type: Physical product, Digital product or Service (BUSINESS_OFFERING_CATEGORIES); a saved "Other" is still read. */
     type: string;
-    /** The business stage (plan, launch, manage, grow), for O2's starting value. */
+    /** The business stage (plan, launch, manage, grow). */
     stage?: string;
     /** The Segment's Differentiation ids (K14, Questions 14; the Positioning one saved before 2026-11-08 is its start), for O4's starting ticks. */
     differentiation?: readonly string[];
     /** The buyer's outcome ids saved on Positioning before 2026-11-08 (no longer asked: O4 owns it), for O4's starting ticks after the differentiation's. */
     outcome?: readonly string[];
-    /** The Segment's "How do you take payments?" ids, for O3's order and O3b's invoice terms. */
+    /** The Segment's "How do you take payments?" ids: invoice or purchase order adds On invoice terms to How do they pay?. */
     pay?: readonly string[];
-    /** The marketplaces the Segment's customers shop on, where they shop on a marketplace (Box 4, 7a): O3, O3b and O21 follow what each one offers (2026-12-14). */
+    /** The marketplaces the Segment's customers shop on, where they shop on a marketplace (Box 4, 7a): a marketplace takes the payment and sets how they buy. */
     marketplaces?: readonly string[];
     /** The worries ticked in the Segment's Profiles' E3, for O8's options. */
     worries?: readonly string[];
-    /** The Organisation's country (ISO code), for the cancellation rule O18's "i" shows. */
+    /** The Organisation's country (ISO code): the units of an amount, the "i" that names a law, "made outside". */
     country?: string;
-    /** The Organisation's activity code (Definition), for O24's start: a code that says what the product is settles it (Questions 10, stage 4). */
+    /** The Organisation's main activity code (Definition). */
     activityCode?: string;
-    /** The Segment's frame (its customers are people or businesses): a business Segment's O18 "i" says consumer cancellation rights do not apply (2026-11-08). */
+    /** All the Organisation's activity codes: they put answers first and start them (OfferingActivities.ts, the plan's sections 6 and 14). */
+    activityCodes?: readonly string[];
+    /** The Segment's frame (its customers are people or businesses): the options a business takes first, and the law the "i" names. */
     frame?: "people" | "business" | "open";
     /** The Segment has an end user (its buyer is Proxy or Dual-Intent): the draft's goal and frustration are the end user's (Questions 13, 2.1; Questions 15, 1). */
     endsUser?: boolean;
     /** That buyer is Dual-Intent (uses it too): the card keeps "your customers" (2026-11-09; offeringWho). */
     dual?: boolean;
-    /** The Segment's reach (Box 2, 1) and its area, a rating (1 rural to 5 urban): O6, O20 and O15 follow them (owner, 2026-11-17). */
+    /** The Segment's reach (Box 2, 1) and its area, a rating (1 rural to 5 urban): How is it sent? and How long follow them (owner, 2026-11-17). */
     reach?: readonly string[];
     area?: string;
-    /** Where the Segment's customers mainly work (workenv): working at home puts Local delivery first in O20 (owner, 2026-11-17). */
+    /** Where the Segment's customers mainly work (workenv): working at home puts your own local delivery first (owner, 2026-11-17). */
     workenv?: string;
-    /** How the Segment's customers are paid (Box 1, 7): a fixed salary puts Ongoing first in O3, hourly or variable pay Per session first (1.13, the second batch of the review; owner, 2026-11-18 00:46). */
+    /** How the Segment's customers usually decide to buy (Box 4, path): out of habit puts a subscription first. */
+    path?: string;
+    /** How the Segment's customers are paid (Box 1, 7). */
     workincome?: string;
-    /** How much the Segment's Profiles weigh each value of B1 (its ticks, each by its rating, 1 where unrated): O4's order (2.11, the second batch of the review; owner, 2026-11-18 00:46). */
+    /** How much the Segment's Profiles weigh each value of B1 (its ticks, each by its rating, 1 where unrated): O4's order. */
     valueWeights?: Readonly<Record<string, number>>;
     /** And each worry of E3: O8's order. */
     worryWeights?: Readonly<Record<string, number>>;
@@ -76,363 +86,483 @@ function byWeight(options: readonly SegmentOption[], weights: Readonly<Record<st
     return options.map((option, at) => ({ option, at })).sort((a, b) => (weights[b.option.id] ?? 0) - (weights[a.option.id] ?? 0) || a.at - b.at).map(entry => entry.option);
 }
 
-/** O6's ways for each form (the Type, a class or event; owner, 2026-11-17): any other service, every way. */
-const RECEIVE_OF_FORM: Readonly<Record<string, readonly string[]>> = {
-    physical: ["shipped", "collect", "inperson"],
-    // (A digital product is a file, an app or online access: since 2026-12-18 one Type, its ways together.)
-    digital: ["auto", "byyou", "access"],
-    classes: ["live", "inperson"]
-};
-/** What the Segment's reach puts first (owner, 2026-11-17): O6 and O20. */
-const REACH_FIRST: Readonly<Record<string, { o6: readonly string[]; o20: readonly string[] }>> = {
-    city: { o6: ["inperson", "collect"], o20: ["local"] },
-    country: { o6: ["shipped"], o20: ["postal", "courier"] },
-    countries: { o6: ["shipped"], o20: ["courier", "fulfilment"] },
-    online: { o6: ["auto", "byyou", "access", "live"], o20: [] }
-};
-
-/**
- * IS IT A CLASS OR EVENT (owner, 2026-12-18 16:20 UTC+2: "Instead of asking for a group, lets ask if it is a Classes & Events and place a tickbox. Then the
- * participants and duration, would appear."; 16:21: "So no groups at all"): a Service's one tick, saved as O1 ["classes"]. Ticked, the card asks its kind,
- * participants and duration. The groups of 14:20 (Projects, Appointments & ongoing services) are gone: a saved one reads as no tick.
- */
-const CLASSES_TICK: readonly SegmentOption[] = [{ id: "classes", label: "Classes & events" }];
-/** The form each Type stands for, where the Type says it alone: the readers of O1 read a product's form from its Type. */
-const FORM_OF_TYPE: Readonly<Record<string, string>> = { "Physical product": "physical", "Digital product": "digital" };
-
-/** An Offering's form: a product's from its Type; a Service "classes" where O1 is ticked, else "service"; "" while it is not known. */
-export function offeringFormOf(offering: Pick<BusinessOfferingValue, "category" | "questions">): string {
-    return FORM_OF_TYPE[offering.category] ?? (offering.category === "Service" ? ((offering.questions?.o1 ?? []).includes("classes") ? "classes" : "service") : "");
+/** The options whose ids are listed put first, in the list's order; the rest after, in their own. */
+function putFirst(options: readonly SegmentOption[], first: readonly string[]): SegmentOption[] {
+    const rank = (id: string) => first.includes(id) ? first.indexOf(id) : first.length;
+    return options.map((option, at) => ({ option, at })).sort((a, b) => rank(a.option.id) - rank(b.option.id) || a.at - b.at).map(entry => entry.option);
 }
 
-const READINESS: readonly SegmentOption[] = [
-    { id: "now", label: "Yes, now" }, { id: "almost", label: "Almost ready" }, { id: "trial", label: "In a trial / beta" }, { id: "building", label: "Still being built" }, { id: "idea", label: "Just an idea" }
-];
-const PAYMENT: readonly SegmentOption[] = [
-    { id: "once", label: "One purchase" }, { id: "subscription", label: "A subscription / membership" }, { id: "licence", label: "A licence" },
-    { id: "payg", label: "Pay as they go" }, { id: "session", label: "Per session / per hour" }, { id: "rent", label: "Rent / hire" },
-    { id: "project", label: "A project or contract" }, { id: "retainer", label: "A monthly retainer" }, { id: "commission", label: "Commission on each sale" },
-    { id: "free", label: "Free to them" }
-];
+const isPhysical = (context: OfferingContext) => context.type === "Physical product";
+const isDigital = (context: OfferingContext) => context.type === "Digital product";
+const isService = (context: OfferingContext) => context.type === "Service";
+const isBusiness = (context: OfferingContext) => context.frame === "business";
+const first = (answers: OfferingAnswers, id: string) => answers[id]?.[0] ?? "";
+
+/** A Service sold as a session or a course, where a skill is learnt there: a class (the Workshop / Class channel, the education codes). */
+const CLASS_SALES: readonly string[] = ["session", "course"];
+
 /**
- * WHAT EACH MARKETPLACE OFFERS (2026-12-14, the conflicts found after the payment services question went; each one's help pages, Research 1 PAY-16 to PAY-21): the terms
- * (O3) a buyer can pay on there, when they pay (O3b), and whether it hands over the files itself (O21). Every marketplace takes the payment at checkout, so none offers
- * a deposit or invoice terms: Fiverr and Upwork take milestones one at a time (in instalments) and bill an hourly order each week for the hours done (when it is done).
- * Other, or a marketplace not listed, offers every one.
+ * An Offering's form, from its Type and answers: "physical", "digital", "classes" (a Service where they learn a skill in a session or a course, the one the Classes &
+ * events tick was until 2026-12-22) or "service"; "" while the Type is not known.
  */
-const MARKETPLACE_TERMS: Readonly<Record<string, { terms: readonly string[]; when: readonly string[]; files: boolean }>> = {
-    etsy: { terms: ["once"], when: ["before"], files: true },
-    amazon: { terms: ["once", "subscription"], when: ["before", "monthly"], files: false },
-    ebay: { terms: ["once"], when: ["before"], files: false },
-    noths: { terms: ["once"], when: ["before"], files: false },
-    folksy: { terms: ["once"], when: ["before"], files: false },
-    gumroad: { terms: ["once", "subscription", "licence", "free"], when: ["before", "monthly"], files: true },
-    fiverr: { terms: ["once", "project", "session", "subscription"], when: ["before", "after", "monthly"], files: true },
-    upwork: { terms: ["once", "project", "session"], when: ["before", "after", "monthly"], files: true }
+export function offeringFormOf(offering: Pick<BusinessOfferingValue, "category" | "questions">): string {
+    if (offering.category === "Physical product") {
+        return "physical";
+    }
+    if (offering.category === "Digital product") {
+        return "digital";
+    }
+    if (offering.category !== "Service") {
+        return "";
+    }
+    const answers = offering.questions ?? {};
+    return first(answers, "o34") === "skill" && CLASS_SALES.includes(first(answers, "o25")) ? "classes" : "service";
+}
+
+/** A Service sold by the session or the course: its card asks the participants and how long one lasts, and the Delivery card the people in each session. */
+export function offeringInSessions(answers: OfferingAnswers): boolean {
+    return CLASS_SALES.includes(first(answers, "o25"));
+}
+
+/* ---- The options ---- */
+
+const o = (id: string, label: string): SegmentOption => ({ id, label });
+
+/** What is one sale? for each Type (sections 2, 11 and 12). A Service's follow its end result (SALE_BY_END). */
+const SALE: Readonly<Record<string, readonly SegmentOption[]>> = {
+    "Physical product": [o("item", "A single item"), o("pack", "A pack, set or kit"), o("amount", "An amount")],
+    "Digital product": [o("copy", "A copy to keep"), o("access", "Access to it online"), o("seat", "A seat or user"), o("credits", "A pack of credits")],
+    Service: [o("project", "A project"), o("words", "An amount of words, pages or images"), o("hours", "Hours or days of work"), o("session", "A session or visit"),
+        o("retainer", "A retainer"), o("share", "A share of each sale you bring them"), o("course", "A course")]
+};
+/** A Service's one sale, in order, by what they have at the end (section 12). */
+const SALE_BY_END: Readonly<Record<string, readonly string[]>> = {
+    work: ["project", "words", "hours", "session", "retainer"],
+    task: ["retainer", "hours", "session", "project", "share"],
+    advice: ["project", "session", "hours", "retainer"],
+    skill: ["session", "course"],
+    experience: ["session", "course"]
+};
+/** An amount's measure, with its unit by country: the US sells in its own units too (section 2). */
+const MEASURES: readonly { id: string; label: string; metric: string; us: string }[] = [
+    { id: "weight", label: "Weight", metric: "kg", us: "lb or kg" }, { id: "length", label: "Length", metric: "m", us: "yd or m" },
+    { id: "area", label: "Area", metric: "m²", us: "sq ft or m²" }, { id: "volume", label: "Volume", metric: "litres", us: "gal or litres" }
+];
+const ROLE: readonly SegmentOption[] = [o("make", "You make it, or it carries your name or brand"), o("resell", "You resell another brand's product")];
+const MAKER: readonly SegmentOption[] = [o("own", "Your organisation"), o("other", "Another business, to your design or with your label")];
+const YES_NO: readonly SegmentOption[] = [o("yes", "Yes"), o("no", "No")];
+const MADE: readonly SegmentOption[] = [o("before", "Before the order"), o("after", "After the order")];
+const BUY: readonly SegmentOption[] = [o("once", "Once"), o("subscription", "On a subscription")];
+const OFTEN: readonly SegmentOption[] = [o("week", "Every week"), o("month", "Every month"), o("year", "Every year")];
+/** How do they get it? for each Type. A Service's follow its one sale (GET_BY_SALE). */
+const GET: Readonly<Record<string, readonly SegmentOption[]>> = {
+    "Physical product": [o("delivered", "Delivered to them"), o("pickup", "They pick it up from you")],
+    "Digital product": [o("download", "They download it"), o("online", "They use it online")],
+    Service: [o("byyou", "Sent by you online"), o("live", "In a live online session"), o("inperson", "In person")]
+};
+const GET_BY_SALE: Readonly<Record<string, readonly string[]>> = {
+    session: ["live", "inperson"], course: ["live", "inperson"], project: ["byyou", "live", "inperson"], retainer: ["byyou", "inperson"]
+};
+const TO_WHERE: readonly SegmentOption[] = [o("address", "Their address"), o("locker", "A pickup point or locker")];
+/* HOW IT IS SENT, NAMED (owner, 2026-11-15 16:08 and 16:26): each tick a delivery subchannel on Customer Engagement (JourneySuggestions.ts), each list ending in
+   Other, written in. */
+const SEND: readonly SegmentOption[] = [
+    o("courier", "Courier"), o("postal", "Postal service"), o("local", "Your own local delivery"), o("fulfilment", "A fulfilment service"),
+    // (A pallet or freight service for a business Segment only: larger orders to their premises, section 5.5.)
+    o("freight", "A pallet or freight service"), o("other", "Other")
+];
+const FILES: readonly SegmentOption[] = [
+    // (Owner, 2026-11-16 16:31: each file service by name, each its own File Delivery channel; a saved "A download link" shows until unticked, OFFERING_RETIRED.)
+    o("attachment", "Email attachment"), o("wetransfer", "WeTransfer"), o("googledrive", "Google Drive"), o("dropbox", "Dropbox"), o("onedrive", "OneDrive"), o("portal", "Client portal"),
+    o("other", "Other")
+];
+const MEET: readonly SegmentOption[] = [o("zoom", "Zoom"), o("meet", "Google Meet"), o("teams", "Microsoft Teams"), o("stream", "Live stream"), o("other", "Other")];
+const PICKUP: readonly SegmentOption[] = [o("shop", "Your shop, studio or workshop"), o("stall", "Your market stall or event")];
+const DOWNLOAD: readonly SegmentOption[] = [o("website", "Your website"), o("marketplace", "A marketplace or shop platform"), o("appstore", "An app store")];
+const WHERE: readonly SegmentOption[] = [o("yours", "At your place"), o("theirs", "At their home or site")];
+const PAY: readonly SegmentOption[] = [
+    o("before", "Before they get it"), o("trial", "After a free trial"), o("deposit", "A deposit, then the rest"), o("stages", "In stages as the work is done"),
+    o("instalments", "In instalments"), o("after", "After they get it"), o("invoice", "On invoice terms")
+];
+const LEAD_TIME: readonly SegmentOption[] = [
+    o("now", "Straight away"), o("week", "Within a week"), o("weeks", "One to four weeks"), o("months", "One to three months"), o("longer", "Longer")
+];
+const KIND: readonly SegmentOption[] = [o("read", "Something to read, watch or listen to"), o("files", "Files they use in their own work"), o("software", "Software or an app")];
+const WHICH: Readonly<Record<string, readonly SegmentOption[]>> = {
+    read: [o("book", "A book or guide"), o("course", "A course or lessons"), o("newsletter", "A newsletter or articles"), o("music", "Music or audio"), o("video", "Video or film")],
+    files: [o("printables", "Printables"), o("templates", "Templates"), o("graphics", "Graphics or illustrations"), o("fonts", "Fonts"), o("presets", "Presets or brushes"),
+        o("patterns", "Patterns"), o("stock", "Stock photos, video or sounds"), o("models", "3D models")],
+    software: [o("business", "Business & productivity"), o("finance", "Finance & money"), o("marketing", "Marketing & sales"), o("design", "Design, photo, video & audio"),
+        o("developer", "Developer tools"), o("learning", "Learning"), o("health", "Health & fitness"), o("games", "Games"), o("communication", "Communication"), o("utilities", "Utilities")]
+};
+const RUNS: readonly SegmentOption[] = [o("browser", "In a web browser"), o("computer", "On a computer"), o("phone", "On a phone or tablet"), o("plugin", "Inside another program")];
+const END: readonly SegmentOption[] = [
+    o("work", "Work made for them"), o("task", "A task done for them"), o("advice", "Advice or a plan"), o("skill", "A skill they learn"), o("experience", "An experience or treatment")
+];
+const DOES: readonly SegmentOption[] = [o("own", "Your organisation"), o("other", "Another business")];
+
+const WORRIES: readonly SegmentOption[] = PROFILE_QUESTIONS.find(question => question.id === "e3")?.options ?? [];
+/** The worry "Support" (after they buy) is answered by the Segment's ways to reach it for help (its Support & Communication), not ticked again in O8 (owner, 2026-11-07: "avoid overlapping and repetition"). */
+const SUPPORT_WORRY = "support-after-they-buy";
+
+/*
+    WHAT EACH MARKETPLACE OFFERS (2026-12-14, Research 1 PAY-16 to PAY-21; the plan, section 13): whether a buyer can subscribe there, and whether it hands over the
+    files itself. Every marketplace takes the payment at the order, so How do they pay? is kept as Before they get it. Other, or one not listed, offers everything.
+*/
+const MARKETPLACE_TERMS: Readonly<Record<string, { subscribe: boolean; files: boolean }>> = {
+    etsy: { subscribe: false, files: true }, amazon: { subscribe: true, files: false }, ebay: { subscribe: false, files: false }, noths: { subscribe: false, files: false },
+    folksy: { subscribe: false, files: false }, gumroad: { subscribe: true, files: true }, fiverr: { subscribe: true, files: true }, upwork: { subscribe: false, files: true },
+    // (The service booking sites and the digital platforms, section 13: each takes the payment at the booking or the order.)
+    treatwell: { subscribe: false, files: false }, classbento: { subscribe: false, files: false }, airtasker: { subscribe: false, files: false },
+    madpaws: { subscribe: false, files: false }, mytutor: { subscribe: false, files: false },
+    bandcamp: { subscribe: true, files: true }, leanpub: { subscribe: false, files: true }, steam: { subscribe: false, files: true }, cgtrader: { subscribe: false, files: true },
+    vimeo: { subscribe: true, files: true }, substack: { subscribe: true, files: true }
 };
 
 /** The marketplaces the context names, each with what it offers; null where none is named or one is not listed (Other): then every option stays. */
-function marketplaceTerms(context: OfferingContext): readonly { terms: readonly string[]; when: readonly string[]; files: boolean }[] | null {
+function marketplaceTerms(context: OfferingContext): readonly { subscribe: boolean; files: boolean }[] | null {
     const named = context.marketplaces ?? [];
     const known = named.map(id => MARKETPLACE_TERMS[id]);
     return named.length === 0 || known.some(entry => !entry) ? null : known;
 }
 
-/** Options merged into another (2026-11-08): a saved answer of the first is read as the second (offeringShown). */
-const OFFERING_MERGED: Readonly<Record<string, Readonly<Record<string, string>>>> = { o3: { membership: "subscription" } };
-const RECEIVE: readonly SegmentOption[] = [
-    { id: "auto", label: "Sent automatically online" }, { id: "byyou", label: "Sent by you online" }, { id: "live", label: "In a live online session" }, { id: "inperson", label: "In person" },
-    { id: "shipped", label: "Posted / shipped to them" }, { id: "collect", label: "They collect it" }, { id: "access", label: "Ongoing online access" }
-];
-/* HOW IT REACHES THEM, NAMED (owner, 2026-11-15 16:08 and 16:26: the channels shaped by the earlier answers): O6's follow-ups, each tick a delivery subchannel on
-   Customer Engagement (JourneySuggestions.ts), each ending in Other, written in. O18 and O19 are taken: these are O20 to O22. */
-const SEND: readonly SegmentOption[] = [
-    { id: "courier", label: "Courier" }, { id: "postal", label: "Postal service" }, { id: "local", label: "Local delivery" }, { id: "fulfilment", label: "A fulfilment service" },
-    { id: "other", label: "Other" }
-];
-const FILES: readonly SegmentOption[] = [
-    // (Owner, 2026-11-16 16:31: each file service by name, each its own File Delivery channel; a saved "A download link" shows until unticked, OFFERING_RETIRED.)
-    { id: "attachment", label: "Email attachment" }, { id: "wetransfer", label: "WeTransfer" }, { id: "googledrive", label: "Google Drive" }, { id: "dropbox", label: "Dropbox" },
-    { id: "onedrive", label: "OneDrive" }, { id: "portal", label: "Client portal" },
-    { id: "other", label: "Other" }
-];
-const MEET: readonly SegmentOption[] = [
-    { id: "zoom", label: "Zoom" }, { id: "meet", label: "Google Meet" }, { id: "teams", label: "Microsoft Teams" }, { id: "stream", label: "Live stream" },
-    { id: "other", label: "Other" }
-];
-/**
- * Options no longer offered whose saved answer still shows (and prints) until it is unticked: O7's "It depends on the plan" (2026-11-09: O7 became ticks, so the plans' different help
- * is ticked as each kind given, and the plans themselves are O14's packages).
- */
-const OFFERING_RETIRED: Readonly<Partial<Record<OfferingQuestionId, readonly SegmentOption[]>>> = { o21: [{ id: "link", label: "A download link" }] };
-/** L11 as Questions 16 lists it for O10. */
-const PROVIDE: readonly SegmentOption[] = [
-    { id: "access", label: "Access to their systems or information" }, { id: "brief", label: "A clear brief" }, { id: "approval", label: "Approval within an agreed time" },
-    { id: "place", label: "A place to work" }, { id: "equipment", label: "Their own equipment or software" },
-    // (Added 2026-11-08, the research: a visit needs their home or site; a session needs them there.)
-    { id: "home", label: "Access to their home or site" }, { id: "attendance", label: "Their time or attendance" }
-    // ("A minimum commitment / term" and "Payment upfront" left on 2026-11-07, owner: "avoid overlapping and repetition": they are payment terms, O3's.
-    // "To meet certain conditions" left the same day: the conditions of sale are O18.)
-];
-/* The questions added on 2026-11-07 (owner, approving the free-text review): L19 to L24 (Research 3). */
-const OFFERED: readonly SegmentOption[] = [
-    { id: "range", label: "A standard range" }, { id: "custom", label: "Made to order / custom" }, { id: "packages", label: "Packages / tiers" },
-    { id: "limited", label: "Limited / seasonal runs" }, { id: "addons", label: "Add-ons / extras" }
-];
-const LEAD_TIME: readonly SegmentOption[] = [
-    { id: "now", label: "Straight away" }, { id: "week", label: "Within a week" }, { id: "weeks", label: "One to four weeks" }, { id: "months", label: "One to three months" }, { id: "longer", label: "Longer" }
-];
-const PAY_WHEN: readonly SegmentOption[] = [
-    { id: "before", label: "Before they get it" }, { id: "deposit", label: "A deposit, then the rest" }, { id: "after", label: "When it is done / delivered" },
-    { id: "monthly", label: "In instalments / monthly" }, { id: "invoice", label: "On invoice terms (for example 30 days)" }
-];
-const CONDITIONS: readonly SegmentOption[] = [
-    { id: "minimum", label: "A minimum order" }, { id: "trade", label: "Trade / account only" }, { id: "nonrefundable", label: "Non-refundable once made (unless faulty)" },
-    { id: "notice", label: "Notice to cancel" }, { id: "fee", label: "A booking / cancellation fee" }
-    // (No age limit: the legal age is O12's, derived, not ticked.)
-];
-const WORRIES: readonly SegmentOption[] = PROFILE_QUESTIONS.find(question => question.id === "e3")?.options ?? [];
-/** The worry "Support" (after they buy) is answered by the Segment's ways to reach it for help (its Support & Communication), not ticked again in O8 (owner, 2026-11-07: "avoid overlapping and repetition"). */
-const SUPPORT_WORRY = "support-after-they-buy";
+/** The country in "Is it made outside the UK?". */
+const COUNTRY_WORDS: Readonly<Record<string, string>> = { GB: "the UK", IE: "Ireland", US: "the US", CA: "Canada", AU: "Australia", NZ: "New Zealand" };
 
-/** The questions, in the order Questions 16 asks them, with the "i" each carries (what the doc's "i" says that is built). */
-export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
-    { id: "o1", label: "Classes & events", many: true, info: ["Tick it for a class, workshop, event or course: a group of people at a set time. The card then asks its participants and duration.",
-        "A product and a service sold together: make one Offering for each."] },
-    { id: "o2", label: "Can your customers buy it today?", many: false, info: ["It starts from your business stage; change it for this Offering."] },
-    { id: "o3", label: "On what terms do they pay for it?", many: false, info: ["How often they pay, and on what terms. How they pay (card, invoice) is the Segment's question.",
-        "Subscription / membership: regular payments until they cancel.", "Pay as they go: they pay for what they use.",
-        "Per session / per hour: a price for each session or hour.", "Rent / hire: they pay to use it for a time, then give it back.",
-        "Commission on each sale: a share of each sale you make for them.", "Free to them: someone else pays, such as an advertiser or a funder.",
-        "A minimum term: write it in the Notes."] },
-    { id: "o3t", label: "When do they pay?", many: false, info: ["When the money comes in."] },
-    { id: "o4", label: "Which of what matters most to your customers does it do best?", many: true, max: 3, info: ["The first you tick is the main benefit. The same list as \"What matters most\" on your Profiles and Competitors, so they can be compared.", "The Segment's Differentiation (under its Competitors) starts the ticks; change them freely."] },
-    { id: "o6", label: "How do your customers receive it?", many: true, info: ["How it reaches them once bought: tick each way, as one Offering is often delivered in several.", "Sent automatically online: a download or an email sent by the shop.", "Sent by you online: a file you send when it is ready."] },
-    { id: "o20", label: "How do you send it?", many: true, other: true, info: ["The way each order travels to them: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
-    { id: "o21", label: "How do you send the files?", many: true, other: true, info: ["The way they receive the files: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
-    { id: "o22", label: "Which tool do you meet them on?", many: true, other: true, info: ["The tool each live session runs on: each becomes a channel on Foundation & Engagement.", "Tick Other to write another."] },
-    { id: "o8", label: "Which of their worries does it answer?", many: true, info: ["The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.", "Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication."] },
-    { id: "o10", label: "What do your customers need to give you?", many: true, info: ["What you need from them before or during the work. The details go in the Notes.",
-        "A place to work: a desk or a room for you to use. Access to their home or site: the work is done there, such as a repair or a fitting.",
-        "Their time or attendance: they must take part or be there, such as at a session or a fitting."] },
-    { id: "o14", label: "How is it offered?", many: true, max: 3, info: ["How it is put together for sale: one range, made to each order, packages, limited runs or extras. Counts and what is included go in the Notes.", "Based on: the product mix {marketingManagement}."] },
-    { id: "o15", label: "How long until they have it?", many: false, info: ["The time from order to having it. How it reaches them is the question above."] },
-    // (O24, Questions 10, stage 4: what a law turns on -- a safety marking (GB16). None of these stands alone.)
-    { id: "o24", label: "Is it any of these?", many: true, info: ["Each has rules of its own before it is sold.", "Toys, Electrical or electronic, Cosmetics, Protective equipment: a safety marking, such as UKCA or CE, and their own safety rules.", "Your activity code answers it where it says what you make."] },
-    // (Owner, 2026-12-17: what comes with it is part of what they buy, the last question of Purchase & Delivery.)
-    // O18's "i" says the cancellation rule of the Organisation's country only (offeringInfo); this is what it says with no country, or another one.
-    { id: "o18", label: "Which conditions of sale apply?", many: true, info: ["The terms your customers agree to.", "Cancellation rights differ by country; check the rules where you sell.", "For an age limit, write it in the Notes."] }
-];
-
-/** What is not covered by the 14 days in the UK and the EU (the same exceptions in both). */
-const NOT_COVERED = "Exceptions: goods made to their specification or personalised, perishable goods, and leisure, catering or accommodation booked for a set date.";
-/** The right to cancel a consumer sale in each of the six countries (Questions 16, O18; 2026-11-08): what the "i" says, then its source. */
-const CANCELLING: Readonly<Record<string, { rule: readonly string[]; source: string }>> = {
-    GB: {
-        rule: ["In the UK, a consumer can cancel most online, phone and doorstep sales within 14 days (goods: from delivery; services: from the contract).", NOT_COVERED],
-        source: "Based on: the Consumer Contracts Regulations 2013, regulation 28 {ukConsumerContracts} (UK)."
-    },
-    IE: {
-        rule: ["In Ireland and the EU, a consumer can cancel most online, phone and doorstep sales within 14 days (goods: from delivery; services: from the contract).", NOT_COVERED],
-        source: "Based on: the Consumer Rights Directive 2011/83/EU, Article 16 {euConsumerRights} (EU)."
-    },
-    US: {
-        rule: ["No general right to cancel. The FTC Cooling-Off Rule gives 3 business days for sales made at the customer's home or at a temporary location.", "Online, phone and shop sales are not covered. State laws can add more."],
-        source: "Based on: the FTC Cooling-Off Rule {ftcCoolingOff} (US)."
-    },
-    CA: {
-        rule: ["Set by each province, with no general right to cancel an online purchase (Ontario: 10 days for door-to-door sales)."],
-        source: "Based on: Ontario's Consumer Protection Act {ontarioConsumerProtection} (CA)."
-    },
-    AU: {
-        rule: ["No change-of-mind right for shop or website purchases; 10 business days to cancel an unsolicited sale of $100 or more."],
-        source: "Based on: the Australian Consumer Law {acccDoorToDoor} (AU)."
-    },
-    NZ: {
-        rule: ["No change-of-mind right; 5 working days to cancel an uninvited direct sale over $100."],
-        source: "Based on: the Fair Trading Act 1986, section 36M {nzUninvitedSales} (NZ)."
-    }
+/** Late payment between businesses, on On invoice terms (section 13); other countries are named when checked. */
+const LATE_PAYMENT: Readonly<Record<string, string>> = {
+    GB: "A business that pays late owes interest at 8% over the Bank of England base rate, plus a fixed sum for each invoice (Late Payment of Commercial Debts (Interest) Act 1998).",
+    IE: "A business that pays late owes interest at 8% over the European Central Bank rate, plus a fixed sum for each invoice (European Communities (Late Payment in Commercial Transactions) Regulations 2012)."
 };
 
-/** What O18's "i" says on a business Segment, in place of the consumer rule (phase 5, 2026-11-08). */
-const BUSINESS_CANCELLING = "Between businesses, your contract terms set the cancellation rules.";
+/** The questions, in the order the card asks them, with the "i" each carries. */
+export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
+    // Function.
+    { id: "o31", label: "What kind is it?", many: false, info: ["Your activity code puts one first."] },
+    { id: "o32", label: "Which?", many: false, info: ["The closest one. The details go in the Notes."] },
+    { id: "o33", label: "Where does it run?", many: true, info: ["Tick each place it works."] },
+    { id: "o34", label: "What do they have at the end?", many: false, info: ["What your customers have once it is done. Your activity code puts one first.",
+        "A product and a service sold together: make one Offering for each."] },
+    // Customer Benefit.
+    { id: "o8", label: "Which of their worries does it answer?", many: true, info: ["The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.", "Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication."] },
+    { id: "o4", label: "Which of what matters most to your customers does it do best?", many: true, max: 3, info: ["The first you tick is the main benefit. The same list as \"What matters most\" on your Profiles and Competitors, so they can be compared.", "The Segment's Differentiation (under its Competitors) starts the ticks; change them freely."] },
+    // Content & Scope.
+    { id: "o25", label: "What is one sale?", many: false, info: ["What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices."] },
+    { id: "o25m", label: "By what?", many: false, info: ["The measure its price is for."] },
+    { id: "o26", label: "What is your role?", many: false, info: ["Whose name stands on the product. Selling under your own name or brand makes you its maker in law, even where another business makes it.",
+        "Your activity code puts one first."] },
+    { id: "o26m", label: "Who makes it?", many: false, info: ["Another business makes it to your design or puts your label on it."] },
+    { id: "o26a", label: "Is it made outside {country}?", many: false, info: ["Goods brought in from abroad pass customs: duty and clearance go on the maker's or supplier's card."] },
+    { id: "o26s", label: "Who sends it to your customers?", many: false, info: ["The maker or supplier who sends it packs and posts it for you: no sending work for you."] },
+    { id: "o27", label: "When is it made?", many: false, info: ["Before the order: kept in stock, made in batches. After the order: made for each buyer, with no finished stock."] },
+    { id: "o35", label: "Who does the work?", many: false, info: ["Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name.",
+        "Its cost then comes from that business's card, and its limit sets how many you can sell."] },
+    // Purchase & Delivery.
+    { id: "o28", label: "How do they buy it?", many: false, info: ["On a subscription: it renews on its own until they cancel. A gift paid ahead for some months that ends by itself is one sale of a pack."] },
+    { id: "o28f", label: "How often?", many: false, info: ["How often it renews and they pay. A second period, such as a yearly plan beside a monthly one, is a Price Option on its Revenue Stream."] },
+    { id: "o29", label: "How do they get it?", many: true, info: ["Tick each way, as one Offering is often given in several."] },
+    { id: "o29d", label: "To where?", many: true, info: ["A pickup point or locker: the carrier leaves it there for them."] },
+    { id: "o20", label: "How is it sent?", many: true, other: true, info: ["The way each order travels to them: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
+    { id: "o29p", label: "From where?", many: true, info: ["Where they collect it."] },
+    { id: "o29s", label: "From where?", many: true, info: ["Where they download it."] },
+    { id: "o29w", label: "Where?", many: true, info: ["At their home or site: you travel to them. Your activity code puts one first."] },
+    { id: "o22", label: "Which tool do you meet them on?", many: true, other: true, info: ["The tool each live session runs on: each becomes a channel on Foundation & Engagement.", "Tick Other to write another."] },
+    { id: "o21", label: "How do you send the files?", many: true, other: true, info: ["The way they receive the files: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
+    { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in. How they pay (card, invoice) is the Segment's question."] },
+    { id: "o15", label: "How long until they have it?", many: false, info: ["From the order until they have it."] }
+];
 
-/** What a question's "i" says for this Offering: O18 the cancellation rule of the Organisation's country (none between businesses), the others their own. */
-export function offeringInfo(id: OfferingQuestionId, context: OfferingContext): readonly string[] {
-    const info = OFFERING_QUESTIONS.find(question => question.id === id)?.info ?? [];
-    if (id === "o18" && context.frame === "business") {
-        return [info[0], BUSINESS_CANCELLING, info[2]];
+/** What a question's "i" says for this Offering: the words above, with what the country's law and the options shown add. */
+export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): readonly string[] {
+    const info = [...(OFFERING_QUESTIONS.find(question => question.id === id)?.info ?? [])];
+    const people = !isBusiness(context);
+    if (id === "o25" && isDigital(context)) {
+        info.push("A personal and a business licence of one file are two prices of one Offering: add them as Price Options on its Revenue Stream.");
     }
-    const country = id === "o18" && context.country ? CANCELLING[context.country] : undefined;
-    return country ? [info[0], ...country.rule, info[2], country.source] : info;
+    if (id === "o25" && isService(context)) {
+        info.push("A pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription.");
+    }
+    if (id === "o28" && people && context.country === "GB") {
+        info.push("From spring 2027, subscriptions with people in the UK need clear terms before they sign, a reminder before each renewal and a way to leave as easy as joining (Digital Markets, Competition and Consumers Act 2024).");
+    }
+    if (id === "o28" && people && context.country === "IE") {
+        info.push("In Ireland and the EU, people have 14 days to cancel a contract made online, and from 19 June 2026 every online contract needs a withdrawal button (Directive (EU) 2023/2673).");
+    }
+    if (id === "o28" && isBusiness(context)) {
+        info.push("Between businesses, a repeat order on a schedule is a standing order: subscription law does not apply.");
+    }
+    if (id === "o30" && LATE_PAYMENT[context.country ?? ""] && offeringOptions("o30", context, answers).some(option => option.id === "invoice")) {
+        info.push("On invoice terms: " + LATE_PAYMENT[context.country ?? ""]);
+    }
+    if (id === "o30" && isDigital(context)) {
+        info.push("After a free trial: the Sales Forecast counts paying customers from the end of the trial.");
+    }
+    if (id === "o15" && people && context.country === "GB" && isPhysical(context)) {
+        info.push("In the UK, goods reach people without undue delay and within 30 days, unless you agree another time (Consumer Rights Act 2015, section 28).");
+    }
+    return info;
 }
 
 /**
- * The questions of each Description box (Questions 16; owner, 2026-11-07): each box asks its questions, one band each (one question per band, the tints alternating),
- * then its optional Notes.
+ * The questions of each box (Questions 16): each box asks those of its Type, one band each, then its optional Notes. Requirements & Conditions left on 2026-12-22 (the
+ * plan, section 5.7): a minimum order is a wholesale term, the notice to cancel is set in the shop and the law sets the cancelling rules.
  */
-// (Owner, 2026-11-08, P6 and P7: Function asks O1 alone; Customer Benefit opens with the Functional Needs Addressed (the card draws that band), then O8 and O4; O2 opens
-// Purchase & Delivery, and how long until they have it (O15) comes before how they receive it (O6). The codes stay.)
-// (Owner, 2026-11-09: when they pay (O3b) is a band of its own, straight after O3's, no longer a second row in O3's band.)
 export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQuestionId[]>> = {
-    // (O24 after the form: what the product is, where a law turns on it; Questions 10, stage 4.)
-    function: ["o1", "o24"],
+    function: ["o31", "o32", "o33", "o34"],
     benefit: ["o8", "o4"],
-    scope: ["o14"],
-    // (How they receive it and how it is sent before how long until they have it, which starts from them: 1.7, the second batch of the review; owner, 2026-11-18 00:46.)
-    delivery: ["o2", "o3", "o3t", "o6", "o20", "o21", "o22", "o15"],
-    requirements: ["o10", "o18"]
+    scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
+    delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o30", "o15"]
 };
 
-/**
- * A choice of ticks, where "None" stands alone (O24): ticking None clears the others, ticking another clears None. O4 keeps the order they were ticked in, so the
- * first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last.
- */
+/** O4 keeps the order they were ticked in, so the first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last. */
 export function offeringChoose(id: OfferingQuestionId, chosen: readonly string[], next: readonly string[]): string[] {
     if (id === "o4") {
         return [...chosen.filter(entry => next.includes(entry)), ...next.filter(entry => !chosen.includes(entry))];
     }
-    if (id !== "o24") {
-        return [...next];
-    }
-    const added = next.filter(entry => !chosen.includes(entry));
-    if (added.includes("none")) {
-        return ["none"];
-    }
-    return next.filter(entry => entry !== "none");
+    return [...next];
 }
 
-/** O6's follow-ups and the ways of receiving each follows: posted or shipped (O20), sent online (O21), a live online session (O22). */
-const RECEIVE_FOLLOW_UPS: Readonly<Partial<Record<OfferingQuestionId, readonly string[]>>> = { o20: ["shipped"], o21: ["auto", "byyou"], o22: ["live"] };
+/** The Organisation's activity codes, as the context holds them. */
+const codesOf = (context: OfferingContext): readonly string[] => context.activityCodes ?? (context.activityCode ? [context.activityCode] : []);
+/** What the codes put first for a Digital product's kind and its Which?. */
+const digitalCodes = (context: OfferingContext) => digitalFromCodes(context.country ?? "", codesOf(context));
+/** What the codes put first for a Service's end result and Where?. */
+const serviceCodes = (context: OfferingContext) => serviceFromCodes(context.country ?? "", codesOf(context));
 
-/** Whether a question is asked of this Offering (Questions 16, "Asked when"). */
+/** Whether the maker or supplier sends it, so the sending is theirs. */
+const otherSends = (answers: OfferingAnswers) => first(answers, "o26s") === "maker";
+/** Whether a maker or supplier stands between you and it: another business makes it, or you resell. */
+const otherMakes = (answers: OfferingAnswers) => first(answers, "o26") === "resell" || (first(answers, "o26") === "make" && first(answers, "o26m") === "other");
+
+/** Whether a question is asked of this Offering (Questions 16, "Asked when"), by its Type and the answers shown above it. */
 export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): boolean {
-    const follows = RECEIVE_FOLLOW_UPS[id];
-    if (follows) {
-        // (O21 not asked where every marketplace they shop on hands over the files itself, as an Etsy or Gumroad download or a Fiverr or Upwork delivery: 2026-12-14.)
-        if (id === "o21" && (marketplaceTerms(context)?.every(entry => entry.files) ?? false)) {
-            return false;
-        }
-        return (answers.o6 ?? []).some(option => follows.includes(option));
+    if (offeringKept(id, context, answers) !== null) {
+        return false;
     }
+    const sale = first(answers, "o25");
+    const get = answers.o29 ?? [];
     switch (id) {
-        case "o1": return context.type === "Service";
-        case "o8": return (context.worries ?? []).some(id => id !== SUPPORT_WORRY);
-        case "o10": return context.type === "Service";
-        // (O24, WHAT THE PRODUCT IS (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: "only the necessary questions"): a Physical product, and only where the
-        // activity code does not already say it (productKindsFromCode).)
-        case "o24": return context.type === "Physical product" && productKindsFromCode(context.country ?? "", context.activityCode ?? "").length === 0;
-        default: return true;
-    }
-}
-
-/** A question's options for this Offering: O1 follows the Type, O3 puts A project or contract first where the Segment pays by invoice, O8 lists the Profiles' worries. */
-export function offeringOptions(id: OfferingQuestionId, context: OfferingContext): readonly SegmentOption[] {
-    switch (id) {
-        case "o1": return context.type === "Service" ? CLASSES_TICK : [];
-        case "o2": return READINESS;
-        case "o3": {
-            // (TWO HEADED GROUPS, One purchase and Ongoing (owner, 2026-11-17); a project first in its group where the Segment pays by invoice or purchase order.)
-            // (On a marketplace, only the terms one of them offers: MARKETPLACE_TERMS, 2026-12-14.)
-            const sold = marketplaceTerms(context);
-            const terms = PAYMENT.filter(option => !sold || sold.some(entry => entry.terms.includes(option.id)));
-            const ordered = (context.pay ?? []).includes("invoicepo") ? [...terms.filter(option => option.id === "project"), ...terms.filter(option => option.id !== "project")] : [...terms];
-            const ongoing = ["subscription", "licence", "payg", "retainer"];
-            // (BY HOW THEY ARE PAID (Box 1, 7; 1.13, the second batch of the review; owner, 2026-11-18 00:46): hourly or variable pay puts Per session first in its group; a fixed salary the Ongoing group first.)
-            const paid = context.workincome ?? "";
-            const once = ordered.filter(option => !ongoing.includes(option.id)).sort((a, b) => paid === "hourly" || paid === "variable" ? Number(b.id === "session") - Number(a.id === "session") : 0);
-            const recurring = ordered.filter(option => ongoing.includes(option.id));
-            const groups = [once.map((option, at) => at === 0 ? { ...option, heading: "One purchase" } : option), recurring.map((option, at) => at === 0 ? { ...option, heading: "Ongoing" } : option)];
-            return (paid === "salary" ? [groups[1], groups[0]] : groups).flat();
-        }
-        case "o4": return byWeight(COMPETITOR_VALUES, context.valueWeights);
-        case "o6": return RECEIVE;
-        case "o8": return byWeight(WORRIES.filter(option => option.id !== SUPPORT_WORRY && (context.worries ?? []).includes(option.id)), context.worryWeights);
-        case "o10": return PROVIDE;
-        case "o3t": {
-            // (On invoice terms only where the Segment takes invoices or purchase orders (Box 4, 8); on a marketplace, only when one of them takes the money: 2026-12-14.)
-            const sold = marketplaceTerms(context);
-            return PAY_WHEN.filter(option => (option.id !== "invoice" || (context.pay ?? []).includes("invoicepo"))
-                && (!sold || sold.some(entry => entry.when.includes(option.id))));
-        }
-        case "o14": return OFFERED;
-        case "o15": return LEAD_TIME;
-        case "o18": return CONDITIONS;
-        case "o20": return SEND;
-        case "o21": return FILES;
-        case "o22": return MEET;
-        // (Food or drink left on 2026-12-18: Tiles does not cover food, Questions 4 s17.)
-        case "o24": return PRODUCT_KINDS.filter(kind => kind.id !== "food").map(kind => ({ id: kind.id, label: kind.label }));
+        case "o31": return isDigital(context);
+        case "o32": return isDigital(context) && first(answers, "o31") !== "";
+        case "o33": return isDigital(context) && first(answers, "o31") === "software";
+        case "o34": return isService(context);
+        case "o8": return (context.worries ?? []).some(worry => worry !== SUPPORT_WORRY);
+        case "o4": return true;
+        case "o25": return isPhysical(context) || isDigital(context) || isService(context);
+        case "o25m": return isPhysical(context) && sale === "amount";
+        case "o26": return isPhysical(context);
+        case "o26m": return isPhysical(context) && first(answers, "o26") === "make";
+        case "o26a": case "o26s": return isPhysical(context) && otherMakes(answers);
+        case "o27": return isPhysical(context) && first(answers, "o26") !== "resell";
+        case "o35": return isService(context);
+        case "o28": return isPhysical(context) || isDigital(context) || isService(context);
+        case "o28f": return first(answers, "o28") === "subscription";
+        case "o29": return isPhysical(context) || isDigital(context) || isService(context);
+        case "o29d": return isPhysical(context) && get.includes("delivered");
+        case "o20": return isPhysical(context) && get.includes("delivered") && !otherSends(answers);
+        case "o29p": return isPhysical(context) && get.includes("pickup");
+        case "o29s": return isDigital(context) && get.includes("download");
+        case "o29w": return isService(context) && get.includes("inperson");
+        case "o22": return isService(context) && get.includes("live");
+        // (Not asked where every marketplace they shop on hands over the files itself, as a Fiverr or Upwork delivery: 2026-12-14.)
+        case "o21": return isService(context) && get.includes("byyou") && !(marketplaceTerms(context)?.every(entry => entry.files) ?? false);
+        case "o30": return offeringOptions("o30", context, answers).length > 1;
+        case "o15": return isPhysical(context) || isService(context);
     }
 }
 
 /**
- * WHEN WHERE THE CUSTOMERS ARE AND HOW THEY RECEIVE IT DO NOT FIT (owner, 2026-11-17): customers in several countries or anywhere online, and an Offering given only in
- * person or collected. Null where they fit.
+ * AN ANSWER THE CARD WORKS OUT (owner, 2026-12-21 22:48 UTC+2: "an answer the card can work out is kept silently and not shown"): the value kept, or null where the
+ * question is asked or has none. It feeds every reader as an answer does.
+ */
+export function offeringKept(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): string[] | null {
+    const sale = first(answers, "o25");
+    const sold = marketplaceTerms(context);
+    switch (id) {
+        // (You resell another brand's product: it is in stock before the order.)
+        case "o27": return isPhysical(context) && first(answers, "o26") === "resell" ? ["before"] : null;
+        case "o28": {
+            // (A retainer renews each month; a share of each sale is paid once a sale; a marketplace where nobody subscribes sells once: Etsy, eBay, NOTHS, Folksy.)
+            if (isService(context) && sale === "retainer") {
+                return ["subscription"];
+            }
+            if (isService(context) && sale === "share") {
+                return ["once"];
+            }
+            return sold && sold.every(entry => !entry.subscribe) && (isPhysical(context) || isDigital(context)) ? ["once"] : null;
+        }
+        case "o28f": return isService(context) && sale === "retainer" ? ["month"] : null;
+        // (Access to it online is used online.)
+        case "o29": return isDigital(context) && sale === "access" ? ["online"] : null;
+        case "o30": {
+            const shown = offeringOptions("o30", context, answers);
+            const store = isDigital(context) && (answers.o29s ?? []).includes("appstore");
+            // (A marketplace or an app store takes the money at the order; a subscription and a retainer are paid at each renewal, before; a share after the sale.)
+            if (sold || store || (isPhysical(context) && first(answers, "o28") === "subscription") || (isService(context) && sale === "retainer")) {
+                return ["before"];
+            }
+            if (isService(context) && sale === "share") {
+                return ["after"];
+            }
+            return shown.length === 1 ? [shown[0].id] : null;
+        }
+        case "o15": {
+            if (isDigital(context)) {
+                return ["now"];
+            }
+            if (isService(context)) {
+                // (A session is theirs at once; anything bought on a subscription, a retainer too, has no end: nothing kept, nothing asked.)
+                if (first(answers, "o28") === "subscription") {
+                    return [];
+                }
+                return sale === "session" ? ["now"] : null;
+            }
+            if (!isPhysical(context) || first(answers, "o27") === "after" || otherSends(answers)) {
+                return null;
+            }
+            // (Ready before the order and sent by you: the sending decides it, section 5.2. Customers abroad, one to four weeks; posted or sent by a carrier, within a
+            // week; picked up or your own local delivery, straight away.)
+            const sending = answers.o20 ?? [];
+            if ((context.reach ?? []).includes("countries") && (answers.o29 ?? []).includes("delivered")) {
+                return ["weeks"];
+            }
+            if ((answers.o29 ?? []).includes("delivered") && sending.some(way => way !== "local")) {
+                return ["week"];
+            }
+            return ["now"];
+        }
+        default: return null;
+    }
+}
+
+/** A question's options for this Offering, in the order its context and the answers above it give. */
+export function offeringOptions(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): readonly SegmentOption[] {
+    const sale = first(answers, "o25");
+    switch (id) {
+        case "o31": return putFirst(KIND, digitalCodes(context).first.map(entry => entry.split(":")[0]));
+        case "o32": return putFirst(WHICH[first(answers, "o31")] ?? [], digitalCodes(context).first.filter(entry => entry.startsWith(first(answers, "o31") + ":")).map(entry => entry.split(":")[1]));
+        case "o33": return RUNS;
+        case "o34": return putFirst(END, serviceCodes(context).first.map(entry => entry.split(":")[0]));
+        case "o4": return byWeight(COMPETITOR_VALUES, context.valueWeights);
+        case "o8": return byWeight(WORRIES.filter(option => option.id !== SUPPORT_WORRY && (context.worries ?? []).includes(option.id)), context.worryWeights);
+        case "o25": {
+            const all = SALE[context.type] ?? [];
+            if (!isService(context)) {
+                // (A business Segment buys software by the seat first.)
+                return isDigital(context) && isBusiness(context) && first(answers, "o31") === "software" ? putFirst(all, ["seat"]) : all;
+            }
+            // (A Service's one sale follows its end result; a business Segment takes a retainer and a project first.)
+            const fit = SALE_BY_END[first(answers, "o34")];
+            const listed = fit ? fit.map(entry => all.find(option => option.id === entry)!) : all;
+            return isBusiness(context) ? putFirst(listed, listed.filter(option => option.id === "retainer" || option.id === "project").map(option => option.id)) : listed;
+        }
+        case "o25m": return MEASURES.map(measure => o(measure.id, measure.label + " (" + (context.country === "US" ? measure.us : measure.metric) + ")"));
+        case "o26": return putFirst(ROLE, roleFromCodes(context.country ?? "", codesOf(context)).first);
+        case "o26m": return MAKER;
+        case "o26a": return YES_NO;
+        case "o26s": return [o("you", "You"), o("maker", first(answers, "o26") === "resell" ? "Your supplier" : "The maker")];
+        case "o27": return MADE;
+        case "o35": return DOES;
+        case "o28": {
+            const buy = BUY.map(option => option.id === "subscription" && isBusiness(context) ? { ...option, label: "On a standing order" } : option);
+            // (Customers who buy out of habit take a subscription first.)
+            return context.path === "habit" ? putFirst(buy, ["subscription"]) : buy;
+        }
+        // (Every year for a Digital product only, first for a business Segment.)
+        case "o28f": return isDigital(context) ? (isBusiness(context) ? putFirst(OFTEN, ["year"]) : OFTEN) : OFTEN.filter(option => option.id !== "year");
+        case "o29": {
+            const all = GET[context.type] ?? [];
+            const fit = isService(context) ? GET_BY_SALE[sale] : undefined;
+            return fit ? all.filter(option => fit.includes(option.id)) : all;
+        }
+        case "o29d": return TO_WHERE.map(option => option.id === "address" && isBusiness(context) ? { ...option, label: "Their premises" } : option);
+        case "o20": return SEND.filter(option => option.id !== "freight" || isBusiness(context));
+        case "o29p": return PICKUP;
+        case "o29s": return DOWNLOAD;
+        case "o29w": return putFirst(WHERE, serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]));
+        case "o22": return MEET;
+        case "o21": return FILES;
+        case "o30": {
+            const invoice = (context.pay ?? []).includes("invoicepo");
+            const keep = (ids: readonly string[]) => PAY.filter(option => ids.includes(option.id) || (option.id === "invoice" && invoice));
+            if (isPhysical(context)) {
+                // (Section 5.4: a deposit where it is made after the order; paid when they get it where they pick it up or you deliver it yourself.)
+                const at = (answers.o29 ?? []).includes("pickup") || (answers.o20 ?? []).includes("local");
+                return keep(["before", ...(first(answers, "o27") === "after" ? ["deposit"] : []), ...(at ? ["after"] : [])])
+                    .map(option => option.id === "after" ? { ...option, label: "When they get it" } : option);
+            }
+            if (isDigital(context)) {
+                return keep(first(answers, "o28") === "subscription" ? ["before", "trial"] : ["before", "instalments"]);
+            }
+            return isService(context) ? keep(["before", "deposit", "stages", "after"]) : [];
+        }
+        case "o15": return LEAD_TIME;
+    }
+}
+
+/** What the Segment's reach puts first in How is it sent? (owner, 2026-11-17). */
+const REACH_FIRST: Readonly<Record<string, readonly string[]>> = { city: ["local"], country: ["postal", "courier"], countries: ["courier", "fulfilment"] };
+
+/**
+ * WHEN WHERE THE CUSTOMERS ARE AND HOW THEY GET IT DO NOT FIT (owner, 2026-11-17): customers in several countries or anywhere online, and an Offering given only in
+ * person or picked up. Null where they fit.
  */
 export function offeringReachNote(answers: OfferingAnswers, context: OfferingContext): string | null {
     const reach = context.reach ?? [];
-    const ways = answers.o6 ?? [];
+    const ways = answers.o29 ?? [];
     const far = reach.includes("countries") ? "live in several countries" : reach.includes("online") ? "are anywhere online" : "";
-    if (!far || ways.length === 0 || !ways.every(way => way === "inperson" || way === "collect")) {
+    if (!far || ways.length === 0 || !ways.every(way => way === "inperson" || way === "pickup")) {
         return null;
     }
-    return "Your customers " + far + ", and this Offering is " + (ways.includes("inperson") ? "given in person" : "collected") + ". Add a live online session or shipping, or narrow where your customers are.";
+    return "Your customers " + far + ", and this Offering is " + (ways.includes("inperson") ? "given in person" : "picked up") + ". Add a live online session or delivery, or narrow where your customers are.";
 }
 
-/** O15's bands in weeks, the most each allows (Straight away: none), and the next band's words for what to tell customers (owner, 2026-11-17). */
+/** How long's bands in weeks, the most each allows (Straight away: none), and the next band's words for what to tell customers (owner, 2026-11-17). */
 export const LEAD_TIME_WEEKS: Readonly<Record<string, { weeks: number; expect: string; tell: string }>> = {
     now: { weeks: 0, expect: "straight away", tell: "within a week" },
     week: { weeks: 1, expect: "within a week", tell: "1 to 4 weeks" },
     weeks: { weeks: 4, expect: "within four weeks", tell: "1 to 3 months" },
     months: { weeks: 13, expect: "within three months", tell: "longer than three months" }
 };
-/** The weeks each way of sending (O20) takes, about (owner, 2026-11-17): local delivery the same week. */
-export const SENDING_WEEKS: Readonly<Record<string, number>> = { courier: 1, postal: 1, local: 0, fulfilment: 1 };
+/** The weeks each way of sending takes, about (owner, 2026-11-17): your own local delivery the same week. */
+export const SENDING_WEEKS: Readonly<Record<string, number>> = { courier: 1, postal: 1, local: 0, fulfilment: 1, freight: 1 };
 
-/** What O10 puts first by O1 (2026-11-09), an order, never a lock: a class or event, Their time or attendance. */
-const PROVIDE_FIRST: Readonly<Record<string, string>> = { classes: "attendance" };
+/** Options no longer offered whose saved answer still shows until it is unticked: a saved "A download link" (2026-11-16). */
+const OFFERING_RETIRED: Readonly<Partial<Record<OfferingQuestionId, readonly SegmentOption[]>>> = { o21: [o("link", "A download link")] };
 
 /**
- * A question's options as the card shows them: those offered, in the order the answers above give (O10 by O1, `answers`), then a retired option still saved (OFFERING_RETIRED),
+ * A question's options as the card shows them: those offered, in the order the answers above and the Segment give, then a retired option still saved (OFFERING_RETIRED),
  * so it shows until it is unticked.
  */
 export function offeringOptionsWith(id: OfferingQuestionId, context: OfferingContext, chosen: readonly string[] = [], answers: OfferingAnswers = {}): readonly SegmentOption[] {
-    let listed: readonly SegmentOption[] = offeringOptions(id, context);
-    // (O6 FILTERED BY THE FORM (O1; owner, 2026-11-17): a saved way outside it stays, with a note.)
-    const ways = id === "o6" ? RECEIVE_OF_FORM[answers.o1?.[0] ?? ""] : undefined;
-    if (ways) {
-        listed = listed.filter(option => ways.includes(option.id) || chosen.includes(option.id))
-            .map(option => ways.includes(option.id) ? option : { ...option, note: "Kept from your earlier answer. It sits outside the usual ways to receive this kind of Offering." });
+    let listed: readonly SegmentOption[] = offeringOptions(id, context, answers);
+    if (id === "o20") {
+        // (THE SEGMENT'S REACH ORDERS HOW IT IS SENT, a rural area puts the post and couriers first, working at home your own local delivery; never locked.)
+        const ranked = [...new Set([...(context.reach ?? []).flatMap(reach => REACH_FIRST[reach] ?? []), ...(context.area === "1" || context.area === "2" ? ["postal", "courier"] : []),
+            ...(context.workenv === "remote" ? ["local"] : [])])];
+        listed = putFirst(listed, ranked);
     }
-    // (THE SEGMENT'S REACH ORDERS O6 AND O20, and a rural area puts the post and couriers first in O20; never locked.)
-    const reachFirst = (context.reach ?? []).flatMap(reach => id === "o6" ? REACH_FIRST[reach]?.o6 ?? [] : id === "o20" ? REACH_FIRST[reach]?.o20 ?? [] : []);
-    const rural = id === "o20" && (context.area === "1" || context.area === "2") ? ["postal", "courier"] : [];
-    const home = id === "o20" && context.workenv === "remote" ? ["local"] : [];
-    const ranked = [...new Set([...reachFirst, ...rural, ...home])];
-    if (ranked.length > 0) {
-        const rank = (option: string) => ranked.includes(option) ? ranked.indexOf(option) : ranked.length;
-        listed = [...listed].sort((a, b) => (a.id === "other" ? 1 : 0) - (b.id === "other" ? 1 : 0) || rank(a.id) - rank(b.id));
-    }
-    const first = id === "o10" ? PROVIDE_FIRST[answers.o1?.[0] ?? ""] : undefined;
-    const offered = first ? [...listed.filter(option => option.id === first), ...listed.filter(option => option.id !== first)] : listed;
     const retired = (OFFERING_RETIRED[id] ?? []).filter(option => chosen.includes(option.id));
-    return retired.length > 0 ? [...offered, ...retired] : offered;
+    return retired.length > 0 ? [...listed, ...retired] : listed;
 }
 
 /**
- * Who a question is about on a Segment whose buyer is Proxy (2026-11-09): how it reaches them (O6), how long until they have it (O15) and what they give you (O10) are the end user's;
- * the terms and when they pay (O3, O3b) and what matters most (O4, as K8) the buyer's. A Direct or Dual-Intent buyer (who uses it too) keeps the words as written. The documents keep them as written.
+ * Who a question is about on a Segment whose buyer is Proxy (2026-11-09): how they get it and how long until they have it are the end user's; how they buy and pay,
+ * and what matters most (O4, as K8), the buyer's. A Direct or Dual-Intent buyer (who uses it too) keeps the words as written. And the country in "made outside".
  */
-export function offeringWho(id: OfferingQuestionId, label: string, context: Pick<OfferingContext, "endsUser" | "dual">): string {
+export function offeringWho(id: OfferingQuestionId, label: string, context: Pick<OfferingContext, "endsUser" | "dual" | "country">, answers: OfferingAnswers = {}): string {
+    if (id === "o26a") {
+        const where = COUNTRY_WORDS[context.country ?? ""] ?? "your country";
+        return first(answers, "o26") === "resell" ? "Is your supplier outside " + where + "?" : label.replace("{country}", where);
+    }
     if (!context.endsUser || context.dual) {
         return label;
     }
     switch (id) {
-        case "o6": case "o10": return label.replace("your customers", "your end users");
         case "o15": return label.replace("until they have", "until your end users have");
-        case "o3": return label.replace("do they pay", "do your buyers pay");
-        case "o3t": return label.replace("do they pay", "do your buyers pay");
+        case "o29": return label.replace("do they get", "do your end users get");
+        case "o28": return label.replace("do they buy", "do your buyers buy");
+        case "o30": return label.replace("do they pay", "do your buyers pay");
         // What matters most to the buyer, who chooses (owner, 2026-11-09), as K8 reads the buyer's B1.
         case "o4": return label.replace("your customers", "your buyers");
         default: return label;
@@ -461,106 +591,108 @@ const OUTCOME_CROSSWALK: Record<string, readonly string[]> = {
     assurance: ["safety-and-low-risk", "trust-and-reputation"],
     prestige: ["quality-and-results", "shared-values-or-identity"]
 };
-// (Launching starts "Yes, now", 2026-11-08: a business that is launching sells.)
-const STAGE_START: Record<string, string> = { plan: "building", launch: "now", manage: "now", grow: "now" };
-// (O6 is ticks since 2026-11-09: the clearest way only, the others ticked by hand. Project work, sent by you; an ongoing service, none.)
-// (A class, an event or an appointment can be live online or in person: no start; 2026-12-18.)
-const RECEIVE_START: Record<string, string> = { physical: "shipped", digital: "auto" };
-/** The form → O15 (2026-11-09): a digital product is theirs straight away. */
-const LEAD_TIME_START: Record<string, string> = { digital: "now" };
-/**
- * O1 → O3 (2026-11-09): online access by subscription; project work as a project or contract; an ongoing service on a retainer; a session, live or in person, per
- * session. And (3.4; owner, 2026-11-17 08:38) a physical item or a digital file as one purchase, an app by subscription.
- */
-const TERMS_START: Record<string, string> = { classes: "session", physical: "once", digital: "once" };
-/** O6 → O15 (3.7; owner, 2026-11-17 08:38): posted or shipped, within a week; sent automatically or ongoing online access, straight away. */
-const LEAD_TIME_OF_RECEIVING: readonly [string, string][] = [["shipped", "week"], ["auto", "now"], ["access", "now"]];
-/** The Segment's reach → O20's one start (3.9; owner, 2026-11-17 08:38): a city, Local delivery; a country, Postal service; several countries, Courier. */
-const SENDING_START: Readonly<Record<string, string>> = { city: "local", country: "postal", countries: "courier" };
-/** O3 → O3b (2026-11-09): a subscription or retainer monthly; a project a deposit, then the rest; one purchase before they get it. */
-// (And per session and a licence before they get it, commission when it is done: 2.13, the second batch of the review; owner, 2026-11-18 00:46.)
-const PAY_WHEN_START: Record<string, string> = { subscription: "monthly", retainer: "monthly", project: "deposit", once: "before", session: "before", licence: "before", commission: "after" };
+
+/** A Digital product's one sale, put first by the answers before it (section 11). */
+function digitalSaleStart(answers: OfferingAnswers, context: OfferingContext): string {
+    const which = first(answers, "o32");
+    if (first(answers, "o31") === "software") {
+        if (isBusiness(context)) {
+            return "seat";
+        }
+        return (answers.o33 ?? []).length > 0 && (answers.o33 ?? []).every(place => place === "browser") ? "access" : "copy";
+    }
+    return which === "fonts" ? "seat" : which === "stock" ? "credits" : ["course", "newsletter", "video"].includes(which) ? "access" : "copy";
+}
+
+/** The start of a question never answered, from the context and the answers shown above it; "" where it has none. */
+function offeringStart(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers): string[] {
+    const options = offeringOptions(id, context, answers);
+    const offered = (option: string | undefined) => option !== undefined && options.some(entry => entry.id === option) ? [option] : [];
+    switch (id) {
+        case "o4": return [...new Set([...(context.differentiation ?? []).flatMap(entry => CROSSWALK[entry] ?? []), ...(context.outcome ?? []).flatMap(entry => OUTCOME_CROSSWALK[entry] ?? [])])].slice(0, 3);
+        case "o31": return offered(digitalCodes(context).start?.split(":")[0]);
+        case "o32": {
+            const start = digitalCodes(context).start;
+            return start?.startsWith(first(answers, "o31") + ":") ? offered(start.split(":")[1]) : [];
+        }
+        case "o34": return offered(serviceCodes(context).start?.split(":")[0]);
+        case "o25": return isPhysical(context) ? ["item"] : isDigital(context) ? (first(answers, "o31") ? offered(digitalSaleStart(answers, context)) : []) : first(answers, "o34") ? offered(options[0]?.id) : [];
+        case "o26": return offered(roleFromCodes(context.country ?? "", codesOf(context)).start);
+        case "o26m": return ["own"];
+        case "o26a": return ["no"];
+        case "o26s": return ["you"];
+        case "o27": return ["before"];
+        case "o35": return ["own"];
+        case "o28": {
+            if (isDigital(context)) {
+                return first(answers, "o25") === "copy" ? ["once"] : first(answers, "o25") === "access" ? ["subscription"] : [];
+            }
+            return context.path === "habit" && isPhysical(context) ? ["subscription"] : ["once"];
+        }
+        case "o28f": return [options[0]?.id === "year" ? "year" : "month"];
+        case "o29": return isPhysical(context) ? ["delivered"] : isDigital(context) ? (first(answers, "o25") === "copy" ? ["download"] : []) : [];
+        case "o29d": return ["address"];
+        case "o20": {
+            // (THE SEGMENT'S REACH STARTS ONE (3.9; owner, 2026-11-17 08:38): a city, your own local delivery; a country, the post; several countries, a courier.)
+            const sending: Readonly<Record<string, string>> = { city: "local", country: "postal", countries: "courier" };
+            return offered((context.reach ?? []).map(reach => sending[reach]).find(Boolean));
+        }
+        case "o29p": return ["shop"];
+        case "o29s": {
+            // (On a phone or tablet, an app store; a Segment that buys on a marketplace, a marketplace; else your website.)
+            return (answers.o33 ?? []).includes("phone") ? ["appstore"] : (context.marketplaces ?? []).length > 0 ? ["marketplace"] : ["website"];
+        }
+        case "o29w": {
+            const where = serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]);
+            return where.length === 1 ? where : [];
+        }
+        // (A project starts with a deposit; everything else is paid before they get it.)
+        case "o30": return offered(isService(context) && first(answers, "o25") === "project" ? "deposit" : "before");
+        default: return [];
+    }
+}
+
+/** The questions whose ticks may be saved as none: unticked, they stay unticked rather than follow their start again (OFFERING_TICK_STARTS, foundationPage.ts). */
+const TICK_STARTS: readonly string[] = ["o20"];
 
 /**
- * The answers as the card shows them: those saved, then a starting value where a question has none (Questions 16: O2 from the business stage, O4 from the
- * Segment's differentiation and the buyer's outcome saved before, O6, O15 and O3 from O1, O3b from O3), never over an answer chosen; an answer to a question not asked, or an option not offered, is dropped.
+ * The answers as the card shows them, in the card's order: an answer the card works out (offeringKept), else the one saved where the question is asked and its options
+ * hold it, else its start. An answer to a question not asked, or an option not offered, is dropped.
  */
 export function offeringShown(saved: OfferingAnswers, context: OfferingContext): OfferingAnswers {
     const shown: OfferingAnswers = {};
     for (const question of OFFERING_QUESTIONS) {
-        if (!offeringAsks(question.id, context)) {
-            continue;
-        }
-        // (A retired option saved stays: OFFERING_RETIRED.)
-        const offered = [...offeringOptions(question.id, context), ...(OFFERING_RETIRED[question.id] ?? [])].map(option => option.id);
-        // A merged option is read as the one kept (OFFERING_MERGED), so an answer saved before the merge still shows.
-        const kept = [...new Set((saved[question.id] ?? []).map(id => OFFERING_MERGED[question.id]?.[id] ?? id))].filter(id => offered.includes(id));
-        if (kept.length > 0) {
-            shown[question.id] = kept;
-        }
-    }
-    if (!saved.o2 && context.stage && STAGE_START[context.stage]) {
-        shown.o2 = [STAGE_START[context.stage]];
-    }
-    // (A product's form is its Type: shown as O1, never asked, so every reader of the form reads it; 2026-12-18.)
-    if (FORM_OF_TYPE[context.type]) {
-        shown.o1 = [FORM_OF_TYPE[context.type]];
-    }
-    if (!saved.o4) {
-        const start = [...new Set([...(context.differentiation ?? []).flatMap(id => CROSSWALK[id] ?? []), ...(context.outcome ?? []).flatMap(id => OUTCOME_CROSSWALK[id] ?? [])])].slice(0, 3);
-        if (start.length > 0) {
-            shown.o4 = start;
-        }
-    }
-    if (!saved.o6 && shown.o1 && RECEIVE_START[shown.o1[0]]) {
-        shown.o6 = [RECEIVE_START[shown.o1[0]]];
-    }
-    // The starts of 2026-11-09 (Questions 16): never over a saved answer, each from the answer shown above it.
-    // (Customers in several countries: One to four weeks, whatever the form; owner, 2026-11-17.)
-    // (Then how they receive it (O6; 3.7, owner, 2026-11-17 08:38), then the form.)
-    const received = LEAD_TIME_OF_RECEIVING.find(([way]) => (shown.o6 ?? []).includes(way));
-    if (!saved.o15 && (context.reach ?? []).includes("countries")) {
-        shown.o15 = ["weeks"];
-    } else if (!saved.o15 && received) {
-        shown.o15 = [received[1]];
-    } else if (!saved.o15 && shown.o1 && LEAD_TIME_START[shown.o1[0]]) {
-        shown.o15 = [LEAD_TIME_START[shown.o1[0]]];
-    }
-    // (A start only where it is offered: on a marketplace, the terms and the time it takes; 2026-12-14.)
-    const offers = (id: OfferingQuestionId, option: string | undefined) => option !== undefined && offeringOptions(id, context).some(entry => entry.id === option);
-    if (!saved.o3 && shown.o1 && offers("o3", TERMS_START[shown.o1[0]])) {
-        shown.o3 = [TERMS_START[shown.o1[0]]];
-    }
-    if (!saved.o3t && shown.o3 && offers("o3t", PAY_WHEN_START[shown.o3[0]])) {
-        shown.o3t = [PAY_WHEN_START[shown.o3[0]]];
-    }
-    // O6's follow-ups, asked by the ways of receiving shown: the saved ticks, and the words written in under Other while Other is ticked.
-    for (const id of Object.keys(RECEIVE_FOLLOW_UPS) as OfferingQuestionId[]) {
-        delete shown[id];
-        if (offeringAsks(id, context, shown)) {
-            const offered = [...offeringOptions(id, context), ...(OFFERING_RETIRED[id] ?? [])].map(option => option.id);
-            const kept = (saved[id] ?? []).filter(option => offered.includes(option));
+        const id = question.id;
+        const kept = offeringKept(id, context, shown);
+        if (kept !== null) {
             if (kept.length > 0) {
                 shown[id] = kept;
-                if (kept.includes("other") && saved[id + "-other"]) {
-                    shown[id + "-other"] = saved[id + "-other"];
-                }
+            }
+            continue;
+        }
+        if (!offeringAsks(id, context, shown)) {
+            continue;
+        }
+        const offered = [...offeringOptions(id, context, shown), ...(OFFERING_RETIRED[id] ?? [])].map(option => option.id);
+        const chosen = (saved[id] ?? []).filter(entry => offered.includes(entry));
+        const answered = id in saved && (chosen.length > 0 || TICK_STARTS.includes(id) && (saved[id] ?? []).length === 0);
+        const value = answered ? chosen : offeringStart(id, context, shown);
+        if (value.length > 0) {
+            shown[id] = value;
+            if (question.other && value.includes("other") && saved[id + "-other"]) {
+                shown[id + "-other"] = saved[id + "-other"];
             }
         }
-    }
-    // (O20'S ONE START FROM THE SEGMENT'S REACH (3.9; owner, 2026-11-17 08:38): where it is asked and never answered.)
-    const sending = (context.reach ?? []).map(reach => SENDING_START[reach]).find(Boolean);
-    if (!("o20" in saved) && sending && offeringAsks("o20", context, shown) && offeringOptions("o20", context).some(option => option.id === sending)) {
-        shown.o20 = [sending];
     }
     return shown;
 }
 
-/** The option's words for a printed answer (the documents and the export). */
+/** The option's words for a printed answer (the documents and the export): the questions asked, not those the card works out. */
 export function offeringAnswerLines(answers: OfferingAnswers, context: OfferingContext): { label: string; value: string }[] {
-    return OFFERING_QUESTIONS.filter(question => (answers[question.id] ?? []).length > 0).map(question => ({
-        label: question.label,
-        value: (answers[question.id] ?? []).map(id => offeringOptionsWith(question.id, { ...context, worries: WORRIES.map(option => option.id) }, answers[question.id]).find(option => option.id === id)?.label ?? id).join("; ")
+    const all = { ...context, worries: WORRIES.map(option => option.id) };
+    return OFFERING_QUESTIONS.filter(question => (answers[question.id] ?? []).length > 0 && offeringKept(question.id, all, answers) === null).map(question => ({
+        label: offeringWho(question.id, question.label, { country: context.country }, answers),
+        value: (answers[question.id] ?? []).map(id => offeringOptionsWith(question.id, all, answers[question.id], answers).find(option => option.id === id)?.label ?? id).join("; ")
     }));
 }
 
@@ -620,11 +752,11 @@ const OUTCOME_PHRASES: Readonly<Record<string, string>> = {
 };
 
 /** How each form reads after "is" in the draft. */
-const FORM_WORDS: Readonly<Record<string, string>> = { physical: "a physical product", digital: "a digital product", classes: "a class or event" };
+const FORM_WORDS: Readonly<Record<string, string>> = { physical: "a physical product", digital: "a digital product", classes: "a class or course" };
 
-/** "a physical product", "a class or event": the Offering's form (its Type, a class or event), else its Type, as it reads after "is". */
+/** "a physical product", "a class or course": the Offering's form (its Type, a skill learnt in a session or a course), else its Type, as it reads after "is". */
 function formWords(offering: BusinessOfferingValue, answers: OfferingAnswers): string {
-    const form = FORM_WORDS[answers.o1?.[0] ?? ""];
+    const form = FORM_WORDS[offeringFormOf({ category: offering.category, questions: answers })];
     if (form) {
         return form;
     }

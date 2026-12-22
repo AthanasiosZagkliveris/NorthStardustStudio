@@ -6,7 +6,7 @@ import { type HelpPlaces, sellsDirectly, writtenInNames } from "./choices/Segmen
 import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
 import { type SegmentIdentity, segmentIsBusiness } from "./SegmentContext.ts";
-import { offeringFormOf } from "./choices/OfferingQuestions.ts";
+import { offeringFormOf, offeringInSessions } from "./choices/OfferingQuestions.ts";
 
 /*
     CUSTOMER ENGAGEMENT FOLLOWS THE FOUNDATION (Questions 17, section 3; Questions 2, section 7.4): what Page 1 already says about a Segment proposes its channels, stage by
@@ -112,7 +112,9 @@ const DIRECT_WAYS = ["phone", "email", "inperson"];
 
 /** The marketplaces the Segment shops on (Box 4, 7a, `marketplaces`) → that Marketplace subchannel; Other by the name written in. */
 const MARKETPLACES: Readonly<Record<string, string>> = {
-    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork"
+    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork",
+    // (The service booking sites and the digital platforms, the plan "Offering cards", section 13, 2026-12-22.)
+    treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack"
 };
 
 /** The shops the Segment buys from (Box 4, 7b, `shops`) → its own shop, or Retail & Wholesale's stockist, concession or distributor. */
@@ -129,22 +131,22 @@ const PAY: Readonly<Record<string, string>> = {
     card: "Card", wallet: "Payment Link", cash: "Cash", invoicepo: "Invoice", transfer: "Bank Transfer", bnpl: "Payment Link"
 };
 
-/** How customers receive an Offering (O6) → a Delivery channel. */
+/** How customers get an Offering (How do they get it?) → a Delivery channel. */
 const RECEIVE: Readonly<Record<string, Pick>> = {
-    // (In person: at the customer's place; at yours, Studio / Shop -- worked out in journeySuggestions, I3.)
-    auto: ["File Delivery", ""],
+    // (In person: at the customer's place; at yours, Studio / Shop -- worked out in journeySuggestions by Where?, I3.)
+    download: ["File Delivery", ""],
     byyou: ["File Delivery", ""],
     live: ["Online / Live", ""],
     inperson: ["In Person", "Customer Location"],
-    shipped: ["Physical Delivery", ""],
-    collect: ["In Person", "Pickup / Collection"],
-    access: ["Website", ""]
+    delivered: ["Physical Delivery", ""],
+    pickup: ["In Person", "Pickup / Collection"],
+    online: ["Website", ""]
 };
 
 /** How each order travels (O20), how the files go (O21) and the tool of a live session (O22) → that very delivery subchannel; Other by the name written in. A
  *  download link names no one service (WeTransfer, Google Drive, Dropbox or OneDrive): it suggests File Delivery, its service chosen there. */
 const SENT: Readonly<Record<string, Readonly<Record<string, Pick>>>> = {
-    o20: { courier: ["Physical Delivery", "Courier"], postal: ["Physical Delivery", "Postal Service"], local: ["Physical Delivery", "Local Delivery"], fulfilment: ["Physical Delivery", "Third-party Fulfilment"] },
+    o20: { courier: ["Physical Delivery", "Courier"], postal: ["Physical Delivery", "Postal Service"], local: ["Physical Delivery", "Local Delivery"], fulfilment: ["Physical Delivery", "Third-party Fulfilment"], freight: ["Physical Delivery", "Pallet / Freight"] },
     o21: { attachment: ["File Delivery", "Email Attachment"], wetransfer: ["File Delivery", "WeTransfer"], googledrive: ["File Delivery", "Google Drive"], dropbox: ["File Delivery", "Dropbox"], onedrive: ["File Delivery", "OneDrive"], portal: ["File Delivery", "Client Portal"], link: ["File Delivery", ""] },
     o22: { zoom: ["Online / Live", "Zoom"], meet: ["Online / Live", "Google Meet"], teams: ["Online / Live", "Microsoft Teams"], stream: ["Online / Live", "Live Stream"] }
 };
@@ -248,7 +250,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     if ((answers.discover ?? []).includes("samples")) {
         // (Each Offering's own way to try it, serving that Offering; a Demo with no Offering yet.)
         if (segment.offerings.length > 0) {
-            segment.offerings.forEach((offering, at) => add("discovery", ["Samples & Trials", trialOf(offeringIsPhysical(offering, segment, identity), offerings[at].o1?.[0])], "how they discover you", true, offering.id));
+            segment.offerings.forEach((offering, at) => add("discovery", ["Samples & Trials", trialOf(offeringIsPhysical(offering, segment, identity), offeringFormOf({ category: offering.category, questions: offerings[at] }))], "how they discover you", true, offering.id));
         } else {
             add("discovery", ["Samples & Trials", "Demo"], "how they discover you", true);
         }
@@ -328,7 +330,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     // (E3: who decides -- the team tries it first; a manager meets you on a video call; several departments and a formal procurement read a proposal.)
     const authorise = answers.authorise ?? [];
     if (authorise.includes("champions")) {
-        segment.offerings.forEach((offering, at) => add("evaluation", ["Samples & Trials", trialOf(offeringIsPhysical(offering, segment, identity), offerings[at].o1?.[0])], "who decides to buy", true, offering.id));
+        segment.offerings.forEach((offering, at) => add("evaluation", ["Samples & Trials", trialOf(offeringIsPhysical(offering, segment, identity), offeringFormOf({ category: offering.category, questions: offerings[at] }))], "who decides to buy", true, offering.id));
     }
     if (authorise.includes("executive")) {
         add("evaluation", ["Online / Live", ""], "who decides to buy");
@@ -370,24 +372,29 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         add("purchase", ["Direct Payment", "Invoice"], "how they decide to buy");
     }
 
-    // DELIVERY: how they receive each Offering -- each channel serving the Offerings that are received that way (B3).
-    // (IN PERSON, WHERE (O10; 1.12, the second batch of the review; owner, 2026-11-18 00:46): at the customer's home or site where they give you access to it, or while
-    // nothing is said; at your Studio / Shop where they give you something else.)
-    // (I3, 2026-12-19: the customer's place only where they give you access to their home or site, or a place to work there; otherwise your Studio / Shop, and a
-    // class or event the Workshop / Class held there too.)
-    const atTheirs = (entry: (typeof offerings)[number]) => (entry.o10 ?? []).some(id => id === "home" || id === "place");
-    offerings.forEach((entry, at) => (entry.o6 ?? []).forEach(id => {
+    // DELIVERY: how they get each Offering -- each channel serving the Offerings that are got that way (B3).
+    // (IN PERSON, WHERE (Where?, the plan "Offering cards", section 12): at their home or site, the Customer Location; at your place, your Studio / Shop, and a
+    // class the Workshop / Class held there too. A Physical product picked up from your market stall or event is collected there.)
+    offerings.forEach((entry, at) => (entry.o29 ?? []).forEach(id => {
+        if (id === "pickup" && (entry.o29p ?? []).includes("stall")) {
+            add("delivery", ["In Person", EVENTS.market], "where they pick it up", false, idAt(at));
+            if (!(entry.o29p ?? []).includes("shop")) {
+                return;
+            }
+        }
         if (id !== "inperson") {
-            RECEIVE[id] && add("delivery", RECEIVE[id], "how they receive it", false, idAt(at));
+            RECEIVE[id] && add("delivery", RECEIVE[id], "how they get it", false, idAt(at));
             return;
         }
-        if (atTheirs(entry)) {
-            add("delivery", RECEIVE.inperson, "what they give you", false, idAt(at));
-            return;
+        const where = entry.o29w ?? [];
+        if (where.includes("theirs")) {
+            add("delivery", RECEIVE.inperson, "where you give it", false, idAt(at));
         }
-        add("delivery", ["In Person", "Studio / Shop"], "how they receive it", false, idAt(at));
-        if (offeringFormOf(segment.offerings[at]) === "classes") {
-            add("delivery", ["In Person", EVENTS.workshop], "how they receive it", true, idAt(at));
+        if (where.length === 0 || where.includes("yours")) {
+            add("delivery", ["In Person", "Studio / Shop"], "how they get it", false, idAt(at));
+            if (offeringFormOf(segment.offerings[at]) === "classes") {
+                add("delivery", ["In Person", EVENTS.workshop], "how they get it", true, idAt(at));
+            }
         }
     }));
     // (Named by O20 to O22: each that very subchannel, made as a platform the Profiles name is; owner, 2026-11-15 16:26.)
@@ -406,7 +413,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     });
     // (A session, live online or in person, is booked: the website's booking page at Purchase, for a class or event, and for a service paid per session.)
     offerings.forEach((entry, at) => {
-        if ((entry.o1 ?? []).includes("classes") || (entry.o3 ?? []).includes("session")) {
+        if (offeringInSessions(entry)) {
             add("purchase", ["Website", "Booking / Registration Page"], "your sessions", false, idAt(at));
         }
     });
@@ -814,7 +821,7 @@ export function withAnswerSources(demand: DemandValue | undefined, segment: Busi
 
 /**
  * HOW AN OFFERING IS BOUGHT (Questions 17, 7.5, approved 2026-12-15): by tender (a buyer deciding by formal procurement, or selling to government, I3 B2G),
- * by enquiry (paid per project, O3, or a purchase a manager or several departments sign off), or where people come (a shop, a stall, a marketplace, an online store).
+ * by enquiry (sold as a project, What is one sale?, or a purchase a manager or several departments sign off), or where people come (a shop, a stall, a marketplace, an online store).
  */
 type SaleRoute = "tender" | "enquiry" | "visit";
 
@@ -824,8 +831,8 @@ export function offeringRoute(segment: BusinessCustomerSegmentValue, offeringId:
         return "tender";
     }
     const offering = segment.offerings.find(entry => entry.id === offeringId);
-    const terms = offering ? effectiveOfferingAnswers(offering, segment, identity).o3 ?? [] : [];
-    return terms.includes("project") || decides.includes("executive") || decides.includes("multi") ? "enquiry" : "visit";
+    const sale = offering ? effectiveOfferingAnswers(offering, segment, identity).o25 ?? [] : [];
+    return sale.includes("project") || decides.includes("executive") || decides.includes("multi") ? "enquiry" : "visit";
 }
 
 /** The kinds of source that WIN an Offering's customers first; an Offering has one, the other channels feed it (the founder may add After another Offering or Capacity). */

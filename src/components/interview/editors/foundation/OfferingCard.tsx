@@ -8,7 +8,8 @@ import { BUSINESS_OFFERING_CATEGORIES, BusinessOfferingValue, businessSegmentFun
 import { BusinessEmpty, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
-import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, offeringChoose, type OfferingAnswers, type OfferingContext, type OfferingQuestionId, offeringAsks, offeringInfo, offeringOptionsWith, offeringReachNote, offeringWho } from "../../../../framework/engine/choices/OfferingQuestions.ts";
+import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, offeringChoose, type OfferingAnswers, type OfferingContext, type OfferingQuestionId, offeringAsks, offeringFormOf, offeringInSessions, offeringInfo, offeringOptionsWith, offeringReachNote, offeringWho } from "../../../../framework/engine/choices/OfferingQuestions.ts";
+import CardNameInput from "../../cards/CardNameInput.tsx";
 import { type SegmentQuestion, segmentRowChoice } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
@@ -164,8 +165,9 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 // (THE OFFERING AGAINST THE ACTIVITY CODES (G8; owner, 2026-12-18 14:49 UTC+2: "detect and require changes"): where none of the Organisation's codes covers
                 // its Type or group, a warning with the codes that would, and a button that adds the one chosen; the Offering counts incomplete until then.)
                 const type = offering.category || typeStart;
-                const kind = offeringKindOf(type, shown.o1?.[0]);
-                const fits = kindFitsCodes(country, codes, type, shown.o1?.[0]);
+                const group = offeringFormOf({ category: type, questions: shown }) === "classes" ? "classes" : undefined;
+                const kind = offeringKindOf(type, group);
+                const fits = kindFitsCodes(country, codes, type, group);
                 const offered = kind && !fits ? fittingCodes(country, kind, codes) : [];
                 const company = COMPANY_FORM.test(offeringFacts?.legalEntity?.organisation.legalForm ?? "");
                 const addCode = (code: string) => {
@@ -196,7 +198,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 // (CLASSES & EVENTS (G2; owner, 2026-12-18 14:36 and 14:49 UTC+2): what kind it is, the participants (16:13 UTC+2: "Make participants as subsection
                 // with min and max only in the same line": the Min, never under what covers a session's costs, beside the Max; the plan counts their average), and how
                 // long one lasts.)
-                const number = (label: string, key: "sessionLeast" | "perSession" | "sessionHours", info: readonly string[] | undefined, placeholder: string, value: string, onBlur?: () => void, side = true) => (
+                const number = (label: string, key: "sessionLeast" | "perSession" | "sessionHours" | "courseSessions", info: readonly string[] | undefined, placeholder: string, value: string, onBlur?: () => void, side = true) => (
                     <CardBody key={key} parts={[{ field: label, ...(info ? { info: [...info] } : {}), ...(side ? { side: true } : {}), by: "business", control: <>
                         {key === "sessionHours" ? (
                             <HoursCell
@@ -216,7 +218,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                             placeholder={placeholder}
                             disabled={disabled || !offeringFacts?.onChangeCapability}
                             value={value}
-                            onChange={(event) => changeDelivery({ [key]: limitedNumberText(event.target.value, delivery[key], NUMBER_LIMITS.atOnce) })}
+                            onChange={(event) => changeDelivery({ [key]: limitedNumberText(event.target.value, delivery[key] ?? "", NUMBER_LIMITS.atOnce) })}
                             onBlur={onBlur}
                         />
                         )}
@@ -230,7 +232,8 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                         changeDelivery({ sessionLeast: next.min, perSession: next.max });
                     }
                 };
-                const classBands = type === "Service" && shown.o1?.[0] === "classes" ? [
+                // (A SESSION OR A COURSE (the plan "Offering cards", section 12): its participants and how long one lasts, and a course its sessions.)
+                const classBands = type === "Service" && offeringInSessions(shown) ? [
                     // (PARTICIPANTS ON THE CARD'S GRID (owner, 2026-12-19 01:15 UTC+2: "Are you sure this is the design's system alignment?"; Design 2 s4, "One grid in a
                     // floated card" and "Rows that keep their own layout": side by side, each label over its cell): the subsection's name in the label column, Min's
                     // cell on the XS column (172, where Duration's is) and Max's on the Date column's edge (264), each with its label and "i" above it.)
@@ -239,11 +242,43 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                             () => settle("min"), false)}
                         {number("Max", "perSession", mostParticipantsHelp(country), "e.g. 8", delivery.perSession, () => settle("max"), false)}
                     </div> }]} />,
-                    number("Duration (hr)", "sessionHours", undefined, "e.g. 4", delivery.sessionHours)
+                    number("Duration (hr)", "sessionHours", undefined, "e.g. 4", delivery.sessionHours),
+                    ...(shown.o25?.[0] === "course" ? [number("Sessions in the course", "courseSessions", ["Each customer comes to all of them: the plan counts the hours of every session for each sale."], "e.g. 6", delivery.courseSessions ?? "")] : [])
                 ] : [];
-                // (TRAVELS UP TO (G4): a Service given at their home or site (O10), how far you go, in miles or km by the country.)
+                // (A PACK, SET OR KIT (the plan, section 2): what is in it and how many, "Candle, 2".)
+                const packBands = type === "Physical product" && shown.o25?.[0] === "pack" ? [
+                    <CardBody key="pack-item" parts={[{ field: "What is in it?", by: "business", control: <>
+                        <CardNameInput ariaLabel={whose + " what is in the pack"} placeholder="e.g. Candle" disabled={disabled} value={offering.packItem ?? ""} onChange={(next) => change({ packItem: next })} />
+                    </> }]} />,
+                    <CardBody key="pack-count" parts={[{ field: "How many?", side: true, by: "business", control: <>
+                        <NumberCell
+                            limits={NUMBER_LIMITS.atOnce}
+                            className="delivery-number"
+                            aria-label={whose + " how many in the pack"}
+                            placeholder="e.g. 2"
+                            disabled={disabled}
+                            value={offering.packCount ?? ""}
+                            onChange={(event) => change({ packCount: limitedNumberText(event.target.value, offering.packCount ?? "", NUMBER_LIMITS.atOnce) })}
+                        />
+                    </> }]} />
+                ] : [];
+                // (AFTER A FREE TRIAL (the plan, section 11): its days; the Sales Forecast counts paying customers from its end.)
+                const trialBand = shown.o30?.[0] === "trial" && (
+                    <CardBody key="trial" parts={[{ field: "Free trial (days)", side: true, by: "business", control: <>
+                        <NumberCell
+                            limits={NUMBER_LIMITS.atOnce}
+                            className="delivery-number"
+                            aria-label={whose + " free trial in days"}
+                            placeholder="e.g. 14"
+                            disabled={disabled}
+                            value={offering.trialDays ?? ""}
+                            onChange={(event) => change({ trialDays: limitedNumberText(event.target.value, offering.trialDays ?? "", NUMBER_LIMITS.atOnce) })}
+                        />
+                    </> }]} />
+                );
+                // (TRAVELS UP TO (G4): a Service given at their home or site (Where?), how far you go, in miles or km by the country.)
                 const miles = MILES_COUNTRIES.includes(country);
-                const travelBand = type === "Service" && (shown.o10 ?? []).includes("home") && (
+                const travelBand = type === "Service" && (shown.o29w ?? []).includes("theirs") && (
                     <CardBody key="travels" parts={[{ field: "Travels up to (" + (miles ? "miles" : "km") + ")", side: true, by: "business", control: <>
                         <NumberCell
                             limits={NUMBER_LIMITS.atOnce}
@@ -258,12 +293,14 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 );
                 // Only the question answered is saved; the others keep following their starts (owner, 2026-11-08).
                 const write = (id: OfferingQuestionId, next: string[]) => change({ questions: { ...(offering.questions ?? {}), [id]: offeringChoose(id, shown[id] ?? [], next) } as OfferingAnswers });
-                // (Unticked, it is no class or event: its participants and duration are cleared from its Delivery card, so the plan no longer shares its hours
+                // (No longer a session or a course: its participants, duration and sessions are cleared from its Delivery card, so the plan no longer shares its hours
                 // among them (owner, 2026-12-18 21:49 UTC+2: "edit different parts (clicking, unticking, etc) to see the reactions").)
-                const untick = (next: boolean) => {
-                    write("o1", next ? ["classes"] : []);
-                    if (!next && (delivery.perSession || delivery.sessionLeast || delivery.sessionHours)) {
-                        changeDelivery({ perSession: "", sessionLeast: "", sessionHours: "" });
+                const writeSale = (next: string[]) => {
+                    write("o25", next);
+                    if (!offeringInSessions({ o25: next }) && (delivery.perSession || delivery.sessionLeast || delivery.sessionHours || delivery.courseSessions)) {
+                        changeDelivery({ perSession: "", sessionLeast: "", sessionHours: "", courseSessions: "" });
+                    } else if (next[0] !== "course" && delivery.courseSessions) {
+                        changeDelivery({ courseSessions: "" });
                     }
                 };
                 const ask = (id: OfferingQuestionId) => {
@@ -272,14 +309,15 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     // (A retired option still saved shows until it is unticked: offeringOptionsWith.)
                     const options = offeringOptionsWith(id, context, chosen, shown).map(option => ({ ...option }));
                     // (Of the end user or the buyer where the buyer is Proxy: offeringWho, 2026-11-09.)
-                    const label = offeringWho(id, question.label, context);
+                    const label = offeringWho(id, question.label, context, shown);
+                    const save = (next: string[]) => id === "o25" ? writeSale(next) : write(id, next);
                     return (
-                        <CardBody key={id} parts={[{ pair: true, fullList: true, field: label, info: [...offeringInfo(id, context)], labelNote: question.max !== undefined ? <span className="business-foundation-tick-note">{question.max + " max"}</span> : undefined, control: <>
+                        <CardBody key={id} parts={[{ pair: true, fullList: true, field: label, info: [...offeringInfo(id, context, shown)], labelNote: question.max !== undefined ? <span className="business-foundation-tick-note">{question.max + " max"}</span> : undefined, control: <>
                             {question.many
                                 ? (
                                     <>
                                         <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={label}>
-                                            <BusinessTicks name={whose + " " + label} disabled={disabled} options={options} chosen={chosen} max={question.max} onChange={(next) => write(id, next)} />
+                                            <BusinessTicks name={whose + " " + label} disabled={disabled} options={options} chosen={chosen} max={question.max} onChange={(next) => save(next)} />
                                         </div>
                                         {/* (Other written in, as a Profile's: O20 to O22, one name a row of the numbered list; owner, 2026-11-15 16:43.) */}
                                         {question.other && chosen.includes("other") && (
@@ -295,8 +333,8 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                                 )
                                 // A radio of short options stands in one row, as on the Segment and the Profile.
                                 : segmentRowChoice({ ...question, box: "demographics" } as unknown as SegmentQuestion, options)
-                                    ? <FittingRadioChoice label={label} group={offering.id + "-" + id} disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => write(id, [next])} options={options} />
-                                    : <RadioChoice label={label} group={offering.id + "-" + id} className="legal-entity-radio-stack" disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => write(id, [next])} options={options} />}
+                                    ? <FittingRadioChoice label={label} group={offering.id + "-" + id} disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => save([next])} options={options} />
+                                    : <RadioChoice label={label} group={offering.id + "-" + id} className="legal-entity-radio-stack" disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => save([next])} options={options} />}
                         </> }]} />
                     );
                 };
@@ -304,29 +342,26 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                 const parts = (list: typeof SUBSECTIONS.offerings.description) => list.map(part => {
                     // (One question per band: each asked question is one entry of the box's bands.)
                     const asked = (OFFERING_BOX_QUESTIONS[part.id] ?? []).filter(id => offeringAsks(id, context, shown));
+                    // (The bands that follow an answer: a session's or a course's facts and a pack's after one sale, how far you travel after Where?, the trial's days after
+                    // how they pay.)
+                    const after: Partial<Record<OfferingQuestionId, ReactNode[]>> = { o25: [...classBands, ...packBands], o29w: travelBand ? [travelBand] : [], o30: trialBand ? [trialBand] : [] };
+                    const bands = asked.flatMap(id => {
+                        // (Under How do they get it?: where the customers are and how they get it do not fit; owner, 2026-11-17.)
+                        const reach = id === "o29" ? offeringReachNote(shown, context) : null;
+                        const band = reach ? <Fragment key={id}>{ask(id)}<p className="business-foundation-tick-note business-segment-settled" role="note">{reach}</p></Fragment> : ask(id);
+                        return [band, ...(after[id] ?? [])];
+                    });
+                    const questions = [...(part.id === "benefit" ? [<Fragment key="needs">{needsBand}</Fragment>] : []), ...(part.id === "function" && activityBand ? [activityBand] : []), ...bands];
                     return {
                         ...part,
-                        questions: [...(part.id === "benefit" ? [<Fragment key="needs">{needsBand}</Fragment>] : []), ...(part.id === "function" && activityBand ? [activityBand] : []), ...asked.flatMap(id => {
-                            // (Under O6: where the customers are and how they receive it do not fit; owner, 2026-11-17.)
-                            const reach = id === "o6" ? offeringReachNote(shown, context) : null;
-                            // (A Service's O1 is one tick, Classes & events (owner, 2026-12-18 16:20 UTC+2: "lets ask if it is a Classes & Events and place a tickbox. Then
-                            // the participants and duration, would appear."): the tick beside its label; ticked, the class's bands follow.)
-                            const classTick = id === "o1" && (
-                                <CardBody key="o1" parts={[{ field: OFFERING_QUESTIONS.find(question => question.id === "o1")!.label, info: [...OFFERING_QUESTIONS.find(question => question.id === "o1")!.info], fullList: true, by: "business", tick: {
-                                    on: (shown.o1 ?? []).includes("classes"), onChange: (next: boolean) => untick(next), disabled, ariaLabel: whose + " classes & events"
-                                }, control: <></> }]} />
-                            );
-                            const band = classTick ? classTick : reach ? <Fragment key={id}>{ask(id)}<p className="business-foundation-tick-note business-segment-settled" role="note">{reach}</p></Fragment> : ask(id);
-                            // (A class's facts after its tick; how far you travel after what they give you.)
-                            return id === "o1" ? [band, ...classBands] : id === "o10" && travelBand ? [band, travelBand] : [band];
-                        })],
+                        questions,
                         note: true,
                         level: 4,
-                        weight: 2 + (asked.length + (part.id === "benefit" ? 1 : 0) + (part.id === "function" ? classBands.length + (activityBand ? 1 : 0) : 0)) * 4
+                        weight: 2 + questions.length * 4
                     };
                 });
-                // Two sections, as the Profile's (owner, 2026-11-09): Description (Function, Customer Benefit, Content & Scope) and Terms & Service (Purchase & Delivery,
-                // Support & Communication, Requirements & Conditions), the shared double rule between them; both keep their text in the Offering's one Description.
+                // Two sections, as the Profile's (owner, 2026-11-09): Description (Function, Customer Benefit, Content & Scope) and Terms & Service (Purchase & Delivery;
+                // Requirements & Conditions left on 2026-12-22, the plan's section 5.7), the shared double rule between them; both keep their text in the Offering's one Description.
                 return (
                     <>
                         {description(whose, parts(SUBSECTIONS.offerings.description), offering.description, (next) => change({ description: next }), true, undefined, groupFold(offering.id, "Description", whose), true)}

@@ -30,19 +30,20 @@ const range = (from: number, to: number) => Array.from({ length: to - from + 1 }
 const KIND_CODES: Readonly<Record<Family, Readonly<Record<OfferingKind, readonly string[]>>>> = {
     sic: {
         physical: [...range(13, 33), "45", "46", "47", "581"],
-        digital: ["58", "59", "62", "63"],
+        // (Files for others' work, stock photos and online courses: 74.10, 74.20 and 85.59, the plan's section 14, 2026-12-22.)
+        digital: ["58", "59", "62", "63", "741", "742", "8559"],
         classes: ["85", "90", "93", "823"],
         service: ["41", "42", "43", "59", "62", "69", "70", "71", "72", "73", "74", "75", "81", "82", "86", "87", "88", "95", "96"]
     },
     naics: {
         physical: ["31", "32", "33", "42", "44", "45", "5131"],
-        digital: ["513", "512", "516", "518", "519", "5415"],
+        digital: ["513", "512", "516", "518", "519", "5415", "541430", "54192", "61169"],
         classes: ["611", "711", "713", "56192"],
         service: ["23", "512", "541", "561", "62", "811", "812"]
     },
     anzsic: {
         physical: [...range(13, 25), ...range(33, 43), "541"],
-        digital: ["54", "55", "57", "59", "70"],
+        digital: ["54", "55", "57", "59", "70", "6924", "6991", "8219"],
         classes: ["82", "90", "91"],
         service: ["30", "31", "32", "55", "69", "70", "72", "73", "84", "85", "86", "87", "94", "95"]
     }
@@ -63,7 +64,7 @@ function kindsFromCodes(country: string, codes: readonly string[]): OfferingKind
     return [...new Set(codes.flatMap(code => kindsFromCode(country, code)))];
 }
 
-/** An Offering's kind, from its Type and, for a Service, O1's tick ("classes"); null where it is not known yet. */
+/** An Offering's kind, from its Type and, for a Service, its form ("classes": a skill they learn in a session or a course, offeringFormOf); null where it is not known yet. */
 export function offeringKindOf(type: string, group: string | undefined): OfferingKind | null {
     if (type === "Physical product") {
         return "physical";
@@ -140,3 +141,90 @@ export function offeringOrder(country: string, codes: readonly string[]): { type
     const types = [...fitTypes, ...allTypes.filter(type => !fitTypes.includes(type))];
     return { types, ...(fitTypes.length === 1 ? { typeStart: fitTypes[0] } : {}) };
 }
+
+/*
+    WHAT THE ACTIVITY CODES START ON THE OFFERING CARD (the plan "Offering cards: Physical, Digital and Service", sections 6 and 14; owner's go 2026-12-22 05:26 UTC):
+    a code that names an answer puts it first, and where every code that names one names the same, it is the start. Never hidden. Each code was checked in the
+    app's own lists (src/data/classifications) on 2026-12-22. A broad code that holds other trades too (96090, 96.09, 9539, 6999) is left out: it starts nothing.
+*/
+
+/** One row: the code prefixes (digits only) of each scheme family, and the answers they put first. */
+interface CodeStart { sic?: readonly string[]; naics?: readonly string[]; anzsic?: readonly string[]; answers: readonly string[] }
+
+/** A Physical product's role: manufacturing, you make it; wholesale and retail, you resell it. */
+const ROLE_STARTS: readonly CodeStart[] = [
+    { sic: range(13, 33), naics: ["31", "32", "33"], anzsic: range(13, 25), answers: ["make"] },
+    { sic: ["45", "46", "47"], naics: ["42", "44", "45"], anzsic: range(33, 43), answers: ["resell"] }
+];
+
+/** A Digital product's kind and its Which? (section 14): `kind:which`, or the kind alone. Games before the other software, as the longer code goes first. */
+const DIGITAL_STARTS: readonly CodeStart[] = [
+    { sic: ["5811"], naics: ["513130"], anzsic: ["5413"], answers: ["read:book"] },
+    { sic: ["5814"], naics: ["513120"], anzsic: ["5412", "5700"], answers: ["read:newsletter"] },
+    { sic: ["8559"], naics: ["61169"], anzsic: ["8219"], answers: ["read:course"] },
+    { sic: ["5920"], naics: ["512250"], anzsic: ["5522"], answers: ["read:music"] },
+    { sic: ["5911"], naics: ["512110"], anzsic: ["5511"], answers: ["read:video"] },
+    { sic: ["742"], naics: ["54192"], anzsic: ["6991"], answers: ["files:stock"] },
+    { sic: ["741"], naics: ["541430"], anzsic: ["6924"], answers: ["files"] },
+    { sic: ["5821"], naics: ["513212"], answers: ["software:games"] },
+    { sic: ["5829"], naics: ["5132"], anzsic: ["5420"], answers: ["software"] }
+];
+
+/** A Service's end result and where it is given in person (section 14): `end`, or `end:theirs` / `end:yours` for Where? first. */
+const SERVICE_STARTS: readonly CodeStart[] = [
+    { sic: ["741"], naics: ["541430"], anzsic: ["6924"], answers: ["work"] },
+    { sic: ["6201"], naics: ["541511"], anzsic: ["700020"], answers: ["work"] },
+    // (Canada's 541514 and Australia's 7000 hold all computer work: both answers, in the table's order.)
+    { naics: ["541514"], anzsic: ["7000"], answers: ["work", "task:theirs"] },
+    { sic: ["743"], naics: ["541930"], anzsic: ["699950"], answers: ["work"] },
+    { sic: ["5911"], naics: ["512110"], anzsic: ["5511"], answers: ["work"] },
+    { sic: ["742"], naics: ["54192"], anzsic: ["6991"], answers: ["work"] },
+    { sic: ["8211", "69202"], naics: ["561110", "541219"], anzsic: ["7291", "693240"], answers: ["task"] },
+    // (Ireland's 69.20, Canada's 541212 and Australia's 6932 hold bookkeeping and accounts: both.)
+    { sic: ["6920"], naics: ["541212"], anzsic: ["6932"], answers: ["task", "advice"] },
+    { sic: ["7311"], naics: ["541810"], anzsic: ["6940"], answers: ["task"] },
+    { sic: ["6202"], naics: ["541519"], anzsic: ["700010"], answers: ["task:theirs"] },
+    { sic: ["8121"], naics: ["56172"], anzsic: ["7311"], answers: ["task:theirs"] },
+    { sic: ["8130"], naics: ["561730"], anzsic: ["7313"], answers: ["task:theirs"] },
+    { naics: ["812910"], anzsic: ["953905", "953915", "953925"], answers: ["task:theirs"] },
+    { sic: ["7022"], naics: ["541611"], anzsic: ["6962"], answers: ["advice"] },
+    { sic: ["69201"], naics: ["541211"], anzsic: ["693220"], answers: ["advice"] },
+    { sic: ["6910"], naics: ["541110"], anzsic: ["6931"], answers: ["advice"] },
+    { sic: ["8552"], naics: ["611610"], anzsic: ["8212"], answers: ["skill:yours"] },
+    { sic: ["8551"], naics: ["611620"], anzsic: ["8211"], answers: ["skill"] },
+    { sic: ["8559"], naics: ["611630", "61169"], anzsic: ["8219"], answers: ["skill"] },
+    { sic: ["9602"], naics: ["81211"], anzsic: ["9511"], answers: ["experience:yours"] },
+    { sic: ["8690"], naics: ["62139"], anzsic: ["8539"], answers: ["experience:yours"] },
+    { sic: ["9001"], naics: ["711190"], anzsic: ["9001"], answers: ["experience"] },
+    { sic: ["7912", "9329"], naics: ["561520", "7139"], anzsic: ["7220", "9139"], answers: ["experience"] }
+];
+
+/** The answers one code puts first: the first row whose prefix it starts with, the longest prefix winning. */
+function codeAnswers(table: readonly CodeStart[], family: Family, code: string): readonly string[] {
+    const plain = digits(code);
+    let best: { length: number; answers: readonly string[] } | null = null;
+    for (const row of table) {
+        for (const prefix of row[family] ?? []) {
+            if (plain.startsWith(prefix) && (!best || prefix.length > best.length)) {
+                best = { length: prefix.length, answers: row.answers };
+            }
+        }
+    }
+    return best?.answers ?? [];
+}
+
+/** What the codes start: the answers they put first, in the codes' order, and the start where they name only one. */
+interface CodeOrder { first: string[]; start?: string }
+
+function codeOrder(table: readonly CodeStart[], country: string, codes: readonly string[]): CodeOrder {
+    const family = familyOf(country);
+    const first = [...new Set(codes.flatMap(code => codeAnswers(table, family, code)))];
+    return { first, ...(first.length === 1 ? { start: first[0] } : {}) };
+}
+
+/** A Physical product's role the codes start (make, resell). */
+export const roleFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(ROLE_STARTS, country, codes);
+/** A Digital product's kind and Which? the codes start, as `kind:which` or `kind`. */
+export const digitalFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(DIGITAL_STARTS, country, codes);
+/** A Service's end result the codes start, with Where? first as `end:theirs` or `end:yours`. */
+export const serviceFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(SERVICE_STARTS, country, codes);

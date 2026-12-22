@@ -1312,9 +1312,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         // (P3; owner, 2026-11-18 03:01, "All, P1 to P9": the people who make it first -- the Team of the Offering's Production activities, in their order --, then the others; the hours blank.)
         const makers = productionTeam(offering.id);
         const rank = (id: string) => makers.includes(id) ? makers.indexOf(id) : makers.length;
+        // (ANOTHER BUSINESS DOES THE WORK (Who does the work?, the plan "Offering cards", section 12): no hours of your own team; only the partners and suppliers
+        // linked to it, whose card holds its price and limit.)
+        const doneByOther = !!offeringStartsById(businessFoundationSegments(foundation), offering.id).doneByOther;
         const rows = [
-            ...founderChoices.map(choice => ({ ...choice, external: false, staff: false })),
-            ...linkedTeam.map(choice => ({ ...choice, external: true, staff: staffIds.has(choice.id) }))
+            ...(doneByOther ? [] : founderChoices.map(choice => ({ ...choice, external: false, staff: false }))),
+            ...linkedTeam.map(choice => ({ ...choice, external: true, staff: staffIds.has(choice.id) })).filter(row => !doneByOther || !row.staff)
         ].map((row, at) => ({ row, at })).sort((a, b) => rank(a.row.id) - rank(b.row.id) || a.at - b.at).map(entry => entry.row);
 
         /* SAVED BEFORE EFFORT WAS SPLIT: one total and who delivered
@@ -1437,10 +1440,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 <CardBody parts={[{ field: recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + "), by person" : sessions ? "Working Hours per Session, by person" : "Working Hours per Unit, by person", info: DELIVERY_HELP.effort, by: "business", control: <>
                     {rows.length === 0
                         ? (
+                            doneByOther ? (
+                                <BusinessEmpty>
+                                    Another business does the work: link its card under Partners &amp; Suppliers to this Offering, with its price, then add its hours here.
+                                </BusinessEmpty>
+                            ) : (
                             <BusinessEmpty>
                                 Nobody yet. Add founders under 1. Identity System → Definition &amp; Purpose → Founders &amp; Ownership,
                                 or a partner or supplier under Partners &amp; Suppliers.
                             </BusinessEmpty>
+                            )
                         )
                         : (
                             <div className="delivery-effort">

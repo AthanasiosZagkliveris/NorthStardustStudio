@@ -16,6 +16,7 @@ import { countryCurrency, subdivisionOption } from "../legal/LegalEntityJurisdic
 import { joinNames, preparedMonth, websiteOf } from "./plan.ts";
 import { segmentIdentityOf, settledSegmentAnswers } from "../SegmentContext.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers } from "../answers/EffectiveAnswers.ts";
+import { readyAfterOpening } from "../DemandCapacity.ts";
 import { openItemObjective, valuePropositionOpenItems } from "../choices/OfferingQuestions.ts";
 import { neededSkills } from "../capability/skills.ts";
 import { asFoundersProfileValue } from "../answers/AnswerUtils.ts";
@@ -73,7 +74,7 @@ export function currentSituationDraft(sessions: FoundationSessions): string {
         if (!stream || price === null) {
             return name;
         }
-        const per = stream.frequency === "monthly" ? "a month"
+        const per = stream.frequency === "weekly" ? "a week" : stream.frequency === "monthly" ? "a month"
             : stream.frequency === "quarterly" ? "a quarter"
                 : stream.frequency === "annually" ? "a year"
                     : "a " + (text(stream.unit === "Other" ? stream.unitOther : stream.unit) || "sale").toLowerCase();
@@ -87,8 +88,7 @@ export function currentSituationDraft(sessions: FoundationSessions): string {
             (segment.name.trim() ? " to " + segment.name.trim() : "") + ".");
 
     /* THE MARKET, THE COMPETITION AND THE READINESS (Questions 21, sections 2.3 and 10; the round of 2026-11-20 18:35 UTC+2, approved at 22:08): each Segment's market
-       growth and crowding, its named competitors and what it stands out for (K14), and, from Launching on, each Offering not ready to sell (O2). */
-    const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
+       growth and crowding, its named competitors and what it stands out for (K14), and, from Launching on, each Offering ready later than the opening (its Ready From). */
     const market = f.segments.flatMap(segment => {
         const answers = settledSegmentAnswers(segment, f.legalEntity.organisation);
         const growth = Number(answers.trajectory?.[0] ?? 0);
@@ -102,9 +102,10 @@ export function currentSituationDraft(sessions: FoundationSessions): string {
             rivals > 0 ? "We have named " + rivals + (rivals === 1 ? " competitor" : " competitors") + (name ? " for " + name : "") + (standOut.length > 0 ? "; we stand out for " + joinNames(standOut) : "") + "." : ""
         ].filter(Boolean);
     });
+    // (Ready later than the opening, its Ready From on Sales Forecast: the plan "Offering cards", section 5.8.)
     const notReady = f.stage === "plan" ? [] : f.segments.flatMap(segment => segment.offerings
-        .filter(offering => offering.name.trim() && ["building", "idea"].includes(effectiveOfferingAnswers(offering, segment, identity).o2?.[0] ?? ""))
-        .map(offering => offering.name.trim() + " is still being built."));
+        .filter(offering => offering.name.trim() && readyAfterOpening(f.engagement.demand, offering.id, f.openingDate))
+        .map(offering => offering.name.trim() + " is ready to sell from " + monthName(readyAfterOpening(f.engagement.demand, offering.id, f.openingDate)!) + "."));
 
     /* How customers find and reach it: the channels used for
        Discovery, Evaluation or Purchase (not delivery or support). */
@@ -318,6 +319,8 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         // (Each founder's hours month by month, from their work: Questions 19 s4.19.)
         founderHours,
         openingStock,
+        // (The Opening Date (Global Settings): an Offering whose Ready From is later is not on sale yet, readyAfterOpening.)
+        openingDate: settings?.openingDate ?? "",
         // The contingency funds worked out from the Global Settings (the rates and the target are inputs there), for the Funding Request.
         funds,
         definition: responseByTitle(sessions.identity, /^definition$/i),
@@ -342,7 +345,7 @@ function streamUnit(stream: RevenueStreamValue): string {
 
 /** "per project", "per client a month": how a stream is charged. */
 export function perUnit(stream: RevenueStreamValue): string {
-    const every = stream.frequency === "monthly" ? " a month"
+    const every = stream.frequency === "weekly" ? " a week" : stream.frequency === "monthly" ? " a month"
         : stream.frequency === "quarterly" ? " a quarter"
             : stream.frequency === "annually" ? " a year" : "";
     return "per " + streamUnit(stream) + every;

@@ -3,7 +3,7 @@ import { segmentContextFor } from "./SegmentContext";
 import type { SegmentIdentity } from "./SegmentContext";
 import { SEGMENT_QUESTIONS, segmentChoose, segmentOptions, segmentQuestionsOf, segmentAnswerStarts } from "./choices/SegmentQuestions";
 import { PROFILE_QUESTIONS, PROFILE_USER_QUESTIONS, profileOptionsShown, profileShown, profileUserName, profileUserWho } from "./choices/ProfileQuestions";
-import { OFFERING_QUESTIONS, offeringOptionsWith, offeringShown, offeringWho } from "./choices/OfferingQuestions";
+import { OFFERING_QUESTIONS, offeringShown, offeringWho } from "./choices/OfferingQuestions";
 
 /* Proxy and Dual-Intent tailoring, and earlier answers shaping later ones (2026-11-09; Questions 12, 13 and 16): starts and orders only, never locks; a saved answer wins. */
 
@@ -23,15 +23,14 @@ describe("the words follow who the question is about", () => {
         expect(label(dualPartner)).toBe("How many potential buyers are there?");
     });
 
-    it("asks a Proxy Segment's Offering how the end user receives it, has it and what they give, and how the buyer pays; a Dual or Direct one as written", () => {
+    it("asks a Proxy Segment's Offering how the end user gets it and has it, and how the buyer buys and pays; a Dual or Direct one as written", () => {
         const proxy = { endsUser: true };
-        expect(offeringWho("o6", "How do your customers receive it?", proxy)).toBe("How do your end users receive it?");
+        expect(offeringWho("o29", "How do they get it?", proxy)).toBe("How do your end users get it?");
         expect(offeringWho("o15", "How long until they have it?", proxy)).toBe("How long until your end users have it?");
-        expect(offeringWho("o10", "What do your customers need to give you?", proxy)).toBe("What do your end users need to give you?");
-        expect(offeringWho("o3", "On what terms do they pay for it?", proxy)).toBe("On what terms do your buyers pay for it?");
-        expect(offeringWho("o3t", "When do they pay?", proxy)).toBe("When do your buyers pay?");
-        expect(offeringWho("o6", "How do your customers receive it?", { endsUser: true, dual: true })).toBe("How do your customers receive it?");
-        expect(offeringWho("o6", "How do your customers receive it?", {})).toBe("How do your customers receive it?");
+        expect(offeringWho("o28", "How do they buy it?", proxy)).toBe("How do your buyers buy it?");
+        expect(offeringWho("o30", "How do they pay?", proxy)).toBe("How do your buyers pay?");
+        expect(offeringWho("o29", "How do they get it?", { endsUser: true, dual: true })).toBe("How do they get it?");
+        expect(offeringWho("o29", "How do they get it?", {})).toBe("How do they get it?");
         // O4: the buyer's on a Proxy Segment (owner, 2026-11-09, as K8); a Dual or Direct one keeps "your customers".
         const o4 = OFFERING_QUESTIONS.find(question => question.id === "o4")!.label;
         expect(offeringWho("o4", o4, proxy)).toBe("Which of what matters most to your buyers does it do best?");
@@ -109,42 +108,36 @@ describe("orders by earlier answers (never a lock)", () => {
         expect(segmentOptions(path, {}, direct)[0].id).toBe("impulse");
         expect(segmentOptions(path, { trigger: ["need"] }, direct)).toHaveLength(path.options.length);
     });
-
-    it("puts the end user's needs first in what they give you by the form (O1 → O10)", () => {
-        expect(offeringOptionsWith("o10", { type: "Service" }, [], { o1: ["classes"] })[0].id).toBe("attendance");
-        expect(offeringOptionsWith("o10", { type: "Service" }, [], {})[0].id).toBe("access");
-    });
 });
 
 describe("starts from earlier answers (a saved answer wins)", () => {
-    it("starts how they receive it from the form, the clearest way only (O1 → O6)", () => {
-        // (The Types of 2026-12-18: a product's form is its Type. A class or event, or any other service, can be live online or in person: no start.)
-        expect(offeringShown({}, { type: "Physical product" }).o6).toEqual(["shipped"]);
-        expect(offeringShown({}, { type: "Digital product" }).o6).toEqual(["auto"]);
-        expect(offeringShown({ o1: ["classes"] }, { type: "Service" }).o6).toBeUndefined();
-        expect(offeringShown({}, { type: "Service" }).o6).toBeUndefined();
-        expect(offeringShown({ o6: ["inperson", "collect"] }, { type: "Physical product" }).o6).toEqual(["inperson", "collect"]);
+    it("starts how they get it from the Type and one sale, the clearest way only (O29)", () => {
+        expect(offeringShown({}, { type: "Physical product" }).o29).toEqual(["delivered"]);
+        expect(offeringShown({ o31: ["files"], o25: ["copy"] }, { type: "Digital product" }).o29).toEqual(["download"]);
+        // (Access for a time is used online: kept, not asked.)
+        expect(offeringShown({ o31: ["software"], o25: ["access"] }, { type: "Digital product" }).o29).toEqual(["online"]);
+        expect(offeringShown({ o34: ["skill"], o25: ["session"] }, { type: "Service" }).o29).toBeUndefined();
+        expect(offeringShown({ o29: ["pickup"] }, { type: "Physical product" }).o29).toEqual(["pickup"]);
     });
 
-    it("starts how long until they have it from a digital form (O1 → O15)", () => {
+    it("keeps how long until they have it where the card can work it out (O15)", () => {
         expect(offeringShown({}, { type: "Digital product" }).o15).toEqual(["now"]);
-        expect(offeringShown({ o6: ["access"] }, { type: "Digital product" }).o15).toEqual(["now"]);
-        // (A physical item is shipped by its start (O6), and shipped is within a week: 3.7, owner, 2026-11-17 08:38.)
-        expect(offeringShown({}, { type: "Physical product" }).o15).toEqual(["week"]);
-        expect(offeringShown({ o6: ["collect"] }, { type: "Physical product" }).o15).toBeUndefined();
-        expect(offeringShown({ o15: ["week"] }, { type: "Digital product" }).o15).toEqual(["week"]);
+        // (Made before the order and sent by you, in one country: at once.)
+        expect(offeringShown({ o27: ["before"], o29: ["delivered"] }, { type: "Physical product" }).o15).toEqual(["now"]);
+        // (Made after the order: asked.)
+        expect(offeringShown({ o27: ["after"], o29: ["delivered"], o15: ["weeks"] }, { type: "Physical product" }).o15).toEqual(["weeks"]);
+        // (A session is theirs at once.)
+        expect(offeringShown({ o34: ["skill"], o25: ["session"] }, { type: "Service" }).o15).toEqual(["now"]);
     });
 
-    it("starts the terms from the form (O1 → O3), and when they pay from the terms (O3 → O3b)", () => {
-        // (A class or event per session; any other service starts no terms: 2026-12-18, no groups. A project's deposit from its terms.)
-        expect(offeringShown({ o1: ["classes"] }, { type: "Service" }).o3).toEqual(["session"]);
-        expect(offeringShown({}, { type: "Service" }).o3).toBeUndefined();
-        expect(offeringShown({ o3: ["project"] }, { type: "Service" }).o3t).toEqual(["deposit"]);
-        // (A physical or a digital product as one purchase: 3.4, owner, 2026-11-17 08:38; a digital product sold by subscription says so in O3.)
-        expect(offeringShown({}, { type: "Physical product" }).o3).toEqual(["once"]);
-        expect(offeringShown({}, { type: "Digital product" }).o3).toEqual(["once"]);
-        expect(offeringShown({ o3: ["once"] }, { type: "Physical product" }).o3t).toEqual(["before"]);
-        expect(offeringShown({ o3: ["once"], o3t: ["after"] }, { type: "Digital product" })).toMatchObject({ o3: ["once"], o3t: ["after"] });
+    it("starts how often they buy from one sale (O25 → O28), and when they pay from it (O25 → O30)", () => {
+        expect(offeringShown({}, { type: "Physical product" }).o28).toEqual(["once"]);
+        expect(offeringShown({ o31: ["files"], o25: ["copy"] }, { type: "Digital product" }).o28).toEqual(["once"]);
+        expect(offeringShown({ o31: ["software"], o25: ["access"] }, { type: "Digital product" }).o28).toEqual(["subscription"]);
+        // (A project starts with a deposit; a retainer is paid each month before: kept.)
+        expect(offeringShown({ o34: ["work"], o25: ["project"] }, { type: "Service" }).o30).toEqual(["deposit"]);
+        expect(offeringShown({ o34: ["task"], o25: ["retainer"] }, { type: "Service" })).toMatchObject({ o28: ["subscription"], o30: ["before"] });
+        expect(offeringShown({ o28: ["once"], o30: ["before"] }, { type: "Physical product" }).o30).toEqual(["before"]);
     });
 
     it("shows no answer to what comes with it (O17): the question retired on 2026-12-17", () => {

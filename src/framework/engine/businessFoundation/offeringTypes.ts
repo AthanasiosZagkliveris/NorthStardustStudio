@@ -40,8 +40,64 @@ export function offeringTypeRead(category: string, questions: OfferingAnswers | 
         }
         out.wasFood = true;
     }
-    if (Object.keys(answers).length > 0) {
-        out.questions = answers;
+    const read = answersRead(out.category, answers);
+    if (Object.keys(read).length > 0) {
+        out.questions = read;
     }
     return out;
+}
+
+/** The questions retired on 2026-12-22 (the plan "Offering cards: Physical, Digital and Service"): read as today's, then dropped. */
+const RETIRED_2026_12_22: readonly string[] = ["o1", "o2", "o3", "o3t", "o6", "o10", "o14", "o18", "o24"];
+
+/**
+ * THE ANSWERS SAVED BEFORE 2026-12-22, read as today's questions (the plan, sections 2, 11 and 12): the terms (O3) and their timing (O3t) as one sale, how they buy and
+ * how they pay; how they receive it (O6) and what they give you (O10) as how they get it and where; Made to order (O14) as made after the order; a class (O1) as a skill
+ * learnt in a session. A question already answered today keeps its answer. The readiness (O2) moves to Ready From on the Sales Forecast, the conditions of sale (O18)
+ * and the product kinds (O24) leave: the activity code's "i" and the Notes hold them.
+ */
+function answersRead(category: string, saved: OfferingAnswers): OfferingAnswers {
+    if (!RETIRED_2026_12_22.some(id => id in saved)) {
+        return saved;
+    }
+    const answers: OfferingAnswers = {};
+    for (const [id, value] of Object.entries(saved)) {
+        if (!RETIRED_2026_12_22.includes(id)) {
+            answers[id] = value;
+        }
+    }
+    const one = (id: string) => saved[id]?.[0] ?? "";
+    const terms = one("o3");
+    const ways = saved.o6 ?? [];
+    const set = (id: string, value: string[]) => {
+        if (!(id in answers) && value.length > 0) {
+            answers[id] = value;
+        }
+    };
+    const subscribed = ["subscription", "retainer", "payg"].includes(terms);
+    if (category === "Physical product") {
+        set("o28", terms === "subscription" ? ["subscription"] : terms ? ["once"] : []);
+        set("o29", [...new Set(ways.flatMap(way => way === "shipped" ? ["delivered"] : way === "collect" || way === "inperson" ? ["pickup"] : []))]);
+        set("o27", (saved.o14 ?? []).includes("custom") ? ["after"] : (saved.o14 ?? []).length > 0 ? ["before"] : []);
+        set("o30", ({ before: ["before"], deposit: ["deposit"], after: ["after"], invoice: ["invoice"] } as Record<string, string[]>)[one("o3t")] ?? []);
+    }
+    if (category === "Digital product") {
+        set("o25", terms === "licence" ? ["seat"] : subscribed || ways.includes("access") ? ["access"] : terms ? ["copy"] : []);
+        set("o28", subscribed ? ["subscription"] : terms ? ["once"] : []);
+        set("o29", [...new Set(ways.flatMap(way => way === "auto" || way === "byyou" ? ["download"] : way === "access" ? ["online"] : []))]);
+        set("o30", ({ before: ["before"], monthly: subscribed ? ["before"] : ["instalments"], invoice: ["invoice"] } as Record<string, string[]>)[one("o3t")] ?? []);
+    }
+    if (category === "Service") {
+        const classes = (saved.o1 ?? []).includes("classes");
+        set("o34", classes ? ["skill"] : []);
+        set("o25", ({ project: ["project"], session: ["session"], retainer: ["retainer"], commission: ["share"], payg: ["hours"] } as Record<string, string[]>)[terms]
+            ?? (classes ? ["session"] : []));
+        set("o28", terms === "subscription" ? ["subscription"] : terms && terms !== "retainer" && terms !== "commission" ? ["once"] : []);
+        // (Ongoing online access, as a retainer looked after online, is work sent by you online.)
+        set("o29", [...new Set(ways.flatMap(way => way === "inperson" ? ["inperson"] : way === "live" ? ["live"] : way === "byyou" || way === "auto" || way === "access" ? ["byyou"] : []))]);
+        const theirs = (saved.o10 ?? []).some(id => id === "home" || id === "place");
+        set("o29w", ways.includes("inperson") ? [theirs ? "theirs" : "yours"] : []);
+        set("o30", ({ before: ["before"], deposit: ["deposit"], after: ["after"], invoice: ["invoice"], monthly: terms === "retainer" || terms === "subscription" ? ["before"] : ["stages"] } as Record<string, string[]>)[one("o3t")] ?? []);
+    }
+    return answers;
 }

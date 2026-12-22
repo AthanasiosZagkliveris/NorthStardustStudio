@@ -29,7 +29,7 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES, placeKey, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
+import { demandFieldShown, marketShareLine, REPEAT_FREQUENCIES, placeKey, VISITORS_OF_SEGMENT } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
@@ -629,14 +629,13 @@ export function useEngagementDemand(earlier: Earlier) {
             (next) => updateDemand(offeringId, { cancel: next }),
             NUMBER_LIMITS.cancelPercent
         );
-        // (READY FROM, where the Offering is still an idea or being built (O2): its note and the month it is ready; owner, 2026-11-17.)
-        const notReady = offeringStartsById(segments, offeringId, identity).notReady;
+        // (READY FROM, every Offering's (the plan "Offering cards", section 5.8, 2026-12-22: "Can your customers buy it today?" left the Offering card): the month it is
+        // ready to sell, starting at the Opening Date's month; a later month starts its sales then.)
         const buying = (
             <div className="business-demand-fields business-demand-buying">
                 <CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, by: "business", control: buyPicker }]} />
                 {cancelField}
-                {notReady && (
-                    <CardBody parts={[{ field: "Ready From", info: ["The month it is ready to sell. Its revenue on Financials begins no earlier."], by: "business", control: <>
+                <CardBody parts={[{ field: "Ready From", info: ["The month it is ready to sell. Its revenue on Financials begins no earlier.", "It starts at the Opening Date's month: change it where the Offering is ready later."], by: "business", control: <>
                         <MonthYearPicker
                             hideLabel
                             label={"Ready from, " + offeringLabel}
@@ -648,8 +647,6 @@ export function useEngagementDemand(earlier: Earlier) {
                             onChange={(next) => updateDemand(offeringId, { readyFrom: next })}
                         />
                     </> }]} />
-                )}
-                {notReady && <SourceNote>{NOT_READY_NOTES[notReady]}</SourceNote>}
             </div>
         );
         const resultBlock = demand.sources.length > 0 && (

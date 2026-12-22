@@ -152,8 +152,7 @@ export const SUBSECTIONS = {
         // The second section of the card, "Terms & Service" (owner, 2026-11-09): how it is bought and delivered, and what the customers give and agree to.
         // (Its Support & Communication left for the Offerings dialog on 2026-12-17: the help is the whole Segment's, SUPPORT_SECTION_TITLE; what comes with it is Purchase & Delivery's.)
         terms: [
-            { id: "delivery", title: "Purchase & Delivery", text: "The steps from order to delivery and what comes with it: prices, deposits, timings." },
-            { id: "requirements", title: "Requirements & Conditions", text: "The details of what they give you, and the conditions that apply." }
+            { id: "delivery", title: "Purchase & Delivery", text: "The steps from order to delivery and what comes with it: prices, deposits, timings." }
         ]
     }
 

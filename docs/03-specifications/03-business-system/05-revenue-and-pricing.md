@@ -6,6 +6,8 @@
 
 Status: **specification**, written 2026-09-27. The requirement as written (sections 1 to 23) is preceded by "As built", which wins where they differ.
 
+**The Offering's answers since 2026-12-22** (the plan "Offering cards: Physical, Digital and Service"): O1, O2, O3, O3b, O6, O10, O14, O18 and O24 are retired, and the readers here read their successors: one sale (O25) and how they buy it (O28, O28f) for the terms, Customers Buy, Charged and Per; how they pay (O30) for the Payment Timing; how they get it (O29 and its follow-ups) for the channels; Ready From on the Sales Forecast for every Offering in place of O2. Questions 16, "Retired codes", maps each old answer to the new one; a mention of a retired code below is the design as it stood when written.
+
 > **3. Business System — Section 4 of 5, drawn on Page 3 of 3, Financials.**
 > The first of the two Financial sections; **Section 5 — Costs, Funding & Position** follows it, in Financials' one chapter, Financial Foundation.
 

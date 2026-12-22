@@ -12,7 +12,7 @@
  * The Segment's answers (effectiveSegmentAnswers) are read here only, by offeringContextOf.
  */
 import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessOfferingValue } from "./AnswerBusinessFoundation.ts";
-import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
+import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
 import { type SegmentAnswers, segmentSettle } from "../choices/SegmentQuestions.ts";
@@ -35,7 +35,7 @@ export function segmentForms(segment: BusinessCustomerSegmentValue): string[] {
 
 /**
  * WHERE HELP CAN REACH THE SEGMENT'S CUSTOMERS (the Support & Communication's tailored ticks; owner, 2026-12-17): its Profiles name a social platform (C2) or a
- * community (C3); an Offering is a live online session (O6) or the buyer a business (a video call); an Offering is given in person or collected (in person).
+ * community (C3); an Offering is a live online session (How do they get it?) or the buyer a business (a video call); an Offering is given in person or collected (in person).
  * Read from the saved answers, as segmentTrials is, so the Segment's own answers can read it. Undefined while the Segment has no Profile and no Offering: every way is offered.
  */
 export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { social: boolean; community: boolean; video: boolean; inperson: boolean; wants: string[] } | undefined {
@@ -43,12 +43,12 @@ export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { socia
         return undefined;
     }
     const named = (key: string) => segment.profiles.some(profile => (profile.questions?.[key] ?? []).length > 0);
-    const received = segment.offerings.flatMap(offering => offering.questions?.o6 ?? []);
+    const received = segment.offerings.flatMap(offering => offering.questions?.o29 ?? []);
     return {
         social: named("c2"),
         community: named("c3"),
         video: received.includes("live"),
-        inperson: received.some(id => id === "inperson" || id === "collect"),
+        inperson: received.some(id => id === "inperson" || id === "pickup"),
         // (How much help the Profiles want before buying (D2): it orders the ways to reach you; owner's pick, 2026-12-19 12:49 UTC+2.)
         wants: [...new Set(segment.profiles.flatMap(profile => profile.questions?.d2 ?? []))]
     };
@@ -137,7 +137,7 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
         }
         return out;
     };
-    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */
@@ -147,23 +147,18 @@ export const effectiveOfferingAnswers = sameTask(function effectiveOfferingAnswe
 
 /* ---- What the later pages start from (specifications/03-business-system/README.md, "What each later page reads from Page 1"; phase 5f, 2026-11-09) ---- */
 
-/** O3's terms paid once (one-off) and every month (recurring); Free to them is neither, so it starts nothing. */
-const O3_ONE_OFF: readonly string[] = ["once", "session", "rent", "commission", "project"];
-const O3_RECURRING: readonly string[] = ["subscription", "licence", "payg", "retainer"];
-/** Page 5's Charged (REVENUE_CHARGES' ids) for each O3 term. */
-const O3_CHARGED: Readonly<Record<string, "per-sale" | "per-project" | "monthly" | "annually">> = {
-    once: "per-sale", session: "per-sale", rent: "per-sale", commission: "per-sale", project: "per-project",
-    subscription: "monthly", retainer: "monthly", payg: "monthly", licence: "annually"
+/** Page 5's Charged (REVENUE_CHARGES' ids) for a subscription's How often?. */
+const CHARGED_OF_OFTEN: Readonly<Record<string, "weekly" | "monthly" | "annually">> = { week: "weekly", month: "monthly", year: "annually" };
+/** The units one sale can be per, by What is one sale? (the first is the start); an amount by its measure and country (UNITS_OF_MEASURE). */
+const UNITS_BY_SALE: Readonly<Record<string, readonly string[]>> = {
+    item: ["Product"], pack: ["Product"], copy: ["Product"], credits: ["Product", "Order"], access: ["Client", "User"], seat: ["User", "Client"],
+    project: ["Project", "Day", "Hour"], words: ["Word", "Page", "Image"], hours: ["Hour", "Day"], session: ["Session", "Participant", "Hour"], course: ["Participant"],
+    retainer: ["Client"], share: ["Order", "Product"]
 };
-/** The units one sale can be per, by the Offering's terms (O3); one purchase by its form (O1). The first is the start. */
-const UNITS_BY_TERMS: Readonly<Record<string, readonly string[]>> = {
-    session: ["Session", "Participant", "Hour"], project: ["Project", "Day", "Hour"], rent: ["Day", "Hour"], commission: ["Order", "Product"],
-    subscription: ["Client", "User"], payg: ["Client", "User"], licence: ["Client", "User"], retainer: ["Client"]
+const UNITS_OF_MEASURE: Readonly<Record<string, { metric: string; us: string }>> = {
+    weight: { metric: "Kilogram", us: "Pound" }, length: { metric: "Metre", us: "Yard" }, area: { metric: "Square Metre", us: "Square Foot" }, volume: { metric: "Litre", us: "Gallon" }
 };
-const UNITS_BY_FORM: Readonly<Record<string, readonly string[]>> = {
-    physical: ["Product"], digital: ["Product"], classes: ["Participant", "Session"], service: ["Session", "Project", "Hour"]
-};
-/** Page 3's Calendar Time in weeks for each O15 band: the band's upper end (Straight away and Longer start nothing). */
+/** Page 3's Calendar Time in weeks for each How long band: the band's upper end (Straight away and Longer start nothing). */
 const O15_WEEKS: Readonly<Record<string, string>> = { week: "1", weeks: "4", months: "13" };
 
 /** What an Offering's later cards start from: each field is there only where Page 1's answer says it. */
@@ -175,34 +170,36 @@ export interface OfferingStarts {
     /** Page 3, Delivery, Calendar Time (weeks), for an Offering delivered per unit. */
     duration?: string;
     /** Page 5, the revenue stream's Charged. */
-    charged?: "per-sale" | "per-project" | "monthly" | "annually";
-    /** Page 5, the revenue stream's Per (REVENUE_UNITS), from the Offering's terms (O3) and form (O1): what one sale is (owner, 2026-11-19 21:44 UTC+2: "Check which parts can be auto-filled by previous answers"). */
+    charged?: "per-sale" | "per-project" | "weekly" | "monthly" | "annually";
+    /** Page 5, the revenue stream's Per (REVENUE_UNITS), from What is one sale? (owner, 2026-11-19 21:44 UTC+2: "Check which parts can be auto-filled by previous answers"). */
     unit?: string;
     /** Page 5, the revenue stream's Payment Timing (PAYMENT_TIMINGS' ids; When earned, "", is the default and starts nothing). */
     paymentTiming?: "upfront" | "completion" | "split" | "milestone";
-    /** Page 5, the revenue stream's Paid After / Rest After (months): one month where the Offering is paid on invoice terms (O3t; owner, 2026-11-22 20:35 UTC+2, the Revenue Streams analysis). */
+    /** Page 5, the revenue stream's Paid After / Rest After (months): one month on invoice terms (owner, 2026-11-22 20:35 UTC+2, the Revenue Streams analysis). */
     paymentDelay?: string;
-    /** Whether O3t is answered: Page 5's Payment Timing is then its record (paymentTiming, or When earned where it gives none). */
+    /** Whether How do they pay? is answered (or worked out): Page 5's Payment Timing is then its record (paymentTiming, or When earned where it gives none). */
     paymentTimingAnswered?: boolean;
-    /** Delivered in sessions (a live online session, an in-person service, or charged per session: O1, O3): the Delivery card asks DV6, customers in one session. */
+    /** Delivered in sessions (a session or a course, a live online session): the Delivery card asks DV6, customers in one session. */
     sessions?: boolean;
-    /** Made in batches (a Product or Hybrid, not made to order: Type, O14): the Delivery card asks DV9 and DV10. */
+    /** Made in batches (a Physical product made before the order): the Delivery card asks DV9 and DV10. */
     batches?: boolean;
-    /** Not ready to sell (O2: Almost ready, Still being built, Just an idea): Sales Forecast asks Ready From, and its sales start then (owner, 2026-11-17; Almost
-     *  ready since 2026-12-16, his card "Record, Ready From sets later starts"). */
-    notReady?: "almost" | "idea" | "building";
-    /** The units one sale can be per, by the terms (O3) and the form (O1): one is the stream's Per as a record, more a choice among them (owner, 2026-12-16 17:12 UTC). */
+    /** The units one sale can be per: one is the stream's Per as a record, more a choice among them (owner, 2026-12-16 17:12 UTC). */
     units?: string[];
+    /** The free trial's days (How do they pay?, After a free trial): the Sales Forecast counts paying customers from its end. */
+    trialDays?: number;
+    /** Another business does the work (Who does the work?): the Delivery card asks no team hours for it. */
+    doneByOther?: boolean;
 }
 
 /**
- * The starts an Offering gives its cards on Pages 2, 3 and 5, from its answers as its card shows them (O3, its second row O3t, O15, O2). A later page shows them on a card it has
- * not saved yet and saves them with the first thing written there; what that page saved wins.
+ * The starts an Offering gives its cards on Pages 2, 3 and 5, from its answers as its card shows them (What is one sale?, How do they buy it?, How often?, How do they
+ * pay?, How long until they have it?). A later page shows them on a card it has not saved yet and saves them with the first thing written there; what that page saved wins.
  */
 export function offeringStarts(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): OfferingStarts {
     const answers = effectiveOfferingAnswers(offering, segment, identity);
-    const terms = answers.o3?.[0] ?? "";
-    const recurring = O3_RECURRING.includes(terms) ? true : O3_ONE_OFF.includes(terms) ? false : undefined;
+    const sale = answers.o25?.[0] ?? "";
+    const buy = answers.o28?.[0] ?? "";
+    const recurring = buy === "subscription" ? true : buy === "once" ? false : undefined;
     const starts: OfferingStarts = {};
     if (recurring !== undefined) {
         starts.recurring = recurring;
@@ -210,35 +207,31 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
     }
     const weeks = O15_WEEKS[answers.o15?.[0] ?? ""];
     if (weeks && recurring !== true) {
-        // (LESS THE SENDING (B1; owner, 2026-11-17 08:38): O15 is the time until the customer has it, so the making takes what the sending (O20) leaves -- at least a
+        // (LESS THE SENDING (B1; owner, 2026-11-17 08:38): How long is the time until the customer has it, so the making takes what the sending leaves -- at least a
         // week -- and an untouched card never says it takes longer than customers expect.)
         const sending = Math.max(0, ...(answers.o20 ?? []).map(way => SENDING_WEEKS[way] ?? 0));
         starts.duration = String(Math.max(1, Number(weeks) - sending));
     }
-    if (O3_CHARGED[terms]) {
-        starts.charged = O3_CHARGED[terms];
+    if (recurring) {
+        starts.charged = CHARGED_OF_OFTEN[answers.o28f?.[0] ?? ""] ?? "monthly";
+    } else if (recurring === false) {
+        starts.charged = sale === "project" ? "per-project" : "per-sale";
     }
-    // (WHAT ONE SALE IS, the stream's Per: by the terms first -- a project, a session, a subscription, a licence, a retainer's client --, then by the form -- a physical item
-    // or a digital file a Product, a live or in-person session a Participant, project work a Project, online access or an app a Client where paid again and again,
-    // else a Product. A subscription or a licence is per Client (U2).)
-    const form = offeringFormOf({ category: offering.category, questions: answers });
-    const unit = terms === "project" ? "Project" : terms === "session" ? "Session" : terms === "subscription" || terms === "licence" || terms === "retainer" ? "Client"
-        : form === "physical" ? "Product" : form === "digital" ? (recurring ? "Client" : "Product") : form === "classes" ? "Participant" : undefined;
-    if (unit) {
-        starts.unit = unit;
-    }
-    // (WHAT THE ANSWERS LEAVE FOR PER (owner, 2026-12-16 17:12 UTC: "the revenue stream cards requires already given information"): one purchase of a physical item, a
-    // digital file, an app or online access is per Product, project work per Project; per session a Session, a Participant or an Hour; a project a Project, a Day or an
-    // Hour; rent a Day or an Hour; a commission an Order or a Product; a subscription, pay as they go or a licence a Client or a User; a retainer a Client.)
-    const units = UNITS_BY_TERMS[terms] ?? (terms === "once" ? UNITS_BY_FORM[form] : undefined);
+    // (WHAT ONE SALE IS, the stream's Per (owner, 2026-12-16 17:12 UTC: "the revenue stream cards requires already given information"): by What is one sale?; anything
+    // bought on a subscription is per Client (a digital one per User too); an amount per its measure, in the country's units.)
+    const measure = UNITS_OF_MEASURE[answers.o25m?.[0] ?? ""];
+    const units = recurring ? (sale === "seat" ? ["User", "Client"] : offering.category === "Digital product" ? ["Client", "User"] : ["Client"])
+        : sale === "amount" ? (measure ? (identity?.country === "US" ? [measure.us, measure.metric] : [measure.metric]) : undefined)
+            // (A class is sold per participant first.)
+            : offeringFormOf({ category: offering.category, questions: answers }) === "classes" ? ["Participant", "Session"] : UNITS_BY_SALE[sale];
     if (units) {
         starts.units = [...units];
         starts.unit = units[0];
     }
-    // When they pay (O3t): paid in instalments is Milestones on a charge paid once, and When earned (no start) on a monthly one.
-    const when = answers.o3t?.[0] ?? "";
-    const timing = when === "before" ? "upfront" : when === "deposit" ? "split" : when === "after" || when === "invoice" ? "completion"
-        : when === "monthly" && recurring !== true ? "milestone" : undefined;
+    // When they pay: in stages or in instalments is Milestones on a charge paid once, and When earned (no start) on a recurring one.
+    const when = answers.o30?.[0] ?? "";
+    const timing = when === "before" || when === "trial" ? "upfront" : when === "deposit" ? "split" : when === "after" || when === "invoice" ? "completion"
+        : (when === "stages" || when === "instalments") && recurring !== true ? "milestone" : undefined;
     if (timing) {
         starts.paymentTiming = timing;
     }
@@ -249,18 +242,19 @@ export function offeringStarts(offering: BusinessOfferingValue, segment: Busines
     if (when === "invoice") {
         starts.paymentDelay = "1";
     }
-    // (Questions 19, DV6 and DV9/DV10; owner, 2026-11-17.)
-    if ((answers.o1 ?? []).includes("classes") || terms === "session") {
+    const trial = Number.parseInt(offering.trialDays ?? "", 10);
+    if (when === "trial" && trial > 0) {
+        starts.trialDays = trial;
+    }
+    // (Questions 19, DV6 and DV9/DV10; owner, 2026-11-17: a session or a course; made before the order, in batches.)
+    if (offeringInSessions(answers)) {
         starts.sessions = true;
     }
-    // (A physical item only: a digital file, an app or online access has no batch to set up; 2.8, owner, 2026-11-17 08:38.)
-    if (offering.category === "Physical product" && !(answers.o14 ?? []).includes("custom") && offeringIsPhysical(offering, segment, identity)) {
+    if (offering.category === "Physical product" && answers.o27?.[0] === "before" && offeringIsPhysical(offering, segment, identity)) {
         starts.batches = true;
     }
-    // (Not ready to sell: O2's Just an idea or Still being built; owner, 2026-11-17.)
-    const ready = answers.o2?.[0];
-    if (ready === "almost" || ready === "idea" || ready === "building") {
-        starts.notReady = ready;
+    if (offering.category === "Service" && answers.o35?.[0] === "other") {
+        starts.doneByOther = true;
     }
     return starts;
 }
@@ -288,20 +282,11 @@ export function offeringStartsById(segments: readonly BusinessCustomerSegmentVal
     return segment && offering ? offeringStarts(offering, segment, identity) : {};
 }
 
-/** O6's ways a customer receives a physical item: posted or shipped, or collected. */
-const PHYSICAL_RECEIVE: readonly string[] = ["shipped", "collect"];
-
 /**
- * Whether an Offering has a physical item (Questions 2, 11.7): an Offering posted, shipped or collected (O6), or sent a way O20 names, has one, whatever its Type and form;
- * otherwise not where its Type is Service, or its form (O1) is one of NOT_PHYSICAL_FORMS. An Offering with no Type or form yet (or Other) may have one, so it counts as
- * having one.
+ * Whether an Offering has a physical item (Questions 2, 11.7): a Physical product, or an Offering with no Type yet (or Other), which may have one; a Service or a
+ * Digital product has none. The segment and identity are kept for the readers that pass them.
  */
-export function offeringIsPhysical(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity?: SegmentIdentity): boolean {
-    const answers = effectiveOfferingAnswers(offering, segment, identity);
-    if ((answers.o6 ?? []).some(way => PHYSICAL_RECEIVE.includes(way)) || (answers.o20 ?? []).length > 0) {
-        return true;
-    }
-    // (A Service or a Digital product has none; an Offering with no Type yet (or Other) may.)
+export function offeringIsPhysical(offering: BusinessOfferingValue, _segment?: BusinessCustomerSegmentValue, _identity?: SegmentIdentity): boolean {
     return offering.category !== "Service" && offering.category !== "Digital product";
 }
 

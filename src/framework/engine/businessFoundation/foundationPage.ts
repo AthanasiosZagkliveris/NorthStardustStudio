@@ -262,10 +262,15 @@ export interface BusinessOfferingValue {
     /** Named when the category is "Other". */
     categoryOther: string;
     description: BusinessDescriptionValue;
-    /** The answers to the card's questions O1 to O18 (Questions 16, OfferingQuestions.ts; owner 2026-11-07): question id to the option ids chosen. */
+    /** The answers to the card's questions (Questions 16, OfferingQuestions.ts; owner 2026-11-07): question id to the option ids chosen. */
     questions?: Record<string, string[]>;
-    /** A Service given at their home or site (O10): how far you travel to them, in miles or km by the country (owner, 2026-12-18, G4). */
+    /** A Service given at their home or site (Where?): how far you travel to them, in miles or km by the country (owner, 2026-12-18, G4). */
     travelsUpTo?: string;
+    /** A pack, set or kit (What is one sale?): what is in it and how many, "Candle, 2" (the plan, section 2). */
+    packItem?: string;
+    packCount?: string;
+    /** After a free trial (How do they pay?): its days, from whose end the Sales Forecast counts paying customers (the plan, section 11). */
+    trialDays?: string;
     /** Saved as a Hybrid before 2026-12-18: the Review asks for an Offering for the other part, until the Segment has one or the Type is changed (offeringTypeRead). */
     wasHybrid?: boolean;
     /** O24 said Food or drink before 2026-12-18: the Review says Tiles does not cover food, until the Type is changed (offeringTypeRead). */
@@ -399,6 +404,19 @@ function asBusinessDescription(
  * outlook saved in its own box before they merged is appended to
  * the Market Size text, after a blank line, so nothing is lost.
  */
+/** The Requirements & Conditions Notes, a box until 2026-12-22 (the plan, section 5.7): joined to the Purchase & Delivery Notes, after a line break, so nothing is lost. */
+function withoutRequirements(parts: BusinessDescriptionValue): BusinessDescriptionValue {
+    const { requirements, ...rest } = parts;
+    if (requirements === undefined) {
+        return parts;
+    }
+    if (requirements.trim().length > 0) {
+        const delivery = rest.delivery ?? "";
+        rest.delivery = delivery.trim().length > 0 ? delivery.trimEnd() + "\n" + requirements : requirements;
+    }
+    return rest;
+}
+
 function withMarketOutlook(parts: BusinessDescriptionValue): BusinessDescriptionValue {
 
     const { "industry-outlook": outlook, ...rest } = parts;
@@ -574,6 +592,9 @@ function asBusinessOffering(entry: unknown): BusinessOfferingValue {
     // (The Types of 2026-12-18, read from what was saved before: offeringTypeRead.)
     const typed = offeringTypeRead(asText(offering.category), offeringQuestionsOf(offering.questions).questions);
     const travels = asText(offering.travelsUpTo);
+    const packItem = asText(offering.packItem);
+    const packCount = asText(offering.packCount);
+    const trialDays = asText(offering.trialDays);
 
     return {
         id: asText(offering.id) || randomId("offering"),
@@ -581,12 +602,15 @@ function asBusinessOffering(entry: unknown): BusinessOfferingValue {
         needsAddressed: businessNeedList(offering.needsAddressed),
         category: typed.category,
         categoryOther: asText(offering.categoryOther),
-        description: asBusinessDescription(
+        description: withoutRequirements(asBusinessDescription(
             offering.description,
             BUSINESS_FIRST_DESCRIPTION_PART.offering
-        ),
+        )),
         ...(typed.questions ? { questions: typed.questions } : {}),
         ...(travels ? { travelsUpTo: travels } : {}),
+        ...(packItem ? { packItem } : {}),
+        ...(packCount ? { packCount } : {}),
+        ...(trialDays ? { trialDays } : {}),
         ...(typed.wasHybrid || offering.wasHybrid === true ? { wasHybrid: true } : {}),
         ...(typed.wasFood || offering.wasFood === true ? { wasFood: true } : {})
     };

@@ -6,7 +6,7 @@ import { segmentIdentityOf } from "../SegmentContext.ts";
 import { relationshipTypeLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_WORKSPACE_KINDS, isPurchaseGroup } from "../answers/AnswerUtils.ts";
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { list, offeringName, offeringNames, paragraph } from "../export/ExportRenderers.ts";
-import { allFunding, fundingType, isNonCash, isScheduled, paidBeforePlan, scheduledAmount, statusStanding, monthlyEquivalent, parseAmount, moneyFormatter } from "../financial/FinancialModel.ts";
+import { allFunding, fundingType, isNonCash, isRecurringRevenue, isScheduled, paidBeforePlan, scheduledAmount, statusStanding, monthlyEquivalent, parseAmount, moneyFormatter } from "../financial/FinancialModel.ts";
 import { costName, perUnit, priceText, readFoundation, section, text, type FoundationSessions } from "./reading.ts";
 import { isEngaged, joinNames, websiteOf } from "./plan.ts";
 
@@ -232,7 +232,7 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
             const name = offeringName(f.foundationValue, entry.stream.offeringId) || "Revenue stream";
             const segment = f.segments.find(candidate => candidate.offerings.some(offering => offering.id === entry.stream.offeringId));
             const price = priceText(entry.stream, f.formatPrice);
-            const recurring = entry.stream.frequency === "monthly" || entry.stream.frequency === "quarterly" || entry.stream.frequency === "annually";
+            const recurring = isRecurringRevenue(entry.stream.frequency);
             return withBrackets(name, segment?.name.trim() ?? "") + ": " + (price || "price not set") + ", " + (recurring ? "recurring" : "one-time");
         }),
         ...(f.outlook.streams.length > 0 ? ["Expected revenue: " + format(f.outlook.expectedRevenue) + " a month at the normal level"] : [])

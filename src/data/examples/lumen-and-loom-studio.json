@@ -1161,46 +1161,44 @@
                     "description": {
                       "function": "Wool throws, handwoven on two floor looms from British wool, in a catalogue of set patterns.",
                       "benefit": "A throw with full provenance that lasts for decades and can be repaired.",
-                      "scope": "Three sizes: lap 80 × 125 cm, single 80 × 180 cm and full 130 × 180 cm (two panels joined); single colour, stripes or several colours. Priced by the square metre: 8 hours of work and about 0.5 kg of yarn a square metre.",
-                      "delivery": "UK delivery by Royal Mail, tracked, or collection from the studio.\nA woven label with the fibre and the weaver's name; a care card in every parcel; repairs for life.",
-                      "requirements": "Hand-wash cold or dry-clean."
+                      "scope": "Three sizes: lap 80 × 125 cm, single 80 × 180 cm and full 130 × 180 cm (two panels joined); single colour, stripes or several colours. Priced by the square metre: 8 hours of work and about 0.5 kg of yarn a square metre.\nHand-wash cold or dry-clean.",
+                      "delivery": "UK delivery by Royal Mail, tracked, or collection from the studio.\nA woven label with the fibre and the weaver's name; a care card in every parcel; repairs for life."
                     },
                     "questions": {
-                      "o2": [
-                        "now"
-                      ],
-                      "o3": [
-                        "once"
-                      ],
                       "o4": [
                         "quality-and-results",
                         "shared-values-or-identity",
                         "trust-and-reputation"
                       ],
-                      "o6": [
-                        "shipped"
-                      ],
                       "o8": [
                         "whether-it-fits-their-needs"
                       ],
-                      "o14": [
-                        "range",
-                        "limited"
+                      "o25": [
+                        "item"
                       ],
-                      "o3t": [
+                      "o26": [
+                        "make"
+                      ],
+                      "o26m": [
+                        "own"
+                      ],
+                      "o27": [
                         "before"
                       ],
-                      "o15": [
-                        "weeks"
+                      "o28": [
+                        "once"
                       ],
-                      "o18": [
-                        "nonrefundable"
+                      "o29": [
+                        "delivered"
+                      ],
+                      "o29d": [
+                        "address"
                       ],
                       "o20": [
                         "postal"
                       ],
-                      "o24": [
-                        "none"
+                      "o30": [
+                        "before"
                       ]
                     }
                   },
@@ -1218,42 +1216,38 @@
                       "function": "A needle-weaving workshop on a frame loom, every Saturday at the Hackney Wick studio.",
                       "benefit": "Learn a real craft, relax away from screens and take home a small wall hanging on its own frame loom.",
                       "scope": "£70 a place with VAT: the yarn, a frame loom to keep, tea or coffee and cake included. Groups welcome.",
-                      "delivery": "Booked and paid in the online shop: the money goes to the business account and the receipt comes by email; gift vouchers valid for 12 months.\nDirections and what to bring before; the pattern and a discount on a throw after.",
-                      "requirements": "Ages 16+; 7 days' notice to cancel; the studio is step-free."
+                      "delivery": "Booked and paid in the online shop: the money goes to the business account and the receipt comes by email; gift vouchers valid for 12 months.\nDirections and what to bring before; the pattern and a discount on a throw after.\nAges 16+; 7 days' notice to cancel; the studio is step-free."
                     },
                     "questions": {
-                      "o1": [
-                        "classes"
-                      ],
-                      "o2": [
-                        "now"
-                      ],
-                      "o3": [
-                        "once"
-                      ],
                       "o4": [
                         "expert-knowledge",
                         "quality-and-results",
                         "ease-and-convenience"
                       ],
-                      "o6": [
-                        "inperson"
-                      ],
                       "o8": [
                         "how-long-it-takes-to-start",
                         "the-price-or-their-budget"
                       ],
-                      "o14": [
-                        "packages"
+                      "o34": [
+                        "skill"
                       ],
-                      "o3t": [
+                      "o25": [
+                        "session"
+                      ],
+                      "o35": [
+                        "own"
+                      ],
+                      "o28": [
+                        "once"
+                      ],
+                      "o29": [
+                        "inperson"
+                      ],
+                      "o29w": [
+                        "yours"
+                      ],
+                      "o30": [
                         "before"
-                      ],
-                      "o15": [
-                        "weeks"
-                      ],
-                      "o18": [
-                        "notice"
                       ]
                     }
                   }

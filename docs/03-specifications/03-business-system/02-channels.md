@@ -2,6 +2,8 @@
 
 Status: **specification**, written 2026-09-27, brought up to date with the app on 2026-12-18 ("Today" below). The requirement as written, with what the app does where it differs marked "as built"; where an older note and "Today" differ, "Today" is the app. The page is called Customer Engagement in the app; the order of the page's sections and how they are built are in `README.md` (Section 2); the requirement's old page numbers are listed in `README.md`.
 
+**The Offering's answers since 2026-12-22** (the plan "Offering cards: Physical, Digital and Service"): O1, O2, O3, O3b, O6, O10, O14, O18 and O24 are retired, and the readers here read their successors: one sale (O25) and how they buy it (O28, O28f) for the terms, Customers Buy, Charged and Per; how they pay (O30) for the Payment Timing; how they get it (O29 and its follow-ups) for the channels; Ready From on the Sales Forecast for every Offering in place of O2. Questions 16, "Retired codes", maps each old answer to the new one; a mention of a retired code below is the design as it stood when written.
+
 > **3. Business System — Section 2 (Customer Engagement), part 1 of 2; drawn on the page Foundation & Engagement, the Segment's Engagement subchapter.**
 >
 > **One page, Foundation & Engagement, 2026-11-19 (the owner's approved plan of 2026-11-18, step 2; owner, 2026-11-19 13:40 and 13:46; layout rules section 13):** Customer Engagement is the second subchapter of each Segment's chapter, Engagement (Channels & Journey, Customer's Relationship, Sales Forecast), beside its Business Foundation subchapter in one frame; its saved answer, keyed by the Segment's id, is as it was, and what it does when it opens is done for every Segment.

@@ -31,6 +31,12 @@ describe("the starting values", () => {
             ["Gumroad", "12.9", "0.61", "0"],
             ["Fiverr", "20", "0", "0"],
             ["Upwork", "15", "0", "0"],
+            // (Checked 2026-12-22, the Offering cards plan: the booking sites and digital platforms that publish their share.)
+            ["ClassBento", "20", "0", "0"],
+            ["Airtasker", "20", "0", "0"],
+            ["Bandcamp", "15", "0", "0"],
+            ["Leanpub", "20", "0", "0"],
+            ["Substack", "10", "0", "0"],
             ["TikTok Shop", "9", "0", "0"]
         ]);
         expect(settings.channelFees).toHaveLength(CHANNEL_FEE_DATA.length);
@@ -55,7 +61,7 @@ describe("the starting values", () => {
 describe("reading what was saved", () => {
 
     it("keeps exactly what was saved: a cleared figure stays cleared, a removed channel stays removed", () => {
-        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 3, usefulLife: {} });
+        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 5, usefulLife: {} });
         expect(settings.targetReserveMonths).toBe("");
         expect(settings.channelFees).toEqual([]);
         expect(settings.usefulLife).toEqual({});

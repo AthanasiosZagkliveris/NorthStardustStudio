@@ -27,16 +27,16 @@ export function profileFaceLines(profile: BusinessCustomerSegmentValue["profiles
     ].filter(Boolean);
 }
 
-/** An Offering's tile: its Type, its form (O1), whether it can be bought today (O2), how it is paid for (O3). */
+/** An Offering's tile: its Type, what it is (Which? or What kind is it?, What do they have at the end?), what one sale is and how they buy it. */
 export function offeringFaceLines(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): string[] {
     const answers = effectiveOfferingAnswers(offering, segment, identity);
     const context = offeringContextOf(offering, segment, identity);
+    const label = (id: "o25" | "o28" | "o31" | "o32" | "o34") => labelOf(offeringOptions(id, context, answers), answers[id]?.[0]);
     return [
         offering.category.trim(),
-        labelOf(offeringOptions("o1", context), answers.o1?.[0]),
-        // (O2's "Yes, now" answers its question; on the tile, standing alone, it reads "Available now". The others say themselves: "Still being built".)
-        answers.o2?.[0] === "now" ? "Available now" : labelOf(offeringOptions("o2", context), answers.o2?.[0]),
-        labelOf(offeringOptions("o3", context), answers.o3?.[0])
+        label("o32") || label("o31") || label("o34"),
+        label("o25"),
+        answers.o28?.[0] === "subscription" ? label("o28") : ""
     ].filter(Boolean);
 }
 

@@ -1038,46 +1038,45 @@
                     "description": {
                       "function": "A fixed-price discovery of how the firm works today, ending in a prioritised automation roadmap.",
                       "benefit": "The firm learns where AI and automation will save the most hours, what it will cost, and what to leave alone.",
-                      "scope": "Two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.",
-                      "delivery": "Booked through the website after a free 30-minute call; a recorded walkthrough and a written report.\nWeekly email updates during the audit; a follow-up call after 30 days.",
-                      "requirements": "One decision-maker and one day-to-day user; read-only access to the tools under review; a signed mutual NDA."
+                      "scope": "Two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\nOne decision-maker and one day-to-day user; read-only access to the tools under review; a signed mutual NDA.",
+                      "delivery": "Booked through the website after a free 30-minute call; a recorded walkthrough and a written report.\nWeekly email updates during the audit; a follow-up call after 30 days."
                     },
                     "questions": {
-                      "o2": [
-                        "now"
-                      ],
-                      "o3": [
-                        "project"
-                      ],
                       "o4": [
                         "trust-and-reputation",
                         "expert-knowledge",
                         "safety-and-low-risk"
                       ],
-                      "o6": [
-                        "byyou",
-                        "live"
-                      ],
                       "o8": [
                         "the-price-or-their-budget"
                       ],
-                      "o10": [
-                        "access"
+                      "o34": [
+                        "advice"
                       ],
-                      "o14": [
-                        "packages"
+                      "o25": [
+                        "project"
                       ],
-                      "o3t": [
-                        "before"
+                      "o35": [
+                        "own"
                       ],
-                      "o15": [
-                        "weeks"
+                      "o28": [
+                        "once"
+                      ],
+                      "o29": [
+                        "byyou",
+                        "live"
                       ],
                       "o21": [
                         "attachment"
                       ],
                       "o22": [
                         "zoom"
+                      ],
+                      "o30": [
+                        "before"
+                      ],
+                      "o15": [
+                        "weeks"
                       ]
                     }
                   },
@@ -1094,44 +1093,42 @@
                     "description": {
                       "function": "Design and build of two to four automations from the audit roadmap, using the firm's own tools plus Make, Zapier and AI models.",
                       "benefit": "Repetitive admin runs on its own, with fewer errors and faster turnaround for clients.",
-                      "scope": "Two to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.",
-                      "delivery": "A statement of work; 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes and a training session after handover.",
-                      "requirements": "A completed audit or equivalent scoping; a staff member available for testing."
+                      "scope": "Two to four automations, tested with real cases, a privacy review, staff training and written documentation; extra automations quoted separately.\nA completed audit or equivalent scoping; a staff member available for testing.",
+                      "delivery": "A statement of work; 50% at signing and 50% on handover, about two months later.\nA named point of contact (Jordan); a weekly progress call; 30 days of fixes and a training session after handover."
                     },
                     "questions": {
-                      "o2": [
-                        "almost"
-                      ],
-                      "o3": [
-                        "project"
-                      ],
                       "o4": [
                         "speed",
                         "ease-and-convenience",
                         "quality-and-results"
                       ],
-                      "o6": [
-                        "byyou"
-                      ],
                       "o8": [
                         "the-effort-of-switching-from-what-they-use-now",
                         "how-hard-it-is-to-use"
                       ],
-                      "o10": [
-                        "access",
-                        "equipment"
+                      "o34": [
+                        "work"
                       ],
-                      "o14": [
-                        "custom"
+                      "o25": [
+                        "project"
                       ],
-                      "o3t": [
+                      "o35": [
+                        "own"
+                      ],
+                      "o28": [
+                        "once"
+                      ],
+                      "o29": [
+                        "byyou"
+                      ],
+                      "o21": [
+                        "portal"
+                      ],
+                      "o30": [
                         "deposit"
                       ],
                       "o15": [
                         "months"
-                      ],
-                      "o21": [
-                        "portal"
                       ]
                     }
                   },
@@ -1148,41 +1145,28 @@
                       "function": "Monthly monitoring, fixes and one small improvement to the firm's automations.",
                       "benefit": "Automations keep working as tools and staff change, and keep improving without a new project each time.",
                       "scope": "Error monitoring and alerts, AI model and prompt updates, one small improvement and a usage report each month; up to six hours a month.",
-                      "delivery": "Billed monthly through QuickBooks (card or ACH).\nA shared support channel; a monthly review call; emergency fixes for failed automations.",
-                      "requirements": "An existing Quillfield build or an audited set of automations; 30 days' notice to cancel."
+                      "delivery": "Billed monthly through QuickBooks (card or ACH).\nA shared support channel; a monthly review call; emergency fixes for failed automations.\nAn existing Quillfield build or an audited set of automations; 30 days' notice to cancel."
                     },
                     "questions": {
-                      "o2": [
-                        "almost"
-                      ],
-                      "o3": [
-                        "retainer"
-                      ],
                       "o4": [
                         "good-support",
                         "speed",
                         "safety-and-low-risk"
                       ],
-                      "o6": [
-                        "access"
-                      ],
                       "o8": [
                         "risk-or-security"
                       ],
-                      "o10": [
-                        "access"
+                      "o34": [
+                        "task"
                       ],
-                      "o14": [
-                        "packages"
+                      "o25": [
+                        "retainer"
                       ],
-                      "o3t": [
-                        "monthly"
+                      "o35": [
+                        "own"
                       ],
-                      "o15": [
-                        "now"
-                      ],
-                      "o18": [
-                        "notice"
+                      "o29": [
+                        "byyou"
                       ]
                     }
                   }

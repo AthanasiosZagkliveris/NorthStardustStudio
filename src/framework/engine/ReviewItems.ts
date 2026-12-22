@@ -21,6 +21,7 @@ import { neededSkills } from "./capability/skills.ts";
 import { KIND_WORDS, kindFitsCodes, offeringKindOf } from "./legal/OfferingActivities.ts";
 import { segmentIdentityOf } from "./SegmentContext.ts";
 import { effectiveOfferingAnswers } from "./answers/EffectiveAnswers.ts";
+import { offeringFormOf } from "./choices/OfferingQuestions.ts";
 import { SEGMENT_QUESTIONS, ticksUsed } from "./choices/SegmentQuestions.ts";
 import { PROFILE_QUESTIONS, profileWho } from "./choices/ProfileQuestions.ts";
 import { countWords, floorFit, productionDateFaults } from "./capability/production.ts";
@@ -419,7 +420,7 @@ function offeringItems(input: ReviewInput): ReviewItem[] {
         segment.offerings.forEach((offering, at) => {
             const name = offering.name.trim() || "Offering " + (at + 1);
             const place = { systemNumber: 3, sectionNumber: page.number, key: fieldKey({ systemNumber: 3, sectionNumber: page.number, path: [sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[2])] }), anchors: [offering.id] };
-            const group = effectiveOfferingAnswers(offering, segment, identity).o1?.[0];
+            const group = offeringFormOf({ category: offering.category, questions: effectiveOfferingAnswers(offering, segment, identity) }) === "classes" ? "classes" : undefined;
             const kind = offeringKindOf(offering.category, group);
             if (kind && !kindFitsCodes(organisation.country, codes, offering.category, group)) {
                 items.push({ group: "open", capability: "foundation", place, text: where + name + " is " + KIND_WORDS[kind].is + ", and your activities have no " + KIND_WORDS[kind].code + " code: add one on its Offering card." });

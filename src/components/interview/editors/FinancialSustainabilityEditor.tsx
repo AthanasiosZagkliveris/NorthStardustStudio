@@ -5,7 +5,7 @@ import { costGroups } from "../../../framework/engine/financial/costShares.ts";
 import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
 import { priceFloorOf, priceRange, raisedStream } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
-import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { offeringShareWeights, readyAfterOpening } from "../../../framework/engine/DemandCapacity.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
@@ -449,11 +449,12 @@ export default function FinancialSustainabilityEditor({
         const segmentIncome = Number.parseInt((competitorsSegment?.questions?.income ?? [])[0] ?? "", 10);
         const lowIncome = Number.isFinite(segmentIncome) && segmentIncome <= 2;
         const position = lowIncome && valued.position === "upper" ? { position: "middle" as const, criteria: valued.criteria } : valued;
-        const offeringAnswers = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.questions ?? {};
+        // (Not on sale yet: its Ready From on Sales Forecast is after the Opening Date, the plan's section 5.8.)
+        const readyLater = readyAfterOpening(demand, stream.offeringId, openingDate) !== null;
         const priceFactors = [
             ...(lowIncome ? ["Its customers' household income is " + (segmentIncome === 1 ? "low" : "lower-middle") + " (the Segment), so the range keeps out of the market's upper third: the price must fit what they can pay."] : []),
-            ...((offeringAnswers.o3 ?? []).some(id => ["subscription", "retainer", "rent", "licence"].includes(id)) ? ["It is charged again and again: compare it with what competitors charge for the same period."] : []),
-            ...((offeringAnswers.o2 ?? []).some(id => ["idea", "building", "trial"].includes(id)) ? ["It is not on sale yet: an introductory price still has to reach the sustainable price."] : []),
+            ...(offeringSays.recurring ? ["It is charged again and again: compare it with what competitors charge for the same period."] : []),
+            ...(readyLater ? ["It is not on sale yet: an introductory price still has to reach the sustainable price."] : []),
             ...(matched.competitors.some(competitor => Number.parseFloat((competitor.questions?.k4 ?? [])[0] ?? "") >= 4) ? ["Some of its competitors are growing (Competitors): expect them to compete on price or offer."] : []),
             ...(matched.competitors.some(competitor => (competitor.questions?.["k9-rating"] ?? []).some(entry => entry === "economy:1" || entry === "economy:2")) ? ["The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely."] : []),
             ...(stored.vatBasis === "excluding" ? ["Its prices here are without VAT; competitors usually show consumers prices with VAT."] : [])
@@ -773,7 +774,8 @@ export default function FinancialSustainabilityEditor({
                         const shown = BEGINS_MONTHS[Number(at.month) - 1] + " " + at.year;
                         // (A record as Customer Pays is: the one option, read only.)
                         return listPicker("Begins", what + " begins", [shown], shown, () => undefined, "", [
-                            "The month its sales begin, never typed here: the Opening Date's month for an Offering on sale now (Can your customers buy it today?, on its Offering card), else the month it is ready, its Ready From on Sales Forecast" + (offeringSays.notReady ? " (Foundation & Engagement)." : ".")
+                            "The month its sales begin, never typed here: the Opening Date's month, or its Ready From on Sales Forecast (Foundation & Engagement) where that is later.",
+                            ...(offeringSays.trialDays ? ["Paying customers come once the free trial on its Offering card ends."] : [])
                         ], true);
                     })()}
 

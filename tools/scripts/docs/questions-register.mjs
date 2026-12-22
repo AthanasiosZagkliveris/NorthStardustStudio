@@ -195,26 +195,46 @@ const COMPETITOR_RETIRED = [
 
 /** The Offering (Questions 16): saved id -> [code, asked when, starts]. */
 const OFFERING_CODES = {
-    o1: ["O1", "the Type is chosen (the forms follow it)"],
-    o2: ["O2", "always", "from the business stage: Planning, Still being built; Launching to Growing, Yes, now"],
-    o3: ["O3", "always", "from O1: Online access, a subscription; Project work, a project or contract; An ongoing service, a retainer; a live online session or an in-person service, per session"],
-    o3t: ["O3b", "always (its own band, straight after O3)", "from O3: a subscription or retainer, monthly; a project, a deposit then the rest; one purchase, before they get it"],
+    o31: ["O31", "a Digital product", "from the activity code (section 14 of the plan \"Offering cards\")"],
+    o32: ["O32", "a Digital product, once O31 is chosen", "from the activity code where it names one"],
+    o33: ["O33", "a Digital product, once O31 is chosen"],
+    o34: ["O34", "a Service", "from the activity code (section 14 of the plan)"],
     o4: ["O4", "always", "from the Segment's Differentiation (K14), then the buyer's outcome saved on Positioning before 2026-11-08, through the value crosswalk (up to three)"],
-    o6: ["O6", "always", "from O1, the clearest way only (a physical item: Posted / shipped; a digital file: Sent automatically online; project work: Sent by you online; and so on)"],
     o8: ["O8", "a Profile of the Segment ticked a worry in E3 other than Support"],
-    o10: ["O10", "the Type is Service or Hybrid; ordered by O1 (an in-person service: Access to their home or site first; a live online session: Their time or attendance first)"],
-    o14: ["O14", "always"],
-    o15: ["O15", "always", "from O1: a digital file, an app / online tool or online access, Straight away"],
-    o18: ["O18", "always"],
-    o20: ["O20", "O6 has Posted / shipped to them (owner, 2026-11-15 16:26); ends in Other, written in as a numbered list"],
-    o21: ["O21", "O6 has Sent automatically online or Sent by you online; ends in Other, written in as a numbered list"],
-    o22: ["O22", "O6 has In a live online session; ends in Other, written in as a numbered list"],
-    o24: ["O24", "a Product or a Hybrid that is a physical item, and only where the activity code does not say what it is (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2); None of these stands alone"]
+    o25: ["O25", "the Type is chosen; its options by the Type (a Service's by O34)", "a Physical product: A single item; a Digital product: from O31 and O32; a Service: the first its end result offers"],
+    o25m: ["O25m", "O25 is An amount by length, area, weight or volume"],
+    o26: ["O26", "a Physical product", "from the activity code: a maker's code, You make it; a shop's or a wholesaler's, You resell it"],
+    o26m: ["O26m", "a Physical product you make", "You make it"],
+    o26a: ["O26a", "a Physical product made or bought from another business; the label names the Organisation's country"],
+    o26s: ["O26s", "a Physical product made or bought from another business", "You send it"],
+    o27: ["O27", "a Physical product you make (a resold one is kept: before the order)", "Before the order"],
+    o35: ["O35", "a Service", "Your own team"],
+    o28: ["O28", "always, unless the card works it out (a retainer, a share of each sale, a marketplace that sells once)", "a Digital product: from O25; else Once"],
+    o28f: ["O28f", "O28 is On a subscription (a retainer is kept: each month)"],
+    o29: ["O29", "always, unless the card works it out (access for a time: online); a Service's options by O25", "a Physical product: Delivered to them; a downloaded Digital product: They download it"],
+    o29d: ["O29d", "a Physical product delivered to them", "Their address"],
+    o20: ["O20", "a Physical product delivered to them and sent by you; ends in Other, written in as a numbered list", "from the Segment's reach"],
+    o29p: ["O29p", "a Physical product they pick up", "Your shop or studio"],
+    o29s: ["O29s", "a Digital product they download", "a phone app: an app store; a Segment on a marketplace: the marketplace; else your website"],
+    o29w: ["O29w", "a Service given in person", "from the activity code where it says where"],
+    o22: ["O22", "a Service in a live online session; ends in Other, written in as a numbered list"],
+    o21: ["O21", "a Service sent by you online, unless every marketplace hands the files over; ends in Other, written in as a numbered list"],
+    o30: ["O30", "more than one option is offered (else kept); invoice terms only where the Segment takes invoices", "a Service sold as a project: A deposit; else Before they get it"],
+    o15: ["O15", "a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country)"]
 };
 const OFFERING_NOT_BUILT = [
     ["O12", "Is a minimum age to buy it set by law?", "no longer a question: a derived Review item from the activities and the country (proposed, owner 2026-11-06)"]
 ];
 const OFFERING_RETIRED = [
+    ["O1", "What is it? (the forms; the Classes & events tick)", "the Type and O34 with O25 (a skill they learn, by the session or the course; the plan \"Offering cards\", 2026-12-22)"],
+    ["O2", "Can your customers buy it today?", "Ready From on the Sales Forecast, asked of every Offering (2026-12-22)"],
+    ["O3", "On what terms do they pay for it?", "O25 (what one sale is) and O28 (how they buy it) (2026-12-22)"],
+    ["O3b", "When do they pay?", "O30 (2026-12-22)"],
+    ["O6", "How do your customers receive it?", "O29 and its follow-ups (2026-12-22)"],
+    ["O10", "What do your customers need to give you?", "O29w (where a Service is given) (2026-12-22)"],
+    ["O14", "How is it offered?", "O27 (when it is made) and the Price Options (2026-12-22)"],
+    ["O18", "Conditions of sale", "the Purchase & Delivery Notes and the Legal lines (2026-12-22)"],
+    ["O24", "Is it one of these kinds of product?", "the activity code alone (2026-12-22)"],
     ["O5", "Benefits (merged)", "O4 (merged 2026-10-26)"],
     ["O9", "What else is included", "the Content & Scope Notes, and O14"],
     ["O11", "What they spend on (Questions 2, 6.8)", "not asked: nothing would read it (kept as a thought)"],
@@ -505,28 +525,30 @@ function rows(code) {
     /* ---- Offering ---- */
     {
         const hybrid = { type: "Hybrid", worries: P.PROFILE_QUESTIONS.find(question => question.id === "e3").options.map(option => option.id) };
-        const optionsOf = id => id === "o1"
-            ? "Product: " + list(O.offeringOptions("o1", { type: "Product" })) + ". Service: " + list(O.offeringOptions("o1", { type: "Service" })) + ". Hybrid: both"
-            : id === "o3" ? list(O.offeringOptions("o3", {})) + " (A project or contract first where the Segment pays by invoice)"
-                : id === "o8" ? "from the Profiles' E3 ticks (Support left out: the Segment's Support & Communication, 1, answers it): " + list(O.offeringOptions("o8", hybrid))
-                    : id === "o4" ? list(O.offeringOptions("o4", {})) + " (the list of B1 and K8)"
-                        : list(O.offeringOptions(id, {}));
+        const TYPES = ["Physical product", "Digital product", "Service"];
+        const byType = id => TYPES.map(type => [type, list(O.offeringOptions(id, { type, pay: ["invoicepo"] }))]).filter(([, words]) => words !== "");
+        const optionsOf = id => id === "o8" ? "from the Profiles' E3 ticks (Support left out: the Segment's Support & Communication, 1, answers it): " + list(O.offeringOptions("o8", hybrid))
+            : id === "o4" ? list(O.offeringOptions("o4", {})) + " (the list of B1 and K8)"
+                : id === "o30" ? byType(id).map(([type, words]) => type + ": " + words).join(". ") + " (On invoice terms only where the Segment pays by invoice)"
+                    : new Set(byType(id).map(([, words]) => words)).size === 1 ? byType(id)[0][1] : byType(id).map(([type, words]) => type + ": " + words).join(". ");
         const notBuilt = OFFERING_NOT_BUILT.map(([code, label, asked]) => ({ code, id: "–", label, control: "none", max: "", asked, starts: "", status: "not built", owner: "Questions 16, " + code, unplaced: true }));
         cards.push({
             title: "Offering", where: "Business System, page 1, an Offering of a Segment", owner: "Questions 16",
-            source: "`OFFERING_QUESTIONS` and `OFFERING_BOX_QUESTIONS` in `src/framework/engine/choices/OfferingQuestions.ts` (the options, `offeringOptions`); saved under `questions` on the Offering. Under the name the card asks the Type (Product, Service, Hybrid), and the Customer Benefit box opens with the Functional Needs Addressed (ticks of the Profiles' numbered tasks; owner, 2026-11-08), neither of them a coded question",
+            source: "`OFFERING_QUESTIONS` and `OFFERING_BOX_QUESTIONS` in `src/framework/engine/choices/OfferingQuestions.ts` (the options, `offeringOptions`); saved under `questions` on the Offering. Under the name the card asks the Type (Physical product, Digital product, Service), and the Customer Benefit box opens with the Functional Needs Addressed (ticks of the Profiles' numbered tasks; owner, 2026-11-08), neither of them a coded question",
             boxes: [...[...F.SUBSECTIONS.offerings.description, ...F.SUBSECTIONS.offerings.terms].map(part => ({
                 title: part.title,
                 questions: [...(O.OFFERING_BOX_QUESTIONS[part.id] ?? []).map(id => {
                     const question = O.OFFERING_QUESTIONS.find(entry => entry.id === id);
                     const [code, asked, starts] = OFFERING_CODES[id] ?? missing("Offering", id);
-                    const shown = O.offeringOptions(id, id === "o8" ? hybrid : { type: "Hybrid" });
+                    // (Each Type offers its own options: the register lists every option of the three, each once.)
+                    const shown = id === "o8" ? O.offeringOptions(id, hybrid) : [...new Map(["Physical product", "Digital product", "Service"]
+                        .flatMap(type => O.offeringOptions(id, { ...(id === "o30" ? { pay: ["invoicepo"] } : {}), type })).map(option => [option.id, option])).values()];
                     return {
                         code, id, label: question.label, control: control(question, shown), max: question.max ?? "", asked, starts: starts ?? "",
                         status: "built", owner: "Questions 16, " + code.split(" ")[0], options: optionsOf(id),
-                        info: id === "o18" ? [...question.info, "(With the Organisation's country chosen, the second line is that country's rule, and its source ends the list, for example: " + O.offeringInfo("o18", { type: "Hybrid", country: "GB" }).slice(1, -2).join(" ") + ")"] : [...question.info]
+                        info: [...question.info]
                     };
-                }), ...(part.id === "requirements" ? notBuilt : [])]
+                }), ...(part.id === "delivery" ? notBuilt : [])]
             })), {
                 title: "Support & Communication (once per Segment, the Offerings dialog's last section)",
                 questions: Object.entries(SEGMENT_ON_OFFERINGS).map(([id, [code, asked, starts]]) => {
