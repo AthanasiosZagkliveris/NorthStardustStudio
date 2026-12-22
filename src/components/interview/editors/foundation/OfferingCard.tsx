@@ -53,7 +53,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
     const activities = offeringFacts?.legalEntity?.organisation.activities ?? [];
     const codes = offeringFacts?.legalEntity ? activities.map(activity => activity.code) : identity?.activityCodes ?? [];
     // (THE TYPES IN THE ORDER THE IDENTITY GIVES (G3, 2026-12-18): those the activity codes fit first; where only one fits, it is the start, saved with the first change.)
-    const order = offeringOrder(country, codes);
+    const order = offeringOrder(country, codes, offering.category);
     const typeStart = offering.category === "" ? order.typeStart ?? "" : "";
 
     const change = (

@@ -10,7 +10,7 @@ import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQ
 import { PROFILE_QUESTIONS, profileRatings } from "./ProfileQuestions.ts";
 import type { BusinessCustomerSegmentValue, BusinessOfferingValue } from "../answers/AnswerBusinessFoundation.ts";
 import { businessSegmentFunctionalItems } from "../answers/AnswerBusinessFoundation.ts";
-import { digitalFromCodes, physicalFromCodes, physicalNarrowFromCode, roleFromCodes, serviceFromCodes, whatFromCodes } from "../legal/OfferingActivities.ts";
+import { digitalFromCodes, digitalNarrowed, physicalFromCodes, physicalNarrowFromCode, roleFromCodes, serviceEndsNarrowed, serviceFromCodes, whatFromCodes } from "../legal/OfferingActivities.ts";
 import { SAFETY_KINDS, safetyLineText, type SafetyKind, type SafetyLine } from "../legal/ProductSafety.ts";
 
 export type OfferingAnswers = Record<string, string[]>;
@@ -592,9 +592,20 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
     const sold = marketplaceTerms(context);
     switch (id) {
         // (A clear activity code leaves one kind, or one Which?: kept, and the next question follows.)
-        case "o31": return isPhysical(context) && narrowedKinds(context).length === 1 ? narrowedKinds(context) : null;
+        case "o31": return isPhysical(context) && narrowedKinds(context).length === 1 ? narrowedKinds(context)
+            : isDigital(context) && digitalKinds(context).length === 1 ? digitalKinds(context) : null;
         case "o32": return isPhysical(context) && first(answers, "o31") !== "" && narrowedWhich(context, first(answers, "o31")).length === 1
-            ? narrowedWhich(context, first(answers, "o31")) : null;
+            ? narrowedWhich(context, first(answers, "o31"))
+            : isDigital(context) && first(answers, "o31") !== "" && digitalWhich(context, first(answers, "o31")).length === 1 ? digitalWhich(context, first(answers, "o31")) : null;
+        // (A Service's codes leave one end result: a cleaning code, A task done for them.)
+        case "o34": return isService(context) && serviceEnds(context).length === 1 ? serviceEnds(context) : null;
+        // (Beads are sold by weight.)
+        case "o25m": {
+            const measures = BY_AMOUNT[first(answers, "o31") + ":" + first(answers, "o32")] ?? [];
+            return isPhysical(context) && sale === "amount" && measures.length === 1 ? [...measures] : null;
+        }
+        // (A larger firm's business Segment takes orders at its premises.)
+        case "o29d": return isPhysical(context) && (answers.o29 ?? []).includes("delivered") && noLocker(context) ? ["address"] : null;
         // (Who buys says whether it is made for children, where the table says so: childrenKept.)
         case "o36": {
             const asked = isPhysical(context) && CHILDREN_ASKED.includes(first(answers, "o31") + ":" + first(answers, "o32"));
@@ -613,7 +624,8 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
             if (isService(context) && sale === "retainer") {
                 return ["subscription"];
             }
-            if (isService(context) && sale === "share") {
+            // (A Service project is bought once.)
+            if (isService(context) && (sale === "share" || sale === "project")) {
                 return ["once"];
             }
             return sold && sold.every(entry => !entry.subscribe) && (isPhysical(context) || isDigital(context)) ? ["once"] : null;
@@ -629,7 +641,7 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
             const store = isDigital(context) && (answers.o29s ?? []).includes("appstore") && !subscription;
             const stores = (context.marketplaces ?? []).length > 0 && (context.marketplaces ?? []).every(id => id === "apple" || id === "googleplay");
             // (A marketplace or an app store takes the money at the order; a subscription and a retainer are paid at each renewal, before; a share after the sale.)
-            if ((sold && !(stores && subscription)) || store || (isPhysical(context) && first(answers, "o28") === "subscription") || (isService(context) && sale === "retainer")) {
+            if ((sold && !(stores && subscription)) || store || (isPhysical(context) && first(answers, "o28") === "subscription") || (isService(context) && (sale === "retainer" || first(answers, "o28") === "subscription"))) {
                 return ["before"];
             }
             if (isService(context) && sale === "share") {
@@ -673,32 +685,39 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         // (In the order of the readers: the activity code, the purposes, the Segment's goals, then who buys (B2C and B2B); the code's first, as it names the trade.)
         case "o31": return isPhysical(context)
             ? narrowTo(putFirst(putFirst(putFirst(PHYSICAL_KIND, physicalSegmentFirst(context).kinds), purposeFirst(context, "kind")), physicalCodes(context).first.map(entry => entry.split(":")[0])), narrowedKinds(context))
-            : putFirst(putFirst(putFirst(KIND, digitalSegmentFirst(context).kinds), purposeFirst(context, "kind")), digitalCodes(context).first.map(entry => entry.split(":")[0]));
+            : narrowKeeping(putFirst(putFirst(putFirst(KIND, digitalSegmentFirst(context).kinds), purposeFirst(context, "kind")), digitalCodes(context).first.map(entry => entry.split(":")[0])),
+                digitalKinds(context), answers.o31);
         case "o32": {
             const kind = first(answers, "o31");
             if (isPhysical(context)) {
                 const listed = narrowTo(putFirst(putFirst(PHYSICAL_WHICH[kind] ?? [], physicalSegmentFirst(context).which), purposeFirst(context, "which", kind)), narrowedWhich(context, kind));
                 return putFirst(listed, physicalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
             }
-            const ordered = putFirst(kind === "software" ? putFirst(WHICH[kind] ?? [], digitalSegmentFirst(context).software) : WHICH[kind] ?? [], purposeFirst(context, "which", kind));
+            const ordered = narrowKeeping(putFirst(kind === "software" ? putFirst(WHICH[kind] ?? [], digitalSegmentFirst(context).software) : WHICH[kind] ?? [], purposeFirst(context, "which", kind)),
+                digitalWhich(context, kind), answers.o32);
             return putFirst(ordered, digitalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
         }
         // (A business that is no employer: Yes first for education and health, No first for the others.)
         case "o36": return isBusiness(context) && ["education", "health"].includes(context.industry ?? "") ? YES_NO : isBusiness(context) ? putFirst(YES_NO, ["no"]) : YES_NO;
         case "o37": return whatOffered(context, answers);
         case "o33": return RUNS;
-        case "o34": return putFirst(putFirst(putFirst(END, serviceSegmentFirst(context)), purposeFirst(context, "end")), serviceCodes(context).first.map(entry => entry.split(":")[0]));
+        case "o34": return narrowKeeping(putFirst(putFirst(putFirst(END, serviceSegmentFirst(context)), purposeFirst(context, "end")), serviceCodes(context).first.map(entry => entry.split(":")[0])),
+            serviceEnds(context), answers.o34);
         case "o4": return byWeight(COMPETITOR_VALUES, context.valueWeights);
         case "o8": return byWeight(WORRIES.filter(option => option.id !== SUPPORT_WORRY && (context.worries ?? []).includes(option.id)), context.worryWeights);
         case "o25": {
             const all = SALE[context.type] ?? [];
             if (isPhysical(context)) {
-                // (Craft supplies by the amount, a kit by the pack: Questions 16, O31 and O32.)
-                return putFirst(putFirst(putFirst(all, buyerFirst(context, "o25")), purposeFirst(context, "sale")), PHYSICAL_SALE_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? []);
+                // (Craft supplies by the amount, a kit by the pack: Questions 16, O31 and O32. An amount only for goods sold by measure, or while Which? is open: N4.)
+                const key = first(answers, "o31") + ":" + first(answers, "o32");
+                const sold = first(answers, "o32") === "" || BY_AMOUNT[key] !== undefined ? all : narrowKeeping(all, ["item", "pack"], answers.o25);
+                return putFirst(putFirst(putFirst(sold, buyerFirst(context, "o25")), purposeFirst(context, "sale")), PHYSICAL_SALE_FIRST[key] ?? []);
             }
             if (!isService(context)) {
                 // (A business Segment buys software by the seat first.)
-                const byBuyer = putFirst(all, buyerFirst(context, "o25"));
+                // (Something to read, watch or listen to is a copy or access, and a seat for a team: N7.)
+                const read = isDigital(context) && first(answers, "o31") === "read" ? narrowKeeping(all, ["copy", "access", ...(isBusiness(context) ? ["seat"] : [])], answers.o25) : all;
+                const byBuyer = putFirst(read, buyerFirst(context, "o25"));
                 return putFirst(isDigital(context) && isBusiness(context) && first(answers, "o31") === "software" ? putFirst(byBuyer, ["seat"]) : byBuyer, purposeFirst(context, "sale"));
             }
             // (A Service's one sale follows its end result; a business Segment takes a retainer and a project first, in the order its scale and relationship give.)
@@ -707,8 +726,8 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
             const business = isBusiness(context) ? putFirst(listed, listed.filter(option => option.id === "retainer" || option.id === "project").map(option => option.id)) : listed;
             return putFirst(putFirst(business, buyerFirst(context, "o25")), purposeFirst(context, "sale"));
         }
-        case "o25m": return putFirst(MEASURES.map(measure => o(measure.id, measure.label + " (" + (context.country === "US" ? measure.us : measure.metric) + ")")),
-            MEASURE_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? []);
+        case "o25m": return narrowKeeping(putFirst(MEASURES.map(measure => o(measure.id, measure.label + " (" + (context.country === "US" ? measure.us : measure.metric) + ")")),
+            MEASURE_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? []), BY_AMOUNT[first(answers, "o31") + ":" + first(answers, "o32")] ?? [], answers.o25m);
         case "o26": return putFirst(ROLE, roleFromCodes(context.country ?? "", codesOf(context)).first);
         case "o26m": return MAKER;
         case "o26a": return YES_NO;
@@ -729,10 +748,11 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
             const fit = isService(context) ? GET_BY_SALE[sale] : undefined;
             return fit ? all.filter(option => fit.includes(option.id)) : all;
         }
-        case "o29d": return TO_WHERE.map(option => option.id === "address" && isBusiness(context) ? { ...option, label: "Their premises" } : option);
+        case "o29d": return (noLocker(context) ? narrowKeeping(TO_WHERE, ["address"], answers.o29d) : TO_WHERE).map(option => option.id === "address" && isBusiness(context) ? { ...option, label: "Their premises" } : option);
         case "o20": return putFirst(putFirst(SEND.filter(option => option.id !== "freight" || isBusiness(context)), buyerFirst(context, "o20")), SEND_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? SEND_FIRST[first(answers, "o31")] ?? []);
         case "o29p": return PICKUP;
-        case "o29s": return DOWNLOAD;
+        // (An app store only for software on a phone or tablet: N11.)
+        case "o29s": return first(answers, "o31") === "software" && (answers.o33 ?? []).includes("phone") ? DOWNLOAD : narrowKeeping(DOWNLOAD, ["website", "marketplace"], answers.o29s);
         case "o29w": return putFirst(putFirst(WHERE, buyerFirst(context, "o29w")), serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]));
         case "o22": return MEET;
         case "o21": return FILES;
@@ -746,9 +766,10 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
                     .map(option => option.id === "after" ? { ...option, label: "When they get it" } : option);
             }
             if (isDigital(context)) {
-                return keep(first(answers, "o28") === "subscription" ? ["before", "trial"] : ["before", "instalments"]);
+                // (A pack of credits is paid before it is used: the plan, N5.)
+                return keep(first(answers, "o28") === "subscription" ? ["before", "trial"] : sale === "credits" ? ["before"] : ["before", "instalments"]);
             }
-            return isService(context) ? keep(["before", "deposit", "stages", "after"]) : [];
+            return isService(context) ? keep(PAY_BY_SALE[sale] ?? ["before", "deposit", "stages", "after"]) : [];
         }
         case "o15": return LEAD_TIME;
     }
@@ -781,6 +802,24 @@ const narrowedKinds = (context: OfferingContext) => [...new Set(physicalNarrowed
 const narrowedWhich = (context: OfferingContext, kind: string) => physicalNarrowed(context).includes(kind) ? []
     : physicalNarrowed(context).filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]);
 const narrowTo = (options: readonly SegmentOption[], ids: readonly string[]) => ids.length === 0 ? [...options] : options.filter(option => ids.includes(option.id));
+/* (THE PLAN "NARROWING THE OFFERING CARD" (owner's go 2026-12-23 01:09 UTC+2): an option already saved stays shown, so nothing a founder chose disappears.) */
+const narrowKeeping = (options: readonly SegmentOption[], ids: readonly string[], saved: readonly string[] = []) =>
+    ids.length === 0 ? [...options] : options.filter(option => ids.includes(option.id) || saved.includes(option.id));
+/** A Digital product's kinds and Which? the codes leave (N3, N6): empty where nothing is narrowed; a code naming a kind alone leaves all its Which? options. */
+const digitalKinds = (context: OfferingContext) => [...new Set(digitalNarrowed(context.country ?? "", codesOf(context)).map(entry => entry.split(":")[0]))];
+function digitalWhich(context: OfferingContext, kind: string): string[] {
+    const entries = digitalNarrowed(context.country ?? "", codesOf(context)).filter(entry => entry.split(":")[0] === kind);
+    return entries.some(entry => !entry.includes(":")) ? [] : entries.map(entry => entry.split(":")[1]);
+}
+/** A Service's end results the codes' trade groups leave (N2). */
+const serviceEnds = (context: OfferingContext) => serviceEndsNarrowed(context.country ?? "", codesOf(context));
+/** The Physical Which? sold by an amount, and the measures each is sold by (N4, N8). */
+const BY_AMOUNT: Readonly<Record<string, readonly string[]>> = { "craft:yarn": ["length", "weight"], "craft:paints": ["volume", "weight"], "craft:beads": ["weight"] };
+/** A Service's ways to pay by its one sale (N5): a retainer and a share are kept (offeringKept). */
+const PAY_BY_SALE: Readonly<Record<string, readonly string[]>> = {
+    project: ["before", "deposit", "stages", "after"], words: ["before", "deposit", "after"], hours: ["before", "deposit", "after"], session: ["before", "deposit", "after"],
+    course: ["before", "deposit", "instalments"]
+};
 
 const HANDS_ON = ["farming", "mining", "utilities", "manufacturing", "construction", "transport"];
 
@@ -829,6 +868,8 @@ function physicalSegmentFirst(context: OfferingContext): { kinds: string[]; whic
 }
 
 /** A solopreneur or a small business (Startups & SMBs), as the only scales chosen. */
+/** A business Segment of larger firms, with no Solopreneur in its scale: no locker (N10). */
+const noLocker = (context: OfferingContext) => isBusiness(context) && (context.scales ?? []).length > 0 && !(context.scales ?? []).includes("solo");
 const smallBusiness = (context: OfferingContext) => (context.scales ?? []).length > 0 && (context.scales ?? []).every(scale => scale === "solo" || scale === "smb");
 
 /**
@@ -1196,7 +1237,7 @@ export function offeringShown(saved: OfferingAnswers, context: OfferingContext):
         if (!offeringAsks(id, context, shown)) {
             continue;
         }
-        const offered = [...offeringOptions(id, context, shown), ...(OFFERING_RETIRED[id] ?? [])].map(option => option.id);
+        const offered = [...offeringOptions(id, context, { ...shown, [id]: saved[id] ?? [] }), ...(OFFERING_RETIRED[id] ?? [])].map(option => option.id);
         const chosen = (saved[id] ?? []).filter(entry => offered.includes(entry));
         const answered = id in saved && (chosen.length > 0 || TICK_STARTS.includes(id) && (saved[id] ?? []).length === 0);
         const value = answered ? chosen : offeringStart(id, context, shown);
