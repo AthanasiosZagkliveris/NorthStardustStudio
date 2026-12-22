@@ -177,21 +177,35 @@ const DIGITAL_STARTS: readonly CodeStart[] = [
 const PHYSICAL_STARTS: readonly CodeStart[] = [
     // (A row marked orderOnly holds other goods too: it puts its answers first and narrows nothing, as a clear code does. Checked on each code's own list,
     // 2026-12-22: 13.92 and ANZSIC 1333 hold tents, sails, sacks and flags; 20.41 and 325611 detergents; 327110 sinks and toilets; 47.59 any household article.)
-    { sic: ["131", "132", "4751"], naics: ["3131", "3132", "459130"], anzsic: ["131", "421420", "421430", "421440", "421480"], answers: ["craft:yarn"] },
+    { sic: ["131", "132"], naics: ["3131", "3132", "459130"], anzsic: ["131", "421420", "421430", "421440", "421480"], answers: ["craft:yarn"] },
+    // (A textiles shop sells household linen too: 47.51. Lanolin and fibreglass fabric are no craft supplies: New Zealand's C131110, C131320.)
+    { sic: ["4751"], answers: ["craft:yarn", "home:soft"] },
+    { anzsic: ["131110", "131320"], answers: ["craft:yarn"], orderOnly: true },
     { sic: ["13921", "13923"], naics: ["31412"], anzsic: ["133320", "133325", "133330", "133345", "133365", "133390", "421410", "421450", "421460", "421470"],
         answers: ["home:soft"] },
     { sic: ["1392"], anzsic: ["1333"], answers: ["home:soft"], orderOnly: true },
     { anzsic: ["4214"], answers: ["home:soft", "craft:yarn"], orderOnly: true },
-    { naics: ["337920"], anzsic: ["133335"], answers: ["home"] },
+    { naics: ["337920", "449122"], anzsic: ["133335", "421140"], answers: ["home"] },
+    { naics: ["449129"], anzsic: ["421120"], answers: ["home"], orderOnly: true },
     { sic: ["14"], naics: ["315"], answers: ["clothing:clothes"] },
+    // (Workwear can be safety gear: 14.12, and New Zealand's work and protective clothing shops.)
+    { sic: ["1412"], anzsic: ["425140", "425150"], answers: ["clothing:clothes", "sport:safety"] },
     // (Hats, gloves and scarves are made under 14.19 and NAICS 3159, and sold in a clothes shop: 47.71, 458110, ANZSIC 1351 and 4251 too.)
     { sic: ["1419", "4771"], anzsic: ["1351"], answers: ["clothing:clothes", "clothing:hats"] },
-    { naics: ["3159"], answers: ["clothing:hats", "clothing:bags"] },
-    { naics: ["458110"], anzsic: ["4251"], answers: ["clothing"] },
+    { naics: ["3159", "458115"], anzsic: ["135103"], answers: ["clothing:hats", "clothing:bags"] },
+    { naics: ["45811"], anzsic: ["4251"], answers: ["clothing"] },
+    // (New Zealand names the hat, the tie, the helmet and the wetsuit makers, and the milliners.)
+    { anzsic: ["135140", "425135"], answers: ["clothing:hats"] },
+    { anzsic: ["135183"], answers: ["clothing:bags"] },
+    { anzsic: ["135143"], answers: ["sport:safety"] },
+    { anzsic: ["135198"], answers: ["clothing:clothes", "sport"], orderOnly: true },
     { sic: ["152"], naics: ["3162", "458210"], anzsic: ["1352", "4252"], answers: ["clothing:shoes"] },
-    // (A footwear shop sells leather goods as well: 47.72.)
+    // (A footwear shop sells leather goods as well: Ireland's 47.72; the UK splits it into 47.72/1 and 47.72/2.)
     { sic: ["4772"], answers: ["clothing:shoes", "clothing:bags"] },
-    { sic: ["1512"], answers: ["clothing:bags"] },
+    { sic: ["47721"], answers: ["clothing:shoes"] },
+    { sic: ["47722"], naics: ["458320"], answers: ["clothing:bags"] },
+    // (Luggage and handbags, with saddlery and harness: 15.12.)
+    { sic: ["1512"], answers: ["clothing:bags", "pets"], orderOnly: true },
     { sic: ["2041"], naics: ["325611"], answers: ["beauty:soap"], orderOnly: true },
     { sic: ["2042", "4775"], naics: ["32562", "456120"], anzsic: ["1852"], answers: ["beauty"] },
     // (Ceramic household and ornamental articles: 23.41.)
@@ -199,20 +213,34 @@ const PHYSICAL_STARTS: readonly CodeStart[] = [
     { naics: ["327110"], answers: ["home:tableware"], orderOnly: true },
     { sic: ["274"], naics: ["33513"], answers: ["home:lighting"] },
     { sic: ["31"], naics: ["337", "449110"], anzsic: ["251", "4211"], answers: ["home:furniture"] },
+    // (Building joinery, and stage scenery and props, are made under furniture codes too: 337212, Canada's 337213, New Zealand's C251155, C251225, C251940;
+    // cane products, baskets as well as chairs: C251910.)
+    { naics: ["337212", "337213"], anzsic: ["251155", "251225", "251940", "251910"], answers: ["home:furniture"], orderOnly: true },
     { sic: ["4759"], answers: ["home:furniture"], orderOnly: true },
     // (GB and Ireland split precious from imitation jewellery: 32.12 and 32.13; NAICS and ANZSIC hold both in one.)
     { sic: ["3212"], answers: ["jewellery:precious"] },
     { sic: ["3213"], answers: ["jewellery:fashion"] },
     { sic: ["4777"], naics: ["339910", "458310"], anzsic: ["2591", "4253"], answers: ["jewellery"] },
-    { sic: ["3230", "4764"], naics: ["339920", "459110"], anzsic: ["4241"], answers: ["sport"] },
+    // (Badges and medals are made under New Zealand's jewellery codes: C259110, C259160; silverware, C259170, is tableware too.)
+    { anzsic: ["259110", "259160"], answers: ["jewellery"], orderOnly: true },
+    { anzsic: ["259170"], answers: ["jewellery", "home:tableware"] },
+    { sic: ["3230", "4764"], naics: ["339920", "45911"], anzsic: ["4241", "259210", "259220", "259230", "259240", "259250", "259260", "259270"], answers: ["sport"] },
+    // (Firearms are sold in New Zealand's sport shops' code: G424130.)
+    { anzsic: ["424130"], answers: ["sport"], orderOnly: true },
     { sic: ["3240", "4765"], naics: ["339930"], anzsic: ["4243"], answers: ["toys"] },
     // (Hobby, toy and game retailers sell craft supplies as well: 459120.)
-    { naics: ["459120"], answers: ["toys", "craft"] },
+    { naics: ["459120"], anzsic: ["424330"], answers: ["toys", "craft"] },
+    { anzsic: ["259280"], answers: ["toys"] },
     // (Australia's 2592 holds toys and sporting goods alike: both, in the table's order.)
     { anzsic: ["2592"], answers: ["toys", "sport"] },
     { sic: ["5811", "4761"], naics: ["513130", "459210"], anzsic: ["5413", "4244"], answers: ["art:books"] },
     { sic: ["1723", "4762"], naics: ["322230", "459410"], answers: ["art:cards"] },
-    { sic: ["26", "474"], naics: ["334", "449210"], anzsic: ["242", "4221"], answers: ["electronics"] },
+    { sic: ["26", "474"], naics: ["334", "44921"], anzsic: ["242", "4221"], answers: ["electronics"] },
+    // (Instruments that need no power, and medical equipment: 26.51, 26.60, 334510; watches and clocks are jewellery too, 26.52; barbecues and gas heaters are
+    // sold under New Zealand's appliance codes, G422105, G422120.)
+    { sic: ["2651", "2660"], naics: ["334510"], anzsic: ["422105", "422120"], answers: ["electronics"], orderOnly: true },
+    { sic: ["2652"], answers: ["electronics", "jewellery"] },
+    { naics: ["449123"], answers: ["art:prints"] },
     { naics: ["459910"], answers: ["pets"] }
 ];
 
