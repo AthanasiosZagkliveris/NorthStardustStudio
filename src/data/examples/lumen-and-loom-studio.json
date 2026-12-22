@@ -4084,6 +4084,7 @@
                   },
                   "production": {
                     "unitId": "resource-m3zilp7e",
+                    "qty": "2",
                     "hours": "",
                     "rateUnits": "1",
                     "rateHours": "12",
@@ -4366,6 +4367,7 @@
                   },
                   "production": {
                     "unitId": "resource-m3zilp7e",
+                    "qty": "2",
                     "hours": "",
                     "rateUnits": "1",
                     "rateHours": "12",

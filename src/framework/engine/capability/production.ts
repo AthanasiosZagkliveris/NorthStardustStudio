@@ -56,13 +56,19 @@ export function asProduction(value: unknown): BusinessActivityProduction | undef
     const source = value as Record<string, unknown>;
     const inputs = (Array.isArray(source.inputs) ? source.inputs : []).map(textOf)
         .filter((id, at, all) => id === "" || all.indexOf(id) === at);
-    const more = (Array.isArray(source.more) ? source.more : []).map(entry => {
+    const unitId = textOf(source.unitId);
+    const rows = (Array.isArray(source.more) ? source.more : []).map(entry => {
         const row = objectOf(entry);
         return { id: textOf(row.id), hours: numberOf(row.hours), ...(row.linked === true ? { linked: true } : {}) };
     });
+    // (Another of the same Unit was a row of its own until 2026-12-22; it is the Unit's Qty now, each running the Unit's Hrs.)
+    const same = unitId === "" ? 0 : rows.filter(row => row.id === unitId).length;
+    const more = rows.filter(row => unitId === "" || row.id !== unitId);
+    const qty = numberOf(source.qty) || (same > 0 ? String(same + 1) : "");
     return {
-        unitId: textOf(source.unitId), hours: numberOf(source.hours), rateUnits: numberOf(source.rateUnits), rateHours: numberOf(source.rateHours), inputs,
-        ...(more.length > 0 ? { more } : {})
+        unitId, hours: numberOf(source.hours), rateUnits: numberOf(source.rateUnits), rateHours: numberOf(source.rateHours), inputs,
+        ...(more.length > 0 ? { more } : {}),
+        ...(qty ? { qty } : {})
     };
 }
 
@@ -128,10 +134,21 @@ function holdsTheWholePeriod(unit: Pick<BusinessResourceSlotValue, "machine"> & 
     return unit.machine?.works === "self" || SPACE_UNIT_GROUPS.includes(unit.group ?? "");
 }
 
-/** A Unit row as the card holds it: the first (the Unit), then the further rows; a linked helper's Hrs are the first row's. */
-function productionRows(production: BusinessActivityProduction): { id: string; hours: string; linked: boolean; first: boolean }[] {
+/** How many of the Unit the card runs: its Qty cell, whole, at least one and never more than the Unit's card holds (`unitQty`, where known). */
+export function productionQty(production: Pick<BusinessActivityProduction, "qty">, unitQty?: number): number {
+    const typed = Math.floor(Number((production.qty ?? "").trim()));
+    const qty = Number.isFinite(typed) && typed > 0 ? typed : 1;
+    return unitQty === undefined ? qty : Math.max(1, Math.min(qty, unitQty));
+}
+
+/**
+ * A Unit row as the card holds it: the Unit, once for each of its Qty (each runs the Unit's Hrs), then the helpers; a linked helper's Hrs are the Unit's.
+ */
+function productionRows(production: BusinessActivityProduction, resources?: readonly Pick<BusinessResourceSlotValue, "id" | "quantity">[]): { id: string; hours: string; linked: boolean; first: boolean }[] {
+    const unit = resources?.find(slot => slot.id === production.unitId);
+    const qty = productionQty(production, unit ? unitCount(unit) : undefined);
     return [
-        { id: production.unitId, hours: production.hours, linked: false, first: true },
+        ...Array.from({ length: qty }, (_, at) => ({ id: production.unitId, hours: production.hours, linked: false, first: at === 0 })),
         ...(production.more ?? []).map(row => ({ id: row.id, hours: row.linked ? production.hours : row.hours, linked: row.linked === true, first: false }))
     ];
 }
@@ -142,10 +159,10 @@ function productionRows(production: BusinessActivityProduction): { id: string; h
  */
 export function productionLanes(
     production: BusinessActivityProduction,
-    resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine">[]
+    resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine" | "quantity">[]
 ): { lane: string; id: string; copy: number; hours: string }[] {
     const seen: Record<string, number> = {};
-    return productionRows(production).flatMap(row => {
+    return productionRows(production, resources).flatMap(row => {
         if (!row.id || row.linked || !unitHasHours(resources.find(slot => slot.id === row.id))) {
             return [];
         }
@@ -222,7 +239,7 @@ export function productionMakes(
     let runs: number;
     let count = 1;
     if (unitHasHours(unit)) {
-        const rows = productionRows(production).filter(row => row.id === production.unitId);
+        const rows = productionRows(production, [{ id: production.unitId, quantity: unit.quantity }]).filter(row => row.id === production.unitId);
         const hours = rows.map(row => positive(row.hours));
         if (hours.every(value => value === null)) {
             return null;
@@ -233,7 +250,8 @@ export function productionMakes(
         }
     } else if (holdsTheWholePeriod(unit)) {
         runs = periodHours(activity) / rate.hours;
-        count = unitCount(unit);
+        // (Each of the Units the card runs, its Qty cell where typed; else every one its card holds, as before the cell.)
+        count = (production.qty ?? "").trim() ? productionQty(production, unitCount(unit)) : unitCount(unit);
     } else {
         const people = (activity.performerIds ?? []).map(id => positive(activity.hours?.[id] ?? "")).filter((value): value is number => value !== null);
         if (people.length === 0) {
@@ -255,13 +273,13 @@ export function productionMakes(
  */
 export function productionUses(
     activity: Pick<BusinessActivityValue, "production">,
-    resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine">[]
+    resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine" | "quantity">[]
 ): Record<string, { hourly: number; amount: number }> {
     const uses: Record<string, { hourly: number; amount: number }> = {};
     if (!activity.production) {
         return uses;
     }
-    productionRows(activity.production).forEach(row => {
+    productionRows(activity.production, resources).forEach(row => {
         const machine = resources.find(slot => slot.id === row.id)?.machine;
         const hours = positive(row.hours);
         if (!machine?.powered || hours === null) {
@@ -314,7 +332,7 @@ export function bookedHours(
     const booked = capability.offering.activities
         .filter(activity => !activity.completed && activity.timing === "routine" && activity.production)
         .reduce((sum, activity) => {
-            const rows = productionRows(activity.production as BusinessActivityProduction).filter(row => row.id === unitId);
+            const rows = productionRows(activity.production as BusinessActivityProduction, capability.offering.resources).filter(row => row.id === unitId);
             const hours = rows.reduce((total, row) => total + (positive(row.hours) ?? 0), 0);
             if (rows.length === 0) {
                 return sum;
