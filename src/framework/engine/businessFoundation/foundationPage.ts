@@ -266,9 +266,8 @@ export interface BusinessOfferingValue {
     questions?: Record<string, string[]>;
     /** A Service given at their home or site (Where?): how far you travel to them, in miles or km by the country (owner, 2026-12-18, G4). */
     travelsUpTo?: string;
-    /** A pack, set or kit (What is one sale?): what is in it and how many, "Candle, 2" (the plan, section 2). */
-    packItem?: string;
-    packCount?: string;
+    /** A pack, set or kit (What is one sale?): each item in it and how many, one row an item (Questions 16, O25; owner, 2026-12-22 23:48 UTC+2). */
+    packItems?: PackItem[];
     /** After a free trial (How do they pay?): its days, from whose end the Sales Forecast counts paying customers (the plan, section 11). */
     trialDays?: string;
     /** Saved as a Hybrid before 2026-12-18: the Review asks for an Offering for the other part, until the Segment has one or the Type is changed (offeringTypeRead). */
@@ -586,14 +585,29 @@ function offeringQuestionsOf(source: unknown): { questions?: Record<string, stri
     return Object.keys(questions).length > 0 ? { questions } : {};
 }
 
+/** One item of a pack, set or kit and how many of it are in one pack. */
+interface PackItem {
+    item: string;
+    count: string;
+}
+
+/** A pack's rows as saved (a row being typed stays, empty too); a pack saved before 2026-12-22 with one item and its number (packItem, packCount) reads as its first row. */
+function packItemsOf(offering: Record<string, unknown>): PackItem[] {
+    if (Array.isArray(offering.packItems)) {
+        return offering.packItems.map(row => asObject(row)).map(row => ({ item: asText(row.item), count: asText(row.count) }));
+    }
+    const item = asText(offering.packItem);
+    const count = asText(offering.packCount);
+    return item || count ? [{ item, count }] : [];
+}
+
 function asBusinessOffering(entry: unknown): BusinessOfferingValue {
 
     const offering = asObject(entry);
     // (The Types of 2026-12-18, read from what was saved before: offeringTypeRead.)
     const typed = offeringTypeRead(asText(offering.category), offeringQuestionsOf(offering.questions).questions);
     const travels = asText(offering.travelsUpTo);
-    const packItem = asText(offering.packItem);
-    const packCount = asText(offering.packCount);
+    const packItems = packItemsOf(offering);
     const trialDays = asText(offering.trialDays);
 
     return {
@@ -608,8 +622,7 @@ function asBusinessOffering(entry: unknown): BusinessOfferingValue {
         )),
         ...(typed.questions ? { questions: typed.questions } : {}),
         ...(travels ? { travelsUpTo: travels } : {}),
-        ...(packItem ? { packItem } : {}),
-        ...(packCount ? { packCount } : {}),
+        ...(packItems.length > 0 ? { packItems } : {}),
         ...(trialDays ? { trialDays } : {}),
         ...(typed.wasHybrid || offering.wasHybrid === true ? { wasHybrid: true } : {}),
         ...(typed.wasFood || offering.wasFood === true ? { wasFood: true } : {})

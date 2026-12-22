@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,839 tests in 281 files.**
+**2,842 tests in 282 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,207 | 106 |
+| [Business rules](#business-rules-every-test) | 1,210 | 107 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,7 +2041,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-106 files, 1,207 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+107 files, 1,210 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (45 files, 523 tests)
 
@@ -2937,6 +2937,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the One-Page Summary tells the plan's story in its own words and figures: problem, offer, competition, milestones, team, figures, the ask (Questions 20 s26)
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
+
+### src/framework/engine/businessFoundation/ (1 file, 3 tests)
+
+#### packItems.test.ts (3)
+
+- **a pack's items** (3)
+  - reads a pack saved with one item and its number as its first row
+  - keeps every row, different items in different amounts, a row being typed too
+  - has no rows where nothing was typed
 
 ### src/framework/engine/capability/ (9 files, 58 tests)
 
