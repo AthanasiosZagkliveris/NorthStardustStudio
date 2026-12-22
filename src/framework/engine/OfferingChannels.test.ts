@@ -26,26 +26,25 @@ describe("C1: the app stores", () => {
         expect(labels).toEqual(expect.arrayContaining(["Apple App Store", "Google Play"]));
     });
 
-    test("offered on the Segment only for a phone or tablet app; the household income puts its store first", () => {
+    test("a phone or tablet app is the app form; the Segment offers both stores whatever its Offerings (owner, 2026-12-23), the household income orders the two", () => {
         const app = offering("Digital product", { o31: ["software"], o33: ["phone"] });
         const web = offering("Digital product", { o31: ["software"], o33: ["browser"] });
         expect(segmentForms(segmentOf({}, [app]))).toEqual(["digital", "app"]);
         expect(segmentForms(segmentOf({}, [web]))).toEqual(["digital"]);
         const ids = (forms: string[], income?: string) => segmentOptions(marketplaces, income ? { income: [income] } : {}, { forms, country: "GB" } as never, false).map(option => option.id);
-        expect(ids(["digital", "app"])).toEqual(expect.arrayContaining(["apple", "googleplay", "gumroad"]));
-        expect(ids(["digital"])).not.toContain("apple");
-        // (Every Type unknown: every marketplace but the app stores.)
-        expect(ids([])).not.toContain("googleplay");
-        expect(ids(["digital", "app"], "5")[0]).toBe("apple");
-        expect(ids(["digital", "app"], "1")[0]).toBe("googleplay");
+        expect(ids(["physical"])).toEqual(expect.arrayContaining(["apple", "googleplay", "etsy"]));
+        const stores = (income?: string) => ids([], income).filter(id => id === "apple" || id === "googleplay");
+        expect(stores("5")).toEqual(["apple", "googleplay"]);
+        expect(stores("1")).toEqual(["googleplay", "apple"]);
+        // (Only the two stores swap: the list keeps its order around them.)
+        expect(ids([], "1").indexOf("googleplay")).toBe(ids([], "5").indexOf("apple"));
         expect(appStoresByIncome("3")).toEqual({ made: ["apple", "googleplay"], offered: [] });
     });
 
     test("the Competitors' Marketplace list is the Segment's, a saved one kept; Not On The High Street moves; an app store starts the App store row", () => {
         const crafts = segmentOf({}, [offering("Physical product", {})]);
         const list = segmentMarketplaceOptions(crafts, undefined, ["fiverr"]).map(option => option.id);
-        expect(list).toEqual(expect.arrayContaining(["etsy", "folksy", "fiverr"]));
-        expect(list).not.toContain("gumroad");
+        expect(list).toEqual(expect.arrayContaining(["etsy", "folksy", "fiverr", "gumroad"]));
         expect(competitorSettle({ k5: ["marketplace"], "k5-sub": ["marketplace:not-on-the-high-street"] }, "direct")["k5-sub"]).toEqual(["marketplace:noths"]);
         expect(competitorReviewStarts({ k5: ["marketplace"], "k5-sub": ["marketplace:apple"] })).toEqual(["marketplace", "app-store"]);
     });

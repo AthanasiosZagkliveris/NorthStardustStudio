@@ -5,7 +5,8 @@ import CardBody from "../../cards/CardBody.tsx";
  */
 import { Fragment, ReactNode } from "react";
 import { BUSINESS_OFFERING_CATEGORIES, BusinessOfferingValue, businessSegmentFunctionalItems } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessEmpty, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
+import { BusinessEmpty, BusinessRemove, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
+import AddButton from "../../../controls/AddButton.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
 import { OFFERING_BOX_QUESTIONS, OFFERING_QUESTIONS, offeringChoose, type OfferingAnswers, type OfferingContext, type OfferingQuestionId, offeringAsks, offeringFormOf, offeringInSessions, offeringInfo, offeringOptionsWith, offeringReachNote, offeringWho } from "../../../../framework/engine/choices/OfferingQuestions.ts";
@@ -39,6 +40,9 @@ const CLASS_HELP = {
 };
 import { mostParticipantsHelp } from "../../../../framework/engine/legal/RoomCapacity.ts";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
+
+/** What is in it? (Questions 16, O25): a pack's items, one row each. */
+const PACK_HELP = ["Each item in one pack and how many of it, such as 4 candles and 1 box of matches.", "Press + to add another item."];
 
 /** `read`: the Segment's functional needs, and each Offering's context and answers as the cards show them (the Value Proposition reads them too). */
 export function offeringCard(scope: FoundationCardScope, offering: BusinessOfferingValue, index: number, read: { needs: ReturnType<typeof businessSegmentFunctionalItems>; offeringContext: (offering: BusinessOfferingValue) => OfferingContext; offeringAnswers: readonly OfferingAnswers[] }): ReactNode {
@@ -245,22 +249,35 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     number("Duration (hr)", "sessionHours", undefined, "e.g. 4", delivery.sessionHours),
                     ...(shown.o25?.[0] === "course" ? [number("Sessions in the course", "courseSessions", ["Each customer comes to all of them: the plan counts the hours of every session for each sale."], "e.g. 6", delivery.courseSessions ?? "")] : [])
                 ] : [];
-                // (A PACK, SET OR KIT (the plan, section 2): what is in it and how many, "Candle, 2".)
+                // (A PACK, SET OR KIT (Questions 16, O25; owner, 2026-12-22 23:48 UTC+2: "Place the number cell and the name next to each other. Also a kit could have
+                // different item in different amounts, so add a + control next to that row"): one row an item, its name and how many beside it, the "+" in the first row's
+                // x column and an x in the others (the Team rows' part, Design 2 s27, as the machine card's utility rows).)
+                const packRows = offering.packItems && offering.packItems.length > 0 ? offering.packItems : [{ item: "", count: "" }];
+                const setPackRows = (next: { item: string; count: string }[]) => change({ packItems: next });
                 const packBands = type === "Physical product" && shown.o25?.[0] === "pack" ? [
-                    <CardBody key="pack-item" parts={[{ field: "What is in it?", by: "business", control: <>
-                        <CardNameInput ariaLabel={whose + " what is in the pack"} placeholder="e.g. Candle" disabled={disabled} value={offering.packItem ?? ""} onChange={(next) => change({ packItem: next })} />
-                    </> }]} />,
-                    <CardBody key="pack-count" parts={[{ field: "How many?", side: true, by: "business", control: <>
-                        <NumberCell
-                            limits={NUMBER_LIMITS.atOnce}
-                            className="delivery-number"
-                            aria-label={whose + " how many in the pack"}
-                            placeholder="e.g. 2"
-                            disabled={disabled}
-                            value={offering.packCount ?? ""}
-                            onChange={(event) => change({ packCount: limitedNumberText(event.target.value, offering.packCount ?? "", NUMBER_LIMITS.atOnce) })}
-                        />
-                    </> }]} />
+                    <CardBody key="pack-items" parts={[{ field: "What is in it?", info: PACK_HELP, by: "business", control: (
+                        <div className="business-capability-performers business-capability-resource-rows">
+                            {packRows.map((row, position) => (
+                                <div className="business-capability-performer business-capability-resource-row offering-pack-row" key={position}>
+                                    <CardNameInput ariaLabel={whose + " item " + (position + 1) + " in the pack"} placeholder={position === 0 ? "e.g. Candle" : "Item"} disabled={disabled}
+                                        value={row.item} onChange={(next) => setPackRows(packRows.map((entry, at) => at === position ? { ...entry, item: next } : entry))} />
+                                    <NumberCell
+                                        limits={NUMBER_LIMITS.atOnce}
+                                        className="business-capability-people"
+                                        aria-label={whose + " how many of item " + (position + 1) + " in the pack"}
+                                        placeholder={position === 0 ? "e.g. 2" : "0"}
+                                        disabled={disabled}
+                                        value={row.count}
+                                        onChange={(event) => setPackRows(packRows.map((entry, at) => at === position ? { ...entry, count: limitedNumberText(event.target.value, entry.count, NUMBER_LIMITS.atOnce) } : entry))}
+                                    />
+                                    {position > 0
+                                        ? <BusinessRemove cell what={whose + " item " + (position + 1)} disabled={disabled} onRemove={() => setPackRows(packRows.filter((_, at) => at !== position))} />
+                                        : <AddButton shape="box" small aria-label={whose + " add an item to the pack"} title="Add item" disabled={disabled || packRows.some(entry => entry.item.trim() === "")}
+                                            onClick={() => setPackRows([...packRows, { item: "", count: "" }])} />}
+                                </div>
+                            ))}
+                        </div>
+                    ) }]} />
                 ] : [];
                 // (AFTER A FREE TRIAL (the plan, section 11): its days; the Sales Forecast counts paying customers from its end.)
                 const trialBand = shown.o30?.[0] === "trial" && (
