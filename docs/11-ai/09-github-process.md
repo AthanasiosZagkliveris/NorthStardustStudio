@@ -6,7 +6,7 @@ This file is the route; it holds no rule of its own. Each step names the documen
 
 ## 1. Start
 
-1. **One item, one pull request.** Each reported item, or a group the owner sent together, is its own short pull request off the latest `main`; never add to a long-running one (AI 1, "Always").
+1. **Related items in one pull request.** Related items are grouped into fewer, larger pull requests per thread, each off the latest `main` (AI 1, "Always"; owner, 2026-12-16).
 2. **Branch from the latest `main`** (`git fetch origin main`, branch from `origin/main`). One session edits the owner's folder at a time; a cloud session works on its own branch.
 3. **Docs first, then code, then checks**: the rule in its owning document, the change in the shared part, a row of the rule table for every newly reported item (Design 2 s18, "The rule table"; `docs/08-design/01-design-system-map.md`).
 
