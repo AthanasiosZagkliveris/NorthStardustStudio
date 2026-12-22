@@ -323,5 +323,24 @@ describe("a clear activity code narrows a Physical product (owner, 2026-12-22 14
         expect(offeringOptions("o31", { ...physical, activityCodes: ["32990"] })).toHaveLength(10);
         expect(offeringOptions("o31", physical)).toHaveLength(10);
     });
+    it("narrows only where the code holds those goods alone: a tent maker, a cleaning-products maker or a sink maker keeps every option", () => {
+        expect(offeringOptions("o31", { ...physical, activityCodes: ["13922"] })).toHaveLength(10);
+        expect(offeringOptions("o31", { ...physical, country: "IE", activityCodes: ["13.92"] })).toHaveLength(10);
+        expect(offeringOptions("o31", { ...physical, country: "AU", activityCodes: ["1333"] })).toHaveLength(10);
+        expect(offeringOptions("o31", { ...physical, country: "NZ", activityCodes: ["C133395"] })).toHaveLength(10);
+        expect(offeringOptions("o31", { ...physical, activityCodes: ["20412"] })).toHaveLength(10);
+        expect(offeringOptions("o31", { ...physical, country: "US", activityCodes: ["327110"] })).toHaveLength(10);
+        // (Still put first: 13.92 orders Home & living › Cushions, throws & bedding first.)
+        expect(ids(offeringOptions("o31", { ...physical, activityCodes: ["13922"] }))[0]).toBe("home");
+    });
+    it("keeps the one Which? where a detailed code is clear: NZ blankets, UK household textiles, US curtains and linen", () => {
+        for (const [country, code] of [["NZ", "C133330"], ["GB", "13923"], ["US", "314120"]]) {
+            expect(offeringShown({}, { ...physical, country, activityCodes: [code] }).o32).toEqual(["soft"]);
+        }
+    });
+    it("leaves both clothing Which? options a clothes shop sells, and every one a code naming the kind alone", () => {
+        const shop = { ...physical, activityCodes: ["47710"] };
+        expect(ids(offeringOptions("o32", shop, { o31: ["clothing"] }))).toEqual(["clothes", "hats"]);
+        expect(offeringOptions("o32", { ...physical, country: "US", activityCodes: ["458110"] }, { o31: ["clothing"] })).toHaveLength(4);
+    });
 });
-
