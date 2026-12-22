@@ -90,7 +90,7 @@ describe("the cost row of a card", () => {
         openCard("Loom");
         fireEvent.click(screen.getByLabelText(/Resource 1 (payment frequency|charged): /));
         // (Per unit is one option for each unit of the group; the plain "Per unit" is not among them where the group has its own.)
-        expect(options()).toEqual(["Annually", "Per item", "Per set"]);
+        expect(options()).toEqual(["Annually", "Per item", "Per set", "Per hour"]);
     });
 
     it("a group with one frequency shows it as text; a One-time one is not shown at all", () => {

@@ -433,6 +433,69 @@ export function useCapabilitySections(earlier: Earlier) {
         // (A card the channels made: the three "i", beside its title, its Team and its Resources; channelActivityInfo.)
         const channelInfo = channelActivityInfo(activity);
 
+        /*
+         * WHO CARRIES THE MACHINE (the production plan's rule 7): a Unit that needs electricity, gas or fuel carries its own Hrs, and the people who tend it
+         * stand in its Production section -- the card's Team is drawn there, not as a section of its own, and the Responsible picks from it; a Unit that runs by
+         * itself and needs nothing has no people at all.
+         */
+        const productionUnit = scope === "offering" && productionAllowed(activity) && activity.production
+            ? capability.offering.resources.find(slot => slot.id === activity.production?.unitId)
+            : undefined;
+        const teamInProduction = productionUnit?.machine?.powered === true;
+        const teamHidden = productionUnit?.machine !== undefined && !productionUnit.machine.powered && productionUnit.machine.works === "self" && activity.performerIds.every(id => id === "");
+        const teamPart = <>
+                {/* Team and Responsibility, one under the other, their dropdowns at one x
+                    (business-capability-activity-fields). */}
+                <div className="business-capability-stack business-capability-activity-fields">
+
+                    {performerFields(
+                        "Activity " + number,
+                        who,
+                        activity.performerIds,
+                        (next) => onActivity({ performerIds: next }),
+                        activity.performerPeople,
+                        (next) => onActivity({ performerPeople: next }),
+                        // (Staff as partners: their Qty, their link; owner, 2026-11-16 20:22.)
+                        Object.fromEntries([...staffOf(scope), ...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(card => [card.id, card.quantity])),
+                        Object.fromEntries([
+                            ...founders.map(founder => [founder.id, { noun: "Founder", open: () => openPair(activity.id, founder.id) }] as const),
+                            ...staffOf(scope).map(slot => [slot.id, { noun: "Staff", open: () => openPair(activity.id, slot.id) }] as const),
+                            ...[...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(partner => [partner.id, { noun: partnerNoun(partner.category), open: () => openPair(activity.id, partner.id) }] as const)
+                        ]),
+                        frozen ? undefined : (kind, rows, position) => newTeamCard(scope, activity.id, activity.offeringIds, kind, rows, position),
+                        !activity.timing || activityHoursPeriod(activity) === null ? undefined : { values: activity.hours ?? {}, period: activityHoursPeriod(activity) ?? "", onChange: (next) => onActivity({ hours: next }) },
+                        channelInfo?.team
+                    )}
+
+                </div>
+
+                {/* (THE TEAM'S HOURS IN ALL, for the card's period (owner, 2026-12-18 09:18 UTC+2: "All the cards should contain the total number of hours in
+                    that period"); a routine that does not come monthly adds its average month.) */}
+                {(() => {
+                    const line = teamHoursLine(activity, capability.openingHours);
+                    return line ? <p className="business-capability-total">{line}</p> : null;
+                })()}
+
+                {/* (WHERE THE HOURS GO, a line a person (the Taskbook, T8): set in the Taskbook's Activities, which the link opens at the person; a running
+                    activity only.) */}
+                {!activity.completed && activity.performerIds.map(id => {
+                    const line = placementText(activity, id);
+                    const person = who.find(choice => choice.id === id)?.label ?? "Unnamed";
+                    return line ? (
+                        <p className="business-capability-total" key={"placed-" + id}>
+                            {person + ": " + line + ". "}
+                            <TaskbookLink person={id} activity={activity.id} ariaLabel={"Place the hours of " + person + " in the Taskbook"}>Taskbook</TaskbookLink>
+                        </p>
+                    ) : null;
+                })}
+
+                {/* (THE TEAM'S COSTS STAND WITH THE TEAM, as the Resources' with the Resources (owner, 2026-11-22 18:58 UTC+2: "In the Activities, Team section, do not mix
+                    up the dividing lines between different parts and expenses"): a line between the Team, the Resources and the Responsible, none between a part and its
+                    costs.) */}
+                {performerCosts(scope, activity)}
+
+        </>;
+
         const head = (
             <CardHead
                 className="business-capability-activity-head strategy-box-head"
@@ -578,59 +641,8 @@ export function useCapabilitySections(earlier: Earlier) {
                 /* (THE PRODUCTION SECTION, before the Team: with a Unit the Team may stay empty; a Production activity of Offering's Capability only.) */
                 ...(scope === "offering" && productionAllowed(activity) ? [{ section: "team" as const, parts: [{ shared: <>
                 {productionSection(activity, number, onActivity)}
-                </> }] }] : []),
-                { section: "team", parts: [{ shared: <>
-                {/* Team and Responsibility, one under the other, their dropdowns at one x
-                    (business-capability-activity-fields). */}
-                <div className="business-capability-stack business-capability-activity-fields">
-
-                    {performerFields(
-                        "Activity " + number,
-                        who,
-                        activity.performerIds,
-                        (next) => onActivity({ performerIds: next }),
-                        activity.performerPeople,
-                        (next) => onActivity({ performerPeople: next }),
-                        // (Staff as partners: their Qty, their link; owner, 2026-11-16 20:22.)
-                        Object.fromEntries([...staffOf(scope), ...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(card => [card.id, card.quantity])),
-                        Object.fromEntries([
-                            ...founders.map(founder => [founder.id, { noun: "Founder", open: () => openPair(activity.id, founder.id) }] as const),
-                            ...staffOf(scope).map(slot => [slot.id, { noun: "Staff", open: () => openPair(activity.id, slot.id) }] as const),
-                            ...[...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")].map(partner => [partner.id, { noun: partnerNoun(partner.category), open: () => openPair(activity.id, partner.id) }] as const)
-                        ]),
-                        frozen ? undefined : (kind, rows, position) => newTeamCard(scope, activity.id, activity.offeringIds, kind, rows, position),
-                        !activity.timing || activityHoursPeriod(activity) === null ? undefined : { values: activity.hours ?? {}, period: activityHoursPeriod(activity) ?? "", onChange: (next) => onActivity({ hours: next }) },
-                        channelInfo?.team
-                    )}
-
-                </div>
-
-                {/* (THE TEAM'S HOURS IN ALL, for the card's period (owner, 2026-12-18 09:18 UTC+2: "All the cards should contain the total number of hours in
-                    that period"); a routine that does not come monthly adds its average month.) */}
-                {(() => {
-                    const line = teamHoursLine(activity, capability.openingHours);
-                    return line ? <p className="business-capability-total">{line}</p> : null;
-                })()}
-
-                {/* (WHERE THE HOURS GO, a line a person (the Taskbook, T8): set in the Taskbook's Activities, which the link opens at the person; a running
-                    activity only.) */}
-                {!activity.completed && activity.performerIds.map(id => {
-                    const line = placementText(activity, id);
-                    const person = who.find(choice => choice.id === id)?.label ?? "Unnamed";
-                    return line ? (
-                        <p className="business-capability-total" key={"placed-" + id}>
-                            {person + ": " + line + ". "}
-                            <TaskbookLink person={id} activity={activity.id} ariaLabel={"Place the hours of " + person + " in the Taskbook"}>Taskbook</TaskbookLink>
-                        </p>
-                    ) : null;
-                })}
-
-                {/* (THE TEAM'S COSTS STAND WITH THE TEAM, as the Resources' with the Resources (owner, 2026-11-22 18:58 UTC+2: "In the Activities, Team section, do not mix
-                    up the dividing lines between different parts and expenses"): a line between the Team, the Resources and the Responsible, none between a part and its
-                    costs.) */}
-                {performerCosts(scope, activity)}
-
-                </> }] },
+                </> }, ...(teamInProduction ? [{ shared: teamPart }] : [])] }] : []),
+                ...(teamHidden ? [] : teamInProduction ? [] : [{ section: "team" as const, parts: [{ shared: teamPart }] }]),
                 /* (The Resources stand in the Team & Responsibilities section, one band with the Team and the Responsible: owner, 2026-11-19 00:20
                     UTC+2, "Team, Resources and Responsible should be a section".) */
                 { section: "team", parts: [{ shared: <>

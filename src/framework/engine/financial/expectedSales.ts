@@ -216,6 +216,18 @@ interface FounderMonth {
     total: number;
 }
 
+/*
+ * A Production card's Team hours, without the people whose hours the Offering's Delivery card already counts a unit (owner, 2026-12-22: "Capacity and
+ * delivery count an offerings costs and what it requires"): the Production card arranges that same work in the Taskbook, so a founder's month counts it once.
+ */
+function withoutDeliveredHours<T extends { production?: unknown; offeringIds: readonly string[]; hours?: Record<string, string> }>(activity: T, delivery: Record<string, { hours?: Record<string, string> }>): T {
+    if (!activity.production || !activity.hours) {
+        return activity;
+    }
+    const delivered = (personId: string) => activity.offeringIds.some(id => (Number(delivery[id]?.hours?.[personId] ?? "") || 0) > 0);
+    return { ...activity, hours: Object.fromEntries(Object.entries(activity.hours).filter(([personId]) => !delivered(personId))) };
+}
+
 /**
  * EACH FOUNDER'S MONTH, FROM THEIR WORK (owner, 2026-12-16 13:44 UTC+2, "Hide the working hours and weeks off on the founders cards"; his pick 14:10 UTC+2,
  * "From their Activities and sales"; Questions 19 s4.19): month by month, the hours of their activities that month (ongoing and dated) and the delivery
@@ -224,11 +236,11 @@ interface FounderMonth {
  */
 export function founderMonths(
     capacity: CapacityCheck | null,
-    capability: Pick<BusinessCapabilityValue, "founders" | "activities" | "offering" | "openingHours">,
+    capability: Pick<BusinessCapabilityValue, "founders" | "activities" | "offering" | "openingHours" | "delivery">,
     planStart: { month: string; year: string },
     length: number
 ): Record<string, FounderMonth[]> {
-    const activities = activityHoursByPerson([...capability.activities.flatMap(category => category.activities), ...capability.offering.activities], planStart, length, capability.openingHours);
+    const activities = activityHoursByPerson([...capability.activities.flatMap(category => category.activities), ...capability.offering.activities.map(activity => withoutDeliveredHours(activity, capability.delivery))], planStart, length, capability.openingHours);
     const count = Math.max(1, capability.founders.length);
     return Object.fromEntries(capability.founders.map(founder => {
         const load = capacity?.founders.find(entry => entry.id === founder.id);

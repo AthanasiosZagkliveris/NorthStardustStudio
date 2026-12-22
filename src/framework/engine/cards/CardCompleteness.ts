@@ -1,3 +1,4 @@
+import { productionMakes, unitHasHours } from "../capability/production.ts";
 import { UNASSIGNED_CATEGORY, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import {
@@ -92,6 +93,7 @@ function resourceMissing(slot: BusinessResourceSlotValue, capability: BusinessCa
 function activityMissing(activity: BusinessActivityValue, capability: BusinessCapabilityValue): string[] {
     const founderIds = founderIdsOf(capability);
     const responsible = responsibleIsOff(activity) ? "x" : businessAutoResponsibleId(founderIds, activity.performerIds) || activity.responsibleId;
+    const unit = activity.production?.unitId ? capability.offering.resources.find(slot => slot.id === activity.production?.unitId) : undefined;
     return [
         ...(activity.category === UNASSIGNED_CATEGORY ? ["Category"] : []),
         ...(filled(activity.name) ? [] : ["Name"]),
@@ -99,8 +101,10 @@ function activityMissing(activity: BusinessActivityValue, capability: BusinessCa
         ...(activity.timing === "routine" && !activity.frequency ? ["Frequency"] : []),
         ...(filled(activity.startDate) ? [] : ["Start date"]),
         // (A Production section with its Unit runs with no one: its Team may stay empty; owner, 2026-12-20 03:00 UTC+2.)
-        ...(activity.performerIds.some(filled) || (activity.production?.unitId ?? "") !== "" ? [] : ["Team"]),
-        ...(activity.production && !(activity.production.unitId && filled(activity.production.hours) && filled(activity.production.rateUnits) && filled(activity.production.rateHours)) ? ["Production"] : []),
+        // (A hand machine is carried by its people, so its card asks for the Team; one that runs by itself, or a Unit with Hrs, does not -- the production plan's rule 7.)
+        ...(activity.performerIds.some(filled) || (unit !== undefined && (unitHasHours(unit) || unit.machine?.works === "self" || unit.group === "workshop-storage")) ? [] : ["Team"]),
+        // (A Production section with a Unit says what it makes: the Unit's rate for its Offering and the hours that drive it. One with no Unit is worked by its Team alone.)
+        ...(activity.production && activity.production.unitId && productionMakes(activity, unit, capability.openingHours) === null ? ["Production"] : []),
         // (A routine the channels made asks for its hours: the app knows the work, only the founder knows the time it takes; the channels plan, B6.)
         ...(activity.channelActivity && activity.timing === "routine" && !Object.values(activity.hours ?? {}).some(filled) ? ["Hours"] : []),
         ...(founderIds.length > 0 && !filled(responsible) ? ["Responsible"] : [])

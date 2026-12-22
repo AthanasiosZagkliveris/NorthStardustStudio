@@ -736,20 +736,30 @@ export function LinkSymbol({
     noun,
     name,
     onOpen,
-    title
+    title,
+    pressed,
+    label
 }: {
     /** What the card is called: "Supplier", "Partner", "Workspace". */
     noun: string;
     name: string;
     onOpen: () => void;
     title?: string;
+    /**
+     * A link that ties a figure to another, on or off (a helper machine's Hrs following the Unit's; the plan's "Settled" 4, "the helper link uses the link
+     * symbol"): pressed, in the card's tone; off, in the off look; the press turns it.
+     */
+    pressed?: boolean;
+    /** What it says to a screen reader and under the pointer, where it does not open a card. */
+    label?: string;
 }) {
-    const text = "Open " + noun + " “" + name + "”";
+    const text = label ?? "Open " + noun + " “" + name + "”";
     return (
         <button
             type="button"
             className="business-link-symbol"
             aria-label={text}
+            aria-pressed={pressed}
             title={title ?? text}
             onClick={onOpen}
         >

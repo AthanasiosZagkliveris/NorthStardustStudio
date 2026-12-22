@@ -1,3 +1,5 @@
+import { productionFlags } from "../../framework/engine/capability/production.ts";
+import type { BusinessResourceSlotValue } from "../../framework/engine/capability/types.ts";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -385,7 +387,7 @@ function DateChanges({ date, titled, own, blocks, people, changes, onChanges }: 
  * the pointer), an activity a row ("Name: 2.40 Hrs" and a dot in each person's colour), opened into each person's rows; each later section's changes to earlier
  * work; Events & one-time's date; then Leave, the only thing created here.
  */
-export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, order = "least", changes, blocks, typical, leave, sessions, onSlots, onChanges, onLeave }: {
+export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, order = "least", changes, blocks, typical, leave, sessions, machines = [], onSlots, onChanges, onLeave }: {
     organizationId: string;
     sectionNumber: number;
     today: string;
@@ -405,6 +407,8 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     leave: readonly TaskbookLeave[];
     /** The session Offerings' rows, shown in Weekly. */
     sessions: ReactNode;
+    /** The Offerings' machines and devices, for the Production cards' flags. */
+    machines?: readonly BusinessResourceSlotValue[];
     onSlots: (activityId: string, personId: string, slots: PlacementSlot[] | null) => void;
     onChanges: (next: TaskbookChange[]) => void;
     onLeave: (personId: string, leave: DateAwayValue[]) => void;
@@ -533,6 +537,11 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                                             />
                                                         ))}
                                                         </div>
+                                                        {/* (THE PRODUCTION CARD'S FLAGS (the production plan's rule 13: warnings only in the Taskbook): who works its machine against where
+                                                            their hours stand.) */}
+                                                        {productionFlags(activity, activities, machines, blocks).map(line => (
+                                                            <p className="legal-entity-note-line legal-entity-note-warn taskbook-warning" key={line}>{line}</p>
+                                                        ))}
                                                         {/* (Responsible oversees the work: carried as information, never placed or counted (owner, 2026-12-21: "Respnonsible is someone as a
                                                             supervisor, to control and overview. It should not count in the taskbook, but could be carried as an information").) */}
                                                         {!responsibleIsOff(activity) && activity.responsibleId && (

@@ -23,7 +23,7 @@ import { segmentIdentityOf } from "./SegmentContext.ts";
 import { effectiveOfferingAnswers } from "./answers/EffectiveAnswers.ts";
 import { SEGMENT_QUESTIONS, ticksUsed } from "./choices/SegmentQuestions.ts";
 import { PROFILE_QUESTIONS, profileWho } from "./choices/ProfileQuestions.ts";
-import { productionDateFaults } from "./capability/production.ts";
+import { countWords, floorFit, productionDateFaults } from "./capability/production.ts";
 
 /** A page as the rail names it: "4. Revenue & Pricing". */
 function pageName(section: { number: number; title: string }): string {
@@ -330,6 +330,24 @@ function activitiesWithoutHrs(input: ReviewInput): ReviewItem[] {
 }
 
 /**
+ * MACHINES THAT DO NOT FIT (the production plan's task 11): the machines' Floor space, with a quarter more for walkways, past the floor of the Workspaces and
+ * Workshop & Storage cards: a second look, as the space's card says.
+ */
+function floorItems(input: ReviewInput): ReviewItem[] {
+    const page = pageOf(input.sessions[3], AnswerType.BusinessCapability);
+    if (!page) {
+        return [];
+    }
+    const fit = floorFit(readFoundation(foundationSessions(input)).capability);
+    return fit && fit.machines > fit.area ? [{
+        group: "second-look" as const,
+        capability: "foundation",
+        text: input.titles[3] + " → " + pageName(page) + ": the machines take " + countWords(fit.machines) + " m² with their walkways, more than the " + countWords(fit.area) + " m² of the spaces.",
+        place: { systemNumber: 3, sectionNumber: page.number, anchors: ["section-offering-resources"] }
+    }] : [];
+}
+
+/**
  * DATES THAT CANNOT WORK (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C7): a Production card that starts before what it uses, or stock
  * that its supplier's lead time has arrive too late (productionDateFaults); each opens the card to change.
  */
@@ -451,7 +469,7 @@ function limitItems(input: ReviewInput): ReviewItem[] {
 
 /** Everything left to look at, in the Review page's order. */
 export function reviewItems(input: ReviewInput): ReviewItem[] {
-    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...activitiesWithoutHrs(input), ...productionDateItems(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
+    return [...stillOpen(input), ...offeringItems(input), ...limitItems(input), ...secondLook(input), ...activitiesWithoutHrs(input), ...floorItems(input), ...productionDateItems(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
 }
 
 /** Whether nothing is left to answer: nothing still open or missing from the documents. */

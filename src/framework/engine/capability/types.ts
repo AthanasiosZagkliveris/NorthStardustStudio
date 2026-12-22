@@ -212,6 +212,43 @@ export interface BusinessResourceSlotValue {
     insuranceId: string;
     /** On a generated Insurances card: the card it insures ("" for any other). */
     insuresId: string;
+    /**
+     * HOW THE MACHINE WORKS (owner, 2026-12-21/22, "Production activity cards: improvement plan" rules 1 to 5): a Production Machinery or Devices & Tools
+     * card only, absent until one of its fields is answered (production.ts reads it).
+     */
+    machine?: BusinessMachineValue;
+    /** A Workspace's or a Workshop & Storage card's floor, in m² (the plan's task 11): what the machines' Floor space is measured against. */
+    floorArea?: string;
+}
+
+/** The ways a machine is worked ("Who works it?"): one person at a time, a crew together, shared by several each making their own, or by itself. */
+export type BusinessMachineWorks = "" | "one" | "crew" | "shared" | "self";
+
+/** The time a Production rate is given in: no Years (a 5-year cask is "300 in 60 Months"). */
+export type BusinessRateTime = "mins" | "hrs" | "days" | "weeks" | "months";
+
+/**
+ * A machine's own facts (the plan's rules 1 to 5): what it uses for an hour of running, who works it, its Production rate for each Offering it is linked to
+ * and the floor it takes.
+ */
+export interface BusinessMachineValue {
+    /** "Needs electricity, gas or fuel to work": ticked, its Hrs are typed on the Production card and its people go in the Production section's Team. */
+    powered: boolean;
+    /** What one hour of running uses: a Process Utility card's id and the amount in that card's unit, one a row ("" is a row waiting for its card). */
+    uses: { id: string; amount: string }[];
+    works: BusinessMachineWorks;
+    /** A crew together: the people a run needs. */
+    crew: string;
+    /** Shared by several: the most people at it at once. */
+    upTo: string;
+    /** Runs by itself with two or more Offerings: can one run hold several of them ("yes"), or one a run ("no"). */
+    mixed: "" | "yes" | "no";
+    /** The Production rate tick: clear for a helper that makes nothing itself (a kiln vent). */
+    rated: boolean;
+    /** By Offering id: the good units one run makes, and how long the run takes. */
+    rates: Record<string, { units: string; time: string; per: BusinessRateTime }>;
+    /** The floor one machine takes with its working room, in m² (× its Qty). */
+    floor: string;
 }
 
 /** A status row added with the "+" of a card's Status: its own status and the supplier or activity it names. */
@@ -361,8 +398,13 @@ export interface BusinessActivityProduction {
     rateUnits: string;
     /** ... in these hours (set-up, warm-up and cooling included; good units only). */
     rateHours: string;
-    /** The inputs a run uses: Materials & Stock and Process Utilities card ids, one a row ("" is a row waiting for its card). */
+    /** The inputs a run uses: Materials & Stock, Platforms & APIs and Licences card ids, one a row ("" is a row waiting for its card). */
     inputs: string[];
+    /**
+     * THE FURTHER UNIT ROWS (the plan's rule 6): another of the same Unit, up to its card's Qty, each with its own Hrs; or a helper machine whose Production
+     * rate is clear (a kiln vent), whose Hrs follow the first row's while `linked` is on.
+     */
+    more?: { id: string; hours: string; linked?: boolean }[];
 }
 
 export interface BusinessActivityCategoryValue {

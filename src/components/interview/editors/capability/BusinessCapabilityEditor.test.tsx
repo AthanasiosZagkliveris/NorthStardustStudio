@@ -357,8 +357,8 @@ describe("BusinessCapabilityEditor Frequency and Responsibility side labels", ()
     function expectLabelThenHuggingDropdown() {
         for (const field of document.querySelectorAll(".business-field-side")) {
             expect(field.children[0].classList.contains("field-label") || field.children[0].classList.contains("business-foundation-label-info")).toBe(true);
-            // (The Start and End dates and a Warranty are Calendars, not dropdowns; a one-option dropdown is text; the hours (Working Hours, Weeks Off, hours they can give) and a lead time are number cells.)
-            if (/^(Start|End) date|^Warranty|^Useful life|^Rate override|^Hours a month they can give|^Working Hours|^Weeks Off|^Lead time/.test(field.querySelector(".field-label")?.textContent ?? "") || field.querySelector(".business-capability-static-value")) {
+            // (The Start and End dates and a Warranty are Calendars, not dropdowns; a one-option dropdown is text; the hours (Working Hours, Weeks Off, hours they can give) a lead time and a machine's Floor space are number cells.)
+            if (/^(Start|End) date|^Warranty|^Useful life|^Rate override|^Hours a month they can give|^Working Hours|^Weeks Off|^Lead time|^Floor space/.test(field.querySelector(".field-label")?.textContent ?? "") || field.querySelector(".business-capability-static-value")) {
                 continue;
             }
             // (A sole founder has no Responsible field at all: see "a Partnership / Provider's Responsible".)
@@ -373,7 +373,7 @@ describe("BusinessCapabilityEditor Frequency and Responsibility side labels", ()
         renderCards();
         openOfferingResources();
         openCard("Resource 1");
-        expect(sideLabels()).toEqual(["Start date", "End date", "Category", "Group", "Status", "Warranty"]);
+        expect(sideLabels()).toEqual(["Start date", "End date", "Category", "Group", "Status", "Floor space (m²)", "Warranty"]);
         expectLabelThenHuggingDropdown();
         closeTile();
         openCards("Partners & Suppliers", "Partner 1", "Partners");

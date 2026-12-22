@@ -3,7 +3,8 @@ import { WEEKDAYS, type WeekdayId } from "./openingHours.ts";
 import { addDays, asSlots, clock, closedDay, dayHours, daysIn, iso, keyDayIn, minutes, oneOffDates, weekdayOf, weekdayOpen, workingDay, type ActivityPlacementValue, type AtClosing, type PlacementSlot, type PlacingContext } from "./activityPlacement.ts";
 
 export { asSlots, type AtClosing, type PlacementSlot };
-import type { BusinessActivityValue } from "./types.ts";
+import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
+import { productionLanes } from "./production.ts";
 
 /**
  * THE ORGANISATION PLANNER (the Taskbook Plan, version 4; owner's go 2026-12-19 15:45 UTC+2; Workbook spec, "The section: Taskbook"). The Activity card says what
@@ -39,12 +40,20 @@ export function sectionOf(activity: Pick<BusinessActivityValue, "timing" | "freq
  * person's, in the Unit's own lane, so the card reads as if the Unit were in its Team with the Production section's Hrs. Only the Taskbook reads it this way:
  * the card, its costs and the founders' hours keep the Team as typed.
  */
-export function withUnitLane(activity: BusinessActivityValue): BusinessActivityValue {
-    const unitId = activity.production?.unitId ?? "";
-    if (!unitId || activity.performerIds.includes(unitId)) {
+export function withUnitLane(activity: BusinessActivityValue, resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine">[] = []): BusinessActivityValue {
+    if (!activity.production?.unitId) {
         return activity;
     }
-    return { ...activity, performerIds: [...activity.performerIds, unitId], hours: { ...(activity.hours ?? {}), [unitId]: activity.production?.hours ?? "" } };
+    // (Each Unit row with Hrs of its own is a lane (production.ts, productionLanes): another kiln of the same card is "<id>#2"; a linked helper and a hand machine have none.)
+    const lanes = productionLanes(activity.production, resources).filter(lane => !activity.performerIds.includes(lane.lane));
+    if (lanes.length === 0) {
+        return activity;
+    }
+    return {
+        ...activity,
+        performerIds: [...activity.performerIds, ...lanes.map(lane => lane.lane)],
+        hours: { ...(activity.hours ?? {}), ...Object.fromEntries(lanes.map(lane => [lane.lane, lane.hours])) }
+    };
 }
 
 /** Whether a section comes before another (Daily before Weekly ... before Events & one-time). */
