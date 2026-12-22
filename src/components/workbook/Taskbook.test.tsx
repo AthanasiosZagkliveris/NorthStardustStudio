@@ -45,16 +45,16 @@ describe("the Taskbook", () => {
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Open Pack and send orders" })); });
         const row = document.querySelector<HTMLElement>("[data-activity='activity-lm-shop']")!;
-        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs")).toHaveProperty("value", "00:37");
+        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs")).toHaveProperty("value", "00:40");
         // (All of it placed: no line; owner, 2026-12-21: "only if was missing some time, should be presented as a warning".)
         expect(row.querySelector(".taskbook-warning")).toBeNull();
-        act(() => { fireEvent.change(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs"), { target: { value: "00:18" } }); });
-        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 2 Total Hrs")).toHaveProperty("value", "00:19");
+        act(() => { fireEvent.change(within(row).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs"), { target: { value: "00:20" } }); });
+        expect(within(row).getByLabelText("Pack and send orders for Oliver Grant row 2 Total Hrs")).toHaveProperty("value", "00:20");
         const post = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!.activities.find(activity => activity.id === "activity-lm-shop")!;
-        expect(post.placements?.["founder-z2jgpf8v"].slots?.map(slot => [slot.day ?? "", slot.hours])).toEqual([["mon", "0.3"], ["", "0.32"], ["tue", "0.28"], ["wed", "0.61"], ["thu", "0.28"], ["fri", "0.61"]]);
+        expect(post.placements?.["founder-z2jgpf8v"].slots?.map(slot => [slot.day ?? "", slot.hours])).toEqual([["mon", "0.3333"], ["", "0.34"], ["tue", "0.33"], ["wed", "0.5"], ["thu", "0.33"], ["fri", "0.57"]]);
         // (A row taken away leaves time not placed: said as a warning, in hours and minutes.)
         act(() => { fireEvent.click(within(row).getByRole("button", { name: "Remove Pack and send orders for Oliver Grant row 2" })); });
-        expect(row.querySelector(".taskbook-warning")?.textContent).toBe("00:19 Hrs of the card's 02:24 Hrs not placed yet");
+        expect(row.querySelector(".taskbook-warning")?.textContent).toBe("00:20 Hrs of the card's 02:24 Hrs not placed yet");
     });
 
     it("keeps the people's tasks as One-off Activity cards on their dates", () => {
@@ -102,7 +102,7 @@ describe("the Taskbook", () => {
         try {
             const post = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!.activities.find(activity => activity.id === "activity-lm-shop")!;
             // (Arranged as a planner would: each activity one block a day, one after the other (owner, 2026-12-21: "gather all the same activities in a day together").)
-            expect(post.placements?.["founder-z2jgpf8v"].slots?.map(slot => [slot.day, slot.hours, slot.start])).toEqual([["mon", "0.62", "11:00"], ["tue", "0.28", "12:00"], ["wed", "0.61", "11:00"], ["thu", "0.28", "10:00"], ["fri", "0.61", "10:30"]]);
+            expect(post.placements?.["founder-z2jgpf8v"].slots?.map(slot => [slot.day, slot.hours, slot.start])).toEqual([["mon", "0.67", "11:00"], ["tue", "0.33", "12:00"], ["wed", "0.5", "11:00"], ["thu", "0.33", "10:00"], ["fri", "0.57", "10:30"]]);
         } finally {
             vi.useRealTimers();
         }
@@ -123,7 +123,7 @@ describe("the Taskbook", () => {
         saveActivityPlacement(id, "activity-lm-shop", "founder-z2jgpf8v", { days: { thu: "2" } });
         const again = taskbookLog(id, "2026-12-18");
         expect(again.records.length).toBe(first.records.length);
-        expect(again.records.find(record => record.date === "2026-12-17" && record.ref === "activity-lm-shop")?.planned).toBe(0.28);
+        expect(again.records.find(record => record.date === "2026-12-17" && record.ref === "activity-lm-shop")?.planned).toBe(0.33);
         // (The next day adds that day only, with the plan as it stands.)
         const next = taskbookLog(id, "2026-12-19");
         expect(next.records.find(record => record.date === "2026-12-18" && record.ref === "activity-lm-shop")).toBeUndefined();
@@ -142,7 +142,7 @@ describe("the Taskbook", () => {
             fireEvent.click(within(oliver).getByRole("button", { name: /Record/ }));
             expect(taskbookLog(id, "2026-12-18").records.filter(record => record.kind === "added" && record.personId === "founder-z2jgpf8v").map(record => record.date)).toEqual(["2026-12-17"]);
             const calendar = getCalendarTasks(id).filter(task => task.kind === "activity");
-            expect(calendar.find(task => task.date === "2026-12-21" && task.name === "Oliver Grant: Pack and send orders")?.label).toBe("11:00 to 11:37");
+            expect(calendar.find(task => task.date === "2026-12-21" && task.name === "Oliver Grant: Pack and send orders")?.label).toBe("11:00 to 11:40");
             expect(calendar.find(task => task.date === "2026-12-17" && task.name === "Oliver Grant: Pack and send orders")?.label).toBe("Done, 0.75 h");
         } finally {
             vi.useRealTimers();
@@ -194,9 +194,9 @@ describe("the Taskbook", () => {
     it("says where an activity's hours go in one line for its card", () => {
         const oliver = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!;
         const find = (activity: string) => oliver.activities.find(entry => entry.id === activity)!;
-        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 0.92 hours from 09:30, Tuesday 2.42 hours from 09:30, Wednesday 1.42 hours from 09:30, Thursday 0.42 hours from 09:30, Friday 0.84 hours from 09:30");
+        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 00:50 hours from 09:30, Tuesday 02:30 hours from 09:30, Wednesday 01:30 hours from 09:30, Thursday 00:20 hours from 09:30, Friday 00:50 hours from 09:30");
         // (Arranged in the Taskbook's rows: each row's day, its Hrs and its own Start.)
-        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 3 hours from 13:00");
+        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 03:00 hours from 13:00");
     });
 
 

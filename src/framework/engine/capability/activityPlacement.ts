@@ -475,15 +475,17 @@ export function placeSessions(offeringId: string, session: SessionPlacementValue
     return out;
 }
 
+/** A length of time in the app's time style, hh:mm with the word, as the Time cell and every total show it (owner, 2026-12-21: "it should follow the app's time
+    style"): "00:50 hours", "01:00 hour". */
 function hoursPhrase(hours: number): string {
-    const rounded = Math.round(hours * 100) / 100;
-    const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
-    return text + (text === "1" ? " hour" : " hours");
+    const minutes = Math.round(hours * 60);
+    const text = String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+    return text + (minutes === 60 ? " hour" : " hours");
 }
 
 /**
  * Where one person's hours of an activity go, in one line for the Activity card (the proposal: "the card shows them in one line ... with a link to the
- * Taskbook"): "Tuesday 2 hours, Wednesday 1 hour, from 14:00"; "First working day, from 10:00"; "Every open day"; "" with nothing to say.
+ * Taskbook"): "Tuesday 02:00 hours, Wednesday 01:00 hour, from 14:00" (hh:mm, the app's time style); "First working day, from 10:00"; "Every open day"; "" with nothing to say.
  */
 export function placementText(activity: BusinessActivityValue, personId: string): string {
     const hours = number(activity.hours?.[personId]);
