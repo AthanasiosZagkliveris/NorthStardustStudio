@@ -74,12 +74,14 @@ The same two codes as a Digital product's, with the Physical product's own optio
 
 - **Control:** radio. **Options:** Something to read, watch or listen to; Files they use in their own work; Software or an app. **"i":** "Your activity code puts one first."
 - **Start:** from the activity code (`digitalFromCodes`; the plan, section 14): a publisher's code, Something to read; a stock library's, Files.
+- **Order** (the plan "Physical product: Function questions", section "Digital product and Service: the same check"): the activity code's first; then the Segment's (`digitalSegmentFirst`): its Profiles' goals (E1), each by its rating, Development to Something to read, watch or listen to, Revenue, Efficiency and Compliance to Software, Expression to Files; then, for a business Segment, Software and Files.
 
 ### O32. Which? (a Digital product, once O31 is chosen)
 
 - **Control:** radio. **Options by O31:** to read: A book or guide; A course or lessons; A newsletter or articles; Music or audio; Video or film. Files: Printables; Templates; Graphics or illustrations; Fonts; Presets or brushes; Patterns; Stock photos, video or sounds; 3D models. Software: Business & productivity; Finance & money; Marketing & sales; Design, photo, video & audio; Developer tools; Learning; Health & fitness; Games; Communication; Utilities. **"i":** "The closest one. The details go in the Notes."
 - **Start:** the activity code where it names one (SIC 58.11 a book; 58.14 a newsletter; 85.59 a course; 59.20 music; 59.11 video; 74.20 stock).
-- **Feeds:** O25's start (fonts a seat; stock credits; a course, newsletter or video access), the card's face and the Business Plan's "What it does".
+- **Order** under Software: children in the Segment put Learning and Games first; then the Profiles' goals: Revenue to Marketing & sales, Efficiency to Business & productivity, Compliance to Finance & money, Development to Learning, Enjoyment to Games, Expression to Design, photo, video & audio. The activity code's still come first.
+- **Feeds:** O25's start (fonts a seat; stock credits; a course, newsletter or video access), the card's face and the Business Plan's "What it does"; the Review's lines (Questions 10, section 10): A book or guide, or A newsletter or articles, the GB e-publications zero rate; Software, used online or downloaded from your own website, with children in the Segment, the children online line.
 
 ### O33. Where does it run? (a Digital product, once O31 is chosen)
 
@@ -89,8 +91,9 @@ The same two codes as a Digital product's, with the Physical product's own optio
 ### O34. What do they have at the end? (a Service)
 
 - **Control:** radio. **Options:** Work made for them; A task done for them; Advice or a plan; A skill they learn; An experience or treatment. **"i":** "What your customers have once it is done. Your activity code puts one first." and "A product and a service sold together: make one Offering for each."
+- **Order:** the activity code's first; then children in the Segment put A skill they learn first; then the Profiles' goals, each by its rating: Development to A skill they learn, Enjoyment to An experience or treatment, Resolution and Efficiency to A task done for them, Compliance and Revenue to Advice or a plan and Work made for them; then, for a business Segment, Advice or a plan, Work made for them and A task done for them.
 - **Start:** from the activity code (`serviceFromCodes`): a design or programming code, Work made for them; a cleaning code, A task done for them; and so on (the plan, section 14). A code that also says where it is given starts O29w.
-- **Feeds:** O25's options and order; a skill sold by the session or the course is a **class** (`offeringFormOf`), which suggests In Person › Workshop / Class, a Taster Session and the class booking sites (ClassBento, MyTutor).
+- **Feeds:** the Review's lines (Questions 10, section 10): Work made for them and Advice or a plan, professional indemnity (errors and omissions in the US); A skill they learn and An experience or treatment, public liability and, with children in the Segment, the working with children check. Also O25's options and order; a skill sold by the session or the course is a **class** (`offeringFormOf`), which suggests In Person › Workshop / Class, a Taster Session and the class booking sites (ClassBento, MyTutor).
 
 ### Sessions: participants, duration and sessions in the course
 

@@ -205,3 +205,25 @@ Built from the plan "Physical product: Function questions" (owner's go 2026-12-2
 - **The zero rate** (`<country>-zero-rate`): in Great Britain young children's clothing and shoes (VAT Notice 714) and printed books (VAT Notice 701/10); in Ireland certain clothing and shoes for children under 11 (Revenue). The app holds no VAT rate for each Offering: the line is read, it moves no figure.
 - **Product liability** (`product-liability`), for Toys, Baby items, Beauty, Electronics and Safety gear, and any product made for children: the maker or importer answers for harm a faulty product causes. Not said where an Insurances card, the organisation's or an Offering's, already names product liability in its name or description (Lumen & Loom's "Liability insurance": "Product and public liability").
 - Lumen (Throws: Home & living › Cushions, throws & bedding, not made for children) keeps the textiles and upholstered lines and drops the children's and protective ones; its Liability insurance card names product liability, so no insurance line. Quillfield has no Physical product: nothing changes.
+
+## 10. Digital products and Services: children, insurance and e-publications (built 2026-12-22)
+
+Built from the plan "Physical product: Function questions", section "Digital product and Service: the same check" (owner's go 2026-12-22 12:25 UTC, "Ok, go on"; its review R3, R5 and R6). Code: `src/framework/engine/legal/OfferingLines.ts`. Children in a Segment are read as for O36 (Questions 16): its user a baby, a child or a teenager, its buyer a parent, caregiver or family member, or its customers minors (13 to 17).
+
+- **Children online** (`<country>-children-online`), for a Digital product whose users are children, where you run the online service yourself: Software or an app, or used online, or downloaded from your own website. A download from a marketplace or shop platform runs on the platform's service, so nothing is said (R5).
+  - GB: the ICO's Children's code (Age appropriate design code) covers online services likely to be used by under-18s: privacy high by default, no nudging, location off.
+  - IE: the Data Protection Commission's Fundamentals for a Child-Oriented Approach to Data Processing, for services used by under-18s.
+  - US: COPPA, for an online service aimed at children under 13: a parent's verifiable consent before their details are collected. Not said where the customers are minors (13 to 17) alone.
+  - AU: the Children's Online Privacy Code, registered on 10 December 2026, applies from 10 December 2027 to online services likely to be used by under-18s.
+  - CA and NZ: no code of their own for children online found; nothing is said.
+- **Working with children** (`<country>-children-checks`), for a Service whose customers are children and whose end is A skill they learn or An experience or treatment.
+  - GB, by the nation the address gives (`holidayPlaceOfOrganisation`, Public Holidays): England and Wales, an enhanced DBS check with the children's barred list, since teaching, coaching or instructing under-18s on more than 3 days in 30, or overnight, is regulated activity; a self-employed person can apply. Scotland, PVG scheme membership, required for a regulated role with children since 1 April 2025 (Disclosure (Scotland) Act 2020, s. 73). Northern Ireland, an enhanced AccessNI check, which a self-employed person can get.
+  - IE: Garda vetting, through a registered organisation, before relevant work with children (National Vetting Bureau (Children and Vulnerable Persons) Act 2012).
+  - AU: the Working with Children Check of the state or territory where you work.
+  - US, CA and NZ: checks set by each state or by whoever hires you, none a self-employed founder must hold; nothing is said.
+- **E-publications** (`GB-e-publications`), for a Digital product › Something to read, watch or listen to › A book or guide, or A newsletter or articles: in GB e-books, e-newspapers and e-magazines carry 0% VAT since 1 May 2020. Read only, it moves no figure.
+- **Insurance** (`professional-indemnity`, `public-liability`), read against the Insurances cards, the organisation's and the Offerings' (R3):
+  - Professional indemnity, for a Service whose end is Work made for them or Advice or a plan: a client can claim for a mistake in the work or the advice. In the US its name is errors and omissions. Not said where an Insurances card names professional indemnity, professional liability or errors and omissions.
+  - Public liability, for a Service given At their home or site, or whose end is A skill they learn or An experience or treatment: a customer or a member of the public can claim for an injury or damage. Not said where an Insurances card names public liability (or general liability, in the US and Canada).
+- Lumen & Loom (Workshops: A skill they learn, adults) gets no children's line; its Liability insurance card names public liability, so no insurance line. Quillfield (Build: Work made for them; Audit: Advice or a plan) gets no line, as its Cyber insurance card names errors and omissions.
+

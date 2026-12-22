@@ -139,4 +139,55 @@ describe("the legal suggestions", () => {
         expect(as({ o31: ["toys"], o32: ["toys"] }, true).some(text => text.includes("Product liability: the maker or importer answers"))).toBe(true);
     });
 
+    // DIGITAL PRODUCTS AND SERVICES (Questions 10, section 10): children online, working with children, e-publications and insurance.
+    test("say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation", () => {
+        type Change = { age?: string; address?: string; throws?: Record<string, string[]>; workshops?: Record<string, string[]>; insurance?: string };
+        const rules = (change: Change) => {
+            let text = lumenText;
+            if (change.insurance !== undefined) {
+                text = text.replace("Product and public liability", change.insurance);
+            }
+            if (change.age) {
+                // (Positioning's audience takes in young people, so the Segment can hold minors.)
+                text = text.replace(/"audience": \[\s*"adult"/, "\"audience\": [\"young\", \"adult\"");
+            }
+            const saved = JSON.parse(text) as Saved;
+            const segment = (saved.systems["3"] as unknown as { responses: { value: { segments: { questions: Record<string, string[]>; offerings: { name: string; category: string; questions: Record<string, string[]> }[] }[] } }[] }).responses[0].value.segments[0];
+            if (change.age) {
+                segment.questions.age = [change.age];
+            }
+            const [throws, workshops] = segment.offerings;
+            if (change.throws) {
+                throws.category = "Digital product";
+                throws.questions = change.throws;
+            }
+            if (change.workshops) {
+                workshops.questions = { ...workshops.questions, ...change.workshops };
+            }
+            if (change.address) {
+                const identity = saved.systems["1"] as unknown as { responses: { value: { organisation?: { addressLine1: string } } }[] };
+                identity.responses.forEach(response => { if (response.value?.organisation) { response.value.organisation.addressLine1 = change.address as string; } });
+            }
+            const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
+                InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+            return reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2026-12-22T12:00:00") }).filter(item => item.group === "second-look").map(item => item.text);
+        };
+        const has = (lines: string[], start: string) => lines.some(text => text.includes(start));
+        // (Lumen as it is: adults, its Liability insurance card names public liability: no line.)
+        const lumen = rules({});
+        expect(["Children online", "Working with children", "Public liability", "Professional indemnity"].some(start => has(lumen, start))).toBe(false);
+        // (Minors: the Workshops teach children a skill: the DBS check in England, the PVG scheme in Scotland.)
+        expect(has(rules({ age: "minor" }), "enhanced DBS check with the children's barred list")).toBe(true);
+        expect(has(rules({ age: "minor", address: "1 High St\nEdinburgh\nEH1 1AA" }), "PVG scheme membership")).toBe(true);
+        // (A children's app of your own; a download from a marketplace runs on its service.)
+        expect(has(rules({ age: "minor", throws: { o31: ["software"], o32: ["learning"], o29: ["download"], o29s: ["appstore"] } }), "ICO's Children's code")).toBe(true);
+        expect(has(rules({ age: "minor", throws: { o31: ["files"], o32: ["printables"], o29: ["download"], o29s: ["marketplace"] } }), "ICO's Children's code")).toBe(false);
+        // (An e-book; advice and work with no professional cover; a skill with only product liability cover.)
+        expect(has(rules({ throws: { o31: ["read"], o32: ["book"] } }), "e-books, e-newspapers and e-magazines carry 0% VAT")).toBe(true);
+        expect(has(rules({ workshops: { o34: ["advice"] } }), "Professional indemnity: a client can claim")).toBe(true);
+        expect(has(rules({ insurance: "Product liability" }), "Public liability: a customer or member of the public")).toBe(true);
+        // (Quillfield's Cyber insurance card names errors and omissions: its Build and Audit get no line.)
+        expect(legal("Quillfield", new Date("2026-12-22T12:00:00")).some(item => /Errors and omissions|Professional indemnity|General liability/.test(item.text))).toBe(false);
+    });
+
 });

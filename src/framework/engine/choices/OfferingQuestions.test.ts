@@ -280,3 +280,22 @@ describe("a Physical product's kind, Which? and Is it made for children? (Questi
     });
 });
 
+describe("a Digital product's and a Service's order from the Segment (the plan, \"Digital product and Service: the same check\")", () => {
+    const ids = (options: readonly { id: string }[]) => options.map(option => option.id);
+    it("puts the kind, the software and the end the Profiles' goals weigh most first", () => {
+        const digital = { type: "Digital product", country: "GB", goalWeights: { "learn-something-new": 3, "win-customers-or-earn-more": 5 } };
+        expect(ids(offeringOptions("o31", digital))).toEqual(["software", "read", "files"]);
+        expect(ids(offeringOptions("o32", digital, { o31: ["software"] })).slice(0, 2)).toEqual(["marketing", "learning"]);
+        expect(ids(offeringOptions("o34", { type: "Service", country: "GB", goalWeights: { "enjoy-themselves": 4, "get-a-problem-fixed": 2 } })).slice(0, 2)).toEqual(["experience", "task"]);
+    });
+    it("puts Learning and Games, and A skill they learn, first for children; Software and Files, and Advice, Work and Task, for a business", () => {
+        expect(ids(offeringOptions("o32", { type: "Digital product", country: "GB", children: "child" }, { o31: ["software"] })).slice(0, 2)).toEqual(["learning", "games"]);
+        expect(ids(offeringOptions("o34", { type: "Service", country: "GB", children: "minor" }))[0]).toBe("skill");
+        expect(ids(offeringOptions("o31", { type: "Digital product", country: "GB", frame: "business" }))).toEqual(["software", "files", "read"]);
+        expect(ids(offeringOptions("o34", { type: "Service", country: "GB", frame: "business" })).slice(0, 3)).toEqual(["advice", "work", "task"]);
+    });
+    it("keeps the activity code's first", () => {
+        expect(ids(offeringOptions("o34", { type: "Service", country: "GB", activityCodes: ["85520"], frame: "business" }))[0]).toBe("skill");
+    });
+});
+

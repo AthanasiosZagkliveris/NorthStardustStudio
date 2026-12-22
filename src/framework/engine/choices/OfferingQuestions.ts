@@ -63,6 +63,8 @@ export interface OfferingContext {
      * teenager, or its buyer a parent, caregiver or family member ("child"); its customers minors, 13 to 17 ("minor").
      */
     children?: "baby" | "child" | "minor";
+    /** The Segment's Profiles' goals (E1), each by its rating (1 unrated): a Digital product's and a Service's options in their order (the plan, "Digital product and Service: the same check"). */
+    goalWeights?: Readonly<Record<string, number>>;
     /** The Segment's frame (its customers are people or businesses): the options a business takes first, and the law the "i" names. */
     frame?: "people" | "business" | "open";
     /** The Segment has an end user (its buyer is Proxy or Dual-Intent): the draft's goal and frustration are the end user's (Questions 13, 2.1; Questions 15, 1). */
@@ -512,18 +514,19 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
     switch (id) {
         case "o31": return isPhysical(context)
             ? putFirst(putFirst(PHYSICAL_KIND, physicalSegmentFirst(context).kinds), physicalCodes(context).first.map(entry => entry.split(":")[0]))
-            : putFirst(KIND, digitalCodes(context).first.map(entry => entry.split(":")[0]));
+            : putFirst(putFirst(KIND, digitalSegmentFirst(context).kinds), digitalCodes(context).first.map(entry => entry.split(":")[0]));
         case "o32": {
             const kind = first(answers, "o31");
             if (isPhysical(context)) {
                 const listed = putFirst(PHYSICAL_WHICH[kind] ?? [], physicalSegmentFirst(context).which);
                 return putFirst(listed, physicalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
             }
-            return putFirst(WHICH[kind] ?? [], digitalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
+            const ordered = kind === "software" ? putFirst(WHICH[kind] ?? [], digitalSegmentFirst(context).software) : WHICH[kind] ?? [];
+            return putFirst(ordered, digitalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
         }
         case "o36": return YES_NO;
         case "o33": return RUNS;
-        case "o34": return putFirst(END, serviceCodes(context).first.map(entry => entry.split(":")[0]));
+        case "o34": return putFirst(putFirst(END, serviceSegmentFirst(context)), serviceCodes(context).first.map(entry => entry.split(":")[0]));
         case "o4": return byWeight(COMPETITOR_VALUES, context.valueWeights);
         case "o8": return byWeight(WORRIES.filter(option => option.id !== SUPPORT_WORRY && (context.worries ?? []).includes(option.id)), context.worryWeights);
         case "o25": {
@@ -607,6 +610,39 @@ function physicalSegmentFirst(context: OfferingContext): { kinds: string[]; whic
         return { kinds: ["craft", "sport"], which: ["safety"] };
     }
     return { kinds: [], which: [] };
+}
+
+/*
+    A DIGITAL PRODUCT'S AND A SERVICE'S ORDER FROM THE SEGMENT (the plan "Physical product: Function questions", section "Digital product and Service: the same check"; owner's
+    go 2026-12-22 12:25 UTC): the Profiles' goals (E1), each by its rating, then children, then a business Segment. Order only: nothing is hidden or started.
+*/
+const GOAL_KIND: Readonly<Record<string, readonly string[]>> = {
+    "learn-something-new": ["read"], "win-customers-or-earn-more": ["software"], "save-time-money": ["software"], "meet-a-requirement": ["software"], "express-who-they-are": ["files"]
+};
+const GOAL_SOFTWARE: Readonly<Record<string, readonly string[]>> = {
+    "win-customers-or-earn-more": ["marketing"], "save-time-money": ["business"], "meet-a-requirement": ["finance"], "learn-something-new": ["learning"], "enjoy-themselves": ["games"],
+    "express-who-they-are": ["design"]
+};
+const GOAL_END: Readonly<Record<string, readonly string[]>> = {
+    "learn-something-new": ["skill"], "enjoy-themselves": ["experience"], "get-a-problem-fixed": ["task"], "save-time-money": ["task"], "meet-a-requirement": ["advice", "work"],
+    "win-customers-or-earn-more": ["advice", "work"]
+};
+/** The ids the Profiles' goals give, the goal weighed most first. */
+function byGoals(context: OfferingContext, table: Readonly<Record<string, readonly string[]>>): string[] {
+    const weights = context.goalWeights ?? {};
+    return Object.keys(weights).filter(goal => table[goal]).sort((a, b) => weights[b] - weights[a]).flatMap(goal => table[goal]);
+}
+const unique = (ids: readonly string[]) => [...new Set(ids)];
+
+function digitalSegmentFirst(context: OfferingContext): { kinds: string[]; software: string[] } {
+    return {
+        kinds: unique([...byGoals(context, GOAL_KIND), ...(isBusiness(context) ? ["software", "files"] : [])]),
+        software: unique([...(context.children ? ["learning", "games"] : []), ...byGoals(context, GOAL_SOFTWARE)])
+    };
+}
+
+function serviceSegmentFirst(context: OfferingContext): string[] {
+    return unique([...(context.children ? ["skill"] : []), ...byGoals(context, GOAL_END), ...(isBusiness(context) ? ["advice", "work", "task"] : [])]);
 }
 
 /** What the Segment's reach puts first in How is it sent? (owner, 2026-11-17). */
