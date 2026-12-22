@@ -3,7 +3,7 @@
 import { currencyMark } from "../financial/Currencies.ts";
 import { asVisionAmbitions, asVisionReach, visionChoicesSentence } from "../choices/VisionChoices.ts";
 import { ambassadorShown, asAmbassadorChoices, brandVoiceLine } from "../choices/AmbassadorChoices.ts";
-import { OFFERING_QUESTIONS, offeringAnswerLines } from "../choices/OfferingQuestions.ts";
+import { OFFERING_QUESTIONS, offeringAnswerLines, offeringOptions } from "../choices/OfferingQuestions.ts";
 import { workspacesOf, WORKSPACE_GROUP_ID, COST_FREQUENCY_COLUMN } from "../answers/AnswerUtils.ts";
 import { offeringRelationshipsFor } from "../JourneySuggestions.ts";
 import { activitiesLine, positioningDocumentTitle } from "../ActivityClassification.ts";
@@ -231,7 +231,9 @@ function marketBlocks(f: Foundation): ExportBlock[] {
 }
 
 /** The Function box's questions, as their lines are labelled: "What it does" prints the first one answered. */
-const FUNCTION_LABELS: readonly string[] = ["o32", "o31", "o34"].map(id => OFFERING_QUESTIONS.find(question => question.id === id)?.label ?? "");
+/** What the Offering is, as its tile says it: Which?, else What kind is it?, else What do they have at the end? (a kept answer too: the card works it out). */
+const whatItIs = (answers: Record<string, string[]>, context: Parameters<typeof offeringOptions>[1]) => (["o32", "o31", "o34"] as const)
+    .map(id => offeringOptions(id, context, answers).find(option => option.id === answers[id]?.[0])?.label ?? "").find(Boolean) ?? "";
 
 function offeringBlocks(f: Foundation): ExportBlock[] {
     return [
@@ -247,7 +249,7 @@ function offeringBlocks(f: Foundation): ExportBlock[] {
                     // What it does and its benefit: the Notes, else the answers (owner, 2026-11-07: the Notes are optional), the Function box's (Which?, What kind is it?,
                     // What do they have at the end?) and O4's values.
                     offering.name, offering.category,
-                    (offering.description.function ?? "").trim() || lines.find(line => FUNCTION_LABELS.includes(line.label))?.value || "",
+                    (offering.description.function ?? "").trim() || whatItIs(effectiveOfferingAnswers(offering, segment, identity), offeringContextOf(offering, segment, identity)),
                     (offering.description.benefit ?? "").trim() || lines.find(line => line.label === OFFERING_QUESTIONS.find(question => question.id === "o4")?.label)?.value || "",
                     priceText(stream, f.formatPrice), stream ? revenueModelLabel(stream) : ""
                 ];

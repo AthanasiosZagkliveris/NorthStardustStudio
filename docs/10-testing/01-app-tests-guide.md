@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,807 tests in 279 files.**
+**2,810 tests in 279 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,175 | 104 |
+| [Business rules](#business-rules-every-test) | 1,178 | 104 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,7 +2041,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-104 files, 1,175 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+104 files, 1,178 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 513 tests)
 
@@ -3119,7 +3119,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 177 tests)
+### src/framework/engine/choices/ (8 files, 180 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3180,7 +3180,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
 
-#### OfferingQuestions.test.ts (34)
+#### OfferingQuestions.test.ts (37)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
   - asks each Type its own questions, and O8 only when a Profile has worries (the Offering cards plan, 2026-12-22)
@@ -3228,6 +3228,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - puts the kind, the software and the end the Profiles' goals weigh most first
   - puts Learning and Games, and A skill they learn, first for children; Software and Files, and Advice, Work and Task, for a business
   - keeps the activity code's first
+- **a clear activity code narrows a Physical product (owner, 2026-12-22 14:23 UTC)** (3)
+  - keeps the one kind and Which? a soft furnishings code names, and asks the next question
+  - offers only the kinds the codes name, and every Which? where a code names the kind alone
+  - leaves every option where a goods code names nothing: an online shop, other manufacturing
 
 #### ProfileQuestions.test.ts (44)
 

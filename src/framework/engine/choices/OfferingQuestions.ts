@@ -76,6 +76,8 @@ export interface OfferingContext {
     area?: string;
     /** Where the Segment's customers mainly work (workenv): working at home puts your own local delivery first (owner, 2026-11-17). */
     workenv?: string;
+    /** The industry of a business Segment's customers (Box 2, industry): hands-on industries put Safety gear first. */
+    industry?: string;
     /** How the Segment's customers usually decide to buy (Box 4, path): out of habit puts a subscription first. */
     path?: string;
     /** How the Segment's customers are paid (Box 1, 7). */
@@ -452,6 +454,10 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
     const sale = first(answers, "o25");
     const sold = marketplaceTerms(context);
     switch (id) {
+        // (A clear activity code leaves one kind, or one Which?: kept, and the next question follows.)
+        case "o31": return isPhysical(context) && narrowedKinds(context).length === 1 ? narrowedKinds(context) : null;
+        case "o32": return isPhysical(context) && first(answers, "o31") !== "" && narrowedWhich(context, first(answers, "o31")).length === 1
+            ? narrowedWhich(context, first(answers, "o31")) : null;
         // (You resell another brand's product: it is in stock before the order.)
         case "o27": return isPhysical(context) && first(answers, "o26") === "resell" ? ["before"] : null;
         case "o28": {
@@ -513,12 +519,12 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
     const sale = first(answers, "o25");
     switch (id) {
         case "o31": return isPhysical(context)
-            ? putFirst(putFirst(PHYSICAL_KIND, physicalSegmentFirst(context).kinds), physicalCodes(context).first.map(entry => entry.split(":")[0]))
+            ? narrowTo(putFirst(putFirst(PHYSICAL_KIND, physicalSegmentFirst(context).kinds), physicalCodes(context).first.map(entry => entry.split(":")[0])), narrowedKinds(context))
             : putFirst(putFirst(KIND, digitalSegmentFirst(context).kinds), digitalCodes(context).first.map(entry => entry.split(":")[0]));
         case "o32": {
             const kind = first(answers, "o31");
             if (isPhysical(context)) {
-                const listed = putFirst(PHYSICAL_WHICH[kind] ?? [], physicalSegmentFirst(context).which);
+                const listed = narrowTo(putFirst(PHYSICAL_WHICH[kind] ?? [], physicalSegmentFirst(context).which), narrowedWhich(context, kind));
                 return putFirst(listed, physicalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
             }
             const ordered = kind === "software" ? putFirst(WHICH[kind] ?? [], digitalSegmentFirst(context).software) : WHICH[kind] ?? [];
@@ -599,6 +605,24 @@ const SEND_FIRST: Readonly<Record<string, readonly string[]>> = { "home:furnitur
  * What the Segment puts first in a Physical product's kind and Which? (the plan's section "From the Segment and Positioning"): children, Toys, games & baby (a baby,
  * Baby items); a business Segment working on site or on the road, Craft supplies and Sport & outdoor, with Safety gear.
  */
+/*
+    WHAT A CLEAR ACTIVITY CODE NARROWS A PHYSICAL PRODUCT TO (owner, 2026-12-22 14:23 UTC: "The activity is clear for soft furnishing, so should not be so many options. And
+    if there was only one left, then it should appear the next part"): where every goods code of the organisation names its kind, What kind is it? offers those kinds
+    alone, and Which? the ones the codes name for that kind; a goods code that names nothing (an online shop, other manufacturing) leaves every option. One option left
+    is an answer the card works out (offeringKept): kept, not shown, and the next question follows.
+*/
+function physicalNarrowed(context: OfferingContext): string[] {
+    const country = context.country ?? "";
+    const codes = codesOf(context);
+    const open = codes.some(code => roleFromCodes(country, [code]).first.length > 0 && physicalFromCodes(country, [code]).first.length === 0);
+    return open ? [] : physicalCodes(context).first;
+}
+const narrowedKinds = (context: OfferingContext) => [...new Set(physicalNarrowed(context).map(entry => entry.split(":")[0]))];
+const narrowedWhich = (context: OfferingContext, kind: string) => physicalNarrowed(context).filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]);
+const narrowTo = (options: readonly SegmentOption[], ids: readonly string[]) => ids.length === 0 ? [...options] : options.filter(option => ids.includes(option.id));
+
+const HANDS_ON = ["farming", "mining", "utilities", "manufacturing", "construction", "transport"];
+
 function physicalSegmentFirst(context: OfferingContext): { kinds: string[]; which: string[] } {
     if (context.children === "baby") {
         return { kinds: ["toys"], which: ["baby"] };
@@ -606,7 +630,8 @@ function physicalSegmentFirst(context: OfferingContext): { kinds: string[]; whic
     if (context.children === "child") {
         return { kinds: ["toys"], which: [] };
     }
-    if (isBusiness(context) && (context.workenv === "onsite" || context.workenv === "field")) {
+    // (A business Segment's people work on site or on the road in the hands-on industries; Where do they mainly work? is asked of people only.)
+    if (isBusiness(context) && HANDS_ON.includes(context.industry ?? "")) {
         return { kinds: ["craft", "sport"], which: ["safety"] };
     }
     return { kinds: [], which: [] };

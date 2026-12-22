@@ -111,7 +111,9 @@ describe("the legal suggestions", () => {
     });
     test("say the hallmark, the zero rate and product liability from the Offering's kind", () => {
         const as = (answers: Record<string, string[]>, uninsured = false, today = new Date("2026-12-22T12:00:00")) => {
-            const saved = JSON.parse(uninsured ? lumenText.replace("Product and public liability", "Public liability") : lumenText) as Saved;
+            // (Lumen's soft furnishings code would keep Home & living › Cushions, throws & bedding: Other manufacturing names no kind, so each answer stands.)
+            const text = lumenText.replace("\"code\": \"13921\"", "\"code\": \"32990\"");
+            const saved = JSON.parse(uninsured ? text.replace("Product and public liability", "Public liability") : text) as Saved;
             const walk = (value: unknown): void => {
                 if (Array.isArray(value)) {
                     value.forEach(walk);
