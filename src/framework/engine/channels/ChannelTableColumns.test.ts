@@ -9,7 +9,7 @@ describe("the Customer Channel table's fitted columns", () => {
         expect(journeyStageLabels()).toContain("Support & Follow Up");
         const names = channelPresetNames();
         expect(names).toContain("Booking / Registration Page");
-        expect(names).toContain("Third-party Fulfilment");
+        expect(names).toContain("Concession / Shop-in-shop");
         expect(names).toContain("Physical Delivery");
         expect(names).toContain("Other");
         for (const category of BUSINESS_CHANNEL_CATEGORIES) {

@@ -266,7 +266,6 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
             { label: "Courier", description: "A product delivered through a courier or parcel service." },
             { label: "Postal Service", description: "A product sent through a national or international postal service." },
             { label: "Local Delivery", description: "A product delivered within a local area." },
-            { label: "Third-party Fulfilment", description: "An outside provider, or your maker or supplier, stores, prepares and ships your products." },
             { label: "Pallet / Freight", description: "Larger orders sent on a pallet or by a freight service to a business's premises." }
         ],
         otherDescription: "Another physical delivery method."

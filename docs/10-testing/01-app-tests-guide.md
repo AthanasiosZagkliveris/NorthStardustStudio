@@ -2601,7 +2601,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - T3, Calgary presets on Etsy and her own store: both gain Delivery, no unnamed File Delivery
   - T5, Columbus Notion templates on Gumroad; a marketplace not named waits for the founder
 - **C3: the maker or supplier sends it** (1)
-  - T2, Limerick print-on-demand totes: Third-party Fulfilment, How is it sent? not asked
+  - T2, Limerick print-on-demand totes: no channel, as the maker makes, packs and sends it (owner, 2026-12-23 01:16 UTC+2)
 - **C4 and C5: the free trial** (2)
   - T4, a Perth meal-planning web app after a 14-day trial: Free Trial at Discover and Evaluation, the funnel's Tried it step
   - an app store subscription offers a free trial; a one-off app is kept at Before they get it
