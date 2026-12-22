@@ -2906,7 +2906,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,205 before, £11,570 with the costs at the opening)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,355; Quillfield has none) (the opening stock plan, C4)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,487; Quillfield has none) (the opening stock plan, C4)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3681,7 +3681,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 12 throws, £797.40 of materials and £557.26 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 12 throws, £797.40 of materials and £689.94 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
