@@ -10,8 +10,8 @@ import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQ
 import { PROFILE_QUESTIONS, profileRatings } from "./ProfileQuestions.ts";
 import type { BusinessCustomerSegmentValue, BusinessOfferingValue } from "../answers/AnswerBusinessFoundation.ts";
 import { businessSegmentFunctionalItems } from "../answers/AnswerBusinessFoundation.ts";
-import { digitalFromCodes, physicalFromCodes, physicalNarrowFromCode, roleFromCodes, serviceFromCodes } from "../legal/OfferingActivities.ts";
-import type { SafetyKind } from "../legal/ProductSafety.ts";
+import { digitalFromCodes, physicalFromCodes, physicalNarrowFromCode, roleFromCodes, serviceFromCodes, whatFromCodes } from "../legal/OfferingActivities.ts";
+import { SAFETY_KINDS, safetyLineText, type SafetyKind, type SafetyLine } from "../legal/ProductSafety.ts";
 
 export type OfferingAnswers = Record<string, string[]>;
 /*
@@ -23,7 +23,7 @@ export type OfferingAnswers = Record<string, string[]>;
 */
 export type OfferingQuestionId =
     "o4" | "o8" | "o15" | "o20" | "o21" | "o22"
-    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36";
+    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36" | "o37";
 
 interface OfferingQuestion {
     id: OfferingQuestionId;
@@ -82,6 +82,25 @@ export interface OfferingContext {
     path?: string;
     /** How the Segment's customers are paid (Box 1, 7). */
     workincome?: string;
+    /*
+        WHO BUYS, FROM POSITIONING AND THE SEGMENT (the proposal "What is it? after Which?", owner's go 2026-12-22 17:33 UTC): they order every Offering card's options,
+        and keep Is it made for children? where the table says so. Nothing is hidden by them.
+    */
+    /** The buyer's category of the Segment's own relationship (Positioning): direct, proxy or dual. */
+    buyer?: "direct" | "proxy" | "dual";
+    /** A business buyer's scales (solo, smb, mid, enterprise), Positioning's audience. */
+    scales?: readonly string[];
+    /** A consumer buyer's life stages (young, adult, senior), Positioning's audience. */
+    lifeStages?: readonly string[];
+    /** The end user's life stages (age:minor, age:young, age:adult, age:senior), Positioning's End User. */
+    userStages?: readonly string[];
+    /** The buyer and user relationships of the Segment's own kind ("rel:employer", "rel:parent"), Positioning's End User. */
+    relations?: readonly string[];
+    /** The Segment's customers' age (its Demographics, "minor" to "dependent") and its end user's (u-age, "baby" to "dependent"). */
+    segmentAge?: string;
+    userAge?: string;
+    /** The purposes the founder chose on Positioning, in their order: their options first on every card. */
+    purposes?: readonly string[];
     /** How much the Segment's Profiles weigh each value of B1 (its ticks, each by its rating, 1 where unrated): O4's order. */
     valueWeights?: Readonly<Record<string, number>>;
     /** And each worry of E3: O8's order. */
@@ -211,7 +230,7 @@ const PHYSICAL_KIND: readonly SegmentOption[] = [
 const PHYSICAL_WHICH: Readonly<Record<string, readonly SegmentOption[]>> = {
     clothing: [o("clothes", "Clothing"), o("shoes", "Shoes"), o("hats", "Hats, scarves & gloves"), o("bags", "Bags & accessories")],
     jewellery: [o("precious", "Silver, gold or platinum"), o("fashion", "Other metals, beads or resin")],
-    home: [o("furniture", "Furniture"), o("soft", "Cushions, throws & bedding"), o("tableware", "Kitchen & tableware"), o("candles", "Candles & home fragrance"),
+    home: [o("furniture", "Furniture"), o("soft", "Soft furnishings & bedding"), o("tableware", "Kitchen & tableware"), o("candles", "Candles & home fragrance"),
         o("lighting", "Lamps & lighting"), o("decor", "Decor & ornaments")],
     art: [o("original", "Original art"), o("prints", "Prints & posters"), o("cards", "Cards & stationery"), o("books", "Books & zines")],
     toys: [o("toys", "Toys & soft toys"), o("games", "Games & puzzles"), o("baby", "Baby items")],
@@ -234,18 +253,96 @@ const CHILDREN_ASKED: readonly string[] = ["clothing:clothes", "clothing:shoes",
 /** The product liability kinds: where a fault can hurt someone (Questions 10, section 9). */
 const LIABILITY: readonly SafetyKind[] = ["toys", "children", "cosmetics", "electrical", "protective"];
 
+/*
+    WHAT IS IT? (O37; the proposal "What is it? after Which?", owner's go 2026-12-22 17:33 UTC): a third question after Which?, only where the item changes a legal line
+    in the organisation's country. Items that follow the same rules share a group, so each question offers two or three. The regulators group by hazard: fire
+    (fillings, nightwear), cords and drawstrings (blinds, children's coats), tipping (tall storage), what touches food (ceramics), small parts (toys).
+*/
+const ALL_COUNTRIES = ["GB", "IE", "US", "CA", "AU", "NZ"];
+interface WhatOption extends SegmentOption {
+    /** Offered only in these countries (all where absent). */
+    countries?: readonly string[];
+    /** Offered only for a product made for children. */
+    forChildren?: true;
+}
+const w = (id: string, label: string, more: Omit<WhatOption, "id" | "label"> = {}): WhatOption => ({ id, label, ...more });
+const TOY_GROUPS: readonly WhatOption[] = [w("under3", "For under-3s"), w("over3", "For 3 and over"), w("collectors", "For collectors, 14 and over", { countries: ["GB", "IE"] })];
+const JEWELLERY_GROUPS: readonly WhatOption[] = [w("piercing", "Piercing jewellery"), w("other", "Other jewellery")];
+const WHAT: Readonly<Record<string, { countries: readonly string[]; options: readonly WhatOption[] }>> = {
+    "home:soft": { countries: ["GB", "US", "AU"], options: [w("cushions", "Cushions & pillows"), w("curtains", "Curtains & blinds"), w("bedding", "Throws, bedding, linen & towels")] },
+    "home:furniture": { countries: ["GB", "US", "AU"], options: [w("padded", "Padded seats, beds & mattresses"), w("storage", "Storage: chests, wardrobes, shelves"), w("tables", "Tables & other furniture")] },
+    "home:tableware": { countries: ["GB", "IE"], options: [w("ceramic", "Ceramic"), w("other", "Glass, wood or metal")] },
+    "home:lighting": { countries: ALL_COUNTRIES, options: [w("mains", "Plugs in or wired to the mains"), w("battery", "Battery, USB or solar")] },
+    "clothing:clothes": { countries: ALL_COUNTRIES, options: [w("nightwear", "Nightwear"), w("outerwear", "Coats, jackets & hoodies", { countries: ["US"], forChildren: true }), w("other", "Other clothes")] },
+    "jewellery:precious": { countries: ["GB", "IE"], options: JEWELLERY_GROUPS },
+    "jewellery:fashion": { countries: ["GB", "IE"], options: JEWELLERY_GROUPS },
+    "toys:toys": { countries: ALL_COUNTRIES, options: TOY_GROUPS },
+    "toys:games": { countries: ALL_COUNTRIES, options: TOY_GROUPS },
+    "toys:baby": { countries: ["GB", "CA", "AU", "NZ"], options: [w("sleep", "Sleep: cots, mattresses, sleeping bags"), w("carriers", "Carriers, slings & seats"), w("feeding", "Feeding & other")] },
+    "sport:fitness": { countries: ["GB", "US", "AU", "NZ"], options: [w("bicycles", "Bicycles"), w("other", "Other sports & fitness")] },
+    "sport:safety": { countries: ["GB", "IE"], options: [w("simple", "Simple: sunglasses, garden gloves"), w("protective", "Helmets, hi-vis, goggles")] }
+};
+
+/** The groups of What is it? offered for the Which? chosen, in the organisation's country; none where it changes no line there. */
+function whatGroups(context: OfferingContext, answers: OfferingAnswers): WhatOption[] {
+    const group = WHAT[first(answers, "o31") + ":" + first(answers, "o32")];
+    const country = context.country ?? "";
+    if (!isPhysical(context) || !group || !group.countries.includes(country)) {
+        return [];
+    }
+    return group.options.filter(option => (!option.countries || option.countries.includes(country)) && (!option.forChildren || first(answers, "o36") === "yes"));
+}
+
+/**
+ * THE LINES OF EACH GROUP (the proposal's table "What is it?: the groups and the law"): the safety kinds a group gives in place of its Which?'s, by country where
+ * they differ, and the lines of its own (ProductSafety.ts, SAFETY_LINES).
+ */
+const WHAT_SAFETY: Readonly<Record<string, { kinds: readonly SafetyKind[]; byCountry?: Readonly<Record<string, readonly SafetyKind[]>>; lines?: readonly SafetyLine[] }>> = {
+    "home:soft:cushions": { kinds: ["textiles", "furniture"] },
+    "home:soft:curtains": { kinds: ["textiles"], lines: ["blind-cords"] },
+    "home:soft:bedding": { kinds: ["textiles"] },
+    // (Australia's furniture standard is the toppling one: storage only.)
+    "home:furniture:padded": { kinds: ["furniture"], byCountry: { AU: [] } },
+    "home:furniture:storage": { kinds: [], byCountry: { AU: ["furniture"] }, lines: ["storage-tipping"] },
+    "home:furniture:tables": { kinds: [] },
+    "home:tableware:ceramic": { kinds: ["food-contact"] },
+    "home:tableware:other": { kinds: [], lines: ["food-other"] },
+    "home:lighting:mains": { kinds: ["electrical"] },
+    "home:lighting:battery": { kinds: [] },
+    "clothing:clothes:nightwear": { kinds: ["textiles"], lines: ["nightwear"] },
+    "clothing:clothes:outerwear": { kinds: ["textiles"], lines: ["drawstrings"] },
+    "clothing:clothes:other": { kinds: ["textiles"] },
+    "jewellery:precious:piercing": { kinds: ["jewellery"], lines: ["piercing"] },
+    "jewellery:fashion:piercing": { kinds: ["jewellery"], lines: ["piercing"] },
+    "toys:toys:collectors": { kinds: [] },
+    "toys:games:collectors": { kinds: [] },
+    // (Baby sleep: Australia's infant sleep standard and New Zealand's cots standard are the children's lines; Great Britain's and Canada's are lines of their own.)
+    "toys:baby:sleep": { kinds: ["children"], byCountry: { GB: [], CA: [] }, lines: ["baby-sleep", "cribs"] },
+    "toys:baby:carriers": { kinds: [] },
+    "toys:baby:feeding": { kinds: ["food-contact"] },
+    "sport:fitness:bicycles": { kinds: [], lines: ["bicycles"] },
+    "sport:fitness:other": { kinds: [] },
+    "sport:safety:simple": { kinds: [], lines: ["ppe-simple"] }
+};
+
 /**
  * A Physical product's safety kinds, from its answers as the card shows them, in the order of the ten kinds; `named` once its Which? is chosen. Soap in the United
- * States is under the CPSC's general rules, not a cosmetic's, unless it makes a skin claim (the FDA's "Is it soap?").
+ * States is under the CPSC's general rules, not a cosmetic's, unless it makes a skin claim (the FDA's "Is it soap?"). What is it? decides where it is asked; made for
+ * children adds the children's kind in the United States (every product for children 12 and under), and elsewhere only for nightwear, whose rules it holds.
  */
-export function physicalSafetyKinds(country: string, answers: OfferingAnswers): { kinds: SafetyKind[]; named: boolean; precious: boolean; liability: boolean } {
+export function physicalSafetyKinds(country: string, answers: OfferingAnswers): { kinds: SafetyKind[]; named: boolean; precious: boolean; liability: boolean; lines: SafetyLine[] } {
     const kind = first(answers, "o31");
     const which = first(answers, "o32");
     const key = kind + ":" + which;
-    const listed = [...(PHYSICAL_SAFETY[key] ?? PHYSICAL_SAFETY[kind] ?? []), ...(first(answers, "o36") === "yes" ? ["children" as const] : [])]
+    const what = first(answers, "o37");
+    const group = what ? WHAT_SAFETY[key + ":" + what] : undefined;
+    const own = group ? group.byCountry?.[country] ?? group.kinds : PHYSICAL_SAFETY[key] ?? PHYSICAL_SAFETY[kind] ?? [];
+    const childrenKind = first(answers, "o36") === "yes" && (country === "US" || kind !== "clothing" || what === "nightwear");
+    const listed = [...own, ...(childrenKind ? ["children" as const] : [])]
         .filter(entry => !(country === "US" && key === "beauty:soap" && entry === "cosmetics"));
-    const kinds = [...new Set(listed)];
-    return { kinds, named: which !== "" && PHYSICAL_WHICH[kind] !== undefined, precious: key === "jewellery:precious", liability: kinds.some(entry => LIABILITY.includes(entry)) };
+    const kinds = SAFETY_KINDS.filter(entry => listed.includes(entry));
+    const lines = (group?.lines ?? []).filter(line => safetyLineText(country, line) !== "");
+    return { kinds, named: which !== "" && PHYSICAL_WHICH[kind] !== undefined, precious: key === "jewellery:precious", liability: kinds.some(entry => LIABILITY.includes(entry)), lines };
 }
 
 const KIND: readonly SegmentOption[] = [o("read", "Something to read, watch or listen to"), o("files", "Files they use in their own work"), o("software", "Software or an app")];
@@ -303,6 +400,7 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     { id: "o32", label: "Which?", many: false, info: ["The closest one. The details go in the Notes."] },
     { id: "o33", label: "Where does it run?", many: true, info: ["Tick each place it works."] },
     { id: "o36", label: "Is it made for children?", many: false, info: [] },
+    { id: "o37", label: "What is it?", many: false, info: ["Items of one group follow the same safety rules. Your Review page names them.", "Your activity code puts one first."] },
     { id: "o34", label: "What do they have at the end?", many: false, info: ["What your customers have once it is done. Your activity code puts one first.",
         "A product and a service sold together: make one Offering for each."] },
     // Customer Benefit.
@@ -341,6 +439,32 @@ const CHILD_AGE: Readonly<Record<string, readonly string[]>> = {
     US: ["A children's product is made for children 12 or younger (the CPSC)."]
 };
 
+/**
+    THE LICENCE A DIGITAL PRODUCT GIVES (the proposal's table "B2C and B2B on every Offering card"): a personal, business, resale or client licence of one file is a
+    price of one Offering, a Price Option on its Revenue Stream; the "i" names the one this buyer takes.
+*/
+function digitalLicenceInfo(context: OfferingContext): string {
+    const relations = context.relations ?? [];
+    const licence = !isBusiness(context) ? "A personal and a business licence"
+        : relations.includes("rel:intermediary") ? "A licence to resell it"
+            : relations.includes("rel:serving") ? "A licence for each client they use it for"
+                : "A business licence";
+    return licence + " of one file " + (licence.startsWith("A personal") ? "are two prices" : "is a price") + " of one Offering: add " + (licence.startsWith("A personal") ? "them" : "it") + " as Price Options on its Revenue Stream.";
+}
+
+/** Goods made only for use at work, sold to a business for its own use (the proposal; GPSR 2005, regulation 2; Regulation (EU) 2023/988, article 2). */
+const WORK_ONLY: Readonly<Record<string, string>> = {
+    GB: "Goods made only for use at work are outside general product safety (General Product Safety Regulations 2005, regulation 2). The toy, electrical, protective equipment and food contact rules keep their own scope, and the furniture fire rules cover furniture for homes.",
+    IE: "Goods made only for use at work are outside general product safety (Regulation (EU) 2023/988, article 2). The toy, electrical, protective equipment and food contact rules keep their own scope."
+};
+
+/** How soon a public body pays, on invoice terms, for an Enterprise or Public Sector buyer (the proposal; each checked 2026-12-22). */
+const PUBLIC_PAYMENT: Readonly<Record<string, string>> = {
+    GB: "A public body pays a valid invoice within 30 days: the Procurement Act 2023 (section 73) writes it into every public contract.",
+    IE: "A public authority pays within 30 days of the invoice (European Communities (Late Payment in Commercial Transactions) Regulations 2012).",
+    US: "A federal agency pays within 30 days of a proper invoice, or owes interest (the Prompt Payment Act)."
+};
+
 /** What a question's "i" says for this Offering: the words above, with what the country's law and the options shown add. */
 export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): readonly string[] {
     const info = [...(OFFERING_QUESTIONS.find(question => question.id === id)?.info ?? [])];
@@ -349,7 +473,13 @@ export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, a
         info.push(...(CHILD_AGE[context.country ?? ""] ?? ["Made for children: its rules of safety are the children's."]));
     }
     if (id === "o25" && isDigital(context)) {
-        info.push("A personal and a business licence of one file are two prices of one Offering: add them as Price Options on its Revenue Stream.");
+        info.push(digitalLicenceInfo(context));
+    }
+    if (id === "o31" && isPhysical(context) && isBusiness(context) && (context.buyer === "direct" || context.buyer === "dual") && WORK_ONLY[context.country ?? ""]) {
+        info.push(WORK_ONLY[context.country ?? ""]);
+    }
+    if (id === "o34" && isBusiness(context) && (context.relations ?? []).includes("rel:serving")) {
+        info.push("Work made for them: your client gets the rights you give in the work, all of them or a licence to use it. Say which in the Notes.");
     }
     if (id === "o25" && isService(context)) {
         info.push("A pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription.");
@@ -366,6 +496,10 @@ export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, a
     if (id === "o30" && LATE_PAYMENT[context.country ?? ""] && offeringOptions("o30", context, answers).some(option => option.id === "invoice")) {
         info.push("On invoice terms: " + LATE_PAYMENT[context.country ?? ""]);
     }
+    if (id === "o30" && isBusiness(context) && (context.scales ?? []).includes("enterprise") && PUBLIC_PAYMENT[context.country ?? ""]
+        && offeringOptions("o30", context, answers).some(option => option.id === "invoice")) {
+        info.push(PUBLIC_PAYMENT[context.country ?? ""]);
+    }
     if (id === "o30" && isDigital(context)) {
         info.push("After a free trial: the Sales Forecast counts paying customers from the end of the trial.");
     }
@@ -380,7 +514,7 @@ export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, a
  * plan, section 5.7): a minimum order is a wholesale term, the notice to cancel is set in the shop and the law sets the cancelling rules.
  */
 export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQuestionId[]>> = {
-    function: ["o31", "o32", "o36", "o33", "o34"],
+    function: ["o31", "o32", "o36", "o37", "o33", "o34"],
     benefit: ["o8", "o4"],
     scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
     delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o30", "o15"]
@@ -419,6 +553,7 @@ export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, a
         case "o31": return isDigital(context) || isPhysical(context);
         case "o32": return (isDigital(context) || isPhysical(context)) && first(answers, "o31") !== "";
         case "o36": return isPhysical(context) && CHILDREN_ASKED.includes(first(answers, "o31") + ":" + first(answers, "o32"));
+        case "o37": return whatOffered(context, answers).length > 1;
         case "o33": return isDigital(context) && first(answers, "o31") === "software";
         case "o34": return isService(context);
         case "o8": return (context.worries ?? []).some(worry => worry !== SUPPORT_WORRY);
@@ -458,6 +593,17 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
         case "o31": return isPhysical(context) && narrowedKinds(context).length === 1 ? narrowedKinds(context) : null;
         case "o32": return isPhysical(context) && first(answers, "o31") !== "" && narrowedWhich(context, first(answers, "o31")).length === 1
             ? narrowedWhich(context, first(answers, "o31")) : null;
+        // (Who buys says whether it is made for children, where the table says so: childrenKept.)
+        case "o36": {
+            const asked = isPhysical(context) && CHILDREN_ASKED.includes(first(answers, "o31") + ":" + first(answers, "o32"));
+            const kept = asked ? childrenKept(context) : null;
+            return kept ? [kept] : null;
+        }
+        // (A clear activity code leaves one group: kept, and the next question follows.)
+        case "o37": {
+            const offered = whatOffered(context, answers);
+            return offered.length === 1 ? [offered[0].id] : null;
+        }
         // (You resell another brand's product: it is in stock before the order.)
         case "o27": return isPhysical(context) && first(answers, "o26") === "resell" ? ["before"] : null;
         case "o28": {
@@ -518,37 +664,42 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
 export function offeringOptions(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): readonly SegmentOption[] {
     const sale = first(answers, "o25");
     switch (id) {
+        // (In the order of the readers: the activity code, the purposes, the Segment's goals, then who buys (B2C and B2B); the code's first, as it names the trade.)
         case "o31": return isPhysical(context)
-            ? narrowTo(putFirst(putFirst(PHYSICAL_KIND, physicalSegmentFirst(context).kinds), physicalCodes(context).first.map(entry => entry.split(":")[0])), narrowedKinds(context))
-            : putFirst(putFirst(KIND, digitalSegmentFirst(context).kinds), digitalCodes(context).first.map(entry => entry.split(":")[0]));
+            ? narrowTo(putFirst(putFirst(putFirst(PHYSICAL_KIND, physicalSegmentFirst(context).kinds), purposeFirst(context, "kind")), physicalCodes(context).first.map(entry => entry.split(":")[0])), narrowedKinds(context))
+            : putFirst(putFirst(putFirst(KIND, digitalSegmentFirst(context).kinds), purposeFirst(context, "kind")), digitalCodes(context).first.map(entry => entry.split(":")[0]));
         case "o32": {
             const kind = first(answers, "o31");
             if (isPhysical(context)) {
-                const listed = narrowTo(putFirst(PHYSICAL_WHICH[kind] ?? [], physicalSegmentFirst(context).which), narrowedWhich(context, kind));
+                const listed = narrowTo(putFirst(putFirst(PHYSICAL_WHICH[kind] ?? [], physicalSegmentFirst(context).which), purposeFirst(context, "which", kind)), narrowedWhich(context, kind));
                 return putFirst(listed, physicalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
             }
-            const ordered = kind === "software" ? putFirst(WHICH[kind] ?? [], digitalSegmentFirst(context).software) : WHICH[kind] ?? [];
+            const ordered = putFirst(kind === "software" ? putFirst(WHICH[kind] ?? [], digitalSegmentFirst(context).software) : WHICH[kind] ?? [], purposeFirst(context, "which", kind));
             return putFirst(ordered, digitalCodes(context).first.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]));
         }
-        case "o36": return YES_NO;
+        // (A business that is no employer: Yes first for education and health, No first for the others.)
+        case "o36": return isBusiness(context) && ["education", "health"].includes(context.industry ?? "") ? YES_NO : isBusiness(context) ? putFirst(YES_NO, ["no"]) : YES_NO;
+        case "o37": return whatOffered(context, answers);
         case "o33": return RUNS;
-        case "o34": return putFirst(putFirst(END, serviceSegmentFirst(context)), serviceCodes(context).first.map(entry => entry.split(":")[0]));
+        case "o34": return putFirst(putFirst(putFirst(END, serviceSegmentFirst(context)), purposeFirst(context, "end")), serviceCodes(context).first.map(entry => entry.split(":")[0]));
         case "o4": return byWeight(COMPETITOR_VALUES, context.valueWeights);
         case "o8": return byWeight(WORRIES.filter(option => option.id !== SUPPORT_WORRY && (context.worries ?? []).includes(option.id)), context.worryWeights);
         case "o25": {
             const all = SALE[context.type] ?? [];
             if (isPhysical(context)) {
                 // (Craft supplies by the amount, a kit by the pack: Questions 16, O31 and O32.)
-                return putFirst(all, PHYSICAL_SALE_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? []);
+                return putFirst(putFirst(putFirst(all, buyerFirst(context, "o25")), purposeFirst(context, "sale")), PHYSICAL_SALE_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? []);
             }
             if (!isService(context)) {
                 // (A business Segment buys software by the seat first.)
-                return isDigital(context) && isBusiness(context) && first(answers, "o31") === "software" ? putFirst(all, ["seat"]) : all;
+                const byBuyer = putFirst(all, buyerFirst(context, "o25"));
+                return putFirst(isDigital(context) && isBusiness(context) && first(answers, "o31") === "software" ? putFirst(byBuyer, ["seat"]) : byBuyer, purposeFirst(context, "sale"));
             }
-            // (A Service's one sale follows its end result; a business Segment takes a retainer and a project first.)
+            // (A Service's one sale follows its end result; a business Segment takes a retainer and a project first, in the order its scale and relationship give.)
             const fit = SALE_BY_END[first(answers, "o34")];
             const listed = fit ? fit.map(entry => all.find(option => option.id === entry)!) : all;
-            return isBusiness(context) ? putFirst(listed, listed.filter(option => option.id === "retainer" || option.id === "project").map(option => option.id)) : listed;
+            const business = isBusiness(context) ? putFirst(listed, listed.filter(option => option.id === "retainer" || option.id === "project").map(option => option.id)) : listed;
+            return putFirst(putFirst(business, buyerFirst(context, "o25")), purposeFirst(context, "sale"));
         }
         case "o25m": return putFirst(MEASURES.map(measure => o(measure.id, measure.label + " (" + (context.country === "US" ? measure.us : measure.metric) + ")")),
             MEASURE_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? []);
@@ -564,7 +715,8 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
             return context.path === "habit" ? putFirst(buy, ["subscription"]) : buy;
         }
         // (Every year for a Digital product only, first for a business Segment.)
-        case "o28f": return isDigital(context) ? (isBusiness(context) ? putFirst(OFTEN, ["year"]) : OFTEN)
+        // (A larger business (Mid-Market, Enterprise or Public Sector, or no scale chosen) takes every year first; a solopreneur and a small business every month.)
+        case "o28f": return isDigital(context) ? (isBusiness(context) && !smallBusiness(context) ? putFirst(OFTEN, ["year"]) : OFTEN)
             : [...OFTEN.filter(option => option.id !== "year"), ...(isPhysical(context) ? [QUARTER] : [])];
         case "o29": {
             const all = GET[context.type] ?? [];
@@ -572,10 +724,10 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
             return fit ? all.filter(option => fit.includes(option.id)) : all;
         }
         case "o29d": return TO_WHERE.map(option => option.id === "address" && isBusiness(context) ? { ...option, label: "Their premises" } : option);
-        case "o20": return putFirst(SEND.filter(option => option.id !== "freight" || isBusiness(context)), SEND_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? SEND_FIRST[first(answers, "o31")] ?? []);
+        case "o20": return putFirst(putFirst(SEND.filter(option => option.id !== "freight" || isBusiness(context)), buyerFirst(context, "o20")), SEND_FIRST[first(answers, "o31") + ":" + first(answers, "o32")] ?? SEND_FIRST[first(answers, "o31")] ?? []);
         case "o29p": return PICKUP;
         case "o29s": return DOWNLOAD;
-        case "o29w": return putFirst(WHERE, serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]));
+        case "o29w": return putFirst(putFirst(WHERE, buyerFirst(context, "o29w")), serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]));
         case "o22": return MEET;
         case "o21": return FILES;
         case "o30": {
@@ -626,6 +778,9 @@ const narrowTo = (options: readonly SegmentOption[], ids: readonly string[]) => 
 
 const HANDS_ON = ["farming", "mining", "utilities", "manufacturing", "construction", "transport"];
 
+/** The industries of offices: furniture, storage and electronics first. */
+const OFFICES = ["professional", "software", "admin", "finance", "property", "government"];
+
 function physicalSegmentFirst(context: OfferingContext): { kinds: string[]; which: string[] } {
     if (context.children === "baby") {
         return { kinds: ["toys"], which: ["baby"] };
@@ -633,11 +788,192 @@ function physicalSegmentFirst(context: OfferingContext): { kinds: string[]; whic
     if (context.children === "child") {
         return { kinds: ["toys"], which: [] };
     }
-    // (A business Segment's people work on site or on the road in the hands-on industries; Where do they mainly work? is asked of people only.)
-    if (isBusiness(context) && HANDS_ON.includes(context.industry ?? "")) {
-        return { kinds: ["craft", "sport"], which: ["safety"] };
+    if (!isBusiness(context)) {
+        return { kinds: [], which: [] };
     }
-    return { kinds: [], which: [] };
+    // (WHO BUYS, A BUSINESS (the proposal's table "B2C and B2B on every Offering card"): an employer buys clothing and safety gear for its staff; an institution,
+    // like a school, toys and furniture; then its industry: hospitality home and tableware, education and health toys and furniture, offices furniture and
+    // electronics. A business Segment's people work on site or on the road in the hands-on industries; Where do they mainly work? is asked of people only.)
+    const relations = context.relations ?? [];
+    const industry = context.industry ?? "";
+    const kinds: string[] = [];
+    const which: string[] = [];
+    if (relations.includes("rel:employer")) {
+        kinds.push("clothing", "sport");
+        which.push("clothes", "safety");
+    }
+    if (relations.includes("rel:institution") && industry === "education") {
+        kinds.push("toys", "home");
+        which.push("furniture");
+    }
+    if (industry === "hospitality") {
+        kinds.push("home");
+        which.push("tableware", "soft");
+    } else if (industry === "education" || industry === "health") {
+        kinds.push("toys", "home");
+        which.push("furniture");
+    } else if (OFFICES.includes(industry)) {
+        kinds.push("home", "electronics");
+        which.push("furniture");
+    } else if (HANDS_ON.includes(industry)) {
+        kinds.push("craft", "sport");
+        which.push("safety");
+    }
+    return { kinds: unique(kinds), which: unique(which) };
+}
+
+/** A solopreneur or a small business (Startups & SMBs), as the only scales chosen. */
+const smallBusiness = (context: OfferingContext) => (context.scales ?? []).length > 0 && (context.scales ?? []).every(scale => scale === "solo" || scale === "smb");
+
+/**
+ * WHAT WHO BUYS PUTS FIRST (the proposal's table "B2C and B2B on every Offering card"): by the business buyer's scale, then its relationship to the user, each
+ * only ordering. A Segment of people keeps today's order.
+ */
+function buyerFirst(context: OfferingContext, id: "o25" | "o20" | "o29w"): string[] {
+    if (!isBusiness(context)) {
+        return [];
+    }
+    const scales = context.scales ?? [];
+    const relations = context.relations ?? [];
+    const only = (scale: string) => scales.length > 0 && scales.every(entry => entry === scale);
+    const large = scales.length > 0 && scales.every(entry => entry === "mid" || entry === "enterprise");
+    const out: string[] = [];
+    if (id === "o20") {
+        return only("solo") ? ["postal"] : large ? ["freight"] : [];
+    }
+    if (id === "o29w") {
+        // (A business that buys for its own use: at its site.)
+        return context.buyer === "direct" || context.buyer === "dual" ? ["theirs"] : [];
+    }
+    // (What is one sale?: the relationship first, then the scale.)
+    if (isPhysical(context)) {
+        if (relations.includes("rel:intermediary") || relations.includes("rel:sponsor")) {
+            out.push("pack");
+        }
+        if (only("solo")) {
+            out.push("item");
+        }
+        if (large) {
+            out.push("pack", "amount");
+        }
+    } else if (isDigital(context)) {
+        if (relations.includes("rel:employer")) {
+            out.push("seat");
+        }
+        if (relations.includes("rel:sponsor")) {
+            out.push("access");
+        }
+        out.push(...(only("solo") ? ["copy", "seat"] : scales.length > 0 ? ["seat"] : []));
+    } else if (isService(context)) {
+        if (relations.includes("rel:serving")) {
+            out.push("project");
+        }
+        if (relations.includes("rel:employer") || relations.includes("rel:institution")) {
+            out.push("session", "course");
+        }
+        if (relations.includes("rel:sponsor")) {
+            out.push("session");
+        }
+        out.push(...(only("solo") ? ["hours"] : only("mid") ? ["retainer", "project"] : scales.includes("enterprise") ? ["project", "retainer"] : []));
+    }
+    return unique(out);
+}
+
+/*
+    THE PURPOSES ON EVERY OFFERING CARD (the proposal's section "Purpose: on every Offering card"): the purposes the founder chose on Positioning put their options
+    first, in the purposes' order, after the activity code and before the Segment's goals. Order only.
+*/
+type PurposeAt = "kind" | "which" | "sale" | "end";
+const PURPOSE_FIRST: Readonly<Record<string, Readonly<Record<string, Partial<Record<PurposeAt, readonly string[]>>>>>> = {
+    "Physical product": {
+        learning: { kind: ["art", "craft"], which: ["art:books", "craft:kits"] },
+        health: { kind: ["beauty", "sport"] },
+        gifting: { kind: ["jewellery", "home", "art"], which: ["home:candles", "art:cards"], sale: ["pack"] },
+        entertainment: { kind: ["toys"] },
+        social: { kind: ["toys"], which: ["toys:games"] },
+        productivity: { kind: ["electronics"] },
+        creation: { kind: ["craft", "art"] },
+        everyday: { kind: ["home", "pets"] },
+        protection: { kind: ["sport"], which: ["sport:safety"] },
+        compliance: { kind: ["sport"], which: ["sport:safety"] }
+    },
+    "Digital product": {
+        learning: { kind: ["read"], which: ["software:learning"] },
+        health: { kind: ["software"], which: ["software:health"] },
+        gifting: { kind: ["files"], which: ["files:printables"], sale: ["copy"] },
+        entertainment: { which: ["software:games", "read:music", "read:video"] },
+        social: { which: ["software:communication", "read:newsletter"] },
+        productivity: { which: ["software:business", "files:templates"] },
+        growth: { which: ["software:marketing"] },
+        creation: { which: ["software:design", "files:fonts", "files:graphics", "files:presets"] },
+        everyday: { which: ["software:utilities"] },
+        protection: { which: ["software:utilities"] },
+        compliance: { which: ["software:finance", "files:templates"] },
+        access: { which: ["software:communication"] }
+    },
+    Service: {
+        learning: { end: ["skill"], sale: ["course"] },
+        health: { end: ["experience"], sale: ["session"] },
+        gifting: { end: ["experience"] },
+        entertainment: { end: ["experience"] },
+        social: { sale: ["session"] },
+        productivity: { end: ["task"] },
+        growth: { end: ["advice", "work"] },
+        creation: { end: ["skill", "work"] },
+        everyday: { end: ["task"] },
+        protection: { end: ["advice"] },
+        compliance: { end: ["advice"] },
+        access: { sale: ["session"] }
+    }
+};
+
+/** The options the chosen purposes put first, in the purposes' order; for Which?, those of the kind chosen. */
+function purposeFirst(context: OfferingContext, at: PurposeAt, kind = ""): string[] {
+    const table = PURPOSE_FIRST[context.type] ?? {};
+    const ids = (context.purposes ?? []).flatMap(purpose => table[purpose]?.[at] ?? []);
+    return unique(at === "which" ? ids.filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]) : ids);
+}
+
+/** What is it?'s groups as the card offers them: those of the country, the activity code's first, narrowed where the codes name only some. */
+function whatOffered(context: OfferingContext, answers: OfferingAnswers): SegmentOption[] {
+    const groups = whatGroups(context, answers);
+    if (groups.length === 0) {
+        return [];
+    }
+    const codes = whatFromCodes(context.country ?? "", codesOf(context), first(answers, "o31") + ":" + first(answers, "o32"));
+    const narrowed = narrowTo(groups, codes.narrow);
+    return putFirst((narrowed.length > 0 ? narrowed : groups).map(({ id, label }) => ({ id, label })), codes.first);
+}
+
+/**
+ * IS IT MADE FOR CHILDREN?, FROM WHO BUYS (the proposal's table "Is it made for children?: who the customer is"; owner, 2026-12-22 16:16 UTC: "The segment age
+ * defines the customer. And the positioning the buyer's category"): "yes" or "no" where it follows, null where it is asked.
+ */
+function childrenKept(context: OfferingContext): "yes" | "no" | null {
+    if (isBusiness(context)) {
+        // (An employer buys for its staff, who are adults; any other business may buy for children: a nursery, a shop.)
+        const relations = context.relations ?? [];
+        return relations.length > 0 && relations.every(relation => relation === "rel:employer") ? "no" : null;
+    }
+    if (context.buyer === "direct") {
+        if (context.segmentAge) {
+            return context.segmentAge === "minor" ? "yes" : "no";
+        }
+        const stages = context.lifeStages ?? [];
+        return stages.length > 0 && stages.every(stage => stage === "adult" || stage === "senior") ? "no" : null;
+    }
+    if (context.buyer === "proxy") {
+        if (context.userAge) {
+            return ["baby", "child", "teen"].includes(context.userAge) ? "yes" : "no";
+        }
+        const users = context.userStages ?? [];
+        if (users.length === 0) {
+            return null;
+        }
+        return users.every(stage => stage === "age:minor") ? "yes" : users.includes("age:minor") ? null : "no";
+    }
+    // (A Dual-Intent buyer buys for themselves and for others: asked.)
+    return null;
 }
 
 /*
@@ -665,12 +1001,16 @@ const unique = (ids: readonly string[]) => [...new Set(ids)];
 function digitalSegmentFirst(context: OfferingContext): { kinds: string[]; software: string[] } {
     return {
         kinds: unique([...byGoals(context, GOAL_KIND), ...(isBusiness(context) ? ["software", "files"] : [])]),
-        software: unique([...(context.children ? ["learning", "games"] : []), ...byGoals(context, GOAL_SOFTWARE)])
+        // (An institution, such as a school, takes learning software first.)
+        software: unique([...(context.children ? ["learning", "games"] : []), ...byGoals(context, GOAL_SOFTWARE), ...(isBusiness(context) && (context.relations ?? []).includes("rel:institution") ? ["learning"] : [])])
     };
 }
 
 function serviceSegmentFirst(context: OfferingContext): string[] {
-    return unique([...(context.children ? ["skill"] : []), ...byGoals(context, GOAL_END), ...(isBusiness(context) ? ["advice", "work", "task"] : [])]);
+    // (A business: work made for them first for a business serving its clients, a task done for them for a solopreneur, else advice, work and task.)
+    const relations = context.relations ?? [];
+    const business = !isBusiness(context) ? [] : [...(relations.includes("rel:serving") ? ["work"] : []), ...(smallBusiness(context) && (context.scales ?? []).every(scale => scale === "solo") ? ["task"] : []), "advice", "work", "task"];
+    return unique([...(context.children ? ["skill"] : []), ...byGoals(context, GOAL_END), ...business]);
 }
 
 /** What the Segment's reach puts first in How is it sent? (owner, 2026-11-17). */
@@ -790,6 +1130,8 @@ function offeringStart(id: OfferingQuestionId, context: OfferingContext, answers
         }
         // (Children in the Segment: minors are under 14 in GB and Ireland only.)
         case "o36": return context.children === "baby" || context.children === "child" || (context.children === "minor" && ["GB", "IE"].includes(context.country ?? "")) ? ["yes"] : ["no"];
+        // (A toy's age group from the end user's age: a baby, under 3; a child or a teenager, 3 and over.)
+        case "o37": return context.userAge === "baby" ? offered("under3") : ["child", "teen"].includes(context.userAge ?? "") ? offered("over3") : [];
         case "o34": return offered(serviceCodes(context).start?.split(":")[0]);
         case "o25": return isPhysical(context) ? [options[0]?.id ?? "item"] : isDigital(context) ? (first(answers, "o31") ? offered(digitalSaleStart(answers, context)) : []) : first(answers, "o34") ? offered(options[0]?.id) : [];
         case "o26": return offered(roleFromCodes(context.country ?? "", codesOf(context)).start);

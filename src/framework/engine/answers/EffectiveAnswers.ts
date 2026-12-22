@@ -141,7 +141,16 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
     const userAge = settled["u-age"]?.[0] ?? "";
     const parent = (context.relations ?? []).some(id => ["rel:parent", "rel:caregiver", "rel:family"].includes(id));
     const children = userAge === "baby" ? "baby" as const : ["child", "teen"].includes(userAge) || parent ? "child" as const : (settled.age ?? []).includes("minor") ? "minor" as const : undefined;
-    return { ...(children ? { children } : {}), reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", industry: settled.industry?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), goalWeights: weights("e1"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    // (WHO BUYS, from Positioning and the Segment (the proposal "What is it? after Which?", 2026-12-22): the buyer's category of the Segment's own relationship, the
+    // scale, the life stages, the relationships, the ages and the purposes: they order the card's options and keep Is it made for children? where they say.)
+    const models = context.frame === "people" ? ["b2c"] : ["b2b", "b2g", "g2b"];
+    const categories = (identity?.buyerCategory ?? []).filter(id => models.includes(id.split(":")[0])).map(id => id.split(":")[1]);
+    const buyer = categories.length === 1 && ["direct", "proxy", "dual"].includes(categories[0]) ? categories[0] as "direct" | "proxy" | "dual" : undefined;
+    const who = {
+        ...(buyer ? { buyer } : {}), scales: context.scales ?? [], lifeStages: context.lifeStages ?? [], userStages: context.userStages ?? [], relations: context.relations ?? [],
+        ...(settled.age?.[0] ? { segmentAge: settled.age[0] } : {}), ...(userAge ? { userAge } : {}), purposes: identity?.purpose ?? []
+    };
+    return { ...(children ? { children } : {}), ...who, reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", industry: settled.industry?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), goalWeights: weights("e1"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */

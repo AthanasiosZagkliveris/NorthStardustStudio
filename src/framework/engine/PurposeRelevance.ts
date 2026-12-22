@@ -28,15 +28,20 @@ const TABLES = {
         columns: ["rel:employer", "rel:intermediary", "rel:sponsor", "rel:otherbusiness", "rel:institution"],
         rows: ["PSSSP", "PS..P", "PS.SS", "S...S", null, "SS.SS", null, null, "PPPPS", "PPPSS", "PPPSP", "SPPSP"]
     },
-    /** The audience scale and the buyer's category of a business buyer (the owner's table of 2026-10-30): a solopreneur is direct or other (proxy or dual-intent); the larger scales are direct or dual-intent, or proxy. */
+    /**
+     * The audience scale and the buyer's category of a business buyer (the owner's table of 2026-10-30): a solopreneur is direct or other (proxy or dual-intent); the larger
+     * scales are direct, dual-intent or proxy. The owner's table holds Direct and Dual-Intent in one column; the Dual-Intent columns repeat it, but for Gifting &
+     * Appreciation, which Direct Buyers no longer take at any scale (owner, 2026-12-22 17:05 UTC: "It is not very common people sending or giving gifts to themselves";
+     * 17:31 UTC, "choose what works the best for the app": Research 5, decision 41).
+     */
     scale: {
-        columns: ["solo|direct", "solo|other", "smb|direct", "smb|proxy", "mid|direct", "mid|proxy", "enterprise|direct", "enterprise|proxy"],
-        rows: ["P.PSPSPP", "S.SPSPSP", ".PSPSPSP", "S.PSPSPS", "S.S.S.S.", "P.PSPSPS", "P.P.P.P.", "P.S.S.S.", "P.PPPPPP", "S.SPSPSP", "S.SPSPSP", "...S.P.P"]
+        columns: ["solo|direct", "solo|other", "smb|direct", "smb|proxy", "mid|direct", "mid|proxy", "enterprise|direct", "enterprise|proxy", "smb|dual", "mid|dual", "enterprise|dual"],
+        rows: ["P.PSPSPPPPP", "S.SPSPSPSSS", ".P.P.P.PSSS", "S.PSPSPSPPP", "S.S.S.S.SSS", "P.PSPSPSPPP", "P.P.P.P.PPP", "P.S.S.S.SSS", "P.PPPPPPPPP", "S.SPSPSPSSS", "S.SPSPSPSSS", "...S.P.P..."]
     },
     /** The same columns for the six differentiations (cost, convenience, compliance, premium, performance, ecosystem): the owner's table of 2026-10-30; Cost-driven for an Enterprise or Public Sector Direct / Dual buyer is possible, not blank (owner, 2026-11-08). Personal Service & Relationship, the seventh (2026-11-08), is possible for every column. */
     differentiationScale: {
-        columns: ["solo|direct", "solo|other", "smb|direct", "smb|proxy", "mid|direct", "mid|proxy", "enterprise|direct", "enterprise|proxy"],
-        rows: ["PSPSSSSS", "PPPPPSP.", "..SPSPPP", "S.S.P.P.", "P.PSPSPP", "S.SPPPPP", "SSSSSSSS"]
+        columns: ["solo|direct", "solo|other", "smb|direct", "smb|proxy", "mid|direct", "mid|proxy", "enterprise|direct", "enterprise|proxy", "smb|dual", "mid|dual", "enterprise|dual"],
+        rows: ["PSPSSSSSPSS", "PPPPPSP.PPP", "..SPSPPPSSP", "S.S.P.P.SPP", "P.PSPSPPPPP", "S.SPPPPPSPP", "SSSSSSSSSSS"]
     },
     /** The seven buyer and user relationships of a consumer buyer. */
     relationship: {
@@ -80,7 +85,7 @@ interface Use { table: Table; columns: string[]; about: string }
 /** The columns of the business tables: each audience scale chosen with each business buyer's category chosen. */
 function scaleColumns(context: PurposeContext): string[] {
     const business = context.categories.filter(id => id.startsWith("b2b:")).map(id => id.split(":")[1]);
-    return (context.businessScales ?? []).flatMap(scale => business.map(key => scale + "|" + (scale === "solo" ? (key === "direct" ? "direct" : "other") : (key === "proxy" ? "proxy" : "direct")))).filter(column => (TABLES.scale.columns as readonly string[]).includes(column));
+    return (context.businessScales ?? []).flatMap(scale => business.map(key => scale + "|" + (scale === "solo" ? (key === "direct" ? "direct" : "other") : (key === "proxy" ? "proxy" : key === "dual" ? "dual" : "direct")))).filter(column => (TABLES.scale.columns as readonly string[]).includes(column));
 }
 
 /** The relevance of each differentiation (2 primary, 1 possible, 0 none) for a business buyer's audience scale and category, by differentiation id; null until both are answered. */

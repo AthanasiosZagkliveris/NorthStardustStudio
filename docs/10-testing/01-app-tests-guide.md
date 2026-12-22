@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,813 tests in 279 files.**
+**2,826 tests in 280 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,181 | 104 |
+| [Business rules](#business-rules-every-test) | 1,194 | 105 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,7 +2041,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-104 files, 1,181 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+105 files, 1,194 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 513 tests)
 
@@ -3119,7 +3119,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 183 tests)
+### src/framework/engine/choices/ (9 files, 196 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3235,6 +3235,27 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - narrows only where the code holds those goods alone: a tent maker, a cleaning-products maker or a sink maker keeps every option
   - keeps the one Which? where a detailed code is clear: NZ blankets, UK household textiles, US curtains and linen
   - leaves both clothing Which? options a clothes shop sells, and every one a code naming the kind alone
+
+#### OfferingWhat.test.ts (13)
+
+- **What is it? (O37)** (4)
+  - is asked only where the group changes a line in the country
+  - offers For collectors in GB and Ireland only, and children's coats in the US for a product made for children
+  - narrows to the groups a code names, and keeps one left alone
+  - starts a toy's age group from the end user's age
+- **the lines of each group** (2)
+  - fixes the four wrong results of the whole Which?
+  - says the new lines where their country has them
+- **Is it made for children?, from who buys** (1)
+  - keeps it where Positioning and the Segment say
+- **B2C and B2B on every Offering card** (3)
+  - orders a Physical product's options by the scale, the relationship and the industry
+  - orders a Digital product's and a Service's
+  - says the given licence, the work-only rule and the public body's 30 days
+- **the purposes** (3)
+  - order every Offering card after the activity code
+  - come first from the activity code
+  - leave Gifting out for B2B Direct Buyers at every scale, and keep it possible for Dual-Intent
 
 #### ProfileQuestions.test.ts (44)
 
@@ -3810,7 +3831,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - ask employers' liability of a paid Staff card only, a contractor never, with HSE40's words for a limited company (GB11)
   - suggest the music licence where a Market / Pop-up channel holds public gatherings, with no question (GB18)
   - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
-  - follow each Physical product's kind once every one names it: Lumen's throws drop the children's and protective lines
+  - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
   - say the hallmark, the zero rate and product liability from the Offering's kind
   - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
 

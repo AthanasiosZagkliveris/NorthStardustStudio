@@ -185,7 +185,8 @@ const PHYSICAL_STARTS: readonly CodeStart[] = [
         answers: ["home:soft"] },
     { sic: ["1392"], anzsic: ["1333"], answers: ["home:soft"], orderOnly: true },
     { anzsic: ["4214"], answers: ["home:soft", "craft:yarn"], orderOnly: true },
-    { naics: ["337920", "449122"], anzsic: ["133335", "421140"], answers: ["home"] },
+    // (Blinds and window treatments are soft furnishings: Curtains & blinds, the third question; 2026-12-22.)
+    { naics: ["337920", "449122"], anzsic: ["133335", "421140"], answers: ["home:soft"] },
     { naics: ["449129"], anzsic: ["421120"], answers: ["home"], orderOnly: true },
     { sic: ["14"], naics: ["315"], answers: ["clothing:clothes"] },
     // (Workwear can be safety gear: 14.12, and New Zealand's work and protective clothing shops.)
@@ -311,5 +312,60 @@ export const physicalNarrowFromCode = (country: string, code: string): readonly 
     const row = codeRow(PHYSICAL_STARTS, familyOf(country), code);
     return row && !row.orderOnly ? row.answers : [];
 };
+/*
+    WHAT IS IT? FROM THE CODES (the proposal "What is it? after Which?", owner's go 2026-12-22 17:33 UTC): `kind:which:what`. A code that names only some of a
+    Which?'s groups narrows What is it? to them; an orderOnly row puts them first. A code with no row here leaves every group (UK 13.92/1 and 13.92/3: the official
+    notes don't split cushions from bedding). Each code was checked on its own list (src/data/classifications) on 2026-12-22.
+*/
+const WHAT_STARTS: readonly CodeStart[] = [
+    { naics: ["314120"], answers: ["home:soft:curtains", "home:soft:bedding"] },
+    { naics: ["337920", "449122"], anzsic: ["133335", "133345", "421140", "421410"], answers: ["home:soft:curtains"] },
+    { anzsic: ["133320", "133325", "133330", "421460"], answers: ["home:soft:bedding"] },
+    { anzsic: ["133365"], answers: ["home:soft:cushions"] },
+    { sic: ["31030"], naics: ["337121", "337910"], anzsic: ["2513"], answers: ["home:furniture:padded"] },
+    { naics: ["337122"], answers: ["home:furniture:storage", "home:furniture:tables"] },
+    { anzsic: ["135170"], answers: ["clothing:clothes:nightwear"] },
+    { sic: ["2341"], answers: ["home:tableware:ceramic"] },
+    { naics: ["327110"], answers: ["home:tableware:ceramic"], orderOnly: true }
+];
+
+/**
+ * What the codes say of a Physical product's What is it?, for its `kind:which`: the groups they put first, and those it narrows to (empty: every group stays). It
+ * narrows only where every goods code that names this Which? (or its kind) names its groups too.
+ */
+export function whatFromCodes(country: string, codes: readonly string[], key: string): { first: string[]; narrow: string[] } {
+    const family = familyOf(country);
+    const kind = key.split(":")[0];
+    const naming = codes.filter(code => physicalNarrowFromCode(country, code).some(answer => answer === key || answer === kind));
+    const rows = codes.map(code => codeRow(WHAT_STARTS, family, code));
+    const of = (row: CodeStart | null) => (row?.answers ?? []).filter(answer => answer.startsWith(key + ":")).map(answer => answer.split(":")[2]);
+    const first = [...new Set(rows.flatMap(of))];
+    const narrows = naming.length > 0 && naming.every(code => {
+        const row = codeRow(WHAT_STARTS, family, code);
+        return row !== null && !row.orderOnly && of(row).length > 0;
+    });
+    return { first, narrow: narrows ? [...new Set(naming.flatMap(code => of(codeRow(WHAT_STARTS, family, code))))] : [] };
+}
+
 /** A Service's end result the codes start, with Where? first as `end:theirs` or `end:yours`. */
 export const serviceFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(SERVICE_STARTS, country, codes);
+
+/*
+    THE PURPOSES A CODE POINTS TO (the proposal "What is it? after Which?", section "Purpose: from the activity code"; owner, 2026-12-22 16:16 UTC: "Is it possible to
+    tailor the purpose from the business code?"): they come first on Positioning, ahead of its tables' levels. The code never brings back a purpose the tables leave out.
+*/
+const PURPOSE_STARTS: readonly CodeStart[] = [
+    { sic: ["85"], naics: ["61"], anzsic: ["80", "81", "82"], answers: ["learning"] },
+    { sic: ["86", "87", "9604", "931"], naics: ["621", "622", "623", "71394"], anzsic: ["84", "85", "86", "911"], answers: ["health"] },
+    { sic: ["88"], naics: ["624"], anzsic: ["87"], answers: ["access"] },
+    { sic: ["90", "91"], naics: ["711", "712"], anzsic: ["89", "90"], answers: ["creation"] },
+    { sic: ["932"], naics: ["713"], anzsic: ["913"], answers: ["entertainment"] },
+    { sic: ["62", "63"], naics: ["5132", "518", "519", "5415"], anzsic: ["70"], answers: ["productivity", "growth"] },
+    { sic: ["69", "70"], naics: ["5411", "5412", "5416"], anzsic: ["693", "696"], answers: ["compliance", "growth"] },
+    { sic: ["80", "65"], naics: ["5616", "524"], anzsic: ["63", "7712"], answers: ["protection"] },
+    // (Making goods, not food: SIC 13 to 32, NAICS 313 to 339, ANZSIC 13 to 25; and the shops.)
+    { sic: [...range(13, 32), "47"], naics: ["313", "314", "315", "316", "321", "322", "323", "325", "326", "327", "33", "44", "45"], anzsic: [...range(13, 25), ...range(39, 43)], answers: ["everyday"] }
+];
+
+/** The purposes the organisation's codes point to, in the codes' order. */
+export const purposesFromCodes = (country: string, codes: readonly string[]): string[] => codeOrder(PURPOSE_STARTS, country, codes).first;

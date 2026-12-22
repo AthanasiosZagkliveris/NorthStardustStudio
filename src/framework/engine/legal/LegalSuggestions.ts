@@ -4,7 +4,7 @@ import { effectiveOfferingAnswers } from "../answers/EffectiveAnswers.ts";
 import { segmentIdentityOf, segmentIsBusiness } from "../SegmentContext.ts";
 import { usStateOf } from "./UsStates.ts";
 import { COMPANY_FORM, musicFromCode, personalDataFromCode, professionFromCode } from "./LegalFacts.ts";
-import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_SAID, SAFETY_SOURCES, safetyRoleText, safetyRule } from "./ProductSafety.ts";
+import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_LINES, SAFETY_SAID, SAFETY_SOURCES, safetyLineSource, safetyLineText, safetyRoleText, safetyRule } from "./ProductSafety.ts";
 import { organisationSafety } from "./OfferingSafety.ts";
 import { organisationOfferingFacts } from "./OfferingLines.ts";
 import { holidayPlaceOfOrganisation } from "./PublicHolidays.ts";
@@ -103,10 +103,14 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     // line of the duties the kind of code gives (the maker's, or the seller's with the importer's). A kind the founder has already added is not said again.
     // (From 2026-12-22 12:25 UTC, the Offerings lead once each Physical product names its kind: Questions 10, section 9.)
     const safety = organisationSafety(f);
-    if (safety.kinds.length > 0 || safety.open) {
+    if (safety.kinds.length > 0 || safety.open || safety.lines.length > 0) {
         const source = SAFETY_SOURCES[country as keyof typeof SAFETY_SOURCES];
         safety.kinds.filter(kind => !said(f, SAFETY_SAID[kind])).forEach(kind => {
             out.push({ rule: country + "-safety-" + kind, text: SAFETY_KIND_NAMES[kind] + ": " + safetyRule(country, kind), source });
+        });
+        // (The lines of a group the Offering's What is it? names: the proposal "What is it? after Which?", 2026-12-22.)
+        safety.lines.filter(line => !said(f, SAFETY_LINES[line].said)).forEach(line => {
+            out.push({ rule: country + "-safety-" + line, text: SAFETY_LINES[line].title + ": " + safetyLineText(country, line), source: safetyLineSource(country, line) || source });
         });
         if (safety.kinds.length === 0 && safety.open) {
             const names = SAFETY_KINDS.map(kind => SAFETY_KIND_NAMES[kind].toLowerCase());

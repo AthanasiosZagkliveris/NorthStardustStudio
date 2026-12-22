@@ -134,6 +134,108 @@ const RULES: Readonly<Record<SafetyKind, Readonly<Record<SafetyCountry, string>>
     }
 };
 
+/*
+    THE LINES OF A GROUP (the proposal "What is it? after Which?", owner's go 2026-12-22 17:33 UTC): rules that hold only for some items of a kind, said where an
+    Offering's What is it? names that group. Checked on the official pages on 22 December 2026.
+*/
+export type SafetyLine = "blind-cords" | "storage-tipping" | "food-other" | "nightwear" | "drawstrings" | "piercing" | "baby-sleep" | "cribs" | "bicycles" | "ppe-simple";
+
+export const SAFETY_LINES: Readonly<Record<SafetyLine, { said: RegExp; title: string; text: Partial<Record<SafetyCountry, string>>; source: Partial<Record<SafetyCountry, string>> }>> = {
+    "blind-cords": {
+        said: /blind|window covering/i,
+        title: "Window blinds and their cords",
+        text: {
+            US: "Stock window coverings are cordless or have short or inaccessible cords, and custom ones meet the operating cord standard (16 CFR 1260).",
+            AU: "Corded internal window coverings carry the warning labels and cord tag, and come with the cord safety devices fitted (the corded internal window coverings standard)."
+        },
+        source: {
+            US: "https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Approves-New-Federal-Safety-Standard-for-Custom-Window-Coverings-to-Prevent-Deaths-and-Serious-Injuries-from-Strangulation-Window-Covering-Cords-Now-Deemed-a-Substantial-Product-Hazard",
+            AU: "https://www.productsafety.gov.au/standards/blinds-curtains-and-window-fittings"
+        }
+    },
+    "storage-tipping": {
+        said: /STURDY|tip-over|clothing storage/i,
+        title: "Chests, wardrobes and other clothing storage",
+        text: { US: "Clothing storage units 27 inches or taller pass the stability tests and carry the tip-over warning label (the STURDY Act, 16 CFR 1261)." },
+        source: { US: "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Clothing-Storage-Units" }
+    },
+    "food-other": {
+        said: /food contact/i,
+        title: "Glass, wood or metal for food or drink",
+        text: {
+            GB: "Glass, wood and metal items meet the general food contact rule (Regulation (EC) 1935/2004): keep your supplier’s written evidence that the material is safe for food.",
+            IE: "Glass, wood and metal items meet the general food contact rule (Regulation (EC) 1935/2004): keep your supplier’s written evidence that the material is safe for food."
+        },
+        source: { GB: "https://www.food.gov.uk/business-guidance/food-contact-materials", IE: "https://eur-lex.europa.eu/eli/reg/2004/1935/oj" }
+    },
+    nightwear: {
+        said: /nightwear/i,
+        title: "Nightwear",
+        text: { GB: "Adult nightwear carries a label that says whether it meets the flammability test, and children’s nightwear meets BS 5722 (the Nightwear (Safety) Regulations 1985)." },
+        source: { GB: "https://www.legislation.gov.uk/uksi/1985/2043/contents" }
+    },
+    drawstrings: {
+        said: /drawstring/i,
+        title: "Children’s coats, jackets and hoodies",
+        text: { US: "Children’s upper outerwear in sizes 2T to 12 has no drawstrings at the hood or neck (16 CFR 1120)." },
+        source: { US: "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Drawstrings-in-Childrens-Upper-Outerwear" }
+    },
+    piercing: {
+        said: /nickel|piercing/i,
+        title: "Piercing jewellery",
+        text: {
+            GB: "Posts for pierced ears and other piercings release less than 0.2 µg/cm² of nickel a week; other jewellery that touches the skin less than 0.5 (REACH, entry 27).",
+            IE: "Posts for pierced ears and other piercings release less than 0.2 µg/cm² of nickel a week; other jewellery that touches the skin less than 0.5 (REACH, entry 27)."
+        },
+        source: { GB: "https://www.legislation.gov.uk/eur/2006/1907/annex/XVII", IE: "https://echa.europa.eu/substances-restricted-under-reach" }
+    },
+    "baby-sleep": {
+        said: /baby mattress|nursery/i,
+        title: "Baby mattresses and sleep items",
+        text: { GB: "Baby mattresses and nursery items left the furniture fire regulations on 30 October 2025 (SI 2025/531): they come under general product safety." },
+        source: { GB: "https://www.gov.uk/government/publications/furniture-and-furnishings-fire-safety-regulations" }
+    },
+    cribs: {
+        said: /crib|bassinet/i,
+        title: "Cribs, cradles and bassinets",
+        text: { CA: "Cribs, cradles and bassinets meet the Cribs, Cradles and Bassinets Regulations (SOR/2016-152): their build, labels and instructions." },
+        source: { CA: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2016-152/" }
+    },
+    bicycles: {
+        said: /bicycle/i,
+        title: "Bicycles",
+        text: {
+            GB: "Bicycles are sold with brakes, a bell and reflectors fitted, and assembled where sold ready to ride (the Pedal Bicycles (Safety) Regulations 2010).",
+            US: "Bicycles meet the CPSC bicycle requirements (16 CFR 1512): brakes, reflectors and tests.",
+            AU: "Bicycles meet the pedal bicycles mandatory standard: its tests, reflectors, bell and instructions.",
+            NZ: "Bicycles meet the Product Safety Standards (Pedal Bicycles) Regulations 2000."
+        },
+        source: {
+            GB: "https://www.legislation.gov.uk/uksi/2010/198/contents",
+            US: "https://www.ecfr.gov/current/title-16/chapter-II/subchapter-C/part-1512",
+            AU: "https://www.productsafety.gov.au/product-safety-laws/safety-standards-bans/mandatory-standards/bicycles",
+            NZ: "https://comcom.govt.nz/business/your-obligations-as-a-business/product-safety-standards/pedal-bicycles"
+        }
+    },
+    "ppe-simple": {
+        said: /protective|PPE/i,
+        title: "Simple protective equipment",
+        text: {
+            GB: "Simple protective items (category I, such as sunglasses and garden gloves) are self-declared: your own declaration of conformity and the UKCA or CE mark, with no approved body.",
+            IE: "Simple protective items (category I, such as sunglasses and garden gloves) are self-declared: your own EU declaration of conformity and the CE mark, with no notified body."
+        },
+        source: { GB: "https://www.gov.uk/government/publications/personal-protective-equipment-enforcement-regulations-2018/regulation-2016425-and-the-personal-protective-equipment-enforcement-regulations-2018-great-britain", IE: "https://www.ccpc.ie/information-for-businesses/selling-goods-and-services/product-safety/personal-protective-equipment-safety" }
+    }
+};
+
+/** A group's line in one country; empty where it has none there. */
+export function safetyLineText(country: string, line: SafetyLine): string {
+    return SAFETY_LINES[line].text[country as SafetyCountry] ?? "";
+}
+export function safetyLineSource(country: string, line: SafetyLine): string {
+    return SAFETY_LINES[line].source[country as SafetyCountry] ?? "";
+}
+
 /** The official page each country's lines point to. */
 export const SAFETY_SOURCES: Readonly<Record<SafetyCountry, string>> = {
     GB: "https://www.gov.uk/government/publications/general-product-safety-regulations-2005/general-product-safety-regulations-2005-great-britain",

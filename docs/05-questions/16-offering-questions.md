@@ -15,7 +15,7 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 
 | Box | Physical product | Digital product | Service |
 |---|---|---|---|
-| Function | O31, O32, O36 | O31, O32, O33 | O34 |
+| Function | O31, O32, O36, O37 | O31, O32, O33 | O34 |
 | Customer Benefit | Functional Needs Addressed, O8, O4 | the same | the same |
 | Content & Scope | O25 (O25m), O26 (O26m, O26a, O26s), O27 | O25 | O25, O35 |
 | Purchase & Delivery | O28 (O28f), O29 (O29d, O20, O29p), O30, O15 | O28 (O28f), O29 (O29s), O30 | O28 (O28f), O29 (O29w, O22, O21), O30, O15 |
@@ -52,7 +52,7 @@ The same two codes as a Digital product's, with the Physical product's own optio
 |---|---|---|---|
 | Clothing, shoes & bags | Clothing; Shoes; Hats, scarves & gloves; Bags & accessories | textiles (bags: none) | yes |
 | Jewellery | Silver, gold or platinum; Other metals, beads or resin | jewellery; precious metal also the hallmark line | yes |
-| Home & living | Furniture; Cushions, throws & bedding; Kitchen & tableware; Candles & home fragrance; Lamps & lighting; Decor & ornaments | furniture; textiles and furniture; food contact; chemicals; electrical; none | Furniture, Cushions, Decor |
+| Home & living | Furniture; Soft furnishings & bedding; Kitchen & tableware; Candles & home fragrance; Lamps & lighting; Decor & ornaments | furniture; textiles and furniture; food contact; chemicals; electrical; none | Furniture, Cushions, Decor |
 | Art, prints & paper | Original art; Prints & posters; Cards & stationery; Books & zines | none (books: the zero rate) | no |
 | Toys, games & baby | Toys & soft toys; Games & puzzles; Baby items | toys; toys; children | no (made for children) |
 | Beauty, bath & soap | Skin, hair & bath care; Soap; Make-up, nails & fragrance | cosmetics (soap in the US: none, the CPSC's general rules) | no |
@@ -61,8 +61,8 @@ The same two codes as a Digital product's, with the Physical product's own optio
 | Sport & outdoor | Sports & fitness; Camping & outdoor; Safety gear (helmets, hi-vis) | none; none; protective | Sports & fitness |
 | Pet supplies | Collars, leads & harnesses; Beds & bowls; Pet toys | none | no |
 
-- **Narrowed by a clear code** (owner, 2026-12-22 14:23 UTC: "The activity is clear for soft furnishing, so should not be so many options. And if there was only one left, then it should appear the next part"): where every goods code of the organisation (manufacturing, wholesale, retail) names its kind, What kind is it? offers those kinds alone, and Which? the ones the codes name for that kind (a code naming the kind alone, such as NAICS 339910, leaves all its Which? options). A goods code that names nothing (47.91 online shop, 32.99 other manufacturing) leaves every option. A code that holds other goods as well only orders (checked on each code's own list, 2026-12-22): 13.92 and ANZSIC 1333 (tents, sails, sacks, flags), 20.41 and NAICS 325611 (detergents), NAICS 327110 (sinks and toilets), 47.59 (any household article). The detailed codes narrow: UK 13921 and 13923, NAICS 314120, New Zealand's blanket, curtain, cushion and soft furnishing codes. A clothes shop (47.71, ANZSIC 1351) leaves Clothing and Hats, scarves & gloves; a footwear shop (47.72) Shoes and Bags; 23.41 Kitchen & tableware and Decor; a code naming the kind alone (NAICS 458110, 337920 blinds) every Which?. Every final code of the six lists under a row was read against what it narrows to (431 codes, 2026-12-22 15:4x UTC, his question "Did you check all the codes for each country that the app covers?"): workwear and work clothing shops add Safety gear; saddlery (15.12), instruments and medical equipment (26.51, 26.60, 334510), building joinery (337212, Canada's 337213), stage props, badges, medals, firearms, barbecues and lanolin only order; the UK's 47.72/1 and 47.72/2 split Shoes from Bags; Canada's six-digit clothing, sport and electronics shops follow the US ones. One option left is an answer the card works out (`offeringKept`, his rule of 2026-12-21 22:48 UTC+2): kept, not shown, and the next question follows. Lumen & Loom (13921 and 85520): Home & living › Cushions, throws & bedding kept; the card opens at Is it made for children?. The tile and the Business Plan's "What it does" still say it.
-- **Order and start:** the activity code (`physicalFromCodes`: SIC 13.92 Cushions, throws & bedding; 14 Clothing; 15.20 Shoes; 20.41 Soap; 20.42 Beauty; 23.41 Kitchen & tableware; 27.40 Lamps & lighting; 31 Furniture; 32.12 Jewellery › Silver, gold or platinum; 32.13 Jewellery › Other metals, beads or resin (NAICS 339910 and ANZSIC 2591 hold both: the kind alone); 32.30 Sport & outdoor; 32.40 Toys; 58.11 Books & zines; the shops' codes alike; NAICS and ANZSIC the same groups); children in the Segment put Toys, games & baby first (a baby, Baby items); a business Segment in a hands-on industry (its Industry: farming, mining, energy and waste, manufacturing, construction, transport; Where do they mainly work? is asked of people only, so it cannot tell) puts Craft supplies and Sport & outdoor first, and Safety gear (checked 2026-12-22 14:2x UTC).
+- **Narrowed by a clear code** (owner, 2026-12-22 14:23 UTC: "The activity is clear for soft furnishing, so should not be so many options. And if there was only one left, then it should appear the next part"): where every goods code of the organisation (manufacturing, wholesale, retail) names its kind, What kind is it? offers those kinds alone, and Which? the ones the codes name for that kind (a code naming the kind alone, such as NAICS 339910, leaves all its Which? options). A goods code that names nothing (47.91 online shop, 32.99 other manufacturing) leaves every option. A code that holds other goods as well only orders (checked on each code's own list, 2026-12-22): 13.92 and ANZSIC 1333 (tents, sails, sacks, flags), 20.41 and NAICS 325611 (detergents), NAICS 327110 (sinks and toilets), 47.59 (any household article). The detailed codes narrow: UK 13921 and 13923, NAICS 314120, New Zealand's blanket, curtain, cushion and soft furnishing codes. A clothes shop (47.71, ANZSIC 1351) leaves Clothing and Hats, scarves & gloves; a footwear shop (47.72) Shoes and Bags; 23.41 Kitchen & tableware and Decor; a code naming the kind alone (NAICS 458110, 337920 blinds) every Which?. Every final code of the six lists under a row was read against what it narrows to (431 codes, 2026-12-22 15:4x UTC, his question "Did you check all the codes for each country that the app covers?"): workwear and work clothing shops add Safety gear; saddlery (15.12), instruments and medical equipment (26.51, 26.60, 334510), building joinery (337212, Canada's 337213), stage props, badges, medals, firearms, barbecues and lanolin only order; the UK's 47.72/1 and 47.72/2 split Shoes from Bags; Canada's six-digit clothing, sport and electronics shops follow the US ones. One option left is an answer the card works out (`offeringKept`, his rule of 2026-12-21 22:48 UTC+2): kept, not shown, and the next question follows. Lumen & Loom (13921 and 85520): Home & living › Soft furnishings & bedding kept; Is it made for children? is kept as No (its customers are adults buying for themselves), so the card opens at What is it? (2026-12-22). The tile and the Business Plan's "What it does" still say it.
+- **Order and start:** the activity code (`physicalFromCodes`: SIC 13.92 Soft furnishings & bedding; 14 Clothing; 15.20 Shoes; 20.41 Soap; 20.42 Beauty; 23.41 Kitchen & tableware; 27.40 Lamps & lighting; 31 Furniture; 32.12 Jewellery › Silver, gold or platinum; 32.13 Jewellery › Other metals, beads or resin (NAICS 339910 and ANZSIC 2591 hold both: the kind alone); 32.30 Sport & outdoor; 32.40 Toys; 58.11 Books & zines; the shops' codes alike; NAICS and ANZSIC the same groups); children in the Segment put Toys, games & baby first (a baby, Baby items); a business Segment in a hands-on industry (its Industry: farming, mining, energy and waste, manufacturing, construction, transport; Where do they mainly work? is asked of people only, so it cannot tell) puts Craft supplies and Sport & outdoor first, and Safety gear (checked 2026-12-22 14:2x UTC).
 - **Feeds:** the card's face and the Business Plan's "What it does" (as a Digital product's); the safety lines, key dates, hallmark, zero rate and product liability lines (Questions 10, section 9); O25's start (Yarn and Paints An amount, Kits A pack); O25m's order (Yarn Length then Weight, Paints Volume); O27's start (Furniture After the order); O20's order (Furniture your own local delivery and a courier; Jewellery the post).
 
 ### O36. Is it made for children? (a Physical product, where its Which? leaves it open)
@@ -70,6 +70,80 @@ The same two codes as a Digital product's, with the Physical product's own optio
 - **Control:** radio. **Options:** Yes; No. **"i":** by country: GB and IE, a toy is made for children under 14; the US, a children's product for children 12 or younger.
 - **Start:** Yes where the Segment's user is a baby, a child or a teenager, or its buyer buys as a parent, caregiver or family member; where its customers are minors (13 to 17), Yes in GB and Ireland and No elsewhere; else No.
 - **Feeds:** the children's safety kind (Questions 10, section 9), the zero rate on children's clothing, the product liability line.
+
+### O36: kept from who buys (the proposal "What is it? after Which?", owner's go 2026-12-22 17:33 UTC)
+
+The Segment's age says how old the customer is; Positioning's buyer's category says whether that person uses it (owner, 2026-12-22 16:16 UTC). Where the table gives an answer, it is kept and not shown (`childrenKept`); elsewhere it is asked, with the start above.
+
+| Positioning | Is it made for children? |
+|---|---|
+| B2C, Direct Buyers | The Segment's age: adults, No, kept; Minors, Yes, kept. With no Segment age, the buyer's life stage: Workers or Seniors only, No, kept; Young people, asked. |
+| B2C, Proxy Buyers | The user's age: baby, child or teen, Yes, kept (and a toy's age group starts from it: O37); adults, No, kept. With no user's age, the end user's life stage: Minors only, Yes, kept; no Minors, No, kept; none, asked. |
+| B2C, Dual-Intent Buyers | Asked: they buy for themselves and for others. |
+| B2B, Employer | No, kept: staff are adults. |
+| B2B, any other | Asked, never kept (a nursery buys toys its children use, a shop buys children's coats to resell). Yes first for education and health industries, No first for the others. |
+
+- **Feeds** (changed): made for children adds the children's safety kind in the United States (every product for children 12 and under) and elsewhere only for nightwear, whose rules that kind holds (a child's T-shirt no longer gets the children's nightwear line).
+
+### O37. What is it? (a Physical product, where its Which? changes a legal line in the organisation's country)
+
+- **Control:** radio. **"i":** "Items of one group follow the same safety rules. Your Review page names them." "Your activity code puts one first."
+- **Asked when** the Which? has groups and the organisation's country is one where the group changes a line; one group left by the codes is kept, not shown. The other 17 Which? options ask nothing more: their items share one rule.
+
+| Which? | What is it? | Countries | What changes |
+|---|---|---|---|
+| Soft furnishings & bedding | Cushions & pillows / Curtains & blinds / Throws, bedding, linen & towels | GB, US, AU | GB: the furniture fire rules cover cushions and pillows, not bedclothes or curtains. US: stock blinds cordless or short-corded, custom ones 16 CFR 1260. AU: corded blinds standard. |
+| Furniture | Padded seats, beds & mattresses / Storage: chests, wardrobes, shelves / Tables & other furniture | GB, US, AU | GB: fire rules for padded furniture. US: upholstered and mattress fire standards; clothing storage 27 inches or taller, STURDY (16 CFR 1261). AU: toppling furniture standard for storage. |
+| Kitchen & tableware | Ceramic / Glass, wood or metal | GB, IE | Ceramic: lead and cadmium limits and a declaration. Glass, wood or metal: the general food contact rule (Regulation (EC) 1935/2004). |
+| Lamps & lighting | Plugs in or wired to the mains / Battery, USB or solar | every country | The electrical rules cover mains goods; battery lamps come under general safety. |
+| Clothing | Nightwear / Coats, jackets & hoodies (US, made for children) / Other clothes | every country | GB: a label on all nightwear, BS 5722 for children's. US: no hood or neck drawstrings on children's sizes 2T to 12 (16 CFR 1120). |
+| Silver, gold or platinum; Other metals, beads or resin | Piercing jewellery / Other jewellery | GB, IE | Nickel: 0.2 µg/cm² a week for piercing posts, 0.5 for other jewellery (REACH, entry 27). |
+| Toys & soft toys; Games & puzzles | For under-3s / For 3 and over / For collectors, 14 and over (GB, IE) | every country | Collectors' products marked 14 and over are outside the GB and EU toy rules. |
+| Baby items | Sleep: cots, mattresses, sleeping bags / Carriers, slings & seats / Feeding & other | GB, CA, AU, NZ | GB: baby mattresses and nursery items left the furniture fire rules on 30 October 2025 (SI 2025/531). CA: Cribs, Cradles and Bassinets Regulations (SOR/2016-152). AU: infant sleep standard; NZ: cots standard (the children's kind). Feeding: food contact. |
+| Sports & fitness | Bicycles / Other sports & fitness | GB, US, AU, NZ | GB: Pedal Bicycles (Safety) Regulations 2010. US: 16 CFR 1512. AU: the pedal bicycles mandatory standard. NZ: Product Safety Standards (Pedal Bicycles) Regulations 2000. |
+| Safety gear | Simple: sunglasses, garden gloves / Helmets, hi-vis, goggles | GB, IE | PPE category I is self-declared; category II needs an approved body. |
+
+- **Order, narrowing and start:** the codes (`whatFromCodes`, `WHAT_STARTS` in `OfferingActivities.ts`): NAICS 314120 Curtains & blinds and Throws, bedding, linen & towels; 337920 and 449122 Curtains & blinds; New Zealand's blanket and linen codes Throws, bedding, linen & towels, curtain and blind codes Curtains & blinds, Pillow or cushion Cushions & pillows; UK 31030, NAICS 337910 and 337121, ANZSIC 2513 Padded seats, beds & mattresses; NAICS 337122 Storage and Tables & other; New Zealand's sleepwear code Nightwear; UK 23.41 Ceramic; NAICS 327110 Ceramic first only. UK 13.92/1 and 13.92/3 keep all three (their official notes don't split cushions from bedding). A toy's age group starts from the end user's age (a baby, For under-3s; a child or teenager, For 3 and over).
+- **Feeds:** the safety kinds in place of the Which?'s, by country, and the lines of each group (`WHAT_SAFETY`, `SAFETY_LINES` in `ProductSafety.ts`; Questions 10, section 9).
+- **Lumen & Loom:** its throws answer Throws, bedding, linen & towels, so the GB furniture fire line leaves its Review page. No figure moves.
+
+### Who buys, on every Offering card (the proposal, 2026-12-22)
+
+Each Segment reads its own model, from Positioning and the Segment (`offeringContextOf`: `buyer`, `scales`, `lifeStages`, `userStages`, `relations`, `segmentAge`, `userAge`, `purposes`). Every row only orders options, in this order of readers: the activity code (it names the trade), the purposes, the Segment's goals (E1), then who buys. The first version has B2C and B2B only.
+
+| Positioning or Segment | Physical product | Digital product | Service |
+|---|---|---|---|
+| Solopreneurs & Freelancers | A single item; Postal service first | A copy to keep and A seat or user; every month first | A task done for them; Hours or days of work first |
+| Startups & SMBs | as before | A seat or user; every month first | A project and A retainer first |
+| Mid-Market | A pack, set or kit and An amount; A pallet or freight service first | A seat or user; every year first | A retainer, then A project |
+| Enterprise or Public Sector | as Mid-Market; on invoice terms the "i" says a public body pays within 30 days (GB Procurement Act 2023, section 73; IE Late Payment Regulations 2012; US Prompt Payment Act) | as Mid-Market; the same "i" | A project, then A retainer; the same "i" |
+| Direct Buyers (B2B) | the "i" of What kind is it? says goods made only for use at work are outside general product safety (GB GPSR 2005, regulation 2; IE Regulation (EU) 2023/988, article 2) | the one-sale "i" names a business licence | At their home or site first |
+| Employer | Clothing and Safety gear first; children No, kept | A seat or user first | A session or visit and A course first |
+| Professional intermediary | A pack, set or kit first | the one-sale "i" names a licence to resell | as before |
+| Business serving clients | as before | the one-sale "i" names a licence for each client | Work made for them and A project first; its "i" says the client gets the rights you give |
+| Institution or membership body | Toys, games & baby and Furniture first for education | Learning first | A session or visit and A course first |
+| Sponsor or funder | A pack, set or kit first | Access to it online first | A session or visit first |
+| Dual-Intent Buyers | as Direct Buyers | as Direct Buyers | as Direct Buyers |
+| Industry (B2B) | hospitality: Home & living, Kitchen & tableware, Soft furnishings first; education and health: Toys, games & baby and Furniture; offices (professional, software, admin, finance, property, government): Home & living, Electronics, Furniture; hands-on industries: Craft supplies, Sport & outdoor, Safety gear | as before | as before |
+
+### The purposes on every Offering card (the proposal, 2026-12-22)
+
+The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), after the activity code and before the Segment's goals:
+
+| Purpose | Physical product | Digital product | Service |
+|---|---|---|---|
+| Learning & Development | Art, prints & paper (books), Craft supplies (kits) | Something to read, watch or listen to; Learning software | A skill they learn; A course |
+| Health, Care & Wellbeing | Beauty, bath & soap; Sport & outdoor | Health & fitness software | An experience or treatment; A session or visit |
+| Gifting & Appreciation | A pack, set or kit; Jewellery, Home & living (candles), Art, prints & paper (cards) | Printables; A copy to keep | An experience or treatment |
+| Entertainment & Enjoyment | Toys, games & baby | Games; Music or audio; Video or film | An experience or treatment |
+| Social Connection & Belonging | Toys, games & baby (games) | Communication software; A newsletter or articles | A session or visit |
+| Productivity & Efficiency | Electronics | Business & productivity software; Templates | A task done for them |
+| Business Growth & Performance | none | Marketing & sales software | Advice or a plan; Work made for them |
+| Creation & Expression | Craft supplies; Art, prints & paper | Design software; Fonts, Graphics, Presets or brushes | A skill they learn; Work made for them |
+| Everyday Needs & Convenience | Home & living; Pet supplies | Utilities | A task done for them |
+| Protection & Risk Reduction | Safety gear | Utilities | Advice or a plan |
+| Compliance & Obligations | Safety gear | Finance & money software; Templates | Advice or a plan |
+| Access & Social Support | none | Communication software | A session or visit |
 
 ### O31. What kind is it? (a Digital product)
 
@@ -324,7 +398,7 @@ Codes are permanent: a retired code is never used again (Questions 6 lists them)
 - A change of O29 asks or drops its follow-ups and moves the suggested delivery channels.
 - A change of a Profile's E3 changes O8's options.
 - A change of the activity codes changes only the starts of O26, O31, O32, O34 and O29w, never an answer chosen.
-- A change of a Physical product's O31 changes O32's options and whether O36 is asked; a change of O32 or O36 changes the safety lines and key dates of the Review (Questions 10, section 9), and the starts of O25, O27 and the order of O25m and O20.
+- A change of a Physical product's O31 changes O32's options and whether O36 is asked; a change of O32 or O36 changes O37's groups (and whether it is asked); a change of O32, O36 or O37 changes the safety lines and key dates of the Review (Questions 10, section 9), and the starts of O25, O27 and the order of O25m and O20.
 - A change of the Organisation's country changes the "i" texts that name a law and the units of an amount.
 
 ### O19. What would your customers expect to pay? (proposed; asked in Revenue & Pricing)

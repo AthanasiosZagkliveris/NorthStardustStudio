@@ -7,7 +7,7 @@ import type { Foundation } from "../businessDocuments/reading.ts";
 import { effectiveOfferingAnswers } from "../answers/EffectiveAnswers.ts";
 import { segmentIdentityOf } from "../SegmentContext.ts";
 import { physicalSafetyKinds } from "../choices/OfferingQuestions.ts";
-import { SAFETY_KINDS, namedSafetyKinds, type SafetyKind } from "./ProductSafety.ts";
+import { SAFETY_KINDS, namedSafetyKinds, type SafetyKind, type SafetyLine } from "./ProductSafety.ts";
 
 interface OrganisationSafety {
     /** The kinds whose rules apply, in the order of the ten kinds where the Offerings lead. */
@@ -24,6 +24,8 @@ interface OrganisationSafety {
     /** Clothing or shoes made for children, and printed books: the zero rate line. */
     childrensClothing: boolean;
     books: boolean;
+    /** The lines of the groups the Offerings' What is it? names (blind cords, bicycles, cribs...), once each. */
+    lines: SafetyLine[];
 }
 
 /** What the organisation's codes and Physical products say about product safety. */
@@ -46,6 +48,7 @@ export function organisationSafety(f: Foundation): OrganisationSafety {
         precious: read.some(entry => entry.precious),
         liability: read.some(entry => entry.liability),
         childrensClothing: read.some(entry => (entry.answers.o31?.[0] ?? "") === "clothing" && ["clothes", "shoes", "hats"].includes(entry.answers.o32?.[0] ?? "") && entry.answers.o36?.[0] === "yes"),
-        books: which("art:books")
+        books: which("art:books"),
+        lines: [...new Set(read.flatMap(entry => entry.lines))]
     };
 }

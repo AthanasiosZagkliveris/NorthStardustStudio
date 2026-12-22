@@ -99,7 +99,7 @@ describe("the Value Proposition's draft and open items (Questions 15)", () => {
 describe("the Offering's boxes (the Offering cards plan, 2026-12-22)", () => {
     it("asks what it is in Function, O8 then O4 in Customer Benefit, what one sale is and who makes it in Content & Scope, and how they buy, get it and pay in Purchase & Delivery", () => {
         expect(OFFERING_BOX_QUESTIONS).toEqual({
-            function: ["o31", "o32", "o36", "o33", "o34"],
+            function: ["o31", "o32", "o36", "o37", "o33", "o34"],
             benefit: ["o8", "o4"],
             scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
             delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o30", "o15"]
@@ -243,7 +243,7 @@ describe("a Physical product's kind, Which? and Is it made for children? (Questi
     const physical = { type: "Physical product", country: "GB" };
     it("lists ten kinds and each kind's Which?, and asks O36 only where the Which? leaves it open", () => {
         expect(offeringOptions("o31", physical).map(option => option.id)).toEqual(["clothing", "jewellery", "home", "art", "toys", "beauty", "craft", "electronics", "sport", "pets"]);
-        expect(offeringOptions("o32", physical, { o31: ["home"] }).map(option => option.label)).toEqual(["Furniture", "Cushions, throws & bedding", "Kitchen & tableware",
+        expect(offeringOptions("o32", physical, { o31: ["home"] }).map(option => option.label)).toEqual(["Furniture", "Soft furnishings & bedding", "Kitchen & tableware",
             "Candles & home fragrance", "Lamps & lighting", "Decor & ornaments"]);
         expect(offeringAsks("o36", physical, { o31: ["home"], o32: ["soft"] })).toBe(true);
         expect(offeringAsks("o36", physical, { o31: ["toys"], o32: ["toys"] })).toBe(false);
@@ -276,10 +276,13 @@ describe("a Physical product's kind, Which? and Is it made for children? (Questi
     });
     it("gives each Which?'s safety kinds, the children's with O36, and soap in the US under the general rules", () => {
         expect(physicalSafetyKinds("GB", { o31: ["home"], o32: ["soft"], o36: ["no"] }).kinds).toEqual(["textiles", "furniture"]);
-        expect(physicalSafetyKinds("GB", { o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).kinds).toEqual(["textiles", "children"]);
+        // (Made for children adds the children's kind in the US, and elsewhere only for nightwear, whose rules it holds: the proposal "What is it? after Which?".)
+        expect(physicalSafetyKinds("GB", { o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).kinds).toEqual(["textiles"]);
+        expect(physicalSafetyKinds("GB", { o31: ["clothing"], o32: ["clothes"], o36: ["yes"], o37: ["nightwear"] }).kinds).toEqual(["children", "textiles"]);
+        expect(physicalSafetyKinds("US", { o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).kinds).toEqual(["children", "textiles"]);
         expect(physicalSafetyKinds("GB", { o31: ["beauty"], o32: ["soap"] }).kinds).toEqual(["cosmetics"]);
         expect(physicalSafetyKinds("US", { o31: ["beauty"], o32: ["soap"] }).kinds).toEqual([]);
-        expect(physicalSafetyKinds("GB", { o31: ["pets"], o32: ["collars"] })).toEqual({ kinds: [], named: true, precious: false, liability: false });
+        expect(physicalSafetyKinds("GB", { o31: ["pets"], o32: ["collars"] })).toEqual({ kinds: [], named: true, precious: false, liability: false, lines: [] });
         expect(physicalSafetyKinds("GB", { o31: ["toys"], o32: ["baby"] }).liability).toBe(true);
     });
 });
@@ -330,7 +333,7 @@ describe("a clear activity code narrows a Physical product (owner, 2026-12-22 14
         expect(offeringOptions("o31", { ...physical, country: "NZ", activityCodes: ["C133395"] })).toHaveLength(10);
         expect(offeringOptions("o31", { ...physical, activityCodes: ["20412"] })).toHaveLength(10);
         expect(offeringOptions("o31", { ...physical, country: "US", activityCodes: ["327110"] })).toHaveLength(10);
-        // (Still put first: 13.92 orders Home & living › Cushions, throws & bedding first.)
+        // (Still put first: 13.92 orders Home & living › Soft furnishings & bedding first.)
         expect(ids(offeringOptions("o31", { ...physical, activityCodes: ["13922"] }))[0]).toBe("home");
     });
     it("keeps the one Which? where a detailed code is clear: NZ blankets, UK household textiles, US curtains and linen", () => {

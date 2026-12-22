@@ -133,7 +133,7 @@ describe("a card's tile", () => {
     });
 
     it("says an Offering's Type, what it is (started from the activity code) and what one sale is (the Offering cards plan, 2026-12-22)", () => {
-        expect(offeringFaceLines(homes.offerings[0], homes, undefined)).toEqual(["Physical product", "Cushions, throws & bedding", "A single item"]);
+        expect(offeringFaceLines(homes.offerings[0], homes, undefined)).toEqual(["Physical product", "Soft furnishings & bedding", "A single item"]);
     });
 
     it("says a Competitor's Type, reach and size, leaving out what is not answered", () => {
