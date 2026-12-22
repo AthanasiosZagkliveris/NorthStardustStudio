@@ -129,7 +129,7 @@ function holdsTheWholePeriod(unit: Pick<BusinessResourceSlotValue, "machine"> & 
 }
 
 /** A Unit row as the card holds it: the first (the Unit), then the further rows; a linked helper's Hrs are the first row's. */
-export function productionRows(production: BusinessActivityProduction): { id: string; hours: string; linked: boolean; first: boolean }[] {
+function productionRows(production: BusinessActivityProduction): { id: string; hours: string; linked: boolean; first: boolean }[] {
     return [
         { id: production.unitId, hours: production.hours, linked: false, first: true },
         ...(production.more ?? []).map(row => ({ id: row.id, hours: row.linked ? production.hours : row.hours, linked: row.linked === true, first: false }))
