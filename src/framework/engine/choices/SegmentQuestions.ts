@@ -26,7 +26,7 @@ export interface SegmentOption {
 
 /** Each marketplace option's provider in the Channel Fee data (providerOffered). */
 const MARKETPLACE_PROVIDER: Readonly<Record<string, string>> = {
-    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork", treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack"
+    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork", treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack", apple: "Apple App Store", googleplay: "Google Play"
 };
 
 /**
@@ -38,11 +38,28 @@ const MARKETPLACE_COUNTRIES: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** The marketplaces each Offering form sells on (owner, 2026-11-17): a physical item, a digital file, a service. */
-const MARKETPLACES_OF_FORM: Readonly<Record<string, readonly string[]>> = {
+export const MARKETPLACES_OF_FORM: Readonly<Record<string, readonly string[]>> = {
     physical: ["etsy", "folksy", "noths", "amazon", "ebay"],
     digital: ["gumroad", "etsy", "bandcamp", "leanpub", "steam", "cgtrader", "vimeo", "substack"],
-    classes: ["classbento", "mytutor"], service: ["fiverr", "upwork", "treatwell", "airtasker", "madpaws", "mytutor"]
+    classes: ["classbento", "mytutor"], service: ["fiverr", "upwork", "treatwell", "airtasker", "madpaws", "mytutor"],
+    // (A phone or tablet app, segmentForms: the app stores; owner, 2026-12-22 22:27 UTC+2.)
+    app: ["apple", "googleplay"]
 };
+
+/**
+ * THE APP STORE THE HOUSEHOLD INCOME POINTS TO (owner, 2026-12-22 22:40 UTC+2: "Apple store requires someone to have an apple product that would mean, premium and
+ * expensive products, and probably high income to afford it. Android is in any device, more affortable to low or mid income"): 4 or 5, the Apple App Store;
+ * 1 or 2, Google Play; 3 or none, both (the two share the market about evenly: StatCounter, UK, November 2026, iOS 51.43%, Android 48.56%).
+ */
+export function appStoresByIncome(income: string | undefined): { made: readonly string[]; offered: readonly string[] } {
+    if (income === "4" || income === "5") {
+        return { made: ["apple"], offered: ["googleplay"] };
+    }
+    if (income === "1" || income === "2") {
+        return { made: ["googleplay"], offered: ["apple"] };
+    }
+    return { made: ["apple", "googleplay"], offered: [] };
+}
 
 /** Discover's two groups (owner, 2026-11-17): the online ways, then those in person, in print and on air; Other after them. */
 const DISCOVER_ONLINE: readonly string[] = ["communities", "creators", "media", "algorithmic", "search", "affiliates"];
@@ -509,12 +526,12 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "own", label: "Your own shop or studio" },
             { id: "shops", label: "Other shops or sellers" },
             { id: "markets", label: "Markets, fairs & events" },
-            { id: "marketplace", label: "On a marketplace, such as Etsy or Amazon" },
+            { id: "marketplace", label: "On a marketplace or app store, such as Etsy, Amazon or the App Store" },
             { id: "direct", label: "Directly from you (by phone, message, email or in person)" }
         ],
         info: [
             "Where most of their purchases happen. The devices they buy on are asked on each Profile.",
-            "A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay.",
+            "A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.",
             "Choose up to three."
         ]
     },
@@ -542,6 +559,8 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "cgtrader", label: "CGTrader" },
             { id: "vimeo", label: "Vimeo On Demand" },
             { id: "substack", label: "Substack" },
+            { id: "apple", label: "Apple App Store" },
+            { id: "googleplay", label: "Google Play" },
             { id: "other", label: "Other" }
         ],
         other: true,
@@ -947,8 +966,13 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // (FILTERED BY THE OFFERINGS' FORMS (O1; owner, 2026-11-17): a maker's marketplaces, a digital file's, a service's; Other always; every one while no form is known.)
             const fit = [...new Set((context.forms ?? []).flatMap(form => MARKETPLACES_OF_FORM[form] ?? []))];
             // (And those that sell in the Organisation's country: providerOffered; owner, 2026-11-17 07:16.)
-            return question.options.filter(option => keep(option, (fit.length === 0 || option.id === "other" || fit.includes(option.id)) && providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)
+            // (The app stores only for a phone or tablet app, also while another Offering has no Type yet; the one the household income points to first.)
+            const app = (id: string) => MARKETPLACES_OF_FORM.app.includes(id);
+            const offered = question.options.filter(option => keep(option, (fit.length === 0 ? !app(option.id) : option.id === "other" || fit.includes(option.id))
+                && providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)
                 && (!context.country || !MARKETPLACE_COUNTRIES[option.id] || MARKETPLACE_COUNTRIES[option.id].includes(context.country))));
+            const stores = appStoresByIncome((answers.income ?? [])[0]);
+            return [...offered.filter(option => stores.made.includes(option.id)), ...offered.filter(option => !stores.made.includes(option.id))];
         }
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)

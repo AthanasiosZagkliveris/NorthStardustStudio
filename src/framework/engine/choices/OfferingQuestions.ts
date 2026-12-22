@@ -374,7 +374,9 @@ const MARKETPLACE_TERMS: Readonly<Record<string, { subscribe: boolean; files: bo
     treatwell: { subscribe: false, files: false }, classbento: { subscribe: false, files: false }, airtasker: { subscribe: false, files: false },
     madpaws: { subscribe: false, files: false }, mytutor: { subscribe: false, files: false },
     bandcamp: { subscribe: true, files: true }, leanpub: { subscribe: false, files: true }, steam: { subscribe: false, files: true }, cgtrader: { subscribe: false, files: true },
-    vimeo: { subscribe: true, files: true }, substack: { subscribe: true, files: true }
+    vimeo: { subscribe: true, files: true }, substack: { subscribe: true, files: true },
+    // (The app stores (owner, 2026-12-22 22:16 UTC+2): apps bought once or on a subscription, downloaded from the store.)
+    apple: { subscribe: true, files: true }, googleplay: { subscribe: true, files: true }
 };
 
 /** The marketplaces the context names, each with what it offers; null where none is named or one is not listed (Other): then every option stays. */
@@ -621,9 +623,13 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
         case "o29": return isDigital(context) && sale === "access" ? ["online"] : null;
         case "o30": {
             const shown = offeringOptions("o30", context, answers);
-            const store = isDigital(context) && (answers.o29s ?? []).includes("appstore");
+            // (An app store subscription can start with a free trial, as the stores' introductory offers do (owner, 2026-12-22, C5): only a one-off app is kept,
+            // and the Segment's marketplaces keep it only where one is not an app store.)
+            const subscription = isDigital(context) && first(answers, "o28") === "subscription";
+            const store = isDigital(context) && (answers.o29s ?? []).includes("appstore") && !subscription;
+            const stores = (context.marketplaces ?? []).length > 0 && (context.marketplaces ?? []).every(id => id === "apple" || id === "googleplay");
             // (A marketplace or an app store takes the money at the order; a subscription and a retainer are paid at each renewal, before; a share after the sale.)
-            if (sold || store || (isPhysical(context) && first(answers, "o28") === "subscription") || (isService(context) && sale === "retainer")) {
+            if ((sold && !(stores && subscription)) || store || (isPhysical(context) && first(answers, "o28") === "subscription") || (isService(context) && sale === "retainer")) {
                 return ["before"];
             }
             if (isService(context) && sale === "share") {

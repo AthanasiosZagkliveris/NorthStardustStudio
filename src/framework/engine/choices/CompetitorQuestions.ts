@@ -192,13 +192,17 @@ const profileList = (id: string): readonly SegmentOption[] => (PROFILE_QUESTIONS
 export const COMPETITOR_SUBCHANNELS: Readonly<Record<string, readonly SegmentOption[]>> = {
     "social-media": profileList("c2"),
     community: profileList("c3"),
-    marketplace: [{ id: "etsy", label: "Etsy" }, { id: "amazon", label: "Amazon" }, { id: "ebay", label: "eBay" }, { id: "not-on-the-high-street", label: "Not On The High Street" }, { id: "upwork", label: "Upwork" }, { id: "fiverr", label: "Fiverr" }],
+    // (THE SEGMENT'S OWN MARKETPLACES (owner, 2026-12-22 22:43 UTC+2): the card offers those its filters leave, segmentMarketplaceOptions; every one is kept when saved.)
+    marketplace: (SEGMENT_QUESTIONS.find(question => question.id === "marketplaces")?.options ?? []).filter(option => option.id !== "other"),
     "in-person": profileList("c4"),
     // (EVERY CHANNEL A LIST OF ITS OWN (owner, 2026-11-18 02:31: "Online/live does not give an option drop-down list"): the others take Customer Engagement's
     // subchannels of their category, by the same names, so a competitor's channels read as the founder's own.)
     ...Object.fromEntries(["website", "email", "phone-messaging", "online-live", "retail-wholesale", "referral-affiliates", "advertising", "print-mail", "samples-trials"].map(id => [id,
         (BUSINESS_CHANNEL_CATEGORIES.find(category => category.id === id)?.channels ?? []).map(channel => ({ id: channel.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), label: channel.label }))]))
 };
+
+/** The K5 sub-channel ids that moved: the first marketplace list's Not On The High Street is the Segment's `noths` (2026-12-22). */
+const K5_SUB_MOVED: Readonly<Record<string, string>> = { "marketplace:not-on-the-high-street": "marketplace:noths" };
 
 /** Which Profile question each sub-channel list compares with. */
 const SUBCHANNEL_PROFILE: Readonly<Record<string, string>> = { "social-media": "c2", community: "c3", "in-person": "c4" };
@@ -540,6 +544,8 @@ export function competitorReviewStarts(answers: CompetitorAnswers): string[] {
     }
     return [
         ...((answers.k5 ?? []).includes("marketplace") ? ["marketplace"] : []),
+        // (An app store subchannel ticks the App store row, 2026-12-22.)
+        ...((answers["k5-sub"] ?? []).some(entry => entry === "marketplace:apple" || entry === "marketplace:googleplay") ? ["app-store"] : []),
         ...((answers["k5-sub"] ?? []).includes("social-media:facebook") ? ["facebook"] : [])
     ];
 }
@@ -705,7 +711,8 @@ export function competitorSettle(answers: CompetitorAnswers, type: string): Comp
         }
         // K5's sub-channels: kept while their channel is ticked.
         if (id === "k5") {
-            const subs = (answers["k5-sub"] ?? []).filter((entry, at, all) => {
+            // (A saved Not On The High Street of the first list takes the Segment's id, 2026-12-22.)
+            const subs = (answers["k5-sub"] ?? []).map(entry => K5_SUB_MOVED[entry] ?? entry).filter((entry, at, all) => {
                 const [channel, sub] = entry.split(":");
                 return all.indexOf(entry) === at && (settled.k5 ?? []).includes(channel) && (COMPETITOR_SUBCHANNELS[channel] ?? []).some(option => option.id === sub);
             });

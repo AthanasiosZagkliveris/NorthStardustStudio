@@ -112,7 +112,7 @@ export const DEFAULT_USEFUL_LIFE: Record<string, string> = {
 };
 
 /** The version of the app's fee data (ChannelFeeData.ts): raised when rows are added or their figures change, so a saved table is given them once. */
-const CHANNEL_FEE_DATA_VERSION = 5;
+const CHANNEL_FEE_DATA_VERSION = 6;
 
 /**
  * THE FIGURES VERSION 3 GAVE THE ROWS VERSION 4 CHANGES (each marketplace checked again, owner 2026-12-14 10:27 UTC+2): a saved row that still holds them
@@ -251,11 +251,15 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
     // (FROM VERSION 3 (owner, 2026-12-14 10:27 UTC+2): each row the founder left as version 3 gave it takes version 4's figures, note and status.)
     if (version === 3) {
         const data = exampleChannelFees();
-        return withNewRows(rows.map(row => untouchedVersion3(row) ? data.find(datum => datum.id === row.id) ?? row : row));
+        return withNewRows(rows.map(row => untouchedVersion3(row) ? data.find(datum => datum.id === row.id) ?? row : row), [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6]);
     }
     // (FROM VERSION 4 (the Offering cards plan, 2026-12-22): the booking sites' and digital platforms' rows are added once; every saved row stays as it is.)
     if (version === 4) {
-        return withNewRows(rows);
+        return withNewRows(rows, [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6]);
+    }
+    // (FROM VERSION 5 (2026-12-22 22:43 UTC+2): the app stores' rows are added once.)
+    if (version === 5) {
+        return withNewRows(rows, NEW_IN_VERSION_6);
     }
     const held = new Set(rows.map(row => row.channel.trim().toLowerCase() + "|" + row.country));
     return [...rows, ...exampleChannelFees().filter(row => !held.has(row.channel.trim().toLowerCase() + "|" + row.country))];
@@ -264,10 +268,13 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
 /** The providers new in version 5 (the Offering cards plan, 2026-12-22): the booking sites and digital platforms. */
 const NEW_IN_VERSION_5 = ["Treatwell", "ClassBento", "Airtasker", "Mad Paws", "MyTutor", "Bandcamp", "Leanpub", "Steam", "CGTrader", "Vimeo On Demand", "Substack"];
 
-/** A saved table with each row of a provider new in version 5 that it lacks (by name and country) added at its end; a row the founder removed stays removed. */
-function withNewRows(rows: ChannelFeeRow[]): ChannelFeeRow[] {
+/** The providers new in version 6 (owner, 2026-12-22 22:16 UTC+2): the app stores. */
+const NEW_IN_VERSION_6 = ["Apple App Store", "Google Play"];
+
+/** A saved table with each row of the new providers that it lacks (by name and country) added at its end; a row the founder removed stays removed. */
+function withNewRows(rows: ChannelFeeRow[], names: readonly string[]): ChannelFeeRow[] {
     const held = new Set(rows.map(row => row.channel.trim().toLowerCase() + "|" + row.country));
-    return [...rows, ...exampleChannelFees().filter(row => NEW_IN_VERSION_5.some(name => row.channel === name) && !held.has(row.channel.trim().toLowerCase() + "|" + row.country))];
+    return [...rows, ...exampleChannelFees().filter(row => names.includes(row.channel) && !held.has(row.channel.trim().toLowerCase() + "|" + row.country))];
 }
 
 /** A figure as typed: digits and at most one point; anything else is dropped. */

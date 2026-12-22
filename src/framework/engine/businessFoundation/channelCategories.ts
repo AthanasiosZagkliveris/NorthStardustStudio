@@ -144,7 +144,10 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
             { label: "Steam", description: "A store for PC games and software." },
             { label: "CGTrader", description: "A marketplace for 3D models." },
             { label: "Vimeo On Demand", description: "A platform for selling or renting films and video series." },
-            { label: "Substack", description: "A platform for paid newsletters and subscriptions." }
+            { label: "Substack", description: "A platform for paid newsletters and subscriptions." },
+            // (The app stores (owner, 2026-12-22 22:16 UTC+2): where a phone or tablet app is found, bought and downloaded.)
+            { label: "Apple App Store", description: "Apple's store for iPhone and iPad apps." },
+            { label: "Google Play", description: "Google's store for Android apps." }
         ],
         otherDescription: "Another marketplace."
     },
@@ -263,7 +266,7 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
             { label: "Courier", description: "A product delivered through a courier or parcel service." },
             { label: "Postal Service", description: "A product sent through a national or international postal service." },
             { label: "Local Delivery", description: "A product delivered within a local area." },
-            { label: "Third-party Fulfilment", description: "An outside provider stores, prepares and ships your products." },
+            { label: "Third-party Fulfilment", description: "An outside provider, or your maker or supplier, stores, prepares and ships your products." },
             { label: "Pallet / Freight", description: "Larger orders sent on a pallet or by a freight service to a business's premises." }
         ],
         otherDescription: "Another physical delivery method."

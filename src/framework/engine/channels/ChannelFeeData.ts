@@ -252,6 +252,10 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => notChecked("Steam", country)),
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => notChecked("CGTrader", country)),
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => notChecked("Vimeo On Demand", country)),
+    // (THE APP STORES (owner, 2026-12-22 22:16 UTC+2): 15% for a small developer, Apple's Small Business Program under US$1M a year, Google Play on the first US$1M
+    // a year; subscriptions 15% too.)
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Apple App Store", country, "15", "0", "0", "15% in the App Store Small Business Program (under US$1M a year; 30% above it); " + CHECKED_22 + " (developer.apple.com, App Store Small Business Program)")),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Google Play", country, "15", "0", "0", "15% on the first US$1M of earnings a year, 30% above it; subscriptions 15%; " + CHECKED_22 + " (Google Play Console help, service fees)")),
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Substack", country, "10", "0", "0", "10% of paid subscriptions, and Stripe's card fee and 0.5% billing fee on top; " + CHECKED_22 + " (faq.substack.com, paid subscriptions)")),
 
     checked("TikTok Shop", "GB", "9", "0", "0", "9% including VAT, varying by category; " + CHECKED_17),

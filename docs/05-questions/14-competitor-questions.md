@@ -137,7 +137,7 @@ This follows the type rules already built for the text boxes: a substitute has n
   - Social media: the Profile's own list (Questions 13, C2): Instagram, Facebook, LinkedIn, YouTube, TikTok, Pinterest, X (Twitter)
   - Community: the Profile's own list (C3): Facebook Group, Discord, Reddit, Slack, Meetup
   - Website
-  - Marketplace: Etsy, Amazon, eBay, Not On The High Street, Upwork, Fiverr (no Profile question to compare with; recorded only)
+  - Marketplace: the Segment's own list, "Which marketplaces do your customers shop on?" (Questions 12, 7a), with its filters, the app stores included (owner, 2026-12-22 22:43 UTC+2); a saved tick no longer offered stays shown; a saved Not On The High Street moves to the Segment's id (no Profile question to compare with; recorded only)
   - In person: the Profile's own list (C4): Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Talk / Conference
   - Email
   - Online / live
@@ -175,7 +175,7 @@ This follows the type rules already built for the text boxes: a substitute has n
   - *Read by (built):* K10 ("Win over their unhappy customers", for a platform rated below 4).
   - *Read by (built, I13, 2026-12-19):* the Online Reviews › Review Sites card on Customer Engagement lists, after Google, each site ticked here on any of the Segment's Competitors that fits the founder's Offerings and channels, then the names written under Other (`reviewSitesOf`, Questions 17, "The channels plan, Part A").
   - *Read by (not built yet):* the Review.
-- **Starts from K5** (built; owner, 2026-11-18 00:46, the review's second batch, 2.15): a Marketplace channel ticks the Marketplace row, a Facebook subchannel the Facebook row, ticked but never rated, while K6 was never answered (`competitorReviewStarts`). Only rated rows are printed, so a start prints nothing.
+- **Starts from K5** (built; owner, 2026-11-18 00:46, the review's second batch, 2.15): a Marketplace channel ticks the Marketplace row, an Apple App Store or Google Play subchannel the App store row, a Facebook subchannel the Facebook row, ticked but never rated, while K6 was never answered (`competitorReviewStarts`). Only rated rows are printed, so a start prints nothing.
 - **Its starts unticked to none stay none** (owner, 2026-11-18: a start follows its source until edited, and unticking every tick is an edit): the empty K6 is kept by the settle step.
 
 ### K15. What do they charge for a similar offer?

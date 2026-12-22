@@ -36,6 +36,8 @@ describe("the starting values", () => {
             ["Airtasker", "20", "0", "0"],
             ["Bandcamp", "15", "0", "0"],
             ["Leanpub", "20", "0", "0"],
+            ["Apple App Store", "15", "0", "0"],
+            ["Google Play", "15", "0", "0"],
             ["Substack", "10", "0", "0"],
             ["TikTok Shop", "9", "0", "0"]
         ]);
@@ -61,10 +63,16 @@ describe("the starting values", () => {
 describe("reading what was saved", () => {
 
     it("keeps exactly what was saved: a cleared figure stays cleared, a removed channel stays removed", () => {
-        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 5, usefulLife: {} });
+        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 6, usefulLife: {} });
         expect(settings.targetReserveMonths).toBe("");
         expect(settings.channelFees).toEqual([]);
         expect(settings.usefulLife).toEqual({});
+    });
+
+    it("adds the app stores' rows once to a table of version 5, a removed row of another channel staying removed (2026-12-22)", () => {
+        const settings = asGlobalSettings({ channelFees: [], channelFeeDataVersion: 5 });
+        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(["Apple App Store", "Google Play"]);
+        expect(settings.channelFees).toHaveLength(12);
     });
 
     it("cleans a figure to digits and one point", () => {

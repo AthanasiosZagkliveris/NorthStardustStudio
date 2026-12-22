@@ -242,7 +242,7 @@ As built (2026-12-19, Online Reviews added by the channels plan, I13; one table,
 | 1 | Social Media | Instagram, Facebook, LinkedIn, YouTube, TikTok, Pinterest, X (Twitter) | Discover, Evaluation, Support & Follow Up |
 | 2 | Community | Facebook Group, Discord, Reddit, Slack, Meetup | Discover, Evaluation, Support & Follow Up |
 | 3 | Website | Main Website, Online Store, Landing Page, Booking / Registration Page, Contact Page, Live Chat, Help Centre / FAQ | all five |
-| 4 | Marketplace | Etsy, Amazon, eBay, Not On The High Street, Folksy, Gumroad, Fiverr, Upwork | Discover, Evaluation, Purchase, Delivery, Support & Follow Up ("Marketplace messages", where they reach you for help) |
+| 4 | Marketplace | Etsy, Amazon, eBay, Not On The High Street, Folksy, Gumroad, Fiverr, Upwork, Treatwell, ClassBento, Airtasker, Mad Paws, MyTutor, Bandcamp, Leanpub, Steam, CGTrader, Vimeo On Demand, Substack, Apple App Store, Google Play | Discover, Evaluation, Purchase, Delivery, Support & Follow Up ("Marketplace messages", where they reach you for help) |
 | 5 | Online Reviews | Review Sites (its card lists Google and the competitors' review sites that fit: Questions 17, "The channels plan, Part A") | Discover, Evaluation, Support & Follow Up |
 | 6 | In Person | Studio / Shop, Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Event / Talk, Sales Visit, Customer Location, Pickup / Collection | all five |
 | 7 | Email | Direct Email, Newsletter, Email Campaign, Automated Email | Evaluation, Purchase (an order taken by email, where customers buy directly from you; 2026-12-19), Delivery, Support & Follow Up |
@@ -250,7 +250,7 @@ As built (2026-12-19, Online Reviews added by the channels plan, I13; one table,
 | 9 | Online / Live | Zoom, Google Meet, Microsoft Teams, Live Stream | Evaluation, Delivery, Support & Follow Up |
 | 10 | Direct Payment | Card, Cash, Bank Transfer, Payment Link, Invoice | Purchase |
 | 11 | File Delivery | WeTransfer, Google Drive, Dropbox, OneDrive, Email Attachment, Client Portal | Delivery |
-| 12 | Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment | Delivery |
+| 12 | Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment, Pallet / Freight | Delivery |
 | 13 | Retail & Wholesale | Retail Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop | Discover, Evaluation, Purchase, Delivery |
 | 14 | Referral & Affiliates | Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral | Discover, Evaluation, Purchase, Support & Follow Up (a Customer Referral asked for after the sale, "how they share what they buy") |
 | 15 | Advertising | Newspaper / Magazine, Radio, TV, Billboard / Outdoor | Discover, Evaluation |
@@ -259,6 +259,8 @@ As built (2026-12-19, Online Reviews added by the channels plan, I13; one table,
 | 18 | Other | (the name the founder types) | all five |
 
 Every category's list ends in **Other**, which takes a name typed by the founder. Online Reviews came with the channels plan (owner, 2026-12-19 03:20 UTC+2): one subchannel for every review site, as Messaging apps is one for WhatsApp, Viber and Telegram. Phone & Messaging, Live Chat and Help Centre / FAQ came with the support channels (owner, 2026-12-17); Advertising, Print & Mail and Samples & Trials with the traditional ways of being found (owner, 2026-11-16 17:38).
+
+**The app stores** (owner, 2026-12-22 22:16-22:40 UTC+2): Apple App Store and Google Play are Marketplace subchannels, as third-party platforms where customers discover, buy and receive an app. Each charges 15% to a small developer (Apple Small Business Program; Google Play on the first US$1M a year), their fee row in the Channel Fee data; their activity is A2 Online representation, as every marketplace's; their fee card is a Platforms & Payments supplier. **Third-party Fulfilment** reads "An outside provider, or your maker or supplier, stores, prepares and ships your products.": the maker or supplier who sends an order to the customer acts as the outside provider (owner, 2026-12-22 21:50 UTC+2).
 
 **Without a physical item** (Questions 2, 11.7; built 2026-11-09): while Page 1 has Offerings and none of them has a physical item (each a Service, or its form, O1, one with none), Physical Delivery and Retail & Wholesale are not offered, nor the Free Sample subchannel: not as faded tiles, not in the Channel list. A Segment that already has a channel under one keeps it, shown as before; nothing is deleted, and all are offered again when an Offering's Type or form changes (`channelCategoryHidden`, `subchannelHidden`, `noPhysicalOffering`).
 
@@ -297,36 +299,40 @@ The categories are intentionally limited to cover the main ways small organisati
 | | | Segment, "Where do your customers buy?": Online, where every Offering is a service | Purchase |
 | | | Segment, where they buy: Directly from you, where the Main Website is already made | Purchase |
 | Website | Online Store | Segment, where they buy: Online, where an Offering is a physical or digital product | Purchase |
+| | | Offering, "How do they get it?": They download it, then "From where?": Your website | Delivery |
 | Website | Landing Page | Segment, discover: Feeds, ads & marketplace suggestions | Discover |
-| Website | Booking / Registration Page | Offering, Classes & events ticked, or "On what terms do they pay for it?": per session | Purchase |
+| Website | Booking / Registration Page | Offering, a Service sold by the session or the course ("What is one sale?") | Purchase |
 | Website | Contact Page | Made wherever the Main Website is made | Evaluation |
 | | | Segment, help: Live chat or contact form | Support & Follow Up |
 | Website | Live Chat | Segment, help: Live chat or contact form (offered, faded: made only when pressed) | Support & Follow Up |
 | Website | Help Centre / FAQ | Profile, "How much help does {s} want before buying?": Works it out alone, where they buy online | Evaluation |
 | | | Segment, help: Help centre / FAQ | Support & Follow Up |
-| Website | (category only) | Offering, "How do your customers receive it?": access on your website | Delivery |
-| Marketplace | Each marketplace they shop on (Etsy, Amazon, eBay, Not On The High Street, Folksy, Gumroad, Fiverr, Upwork, or a name under Other) | Segment, "Which marketplaces do your customers shop on?": the marketplace | Purchase |
+| Website | (category only) | Offering, "How do they get it?": They use it online (the founder names the page) | Delivery |
+| Marketplace | Each marketplace they shop on (the 19 of s6, the two app stores where an Offering is a phone or tablet app, or a name under Other) | Segment, "Which marketplaces do your customers shop on?": the marketplace | Purchase |
 | | | The same, with discover: Feeds, ads & marketplace suggestions | Discover |
 | | | The same, with a Profile comparing by "Reviews and recommendations online" | Evaluation |
 | | | The same, with help: Marketplace messages, or Messages on that marketplace | Support & Follow Up |
+| | | Offering, "How do they get it?": They download it, then "From where?": A marketplace or shop platform (each marketplace the Segment names, for that Offering) | Delivery |
+| Marketplace | Apple App Store, Google Play | Offering, "How do they get it?": They download it, then "From where?": An app store. The Segment's household income picks the store: 4 or 5, the Apple App Store, Google Play offered (faded); 1 or 2, Google Play, the Apple App Store offered (faded); 3 or not answered, both (owner, 2026-12-22 22:40 UTC+2) | Delivery |
 | Marketplace | (category only) | Segment, where they buy: On a marketplace | Purchase |
 | Online Reviews | Review Sites | Segment, discover: Media, reviews & comparison sites | Discover |
 | | | Profile, compare: Reviews and recommendations online | Evaluation |
 | In Person | Studio / Shop | Segment, discover: Seeing it in person / passing by | Discover |
 | | | Segment, where they buy: Your own shop or studio | Evaluation, Purchase |
 | | | Profile, compare: Seeing or trying it in person (unless they buy only at markets) | Evaluation |
-| | | Offering, receive: In person, where the customer comes to you | Delivery |
+| | | Offering, "How do they get it?": In person, "Where?": At your place; a Physical product picked up from your shop | Delivery |
 | | | Segment, help: In person | Support & Follow Up |
 | | | Segment, where they buy: Directly from you, with help In person | Purchase |
 | In Person | Market / Pop-up, Trade Fair / Exhibition | Profile, "Which events does {s} attend?": that event | Discover |
+| In Person | Market / Pop-up | Offering, "How do they get it?": They pick it up from you, "From where?": Your market stall or event | Delivery |
 | | | Segment, where they buy: Markets, fairs & events (the Profiles' markets and fairs, else Market / Pop-up) | Evaluation, Purchase |
 | | | Profile, compare: Seeing or trying it in person, where they buy only at markets | Evaluation |
 | In Person | Workshop / Class | Profile, events: Workshop / Class | Discover, Evaluation |
-| | | Offering, receive: In person at your place, for a class or event | Delivery |
+| | | Offering, "How do they get it?": In person at your place, for a class or a course | Delivery |
 | In Person | Event / Talk | Profile, events: Talk / Conference | Discover |
 | In Person | Sales Visit | Segment, discover: Sales calls or tenders | Discover |
-| In Person | Customer Location | Offering, receive: In person, where they give you access to their home or site | Delivery |
-| In Person | Pickup / Collection | Offering, receive: They collect it | Delivery |
+| In Person | Customer Location | Offering, "How do they get it?": In person, "Where?": At their home or site | Delivery |
+| In Person | Pickup / Collection | Offering, "How do they get it?": They pick it up from you | Delivery |
 | Email | Direct Email | Profile, compare: A quote or proposal | Evaluation |
 | | | Profile, help before buying: Likes a little guidance, or Needs a formal demonstration or proposal | Evaluation |
 | | | Segment, "Who decides to buy?": Several departments check, or Formal procurement | Evaluation |
@@ -343,14 +349,15 @@ The categories are intentionally limited to cover the main ways small organisati
 | Phone & Messaging | Text / SMS, WhatsApp | Segment, help: Phone, text or messaging apps (offered, faded: made only when pressed) | Support & Follow Up |
 | Online / Live | (category only; the founder names Zoom, Google Meet, Microsoft Teams or Live Stream) | Profile, compare: A video call; help before buying: Wants to talk to a person (a business Segment); Segment, who decides: A manager signs off | Evaluation |
 | | | Segment, help: Video call | Support & Follow Up |
-| | | Offering, receive: live online | Delivery |
+| | | Offering, "How do they get it?": In a live online session | Delivery |
 | Online / Live | Zoom, Google Meet, Microsoft Teams, Live Stream | Offering, "Which tool do you meet them on?": that tool | Delivery |
 | Direct Payment | Card, Payment Link, Cash, Invoice, Bank Transfer | Segment, "How do you take payments?": Credit / debit card, Digital wallets or Buy Now, Pay Later (Payment Link), Cash, Invoice or purchase order, Bank transfer, only where they buy from you yourself | Purchase |
 | Direct Payment | Invoice | Segment, who decides: Formal procurement, where they buy from you yourself | Purchase |
 | File Delivery | Email Attachment, WeTransfer, Google Drive, Dropbox, OneDrive, Client Portal | Offering, "How do you send the files?": that way | Delivery |
-| File Delivery | (category only) | Offering, receive: an automatic download, or files you send; send the files: A download link | Delivery |
-| Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment | Offering, "How do you send it?": that way | Delivery |
-| Physical Delivery | (category only) | Offering, receive: shipped to them | Delivery |
+| File Delivery | (category only) | Offering, "How do they get it?": They download it (until "From where?" names the place), or Sent by you online; send the files: A download link | Delivery |
+| Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment, Pallet / Freight (a business Segment) | Offering, "How is it sent?": that way | Delivery |
+| Physical Delivery | Third-party Fulfilment | Offering, "Who sends it to your customers?": The maker, or Your supplier ("How is it sent?" is then not asked) | Delivery |
+| Physical Delivery | (category only) | Offering, "How do they get it?": Delivered to them, until "How is it sent?" names the way | Delivery |
 | Retail & Wholesale | Retail Stockist (Wholesale Account for a business Segment), Concession / Shop-in-shop, Distributor, Reseller | Segment, "Other shops or sellers": that kind of shop | Purchase |
 | Referral & Affiliates | Customer Referral | Segment, discover: Friends, family & colleagues | Discover |
 | | | Profile, compare: What other people recommend | Evaluation |
@@ -365,6 +372,7 @@ The categories are intentionally limited to cover the main ways small organisati
 | Samples & Trials | Free Sample, Free Trial, Demo, Taster Session / Free Class | Segment, discover: Free samples, tasters or trials (each Offering's own way to try it: a product a Free Sample, a digital one a Free Trial, a class a Taster Session, else a Demo) | Discover |
 | | | Profile, compare: that way to try it | Evaluation |
 | | | Segment, who decides: The team agrees (each Offering's own way) | Evaluation |
+| Samples & Trials | Free Trial | Offering, "How do they pay?": After a free trial (that Offering's card; the trial runs where they get it) | Discover, Evaluation |
 | Other | The name written under Other | Segment, discover, help or keep in touch: Other, with a name | Discover, or Support & Follow Up |
 
 No answer makes Email at Delivery, Phone & Messaging at Purchase other than directly from you, Viber or Telegram (the founder adds them). "Events / trade shows" under discover makes none: the Profiles' events do.
@@ -524,7 +532,7 @@ This section owns the meaning of the five stages (owner, 2026-12-19 22:38 UTC+2)
 | **Discover** (`discovery`) | Where people first hear of you and your Offerings. | The first contact: being seen, found or recommended before they look at you closely. Business.govt.nz's trigger, the Open University's problem recognition. | Awareness (promotion) | Social Media, Community, Website, Marketplace, Online Reviews, In Person, Retail & Wholesale, Referral & Affiliates, Advertising, Print & Mail, Samples & Trials, Other | How they discover you, where they see adverts, the marketplaces they discover you on (Segment); the social media, communities and events of the Profiles (Profile c2, c3, c4); a landing page |
 | **Evaluation** (`evaluation`) | Where they weigh up your Offering against others before they choose. | Researching and shortlisting: reviews, comparisons, questions, demos, tries, a visit, a quote. | Evaluation (promotion) | all the Discover ones, and Email, Phone & Messaging, Online / Live | How they compare options (Profile d1), the help they want before buying (Profile d2), who decides to buy, where they discover you, where they buy (own shop, markets), the main website's Contact Page, the Profiles' events (a workshop) |
 | **Purchase** (`purchase`) | Where they buy and pay. | Choosing and buying: the order, the booking, the payment. Paying is here even where the Offering is handed over somewhere else. | Purchase (place) | Website, Marketplace, In Person, Email, Phone & Messaging, Direct Payment, Retail & Wholesale, Referral & Affiliates, Other | Where they buy, the marketplaces and shops they buy from, how they pay, how they decide to buy (an invoice), the Offering's sessions (a booking page) |
-| **Delivery** (`delivery`) | Where they receive what they bought. | The hand-over: posted, collected, sent as a file, given in person or online. Each Offering can have its own. | Delivery (place) | Website, Marketplace, In Person, Email, Online / Live, File Delivery, Physical Delivery, Retail & Wholesale, Other | The Offering card only: how they receive it (O6), how you deliver it (O20, O21, O22), what they give you |
+| **Delivery** (`delivery`) | Where they receive what they bought. | The hand-over: posted, collected, sent as a file, given in person or online, and the messages that keep them informed while they wait or while the work is done (a dispatch email, a weekly project update; owner, 2026-12-22 22:32 UTC+2). Each Offering can have its own. | Delivery (place) | Website, Marketplace, In Person, Email, Online / Live, File Delivery, Physical Delivery, Retail & Wholesale, Other | The Offering card only: how they get it (O29) and from where (O29p, O29s), who sends it (O26s), how you deliver it (O20, O21, O22), what they give you |
 | **Support & Follow Up** (`support`) | Where you help them after the sale and keep in touch, so they come back and recommend you. | After-sales help, questions and problems, keeping in touch, asking for reviews and referrals. The follow-up step of the guides. | After sales (promotion) | Social Media, Community, Website, Marketplace, Online Reviews, In Person, Email, Phone & Messaging, Online / Live, Referral & Affiliates, Print & Mail, Other | Where they reach you for help, how you keep in touch, how they share what they buy (Segment) |
 
 **What a stage's "i" says** (owner, 2026-12-19 14:12 UTC+2): the meaning above; "Made by your answers: ..." where the answers gave the stage; and, on the first Discover or Purchase stage only, the Sales Forecasts that count the customers the subchannel brings ("Sales Forecast of Handwoven Throws (Visitors) counts the customers it brings.", each a link) or "No Sales Forecast counts the customers it brings yet.". Discover and Purchase are the only stages whose channels a Sales Forecast counts (Questions 17 s7.5): a channel that only evaluates, delivers or follows up brings no customers of its own.
