@@ -551,3 +551,85 @@ export function productionDateFaults(
     });
     return faults;
 }
+
+/** A block of placed work, as the Taskbook flags read it. */
+interface FlagBlock { date: string; activityId: string; personId: string; start: string; end: string }
+
+const minutesOf = (time: string): number | null => {
+    const match = /^(\d{1,2}):(\d{2})$/.exec(time);
+    return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+};
+const spanOf = (block: FlagBlock): [number, number] | null => {
+    const from = minutesOf(block.start);
+    const to = minutesOf(block.end);
+    return from === null || to === null ? null : [from, to > from ? to : to + 24 * 60];
+};
+
+/**
+ * THE TASKBOOK'S FLAGS ON A PRODUCTION CARD (the plan's rule 13: warnings appear only in the Taskbook), in words, each once:
+ * - the Team's hours placed outside the machine's runs (a machine that needs electricity, gas or fuel carries its own runs);
+ * - fewer people than its crew; more people than "Up to";
+ * - another Offering's run on it at the same time when it takes one Offering a run (Mixed runs? No);
+ * - more people at its hand machines at once than its Qty.
+ */
+export function productionFlags(
+    activity: Pick<BusinessActivityValue, "id" | "production" | "performerIds" | "hours" | "offeringIds">,
+    activities: readonly Pick<BusinessActivityValue, "id" | "production" | "offeringIds">[],
+    machines: readonly Pick<BusinessResourceSlotValue, "id" | "name" | "quantity" | "machine">[],
+    blocks: readonly FlagBlock[]
+): string[] {
+    const unit = machines.find(slot => slot.id === activity.production?.unitId);
+    const machine = unit?.machine;
+    if (!activity.production || !unit || !machine) {
+        return [];
+    }
+    const name = unit.name.trim() || "Unnamed Resource";
+    const people = activity.performerIds.filter(id => id !== "" && (positive(activity.hours?.[id] ?? "") ?? 0) > 0);
+    const flags: string[] = [];
+    const lanes = new Set(productionLanes(activity.production, machines).map(lane => lane.lane));
+    if (machine.powered && lanes.size > 0) {
+        const runs = blocks.filter(block => block.activityId === activity.id && lanes.has(block.personId));
+        const outside = blocks.some(block => {
+            const span = block.activityId === activity.id && people.includes(block.personId) ? spanOf(block) : null;
+            return span !== null && !runs.some(run => {
+                const of = run.date === block.date ? spanOf(run) : null;
+                return of !== null && of[0] <= span[0] && span[1] <= of[1];
+            });
+        });
+        if (outside) {
+            flags.push("Team hours placed outside the " + name + "'s runs: move them inside a run");
+        }
+    }
+    const crew = positive(machine.crew);
+    if (machine.works === "crew" && crew !== null && people.length < crew) {
+        flags.push("The " + name + " takes a crew of " + countText(crew) + ": the Team has " + countText(people.length));
+    }
+    const upTo = positive(machine.upTo);
+    if (machine.works === "shared" && upTo !== null && people.length > upTo) {
+        flags.push("The " + name + " takes up to " + countText(upTo) + " at once: the Team has " + countText(people.length));
+    }
+    if (machine.works === "self" && machine.mixed === "no" && lanes.size > 0) {
+        const offeringOf = (id: string) => activities.find(entry => entry.id === id)?.offeringIds.join(",") ?? "";
+        const own = blocks.filter(block => block.activityId === activity.id && lanes.has(block.personId));
+        const mixed = blocks.some(block => block.activityId !== activity.id && block.personId.split("#")[0] === unit.id && offeringOf(block.activityId) !== offeringOf(activity.id)
+            && own.some(run => {
+                const a = run.date === block.date ? spanOf(run) : null;
+                const b = spanOf(block);
+                return a !== null && b !== null && a[0] < b[1] && b[0] < a[1];
+            }));
+        if (mixed) {
+            flags.push("Another Offering runs on the " + name + " at the same time: it takes one Offering a run");
+        }
+    }
+    if (!machine.powered && machine.works === "one") {
+        // (Everyone at these hand machines at once, from every card that makes with them: never more than its Qty.)
+        const cards = new Set(activities.filter(entry => entry.production?.unitId === unit.id).map(entry => entry.id));
+        const at = blocks.filter(block => cards.has(block.activityId) && !block.personId.startsWith(unit.id)).map(block => ({ block, span: spanOf(block) }))
+            .filter((entry): entry is { block: FlagBlock; span: [number, number] } => entry.span !== null);
+        const most = Math.max(0, ...at.map(({ block, span }) => at.filter(other => other.block.date === block.date && other.span[0] <= span[0] && span[0] < other.span[1]).length));
+        if (most > unitCount(unit)) {
+            flags.push(countText(most) + " people at the " + name + " at once: it has " + countText(unitCount(unit)));
+        }
+    }
+    return flags;
+}

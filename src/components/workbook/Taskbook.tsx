@@ -264,6 +264,7 @@ export default function Taskbook({ organizationId, landing }: {
                         blocks={blocks}
                         typical={typical}
                         leave={leave.filter(person => !off.has(person.name))}
+                        machines={work.machines}
                         sessions={sessions.length ? <SessionsParts sessions={sessions} plan={plan} onChange={saveSession} /> : null}
                         onSlots={(activity, person, slots) => { saveActivitySlots(organizationId, activity, person, slots); refresh(); }}
                         onChanges={(changes) => { saveTaskbookChanges(organizationId, changes); refresh(); }}

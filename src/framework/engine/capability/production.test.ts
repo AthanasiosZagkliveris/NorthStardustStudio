@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asMachine, asProduction, bookedHours, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
+import { asMachine, asProduction, bookedHours, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {
@@ -155,6 +155,19 @@ describe("Machines on Production cards (the production plan, rules 5 to 11)", ()
         // (Glaze 160 a week, bisque 80 a week: the bisque kiln limits the mugs.)
         expect(productionLimit(capability, "mugs")?.name).toBe("Bisque kiln");
         expect(bookedHours(capability, "kiln")).toEqual({ booked: 104, of: 1460 });
+    });
+    it("flags in the Taskbook: Team hours outside the runs, a short crew, too many sharing, mixed runs and too many at hand machines", () => {
+        const block = (activityId: string, personId: string, start: string, end: string) => ({ date: "2027-01-04", activityId, personId, start, end });
+        const firing = { id: "f", ...card({}), performerIds: ["maya"], hours: { maya: "2" } };
+        const named = [{ ...kiln, name: "Gas kiln" }];
+        expect(productionFlags(firing, [firing], named, [block("f", "kiln", "09:00", "17:00"), block("f", "maya", "08:00", "09:00")])[0]).toMatch(/^Team hours placed outside the Gas kiln's runs/);
+        expect(productionFlags(firing, [firing], named, [block("f", "kiln", "09:00", "17:00"), block("f", "maya", "09:00", "10:00")])).toEqual([]);
+        const ironer = { id: "ironer", name: "Ironer", quantity: "1", machine: machine({ works: "crew" as const, crew: "3" }) };
+        const ironing = { id: "i", ...card({ unitId: "ironer", hours: "" }), performerIds: ["a", "b"], hours: { a: "10", b: "10" } };
+        expect(productionFlags(ironing, [ironing], [ironer], [])).toEqual(["The Ironer takes a crew of 3: the Team has 2"]);
+        const looms = { id: "looms", name: "Looms", quantity: "1", machine: machine({ works: "one" as const }) };
+        const weave = { id: "w", ...card({ unitId: "looms", hours: "" }), performerIds: ["a", "b"], hours: { a: "10", b: "10" } };
+        expect(productionFlags(weave, [weave], [looms], [block("w", "a", "09:00", "12:00"), block("w", "b", "10:00", "11:00")])).toEqual(["2 people at the Looms at once: it has 1"]);
     });
     it("reads a saved machine, keeping only known answers", () => {
         expect(asMachine({ powered: true, works: "crew", crew: "2", mixed: "maybe", rates: { o: { units: "3", time: "x", per: "years" } } }))

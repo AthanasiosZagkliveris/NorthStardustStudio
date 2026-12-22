@@ -4,7 +4,7 @@ import { asBusinessCapabilityValue, withLegalEntityFounders, type BusinessCapabi
 import { asLegalEntityValue } from "../framework/engine/answers/AnswerLegal.ts";
 import type { DateAwayValue } from "../framework/engine/capability/datesAway.ts";
 import type { OpeningHoursValue } from "../framework/engine/capability/openingHours.ts";
-import type { BusinessActivityValue } from "../framework/engine/capability/types.ts";
+import type { BusinessActivityValue, BusinessResourceSlotValue } from "../framework/engine/capability/types.ts";
 import { todayIsoDate } from "../framework/engine/answers/AnswerProcess.ts";
 import type { InterviewSession } from "../framework/interview/InterviewSession.ts";
 import { OrganizationService } from "./OrganizationService";
@@ -131,7 +131,7 @@ export interface TaskbookActivityPerson {
 }
 
 /** THE TASKBOOK'S ACTIVITIES (T6, T7, T9): the Opening Hours, the section that holds them, and each person with their running activities. */
-export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[]; changes: TaskbookChange[]; country: string; holidays: Record<string, string> } | null {
+export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[]; changes: TaskbookChange[]; country: string; holidays: Record<string, string>; machines: BusinessResourceSlotValue[] } | null {
     const found = capabilityOf(organizationId);
     if (!found) {
         return null;
@@ -161,6 +161,8 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
     return {
         openingHours: capability.openingHours,
         sectionNumber,
+        // (The machines and devices of the Offerings: the Production cards' flags read who works them; production.ts, productionFlags.)
+        machines: capability.offering.resources.filter(slot => slot.machine !== undefined),
         changes: capability.taskbookChanges ?? [],
         country: found.organisation.country,
         // (The public holidays of the Organisation's place in the year ahead, by date: the planner's grids shade them and name them.)
