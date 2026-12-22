@@ -194,9 +194,9 @@ describe("the Taskbook", () => {
     it("says where an activity's hours go in one line for its card", () => {
         const oliver = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!;
         const find = (activity: string) => oliver.activities.find(entry => entry.id === activity)!;
-        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 0.83 hours from 09:30, Tuesday 2.50 hours from 09:30, Wednesday 1.50 hours from 09:30, Thursday 0.33 hours from 09:30, Friday 0.84 hours from 09:30");
+        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 00:50 hours from 09:30, Tuesday 02:30 hours from 09:30, Wednesday 01:30 hours from 09:30, Thursday 00:20 hours from 09:30, Friday 00:50 hours from 09:30");
         // (Arranged in the Taskbook's rows: each row's day, its Hrs and its own Start.)
-        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 3 hours from 13:00");
+        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 03:00 hours from 13:00");
     });
 
 
