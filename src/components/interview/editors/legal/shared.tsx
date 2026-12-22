@@ -430,7 +430,7 @@ export const INFO = {
 
     purpose: [
         "Why the offering is bought: the purpose it serves for the person who gets it.",
-        "Only the purposes that fit your answers above are offered: the primary ones first, then the possible ones."
+        "Only the purposes that fit your activity codes and your answers above are offered: your activity code's first, then the primary ones, then the possible ones."
     ],
 
     differentiation: [

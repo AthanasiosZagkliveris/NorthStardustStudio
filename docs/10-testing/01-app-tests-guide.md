@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,826 tests in 280 files.**
+**2,829 tests in 280 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,194 | 105 |
+| [Business rules](#business-rules-every-test) | 1,197 | 105 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,7 +2041,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-105 files, 1,194 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+105 files, 1,197 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 513 tests)
 
@@ -3119,7 +3119,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (9 files, 196 tests)
+### src/framework/engine/choices/ (9 files, 199 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3236,7 +3236,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps the one Which? where a detailed code is clear: NZ blankets, UK household textiles, US curtains and linen
   - leaves both clothing Which? options a clothes shop sells, and every one a code naming the kind alone
 
-#### OfferingWhat.test.ts (13)
+#### OfferingWhat.test.ts (16)
 
 - **What is it? (O37)** (4)
   - is asked only where the group changes a line in the country
@@ -3256,6 +3256,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - order every Offering card after the activity code
   - come first from the activity code
   - leave Gifting out for B2B Direct Buyers at every scale, and keep it possible for Dual-Intent
+- **the purposes the activity codes fit (owner, 2026-12-22 18:54 UTC)** (3)
+  - Lumen's weaving and craft teaching fit eight purposes, Creation & Expression among them
+  - Quillfield's systems design fits Productivity and not Everyday Needs
+  - a shop, software or no code fits every purpose
 
 #### ProfileQuestions.test.ts (44)
 

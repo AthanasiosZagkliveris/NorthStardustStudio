@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { offeringAsks, offeringInfo, offeringKept, offeringOptions, offeringShown, physicalSafetyKinds, type OfferingContext } from "./OfferingQuestions.ts";
 import { purposeRelevance } from "../PurposeRelevance.ts";
-import { purposesFromCodes, whatFromCodes } from "../legal/OfferingActivities.ts";
+import { purposesFitCodes, purposesFromCodes, whatFromCodes } from "../legal/OfferingActivities.ts";
 
 /*
     THE PROPOSAL "WHAT IS IT? AFTER WHICH?" (owner's go 2026-12-22 17:33 UTC): What is it? (O37) by country and code, the lines of each group, Is it made for children?
@@ -171,5 +171,23 @@ describe("the purposes", () => {
         expect(at("direct", "solo")).toBe(0);
         // (B2C keeps its table: Proxy a main purpose.)
         expect(purposeRelevance({ models: ["b2c"], categories: ["b2c:proxy"], relationships: [] })?.gifting).toBe(2);
+    });
+});
+
+describe("the purposes the activity codes fit (owner, 2026-12-22 18:54 UTC)", () => {
+    it("Lumen's weaving and craft teaching fit eight purposes, Creation & Expression among them", () => {
+        const fits = purposesFitCodes("GB", ["13921", "85520"]);
+        expect(fits).toContain("creation");
+        expect([...(fits ?? [])].sort()).toEqual(["creation", "entertainment", "everyday", "gifting", "health", "learning", "protection", "social"]);
+    });
+    it("Quillfield's systems design fits Productivity and not Everyday Needs", () => {
+        const fits = purposesFitCodes("US", ["541512"]);
+        expect(fits).toContain("productivity");
+        expect(fits).not.toContain("everyday");
+    });
+    it("a shop, software or no code fits every purpose", () => {
+        expect(purposesFitCodes("GB", ["47910"])).toBeNull();
+        expect(purposesFitCodes("GB", ["13921", "58290"])).toBeNull();
+        expect(purposesFitCodes("GB", [])).toBeNull();
     });
 });
