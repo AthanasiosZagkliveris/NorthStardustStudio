@@ -125,6 +125,11 @@ describe("what one sale is (O25) and the follow-ups it opens", () => {
         expect(offeringAsks("o25m", { type: "Physical product" }, { o25: ["item"] })).toBe(false);
         expect(offeringAsks("o28f", { type: "Digital product" }, { o28: ["subscription"] })).toBe(true);
         expect(offeringAsks("o28f", { type: "Digital product" }, { o28: ["once"] })).toBe(false);
+        // (Every quarter for a Physical product only: owner, 2026-12-22 10:59 UTC.)
+        const often = (type: string) => offeringOptions("o28f", { type }, { o28: ["subscription"] }).map(option => option.id);
+        expect(often("Physical product")).toEqual(["week", "month", "quarter"]);
+        expect(often("Digital product")).toEqual(["week", "month", "year"]);
+        expect(often("Service")).toEqual(["week", "month"]);
         expect(offeringAsks("o27", { type: "Physical product" }, { o26: ["resell"] })).toBe(false);
     });
     it("tells a class from any other service: a skill taught by the session or the course", () => {

@@ -148,7 +148,7 @@ export const effectiveOfferingAnswers = sameTask(function effectiveOfferingAnswe
 /* ---- What the later pages start from (specifications/03-business-system/README.md, "What each later page reads from Page 1"; phase 5f, 2026-11-09) ---- */
 
 /** Page 5's Charged (REVENUE_CHARGES' ids) for a subscription's How often?. */
-const CHARGED_OF_OFTEN: Readonly<Record<string, "weekly" | "monthly" | "annually">> = { week: "weekly", month: "monthly", year: "annually" };
+const CHARGED_OF_OFTEN: Readonly<Record<string, "weekly" | "monthly" | "quarterly" | "annually">> = { week: "weekly", month: "monthly", quarter: "quarterly", year: "annually" };
 /** The units one sale can be per, by What is one sale? (the first is the start); an amount by its measure and country (UNITS_OF_MEASURE). */
 const UNITS_BY_SALE: Readonly<Record<string, readonly string[]>> = {
     item: ["Product"], pack: ["Product"], copy: ["Product"], credits: ["Product", "Order"], access: ["Client", "User"], seat: ["User", "Client"],
@@ -170,7 +170,7 @@ export interface OfferingStarts {
     /** Page 3, Delivery, Calendar Time (weeks), for an Offering delivered per unit. */
     duration?: string;
     /** Page 5, the revenue stream's Charged. */
-    charged?: "per-sale" | "per-project" | "weekly" | "monthly" | "annually";
+    charged?: "per-sale" | "per-project" | "weekly" | "monthly" | "quarterly" | "annually";
     /** Page 5, the revenue stream's Per (REVENUE_UNITS), from What is one sale? (owner, 2026-11-19 21:44 UTC+2: "Check which parts can be auto-filled by previous answers"). */
     unit?: string;
     /** Page 5, the revenue stream's Payment Timing (PAYMENT_TIMINGS' ids; When earned, "", is the default and starts nothing). */

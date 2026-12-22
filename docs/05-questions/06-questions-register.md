@@ -1072,7 +1072,7 @@ No questions: the tile shows a draft sentence and the open items, read from the 
   - "i":
     - On a subscription: it renews on its own until they cancel. A gift paid ahead for some months that ends by itself is one sale of a pack.
 - **O28f. How often?**
-  - Options: Physical product: Every week; Every month. Digital product: Every week; Every month; Every year. Service: Every week; Every month.
+  - Options: Physical product: Every week; Every month; Every quarter. Digital product: Every week; Every month; Every year. Service: Every week; Every month.
   - "i":
     - How often it renews and they pay. A second period, such as a yearly plan beside a monthly one, is a Price Option on its Revenue Stream.
 - **O29. How do they get it?**

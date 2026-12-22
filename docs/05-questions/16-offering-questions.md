@@ -208,7 +208,7 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 
 ### O28f. How often? (On a subscription)
 
-- **Options:** Every week; Every month; Every year (a Digital product). **"i":** "How often it renews and they pay. A second period, such as a yearly plan beside a monthly one, is a Price Option on its Revenue Stream." **Kept:** a retainer, Every month.
+- **Options:** Every week; Every month; Every year (a Digital product); Every quarter (a Physical product: owner, 2026-12-22 10:59 UTC, "Ok, add it"; Recharge puts 14.7% of subscribers on quarterly, second to monthly; Charged starts Quarterly). **"i":** "How often it renews and they pay. A second period, such as a yearly plan beside a monthly one, is a Price Option on its Revenue Stream." **Kept:** a retainer, Every month.
 - **Feeds:** Charged: weekly, monthly or annually (the weekly charge counts 52 ÷ 12 a month, `REVENUE_FREQUENCIES`).
 
 ### Free trial (days)

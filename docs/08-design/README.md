@@ -9,7 +9,7 @@ The standard for these documents is [the standard of the documents](../standard.
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [01-design-system-map.md](01-design-system-map.md) | index | The design system: for each kind of design fact (tokens, text sizes, part sizes, components, layout, reactions, checks, history), the one document that owns it. | 2026-12-19 |
-| [02-layout-rules.md](02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-21 |
+| [02-layout-rules.md](02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-22 |
 | [03-layout-assets.md](03-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-21 |
 | [04-shared-components.md](04-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-12-21 |
 | [05-colours.md](05-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-21 |
