@@ -146,7 +146,8 @@ const RECEIVE: Readonly<Record<string, Pick>> = {
 /** How each order travels (O20), how the files go (O21) and the tool of a live session (O22) → that very delivery subchannel; Other by the name written in. A
  *  download link names no one service (WeTransfer, Google Drive, Dropbox or OneDrive): it suggests File Delivery, its service chosen there. */
 const SENT: Readonly<Record<string, Readonly<Record<string, Pick>>>> = {
-    o20: { courier: ["Physical Delivery", "Courier"], postal: ["Physical Delivery", "Postal Service"], local: ["Physical Delivery", "Local Delivery"], fulfilment: ["Physical Delivery", "Third-party Fulfilment"], freight: ["Physical Delivery", "Pallet / Freight"] },
+    // (A fulfilment service makes no channel: Third-party Fulfilment is disconnected from the channels, owner, 2026-12-23 01:20 UTC+2.)
+    o20: { courier: ["Physical Delivery", "Courier"], postal: ["Physical Delivery", "Postal Service"], local: ["Physical Delivery", "Local Delivery"], freight: ["Physical Delivery", "Pallet / Freight"] },
     o21: { attachment: ["File Delivery", "Email Attachment"], wetransfer: ["File Delivery", "WeTransfer"], googledrive: ["File Delivery", "Google Drive"], dropbox: ["File Delivery", "Dropbox"], onedrive: ["File Delivery", "OneDrive"], portal: ["File Delivery", "Client Portal"], link: ["File Delivery", ""] },
     o22: { zoom: ["Online / Live", "Zoom"], meet: ["Online / Live", "Google Meet"], teams: ["Online / Live", "Microsoft Teams"], stream: ["Online / Live", "Live Stream"] }
 };
@@ -408,9 +409,9 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
             downloadOffered(entry.o29s ?? []).forEach(pick => offer("delivery", pick, "where they download it"));
             return;
         }
-        // (THE MAKER OR SUPPLIER SENDS IT (C3): Third-party Fulfilment, as How is it sent? is not asked.)
+        // (THE MAKER OR SUPPLIER SENDS IT: no channel (owner, 2026-12-23 01:16 UTC+2: "A Third-party Fulfilment should not create a channel card"). The maker makes,
+        // packs and sends it, its price covering all of it; the customer meets only the parcel, and the maker is the founder's supplier.)
         if (id === "delivered" && (entry.o26s ?? []).includes("maker")) {
-            add("delivery", ["Physical Delivery", "Third-party Fulfilment"], "who sends it", true, idAt(at));
             return;
         }
         if (id !== "inperson") {
