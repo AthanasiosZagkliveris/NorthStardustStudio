@@ -26,7 +26,7 @@ import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import ActivitiesField from "./ActivitiesField.tsx";
 import { orderedByRelevance, purposeRelevance } from "../../../../framework/engine/PurposeRelevance.ts";
-import { purposesFromCodes } from "../../../../framework/engine/legal/OfferingActivities.ts";
+import { purposesFitCodes, purposesFromCodes } from "../../../../framework/engine/legal/OfferingActivities.ts";
 import { categoryOfModel, relationshipFits, relationshipFitsBuyerStage, relationshipFitsUserStages, userStageFits } from "../../../../framework/engine/RelationshipFit.ts";
 import DateCellInput from "../../fields/DateCellInput.tsx";
 import { todayIsoDate } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -246,8 +246,11 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     const band = (column: "left" | "right") => (bandsAt[column]++ % 2 === 1 ? " legal-entity-org-band" : "");
     // (The purposes the activity codes point to come first, ahead of the levels; they never bring back one the tables leave out: the proposal "What is it? after
     // Which?", 2026-12-22.)
-    const byCode = purposesFromCodes(entity.organisation.country, entity.organisation.activities.map(activity => activity.code));
-    const purposeOptions = orderedByRelevance(PURPOSES, relevance).filter(option => relevance === null || relevance[option.id] > 0 || entity.organisation.purpose.includes(option.id))
+    const codes = entity.organisation.activities.map(activity => activity.code);
+    const byCode = purposesFromCodes(entity.organisation.country, codes);
+    // (A purpose the activity codes do not fit is not offered; one already chosen stays: owner, 2026-12-22 18:54 UTC.)
+    const fits = purposesFitCodes(entity.organisation.country, codes);
+    const purposeOptions = orderedByRelevance(PURPOSES, relevance).filter(option => (relevance === null || relevance[option.id] > 0) && (fits === null || fits.includes(option.id)) || entity.organisation.purpose.includes(option.id))
         .map((option, at) => ({ option, at })).sort((a, b) => (byCode.includes(a.option.id) ? byCode.indexOf(a.option.id) : byCode.length) - (byCode.includes(b.option.id) ? byCode.indexOf(b.option.id) : byCode.length) || a.at - b.at)
         .map(entry => entry.option);
     // THE QUESTIONS GROUPED BY RELATIONSHIP (owner, 2026-11-09): the Seller & Buyer Relationship first; then each relationship's questions together, in the order they follow

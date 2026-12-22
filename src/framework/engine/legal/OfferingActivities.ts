@@ -369,3 +369,93 @@ const PURPOSE_STARTS: readonly CodeStart[] = [
 
 /** The purposes the organisation's codes point to, in the codes' order. */
 export const purposesFromCodes = (country: string, codes: readonly string[]): string[] => codeOrder(PURPOSE_STARTS, country, codes).first;
+
+/*
+    THE PURPOSES A CODE FITS (owner, 2026-12-22 18:54 UTC: "Positioning purposes that do not fit with the business code, hide them"): each row the purposes a
+    business of that activity commonly sells for, read from the examples of each purpose (Research 5, section 7) against the code's activity. The longest prefix
+    decides. A code with no row (retail, wholesale, software, a code not listed) fits every purpose, so the organisation's codes hide a purpose only when every
+    code has a row and none fits it. Craft making fits Creation & Expression: 41% buy craft to own something nobody else has and 22% because unique objects
+    reflect their identity, 58% as a unique gift (Crafts Council, Consuming Craft, 2010, section 7.1).
+*/
+const PURPOSE_FITS: readonly CodeStart[] = [
+    // Farming, food and drink.
+    { sic: ["01", "02", "03", "10", "11", "12"], naics: ["11", "311", "312"], anzsic: ["01", "02", "03", "04", "05", "11", "12"], answers: ["everyday", "health", "gifting", "entertainment", "social"] },
+    // Mining, utilities, waste and construction.
+    { sic: ["05", "06", "07", "08", "09", ...range(35, 39), "41", "42", "43"], naics: ["21", "22", "23"], anzsic: ["06", "07", "08", "09", "10", ...range(26, 32)], answers: ["everyday", "protection", "compliance", "productivity", "growth"] },
+    // Textiles, clothing and leather.
+    { sic: ["13", "14", "15"], naics: ["313", "314", "315", "316"], anzsic: ["13"], answers: ["everyday", "gifting", "creation", "protection"] },
+    // Wood, paper and printing.
+    { sic: ["16", "17", "18"], naics: ["321", "322", "323"], anzsic: ["14", "15", "16"], answers: ["everyday", "gifting", "creation", "growth", "productivity"] },
+    // Chemicals, medicines, cosmetics, plastics, glass and ceramics.
+    { sic: ["19", "20", "21", "22", "23"], naics: ["324", "325", "326", "327"], anzsic: ["17", "18", "19", "20"], answers: ["everyday", "health", "protection", "productivity", "creation", "gifting"] },
+    // Metals, machinery, electronics and vehicles.
+    { sic: range(24, 30), naics: ["331", "332", "333", "334", "335", "336"], anzsic: ["21", "22", "23", "24"], answers: ["everyday", "productivity", "protection", "entertainment", "growth"] },
+    // Furniture, jewellery, instruments, sports goods, games and toys, medical goods.
+    { sic: ["31", "32"], naics: ["337", "339"], anzsic: ["25"], answers: ["everyday", "gifting", "creation", "entertainment", "learning", "health", "protection", "productivity", "social"] },
+    // Repair and installation, the motor trade.
+    { sic: ["33", "45", "95"], naics: ["441", "811"], anzsic: ["94"], answers: ["everyday", "productivity", "protection", "compliance"] },
+    // Transport, post and storage.
+    { sic: range(49, 53), naics: ["48", "49"], anzsic: range(46, 53), answers: ["everyday", "productivity", "growth", "entertainment"] },
+    // Places to stay, food and drink served.
+    { sic: ["55", "56"], naics: ["72"], anzsic: ["44", "45"], answers: ["everyday", "entertainment", "social", "gifting"] },
+    // Books, news, film, music and broadcasting.
+    { sic: ["581", "59", "60"], naics: ["5111", "5131", "512", "515", "516"], anzsic: ["54", "55", "56", "57"], answers: ["entertainment", "learning", "creation", "social", "growth"] },
+    // Telecoms, hosting and information services.
+    { sic: ["61", "63"], naics: ["517", "518", "519"], anzsic: ["58", "59", "60"], answers: ["productivity", "growth", "social", "protection", "entertainment", "learning", "access"] },
+    // IT services: consultancy, systems design, facilities.
+    { sic: ["6202", "6203", "6209"], naics: ["5415"], anzsic: ["70"], answers: ["productivity", "growth", "protection", "compliance", "learning", "creation"] },
+    // Finance and insurance.
+    { sic: ["64", "65", "66"], naics: ["52"], anzsic: ["62", "63", "64"], answers: ["protection", "compliance", "growth", "access", "everyday"] },
+    // Property and renting out goods.
+    { sic: ["68", "77"], naics: ["53"], anzsic: ["66", "67"], answers: ["everyday", "growth", "productivity", "entertainment", "access"] },
+    // Legal, accounting, management and consultancy.
+    { sic: ["69", "70"], naics: ["5411", "5412", "5416", "55"], anzsic: ["693", "696"], answers: ["compliance", "growth", "productivity", "protection"] },
+    // Architecture, engineering, research and market research.
+    { sic: ["71", "72", "732"], naics: ["5413", "5417", "54191"], anzsic: ["691", "692", "695"], answers: ["compliance", "productivity", "growth", "protection", "creation"] },
+    // Advertising.
+    { sic: ["731"], naics: ["5418"], anzsic: ["694"], answers: ["growth", "creation"] },
+    // Design, photography and translation.
+    { sic: ["74"], naics: ["5414", "54192", "54193", "54199"], anzsic: ["699"], answers: ["creation", "growth", "gifting", "productivity", "social"] },
+    // Vets.
+    { sic: ["75"], naics: ["54194"], anzsic: ["697"], answers: ["health", "protection", "everyday"] },
+    // Staffing and office support.
+    { sic: ["78", "82"], naics: ["5611", "5612", "5613", "5614", "5619"], anzsic: ["72"], answers: ["productivity", "growth", "compliance", "access"] },
+    // Travel agents and tours.
+    { sic: ["79"], naics: ["5615"], anzsic: ["7220"], answers: ["entertainment", "social", "everyday", "gifting"] },
+    // Security.
+    { sic: ["80"], naics: ["5616"], anzsic: ["7712"], answers: ["protection", "compliance"] },
+    // Cleaning, building and garden care.
+    { sic: ["81"], naics: ["5617"], anzsic: ["73"], answers: ["everyday", "protection", "compliance", "productivity"] },
+    // Education and training.
+    { sic: ["85"], naics: ["61"], anzsic: ["80", "81", "82"], answers: ["learning", "growth", "compliance", "access", "social", "creation", "health", "entertainment", "productivity", "protection"] },
+    // Sports and recreation teaching.
+    { sic: ["8551"], naics: ["61162"], anzsic: ["8211"], answers: ["learning", "health", "entertainment", "social", "access"] },
+    // Arts, crafts, music and dance teaching.
+    { sic: ["8552"], naics: ["61161"], anzsic: ["8212"], answers: ["learning", "creation", "entertainment", "social", "health", "gifting"] },
+    // Driving schools.
+    { sic: ["8553"], naics: ["611692"], answers: ["learning", "compliance", "protection", "everyday"] },
+    // Health care.
+    { sic: ["86"], naics: ["621", "622"], anzsic: ["84", "85"], answers: ["health", "everyday", "access", "protection"] },
+    // Residential care and social work.
+    { sic: ["87", "88"], naics: ["623", "624"], anzsic: ["86", "87"], answers: ["health", "access", "social", "everyday", "learning", "protection"] },
+    // Arts, culture, entertainment and recreation.
+    { sic: ["90", "91", "93"], naics: ["711", "712", "713"], anzsic: ["89", "90", "91"], answers: ["entertainment", "creation", "social", "health", "learning", "gifting", "access"] },
+    // Sports and fitness.
+    { sic: ["931"], naics: ["71394"], anzsic: ["911"], answers: ["health", "entertainment", "social", "learning"] },
+    // Betting and gaming.
+    { sic: ["92"], naics: ["7132"], anzsic: ["92"], answers: ["entertainment", "social"] },
+    // Clubs, associations and membership bodies.
+    { sic: ["94"], naics: ["813"], anzsic: ["955"], answers: ["social", "access", "growth", "learning", "compliance"] },
+    // Personal services: hair, beauty, wellbeing, laundry.
+    { sic: ["96"], naics: ["812"], anzsic: ["95"], answers: ["everyday", "health", "gifting", "social", "creation"] }
+];
+
+/** The purposes the organisation's codes fit; null where a code fits every purpose (no row) or no code is given. */
+export function purposesFitCodes(country: string, codes: readonly string[]): readonly string[] | null {
+    const family = familyOf(country);
+    const rows = codes.filter(code => digits(code) !== "").map(code => codeRow(PURPOSE_FITS, family, code));
+    if (rows.length === 0 || rows.some(row => row === null)) {
+        return null;
+    }
+    return [...new Set(rows.flatMap(row => row?.answers ?? []))];
+}
