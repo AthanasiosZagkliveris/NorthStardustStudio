@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,842 tests in 282 files.**
+**2,856 tests in 283 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,210 | 107 |
+| [Business rules](#business-rules-every-test) | 1,224 | 108 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,7 +2041,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-107 files, 1,210 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+108 files, 1,224 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (45 files, 523 tests)
 
@@ -3145,7 +3145,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (9 files, 199 tests)
+### src/framework/engine/choices/ (10 files, 213 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3205,6 +3205,25 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Values' kinds and the drafts that follow them** (2)
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
+
+#### OfferingNarrowing.test.ts (14)
+
+- **narrowing the Offering card** (9)
+  - N2: the end result by the codes' trade group, consultancy keeping a skill
+  - N3 and N6: a Digital product's kind and Which? by the code
+  - N4 and N8: an amount only for goods sold by measure, with their measures
+  - N5: a Service's ways to pay by its one sale; a Digital pack of credits is paid before
+  - N7: something to read, watch or listen to is a copy or access, and a seat for a business
+  - N9: a Service project is bought once
+  - N10: no locker for a business Segment of larger firms
+  - N11: an app store only for software on a phone or tablet
+  - keeps a saved option on the card as shown
+- **the plan's five scenarios** (5)
+  - Glasgow web developer, SIC 62012
+  - Toronto wheel-throwing classes, NAICS 611610
+  - Dublin podcast studio, NACE 59.20
+  - Christchurch window cleaner, ANZSIC N731110
+  - Leeds candle maker, SIC 32990
 
 #### OfferingQuestions.test.ts (40)
 
@@ -3870,7 +3889,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Offerings against the activity codes (2026-12-18, G3 and G8)** (3)
   - reads what each code fits, in each scheme family
   - finds Lumen's Workshops outside SIC 13921, and fits them once 85520 is added; Quillfield's Offerings all fit NAICS 541512
-  - orders the Types, the fitting first, and starts where only one fits
+  - narrows the Types to those clear codes cover, keeps a saved one, and starts where only one fits (N1, 2026-12-23)
 
 #### ProductSafety.test.ts (5)
 

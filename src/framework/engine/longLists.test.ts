@@ -45,7 +45,10 @@ describe("the Offering's How do they get it? (O29), O20 and O15 (the Offering ca
     });
 
     it("orders O20 by the Segment's reach, the post and couriers first for a rural area; several countries keeps O15 at One to four weeks", () => {
-        expect(ids(offeringOptionsWith("o20", { type: "Physical product", reach: ["countries"] })).slice(0, 2)).toEqual(["courier", "fulfilment"]);
+        expect(ids(offeringOptionsWith("o20", { type: "Physical product", reach: ["countries"] }))[0]).toBe("courier");
+        // (A fulfilment service retired, 2026-12-23: a saved tick shows until unticked.)
+        expect(ids(offeringOptionsWith("o20", { type: "Physical product" }))).not.toContain("fulfilment");
+        expect(ids(offeringOptionsWith("o20", { type: "Physical product" }, ["fulfilment"]))).toContain("fulfilment");
         expect(ids(offeringOptionsWith("o20", { type: "Physical product", reach: ["city"] }))[0]).toBe("local");
         expect(ids(offeringOptionsWith("o20", { type: "Physical product", area: "1" })).slice(0, 2)).toEqual(["postal", "courier"]);
         expect(offeringShown({ o27: ["before"], o29: ["delivered"] }, { type: "Physical product", reach: ["countries"] }).o15).toEqual(["weeks"]);

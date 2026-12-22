@@ -131,14 +131,20 @@ const TYPE_OF_KIND: Readonly<Record<OfferingKind, string>> = { physical: "Physic
 
 /**
  * THE TYPES IN THE ORDER THE IDENTITY GIVES (owner, 2026-12-18 11:56 UTC+2, "check from the identity system, the business activities and positioning, how they could
- * filter these options"; the proposal: order and start, never hide): those the activity codes fit first, in the codes' order, then the rest. `typeStart` is the one
+ * filter these options"; the proposal: order and start; narrowed since 2026-12-23, below): those the activity codes fit first, in the codes' order, then the rest. `typeStart` is the one
  * that fits where only one does.
  */
-export function offeringOrder(country: string, codes: readonly string[]): { types: string[]; typeStart?: string } {
+export function offeringOrder(country: string, codes: readonly string[], saved = ""): { types: string[]; typeStart?: string } {
     const kinds = kindsFromCodes(country, codes);
     const allTypes = ["Physical product", "Digital product", "Service"];
     const fitTypes = [...new Set(kinds.map(kind => TYPE_OF_KIND[kind]))];
-    const types = [...fitTypes, ...allTypes.filter(type => !fitTypes.includes(type))];
+    // (NARROWED BY THE CODES (the plan "Narrowing the Offering card", N1; owner's go 2026-12-23 01:09 UTC+2): where every code is one the table names, only the Types
+    // they cover; a code the table says nothing of, or no code, leaves all three; a Type already saved stays.)
+    const named = codes.filter(code => digits(code) !== "");
+    const clear = named.length > 0 && named.every(code => kindsFromCode(country, code).length > 0);
+    const types = clear
+        ? [...fitTypes, ...allTypes.filter(type => type === saved && !fitTypes.includes(type))]
+        : [...fitTypes, ...allTypes.filter(type => !fitTypes.includes(type))];
     return { types, ...(fitTypes.length === 1 ? { typeStart: fitTypes[0] } : {}) };
 }
 
@@ -302,6 +308,37 @@ function codeOrder(table: readonly CodeStart[], country: string, codes: readonly
 export const roleFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(ROLE_STARTS, country, codes);
 /** A Digital product's kind and Which? the codes start, as `kind:which` or `kind`. */
 export const digitalFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(DIGITAL_STARTS, country, codes);
+/*
+    WHAT THE CODES NARROW A DIGITAL PRODUCT TO (the plan "Narrowing the Offering card", N3 and N6; owner's go 2026-12-23 01:09 UTC+2): where every digital code of the
+    organisation has a row here, What kind is it? and Which? offer only what those rows name; a digital code with no row (NAICS 5415, SIC 62 and 63) leaves every
+    option. Empty: nothing narrowed.
+*/
+export function digitalNarrowed(country: string, codes: readonly string[]): string[] {
+    const family = familyOf(country);
+    const digital = codes.filter(code => kindsFromCode(country, code).includes("digital"));
+    const rows = digital.map(code => codeRow(DIGITAL_STARTS, family, code));
+    return rows.length === 0 || rows.some(row => row === null || row.orderOnly) ? [] : [...new Set(rows.flatMap(row => row?.answers ?? []))];
+}
+
+/*
+    WHAT A SERVICE'S CODES LEAVE IN WHAT DO THEY HAVE AT THE END? (the plan, N2): by trade group, not by single code, as a firm does neighbouring work. The longest
+    prefix wins, so management consultancy keeps A skill they learn beside the professional group (consultants run training). A service code in no group (59.20,
+    96.09, 9539, 6999) leaves all five. Empty: nothing narrowed.
+*/
+const SERVICE_GROUPS: readonly CodeStart[] = [
+    { sic: ["855"], naics: ["6116"], anzsic: ["821"], answers: ["skill", "experience"] },
+    { sic: ["62", "69", "70", "71", "72", "73", "74"], naics: range(5411, 5419), anzsic: ["69", "70"], answers: ["work", "task", "advice"] },
+    { sic: ["7022"], naics: ["541611"], anzsic: ["6962"], answers: ["work", "task", "advice", "skill"] },
+    { sic: ["812"], naics: ["5617"], anzsic: ["731"], answers: ["task"] },
+    { sic: ["9602", "8690", "90", "93"], naics: ["81211", "62139", "711", "713"], anzsic: ["9511", "8539", "90", "91"], answers: ["experience", "skill"] }
+];
+export function serviceEndsNarrowed(country: string, codes: readonly string[]): string[] {
+    const family = familyOf(country);
+    const service = codes.filter(code => kindsFromCode(country, code).some(kind => kind === "service" || kind === "classes"));
+    const rows = service.map(code => codeRow(SERVICE_GROUPS, family, code));
+    return rows.length === 0 || rows.some(row => row === null) ? [] : [...new Set(rows.flatMap(row => row?.answers ?? []))];
+}
+
 /** A Physical product's kind and Which? the codes start, as `kind:which` or `kind`. */
 export const physicalFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(PHYSICAL_STARTS, country, codes);
 /**

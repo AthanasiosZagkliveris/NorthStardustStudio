@@ -27,8 +27,13 @@ describe("the Offerings against the activity codes (2026-12-18, G3 and G8)", () 
         expect(fittingCodes("GB", "classes").map(entry => entry.code)).toEqual(["85520", "85510", "85590"]);
         expect(fittingCodes("GB", "classes", ["85520"])[0]).toEqual({ code: "85510", title: "Sports and recreation education" });
     });
-    it("orders the Types, the fitting first, and starts where only one fits", () => {
-        expect(offeringOrder("GB", ["13921"])).toEqual({ types: ["Physical product", "Digital product", "Service"], typeStart: "Physical product" });
+    it("narrows the Types to those clear codes cover, keeps a saved one, and starts where only one fits (N1, 2026-12-23)", () => {
+        expect(offeringOrder("GB", ["13921"])).toEqual({ types: ["Physical product"], typeStart: "Physical product" });
+        expect(offeringOrder("GB", ["13921", "85520"]).types).toEqual(["Physical product", "Service"]);
+        expect(offeringOrder("US", ["541512"]).types).toEqual(["Digital product", "Service"]);
+        expect(offeringOrder("GB", ["13921"], "Service").types).toEqual(["Physical product", "Service"]);
+        expect(offeringOrder("GB", ["13921", "99999"]).types).toEqual(["Physical product", "Digital product", "Service"]);
+        expect(offeringOrder("GB", []).types).toEqual(["Physical product", "Digital product", "Service"]);
         expect(offeringOrder("GB", ["13921", "85520"]).typeStart).toBeUndefined();
         expect(offeringOrder("GB", ["85520"]).types[0]).toBe("Service");
     });
