@@ -562,7 +562,7 @@ export default function GlobalSettings() {
                                 <tr>
                                     <th scope="col">Asset</th>
                                     <th scope="col" className="settings-number-column">{labelWithCurrency("Cost", orgCurrency)}</th>
-                                    <th scope="col">Frequency</th>
+                                    <th scope="col">Charged</th>
                                     {/* (The Useful Life "i" beside the column it explains: owner, 2026-12-01 15:40 UTC+2, "Check if it is required any i".) */}
                                     <th scope="col" className="settings-number-column">
                                         Useful life (years)
@@ -629,7 +629,7 @@ export default function GlobalSettings() {
                                                                 return (
                                                                     <>
                                                                         <td className="settings-number-column" data-label={labelWithCurrency("Cost", orgCurrency)}>{amount.replace(/^[^0-9-]+/, "")}</td>
-                                                                        <td data-label="Frequency">{rest.join(" ")}</td>
+                                                                        <td data-label="Charged">{rest.join(" ")}</td>
                                                                     </>
                                                                 );
                                                             })()}
@@ -698,7 +698,7 @@ export default function GlobalSettings() {
                                                             )}
                                                         </th>
                                                         <td className="settings-number-column" data-label={labelWithCurrency("Cost", orgCurrency)}>{amount.replace(/^[^0-9-]+/, "")}</td>
-                                                        <td data-label="Frequency">{rest.join(" ")}</td>
+                                                        <td data-label="Charged">{rest.join(" ")}</td>
                                                         <td className="settings-number-column" data-label="Useful life (years)">
                                                             <NumberCell
                                                                 className="settings-number"

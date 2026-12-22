@@ -11,6 +11,9 @@ import {
     businessAutoResponsibleId,
     businessPartnerResponsibleId,
     costOptionsOf,
+    costFrequencyLabel,
+    frequencyIdsOf,
+    optionFrequenciesOf,
     usesSupplier,
     offeringSharesIncomplete,
     costIsShared,
@@ -29,7 +32,7 @@ import {
     WHAT IS REQUIRED (the optional ones are the Description, the Responsible tick and the Qty, left empty):
 
     - Resource: Name; Status; at "Partners & Suppliers" the partner or supplier, at a space's or vehicle's "Rent" the supplier; at "Costs" or "Buy" the Price and the
-      Payment Frequency.
+      Payment Frequency (its "Charged" where the group's list holds more than times).
     - Activity: Name; at least one Team member; the Responsible, unless the tick is off or the rule names him (a one-founder organization; one founder among
       the Team) or there is no founder to name.
     - Partner / Provider: Name; Price and Payment Frequency; the Responsible, as for an Activity.
@@ -39,9 +42,10 @@ import {
 
 const filled = (text: string) => text.trim().length > 0;
 
-const priceMissing = (cost: BusinessCostValue): string[] => [
+/** A cost's Price and its Frequency, or "Charged" where its group's list holds more than times (the empty cost row's own label, costFrequencyLabel). */
+const priceMissing = (cost: BusinessCostValue, place: "infrastructure" | "offering", group: string, costOption: string): string[] => [
     ...(parseAmount(cost.price) === null ? ["Price"] : []),
-    ...(!filled(cost.frequency) ? ["Payment Frequency"] : [])
+    ...(!filled(cost.frequency) ? [costFrequencyLabel("", optionFrequenciesOf(place, group, costOption) ?? frequencyIdsOf(place, group)) === "Charged" ? "Charged" : "Payment Frequency"] : [])
 ];
 
 /** The ids of everyone a Responsible could name. */
@@ -80,7 +84,7 @@ function resourceMissing(slot: BusinessResourceSlotValue, capability: BusinessCa
         // (A group with ready-made cost options asks for one; an upfront franchise fee asks for the years it is amortised over.)
         ...(isCostingStatus(slot.status) && costOptionsOf(home.place, home.group).length > 0 && slot.costOption === "" ? ["Cost option"] : []),
         ...(isCostingStatus(slot.status) && billingOf(home.place, home.group, slot.costOption) === "lump-sum" && home.group === "royalties" && slot.amortisationYears === "" ? ["Amortisation period"] : []),
-        ...(isCostingStatus(slot.status) ? priceMissing(slot.cost) : []),
+        ...(isCostingStatus(slot.status) ? priceMissing(slot.cost, home.place, home.group, slot.costOption) : []),
         ...(isCostingStatus(slot.status) && paymentPlanIncomplete(slot.cost, slot.paymentPlan, slot.startDate, slot.endDate) ? ["Payment Plan"] : [])
     ];
 }
@@ -106,12 +110,13 @@ function activityMissing(activity: BusinessActivityValue, capability: BusinessCa
 function partnerMissing(partner: BusinessPartnerValue, capability: BusinessCapabilityValue): string[] {
     const founderIds = founderIdsOf(capability);
     const responsible = responsibleIsOff(partner) ? "x" : businessPartnerResponsibleId(partner, founderIds);
+    const place = capability.offering.professionals.concat(capability.offering.providers).some(entry => entry.id === partner.id) ? "offering" : "infrastructure";
     return [
         ...(partner.category === UNASSIGNED_CATEGORY ? ["Category"] : []),
         ...(filled(partner.name) ? [] : ["Name"]),
         ...(filled(partner.startDate) ? [] : ["Start date"]),
-        ...(costOptionsOf(capability.offering.professionals.concat(capability.offering.providers).some(entry => entry.id === partner.id) ? "offering" : "infrastructure", partner.group).length > 0 && partner.costOption === "" ? ["Cost option"] : []),
-        ...priceMissing(partner.cost),
+        ...(costOptionsOf(place, partner.group).length > 0 && partner.costOption === "" ? ["Cost option"] : []),
+        ...priceMissing(partner.cost, place, partner.group, partner.costOption),
         ...(paymentPlanIncomplete(partner.cost, partner.paymentPlan, partner.startDate, partner.endDate) ? ["Payment Plan"] : []),
         ...(founderIds.length > 0 && !filled(responsible) ? ["Responsible"] : [])
     ];

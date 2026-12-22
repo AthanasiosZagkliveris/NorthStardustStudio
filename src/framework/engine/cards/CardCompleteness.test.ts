@@ -27,7 +27,7 @@ describe("incomplete cards", () => {
         });
         const missing = incompleteCards(value);
         expect(missing.get("a")).toEqual(["Name", "Status"]);
-        expect(missing.get("b")).toEqual(["Price", "Payment Frequency"]);
+        expect(missing.get("b")).toEqual(["Price", "Charged"]);
         expect(missing.has("c")).toBe(false);
         expect(missing.get("d")).toEqual(["Partner or Supplier"]);
         expect(missing.has("e")).toBe(false);
@@ -41,7 +41,7 @@ describe("incomplete cards", () => {
             activities: [{ id: "operational", name: "", activities: [{ id: "a1", name: "Do it", startDate: "2030-01-01", performerIds: [] }, { id: "a2", name: "Done", startDate: "2030-01-01", performerIds: ["f1"] }] }]
         });
         const missing = incompleteCards(value);
-        expect(missing.get("p1")).toEqual(["Price", "Payment Frequency"]);
+        expect(missing.get("p1")).toEqual(["Price", "Charged"]);
         expect(missing.has("p2")).toBe(false);
         expect(missing.get("a1")).toEqual(["Team"]);
         expect(missing.has("a2")).toBe(false);

@@ -75,6 +75,7 @@ const MISSING_LABELS: Record<string, readonly string[]> = {
     "Amortisation period": ["amortisation"],
     "Price": ["price"],
     "Payment Frequency": ["frequency"],
+    "Charged": ["charged"],
     "Payment Plan": ["payment plan"],
     "Category": ["category", "group"],
     "Group": ["group"],

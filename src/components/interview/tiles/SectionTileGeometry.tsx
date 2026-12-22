@@ -144,7 +144,7 @@ export function emptyHalfCentre(chapter: HTMLElement): number | null {
 }
 
 
-/** What an incomplete card lacks, as a tooltip: "Missing: Price, Payment Frequency (not counted until it is fixed)". */
+/** What an incomplete card lacks, as a tooltip: "Missing: Price, Charged (not counted until it is fixed)". */
 export function incompleteTitle(missing: readonly string[]): string {
     return "Missing: " + [...new Set(missing)].join(", ") + " (not counted until it is fixed)";
 }

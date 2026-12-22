@@ -2898,7 +2898,7 @@
                     const name = card.querySelector("textarea.card-name-input") || card.querySelector(".strategy-box-head > .strategy-name-static");
                     const price = row.querySelector("input[aria-label$=' price'], input[aria-label*=' price (']");
                     const qty = row.querySelector("input[aria-label$=' quantity']");
-                    const frequency = [...row.querySelectorAll(".option-picker-trigger")].filter(trigger => /payment frequency/.test(trigger.getAttribute("aria-label") || "")).pop();
+                    const frequency = [...row.querySelectorAll(".option-picker-trigger")].filter(trigger => /payment frequency| charged$/.test(trigger.getAttribute("aria-label") || "")).pop();
                     // The side pickers (Status's, Responsible's) of the card: where the Frequency's left edge stands (the currency is in the Price's label, Research 15).
                     // (A side row whose list stands under its label (data-control-under, side-row.css) has no picker beside a label: it is not one of them.)
                     const side = card.querySelector(".business-field-side:not([data-control-under]) .option-picker-trigger, .business-field-side:not([data-control-under]) .business-capability-automatic");

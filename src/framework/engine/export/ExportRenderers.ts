@@ -41,6 +41,7 @@ import {
     BUSINESS_CHANNEL_ALL_OFFERINGS,
     BUSINESS_COMPETITOR_TYPES,
     BUSINESS_COST_FREQUENCIES,
+    COST_FREQUENCY_COLUMN,
     BUSINESS_JOURNEY_STAGES,
     BUSINESS_RELATIONSHIP_GOALS,
     BUSINESS_RELATIONSHIP_TYPES,
@@ -975,7 +976,7 @@ export function financialFoundationBlocks(value: unknown, context: ExportContext
 
         ...(document?.omitCosts ? [] : [
         numbered("Costs"),
-        ...table(["Group", "Cost", "Source", "Amount", "Frequency", "Behaviour", "Offering"], lines.map(line => [
+        ...table(["Group", "Cost", "Source", "Amount", COST_FREQUENCY_COLUMN, "Behaviour", "Offering"], lines.map(line => [
             labelOf(COST_GROUPS, line.group),
             document?.costName ? document.costName(line) : line.name,
             line.sourceLabel,

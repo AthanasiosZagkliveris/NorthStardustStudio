@@ -22,6 +22,22 @@ export const BUSINESS_COST_FREQUENCIES = [
     { id: "percent-revenue", label: "% of Rev" }
 ] as const;
 
+/** The choices of time alone: a cost paid once or every so often. */
+export const TIME_FREQUENCIES: ReadonlySet<string> = new Set(["one-time", "monthly", "quarterly", "annually", "biennially"]);
+
+/**
+ * THE COST ROW'S LABEL names what it holds: "Frequency" for a time (One-time, Monthly, Quarterly, Annually, Every two years), "Charged" for one that is no
+ * time (Per hour, Per kg, Per project, % of Rev) (owner, 2026-12-21 23:35 UTC+2: "Whatever does not express any time (one time, perio, etc) name it as
+ * Charged"; the Revenue Stream card's own "Charged"). Nothing chosen yet: "Frequency" where every choice offered is a time, else "Charged".
+ * Specifications, Business System 6, s5.3.
+ */
+export const costFrequencyLabel = (chosen: string, offered: readonly string[]): "Frequency" | "Charged" =>
+    chosen !== "" ? (TIME_FREQUENCIES.has(chosen) ? "Frequency" : "Charged")
+        : offered.length > 0 && offered.every(id => TIME_FREQUENCIES.has(id)) ? "Frequency" : "Charged";
+
+/** A table column that holds the costs of every card, times and the rest: both names (Specifications, Business System 6, s5.3). */
+export const COST_FREQUENCY_COLUMN = "Frequency / Charged";
+
 /** The same nine categories in the Offering's Capability, and the groups it has in each. */
 export const BUSINESS_OFFERING_RESOURCE_GROUPS: readonly { id: string; label: string; kinds: readonly BusinessResourceKind[] }[] = [
     { id: "workspace", label: "Workspace", kinds: [

@@ -166,7 +166,7 @@ describe("a hugging picker is as wide as its longest option", () => {
         openBox("Equipment");
         openBox("Devices & Tools");
         openCard("Loom");
-        const frequency = screen.getByRole("button", { name: /payment frequency/ }).closest(".option-picker")!;
+        const frequency = screen.getByRole("button", { name: /payment frequency| charged/ }).closest(".option-picker")!;
         expect([...frequency.querySelectorAll(".option-picker-sizer")].map(span => span.getAttribute("data-option"))).not.toContain("Select a frequency");
     });
 

@@ -4,7 +4,7 @@ import { currencyMark } from "../financial/Currencies.ts";
 import { asVisionAmbitions, asVisionReach, visionChoicesSentence } from "../choices/VisionChoices.ts";
 import { ambassadorShown, asAmbassadorChoices, brandVoiceLine } from "../choices/AmbassadorChoices.ts";
 import { OFFERING_QUESTIONS, offeringAnswerLines, offeringOptions } from "../choices/OfferingQuestions.ts";
-import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
+import { workspacesOf, WORKSPACE_GROUP_ID, COST_FREQUENCY_COLUMN } from "../answers/AnswerUtils.ts";
 import { offeringRelationshipsFor } from "../JourneySuggestions.ts";
 import { activitiesLine, positioningDocumentTitle } from "../ActivityClassification.ts";
 import { segmentDocumentLines, segmentBoxAnswered } from "../choices/SegmentQuestions.ts";
@@ -1070,7 +1070,7 @@ function costsBlocks(f: Foundation): ExportBlock[] {
                 const sums = costSums(lines);
                 return [
                     heading(group.label, 2),
-                    ...table(["Cost", "Amount", "Frequency", "Offering"], [
+                    ...table(["Cost", "Amount", COST_FREQUENCY_COLUMN, "Offering"], [
                         ...lines.map(line => [
                             costName(f, line),
                             line.amount === null ? line.amountText : line.counted ? costAmountShown(line, f.format) : line.amountText + " " + line.currency + " (not counted)",
