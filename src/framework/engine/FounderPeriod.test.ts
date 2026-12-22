@@ -341,6 +341,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     answers print in their place (WRITE_GOLDEN=1). Quillfield's forecast with its Global Settings written again by hand: this fixture's Customer Engagement
     page (founder-period-engagement.json) holds no Ready From, and an Offering not on sale yet now sells from the Opening Date unless its Ready From is later
     (before, it kept the stream's saved month); the examples themselves keep Ready From May and July 2027, and their every figure is as it was.
+    2026-12-22, "What is it? after Which?" (owner, 17:33 UTC, "start building it"): "Cushions, throws & bedding" is "Soft furnishings & bedding", Lumen's
+    throws answer What is it? (Throws, bedding, linen & towels), and the Review's furniture fire line leaves them. Every figure as it was. WRITE_GOLDEN=1.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

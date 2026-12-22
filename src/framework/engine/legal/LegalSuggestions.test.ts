@@ -93,17 +93,18 @@ describe("the legal suggestions", () => {
     test("say each kind's safety rules the activity code names, and the maker's duties, in place of GB16", () => {
         const lines = legal("Lumen", new Date("2026-12-22T12:00:00")).map(item => item.text.replace("1. Identity System → ", "").replace(/^[^:]*: /, ""));
         expect(lines.some(text => text.startsWith("Clothing, textiles and footwear: Clothing and textiles carry a fibre content label."))).toBe(true);
-        expect(lines.some(text => text.startsWith("Upholstered furniture and mattresses: "))).toBe(true);
+        // (Lumen's throws answer What is it?: Throws, bedding, linen & towels, which the furniture fire rules don't cover; 2026-12-22.)
+        expect(lines.some(text => text.startsWith("Upholstered furniture and mattresses: "))).toBe(false);
         expect(lines.some(text => text.startsWith("Product safety duties: The maker carries these duties"))).toBe(true);
         expect(lines.some(text => text.includes("UKCA or CE marking: toys"))).toBe(false);
         expect(legal("Quillfield", new Date("2026-12-22T12:00:00")).some(item => item.text.includes("Product safety"))).toBe(false);
     });
 
     // PRODUCT SAFETY FROM EACH OFFERING'S KIND (Questions 10, section 9): the Offerings lead once each names its kind.
-    test("follow each Physical product's kind once every one names it: Lumen's throws drop the children's and protective lines", () => {
+    test("follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines", () => {
         const rules = legal("Lumen", new Date("2026-12-22T12:00:00")).map(item => item.text);
         expect(rules.some(text => text.includes("Clothing, textiles and footwear: "))).toBe(true);
-        expect(rules.some(text => text.includes("Upholstered furniture and mattresses: "))).toBe(true);
+        expect(rules.some(text => text.includes("Upholstered furniture and mattresses: "))).toBe(false);
         expect(rules.some(text => text.includes("Children's") || text.includes("Children’s"))).toBe(false);
         expect(rules.some(text => text.includes("Protective equipment"))).toBe(false);
         // (Its Liability insurance card names product liability already.)
@@ -111,7 +112,7 @@ describe("the legal suggestions", () => {
     });
     test("say the hallmark, the zero rate and product liability from the Offering's kind", () => {
         const as = (answers: Record<string, string[]>, uninsured = false, today = new Date("2026-12-22T12:00:00")) => {
-            // (Lumen's soft furnishings code would keep Home & living › Cushions, throws & bedding: Other manufacturing names no kind, so each answer stands.)
+            // (Lumen's soft furnishings code would keep Home & living › Soft furnishings & bedding: Other manufacturing names no kind, so each answer stands.)
             const text = lumenText.replace("\"code\": \"13921\"", "\"code\": \"32990\"");
             const saved = JSON.parse(uninsured ? text.replace("Product and public liability", "Public liability") : text) as Saved;
             const walk = (value: unknown): void => {
@@ -132,7 +133,9 @@ describe("the legal suggestions", () => {
             return reviewItems({ sessions, titles, organisationName: "Lumen", today }).filter(item => item.group === "second-look").map(item => item.text);
         };
         expect(as({ o31: ["jewellery"], o32: ["precious"], o36: ["no"] }).some(text => text.includes("Hallmarks: an item sold as gold over 1 g"))).toBe(true);
-        expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("The zero rate: young children's clothing and shoes"))).toBe(true);
+        // (Lumen's Segment is of adults, buying for themselves: Is it made for children? is kept as No, so a saved Yes no longer says the zero rate; the proposal
+        // "What is it? after Which?", 2026-12-22.)
+        expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("The zero rate: young children's clothing and shoes"))).toBe(false);
         expect(as({ o31: ["art"], o32: ["books"] }).some(text => text.includes("printed books"))).toBe(true);
         expect(as({ o31: ["home"], o32: ["soft"], o36: ["no"] }).some(text => text.includes("The zero rate"))).toBe(false);
         // (Children's clothes carry a product liability risk; Lumen's Liability insurance card, on the Offerings' Capability, names product liability already.)

@@ -26,6 +26,7 @@ import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import ActivitiesField from "./ActivitiesField.tsx";
 import { orderedByRelevance, purposeRelevance } from "../../../../framework/engine/PurposeRelevance.ts";
+import { purposesFromCodes } from "../../../../framework/engine/legal/OfferingActivities.ts";
 import { categoryOfModel, relationshipFits, relationshipFitsBuyerStage, relationshipFitsUserStages, userStageFits } from "../../../../framework/engine/RelationshipFit.ts";
 import DateCellInput from "../../fields/DateCellInput.tsx";
 import { todayIsoDate } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -243,7 +244,12 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     // THE QUESTIONS ARE BANDS, as the channel card's parts are: every other question of a column stands on a tint (the card's own label colour, 12%), the others on the card's ground, edge to edge, no gap between.
     const bandsAt = { left: 0, right: 0 };
     const band = (column: "left" | "right") => (bandsAt[column]++ % 2 === 1 ? " legal-entity-org-band" : "");
-    const purposeOptions = orderedByRelevance(PURPOSES, relevance).filter(option => relevance === null || relevance[option.id] > 0 || entity.organisation.purpose.includes(option.id));
+    // (The purposes the activity codes point to come first, ahead of the levels; they never bring back one the tables leave out: the proposal "What is it? after
+    // Which?", 2026-12-22.)
+    const byCode = purposesFromCodes(entity.organisation.country, entity.organisation.activities.map(activity => activity.code));
+    const purposeOptions = orderedByRelevance(PURPOSES, relevance).filter(option => relevance === null || relevance[option.id] > 0 || entity.organisation.purpose.includes(option.id))
+        .map((option, at) => ({ option, at })).sort((a, b) => (byCode.includes(a.option.id) ? byCode.indexOf(a.option.id) : byCode.length) - (byCode.includes(b.option.id) ? byCode.indexOf(b.option.id) : byCode.length) || a.at - b.at)
+        .map(entry => entry.option);
     // THE QUESTIONS GROUPED BY RELATIONSHIP (owner, 2026-11-09): the Seller & Buyer Relationship first; then each relationship's questions together, in the order they follow
     // from one another -- a consumer buyer (B2C): the buyer's life stage, the buyer's category, the buyer and end user relationship, the end user's life stage; a business
     // buyer (B2B): the scale, the buyer's category, the buyer and end user relationship. With both chosen the consumer's group stands on the left under the first question
