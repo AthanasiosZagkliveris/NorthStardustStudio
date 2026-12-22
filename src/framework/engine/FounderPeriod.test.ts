@@ -136,6 +136,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-11-17 (Group 4c): the plan digests (and the weekly fixture's plan words) were written again when the Business Plan gained a persona line per
     Profile (its ages are the only new numbers), the competitor table (K1 to K10) and each Segment's conditions of sale. No amount changed.
 
+    2026-12-22: Lumen's founders' table, plan and export digests (and the weekly fixture's) were written again when its ICO fee and confirmation statement became
+    Annually cards (one "File the confirmation statement" for the 2026 and 2027 one-offs): only the names and their years moved; the forecast digests are as they were.
+
     2026-11-17 (Group 5): two digests added for each example, the forecast and the plan read with its own Global Settings (forecastSettings,
     planSettings), as the app and every document read them since Group 1; the digests before are as they were.
 
