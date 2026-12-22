@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,829 tests in 280 files.**
+**2,839 tests in 281 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,197 | 105 |
+| [Business rules](#business-rules-every-test) | 1,207 | 106 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,9 +2041,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-105 files, 1,197 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+106 files, 1,207 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (44 files, 513 tests)
+### src/framework/engine/ (45 files, 523 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2479,13 +2479,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps a tick when the item's words are edited, and matches the Profile by id
   - keeps each line's id through an edit, a new line, a split and a removal
 
-#### GlobalSettings.test.ts (20)
+#### GlobalSettings.test.ts (21)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
   - an Organisation that never saved any has them
-- **reading what was saved** (4)
+- **reading what was saved** (5)
   - keeps exactly what was saved: a cleared figure stays cleared, a removed channel stays removed
+  - adds the app stores' rows once to a table of version 5, a removed row of another channel staying removed (2026-12-22)
   - cleans a figure to digits and one point
   - is idempotent
   - keeps only the useful life of the known asset groups
@@ -2588,6 +2589,22 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - notes customers far away for an Offering given only in person or picked up
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
+
+#### OfferingChannels.test.ts (9)
+
+- **C1: the app stores** (3)
+  - two Marketplace subchannels, each with a fee row
+  - offered on the Segment only for a phone or tablet app; the household income puts its store first
+  - the Competitors' Marketplace list is the Segment's, a saved one kept; Not On The High Street moves; an app store starts the App store row
+- **C2: where they download it names the Delivery channel** (3)
+  - T1, a Wellington habit-tracker app: the app store the income points to, the other offered faded
+  - T3, Calgary presets on Etsy and her own store: both gain Delivery, no unnamed File Delivery
+  - T5, Columbus Notion templates on Gumroad; a marketplace not named waits for the founder
+- **C3: the maker or supplier sends it** (1)
+  - T2, Limerick print-on-demand totes: Third-party Fulfilment, How is it sent? not asked
+- **C4 and C5: the free trial** (2)
+  - T4, a Perth meal-planning web app after a 14-day trial: Free Trial at Discover and Evaluation, the funnel's Tried it step
+  - an app store subscription offers a free trial; a one-off app is kept at Before they get it
 
 #### offeringEconomics.test.ts (6)
 

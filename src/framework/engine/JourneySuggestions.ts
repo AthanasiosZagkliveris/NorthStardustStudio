@@ -2,7 +2,7 @@ import type { BusinessCustomerSegmentValue } from "./answers/AnswerBusinessFound
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_JOURNEY_STAGES, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, offeringIsPhysical } from "./answers/EffectiveAnswers.ts";
 import { DEMAND_SOURCES, type DemandValue, createDemand, createDemandSource, demandChannelIds } from "./DemandCapacity.ts";
-import { type HelpPlaces, sellsDirectly, writtenInNames } from "./choices/SegmentQuestions.ts";
+import { type HelpPlaces, MARKETPLACES_OF_FORM, appStoresByIncome, sellsDirectly, writtenInNames } from "./choices/SegmentQuestions.ts";
 import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
 import { type SegmentIdentity, segmentIsBusiness } from "./SegmentContext.ts";
@@ -114,7 +114,7 @@ const DIRECT_WAYS = ["phone", "email", "inperson"];
 const MARKETPLACES: Readonly<Record<string, string>> = {
     etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork",
     // (The service booking sites and the digital platforms, the plan "Offering cards", section 13, 2026-12-22.)
-    treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack"
+    treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack", apple: "Apple App Store", googleplay: "Google Play"
 };
 
 /** The shops the Segment buys from (Box 4, 7b, `shops`) → its own shop, or Retail & Wholesale's stockist, concession or distributor. */
@@ -238,6 +238,26 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         }
     };
     const idAt = (at: number) => segment.offerings[at]?.id;
+    // (WHERE THEY DOWNLOAD IT (C2): your website's Online Store; the marketplaces the Segment names that hand over downloads, else the category for the founder to
+    // name; the app store the Segment names, else the one its household income points to, the other offered (owner, 2026-12-22 22:40 UTC+2).)
+    const downloads = (answers.marketplaces ?? []).filter(id => MARKETPLACES_OF_FORM.digital.includes(id) && MARKETPLACES[id]).map(id => MARKETPLACES[id]);
+    const written = segmentWrittenIn(answers, "marketplaces");
+    const stores = (answers.marketplaces ?? []).filter(id => MARKETPLACES_OF_FORM.app.includes(id));
+    const byIncome = appStoresByIncome((answers.income ?? [])[0]);
+    const downloadPlaces = (places: readonly string[]): { pick: Pick }[] => places.flatMap(place => {
+        if (place === "website") {
+            return [{ pick: ["Website", "Online Store"] as Pick }];
+        }
+        if (place === "marketplace") {
+            const all = [...downloads, ...written];
+            return all.length > 0 ? all.map(name => ({ pick: ["Marketplace", name] as Pick })) : [{ pick: ["Marketplace", ""] as Pick }];
+        }
+        if (place === "appstore") {
+            return (stores.length > 0 ? stores : byIncome.made).map(id => ({ pick: ["Marketplace", MARKETPLACES[id]] as Pick }));
+        }
+        return [];
+    });
+    const downloadOffered = (places: readonly string[]): Pick[] => places.includes("appstore") && stores.length === 0 ? byIncome.offered.map(id => ["Marketplace", MARKETPLACES[id]] as Pick) : [];
 
     // DISCOVER: how they discover you, then the social media, communities and events of the Profiles.
     const discover: ChannelSuggestion[] = [];
@@ -382,6 +402,17 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
                 return;
             }
         }
+        // (FROM WHERE THEY DOWNLOAD IT (owner, 2026-12-22, C2): the place names the Delivery channel, in place of the unnamed File Delivery.)
+        if (id === "download" && (entry.o29s ?? []).length > 0) {
+            downloadPlaces(entry.o29s ?? []).forEach(pick => add("delivery", pick.pick, "where they download it", pick.pick[1] !== "", idAt(at)));
+            downloadOffered(entry.o29s ?? []).forEach(pick => offer("delivery", pick, "where they download it"));
+            return;
+        }
+        // (THE MAKER OR SUPPLIER SENDS IT (C3): Third-party Fulfilment, as How is it sent? is not asked.)
+        if (id === "delivered" && (entry.o26s ?? []).includes("maker")) {
+            add("delivery", ["Physical Delivery", "Third-party Fulfilment"], "who sends it", true, idAt(at));
+            return;
+        }
         if (id !== "inperson") {
             RECEIVE[id] && add("delivery", RECEIVE[id], "how they get it", false, idAt(at));
             return;
@@ -410,6 +441,14 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
             });
             writtenIn([entry], key).forEach(name => add("delivery", [SENT_OTHER[key], name], "how you deliver it", true, idAt(at)));
         });
+    });
+    // (THE OFFERING'S OWN FREE TRIAL (owner, 2026-12-22, C4): How do they pay? After a free trial -- Samples & Trials › Free Trial at Discover and Evaluation, for
+    // that Offering, the card a Segment or Profile answer made if there is one.)
+    offerings.forEach((entry, at) => {
+        if ((entry.o30 ?? []).includes("trial")) {
+            add("discovery", ["Samples & Trials", "Free Trial"], "after a free trial", true, idAt(at));
+            add("evaluation", ["Samples & Trials", "Free Trial"], "after a free trial", true, idAt(at));
+        }
     });
     // (A session, live online or in person, is booked: the website's booking page at Purchase, for a class or event, and for a service paid per session.)
     offerings.forEach((entry, at) => {
@@ -841,7 +880,10 @@ const FIRST_SOURCE_KINDS: readonly string[] = ["marketplace", "funnel", "contrac
 /** An Offering's first source, by its route: Contracts or tenders, a Sales funnel, or Visitors -- a Sales funnel with its Tried it step where its Profiles try first (R3). */
 export function firstSourceKind(segment: BusinessCustomerSegmentValue, offeringId: string, identity?: SegmentIdentity): string {
     const route = offeringRoute(segment, offeringId, identity);
-    return route === "tender" ? "contracts" : route === "enquiry" || funnelIsTrial(segment, identity) ? "funnel" : "marketplace";
+    // (An Offering paid after a free trial: its customers try it first, the funnel's Tried it step (owner, 2026-12-22, C4).)
+    const offering = segment.offerings.find(entry => entry.id === offeringId);
+    const trial = !!offering && (effectiveOfferingAnswers(offering, segment, identity).o30 ?? []).includes("trial");
+    return route === "tender" ? "contracts" : route === "enquiry" || trial || funnelIsTrial(segment, identity) ? "funnel" : "marketplace";
 }
 
 /** The channels that serve an Offering and bring its customers: its Discover channels, and the places it is bought at Purchase. */

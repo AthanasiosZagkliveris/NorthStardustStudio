@@ -514,11 +514,11 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - Your own shop or studio
   - Other shops or sellers
   - Markets, fairs & events
-  - On a marketplace, such as Etsy or Amazon
+  - On a marketplace or app store, such as Etsy, Amazon or the App Store
   - Directly from you (by phone, message, email or in person)
 - **The "i" says:**
   - Where most of their purchases happen. The devices they buy on are asked on each Profile.
-  - A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay.
+  - A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.
   - Choose up to three.
 - **Devices are the Profile's** (I2): the phone or computer they buy on is C1 on each Profile (Questions 13); Online starts each Profile's C1 at Smartphone and Laptop or desktop, and Digital wallets on How do you take payments? (question 8).
 - **A saved answer of the old question reads as** (`asSegmentAnswers`): Online, on a phone or on a computer, as Online; In a shop as Your own shop or studio (or Other shops or sellers where the saved shops held only others); Both online & in shops as Online with those; Your own shop or studio saved under question 7b moves here.
@@ -532,9 +532,10 @@ The buyer is a business, or the Segment is of businesses where both relationship
 
 - **Control:** ticks, up to two (I10, 2026-12-19), ending in Other, written in as a numbered list (one name a row); a name written under Other counts as one.
 - **Asked when:** question 7 has On a marketplace (owner, 2026-11-15 16:26).
-- **Options:** Etsy · Amazon · eBay · Not On The High Street · Folksy · Gumroad · Fiverr · Upwork · Other.
+- **Options:** Etsy · Amazon · eBay · Not On The High Street · Folksy · Gumroad · Fiverr · Upwork · Treatwell · ClassBento · Airtasker · Mad Paws · MyTutor · Bandcamp · Leanpub · Steam · CGTrader · Vimeo On Demand · Substack · Apple App Store · Google Play · Other.
 - **The "i" says:** The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees. · Tick Other to write another. · Choose up to two. A name written under Other counts as one.
-- **Filtered (owner, 2026-11-17):** by the forms of the Segment's Offerings (O1): a physical item, Etsy, Folksy, Not On The High Street, Amazon, eBay; a digital file, Gumroad and Etsy; a service, Fiverr and Upwork; Other always; every one while no form is known. A marketplace saved before stays.
+- **Filtered (owner, 2026-11-17; 2026-12-22):** by the Types of the Segment's Offerings: a Physical product, Etsy, Folksy, Not On The High Street, Amazon, eBay; a Digital product, Gumroad, Etsy, Bandcamp, Leanpub, Steam, CGTrader, Vimeo On Demand, Substack; a Service, Fiverr, Upwork, Treatwell, Airtasker, Mad Paws, MyTutor; classes, ClassBento and MyTutor; Other always; every one while an Offering has no Type. And by the country: a marketplace that does not sell there is left out. A marketplace saved before stays.
+- **The app stores** (owner, 2026-12-22 22:27-22:40 UTC+2): Apple App Store and Google Play only where an Offering of the Segment is a Digital product whose "What kind is it?" is Software and whose "Where does it run?" has On a phone or tablet. Both sell in every country. The household income (question 4) puts one first: 4 or 5, the Apple App Store; 1 or 2, Google Play; 3 or none, the list's order. An iPhone is a premium device, Android runs on phones at every price (StatCounter, UK November 2026: iOS 51.43%, Android 48.56%).
 - **Connections:** *Read by (built):* each tick, and each name written in, is the Marketplace subchannel of that name at Purchase (Questions 17); its fees are the Channel Fee Table's row for the Legal Entity's country ([Settings](../03-specifications/07-settings/README.md#the-settings-screen)).
 
 ### 7b. Which shops or sellers do they buy from?

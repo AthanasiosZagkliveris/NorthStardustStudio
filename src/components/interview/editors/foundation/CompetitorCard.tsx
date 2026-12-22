@@ -22,6 +22,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 import { competitorPriceUnits, competitorChannelOptions, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
@@ -280,7 +281,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
             <div className="business-competitor-channels" role="group" aria-label={words("k5")}>
                 {channelOptions.map(channel => {
                     const on = channels.includes(channel.id);
-                    const list = on ? COMPETITOR_SUBCHANNELS[channel.id] : undefined;
+                    // (Marketplace: the Segment's own list with its filters, a saved one kept: segmentMarketplaceOptions.)
+                    const list = !on ? undefined : channel.id === "marketplace" ? segmentMarketplaceOptions(segment, identity, subsOf(channel.id)) : COMPETITOR_SUBCHANNELS[channel.id];
                     const chosen = subsOf(channel.id);
                     // One dropdown to start with; each chosen sub-channel keeps its row.
                     const rows = chosen.length > 0 ? chosen : [""];

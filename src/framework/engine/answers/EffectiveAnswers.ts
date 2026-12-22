@@ -15,7 +15,7 @@ import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, Busine
 import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
-import { type SegmentAnswers, segmentSettle } from "../choices/SegmentQuestions.ts";
+import { SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, segmentOptions, segmentSettle } from "../choices/SegmentQuestions.ts";
 import { sameTask } from "./sameTask.ts";
 
 /**
@@ -30,7 +30,10 @@ export function segmentForms(segment: BusinessCustomerSegmentValue): string[] {
     if (segment.offerings.some(offering => offeringFormOf(offering) === "")) {
         return [];
     }
-    return [...new Set(segment.offerings.map(offeringFormOf))];
+    // (A PHONE OR TABLET APP (owner, 2026-12-22 22:27 UTC+2): a Digital product of the kind Software that runs on a phone or tablet adds "app", the form the app
+    // stores are offered to.)
+    const app = segment.offerings.some(offering => offeringFormOf(offering) === "digital" && (offering.questions?.o31 ?? []).includes("software") && (offering.questions?.o33 ?? []).includes("phone"));
+    return [...new Set([...segment.offerings.map(offeringFormOf), ...(app ? ["app"] : [])])];
 }
 
 /**
@@ -323,4 +326,19 @@ export function withFieldSet(saved: SegmentAnswers, next: SegmentAnswers, field:
         }
     }
     return result;
+}
+
+/**
+ * THE MARKETPLACES A COMPETITOR'S CHANNELS OFFER (K5; owner, 2026-12-22 22:43 UTC+2): the Segment's own list, "Which marketplaces do your customers shop on?",
+ * with its filters (the Offerings' Types, the app stores for a phone or tablet app, the country), Other left out; a saved tick no longer offered stays shown.
+ */
+export function segmentMarketplaceOptions(segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, chosen: readonly string[] = []): SegmentOption[] {
+    const question = SEGMENT_QUESTIONS.find(entry => entry.id === "marketplaces");
+    if (!question) {
+        return [];
+    }
+    const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), forms: segmentForms(segment) };
+    const offered = segmentOptions(question, effectiveSegmentAnswers(segment, identity), context, false).filter(option => option.id !== "other");
+    const saved = question.options.filter(option => chosen.includes(option.id) && !offered.some(entry => entry.id === option.id));
+    return [...offered, ...saved];
 }
