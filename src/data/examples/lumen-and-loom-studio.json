@@ -3808,7 +3808,7 @@
                   "workspaceKindOther": "",
                   "deposit": "",
                   "category": "equipment",
-                  "group": "production-machinery",
+                  "group": "devices-tools",
                   "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "activity-wbylnmmc",
@@ -4054,12 +4054,12 @@
                   "offeringShares": {},
                   "resources": [
                     {
-                      "id": "resource-m3zilp7e",
-                      "units": "2"
+                      "id": "resource-25sgrc67",
+                      "units": "1"
                     },
                     {
-                      "id": "resource-c1ehnp3b",
-                      "units": "1"
+                      "id": "resource-lm-shuttles",
+                      "units": "2"
                     }
                   ],
                   "performerPeople": {},
@@ -4338,7 +4338,16 @@
                   "startDate": "2025-04-01",
                   "endDate": "",
                   "offeringShares": {},
-                  "resources": [],
+                  "resources": [
+                    {
+                      "id": "resource-25sgrc67",
+                      "units": "1"
+                    },
+                    {
+                      "id": "resource-lm-shuttles",
+                      "units": "2"
+                    }
+                  ],
                   "performerPeople": {},
                   "production": {
                     "unitId": "resource-m3zilp7e",

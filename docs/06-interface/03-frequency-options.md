@@ -33,7 +33,7 @@ Other lists that are not this one:
 | infrastructure | Documents & Rights | Certificates | One-time, Annually | **5 fewer** (no Monthly, Quarterly, Per unit, Per project, % of Rev) |
 | infrastructure | Documents & Rights | Tickets & Trip Costs | Per unit, Per project | **5 fewer** (no One-time, Monthly, Quarterly, Annually, % of Rev) |
 | infrastructure | Human Resources | Admin Team | Monthly, Per unit | **5 fewer** (no One-time, Quarterly, Annually, Per project, % of Rev) |
-| offering | Workspace | Site Hire | Per project | **6 fewer** (no One-time, Monthly, Quarterly, Annually, Per unit, % of Rev) |
+| offering | Workspace | Site Hire | Per unit, Per project | **5 fewer** (no One-time, Monthly, Quarterly, Annually, % of Rev) |
 | offering | Workspace | Workshop & Storage | One-time | **6 fewer** (no Monthly, Quarterly, Annually, Per unit, Per project, % of Rev) |
 | offering | Utilities | Process Utilities | Per unit | **6 fewer** (no One-time, Monthly, Quarterly, Annually, Per project, % of Rev) |
 | offering | Workstation | Fixtures & Displays | Per unit | **6 fewer** (no One-time, Monthly, Quarterly, Annually, Per project, % of Rev) |
