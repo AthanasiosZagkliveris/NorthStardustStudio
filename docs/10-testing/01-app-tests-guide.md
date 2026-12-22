@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,797 tests in 277 files.**
+**2,799 tests in 278 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,141 | 119 |
-| [Business rules](#business-rules-every-test) | 1,165 | 102 |
+| [Business rules](#business-rules-every-test) | 1,167 | 103 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2041,7 +2041,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-102 files, 1,165 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+103 files, 1,167 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (44 files, 514 tests)
 
@@ -3421,7 +3421,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (17 files, 201 tests)
+### src/framework/engine/financial/ (18 files, 203 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3698,6 +3698,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the floor** (2)
   - covers its own fees: a price raised to it pays the fee on itself
   - counts a dated project cost of the Offerings as a year's, a month at a time; a launch cost linked to none stays a one-off
+
+#### pricesAtCost.test.ts (2)
+
+- **no saved price waits for the raise to its cost** (2)
+  - Lumen & Loom Studio
+  - Quillfield Automation
 
 #### revenueUnits.test.ts (2)
 

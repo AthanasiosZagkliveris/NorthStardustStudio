@@ -334,6 +334,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-22, Lumen's looms as hand machines (owner, "did you add team members?"): "Weaving on the looms" has Maya 36 and Oliver 24 Hrs a week, the looms
     1 throw in 12 Hrs a weaver, so 5 throws a week (was 6, the looms' own 36 Hrs); a founder's month counts the weaving once, on the Delivery card. With the
     Global Settings' normal capacity the studio costs share moves (Throws £307 -> £317, Workshops £46 -> £37, funding need £31,613 -> £31,352). WRITE_GOLDEN=all.
+    2026-12-22, the pages and the documents read one price (coordinator's find; owner, 2026-12-15, "price cannot be lower that its cost"): Lumen's throw
+    saved at its raised price, £312.35 (was £310, under its full cost once the looms made 5 a week); the documents' funding need £31,613 -> £31,352, as
+    the pages read it. WRITE_GOLDEN=all.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

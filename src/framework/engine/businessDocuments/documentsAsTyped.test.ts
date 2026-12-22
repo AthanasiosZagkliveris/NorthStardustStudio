@@ -114,7 +114,7 @@ describe("the documents print what the app holds", () => {
         const { text: documents, sessions } = documentsOf(example);
         expect(namesChanged(example, documents + "\nWe sell to london Homemakers.")).toEqual(["\"London Homemakers\" printed as \"london Homemakers\""]);
         expect(priceCells(documents, "Handwoven Throws").length).toBeGreaterThan(1);
-        expect(pricesChanged(example, documents.replace(/£310\b/g, "£311"), sessions).length).toBeGreaterThan(0);
+        expect(pricesChanged(example, documents.replace(/£312\.35\b/g, "£311"), sessions).length).toBeGreaterThan(0);
     });
 
 });
@@ -192,7 +192,7 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         expect(documents).toMatch(/^\| Need \| Amount \| Share \| When \|/m);
         expect(documents).toMatch(/^\| Establishment \| £11,570 \| 37% \| By Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Total \| £31,613 \| 100% \|/m);
+        expect(documents).toMatch(/^\| Total \| £31,352 \| 100% \|/m);
         expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
         expect(documents).toMatch(/^\| Break even \| Feb 2026 \|/m);
     });
@@ -217,7 +217,7 @@ describe("each figure says what it counts", () => {
         expect(documents).toContain("Physical: Second-hand floor looms; Warping mill");
         expect(documents).not.toMatch(/Physical: [^\n]*(Liability insurance|Fibre broadband)/);
         expect(documents).toContain("Founders' pay (£3,000 a month)");
-        expect(documents).toContain("Costs of each sale: £80 per product (Handwoven Throws)");
+        expect(documents).toContain("Costs of each sale: £81 per product (Handwoven Throws)");
         expect(documents).not.toContain("Instagram (Social Media)");
     });
 
@@ -226,10 +226,10 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
         expect(part).toMatch(/^\| Figure \| Amount \|/m);
-        expect(part).toMatch(/^\| Funding need \| £31,613 \|/m);
+        expect(part).toMatch(/^\| Funding need \| £31,352 \|/m);
         expect(part).toMatch(/^\| Available or confirmed \| £43,000 \|/m);
         expect(part).toMatch(/^\| Break even \| Feb 2026 \|/m);
-        expect(documents).toContain("- Funding need: £31,613");
+        expect(documents).toContain("- Funding need: £31,352");
     });
 
 
@@ -237,7 +237,7 @@ describe("each figure says what it counts", () => {
     test("the Funding Request says what funders check, and the documents a lender also asks for (Questions 20 s21, the funding doc s9)", () => {
         const { text: lumen } = documentsOf(JSON.parse(lumenText) as Example);
         expect(lumen).toContain("### What Funders Check");
-        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| £1,336 short, in Feb 2026 – Jan 2027 \| SBA, 13 CFR 120\.150; Start Up Loans \|/m);
+        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| £918 short, in Feb 2026 – Jan 2027 \| SBA, 13 CFR 120\.150; Start Up Loans \|/m);
         expect(lumen).toContain("### Other Documents to Gather");
         expect(lumen).toContain("Three months of personal bank statements, proof of identity and proof of address.");
         const { text: quill } = documentsOf(JSON.parse(quillfieldText) as Example);
@@ -280,7 +280,7 @@ describe("each figure says what it counts", () => {
         expect(plan).toMatch(/^\| 1\.1\.1 Receive the funding \| Apr 2025 – Oct 2025, Short term \|/m);
         expect(plan).toContain("### Back-up Plan");
         expect(plan).toContain("- The cash stays above zero with sales up to 12% lower.");
-        expect(plan).toContain("- Or with costs up to 15% higher.");
+        expect(plan).toContain("- Or with costs up to 17% higher.");
         expect(plan).not.toMatch(/\d of 5 \(Declining/);
     });
 
