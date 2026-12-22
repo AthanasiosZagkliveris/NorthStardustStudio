@@ -4,7 +4,8 @@ import { effectiveOfferingAnswers } from "../answers/EffectiveAnswers.ts";
 import { segmentIdentityOf, segmentIsBusiness } from "../SegmentContext.ts";
 import { usStateOf } from "./UsStates.ts";
 import { COMPANY_FORM, musicFromCode, personalDataFromCode, professionFromCode } from "./LegalFacts.ts";
-import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_SAID, SAFETY_SOURCES, namedSafetyKinds, safetyRoleText, safetyRule } from "./ProductSafety.ts";
+import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_SAID, SAFETY_SOURCES, safetyRoleText, safetyRule } from "./ProductSafety.ts";
+import { organisationSafety } from "./OfferingSafety.ts";
 import { streamRevenue } from "../financial/revenue.ts";
 import { planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
@@ -37,6 +38,13 @@ const CONSUMPTION_TAXES: Readonly<Record<string, { name: string; symbol: string 
 };
 
 const money = (symbol: string, amount: number) => symbol + Math.round(amount).toLocaleString("en-GB");
+/** Whether an Insurances card already names the cover, by its name or what it says. */
+// (The Insurances cards: the organisation's, and those of the Offerings' Capability.)
+const insured = (f: Foundation, pattern: RegExp) => [
+    ...(f.capability.resources["documents"] ?? []).filter(subsection => subsection.id === "insurances").flatMap(subsection => subsection.slots),
+    ...f.capability.offering.resources.filter(slot => slot.category === "documents" && slot.group === "insurances")
+].some(slot => pattern.test(slot.name) || pattern.test(slot.description ?? ""));
+
 const said = (f: Foundation, pattern: RegExp) => f.legalEntity.requirements.some(requirement => pattern.test(requirement.name))
     || f.legalEntity.tax.additionalRegistrations.some(row => pattern.test(row.label))
     || f.legalEntity.expenses.some(expense => pattern.test(expense.name));
@@ -91,17 +99,35 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     // PRODUCT SAFETY, from the activity codes, in each of the six countries (the Offering cards plan, section 10; it replaces GB16, which named only four kinds,
     // only in Great Britain, and gave cosmetics a UKCA mark they don't carry): one line a kind a code names, else one line for a code that leaves it open, and one
     // line of the duties the kind of code gives (the maker's, or the seller's with the importer's). A kind the founder has already added is not said again.
-    const safety = namedSafetyKinds(country, f.legalEntity.organisation.activities.map(activity => activity.code));
+    // (From 2026-12-22 12:25 UTC, the Offerings lead once each Physical product names its kind: Questions 10, section 9.)
+    const safety = organisationSafety(f);
     if (safety.kinds.length > 0 || safety.open) {
         const source = SAFETY_SOURCES[country as keyof typeof SAFETY_SOURCES];
         safety.kinds.filter(kind => !said(f, SAFETY_SAID[kind])).forEach(kind => {
             out.push({ rule: country + "-safety-" + kind, text: SAFETY_KIND_NAMES[kind] + ": " + safetyRule(country, kind), source });
         });
-        if (safety.kinds.length === 0) {
+        if (safety.kinds.length === 0 && safety.open) {
             const names = SAFETY_KINDS.map(kind => SAFETY_KIND_NAMES[kind].toLowerCase());
             out.push({ rule: country + "-safety-open", text: "Product safety: some products have safety rules of their own (" + names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + "). Before you sell one, check its rules: the “i” beside your activity code lists them.", source });
         }
         out.push({ rule: country + "-safety-duties", text: "Product safety duties: " + (safety.making ? safetyRoleText(country, false) : "") + (safety.making && safety.trade ? " " : "") + (safety.trade ? safetyRoleText(country, true) : ""), source });
+    }
+
+    // HALLMARKS, THE ZERO RATE AND PRODUCT LIABILITY, from each Physical product's kind (Questions 10, section 9).
+    if (safety.precious && (country === "GB" || country === "IE") && !said(f, /hallmark/i)) {
+        out.push(country === "GB"
+            ? { rule: "GB-hallmark", text: "Hallmarks: an item sold as gold over 1 g, silver over 7.78 g, platinum over 0.5 g or palladium over 1 g is hallmarked by an assay office before it is sold, and the dealer's notice is shown where it is sold.", source: "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary" }
+            : { rule: "IE-hallmark", text: "Hallmarks: every item sold as gold, silver, platinum or palladium is hallmarked by the Assay Office before it is sold, whatever it weighs.", source: "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print" });
+    }
+    if (country === "GB" && (safety.childrensClothing || safety.books)) {
+        const what = [safety.childrensClothing ? "young children's clothing and shoes (VAT Notice 714)" : "", safety.books ? "printed books (VAT Notice 701/10)" : ""].filter(Boolean).join(" and ");
+        out.push({ rule: "GB-zero-rate", text: "The zero rate: " + what + " carry 0% VAT once you are registered, so their prices have no VAT to add.", source: safety.childrensClothing ? "https://www.gov.uk/government/publications/vat-notice-714-zero-rating-young-childrens-clothing-and-footwear/vat-notice-714-zero-rating-young-childrens-clothing-and-footwear" : "https://www.gov.uk/guidance/zero-rating-books-and-printed-matter-for-vat-notice-70110" });
+    }
+    if (country === "IE" && safety.childrensClothing) {
+        out.push({ rule: "IE-zero-rate", text: "The zero rate: certain clothing and shoes for children under 11 carry 0% VAT once you are registered, so their prices have no VAT to add.", source: "https://www.revenue.ie/en/vat/vat-on-goods/clothing-footwear/clothing.aspx" });
+    }
+    if (safety.liability && !insured(f, /products?( and [a-z]+)? liabilit/i)) {
+        out.push({ rule: "product-liability", text: "Product liability: the maker or importer answers for harm a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. Add an Insurances card for product liability cover.", source: "" });
     }
 
     if (country === "GB") {

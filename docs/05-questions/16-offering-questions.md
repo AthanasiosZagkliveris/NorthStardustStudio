@@ -15,14 +15,14 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 
 | Box | Physical product | Digital product | Service |
 |---|---|---|---|
-| Function | | O31, O32, O33 | O34 |
+| Function | O31, O32, O36 | O31, O32, O33 | O34 |
 | Customer Benefit | Functional Needs Addressed, O8, O4 | the same | the same |
 | Content & Scope | O25 (O25m), O26 (O26m, O26a, O26s), O27 | O25 | O25, O35 |
 | Purchase & Delivery | O28 (O28f), O29 (O29d, O20, O29p), O30, O15 | O28 (O28f), O29 (O29s), O30 | O28 (O28f), O29 (O29w, O22, O21), O30, O15 |
 
 **An answer the card can work out is kept, not shown** (owner, 2026-12-21 22:48 UTC+2; `offeringKept`): it feeds every reader as an answer does, and the question is not asked. The kept answers are listed under each question.
 
-**Starts.** A question never answered shows its start (`offeringStart`) until it is changed; another answer never fixes it. The activity codes (`OfferingActivities.ts`) start O26, O31 and O32, O34 and O29w; the Segment's reach starts O20; the Segment's Differentiation starts O4. Starts only order options and fill a first answer: they never hide one (owner's rule).
+**Starts.** A question never answered shows its start (`offeringStart`) until it is changed; another answer never fixes it. The activity codes (`OfferingActivities.ts`) start O26, O31 and O32 (a Physical product's and a Digital product's), O34 and O29w; the Segment's children (its user's age, its customers' age, a parent or family buyer) start O36 and put Toys, games & baby first; the Segment's reach starts O20; the Segment's Differentiation starts O4. Starts only order options and fill a first answer: they never hide one (owner's rule).
 
 **Who it is about, where the buyer is Proxy (`offeringWho`):** how they get it and how long until they have it are the end user's ("How do your end users get it?", "How long until your end users have it?"); how they buy and pay, and what matters most (O4), are the buyer's ("How do your buyers buy it?", "How do your buyers pay?"). A Dual or Direct buyer keeps the words as written.
 
@@ -40,6 +40,35 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 - [The minimum ages to buy (O12): the design and its reasons](#the-minimum-ages-to-buy-o12-the-design-and-its-reasons)
 
 ## Box. Function
+
+### O31. What kind is it? and O32. Which? (a Physical product)
+
+The same two codes as a Digital product's, with the Physical product's own options, as O25 keeps one code with options for each Type (the plan's review, R1; owner's go 2026-12-22 12:25 UTC). Kinds follow the marketplaces' top groups (Etsy's 15, Shopify's Standard Product Taxonomy), food left out (Questions 4, section 17).
+
+- **Control:** radio each. **"i":** O31 "Your activity code puts one first."; O32 "The closest one. The details go in the Notes."
+- **Options of O31 and, by it, O32:**
+
+| O31 What kind is it? | O32 Which? | Safety kinds (Questions 10, section 9) | O36 asked |
+|---|---|---|---|
+| Clothing, shoes & bags | Clothing; Shoes; Hats, scarves & gloves; Bags & accessories | textiles (bags: none) | yes |
+| Jewellery | Silver, gold or platinum; Other metals, beads or resin | jewellery; precious metal also the hallmark line | yes |
+| Home & living | Furniture; Cushions, throws & bedding; Kitchen & tableware; Candles & home fragrance; Lamps & lighting; Decor & ornaments | furniture; textiles and furniture; food contact; chemicals; electrical; none | Furniture, Cushions, Decor |
+| Art, prints & paper | Original art; Prints & posters; Cards & stationery; Books & zines | none (books: the zero rate) | no |
+| Toys, games & baby | Toys & soft toys; Games & puzzles; Baby items | toys; toys; children | no (made for children) |
+| Beauty, bath & soap | Skin, hair & bath care; Soap; Make-up, nails & fragrance | cosmetics (soap in the US: none, the CPSC's general rules) | no |
+| Craft supplies | Yarn, fabric & thread; Paints, dyes & resins; Beads & parts; Kits & tools | textiles; chemicals; none; none | no |
+| Electronics | Plugs into the mains; Runs on batteries or USB; Parts & accessories | electrical | no |
+| Sport & outdoor | Sports & fitness; Camping & outdoor; Safety gear (helmets, hi-vis) | none; none; protective | Sports & fitness |
+| Pet supplies | Collars, leads & harnesses; Beds & bowls; Pet toys | none | no |
+
+- **Order and start:** the activity code (`physicalFromCodes`: SIC 13.92 Cushions, throws & bedding; 14 Clothing; 15.20 Shoes; 20.41 Soap; 20.42 Beauty; 23.41 Kitchen & tableware; 27.40 Lamps & lighting; 31 Furniture; 32.12 and 32.13 Jewellery; 32.30 Sport & outdoor; 32.40 Toys; 58.11 Books & zines; the shops' codes alike; NAICS and ANZSIC the same groups); children in the Segment put Toys, games & baby first (a baby, Baby items); a business Segment working on site or on the road puts Craft supplies and Sport & outdoor first, and Safety gear.
+- **Feeds:** the card's face and the Business Plan's "What it does" (as a Digital product's); the safety lines, key dates, hallmark, zero rate and product liability lines (Questions 10, section 9); O25's start (Yarn and Paints An amount, Kits A pack); O25m's order (Yarn Length then Weight, Paints Volume); O27's start (Furniture After the order); O20's order (Furniture your own local delivery and a courier; Jewellery the post).
+
+### O36. Is it made for children? (a Physical product, where its Which? leaves it open)
+
+- **Control:** radio. **Options:** Yes; No. **"i":** by country: GB and IE, a toy is made for children under 14; the US, a children's product for children 12 or younger.
+- **Start:** Yes where the Segment's user is a baby, a child or a teenager, or its buyer buys as a parent, caregiver or family member; where its customers are minors (13 to 17), Yes in GB and Ireland and No elsewhere; else No.
+- **Feeds:** the children's safety kind (Questions 10, section 9), the zero rate on children's clothing, the product liability line.
 
 ### O31. What kind is it? (a Digital product)
 
@@ -291,6 +320,7 @@ Codes are permanent: a retired code is never used again (Questions 6 lists them)
 - A change of O29 asks or drops its follow-ups and moves the suggested delivery channels.
 - A change of a Profile's E3 changes O8's options.
 - A change of the activity codes changes only the starts of O26, O31, O32, O34 and O29w, never an answer chosen.
+- A change of a Physical product's O31 changes O32's options and whether O36 is asked; a change of O32 or O36 changes the safety lines and key dates of the Review (Questions 10, section 9), and the starts of O25, O27 and the order of O25m and O20.
 - A change of the Organisation's country changes the "i" texts that name a law and the units of an amount.
 
 ### O19. What would your customers expect to pay? (proposed; asked in Revenue & Pricing)

@@ -99,4 +99,44 @@ describe("the legal suggestions", () => {
         expect(legal("Quillfield", new Date("2026-12-22T12:00:00")).some(item => item.text.includes("Product safety"))).toBe(false);
     });
 
+    // PRODUCT SAFETY FROM EACH OFFERING'S KIND (Questions 10, section 9): the Offerings lead once each names its kind.
+    test("follow each Physical product's kind once every one names it: Lumen's throws drop the children's and protective lines", () => {
+        const rules = legal("Lumen", new Date("2026-12-22T12:00:00")).map(item => item.text);
+        expect(rules.some(text => text.includes("Clothing, textiles and footwear: "))).toBe(true);
+        expect(rules.some(text => text.includes("Upholstered furniture and mattresses: "))).toBe(true);
+        expect(rules.some(text => text.includes("Children's") || text.includes("Children’s"))).toBe(false);
+        expect(rules.some(text => text.includes("Protective equipment"))).toBe(false);
+        // (Its Liability insurance card names product liability already.)
+        expect(rules.some(text => text.includes("Product liability"))).toBe(false);
+    });
+    test("say the hallmark, the zero rate and product liability from the Offering's kind", () => {
+        const as = (answers: Record<string, string[]>, uninsured = false, today = new Date("2026-12-22T12:00:00")) => {
+            const saved = JSON.parse(uninsured ? lumenText.replace("Product and public liability", "Public liability") : lumenText) as Saved;
+            const walk = (value: unknown): void => {
+                if (Array.isArray(value)) {
+                    value.forEach(walk);
+                } else if (value && typeof value === "object") {
+                    const entry = value as Record<string, unknown>;
+                    const questions = entry.questions as Record<string, string[]> | undefined;
+                    if (entry.category === "Physical product" && questions) {
+                        Object.assign(questions, answers);
+                    }
+                    Object.values(entry).forEach(walk);
+                }
+            };
+            walk(saved);
+            const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
+                InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+            return reviewItems({ sessions, titles, organisationName: "Lumen", today }).filter(item => item.group === "second-look").map(item => item.text);
+        };
+        expect(as({ o31: ["jewellery"], o32: ["precious"], o36: ["no"] }).some(text => text.includes("Hallmarks: an item sold as gold over 1 g"))).toBe(true);
+        expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("The zero rate: young children's clothing and shoes"))).toBe(true);
+        expect(as({ o31: ["art"], o32: ["books"] }).some(text => text.includes("printed books"))).toBe(true);
+        expect(as({ o31: ["home"], o32: ["soft"], o36: ["no"] }).some(text => text.includes("The zero rate"))).toBe(false);
+        // (Children's clothes carry a product liability risk; Lumen's Liability insurance card, on the Offerings' Capability, names product liability already.)
+        expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("Product liability"))).toBe(false);
+        expect(as({ o31: ["toys"], o32: ["toys"] }).some(text => text.includes("Product liability"))).toBe(false);
+        expect(as({ o31: ["toys"], o32: ["toys"] }, true).some(text => text.includes("Product liability: the maker or importer answers"))).toBe(true);
+    });
+
 });
