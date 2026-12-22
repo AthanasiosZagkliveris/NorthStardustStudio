@@ -402,8 +402,8 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     changes: readonly TaskbookChange[];
     /** The planner's blocks in the year ahead. */
     blocks: readonly (PlanBlock & { name: string; kind?: "activity" | "session" | "break" })[];
-    /** The typical plan's blocks: the grids of Daily to Annually (TYPICAL_YEAR). */
-    typical: readonly (PlanBlock & { name: string; kind?: "activity" | "session" | "break" })[];
+    /** The typical plan's blocks, a set a section: the grids of Daily to Annually (TYPICAL_YEAR), each with its own and the earlier sections' work. */
+    typical: Readonly<Record<Exclude<TaskbookSectionId, "events">, readonly (PlanBlock & { name: string; kind?: "activity" | "session" | "break" })[]>>;
     leave: readonly TaskbookLeave[];
     /** The session Offerings' rows, shown in Weekly. */
     sessions: ReactNode;
@@ -478,7 +478,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         date={period.from}
                                         until={period.to}
                                         blocks={blocks}
-                                        typical={typical}
+                                        typical={section.id === "events" ? [] : typical[section.id]}
                                         people={people}
                                         activities={activities}
                                         changes={changes}

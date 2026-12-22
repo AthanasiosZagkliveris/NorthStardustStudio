@@ -15,7 +15,7 @@ import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
 import { WEEKDAYS } from "../framework/engine/capability/openingHours.ts";
 import { leastTimeOffWeeks } from "../framework/engine/legal/LegalFigures.ts";
 import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
-import { breakRuleOf, planPerson, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange } from "../framework/engine/capability/taskbookPlan.ts";
+import { breakRuleOf, planPerson, sectionBefore, sectionOf, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange, type TaskbookSectionId } from "../framework/engine/capability/taskbookPlan.ts";
 import { PRODUCTION_UNIT_GROUPS, productionLanes } from "../framework/engine/capability/production.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
@@ -293,7 +293,7 @@ function staffIds(capability: BusinessCapabilityValue): Set<string> {
  * section order and fitted after the time taken, with the staff's breaks, the removed and not-placed work and the flags; then the session Offerings. The
  * working days follow the Opening Hours and the public holidays of the Organisation's place (Questions 19 s4.16).
  */
-export function taskbookPlanBlocks(organizationId: string, from: string, to: string, typical = false): (PlanBlock & { name: string; kind: "activity" | "session" | "break" })[] {
+export function taskbookPlanBlocks(organizationId: string, from: string, to: string, typical = false, upTo?: TaskbookSectionId): (PlanBlock & { name: string; kind: "activity" | "session" | "break" })[] {
     const found = capabilityOf(organizationId);
     if (!found || from > to) {
         return [];
@@ -305,10 +305,13 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     const context: PlacingContext = typical ? { openingHours: capability.openingHours ? { ...capability.openingHours, special: [] } : undefined, holidays: new Set<string>() } : placing.context;
     const away = typical ? () => new Set<string>() : placing.away;
     const all = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].map(activity => withUnitLane(activity, capability.offering.resources));
+    // (A section's typical grid holds its own work and the earlier sections' (owner, 2026-12-22: Weekly showed Monthly's change of the first Tuesday): a
+    // later section's work and changes are not in it (`upTo`).)
+    const within = (section: TaskbookSectionId | null) => !upTo || !section || !sectionBefore(upTo, section);
     const activities = typical
-        ? all.filter(activity => activity.timing === "routine" && !activity.completed).map(activity => ({ ...activity, startDate: "1900" + (activity.startDate.slice(4) || "-01-01") }))
+        ? all.filter(activity => activity.timing === "routine" && !activity.completed && within(sectionOf(activity))).map(activity => ({ ...activity, startDate: "1900" + (activity.startDate.slice(4) || "-01-01") }))
         : all;
-    const changes = (capability.taskbookChanges ?? []).filter(change => !typical || !change.date);
+    const changes = (capability.taskbookChanges ?? []).filter(change => !typical || !change.date && within(change.section));
     const names = new Map(activities.map(activity => [activity.id, activity.name.trim() || "Unnamed activity"]));
     const partners = new Set([...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers].map(partner => partner.id));
     const units = new Set(unitsOf(capability).map(unit => unit.id));

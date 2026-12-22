@@ -3320,19 +3320,33 @@
                       "founder-q7m2x4ke"
                     ],
                     "responsibleId": "founder-q7m2x4ke",
-                    "completed": true,
+                    "completed": false,
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
-                    "timing": "one-off",
-                    "frequency": "",
+                    "timing": "routine",
+                    "frequency": "annually",
                     "startDate": "2026-12-10",
-                    "endDate": "2026-12-10",
+                    "endDate": "",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
                       "founder-q7m2x4ke": "0.25"
+                    },
+                    "placements": {
+                      "founder-q7m2x4ke": {
+                        "slots": [
+                          {
+                            "id": "slot-qf-domain-1",
+                            "on": "2-thu",
+                            "month": "12",
+                            "hours": "0.25",
+                            "times": "1",
+                            "start": ""
+                          }
+                        ]
+                      }
                     }
                   },
                   {

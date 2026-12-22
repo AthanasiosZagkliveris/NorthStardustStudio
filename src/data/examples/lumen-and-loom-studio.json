@@ -2931,7 +2931,7 @@
                       "professional-accountant": "5"
                     },
                     "startTimes": {
-                      "founder-z2jgpf8v": "13:00"
+                      "founder-z2jgpf8v": "13:30"
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
@@ -2941,7 +2941,7 @@
                             "on": "1-tue",
                             "hours": "3",
                             "times": "1",
-                            "start": "13:00"
+                            "start": "13:30"
                           }
                         ]
                       }
@@ -3045,8 +3045,8 @@
                       "founder-z2jgpf8v": "1"
                     },
                     "startTimes": {
-                      "founder-z2jgpf8v": "15:30",
-                      "founder-3aux8uyh": "15:30"
+                      "founder-z2jgpf8v": "15:00",
+                      "founder-3aux8uyh": "15:00"
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
@@ -3056,7 +3056,7 @@
                             "day": "fri",
                             "hours": "1",
                             "times": "1",
-                            "start": "15:30"
+                            "start": "15:00"
                           }
                         ]
                       },
@@ -3067,7 +3067,7 @@
                             "day": "fri",
                             "hours": "1",
                             "times": "1",
-                            "start": "15:30"
+                            "start": "15:00"
                           }
                         ]
                       }
@@ -3099,8 +3099,8 @@
                       "founder-z2jgpf8v": "0.5"
                     },
                     "startTimes": {
-                      "founder-3aux8uyh": "16:30",
-                      "founder-z2jgpf8v": "16:30"
+                      "founder-3aux8uyh": "16:00",
+                      "founder-z2jgpf8v": "16:00"
                     },
                     "placements": {
                       "founder-z2jgpf8v": {
@@ -3110,7 +3110,7 @@
                             "day": "fri",
                             "hours": "0.5",
                             "times": "1",
-                            "start": "16:30"
+                            "start": "16:00"
                           }
                         ]
                       },
@@ -3121,7 +3121,7 @@
                             "day": "fri",
                             "hours": "0.5",
                             "times": "1",
-                            "start": "16:30"
+                            "start": "16:00"
                           }
                         ]
                       }
@@ -3152,7 +3152,7 @@
                       "founder-3aux8uyh": "1"
                     },
                     "startTimes": {
-                      "founder-3aux8uyh": "15:30"
+                      "founder-3aux8uyh": "14:00"
                     },
                     "placements": {
                       "founder-3aux8uyh": {
@@ -3162,34 +3162,10 @@
                             "on": "last-fri",
                             "hours": "1",
                             "times": "1",
-                            "start": "10:00"
+                            "start": "14:00"
                           }
                         ]
                       }
-                    }
-                  },
-                  {
-                    "id": "activity-task-maya-confirmation-2026",
-                    "category": "operational",
-                    "name": "File the 2026 confirmation statement",
-                    "description": "",
-                    "performerIds": [
-                      "founder-3aux8uyh"
-                    ],
-                    "responsibleId": "founder-3aux8uyh",
-                    "completed": true,
-                    "offeringIds": [],
-                    "type": "",
-                    "madeBy": "",
-                    "timing": "one-off",
-                    "frequency": "",
-                    "startDate": "2026-03-02",
-                    "endDate": "2026-03-02",
-                    "offeringShares": {},
-                    "resources": [],
-                    "performerPeople": {},
-                    "hours": {
-                      "founder-3aux8uyh": "0.5"
                     }
                   },
                   {
@@ -3217,9 +3193,9 @@
                     }
                   },
                   {
-                    "id": "activity-task-maya-confirmation-2027",
+                    "id": "activity-lm-confirmation",
                     "category": "operational",
-                    "name": "File the 2027 confirmation statement",
+                    "name": "File the confirmation statement",
                     "description": "",
                     "performerIds": [
                       "founder-3aux8uyh"
@@ -3229,15 +3205,29 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
-                    "timing": "one-off",
-                    "frequency": "",
-                    "startDate": "2027-03-02",
-                    "endDate": "2027-03-02",
+                    "timing": "routine",
+                    "frequency": "annually",
+                    "startDate": "2026-03-02",
+                    "endDate": "",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
                       "founder-3aux8uyh": "0.5"
+                    },
+                    "placements": {
+                      "founder-3aux8uyh": {
+                        "slots": [
+                          {
+                            "id": "slot-lm-confirmation-1",
+                            "on": "1-tue",
+                            "month": "3",
+                            "hours": "0.5",
+                            "times": "1",
+                            "start": "16:30"
+                          }
+                        ]
+                      }
                     }
                   },
                   {
@@ -3265,7 +3255,7 @@
                     }
                   },
                   {
-                    "id": "activity-task-oliver-ico-2027",
+                    "id": "activity-lm-ico-fee",
                     "category": "operational",
                     "name": "Pay the ICO data protection fee",
                     "description": "",
@@ -3277,15 +3267,29 @@
                     "offeringIds": [],
                     "type": "",
                     "madeBy": "",
-                    "timing": "one-off",
-                    "frequency": "",
-                    "startDate": "2027-02-17",
-                    "endDate": "2027-02-17",
+                    "timing": "routine",
+                    "frequency": "annually",
+                    "startDate": "2026-02-17",
+                    "endDate": "",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
                     "hours": {
                       "founder-z2jgpf8v": "0.25"
+                    },
+                    "placements": {
+                      "founder-z2jgpf8v": {
+                        "slots": [
+                          {
+                            "id": "slot-lm-ico-1",
+                            "on": "3-wed",
+                            "month": "2",
+                            "hours": "0.25",
+                            "times": "1",
+                            "start": "16:30"
+                          }
+                        ]
+                      }
                     }
                   }
                 ]
@@ -3721,7 +3725,23 @@
                   "deposit": "",
                   "category": "equipment",
                   "group": "production-machinery",
-                  "machine": {"powered": false, "uses": [], "works": "one", "crew": "", "upTo": "", "mixed": "", "rated": true, "rates": {"offering-nvfuu2km": {"units": "1", "time": "12", "per": "hrs"}}, "floor": "2.5"},
+                  "machine": {
+                    "powered": false,
+                    "uses": [],
+                    "works": "one",
+                    "crew": "",
+                    "upTo": "",
+                    "mixed": "",
+                    "rated": true,
+                    "rates": {
+                      "offering-nvfuu2km": {
+                        "units": "1",
+                        "time": "12",
+                        "per": "hrs"
+                      }
+                    },
+                    "floor": "2.5"
+                  },
                   "startDate": "2025-03-10",
                   "endDate": "",
                   "activityId": "",
@@ -4184,14 +4204,14 @@
                         {
                           "id": "slot-lm-ig-mon",
                           "day": "mon",
-                          "hours": "0.83",
+                          "hours": "1",
                           "times": "1",
                           "start": "09:30"
                         },
                         {
                           "id": "slot-lm-ig-tue",
                           "day": "tue",
-                          "hours": "2.5",
+                          "hours": "1.5",
                           "times": "1",
                           "start": "09:30"
                         },
@@ -4205,14 +4225,7 @@
                         {
                           "id": "slot-lm-ig-thu",
                           "day": "thu",
-                          "hours": "0.33",
-                          "times": "1",
-                          "start": "09:30"
-                        },
-                        {
-                          "id": "slot-lm-ig-fri",
-                          "day": "fri",
-                          "hours": "0.84",
+                          "hours": "2",
                           "times": "1",
                           "start": "09:30"
                         }
@@ -4305,7 +4318,7 @@
                     "founder-3aux8uyh": "4"
                   },
                   "startTimes": {
-                    "founder-3aux8uyh": "13:00"
+                    "founder-3aux8uyh": "12:30"
                   },
                   "placements": {
                     "founder-3aux8uyh": {
@@ -4315,7 +4328,7 @@
                           "on": "2-wed",
                           "hours": "4",
                           "times": "1",
-                          "start": "13:00"
+                          "start": "12:30"
                         }
                       ]
                     }
@@ -4326,7 +4339,10 @@
                   "category": "production",
                   "name": "Weaving on the looms",
                   "description": "The two floor looms through the week, Maya at hers and Oliver at his: about 12 hours a throw (warping, weaving and finishing).",
-                  "performerIds": ["founder-3aux8uyh", "founder-z2jgpf8v"],
+                  "performerIds": [
+                    "founder-3aux8uyh",
+                    "founder-z2jgpf8v"
+                  ],
                   "responsibleId": "founder-3aux8uyh",
                   "completed": false,
                   "offeringIds": [
@@ -4350,7 +4366,10 @@
                     }
                   ],
                   "performerPeople": {},
- "hours": {"founder-3aux8uyh": "36", "founder-z2jgpf8v": "24"},
+                  "hours": {
+                    "founder-3aux8uyh": "36",
+                    "founder-z2jgpf8v": "24"
+                  },
                   "production": {
                     "unitId": "resource-m3zilp7e",
                     "hours": "",
@@ -4363,7 +4382,84 @@
                     ]
                   },
                   "placements": {
-                    "founder-3aux8uyh": {"slots": [{"id": "slot-lm-weave-maya-mon", "day": "mon", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-tue", "day": "tue", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-wed", "day": "wed", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-thu", "day": "thu", "hours": "8", "times": "1", "start": "09:00"}, {"id": "slot-lm-weave-maya-fri", "day": "fri", "hours": "4", "times": "1", "start": "09:00"}]}, "founder-z2jgpf8v": {"slots": [{"id": "slot-lm-weave-oliver-mon", "day": "mon", "hours": "6", "times": "1", "start": "13:00"}, {"id": "slot-lm-weave-oliver-wed", "day": "wed", "hours": "6", "times": "1", "start": "13:00"}, {"id": "slot-lm-weave-oliver-thu", "day": "thu", "hours": "6", "times": "1", "start": "13:00"}, {"id": "slot-lm-weave-oliver-fri", "day": "fri", "hours": "6", "times": "1", "start": "13:00"}]}
+                    "founder-3aux8uyh": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-weave-maya-mon",
+                          "day": "mon",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-tue",
+                          "day": "tue",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-wed",
+                          "day": "wed",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-thu",
+                          "day": "thu",
+                          "hours": "7.5",
+                          "times": "1",
+                          "start": "09:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-maya-fri",
+                          "day": "fri",
+                          "hours": "6",
+                          "times": "1",
+                          "start": "09:00"
+                        }
+                      ]
+                    },
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-weave-oliver-mon",
+                          "day": "mon",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "11:30"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-tue",
+                          "day": "tue",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "11:30"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-wed",
+                          "day": "wed",
+                          "hours": "5",
+                          "times": "1",
+                          "start": "11:30"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-thu",
+                          "day": "thu",
+                          "hours": "4.6",
+                          "times": "1",
+                          "start": "12:00"
+                        },
+                        {
+                          "id": "slot-lm-weave-oliver-fri",
+                          "day": "fri",
+                          "hours": "4.4",
+                          "times": "1",
+                          "start": "10:36"
+                        }
+                      ]
+                    }
                   }
                 },
                 {
@@ -4400,16 +4496,16 @@
                         {
                           "id": "slot-lm-pack-mon",
                           "day": "mon",
-                          "hours": "0.67",
+                          "hours": "0.5",
                           "times": "1",
                           "start": "11:00"
                         },
                         {
                           "id": "slot-lm-pack-tue",
                           "day": "tue",
-                          "hours": "0.33",
+                          "hours": "0.5",
                           "times": "1",
-                          "start": "12:00"
+                          "start": "11:00"
                         },
                         {
                           "id": "slot-lm-pack-wed",
@@ -4421,16 +4517,16 @@
                         {
                           "id": "slot-lm-pack-thu",
                           "day": "thu",
-                          "hours": "0.33",
+                          "hours": "0.5",
                           "times": "1",
-                          "start": "10:00"
+                          "start": "11:30"
                         },
                         {
                           "id": "slot-lm-pack-fri",
                           "day": "fri",
-                          "hours": "0.57",
+                          "hours": "0.4",
                           "times": "1",
-                          "start": "10:30"
+                          "start": "09:30"
                         }
                       ]
                     }
@@ -4463,7 +4559,7 @@
                     "founder-z2jgpf8v": "0.7"
                   },
                   "startTimes": {
-                    "founder-z2jgpf8v": "11:10"
+                    "founder-z2jgpf8v": "09:54"
                   },
                   "placements": {
                     "founder-z2jgpf8v": {
@@ -4473,7 +4569,7 @@
                           "day": "fri",
                           "hours": "0.7",
                           "times": "1",
-                          "start": "11:10"
+                          "start": "09:54"
                         }
                       ]
                     }
@@ -4869,16 +4965,6 @@
                 "basis": 0.5
               },
               {
-                "id": "change-lm-fair-ig-make",
-                "section": "events",
-                "activityId": "activity-lm-ig-make",
-                "personId": "founder-z2jgpf8v",
-                "date": "2027-11-05",
-                "hours": "0",
-                "start": "",
-                "basis": 0.84
-              },
-              {
                 "id": "change-lm-fair-shop",
                 "section": "events",
                 "activityId": "activity-lm-shop",
@@ -4886,7 +4972,7 @@
                 "date": "2027-11-05",
                 "hours": "0",
                 "start": "",
-                "basis": 0.61
+                "basis": 0.4
               },
               {
                 "id": "change-lm-fair-listings",
@@ -4927,6 +5013,76 @@
                 "hours": "0",
                 "start": "",
                 "basis": 0.5
+              },
+              {
+                "id": "change-lm-fair-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "date": "2027-11-05",
+                "hours": "0",
+                "start": "",
+                "basis": 4.4
+              },
+              {
+                "id": "change-lm-books-weave",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "on": "1-tue",
+                "hours": "2",
+                "start": "",
+                "basis": 5
+              },
+              {
+                "id": "change-lm-patterns-weave",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "on": "2-wed",
+                "hours": "3.5",
+                "start": "",
+                "basis": 7.5
+              },
+              {
+                "id": "change-lm-stock-weave",
+                "section": "monthly",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "on": "last-fri",
+                "hours": "5",
+                "start": "",
+                "basis": 6
+              },
+              {
+                "id": "change-lm-stock-xmas-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "date": "2026-12-23",
+                "hours": "6.5",
+                "start": "",
+                "basis": 7.5
+              },
+              {
+                "id": "change-lm-stock-leave-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "date": "2027-01-22",
+                "hours": "5",
+                "start": "",
+                "basis": 6
+              },
+              {
+                "id": "change-lm-stock-easter-weave",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "date": "2027-03-25",
+                "hours": "6.5",
+                "start": "",
+                "basis": 7.5
               }
             ]
           }

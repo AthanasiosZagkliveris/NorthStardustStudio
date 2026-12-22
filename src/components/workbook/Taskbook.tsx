@@ -17,7 +17,9 @@ import { saveActivitySlots, saveTaskbookActivities, saveTaskbookChanges, saveTas
 import { addDays, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { stepWindow, windowOf, type TimelineZoom } from "../../framework/engine/capability/timelineWindow.ts";
 import type { LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
-import { sectionOf, TASKBOOK_SECTIONS, TYPICAL_YEAR } from "../../framework/engine/capability/taskbookPlan.ts";
+import { sectionOf, TASKBOOK_SECTIONS, TYPICAL_YEAR, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
+
+type TypicalSection = Exclude<TaskbookSectionId, "events">;
 import { todayIsoDate } from "../../framework/engine/answers/AnswerProcess.ts";
 
 /** Where a link lands: an activity's or a leave row's place on the Plan (a saved link to a task lands there too), the Log or the Overview. */
@@ -41,9 +43,10 @@ function planBlocks(organizationId: string, today: string) {
     return taskbookPlanBlocks(organizationId, monday, addDays(today, 365));
 }
 
-/** The typical plan (TYPICAL_YEAR): the grids of Daily to Annually, never dated. */
-function typicalBlocks(organizationId: string) {
-    return taskbookPlanBlocks(organizationId, TYPICAL_YEAR + "-01-01", TYPICAL_YEAR + "-12-31", true);
+/** The typical plan (TYPICAL_YEAR): the grids of Daily to Annually, never dated, each with its own and the earlier sections' work and changes only. */
+function typicalBlocks(organizationId: string): Record<TypicalSection, ReturnType<typeof taskbookPlanBlocks>> {
+    const one = (section: TypicalSection) => taskbookPlanBlocks(organizationId, TYPICAL_YEAR + "-01-01", TYPICAL_YEAR + "-12-31", true, section);
+    return { daily: one("daily"), weekly: one("weekly"), monthly: one("monthly"), quarterly: one("quarterly"), annually: one("annually") };
 }
 
 /** The Overview funnel's first set: the kinds of work on the timeline (owner, 2026-12-18 14:03 UTC+2: "Use filters"). */
