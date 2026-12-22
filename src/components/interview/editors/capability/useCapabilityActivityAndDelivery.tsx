@@ -534,10 +534,14 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const what = "Activity " + number;
         const production = activity.production ?? emptyProduction();
         const offeringId = activity.offeringIds.length === 1 ? activity.offeringIds[0] : "";
-        const nameOf = (slot: BusinessResourceSlotValue) => slot.name.trim() || "Unnamed Resource";
+        const nameOf = (slot: Pick<BusinessResourceSlotValue, "name">) => slot.name.trim() || "Unnamed Resource";
         const ofOffering = (slot: BusinessResourceSlotValue) => slot.offeringIds.includes(offeringId);
         const units = capability.offering.resources.filter(slot => PRODUCTION_UNIT_GROUPS.includes(slot.group) && ofOffering(slot));
-        const inputs = capability.offering.resources.filter(slot => PRODUCTION_INPUT_GROUPS.includes(slot.group) && ofOffering(slot));
+        // (The inputs: what each unit uses up, and work bought in for each unit -- a Supplier priced per unit, as a print shop's per print; the plan's task 12.)
+        const inputs: Pick<BusinessResourceSlotValue, "id" | "name" | "group" | "cost">[] = [
+            ...capability.offering.resources.filter(slot => PRODUCTION_INPUT_GROUPS.includes(slot.group) && ofOffering(slot)),
+            ...capability.offering.providers.filter(partner => partner.cost.frequency === "per-unit" && partner.offeringIds.includes(offeringId))
+        ];
         const unit = units.find(slot => slot.id === production.unitId);
         const set = (patch: Partial<typeof production>) => onActivity({ production: { ...production, ...patch } });
         const period = activityHoursPeriod(activity);
@@ -561,7 +565,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 ? nameOf(unit) + ": " + countWords(rate.units) + " " + offeringName + " in " + rateTimeWords(unit, offeringId) + ", about " + countWords(Math.round(rate.units / rate.hours * 100) / 100) + " an hour."
                 : nameOf(unit) + ": its card has no Production rate for " + offeringName + "."
             : "";
-        const amountLimits = (slot: BusinessResourceSlotValue) => businessUnitIsMeasured(slot.cost.unit) || ["kg", "metre", "litre", "m³"].includes(slot.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.rowCount;
+        const amountLimits = (slot: Pick<BusinessResourceSlotValue, "cost">) => businessUnitIsMeasured(slot.cost.unit) || ["kg", "metre", "litre", "m³"].includes(slot.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.rowCount;
         return (
             <OptionalField
                 label="Production"
@@ -683,7 +687,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         <div className="business-capability-stack business-capability-activity-fields">
                             <CardBody parts={[{ field: "Inputs", info: PRODUCTION_INPUTS_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
                                 {inputs.length === 0
-                                    ? <BusinessEmpty>Add Materials &amp; Stock, Platforms &amp; APIs or Licences under Resources and link them to this Offering.</BusinessEmpty>
+                                    ? <BusinessEmpty>Add Materials &amp; Stock, Platforms &amp; APIs or Licences under Resources, or a Supplier priced per unit, and link them to this Offering.</BusinessEmpty>
                                     : (
                                         <div className="business-capability-performers business-capability-resource-rows">
                                             {rows.map((id, position) => {
@@ -728,7 +732,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                             />
                                                         )}
                                                         {slot
-                                                            ? <LinkSymbol noun="Resource" name={nameOf(slot)} onOpen={() => openPair(activity.id, slot.id)} />
+                                                            ? <LinkSymbol noun={capability.offering.providers.some(partner => partner.id === slot.id) ? "Supplier" : "Resource"} name={nameOf(slot)} onOpen={() => openPair(activity.id, slot.id)} />
                                                             : <span className="business-capability-row-spacer" aria-hidden="true" />}
                                                         {position > 0
                                                             ? <BusinessRemove cell what={what + " production input " + (position + 1)} disabled={disabled} onRemove={() => setRows(rows.filter((_, at) => at !== position))} />

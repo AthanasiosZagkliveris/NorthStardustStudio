@@ -18,7 +18,7 @@ describe("a card that changes its category or group starts its Frequency again",
     it("takes the only frequency a group offers", () => {
         expect(costInGroup(cost, "infrastructure", "premises").frequency).toBe("one-time");
         expect(costInGroup(cost, "infrastructure", "premises-utilities").frequency).toBe("monthly");
-        expect(costInGroup(cost, "offering", "site-hire").frequency).toBe("per-project");
+        expect(costInGroup(cost, "offering", "workshop-storage").frequency).toBe("one-time");
     });
 
     it("takes the unit with an only Per unit frequency", () => {

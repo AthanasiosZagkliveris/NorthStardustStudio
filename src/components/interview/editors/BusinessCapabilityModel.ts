@@ -82,7 +82,7 @@ export const PRODUCTION_RATE_HELP = [
     "Count good units only, and include set-up, warm-up and cooling in the hours."
 ];
 export const PRODUCTION_INPUTS_HELP = [
-    "What each unit uses up: materials in the unit of their card, the platforms and APIs it runs through, and the licences it copies.",
+    "What each unit uses up: materials in the unit of their card, the platforms and APIs it runs through, the licences it copies, and work a Supplier does on each unit.",
     "A material's amount includes what failed runs use. It is the same figure as on the Offering's Delivery card, and its cost a sale follows it.",
     "What a machine burns or draws comes from its own card, under the Unit rows."
 ];
