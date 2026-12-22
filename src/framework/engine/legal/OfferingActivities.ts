@@ -149,7 +149,7 @@ export function offeringOrder(country: string, codes: readonly string[]): { type
 */
 
 /** One row: the code prefixes (digits only) of each scheme family, and the answers they put first. */
-interface CodeStart { sic?: readonly string[]; naics?: readonly string[]; anzsic?: readonly string[]; answers: readonly string[] }
+interface CodeStart { sic?: readonly string[]; naics?: readonly string[]; anzsic?: readonly string[]; answers: readonly string[]; orderOnly?: true }
 
 /** A Physical product's role: manufacturing, you make it; wholesale and retail, you resell it. */
 const ROLE_STARTS: readonly CodeStart[] = [
@@ -175,22 +175,39 @@ const DIGITAL_STARTS: readonly CodeStart[] = [
  * makers' codes, then the shops' and wholesalers' of one kind; a general shop or a code of other making (47.91, 32.99) starts nothing.
  */
 const PHYSICAL_STARTS: readonly CodeStart[] = [
-    { sic: ["131", "132", "4751"], naics: ["3131", "3132", "459130"], anzsic: ["131"], answers: ["craft:yarn"] },
-    { sic: ["1392"], naics: ["31412"], anzsic: ["1333", "4214"], answers: ["home:soft"] },
-    { sic: ["14", "4771"], naics: ["315", "458110"], anzsic: ["1351", "4251"], answers: ["clothing:clothes"] },
-    { sic: ["152", "4772"], naics: ["3162", "458210"], anzsic: ["1352", "4252"], answers: ["clothing:shoes"] },
+    // (A row marked orderOnly holds other goods too: it puts its answers first and narrows nothing, as a clear code does. Checked on each code's own list,
+    // 2026-12-22: 13.92 and ANZSIC 1333 hold tents, sails, sacks and flags; 20.41 and 325611 detergents; 327110 sinks and toilets; 47.59 any household article.)
+    { sic: ["131", "132", "4751"], naics: ["3131", "3132", "459130"], anzsic: ["131", "421420", "421430", "421440", "421480"], answers: ["craft:yarn"] },
+    { sic: ["13921", "13923"], naics: ["31412"], anzsic: ["133320", "133325", "133330", "133345", "133365", "133390", "421410", "421450", "421460", "421470"],
+        answers: ["home:soft"] },
+    { sic: ["1392"], anzsic: ["1333"], answers: ["home:soft"], orderOnly: true },
+    { anzsic: ["4214"], answers: ["home:soft", "craft:yarn"], orderOnly: true },
+    { naics: ["337920"], anzsic: ["133335"], answers: ["home"] },
+    { sic: ["14"], naics: ["315"], answers: ["clothing:clothes"] },
+    // (Hats, gloves and scarves are made under 14.19 and NAICS 3159, and sold in a clothes shop: 47.71, 458110, ANZSIC 1351 and 4251 too.)
+    { sic: ["1419", "4771"], anzsic: ["1351"], answers: ["clothing:clothes", "clothing:hats"] },
+    { naics: ["3159"], answers: ["clothing:hats", "clothing:bags"] },
+    { naics: ["458110"], anzsic: ["4251"], answers: ["clothing"] },
+    { sic: ["152"], naics: ["3162", "458210"], anzsic: ["1352", "4252"], answers: ["clothing:shoes"] },
+    // (A footwear shop sells leather goods as well: 47.72.)
+    { sic: ["4772"], answers: ["clothing:shoes", "clothing:bags"] },
     { sic: ["1512"], answers: ["clothing:bags"] },
-    { sic: ["2041"], naics: ["325611"], answers: ["beauty:soap"] },
+    { sic: ["2041"], naics: ["325611"], answers: ["beauty:soap"], orderOnly: true },
     { sic: ["2042", "4775"], naics: ["32562", "456120"], anzsic: ["1852"], answers: ["beauty"] },
-    { sic: ["2341"], naics: ["327110"], answers: ["home:tableware"] },
+    // (Ceramic household and ornamental articles: 23.41.)
+    { sic: ["2341"], answers: ["home:tableware", "home:decor"] },
+    { naics: ["327110"], answers: ["home:tableware"], orderOnly: true },
     { sic: ["274"], naics: ["33513"], answers: ["home:lighting"] },
-    { sic: ["31", "4759"], naics: ["337", "449110"], anzsic: ["251", "4211"], answers: ["home:furniture"] },
+    { sic: ["31"], naics: ["337", "449110"], anzsic: ["251", "4211"], answers: ["home:furniture"] },
+    { sic: ["4759"], answers: ["home:furniture"], orderOnly: true },
     // (GB and Ireland split precious from imitation jewellery: 32.12 and 32.13; NAICS and ANZSIC hold both in one.)
     { sic: ["3212"], answers: ["jewellery:precious"] },
     { sic: ["3213"], answers: ["jewellery:fashion"] },
     { sic: ["4777"], naics: ["339910", "458310"], anzsic: ["2591", "4253"], answers: ["jewellery"] },
     { sic: ["3230", "4764"], naics: ["339920", "459110"], anzsic: ["4241"], answers: ["sport"] },
-    { sic: ["3240", "4765"], naics: ["339930", "459120"], anzsic: ["4243"], answers: ["toys"] },
+    { sic: ["3240", "4765"], naics: ["339930"], anzsic: ["4243"], answers: ["toys"] },
+    // (Hobby, toy and game retailers sell craft supplies as well: 459120.)
+    { naics: ["459120"], answers: ["toys", "craft"] },
     // (Australia's 2592 holds toys and sporting goods alike: both, in the table's order.)
     { anzsic: ["2592"], answers: ["toys", "sport"] },
     { sic: ["5811", "4761"], naics: ["513130", "459210"], anzsic: ["5413", "4244"], answers: ["art:books"] },
@@ -229,18 +246,19 @@ const SERVICE_STARTS: readonly CodeStart[] = [
 ];
 
 /** The answers one code puts first: the first row whose prefix it starts with, the longest prefix winning. */
-function codeAnswers(table: readonly CodeStart[], family: Family, code: string): readonly string[] {
+function codeRow(table: readonly CodeStart[], family: Family, code: string): CodeStart | null {
     const plain = digits(code);
-    let best: { length: number; answers: readonly string[] } | null = null;
+    let best: { length: number; row: CodeStart } | null = null;
     for (const row of table) {
         for (const prefix of row[family] ?? []) {
             if (plain.startsWith(prefix) && (!best || prefix.length > best.length)) {
-                best = { length: prefix.length, answers: row.answers };
+                best = { length: prefix.length, row };
             }
         }
     }
-    return best?.answers ?? [];
+    return best?.row ?? null;
 }
+const codeAnswers = (table: readonly CodeStart[], family: Family, code: string): readonly string[] => codeRow(table, family, code)?.answers ?? [];
 
 /** What the codes start: the answers they put first, in the codes' order, and the start where they name only one. */
 interface CodeOrder { first: string[]; start?: string }
@@ -257,5 +275,13 @@ export const roleFromCodes = (country: string, codes: readonly string[]): CodeOr
 export const digitalFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(DIGITAL_STARTS, country, codes);
 /** A Physical product's kind and Which? the codes start, as `kind:which` or `kind`. */
 export const physicalFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(PHYSICAL_STARTS, country, codes);
+/**
+ * What one code narrows a Physical product to (owner, 2026-12-22 14:23 UTC): its answers where the code holds only those goods; nothing where it holds other
+ * goods too (an orderOnly row) or names none.
+ */
+export const physicalNarrowFromCode = (country: string, code: string): readonly string[] => {
+    const row = codeRow(PHYSICAL_STARTS, familyOf(country), code);
+    return row && !row.orderOnly ? row.answers : [];
+};
 /** A Service's end result the codes start, with Where? first as `end:theirs` or `end:yours`. */
 export const serviceFromCodes = (country: string, codes: readonly string[]): CodeOrder => codeOrder(SERVICE_STARTS, country, codes);

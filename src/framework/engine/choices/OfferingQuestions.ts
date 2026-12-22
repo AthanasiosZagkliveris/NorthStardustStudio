@@ -10,7 +10,7 @@ import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQ
 import { PROFILE_QUESTIONS, profileRatings } from "./ProfileQuestions.ts";
 import type { BusinessCustomerSegmentValue, BusinessOfferingValue } from "../answers/AnswerBusinessFoundation.ts";
 import { businessSegmentFunctionalItems } from "../answers/AnswerBusinessFoundation.ts";
-import { digitalFromCodes, physicalFromCodes, roleFromCodes, serviceFromCodes } from "../legal/OfferingActivities.ts";
+import { digitalFromCodes, physicalFromCodes, physicalNarrowFromCode, roleFromCodes, serviceFromCodes } from "../legal/OfferingActivities.ts";
 import type { SafetyKind } from "../legal/ProductSafety.ts";
 
 export type OfferingAnswers = Record<string, string[]>;
@@ -614,11 +614,14 @@ const SEND_FIRST: Readonly<Record<string, readonly string[]>> = { "home:furnitur
 function physicalNarrowed(context: OfferingContext): string[] {
     const country = context.country ?? "";
     const codes = codesOf(context);
-    const open = codes.some(code => roleFromCodes(country, [code]).first.length > 0 && physicalFromCodes(country, [code]).first.length === 0);
-    return open ? [] : physicalCodes(context).first;
+    const goods = codes.filter(code => roleFromCodes(country, [code]).first.length > 0);
+    const narrowed = goods.map(code => physicalNarrowFromCode(country, code));
+    return narrowed.some(answers => answers.length === 0) ? [] : [...new Set(narrowed.flat())];
 }
 const narrowedKinds = (context: OfferingContext) => [...new Set(physicalNarrowed(context).map(entry => entry.split(":")[0]))];
-const narrowedWhich = (context: OfferingContext, kind: string) => physicalNarrowed(context).filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]);
+// (A code naming the kind alone leaves all its Which? options.)
+const narrowedWhich = (context: OfferingContext, kind: string) => physicalNarrowed(context).includes(kind) ? []
+    : physicalNarrowed(context).filter(entry => entry.startsWith(kind + ":")).map(entry => entry.split(":")[1]);
 const narrowTo = (options: readonly SegmentOption[], ids: readonly string[]) => ids.length === 0 ? [...options] : options.filter(option => ids.includes(option.id));
 
 const HANDS_ON = ["farming", "mining", "utilities", "manufacturing", "construction", "transport"];
