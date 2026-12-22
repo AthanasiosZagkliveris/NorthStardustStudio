@@ -1,5 +1,6 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
+import { utilityUseAMonth } from "../capability/production.ts";
 import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
@@ -563,10 +564,13 @@ export function consolidateCosts(
         if (!isCostingStatus(slot.status)) {
             return;
         }
+        // (WHAT THE MACHINES USE (the production plan's rule 11): a Process Utility that a machine uses is priced on what every running Production card's
+        // Units use of it a month, at its price a unit -- a monthly cost that follows the hours, in place of the card's own Qty.)
+        const used = slot.group === "process-utilities" && slot.cost.frequency === "per-unit" ? utilityUseAMonth(capability, slot.id) : null;
         fromCost(
             slot.id, slot.name, "offering-capability",
             "Offering's Capability → Resources",
-            slot.cost, "offering", slot.offeringIds, needOf(slot) ?? slot.quantity,
+            used !== null ? { ...slot.cost, frequency: "monthly" } : slot.cost, "offering", slot.offeringIds, used !== null ? String(used) : needOf(slot) ?? slot.quantity,
             [slot.id, "section-offering-resources", "capability-offering-capability"],
             isPurchaseGroup(slot.group), slot.offeringShares, needOf(slot) !== null
         );

@@ -1,20 +1,52 @@
 /**
- * PRODUCTION ON AN ACTIVITY CARD (owner, 2026-12-20 03:58 UTC+2, "Resources that run by themselves" s7): a Production activity can name the Unit a run takes
- * (a machine, a device, a booked room or a space), the Unit's hours for the card's period and its Rate (units made in hours). What it makes is whole runs
- * only: the Unit's hours over the Rate's hours, rounded down, times the Rate's units, times how many of the Unit there are (its card's Qty).
+ * PRODUCTION ON AN ACTIVITY CARD (owner, 2026-12-20 03:58 UTC+2, "Resources that run by themselves" s7; rebuilt on his go 2026-12-22 03:29 UTC+2,
+ * "Production activity cards: improvement plan"): a Production activity names the Unit its runs take (a machine, a device, a booked room or a space), the
+ * Unit's hours for the card's period beside it, more of the same Unit or helper machines in further rows, and the Inputs each unit uses up. The machine's own
+ * card holds how it works (`machine`): what it uses an hour, who works it and its Production rate for each Offering. What a card makes is whole runs only,
+ * except a run longer than the hours it has, which gives a steady flow.
  */
 import { activityHoursPeriod, routineMonthFactor } from "./activityHours.ts";
 import type { OpeningHoursValue } from "./openingHours.ts";
-import type { BusinessActivityProduction, BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
+import type { BusinessActivityProduction, BusinessActivityValue, BusinessMachineValue, BusinessMachineWorks, BusinessRateTime, BusinessResourceSlotValue } from "./types.ts";
 
 /** The groups whose cards can be a Unit: each is busy for a time with each run. */
 export const PRODUCTION_UNIT_GROUPS: readonly string[] = ["production-machinery", "devices-tools", "site-hire", "workshop-storage"];
-/** The groups whose cards can be an input: materials take an amount a unit, utilities are named only (their own consumption prices them). */
-export const PRODUCTION_INPUT_GROUPS: readonly string[] = ["materials-stock", "process-utilities"];
+/** The groups whose cards say how the machine works (`machine`): the machines and the devices. Spaces ask none of it. */
+export const MACHINE_GROUPS: readonly string[] = ["production-machinery", "devices-tools"];
+/**
+ * The groups whose cards can be an input: what each unit uses up, an amount a unit (the plan's "Resources on a Production card"): materials, a service
+ * called for each unit (one image call a portrait) and a licence priced for each copy. Process Utilities are no input: they follow the Units' hours.
+ */
+export const PRODUCTION_INPUT_GROUPS: readonly string[] = ["materials-stock", "platforms-apis", "licences"];
+
+/** The answers of "Who works it?", in the order the card shows them. */
+export const MACHINE_WORKS: readonly { id: Exclude<BusinessMachineWorks, "">; label: string }[] = [
+    { id: "one", label: "One person at a time" },
+    { id: "crew", label: "A crew together" },
+    { id: "shared", label: "Shared by several" },
+    { id: "self", label: "Runs by itself" }
+];
+
+/** The times a Production rate is given in, and their hours (a month is 730 hours, as the Taskbook's; no Years). */
+export const RATE_TIMES: readonly { id: BusinessRateTime; label: string; hours: number }[] = [
+    { id: "mins", label: "Mins", hours: 1 / 60 },
+    { id: "hrs", label: "Hrs", hours: 1 },
+    { id: "days", label: "Days", hours: 24 },
+    { id: "weeks", label: "Weeks", hours: 168 },
+    { id: "months", label: "Months", hours: 730 }
+];
 
 export function emptyProduction(): BusinessActivityProduction {
     return { unitId: "", hours: "", rateUnits: "", rateHours: "", inputs: [] };
 }
+
+export function emptyMachine(): BusinessMachineValue {
+    return { powered: false, uses: [], works: "", crew: "", upTo: "", mixed: "", rated: false, rates: {}, floor: "" };
+}
+
+const textOf = (entry: unknown) => typeof entry === "string" ? entry : typeof entry === "number" ? String(entry) : "";
+const numberOf = (entry: unknown) => /^\d*\.?\d*$/.test(textOf(entry).trim()) ? textOf(entry).trim() : "";
+const objectOf = (entry: unknown): Record<string, unknown> => typeof entry === "object" && entry !== null && !Array.isArray(entry) ? entry as Record<string, unknown> : {};
 
 /** A saved Production section, or undefined where there is none. */
 export function asProduction(value: unknown): BusinessActivityProduction | undefined {
@@ -22,11 +54,46 @@ export function asProduction(value: unknown): BusinessActivityProduction | undef
         return undefined;
     }
     const source = value as Record<string, unknown>;
-    const text = (entry: unknown) => typeof entry === "string" ? entry : typeof entry === "number" ? String(entry) : "";
-    const number = (entry: unknown) => /^\d*\.?\d*$/.test(text(entry).trim()) ? text(entry).trim() : "";
-    const inputs = (Array.isArray(source.inputs) ? source.inputs : []).map(text)
+    const inputs = (Array.isArray(source.inputs) ? source.inputs : []).map(textOf)
         .filter((id, at, all) => id === "" || all.indexOf(id) === at);
-    return { unitId: text(source.unitId), hours: number(source.hours), rateUnits: number(source.rateUnits), rateHours: number(source.rateHours), inputs };
+    const more = (Array.isArray(source.more) ? source.more : []).map(entry => {
+        const row = objectOf(entry);
+        return { id: textOf(row.id), hours: numberOf(row.hours), ...(row.linked === true ? { linked: true } : {}) };
+    });
+    return {
+        unitId: textOf(source.unitId), hours: numberOf(source.hours), rateUnits: numberOf(source.rateUnits), rateHours: numberOf(source.rateHours), inputs,
+        ...(more.length > 0 ? { more } : {})
+    };
+}
+
+/** A machine's saved facts, or undefined where none is answered. */
+export function asMachine(value: unknown): BusinessMachineValue | undefined {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+        return undefined;
+    }
+    const source = value as Record<string, unknown>;
+    const works = textOf(source.works);
+    const mixed = textOf(source.mixed);
+    const rates: BusinessMachineValue["rates"] = {};
+    Object.entries(objectOf(source.rates)).forEach(([offeringId, entry]) => {
+        const rate = objectOf(entry);
+        const per = textOf(rate.per);
+        rates[offeringId] = { units: numberOf(rate.units), time: numberOf(rate.time), per: RATE_TIMES.some(time => time.id === per) ? per as BusinessRateTime : "hrs" };
+    });
+    return {
+        powered: source.powered === true,
+        uses: (Array.isArray(source.uses) ? source.uses : []).map(entry => {
+            const row = objectOf(entry);
+            return { id: textOf(row.id), amount: numberOf(row.amount) };
+        }),
+        works: MACHINE_WORKS.some(entry => entry.id === works) ? works as BusinessMachineWorks : "",
+        crew: numberOf(source.crew),
+        upTo: numberOf(source.upTo),
+        mixed: mixed === "yes" || mixed === "no" ? mixed : "",
+        rated: source.rated === true,
+        rates,
+        floor: numberOf(source.floor)
+    };
 }
 
 /** Whether the card can carry a Production section: a Production activity of Offering's Capability. */
@@ -40,32 +107,185 @@ const positive = (text: string): number | null => {
 };
 
 /** How many of the Unit there are: its card's Qty (a whole count), 1 where not said. */
-function unitCount(slot: Pick<BusinessResourceSlotValue, "quantity"> | undefined): number {
+export function unitCount(slot: Pick<BusinessResourceSlotValue, "quantity"> | undefined): number {
     const count = slot ? Math.floor(Number(slot.quantity.trim())) : NaN;
     return Number.isFinite(count) && count > 0 ? count : 1;
 }
 
 /**
- * What a Production section makes in the card's period (whole runs only) and in an average month; null while the Unit, its hours or the Rate are missing.
- * A one-off's period is the whole card ("in all"), so it has no month figure.
+ * WHETHER A UNIT HAS HRS OF ITS OWN (the plan's rule 7): a powered machine or device, a booked room or a space does; a machine worked by hand or foot (its
+ * card says how it works, and needs no electricity, gas or fuel) does not -- the people of the card's Team carry it.
+ */
+export function unitHasHours(slot: Pick<BusinessResourceSlotValue, "machine"> | undefined): boolean {
+    return !(slot?.machine && !slot.machine.powered);
+}
+
+/** A Unit row as the card holds it: the first (the Unit), then the further rows; a linked helper's Hrs are the first row's. */
+export function productionRows(production: BusinessActivityProduction): { id: string; hours: string; linked: boolean; first: boolean }[] {
+    return [
+        { id: production.unitId, hours: production.hours, linked: false, first: true },
+        ...(production.more ?? []).map(row => ({ id: row.id, hours: row.linked ? production.hours : row.hours, linked: row.linked === true, first: false }))
+    ];
+}
+
+/**
+ * A CARD'S UNIT LANES IN THE TASKBOOK (the plan's task 10): each row with Hrs of its own is a lane -- another of the same Unit is "<id>#2", "<id>#3" --;
+ * a linked helper runs inside the first row's blocks and a hand machine's hours are its people's, so neither has a lane.
+ */
+export function productionLanes(
+    production: BusinessActivityProduction,
+    resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine">[]
+): { lane: string; id: string; copy: number; hours: string }[] {
+    const seen: Record<string, number> = {};
+    return productionRows(production).flatMap(row => {
+        if (!row.id || row.linked || !unitHasHours(resources.find(slot => slot.id === row.id))) {
+            return [];
+        }
+        const copy = (seen[row.id] ?? 0) + 1;
+        seen[row.id] = copy;
+        return [{ lane: copy === 1 ? row.id : row.id + "#" + copy, id: row.id, copy, hours: row.hours }];
+    });
+}
+
+/**
+ * THE RATE A CARD MAKES AT (the plan's rule 5): the Unit's card's Production rate for the card's Offering, in hours; an older card with none keeps the Rate
+ * typed on it. Null while neither says.
+ */
+export function productionRate(
+    activity: Pick<BusinessActivityValue, "production"> & Partial<Pick<BusinessActivityValue, "offeringIds">>,
+    unit: Pick<BusinessResourceSlotValue, "machine"> | undefined
+): { units: number; hours: number; fromCard: boolean } | null {
+    const offeringId = activity.offeringIds?.length === 1 ? activity.offeringIds[0] : "";
+    const rate = unit?.machine?.rated ? unit.machine.rates[offeringId] : undefined;
+    if (rate) {
+        const units = positive(rate.units);
+        const time = positive(rate.time);
+        const per = RATE_TIMES.find(entry => entry.id === rate.per)?.hours ?? 1;
+        return units !== null && time !== null ? { units, hours: time * per, fromCard: true } : null;
+    }
+    const units = positive(activity.production?.rateUnits ?? "");
+    const hours = positive(activity.production?.rateHours ?? "");
+    return units !== null && hours !== null && !unit?.machine ? { units, hours, fromCard: false } : null;
+}
+
+/** What the figures read of a Production card. */
+type ProductionCard = Pick<BusinessActivityValue, "timing" | "frequency" | "production"> & Partial<Pick<BusinessActivityValue, "startDate" | "endDate" | "offeringIds" | "performerIds" | "hours">>;
+
+/** The hours of the card's period (a day 24 ... a year 8,760; a one-off its days, its End date's included). */
+function periodHours(activity: ProductionCard): number {
+    if (activity.timing === "one-off") {
+        const start = dayOf(activity.startDate ?? "");
+        const end = dayOf(activity.endDate ?? "");
+        return start !== null && end !== null && end >= start ? (end - start + 1) * 24 : 24;
+    }
+    return ({ daily: 24, weekly: 168, monthly: 730, quarterly: 2190, annually: 8760 } as Record<string, number>)[activity.frequency] ?? 730;
+}
+
+/** The runs some hours hold: whole runs, or a steady share of one where the run is longer than the hours (rule 10). */
+const runsIn = (hours: number, runHours: number): number => runHours > hours + 1e-9 ? hours / runHours : Math.floor(hours / runHours + 1e-9);
+
+/**
+ * What a Production section makes in the card's period and in an average month; null while the Unit or its rate, or the hours that drive it, are missing.
+ * A one-off's period is the whole card ("in all"), so it has no month figure. (The plan's rule 10.)
+ * - A Unit with Hrs: the whole runs of each row of the Unit (another of the same Unit is a row of its own), added up; helpers add nothing. An older card
+ *   with one row and no machine facts counts its Qty, as before.
+ * - A hand machine: each person's whole runs in their Hrs, added up; a crew's runs are the Team's hours over the crew.
+ * - A machine that needs no one and nothing (fermenting crocks): busy the whole period, a steady flow, times its Qty.
  */
 export function productionMakes(
-    activity: Pick<BusinessActivityValue, "timing" | "frequency" | "production">,
-    unit: Pick<BusinessResourceSlotValue, "quantity"> | undefined,
+    activity: ProductionCard,
+    unit: Pick<BusinessResourceSlotValue, "quantity" | "machine"> | undefined,
     openingHours?: OpeningHoursValue
 ): { runs: number; perPeriod: number; perMonth: number | null } | null {
     const production = activity.production;
-    const hours = production ? positive(production.hours) : null;
-    const units = production ? positive(production.rateUnits) : null;
-    const runHours = production ? positive(production.rateHours) : null;
-    if (!production || !production.unitId || !unit || hours === null || units === null || runHours === null) {
+    if (!production || !production.unitId || !unit) {
         return null;
     }
-    // (A little room for typing: 6 hours over 0.42 is 14.29 runs, 14 whole ones; 20 over 4 is 5, never 4.9999.)
-    const runs = Math.floor(hours / runHours + 1e-9);
-    const perPeriod = runs * units * unitCount(unit);
+    const rate = productionRate(activity, unit);
+    if (!rate) {
+        return null;
+    }
+    let runs: number;
+    let count = 1;
+    if (unitHasHours(unit)) {
+        const rows = productionRows(production).filter(row => row.id === production.unitId);
+        const hours = rows.map(row => positive(row.hours));
+        if (hours.every(value => value === null)) {
+            return null;
+        }
+        runs = hours.reduce<number>((sum, value) => sum + (value === null ? 0 : runsIn(value, rate.hours)), 0);
+        if (!unit.machine && rows.length === 1) {
+            count = unitCount(unit);
+        }
+    } else if (unit.machine?.works === "self") {
+        runs = periodHours(activity) / rate.hours;
+        count = unitCount(unit);
+    } else {
+        const people = (activity.performerIds ?? []).map(id => positive(activity.hours?.[id] ?? "")).filter((value): value is number => value !== null);
+        if (people.length === 0) {
+            return null;
+        }
+        const crew = unit.machine?.works === "crew" ? positive(unit.machine.crew) ?? 1 : 1;
+        runs = crew > 1
+            ? runsIn(people.reduce((sum, value) => sum + value, 0) / crew, rate.hours)
+            : people.reduce((sum, value) => sum + runsIn(value, rate.hours), 0);
+    }
+    const perPeriod = Math.round(runs * rate.units * count * 100) / 100;
     const perMonth = activity.timing === "one-off" ? null : Math.round(perPeriod * routineMonthFactor(activity, openingHours) * 100) / 100;
     return { runs, perPeriod, perMonth };
+}
+
+/**
+ * WHAT A CARD'S UNITS USE (the plan's rule 11): by Process Utility card id, the amount in the card's period -- each row's Hrs times what its machine uses
+ * an hour, added up across the rows (the kiln's 0.20 kWh and its vent's 0.07 kWh an hour, over 24 Hrs, are 6.48 kWh a week).
+ */
+export function productionUses(
+    activity: Pick<BusinessActivityValue, "production">,
+    resources: readonly Pick<BusinessResourceSlotValue, "id" | "machine">[]
+): Record<string, { hourly: number; amount: number }> {
+    const uses: Record<string, { hourly: number; amount: number }> = {};
+    if (!activity.production) {
+        return uses;
+    }
+    productionRows(activity.production).forEach(row => {
+        const machine = resources.find(slot => slot.id === row.id)?.machine;
+        const hours = positive(row.hours);
+        if (!machine?.powered || hours === null) {
+            return;
+        }
+        machine.uses.forEach(use => {
+            const amount = positive(use.amount);
+            if (!use.id || amount === null) {
+                return;
+            }
+            const before = uses[use.id] ?? { hourly: 0, amount: 0 };
+            uses[use.id] = { hourly: before.hourly + amount, amount: Math.round((before.amount + amount * hours) * 100) / 100 };
+        });
+    });
+    Object.values(uses).forEach(use => { use.hourly = Math.round(use.hourly * 100) / 100; });
+    return uses;
+}
+
+/**
+ * WHAT A PROCESS UTILITY'S CARD USES A MONTH (rule 11: "the utility's own card adds up every machine and prices it"): every running routine Production
+ * card's use of it, a month. Null where no machine uses it, so the card keeps its own Qty.
+ */
+export function utilityUseAMonth(
+    capability: { offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[] }; openingHours?: OpeningHoursValue },
+    utilityId: string
+): number | null {
+    let used = false;
+    const total = capability.offering.activities
+        .filter(activity => !activity.completed && activity.timing === "routine" && activity.production)
+        .reduce((sum, activity) => {
+            const use = productionUses(activity, capability.offering.resources)[utilityId];
+            if (!use) {
+                return sum;
+            }
+            used = true;
+            return sum + use.amount * routineMonthFactor(activity, capability.openingHours);
+        }, 0);
+    return used ? Math.round(total * 100) / 100 : null;
 }
 
 /** A count as the card says it: whole, or with two decimals (Design 2, decimals app-wide). */
@@ -78,8 +298,8 @@ const countText = (count: number): string => Number.isInteger(count)
  * the same way (one owner); "" while productionMakes has nothing to say.
  */
 export function productionMakesText(
-    activity: Pick<BusinessActivityValue, "timing" | "frequency" | "endDate" | "production">,
-    unit: Pick<BusinessResourceSlotValue, "quantity"> | undefined,
+    activity: ProductionCard,
+    unit: Pick<BusinessResourceSlotValue, "quantity" | "machine"> | undefined,
     offeringName: string,
     openingHours?: OpeningHoursValue
 ): string {
@@ -130,8 +350,8 @@ const DAYS_A_MONTH = 30.4375;
  * Calendar Time. Whole units only.
  */
 export function madeBeforeOpening(
-    activity: Pick<BusinessActivityValue, "timing" | "frequency" | "startDate" | "endDate" | "production">,
-    unit: Pick<BusinessResourceSlotValue, "quantity"> | undefined,
+    activity: ProductionCard & Pick<BusinessActivityValue, "startDate" | "endDate">,
+    unit: Pick<BusinessResourceSlotValue, "quantity" | "machine"> | undefined,
     openingDate: string,
     calendarWeeks: number,
     openingHours?: OpeningHoursValue

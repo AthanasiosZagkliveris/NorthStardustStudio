@@ -16,7 +16,7 @@ import { WEEKDAYS } from "../framework/engine/capability/openingHours.ts";
 import { leastTimeOffWeeks } from "../framework/engine/legal/LegalFigures.ts";
 import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
 import { breakRuleOf, planPerson, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange } from "../framework/engine/capability/taskbookPlan.ts";
-import { PRODUCTION_UNIT_GROUPS } from "../framework/engine/capability/production.ts";
+import { PRODUCTION_UNIT_GROUPS, productionLanes } from "../framework/engine/capability/production.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
 /**
@@ -141,7 +141,7 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
     const today = todayIsoDate();
     const running = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities]
         .filter(activity => !activity.completed && !(activity.timing === "one-off" && activity.endDate !== "" && activity.endDate < today))
-        .map(withUnitLane);
+        .map(activity => withUnitLane(activity, capability.offering.resources));
     const units = unitsOf(capability);
     const people: Omit<TaskbookActivityPerson, "usualStart" | "activities">[] = [
         ...capability.founders.map(founder => ({ id: founder.id, name: founder.name.trim() || "Founder", group: "Founder" as const })),
@@ -150,8 +150,13 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
             return { id: slot.id, name: slot.name.trim() || "Unnamed staff", group, ...(week > 0 ? { weekHours: week } : {}) };
         }),
         // (The Production cards' Units, each in its own lane after the people (P4).)
-        ...units.filter(unit => running.some(activity => activity.production?.unitId === unit.id))
-            .map(unit => ({ id: unit.id, name: unit.name.trim() || "Unnamed Resource", group: "Unit" as const }))
+        // (Another of the same Unit is a lane of its own, "Gas kiln 2"; a helper with Hrs of its own too (production.ts, productionLanes).)
+        ...[...new Map(running.flatMap(activity => activity.production ? productionLanes(activity.production, capability.offering.resources) : [])
+            .map(lane => [lane.lane, lane])).values()]
+            .flatMap(lane => {
+                const unit = units.find(slot => slot.id === lane.id);
+                return unit ? [{ id: lane.lane, name: (unit.name.trim() || "Unnamed Resource") + (lane.copy > 1 ? " " + lane.copy : ""), group: "Unit" as const }] : [];
+            })
     ];
     return {
         openingHours: capability.openingHours,
@@ -297,7 +302,7 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     // monthly"): the routines alone, every one running, with no public holiday, no special day, no leave and no change of one date.)
     const context: PlacingContext = typical ? { openingHours: capability.openingHours ? { ...capability.openingHours, special: [] } : undefined, holidays: new Set<string>() } : placing.context;
     const away = typical ? () => new Set<string>() : placing.away;
-    const all = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].map(withUnitLane);
+    const all = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities].map(activity => withUnitLane(activity, capability.offering.resources));
     const activities = typical
         ? all.filter(activity => activity.timing === "routine" && !activity.completed).map(activity => ({ ...activity, startDate: "1900" + (activity.startDate.slice(4) || "-01-01") }))
         : all;

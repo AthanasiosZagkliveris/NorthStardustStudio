@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asProduction, madeBeforeOpening, openingStock, productionDateFaults, productionMakes, salesBeyondStock } from "./production.ts";
+import { asMachine, asProduction, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {
@@ -108,5 +108,42 @@ describe("Dates that cannot work (the opening stock plan, C7)", () => {
         expect(productionDateFaults(capability("2025-03-10", ordered, "1"), "2025-04-01")).toEqual([]);
         expect(productionDateFaults(capability("2025-03-10", ordered, "3"), "2025-04-01")).toEqual([{ id: "yarn",
             text: "“Yarn” arrives about 12 days after “Weave the first throws” starts, with “Yarn mill”'s lead time of 3 weeks: order it earlier." }]);
+    });
+});
+
+describe("Machines on Production cards (the production plan, rules 5 to 11)", () => {
+    const machine = (patch: Partial<NonNullable<BusinessResourceSlotValue["machine"]>>) => ({ ...emptyMachine(), ...patch });
+    const kiln = { id: "kiln", quantity: "2", machine: machine({ powered: true, works: "self" as const, rated: true, rates: { mugs: { units: "80", time: "12", per: "hrs" as const } }, uses: [{ id: "gas", amount: "2" }, { id: "elec", amount: "0.2" }] }) };
+    const vent = { id: "vent", quantity: "1", machine: machine({ powered: true, works: "self" as const, uses: [{ id: "elec", amount: "0.07" }] }) };
+    const card = (production: Record<string, unknown>, patch: Record<string, unknown> = {}) => ({
+        timing: "routine" as const, frequency: "weekly", startDate: "2025-04-01", endDate: "", offeringIds: ["mugs"],
+        production: { unitId: "kiln", hours: "24", rateUnits: "", rateHours: "", inputs: [], ...production }, ...patch
+    });
+    it("reads the rate from the machine's card and adds up each row of the same Unit; helpers add nothing", () => {
+        expect(productionMakes(card({}), kiln)?.perPeriod).toBe(160);
+        // (A second kiln of the same card, 12 Hrs: one more run, 80 more mugs; the vent makes none.)
+        expect(productionMakes(card({ more: [{ id: "kiln", hours: "12" }, { id: "vent", hours: "", linked: true }] }), kiln)?.perPeriod).toBe(240);
+    });
+    it("gives a hand machine its people's runs, a crew's runs over the crew, and a machine that needs no one a steady flow", () => {
+        const looms = { id: "looms", quantity: "2", machine: machine({ works: "one" as const, rated: true, rates: { mugs: { units: "1", time: "12", per: "hrs" as const } } }) };
+        const weave = card({ unitId: "looms", hours: "" }, { performerIds: ["maya", "oliver"], hours: { maya: "36", oliver: "28" } });
+        expect(productionMakes(weave, looms)?.perPeriod).toBe(5);
+        const ironer = { id: "ironer", quantity: "1", machine: machine({ works: "crew" as const, crew: "2", rated: true, rates: { mugs: { units: "60", time: "1", per: "hrs" as const } } }) };
+        expect(productionMakes(card({ unitId: "ironer", hours: "" }, { performerIds: ["a", "b"], hours: { a: "10", b: "10" } }), ironer)?.perPeriod).toBe(600);
+        // (Crocks: 300 in 60 Months, busy the whole week: 300 x 168 / 43,800 = 1.15 a week.)
+        const crocks = { id: "crocks", quantity: "1", machine: machine({ works: "self" as const, rated: true, rates: { mugs: { units: "300", time: "60", per: "months" as const } } }) };
+        expect(productionMakes(card({ unitId: "crocks", hours: "" }), crocks)?.perPeriod).toBe(1.15);
+    });
+    it("adds up what every Unit row uses an hour, over its Hrs, with a linked helper's Hrs following the first row", () => {
+        const uses = productionUses(card({ more: [{ id: "vent", hours: "", linked: true }] }), [kiln, vent]);
+        expect(uses).toEqual({ gas: { hourly: 2, amount: 48 }, elec: { hourly: 0.27, amount: 6.48 } });
+    });
+    it("gives each row with Hrs of its own a Taskbook lane: another kiln is <id>#2, a linked helper none", () => {
+        const lanes = productionLanes({ unitId: "kiln", hours: "24", rateUnits: "", rateHours: "", inputs: [], more: [{ id: "kiln", hours: "12" }, { id: "vent", hours: "", linked: true }] }, [kiln, vent]);
+        expect(lanes.map(lane => lane.lane)).toEqual(["kiln", "kiln#2"]);
+    });
+    it("reads a saved machine, keeping only known answers", () => {
+        expect(asMachine({ powered: true, works: "crew", crew: "2", mixed: "maybe", rates: { o: { units: "3", time: "x", per: "years" } } }))
+            .toEqual({ ...emptyMachine(), powered: true, works: "crew", crew: "2", rates: { o: { units: "3", time: "", per: "hrs" } } });
     });
 });
