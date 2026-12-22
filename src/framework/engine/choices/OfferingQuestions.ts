@@ -198,7 +198,7 @@ const TO_WHERE: readonly SegmentOption[] = [o("address", "Their address"), o("lo
 /* HOW IT IS SENT, NAMED (owner, 2026-11-15 16:08 and 16:26): each tick a delivery subchannel on Customer Engagement (JourneySuggestions.ts), each list ending in
    Other, written in. */
 const SEND: readonly SegmentOption[] = [
-    o("courier", "Courier"), o("postal", "Postal service"), o("local", "Your own local delivery"), o("fulfilment", "A fulfilment service"),
+    o("courier", "Courier"), o("postal", "Postal service"), o("local", "Your own local delivery"),
     // (A pallet or freight service for a business Segment only: larger orders to their premises, section 5.5.)
     o("freight", "A pallet or freight service"), o("other", "Other")
 ];
@@ -1061,7 +1061,7 @@ function serviceSegmentFirst(context: OfferingContext): string[] {
 }
 
 /** What the Segment's reach puts first in How is it sent? (owner, 2026-11-17). */
-const REACH_FIRST: Readonly<Record<string, readonly string[]>> = { city: ["local"], country: ["postal", "courier"], countries: ["courier", "fulfilment"] };
+const REACH_FIRST: Readonly<Record<string, readonly string[]>> = { city: ["local"], country: ["postal", "courier"], countries: ["courier"] };
 
 /**
  * WHEN WHERE THE CUSTOMERS ARE AND HOW THEY GET IT DO NOT FIT (owner, 2026-11-17): customers in several countries or anywhere online, and an Offering given only in
@@ -1088,7 +1088,11 @@ export const LEAD_TIME_WEEKS: Readonly<Record<string, { weeks: number; expect: s
 export const SENDING_WEEKS: Readonly<Record<string, number>> = { courier: 1, postal: 1, local: 0, fulfilment: 1, freight: 1 };
 
 /** Options no longer offered whose saved answer still shows until it is unticked: a saved "A download link" (2026-11-16). */
-const OFFERING_RETIRED: Readonly<Partial<Record<OfferingQuestionId, readonly SegmentOption[]>>> = { o21: [o("link", "A download link")] };
+const OFFERING_RETIRED: Readonly<Partial<Record<OfferingQuestionId, readonly SegmentOption[]>>> = {
+    o21: [o("link", "A download link")],
+    // (A fulfilment service sends orders for you, so it is no way of sending: owner, 2026-12-23 01:38 UTC+2, the card "What should happen to 'A fulfilment service'?".)
+    o20: [o("fulfilment", "A fulfilment service")]
+};
 
 /**
  * A question's options as the card shows them: those offered, in the order the answers above and the Segment give, then a retired option still saved (OFFERING_RETIRED),

@@ -250,7 +250,7 @@ As built (2026-12-19, Online Reviews added by the channels plan, I13; one table,
 | 9 | Online / Live | Zoom, Google Meet, Microsoft Teams, Live Stream | Evaluation, Delivery, Support & Follow Up |
 | 10 | Direct Payment | Card, Cash, Bank Transfer, Payment Link, Invoice | Purchase |
 | 11 | File Delivery | WeTransfer, Google Drive, Dropbox, OneDrive, Email Attachment, Client Portal | Delivery |
-| 12 | Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment, Pallet / Freight | Delivery |
+| 12 | Physical Delivery | Courier, Postal Service, Local Delivery, Pallet / Freight | Delivery |
 | 13 | Retail & Wholesale | Retail Stockist, Distributor, Wholesale Account, Reseller, Concession / Shop-in-shop | Discover, Evaluation, Purchase, Delivery |
 | 14 | Referral & Affiliates | Referral Partner, Affiliate, Influencer / Ambassador, Customer Referral | Discover, Evaluation, Purchase, Support & Follow Up (a Customer Referral asked for after the sale, "how they share what they buy") |
 | 15 | Advertising | Newspaper / Magazine, Radio, TV, Billboard / Outdoor | Discover, Evaluation |
@@ -355,8 +355,8 @@ The categories are intentionally limited to cover the main ways small organisati
 | Direct Payment | Invoice | Segment, who decides: Formal procurement, where they buy from you yourself | Purchase |
 | File Delivery | Email Attachment, WeTransfer, Google Drive, Dropbox, OneDrive, Client Portal | Offering, "How do you send the files?": that way | Delivery |
 | File Delivery | (category only) | Offering, "How do they get it?": They download it (until "From where?" names the place), or Sent by you online; send the files: A download link | Delivery |
-| Physical Delivery | Courier, Postal Service, Local Delivery, Third-party Fulfilment, Pallet / Freight (a business Segment) | Offering, "How is it sent?": that way | Delivery |
-| Physical Delivery | Third-party Fulfilment | Offering, "Who sends it to your customers?": The maker, or Your supplier ("How is it sent?" is then not asked) | Delivery |
+| Physical Delivery | Courier, Postal Service, Local Delivery, Pallet / Freight (a business Segment) | Offering, "How is it sent?": that way | Delivery |
+| Physical Delivery | (none) | Offering, "Who sends it to your customers?": The maker, or Your supplier; "How is it sent?": A fulfilment service. No channel: the maker makes, packs and sends it, its price covering all of it; the customer meets only the parcel (owner, 2026-12-23 01:16-01:20 UTC+2: "A Third-party Fulfilment should not create a channel card", "Just disconnect the Third-party Fulfilment with the channels"; Third-party Fulfilment removed from the list) | — |
 | Physical Delivery | (category only) | Offering, "How do they get it?": Delivered to them, until "How is it sent?" names the way | Delivery |
 | Retail & Wholesale | Retail Stockist (Wholesale Account for a business Segment), Concession / Shop-in-shop, Distributor, Reseller | Segment, "Other shops or sellers": that kind of shop | Purchase |
 | Referral & Affiliates | Customer Referral | Segment, discover: Friends, family & colleagues | Discover |

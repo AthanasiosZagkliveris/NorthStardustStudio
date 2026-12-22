@@ -78,11 +78,10 @@ describe("C2: where they download it names the Delivery channel", () => {
 });
 
 describe("C3: the maker or supplier sends it", () => {
-    test("T2, Limerick print-on-demand totes: Third-party Fulfilment, How is it sent? not asked", () => {
+    test("T2, Limerick print-on-demand totes: no channel, as the maker makes, packs and sends it (owner, 2026-12-23 01:16 UTC+2)", () => {
         const totes = offering("Physical product", { o26: ["resell"], o26s: ["maker"], o29: ["delivered"] });
         const list = journeySuggestions(segmentOf({}, [totes]));
-        expect(named(list, "delivery")).toEqual(["Physical Delivery › Third-party Fulfilment"]);
-        expect(list.find(entry => entry.name === "Third-party Fulfilment")?.offeringIds).toEqual(["o1"]);
+        expect(named(list, "delivery")).toEqual([]);
     });
 });
 

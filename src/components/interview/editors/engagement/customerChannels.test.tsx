@@ -58,7 +58,7 @@ const SPEC: [string, string[], string[]][] = [
     ["Online / Live", ["Zoom", "Google Meet", "Microsoft Teams", "Live Stream"], ["Evaluation", "Delivery", "Support & Follow Up"]],
     ["Direct Payment", ["Card", "Cash", "Bank Transfer", "Payment Link", "Invoice"], ["Purchase"]],
     ["File Delivery", ["WeTransfer", "Google Drive", "Dropbox", "OneDrive", "Email Attachment", "Client Portal"], ["Delivery"]],
-    ["Physical Delivery", ["Courier", "Postal Service", "Local Delivery", "Third-party Fulfilment", "Pallet / Freight"], ["Delivery"]],
+    ["Physical Delivery", ["Courier", "Postal Service", "Local Delivery", "Pallet / Freight"], ["Delivery"]],
     ["Retail & Wholesale", ["Retail Stockist", "Distributor", "Wholesale Account", "Reseller", "Concession / Shop-in-shop"], ["Discover", "Evaluation", "Purchase", "Delivery"]],
     ["Referral & Affiliates", ["Referral Partner", "Affiliate", "Influencer / Ambassador", "Customer Referral"], ["Discover", "Evaluation", "Purchase", "Support & Follow Up"]],
     // (Owner, 2026-11-16 17:38: the traditional ways of being found, and trying it first.)
@@ -125,7 +125,7 @@ describe("the channel help", () => {
 
     it("explains a category's channels and its Other, the chosen one first, and nothing for a category of one's own", () => {
         const help = channelOptionHelp("Physical Delivery", "Local Delivery");
-        expect(help.map(point => point.title)).toEqual(["Local Delivery", "Courier", "Postal Service", "Third-party Fulfilment", "Pallet / Freight", "Other"]);
+        expect(help.map(point => point.title)).toEqual(["Local Delivery", "Courier", "Postal Service", "Pallet / Freight", "Other"]);
         expect(help[help.length - 1].text).toBe("Another physical delivery method.");
         expect(channelOptionHelp("A category of my own", "")).toEqual([]);
     });

@@ -270,7 +270,7 @@ describe("the delivery channels the Offering names (O20 to O22; owner, 2026-11-1
             offering({ o20: ["courier", "fulfilment", "other"], "o20-other": ["Cargo bike"] }),
             { ...offering({ o29: ["byyou"], o21: ["link", "portal"] }), category: "Service" }
         ] } as never;
-        expect(named(journeySuggestions(segment), "delivery")).toEqual(["Physical Delivery", "File Delivery", "Physical Delivery › Courier", "Physical Delivery › Third-party Fulfilment", "Physical Delivery › Cargo bike", "File Delivery › Client Portal"]);
+        expect(named(journeySuggestions(segment), "delivery")).toEqual(["Physical Delivery", "File Delivery", "Physical Delivery › Courier", "Physical Delivery › Cargo bike", "File Delivery › Client Portal"]);
     });
 });
 
