@@ -4183,28 +4183,28 @@
                         {
                           "id": "slot-lm-ig-mon",
                           "day": "mon",
-                          "hours": "0.92",
+                          "hours": "0.83",
                           "times": "1",
                           "start": "09:30"
                         },
                         {
                           "id": "slot-lm-ig-tue",
                           "day": "tue",
-                          "hours": "2.42",
+                          "hours": "2.5",
                           "times": "1",
                           "start": "09:30"
                         },
                         {
                           "id": "slot-lm-ig-wed",
                           "day": "wed",
-                          "hours": "1.42",
+                          "hours": "1.5",
                           "times": "1",
                           "start": "09:30"
                         },
                         {
                           "id": "slot-lm-ig-thu",
                           "day": "thu",
-                          "hours": "0.42",
+                          "hours": "0.33",
                           "times": "1",
                           "start": "09:30"
                         },
@@ -4427,35 +4427,35 @@
                         {
                           "id": "slot-lm-pack-mon",
                           "day": "mon",
-                          "hours": "0.62",
+                          "hours": "0.67",
                           "times": "1",
                           "start": "11:00"
                         },
                         {
                           "id": "slot-lm-pack-tue",
                           "day": "tue",
-                          "hours": "0.28",
+                          "hours": "0.33",
                           "times": "1",
                           "start": "12:00"
                         },
                         {
                           "id": "slot-lm-pack-wed",
                           "day": "wed",
-                          "hours": "0.61",
+                          "hours": "0.5",
                           "times": "1",
                           "start": "11:00"
                         },
                         {
                           "id": "slot-lm-pack-thu",
                           "day": "thu",
-                          "hours": "0.28",
+                          "hours": "0.33",
                           "times": "1",
                           "start": "10:00"
                         },
                         {
                           "id": "slot-lm-pack-fri",
                           "day": "fri",
-                          "hours": "0.61",
+                          "hours": "0.57",
                           "times": "1",
                           "start": "10:30"
                         }

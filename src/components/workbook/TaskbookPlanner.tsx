@@ -14,7 +14,7 @@ import AddButton from "../controls/AddButton.tsx";
 import MilestoneRows from "../interview/cards/MilestoneRows.tsx";
 import { BusinessRemove } from "../interview/cards/BusinessCardFields.tsx";
 import DateCellInput from "../interview/fields/DateCellInput.tsx";
-import PeriodCell from "../interview/fields/PeriodCell.tsx";
+import PeriodCell, { periodWords } from "../interview/fields/PeriodCell.tsx";
 import FoldArrow from "../interview/fields/FoldArrow.tsx";
 import InfoNote from "../interview/fields/InfoNote.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
@@ -288,10 +288,9 @@ function withHrs(name: string, hours: number): string {
  * a period booked with the period cell, then each of its days with its work, every section's, a line a person; pressing one opens its Total Hrs, Start and
  * Move to, kept as a change of that date only. Total Hrs 0 removes it; more than it had adds Hrs (costed, section 7).
  */
-function PeriodChanges({ from, to, onPeriod, blocks, people, changes, onChanges }: {
+function PeriodChanges({ from, to, blocks, people, changes, onChanges }: {
     from: string;
     to: string;
-    onPeriod: (from: string, to: string) => void;
     blocks: readonly (PlanBlock & { name: string })[];
     people: readonly PlannerPerson[];
     changes: readonly TaskbookChange[];
@@ -301,12 +300,8 @@ function PeriodChanges({ from, to, onPeriod, blocks, people, changes, onChanges 
     for (let day = from; day <= to && days.length < 62; day = addDays(day, 1)) days.push(day);
     return (
         <div className="taskbook-changes taskbook-date-changes">
-            <div className="taskbook-date-pick">
-                <span className="taskbook-person-name">Days</span>
-                <PeriodCell ariaLabel="Events & one-time days" from={from} to={to} onChange={onPeriod} />
-            </div>
             {days.map(date => (
-                <DateChanges key={date} date={date} titled={days.length > 1} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
+                <DateChanges key={date} date={date} titled blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
             ))}
         </div>
     );
@@ -345,28 +340,30 @@ function DateChanges({ date, titled, blocks, people, changes, onChanges }: {
                 const shown = (own[0]?.name || "Unnamed activity") + ": " + hrsText(hours) + (when ? ", " + when : "") + (own.some(block => block.skipped) ? ", on leave or a closed day" : "");
                 const isOpen = open === key;
                 return (
-                    <div className="taskbook-person-rows" style={{ "--tint-hue": person?.hue ?? 0 } as CSSProperties} key={key} data-activity={activityId} data-person={personId}>
+                    // (A day's work is a row as an activity's (review, 2026-12-22: each stood on a coloured box of its own, heavier than the rows above): its
+                    // person's dot and name; opened, its cells on the person's ground.)
+                    <div className="taskbook-activity taskbook-day-work" key={key} data-activity={activityId} data-person={personId}>
                         <PressRow className="taskbook-activity-row" ownKeysOnly pressed={isOpen} onPress={() => setOpen(isOpen ? "" : key)} aria-label={(isOpen ? "Close " : "Open ") + shown + " for " + (person?.name ?? "")}>
                             {/* (The arrow's press reaches the row, which folds it: folding in both turned it back, owner 2026-12-21.) */}
                             <FoldArrow open={isOpen} label={shown} onToggle={() => undefined} />
-                            <span>{shown}</span>
-                            <span className="taskbook-person-dot" aria-hidden="true" />
+                            <span className="taskbook-activity-name">{shown}</span>
+                            <span className="taskbook-person-dot" style={{ "--tint-hue": person?.hue ?? 0 } as CSSProperties} aria-hidden="true" />
                             <span className="taskbook-person-tag">{person?.name}</span>
                         </PressRow>
-                        {/* (Open: the day's work in its cells, each under its head, showing what is planned until changed (owner, 2026-12-21: "what is this tab for? the
-                            cells does not show anything"): Total Hrs, Move to (another date) and Start. A change is written only when a cell is changed.) */}
                         {isOpen && (
-                            <div className="taskbook-change-cells">
-                                <span className="taskbook-change-head" data-cell="hours" aria-hidden="true">Total Hrs</span>
-                                <span className="taskbook-change-head" data-cell="move" aria-hidden="true">Move to</span>
-                                <span className="taskbook-change-head" data-cell="start" aria-hidden="true">Start</span>
-                                <span data-cell="hours"><HrsCell ariaLabel={shown + " Total Hrs"} value={change?.hours || String(Math.round(hours * 100) / 100)} onChange={(next) => put(activityId, personId, { hours: next }, basis)} /></span>
-                                <span data-cell="move"><DateCellInput keepEmpty ariaLabel={shown + " move to"} value={change?.moveTo ?? ""} onChange={(moveTo) => put(activityId, personId, { moveTo }, basis)} /></span>
-                                <span data-cell="start"><TimeCell ariaLabel={shown + " Start"} value={change?.start || own.find(block => block.start)?.start || ""} onChange={(start) => put(activityId, personId, { start }, basis)} /></span>
+                            <div className="taskbook-person-rows" style={{ "--tint-hue": person?.hue ?? 0 } as CSSProperties}>
+                                {/* (Its cells under their heads, showing what is planned until changed (owner, 2026-12-21: "what is this tab for? the cells does not show
+                                    anything"): Total Hrs, Move to (another date) and Start. A change is written only when a cell is changed.) */}
+                                <div className="taskbook-change-cells">
+                                    <span className="taskbook-change-head" data-cell="hours" aria-hidden="true">Total Hrs</span>
+                                    <span className="taskbook-change-head" data-cell="move" aria-hidden="true">Move to</span>
+                                    <span className="taskbook-change-head" data-cell="start" aria-hidden="true">Start</span>
+                                    <span data-cell="hours"><HrsCell ariaLabel={shown + " Total Hrs"} value={change?.hours || String(Math.round(hours * 100) / 100)} onChange={(next) => put(activityId, personId, { hours: next }, basis)} /></span>
+                                    <span data-cell="move"><DateCellInput keepEmpty ariaLabel={shown + " move to"} value={change?.moveTo ?? ""} onChange={(moveTo) => put(activityId, personId, { moveTo }, basis)} /></span>
+                                    <span data-cell="start"><TimeCell ariaLabel={shown + " Start"} value={change?.start || own.find(block => block.start)?.start || ""} onChange={(start) => put(activityId, personId, { start }, basis)} /></span>
+                                </div>
+                                {change && <TextLink aria-label={"Undo the change to " + shown} onClick={() => onChanges(changes.filter(entry => entry.id !== change.id))}>Undo this change</TextLink>}
                             </div>
-                        )}
-                        {isOpen && change && (
-                            <TextLink aria-label={"Undo the change to " + shown} onClick={() => onChanges(changes.filter(entry => entry.id !== change.id))}>Undo this change</TextLink>
                         )}
                         {own.some(block => block.changedSince) && <p className="business-capability-total">The work above changed since</p>}
                         {own.some(block => (block.added ?? 0) > 0) && <p className="business-capability-total">{"Added: " + hrsText(own.reduce((sum, block) => sum + (block.added ?? 0), 0))}</p>}
@@ -458,6 +455,14 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                             <SectionHead section={section} open={open} rows={own.map(activity => withHrs(activity.name.trim() || "Unnamed activity", cardHours(activity)))} onToggle={() => flip(setOpenSections, section.id)} />
                             {open && (
                                 <>
+                                    {/* (Events & one-time: the Days first, as they decide what its grid and its day's work show (review, 2026-12-22: the cell stood under
+                                        the grid it drives); a field label and its cell, as every field.) */}
+                                    {section.id === "events" && (
+                                        <div className="taskbook-date-pick">
+                                            <span className="field-label business-foundation-label">Days</span>
+                                            <PeriodCell ariaLabel="Events & one-time days" from={period.from} to={period.to} onChange={(from, to) => setPeriod({ from, to })} />
+                                        </div>
+                                    )}
                                     <TaskbookSectionGrid
                                         section={section.id}
                                         today={today}
@@ -492,10 +497,14 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         const crew = peopleOf(activity);
                                         return (
                                             <div className="taskbook-activity" key={activity.id} data-activity={activity.id}>
-                                                <PressRow className="taskbook-activity-row" ownKeysOnly pressed={rowOpen} onPress={() => flip(setOpenRows, key)} aria-label={(rowOpen ? "Close " : "Open ") + name}>
+                                                <PressRow className="taskbook-activity-row" ownKeysOnly pressed={rowOpen} onPress={() => {
+                                                    flip(setOpenRows, key);
+                                                    // (A one-off opened shows its days on the grid above and in its day's work below (review, 2026-12-22).)
+                                                    if (section.id === "events" && !rowOpen && activity.startDate) setPeriod({ from: activity.startDate, to: activity.endDate && activity.endDate >= activity.startDate ? activity.endDate : activity.startDate });
+                                                }} aria-label={(rowOpen ? "Close " : "Open ") + name}>
                                                     {/* (The arrow's press reaches the row, which folds it: folding in both turned it back, owner 2026-12-21.) */}
                                                     <FoldArrow open={rowOpen} label={name} onToggle={() => undefined} />
-                                                    <span className="taskbook-activity-name">{withHrs(name, cardHours(activity))}</span>
+                                                    <span className="taskbook-activity-name">{withHrs(name, cardHours(activity)) + (section.id === "events" && activity.startDate ? ", " + periodWords(activity.startDate, activity.endDate || activity.startDate) : "")}</span>
                                                     {cardHours(activity) === 0 && !activity.production && (
                                                         <span className="taskbook-head-info" onClick={(event) => event.stopPropagation()}>
                                                             <InfoNote tone="warning" label={name} points={["No Hrs on its Activity card yet: it counts no time and cannot be arranged here. Type its Hrs on the card."]} />
@@ -533,7 +542,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                     })}
                                     {section.id === "weekly" && sessions}
                                     {section.id === "events" ? (
-                                        <PeriodChanges from={period.from} to={period.to} onPeriod={(from, to) => setPeriod({ from, to })} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
+                                        <PeriodChanges from={period.from} to={period.to} blocks={blocks} people={people} changes={changes} onChanges={onChanges} />
                                     ) : section.id !== "daily" && (
                                         <ChangeRows section={section.id} targets={targets} changes={changes} openingHours={openingHours} stale={stale} onChanges={onChanges} />
                                     )}
