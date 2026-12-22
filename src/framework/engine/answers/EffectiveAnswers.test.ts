@@ -145,6 +145,8 @@ describe("the later pages' starts follow the Offering's O25, O28, O30 and O15 (t
         expect(offeringWith({ o34: ["task"], o25: ["retainer"] })).toMatchObject({ recurring: true, deliveryMode: "monthly", charged: "monthly" });
         expect(offeringWith({ o34: ["work"], o25: ["session"], o28: ["subscription"], o28f: ["week"] })).toMatchObject({ recurring: true, charged: "weekly" });
         expect(offeringWith({ o31: ["software"], o25: ["access"], o28: ["subscription"], o28f: ["year"] }, "Digital product")).toMatchObject({ recurring: true, charged: "annually" });
+        // (A Physical product's quarterly box: Charged Quarterly.)
+        expect(offeringWith({ o25: ["pack"], o28: ["subscription"], o28f: ["quarter"] }, "Physical product")).toMatchObject({ recurring: true, charged: "quarterly" });
         // (No Type: nothing starts.)
         expect(offeringWith({}, "")).toEqual({});
     });

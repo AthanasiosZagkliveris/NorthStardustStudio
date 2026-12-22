@@ -154,6 +154,8 @@ const YES_NO: readonly SegmentOption[] = [o("yes", "Yes"), o("no", "No")];
 const MADE: readonly SegmentOption[] = [o("before", "Before the order"), o("after", "After the order")];
 const BUY: readonly SegmentOption[] = [o("once", "Once"), o("subscription", "On a subscription")];
 const OFTEN: readonly SegmentOption[] = [o("week", "Every week"), o("month", "Every month"), o("year", "Every year")];
+/** A Physical product's quarterly box (owner, 2026-12-22 10:59 UTC: "Ok, add it"; Recharge: 14.7% of subscribers on quarterly, second to monthly). */
+const QUARTER = o("quarter", "Every quarter");
 /** How do they get it? for each Type. A Service's follow its one sale (GET_BY_SALE). */
 const GET: Readonly<Record<string, readonly SegmentOption[]>> = {
     "Physical product": [o("delivered", "Delivered to them"), o("pickup", "They pick it up from you")],
@@ -469,7 +471,8 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
             return context.path === "habit" ? putFirst(buy, ["subscription"]) : buy;
         }
         // (Every year for a Digital product only, first for a business Segment.)
-        case "o28f": return isDigital(context) ? (isBusiness(context) ? putFirst(OFTEN, ["year"]) : OFTEN) : OFTEN.filter(option => option.id !== "year");
+        case "o28f": return isDigital(context) ? (isBusiness(context) ? putFirst(OFTEN, ["year"]) : OFTEN)
+            : [...OFTEN.filter(option => option.id !== "year"), ...(isPhysical(context) ? [QUARTER] : [])];
         case "o29": {
             const all = GET[context.type] ?? [];
             const fit = isService(context) ? GET_BY_SALE[sale] : undefined;
