@@ -443,7 +443,8 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - Flyers or posters: handed out, through the door or on a noticeboard.
   - Free samples, tasters or trials: a sample, a free class or a trial period that lets them try it first.
   - Choose up to three.
-- **Order (owner, 2026-11-16 17:38; never hidden):** online comfort (Box 4, 1) of 1 or 2 puts Seeing it in person, Flyers or posters, Letters or catalogues in the post, Adverts and Events first; a Segment in one city (Box 2, 1) Seeing it in person, Flyers or posters and Events; anywhere online the online ways (communities, creators, media, feeds, search, affiliate sites); Other stays last.
+- **Hidden (owner, 2026-12-23 23:12 UTC+2: "if options could be hidden, then hide them"):** Seeing it in person / passing by, for a Segment reached Anywhere online (Box 2, 1): those customers never pass your door. Sales calls or tenders, for people. A saved tick stays. Every other way stays possible for any Segment, so it is ordered.
+- **Order (owner, 2026-11-16 17:38):** online comfort (Box 4, 1) of 1 or 2 puts Seeing it in person, Flyers or posters, Letters or catalogues in the post, Adverts and Events first; a Segment in one city (Box 2, 1) Seeing it in person, Flyers or posters and Events; anywhere online the online ways (communities, creators, media, feeds, search, affiliate sites); Other stays last.
 - **Grouped (owner, 2026-11-17):** two headed groups, **Online** (communities, creators, media, feeds, search, affiliates) and **In person, in print and on air** (the rest), each in the order above; the group holding the first-ranked way comes first; Other last. Customers who keep what they buy to themselves (question 4) put search and reviews first among the online ways, adverts first among the others.
 - **Connections:**
   - *Comes from:* Nothing.

@@ -407,8 +407,14 @@ describe("where they discover: the traditional ways", () => {
         expect(order({ reach: ["city"] }).slice(0, 3)).toEqual(["passing", "flyers", "events"]);
         expect(order({ reach: ["online"] }).slice(0, 6)).toEqual(["communities", "creators", "media", "algorithmic", "search", "affiliates"]);
         expect(order({ reach: ["online"] }).slice(-1)).toEqual(["other"]);
-        // (Nothing hidden: the same options in every order.)
+        // (Nothing hidden by the comfort: the same options in every order.)
         expect([...order({ comfort: ["1"] })].sort()).toEqual([...order({})].sort());
+    });
+    it("hides Seeing it in person / passing by for a Segment reached anywhere online, a saved tick kept (owner, 2026-12-23 23:12 UTC+2)", () => {
+        expect(order({ reach: ["online"] })).not.toContain("passing");
+        expect(order({ reach: ["country"] })).toContain("passing");
+        expect(ids(segmentOptions(question("discover"), { reach: ["online"], discover: ["passing"] }, people, true))).toContain("passing");
+        expect(segmentSettle({ reach: ["online"], discover: ["passing", "search"] }, people).discover).toEqual(["search"]);
     });
     it("asks where they see adverts only where adverts are ticked; the answer goes with the tick", () => {
         expect(ids(segmentQuestionsOf("purchasing", { discover: ["adverts"] }, people))).toEqual(["comfort", "social", "trigger", "share", "discover", "advertising", "path", "setting", "pay"]);
