@@ -157,8 +157,8 @@ describe("the later pages' starts follow the Offering's O25, O28, O30 and O15 (t
         expect(offeringWith({ ...project, o30: ["deposit"] }).paymentTiming).toBe("split");
         expect(offeringWith({ ...project, o30: ["after"] }).paymentTiming).toBe("completion");
         expect(offeringWith({ ...project, o30: ["stages"] }).paymentTiming).toBe("milestone");
-        // (Invoice terms only where the Segment takes invoices: a business Segment that ticks Invoice or purchase order; 2026-12-14.)
-        const invoiced = asBusinessFoundationValue({ segments: [{ id: "s", name: "Firms", questions: { pay: ["invoicepo"] }, offerings: [{ id: "o", name: "Audit", category: "Service", questions: { ...project, o30: ["invoice"] } }] }] }).segments[0];
+        // (Invoice terms only where you take invoices: a business Segment's Offering that ticks Invoice or purchase order (O38; 2026-12-14, on the Offering 2026-12-23).)
+        const invoiced = asBusinessFoundationValue({ segments: [{ id: "s", name: "Firms", questions: {}, offerings: [{ id: "o", name: "Audit", category: "Service", questions: { ...project, o38: ["invoicepo"], o30: ["invoice"] } }] }] }).segments[0];
         expect(offeringStarts(invoiced.offerings[0], invoiced, { ...people, relationships: ["b2b"] })).toMatchObject({ paymentTiming: "completion", paymentDelay: "1" });
         // (Elsewhere a saved invoice is not offered: the card's start shows in its place.)
         expect(offeringWith({ ...project, o30: ["invoice"] }).paymentDelay).toBeUndefined();
@@ -226,17 +226,17 @@ describe("a start unticked to none stays none (owner, 2026-11-18: starts follow 
     const question = (id: string) => SEGMENT_QUESTIONS.find(entry => entry.id === id)!;
 
     const reload = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
-    it("keeps the Segment's How they pay and Who decides empty, through a reload and a change of their source", async () => {
+    it("keeps the Segment's Who decides, and an Offering's How do you take payments?, empty through a reload and a change of their source", async () => {
         const { segmentChoose, segmentSettleSaved } = await import("../choices/SegmentQuestions");
         const context = { frame: "business" as const, lifeStages: [], scales: [], relations: [], userStages: [], stage: "manage", endsUser: false };
-        let saved = segmentSettleSaved(segmentChoose(question("pay"), { orgtype: ["public"] }, []), context as never);
-        expect(saved.pay).toEqual([]);
+        let saved = segmentSettleSaved(segmentChoose(question("authorise"), { orgtype: ["public"] }, []), context as never);
         saved = asBusinessFoundationValue(reload({ segments: [{ id: "s", name: "S", questions: saved, profiles: [], offerings: [] }] })).segments[0].questions;
-        expect(saved.pay).toEqual([]);
-        // (The source changes -- a manager signs off --: still none.)
-        saved = segmentSettleSaved(segmentChoose(question("authorise"), saved, []), context as never);
-        expect(segmentAnswerStarts(saved, { ...saved, size: ["large"] }).pay).toBeUndefined();
+        expect(saved.authorise).toEqual([]);
         expect(segmentAnswerStarts(saved, { ...saved, size: ["large"] }).authorise).toBeUndefined();
+        // (O38 unticked to none on the Offering (moved from the Segment, 2026-12-23): none still, where they buy online and procurement decides.)
+        const segment = asBusinessFoundationValue(reload({ segments: [{ id: "s", name: "S", questions: { setting: ["online"], authorise: ["procurement"] }, profiles: [], offerings: [{ id: "a", name: "Audit", category: "Service", questions: { o38: [] } }] }] })).segments[0];
+        expect(segment.offerings[0].questions?.o38).toEqual([]);
+        expect(effectiveOfferingAnswers(segment.offerings[0], segment, { ...people, relationships: ["b2b"] }).o38 ?? []).toEqual([]);
     });
     it("keeps a Profile's D1 and D3, and an Offering's O20, empty through a reload and a change of their source", () => {
         const segment = segmentOf([{ id: "rug", category: "Product", questions: { o1: ["physical"], o6: ["shipped"], o20: [] } }], { discover: ["samples", "media"], trigger: ["seasonal"], reach: ["country"] }, { d1: [], d3: [] });

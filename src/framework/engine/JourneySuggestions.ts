@@ -385,7 +385,8 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     // (ON A MARKETPLACE OR IN OTHER SHOPS, NO DIRECT PAYMENT (owner, 2026-12-14; I2): they take the payment, so how they pay makes a channel only where they
     // buy from you yourself.)
     const direct = sellsDirectly(answers);
-    (direct ? answers.pay ?? [] : []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how they pay"));
+    // (How you take payments is each Offering's since 2026-12-23 (O38): each way makes its Direct Payment channel for the Offerings that take it.)
+    offerings.forEach((entry, at) => (direct ? entry.o38 ?? [] : []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how you take payments", false, idAt(at))));
     if (direct && (answers.authorise ?? []).includes("procurement")) {
         add("purchase", ["Direct Payment", "Invoice"], "how they decide to buy");
     }

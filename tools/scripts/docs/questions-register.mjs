@@ -100,7 +100,6 @@ const SEGMENT_CODES = {
     setting: ["Box 4, 7", "always"],
     marketplaces: ["Box 4, 7a", "Box 4, 7 is On a marketplace (owner, 2026-11-15 16:26); ends in Other, written in as a numbered list"],
     shops: ["Box 4, 7b", "Box 4, 7 is In a shop or Both online and in shops (owner, 2026-11-15 16:26)"],
-    pay: ["Box 4, 8", "they do not shop on a marketplace, which sets how they pay (owner, 2026-12-14), and in a shop only where they buy from your own; no Cash online", "Digital wallets where they shop on a phone, Invoice or purchase order where a manager signs off or a formal procurement decides (owner, 2026-11-18), while no way of paying is chosen"],
     authorise: ["Box 4, 9", "the buyer is a business; answered (not shown) for a self-employed customer", "where not answered, a Public body (Box 3, 1) or Large (Box 3, 2) sets Formal procurement, Micro or Self-employed One person decides"],
     tam: ["Box 5, 1", "always; \"potential buyers\" where the buyer is Proxy or Dual-Intent"],
     trajectory: ["Box 5, 2", "always"],
@@ -119,7 +118,8 @@ const SEGMENT_RETIRED = [
     { code: "End user, 5", was: "What kind of work do your customers do? (`u-job`)", by: "nothing reads it: retired (owner, 2026-11-17)", owner: "Questions 12, The end user" },
     { code: "End user, 6", was: "What kind of organisation are their clients? (`u-orgtype`)", by: "nothing reads it: retired (owner, 2026-11-17)", owner: "Questions 12, The end user" },
     { code: "End user, 7", was: "How big are their clients' organisations? (`u-size`)", by: "nothing reads it: retired (owner, 2026-11-17)", owner: "Questions 12, The end user" },
-    { code: "End user, 9", was: "Outcome for the end user (`u-outcome`; Positioning 10 until 2026-11-08)", by: "each Profile's end-user part: E4 (Questions 13, 2.1; 2026-11-08); the Segment's saved answer is its start", owner: "Questions 12, The end user" }
+    { code: "End user, 9", was: "Outcome for the end user (`u-outcome`; Positioning 10 until 2026-11-08)", by: "each Profile's end-user part: E4 (Questions 13, 2.1; 2026-11-08); the Segment's saved answer is its start", owner: "Questions 12, The end user" },
+    { code: "Box 4, 8", was: "How do you take payments? (`pay`)", by: "each Offering's O38 (owner's pick 2026-12-23 23:22 UTC+2, \"Move it to the Offering\"); the saved answer starts each of the Segment's Offerings once", owner: "Questions 12, Box 4, 8" }
 ];
 
 /** The Profile (Questions 13): saved id -> [code, asked when, starts]. A3 and A3b, and the people's and the business's Needs, are one place on the card. */
@@ -169,7 +169,7 @@ const PROFILE_NOT_BUILT = [
 const PROFILE_RETIRED = [
     ["P11", "Where do they look (channel categories)", "split into C2, C3 and C4"],
     ["P13", "How do they usually buy", "the Segment asks it (Box 4, 7)"],
-    ["P14", "How do they like to pay", "the Segment asks it (Box 4, 8)"],
+    ["P14", "How do they like to pay", "each Offering asks it (Questions 16, O38; the Segment's Box 4, 8 until 2026-12-23)"],
     ["P15", "Devices", "C1"],
     ["P16", "How comfortable are they online", "the Segment asks it (Box 4, 1)"],
     ["P22", "How is the decision made", "the Segment's Box 4, 9 and A5"],
@@ -221,7 +221,8 @@ const OFFERING_CODES = {
     o29w: ["O29w", "a Service given in person", "from the activity code where it says where"],
     o22: ["O22", "a Service in a live online session; ends in Other, written in as a numbered list"],
     o21: ["O21", "a Service sent by you online, unless every marketplace hands the files over; ends in Other, written in as a numbered list"],
-    o30: ["O30", "more than one option is offered (else kept); invoice terms only where the Segment takes invoices", "a Service sold as a project: A deposit; else Before they get it"],
+    o38: ["O38", "the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors", "the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides"],
+    o30: ["O30", "more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38)", "a Service sold as a project: A deposit; else Before they get it"],
     o15: ["O15", "a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country)"]
 };
 const OFFERING_NOT_BUILT = [

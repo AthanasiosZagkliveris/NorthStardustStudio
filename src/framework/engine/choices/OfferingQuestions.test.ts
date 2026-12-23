@@ -18,16 +18,17 @@ const segment = asBusinessFoundationValue({
 describe("the Offering's questions (Questions 16; owner, 2026-11-07)", () => {
     it("asks each Type its own questions, and O8 only when a Profile has worries (the Offering cards plan, 2026-12-22)", () => {
         const asked = (type: string, answers: Record<string, string[]> = {}) => OFFERING_QUESTIONS.map(question => question.id).filter(id => offeringAsks(id, { type, worries: ["the-price-or-their-budget"] }, answers));
-        // (Made before the order and sent by you, in one country, a Physical product is theirs at once and paid before: both kept, not asked.)
-        expect(asked("Physical product")).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29"]);
-        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29", "o30", "o15"]);
+        // (Made before the order and sent by you, in one country, a Physical product is theirs at once and paid before: both kept, not asked. How you take
+        // payments (O38) is asked while the Segment says nothing of where they buy: OfferingPayments.test.ts.)
+        expect(asked("Physical product")).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29", "o38"]);
+        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29", "o38", "o30", "o15"]);
         // (Which? once the kind is chosen; Is it made for children? where the Which? leaves it open: Questions 16, O31, O32 and O36.)
         expect(asked("Physical product", { o31: ["home"], o32: ["soft"] }).slice(0, 3)).toEqual(["o31", "o32", "o36"]);
         expect(asked("Physical product", { o31: ["toys"], o32: ["toys"] }).slice(0, 3)).toEqual(["o31", "o32", "o8"]);
-        expect(asked("Digital product")).toEqual(["o31", "o8", "o4", "o25", "o28", "o29", "o30"]);
+        expect(asked("Digital product")).toEqual(["o31", "o8", "o4", "o25", "o28", "o29", "o38", "o30"]);
         // (Which? and where it is used once its kind is chosen; a Digital product is theirs at once: How long is kept.)
-        expect(asked("Digital product", { o31: ["software"] })).toEqual(["o31", "o32", "o33", "o8", "o4", "o25", "o28", "o29", "o30"]);
-        expect(asked("Service")).toEqual(["o34", "o8", "o4", "o25", "o35", "o28", "o29", "o30", "o15"]);
+        expect(asked("Digital product", { o31: ["software"] })).toEqual(["o31", "o32", "o33", "o8", "o4", "o25", "o28", "o29", "o38", "o30"]);
+        expect(asked("Service")).toEqual(["o34", "o8", "o4", "o25", "o35", "o28", "o29", "o38", "o30", "o15"]);
         expect(asked("")).toEqual(["o8", "o4"]);
         expect(offeringAsks("o8", { type: "Service", worries: [] })).toBe(false);
     });
@@ -102,7 +103,7 @@ describe("the Offering's boxes (the Offering cards plan, 2026-12-22)", () => {
             function: ["o31", "o32", "o36", "o37", "o33", "o34"],
             benefit: ["o8", "o4"],
             scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
-            delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o30", "o15"]
+            delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o38", "o30", "o15"]
         });
         // (Every question sits in one box, once.)
         const boxed = Object.values(OFFERING_BOX_QUESTIONS).flat();
@@ -166,9 +167,9 @@ describe("an answer the card works out is kept, not shown (owner, 2026-12-21 22:
         expect(offeringKept("o30", { type: "Physical product", marketplaces: ["etsy"] }, {})).toEqual(["before"]);
         expect(offeringKept("o28", { type: "Physical product", marketplaces: ["etsy"] }, {})).toEqual(["once"]);
     });
-    it("offers invoice terms only where the Segment takes invoices", () => {
+    it("offers invoice terms only where you take invoices (O38)", () => {
         expect(offeringOptions("o30", { type: "Service" }).map(option => option.id)).not.toContain("invoice");
-        expect(offeringOptions("o30", { type: "Service", pay: ["invoicepo"] }).map(option => option.id)).toContain("invoice");
+        expect(offeringOptions("o30", { type: "Service" }, { o38: ["invoicepo"] }).map(option => option.id)).toContain("invoice");
     });
     it("does not ask how you send the files where every marketplace hands them over", () => {
         expect(offeringAsks("o21", { type: "Service" }, { o29: ["byyou"] })).toBe(true);

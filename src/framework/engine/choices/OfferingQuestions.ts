@@ -24,7 +24,7 @@ export type OfferingAnswers = Record<string, string[]>;
 */
 export type OfferingQuestionId =
     "o4" | "o8" | "o15" | "o20" | "o21" | "o22"
-    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36" | "o37";
+    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36" | "o37" | "o38";
 
 interface OfferingQuestion {
     id: OfferingQuestionId;
@@ -47,8 +47,14 @@ export interface OfferingContext {
     differentiation?: readonly string[];
     /** The buyer's outcome ids saved on Positioning before 2026-11-08 (no longer asked: O4 owns it), for O4's starting ticks after the differentiation's. */
     outcome?: readonly string[];
-    /** The Segment's "How do you take payments?" ids: invoice or purchase order adds On invoice terms to How do they pay?. */
-    pay?: readonly string[];
+    /**
+     * HOW YOU TAKE PAYMENTS (O38, on the Offering since 2026-12-23: the owner's pick "Move it to the Offering"): whether the Segment buys from you yourself (online, your
+     * own shop, markets or directly, or nothing said), so you take the money; whether it buys only online (no cash); and the start, the Offering before's answer in
+     * the same Segment, else the Segment's (Digital wallets online, Invoice or purchase order where a manager or procurement decides). Not given: asked, no start.
+     */
+    sellsDirect?: boolean;
+    onlineOnly?: boolean;
+    payStart?: readonly string[];
     /** The marketplaces the Segment's customers shop on, where they shop on a marketplace (Box 4, 7a): a marketplace takes the payment and sets how they buy. */
     marketplaces?: readonly string[];
     /** The worries ticked in the Segment's Profiles' E3, for O8's options. */
@@ -212,6 +218,11 @@ const MEET: readonly SegmentOption[] = [o("zoom", "Zoom"), o("meet", "Google Mee
 const PICKUP: readonly SegmentOption[] = [o("shop", "Your shop, studio or workshop"), o("stall", "Your market stall or event")];
 const DOWNLOAD: readonly SegmentOption[] = [o("website", "Your website"), o("marketplace", "A marketplace or shop platform"), o("appstore", "An app store")];
 const WHERE: readonly SegmentOption[] = [o("yours", "At your place"), o("theirs", "At their home or site")];
+/** O38's ways to take payment (the Segment's Box 4, 8 until 2026-12-23; the ids kept). */
+const PAY_METHODS: readonly SegmentOption[] = [
+    o("card", "Credit / debit card"), o("wallet", "Digital wallets"), o("cash", "Cash"), o("bnpl", "Buy Now, Pay Later or financing"),
+    o("invoicepo", "Invoice or purchase order"), o("transfer", "Bank transfer")
+];
 const PAY: readonly SegmentOption[] = [
     o("before", "Before they get it"), o("trial", "After a free trial"), o("deposit", "A deposit, then the rest"), o("stages", "In stages as the work is done"),
     o("instalments", "In instalments"), o("after", "After they get it"), o("invoice", "On invoice terms")
@@ -422,7 +433,13 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     { id: "o29w", label: "Where?", many: true, info: ["At their home or site: you travel to them. Your activity code puts one first."] },
     { id: "o22", label: "Which tool do you meet them on?", many: true, other: true, info: ["The tool each live session runs on: each becomes a channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o21", label: "How do you send the files?", many: true, other: true, info: ["The way they receive the files: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
-    { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in. How they pay (card, invoice) is the Segment's question."] },
+    { id: "o38", label: "How do you take payments?", many: true, info: [
+        "The ways you take the money yourself, in your shop, on your website or by invoice. On a marketplace or in another shop, they take it for you.",
+        "Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.",
+        "Invoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults.",
+        "Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it; change it freely."
+    ] },
+    { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in."] },
     { id: "o15", label: "How long until they have it?", many: false, info: ["From the order until they have it."] }
 ];
 
@@ -511,7 +528,7 @@ export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQu
     function: ["o31", "o32", "o36", "o37", "o33", "o34"],
     benefit: ["o8", "o4"],
     scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
-    delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o30", "o15"]
+    delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o38", "o30", "o15"]
 };
 
 /** O4 keeps the order they were ticked in, so the first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last. */
@@ -535,6 +552,12 @@ const serviceCodes = (context: OfferingContext) => serviceFromCodes(context.coun
 const otherSends = (answers: OfferingAnswers) => first(answers, "o26s") === "maker";
 /** Whether a maker or supplier stands between you and it: another business makes it, or you resell. */
 const otherMakes = (answers: OfferingAnswers) => first(answers, "o26") === "resell" || (first(answers, "o26") === "make" && first(answers, "o26m") === "other");
+
+/** Whether you take the money for this Offering yourself (O38): the Segment buys from you, and a download is not handed over only by a marketplace or an app store. */
+function takesPayment(context: OfferingContext, answers: OfferingAnswers): boolean {
+    const from = answers.o29s ?? [];
+    return !!context.type && context.sellsDirect !== false && !(isDigital(context) && (answers.o29 ?? []).includes("download") && from.length > 0 && from.every(id => id === "marketplace" || id === "appstore"));
+}
 
 /** Whether a question is asked of this Offering (Questions 16, "Asked when"), by its Type and the answers shown above it. */
 export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): boolean {
@@ -570,6 +593,9 @@ export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, a
         case "o22": return isService(context) && get.includes("live");
         // (Not asked where every marketplace they shop on hands over the files itself, as a Fiverr or Upwork delivery: 2026-12-14.)
         case "o21": return isService(context) && get.includes("byyou") && !(marketplaceTerms(context)?.every(entry => entry.files) ?? false);
+        // (Where you take the money yourself: not where the Segment buys only on a marketplace or in other shops, nor for a download handed over only by a
+        // marketplace or an app store, which take the payment.)
+        case "o38": return takesPayment(context, answers) && offeringOptions("o38", context, answers).length > 1;
         case "o30": return offeringOptions("o30", context, answers).length > 1;
         case "o15": return isPhysical(context) || isService(context);
     }
@@ -748,8 +774,10 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         case "o29w": return putFirst(putFirst(WHERE, buyerFirst(context, "o29w")), serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]));
         case "o22": return MEET;
         case "o21": return FILES;
+        case "o38": return PAY_METHODS.filter(option => !(option.id === "invoicepo" && context.frame === "people") && !(option.id === "cash" && context.onlineOnly)
+            && !(option.id === "bnpl" && context.segmentAge === "minor"));
         case "o30": {
-            const invoice = (context.pay ?? []).includes("invoicepo");
+            const invoice = (answers.o38 ?? []).includes("invoicepo");
             const keep = (ids: readonly string[]) => PAY.filter(option => ids.includes(option.id) || (option.id === "invoice" && invoice));
             if (isPhysical(context)) {
                 // (Section 5.4: a deposit where it is made after the order; paid when they get it where they pick it up or you deliver it yourself.)
@@ -1212,6 +1240,7 @@ function offeringStart(id: OfferingQuestionId, context: OfferingContext, answers
             const where = serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]);
             return where.length === 1 ? where : [];
         }
+        case "o38": return (context.payStart ?? []).filter(entry => options.some(option => option.id === entry));
         // (A project starts with a deposit; everything else is paid before they get it.)
         case "o30": return offered(isService(context) && first(answers, "o25") === "project" ? "deposit" : "before");
         default: return [];
@@ -1219,7 +1248,7 @@ function offeringStart(id: OfferingQuestionId, context: OfferingContext, answers
 }
 
 /** The questions whose ticks may be saved as none: unticked, they stay unticked rather than follow their start again (OFFERING_TICK_STARTS, foundationPage.ts). */
-const TICK_STARTS: readonly string[] = ["o20"];
+const TICK_STARTS: readonly string[] = ["o20", "o38"];
 
 /**
  * The answers as the card shows them, in the card's order: an answer the card works out (offeringKept), else the one saved where the question is asked and its options

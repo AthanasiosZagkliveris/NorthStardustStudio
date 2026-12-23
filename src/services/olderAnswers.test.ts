@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { OrganizationService } from "./OrganizationService";
-import { purposeChoicesMoved, comesWithMovedToNotes, followSegmentStarts, markIdentitySegments, moveComesWithToNotes, moveGlobalIncomeTax, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
+import { purposeChoicesMoved, comesWithMovedToNotes, followSegmentStarts, markIdentitySegments, moveComesWithToNotes, moveGlobalIncomeTax, movePaymentsToOfferings, paymentsMovedToOfferings, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
 import { StorageService } from "./StorageService";
 import { InterviewSession } from "../framework/interview";
 import { frameworkRegistry } from "../framework/engine/FrameworkRegistry";
@@ -212,7 +212,7 @@ describe("the Segment starts saved before they followed their source", () => {
 
         it("takes out each copy equal to its start, keeps a changed one and every other answer, once", () => {
             const id = withSegments([
-                { questions: { age: ["peak"], work: ["working"], workenv: ["office"], setting: ["mobile"], pay: ["wallet"] } },
+                { questions: { age: ["peak"], work: ["working"], workenv: ["office"], setting: ["mobile"] } },
                 { questions: { orgtype: ["private"], size: ["micro"], authorise: ["team"] } }
             ]);
             followSegmentStarts(id);
@@ -452,6 +452,33 @@ describe("an Offering's What comes with it? saved before 2026-12-17", () => {
         const offerings = (saved.systems["3"] as { responses: { value: { segments: { offerings: { questions: Record<string, string[]> }[] }[] } }[] }).responses[0].value.segments[0].offerings;
         expect(offerings.some(offering => "o17" in offering.questions)).toBe(false);
         expect(saved.comesWithMovedToNotes).toBe(true);
+    });
+});
+
+describe("How do you take payments? moved from the Segment to each Offering (Questions 16, O38; owner, 2026-12-23 23:22 UTC+2)", () => {
+
+    const segment = {
+        id: "s", name: "Offices", questions: { setting: ["own"], pay: ["card", "invoice"] },
+        offerings: [{ id: "a", name: "Audit", questions: { o25: ["session"] } }, { id: "b", name: "Training", questions: { o38: ["transfer"] } }, { id: "c", name: "Kit" }]
+    };
+
+    it("starts each Offering without one from the Segment's ticks, Invoice read as Invoice or purchase order and Bank transfer, and takes it off the Segment", () => {
+        const moved = paymentsMovedToOfferings(segment) as { questions: Record<string, string[]>; offerings: { questions?: Record<string, string[]> }[] };
+        expect(moved.questions).toEqual({ setting: ["own"] });
+        expect(moved.offerings.map(offering => offering.questions?.o38)).toEqual([["card", "invoicepo", "transfer"], ["transfer"], ["card", "invoicepo", "transfer"]]);
+        expect(paymentsMovedToOfferings({ id: "t", questions: { setting: ["own"] }, offerings: [] })).toEqual({ id: "t", questions: { setting: ["own"] }, offerings: [] });
+    });
+
+    it("runs once per Organisation", () => {
+        const created = OrganizationService.create("Quillfield");
+        const document = OrganizationService.loadDocument(created.id)!;
+        document.systems["3"] = { responses: [{ sectionNumber: 1, value: { segments: [segment] } }] };
+        OrganizationService.saveDocument(document);
+        movePaymentsToOfferings(created.id);
+        const saved = OrganizationService.loadDocument(created.id)!;
+        const stored = (saved.systems["3"] as { responses: { value: { segments: { questions: Record<string, string[]> }[] } }[] }).responses[0].value.segments[0];
+        expect("pay" in stored.questions).toBe(false);
+        expect(saved.paymentsMovedToOfferings).toBe(true);
     });
 });
 

@@ -105,6 +105,8 @@ export interface OrganizationDocument {
     supportMovedToSegments?: boolean;
     /** Set once every Offering's What comes with it? (O17) ticks have joined its Notes and O17 is gone (storageMigrations.moveComesWithToNotes). */
     comesWithMovedToNotes?: boolean;
+    /** Set once every Segment's How do you take payments? has moved to its Offerings' O38 (storageMigrations.movePaymentsToOfferings). */
+    paymentsMovedToOfferings?: boolean;
     /** Set once the Mission's and the Vision's choices (PB7, PB8, PB10 to PB12) have moved into their text questions and gone (storageMigrations.movePurposeChoicesToTexts). */
     purposeChoicesMovedToTexts?: boolean;
     /**

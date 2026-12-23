@@ -548,26 +548,8 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         ],
         info: ["The shops where they buy what you sell: each becomes a channel on Foundation & Engagement.", "A space inside another shop is a concession or shop-in-shop.", "Choose up to two."]
     },
-    {
-        id: "pay", name: "Payments taken", box: "purchasing", group: "Buying & Paying", label: "How do you take payments?", many: true,
-        options: [
-            { id: "card", label: "Credit / debit card" },
-            { id: "wallet", label: "Digital wallets" },
-            { id: "cash", label: "Cash" },
-            { id: "bnpl", label: "Buy Now, Pay Later or financing" },
-            // (Owner, 2026-11-15 16:26: "Invoice, bank transfer or purchase order" split in two, so a bank transfer is its own channel; a saved "invoice" reads as both, asSegmentAnswers.)
-            { id: "invoicepo", label: "Invoice or purchase order" },
-            { id: "transfer", label: "Bank transfer" }
-        ],
-        info: [
-            "The ways you take payment in your own shop, on your website or by invoice. On a marketplace, the marketplace sets them.",
-            "Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.",
-            "Cash is still about one payment in ten in the UK (UK Finance, 2024).",
-            "Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.",
-            "Choosing Online as where they buy starts Digital wallets here; change it freely.",
-            "Select all that apply."
-        ]
-    },
+    // (HOW YOU TAKE PAYMENTS, Box 4, 8, moved to each Offering (O38; owner's pick 2026-12-23 23:22 UTC+2, "Move it to the Offering"): it sits beside How do they
+    // pay? and is asked only where you take the money yourself; a saved answer moved to the Segment's Offerings, storageMigrations.movePaymentsToOfferings.)
     // (WHICH PAYMENT SERVICES, Box 4, 8a, removed (owner, 2026-12-14 09:55 UTC+2: "this question should not exist anymore"): a service's fees are an expense card on
     // the sales place that uses it, such as Shopify Payments on the Online Store; a saved answer is no longer read.)
 
@@ -783,11 +765,6 @@ export function ticksUsed(answers: Readonly<Record<string, readonly string[] | u
     return chosen.filter(entry => entry !== "other").length + names;
 }
 
-/** Whether they buy online only (I2): no Cash then. */
-function buysOnlineOnly(answers: SegmentAnswers): boolean {
-    const setting = answers.setting ?? [];
-    return setting.includes("online") && setting.every(id => id === "online" || id === "marketplace");
-}
 
 /** Whether a question is asked of a Segment, given its answers so far. */
 export function segmentQuestionAsked(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext): boolean {
@@ -830,10 +807,6 @@ export function segmentQuestionAsked(question: SegmentQuestion, answers: Segment
             return has(answers, "discover", "adverts");
         case "shops":
             return has(answers, "setting", "shops");
-        case "pay":
-            // (YOUR CHOICE, NOT THE MARKETPLACE'S (owner, 2026-12-14 09:25 UTC+2): on a marketplace the marketplace sets how they pay; in other shops the shop takes
-            // the payment. So it is asked only where they buy from you yourself: online, in your own shop, at markets or directly, or while nothing is said.)
-            return sellsDirectly(answers);
         case "u-age": case "u-outcome":
             return context.endsUser;
         case "u-comfort":
@@ -959,14 +932,6 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)
             return question.options.filter(option => keep(option, option.id !== "journals" || has(answers, "education", "postgraduate") || (context.frame === "business" && (answers.industry ?? []).length > 0)));
-        case "pay": {
-            // (Online only, no Cash; owner, 2026-12-14; I2, 2026-12-19.)
-            const online = buysOnlineOnly(answers);
-            return question.options.filter(option => keep(option,
-                !(option.id === "bnpl" && has(answers, "age", "minor"))
-                && !(option.id === "invoicepo" && context.frame === "people")
-                && !(option.id === "cash" && online)));
-        }
         case "help": {
             // (TAILORED (owner, 2026-12-17: "Could these support channels filtered so to offer them as tailored options?"): a phone, texts, messaging apps, email and Other
             // always; messages on social media and the community where the Profiles name one; live chat, a contact form and a help centre where they buy online;
@@ -1065,7 +1030,6 @@ export function segmentWho(label: string, box: SegmentBox, context: SegmentConte
  * where a question was never answered (no key saved), its start from the answers it follows, worked out each time --
  * - Who decides to buy (Box 4, 9) from the kind and size of organisation (Box 3, 1 and 2): a public body or a large organisation, Formal procurement; a
  *   micro or self-employed one, One person decides (2026-11-09);
- * - How they pay: Digital wallets where they buy online (owner, 2026-11-01; online since I2, 2026-12-19);
  * - Are your customers working? from the age term: Established, Peak and Mature working; Minors, Active retirees and the Dependent not, with Why not
  *   working? Student for minors and Retired for the others. Young adults start nothing (owner, 2026-11-09: most of them work, BLS 67.5% of 20 to 24
  *   year-olds employed).
@@ -1079,13 +1043,6 @@ export function segmentAnswerStarts(saved: SegmentAnswers, shown: SegmentAnswers
         if (formal || alone) {
             starts.authorise = [formal ? "procurement" : "solo"];
         }
-    }
-    // (And Invoice or purchase order where a manager signs off or a formal procurement decides: 2.8, the second batch of the review; owner, 2026-11-18 00:46.)
-    const decides = starts.authorise ?? shown.authorise ?? [];
-    const invoiced = decides.includes("procurement") || decides.includes("executive");
-    // (Digital wallets where they buy online, which starts each Profile's Smartphone: I2, 2026-12-19.)
-    if (!("pay" in saved) && (has(shown, "setting", "online") || invoiced)) {
-        starts.pay = [...(has(shown, "setting", "online") ? ["wallet"] : []), ...(invoiced ? ["invoicepo"] : [])];
     }
     const age = (shown.age ?? [])[0];
     if (!("work" in saved) && age) {
@@ -1108,10 +1065,10 @@ export function segmentAnswerStarts(saved: SegmentAnswers, shown: SegmentAnswers
  */
 export function withoutCopiedStarts(saved: SegmentAnswers): SegmentAnswers {
     const without: SegmentAnswers = { ...saved };
-    const bare = Object.fromEntries(Object.entries(saved).filter(([key]) => !["authorise", "pay", "work", "work2"].includes(key)));
+    const bare = Object.fromEntries(Object.entries(saved).filter(([key]) => !["authorise", "work", "work2"].includes(key)));
     // (Read as today's answers first, so an old "On a phone" still starts its wallet: I2, 2026-12-19.)
     const starts = segmentAnswerStarts(bare, asSegmentAnswers(saved));
-    for (const key of ["authorise", "pay", "work", "work2"] as const) {
+    for (const key of ["authorise", "work", "work2"] as const) {
         if (starts[key] && saved[key] && JSON.stringify([...saved[key]!].sort()) === JSON.stringify([...starts[key]!].sort())) {
             delete without[key];
         }
@@ -1130,7 +1087,7 @@ export function segmentSettleSaved(saved: SegmentAnswers, context: SegmentContex
 }
 
 /** The ticks the answers start (segmentAnswerStarts): unticked to none, the empty answer is saved and kept, so the start does not come back (a start unticked is the founder's answer: owner, 2026-11-18). */
-export const SEGMENT_TICK_STARTS: readonly string[] = ["authorise", "pay"];
+export const SEGMENT_TICK_STARTS: readonly string[] = ["authorise"];
 
 export function segmentChoose(question: SegmentQuestion, answers: SegmentAnswers, next: string[]): SegmentAnswers {
 
@@ -1274,10 +1231,7 @@ export function asSegmentAnswers(source: unknown): SegmentAnswers {
         }
     }
 
-    // How they pay, saved before the split (owner, 2026-11-15 16:26): "Invoice, bank transfer or purchase order" is both of its parts now.
-    if (Array.isArray(migrated.pay) && (migrated.pay as unknown[]).includes("invoice")) {
-        migrated.pay = [...new Set((migrated.pay as unknown[]).flatMap(id => id === "invoice" ? ["invoicepo", "transfer"] : [id]))];
-    }
+    // (How they pay, saved before the split of Invoice (2026-11-15), moves to the Offerings read whole: storageMigrations.paymentsMovedToOfferings, 2026-12-23.)
 
     // WHERE THEY BUY, SAVED AS ONE PLACE (I2, 2026-12-19): on a phone or a computer is Online; in a shop is your own shop where the shops they bought from
     // held it, and other shops where they held others; both online and in shops is both. "Your own shop or studio" leaves the shops for where they buy.

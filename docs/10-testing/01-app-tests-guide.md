@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,894 tests in 285 files.**
+**2,899 tests in 286 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,148 | 120 |
-| [Business rules](#business-rules-every-test) | 1,249 | 109 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 189 | 24 |
+| [Business rules](#business-rules-every-test) | 1,252 | 110 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -2053,7 +2053,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-109 files, 1,249 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+110 files, 1,252 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (46 files, 535 tests)
 
@@ -2921,7 +2921,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.5: lists filtered by the Offerings' forms show everything until every Offering has its Type** (1)
   - filters by the forms only once each Offering has one; a class is a Service teaching a skill by the session or course
 - **a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)** (4)
-  - keeps the Segment's How they pay and Who decides empty, through a reload and a change of their source
+  - keeps the Segment's Who decides, and an Offering's How do you take payments?, empty through a reload and a change of their source
   - keeps a Profile's D1 and D3, and an Offering's O20, empty through a reload and a change of their source
   - keeps K6 empty once its starts are unticked, through the settle and a change of K5
   - keeps DV12 unticked to none on the saved card
@@ -3173,7 +3173,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (10 files, 226 tests)
+### src/framework/engine/choices/ (11 files, 229 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3268,6 +3268,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Christchurch window cleaner, ANZSIC N731110
   - Leeds candle maker, SIC 32990
 
+#### OfferingPayments.test.ts (8)
+
+- **How do you take payments? on the Offering (Questions 16, O38)** (8)
+  - leaves the Segment and stands before How do they pay? in Purchase & Delivery
+  - is asked only where they buy from you yourself: online, in your own shop, at markets or directly, or nothing said yet
+  - is not asked of a download only a marketplace or an app store hands over, which take the payment
+  - offers invoicing to business customers only, no Cash where they buy online only, and no Buy Now, Pay Later for minors
+  - starts from the Segment for the first Offering: Digital wallets online, Invoice or purchase order where a manager or procurement decides
+  - starts each later Offering from the one before it, and keeps a chosen answer
+  - offers On invoice terms in How do they pay? only where this Offering takes invoices
+  - makes each way a Direct Payment channel for the Offerings that take it
+
 #### OfferingQuestions.test.ts (40)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
@@ -3291,7 +3303,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **an answer the card works out is kept, not shown (owner, 2026-12-21 22:48 UTC+2)** (4)
   - keeps how often and when they pay for a retainer and a share, and access used online
   - keeps the money at the order and one sale at a time on a marketplace that sells once
-  - offers invoice terms only where the Segment takes invoices
+  - offers invoice terms only where you take invoices (O38)
   - does not ask how you send the files where every marketplace hands them over
 - **the activity codes start the answers (the plan, sections 6 and 14)** (2)
   - starts making from a maker's code and reselling from a shop's
@@ -3410,15 +3422,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (56)
+#### SegmentQuestions.test.ts (51)
 
-- **the Segment's questions** (26)
+- **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
   - asks a people buyer Boxes 1 and the B2C habits, and a business buyer Box 3 and the decision
   - skips the size of a self-employed organisation and asks one industry under its sector's heading, the sector its record
   - offers the age terms of the Positioning life stage, and drops education and income for minors
   - asks the kind of area from Planning, only for one place or one country
-  - keeps invoicing for business customers
   - makes 'They don't typically share' exclude the other ways, and holds the limits
   - asks the user block only for a Proxy or Dual-Intent buyer, by relationship
   - settles the answers: what is no longer asked, or no longer offered, goes
@@ -3426,7 +3437,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts the work situation from the age term, and leaves a chosen one alone
   - asks the non-working situation only when the person is not working
   - asks the working environment, schedule and income structure of someone who is working
-  - starts the way of paying from where they buy: Digital wallets online, and leaves a chosen way alone
+  - takes out each start the old choice copied, once, so it follows again; one changed is kept
   - reads an older saved Where do your customers usually shop? as where they buy (I2, 2026-12-19)
   - reads an older saved work situation as working or not, and the situation
   - reads the options merged on 2026-11-17: four education levels, three ways of sharing
@@ -3460,13 +3471,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - puts the printed and in-person ways first for customers not at ease online, passing by for a city, the online ways for anywhere online; Other last
   - hides Seeing it in person / passing by for a Segment reached anywhere online, a saved tick kept (owner, 2026-12-23 23:12 UTC+2)
   - asks where they see adverts only where adverts are ticked; the answer goes with the tick
-- **2.8: how they pay, from who decides; no payment service where they buy on a marketplace** (2)
-  - starts Invoice or purchase order where a manager signs off or a formal procurement decides
+- **2.8: no payment service where they buy on a marketplace** (1)
   - asks no payment service any more: its fees are an expense card on the sales place (owner, 2026-12-14)
-- **how you take payments: your choice, not asked on a marketplace (owner, 2026-12-14)** (3)
-  - is not asked where they shop on a marketplace, which sets how they pay
-  - is asked only where they buy from you yourself: online, in your own shop, at markets or directly (I2, 2026-12-19)
-  - offers no Cash online only, and every way in your own shop
 - **the Segment's Support & Communication** (7)
   - asks where they reach you for help, how fast you reply and how you keep in touch, in its own box, outside the Description
   - holds back the reply time while Planning, as O16 was; keeping in touch is asked from the start (I4, 2026-12-19)
@@ -4015,7 +4021,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 189 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 191 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -4117,7 +4123,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 135 tests)
+### src/services/ (14 files, 137 tests)
 
 #### AppInstallService.test.ts (6)
 
@@ -4262,7 +4268,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never resurrects a removed document from a pending write
   - parses a saved Organisation once, and again only when the stored text changes
 
-#### olderAnswers.test.ts (25)
+#### olderAnswers.test.ts (27)
 
 - **an income tax rate saved in the Global Settings** (3)
   - **moving a Global Settings income tax rate into Page 4** (3)
@@ -4301,6 +4307,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - leads its links to the fields as they are now
 - **an Offering's What comes with it? saved before 2026-12-17** (2)
   - adds the ticks, None left out, as one line at the end of the Notes, and takes O17 off
+  - runs once per Organisation
+- **How do you take payments? moved from the Segment to each Offering (Questions 16, O38; owner, 2026-12-23 23:22 UTC+2)** (2)
+  - starts each Offering without one from the Segment's ticks, Invoice read as Invoice or purchase order and Bank transfer, and takes it off the Segment
   - runs once per Organisation
 - **the Mission's and the Vision's choices moved into their text questions (Questions 9, section 9; 2026-12-23)** (2)
   - writes PB10 to PB12 into PB14 to PB16 and PB7 with PB8 into PB18, then drops the choices

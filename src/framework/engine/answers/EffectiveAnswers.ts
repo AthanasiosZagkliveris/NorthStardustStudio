@@ -15,7 +15,7 @@ import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, Busine
 import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
-import { SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, segmentOptions, segmentSettle } from "../choices/SegmentQuestions.ts";
+import { SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, segmentOptions, segmentSettle, sellsDirectly } from "../choices/SegmentQuestions.ts";
 import { sameTask } from "./sameTask.ts";
 
 /**
@@ -117,16 +117,24 @@ export const effectiveSegmentAnswers = sameTask(function effectiveSegmentAnswers
 
 /**
  * What an Offering's questions follow: its Type, the business stage, the Segment's own Differentiation (K14; the Positioning one saved before is its start), the buyer's outcome saved on
- * Positioning before 2026-11-08 (O4 owns it now), the Segment's payment, its Profiles' worries and the Organisation's country (O18's "i").
+ * Positioning before 2026-11-08 (O4 owns it now), where the Segment buys (O38), its Profiles' worries and the Organisation's country (O18's "i").
  */
 export const offeringContextOf = sameTask(function offeringContextOf(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): OfferingContext {
     const worries = [...new Set(segment.profiles.flatMap(profile => effectiveProfileAnswers(profile, segment, identity).e3 ?? []))];
     const differentiation = effectiveSegmentAnswers(segment, identity).differentiation ?? [];
     const context = segmentContextFor(identity, segmentIsBusiness(segment));
-    // The pay O3's order reads is the Segment's settled answer (a stale invoice on a people Segment is not counted; phase 5, 2026-11-08); the frame tells O18's "i" a business Segment.
-    // (The answers as the card shows them, its starts included -- How they pay from where they shop, B4 --, settled.)
+    // (The Segment's answers as the card shows them, its starts included, settled; the frame tells O18's "i" a business Segment.)
     const settled = segmentSettle(segmentPositioningShown(segment.questions, identity, context, segment.competitors), context);
-    const pay = settled.pay ?? [];
+    // (HOW YOU TAKE PAYMENTS, on each Offering since 2026-12-23 (O38): asked where they buy from you yourself; no cash where they buy only online; started from the
+    // Offering before this one in the Segment, else from the Segment: Digital wallets where they buy online, Invoice or purchase order where a manager or
+    // procurement decides.)
+    const setting = settled.setting ?? [];
+    const sellsDirect = sellsDirectly(settled);
+    const onlineOnly = setting.includes("online") && setting.every(id => id === "online" || id === "marketplace");
+    const at = segment.offerings.findIndex(entry => entry.id === offering.id);
+    const before = at > 0 ? effectiveOfferingAnswers(segment.offerings[at - 1], segment, identity).o38 : undefined;
+    const decides = settled.authorise ?? [];
+    const payStart = before ?? [...(setting.includes("online") ? ["wallet"] : []), ...(decides.includes("procurement") || decides.includes("executive") ? ["invoicepo"] : [])];
     const marketplaces = (settled.setting ?? []).includes("marketplace") ? settled.marketplaces ?? [] : [];
     // (O4 and O8 in the order the Profiles weigh their values (B1) and worries (E3), each tick by its rating, 1 unrated: 2.11, the second batch of the review.)
     const weights = (id: "b1" | "e3" | "e1") => {
@@ -153,7 +161,7 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
         ...(buyer ? { buyer } : {}), scales: context.scales ?? [], lifeStages: context.lifeStages ?? [], userStages: context.userStages ?? [], relations: context.relations ?? [],
         ...(settled.age?.[0] ? { segmentAge: settled.age[0] } : {}), ...(userAge ? { userAge } : {}), purposes: identity?.purpose ?? []
     };
-    return { ...(children ? { children } : {}), ...who, reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", industry: settled.industry?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), goalWeights: weights("e1"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    return { ...(children ? { children } : {}), ...who, reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", industry: settled.industry?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), goalWeights: weights("e1"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], sellsDirect, onlineOnly, payStart, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */
