@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { OrganizationService } from "./OrganizationService";
-import { comesWithMovedToNotes, followSegmentStarts, markIdentitySegments, moveComesWithToNotes, moveGlobalIncomeTax, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
+import { purposeChoicesMoved, comesWithMovedToNotes, followSegmentStarts, markIdentitySegments, moveComesWithToNotes, moveGlobalIncomeTax, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
 import { StorageService } from "./StorageService";
 import { InterviewSession } from "../framework/interview";
 import { frameworkRegistry } from "../framework/engine/FrameworkRegistry";
@@ -453,4 +453,24 @@ describe("an Offering's What comes with it? saved before 2026-12-17", () => {
         expect(offerings.some(offering => "o17" in offering.questions)).toBe(false);
         expect(saved.comesWithMovedToNotes).toBe(true);
     });
+});
+
+describe("the Mission's and the Vision's choices moved into their text questions (Questions 9, section 9; 2026-12-23)", () => {
+
+    const segments = [{ id: "homes", name: "London Homemakers", offerings: [{ id: "throws", name: "Homeware Collection" }, { id: "classes", name: "Weaving Workshops" }] }];
+
+    it("writes PB10 to PB12 into PB14 to PB16 and PB7 with PB8 into PB18, then drops the choices", () => {
+        const moved = purposeChoicesMoved({ mission: "Our words.", missionServes: ["homes"], missionOffers: ["throws", "classes"], missionGains: ["learn-something-new"], visionAmbitions: ["trusted", "smooth"], visionReach: "country" }, segments);
+        expect(moved.missionWho).toBe("London Homemakers");
+        expect(moved.missionWhat).toBe("offer Homeware Collection and Weaving Workshops");
+        expect(String(moved.missionWhy)).toMatch(/^they can learn something new$/i);
+        expect(moved.visionBusiness).toBe("trusted in its field and running smoothly with a strong team, with customers across our country");
+        expect(moved.mission).toBe("Our words.");
+        for (const key of ["missionServes", "missionOffers", "missionGains", "visionAmbitions", "visionReach"]) expect(key in moved).toBe(false);
+    });
+
+    it("keeps a question already answered", () => {
+        expect(purposeChoicesMoved({ missionWho: "people who love textiles", missionServes: ["homes"] }, segments).missionWho).toBe("people who love textiles");
+    });
+
 });

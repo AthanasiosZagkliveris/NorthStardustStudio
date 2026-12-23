@@ -1,6 +1,5 @@
 import CardBody from "../cards/CardBody.tsx";
 import ChoiceCard from "../../controls/ChoiceCard.tsx";
-import VisionChoices from "./purpose/VisionChoices.tsx";
 import MissionChoices from "./purpose/MissionChoices.tsx";
 import ValuesChoices, { PurposeDrafts } from "./purpose/ValuesChoices.tsx";
 import AmbassadorChoices, { AMBASSADOR_PARTS } from "./brand/AmbassadorChoices.tsx";
@@ -315,13 +314,11 @@ function MultiPartAnswerRenderer({
                         const block = (
                             <div className="column-tile-content legal-entity-field" data-rail={text.part.id} role="group" aria-label={text.part.label}>
                                 <DialogHeading title={text.part.label} info={guidance(text.part)} band stacked />
-                                {/* (The Vision's two choices above its text, PB8 then PB7, and its draft written in: Questions 9, 3.8; Questions 21, section 9, P1 and P2.) */}
-                                {/* (The Mission's three choices above its text, PB10 to PB12, and its draft written in: Questions 9, section 8.) */}
-                                {text.part.id === "mission" && <MissionChoices value={text.from} onChange={text.save} foundation={businessFoundation} disabled={disabled} />}
+                                {/* (The Mission's three questions, PB14 to PB16, and the Vision's two, PB17 and PB18, above their texts, each text's draft written in: Questions 9, section 9.) */}
+                                {(text.part.id === "mission" || text.part.id === "vision") && <MissionChoices text={text.part.id} value={text.from} onChange={text.save} disabled={disabled} />}
                                 {/* (The Values' kinds above the Values, PB13, and the Principles' and the Manifesto's drafts written in: Questions 9, section 8.) */}
                                 {text.part.id === "values" && <ValuesChoices value={text.from} onChange={text.save} disabled={disabled} />}
                                 {(text.part.id === "principles" || text.part.id === "manifesto") && <PurposeDrafts part={text.part.id} value={text.from} onChange={text.save} disabled={disabled} />}
-                                {text.part.id === "vision" && <VisionChoices value={text.from} onChange={text.save} foundation={businessFoundation} disabled={disabled} />}
                                 {columnControl(text.part, text.from, text.save)}
                             </div>
                         );

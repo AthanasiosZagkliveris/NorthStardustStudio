@@ -55,15 +55,13 @@ export const SC_INFO = {
 /** The most SC2 takes. */
 export const SC2_MAX = 2;
 
-/** What the choices read from the other Systems (strategyChoiceContext): the business stage, the Segments, the changes they named, PB8 against today's reach. */
+/** What the choices read from the other Systems (strategyChoiceContext): the business stage, the Segments, the changes they named. */
 export interface StrategyChoiceContext {
     stage: string;
     /** The changes ticked on any Segment, the most ticked first: SW1's start. */
     changeStarts: string[];
     /** Each Segment: its id, its name and its Differentiation ids (K14), for SC3 and the Compass draft. */
     segments: { id: string; name: string; differentiation: string[] }[];
-    /** PB8's rank above every Segment's reach today (Questions 9, 3.8): starts SC2's `market`. */
-    reachBeyond: boolean;
 }
 
 const early = (stage: string) => stage === "plan" || stage === "launch";
@@ -136,9 +134,9 @@ export function growthOptions(stage: string): { id: string; label: string }[] {
     return SC2_GROWTH.filter(option => option.id !== "launch" || early(stage)).map(option => ({ id: option.id, label: option.label }));
 }
 
-/** SC2's start (Questions 21, SC2): Planning or Launching ticks `launch`; PB8 wider than every Segment's reach ticks `market`. */
-export function growthStart(context: Pick<StrategyChoiceContext, "stage" | "reachBeyond">): string[] {
-    return [...(early(context.stage) ? ["launch"] : []), ...(context.reachBeyond ? ["market"] : [])].slice(0, SC2_MAX);
+/** SC2's start (Questions 21, SC2): Planning or Launching ticks `launch` (the Vision's reach, PB8, that ticked `market` was retired 2026-12-23, Questions 9, section 9). */
+export function growthStart(context: Pick<StrategyChoiceContext, "stage">): string[] {
+    return early(context.stage) ? ["launch"] : [];
 }
 
 /** The three choices as the dialog shows them: each saved one, or its start. */

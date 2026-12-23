@@ -1,37 +1,24 @@
 import { describe, expect, it } from "vitest";
 
-import { asValueKinds, manifestoDraft, missionDraft, missionGainOptions, missionOfferOptions, missionServeOptions, principlesDraft, valuesDraft } from "./MissionChoices.ts";
-import type { BusinessCustomerSegmentValue } from "../businessFoundation/foundationPage.ts";
+import { asValueKinds, manifestoDraft, missionDraft, principlesDraft, valuesDraft, visionDraft } from "./MissionChoices.ts";
 
-/* PB10 to PB13 (Questions 9, section 8; the owner's approval of 2026-11-20 22:08 UTC+2, "All, Values A"). */
+/* PB13 to PB18 (Questions 9, sections 8 and 9; the owner's ask of 2026-12-23, free-text Mission & Vision questions). */
 
-const segment = (id: string, name: string, offerings: { id: string; name: string }[], goals: string[][] = []): BusinessCustomerSegmentValue => ({
-    id, name, description: {}, questions: {}, valueProposition: "", competitors: [],
-    offerings: offerings.map(offering => ({ ...offering, category: "", needsAddressed: [] })),
-    profiles: goals.map((e1, at) => ({ id: id + "-p" + at, name: "", questions: { e1 } }))
-} as unknown as BusinessCustomerSegmentValue);
+describe("the Mission's and the Vision's drafts", () => {
 
-const homes = segment("homes", "London Homemakers", [{ id: "throws", name: "Homeware Collection" }, { id: "classes", name: "Weaving Workshops" }], [["learn-something-new", "save-time-money"], ["learn-something-new"]]);
-const hotels = segment("hotels", "Boutique Hotels", [{ id: "commissions", name: "Bespoke Commissions" }]);
-
-describe("the Mission's choices", () => {
-
-    it("offer the Segments, then the Offerings of those chosen (every Segment's while none is)", () => {
-        expect(missionServeOptions([homes, hotels]).map(option => option.label)).toEqual(["London Homemakers", "Boutique Hotels"]);
-        expect(missionOfferOptions([homes, hotels], []).map(option => option.label)).toEqual(["Homeware Collection", "Weaving Workshops", "Bespoke Commissions"]);
-        expect(missionOfferOptions([homes, hotels], ["hotels"]).map(option => option.label)).toEqual(["Bespoke Commissions"]);
+    it("write the Mission as \"We [what] for [who], so that [why].\", a part left empty dropping out", () => {
+        expect(missionDraft({})).toBe("");
+        expect(missionDraft({ missionWho: "busy dog owners in Cork", missionWhat: "walk and mind their dogs", missionWhy: "their dogs stay happy while they work." }))
+            .toBe("We walk and mind their dogs for busy dog owners in Cork, so that their dogs stay happy while they work.");
+        expect(missionDraft({ missionWhat: "walk and mind their dogs" })).toBe("We walk and mind their dogs.");
+        expect(missionDraft({ missionWho: "busy dog owners in Cork" })).toBe("We serve busy dog owners in Cork.");
     });
 
-    it("offer the goals ticked on the Profiles, the most chosen first; every goal while none is ticked", () => {
-        expect(missionGainOptions([homes], ["homes"]).map(option => option.id)).toEqual(["learn-something-new", "save-time-money"]);
-        expect(missionGainOptions([hotels], ["hotels"]).length).toBeGreaterThan(5);
-    });
-
-    it("write the Mission's draft once who and what are chosen", () => {
-        expect(missionDraft([homes, hotels], ["homes"], [], [])).toBe("");
-        expect(missionDraft([homes, hotels], ["homes"], ["throws", "classes"], ["learn-something-new"]))
-            .toBe("We help London Homemakers with Homeware Collection and Weaving Workshops, so that they can learn something new.");
-        expect(missionDraft([homes, hotels], ["homes", "hotels"], ["throws"], [])).toBe("We help London Homemakers and Boutique Hotels with Homeware Collection.");
+    it("write the Vision as \"In five to ten years, [customers]. We will be [business].\"", () => {
+        expect(visionDraft({})).toBe("");
+        expect(visionDraft({ visionCustomers: "every dog owner in Cork has a walker they trust", visionBusiness: "a team of six walkers with our own van" }))
+            .toBe("In five to ten years, every dog owner in Cork has a walker they trust. We will be a team of six walkers with our own van.");
+        expect(visionDraft({ visionBusiness: "a team of six walkers" })).toBe("We will be a team of six walkers.");
     });
 });
 

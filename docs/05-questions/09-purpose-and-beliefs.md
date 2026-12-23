@@ -136,6 +136,8 @@ Nothing is removed: the six are free texts and none decides whether another is a
 
 ### 3.8 The Vision's two choices (PB7, PB8)
 
+> **Replaced 2026-12-23** by the Vision's two text questions, PB17 and PB18 (section 9). PB7 and PB8 are retired; saved answers moved into PB18 once. Kept below as the record.
+
 Added 2026-11-12 (owner approved, D1). In the Mission & Vision dialog, in the Vision's column, ABOVE its text, one question per band: PB8 (where the customers will be) first, then PB7, then the Vision's text, the Business Plan's sentence below written into it by itself while it is empty or still the app's own (since the round of 2026-11-20 18:35) (Questions 21, section 9, P1 and P2; owner, 2026-11-20 12:49 UTC+2, "proceed to changes"). Built in phase 3 (the order of work: Questions 1, section 10). The phrases the Business Plan prints are at the end of this section.
 
 #### PB7. What will your business be when your Vision comes true?
@@ -258,6 +260,8 @@ These are listed here only; none is added to Research 1 until the chapter is bui
 
 ## 8. The questions checked again, the round of 2026-11-20 18:35 (approved by the owner, 22:08 UTC+2: "All, Values A")
 
+> **PB10 to PB12 replaced 2026-12-23** by the Mission's three text questions, PB14 to PB16 (section 9); saved answers moved once. PB13 (the Values) stays.
+
 Asked (owner, 2026-11-20 18:35 UTC+2): "Check the questions in the Purpose, Ambassador, and Situation & Direction. If you cannot find proper multiple-choice questions, create smaller, more precise, readable and understandable text questions. Or combine both." Each text stays the founder's own and editable; a choice only writes its draft in (`useAutoDraft`, layout rules section 6, "A draft is written in by itself").
 
 | Text | Today | Proposed | Why |
@@ -272,3 +276,23 @@ Asked (owner, 2026-11-20 18:35 UTC+2): "Check the questions in the Purpose, Amba
 Saved answers: PB10 to PB13 are new keys (`missionServes`, `missionOffers`, `missionGains`, `valueKinds`); no text changes; a text already written is never overwritten (the draft writes only an empty text, or one still the app's own). Sources: Cameron, K. S. and Quinn, R. E. (2011) *Diagnosing and Changing Organizational Culture*, 3rd edn. San Francisco: Jossey-Bass (University of Michigan, Ross School of Business); section 7, for the Mission's three parts.
 
 **As built (2026-11-20, batch C):** PB10 to PB12 above the Mission and PB13 above the Values (`MissionChoices.ts`, `purpose/MissionChoices.tsx`, `purpose/ValuesChoices.tsx`), each in a band of the shared field row and ticks; the Mission's, the Values', the Principles' and the Manifesto's drafts written in by themselves (`useAutoDraft`). PB12 shows the goals' short words, as the Profiles do; the Mission's draft says their own words ("so that they can learn something new"). The value kinds read with "&" ("Caring for people & working together"), the app's rule for labels. The prompts are the question only, the detail in each "i" (owner, 2026-11-20): Philosophy "What do you believe about your trade?", Principles "What do you always do?", Manifesto "What do you stand for?". The examples answer PB10 to PB13; their texts are kept as written.
+
+## 9. The Mission's and the Vision's text questions (owner, 2026-12-23)
+
+Asked (owner, 2026-12-23): "On the mission vission card, I do not like the questions. Better create 2-3 free text questions, that would describe and help to define better the mission and vision." Go: "Start working on the changes." Proposal: https://claude.ai/artifact/3AVwSW6HYGhhVXLrUyFFj6 (Five-Step Proposal).
+
+In the Mission & Vision dialog each column asks its questions first, one band each (tints alternate), every answer a text box that grows with its text; then the text itself, its draft written in by itself while it is empty or still the app's own (`useAutoDraft`, layout rules section 6). Shown whether or not the Business System has Segments.
+
+| Code | Question | Saved as | Its "i" (purpose; example) |
+| --- | --- | --- | --- |
+| PB14 | Who do you serve? | `missionWho` | The people or organisations your business is for. For example, "people who want textiles that last". |
+| PB15 | What do you do for them? | `missionWhat` | What you make, sell or do, in plain words. For example, "handweave wool throws and teach a Saturday workshop". |
+| PB16 | Why does it matter to them? | `missionWhy` | The difference it makes to them. For example, "they keep one beautiful thing for decades". |
+| PB17 | What will be different for your customers in five to ten years? | `visionCustomers` | The change your business helps bring about. For example, "every small firm uses automation as safely as a large one". |
+| PB18 | What will your business be by then? | `visionBusiness` | What your business becomes. For example, "a trusted name for practical automation, with a small team of specialists". |
+
+**Drafts:** the Mission "We [PB15] for [PB14], so that [PB16]." (a part left empty drops out; only PB14: "We serve [PB14]."); the Vision "In five to ten years, [PB17]. We will be [PB18]." (`MissionChoices.ts`: `missionDraft`, `visionDraft`). The three-part Mission (who, what, why) follows section 3.1 and Cameron and Quinn (section 7); the Vision's customer change and business picture follow section 3.2.
+
+**Saved answers (moved once, `storageMigrations.movePurposeChoicesToTexts`, flag `purposeChoicesMovedToTexts`):** PB10's Segments into PB14 by name; PB11's Offerings into PB15 ("offer [names]"); PB12's goals into PB16 ("they can [goals]"); PB7 and PB8 into PB18 (their old plan phrases, "..., with customers [reach]"). A question already answered keeps its words; the Mission and Vision texts are never touched. The five old keys go.
+
+**Readers dropped with PB7 and PB8:** the Business Plan's PB7/PB8 sentence, the Review item "Your Vision's future: not chosen yet", the SWOT suggestion "Customers beyond your reach today" and SC2's `market` start (Questions 21). The examples answer PB14 to PB18; their Mission and Vision texts are kept as written.

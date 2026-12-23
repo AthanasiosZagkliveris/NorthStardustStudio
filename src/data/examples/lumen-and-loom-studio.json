@@ -13,23 +13,11 @@
             "mission": "To bring slow, handmade craft back into everyday homes: making beautiful, durable textiles from responsibly sourced materials, paying fair prices along our supply chain, and teaching people the skills to make and repair for themselves.",
             "positioning": "For Londoners who want a throw with a story, Lumen & Loom is a two-person weaving studio that makes every throw by hand in Hackney from traceable British wool. Each throw is woven in a small batch, carries a woven label with its fibre and the weaver's name, and can be repaired for life; and our studio is open: every Saturday people come to learn needle weaving with us.",
             "vision": "By 2030, to be one of London's best-loved small weaving studios: two weavers making a catalogue of throws people keep for decades, a Saturday workshop with a waiting list, and a supply chain traced from farm to cloth.",
-            "visionAmbitions": [
-              "trusted",
-              "smooth",
-              "partners"
-            ],
-            "visionReach": "country",
-            "missionServes": [
-              "segment-8lu427u5"
-            ],
-            "missionOffers": [
-              "offering-nvfuu2km",
-              "offering-8e935f0e"
-            ],
-            "missionGains": [
-              "express-who-they-are",
-              "learn-something-new"
-            ]
+            "missionWho": "people who want textiles that last, and people who want to learn to weave",
+            "missionWhat": "handweave wool throws and teach a Saturday workshop",
+            "missionWhy": "they keep one beautiful thing for decades and learn to make and mend",
+            "visionCustomers": "people across the UK keep our throws for decades",
+            "visionBusiness": "one of London's best-loved small weaving studios, with a Saturday workshop that has a waiting list"
           }
         },
         {

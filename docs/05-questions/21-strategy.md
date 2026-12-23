@@ -2,7 +2,7 @@
 
 Status: **specification**, written 2026-11-12. Strategy: SW1, the SWOT suggestions, SC1 to SC3 and the Compass draft, Themes, Goals and Metrics linked to the plan, the order of work for Questions 9, 11, 17, 20 and 21 (section 8), and the owner's decisions D7 to D10 and D16 to D22. It reads the Business System's three pages (Foundation & Engagement, Infrastructure & Capability, Financials) by section and key; its "Customer Engagement", "Sustainability" and page numbers name the sections. Built in part (`StrategyChoices.ts`): SW1 in its band above the Opportunities and Threats, its rated changes starting the SWOT's lines; SC1 to SC3 above the Compass's text, with their starts, and the Compass draft (`useAutoDraft`); still to build: the rest of the suggestions table with Add (2.3), the "waiting" line, the reminder, the Theme order (2.5), the Goal suggestions (2.6) and the Linked figure (2.7). The dates of each step are in the log.
 
-Related: Questions 1, section 11 (the form), Questions 9 (PB7 and PB8, which this page reads), Questions 11 (BA1), Questions 17 and 20 (the figures read), Questions 2 (9.3 and 9.4, the skill areas), Records 2 (5.5.7), `src/framework/engine/answers/AnswerStrategy.ts`, Research 1 (the sources).
+Related: Questions 1, section 11 (the form), Questions 9 (the Vision; PB7 and PB8 retired 2026-12-23, section 9), Questions 11 (BA1), Questions 17 and 20 (the figures read), Questions 2 (9.3 and 9.4, the skill areas), Records 2 (5.5.7), `src/framework/engine/answers/AnswerStrategy.ts`, Research 1 (the sources).
 
 ## 1. The wording rules
 
@@ -73,7 +73,6 @@ Shown in each quadrant's band under its list: a line, an **Add** button, a muted
 | | "Room in an open market: [Segment]" | Box 5, Q4 | 1 or 2 |
 | | "Changes in [change, lower case] could help you" | SW1 | 4 or 5 |
 | | "[K10 opening], for [Segment]" | K10 | each ticked opening, once per Segment |
-| | "Customers beyond your reach today: [PB8 label]" | PB8, Segments | PB8's rank above every Segment's (rank map, Questions 9) |
 | **Threats** | "Your market is shrinking: [Segment]" | Box 5, Q2 | 1 or 2 |
 | | "A crowded market: [Segment]" | Box 5, Q4 | 4 or 5 |
 | | "Changes in [change, lower case] could hurt you" | SW1 | 1 or 2 |
@@ -116,7 +115,7 @@ The Compass is the guiding policy: the choice that rules options out. Three choi
   - `market` – New customers or places for what you offer – take what we offer to new customers or places
   - `product` – New Offerings for the customers you serve – bring new Offerings to the customers we serve
   - `diversification` – New Offerings for new customers – bring new Offerings to new customers
-- **Starts from:** the stage (Planning or Launching ticks `launch`). PB8's rank above every Segment's ticks `market`.
+- **Starts from:** the stage (Planning or Launching ticks `launch`). (PB8's `market` start went with PB8, 2026-12-23, Questions 9, section 9.)
 - **"i":**
   - The direction your sales grow in during this period: Ansoff's four directions, plus a first launch for a business yet to sell.
   - Based on: Ansoff (1957), *Strategies for diversification*.
@@ -159,7 +158,7 @@ The seven Themes stay. The Add Card menu orders them by score, each with a muted
 | Operations & Capability | Organisational Capacity | PB7 Running smoothly; a named gap; a delivery shortfall |
 | Partnerships & Expansion | Internal Process | PB7 Working closely with strong partners; PB8 wider than today; SC2 New customers or places |
 
-- **Score:** each source 1, PB7 2.
+- **Score:** each source 1, PB7 2. (PB7 retired 2026-12-23, Questions 9, section 9: this order, still to build, reads the other sources.)
 - **A balance check** (Balanced Scorecard): the Review notes "Your Themes cover [n] of the four perspectives" when the Themes chosen leave Financial or Customer empty. A note only.
 - **Nothing is created by itself.**
 

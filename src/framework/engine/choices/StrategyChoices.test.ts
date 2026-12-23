@@ -26,15 +26,15 @@ describe("the Strategy page's choices", () => {
         expect(stanceStart({}, "manage")).toBe("");
     });
 
-    it("offers and starts SC2 by the stage and by PB8's reach", () => {
+    it("offers and starts SC2 by the stage", () => {
         expect(growthOptions("launch").map(option => option.id)[0]).toBe("launch");
         expect(growthOptions("manage").some(option => option.id === "launch")).toBe(false);
-        expect(growthStart({ stage: "plan", reachBeyond: true })).toEqual(["launch", "market"]);
-        expect(growthStart({ stage: "grow", reachBeyond: false })).toEqual([]);
+        expect(growthStart({ stage: "plan" })).toEqual(["launch"]);
+        expect(growthStart({ stage: "grow" })).toEqual([]);
     });
 
     it("writes the Compass draft, a part with no answer left out (Questions 21, 2.4)", () => {
-        const context = { stage: "plan", changeStarts: [], segments: [{ id: "s1", name: "Gift buyers", differentiation: ["premium"] }, { id: "s2", name: "Hotels", differentiation: [] }], reachBeyond: false };
+        const context = { stage: "plan", changeStarts: [], segments: [{ id: "s1", name: "Gift buyers", differentiation: ["premium"] }, { id: "s2", name: "Hotels", differentiation: [] }] };
         const shown = compassChoicesShown({ stance: "so", growth: ["launch", "penetration"] }, {}, context);
         expect(compassDraft("Jan 2027 – Dec 2029", shown, context)).toBe("Over Jan 2027 – Dec 2029, our focus is Gift buyers. We will win our first customers at launch and sell more to the customers we serve, using our strengths to seize opportunities, and stand out for high quality. This takes us towards our Vision.");
         expect(compassDraft("", compassChoicesShown({ firstSegmentId: "s2", growth: [] }, {}, context), context)).toBe("Our focus is Hotels. This takes us towards our Vision.");

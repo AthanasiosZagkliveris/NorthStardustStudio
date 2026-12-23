@@ -4,21 +4,18 @@ import { useState } from "react";
 
 import MissionChoices from "./MissionChoices";
 import ValuesChoices from "./ValuesChoices";
-import { PB10_LABEL, PB11_LABEL, PB12_LABEL, PB13_LABEL, VALUE_KINDS } from "../../../../framework/engine/choices/MissionChoices";
-import lumenText from "../../../../data/examples/lumen-and-loom-studio.json?raw";
+import { MISSION_QUESTIONS, PB13_LABEL, VALUE_KINDS, VISION_QUESTIONS } from "../../../../framework/engine/choices/MissionChoices";
 
-/* THE MISSION'S AND THE VALUES' CHOICES ON SCREEN (Questions 9, section 8; PB10 to PB13): a tick writes the draft into an empty text, never into a written one. */
-const example = JSON.parse(lumenText) as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> };
-const foundation = example.systems["3"].responses.find(response => response.sectionNumber === 1)?.value;
+/* THE MISSION'S AND THE VISION'S QUESTIONS AND THE VALUES' CHOICES ON SCREEN (Questions 9, sections 8 and 9; PB13 to PB18): an answer writes the draft into an empty text, never into a written one. */
 
 afterEach(cleanup);
 
 let saved: Record<string, unknown> = {};
 
-function Mission({ start }: { start: Record<string, unknown> }) {
+function Texts({ text, start }: { text: "mission" | "vision"; start: Record<string, unknown> }) {
     const [value, setValue] = useState(start);
     saved = value;
-    return <MissionChoices value={value} onChange={setValue} foundation={foundation} />;
+    return <MissionChoices text={text} value={value} onChange={setValue} />;
 }
 
 function Values({ start }: { start: Record<string, unknown> }) {
@@ -32,20 +29,26 @@ const tickFirst = (label: string) => {
     act(() => { fireEvent.click(box); });
 };
 
-describe("the Mission's choices, PB10 to PB12", () => {
+describe("the Mission's and the Vision's questions, PB14 to PB18", () => {
 
-    it("draw the three questions from the Business System's Segments, and write the Mission's draft into an empty Mission", () => {
-        render(<Mission start={{}} />);
-        for (const label of [PB10_LABEL, PB11_LABEL, PB12_LABEL]) expect(screen.getByRole("group", { name: label })).toBeTruthy();
-        tickFirst(PB10_LABEL);
-        tickFirst(PB11_LABEL);
-        expect(saved.mission).toMatch(/^We help /);
+    const type = (label: string, words: string) => act(() => { fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value: words } }); });
+
+    it("draw the Mission's three questions and write its draft into an empty Mission", () => {
+        render(<Texts text="mission" start={{}} />);
+        type(MISSION_QUESTIONS[0].label, "busy dog owners in Cork");
+        type(MISSION_QUESTIONS[1].label, "walk and mind their dogs");
+        expect(saved.mission).toBe("We walk and mind their dogs for busy dog owners in Cork.");
+    });
+
+    it("draw the Vision's two questions and write its draft into an empty Vision", () => {
+        render(<Texts text="vision" start={{}} />);
+        type(VISION_QUESTIONS[1].label, "a team of six walkers");
+        expect(saved.vision).toBe("We will be a team of six walkers.");
     });
 
     it("never write into a Mission the founder wrote", () => {
-        render(<Mission start={{ mission: "Our own words." }} />);
-        tickFirst(PB10_LABEL);
-        tickFirst(PB11_LABEL);
+        render(<Texts text="mission" start={{ mission: "Our own words." }} />);
+        type(MISSION_QUESTIONS[1].label, "walk and mind their dogs");
         expect(saved.mission).toBe("Our own words.");
     });
 

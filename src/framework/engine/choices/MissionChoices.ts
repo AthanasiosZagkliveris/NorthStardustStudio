@@ -1,32 +1,19 @@
-import { GOAL_PHRASES, PROFILE_QUESTIONS } from "./ProfileQuestions.ts";
-import { effectiveProfileAnswers } from "../answers/EffectiveAnswers.ts";
 import { asText } from "../answers/Readers.ts";
-import type { BusinessCustomerSegmentValue } from "../businessFoundation/foundationPage.ts";
-import type { SegmentIdentity } from "../SegmentContext.ts";
 
 /*
-    THE MISSION'S THREE CHOICES, PB10 TO PB12, AND THE VALUES' KINDS, PB13 (Questions 9, section 8; the round of 2026-11-20 18:35 UTC+2, approved by the owner at
-    22:08: "All, Values A"). Every part of a Mission -- who, what, why (Questions 9, 3.1) -- is already answered on the Business System: PB10 the Segments served
-    first, PB11 their Offerings, PB12 what they gain (the goals ticked on their Profiles, "What does this person want to achieve?", the Value Proposition
-    Canvas's gains). The Mission's draft is written from them; the founder edits it freely. PB13 the kind of value that matters most in how the business works
-    (the Competing Values Framework: Cameron and Quinn, 2011, University of Michigan), each tick starting a line of the Values. Saved in the Identity System:
-    PB10 to PB12 in Definition (section 1) beside the Mission, PB13 in Purpose (section 2) beside the Values.
+    THE MISSION'S AND THE VISION'S QUESTIONS, PB14 TO PB18, AND THE VALUES' KINDS, PB13 (Questions 9, sections 8 and 9). The Mission & Vision card asks short
+    free-text questions (owner, 2026-12-23: "Better create 2-3 free text questions, that would describe and help to define better the mission and vision"; his go
+    the same day): the Mission's three parts, who, what and why (Questions 9, 3.1; BDC; Upmetrics), and the Vision's two, the customers' future and the business by
+    then (BDC; Business Victoria). Each text's draft is written from its answers; the founder edits it freely. PB13 the kind of value that matters most in how
+    the business works (the Competing Values Framework: Cameron and Quinn, 2011, University of Michigan), each tick starting a line of the Values. Saved in the
+    Identity System: PB14 to PB18 in Definition (section 1) beside the Mission and the Vision, PB13 in Purpose (section 2) beside the Values.
 */
 
-/** The most each takes. */
-export const MISSION_SERVES_MAX = 2;
-export const MISSION_OFFERS_MAX = 3;
-export const MISSION_GAINS_MAX = 2;
+/** The most PB13 takes. */
 export const VALUE_KINDS_MAX = 2;
 
-export const PB10_LABEL = "Who do you serve first?";
-export const PB11_LABEL = "What do you offer them?";
-export const PB12_LABEL = "What do they gain?";
 export const PB13_LABEL = "What matters most in how you work?";
 
-export const PB10_INFO = ["The customers your Mission speaks of first: your Segments.", "Your choices write the Mission's draft; change the text freely."];
-export const PB11_INFO = ["What you offer those customers: the Offerings of the Segments you chose."];
-export const PB12_INFO = ["Why it matters to them: what they want to achieve, as ticked on their Profiles, the most chosen first.", "Based on: gains {valuePropositionDesign}."];
 export const PB13_INFO = [
     "The kind of value your business holds to in its daily work.",
     "Each choice starts a line of your Values; finish it in your own words.",
@@ -46,57 +33,34 @@ function asIds(value: unknown, max: number, known?: ReadonlySet<string>): string
     return [...new Set((Array.isArray(value) ? value : []).map(asText).filter(id => id !== "" && (!known || known.has(id))))].slice(0, max);
 }
 
-export function asMissionServes(value: unknown): string[] {
-    return asIds(value, MISSION_SERVES_MAX);
-}
-export function asMissionOffers(value: unknown): string[] {
-    return asIds(value, MISSION_OFFERS_MAX);
-}
-export function asMissionGains(value: unknown): string[] {
-    return asIds(value, MISSION_GAINS_MAX);
-}
 export function asValueKinds(value: unknown): string[] {
     return asIds(value, VALUE_KINDS_MAX, new Set(VALUE_KINDS.map(kind => kind.id)));
 }
 
-/** A Segment's name as the choices show it. */
-function segmentName(segment: BusinessCustomerSegmentValue, at: number): string {
-    return segment.name.trim() || "Segment " + (at + 1);
+/** A question of the card: its saved key, its code, its label and its "i" (Questions 9, section 9). */
+interface PurposeQuestion {
+    key: string;
+    code: string;
+    label: string;
+    info: string[];
 }
 
-/** PB10's options: the Segments by name. */
-export function missionServeOptions(segments: readonly BusinessCustomerSegmentValue[]): { id: string; label: string }[] {
-    return segments.map((segment, at) => ({ id: segment.id, label: segmentName(segment, at) }));
-}
+/** The Mission's three questions, PB14 to PB16, above its text. */
+export const MISSION_QUESTIONS: readonly PurposeQuestion[] = [
+    { key: "missionWho", code: "PB14", label: "Who do you serve?", info: ["The people or businesses you work for, in your own words.", "Example: \"busy dog owners in Cork\"."] },
+    { key: "missionWhat", code: "PB15", label: "What do you do for them?", info: ["What you make or do, in a few words.", "Example: \"walk and mind their dogs\"."] },
+    { key: "missionWhy", code: "PB16", label: "Why does it matter to them?", info: ["What changes for them because of you.", "Example: \"their dogs stay happy while they work\"."] }
+];
 
-/** The Segments PB10 chose, or every Segment while none is chosen. */
-function servedSegments(segments: readonly BusinessCustomerSegmentValue[], serves: readonly string[]): readonly BusinessCustomerSegmentValue[] {
-    const chosen = segments.filter(segment => serves.includes(segment.id));
-    return chosen.length > 0 ? chosen : segments;
-}
+/** The Vision's two questions, PB17 and PB18, above its text. */
+export const VISION_QUESTIONS: readonly PurposeQuestion[] = [
+    { key: "visionCustomers", code: "PB17", label: "What will be different for your customers in five to ten years?", info: ["The future you work towards, as your customers will see it.", "Example: \"every dog owner in Cork has a walker they trust\"."] },
+    { key: "visionBusiness", code: "PB18", label: "What will your business be by then?", info: ["Its size, its place or what it is known for.", "Example: \"a team of six walkers with our own van\"."] }
+];
 
-/** PB11's options: the named Offerings of the Segments served, each once. */
-export function missionOfferOptions(segments: readonly BusinessCustomerSegmentValue[], serves: readonly string[]): { id: string; label: string }[] {
-    const seen = new Set<string>();
-    return servedSegments(segments, serves).flatMap(segment => segment.offerings ?? [])
-        .filter(offering => offering.name.trim() !== "" && !seen.has(offering.id) && (seen.add(offering.id), true))
-        .map(offering => ({ id: offering.id, label: offering.name.trim() }));
-}
-
-/** PB12's options: the goals ticked on the served Segments' Profiles, the most chosen first (ties in the list's order); with none ticked, every goal. */
-export function missionGainOptions(segments: readonly BusinessCustomerSegmentValue[], serves: readonly string[], identity?: SegmentIdentity): { id: string; label: string }[] {
-    const goals = PROFILE_QUESTIONS.find(question => question.id === "e1")?.options ?? [];
-    const counts = new Map<string, number>();
-    for (const segment of servedSegments(segments, serves)) {
-        for (const profile of segment.profiles ?? []) {
-            for (const id of effectiveProfileAnswers(profile, segment, identity).e1 ?? []) {
-                counts.set(id, (counts.get(id) ?? 0) + 1);
-            }
-        }
-    }
-    const every = goals.map((option, order) => ({ id: option.id, label: option.label, order }));
-    const shown = counts.size === 0 ? every : every.filter(option => counts.has(option.id)).sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || a.order - b.order);
-    return shown.map(({ id, label }) => ({ id, label }));
+/** An answer as the drafts join it: its words as typed, without a final full stop. */
+function part(value: unknown): string {
+    return asText(value).trim().replace(/[.\s]+$/, "");
 }
 
 /** Names joined as a sentence says them: "A", "A and B", "A, B and C". */
@@ -105,17 +69,25 @@ function joined(names: readonly string[]): string {
 }
 
 /**
- * The Mission's draft (Questions 9, section 8): "We help [PB10] with [PB11], so that they can [PB12]." It needs PB10 and PB11: "" until then; PB12's clause where it
- * is answered. The goals are said in their own words, in lower case after "can" ("so that they can save time / money"); the choices show their short words, as the Profiles do.
+ * The Mission's draft (Questions 9, section 9): "We [PB15] for [PB14], so that [PB16]." A part left empty drops out ("We [PB15], so that [PB16]."; "We serve [PB14]."
+ * with only PB14); "" with none.
  */
-export function missionDraft(segments: readonly BusinessCustomerSegmentValue[], serves: readonly string[], offers: readonly string[], gains: readonly string[]): string {
-    const who = missionServeOptions(segments).filter(option => serves.includes(option.id)).map(option => option.label);
-    const what = missionOfferOptions(segments, serves).filter(option => offers.includes(option.id)).map(option => option.label);
-    if (who.length === 0 || what.length === 0) {
+export function missionDraft(answers: Record<string, unknown>): string {
+    const who = part(answers.missionWho);
+    const what = part(answers.missionWhat);
+    const why = part(answers.missionWhy);
+    if (!who && !what && !why) {
         return "";
     }
-    const goals = (PROFILE_QUESTIONS.find(question => question.id === "e1")?.options ?? []).filter(option => gains.includes(option.id)).map(option => GOAL_PHRASES[option.id] ?? option.label).map(phrase => phrase.charAt(0).toLowerCase() + phrase.slice(1));
-    return "We help " + joined(who) + " with " + joined(what) + (goals.length > 0 ? ", so that they can " + joined(goals) : "") + ".";
+    const lead = what ? "We " + what + (who ? " for " + who : "") : who ? "We serve " + who : "";
+    return lead ? lead + (why ? ", so that " + why : "") + "." : "So that " + why + ".";
+}
+
+/** The Vision's draft (Questions 9, section 9): "In five to ten years, [PB17]. We will be [PB18]." A part left empty drops out; "" with neither. */
+export function visionDraft(answers: Record<string, unknown>): string {
+    const customers = part(answers.visionCustomers);
+    const business = part(answers.visionBusiness);
+    return [customers ? "In five to ten years, " + customers + "." : "", business ? "We will be " + business + "." : ""].filter(Boolean).join(" ");
 }
 
 /** The Values' draft (Questions 9, section 8): one line a kind ticked, its word then a colon, for the founder to finish ("Care: "). */

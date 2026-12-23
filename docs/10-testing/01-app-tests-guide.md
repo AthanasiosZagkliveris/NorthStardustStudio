@@ -116,20 +116,20 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,858 tests in 283 files.**
+**2,856 tests in 282 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,143 | 119 |
-| [Business rules](#business-rules-every-test) | 1,224 | 108 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
+| [Screens](#screens-every-test) | 1,144 | 119 |
+| [Business rules](#business-rules-every-test) | 1,219 | 107 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 189 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
 
 ## Screens: every test
 
-119 files, 1,143 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,144 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1268,12 +1268,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **LegalEntityEditor requirement note** (1)
   - names a requirement's note as the expenses name theirs
 
-### src/components/interview/editors/purpose/ (1 file, 4 tests)
+### src/components/interview/editors/purpose/ (1 file, 5 tests)
 
-#### PurposeChoices.test.tsx (4)
+#### PurposeChoices.test.tsx (5)
 
-- **the Mission's choices, PB10 to PB12** (2)
-  - draw the three questions from the Business System's Segments, and write the Mission's draft into an empty Mission
+- **the Mission's and the Vision's questions, PB14 to PB18** (3)
+  - draw the Mission's three questions and write its draft into an empty Mission
+  - draw the Vision's two questions and write its draft into an empty Vision
   - never write into a Mission the founder wrote
 - **the Values' kinds, PB13** (2)
   - start a line of the Values for each kind ticked, in empty Values
@@ -2044,7 +2045,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-108 files, 1,224 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+107 files, 1,219 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (45 files, 523 tests)
 
@@ -2799,7 +2800,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a System not started is one item, with the way to it
   - a card with information missing is one item, naming the card and what it lacks
   - an empty Mission is said where it is drawn, Purpose, and keeps its saved key in Definition (Questions 9)
-  - a Vision with no future chosen is said where the Mission & Vision is drawn (PB7, PB8)
+  - no item asks of the Vision's future
   - an Ambassador with text and no character chosen is said at its Aesthetics (BA1, Questions 11, section 5)
   - no founder named is said on Definition, where Founders & Ownership is drawn, and opens that page (2026-11-09)
   - income tax, asked on Costs, Funding & Position, is said as itself
@@ -3148,7 +3149,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (10 files, 213 tests)
+### src/framework/engine/choices/ (9 files, 208 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3199,12 +3200,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps the competitors of the same kind that meet the Offering's needs, each with the Offering it is closest to
   - places the price by the Offering's strengths against the competitors' ratings
 
-#### MissionChoices.test.ts (5)
+#### MissionChoices.test.ts (4)
 
-- **the Mission's choices** (3)
-  - offer the Segments, then the Offerings of those chosen (every Segment's while none is)
-  - offer the goals ticked on the Profiles, the most chosen first; every goal while none is ticked
-  - write the Mission's draft once who and what are chosen
+- **the Mission's and the Vision's drafts** (2)
+  - write the Mission as "We [what] for [who], so that [why].", a part left empty dropping out
+  - write the Vision as "In five to ten years, [customers]. We will be [business]."
 - **the Values' kinds and the drafts that follow them** (2)
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
@@ -3441,19 +3441,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts SW1 with the Segments' changes ticked and first, then follows what the founder saves
   - turns a change rated 4 or 5 into an Opportunity and 1 or 2 into a Threat, 3 into neither
   - starts SC1 from the fullest pair of quadrants, the first two lines counting double; only SO or WO early on
-  - offers and starts SC2 by the stage and by PB8's reach
+  - offers and starts SC2 by the stage
   - writes the Compass draft, a part with no answer left out (Questions 21, 2.4)
 - **a Metric's unit** (2)
   - offers Number, Percentage and Currency only
   - reads a saved Custom unit as one of them, keeping any words in the Description
-
-#### VisionChoices.test.ts (4)
-
-- **the Vision's choices** (4)
-  - keeps PB7's known ids, each once, three at most; PB8's one known id
-  - shares the Segment's reach ranks, "Anywhere online" level with Worldwide (D21)
-  - says the Segment's widest reach today, with its Segment
-  - writes the Business Plan's sentence from PB7's phrases, joined with commas and "and", and PB8's
 
 ### src/framework/engine/export/ (1 file, 14 tests)
 
@@ -3976,7 +3968,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 187 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 189 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -4078,7 +4070,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 133 tests)
+### src/services/ (14 files, 135 tests)
 
 #### AppInstallService.test.ts (6)
 
@@ -4223,7 +4215,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never resurrects a removed document from a pending write
   - parses a saved Organisation once, and again only when the stored text changes
 
-#### olderAnswers.test.ts (23)
+#### olderAnswers.test.ts (25)
 
 - **an income tax rate saved in the Global Settings** (3)
   - **moving a Global Settings income tax rate into Page 4** (3)
@@ -4263,6 +4255,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **an Offering's What comes with it? saved before 2026-12-17** (2)
   - adds the ticks, None left out, as one line at the end of the Notes, and takes O17 off
   - runs once per Organisation
+- **the Mission's and the Vision's choices moved into their text questions (Questions 9, section 9; 2026-12-23)** (2)
+  - writes PB10 to PB12 into PB14 to PB16 and PB7 with PB8 into PB18, then drops the choices
+  - keeps a question already answered
 
 #### OrganizationService.test.ts (7)
 

@@ -98,7 +98,7 @@ Pages come from `src/assets/system-answers/01..04_*.md`. Each page's `Structure`
 
 | System | Pages | AnswerType and renderer |
 |---|---|---|
-| 1 Identity | Definition, Purpose | Free Text drawn as column tiles (`AnswerRenderer`, `ColumnFields`, `ColumnHeads`); the Vision's two choices, PB7 and PB8, under its text (`purpose/VisionChoices.tsx`, Questions 9); the Values' ids beside their text (`ValueIds.ts`) |
+| 1 Identity | Definition, Purpose | Free Text drawn as column tiles (`AnswerRenderer`, `ColumnFields`, `ColumnHeads`); the Mission's and the Vision's text questions, PB14 to PB18, above their texts (`purpose/MissionChoices.tsx`, Questions 9, section 9); the Values' ids beside their text (`ValueIds.ts`) |
 | 1 Identity | Legal Entity | `LegalEntityEditor` |
 | 1 Identity | Founders Profile | `FoundersProfileEditor` |
 | 2 Brand | Ambassador (with the Imprint field) | Free Text, column tiles; the choices BA1 to BA4 and BA6 to BA9 above each text, their drafts written in by themselves (`useAutoDraft`; `brand/AmbassadorChoices.tsx`, `AmbassadorChoices.ts`, Questions 11) |
