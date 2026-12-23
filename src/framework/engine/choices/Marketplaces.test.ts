@@ -24,8 +24,8 @@ describe("the Segment's marketplaces (K1)", () => {
     it("Kiln & Clay, Nottingham: goods and classes, gifts and Status & Premium first, Udemy hidden for want of Learning; Wolf & Badger and OnBuy wait for their fees", () => {
         const answers = { reach: ["country"], trigger: ["seasonal"], path: ["researcher"], income: ["4"], differentiation: ["premium"], gender: ["4"], age: ["established"] };
         expect(shown(answers, context("GB", ["23410", "85520"], "people", ["gifting", "creation", "entertainment"]))).toEqual([
-            "[For your products]", "Not On The High Street", "Etsy", "Folksy", "Amazon", "eBay", "TikTok Shop",
-            "[For your classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences", "Other"
+            "[Products]", "Not On The High Street", "Etsy", "Folksy", "Amazon", "eBay", "TikTok Shop",
+            "[Classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences", "Other"
         ]);
     });
 
@@ -45,8 +45,8 @@ describe("the Segment's marketplaces (K1)", () => {
     it("Northline Beats, Leeds: the fans see downloads and hired work; the agencies Fiverr and Upwork", () => {
         const codes = ["59200"];
         expect(shown({ reach: ["online"], trigger: ["boredom"], income: ["2"] }, context("GB", codes, "people", ["entertainment", "creation"]))).toEqual([
-            "[For downloads & digital products]", "Bandcamp", "Envato", "Gumroad",
-            "[For hired work & services]", "Fiverr", "Upwork", "PeoplePerHour", "Freelancer.com", "Other"
+            "[Downloads & digital products]", "Bandcamp", "Envato", "Gumroad",
+            "[Hired work & services]", "Fiverr", "Upwork", "PeoplePerHour", "Freelancer.com", "Other"
         ]);
         expect(shown({ reach: ["country"] }, context("GB", codes, "business", ["entertainment", "creation"]))).toEqual(["Fiverr", "Upwork", "Other"]);
     });
@@ -54,8 +54,8 @@ describe("the Segment's marketplaces (K1)", () => {
     it("Lumen & Loom and Quillfield, the app's examples", () => {
         const lumen = { reach: ["city"], trigger: ["seasonal"], path: ["researcher"], income: ["4"], gender: ["4"], age: ["established"], differentiation: ["premium"], marketplaces: ["etsy", "classbento"] };
         expect(shown(lumen, context("GB", ["13921", "85520"], "people", ["creation"]))).toEqual([
-            "[For your products]", "Not On The High Street", "Etsy", "Folksy", "Amazon", "eBay", "TikTok Shop",
-            "[For your classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences", "Other"
+            "[Products]", "Not On The High Street", "Etsy", "Folksy", "Amazon", "eBay", "TikTok Shop",
+            "[Classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences", "Other"
         ]);
         expect(shown({ reach: ["region"] }, context("US", ["541512"], "business", ["productivity"]))).toEqual(["Fiverr", "Upwork", "Other"]);
     });
