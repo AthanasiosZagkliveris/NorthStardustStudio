@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import ErrorBoundary from "./ErrorBoundary.tsx";
-import { forgetStaleReload, isStalePartError, reloadForStalePart, STALE_RELOAD_GUARD_MS, STALE_RELOAD_KEY } from "./staleChunk.ts";
+import { forgetStaleReload, isStalePartError, partAddress, reloadForStalePart, STALE_RELOAD_GUARD_MS, STALE_RELOAD_KEY } from "./staleChunk.ts";
 
 describe("a part of the app from an older release (a tab opened before a new release)", () => {
 
@@ -21,37 +21,47 @@ describe("a part of the app from an older release (a tab opened before a new rel
     it("reloads with the app's Reload first, then straight from the server, then shows the screen (no reload loop)", () => {
         const reload = vi.fn();
         const fromServer = vi.fn();
-        expect(reloadForStalePart(100_000, reload, fromServer)).toBe(true);
+        expect(reloadForStalePart(undefined, 100_000, reload, fromServer)).toBe(true);
         expect(sessionStorage.getItem(STALE_RELOAD_KEY)).toBe("100000:1");
         expect(reload).toHaveBeenCalledTimes(1);
         // (The reloaded page, still out of date: the old service worker served the old release again.)
         forgetStaleReload();
-        expect(reloadForStalePart(105_000, reload, fromServer)).toBe(true);
+        expect(reloadForStalePart(undefined, 105_000, reload, fromServer)).toBe(true);
         expect(fromServer).toHaveBeenCalledTimes(1);
         forgetStaleReload();
-        expect(reloadForStalePart(110_000, reload, fromServer)).toBe(false);
+        expect(reloadForStalePart(undefined, 110_000, reload, fromServer)).toBe(false);
         expect(reload).toHaveBeenCalledTimes(1);
         expect(fromServer).toHaveBeenCalledTimes(1);
         // (Long after, a new release again: it reloads again.)
         forgetStaleReload();
-        expect(reloadForStalePart(100_000 + STALE_RELOAD_GUARD_MS + 1, reload, fromServer)).toBe(true);
+        expect(reloadForStalePart(undefined, 100_000 + STALE_RELOAD_GUARD_MS + 1, reload, fromServer)).toBe(true);
         expect(reload).toHaveBeenCalledTimes(2);
+    });
+
+    it("fetches the failed part afresh on the second try: a page kept under the part's name is replaced by the part", () => {
+        const fromServer = vi.fn();
+        const error = new TypeError("Failed to fetch dynamically imported module: http://localhost/assets/BetaPopups-Brpzaqa_.js");
+        expect(reloadForStalePart(error, 100_000, vi.fn(), fromServer)).toBe(true);
+        forgetStaleReload();
+        expect(reloadForStalePart(error, 105_000, vi.fn(), fromServer)).toBe(true);
+        expect(fromServer).toHaveBeenCalledWith("http://localhost/assets/BetaPopups-Brpzaqa_.js");
+        expect(partAddress(new TypeError("Importing a module script failed."))).toBeNull();
     });
 
     it("never lets go of the offline files while offline", () => {
         const reload = vi.fn();
         const fromServer = vi.fn();
-        expect(reloadForStalePart(100_000, reload, fromServer)).toBe(true);
+        expect(reloadForStalePart(undefined, 100_000, reload, fromServer)).toBe(true);
         forgetStaleReload();
         vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
-        expect(reloadForStalePart(105_000, reload, fromServer)).toBe(false);
+        expect(reloadForStalePart(undefined, 105_000, reload, fromServer)).toBe(false);
         expect(fromServer).not.toHaveBeenCalled();
     });
 
     it("waits for a reload already under way: a second part failing in the same page reloads nothing more", () => {
         const reload = vi.fn();
-        expect(reloadForStalePart(100_000, reload)).toBe(true);
-        expect(reloadForStalePart(100_001, reload)).toBe(true);
+        expect(reloadForStalePart(undefined, 100_000, reload)).toBe(true);
+        expect(reloadForStalePart(undefined, 100_001, reload)).toBe(true);
         expect(reload).toHaveBeenCalledTimes(1);
     });
 

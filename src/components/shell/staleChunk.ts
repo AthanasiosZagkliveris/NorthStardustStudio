@@ -9,6 +9,9 @@
  * - First try: the app's own Reload, with the new release's service worker when one waits.
  * - Second try, when the reloaded page is still out of date (the old service worker served the old release again): the app's kept offline files and its
  *   service worker are let go, and the page loads straight from the server. Only online: offline the kept files are the only copy of the app.
+ *   The part that failed is also fetched again from the server, past the browser's own store: a part asked for in the minute a release went live can
+ *   come back as the app's page instead (the host answers an unknown file with the page), and the browser and the offline files keep that answer
+ *   under the part's name, so every later load failed again (owner's report 2026-12-23, BetaPopups; reproduced with a release swap).
  * - After that, within the guard's time, a failure is a real one (a file missing from the release) and the error screen shows it: no reload loop.
  */
 
@@ -56,8 +59,15 @@ function readTries(now: number): { since: number; tries: number } {
     return { since, tries: tries || 1 };
 }
 
-/** Lets go of the app's offline files and its service worker, then loads the page from the server. The saved Organisations stay. */
-async function loadFromServer(): Promise<void> {
+/** The address of the part that failed, when the browser names it (Chromium and Firefox do; Safari does not). */
+export function partAddress(error: unknown): string | null {
+    const text = error instanceof Error ? error.message : String(error ?? "");
+    return text.match(/https?:\/\/[^\s"']+/)?.[0] ?? null;
+}
+
+/** Lets go of the app's offline files and its service worker, fetches the failed part afresh, then loads the page from the server. The saved
+ *  Organisations stay. */
+async function loadFromServer(part: string | null): Promise<void> {
     try {
         if ("caches" in window) {
             const names = await caches.keys();
@@ -67,6 +77,9 @@ async function loadFromServer(): Promise<void> {
             const registrations = await navigator.serviceWorker.getRegistrations();
             await Promise.all(registrations.map(registration => registration.unregister()));
         }
+        if (part) {
+            await fetch(part, { cache: "reload" });
+        }
     } catch {
         // (Whatever could not be let go, the reload still goes ahead.)
     }
@@ -75,9 +88,10 @@ async function loadFromServer(): Promise<void> {
 
 /** Reloads the page for a part from an older release (see the top). True when the page is reloading, now or already. */
 export function reloadForStalePart(
+    error?: unknown,
     now: number = Date.now(),
     reload: () => void = () => void AppInstallService.reload(),
-    fromServer: () => void = () => void loadFromServer(),
+    fromServer: (part: string | null) => void = part => void loadFromServer(part),
 ): boolean {
     if (underWay) {
         return true;
@@ -101,7 +115,7 @@ export function reloadForStalePart(
     if (tries.tries === 0) {
         reload();
     } else {
-        fromServer();
+        fromServer(partAddress(error));
     }
     return true;
 }
