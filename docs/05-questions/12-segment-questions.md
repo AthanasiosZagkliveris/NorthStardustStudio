@@ -81,7 +81,7 @@ The people who pay (the buyer is people: B2C alone, or the first of the two Segm
 - **Control:** one choice (a radio).
 - **Asked when:** The buyer is people, and the age is not Minors.
 - **Options** (four levels, owner, 2026-11-17; saved answers read as their level: secondary school as School, vocational as College or vocational, bachelor's as University degree, master's and doctorate as Postgraduate degree):
-  - School
+  - Secondary school (named "School" until 2026-12-23; owner, 19:03 UTC+2: "Secondary school is ok"; the saved id is unchanged)
   - College or vocational
   - University degree
   - Postgraduate degree (master's or doctorate)
@@ -91,12 +91,12 @@ The people who pay (the buyer is people: B2C alone, or the first of the two Segm
 - **Connections:**
   - *Comes from:* This Segment's age (not asked of Minors).
   - *Read by (built):* The Market document and the export. **Postgraduate** puts Talk / Conference first in the Profiles' C4, LinkedIn first in C2, Professional and Manager work first in A3, and offers Journals / trade magazines in the adverts follow-up (Box 4, 3a); **School** or **College or vocational** put Instagram and TikTok first in C2 (owner, 2026-11-17).
-- **The "i" matches the options** (built; owner, 2026-11-18 00:46, the review's second batch, 1.15): each level includes the ones below; School, and College or vocational, named by their examples.
+- **The "i" matches the options** (built; owner, 2026-11-18 00:46, the review's second batch, 1.15): each level includes the ones below; Secondary school, and College or vocational, named by their examples.
 
 ### 3. Are your customers working?
 
 - **Control:** one choice (a radio).
-- **Asked when:** The buyer is people. For Active Retirees and Dependent seniors it is set to No and not shown. **Where Positioning's buyer's life stage is Workers / Professionals alone, it is set to Yes and not shown** (T1, owner's pick 2026-12-23, go 16:44 UTC+2): the questions Yes opens follow (`onlyWorkers`).
+- **Asked when:** The buyer is people. For Active Retirees and Dependent seniors it is set to No and not shown. Workers / Professionals is an age band, between Young adults and Seniors, and sets nothing here: Yes and No both stay (owner, 2026-12-23 19:03 UTC+2: "Workers / Professionals option was intented to define the age between the young adults and seniors"; T1, built in PR 717, withdrawn).
 - **Options:**
   - Yes
   - No

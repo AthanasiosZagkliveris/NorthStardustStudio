@@ -95,10 +95,9 @@ describe("the Differentiation and the end user's outcome start from the Position
         const cleared = withQuestions({ differentiation: [] });
         expect(cleared.questions.differentiation).toEqual([]);
         expect(effectiveSegmentAnswers(cleared, proxy).differentiation).toEqual([]);
-        // (Workers / Professionals alone: Working is set too, T1.)
-        expect(segmentSettle({ differentiation: [] }, segmentContextFor(proxy, false))).toEqual({ differentiation: [], work: ["working"] });
+        expect(segmentSettle({ differentiation: [] }, segmentContextFor(proxy, false))).toEqual({ differentiation: [] });
         // (A saved answer over the stage's limit goes back to empty, as on Positioning.)
-        expect(segmentSettle({ differentiation: ["cost", "premium"] }, segmentContextFor({ ...proxy, stage: "plan" }, false))).toEqual({ differentiation: [], work: ["working"] });
+        expect(segmentSettle({ differentiation: ["cost", "premium"] }, segmentContextFor({ ...proxy, stage: "plan" }, false))).toEqual({ differentiation: [] });
     });
 
     it("asks the end user's outcome only where the Segment has an end user", () => {
@@ -108,9 +107,9 @@ describe("the Differentiation and the end user's outcome start from the Position
         expect(segmentQuestionsOf("user", {}, segmentContextFor(direct, false)).map(question => question.id)).not.toContain("u-outcome");
         // (Not shown on the Segment since it moved on to the Profile's end-user part, E4 (owner, 2026-11-08); kept and settled there as its start.)
         expect(segmentQuestionsOf("user", {}, segmentContextFor(proxy, false)).map(question => question.id)).not.toContain("u-outcome");
-        expect(segmentSettle({ "u-outcome": ["safety"] }, segmentContextFor(proxy, false))).toEqual({ "u-outcome": ["safety"], work: ["working"] });
+        expect(segmentSettle({ "u-outcome": ["safety"] }, segmentContextFor(proxy, false))).toEqual({ "u-outcome": ["safety"] });
         // (A saved one goes once the Segment has no end user.)
-        expect(segmentSettle({ "u-outcome": ["safety"] }, segmentContextFor(direct, false))).toEqual({ work: ["working"] });
+        expect(segmentSettle({ "u-outcome": ["safety"] }, segmentContextFor(direct, false))).toEqual({});
     });
 
     it("starts O4 from the Segment's own Differentiation (the old one where none is saved), then from the buyer's outcome saved before", () => {

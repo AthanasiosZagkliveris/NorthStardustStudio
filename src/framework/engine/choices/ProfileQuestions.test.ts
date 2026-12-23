@@ -383,8 +383,7 @@ describe("a Proxy or Dual-Intent Segment's Profile holds the buyer and the end u
         // The Segment no longer shows its End user, 9, nor prints it; its saved answer stays as the Profile's start.
         const context = segmentContextFor(parent, false);
         expect(segmentQuestionsOf("user", {}, context).map(entry => entry.id)).not.toContain("u-outcome");
-        // (Workers / Professionals alone: Working is set too, T1.)
-        expect(segmentSettle({ "u-outcome": ["enjoy"] }, context)).toEqual({ "u-outcome": ["enjoy"], work: ["working"] });
+        expect(segmentSettle({ "u-outcome": ["enjoy"] }, context)).toEqual({ "u-outcome": ["enjoy"] });
         expect(segmentAnswerLines({ "u-outcome": ["enjoy"] })).toEqual([]);
         // No end user, no start.
         const none = segmentOf({ "u-outcome": ["enjoy"] });

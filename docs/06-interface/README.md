@@ -11,7 +11,7 @@ The standard for these documents is [the standard of the documents](../standard.
 | [01-text-holders.md](01-text-holders.md) | generated | The text holders: sizes, style classes and rules. | 2026-12-23 |
 | [02-free-text-categories.md](02-free-text-categories.md) | current design | Free texts in four categories: the categories, the owner's decisions, the proposed limits and what is still to build. | 2026-11-28 |
 | [03-frequency-options.md](03-frequency-options.md) | generated | The Frequency options by group, compared with the code. | 2026-12-22 |
-| [04-reactions.md](04-reactions.md) | current design | How elements react to the pointer and the keyboard: the reactions by component. The check is in the layout rules; this is the lookup. | 2026-12-19 |
+| [04-reactions.md](04-reactions.md) | current design | How elements react to the pointer and the keyboard: the reactions by component. The check is in the layout rules; this is the lookup. | 2026-12-23 |
 | [05-text-links.md](05-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-12-21 |
 | [06-popups.md](06-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-12-19 |
 | [07-tooltips.md](07-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-12-19 |

@@ -297,14 +297,14 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "education", name: "Education", box: "demographics", label: "What is their highest level of education?", many: false,
         options: [
-            { id: "school", label: "School" },
+            { id: "school", label: "Secondary school" },
             { id: "college", label: "College or vocational" },
             { id: "degree", label: "University degree" },
             { id: "postgraduate", label: "Postgraduate degree (master's or doctorate)" }
         ],
         info: [
             "Each level includes the ones below it: someone with a postgraduate degree has a university degree.",
-            "School: A-levels or the Leaving Certificate (UK, Ireland), a high school diploma (USA, Canada), Year 12 (Australia, New Zealand).",
+            "Secondary school: A-levels or the Leaving Certificate (UK, Ireland), a high school diploma (USA, Canada), Year 12 (Australia, New Zealand).",
             "College or vocational: a qualification after school such as a BTEC, a trade certificate or an associate degree."
         ]
     },
@@ -757,11 +757,6 @@ export const SEGMENT_QUESTIONS = QUESTIONS;
 const SIZES_OF_SCALE: Record<string, readonly string[]> = { solo: [], smb: ["micro", "small"], mid: ["medium"], enterprise: ["large"] };
 
 /** Only Solopreneurs & Freelancers were chosen: the customers are self-employed, with no employees. */
-/** Positioning's buyer life stage is Workers / Professionals alone (T1). */
-function onlyWorkers(context: SegmentContext): boolean {
-    return context.frame === "people" && context.lifeStages.length > 0 && context.lifeStages.every(id => id === "adult");
-}
-
 function onlySolo(context: SegmentContext): boolean {
     return context.scales.length > 0 && context.scales.every(id => id === "solo");
 }
@@ -908,10 +903,9 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             return BUYER_AGES.filter(option => keep(option, context.lifeStages.length === 0 || context.lifeStages.includes(option.stage)))
                 .map(({ id, label }) => ({ id, label }));
         case "work":
-            // A retiree is not working. Workers / Professionals as the only buyer life stage buy "with their own income": working, set and not shown (T1, the plan
-            // "Segment card & Business System unlock", owner's go 2026-12-23 16:44 UTC+2).
-            return question.options.filter(option => keep(option, !(retiredByAge(answers) && option.id !== "notworking")
-                && !(onlyWorkers(context) && option.id !== "working")));
+            // A retiree is not working. Workers / Professionals is an age band between Young adults and Seniors, never a work status: Yes and No both stay
+            // (owner, 2026-12-23 19:03 UTC+2, T1 withdrawn: "Workers / Professionals option was intented to define the age between the young adults and seniors").
+            return question.options.filter(option => keep(option, !(retiredByAge(answers) && option.id !== "notworking")));
         case "work2":
             // A retiree is retired; a minor is not.
             return question.options.filter(option => keep(option, retiredByAge(answers)
