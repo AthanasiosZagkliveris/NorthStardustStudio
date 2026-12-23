@@ -23,7 +23,7 @@ Same repo, branch, conventions, verification rules (NO screenshots; tests, `tsc`
   4. Funding gap closed or funding sought covers it.
   5. Use of funds listed (Funding Need rows).
   6. Management experience described for every founder (Founders Profile).
-  7. Market Size & Industry Outlook answered and not flagged "Not sure/Needs research".
+  7. Market Size & Outlook answered and not flagged "Not sure/Needs research".
   8. Pricing set for every Offering.
   9. Legal entity registered or formation planned with a date.
   10. No required Foundation sections incomplete.

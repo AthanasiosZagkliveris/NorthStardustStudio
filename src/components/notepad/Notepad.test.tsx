@@ -36,9 +36,9 @@ const place = (organizationId: string) => ({
     kind: "field" as const,
     systemNumber: 3,
     sectionNumber: 1,
-    key: "3.1:customer-segment-and-profile/seg-1/market-size-and-industry-outlook",
+    key: "3.1:customer-segment-and-profile/seg-1/market-size-and-outlook",
     anchors: ["seg-1"],
-    label: "Market Size & Industry Outlook",
+    label: "Market Size & Outlook",
     place: "3. Business System → 1. Foundation"
 });
 
@@ -103,7 +103,7 @@ describe("the notepad on the page", () => {
                 <FieldPageProvider organizationId={organizationId} systemNumber={3} sectionNumber={1} pageTitle="1. Foundation">
                     <section data-rail="customer-segment-and-profile">
                         <div data-anchor="seg-1">
-                            <BusinessField label="Market Size & Industry Outlook">
+                            <BusinessField label="Market Size & Outlook">
                                 <textarea aria-label="Market size" defaultValue="About 40,000 households" />
                             </BusinessField>
                         </div>
@@ -172,9 +172,9 @@ describe("the notepad on the page", () => {
         expect(box.value).toBe("About 40,000 households");
         expect(NotepadService.notes()[0].links[0]).toMatchObject({
             organizationId: organization.id,
-            key: "3.1:customer-segment-and-profile/seg-1/market-size-and-industry-outlook",
+            key: "3.1:customer-segment-and-profile/seg-1/market-size-and-outlook",
             anchors: ["seg-1"],
-            label: "Market Size & Industry Outlook"
+            label: "Market Size & Outlook"
         });
         expect(screen.queryByRole("status")).toBeNull();
 
@@ -211,7 +211,7 @@ describe("the notepad on the page", () => {
     it("shows a noted field's notes on hover and focus, and marks them and the field each way while the Notepad is open", () => {
         const organization = OrganizationService.create("Lumen");
         OrganizationService.setSelected(organization.id);
-        const key = "3.1:customer-segment-and-profile/seg-1/market-size-and-industry-outlook";
+        const key = "3.1:customer-segment-and-profile/seg-1/market-size-and-outlook";
         const link = { ...place(organization.id), key };
         for (const text of ["Check the census", "Ask the council", "Compare with Lyon"]) {
             const note = NotepadService.addNote(organization.id);

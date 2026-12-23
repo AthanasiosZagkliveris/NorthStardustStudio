@@ -4745,9 +4745,9 @@ export const library: Library = {
   },
   {
    "code": "FLD.076",
-   "name": "Specific Personal Information",
+   "name": "Personal Details",
    "category": "field",
-   "summary": "The Specific Personal Information field: a label and text area.",
+   "summary": "The Personal Details field: a label and text area.",
    "variables": [
     "VAR005",
     "VAR006",
@@ -4849,9 +4849,9 @@ export const library: Library = {
   },
   {
    "code": "FLD.080",
-   "name": "Goals & Desires",
+   "name": "Goals",
    "category": "field",
-   "summary": "The Goals & Desires field: a label and text area.",
+   "summary": "The Goals field: a label and text area.",
    "variables": [
     "VAR005",
     "VAR006",
@@ -4875,9 +4875,9 @@ export const library: Library = {
   },
   {
    "code": "FLD.081",
-   "name": "Challenges & Problems",
+   "name": "Challenges",
    "category": "field",
-   "summary": "The Challenges & Problems field: a label and text area.",
+   "summary": "The Challenges field: a label and text area.",
    "variables": [
     "VAR005",
     "VAR006",

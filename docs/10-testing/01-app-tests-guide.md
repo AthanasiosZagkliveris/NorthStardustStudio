@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,899 tests in 286 files.**
+**2,900 tests in 286 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,148 | 120 |
+| [Screens](#screens-every-test) | 1,149 | 120 |
 | [Business rules](#business-rules-every-test) | 1,252 | 110 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-120 files, 1,148 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+120 files, 1,149 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1872,7 +1872,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follows the system's light or dark for Auto, nothing stored, or anything else
   - falls back to Auto when storage throws
 
-### src/components/notepad/ (3 files, 28 tests)
+### src/components/notepad/ (3 files, 29 tests)
 
 #### linkDetail.test.ts (3)
 
@@ -1916,11 +1916,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Workbook's Card Notes funnel (owner, 2026-12-12: "Add an All tick box")** (1)
   - is headed by All, ticked at first; a page ticked shows that page alone; All brings every page back
 
-#### notepadPlaces.test.ts (2)
+#### notepadPlaces.test.ts (3)
 
 - **a page said in words** (2)
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
+- **a note linked before a title was renamed (owner, 2026-12-24 01:18 UTC+2)** (1)
+  - reads the old title's words in the key as the new, so the link still opens its field
 
 ### src/components/shell/ (9 files, 42 tests)
 
@@ -3458,7 +3460,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads Straight away as On impulse, its id kept, and adds habit and urgent need
   - offers Sales calls or tenders to business customers only
 - **Box 4's order** (1)
-  - asks Finding & Choosing (comfort, socialising, what makes them shop, how they share, where they discover, how they decide), then Buying & Paying
+  - asks Finding & Choosing (comfort, socialising, what makes them shop, how they share, where they discover, how they decide), then Buying
 - **the questions held back while Planning** (2)
   - does not ask where they work, how they are paid or how they share while Planning (an empty stage too), and asks them from Launching
   - keeps a saved answer through a stage change back and forth

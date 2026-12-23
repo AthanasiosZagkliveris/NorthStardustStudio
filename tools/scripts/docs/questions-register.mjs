@@ -175,7 +175,7 @@ const PROFILE_RETIRED = [
     ["P22", "How is the decision made", "the Segment's Box 4, 9 and A5"],
     ["A8", "How comfortable is the end user online", "the Segment's End user, 8 (owner, 2026-11-17)"]
 ];
-const PROFILE_BOX_TITLES = { goals: "Goals & Desires", challenges: "Challenges & Problems", objections: "Objections", needs: "Needs" };
+const PROFILE_BOX_TITLES = { goals: "Goals", challenges: "Challenges", objections: "Objections", needs: "Needs" };
 const PROFILE_SECTION = { personal: "3", psychographics: "4", hubs: "5", habits: "6", goals: "7", challenges: "7", objections: "7", needs: "10" };
 
 /** The Competitor (Questions 14): the box of each question (as the card asks them: `PART_QUESTIONS` in `CompetitorCard.tsx`), the code is the id in capitals. */

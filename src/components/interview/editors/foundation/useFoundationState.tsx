@@ -433,7 +433,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
 }
 
 
-/** A box's sub-title (Finding & Choosing, Buying & Paying: `.business-box-subtitle`) is a box title, not a question: the bands under it start their alternation
+/** A box's sub-title (Finding & Choosing, Buying: `.business-box-subtitle`) is a box title, not a question: the bands under it start their alternation
  *  afresh, the first clear, as under the box's own title (owner, 2026-12-09, round 3). Elsewhere, the band's place in the list. */
 function tintAfterTitle(questions: readonly ReactNode[], at: number): boolean {
     const isTitle = (node: ReactNode) => isValidElement(node) && String((node.props as { className?: string }).className ?? "").includes("business-box-subtitle");

@@ -3690,7 +3690,7 @@ export function measureTileTitleBand() {
     return out;
 }
 
-/** A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3; Design 2 s8, "A card's parts, their use and their tint"): Finding & Choosing and Buying & Paying
+/** A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3; Design 2 s8, "A card's parts, their use and their tint"): Finding & Choosing and Buying
  *  stand in a band with the box title's 4px bar, in capitals at 600 with 0.05em, and the band under each starts clear. */
 export function measureBoxSubtitle() {
     const out = [];

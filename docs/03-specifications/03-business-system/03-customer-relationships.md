@@ -172,9 +172,9 @@ Purpose
 Help the customer make confident decisions and provide assistance when needed.
 ```
 
-Do not use the Customer Profile's **Goals & Desires** here.
+Do not use the Customer Profile's **Goals** here.
 
-The Profile's Goals & Desires describe what the customer wants to achieve.
+The Profile's Goals describe what the customer wants to achieve.
 
 The Relationship Purpose describes **why the organisation maintains the relationship**.
 
@@ -424,7 +424,7 @@ Do not repeat:
 
 - Demographics
 - Psychographics
-- Goals & Desires
+- Goals
 - Challenges
 - Objections
 - Needs

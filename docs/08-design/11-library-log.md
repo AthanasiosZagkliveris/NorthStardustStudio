@@ -107,12 +107,12 @@ Every change to an asset of the library: added, edited, placed (and where), move
 | L0599 | 2026-10-16 | FLD.084 | edited | Emotional: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0598 | 2026-10-16 | FLD.083 | edited | Functional: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0597 | 2026-10-16 | FLD.082 | edited | Objections: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
-| L0596 | 2026-10-16 | FLD.081 | edited | Challenges & Problems: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
-| L0595 | 2026-10-16 | FLD.080 | edited | Goals & Desires: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
+| L0596 | 2026-10-16 | FLD.081 | edited | Challenges: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
+| L0595 | 2026-10-16 | FLD.080 | edited | Goals: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0594 | 2026-10-16 | FLD.079 | edited | Information & Shopping Habits: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0593 | 2026-10-16 | FLD.078 | edited | Social & Interest Hubs: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0592 | 2026-10-16 | FLD.077 | edited | Psychographics: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
-| L0591 | 2026-10-16 | FLD.076 | edited | Specific Personal Information: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
+| L0591 | 2026-10-16 | FLD.076 | edited | Personal Details: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0590 | 2026-10-16 | FLD.075 | edited | Segment, Profile name: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0589 | 2026-10-16 | FLD.074 | edited | Image description: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |
 | L0588 | 2026-10-16 | FLD.073 | edited | Image name: requires |  | Defaults are the main assets, calendar list back, no weight 600, add buttons updated, bullet contrast recorded |

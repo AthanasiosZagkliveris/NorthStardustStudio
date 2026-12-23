@@ -62,7 +62,7 @@ export interface SegmentQuestion {
     options: readonly SegmentOption[];
     /** The list ends with an Other that the user writes in (as a Profile's): its words are kept as the answer `<id>-other`, while Other is ticked. */
     other?: boolean;
-    /** The section of its box it opens or stands in (Box 4: Finding & Choosing, Buying & Paying; owner, 2026-11-16 16:31): a heading where the section changes. */
+    /** The section of its box it opens or stands in (Box 4: Finding & Choosing, Buying; owner, 2026-11-16 16:31): a heading where the section changes. */
     group?: string;
     /** What its "i" says. */
     info: readonly string[];
@@ -400,7 +400,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         ]
     },
 
-    /* ---- Box 4, Purchasing Power & Behaviour ----
+    /* ---- Box 4, Buying Behaviour ----
        In the order of a purchase (owner, 2026-11-08, P3): online comfort and how they socialise, what makes them shop, where they discover, how they decide (a business:
        who decides), where they shop, how they pay, then how they share it. The codes stay Box 4, 1 to 9 (Questions 6: codes are ids, not positions). */
 
@@ -510,7 +510,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         // (WHERE THEY BUY, UP TO THREE (owner, 2026-12-19 01:38 UTC+2, the channels plan I2): online, your own shop or studio, other shops, markets and fairs, a
         // marketplace, or directly from you. The devices they buy on are the Profiles' (C1); "Both online & in shops" goes, as up to three are ticked. A saved
         // single answer reads as its ticks: asSegmentAnswers.)
-        id: "setting", name: "Where they buy", box: "purchasing", group: "Buying & Paying", label: "Where do your customers buy?", many: true, max: 3,
+        id: "setting", name: "Where they buy", box: "purchasing", group: "Buying", label: "Where do your customers buy?", many: true, max: 3,
         options: [
             { id: "online", label: "Online" },
             { id: "own", label: "Your own shop or studio" },
@@ -528,7 +528,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     // WHICH MARKETPLACES AND WHICH SHOPS (owner, 2026-11-15 16:08: "skip the + add, by shaping the channels to previous sections"): the follow-ups of Where do your
     // customers usually shop?, each tick the subchannel of that name on Customer Engagement (JourneySuggestions.ts).
     {
-        id: "marketplaces", name: "Marketplaces", box: "purchasing", group: "Buying & Paying", label: "Which marketplaces do your customers shop on?", many: true, max: 2,
+        id: "marketplaces", name: "Marketplaces", box: "purchasing", group: "Buying", label: "Which marketplaces do your customers shop on?", many: true, max: 2,
         // (THE ONE LIST OF MARKETPLACES (K1, Marketplaces.ts): the 45 of the plan's section 2.2, and the two no longer offered, whose saved tick still reads.)
         options: [
             ...MARKETPLACES.filter(entry => !awaitingFee(entry)).map(entry => ({ id: entry.id, label: entry.label })),
@@ -538,7 +538,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         info: ["The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees.", "Tick Other to write another.", "Choose up to two. A name written under Other counts as one."]
     },
     {
-        id: "shops", name: "Shops and sellers", box: "purchasing", group: "Buying & Paying", label: "Which shops or sellers do they buy from?", many: true, max: 2,
+        id: "shops", name: "Shops and sellers", box: "purchasing", group: "Buying", label: "Which shops or sellers do they buy from?", many: true, max: 2,
         options: [
             // ("Your own shop or studio" moved to where they buy (I2, 2026-12-19); a saved one reads there: asSegmentAnswers.)
             { id: "stockists", label: "Shops that stock your products" },
@@ -553,7 +553,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     // (WHICH PAYMENT SERVICES, Box 4, 8a, removed (owner, 2026-12-14 09:55 UTC+2: "this question should not exist anymore"): a service's fees are an expense card on
     // the sales place that uses it, such as Shopify Payments on the Online Store; a saved answer is no longer read.)
 
-    /* ---- Box 5, Market Size & Industry Outlook ---- */
+    /* ---- Box 5, Market Size & Outlook ---- */
 
     {
         id: "tam", name: "Potential customers", box: "market-size", label: "How many potential customers are there?", many: false,

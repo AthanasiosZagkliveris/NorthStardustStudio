@@ -4506,7 +4506,7 @@
    ]
   },
   {
-   "label": "Market Size & Industry Outlook",
+   "label": "Market Size & Outlook",
    "place": "tile dialog",
    "text": "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?\nThese answers describe the market the customers belong to.",
    "groups": [
@@ -4710,7 +4710,7 @@
    ]
   },
   {
-   "label": "Purchasing Power & Behaviour",
+   "label": "Buying Behaviour",
    "place": "tile dialog",
    "text": "How do they find, choose, buy and pay, and who decides?\nSocialising, what makes them shop, how they decide and how they share are asked about people; who decides to buy, about businesses.",
    "groups": [
@@ -4881,7 +4881,7 @@
    ]
   },
   {
-   "label": "Specific Personal Information",
+   "label": "Personal Details",
    "place": "floating card",
    "text": "What are their age, job level and role in buying?\n\nUse Notes for a name, a job title and where they live.",
    "groups": [
@@ -5257,7 +5257,7 @@
    ]
   },
   {
-   "label": "Goals & Desires",
+   "label": "Goals",
    "place": "floating card",
    "text": "What does the customer want to achieve, experience, or have?\n\nUse Notes for what they want, in their own words.",
    "groups": [
@@ -5325,7 +5325,7 @@
    ]
   },
   {
-   "label": "Challenges & Problems",
+   "label": "Challenges",
    "place": "floating card",
    "text": "What problems, difficulties, or frustrations does the customer face?\n\nUse Notes for what goes wrong for them, in their words.",
    "groups": [
@@ -5477,7 +5477,7 @@
    ]
   },
   {
-   "label": "What kind of job does this person need done?",
+   "label": "What does this person need?",
    "place": "floating card",
    "text": "The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below.\n\nOrganisation: keeps tasks, records or belongings in order.\nIntegration: works with the tools or routines they already use.\nConnection: helps them reach or work with other people.\nVariety: gives more options than they had.\nInformation: gives the answers or facts they need right now.\n\n1 = Mild, 5 = Strong.\n\nBased on: the Elements of Value (Almquist, Senior and Bloch, 2016).",
    "groups": [

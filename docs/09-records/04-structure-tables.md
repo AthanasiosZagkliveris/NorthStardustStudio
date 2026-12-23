@@ -447,18 +447,18 @@ Each field once, with the component it uses (CO) and the functions it carries (F
 | F088 | text box | text box | CO10 | - | 1 |
 | F089 | Segment 1, Profile 3 name | text area | CO09 | - | 1 |
 | F090 | Remove Profile 3 | x | CO12 | - | 1 |
-| F091 | Specific Personal Information: what this | info | CO04 | - | 1 |
-| F092 | Specific Personal Informationi | text area | CO09 | - | 1 |
+| F091 | Personal Details: what this | info | CO04 | - | 1 |
+| F092 | Personal Detailsi | text area | CO09 | - | 1 |
 | F093 | Psychographics: what this means | info | CO04 | - | 1 |
 | F094 | Psychographicsi | text area | CO09 | - | 1 |
 | F095 | Social & Interest Hubs: what this means | info | CO04 | - | 1 |
 | F096 | Social & Interest Hubsi | text area | CO09 | - | 1 |
 | F097 | Information & Shopping Habits: what this | info | CO04 | - | 1 |
 | F098 | Information & Shopping Habitsi | text area | CO09 | - | 1 |
-| F099 | Goals & Desires: what this means | info | CO04 | - | 1 |
-| F100 | Goals & Desiresi | text area | CO09 | - | 1 |
-| F101 | Challenges & Problems: what this means | info | CO04 | - | 1 |
-| F102 | Challenges & Problemsi | text area | CO09 | - | 1 |
+| F099 | Goals: what this means | info | CO04 | - | 1 |
+| F100 | Goalsi | text area | CO09 | - | 1 |
+| F101 | Challenges: what this means | info | CO04 | - | 1 |
+| F102 | Challengesi | text area | CO09 | - | 1 |
 | F103 | Objections: what this means | info | CO04 | - | 1 |
 | F104 | Objectionsi | text area | CO09 | - | 1 |
 | F105 | Functional: what this means | info | CO04 | - | 1 |

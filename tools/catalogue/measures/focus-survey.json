@@ -851,7 +851,7 @@
   {
    "tag": "textarea",
    "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Profile 1 Goals & Desires",
+   "aria": "Segment 1, Profile 1 Goals",
    "border": "1px rgb(11, 87, 208)",
    "ring": "ring3",
    "outline": "none",
@@ -989,7 +989,7 @@
   {
    "tag": "textarea",
    "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Profile 2 Goals & Desires",
+   "aria": "Segment 1, Profile 2 Goals",
    "border": "1px rgb(11, 87, 208)",
    "ring": "ring3",
    "outline": "none",

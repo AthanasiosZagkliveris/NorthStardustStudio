@@ -313,14 +313,14 @@ describe("what is changing, the path to purchase and where they discover (2026-1
 
 });
 
-/* Phase 5, P3 (owner, 2026-11-08): Box 4 in the order of a purchase; the codes stay. In two sections since 2026-11-16 16:31: Finding & Choosing, Buying & Paying. */
+/* Phase 5, P3 (owner, 2026-11-08): Box 4 in the order of a purchase; the codes stay. In two sections since 2026-11-16 16:31: Finding & Choosing, Buying. */
 describe("Box 4's order", () => {
-    it("asks Finding & Choosing (comfort, socialising, what makes them shop, how they share, where they discover, how they decide), then Buying & Paying", () => {
+    it("asks Finding & Choosing (comfort, socialising, what makes them shop, how they share, where they discover, how they decide), then Buying", () => {
         const people = { ...OPEN, frame: "people" as const };
         const business = { ...OPEN, frame: "business" as const };
         // (How they share before where they discover, whose order it sets: 1.6, the second batch of the review.)
         expect(ids(segmentQuestionsOf("purchasing", {}, people))).toEqual(["comfort", "social", "trigger", "share", "discover", "path", "setting"]);
-        expect(segmentQuestionsOf("purchasing", {}, people).map(entry => entry.group)).toEqual([...Array(6).fill("Finding & Choosing"), "Buying & Paying"]);
+        expect(segmentQuestionsOf("purchasing", {}, people).map(entry => entry.group)).toEqual([...Array(6).fill("Finding & Choosing"), "Buying"]);
         expect(ids(segmentQuestionsOf("purchasing", {}, business))).toEqual(["comfort", "discover", "authorise", "setting"]);
     });
 });

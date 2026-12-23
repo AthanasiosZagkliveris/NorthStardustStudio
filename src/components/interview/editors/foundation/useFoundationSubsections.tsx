@@ -378,7 +378,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             );
         };
         const questionsOf = (box: SegmentBox) => {
-            // (A box in sections -- Box 4's Finding & Choosing, then Buying & Paying; owner, 2026-11-16 16:31 --: the group's title, as a group of fields in a card is named, where the section changes.)
+            // (A box in sections -- Box 4's Finding & Choosing, then Buying; owner, 2026-11-16 16:31 --: the group's title, as a group of fields in a card is named, where the section changes.)
             const asks = segmentQuestionsOf(box, shownAnswers, asked);
             const list = asks.flatMap((question, at) => question.group && question.group !== asks[at - 1]?.group
                 // (Drawn as a box's title, the documented part (Design 2 s8, "A card's parts": the title band's "a box's title, with its 4px bar"), with no "i" and no
@@ -595,8 +595,8 @@ export function useFoundationSubsections(earlier: Earlier) {
          */
         const motivations = (profile: BusinessCustomerProfileValue, profileIndex: number) => {
             const boxes: { box: ProfileBox; title: string; info: InfoPoint[]; text: string; field: "goals" | "challenges" | "objections" }[] = [
-                { box: "goals", title: "Goals & Desires", info: [...SUBSECTIONS.segments.motivations.goals, PROFILE_NOTE_HINTS.goals], text: profile.goals, field: "goals" },
-                { box: "challenges", title: "Challenges & Problems", info: [...SUBSECTIONS.segments.motivations.challenges, PROFILE_NOTE_HINTS.challenges], text: profile.challenges, field: "challenges" },
+                { box: "goals", title: "Goals", info: [...SUBSECTIONS.segments.motivations.goals, PROFILE_NOTE_HINTS.goals], text: profile.goals, field: "goals" },
+                { box: "challenges", title: "Challenges", info: [...SUBSECTIONS.segments.motivations.challenges, PROFILE_NOTE_HINTS.challenges], text: profile.challenges, field: "challenges" },
                 { box: "objections", title: "Objections", info: [...SUBSECTIONS.segments.motivations.objections, PROFILE_NOTE_HINTS.objections], text: profile.objections, field: "objections" }
             ];
             const shown = effectiveProfileAnswers(profile, segment, identity);
@@ -702,7 +702,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         /**
          * A PROFILE OF A SEGMENT WITH AN END USER (owner, 2026-11-08: "If the buyer is proxy, the profile should contain questions for both buyer and end user."; Questions 13, 2.1): two
          * sections in the one card, the buyer's and the end user's, each a section as the Description is, its boxes the Profile's boxes with their Notes. The buyer, who chooses and
-         * pays: the Description's four boxes and Objections. The end user, who it is for: its own Personal box, Goals & Desires (E4, then E1), Challenges & Problems (E2) and Needs.
+         * pays: the Description's four boxes and Objections. The end user, who it is for: its own Personal box, Goals (E4, then E1), Challenges (E2) and Needs.
          */
         const dual = asked.dual === true;
         const twoParts = (profile: BusinessCustomerProfileValue, profileIndex: number) => {
@@ -719,13 +719,13 @@ export function useFoundationSubsections(earlier: Earlier) {
             const buyer: DescriptionPart[] = [...profileParts(profile, profileIndex), motivation("objections", "Objections", "buyer")];
             const user: DescriptionPart[] = [
                 {
-                    id: "user-personal", title: "Specific Personal Information", text: parts.userPersonal, extra: [parts.userPersonalHint], level: 4, note: true,
-                    noteValue: profile.user?.note ?? "", noteId: "End user Specific Personal Information notes",
+                    id: "user-personal", title: "Personal Details", text: parts.userPersonal, extra: [parts.userPersonalHint], level: 4, note: true,
+                    noteValue: profile.user?.note ?? "", noteId: "End user Personal Details notes",
                     onNote: (next) => updateProfile(segmentIndex, profileIndex, { user: { ...profile.user, note: next } }),
                     questions: own("personal")
                 },
-                motivation("goals", "Goals & Desires", "user", own("goals")),
-                motivation("challenges", "Challenges & Problems", "user"),
+                motivation("goals", "Goals", "user", own("goals")),
+                motivation("challenges", "Challenges", "user"),
                 { id: "needs", title: "Needs", text: "What the end user needs done, how they want to feel and how they want to be seen.", extra: NEEDS_INFO, level: 4, questions: [], body: needsBands(profile, profileIndex, true) }
             ];
             return (

@@ -931,12 +931,12 @@ The Channel card: a floating card with 7 common fields in a fixed order and 8 ki
 | FLD.073 | Image name | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.001 (text) | 1 | F093 |
 | FLD.074 | Image description | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F094 |
 | FLD.075 | Segment, Profile name | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F095 |
-| FLD.076 | Specific Personal Information | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F098 |
+| FLD.076 | Personal Details | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F098 |
 | FLD.077 | Psychographics | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F100 |
 | FLD.078 | Social & Interest Hubs | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F102 |
 | FLD.079 | Information & Shopping Habits | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F104 |
-| FLD.080 | Goals & Desires | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F106 |
-| FLD.081 | Challenges & Problems | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F108 |
+| FLD.080 | Goals | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F106 |
+| FLD.081 | Challenges | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F108 |
 | FLD.082 | Objections | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F110 |
 | FLD.083 | Functional | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F112 |
 | FLD.084 | Emotional | VAR005, VAR006, VAR008 | TXS.001 (the label of the field); TXT.ARE.001.001 (text) | 1 | F114 |

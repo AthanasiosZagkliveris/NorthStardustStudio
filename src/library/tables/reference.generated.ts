@@ -1005,7 +1005,7 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F091",
-    "name": "Specific Personal Information: what this",
+    "name": "Personal Details: what this",
     "component": "info",
     "component_id": "CO04",
     "functions": "-",
@@ -1013,7 +1013,7 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F092",
-    "name": "Specific Personal Informationi",
+    "name": "Personal Detailsi",
     "component": "text area",
     "component_id": "CO09",
     "functions": "-",
@@ -1069,7 +1069,7 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F099",
-    "name": "Goals & Desires: what this means",
+    "name": "Goals: what this means",
     "component": "info",
     "component_id": "CO04",
     "functions": "-",
@@ -1077,7 +1077,7 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F100",
-    "name": "Goals & Desiresi",
+    "name": "Goalsi",
     "component": "text area",
     "component_id": "CO09",
     "functions": "-",
@@ -1085,7 +1085,7 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F101",
-    "name": "Challenges & Problems: what this means",
+    "name": "Challenges: what this means",
     "component": "info",
     "component_id": "CO04",
     "functions": "-",
@@ -1093,7 +1093,7 @@ export const referenceTables: readonly TableData[] = [
    },
    {
     "id": "F102",
-    "name": "Challenges & Problemsi",
+    "name": "Challengesi",
     "component": "text area",
     "component_id": "CO09",
     "functions": "-",
