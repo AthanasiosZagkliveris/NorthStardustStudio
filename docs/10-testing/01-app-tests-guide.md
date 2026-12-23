@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,877 tests in 284 files.**
+**2,878 tests in 284 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,147 | 120 |
-| [Business rules](#business-rules-every-test) | 1,233 | 108 |
+| [Business rules](#business-rules-every-test) | 1,234 | 108 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 189 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2052,7 +2052,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-108 files, 1,233 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+108 files, 1,234 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (46 files, 533 tests)
 
@@ -3170,7 +3170,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (9 files, 212 tests)
+### src/framework/engine/choices/ (9 files, 213 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3391,7 +3391,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (54)
+#### SegmentQuestions.test.ts (55)
 
 - **the Segment's questions** (26)
   - gives every question unique option ids and every industry a sector
@@ -3455,10 +3455,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - orders the ways by the help the Profiles want before buying, hiding none (owner's pick, 2026-12-19 12:49 UTC+2)
   - gives each named social platform, community and marketplace its own tick, and prints it (owner's plan, 2026-12-17)
   - lets Only when they get in touch stand alone
-- **the plan "Segment card & Business System unlock" (owner's go 2026-12-23 16:44 UTC+2)** (4)
+- **the plan "Segment card & Business System unlock" (owner's go 2026-12-23 16:44 UTC+2)** (5)
   - F1: asks the school stage only where the End User's Life-Stage has Minors
   - F2: starts Who decides to buy at Formal procurement, and Invoice or purchase order, from the Large size Enterprise or Public Sector sets
-  - T1: Workers / Professionals alone settle Are your customers working? at Yes, not shown
+  - Workers / Professionals is an age band: Are your customers working? keeps Yes and No (owner, 2026-12-23 19:03 UTC+2, T1 withdrawn)
+  - Education: the first level reads Secondary school (owner, 2026-12-23 19:03 UTC+2)
   - M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it
 
 #### StrategyChoices.test.ts (7)

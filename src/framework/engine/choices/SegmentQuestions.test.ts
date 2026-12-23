@@ -527,13 +527,17 @@ describe("the plan \"Segment card & Business System unlock\" (owner's go 2026-12
         // (Mid-Market sets Medium-sized, which starts nothing.)
         expect(segmentPositioningShown({ orgtype: ["private"] }, undefined, of(["b2b"], ["mid"], ["b2b:direct"], [], true)).authorise).toBeUndefined();
     });
-    it("T1: Workers / Professionals alone settle Are your customers working? at Yes, not shown", () => {
+    it("Workers / Professionals is an age band: Are your customers working? keeps Yes and No (owner, 2026-12-23 19:03 UTC+2, T1 withdrawn)", () => {
         const workers = of(["b2c"], ["adult"], ["b2c:direct"], []);
-        expect(asked("demographics", {}, workers)).not.toContain("work");
-        expect(segmentSettle({}, workers).work).toEqual(["working"]);
-        expect(asked("demographics", {}, workers)).not.toContain("work2");
-        // (Two life stages: still asked.)
-        expect(asked("demographics", {}, of(["b2c"], ["young", "adult"], ["b2c:direct"], []))).toContain("work");
+        expect(asked("demographics", {}, workers)).toContain("work");
+        expect(segmentSettle({}, workers).work).toBeUndefined();
+        const work = SEGMENT_QUESTIONS.find(question => question.id === "work")!;
+        expect(segmentOptions(work, {}, workers).map(option => option.id)).toEqual(["working", "notworking"]);
+        expect(asked("demographics", { work: ["notworking"] }, workers)).toContain("work2");
+    });
+    it("Education: the first level reads Secondary school (owner, 2026-12-23 19:03 UTC+2)", () => {
+        const education = SEGMENT_QUESTIONS.find(question => question.id === "education")!;
+        expect(education.options[0].label).toBe("Secondary school");
     });
     it("M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it", () => {
         const trigger = SEGMENT_QUESTIONS.find(question => question.id === "trigger")!;
