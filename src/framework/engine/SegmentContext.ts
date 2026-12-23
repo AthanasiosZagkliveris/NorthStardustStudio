@@ -168,7 +168,10 @@ export function segmentContext(identity: SegmentIdentity | undefined): SegmentCo
         endsUser,
         userStages: endUser.filter(id => id.startsWith("age:")),
         relations: endUser.filter(id => id.startsWith("rel:")),
-        scales: (identity?.audience ?? []).filter(id => ["solo", "smb", "mid", "enterprise"].includes(id))
+        scales: (identity?.audience ?? []).filter(id => ["solo", "smb", "mid", "enterprise"].includes(id)),
+        // (The activity codes and Positioning's purposes: the marketplaces offered follow them, K1.)
+        ...(identity?.activityCodes && identity.activityCodes.length > 0 ? { codes: identity.activityCodes } : {}),
+        ...(identity?.purpose && identity.purpose.length > 0 ? { purposes: identity.purpose } : {})
     };
 
 }

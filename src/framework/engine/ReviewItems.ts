@@ -20,7 +20,8 @@ import { asFoundersProfileValue } from "./answers/AnswerFounders.ts";
 import { neededSkills } from "./capability/skills.ts";
 import { KIND_WORDS, kindFitsCodes, offeringKindOf } from "./legal/OfferingActivities.ts";
 import { segmentIdentityOf } from "./SegmentContext.ts";
-import { effectiveOfferingAnswers } from "./answers/EffectiveAnswers.ts";
+import { effectiveOfferingAnswers, segmentMarketplaceOptions } from "./answers/EffectiveAnswers.ts";
+import { MARKETPLACES } from "./choices/Marketplaces.ts";
 import { offeringFormOf } from "./choices/OfferingQuestions.ts";
 import { SEGMENT_QUESTIONS, ticksUsed } from "./choices/SegmentQuestions.ts";
 import { PROFILE_QUESTIONS, profileWho } from "./choices/ProfileQuestions.ts";
@@ -460,9 +461,19 @@ function limitItems(input: ReviewInput): ReviewItem[] {
             }
         });
     };
+    const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
     f.segments.forEach((segment, at) => {
         const name = segment.name.trim() || "Segment " + (at + 1);
         over(segment.questions, SEGMENT_QUESTIONS, name, segment.id);
+        // (A SAVED MARKETPLACE THE RULES NO LONGER OFFER (K1, the plan "Segment card & Business System unlock", 2.5): it stays ticked on the card until the
+        // founder changes it, and is listed here, as Identity's codes or Positioning can hide it from elsewhere.)
+        const saved = (segment.questions.setting ?? []).includes("marketplace") ? segment.questions.marketplaces ?? [] : [];
+        const offered = saved.length > 0 ? segmentMarketplaceOptions(segment, identity).map(option => option.id) : [];
+        const hidden = saved.filter(id => id !== "other" && !offered.includes(id)).map(id => MARKETPLACES.find(entry => entry.id === id)?.label ?? id);
+        if (hidden.length > 0) {
+            items.push({ group: "second-look", capability: "foundation", place: { systemNumber: 3, sectionNumber: page.number, key, anchors: [segment.id] },
+                text: where + name + ": " + hidden.join(" and ") + (hidden.length === 1 ? " no longer fits" : " no longer fit") + " this Segment's answers: choose the marketplaces they shop on again." });
+        }
         segment.profiles.forEach((profile, index) => over(profile.questions ?? {}, PROFILE_QUESTIONS, name + ", " + (profile.name.trim() || "Profile " + (index + 1)), profile.id));
     });
     return items;

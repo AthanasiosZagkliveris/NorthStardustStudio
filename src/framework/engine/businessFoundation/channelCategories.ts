@@ -1,3 +1,4 @@
+import { MARKETPLACES, awaitingFee } from "../choices/Marketplaces.ts";
 /**
  * Split out of engagementPage.ts (2026-11-11, the folder report's item 6); that file re-exports what is exported here.
  */
@@ -126,28 +127,8 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         description: "Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
         stages: ["discovery", "evaluation", "purchase", "delivery", "support"],
         channels: [
-            { label: "Etsy", description: "A marketplace for creative, handmade, personalised and physical products." },
-            { label: "Amazon", description: "A large marketplace for physical and digital products." },
-            { label: "eBay", description: "A marketplace for new and second-hand goods, sold at a fixed price or by auction." },
-            { label: "Not On The High Street", description: "A UK marketplace for independent makers' gifts and homeware." },
-            { label: "Folksy", description: "A UK marketplace for handmade goods and craft supplies." },
-            { label: "Gumroad", description: "A platform for digital products, memberships and creator offerings." },
-            { label: "Fiverr", description: "A marketplace for freelance and creative services." },
-            { label: "Upwork", description: "A freelance marketplace for professional services." },
-            { label: "Treatwell", description: "A booking marketplace for hair, beauty and wellbeing appointments." },
-            { label: "ClassBento", description: "A marketplace for workshops and classes, in person and online." },
-            { label: "Airtasker", description: "A marketplace for local tasks: cleaning, repairs, removals and odd jobs." },
-            { label: "Mad Paws", description: "An Australian marketplace for pet sitting, dog walking and pet care." },
-            { label: "MyTutor", description: "A UK marketplace for online tutoring with school pupils." },
-            { label: "Bandcamp", description: "A marketplace where artists sell music and merchandise directly to fans." },
-            { label: "Leanpub", description: "A platform for publishing and selling ebooks and courses." },
-            { label: "Steam", description: "A store for PC games and software." },
-            { label: "CGTrader", description: "A marketplace for 3D models." },
-            { label: "Vimeo On Demand", description: "A platform for selling or renting films and video series." },
-            { label: "Substack", description: "A platform for paid newsletters and subscriptions." },
-            // (The app stores (owner, 2026-12-22 22:16 UTC+2): where a phone or tablet app is found, bought and downloaded.)
-            { label: "Apple App Store", description: "Apple's store for iPhone and iPad apps." },
-            { label: "Google Play", description: "Google's store for Android apps." }
+            // (The one list of marketplaces, K1 (Marketplaces.ts): its subchannels, the two no longer offered included, so a channel saved by them still reads; one still waiting for its fee is left out.)
+            ...MARKETPLACES.filter(entry => !awaitingFee(entry)).map(entry => ({ label: entry.provider, description: entry.description }))
         ],
         otherDescription: "Another marketplace."
     },

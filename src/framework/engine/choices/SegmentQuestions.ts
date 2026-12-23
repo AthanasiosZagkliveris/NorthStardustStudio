@@ -7,7 +7,7 @@
 import { DIFFERENTIATION_WORDS, OUTCOME_USER_WORDS } from "../ActivityClassification.ts";
 import { choiceLimit } from "../PositioningIds.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
-import { providerOffered } from "../channels/ChannelFeeData.ts";
+import { APP_STORES, MARKETPLACES, awaitingFee, marketplacesFor, marketplaceSettingLabel } from "./Marketplaces.ts";
 
 /**
  * The boxes of the Segment's Description, its user block, "competitors": a question of the Segment asked once in its Competitors column, after the Competitor cards (Questions 14, K14),
@@ -24,26 +24,13 @@ export interface SegmentOption {
     note?: string;
 }
 
-/** Each marketplace option's provider in the Channel Fee data (providerOffered). */
-const MARKETPLACE_PROVIDER: Readonly<Record<string, string>> = {
-    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork", treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack", apple: "Apple App Store", googleplay: "Google Play"
-};
-
 /**
- * WHERE EACH BOOKING SITE WORKS (checked 2026-12-22 on each one's own pages: Airtasker's "Is Airtasker available world wide?", ClassBento's sites, Treatwell's,
- * Mad Paws' and MyTutor's): a marketplace not listed sells in every country.
+ * The marketplaces that hand over downloads and the app stores (JourneySuggestions' "Where do they download it?"): from the one list of marketplaces (K1,
+ * Marketplaces.ts).
  */
-const MARKETPLACE_COUNTRIES: Readonly<Record<string, readonly string[]>> = {
-    treatwell: ["GB", "IE"], classbento: ["AU", "GB", "US"], airtasker: ["AU", "NZ", "GB", "IE", "US"], madpaws: ["AU"], mytutor: ["GB"]
-};
-
-/** The marketplaces each Offering form sells on (owner, 2026-11-17): a physical item, a digital file, a service. */
-export const MARKETPLACES_OF_FORM: Readonly<Record<string, readonly string[]>> = {
-    physical: ["etsy", "folksy", "noths", "amazon", "ebay"],
-    digital: ["gumroad", "etsy", "bandcamp", "leanpub", "steam", "cgtrader", "vimeo", "substack"],
-    classes: ["classbento", "mytutor"], service: ["fiverr", "upwork", "treatwell", "airtasker", "madpaws", "mytutor"],
-    // (A phone or tablet app, segmentForms: the app stores; owner, 2026-12-22 22:27 UTC+2.)
-    app: ["apple", "googleplay"]
+export const MARKETPLACES_OF_FORM: Readonly<Record<"digital" | "app", readonly string[]>> = {
+    digital: MARKETPLACES.filter(entry => entry.terms.files && !APP_STORES.includes(entry.id)).map(entry => entry.id),
+    app: APP_STORES
 };
 
 /**
@@ -101,6 +88,10 @@ export interface SegmentQuestion {
 export interface SegmentContext {
     /** The Organisation's country (ISO code): the marketplaces and payment services offered are those that sell there (providerOffered; owner, 2026-11-17). */
     country?: string;
+    /** The Organisation's activity codes, the main one first: the marketplaces offered follow them (K1, Rule 2). */
+    codes?: readonly string[];
+    /** Positioning's purposes: the marketplaces offered follow them (K1, Rule 3). */
+    purposes?: readonly string[];
     /** Who the buyer is: people (Box 1), businesses (Box 3), or not known / both. */
     frame: "people" | "business" | "open";
     /** "plan", "launch", "manage" or "grow" (empty: not known, as planning). */
@@ -538,28 +529,9 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     // customers usually shop?, each tick the subchannel of that name on Customer Engagement (JourneySuggestions.ts).
     {
         id: "marketplaces", name: "Marketplaces", box: "purchasing", group: "Buying & Paying", label: "Which marketplaces do your customers shop on?", many: true, max: 2,
+        // (THE ONE LIST OF MARKETPLACES (K1, Marketplaces.ts): the 45 of the plan's section 2.2, and the two no longer offered, whose saved tick still reads.)
         options: [
-            { id: "etsy", label: "Etsy" },
-            { id: "amazon", label: "Amazon" },
-            { id: "ebay", label: "eBay" },
-            { id: "noths", label: "Not On The High Street" },
-            { id: "folksy", label: "Folksy" },
-            { id: "gumroad", label: "Gumroad" },
-            { id: "fiverr", label: "Fiverr" },
-            { id: "upwork", label: "Upwork" },
-            { id: "treatwell", label: "Treatwell" },
-            { id: "classbento", label: "ClassBento" },
-            { id: "airtasker", label: "Airtasker" },
-            { id: "madpaws", label: "Mad Paws" },
-            { id: "mytutor", label: "MyTutor" },
-            { id: "bandcamp", label: "Bandcamp" },
-            { id: "leanpub", label: "Leanpub" },
-            { id: "steam", label: "Steam" },
-            { id: "cgtrader", label: "CGTrader" },
-            { id: "vimeo", label: "Vimeo On Demand" },
-            { id: "substack", label: "Substack" },
-            { id: "apple", label: "Apple App Store" },
-            { id: "googleplay", label: "Google Play" },
+            ...MARKETPLACES.filter(entry => !awaitingFee(entry)).map(entry => ({ id: entry.id, label: entry.label })),
             { id: "other", label: "Other" }
         ],
         other: true,
@@ -892,6 +864,11 @@ function helpPlaceLabel(id: string): string | undefined {
     return (HELP_PLACE_KINDS as readonly string[]).includes(kind) && name ? (kind === "community" ? "Your community on " + name : "Messages on " + name) : undefined;
 }
 
+/** The marketplaces a Segment is offered (K1, Marketplaces.ts), in their groups and order. */
+function segmentMarketplaces(answers: SegmentAnswers, context: SegmentContext) {
+    return marketplacesFor({ country: context.country, codes: context.codes, purposes: context.purposes, frame: context.frame, relations: context.relations, answers });
+}
+
 /** The options a question offers a Segment: the ones that fit what it has answered and what Identity chose. An option already chosen stays. */
 export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext, keepChosen = true): readonly SegmentOption[] {
 
@@ -965,16 +942,17 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             return [...groups, ...offered.filter(option => option.id === "other")];
         }
         case "marketplaces": {
-            // (FILTERED BY THE COUNTRY ONLY (owner, 2026-12-23 00:05 UTC+2: "The segment narrows the options of the offering, Not the opposite"): every marketplace that sells
-            // in the Organisation's country (providerOffered; owner, 2026-11-17 07:16), Other always; the Offerings' Types no longer filter it.)
-            const offered = question.options.filter(option => keep(option, providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)
-                && (!context.country || !MARKETPLACE_COUNTRIES[option.id] || MARKETPLACE_COUNTRIES[option.id].includes(context.country))));
-            // (The household income orders the two app stores between themselves: 4 or 5, Apple first; 1 or 2, Google Play first.)
-            const order = appStoresByIncome((answers.income ?? [])[0]).made;
-            const stores = offered.filter(option => MARKETPLACES_OF_FORM.app.includes(option.id));
-            const ordered = [...stores.filter(option => order.includes(option.id)), ...stores.filter(option => !order.includes(option.id))];
-            let next = 0;
-            return offered.map(option => MARKETPLACES_OF_FORM.app.includes(option.id) ? ordered[next++] : option);
+            // (K1 (owner's go 2026-12-23 20:37 UTC+2): the marketplaces that fit who buys, the activity codes, the purposes, where the customers are, making or
+            // reselling and their age, in their groups and order (Marketplaces.ts); a saved tick no longer offered stays shown while keepChosen; Other last.)
+            const offered: SegmentOption[] = segmentMarketplaces(answers, context).map(({ entry, heading }) => heading ? { id: entry.id, label: entry.label, heading } : { id: entry.id, label: entry.label });
+            const saved = keepChosen ? question.options.filter(option => option.id !== "other" && chosen.includes(option.id) && !offered.some(entry => entry.id === option.id)) : [];
+            return [...offered, ...saved, ...question.options.filter(option => option.id === "other")];
+        }
+        case "setting": {
+            // (K1b: "On a marketplace" names the first marketplaces kept, with "or app store" where one is; not offered where none fits.)
+            const label = marketplaceSettingLabel(segmentMarketplaces(answers, context).map(item => item.entry));
+            return question.options.flatMap(option => option.id !== "marketplace" ? [option]
+                : label ? [{ ...option, label }] : keep(option, false) ? [option] : []);
         }
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)
@@ -1049,7 +1027,25 @@ export function segmentRowChoice(question: SegmentQuestion, options: readonly Se
 export function segmentQuestionsOf(box: SegmentBox, answers: SegmentAnswers, context: SegmentContext): SegmentQuestion[] {
     return QUESTIONS.filter(question => question.box === box && !question.startsProfile && segmentQuestionAsked(question, answers, context)
         && segmentOptions(question, answers, context, false).length !== 1)
-        .map(question => ({ ...question, label: segmentWho(question.label, question.box, context) }));
+        .map(question => ({ ...question, label: segmentWho(question.label, question.box, context), info: segmentInfo(question, answers, context) }));
+}
+
+/** A question's "i": Where do your customers buy? names the marketplaces it offers (K1b). */
+function segmentInfo(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext): readonly string[] {
+    if (question.id !== "setting") {
+        return question.info;
+    }
+    const kept = segmentMarketplaces(answers, context).map(item => item.entry);
+    const names = kept.filter(entry => !APP_STORES.includes(entry.id)).slice(0, 3).map(entry => entry.label);
+    const stores = kept.some(entry => APP_STORES.includes(entry.id));
+    const line = kept.length === 0 ? undefined
+        : (names.length > 0 ? "A marketplace is a site where many sellers sell, such as " + inWords(names) + "." : "") + (stores ? (names.length > 0 ? " " : "") + "An app store is Apple's App Store or Google Play." : "");
+    return question.info.flatMap(entry => entry.startsWith("A marketplace is") ? (line ? [line] : []) : [entry]);
+}
+
+/** Names in a sentence: "Etsy", "Etsy or eBay", "Etsy, eBay or Amazon". */
+function inWords(names: readonly string[]): string {
+    return names.length <= 1 ? names.join("") : names.slice(0, -1).join(", ") + " or " + names[names.length - 1];
 }
 
 /**

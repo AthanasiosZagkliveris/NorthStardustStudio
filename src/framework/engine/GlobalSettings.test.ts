@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { asGlobalSettings, capitalisationLimitOf, channelFeeOf, createChannelFeeRow, createGlobalSettings, targetReserveMonthsOf, usefulLifeOf } from "./GlobalSettings";
-import { CHANNEL_FEE_DATA, CHANNEL_FEE_PROVIDERS, FEE_COUNTRIES, paymentServiceName, providerOffered } from "./channels/ChannelFeeData";
+import { CHANNEL_FEE_DATA, CHANNEL_FEE_PROVIDERS, FEE_COUNTRIES, K1_PROVIDERS, paymentServiceName, providerOffered } from "./channels/ChannelFeeData";
 import { ownFeeChannelNames, resetChannelFees, shownChannelFees } from "./financial/CalculatedLines";
 import { asBusinessEngagementValue } from "./businessFoundation/engagementReaders";
 import { BUSINESS_CHANNEL_CATEGORIES } from "./businessFoundation/channelCategories";
 import { browserCountryHint } from "./BrowserRegion.ts";
+
+/** The marketplaces K1 added, Amazon KDP among them, in the fee data's order. */
+const K1_NAMES = [...new Set(CHANNEL_FEE_DATA.map(row => row.provider).filter(name => (K1_PROVIDERS as readonly string[]).includes(name) || name === "Amazon KDP"))];
 
 /* I1: Global Settings, the one store of the rates and limits the calculated lines read. */
 
@@ -39,7 +42,26 @@ describe("the starting values", () => {
             ["Apple App Store", "15", "0", "0"],
             ["Google Play", "15", "0", "0"],
             ["Substack", "10", "0", "0"],
-            ["TikTok Shop", "9", "0", "0"]
+            ["TikTok Shop", "9", "0", "0"],
+            // (Checked 2026-12-23, K1: the marketplaces added that publish their share in the UK.)
+            ["Faire", "15", "0", "0"],
+            ["Envato", "50", "0", "0"],
+            ["Creative Market", "50", "0", "0"],
+            ["Amazon KDP", "30", "0", "0"],
+            ["Apple Books", "30", "0", "0"],
+            ["Kobo", "30", "0", "0"],
+            ["itch.io", "10", "0", "0"],
+            ["Udemy", "63", "0", "0"],
+            ["Tes", "40", "0", "0"],
+            ["Eventbrite", "0", "0", "0"],
+            ["Airbnb Services & Experiences", "20", "0", "0"],
+            ["Preply", "33", "0", "0"],
+            ["PeoplePerHour", "20", "0", "0"],
+            ["Freelancer.com", "10", "0", "0"],
+            ["TaskRabbit", "0", "0", "0"],
+            ["Fresha", "20", "0", "0"],
+            ["Rover", "15", "0", "0"],
+            ["Pawshake", "19", "0", "0"]
         ]);
         expect(settings.channelFees).toHaveLength(CHANNEL_FEE_DATA.length);
         // (A row not checked yet holds no rate unless its note names a secondary source; a row not available holds none.)
@@ -63,7 +85,7 @@ describe("the starting values", () => {
 describe("reading what was saved", () => {
 
     it("keeps exactly what was saved: a cleared figure stays cleared, a removed channel stays removed", () => {
-        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 6, usefulLife: {} });
+        const settings = asGlobalSettings({ targetReserveMonths: "", channelFees: [], channelFeeDataVersion: 7, usefulLife: {} });
         expect(settings.targetReserveMonths).toBe("");
         expect(settings.channelFees).toEqual([]);
         expect(settings.usefulLife).toEqual({});
@@ -71,8 +93,15 @@ describe("reading what was saved", () => {
 
     it("adds the app stores' rows once to a table of version 5, a removed row of another channel staying removed (2026-12-22)", () => {
         const settings = asGlobalSettings({ channelFees: [], channelFeeDataVersion: 5 });
-        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(["Apple App Store", "Google Play"]);
-        expect(settings.channelFees).toHaveLength(12);
+        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(["Apple App Store", "Google Play", ...K1_NAMES]);
+        expect(settings.channelFees).toHaveLength(12 + 6 * K1_NAMES.length);
+    });
+
+    it("adds the new marketplaces' rows once to a table of version 6, one row for each country (K1, 2026-12-23)", () => {
+        const settings = asGlobalSettings({ channelFees: [], channelFeeDataVersion: 6 });
+        expect([...new Set(settings.channelFees.map(row => row.channel))]).toEqual(K1_NAMES);
+        expect(settings.channelFees).toHaveLength(6 * K1_NAMES.length);
+        expect(settings.channelFeeDataVersion).toBe(7);
     });
 
     it("cleans a figure to digits and one point", () => {

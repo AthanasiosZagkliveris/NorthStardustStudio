@@ -338,7 +338,7 @@ describe("the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-
         expect(channelFeeRowFor("PayPal", table)?.note).toContain("checked 15/11/2026");
         expect(channelFeeRowFor("Stripe", table, "US")).toMatchObject({ commission: "2.9", fixedFee: "0.30", currency: "USD" });
         expect(channelFeeRowFor("PayPal", table, "NZ")).toMatchObject({ commission: "3.4", fixedFee: "0.45", currency: "NZD" });
-        expect(table.filter(row => row.status === "checked").every(row => row.note.includes("checked 15/11/2026") || row.note.includes("checked 17/11/2026") || row.note.includes("checked 14/12/2026") || row.note.includes("checked 22/12/2026"))).toBe(true);
+        expect(table.filter(row => row.status === "checked").every(row => row.note.includes("checked 15/11/2026") || row.note.includes("checked 17/11/2026") || row.note.includes("checked 23/12/2026") || row.note.includes("checked 14/12/2026") || row.note.includes("checked 22/12/2026"))).toBe(true);
         // (PayPal Point of Sale, Zettle's US name, takes its own row before PayPal's; owner, 2026-11-17 07:16.)
         expect(channelFeeRowFor("PayPal Point of Sale", table, "US")).toMatchObject({ commission: "2.29", fixedFee: "0.09" });
     });
@@ -353,6 +353,12 @@ describe("the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-
         expect(channelFeeRowFor("Amazon", table, "NZ")).toBeUndefined();
         expect(channelFeeRowFor("Wolt", table, "US")).toBeUndefined();
         expect(channelFeeRowFor("Amazon", table, "AU")?.commission).toBe("13");
+        // (K1: Amazon KDP is its own row, matched before Amazon's; a marketplace that publishes no rate is never charged.)
+        expect(channelFeeRowFor("Amazon KDP", table)?.commission).toBe("30");
+        // (Also where a table saved before K1 had the Amazon KDP row added at its end, after Amazon's: the longer name wins.)
+        expect(channelFeeRowFor("Amazon KDP", [...table.filter(row => row.channel !== "Amazon KDP"), ...table.filter(row => row.channel === "Amazon KDP")])?.commission).toBe("30");
+        expect(channelFeeRowFor("Wolf & Badger", table, "GB")).toBeUndefined();
+        expect(channelFeeRowFor("OnBuy", table, "IE")).toBeUndefined();
     });
 
     test("a subchannel is matched by its own name, else by its expense cards' names", () => {

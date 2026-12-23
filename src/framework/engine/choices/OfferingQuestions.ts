@@ -4,6 +4,7 @@
  * without being shown and still feeds the app (owner, 2026-12-21 22:48 UTC+2). The Value Proposition's draft and open items (Questions 15) read them too.
  * Answers are kept on the Offering under `questions`, question id to the option ids chosen, as the Profile's and the Competitor's are.
  */
+import { MARKETPLACES } from "./Marketplaces.ts";
 import type { SegmentOption } from "./SegmentQuestions.ts";
 export { offeringTypeRead } from "../businessFoundation/offeringTypes.ts";
 import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQuestions.ts";
@@ -367,17 +368,8 @@ const SUPPORT_WORRY = "support-after-they-buy";
     WHAT EACH MARKETPLACE OFFERS (2026-12-14, Research 1 PAY-16 to PAY-21; the plan, section 13): whether a buyer can subscribe there, and whether it hands over the
     files itself. Every marketplace takes the payment at the order, so How do they pay? is kept as Before they get it. Other, or one not listed, offers everything.
 */
-const MARKETPLACE_TERMS: Readonly<Record<string, { subscribe: boolean; files: boolean }>> = {
-    etsy: { subscribe: false, files: true }, amazon: { subscribe: true, files: false }, ebay: { subscribe: false, files: false }, noths: { subscribe: false, files: false },
-    folksy: { subscribe: false, files: false }, gumroad: { subscribe: true, files: true }, fiverr: { subscribe: true, files: true }, upwork: { subscribe: false, files: true },
-    // (The service booking sites and the digital platforms, section 13: each takes the payment at the booking or the order.)
-    treatwell: { subscribe: false, files: false }, classbento: { subscribe: false, files: false }, airtasker: { subscribe: false, files: false },
-    madpaws: { subscribe: false, files: false }, mytutor: { subscribe: false, files: false },
-    bandcamp: { subscribe: true, files: true }, leanpub: { subscribe: false, files: true }, steam: { subscribe: false, files: true }, cgtrader: { subscribe: false, files: true },
-    vimeo: { subscribe: true, files: true }, substack: { subscribe: true, files: true },
-    // (The app stores (owner, 2026-12-22 22:16 UTC+2): apps bought once or on a subscription, downloaded from the store.)
-    apple: { subscribe: true, files: true }, googleplay: { subscribe: true, files: true }
-};
+// (From the one list of marketplaces, K1: each takes the payment at the booking or the order.)
+const MARKETPLACE_TERMS: Readonly<Record<string, { subscribe: boolean; files: boolean }>> = Object.fromEntries(MARKETPLACES.map(entry => [entry.id, entry.terms]));
 
 /** The marketplaces the context names, each with what it offers; null where none is named or one is not listed (Other): then every option stays. */
 function marketplaceTerms(context: OfferingContext): readonly { subscribe: boolean; files: boolean }[] | null {

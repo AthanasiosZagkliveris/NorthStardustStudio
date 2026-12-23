@@ -2,6 +2,7 @@ import type { BusinessCustomerSegmentValue } from "./answers/AnswerBusinessFound
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_JOURNEY_STAGES, type BusinessChannelValue, type BusinessOfferingRelationshipEntryValue, type BusinessRelationshipTypeValue } from "./businessFoundation/engagementReaders.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, offeringIsPhysical } from "./answers/EffectiveAnswers.ts";
 import { DEMAND_SOURCES, type DemandValue, createDemand, createDemandSource, demandChannelIds } from "./DemandCapacity.ts";
+import { MARKETPLACES as MARKETPLACE_LIST } from "./choices/Marketplaces.ts";
 import { type HelpPlaces, MARKETPLACES_OF_FORM, appStoresByIncome, sellsDirectly, writtenInNames } from "./choices/SegmentQuestions.ts";
 import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
@@ -111,11 +112,7 @@ const SETTING: Readonly<Record<string, readonly Pick[]>> = {
 const DIRECT_WAYS = ["phone", "email", "inperson"];
 
 /** The marketplaces the Segment shops on (Box 4, 7a, `marketplaces`) → that Marketplace subchannel; Other by the name written in. */
-const MARKETPLACES: Readonly<Record<string, string>> = {
-    etsy: "Etsy", amazon: "Amazon", ebay: "eBay", noths: "Not On The High Street", folksy: "Folksy", gumroad: "Gumroad", fiverr: "Fiverr", upwork: "Upwork",
-    // (The service booking sites and the digital platforms, the plan "Offering cards", section 13, 2026-12-22.)
-    treatwell: "Treatwell", classbento: "ClassBento", airtasker: "Airtasker", madpaws: "Mad Paws", mytutor: "MyTutor", bandcamp: "Bandcamp", leanpub: "Leanpub", steam: "Steam", cgtrader: "CGTrader", vimeo: "Vimeo On Demand", substack: "Substack", apple: "Apple App Store", googleplay: "Google Play"
-};
+const MARKETPLACES: Readonly<Record<string, string>> = Object.fromEntries(MARKETPLACE_LIST.map(entry => [entry.id, entry.provider]));
 
 /** The shops the Segment buys from (Box 4, 7b, `shops`) → its own shop, or Retail & Wholesale's stockist, concession or distributor. */
 const SHOPS: Readonly<Record<string, Pick>> = {

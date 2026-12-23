@@ -1,7 +1,7 @@
 import { parseAmount } from "./financial/Amounts.ts";
 import { randomId } from "./answers/Readers.ts";
 import { DEFAULT_STAGE_DURATIONS, type StageDurations } from "./BusinessStage.ts";
-import { CHANNEL_FEE_DATA, FEE_COUNTRIES, feeTaxed, type ChannelFeeStatus } from "./channels/ChannelFeeData.ts";
+import { CHANNEL_FEE_DATA, FEE_COUNTRIES, K1_PROVIDERS, feeTaxed, type ChannelFeeStatus } from "./channels/ChannelFeeData.ts";
 import { figureOn } from "./legal/LegalFigures.ts";
 
 /*
@@ -112,7 +112,7 @@ export const DEFAULT_USEFUL_LIFE: Record<string, string> = {
 };
 
 /** The version of the app's fee data (ChannelFeeData.ts): raised when rows are added or their figures change, so a saved table is given them once. */
-const CHANNEL_FEE_DATA_VERSION = 6;
+const CHANNEL_FEE_DATA_VERSION = 7;
 
 /**
  * THE FIGURES VERSION 3 GAVE THE ROWS VERSION 4 CHANGES (each marketplace checked again, owner 2026-12-14 10:27 UTC+2): a saved row that still holds them
@@ -251,15 +251,19 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
     // (FROM VERSION 3 (owner, 2026-12-14 10:27 UTC+2): each row the founder left as version 3 gave it takes version 4's figures, note and status.)
     if (version === 3) {
         const data = exampleChannelFees();
-        return withNewRows(rows.map(row => untouchedVersion3(row) ? data.find(datum => datum.id === row.id) ?? row : row), [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6]);
+        return withNewRows(rows.map(row => untouchedVersion3(row) ? data.find(datum => datum.id === row.id) ?? row : row), [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP"]);
     }
     // (FROM VERSION 4 (the Offering cards plan, 2026-12-22): the booking sites' and digital platforms' rows are added once; every saved row stays as it is.)
     if (version === 4) {
-        return withNewRows(rows, [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6]);
+        return withNewRows(rows, [...NEW_IN_VERSION_5, ...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP"]);
     }
     // (FROM VERSION 5 (2026-12-22 22:43 UTC+2): the app stores' rows are added once.)
     if (version === 5) {
-        return withNewRows(rows, NEW_IN_VERSION_6);
+        return withNewRows(rows, [...NEW_IN_VERSION_6, ...K1_PROVIDERS, "Amazon KDP"]);
+    }
+    // (FROM VERSION 6 (K1, owner's go 2026-12-23 20:37 UTC+2): the new marketplaces' rows are added once.)
+    if (version === 6) {
+        return withNewRows(rows, [...K1_PROVIDERS, "Amazon KDP"]);
     }
     const held = new Set(rows.map(row => row.channel.trim().toLowerCase() + "|" + row.country));
     return [...rows, ...exampleChannelFees().filter(row => !held.has(row.channel.trim().toLowerCase() + "|" + row.country))];
