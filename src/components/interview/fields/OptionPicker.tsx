@@ -207,8 +207,9 @@ interface OptionPickerProps {
     shortOption?: (option: string) => string;
     /**
      * THE FULL NAME BESIDE THE SHORT WORDS (owner, 2026-12-23, the Legal Form "Ltd": "set the full name of the Ltd next to it"): where the box shows the chosen
-     * option's short words, these words (the ones the short words leave out: "Private Company Limited by Shares" beside "Ltd") stand on the line under the box,
-     * in the body size and ink. Where the full option fits the box, the line is not shown.
+     * option's short words, these words (the full name the short words leave out: "Private limited company" beside "Ltd") follow them in the box, after a
+     * comma ("Ltd, Private limited company"; owner, 2026-12-23 evening: next to it, not under it), where they fit whole; else the short words alone. Where the
+     * full option fits the box, it shows alone.
      */
     besideShort?: (option: string) => string;
 
@@ -679,9 +680,15 @@ export default function OptionPicker({
             return;
         }
         shown.removeAttribute("data-short");
+        shown.removeAttribute("data-tight");
         const full = shown.querySelector<HTMLElement>(".option-picker-option-full");
         if (full && full.scrollWidth > full.clientWidth + 0.5) {
             shown.setAttribute("data-short", "");
+            // (The full name beside the short words (besideShort) only where it fits whole; else the short words alone, never cut: owner, 2026-12-23.)
+            const short = shown.querySelector<HTMLElement>(".option-picker-option-short");
+            if (short?.querySelector(".option-picker-beside-words") && short.scrollWidth > short.clientWidth + 0.5) {
+                shown.setAttribute("data-tight", "");
+            }
         }
     });
 
@@ -710,7 +717,6 @@ export default function OptionPicker({
 
     return (
 
-        <>
         <div
             className="option-picker"
             data-size={cellStep ?? (fill === "fit" ? "fit" : fill ? "fill" : hug && alone ? "full" : hug ? "hug" : step)}
@@ -740,7 +746,7 @@ export default function OptionPicker({
                     {boxShort && value.trim() !== ""
                         // (The chosen option in the box as in the list: its short words where its full ones do not fit, never the full words cut after ": ";
                         // owner, 2026-12-06, a Linked registration's "UK Trade Mark (LUMEN & LOOM): …", "Why is there the colon and dots?".)
-                        ? <><span className="option-picker-option-full">{display}</span><span className="option-picker-option-short" aria-hidden="true">{boxShort(display)}</span></>
+                        ? <><span className="option-picker-option-full">{display}</span><span className="option-picker-option-short" aria-hidden="true">{boxShort(display)}{besideShort && besideShort(display) !== "" && <span className="option-picker-beside-words">{", " + besideShort(display)}</span>}</span></>
                         : display}
                 </span>
 
@@ -856,10 +862,6 @@ export default function OptionPicker({
             )}
 
         </div>
-        {besideShort && value.trim() !== "" && besideShort(display) !== "" && (
-            <span className="option-picker-beside">{besideShort(display)}</span>
-        )}
-        </>
 
     );
 

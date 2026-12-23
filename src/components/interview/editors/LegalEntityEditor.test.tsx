@@ -592,9 +592,12 @@ describe("a legal form's full name beside its short words (owner, 2026-12-23: \"
         expect(legalFormBeside("Private Company (Pty) Ltd")).toBe("");
     });
 
-    it("draws the line under the box beside the chosen form", () => {
+    it("writes it in the box after the short words, never on a line under the box (owner, 2026-12-23 evening)", () => {
         render(<LegalEntityEditor value={asLegalEntityValue({ organisation: { country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" } })} onChange={() => undefined} />);
-        expect(document.querySelector(".option-picker-beside")?.textContent).toBe("Private limited company");
+        const shorts = [...document.querySelectorAll(".option-picker-value .option-picker-option-short")].map(node => node.textContent);
+        expect(document.querySelector(".option-picker-value .option-picker-beside-words")?.textContent).toBe(", Private limited company");
+        expect(shorts).toContain("Ltd, Private limited company");
+        expect(document.querySelector(".option-picker-beside")).toBeNull();
     });
 
 });

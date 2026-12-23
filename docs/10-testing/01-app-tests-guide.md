@@ -591,7 +591,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - saves a typed activity with its code, and reads it back
 - **a legal form's full name beside its short words (owner, 2026-12-23: "set the full name of the Ltd next to it")** (2)
   - names the words the short ones leave out, and nothing for a name with no brackets
-  - draws the line under the box beside the chosen form
+  - writes it in the box after the short words, never on a line under the box (owner, 2026-12-23 evening)
 - **LegalEntityEditor: a change of country empties the state and the address** (2)
   - empties the address and the state the instant the country changes, and keeps them when the same country is chosen again
   - keeps the state, the legal form and the activities when the same country is chosen again (Questions 4, section 9)
