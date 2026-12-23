@@ -726,11 +726,12 @@ None.
     - 1 = Mild, 5 = Strong.
     - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).
 - **N3. How does this person want to feel?**
-  - Options: ticked, then each rated 1 to 5: Confident; Glad to work with you; Prosperous; Optimistic; Inspired.
+  - Options: ticked, then each rated 1 to 5: Confident; Satisfied; Prosperous; Optimistic; Inspired.
   - "i":
     - The feelings that decide whether they buy. Choose up to three, then rate each.
-    - For example, sure they chose the right supplier, or glad to work with you again.
+    - For example, sure they chose the right supplier, or satisfied enough to come back.
     - Confident: sure they made the right choice.
+    - Satisfied: glad to work with you again.
     - Prosperous: growing in their work.
     - Optimistic: hopeful about their business.
     - 1 = Mild, 5 = Strong.

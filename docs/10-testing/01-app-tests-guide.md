@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,901 tests in 286 files.**
+**2,916 tests in 287 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,149 | 120 |
-| [Business rules](#business-rules-every-test) | 1,253 | 110 |
+| [Business rules](#business-rules-every-test) | 1,268 | 111 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2054,7 +2054,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-110 files, 1,253 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+111 files, 1,268 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (46 files, 535 tests)
 
@@ -3174,7 +3174,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (11 files, 230 tests)
+### src/framework/engine/choices/ (12 files, 245 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3361,6 +3361,27 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen's weaving and craft teaching fit eight purposes, Creation & Expression among them
   - Quillfield's systems design fits Productivity and not Everyday Needs
   - a shop, software or no code fits every purpose
+
+#### ProfilePlan.test.ts (15)
+
+- **the Profile plan: hides** (6)
+  - P1: reads the Segment's settled answers, so Solopreneurs only sets the job level to Owner without asking it
+  - P2: a Direct Segment of Minors gets a teenager's goals and ways of being seen, and keeps Cost
+  - H1: sets every role and does not ask it for self-employed customers
+  - H2: hides the kinds of work that cannot happen where the customers work
+  - G4: hides seeing or trying it in person where the Segment buys and is reached only online
+  - G5: a baby or child end user is not offered Attractive or Nostalgic
+- **the Profile plan: orders** (8)
+  - G1: Positioning's purposes put their goal first
+  - G2: the Differentiation puts its values first in B1
+  - G3: asks which events where the Segment discovers at events
+  - G6: the customers' workplace puts its kinds of work first
+  - S1 to S4: the Segment's trigger, discovery, industry and setting
+  - W2 to W8: the card's own answers
+  - orders never hide an option
+  - W1: names the B2B feeling with one word, Satisfied
+- **the Profile plan: the job questions stay asked** (1)
+  - asks the job level of a business Profile that is not self-employed
 
 #### ProfileQuestions.test.ts (44)
 
