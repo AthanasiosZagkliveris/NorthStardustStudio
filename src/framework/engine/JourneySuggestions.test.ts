@@ -50,8 +50,9 @@ describe("the channels the Foundation suggests, stage by stage", () => {
     test("Lumen & Loom's London Homemakers: social media and events from the Profiles; card and wallet from how they pay", () => {
         const list = journeySuggestions(lumen.foundation.segments[0]);
         expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "In Person › Trade Fair / Exhibition"]));
-        // Purchase (I2): its own studio, online (an Online Store, as the throws are items), the fair from its Profiles' events; card and wallet; the workshops booked.
-        expect(named(list, "purchase")).toEqual(["In Person › Studio / Shop", "Website › Online Store", "In Person › Trade Fair / Exhibition", "Direct Payment › Card", "Direct Payment › Payment Link", "Website › Booking / Registration Page"]);
+        // Purchase (I2): a marketplace (Etsy for the throws, ClassBento for the workshops: no website of its own at first, owner 2026-12-23), its own studio, the
+        // fair from its Profiles' events; card and wallet; the workshops booked (the Booking Page dismissed in the example: ClassBento takes the bookings).
+        expect(named(list, "purchase")).toEqual(["Marketplace", "In Person › Studio / Shop", "In Person › Trade Fair / Exhibition", "Marketplace › Etsy", "Marketplace › ClassBento", "Direct Payment › Card", "Direct Payment › Payment Link", "Website › Booking / Registration Page"]);
         // A physical item: shipped (Physical Delivery); compared by what other people recommend (D1).
         expect(named(list, "delivery")).toContain("Physical Delivery");
         expect(named(list, "evaluation")).toEqual(expect.arrayContaining(["Referral & Affiliates › Customer Referral"]));

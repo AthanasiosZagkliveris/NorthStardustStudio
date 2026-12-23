@@ -46,7 +46,7 @@ Legend for "Generated item": **Reg row** = `formation.additionalNumbers` row; **
 | GB19 | a Capability cost of kind **premises** or an Offering with O1 = physical (production waste) | Req (`other`) "Business waste duty of care": waste transfer note per load, registered carrier; "Waste carrier registration" when the business regularly carries its own waste | none stated | https://www.gov.uk/managing-your-waste-an-overview |
 | GB20 (removed 2026-12-18: Tiles does not cover food, Questions 4, section 17) | an activity code in food and drink (SIC divisions 10, 11, 56, 47.2x) or an Offering that is food | Req (`additional`) "Food business registration with the local authority", at least 28 days before trading, each site separately | No fee stated | https://www.gov.uk/food-business-registration |
 
-**Lumen & Loom would get:** GB1 to GB7, GB10 (a director), GB13 (B2C online shop), GB14, GB15, GB17 (studio), GB19; GB8 as a Review suggestion once the forecast passes £90,000; GB11/GB12 once a non-family employee is added; GB18 only if music plays at the workshops (a question the app does not ask yet).
+**Lumen & Loom would get:** GB1 to GB7, GB10 (a director), GB13 (B2C: customer details kept for its Etsy, ClassBento and studio orders; no website of its own since 2026-12-23), GB14, GB15, GB17 (studio), GB19; GB8 as a Review suggestion once the forecast passes £90,000; GB11/GB12 once a non-family employee is added; GB18 only if music plays at the workshops (a question the app does not ask yet).
 
 ### 2.2 United States (US): every state and DC (example: Quillfield, New York)
 
