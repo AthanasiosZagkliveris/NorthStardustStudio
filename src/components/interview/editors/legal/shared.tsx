@@ -48,9 +48,19 @@ export function legalFormShort(option: string): string {
 /**
  * THE WORDS BESIDE A LEGAL FORM'S SHORT WORDS (OptionPicker's besideShort; owner, 2026-12-23: "set the full name of the Ltd next to it"): the words
  * `legalFormShort` leaves out, shown on the line under the box while it shows the short ones: "Private Company Limited by Shares" beside "Ltd",
- * "general partnership" beside "Avoin yhtiö". A name with nothing in brackets has none.
+ * "general partnership" beside "Avoin yhtiö". A name with nothing in brackets has none. A UK or Irish company limited by shares shows its everyday name,
+ * "Private limited company" (owner, 2026-12-23: "Yes that sound good"; GOV.UK's own words); the list and the documents keep the formal name.
  */
+const EVERYDAY_FORM_NAMES: Readonly<Record<string, string>> = {
+    "Private Company Limited by Shares (Ltd)": "Private limited company",
+    "Private Company Limited by Shares (LTD)": "Private limited company"
+};
+
 export function legalFormBeside(option: string): string {
+    const everyday = EVERYDAY_FORM_NAMES[option.trim()];
+    if (everyday) {
+        return everyday;
+    }
     const match = /^(.*?)\s*\(([^()]+)\)$/.exec(option.trim());
     if (!match) {
         return "";

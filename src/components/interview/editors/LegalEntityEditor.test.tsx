@@ -583,7 +583,8 @@ describe("a legal form's full name beside its short words (owner, 2026-12-23: \"
 
     it("names the words the short ones leave out, and nothing for a name with no brackets", () => {
         expect(legalFormShort("Private Company Limited by Shares (Ltd)")).toBe("Ltd");
-        expect(legalFormBeside("Private Company Limited by Shares (Ltd)")).toBe("Private Company Limited by Shares");
+        expect(legalFormBeside("Private Company Limited by Shares (Ltd)")).toBe("Private limited company");
+        expect(legalFormBeside("Private Company Limited by Shares (LTD)")).toBe("Private limited company");
         expect(legalFormBeside("Private Limited Company (LLC / Ltd / GmbH)")).toBe("Private Limited Company");
         expect(legalFormShort("Avoin yhtiö (general partnership)")).toBe("Avoin yhtiö");
         expect(legalFormBeside("Avoin yhtiö (general partnership)")).toBe("general partnership");
@@ -593,7 +594,7 @@ describe("a legal form's full name beside its short words (owner, 2026-12-23: \"
 
     it("draws the line under the box beside the chosen form", () => {
         render(<LegalEntityEditor value={asLegalEntityValue({ organisation: { country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" } })} onChange={() => undefined} />);
-        expect(document.querySelector(".option-picker-beside")?.textContent).toBe("Private Company Limited by Shares");
+        expect(document.querySelector(".option-picker-beside")?.textContent).toBe("Private limited company");
     });
 
 });
