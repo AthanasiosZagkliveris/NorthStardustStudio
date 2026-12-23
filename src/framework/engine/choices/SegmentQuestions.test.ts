@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { segmentQuestionAsked } from "./SegmentQuestions";
 import {
     SEGMENT_INDUSTRIES,
     SEGMENT_QUESTIONS,
@@ -64,7 +63,6 @@ describe("the Segment's questions", () => {
         expect(ids(segmentQuestionsOf("demographics", { age: ["minor"] }, students))).toEqual(["age", "work", "gender"]);
         expect(ids(segmentOptions(question("work2"), { age: ["minor"] }, students))).not.toContain("retired");
         expect(ids(segmentOptions(question("work2"), { age: ["peak"] }, students))).toContain("retired");
-        expect(ids(segmentOptions(question("pay"), { age: ["minor"] }, students))).not.toContain("bnpl");
     });
 
     it("asks the kind of area from Planning, only for one place or one country", () => {
@@ -72,13 +70,6 @@ describe("the Segment's questions", () => {
         expect(ids(segmentQuestionsOf("geographics", { reach: ["city"] }, { ...OPEN, stage: "plan" }))).toEqual(["reach", "area"]);
         expect(ids(segmentQuestionsOf("geographics", { reach: ["city"] }, OPEN))).toEqual(["reach", "area"]);
         expect(ids(segmentQuestionsOf("geographics", { reach: ["online"] }, OPEN))).toEqual(["reach"]);
-    });
-
-    it("keeps invoicing for business customers", () => {
-        expect(ids(segmentOptions(question("pay"), {}, { ...OPEN, frame: "people" }))).toEqual(["card", "wallet", "cash", "bnpl", "transfer"]);
-        expect(ids(segmentOptions(question("pay"), {}, OPEN))).toContain("invoicepo");
-        // (Saved before the split: "Invoice, bank transfer or purchase order" is both of its parts.)
-        expect(asSegmentAnswers({ pay: ["card", "invoice"] }).pay).toEqual(["card", "invoicepo", "transfer"]);
     });
 
     it("makes 'They don't typically share' exclude the other ways, and holds the limits", () => {
@@ -155,16 +146,10 @@ describe("the Segment's questions", () => {
         expect(segmentSettle({ work: ["working"], work2: ["student"], workenv: ["remote"] }, people)).toEqual({ work: ["working"], workenv: ["remote"] });
     });
 
-    it("starts the way of paying from where they buy: Digital wallets online, and leaves a chosen way alone", () => {
-        const pay = (saved: SegmentAnswers) => ({ ...saved, ...segmentAnswerStarts(saved, saved) }).pay;
-        expect(pay({ setting: ["online"] })).toEqual(["wallet"]);
-        expect(pay({ setting: ["direct"] })).toBeUndefined();
-        expect(pay({ setting: ["online"], pay: ["card"] })).toEqual(["card"]);
-        // (It follows where they buy until answered: online, then in your own shop, no wallet.)
-        expect(pay({ setting: ["own"] })).toBeUndefined();
-        // (A wallet copied by the old choice is taken out once, so it follows again; one changed is kept.)
-        expect(withoutCopiedStarts({ setting: ["online"], pay: ["wallet"], age: ["minor"], work: ["notworking"], work2: ["student"] })).toEqual({ setting: ["online"], age: ["minor"] });
-        expect(withoutCopiedStarts({ setting: ["online"], pay: ["card"], age: ["peak"], work: ["notworking"] })).toEqual({ setting: ["online"], pay: ["card"], age: ["peak"], work: ["notworking"] });
+    it("takes out each start the old choice copied, once, so it follows again; one changed is kept", () => {
+        // (How you take payments left the Segment for the Offering, O38, 2026-12-23: its start is the Offering's now, OfferingPayments.test.ts.)
+        expect(withoutCopiedStarts({ setting: ["online"], age: ["minor"], work: ["notworking"], work2: ["student"] })).toEqual({ setting: ["online"], age: ["minor"] });
+        expect(withoutCopiedStarts({ setting: ["online"], age: ["peak"], work: ["notworking"] })).toEqual({ setting: ["online"], age: ["peak"], work: ["notworking"] });
     });
 
     it("reads an older saved Where do your customers usually shop? as where they buy (I2, 2026-12-19)", () => {
@@ -222,10 +207,9 @@ describe("the Segment's questions", () => {
         const lines = segmentAnswerLines({ comfort: ["5"], competition: ["4"] });
         expect(lines).toContainEqual({ label: "How comfortable are your customers online?", value: "5 of 5 (Confident)" });
         expect(lines).toContainEqual({ label: "How crowded is your market?", value: "4 of 5" });
-        // (In the card's order: how they share stands in Finding & Choosing, before how they pay, since 2026-11-16.)
-        expect(segmentAnswerLines({ share: ["public", "friends"], pay: ["card"] })).toEqual([
-            { label: "How do your customers share what they like?", value: "They post it publicly on social media; They tell friends and family" },
-            { label: "How do you take payments?", value: "Credit / debit card" }
+        // (In the card's order: how they share stands in Finding & Choosing, before where they buy, since 2026-11-16.)
+        expect(segmentAnswerLines({ share: ["public", "friends"], setting: ["online"] }).map(line => line.label)).toEqual([
+            "How do your customers share what they like?", SEGMENT_QUESTIONS.find(entry => entry.id === "setting")!.label
         ]);
     });
 
@@ -335,9 +319,9 @@ describe("Box 4's order", () => {
         const people = { ...OPEN, frame: "people" as const };
         const business = { ...OPEN, frame: "business" as const };
         // (How they share before where they discover, whose order it sets: 1.6, the second batch of the review.)
-        expect(ids(segmentQuestionsOf("purchasing", {}, people))).toEqual(["comfort", "social", "trigger", "share", "discover", "path", "setting", "pay"]);
-        expect(segmentQuestionsOf("purchasing", {}, people).map(entry => entry.group)).toEqual([...Array(6).fill("Finding & Choosing"), "Buying & Paying", "Buying & Paying"]);
-        expect(ids(segmentQuestionsOf("purchasing", {}, business))).toEqual(["comfort", "discover", "authorise", "setting", "pay"]);
+        expect(ids(segmentQuestionsOf("purchasing", {}, people))).toEqual(["comfort", "social", "trigger", "share", "discover", "path", "setting"]);
+        expect(segmentQuestionsOf("purchasing", {}, people).map(entry => entry.group)).toEqual([...Array(6).fill("Finding & Choosing"), "Buying & Paying"]);
+        expect(ids(segmentQuestionsOf("purchasing", {}, business))).toEqual(["comfort", "discover", "authorise", "setting"]);
     });
 });
 
@@ -417,49 +401,22 @@ describe("where they discover: the traditional ways", () => {
         expect(segmentSettle({ reach: ["online"], discover: ["passing", "search"] }, people).discover).toEqual(["search"]);
     });
     it("asks where they see adverts only where adverts are ticked; the answer goes with the tick", () => {
-        expect(ids(segmentQuestionsOf("purchasing", { discover: ["adverts"] }, people))).toEqual(["comfort", "social", "trigger", "share", "discover", "advertising", "path", "setting", "pay"]);
+        expect(ids(segmentQuestionsOf("purchasing", { discover: ["adverts"] }, people))).toEqual(["comfort", "social", "trigger", "share", "discover", "advertising", "path", "setting"]);
         expect(ids(segmentQuestionsOf("purchasing", { discover: ["flyers"] }, people))).not.toContain("advertising");
         expect(segmentSettle({ discover: ["flyers"], advertising: ["radio"] }, people).advertising).toBeUndefined();
         expect(segmentSettle({ discover: ["adverts"], advertising: ["radio"] }, people).advertising).toEqual(["radio"]);
     });
 });
 
-describe("2.8: how they pay, from who decides; no payment service where they buy on a marketplace", () => {
+describe("2.8: no payment service where they buy on a marketplace", () => {
 
-    it("starts Invoice or purchase order where a manager signs off or a formal procurement decides", () => {
-        expect(segmentAnswerStarts({ authorise: ["executive"] }, { authorise: ["executive"] }).pay).toEqual(["invoicepo"]);
-        expect(segmentAnswerStarts({}, { orgtype: ["public"] }).pay).toEqual(["invoicepo"]);
-        expect(segmentAnswerStarts({}, { setting: ["online"], authorise: ["procurement"] }).pay).toEqual(["wallet", "invoicepo"]);
-        expect(segmentAnswerStarts({ authorise: ["solo"] }, { authorise: ["solo"] }).pay).toBeUndefined();
-    });
+    // (Invoice or purchase order from who decides is the Offering's start since 2026-12-23: OfferingPayments.test.ts.)
     it("asks no payment service any more: its fees are an expense card on the sales place (owner, 2026-12-14)", () => {
         expect(SEGMENT_QUESTIONS.some(entry => entry.id === "providers")).toBe(false);
     });
 });
 
-describe("how you take payments: your choice, not asked on a marketplace (owner, 2026-12-14)", () => {
-    const business = { ...OPEN, frame: "business" as const };
-    const pays = (answers: SegmentAnswers) => ids(segmentOptions(question("pay"), answers, business));
-
-    it("is not asked where they shop on a marketplace, which sets how they pay", () => {
-        expect(segmentQuestionAsked(question("pay"), { setting: ["marketplace"] }, business)).toBe(false);
-        expect(segmentQuestionAsked(question("pay"), { setting: ["own"] }, business)).toBe(true);
-        expect(segmentSettle({ setting: ["marketplace"], pay: ["card"] }, business).pay).toBeUndefined();
-    });
-    it("is asked only where they buy from you yourself: online, in your own shop, at markets or directly (I2, 2026-12-19)", () => {
-        expect(segmentQuestionAsked(question("pay"), { setting: ["shops"], shops: ["stockists", "resellers"] }, business)).toBe(false);
-        expect(segmentQuestionAsked(question("pay"), { setting: ["shops", "own"], shops: ["stockists"] }, business)).toBe(true);
-        expect(segmentQuestionAsked(question("pay"), { setting: ["shops", "markets"] }, business)).toBe(true);
-        expect(segmentQuestionAsked(question("pay"), { setting: ["direct"] }, business)).toBe(true);
-        expect(segmentSettle({ setting: ["shops"], shops: ["concession"], pay: ["card"] }, business).pay).toBeUndefined();
-    });
-    it("offers no Cash online only, and every way in your own shop", () => {
-        expect(pays({ setting: ["online"] })).not.toContain("cash");
-        expect(pays({ setting: ["online", "marketplace"] })).not.toContain("cash");
-        expect(pays({ setting: ["own"] })).toEqual(["card", "wallet", "cash", "bnpl", "invoicepo", "transfer"]);
-        expect(pays({ setting: ["online", "own"] })).toContain("cash");
-    });
-});
+// (How you take payments: your choice, not asked on a marketplace (owner, 2026-12-14): the rules moved with the question to the Offering, OfferingPayments.test.ts.)
 
 /* THE SEGMENT'S SUPPORT & COMMUNICATION (owner, 2026-12-17): asked once in the Offerings dialog, the ways to reach you tailored to the Segment. */
 describe("the Segment's Support & Communication", () => {
@@ -529,7 +486,7 @@ describe("the plan \"Segment card & Business System unlock\" (owner's go 2026-12
         const enterprise = of(["b2b"], ["enterprise"], ["b2b:direct"], [], true);
         const shown = segmentPositioningShown({ orgtype: ["private"] }, undefined, enterprise);
         expect(shown.authorise).toEqual(["procurement"]);
-        expect(shown.pay).toEqual(["invoicepo"]);
+        // (And Invoice or purchase order on its Offerings: OfferingPayments.test.ts, since How you take payments moved there, 2026-12-23.)
         // (Mid-Market sets Medium-sized, which starts nothing.)
         expect(segmentPositioningShown({ orgtype: ["private"] }, undefined, of(["b2b"], ["mid"], ["b2b:direct"], [], true)).authorise).toBeUndefined();
     });

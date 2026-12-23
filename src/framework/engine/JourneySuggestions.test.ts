@@ -1,4 +1,5 @@
 import { describe, expect, test, it } from "vitest";
+import { segmentIdentityOf } from "./SegmentContext";
 import { asBusinessEngagementValue, asBusinessFoundationValue, createBusinessChannel } from "./answers/AnswerUtils.ts";
 import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, demandSourceKey, withAnswerSources, offeringRoute, firstSourceKind, segmentHelpPlaces } from "./JourneySuggestions.ts";
 import { createDemand, createDemandSource } from "./DemandCapacity.ts";
@@ -37,7 +38,10 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         // works it out alone (E2, as they buy online).
         expect(named(list, "evaluation")).toEqual(["Samples & Trials › Demo", "Online Reviews › Review Sites", "Email › Direct Email", "Social Media › LinkedIn", "Community › Slack", "Community › Agency founder communities", "Online / Live", "Website › Help Centre / FAQ", "Website › Contact Page"]);
         // Purchase: online, a service, so the Main Website, not an Online Store (I2); they pay by invoice; directly from you, by email (I2).
-        expect(named(list, "purchase")).toEqual(["Website › Main Website", "Direct Payment › Invoice", "Direct Payment › Bank Transfer", "Email › Direct Email", "Website › Main Website"].filter((entry, at, all) => all.indexOf(entry) === at));
+        // (How you take payments is each Offering's since 2026-12-23 (O38), and Invoice or purchase order is offered to business customers only: read with
+        // Quillfield's own Positioning, B2B, as the app reads it.)
+        const asIn = journeySuggestions(quill.foundation.segments[0], segmentIdentityOf(JSON.parse(quillText).systems["1"].responses[2].value.organisation));
+        expect(named(asIn, "purchase")).toEqual(["Website › Main Website", "Direct Payment › Invoice", "Direct Payment › Bank Transfer", "Email › Direct Email", "Website › Main Website"].filter((entry, at, all) => all.indexOf(entry) === at));
         // Delivery: sent by you online, live online sessions (the audit's video calls) (O29); the files and the meeting tool (O21, O22). (The Care Retainer is
         // work sent by you since 2026-12-22, the Offering cards plan: no longer ongoing online access, so no Website at Delivery.)
         expect(named(list, "delivery")).toEqual(["File Delivery", "Online / Live", "File Delivery › Email Attachment", "File Delivery › Client Portal", "Online / Live › Zoom"]);
@@ -99,10 +103,12 @@ describe("the channels the Foundation suggests, stage by stage", () => {
 
     test("Buy Now, Pay Later at the payment link, media and reviews at the review sites, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50; I13)", () => {
         const segment = quill.foundation.segments[0];
-        const bare = { ...segment, profiles: [], offerings: [], questions: { ...segment.questions, pay: ["bnpl"], discover: ["media"], setting: ["marketplace"], authorise: [], help: [], keep: [] } };
-        // (On a marketplace the marketplace takes the payment: no Direct Payment channel; owner, 2026-12-14.)
+        const bare = { ...segment, profiles: [], offerings: [], questions: { ...segment.questions, discover: ["media"], setting: ["marketplace"], authorise: [], help: [], keep: [] } };
+        // (On a marketplace the marketplace takes the payment: no Direct Payment channel; owner, 2026-12-14. How you take payments is the Offering's, O38, since 2026-12-23.)
+        const paying = [{ ...segment.offerings[0], questions: { o38: ["bnpl"] } }];
+        expect(journeySuggestions({ ...bare, offerings: paying }).filter(entry => entry.category === "Direct Payment")).toEqual([]);
         expect(journeySuggestions(bare).map(entry => entry.stage + " " + entry.category + " › " + entry.name)).toEqual(["discovery Online Reviews › Review Sites", "purchase Marketplace › "]);
-        const online = { ...bare, questions: { ...bare.questions, setting: ["online", "marketplace"] } };
+        const online = { ...bare, offerings: paying, questions: { ...bare.questions, setting: ["online", "marketplace"] } };
         expect(named(journeySuggestions(online), "purchase")).toContain("Direct Payment › Payment Link");
     });
 
@@ -259,7 +265,10 @@ describe("the marketplaces and shops a Segment names (owner, 2026-11-15 16:26)",
         const market = { ...base, id: "m", profiles: [], offerings: [], questions: { setting: ["marketplace"], marketplaces: ["etsy", "noths", "other"], "marketplaces-other": ["Vinted"] } } as never;
         expect(named(journeySuggestions(market), "purchase")).toEqual(["Marketplace", "Marketplace › Etsy", "Marketplace › Not On The High Street", "Marketplace › Vinted"]);
         const shops = { ...base, id: "s", profiles: [], offerings: [], questions: { setting: ["online", "own", "shops"], shops: ["stockists", "concession", "distributors"] } } as never;
-        expect(named(journeySuggestions(shops), "purchase")).toEqual(["In Person › Studio / Shop", "Website › Online Store", "Retail & Wholesale › Retail Stockist", "Retail & Wholesale › Concession / Shop-in-shop", "Retail & Wholesale › Distributor", "Direct Payment › Payment Link"]);
+        expect(named(journeySuggestions(shops), "purchase")).toEqual(["In Person › Studio / Shop", "Website › Online Store", "Retail & Wholesale › Retail Stockist", "Retail & Wholesale › Concession / Shop-in-shop", "Retail & Wholesale › Distributor"]);
+        // (Its Offering takes Digital wallets online, a start of How do you take payments? (O38, the Offering's since 2026-12-23): the Payment Link.)
+        const selling = { ...(shops as object), offerings: [{ id: "k", name: "Kits", category: "Physical product", questions: {} }] } as never;
+        expect(named(journeySuggestions(selling), "purchase")).toContain("Direct Payment › Payment Link");
     });
 });
 

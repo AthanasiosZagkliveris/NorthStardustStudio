@@ -414,10 +414,6 @@
                     "online",
                     "direct"
                   ],
-                  "pay": [
-                    "invoicepo",
-                    "transfer"
-                  ],
                   "tam": [
                     "boutique"
                   ],
@@ -1061,6 +1057,10 @@
                       "o22": [
                         "zoom"
                       ],
+                      "o38": [
+                        "invoicepo",
+                        "transfer"
+                      ],
                       "o30": [
                         "before"
                       ],
@@ -1113,6 +1113,10 @@
                       "o21": [
                         "portal"
                       ],
+                      "o38": [
+                        "invoicepo",
+                        "transfer"
+                      ],
                       "o30": [
                         "deposit"
                       ],
@@ -1156,6 +1160,10 @@
                       ],
                       "o29": [
                         "byyou"
+                      ],
+                      "o38": [
+                        "invoicepo",
+                        "transfer"
                       ]
                     }
                   }

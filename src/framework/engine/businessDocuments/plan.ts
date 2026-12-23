@@ -6,7 +6,7 @@ import { OFFERING_QUESTIONS, offeringAnswerLines, offeringOptions } from "../cho
 import { workspacesOf, WORKSPACE_GROUP_ID, COST_FREQUENCY_COLUMN } from "../answers/AnswerUtils.ts";
 import { offeringRelationshipsFor } from "../JourneySuggestions.ts";
 import { activitiesLine, positioningDocumentTitle } from "../ActivityClassification.ts";
-import { segmentDocumentLines, segmentBoxAnswered } from "../choices/SegmentQuestions.ts";
+import { SEGMENT_QUESTIONS, segmentDocumentLines, segmentBoxAnswered } from "../choices/SegmentQuestions.ts";
 import { segmentContextFor, segmentIdentityOf, segmentIsBusiness, settledSegmentAnswers } from "../SegmentContext.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, offeringContextOf } from "../answers/EffectiveAnswers.ts";
 import { profilePersona } from "../choices/ProfileQuestions.ts";
@@ -190,12 +190,33 @@ function companyBlocks(f: Foundation): ExportBlock[] {
     ];
 }
 
+/**
+ * PAYMENTS TAKEN, from the Offerings (How do you take payments?, O38, on each Offering since 2026-12-23): the ways its Offerings take, in the option order, after
+ * the Segment's last Purchasing answer, where the plan printed the Segment's own until then.
+ */
+function withPaymentsTaken(lines: { label: string; value: string }[], segment: Foundation["segments"][number], identity: ReturnType<typeof segmentIdentityOf>): { label: string; value: string }[] {
+    const taken = new Map<string, string>();
+    segment.offerings.forEach(offering => {
+        const answers = effectiveOfferingAnswers(offering, segment, identity);
+        const options = offeringOptions("o38", offeringContextOf(offering, segment, identity), answers);
+        options.filter(option => (answers.o38 ?? []).includes(option.id)).forEach(option => taken.set(option.id, option.label));
+    });
+    if (taken.size === 0) {
+        return lines;
+    }
+    const order = offeringOptions("o38", { type: "Service", frame: "business" }, {}).map(option => option.id);
+    const value = [...taken.entries()].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([, label]) => label).join("; ");
+    const purchasing = new Set(SEGMENT_QUESTIONS.filter(question => question.box === "purchasing").map(question => question.name));
+    const after = lines.reduce((last, line, at) => purchasing.has(line.label) ? at + 1 : last, 0);
+    return [...lines.slice(0, after), { label: "Payments taken", value }, ...lines.slice(after)];
+}
+
 function marketBlocks(f: Foundation): ExportBlock[] {
     return [
         ...labelled(positioningDocumentTitle(f.stage), text(f.definition.positioning)),
         ...f.segments.flatMap((segment, index) => [
             heading("Segment " + (index + 1) + ": " + (segment.name.trim() || "Unnamed segment")),
-            ...titled2("What we know of them", details(segmentDocumentLines(settledSegmentAnswers(segment, f.legalEntity.organisation), segmentContextFor(segmentIdentityOf(f.legalEntity.organisation, f.stage), segmentIsBusiness(segment))).map(line => [line.label, line.value]))),
+            ...titled2("What we know of them", details(withPaymentsTaken(segmentDocumentLines(settledSegmentAnswers(segment, f.legalEntity.organisation), segmentContextFor(segmentIdentityOf(f.legalEntity.organisation, f.stage), segmentIsBusiness(segment))), segment, segmentIdentityOf(f.legalEntity.organisation, f.stage)).map(line => [line.label, line.value]))),
             // A Segment with an end user (Proxy or Dual-Intent): the goals, challenges and needs are the end user's (Questions 13, 2.1).
             // (Each Profile in a sentence first, its persona: profilePersona; owner, 2026-11-17.)
             ...titled2("Customer Profiles", [...list(segment.profiles.map(profile => profilePersona(profile.name, effectiveProfileAnswers(profile, segment, segmentIdentityOf(f.legalEntity.organisation, f.stage)))).filter(Boolean)), ...table(segmentContextFor(segmentIdentityOf(f.legalEntity.organisation), segmentIsBusiness(segment)).endsUser ? ["Profile", "End user's goals", "End user's challenges", "End user's needs"] : ["Profile", "Goals", "Challenges", "Needs"], segment.profiles.map(profile => [

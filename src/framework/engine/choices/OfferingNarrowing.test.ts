@@ -41,7 +41,7 @@ describe("narrowing the Offering card", () => {
         expect(offeringKept("o30", service("GB", []), { o25: ["session"], o28: ["subscription"] })).toEqual(["before"]);
         expect(offeringKept("o30", service("GB", []), { o25: ["share"] })).toEqual(["after"]);
         expect(offeringKept("o30", digital("GB", []), { o25: ["credits"], o28: ["once"] })).toEqual(["before"]);
-        expect(ids(offeringOptions("o30", service("GB", [], { pay: ["invoicepo"] }), { o25: ["course"] }))).toContain("invoice");
+        expect(ids(offeringOptions("o30", service("GB", []), { o25: ["course"], o38: ["invoicepo"] }))).toContain("invoice");
     });
     it("N7: something to read, watch or listen to is a copy or access, and a seat for a business", () => {
         expect(ids(offeringOptions("o25", digital("GB", []), { o31: ["read"] })).sort()).toEqual(["access", "copy"]);

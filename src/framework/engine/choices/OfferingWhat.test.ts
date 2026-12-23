@@ -148,8 +148,8 @@ describe("B2C and B2B on every Offering card", () => {
         expect(offeringInfo("o25", digital({ frame: "business", relations: ["rel:serving"] })).some(line => line.startsWith("A licence for each client"))).toBe(true);
         expect(offeringInfo("o31", physical("GB", { frame: "business", buyer: "direct" })).some(line => line.includes("only for use at work"))).toBe(true);
         expect(offeringInfo("o31", physical("GB", { frame: "business", buyer: "proxy" })).some(line => line.includes("only for use at work"))).toBe(false);
-        const service: OfferingContext = { type: "Service", country: "GB", frame: "business", scales: ["enterprise"], pay: ["invoicepo"] };
-        expect(offeringInfo("o30", service).some(line => line.includes("within 30 days"))).toBe(true);
+        const service: OfferingContext = { type: "Service", country: "GB", frame: "business", scales: ["enterprise"] };
+        expect(offeringInfo("o30", service, { o38: ["invoicepo"] }).some(line => line.includes("within 30 days"))).toBe(true);
     });
 });
 

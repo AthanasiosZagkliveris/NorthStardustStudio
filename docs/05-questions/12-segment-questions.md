@@ -353,7 +353,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
 
 ## Box 4. Purchasing Power & Behaviour
 
-**Order (owner, 2026-11-08, P3): the order of a purchase.** Online comfort (1) and how they socialise (2), what makes them shop (5), where they discover (3), how they decide (6; a business: who decides, 9), where they shop (7), how they pay (8), then how they share it (4; moved up after what makes them shop on 2026-11-18, below). One box, as before; the numbers are the permanent codes (Questions 6), not positions. Every Segment is asked 1, 3, 7 and 8; the buyer is people: 2, 4, 5 and 6 (since 2026-11-06); the buyer is a business: 9.
+**Order (owner, 2026-11-08, P3): the order of a purchase.** Online comfort (1) and how they socialise (2), what makes them shop (5), where they discover (3), how they decide (6; a business: who decides, 9), where they shop (7; how they pay, 8, moved to the Offering on 2026-12-23), then how they share it (4; moved up after what makes them shop on 2026-11-18, below). One box, as before; the numbers are the permanent codes (Questions 6), not positions. Every Segment is asked 1, 3 and 7; the buyer is people: 2, 4, 5 and 6 (since 2026-11-06); the buyer is a business: 9.
 
 ### 1. How comfortable are your customers online?
 
@@ -419,7 +419,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Read by (built):* The Market document and the export. **Posting publicly** and **telling friends and family** make Customer Referral a channel at Support & Follow Up (at Discover it comes from "Friends, family & colleagues" on where they discover, so the Referrals Customer Source stays; I8, 2026-12-19), where the answers make one action each, once: "Ask for a photo or review after each sale", "Invite them to refer a friend" (`withAnswerActions`). **Keeping it to themselves** makes no referral channel, and Discover (Box 4, 3) puts search, reviews and adverts first.
 - **Asked before where they discover** (built; owner, 2026-11-18 00:46, the review's second batch, 1.6): its answer orders that list (keeping it to themselves puts search, reviews and adverts first). The code stays Box 4, 4. Its "i" matches the three options: telling friends includes private chat apps; keeping it to themselves stands alone.
 
-**Box 4 in two sections (owner, 2026-11-16 16:31).** Finding & Choosing: questions 1, 2, 5, 4 (how they share, moved up), 3, 3a and 6, then 9 for a business; this document lists them in that order. Buying & Paying: 7, 7a, 7b, 8 (8a removed 2026-12-14). The codes stay; each section is headed as a group of fields.
+**Box 4 in two sections (owner, 2026-11-16 16:31).** Finding & Choosing: questions 1, 2, 5, 4 (how they share, moved up), 3, 3a and 6, then 9 for a business; this document lists them in that order. Buying & Paying: 7, 7a, 7b (8a removed 2026-12-14; 8 moved to each Offering, O38, 2026-12-23). The codes stay; each section is headed as a group of fields.
 
 ### 3. Where do your customers discover new products?
 
@@ -528,12 +528,12 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - A marketplace is a site where many sellers sell, such as (the first three marketplaces 7a offers this Segment). An app store is Apple's App Store or Google Play (where 7a offers one).
   - Choose up to three.
 - **"On a marketplace" follows 7a** (K1b, owner's go 2026-12-23 20:37 UTC+2): its words name the first two marketplaces 7a offers ("On a marketplace, such as Treatwell or Fresha"), with "or app store" where an app store is among them; where 7a would offer Other alone, the option is not offered (a saved tick stays shown).
-- **Devices are the Profile's** (I2): the phone or computer they buy on is C1 on each Profile (Questions 13); Online starts each Profile's C1 at Smartphone and Laptop or desktop, and Digital wallets on How do you take payments? (question 8).
+- **Devices are the Profile's** (I2): the phone or computer they buy on is C1 on each Profile (Questions 13); Online starts each Profile's C1 at Smartphone and Laptop or desktop, and Digital wallets on each Offering's How do you take payments? (Questions 16, O38).
 - **A saved answer of the old question reads as** (`asSegmentAnswers`): Online, on a phone or on a computer, as Online; In a shop as Your own shop or studio (or Other shops or sellers where the saved shops held only others); Both online & in shops as Online with those; Your own shop or studio saved under question 7b moves here.
 - **Connections:**
   - *Comes from:* Nothing.
   - *Read by (built):* The Market document and the export; the Profile's C1 (devices) starts from Online (Questions 13).
-  - *Read by (built):* Customer Engagement's Purchase channels (Questions 17): Online, Website › Online Store where an Offering is a product (or none is known), else Website › Main Website; Your own shop or studio, In Person › Studio / Shop at Discover, Evaluation, Purchase and Delivery; Markets, fairs & events, the Profiles' market or fair events (C4) or In Person › Market / Pop-up; a marketplace, the Marketplace channel; Directly from you, Purchase on the ways they reach you for help (a call, a text, a messaging app, an email, in person) and on the Main Website or Booking Page where one is suggested. How they pay (question 8) is asked only where they buy from you yourself (`sellsDirectly`).
+  - *Read by (built):* Customer Engagement's Purchase channels (Questions 17): Online, Website › Online Store where an Offering is a product (or none is known), else Website › Main Website; Your own shop or studio, In Person › Studio / Shop at Discover, Evaluation, Purchase and Delivery; Markets, fairs & events, the Profiles' market or fair events (C4) or In Person › Market / Pop-up; a marketplace, the Marketplace channel; Directly from you, Purchase on the ways they reach you for help (a call, a text, a messaging app, an email, in person) and on the Main Website or Booking Page where one is suggested. Each Offering's How do you take payments? (Questions 16, O38) is asked only where they buy from you yourself (`sellsDirectly`).
   - *Read by (not built yet):* the customer journey. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
 ### 7a. Which marketplaces do your customers shop on?
@@ -579,37 +579,10 @@ NAICS and ANZSIC codes read the same way (the table in `Marketplaces.ts`). Then 
 - **The "i" says:** The shops where they buy what you sell: each becomes a channel on Foundation & Engagement. · A space inside another shop is a concession or shop-in-shop. · Choose up to two.
 - **Connections:** *Read by (built):* Retail & Wholesale › Retail Stockist (a people Segment) or Wholesale Account (a business Segment), Concession / Shop-in-shop, Distributor, Reseller, at Purchase (Questions 17).
 
-### 8. How do you take payments?
+### 8. How do you take payments? (moved to the Offering)
 
-- **Control:** ticks, as many as apply.
-- **Asked when:** they buy from you yourself: question 7 is empty or has Online, Your own shop or studio, Markets, fairs & events or Directly from you (I2, 2026-12-19; `sellsDirectly`). Before that: they do not shop on a marketplace (owner, 2026-12-14 09:25 UTC+2: "there is no point to set a segment's payment method, if it is not supported by the marketplace"; the founder chooses the ways their own shop, website or invoices take). "Buy Now, Pay Later or financing" is not offered to Minors; "Invoice or purchase order" is not offered when the buyer is people only.
-- **Options:**
-  - Credit / debit card
-  - Digital wallets
-  - Cash
-  - Buy Now, Pay Later or financing
-  - Invoice or purchase order
-  - Bank transfer
-  - (Owner, 2026-11-15 16:26: "Invoice, bank transfer or purchase order" split in two, so a bank transfer is a channel of its own; a saved answer of the old option reads as both.)
-- **The "i" says:**
-  - The ways you take payment in your own shop, on your website or by invoice. On a marketplace, the marketplace sets them.
-  - Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.
-  - Cash is still about one payment in ten in the UK (UK Finance, 2024) [PAY-06].
-  - Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.
-  - Choosing Online as where they buy starts Digital wallets here; change it freely.
-  - Select all that apply.
-- **Connections:**
-  - *Comes from:* This Segment's age (credit and Buy Now, Pay Later not for Minors) and Early Positioning's relationship (invoicing for business).
-  - *Read by (built):* The Market document and the export; the Offering's O3, whose options it orders (Invoice or purchase order puts A project or contract first; the settled answer is read, 2026-11-08; Questions 16, O3).
-  - *Read by (built):* Customer Engagement's Direct Payment channels (Card, Payment Link, Cash, Invoice, Bank Transfer; Questions 17).
-  - *Read by (not built yet):* The Offering's payment plan (instalments, invoicing). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
-- **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Digital wallets while they buy online (on a phone until I2, 2026-12-19), until answered; a saved copy unchanged since was taken out once.
-- **Invoice or purchase order starts** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8) where a manager signs off or a formal procurement decides (Who decides to buy, itself possibly a start), beside Digital wallets online; a start, following its source until answered (`segmentAnswerStarts`).
-- **Online, no Cash** (owner, 2026-12-14; I2, 2026-12-19): where they buy online only (Online, with or without a marketplace), Cash is not offered; a saved Cash stays ticked with the usual note until it is unticked.
-- **On a marketplace, not asked** (owner, 2026-12-14 09:25 UTC+2): the marketplace sets how they pay (each one's ways: Research 1, PAY-07 to PAY-14), so the question and its saved answer leave the Segment there (the settling drops an answer no longer asked).
-- **Only where they buy from you yourself** (2026-12-14, the conflicts found after the payment services question went; I2, 2026-12-19): where they buy only in other shops or on a marketplace, those shops or the marketplace take the payment, so the question and its saved answer leave the Segment there. Any of Online, your own shop, markets or directly from you still asks it, for that part.
-- **On a marketplace, no Direct Payment channel** (owner, 2026-12-14, keep Customer Engagement to what the founder uses): the marketplace takes the payment, so how they pay makes no Card, Payment Link, Cash, Bank Transfer or Invoice subchannel there (Questions 17).
-- **A start unticked to none stays none** (owner, 2026-11-18: a start follows its source until edited, and unticking every tick is an edit): the empty answer is saved and read back (`SEGMENT_TICK_STARTS`: How they pay, Who decides to buy), so neither start comes back when its source changes.
+- **Moved to each Offering** (owner's pick 2026-12-23 23:22 UTC+2, "Move it to the Offering"): it is O38 in the Offering's Purchase & Delivery, beside How do they pay? (Questions 16, O38), asked only for Offerings sold directly by you and started from the Offering before it. Its rules moved with it: asked only where they buy from you yourself (`sellsDirectly`), no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors, the starts from where they buy and who decides. The code 8 stays retired here; a saved answer starts each of the Segment's Offerings once (`storageMigrations.movePaymentsToOfferings`) and leaves the Segment.
+- **Why** (the owner's question, 2026-12-23 23:12 UTC+2: "what if it would be placed in the offering card, under the purchase section?"): the ways you take payment can differ by what you sell (a throw on Etsy, a workshop booked direct), and they sit beside when the money comes in.
 
 ### 8a. Which payment services do you take payments with? (removed)
 

@@ -613,6 +613,56 @@ export function moveComesWithToNotes(organizationId: string): void {
 
     }
 
+/**
+ * HOW YOU TAKE PAYMENTS MOVED TO THE OFFERING (owner's pick 2026-12-23 23:22 UTC+2, "Move it to the Offering"; Questions 16, O38): the Segment's ticks, the
+ * retired Invoice read as Invoice or purchase order and Bank transfer, start each of its Offerings' O38 where the Offering has none, and leave the Segment.
+ */
+export function paymentsMovedToOfferings(segment: Loose): Loose {
+    const answers = looseOf(segment.questions);
+    if (!answers || !("pay" in answers)) {
+        return segment;
+    }
+    const pay = [...new Set(idsOf(answers.pay).flatMap(id => id === "invoice" ? ["invoicepo", "transfer"] : [id]))];
+    const rest = Object.fromEntries(Object.entries(answers).filter(([key]) => key !== "pay"));
+    const offerings = Array.isArray(segment.offerings) ? segment.offerings.map(item => {
+        const offering = looseOf(item);
+        const questions = offering ? looseOf(offering.questions) ?? {} : null;
+        return !offering || !questions || "o38" in questions || pay.length === 0 ? item : { ...offering, questions: { ...questions, o38: pay } };
+    }) : segment.offerings;
+    return { ...segment, questions: rest, ...(Array.isArray(segment.offerings) ? { offerings } : {}) };
+}
+
+/** Once per Organisation: every Segment's How do you take payments? moves to its Offerings (paymentsMovedToOfferings). */
+export function movePaymentsToOfferings(organizationId: string): void {
+
+        const document = OrganizationService.loadDocument(organizationId);
+
+        if (!document || document.paymentsMovedToOfferings) {
+            return;
+        }
+
+        const stored = looseOf(document.systems[String(BUSINESS_SYSTEM_NUMBER)]);
+
+        if (stored && Array.isArray(stored.responses)) {
+            stored.responses = stored.responses.map(entry => {
+                const response = looseOf(entry);
+                const value = response && response.sectionNumber === 1 ? looseOf(response.value) : null;
+                if (!response || !value || !Array.isArray(value.segments)) {
+                    return entry;
+                }
+                return { ...response, value: { ...value, segments: value.segments.map(item => {
+                    const segment = looseOf(item);
+                    return segment ? paymentsMovedToOfferings(segment) : item;
+                }) } };
+            });
+        }
+
+        document.paymentsMovedToOfferings = true;
+
+        OrganizationService.saveDocument(document);
+
+    }
+
 /** One Segment's relationships with the types its Offerings' O7 made added, where not there already nor removed by the founder. */
 function withMovedTypes(entry: Loose, types: Record<string, string[]>): Loose {
     if (!Array.isArray(entry.offerings)) {

@@ -369,7 +369,6 @@ None.
 | 28 | Box 4, 7 | `setting` | Where do your customers buy? | BusinessTicks | 3 | always | – | built | Questions 12, Box 4 |
 | 29 | Box 4, 7a | `marketplaces` | Which marketplaces do your customers shop on? | BusinessTicks (ends in Other, written in) | 2 | Box 4, 7 is On a marketplace (owner, 2026-11-15 16:26); ends in Other, written in as a numbered list | – | built | Questions 12, Box 4 |
 | 30 | Box 4, 7b | `shops` | Which shops or sellers do they buy from? | BusinessTicks | 2 | Box 4, 7 is In a shop or Both online and in shops (owner, 2026-11-15 16:26) | – | built | Questions 12, Box 4 |
-| 31 | Box 4, 8 | `pay` | How do you take payments? | BusinessTicks | – | they do not shop on a marketplace, which sets how they pay (owner, 2026-12-14), and in a shop only where they buy from your own; no Cash online | Digital wallets where they shop on a phone, Invoice or purchase order where a manager signs off or a formal procurement decides (owner, 2026-11-18), while no way of paying is chosen | built | Questions 12, Box 4 |
 
 - **Box 4, 1. How comfortable are your customers online?**
   - Options: the points 1 to 5 (Uneasy to Confident).
@@ -444,24 +443,15 @@ None.
     - The shops where they buy what you sell: each becomes a channel on Foundation & Engagement.
     - A space inside another shop is a concession or shop-in-shop.
     - Choose up to two.
-- **Box 4, 8. How do you take payments?**
-  - Options: Credit / debit card; Digital wallets; Cash; Buy Now, Pay Later or financing; Invoice or purchase order; Bank transfer.
-  - "i":
-    - The ways you take payment in your own shop, on your website or by invoice. On a marketplace, the marketplace sets them.
-    - Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.
-    - Cash is still about one payment in ten in the UK (UK Finance, 2024).
-    - Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.
-    - Choosing Online as where they buy starts Digital wallets here; change it freely.
-    - Select all that apply.
 
 ### 3.6 Market Size & Industry Outlook
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| 32 | Box 5, 1 | `tam` | How many potential customers are there? | RadioChoice | – | always; "potential buyers" where the buyer is Proxy or Dual-Intent | – | built | Questions 12, Box 5 |
-| 33 | Box 5, 2 | `trajectory` | Is your market growing or shrinking? | RatingScale | – | always | – | built | Questions 12, Box 5 |
-| 34 | Box 5, 3 | `trends` | What is changing most for your customers? | BusinessTicks | 2 | always | – | built | Questions 12, Box 5 |
-| 35 | Box 5, 4 | `competition` | How crowded is your market? | RatingScale | – | always | – | built | Questions 12, Box 5 |
+| 31 | Box 5, 1 | `tam` | How many potential customers are there? | RadioChoice | – | always; "potential buyers" where the buyer is Proxy or Dual-Intent | – | built | Questions 12, Box 5 |
+| 32 | Box 5, 2 | `trajectory` | Is your market growing or shrinking? | RatingScale | – | always | – | built | Questions 12, Box 5 |
+| 33 | Box 5, 3 | `trends` | What is changing most for your customers? | BusinessTicks | 2 | always | – | built | Questions 12, Box 5 |
+| 34 | Box 5, 4 | `competition` | How crowded is your market? | RatingScale | – | always | – | built | Questions 12, Box 5 |
 
 - **Box 5, 1. How many potential customers are there?**
   - Options: Very small niche, under 1,000; Specialist, 1,000–49,999; Mid-market, 50,000–499,999; Mass market, 500,000 or more.
@@ -502,6 +492,7 @@ None.
 | End user, 6 | What kind of organisation are their clients? (`u-orgtype`) | retired | nothing reads it: retired (owner, 2026-11-17) | Questions 12, The end user |
 | End user, 7 | How big are their clients' organisations? (`u-size`) | retired | nothing reads it: retired (owner, 2026-11-17) | Questions 12, The end user |
 | End user, 9 | Outcome for the end user (`u-outcome`; Positioning 10 until 2026-11-08) | retired | each Profile's end-user part: E4 (Questions 13, 2.1; 2026-11-08); the Segment's saved answer is its start | Questions 12, The end user |
+| Box 4, 8 | How do you take payments? (`pay`) | retired | each Offering's O38 (owner's pick 2026-12-23 23:22 UTC+2, "Move it to the Offering"); the saved answer starts each of the Segment's Offerings once | Questions 12, Box 4, 8 |
 
 ## 4. Profile
 
@@ -797,7 +788,7 @@ None.
 |---|---|---|---|---|
 | P11 | Where do they look (channel categories) | retired | split into C2, C3 and C4 | Questions 13, 8 |
 | P13 | How do they usually buy | retired | the Segment asks it (Box 4, 7) | Questions 13, 8 |
-| P14 | How do they like to pay | retired | the Segment asks it (Box 4, 8) | Questions 13, 8 |
+| P14 | How do they like to pay | retired | each Offering asks it (Questions 16, O38; the Segment's Box 4, 8 until 2026-12-23) | Questions 13, 8 |
 | P15 | Devices | retired | C1 | Questions 13, 8 |
 | P16 | How comfortable are they online | retired | the Segment asks it (Box 4, 1) | Questions 13, 8 |
 | P22 | How is the decision made | retired | the Segment's Box 4, 9 and A5 | Questions 13, 8 |
@@ -1073,8 +1064,9 @@ No questions: the tile shows a draft sentence and the open items, read from the 
 | 24 | O29w | `o29w` | Where? | BusinessTicks | – | a Service given in person | from the activity code where it says where | built | Questions 16, O29w |
 | 25 | O22 | `o22` | Which tool do you meet them on? | BusinessTicks (ends in Other, written in) | – | a Service in a live online session; ends in Other, written in as a numbered list | – | built | Questions 16, O22 |
 | 26 | O21 | `o21` | How do you send the files? | BusinessTicks (ends in Other, written in) | – | a Service sent by you online, unless every marketplace hands the files over; ends in Other, written in as a numbered list | – | built | Questions 16, O21 |
-| 27 | O30 | `o30` | How do they pay? | RadioChoice | – | more than one option is offered (else kept); invoice terms only where the Segment takes invoices | a Service sold as a project: A deposit; else Before they get it | built | Questions 16, O30 |
-| 28 | O15 | `o15` | How long until they have it? | FittingRadioChoice | – | a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country) | – | built | Questions 16, O15 |
+| 27 | O38 | `o38` | How do you take payments? | BusinessTicks | – | the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors | the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides | built | Questions 16, O38 |
+| 28 | O30 | `o30` | How do they pay? | RadioChoice | – | more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38) | a Service sold as a project: A deposit; else Before they get it | built | Questions 16, O30 |
+| 29 | O15 | `o15` | How long until they have it? | FittingRadioChoice | – | a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country) | – | built | Questions 16, O15 |
 | – | O12 | – | Is a minimum age to buy it set by law? | none | – | no longer a question: a derived Review item from the activities and the country (proposed, owner 2026-11-06) | – | not built | Questions 16, O12 |
 
 - **O28. How do they buy it?**
@@ -1120,10 +1112,17 @@ No questions: the tile shows a draft sentence and the open items, read from the 
   - "i":
     - The way they receive the files: each becomes a delivery channel on Foundation & Engagement.
     - Tick Other to write another.
-- **O30. How do they pay?**
-  - Options: Physical product: Before they get it; On invoice terms. Digital product: Before they get it; In instalments; On invoice terms. Service: Before they get it; A deposit, then the rest; In stages as the work is done; After they get it; On invoice terms (On invoice terms only where the Segment pays by invoice).
+- **O38. How do you take payments?**
+  - Options: Credit / debit card; Digital wallets; Cash; Buy Now, Pay Later or financing; Invoice or purchase order; Bank transfer.
   - "i":
-    - When the money comes in. How they pay (card, invoice) is the Segment's question.
+    - The ways you take the money yourself, in your shop, on your website or by invoice. On a marketplace or in another shop, they take it for you.
+    - Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.
+    - Invoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults.
+    - Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it; change it freely.
+- **O30. How do they pay?**
+  - Options: Physical product: Before they get it. Digital product: Before they get it; In instalments. Service: Before they get it; A deposit, then the rest; In stages as the work is done; After they get it (On invoice terms only where the Segment pays by invoice).
+  - "i":
+    - When the money comes in.
 - **O15. How long until they have it?**
   - Options: Straight away; Within a week; One to four weeks; One to three months; Longer.
   - "i":
@@ -1133,9 +1132,9 @@ No questions: the tile shows a draft sentence and the open items, read from the 
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| 29 | Support, 1 | `help` on the Segment (`questions`) | Where can customers reach you for help? | BusinessTicks (ends in Other, written in) | 3 | always; the options follow the answers: Phone call, Text / SMS, Messaging apps, Email and Other always; one tick for each social platform and each community the Profiles name (Messages on Instagram, Your community on Slack; C2, C3); live chat, contact form and help centre where they shop online; one tick for each marketplace they buy on (Messages on Etsy); video call for a live online Offering (O6) or a business Segment; in person for a shop or studio, or an Offering received in person or collected | where an Offering's help after the sale (O7) was saved before 2026-12-17: Email for personal, dedicated or automatic help, Help centre / FAQ for guides | built | Questions 16, Support & Communication |
-| 30 | Support, 2 | `reply` on the Segment (`questions`) | How fast do you reply? | FittingRadioChoice | – | always from Launching; held back while Planning, its saved answer kept | the fastest reply saved on the Segment's Offerings (O16) before 2026-12-17 | built | Questions 16, Support & Communication |
-| 31 | Support, 3 | `keep` on the Segment (`questions`) | How do you keep in touch after the sale? | BusinessTicks (ends in Other, written in) | 2 | always from Launching; held back while Planning, its saved answer kept; Only when they get in touch stands alone; ends in Other, written in as a numbered list | the ticks saved on the Segment's Offerings (O23) before 2026-12-17, merged | built | Questions 16, Support & Communication |
+| 30 | Support, 1 | `help` on the Segment (`questions`) | Where can customers reach you for help? | BusinessTicks (ends in Other, written in) | 3 | always; the options follow the answers: Phone call, Text / SMS, Messaging apps, Email and Other always; one tick for each social platform and each community the Profiles name (Messages on Instagram, Your community on Slack; C2, C3); live chat, contact form and help centre where they shop online; one tick for each marketplace they buy on (Messages on Etsy); video call for a live online Offering (O6) or a business Segment; in person for a shop or studio, or an Offering received in person or collected | where an Offering's help after the sale (O7) was saved before 2026-12-17: Email for personal, dedicated or automatic help, Help centre / FAQ for guides | built | Questions 16, Support & Communication |
+| 31 | Support, 2 | `reply` on the Segment (`questions`) | How fast do you reply? | FittingRadioChoice | – | always from Launching; held back while Planning, its saved answer kept | the fastest reply saved on the Segment's Offerings (O16) before 2026-12-17 | built | Questions 16, Support & Communication |
+| 32 | Support, 3 | `keep` on the Segment (`questions`) | How do you keep in touch after the sale? | BusinessTicks (ends in Other, written in) | 2 | always from Launching; held back while Planning, its saved answer kept; Only when they get in touch stands alone; ends in Other, written in as a numbered list | the ticks saved on the Segment's Offerings (O23) before 2026-12-17, merged | built | Questions 16, Support & Communication |
 
 - **Support, 1. Where can customers reach you for help?**
   - Options: Phone, text or messaging apps; Email; Messages on social media; Your community; Live chat or contact form; Help centre / FAQ; Marketplace messages; Video call; In person; Other.
@@ -1229,10 +1228,10 @@ Registered before they are built, so their codes are fixed (the owner's approved
 |---|---|---|---|
 | Organisation | 11 | 0 | 0 |
 | Positioning | 8 | 0 | 3 |
-| Segment | 35 | 0 | 6 |
+| Segment | 34 | 0 | 7 |
 | Profile | 25 | 6 | 7 |
 | Competitor | 12 | 0 | 3 |
 | Value Proposition | 0 | 0 | 0 |
-| Offering | 31 | 1 | 17 |
+| Offering | 32 | 1 | 17 |
 | Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 27 | 6 | 2 |
-| **All** | **149** | **13** | **38** |
+| **All** | **149** | **13** | **39** |

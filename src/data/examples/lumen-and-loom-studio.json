@@ -558,10 +558,6 @@
                     "own",
                     "markets"
                   ],
-                  "pay": [
-                    "card",
-                    "wallet"
-                  ],
                   "tam": [
                     "mid"
                   ],
@@ -1202,6 +1198,10 @@
                       "o20": [
                         "postal"
                       ],
+                      "o38": [
+                        "card",
+                        "wallet"
+                      ],
                       "o30": [
                         "before"
                       ]
@@ -1250,6 +1250,10 @@
                       ],
                       "o29w": [
                         "yours"
+                      ],
+                      "o38": [
+                        "card",
+                        "wallet"
                       ],
                       "o30": [
                         "before"

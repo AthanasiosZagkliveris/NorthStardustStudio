@@ -346,6 +346,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-23, Lumen without a website at first (owner, 12:17 UTC, "no domain expenses etc."): the Online Store, the Newsletter and Shopify Basic (£25 a
     month) leave; the throws sell on Etsy (10.5% + 20p), the workshops on ClassBento (20%), card payments in person with Square (1.75%). The throw rises to
     its full cost of £323 (from £312.35); funding need £31,352 -> £30,027, break even still Feb 2026. WRITE_GOLDEN=all.
+    2026-12-23, How do you take payments? on each Offering (owner's pick 23:22 UTC+2, "Move it to the Offering"; O38): the export prints it under each Offering,
+    not the Segment; the Business Plan's "Payments taken" reads the Offerings, word for word as before. Every figure as it was. WRITE_GOLDEN=1.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
