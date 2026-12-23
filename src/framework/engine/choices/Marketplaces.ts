@@ -1,6 +1,6 @@
 import { schemeKeyOf } from "../ActivityClassification.ts";
 import { kindsFromCode, physicalFromCodes, roleFromCodes } from "../legal/OfferingActivities.ts";
-import { providerOffered } from "../channels/ChannelFeeData.ts";
+import { CHANNEL_FEE_DATA, providerOffered } from "../channels/ChannelFeeData.ts";
 
 /*
     THE MARKETPLACES A SEGMENT IS OFFERED (K1, the plan "Segment card & Business System unlock", section 2; owner's go 2026-12-23 20:37 UTC+2, "Build it").
@@ -223,9 +223,27 @@ interface MarketplaceContext {
     answers: Readonly<Record<string, readonly string[] | undefined>>;
 }
 
-/** Where a marketplace sells: its own countries and the fee data's. */
+/** The marketplaces offered before K1 (Questions 12, Box 4, 7a, 2026-12-22): offered as before, their fee rows checked or not. */
+const BEFORE_K1: readonly string[] = ["etsy", "amazon", "ebay", "noths", "folksy", "gumroad", "fiverr", "upwork", "treatwell", "classbento", "airtasker", "madpaws", "mytutor",
+    "bandcamp", "leanpub", "steam", "cgtrader", "apple", "googleplay"];
+
+/**
+ * NO NEW MARKETPLACE WITHOUT ITS FEE (the plan's 2.8, K1d: "No new marketplace is offered until its fee row is in, or it would cost nothing in the forecast"):
+ * a marketplace K1 added is offered only in a country where its fee row is checked on its own pages.
+ */
+function feeChecked(entry: Marketplace, country: string): boolean {
+    return BEFORE_K1.includes(entry.id) || CHANNEL_FEE_DATA.some(row => row.provider === entry.provider && row.country === country && row.status === "checked");
+}
+
+/** Whether a marketplace waits for its fee in every country: not offered anywhere, and not yet a subchannel or an option. */
+export function awaitingFee(entry: Marketplace): boolean {
+    return !BEFORE_K1.includes(entry.id) && !CHANNEL_FEE_DATA.some(row => row.provider === entry.provider && row.status === "checked");
+}
+
+/** Where a marketplace sells: its own countries and the fee data's; a new one only where its fee is checked. */
 function sellsIn(entry: Marketplace, country: string | undefined): boolean {
-    return !country || ((!entry.countries || entry.countries.includes(country)) && providerOffered(entry.provider, country));
+    return !country ? !awaitingFee(entry)
+        : (!entry.countries || entry.countries.includes(country)) && providerOffered(entry.provider, country) && feeChecked(entry, country);
 }
 
 /** Whether Rule 2 keeps a marketplace for the codes, and whether by its trade (a trade-named marketplace goes first). */

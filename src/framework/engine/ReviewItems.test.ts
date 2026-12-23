@@ -40,6 +40,22 @@ describe("the Review page's items", () => {
         expect(nothingOpen(items)).toBe(true);
     });
 
+    test("a saved marketplace the rules no longer offer is one second look (K1, 2026-12-23)", () => {
+        const none = reviewItems({ sessions: load(), titles, organisationName: "Lumen" }).filter(item => /no longer fit/.test(item.text));
+        expect(none).toEqual([]);
+        const sessions = load();
+        const business = sessions[3]!;
+        const page = pageOf(business, AnswerType.BusinessFoundation);
+        const foundation = asBusinessFoundationValue(business.getResponse(page.number));
+        const segment = foundation.segments[0];
+        // (Treatwell is for hair and beauty codes; Lumen's are woven throws and workshops.)
+        business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, questions: { ...segment.questions, marketplaces: ["etsy", "treatwell"] } }, ...foundation.segments.slice(1)] });
+        const hidden = reviewItems({ sessions, titles, organisationName: "Lumen" }).filter(item => /no longer fit/.test(item.text));
+        expect(hidden.map(item => item.text)).toEqual([
+            "3. Business System → 1. Foundation: London Homemakers: Treatwell no longer fits this Segment's answers: choose the marketplaces they shop on again."
+        ]);
+    });
+
     test("a saved answer over its limit stays and is one second look, a name written under Other counting as one (I10, 2026-12-19)", () => {
         const none = reviewItems({ sessions: load(), titles, organisationName: "Lumen" }).filter(item => /more than/.test(item.text));
         expect(none).toEqual([]);

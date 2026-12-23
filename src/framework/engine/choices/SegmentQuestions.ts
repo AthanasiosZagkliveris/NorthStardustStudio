@@ -7,7 +7,7 @@
 import { DIFFERENTIATION_WORDS, OUTCOME_USER_WORDS } from "../ActivityClassification.ts";
 import { choiceLimit } from "../PositioningIds.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
-import { APP_STORES, MARKETPLACES, marketplacesFor, marketplaceSettingLabel } from "./Marketplaces.ts";
+import { APP_STORES, MARKETPLACES, awaitingFee, marketplacesFor, marketplaceSettingLabel } from "./Marketplaces.ts";
 
 /**
  * The boxes of the Segment's Description, its user block, "competitors": a question of the Segment asked once in its Competitors column, after the Competitor cards (Questions 14, K14),
@@ -531,7 +531,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         id: "marketplaces", name: "Marketplaces", box: "purchasing", group: "Buying & Paying", label: "Which marketplaces do your customers shop on?", many: true, max: 2,
         // (THE ONE LIST OF MARKETPLACES (K1, Marketplaces.ts): the 45 of the plan's section 2.2, and the two no longer offered, whose saved tick still reads.)
         options: [
-            ...MARKETPLACES.map(entry => ({ id: entry.id, label: entry.label })),
+            ...MARKETPLACES.filter(entry => !awaitingFee(entry)).map(entry => ({ id: entry.id, label: entry.label })),
             { id: "other", label: "Other" }
         ],
         other: true,

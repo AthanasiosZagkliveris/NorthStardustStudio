@@ -21,12 +21,11 @@ function shown(answers: SegmentAnswers, at: SegmentContext): string[] {
 
 describe("the Segment's marketplaces (K1)", () => {
 
-    it("Kiln & Clay, Nottingham: goods and classes, gifts and Status & Premium first, Udemy hidden for want of Learning", () => {
+    it("Kiln & Clay, Nottingham: goods and classes, gifts and Status & Premium first, Udemy hidden for want of Learning; Wolf & Badger and OnBuy wait for their fees", () => {
         const answers = { reach: ["country"], trigger: ["seasonal"], path: ["researcher"], income: ["4"], differentiation: ["premium"], gender: ["4"], age: ["established"] };
         expect(shown(answers, context("GB", ["23410", "85520"], "people", ["gifting", "creation", "entertainment"]))).toEqual([
-            "[For your products]", "Not On The High Street", "Wolf & Badger", "Etsy", "Folksy", "Amazon", "eBay", "OnBuy", "TikTok Shop",
-            "[For your classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences",
-            "[For online courses]", "Skillshare", "Other"
+            "[For your products]", "Not On The High Street", "Etsy", "Folksy", "Amazon", "eBay", "TikTok Shop",
+            "[For your classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences", "Other"
         ]);
     });
 
@@ -55,9 +54,8 @@ describe("the Segment's marketplaces (K1)", () => {
     it("Lumen & Loom and Quillfield, the app's examples", () => {
         const lumen = { reach: ["city"], trigger: ["seasonal"], path: ["researcher"], income: ["4"], gender: ["4"], age: ["established"], differentiation: ["premium"], marketplaces: ["etsy", "classbento"] };
         expect(shown(lumen, context("GB", ["13921", "85520"], "people", ["creation"]))).toEqual([
-            "[For your products]", "Wolf & Badger", "Not On The High Street", "Etsy", "Folksy", "Amazon", "eBay", "OnBuy", "TikTok Shop",
-            "[For your classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences",
-            "[For online courses]", "Skillshare", "Other"
+            "[For your products]", "Not On The High Street", "Etsy", "Folksy", "Amazon", "eBay", "TikTok Shop",
+            "[For your classes & workshops]", "ClassBento", "Eventbrite", "Airbnb Services & Experiences", "Other"
         ]);
         expect(shown({ reach: ["region"] }, context("US", ["541512"], "business", ["productivity"]))).toEqual(["Fiverr", "Upwork", "Other"]);
     });
@@ -65,18 +63,14 @@ describe("the Segment's marketplaces (K1)", () => {
     it("Rules 5 to 7 for product sellers: retail codes lose the makers' marketplaces, cost first, no TikTok Shop for Active Retirees", () => {
         // (Brightloft, Manchester: an online homeware shop, 47.91, Cost-driven.)
         expect(shown({ differentiation: ["cost"], age: ["established"] }, context("GB", ["47910"], "people", ["everyday"]))).toEqual([
-            "Amazon", "eBay", "OnBuy", "Not On The High Street", "Wolf & Badger", "TikTok Shop", "Other"
+            "Amazon", "eBay", "Not On The High Street", "TikTok Shop", "Other"
         ]);
         // (Second-hand retail keeps Etsy, for vintage.)
         expect(shown({}, context("GB", ["47790"], "people", []))).toContain("Etsy");
-        // (Hedgerow Tools, Hereford: hand-forged garden tools, 25.73, Cost-driven, Active Retirees: eBay and Amazon first among the cost three; 25.73 names no
-        // goods kind, so Wolf & Badger stays, Rule 6.)
+        // (Hedgerow Tools, Hereford: hand-forged garden tools, 25.73, Cost-driven, Active Retirees: eBay and Amazon first among the cost ones.)
         expect(shown({ differentiation: ["cost"], age: ["active"] }, context("GB", ["25730"], "people", []))).toEqual([
-            "eBay", "Amazon", "OnBuy", "Etsy", "Folksy", "Not On The High Street", "Wolf & Badger", "Other"
+            "eBay", "Amazon", "Etsy", "Folksy", "Not On The High Street", "Other"
         ]);
-        // (Rule 6: jewellery codes keep Wolf & Badger; toys do not.)
-        expect(shown({}, context("GB", ["32130"], "people", []))).toContain("Wolf & Badger");
-        expect(shown({}, context("GB", ["32400"], "people", []))).not.toContain("Wolf & Badger");
     });
 
     it("Rule 4: customers anywhere online hide the booking sites for local work; ClassBento and Eventbrite stay", () => {
@@ -107,7 +101,18 @@ describe("the Segment's marketplaces (K1)", () => {
         expect(info).toContain("A marketplace is a site where many sellers sell, such as Treatwell or Fresha.");
     });
 
-    it("every marketplace offered has a fee row in each of the six countries, so none costs nothing unseen", () => {
+    it("no new marketplace is offered before its fee is checked (the plan's 2.8): Wolf & Badger, OnBuy, Redbubble, Skillshare and Domestika wait", () => {
+        const waiting = ["Wolf & Badger", "OnBuy", "Redbubble", "Skillshare", "Domestika"];
+        for (const country of ["GB", "IE", "US", "CA", "AU", "NZ"]) {
+            const every = shown({}, context(country, ["68200"], "people", []));
+            expect(every.filter(name => waiting.includes(name)), country).toEqual([]);
+        }
+        expect(question("marketplaces").options.map(option => option.label).filter(name => waiting.includes(name))).toEqual([]);
+        // (A marketplace added by K1 is offered only where its row is checked: Rover's rows are, in its four countries.)
+        expect(shown({}, context("US", ["812910"], "people", []))).toEqual(["Rover", "Other"]);
+    });
+
+    it("every marketplace has a fee row in each of the six countries, so none costs nothing unseen", () => {
         for (const entry of MARKETPLACES) {
             for (const country of ["GB", "IE", "US", "CA", "AU", "NZ"]) {
                 expect(CHANNEL_FEE_DATA.some(row => row.provider === entry.provider && row.country === country), entry.provider + " " + country).toBe(true);
