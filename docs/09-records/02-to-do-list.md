@@ -356,7 +356,6 @@ For the owner to decide, or work not done: V1. Each item leaves this list when d
 **Added by the review of the docs folder (2026-10-29)**
 - `docs/08-design/02-layout-rules.md`: section 8 says a dropdown list is exactly the width of its cell, section 10 says it is as wide as its longest option; the tile title in section 8 (a multi-line title) disagrees with `.section-tile-title` (nowrap, ellipsis).
 - Section 6 of `02-layout-rules.md` (Interactions) holds rows that Interface 4 lacks (a parent's status line, a child's name, the Add button, a text holder): move them into Interface 4, then keep one text.
-- `src/library/assets/floatingCard.ts` (its Reflow line) still cites "docs/design/05, 5.8" and the 768px floor, which the 320 px minimum width replaced (2026-11-22); the generated section 19 of the rulebook repeats it.
 
 **Left by the first-version build of the Organisation and Positioning tiles (2026-10-29)**
 - The Review's checks of the legal ages (Questions 4, section 6; the age terms themselves are asked by the Segment, Questions 12) and anything in Business 1 that reads the buyer's category, the relationship or the purpose (the user's own Profile, Questions 13) are not built.

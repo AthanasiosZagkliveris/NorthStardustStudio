@@ -80,7 +80,7 @@ export const floatingCard: AssetContract = {
             { id: "1.4.11", name: "Non-text contrast", how: "Every border, mark and ring that identifies a control holds 3:1 on the card ground." },
             { id: "2.4.7", name: "Focus visible", how: "Every control shows its keyboard focus (a ring, or the asset's filled state)." },
             { id: "2.5.8", name: "Target size (minimum)", how: "Every control is at least 24px, or has the spacing exception." },
-            { id: "1.4.10", name: "Reflow", how: "The card is never wider than the window less the window margin and its content wraps; the 768px floor is a declared exception until the owner rules on 320px (docs/design/05, 5.8)." },
+            { id: "1.4.10", name: "Reflow", how: "The card is never wider than the window less the window margin and its content wraps; the app works from 320px wide, the 400% zoom of Reflow (Design 2, section 4; owner, 2026-11-22)." },
             { id: "4.1.2", name: "Name, role, value", how: "The host is a dialog with aria-modal and a name; the focus returns to the control that opened it; Escape and a press outside close it." }
         ]
     },
