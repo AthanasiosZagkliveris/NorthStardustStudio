@@ -919,8 +919,10 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
                 .map(({ id, label }, at) => at === 0 ? { id, label, heading: sector.label } : { id, label }));
         case "discover": {
             // Sales calls or tenders: how a business finds a supplier, not a person (2026-11-08).
-            const offered = question.options.filter(option => keep(option, option.id !== "sales" || context.frame === "business"));
-            // ORDERED, never hidden (owner, 2026-11-16 17:38): customers not at ease online (1 or 2) meet the printed and in-person ways first; a city's Segment passing by,
+            // (Seeing it in person / passing by: not for a Segment reached anywhere online, who never pass your door; owner, 2026-12-23 23:12 UTC+2: "if options
+            // could be hidden, then hide them". The rest stay possible for any Segment, so they are ordered.)
+            const offered = question.options.filter(option => keep(option, (option.id !== "sales" || context.frame === "business") && !(option.id === "passing" && has(answers, "reach", "online"))));
+            // ORDERED (owner, 2026-11-16 17:38; hidden only where impossible, 2026-12-23): customers not at ease online (1 or 2) meet the printed and in-person ways first; a city's Segment passing by,
             // flyers and events; a Segment anywhere online the online ways.
             const comfort = Number((answers.comfort ?? [])[0] ?? 0);
             const reach = answers.reach ?? [];

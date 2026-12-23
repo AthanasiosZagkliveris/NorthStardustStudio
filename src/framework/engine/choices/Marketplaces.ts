@@ -27,11 +27,11 @@ type Prefixes = Partial<Record<Family, readonly string[]>>;
 /** The groups the list is shown in, each with its heading and the kind of Offering it serves. */
 type MarketplaceGroup = "products" | "downloads" | "classes" | "courses" | "services";
 const GROUP_HEADINGS: Readonly<Record<MarketplaceGroup, string>> = {
-    products: "For your products",
-    downloads: "For downloads & digital products",
-    classes: "For your classes & workshops",
-    courses: "For online courses",
-    services: "For hired work & services"
+    products: "Products",
+    downloads: "Downloads & digital products",
+    classes: "Classes & workshops",
+    courses: "Online courses",
+    services: "Hired work & services"
 };
 const GROUP_ORDER: readonly MarketplaceGroup[] = ["products", "downloads", "classes", "courses", "services"];
 
@@ -88,7 +88,7 @@ const ONE_OFF = { subscribe: false, files: false };
 
 /** The list, in the order each group shows it before the order rules (Questions 12, Box 4, 7a). */
 export const MARKETPLACES: readonly Marketplace[] = [
-    // For your products: the makers' first, then the curated, then any new goods, then new and used.
+    // Products: the makers' first, then the curated, then any new goods, then new and used.
     { id: "etsy", label: "Etsy", provider: "Etsy", group: "products", kinds: GOODS, trades: DESIGN, makers: true, terms: { subscribe: false, files: true },
         description: "A marketplace for creative, handmade, personalised and physical products." },
     { id: "folksy", label: "Folksy", provider: "Folksy", group: "products", countries: ["GB"], kinds: GOODS, makers: true, terms: ONE_OFF,
@@ -110,7 +110,7 @@ export const MARKETPLACES: readonly Marketplace[] = [
     { id: "faire", label: "Faire", provider: "Faire", group: "products", countries: ["GB", "IE", "US", "CA", "AU"], kinds: GOODS, business: "only", terms: ONE_OFF,
         description: "A wholesale marketplace where independent shops order from brands." },
 
-    // For downloads & digital products: the trade-named first, Gumroad for any download.
+    // Downloads & digital products: the trade-named first, Gumroad for any download.
     { id: "bandcamp", label: "Bandcamp", provider: "Bandcamp", group: "downloads", trades: MUSIC, purposes: TO_ENJOY, terms: { subscribe: true, files: true },
         description: "A marketplace where artists sell music and merchandise directly to fans." },
     { id: "cgtrader", label: "CGTrader", provider: "CGTrader", group: "downloads", trades: DESIGN, business: true, purposes: FOR_OWN_WORK, terms: { subscribe: false, files: true },
@@ -140,7 +140,7 @@ export const MARKETPLACES: readonly Marketplace[] = [
     { id: "gumroad", label: "Gumroad", provider: "Gumroad", group: "downloads", kinds: ["digital"], terms: { subscribe: true, files: true },
         description: "A platform for digital products, memberships and creator offerings." },
 
-    // For your classes & workshops: tuition first, then classes, events and experiences.
+    // Classes & workshops: tuition first, then classes, events and experiences.
     { id: "mytutor", label: "MyTutor", provider: "MyTutor", group: "classes", countries: ["GB"], trades: COURSES, business: "institution", purposes: ["learning"], terms: ONE_OFF,
         description: "A UK marketplace for online tutoring with school pupils." },
     { id: "preply", label: "Preply", provider: "Preply", group: "classes", trades: COURSES, purposes: ["learning"], terms: ONE_OFF,
@@ -153,7 +153,7 @@ export const MARKETPLACES: readonly Marketplace[] = [
         purposes: TO_ENJOY, inPerson: true, terms: ONE_OFF,
         description: "Airbnb's marketplace for local experiences and services, booked city by city." },
 
-    // For online courses.
+    // Online courses.
     { id: "udemy", label: "Udemy", provider: "Udemy", group: "courses", kinds: ["classes"], trades: COURSES, business: true, purposes: ["learning", "productivity", "growth"], terms: ONE_OFF,
         description: "A marketplace for video courses, for people and for businesses' staff." },
     { id: "skillshare", label: "Skillshare", provider: "Skillshare", group: "courses", kinds: ["classes"], trades: COURSES, purposes: ["learning", "creation"], terms: { subscribe: true, files: false },
@@ -165,7 +165,7 @@ export const MARKETPLACES: readonly Marketplace[] = [
     { id: "tpt", label: "Teachers Pay Teachers", provider: "Teachers Pay Teachers", group: "courses", countries: ["US", "CA", "AU", "NZ"], trades: COURSES, purposes: ["learning"],
         terms: { subscribe: false, files: true }, description: "A marketplace for teaching resources, by teachers for teachers." },
 
-    // For hired work & services: each trade its own, none for every service.
+    // Hired work & services: each trade its own, none for every service.
     { id: "fiverr", label: "Fiverr", provider: "Fiverr", group: "services", trades: PROFESSIONAL, business: true, purposes: FOR_OWN_WORK, terms: { subscribe: true, files: true },
         description: "A marketplace for freelance and creative services." },
     { id: "upwork", label: "Upwork", provider: "Upwork", group: "services", trades: PROFESSIONAL, business: true, purposes: FOR_OWN_WORK, terms: { subscribe: false, files: true },
