@@ -42,13 +42,13 @@ installDeviceClock();
 // A PART FROM AN OLDER RELEASE that Vite's preloader could not fetch (a tab opened before a new release): the page reloads itself once, as the new
 // release, before the part is needed (staleChunk.ts); a second failure soon after goes on to the error screen.
 window.addEventListener("vite:preloadError", event => {
-    if (reloadForStalePart()) {
+    if (reloadForStalePart((event as Event & { payload?: unknown }).payload)) {
         event.preventDefault();
     }
 });
 // (The same for a part loaded outside the drawing -- on a press, ahead of a page --, whose failure no error screen catches.)
 window.addEventListener("unhandledrejection", event => {
-    if (isStalePartError(event.reason) && reloadForStalePart()) {
+    if (isStalePartError(event.reason) && reloadForStalePart(event.reason)) {
         event.preventDefault();
     }
 });
