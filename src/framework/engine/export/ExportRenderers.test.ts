@@ -48,7 +48,7 @@ describe("exporting the Foundation capability", () => {
         expect(outputs.business).toContain("Segment 1: London Homemakers");
         expect(outputs.business).toContain("1. Customer Channel");
         expect(outputs.business).toContain("Second-hand floor looms");
-        expect(outputs.business).toContain("Total Funding Need: £24,438");
+        expect(outputs.business).toContain("Total Funding Need: £23,077");
         expect(outputs.business).toContain("Break-even revenue");
         expect(outputs.strategy).toContain("Financial Resilience");
         expect(outputs.strategy).toContain("2.1.1 Launch the catalogue");
@@ -60,7 +60,7 @@ describe("exporting the Foundation capability", () => {
         const session = InterviewSession.fromJSON(example.systems["3"], frameworkRegistry.getFramework("business"));
         const globalSettings = asGlobalSettings((JSON.parse(exampleText) as { globalSettings?: unknown }).globalSettings);
         const content = buildExportContent(session, "Foundation", undefined, undefined, { legalEntity, currency: "GBP", globalSettings });
-        expect(new MarkdownExporter().toMarkdown(session, "Foundation", content)).toContain("Total Funding Need: £31,352");
+        expect(new MarkdownExporter().toMarkdown(session, "Foundation", content)).toContain("Total Funding Need: £30,027");
     });
 
     test("the Funding Need table uses an em dash, not \"n/a\", for a $0 need's When", () => {

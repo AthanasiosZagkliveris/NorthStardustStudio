@@ -56,9 +56,8 @@ describe("LC1, the skills the business still needs (Capacity & Delivery; owner, 
 
     test("each example's needed skills read with their cover; a group with no one on its Team is not covered yet", () => {
         expect(neededSkills(capabilityOf(lumen), undefined, LUMEN_FOUNDERS).map(neededSkillLine)).toEqual([
-            "Marketing & social media: covered by Oliver Grant, Maya Chen",
-            // (By the activities whose name says it -- "Launch the online shop" --, not every Infrastructure performer: owner, 2026-11-18 02:31.)
-            "Website & technology: covered by Oliver Grant"
+            // (No "Website & technology" since 2026-12-23: Lumen has no website of its own at first, it sells on Etsy and ClassBento, owner.)
+            "Marketing & social media: covered by Oliver Grant, Maya Chen"
         ]);
         expect(neededSkills(capabilityOf(quill), undefined, { "founder-q7m2x4ke": "Jordan Ellis" }).map(skill => skill.label)).toEqual([
             "Bookkeeping & tax", "Legal & contracts", "Marketing & social media", "Selling", "Cover for holidays or illness"

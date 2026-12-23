@@ -343,6 +343,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     (before, it kept the stream's saved month); the examples themselves keep Ready From May and July 2027, and their every figure is as it was.
     2026-12-22, "What is it? after Which?" (owner, 17:33 UTC, "start building it"): "Cushions, throws & bedding" is "Soft furnishings & bedding", Lumen's
     throws answer What is it? (Throws, bedding, linen & towels), and the Review's furniture fire line leaves them. Every figure as it was. WRITE_GOLDEN=1.
+    2026-12-23, Lumen without a website at first (owner, 12:17 UTC, "no domain expenses etc."): the Online Store, the Newsletter and Shopify Basic (£25 a
+    month) leave; the throws sell on Etsy (10.5% + 20p), the workshops on ClassBento (20%), card payments in person with Square (1.75%). The throw rises to
+    its full cost of £323 (from £312.35); funding need £31,352 -> £30,027, break even still Feb 2026. WRITE_GOLDEN=all.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

@@ -267,7 +267,8 @@ describe("a customer source's channels' running cost a month", () => {
         const visitors = engagement.demand["offering-nvfuu2km"]!.sources.find(source => source.type === "marketplace")!;
         const segmentId = engagement.segments.find(segment => segment.channels.some(channel => visitors.channelIds!.includes(channel.id)))!.segmentId;
         const cost = channelsMonthlyCost(engagement, segmentId, visitors.channelIds!, cards, "GBP");
-        expect(cost).toBe(58.33);
+        // (Since 2026-12-23 no Shopify Basic at £25: the throws sell on Etsy, whose fee is per sale and so left out.)
+        expect(cost).toBe(33.33);
         expect(channelsMonthlyCost(engagement, segmentId, [], cards, "GBP")).toBeNull();
     });
 });
