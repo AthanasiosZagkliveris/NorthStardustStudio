@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,856 tests in 283 files.**
+**2,858 tests in 283 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,141 | 119 |
+| [Screens](#screens-every-test) | 1,143 | 119 |
 | [Business rules](#business-rules-every-test) | 1,224 | 108 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 187 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-119 files, 1,141 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+119 files, 1,143 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -300,7 +300,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws at once, with no mark, once its code has arrived
   - the page's rails, bullets and arrows, are not shown while the mark is on the page
 
-### src/components/interview/editors/ (18 files, 238 tests)
+### src/components/interview/editors/ (18 files, 240 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -550,7 +550,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Revenue Streams dialog carries the whole of the revenue (A3 and A4, approved 2026-12-15; Questions 20 s20)** (1)
   - gives the revenue a month, break even, break even with a fair pay and each stream's share
 
-#### LegalEntityEditor.test.tsx (33)
+#### LegalEntityEditor.test.tsx (35)
 
 - **LegalEntityEditor folding** (3)
   - puts Expand all on the subsection's heading row
@@ -589,6 +589,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the six countries and Other; Other opens the list of every other country
   - gives Other the four generic legal forms and the typed activities; a country of the six keeps its own
   - saves a typed activity with its code, and reads it back
+- **a legal form's full name beside its short words (owner, 2026-12-23: "set the full name of the Ltd next to it")** (2)
+  - names the words the short ones leave out, and nothing for a name with no brackets
+  - draws the line under the box beside the chosen form
 - **LegalEntityEditor: a change of country empties the state and the address** (2)
   - empties the address and the state the instant the country changes, and keeps them when the same country is chosen again
   - keeps the state, the legal form and the activities when the same country is chosen again (Questions 4, section 9)

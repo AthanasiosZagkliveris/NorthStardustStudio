@@ -205,6 +205,12 @@ interface OptionPickerProps {
      * words do not fit there shows these words instead, ended with "…" where they still do not fit.
      */
     shortOption?: (option: string) => string;
+    /**
+     * THE FULL NAME BESIDE THE SHORT WORDS (owner, 2026-12-23, the Legal Form "Ltd": "set the full name of the Ltd next to it"): where the box shows the chosen
+     * option's short words, these words (the ones the short words leave out: "Private Company Limited by Shares" beside "Ltd") stand on the line under the box,
+     * in the body size and ink. Where the full option fits the box, the line is not shown.
+     */
+    besideShort?: (option: string) => string;
 
     onChange: (value: string) => void;
 
@@ -273,6 +279,7 @@ export default function OptionPicker({
 
     headings,
     shortOption,
+    besideShort,
 
     onChange
 
@@ -703,6 +710,7 @@ export default function OptionPicker({
 
     return (
 
+        <>
         <div
             className="option-picker"
             data-size={cellStep ?? (fill === "fit" ? "fit" : fill ? "fill" : hug && alone ? "full" : hug ? "hug" : step)}
@@ -848,6 +856,10 @@ export default function OptionPicker({
             )}
 
         </div>
+        {besideShort && value.trim() !== "" && besideShort(display) !== "" && (
+            <span className="option-picker-beside">{besideShort(display)}</span>
+        )}
+        </>
 
     );
 

@@ -382,6 +382,29 @@ button.option-picker-trigger:is(:focus, :focus-visible, :active):not(:disabled, 
 
 }
 
+/* THE FULL NAME BESIDE THE SHORT WORDS (OptionPicker's besideShort; owner, 2026-12-23, the Legal Form "Ltd": "set the full name of the Ltd next to it"): the
+   line under the box, shown only while the box shows the chosen option's short words, in the body size and ink of the cells around it, a label-to-cell gap
+   under the box (docs/08-design/02-layout-rules.md section 4, "Column"). */
+.option-picker-beside {
+
+    display: none;
+
+    margin-top: var(--space-label);
+
+    font-size: var(--font-body);
+
+    color: var(--text-default);
+
+    overflow-wrap: anywhere;
+
+}
+
+.option-picker:has(> .option-picker-trigger .option-picker-value[data-short]) + .option-picker-beside {
+
+    display: block;
+
+}
+
 /* THE DROP-DOWN IN AN INFRASTRUCTURE & CAPABILITY CARD takes the cells' edge there (capability-edges.css, docs/08-design/02-layout-rules.md 5a "The edge of a box"): the edge painted in the cells' light and shade (--cell-edge) under its inset, the glow under the pointer, and no light or shade where it cannot be changed. (Its focus is the one ring above.) */
 .section-tile-overlay.business-capability .option-picker-trigger:not(:focus):not(.delivery-card *) {
 
