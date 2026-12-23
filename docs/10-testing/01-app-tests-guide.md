@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,899 tests in 286 files.**
+**2,901 tests in 286 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,148 | 120 |
-| [Business rules](#business-rules-every-test) | 1,252 | 110 |
+| [Screens](#screens-every-test) | 1,149 | 120 |
+| [Business rules](#business-rules-every-test) | 1,253 | 110 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-120 files, 1,148 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+120 files, 1,149 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1287,7 +1287,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (16 files, 81 tests)
+### src/components/interview/fields/ (16 files, 82 tests)
 
 #### DateCellInput.test.ts (5)
 
@@ -1342,12 +1342,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - puts a Watch out after the instructions and before the references
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (11)
+#### InfoNote.test.tsx (12)
 
-- **InfoNote** (11)
+- **InfoNote** (12)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws one Watch out after the instructions, kept with the references beyond the three points
+  - never draws a number before a colon as a name: a rating's point is no step of a list (owner, 2026-12-23)
   - draws an option's name before its colon bold
   - opens the reference in the Handbook from its citation
   - never links a source whose domain is not accepted
@@ -2053,7 +2054,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-110 files, 1,252 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+110 files, 1,253 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (46 files, 535 tests)
 
@@ -3173,7 +3174,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (11 files, 229 tests)
+### src/framework/engine/choices/ (11 files, 230 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3422,7 +3423,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (51)
+#### SegmentQuestions.test.ts (52)
 
 - **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
@@ -3487,6 +3488,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Workers / Professionals is an age band: Are your customers working? keeps Yes and No (owner, 2026-12-23 19:03 UTC+2, T1 withdrawn)
   - Education: the first level reads Secondary school (owner, 2026-12-23 19:03 UTC+2)
   - M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it
+- **a rating's "i"** (1)
+  - names its points as ratings, never as numbered steps
 
 #### StrategyChoices.test.ts (7)
 

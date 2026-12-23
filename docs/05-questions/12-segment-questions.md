@@ -194,7 +194,7 @@ The people who pay (the buyer is people: B2C alone, or the first of the two Segm
 - **Asked when:** The buyer is people, and the age is not Minors.
 - **Options:** the points 1 to 5.
 - **The "i" says:**
-  - Compare with the typical household income in their country: 3 is around the median.
+  - Compare with the typical household income in their country: rated 3, it is around the median.
   - Household income is what everyone in the home earns together.
   - 1 = Low, 5 = High.
 - **Connections:**
@@ -209,7 +209,7 @@ The people who pay (the buyer is people: B2C alone, or the first of the two Segm
 - **Asked when:** The buyer is people.
 - **Options:** the points 1 to 5.
 - **The "i" says:**
-  - 1 is 80% or more men, 2 is 60 to 80%, 3 a balanced mix (40 to 60%), 4 is 60 to 80% women, 5 is 80% or more.
+  - Rated 1, 80% or more are men; 2, 60 to 80% men; 3, a balanced mix (40 to 60%); 4, 60 to 80% women; 5, 80% or more women.
   - Choose 3 when what you sell suits everyone alike.
   - 1 = Mostly men, 5 = Mostly women.
 - **Connections:**
@@ -247,7 +247,7 @@ Both.
 - **Asked when:** From Planning (owner, 2026-11-18 00:46, the review's second batch, 1.11: the countryside's order reaches an early founder), and only when the answer above is the city or town, the state or region, or the country.
 - **Options:** the points 1 to 5.
 - **The "i" says:**
-  - 1 is countryside or remote places, 3 the suburbs and towns around a city, 5 a city centre.
+  - Rated 1, countryside or remote places; 3, the suburbs and towns around a city; 5, a city centre.
   - 1 = Rural, 5 = Urban.
 - **Connections:**
   - *Comes from:* This Segment's reach, and the business stage (Organisation: the Opening Date).
@@ -621,7 +621,7 @@ Both.
 - **Options:** the points 1 to 5.
 - **The "i" says:**
   - Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.
-  - 1: falling demand, or deep structural change. 3: flat, a saturated market. 5: an emerging market, growing fast every year.
+  - Rated 1, demand is falling or the market is changing deeply; 3, it is flat and saturated; 5, it is new and growing fast every year.
   - 1 = Shrinking, 5 = Booming.
 - **What it is for.** A growing market leaves room for a new business without taking customers from anyone; a shrinking one means winning them from the competitors already there. **As built, it is read only by the Market document and the export** (the Business Plan's Market Analysis). **Proposed (2026-11-04), not built:** the Competitor's K10 (Questions 14) offers "Win new customers the market brings" when this is rated 4 or 5, and "Win customers from [competitor]" for a rival rated Strong on few values when it is rated 1 or 2; Strategy's Situation analysis reads it beside the crowding (Box 5, question 4).
 - **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** the Strategy SWOT's starts (Questions 21, 2.3; `swotStartsOf`): 4 or 5, the Opportunity "The market for [the Segment] is growing."; 1 or 2, the Threat "The market for [the Segment] is shrinking.". Shown in a quadrant the founder has not edited, and printed so in the Business Plan.
@@ -663,7 +663,7 @@ Both.
 - **Options:** the points 1 to 5.
 - **The "i" says:**
   - Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.
-  - 1: very few direct competitors; the niche is new. 3: many small players, none in control. 5: big established players and price wars.
+  - Rated 1, very few direct competitors in a new niche; 3, many small players, none in control; 5, big established players and price wars.
   - 1 = Open, 5 = Crowded.
 - **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** the Strategy SWOT's starts (Questions 21, 2.3): 4 or 5, the Threat "The market for [the Segment] is crowded, with established players."; 1 or 2, the Opportunity "The market for [the Segment] has few competitors yet.". At 4 or 5, K10's "i" on each of the Segment's Competitors adds "Your market is crowded: one opening, made clearly yours, stands out more than several." (Questions 14, K10).
 - **Connections:**

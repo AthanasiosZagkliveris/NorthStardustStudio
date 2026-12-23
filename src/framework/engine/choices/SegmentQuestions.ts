@@ -156,8 +156,8 @@ export function ratingWords(point: string, rating: { low: string; high: string }
 
 const COMFORT_RATING = { low: "Uneasy", high: "Confident", words: ["Uneasy", "Fairly uneasy", "Fairly comfortable", "Fairly confident", "Confident"] };
 /** The household income, the gender mix and the kind of place, rated 1 to 5 at the owner's request (2026-11-04), the meaning of each end in the "i". */
-// (Each point in words for the Business Plan, from its "i": the income's 3 is around the median; the gender mix's 1 is 80% or more men, 2 is 60 to 80%;
-// the place's 1 the countryside, 3 the suburbs and towns, 5 a city centre.)
+// (Each point in words for the Business Plan, from its "i": the income rated 3, around the median; the gender mix rated 1, 80% or more men, 2, 60 to 80%;
+// the place rated 1, the countryside, 3, the suburbs and towns, 5, a city centre.)
 const INCOME_RATING = { low: "Low", high: "High", words: ["Low", "Below the median", "Around the median", "Above the median", "High"] };
 const GENDER_RATING = { low: "Mostly men", high: "Mostly women", words: ["Mostly men", "More men than women", "Balanced", "More women than men", "Mostly women"] };
 const AREA_RATING = { low: "Rural", high: "Urban", words: ["Countryside or remote", "Mostly countryside", "Suburbs and towns", "Mostly city", "City centre"] };
@@ -341,12 +341,12 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "income", name: "Household income", box: "demographics", label: "How high is your customers' household income?", many: false,
         rating: INCOME_RATING, options: ratingOptions(INCOME_RATING),
-        info: ["Compare with the typical household income in their country: 3 is around the median.", "Household income is what everyone in the home earns together."]
+        info: ["Compare with the typical household income in their country: rated 3, it is around the median.", "Household income is what everyone in the home earns together."]
     },
     {
         id: "gender", name: "Gender mix", box: "demographics", label: "What is the gender mix of your customers?", many: false,
         rating: GENDER_RATING, options: ratingOptions(GENDER_RATING),
-        info: ["1 is 80% or more men, 2 is 60 to 80%, 3 a balanced mix (40 to 60%), 4 is 60 to 80% women, 5 is 80% or more.", "Choose 3 when what you sell suits everyone alike."]
+        info: ["Rated 1, 80% or more are men; 2, 60 to 80% men; 3, a balanced mix (40 to 60%); 4, 60 to 80% women; 5, 80% or more women.", "Choose 3 when what you sell suits everyone alike."]
     },
 
     /* ---- Box 2, Geographics ---- */
@@ -365,7 +365,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "area", name: "Kind of place", box: "geographics", label: "Where do your customers live or work?", many: false,
         rating: AREA_RATING, options: ratingOptions(AREA_RATING),
-        info: ["1 is countryside or remote places, 3 the suburbs and towns around a city, 5 a city centre."]
+        info: ["Rated 1, countryside or remote places; 3, the suburbs and towns around a city; 5, a city centre."]
     },
 
     /* ---- Box 3, Business Data ---- */
@@ -571,7 +571,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         options: ratingOptions({ low: "Shrinking", high: "Booming" }),
         info: [
             "Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.",
-            "1: falling demand, or deep structural change. 3: flat, a saturated market. 5: an emerging market, growing fast every year."
+            "Rated 1, demand is falling or the market is changing deeply; 3, it is flat and saturated; 5, it is new and growing fast every year."
         ]
     },
     {
@@ -593,7 +593,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         options: ratingOptions({ low: "Open", high: "Crowded" }),
         info: [
             "Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.",
-            "1: very few direct competitors; the niche is new. 3: many small players, none in control. 5: big established players and price wars."
+            "Rated 1, very few direct competitors in a new niche; 3, many small players, none in control; 5, big established players and price wars."
         ]
     },
 

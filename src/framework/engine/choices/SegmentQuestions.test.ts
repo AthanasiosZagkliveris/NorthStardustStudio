@@ -508,3 +508,16 @@ describe("the plan \"Segment card & Business System unlock\" (owner's go 2026-12
         expect(asSegmentAnswers({ trigger: ["proof", "need"] }).trigger).toEqual(["need"]);
     });
 });
+
+/* A RATING'S "i" NAMES ITS POINTS "Rated 1, ...", NEVER "1:" OR "1 is" (owner, 2026-12-23 00:19 UTC+2: "Some mixed the 1 from the rating to an order sequence number"; Interface 9 s3.2). */
+describe("a rating's \"i\"", () => {
+    it("names its points as ratings, never as numbered steps", () => {
+        const rated = SEGMENT_QUESTIONS.filter(entry => entry.rating);
+        expect(rated.length).toBeGreaterThan(4);
+        for (const entry of rated) {
+            for (const line of entry.info ?? []) {
+                expect(line, entry.id).not.toMatch(/(^|[.;]\s)[1-5](:| is )/);
+            }
+        }
+    });
+});
