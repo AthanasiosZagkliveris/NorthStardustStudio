@@ -82,7 +82,7 @@ describe("the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: \"Fix the SWOT
             <StrategyFoundationEditor
                 value={{ swot, swotEdited: ["opportunities", "threats"], changeEffects: { [first.id]: 0 } }}
                 onChange={(next) => { saved = next as unknown as Record<string, unknown>; }}
-                choices={{ stage: "plan", changeStarts: [first.id], segments: [], reachBeyond: false }}
+                choices={{ stage: "plan", changeStarts: [first.id], segments: [] }}
                 swotSuggestions={{ strengths: [], weaknesses: [], opportunities: [help], threats: [hurt] }}
             />
         );
@@ -93,7 +93,7 @@ describe("the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: \"Fix the SWOT
             <StrategyFoundationEditor
                 value={saved}
                 onChange={(next) => { saved = next as unknown as Record<string, unknown>; }}
-                choices={{ stage: "plan", changeStarts: [first.id], segments: [], reachBeyond: false }}
+                choices={{ stage: "plan", changeStarts: [first.id], segments: [] }}
                 swotSuggestions={{ strengths: [], weaknesses: [], opportunities: [help], threats: [hurt] }}
             />
         );

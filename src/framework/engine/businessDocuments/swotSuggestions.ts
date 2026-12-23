@@ -6,7 +6,6 @@ import { effectiveProfileAnswers } from "../answers/EffectiveAnswers.ts";
 import { readyAfterOpening } from "../DemandCapacity.ts";
 import { COMPETITOR_VALUES, clearOpenings, competitorRatings, valueInSentence } from "../choices/CompetitorQuestions.ts";
 import { DIFFERENTIATION_WORDS } from "../ActivityClassification.ts";
-import { VISION_REACH, asVisionReach, reachRank, widestSegmentReach } from "../choices/VisionChoices.ts";
 import { changeEffectLines } from "../choices/StrategyChoices.ts";
 
 /** The four quadrants' suggestions, each a line as it is written into the quadrant. */
@@ -94,11 +93,6 @@ export function swotSuggestionsOf(f: Foundation): SwotSuggestions {
                 s.threats.push(name + " is growing");
             }
         }
-    }
-    const reach = asVisionReach((f.definition as Record<string, unknown> | undefined)?.visionReach);
-    const today = widestSegmentReach(f.segments.map(segment => ({ name: segment.name, questions: settledSegmentAnswers(segment, f.legalEntity.organisation) })));
-    if (reach && reachRank(reach) > (today?.rank ?? 0)) {
-        s.opportunities.push("Customers beyond your reach today: " + (VISION_REACH.find(entry => entry.id === reach)?.label ?? reach));
     }
 
     const once = (lines: string[]) => [...new Set(lines.map(line => line.trim()).filter(Boolean))];

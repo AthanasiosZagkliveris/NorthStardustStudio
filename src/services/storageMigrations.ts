@@ -24,6 +24,7 @@ import {
 import { type SegmentAnswers, withoutCopiedStarts } from "../framework/engine/choices/SegmentQuestions.ts";
 import { bothPeopleAndBusinesses } from "../framework/engine/businessFoundation/foundationPage.ts";
 import { asLegalEntityValue } from "../framework/engine/answers/AnswerLegal.ts";
+import { GOAL_PHRASES } from "../framework/engine/choices/ProfileQuestions.ts";
 
 /**
  * The Identity System's System number (see data/systems.ts) --
@@ -1624,5 +1625,73 @@ export function normalizeOperationsSectionsForCurrentSchema(
             ...state,
             responses: normalizedResponses
         };
+
+    }
+
+/** PB7's phrases and PB8's, as the Business Plan printed them before the free-text questions (Questions 9, 3.8): read once, by purposeChoicesMoved. */
+const OLD_VISION_AMBITIONS: Readonly<Record<string, string>> = {
+    customers: "serving a large, growing customer base", loved: "recommended by loyal customers", range: "offering a strong, growing range",
+    profitable: "profitable, paying its own way", trusted: "trusted in its field", smooth: "running smoothly with a strong team", partners: "working closely with strong partners"
+};
+const OLD_VISION_REACH: Readonly<Record<string, string>> = {
+    city: "in our city / town", region: "across our state / region", country: "across our country", countries: "in several countries", worldwide: "worldwide"
+};
+
+/** Words joined as a sentence says them: "A", "A and B", "A, B and C". */
+function sayJoined(words: readonly string[]): string {
+    return words.length <= 1 ? words.join("") : words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
+}
+
+/**
+ * THE MISSION'S AND THE VISION'S CHOICES MOVED INTO THEIR TEXT QUESTIONS (Questions 9, section 9; owner, 2026-12-23): PB10 (the Segments served) into PB14 "Who do
+ * you serve?" by name, PB11 (their Offerings) into PB15 "What do you do for them?" ("offer [names]"), PB12 (the goals) into PB16 "Why does it matter to them?" ("they
+ * can [goals]"), PB7 and PB8 into PB18 "What will your business be by then?" (their old plan phrases); then the five choices go. A question already answered
+ * keeps its words; the Mission and the Vision texts are never touched.
+ */
+export function purposeChoicesMoved(definition: Loose, segments: readonly unknown[]): Loose {
+    const named = segments.map(looseOf).filter((segment): segment is Loose => !!segment);
+    const segmentNames = idsOf(definition.missionServes).map(id => named.find(segment => segment.id === id)).map(segment => String(segment?.name ?? "").trim()).filter(Boolean);
+    const offerings = named.flatMap(segment => Array.isArray(segment.offerings) ? segment.offerings.map(looseOf).filter((offering): offering is Loose => !!offering) : []);
+    const offeringNames = [...new Set(idsOf(definition.missionOffers).map(id => offerings.find(offering => offering.id === id)).map(offering => String(offering?.name ?? "").trim()).filter(Boolean))];
+    const goals = idsOf(definition.missionGains).map(id => GOAL_PHRASES[id] ?? "").filter(Boolean).map(phrase => phrase.charAt(0).toLowerCase() + phrase.slice(1));
+    const ambitions = idsOf(definition.visionAmbitions).map(id => OLD_VISION_AMBITIONS[id] ?? "").filter(Boolean);
+    const reach = OLD_VISION_REACH[String(definition.visionReach ?? "")] ?? "";
+    const typed = (key: string) => typeof definition[key] === "string" && (definition[key] as string).trim() !== "";
+    const moved: Loose = { ...definition };
+    if (!typed("missionWho") && segmentNames.length > 0) moved.missionWho = sayJoined(segmentNames);
+    if (!typed("missionWhat") && offeringNames.length > 0) moved.missionWhat = "offer " + sayJoined(offeringNames);
+    if (!typed("missionWhy") && goals.length > 0) moved.missionWhy = "they can " + sayJoined(goals);
+    if (!typed("visionBusiness") && ambitions.length > 0) moved.visionBusiness = sayJoined(ambitions) + (reach ? ", with customers " + reach : "");
+    for (const key of ["missionServes", "missionOffers", "missionGains", "visionAmbitions", "visionReach"]) {
+        delete moved[key];
+    }
+    return moved;
+}
+
+/** Brings a saved Identity System's Definition to the free-text questions once (purposeChoicesMoved), reading the Segments from the Business System's first page. */
+export function movePurposeChoicesToTexts(organizationId: string): void {
+
+        const document = OrganizationService.loadDocument(organizationId);
+
+        if (!document || document.purposeChoicesMovedToTexts) {
+            return;
+        }
+
+        const identity = looseOf(document.systems[String(IDENTITY_SYSTEM_NUMBER)]);
+        const business = looseOf(document.systems[String(BUSINESS_SYSTEM_NUMBER)]);
+        const foundation = business && Array.isArray(business.responses) ? looseOf(business.responses.map(looseOf).find(response => response?.sectionNumber === 1)?.value) : null;
+        const segments = foundation && Array.isArray(foundation.segments) ? foundation.segments : [];
+
+        if (identity && Array.isArray(identity.responses)) {
+            identity.responses = identity.responses.map(entry => {
+                const response = looseOf(entry);
+                const value = response && response.sectionNumber === 1 ? looseOf(response.value) : null;
+                return response && value ? { ...response, value: purposeChoicesMoved(value, segments) } : entry;
+            });
+        }
+
+        document.purposeChoicesMovedToTexts = true;
+
+        OrganizationService.saveDocument(document);
 
     }

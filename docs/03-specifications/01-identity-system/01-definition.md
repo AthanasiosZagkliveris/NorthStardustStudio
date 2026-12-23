@@ -45,8 +45,8 @@ The master tile **1. Definition** holds these tiles, in this order (Mission and 
 | 2 | **Early Positioning** (named by the stage, section 8) | Who the business sells to, why, how it differs, and the result | the Legal Entity answer (`organisation`); its Notes under the key "Positioning" | dialog with choice questions |
 | 3 | **Founders & Ownership** (owner, 2026-11-09) | The owners, their shares and capital, and a tile for each founder's profile | the Legal Entity answer (`founders`) and the Founders Profile; its fields keep the Legal Entity's keys | dialog: the Ownership, then the founders' tiles (a one-owner form: the founder's card) |
 | 4 | **Registrations & Expenses** (owner, 2026-11-20 13:02 UTC+2: "Move the master Tile to the 1st page, in the Definition Chapter") | The registry's and the tax's numbers with the Additional Legal Requirements, and the Legal Entity's expenses | the Legal Entity answer; its tile, dialog and cards keep the Legal Entity's ids and keys (`handsTiles`, `SectionTile.section`) | dialog of two tiles, Registrations and Expenses |
-| (3) | **Mission**, drawn in Purpose | PB10 to PB12 (who, what, what they gain) and the text, its draft written from them (Questions 9, section 8) | the key "Mission" | the Mission & Vision dialog, its first text |
-| (4) | **Vision**, drawn in Purpose | PB8 and PB7 (where the customers will be, what the business will be) and the text, its draft written from them (Questions 9, 3.8) | the key "Vision" | the Mission & Vision dialog, its second text |
+| (3) | **Mission**, drawn in Purpose | PB14 to PB16 (who, what, why) and the text, its draft written from them (Questions 9, section 9) | the key "Mission" | the Mission & Vision dialog, its first text |
+| (4) | **Vision**, drawn in Purpose | PB17 and PB18 (what changes for the customers, what the business will be) and the text, its draft written from them (Questions 9, section 9) | the key "Vision" | the Mission & Vision dialog, its second text |
 
 The questions behind the tiles are in `src/assets/system-questions/01_IdentitySystemQuestions.md` (they are what the "i" of Mission and Vision says); the structure is in `src/assets/system-answers/01_IdentitySystemAnswer.md` (a column layout of four free-text columns; the Organisation and Early Positioning tiles replace the text boxes of the first two columns with their own editors). The Identity System has no "Need Help?" text: the guidance is in each tile's "i".
 
@@ -126,11 +126,11 @@ The audience scale is **the app user's audience** (the customers of the business
 
 ## 6. The Mission tile
 
-**Drawn in 2. Purpose**, as the first text of the pair tile Mission & Vision (Questions 9); saved here. **Dialog:** the heading "Mission" with its "i" (Questions 9, 3.1); then, one question a band, **PB10** "Who do you serve first?" (the Segments, 2 max), **PB11** "What do you offer them?" (those Segments' Offerings, 3 max), **PB12** "What do they gain?" (the goals ticked on their Profiles, the most chosen first, 2 max) (Questions 9, section 8; saved as `missionServes`, `missionOffers`, `missionGains`); then, a field gap under the last band, **one text box** that grows with its text, its draft ("We help … with …, so that they can ….") written in while it is empty or still the app's own (layout rules, section 6). Shown only where the Business System has Segments. **On the page:** its lines, first on the pair tile. **Read by:** the Business Plan's summary (a labelled "Mission" line).
+**Drawn in 2. Purpose**, as the first text of the pair tile Mission & Vision (Questions 9); saved here. **Dialog:** the heading "Mission" with its "i" (Questions 9, 3.1); then, one question a band, **PB14** "Who do you serve?", **PB15** "What do you do for them?", **PB16** "Why does it matter to them?" (free text; Questions 9, section 9; saved as `missionWho`, `missionWhat`, `missionWhy`); then, a field gap under the last band, **one text box** that grows with its text, its draft ("We … for …, so that ….") written in while it is empty or still the app's own (layout rules, section 6). **On the page:** its lines, first on the pair tile. **Read by:** the Business Plan's summary (a labelled "Mission" line).
 
 ## 7. The Vision tile
 
-**Drawn in 2. Purpose**, beside the Mission in the same dialog, a divider between them (Questions 9). **Dialog:** headed "Vision" (its "i": Questions 9, 3.2); PB8 "Where will your customers be?" with today's widest reach under it, PB7 "What will your business be when your Vision comes true?" (3 max), then the text, its draft written in (Questions 9, 3.8). **On the page:** its lines, after a divider line on the pair tile. **Read by:** the Business Plan's summary (a labelled "Vision" line).
+**Drawn in 2. Purpose**, beside the Mission in the same dialog, a divider between them (Questions 9). **Dialog:** headed "Vision" (its "i": Questions 9, 3.2); PB17 "What will be different for your customers in five to ten years?" and PB18 "What will your business be by then?" (free text; saved as `visionCustomers`, `visionBusiness`), then the text, its draft ("In five to ten years, …. We will be ….") written in (Questions 9, section 9). **On the page:** its lines, after a divider line on the pair tile. **Read by:** the Business Plan's summary (a labelled "Vision" line).
 
 ## 8. The stage, the Opening Date and what follows them
 
@@ -162,7 +162,7 @@ The business stage (Planning, Launching, Managing, Growing) is **not asked**: it
 
 | What | File |
 |---|---|
-| The page, its tiles and their dialogs; the pair tiles of Purpose (`pairTile`, `pageSections`); the Mission's, the Vision's and the Values' choices (`purpose/MissionChoices.tsx`, `purpose/VisionChoices.tsx`, `purpose/ValuesChoices.tsx`) | `src/components/interview/editors/AnswerRenderer.tsx` (the column tiles branch, `organizationTile`) |
+| The page, its tiles and their dialogs; the pair tiles of Purpose (`pairTile`, `pageSections`); the Mission's, the Vision's and the Values' choices (`purpose/MissionChoices.tsx`, `purpose/ValuesChoices.tsx`) | `src/components/interview/editors/AnswerRenderer.tsx` (the column tiles branch, `organizationTile`) |
 | The tile grid, dialogs, arrows and rail | `src/components/interview/tiles/SectionTiles.tsx` |
 | The Organisation and Early Positioning editor | `src/components/interview/editors/LegalEntityEditor.tsx` (`organizationOnly`, `audienceOnly`) |
 | The fields and sections of both | `src/components/interview/editors/legal/useLegalFieldsAndSections.tsx` |

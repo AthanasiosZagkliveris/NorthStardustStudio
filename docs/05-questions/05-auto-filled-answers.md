@@ -49,12 +49,12 @@ Section names come from the headings of each doc. A doc cell holding "unverified
 
 | # | Target field | Kind | Source field(s) | Code | Doc |
 |---|---|---|---|---|---|
-| 12 | Identity > Purpose > Mission & Vision > PB10 "who the business serves first" | options | Business > Foundation > the Segments, by name | MissionChoices.ts:`missionServeOptions` | Questions 9 §8; spec Identity §6 |
-| 13 | Identity > Purpose > Mission & Vision > PB11 "what it offers them" | options | The named Offerings of the Segments ticked in PB10 | MissionChoices.ts:`missionOfferOptions` | Questions 9 §8; spec Identity §6 |
-| 14 | Identity > Purpose > Mission & Vision > PB12 "what they gain" | options | The goals ticked on the served Segments' Profiles, the most chosen first (every goal when none is ticked) | MissionChoices.ts:`missionGainOptions` | Questions 9 §8; spec Identity §6 |
-| 15 | Identity > Purpose > Mission & Vision > Mission text | draft ("We help [PB10] with [PB11], so that they can [PB12].") | PB10, PB11, PB12 | MissionChoices.ts:`missionDraft`; purpose/MissionChoices.tsx (`useAutoDraft`) | Questions 9 §8; spec Identity §6 |
-| 16 | Identity > Purpose > Mission & Vision > Vision text | draft ("When our Vision comes true, the business will be ..., with customers ...") | PB7, PB8 | VisionChoices.ts:`visionChoicesSentence`; purpose/VisionChoices.tsx (`useAutoDraft`) | Questions 9 §3.8 (PB8); spec Identity §7 |
-| 17 | Identity > Purpose > Mission & Vision > PB8, the muted line "Today: ... (Segment)" | computed | Each Segment's "Where are your customers?" (widest reach) | VisionChoices.ts:`widestSegmentReach` | Questions 9 PB8; spec Identity §7 |
+| 12 | (retired 2026-12-23: PB10, now the free text PB14) | | | | Questions 9 §9 |
+| 13 | (retired 2026-12-23: PB11, now the free text PB15) | | | | Questions 9 §9 |
+| 14 | (retired 2026-12-23: PB12, now the free text PB16) | | | | Questions 9 §9 |
+| 15 | Identity > Purpose > Mission & Vision > Mission text | draft ("We [PB15] for [PB14], so that [PB16].") | PB14, PB15, PB16 | MissionChoices.ts:`missionDraft`; purpose/MissionChoices.tsx (`useAutoDraft`) | Questions 9 §9; spec Identity §6 |
+| 16 | Identity > Purpose > Mission & Vision > Vision text | draft ("In five to ten years, [PB17]. We will be [PB18].") | PB17, PB18 | MissionChoices.ts:`visionDraft`; purpose/MissionChoices.tsx (`useAutoDraft`) | Questions 9 §9; spec Identity §7 |
+| 17 | (retired 2026-12-23 with PB8) | | | | Questions 9 §9 |
 | 18 | Identity > Purpose > Values & Principles > Values text | draft (one line per kind ticked, e.g. "Care: ") | PB13 (the kinds of value) | MissionChoices.ts:`valuesDraft`; purpose/ValuesChoices.tsx (`useAutoDraft`) | Questions 9 §8 |
 | 19 | Identity > Purpose > Values & Principles > Principles text | draft (a "We always ..." line under each Value) | The Values' lines | MissionChoices.ts:`principlesDraft`; ValuesChoices.tsx:`PurposeDrafts` | Questions 9 §3.4, §8 |
 | 20 | Identity > Purpose > Philosophy & Manifesto > Manifesto text | draft ("We are for [Values]." plus the Philosophy's first sentence) | Values, Philosophy | MissionChoices.ts:`manifestoDraft`; ValuesChoices.tsx:`PurposeDrafts` | Questions 9 §3.6, §8 |
@@ -196,11 +196,11 @@ Note: the doc comment on `ambassadorShown` still says "BA3 from O6", but the cod
 | 112 | Strategy > SWOT > Opportunities and Threats lines from SW1 (rated 4 to 5 / 1 to 2) | start | SW1 ratings | StrategyChoices.ts:`changeEffectLines`; StrategyFoundationEditor.tsx | spec Strategy §3; Questions 21 §2.3 |
 | 113 | Strategy > SWOT > SW2 "Which of these fit you?" suggestions per quadrant | options | Differentiation, funding, break even, funding gap, market, SW1 and more | businessDocuments/swotSuggestions.ts:`swotSuggestionsOf`, `strategySwotSuggestions` | spec Strategy §3; Questions 21 §2.3, §10 |
 | 114 | Strategy > Strategic Compass > SC3 "Which Segment comes first?" | start (the first Segment) | The Segments | StrategyChoices.ts:`compassChoicesShown` | spec Strategy §4 |
-| 115 | Strategy > Strategic Compass > SC2 growth (and its options by stage) | start; options | Business stage; PB8 against every Segment's reach | StrategyChoices.ts:`growthStart`, `growthOptions` | spec Strategy §4; Questions 21 SC2 |
+| 115 | Strategy > Strategic Compass > SC2 growth (and its options by stage) | start; options | Business stage | StrategyChoices.ts:`growthStart`, `growthOptions` | spec Strategy §4; Questions 21 SC2 |
 | 116 | Strategy > Strategic Compass > SC1 stance | start (the quadrant pair with the most lines; so / wo only at Planning and Launching) | The SWOT as shown; stage | StrategyChoices.ts:`stanceStart` | spec Strategy §4; Questions 21 (SC1) |
 | 117 | Strategy > Strategic Compass text | draft | Period, SC3, SC2, SC1, SC3's K14 phrases | StrategyChoices.ts:`compassDraft`; StrategyFoundationEditor.tsx (`AutoDraft`) | spec Strategy §4; Questions 21 §2.4 |
 | 118 | Strategy > Strategic Period > an Objective's name | draft (the first draft name no Objective uses yet) | Each Segment's Value Proposition open items; needed skills not yet covered | reading.ts:`strategyObjectiveDrafts`; StrategicPeriodEditor.tsx (`AutoDraft`) | spec Strategy §5; Questions 21 §2.6 |
-| 119 | Strategy > Strategic Themes ordered by PB7 | options, **not built** (`VISION_AMBITIONS[].theme` is read by nothing; PB7's "i" no longer promises it, since 2026-11-26) | PB7 | VisionChoices.ts:`PB7_INFO`, `VISION_AMBITIONS` | Questions 9 PB7; Questions 21 §2.5 table |
+| 119 | (retired 2026-12-23 with PB7: Strategic Themes ordered by PB7, never built) | | | | Questions 9 §9; Questions 21 §2.5 |
 
 ## 6. Workbook > Review
 

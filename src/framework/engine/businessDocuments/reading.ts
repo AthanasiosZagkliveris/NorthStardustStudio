@@ -21,7 +21,6 @@ import { openItemObjective, valuePropositionOpenItems } from "../choices/Offerin
 import { neededSkills } from "../capability/skills.ts";
 import { asFoundersProfileValue } from "../answers/AnswerUtils.ts";
 import { changeEffectLines, type StrategyChoiceContext } from "../choices/StrategyChoices.ts";
-import { asVisionReach, reachRank, widestSegmentReach } from "../choices/VisionChoices.ts";
 import { DIFFERENTIATION_PHRASES } from "../choices/AmbassadorChoices.ts";
 import { sameTask } from "../answers/sameTask.ts";
 
@@ -174,20 +173,17 @@ export function swotStartsOf(f: Foundation): { opportunities: string[]; threats:
 
 /**
  * WHAT THE STRATEGY PAGE'S CHOICES READ (Questions 21, 2.3 and 2.4: SW1, SC1 to SC3): the business stage; each Segment's id, name and Differentiation (K14), as its card
- * shows them; the changes the Segments named, the most named first (SW1's start); whether the Vision's PB8 reaches wider than every Segment today (SC2's start).
+ * shows them; the changes the Segments named, the most named first (SW1's start).
  */
 export function strategyChoiceContextOf(f: Foundation): StrategyChoiceContext {
     const settled = f.segments.map(segment => ({ segment, answers: settledSegmentAnswers(segment, f.legalEntity.organisation) }));
     const named = new Map<string, number>();
     settled.forEach(({ answers }) => (answers.trends ?? []).forEach(id => named.set(id, (named.get(id) ?? 0) + 1)));
     const changeStarts = [...named.entries()].map(([id, count], order) => ({ id, count, order })).sort((a, b) => b.count - a.count || a.order - b.order).map(entry => entry.id);
-    const reach = asVisionReach((f.definition as Record<string, unknown> | undefined)?.visionReach);
-    const today = widestSegmentReach(settled.map(({ segment, answers }) => ({ name: segment.name, questions: answers })));
     return {
         stage: f.stage,
         changeStarts,
-        segments: settled.map(({ segment, answers }) => ({ id: segment.id, name: segment.name.trim(), differentiation: answers.differentiation ?? [] })),
-        reachBeyond: !!reach && reachRank(reach) > (today?.rank ?? 0)
+        segments: settled.map(({ segment, answers }) => ({ id: segment.id, name: segment.name.trim(), differentiation: answers.differentiation ?? [] }))
     };
 }
 

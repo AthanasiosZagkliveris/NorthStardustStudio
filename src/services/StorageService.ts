@@ -4,7 +4,7 @@ import { systems } from "../data/systems";
 import { OrganizationService } from "./OrganizationService";
 import { AnswerType } from "../framework/enums/AnswerType";
 import { holdsOfferings, removedOfferingIds, withoutOfferings } from "../framework/engine/offeringRemoval";
-import { IDENTITY_SYSTEM_NUMBER, BRAND_SYSTEM_NUMBER, STRATEGY_SYSTEM_NUMBER, BUSINESS_SYSTEM_NUMBER, swapBusinessAndStrategySequence, makeRoomForBusinessFoundationPage, makeRoomForCustomerEngagementPage, makeRoomForCapabilityPage, makeRoomForFinancialFoundationPage, makeRoomForFinancialSustainabilityPage, retireLegacyBusinessPages, moveGlobalIncomeTax, followSegmentStarts, markIdentitySegments, moveSupportToSegments, moveComesWithToNotes, swapFinancialPages, mergeBrandInventoryIntoStyle, handOverAmbassadorPageToBrandSystem, migrateLegacyBrandData, migrateLegacyStrategyData, migrateLegacyIdentityData, migrateLegacyOperationsData, normalizeOperationsSectionsForCurrentSchema } from "./storageMigrations";
+import { IDENTITY_SYSTEM_NUMBER, BRAND_SYSTEM_NUMBER, STRATEGY_SYSTEM_NUMBER, BUSINESS_SYSTEM_NUMBER, swapBusinessAndStrategySequence, makeRoomForBusinessFoundationPage, makeRoomForCustomerEngagementPage, makeRoomForCapabilityPage, makeRoomForFinancialFoundationPage, makeRoomForFinancialSustainabilityPage, retireLegacyBusinessPages, moveGlobalIncomeTax, followSegmentStarts, markIdentitySegments, moveSupportToSegments, moveComesWithToNotes, movePurposeChoicesToTexts, swapFinancialPages, mergeBrandInventoryIntoStyle, handOverAmbassadorPageToBrandSystem, migrateLegacyBrandData, migrateLegacyStrategyData, migrateLegacyIdentityData, migrateLegacyOperationsData, normalizeOperationsSectionsForCurrentSchema } from "./storageMigrations";
 
 export class StorageService {
 
@@ -69,6 +69,11 @@ export class StorageService {
             systemNumber === BRAND_SYSTEM_NUMBER
         ) {
             handOverAmbassadorPageToBrandSystem(organizationId);
+        }
+
+        // (The Mission's and the Vision's choices move into their text questions, once: Questions 9, section 9; 2026-12-23.)
+        if (systemNumber === IDENTITY_SYSTEM_NUMBER) {
+            movePurposeChoicesToTexts(organizationId);
         }
 
         // The Brand System's Inventory page became part of the Style page.

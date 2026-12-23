@@ -35,7 +35,7 @@ The editors are in `src/components/interview/editors/`; what the page reads from
 ### What crosses into and out of the page
 
 1. **In, from the Business System** (`strategyReaders.ts`, with Settings): the Current Situation's draft, the SWOT's starts and SW2's suggestions, the Compass choices' context (the Segments, their Differentiation, the changes they named), the Objectives' drafts, the Financial Plan's dates.
-2. **In, from the Identity System:** the Vision (shown above the SWOT and in the Compass's "i"), PB7 (the Themes' order) and PB8 (SC2's start, an Opportunity).
+2. **In, from the Identity System:** the Vision (shown above the SWOT and in the Compass's "i"). PB7 and PB8 retired 2026-12-23 (Questions 9, section 9): nothing here reads them now.
 3. **Out:** the Business Plan's **Strategy and Milestones** (the situation, the SWOT, the Compass, the Themes, Goals, Objectives and Metrics, the Roadmap) and its Risks (pointing to the SWOT's Weaknesses and Threats) (`businessDocuments/plan.ts`).
 
 ## 1. The page
