@@ -3199,7 +3199,7 @@
         //      (aria-label "... team 1: ...") are the same, and a Group picker of a Resource, Partner or Provider card (aria-label "... group: ...", a fixed list whose longest name,
         //      "Landlords, Leasing & Warehouses", is 322px with its padding): a person's name and role, or a partner's, can be wider than the 290px left beside the label.
         // (An activity's Team pickers are named "... team N: ..." since 2026-11-16 20:22.)
-        const cascadeText = trigger => /(supplier|partner)( group)?:|team [0-9]+:| group:| category:| cost option:| resource [0-9]+:| production input [0-9]+:| rent:| linked registration:/.test(trigger.getAttribute("aria-label") || "");
+        const cascadeText = trigger => /(supplier|partner)( group)?:|team [0-9]+:| group:| category:| cost option:| resource [0-9]+:| production (input [0-9]+|unit( [0-9]+)?):| rent:| linked registration:/.test(trigger.getAttribute("aria-label") || "");
         for (const trigger of [...document.querySelectorAll(".card-box-open .option-picker-trigger")].filter(visible)) {
             const value = trigger.querySelector(".option-picker-value");
             if (value && value.scrollWidth > value.clientWidth + 1 && !trigger.closest(".business-field-side")?.textContent.startsWith("Status") && !cascadeText(trigger)) {
