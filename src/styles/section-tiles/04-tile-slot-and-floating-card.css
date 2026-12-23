@@ -54,6 +54,29 @@
 
 }
 
+/* A TILE THAT WAITS FOR ANOTHER ANSWER (Interface 4, R12; the Business System's tile until Identity holds its minimum: the plan "Segment card & Business System unlock",
+   U2, SystemSelection.tsx): flat, no growth and no lift, its title in the muted text. A press opens the page that says what to answer first. */
+:root:not([data-pointer-still]) .section-tile-slot[data-waiting]:hover {
+
+    --tile-hover-scale: 1;
+
+    transform: none;
+
+}
+
+.section-tile-slot[data-waiting] > .section-tile,
+.section-tile-slot[data-waiting]:hover > .section-tile {
+
+    box-shadow: none;
+
+}
+
+.section-tile-slot[data-waiting] > .section-tile .section-tile-title {
+
+    color: var(--text-muted);
+
+}
+
 /* THE DEFAULT PAGE AGAIN after a dialog or a floating card closes: the pointer may be resting on a tile, but no tile is grown until it moves
    (SectionTiles.tsx, settlePage). */
 [data-tiles-settled] .section-tile-slot:hover {

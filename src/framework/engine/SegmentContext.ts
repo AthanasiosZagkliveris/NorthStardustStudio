@@ -103,7 +103,9 @@ export function segmentPositioningShown(answers: SegmentAnswers, identity: Pick<
         shown.help = helpMigrated(shown.help);
     }
     // (THE SEGMENT'S OWN STARTS, which follow their source until answered: Who decides to buy, How they pay, the work situation; B4, owner, 2026-11-17.)
-    return { ...shown, ...segmentAnswerStarts(answers, shown) };
+    // (They read the answers Positioning sets too, such as Large for Enterprise or Public Sector, so the starts follow the settled answers: F2, the plan "Segment card &
+    // Business System unlock", owner's go 2026-12-23 16:44 UTC+2.)
+    return { ...shown, ...segmentAnswerStarts(answers, segmentSettle(shown, context)) };
 }
 
 /** Whether a Segment is of businesses: the presence of its Business Data key. */

@@ -37,6 +37,8 @@ The app does six things (the owner's description):
 
 ### B.1 Systems, pages and chapters
 
+**The Business System opens from Identity** (owner, 2026-12-23 15:51 and 15:58 UTC+2): page 1 once Identity holds the minimum the Segment reads (Country, first Activity, the Positioning answers), pages 2 and 3 once Legal Form and a named founder are added too; until then its tile waits and each waiting page lists what to answer, with Go there (the Business System's README, "What opens the pages").
+
 A page of a System can be a **compound page**: several sections drawn as chapters (frames) of one page, defined in `src/framework/engine/PageGroups.ts`. The saved answers still use the original section numbers.
 
 | System | Page | Chapters (frames) and their Master Tiles |

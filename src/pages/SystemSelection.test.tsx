@@ -3,6 +3,14 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import SystemSelection from "./SystemSelection";
+import lumen from "../data/examples/lumen-and-loom-studio.json";
+
+function lumenIdentity(change: (organisation: Record<string, unknown>) => void = () => undefined) {
+    const state = structuredClone((lumen as unknown as { systems: Record<string, unknown> }).systems["1"]) as { responses: Array<{ value?: { organisation?: Record<string, unknown> } }> };
+    const entity = state.responses.find(response => response.value?.organisation);
+    change(entity!.value!.organisation!);
+    return state;
+}
 
 // The page bounces to "/" without a selected Organization, and the
 // Navigator rail reads a whole Organization document -- neither is
@@ -12,13 +20,17 @@ const SAVED = vi.hoisted(() => ({ status: "saved" }));
 // The last place worked, as each test sets it.
 const lastPlace = vi.hoisted(() => ({ value: null as null | { systemNumber: number; sectionIndex: number; anchor?: string } }));
 
+// (Identity's saved answers, which the Business System waits for (U1, U2): Lumen's, whole, unless a test clears some.)
+const identity = vi.hoisted(() => ({ state: null as unknown }));
+
 vi.mock("../services/OrganizationService", () => ({
     OrganizationService: {
         getSelected: () => "org-1",
         getSummary: () => ({ id: "org-1", name: "Test Org" }),
         getSaveState: () => SAVED,
         subscribeSaveState: () => () => undefined,
-        getLastPlace: () => lastPlace.value
+        getLastPlace: () => lastPlace.value,
+        loadSystemState: (_id: string, systemNumber: number) => systemNumber === 1 ? identity.state : null
     }
 }));
 
@@ -58,7 +70,10 @@ function renderAt(state?: unknown) {
 afterEach(() => {
     cleanup();
     lastPlace.value = null;
+    identity.state = lumenIdentity();
 });
+
+identity.state = lumenIdentity();
 
 /* CAPABILITIES AS MASTER TILES (owner, 2026-11-22 20:35 UTC+2): the page is titled Capabilities; a tile for each Capability lists its Systems; pressed, its dialog
    holds a tile for each System, which opens it at once. */
@@ -142,6 +157,34 @@ describe("SystemSelection continue where you left off", () => {
         renderAt();
 
         expect(screen.queryByRole("button", { name: /^Continue:/ })).toBeNull();
+
+    });
+
+});
+
+/* THE BUSINESS SYSTEM WAITS FOR IDENTITY (U2; owner, 2026-12-23 15:51 UTC+2: "business system requires the minimum, information / data from the identity system to
+   be unlocked"): its tile is drawn waiting, says what to answer, and opens page 1's waiting page; with Identity's minimum it opens as before. */
+describe("SystemSelection: the Business System waits for Identity", () => {
+
+    it("draws the Business tile waiting, names what to answer, and a press opens page 1", () => {
+
+        identity.state = lumenIdentity(organisation => { organisation.customerType = []; });
+        renderAt({ capability: "foundation" });
+
+        const tile = screen.getByRole("button", { name: "03. Business System. Answer Seller & Buyer Relationship in Identity first." });
+        expect(tile.closest(".section-tile-slot")?.hasAttribute("data-waiting")).toBe(true);
+        fireEvent.click(tile);
+        expect(screen.getByText("Opened Business System at page 1 to continue")).toBeTruthy();
+
+    });
+
+    it("opens as before once Identity holds the minimum", () => {
+
+        renderAt({ capability: "foundation" });
+
+        const tile = screen.getByRole("button", { name: /^03. Business System/ });
+        expect(tile.closest(".section-tile-slot")?.hasAttribute("data-waiting")).toBe(false);
+        expect(tile.getAttribute("aria-label")).not.toContain("first.");
 
     });
 

@@ -146,6 +146,7 @@ The business stage (Planning, Launching, Managing, Growing) is **not asked**: it
 | Activities | The exports only (as codes with the scheme's initials) |
 | Description (the Organisation's Notes) | The Business Plan's company paragraph |
 | Seller & Buyer Relationship, audiences | The Segment card of Business 1 (to choose and annotate its boxes) and the exports |
+| Country, the first Activity, Seller & Buyer Relationship, the buyer's life stage or scale, Buyer's category, and for a Proxy or Dual-Intent buyer the end user's relationship and (B2C) life stage; then Legal Form and a named founder | **What opens the Business System** (owner, 2026-12-23 15:51 and 15:58 UTC+2: "business system requires the minimum, information / data from the identity system to be unlocked"; "A- for foundation and Engagement / B - for the rest"): page 1 opens with the first list (A), pages 2 and 3 with both (B). Until then the System's tile waits and each waiting page lists what to answer, each with Go there to its Identity tile (`BusinessUnlock.ts`, `BusinessWaiting.tsx`; the Business System's README, "What opens the pages") |
 | Early Positioning's other answers | The exports (as lines and words, `ExportRenderers.ts`) |
 | Early Positioning Notes | The Segment shows it behind an "i" ("Your Positioning (Identity)") on its first two instructions |
 | Mission, Vision | The Business Plan's summary |

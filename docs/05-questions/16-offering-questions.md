@@ -79,7 +79,7 @@ The Segment's age says how old the customer is; Positioning's buyer's category s
 |---|---|
 | B2C, Direct Buyers | The Segment's age: adults, No, kept; Minors, Yes, kept. With no Segment age, the buyer's life stage: Workers or Seniors only, No, kept; Young people, asked. |
 | B2C, Proxy Buyers | The user's age: baby, child or teen, Yes, kept (and a toy's age group starts from it: O37); adults, No, kept. With no user's age, the end user's life stage: Minors only, Yes, kept; no Minors, No, kept; none, asked. |
-| B2C, Dual-Intent Buyers | Asked: they buy for themselves and for others. |
+| B2C, Dual-Intent Buyers | Both sides read (F3, the plan "Segment card & Business System unlock", owner's go 2026-12-23 16:44 UTC+2): the buyer's side as Direct Buyers above, the user's side as Proxy Buyers above. Either side Yes: Yes, kept; both No: No, kept; otherwise asked. |
 | B2B, Employer | No, kept: staff are adults. |
 | B2B, any other | Asked, never kept (a nursery buys toys its children use, a shop buys children's coats to resell). Yes first for education and health industries, No first for the others. |
 

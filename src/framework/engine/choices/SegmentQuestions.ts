@@ -432,7 +432,6 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         id: "trigger", name: "What makes them shop", box: "purchasing", group: "Finding & Choosing", label: "What makes your customers go shopping?", many: true, max: 2,
         options: [
             { id: "boredom", label: "Boredom or entertainment (browsing feeds, window shopping)" },
-            { id: "proof", label: "Seeing a friend or creator use it" },
             { id: "need", label: "A need / problem to solve" },
             { id: "seasonal", label: "Sales, seasons or planned gifts" }
         ],
@@ -758,6 +757,11 @@ export const SEGMENT_QUESTIONS = QUESTIONS;
 const SIZES_OF_SCALE: Record<string, readonly string[]> = { solo: [], smb: ["micro", "small"], mid: ["medium"], enterprise: ["large"] };
 
 /** Only Solopreneurs & Freelancers were chosen: the customers are self-employed, with no employees. */
+/** Positioning's buyer life stage is Workers / Professionals alone (T1). */
+function onlyWorkers(context: SegmentContext): boolean {
+    return context.frame === "people" && context.lifeStages.length > 0 && context.lifeStages.every(id => id === "adult");
+}
+
 function onlySolo(context: SegmentContext): boolean {
     return context.scales.length > 0 && context.scales.every(id => id === "solo");
 }
@@ -869,8 +873,10 @@ export function segmentQuestionAsked(question: SegmentQuestion, answers: Segment
             // A baby does not use online tools.
             return context.endsUser && !has(answers, "u-age", "baby");
         case "u-school":
-            // No school stage for a user of 18 or more.
-            return context.endsUser && context.relations.some(id => PERSONAL.includes(id)) && !ADULT_USER_AGES.some(id => has(answers, "u-age", id));
+            // No school stage for a user of 18 or more; nor where Positioning's End User's Life-Stage holds no Minors (F1, the plan "Segment card & Business System
+            // unlock", owner's go 2026-12-23 16:44 UTC+2: Seniors and Adults were asked it until an age was ticked). A business buyer's end user has no life stage.
+            return context.endsUser && context.relations.some(id => PERSONAL.includes(id)) && !ADULT_USER_AGES.some(id => has(answers, "u-age", id))
+                && (context.frame === "business" || context.userStages.length === 0 || context.userStages.includes("age:minor"));
         default:
             return true;
     }
@@ -902,8 +908,10 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             return BUYER_AGES.filter(option => keep(option, context.lifeStages.length === 0 || context.lifeStages.includes(option.stage)))
                 .map(({ id, label }) => ({ id, label }));
         case "work":
-            // A retiree is not working.
-            return question.options.filter(option => keep(option, !(retiredByAge(answers) && option.id !== "notworking")));
+            // A retiree is not working. Workers / Professionals as the only buyer life stage buy "with their own income": working, set and not shown (T1, the plan
+            // "Segment card & Business System unlock", owner's go 2026-12-23 16:44 UTC+2).
+            return question.options.filter(option => keep(option, !(retiredByAge(answers) && option.id !== "notworking")
+                && !(onlyWorkers(context) && option.id !== "working")));
         case "work2":
             // A retiree is retired; a minor is not.
             return question.options.filter(option => keep(option, retiredByAge(answers)
@@ -927,7 +935,7 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // ORDERED BY WHAT MAKES THEM GO SHOPPING (Box 4, 5; 2026-11-09), never locked: boredom or a friend or creator puts On impulse first; a need or problem, When they
             // urgently need it and After comparing options.
             const trigger = answers.trigger ?? [];
-            const first = [...(trigger.includes("boredom") || trigger.includes("proof") ? ["impulse"] : []), ...(trigger.includes("need") ? ["urgent", "researcher"] : [])];
+            const first = [...(trigger.includes("boredom") ? ["impulse"] : []), ...(trigger.includes("need") ? ["urgent", "researcher"] : [])];
             const rank = (id: string) => first.includes(id) ? first.indexOf(id) : first.length;
             return [...question.options].sort((a, b) => rank(a.id) - rank(b.id));
         }
@@ -1124,7 +1132,8 @@ export function withoutCopiedStarts(saved: SegmentAnswers): SegmentAnswers {
  * Working) keeps its answer; the starts themselves stay unsaved. What every write of a Segment's answers settles with.
  */
 export function segmentSettleSaved(saved: SegmentAnswers, context: SegmentContext): SegmentAnswers {
-    const settled = segmentSettle({ ...saved, ...segmentAnswerStarts(saved, saved) }, context);
+    // (The starts read what Positioning sets as well, such as Large for Enterprise or Public Sector: F2, the plan "Segment card & Business System unlock".)
+    const settled = segmentSettle({ ...saved, ...segmentAnswerStarts(saved, segmentSettle(saved, context)) }, context);
     return Object.fromEntries(Object.entries(settled).filter(([key]) => key in saved));
 }
 

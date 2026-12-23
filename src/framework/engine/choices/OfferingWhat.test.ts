@@ -96,7 +96,12 @@ describe("Is it made for children?, from who buys", () => {
         expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "proxy", userAge: "child" }), furniture)).toEqual(["yes"]);
         expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "proxy", userStages: ["age:adult"] }), furniture)).toEqual(["no"]);
         expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "proxy", userStages: ["age:minor", "age:adult"] }), furniture)).toBeNull();
-        // (Dual-Intent: asked. Coventry: the Employer kept as No; any other business asked, Yes first for education.)
+        // (Dual-Intent, F3 (the plan "Segment card & Business System unlock", 2026-12-23): a minor on either side is Yes; both sides adult or senior, No; else asked.)
+        expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "dual", segmentAge: "established", userStages: ["age:adult"] }), furniture)).toEqual(["no"]);
+        expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "dual", lifeStages: ["adult"], userAge: "child" }), furniture)).toEqual(["yes"]);
+        expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "dual", segmentAge: "minor", userStages: ["age:adult"] }), furniture)).toEqual(["yes"]);
+        expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "dual", lifeStages: ["young"], userStages: ["age:adult"] }), furniture)).toBeNull();
+        // (Dual-Intent with nothing to read: asked. Coventry: the Employer kept as No; any other business asked, Yes first for education.)
         expect(offeringKept("o36", physical("GB", { frame: "people", buyer: "dual" }), furniture)).toBeNull();
         expect(offeringKept("o36", physical("GB", { frame: "business", relations: ["rel:employer"] }), furniture)).toEqual(["no"]);
         const nursery = physical("GB", { frame: "business", relations: ["rel:institution"], industry: "education" });

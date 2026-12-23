@@ -22,6 +22,19 @@ The editors are in `src/components/interview/editors/`. Each page is one Structu
 
 Section 2 has three parts in the app, and only two are specified here: **1. Customer Channel** and **2. Customer Relationship**. The third, **Sales Forecast** (for each Offering, how its customers come, and so the expected sales), is described in Questions 17, 7.5 and laid out in `08-design/02-layout-rules.md`, section 11; Section 5 reads its figures.
 
+## What opens the pages (owner, 2026-12-23 15:51 and 15:58 UTC+2; built with the plan "Segment card & Business System unlock", U1 to U4)
+
+The Segment is part of Positioning, so the Business System opens only once Identity holds the minimum it reads (`src/framework/engine/BusinessUnlock.ts`).
+
+| Pages | Wait for (in Identity's words and order) |
+|---|---|
+| 1, Foundation & Engagement (Sections 1 and 2) | **List A:** Country; Activities (a first row with a code or a name); Seller & Buyer Relationship; Buyer's Life-Stage (B2C) or Audience Specialisation & Scale (B2B); Buyer's category for each relationship; for a Proxy or Dual-Intent buyer, Buyer & End User relationship and, for a B2C one, End User's Life-Stage (set for the founder where only one fits). |
+| 2 and 3, Infrastructure & Capability and Financials (Sections 3 to 5) | **List B:** list A, then Legal Form and Founders & Ownership (a named founder). |
+
+- **The System's tile** (System Selection) waits while page 1 waits: flat and muted (Interface 4, R12, the master tile's row), its name read with "Answer ... in Identity first.", and where it has room it lists the answers under "Answer first", each a link to its Identity tile. A press opens page 1's waiting page.
+- **A waiting page** (`BusinessWaiting.tsx`) stands in place of the page's content, whatever opened it (the tile, Continue, Search, the Pages rail, a link): one line, "Answer X, Y and Z in Identity first.", then one row per answer with **Go there**, which opens its Identity tile (`goToReviewPlace`, as the Review's items do).
+- **Nothing is removed:** answers given before stay saved and show again, as they were, once Identity holds the list again.
+
 ## What crosses between the pages
 
 1. **Offerings** are defined on Section 1 and referenced, by id and never copied (an Offering removed is unticked on every card that ticks Offerings -- Section 2's channels, Section 3's cards, the Legal Entity's expenses -- when the System is next saved: owner, 2026-11-19; `offeringRemoval.ts`), by Section 2 (channels and relationships), Section 3 (every card of Offering's Capability is linked to Offerings), Section 4 (revenue streams) and Section 5 (Offering costs). The pages read Section 1's value directly; `dynamicSource` is not used inside the Business System (it serves other Systems' columns, as the Finance System's below).
