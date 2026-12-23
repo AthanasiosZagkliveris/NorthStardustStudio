@@ -162,13 +162,19 @@ export function chargedFeeFor(name: string, settings: GlobalSettingsValue, count
 export function channelFeeRowFor(name: string, table: readonly ChannelFeeRow[], country = ""): ChannelFeeRow | undefined {
     const wanted = name.trim().toLowerCase();
     const where = country.trim() || "GB";
-    return wanted === "" ? undefined : table.find(row => {
+    if (wanted === "") {
+        return undefined;
+    }
+    const matching = table.filter(row => {
         if ((row.country || "GB") !== where || row.status === "not-available" || (row.commission.trim() === "" && row.fixedFee.trim() === "")) {
             return false;
         }
         const channel = row.channel.trim().toLowerCase();
         return channel !== "" && (wanted.includes(channel) || channel.split(/[,/]\s*/).some(part => part !== "" && wanted.includes(part)));
     });
+    // (THE MORE PARTICULAR NAME WINS, wherever its row stands (K1, 2026-12-23): "Amazon KDP" takes its own row before Amazon's, also in a table saved before its
+    // row was added at the end; between names of one length, the table's order.)
+    return matching.reduce<ChannelFeeRow | undefined>((best, row) => !best || row.channel.trim().length > best.channel.trim().length ? row : best, undefined);
 }
 
 /**

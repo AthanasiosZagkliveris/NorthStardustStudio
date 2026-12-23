@@ -16,7 +16,11 @@ describe("the Segment's long lists", () => {
         const offered = (forms: string[]) => ids(segmentOptions(segmentQuestion("marketplaces"), {}, { ...OPEN, forms }, false));
         expect(offered(["physical"])).toEqual(offered([]));
         expect(offered(["service"])).toEqual(offered([]));
-        expect(offered([])).toHaveLength(22);
+        // (K1, 2026-12-23: the 45 marketplaces of the plan's 2.2, Faire for businesses only, Vimeo On Demand and Substack no longer offered; Other.)
+        expect(offered([])).toHaveLength(45);
+        expect(offered([])).not.toContain("faire");
+        expect(offered([])).not.toContain("vimeo");
+        expect(offered([])).not.toContain("substack");
         expect(offered([])[offered([]).length - 1]).toBe("other");
     });
 

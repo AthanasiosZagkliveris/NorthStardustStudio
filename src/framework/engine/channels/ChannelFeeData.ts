@@ -51,6 +51,9 @@ const CHECKED_14 = "checked 14/12/2026";
 const CHECKED_22 = "checked 22/12/2026";
 /** HMRC's monthly exchange rates for December 2026 (trade-tariff.service.gov.uk, per £1: USD 1.3158, EUR 1.2003, CAD 1.8828, AUD 1.9556, NZD 2.3947): a fee a
  *  marketplace prices in US dollars is held in each country's own currency at these (owner, 2026-12-14 11:00 UTC+2: "Local amount at the official rate"). */
+/** The marketplaces K1 added, checked on 2026-12-23 against each one's own pages. */
+const CHECKED_23 = "checked 23/12/2026";
+const SIX = ["GB", "IE", "US", "CA", "AU", "NZ"] as const;
 const AT_HMRC_RATE = "US dollar amounts at HMRC's December 2026 rate";
 
 /** A checked row. */
@@ -68,10 +71,18 @@ function notAvailable(provider: string, country: string, note = ""): ChannelFeeD
     return { provider, country, currency: currencyOf(country), status: "not-available", commission: "", fixedFee: "", chargeback: "", note: note || "Not available in " + nameOf(country) };
 }
 
+/** The marketplaces K1 added (the plan "Segment card & Business System unlock", 2.2; owner's go 2026-12-23 20:37 UTC+2), each with a row for each country. */
+export const K1_PROVIDERS = [
+    "Wolf & Badger", "OnBuy", "Trade Me", "Faire", "Envato", "Creative Market", "Redbubble", "Apple Books", "Kobo", "itch.io", "Udemy", "Skillshare", "Domestika",
+    "Tes", "Teachers Pay Teachers", "Eventbrite", "Airbnb Services & Experiences", "Preply", "PeoplePerHour", "Freelancer.com", "TaskRabbit", "Fresha", "Rover", "Pawshake"
+] as const;
+
 /** The providers, in the order a name is matched (the more particular first). Every one has a row for each of the six countries (a data check). */
 export const CHANNEL_FEE_PROVIDERS = [
     "Stripe Terminal", "Stripe", "SumUp", "Square", "Zettle", "Shopify Payments", "PayPal Point of Sale", "PayPal",
-    "Etsy", "Amazon Handmade", "Amazon", "eBay (private seller)", "eBay", "Not On The High Street", "Folksy", "Gumroad", "Fiverr", "Upwork", "TikTok Shop", "Meta checkout", "Wolt"
+    "Etsy", "Amazon Handmade", "Amazon KDP", "Amazon", "eBay (private seller)", "eBay", "Not On The High Street", "Folksy", "Gumroad", "Fiverr", "Upwork", "TikTok Shop", "Meta checkout", "Wolt",
+    // (The marketplaces added by K1, 2026-12-23.)
+    ...K1_PROVIDERS
 ] as const;
 
 /**
@@ -82,7 +93,7 @@ export const CHANNEL_FEE_PROVIDERS = [
  * UK 9% already includes it. A row not listed adds nothing.
  */
 const FEE_TAXED: Readonly<Record<string, readonly string[]>> = {
-    GB: ["Etsy", "eBay", "Amazon", "Amazon Handmade", "Not On The High Street", "Folksy"],
+    GB: ["Etsy", "eBay", "Amazon", "Amazon Handmade", "Not On The High Street", "Folksy", "PeoplePerHour"],
     IE: ["Etsy"],
     CA: ["Etsy"],
     AU: ["Etsy"],
@@ -264,6 +275,35 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     notAvailable("TikTok Shop", "CA"),
     notAvailable("TikTok Shop", "AU"),
     notAvailable("TikTok Shop", "NZ"),
+
+    // (THE MARKETPLACES K1 ADDED (owner's go 2026-12-23 20:37 UTC+2), each checked that day on its own pages; a share the platform does not publish, or sets
+    // seller by seller, is left not checked with what the page says.)
+    ...SIX.map(country => notChecked("Wolf & Badger", country, "A commission set in each brand's dashboard and a monthly or yearly membership; no rate is published (wolfandbadger.com, Terms & Conditions for Sellers)")),
+    ...SIX.map(country => country === "GB" ? notChecked("OnBuy", country, "A sales fee by category, shown before each sale, and a plan from £25 a month; no single rate is published (onbuy.com seller fees)") : notAvailable("OnBuy", country, "UK sellers only")),
+    ...SIX.map(country => country === "NZ" ? checked("Trade Me", country, "7.9", "0", "0", "In-trade sellers: 5.9% to 11.9% of the item and shipping price by category (max NZ$499), 7.9% the rate to use; casual sellers pay none since 10/03/2026; " + CHECKED_23 + " (help.trademe.co.nz, Marketplace fees)") : notAvailable("Trade Me", country)),
+    ...SIX.map(country => country === "NZ" ? notAvailable("Faire", country) : checked("Faire", country, "15", "0", "0", "15% of a marketplace order" + (["US", "CA"].includes(country) ? "" : ", 25% on a first order from a new retailer (a 10% referral fee outside North America)") + "; 0% on Faire Direct orders; " + CHECKED_23 + " (faire.com support 360040446591)")),
+    ...SIX.map(country => checked("Envato", country, "50", "0", "0", "An author fee of 50% of the item price; " + CHECKED_23 + " (help.author.envato.com 360000472943)")),
+    ...SIX.map(country => notChecked("Creative Market", country, "A split of each licence sold; no rate is published (support.creativemarket.com, Creative Market platform fee)")),
+    ...SIX.map(country => notChecked("Redbubble", country, "The artist sets a margin over Redbubble's base price (10% by default): no share of the price is taken (help.redbubble.com 202270799)")),
+    ...SIX.map(country => checked("Amazon KDP", country, "30", "0", "0", "70% royalty on ebooks in the 70% price range, less delivery costs (35% otherwise); " + CHECKED_23 + " (kdp.amazon.com help G200644210)")),
+    ...SIX.map(country => checked("Apple Books", country, "30", "0", "0", "70% royalty on every ebook, whatever its price; " + CHECKED_23 + " (authors.apple.com)")),
+    ...SIX.map(country => checked("Kobo", country, "30", "0", "0", "70% of the list price from US$2.99, 45% below it; " + CHECKED_23 + " (kobowritinglife.zendesk.com 360058976032)")),
+    ...SIX.map(country => checked("itch.io", country, "10", "0", "0", "10% by default; the creator can set any share; " + CHECKED_23 + " (itch.io, Open revenue sharing)")),
+    ...SIX.map(country => notChecked("Udemy", country, "Udemy shares the price of each sale with the instructor; its help page did not open on 23/12/2026")),
+    ...SIX.map(country => notChecked("Skillshare", country, "Teachers are paid from members' subscriptions by minutes watched: no share of a price (help.skillshare.com)")),
+    ...SIX.map(country => notChecked("Domestika", country, "Domestika makes the course with the teacher; no share is published (domestika.org/teachers)")),
+    ...SIX.map(country => ["GB", "IE"].includes(country) ? notChecked("Tes", country, "A royalty by tier, set each month from the last 12 months' sales; the tier table is not published as text (tes.com, Tes author royalty levels)") : notAvailable("Tes", country)),
+    // (Teachers Pay Teachers prices in US dollars: $0.30 a resource held in each country's currency at HMRC's rate.)
+    ...SIX.map(country => ["GB", "IE"].includes(country) ? notAvailable("Teachers Pay Teachers", country) : checked("Teachers Pay Teachers", country, "45", ({ US: "0.30", CA: "0.43", AU: "0.45", NZ: "0.55" } as Record<string, string>)[country], "0", "Basic sellers earn 55% and pay $0.30 a resource (Exclusive, $59.95 a year: 77.5%); " + CHECKED_23 + (country === "US" ? "" : ", " + AT_HMRC_RATE) + " (teacherspayteachers.com, Become a seller)")),
+    ...SIX.map(country => country === "GB" ? checked("Eventbrite", country, "0", "0", "0", "A service fee of 6.95% + £0.59 a ticket, paid by the buyer unless the organiser covers it; " + CHECKED_23 + " (eventbrite.co.uk/fees)") : notChecked("Eventbrite", country)),
+    ...SIX.map(country => checked("Airbnb Services & Experiences", country, "20", "0", "0", "20% of an experience's price; services 15% (at least US$6); " + CHECKED_23 + " (airbnb.com help 3164)")),
+    ...SIX.map(country => checked("Preply", country, "33", "0", "0", "100% of a new student's trial lesson, then 33% to 18% by hours taught, 33% the rate to use; " + CHECKED_23 + " (help.preply.com 4171383)")),
+    ...SIX.map(country => country === "GB" ? checked("PeoplePerHour", country, "20", "0", "0", "20% below £250 billed to a buyer, 7.5% to £5,000, 3.5% above, plus VAT; " + CHECKED_23 + " (support.peopleperhour.com 205218337)") : notAvailable("PeoplePerHour", country)),
+    ...SIX.map(country => checked("Freelancer.com", country, "10", "0", "0", "10% of a project (at least US$5 a fixed-price project); " + CHECKED_23 + " (freelancer.com/feesandcharges)")),
+    ...SIX.map(country => ["GB", "US", "CA"].includes(country) ? notChecked("TaskRabbit", country, "A service fee in the price the client pays; no rate is published (support.taskrabbit.com 204411610)") : notAvailable("TaskRabbit", country)),
+    ...SIX.map(country => checked("Fresha", country, "20", "0", "0", "20% of a new client's first appointment booked through the marketplace (at least US$6), once; repeat visits free; " + CHECKED_23 + " (fresha.com/pricing)")),
+    ...SIX.map(country => country === "GB" ? checked("Rover", country, "15", "0", "0", "Sitters keep 85% of each booking; " + CHECKED_23 + " (support-uk.rover.com 360000909143)") : ["IE", "US", "CA"].includes(country) ? notChecked("Rover", country, "Sitters keep 85% in the UK; the rate varies by country") : notAvailable("Rover", country)),
+    ...SIX.map(country => ["GB", "AU", "NZ"].includes(country) ? checked("Pawshake", country, "19", "0", "0", "19% of the booking; " + CHECKED_23 + " (pawshake.co.uk/payment-policy)") : notAvailable("Pawshake", country)),
 
     notAvailable("Meta checkout", "GB", "Instagram and Facebook Shops send buyers to the seller's own store: Meta charges no selling fee"),
     notAvailable("Meta checkout", "IE"),
