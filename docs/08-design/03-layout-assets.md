@@ -372,7 +372,7 @@ The one surface every floating card stands on: 494px wide, every kind (a founder
 - **1.4.11 Non-text contrast.** Every border, mark and ring that identifies a control holds 3:1 on the card ground.
 - **2.4.7 Focus visible.** Every control shows its keyboard focus (a ring, or the asset's filled state).
 - **2.5.8 Target size (minimum).** Every control is at least 24px, or has the spacing exception.
-- **1.4.10 Reflow.** The card is never wider than the window less the window margin and its content wraps; the 768px floor is a declared exception until the owner rules on 320px (docs/design/05, 5.8).
+- **1.4.10 Reflow.** The card is never wider than the window less the window margin and its content wraps; the app works from 320px wide, the 400% zoom of Reflow (Design 2, section 4; owner, 2026-11-22).
 - **4.1.2 Name, role, value.** The host is a dialog with aria-modal and a name; the focus returns to the control that opened it; Escape and a press outside close it.
 
 ### Rating Scale

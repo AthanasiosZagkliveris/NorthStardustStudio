@@ -1913,6 +1913,16 @@
 
 }
 
+/* (THE SAFETY "i" AFTER THE CODE ON THE LINE'S MIDDLE (nightly issue 709, 2026-12-23; Design 2 s5, "The mid-line rule"): hung on "middle" (the font's x-height)
+   it stood 1.6px under the words' centre; a box one line high, its "i" centred in it, puts it on the line's middle on every screen.) */
+.legal-entity-fold-cell > .info-note {
+
+    vertical-align: top;
+    height: var(--label-line);
+    align-items: center;
+
+}
+
 
 /* (EACH FOUNDER A BAND OF ITS OWN ON AN UPRIGHT PHONE (owner, 2026-12-01 21:48 UTC+2, round 24: "check the coloured tint bands, to switch every next field"):
    the founders stand one under the other, so each is a band, the tints alternating from the first (tinted, as the band it stands in was); the band holding them

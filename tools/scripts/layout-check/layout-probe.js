@@ -695,7 +695,10 @@
         const pairs = [];
         for (const field of [...document.querySelectorAll(".business-field-inline, .business-field-side")].filter(visible)) {
             const label = field.querySelector(".field-label");
-            const control = field.querySelector(CONTROL);
+            // (The control on the label's own row: a Production card's Unit Qty stands on the row under its list by design, Questions 19 s4.26.)
+            const controls = [...field.querySelectorAll(CONTROL)].filter(visible);
+            const top = Math.min(...controls.map(node => rect(node).top));
+            const control = controls.find(node => rect(node).top < top + 1);
             if (label && control && visible(label) && visible(control) && rect(control).left > rect(label).right - 1) {
                 pairs.push([label, control.matches(".option-picker") ? control.querySelector(".option-picker-trigger") ?? control : control]);
             }
@@ -3026,10 +3029,11 @@
                     }
                 });
                 // THE RESOURCES LIST: its dropdowns share one left and one right edge (the units and the link keep their places in every row), and its "+" and x stand in the head's x column.
+                // (One list at a time: a Production card's Unit rows and its Inputs are two lists, the Unit's running to the x column, Design 2 s17.)
                 const resourceRows = [...card.querySelectorAll(".business-capability-resource-row")].filter(visible);
                 resourceRows.forEach((row, index) => {
                     const rowPicker = row.querySelector(".option-picker");
-                    const firstPicker = resourceRows[0].querySelector(".option-picker");
+                    const firstPicker = resourceRows.find(other => other.parentElement === row.parentElement)?.querySelector(".option-picker");
                     if (rowPicker && firstPicker && (!rules.near(rect(rowPicker).left, rect(firstPicker).left, 0.5) || !rules.near(rect(rowPicker).right, rect(firstPicker).right, 0.5))) {
                         fail("every Resource dropdown has one left and one right edge", rowPicker, { row: index, left: rect(rowPicker).left, first: rect(firstPicker).left });
                     }
@@ -3195,7 +3199,7 @@
         //      (aria-label "... team 1: ...") are the same, and a Group picker of a Resource, Partner or Provider card (aria-label "... group: ...", a fixed list whose longest name,
         //      "Landlords, Leasing & Warehouses", is 322px with its padding): a person's name and role, or a partner's, can be wider than the 290px left beside the label.
         // (An activity's Team pickers are named "... team N: ..." since 2026-11-16 20:22.)
-        const cascadeText = trigger => /(supplier|partner)( group)?:|team [0-9]+:| group:| category:| cost option:| resource [0-9]+:| rent:| linked registration:/.test(trigger.getAttribute("aria-label") || "");
+        const cascadeText = trigger => /(supplier|partner)( group)?:|team [0-9]+:| group:| category:| cost option:| resource [0-9]+:| production input [0-9]+:| rent:| linked registration:/.test(trigger.getAttribute("aria-label") || "");
         for (const trigger of [...document.querySelectorAll(".card-box-open .option-picker-trigger")].filter(visible)) {
             const value = trigger.querySelector(".option-picker-value");
             if (value && value.scrollWidth > value.clientWidth + 1 && !trigger.closest(".business-field-side")?.textContent.startsWith("Status") && !cascadeText(trigger)) {

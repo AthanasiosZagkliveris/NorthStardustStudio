@@ -1014,13 +1014,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 125,
+   "h": 206,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 4,
-   "chars": 164,
+   "filledLines": 7,
+   "chars": 273,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Offerings / card 1"
@@ -1040,25 +1040,6 @@
    "filled": true,
    "filledLines": 5,
    "chars": 171,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Offerings / card 1"
-   ]
-  },
-  {
-   "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Offering 1 description: Requirements & Conditions notes",
-   "label": "Notes",
-   "placeholder": "",
-   "w": 424,
-   "h": 98,
-   "size": 18,
-   "rowsAttr": 2,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 3,
-   "chars": 108,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Offerings / card 1"
@@ -1109,13 +1090,13 @@
    "label": "Notes",
    "placeholder": "",
    "w": 424,
-   "h": 125,
+   "h": 179,
    "size": 18,
    "rowsAttr": 2,
    "minLines": null,
    "filled": true,
-   "filledLines": 4,
-   "chars": 145,
+   "filledLines": 6,
+   "chars": 224,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Offerings / card 2"
@@ -1135,25 +1116,6 @@
    "filled": true,
    "filledLines": 5,
    "chars": 195,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Offerings / card 2"
-   ]
-  },
-  {
-   "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Offering 2 description: Requirements & Conditions notes",
-   "label": "Notes",
-   "placeholder": "",
-   "w": 424,
-   "h": 71,
-   "size": 18,
-   "rowsAttr": 2,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 2,
-   "chars": 78,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Offerings / card 2"

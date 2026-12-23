@@ -123,13 +123,15 @@ describe("the missing scope", () => {
             expect(missingFor(["Frequency"], "Frequency")).toBe("Frequency");
             expect(missingFor(["Linked Offerings"], "Offerings")).toBe("Linked Offerings");
             expect(missingFor(["Offering shares"], "Offerings")).toBe("Offering shares");
+            expect(missingFor(["Production"], "Unit")).toBe("Production");
+            expect(missingFor(["Production"], "Production rate")).toBe("Production");
             expect(missingFor(["Price"], "Team")).toBe("");
         });
 
         it("has a field for every name the completeness rules give", () => {
             // (Every name CardCompleteness.ts gives but the Name, which flashes in the card's head: data-lacks.)
-            const names = ["Activity", "Amortisation period", "Category", "Cost option", "Frequency", "Group", "Hours", "Linked Offerings", "Offering shares", "Partner or Supplier", "Payment Frequency", "Payment Plan", "Price", "Rent", "Responsible", "Salary", "Start date", "Status", "Team", "Timing", "Working Hours", "Delivery Hours"];
-            const labelled = [...names].filter(name => ["start date", "status", "activity", "name", "rent", "cost option", "amortisation", "price", "frequency", "payment plan", "category", "group", "team", "responsible", "offerings", "salary", "working hrs", "delivery hrs", "timing"].some(label => missingFor([name], label) === name));
+            const names = ["Activity", "Amortisation period", "Category", "Cost option", "Frequency", "Group", "Hours", "Linked Offerings", "Offering shares", "Partner or Supplier", "Payment Frequency", "Payment Plan", "Price", "Rent", "Responsible", "Salary", "Start date", "Status", "Team", "Timing", "Production"];
+            const labelled = [...names].filter(name => ["start date", "status", "activity", "name", "rent", "cost option", "amortisation", "price", "frequency", "payment plan", "category", "group", "team", "responsible", "offerings", "salary", "unit", "timing"].some(label => missingFor([name], label) === name));
             expect(labelled).toEqual(names);
         });
 

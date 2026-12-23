@@ -88,8 +88,8 @@ const MISSING_LABELS: Record<string, readonly string[]> = {
     "Linked Offerings": ["linked to", "offerings"],
     "Offering shares": ["linked to", "offerings"],
     "Salary": ["salary"],
-    "Working Hours": ["working hrs"],
-    "Delivery Hours": ["delivery hrs"]
+    // (A Production section that cannot say what it makes lacks its Unit's hours or its rate: CardCompleteness, the production plan's rule 10.)
+    "Production": ["unit", "production rate"]
 };
 
 /** The thing the card lacks that a field of this label stands for, or "" when it is none. */
