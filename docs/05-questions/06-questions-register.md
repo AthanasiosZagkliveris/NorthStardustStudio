@@ -268,13 +268,13 @@ None.
 - **Box 1, 8. How high is your customers' household income?**
   - Options: the points 1 to 5 (Low to High).
   - "i":
-    - Compare with the typical household income in their country: 3 is around the median.
+    - Compare with the typical household income in their country: rated 3, it is around the median.
     - Household income is what everyone in the home earns together.
     - 1 = Low, 5 = High.
 - **Box 1, 9. What is the gender mix of your customers?**
   - Options: the points 1 to 5 (Mostly men to Mostly women).
   - "i":
-    - 1 is 80% or more men, 2 is 60 to 80%, 3 a balanced mix (40 to 60%), 4 is 60 to 80% women, 5 is 80% or more.
+    - Rated 1, 80% or more are men; 2, 60 to 80% men; 3, a balanced mix (40 to 60%); 4, 60 to 80% women; 5, 80% or more women.
     - Choose 3 when what you sell suits everyone alike.
     - 1 = Mostly men, 5 = Mostly women.
 
@@ -316,7 +316,7 @@ None.
 - **Box 2, 2. Where do your customers live or work?**
   - Options: the points 1 to 5 (Rural to Urban).
   - "i":
-    - 1 is countryside or remote places, 3 the suburbs and towns around a city, 5 a city centre.
+    - Rated 1, countryside or remote places; 3, the suburbs and towns around a city; 5, a city centre.
     - 1 = Rural, 5 = Urban.
 
 ### 3.4 Business Data
@@ -462,7 +462,7 @@ None.
   - Options: the points 1 to 5 (Shrinking to Booming).
   - "i":
     - Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.
-    - 1: falling demand, or deep structural change. 3: flat, a saturated market. 5: an emerging market, growing fast every year.
+    - Rated 1, demand is falling or the market is changing deeply; 3, it is flat and saturated; 5, it is new and growing fast every year.
     - 1 = Shrinking, 5 = Booming.
 - **Box 5, 3. What is changing most for your customers?**
   - Options: Technology; Rules & law; The economy; Society & lifestyle; Supply & delivery; Environment & climate.
@@ -479,7 +479,7 @@ None.
   - Options: the points 1 to 5 (Open to Crowded).
   - "i":
     - Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.
-    - 1: very few direct competitors; the niche is new. 3: many small players, none in control. 5: big established players and price wars.
+    - Rated 1, very few direct competitors in a new niche; 3, many small players, none in control; 5, big established players and price wars.
     - 1 = Open, 5 = Crowded.
 
 ### 3.7 Retired codes
@@ -726,11 +726,12 @@ None.
     - 1 = Mild, 5 = Strong.
     - Based on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).
 - **N3. How does this person want to feel?**
-  - Options: ticked, then each rated 1 to 5: Confident; Glad to work with you; Prosperous; Optimistic; Inspired.
+  - Options: ticked, then each rated 1 to 5: Confident; Satisfied; Prosperous; Optimistic; Inspired.
   - "i":
     - The feelings that decide whether they buy. Choose up to three, then rate each.
-    - For example, sure they chose the right supplier, or glad to work with you again.
+    - For example, sure they chose the right supplier, or satisfied enough to come back.
     - Confident: sure they made the right choice.
+    - Satisfied: glad to work with you again.
     - Prosperous: growing in their work.
     - Optimistic: hopeful about their business.
     - 1 = Mild, 5 = Strong.

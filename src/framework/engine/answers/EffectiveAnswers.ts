@@ -97,7 +97,8 @@ export function segmentTrials(segment: BusinessCustomerSegmentValue): string[] |
 export const effectiveProfileAnswers = sameTask(function effectiveProfileAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
     // (The Segment's answers as its card shows them, its starts included: B4, owner, 2026-11-17 08:38.)
     const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), trials: segmentTrials(segment), forms: segmentForms(segment) };
-    return profileShown(profile.questions ?? {}, segmentPositioningShown(segment.questions, identity, context, segment.competitors), context);
+    // (Settled, a question with one option left set to it, as the card reads them: P1, the Profile plan.)
+    return profileShown(profile.questions ?? {}, segmentSettle(segmentPositioningShown(segment.questions, identity, context, segment.competitors), context), context);
 });
 
 /**
@@ -107,7 +108,7 @@ export const effectiveProfileAnswers = sameTask(function effectiveProfileAnswers
  */
 export const effectiveProfileUserAnswers = sameTask(function effectiveProfileUserAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
     const context = segmentContextFor(identity, segmentIsBusiness(segment));
-    return profileUserShown(profile.user?.questions ?? {}, segmentPositioningShown(segment.questions, identity, context, segment.competitors), context);
+    return profileUserShown(profile.user?.questions ?? {}, segmentSettle(segmentPositioningShown(segment.questions, identity, context, segment.competitors), context), context);
 });
 
 /** A Segment's answers as its card shows them: its own, with the Positioning answers saved before 2026-11-08 as the starts of its Differentiation (else its Competitors' K10 ticks) and its end user's outcome. */

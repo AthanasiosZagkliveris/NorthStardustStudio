@@ -1,6 +1,6 @@
 # 13. The Profile's questions: every question and option, as built in part
 
-Status: **specification**, written 2026-11-01; built in part. The questions of the Profile card in the order they are asked, with their control, when they are asked, their options, what their "i" says and what they connect to. **Built:** A1 (the exact age, held to the Segment's group), A2, A7, A3 (B2C) and A3b (B2B), A5, B1, C1 to C4, D1 to D3, E1 to E3 and the Needs (Functional, Emotional, Social; section 10), with their conditions, starting values and settling (`ProfileQuestions.ts`, answers kept as `questions` on the Profile), in one column at the width every floating card has (492px), the boxes in their order, each with the Segment card's title band. The proposed B2B Profiles by buying role (2). **The buyer and the end user in one Profile (2.4; owner, 2026-11-08):** on a Proxy or Dual-Intent Segment each Profile holds the buyer's part and the end user's, with A1 (end user), A7 (end user), A8 and E4 (saved under `user.questions`). **Not built yet:** A4 (the kind of business), A6 (the specialised needs), the other proposed Profiles (by age term), the reads marked "not built yet" below.
+Status: **specification**, written 2026-11-01; built in part. The questions of the Profile card in the order they are asked, with their control, when they are asked, their options, what their "i" says and what they connect to. **Built:** A1 (the exact age, held to the Segment's group), A2, A7, A3 (B2C) and A3b (B2B), A5, B1, C1 to C4, D1 to D3, E1 to E3 and the Needs (Functional, Emotional, Social; section 10), with their conditions, starting values and settling (`ProfileQuestions.ts`, answers kept as `questions` on the Profile), in one column at the width every floating card has (492px), the boxes in their order, each with the Segment card's title band. The proposed B2B Profiles by buying role (2). **The buyer and the end user in one Profile (2.4; owner, 2026-11-08):** on a Proxy or Dual-Intent Segment each Profile holds the buyer's part and the end user's, with A1 (end user), A7 (end user) and E4 (saved under `user.questions`). **Not built yet:** the other proposed Profiles (by age term), the reads marked "not built yet" below. **The Profile plan (owner's go 2026-12-24 00:27 UTC+2; built):** the Profile reads the Segment's settled answers, one rule for a minor, the hides and the orders of section 9.1; A4 and A6 are removed from the plan (3).
 
 Related: Questions 12 (the Segment's questions, built, in the same form), Questions 2 (6.4 and 6.5, the Profile design this refines, and the shared lists), Research 3 (the lists L1 to L16), Questions 4 (its section 15 holds the thoughts), Research 5 (the age terms), `src/components/interview/editors/foundation/` (the Profile card today).
 
@@ -30,7 +30,7 @@ Related: Questions 12 (the Segment's questions, built, in the same form), Questi
 
 | Box today | Questions below |
 |---|---|
-| Specific Personal Information | A1 to A5; the end user's A1 (end user), A7 (end user) and A8 (2.4) |
+| Specific Personal Information | A1 to A5; the end user's A1 (end user) and A7 (end user) (2.4; A8 retired 2026-11-17) |
 | Psychographics | B1 |
 | Social & Interest Hubs | C2 to C4 |
 | Information & Shopping Habits | C1, then D1 to D3 (C1 moved here, owner, 2026-11-08) |
@@ -52,8 +52,8 @@ Related: Questions 12 (the Segment's questions, built, in the same form), Questi
 | Age group | A1 an exact age | a number within the group (when the group changes and the number is outside the new one, it is cleared: 2.2); a group that includes Minors also asks A5 |
 | Work status (Working) | A3 kind of work | the nine kinds of work, for someone who is working |
 | Gender mix (not Balanced) | A2 gender | shown when the mix is not Balanced mix; a Profile's gender should fit the mix (Review) |
-| Industry | A4 kind of business | the finer list (Research 3, 5.4) of the Segment's industry, each with its example |
-| Where they discover new products (ticks) | C2, C3, C4 | the platforms, communities and events related to the ticked ways come first (not built yet); built: C3 is asked only when "Online communities / forums" is ticked |
+| Industry, Main changes | E1, E3, C4 | a regulated industry (health, finance, education, government, construction) or the change Regulation puts Compliance first in E1, and the industry Risk first in E3; manufacturing and construction put Trade fairs first in C4 (9.1, S3) |
+| Where they discover new products (ticks) | C2, C3, C4 | C3 is asked only when "Online communities / forums" is ticked; C4 also where "Events" is ticked; creators put YouTube, Instagram and TikTok first in C2; friends, search and passing by order D1 (9.1, G3 and S2) |
 | Where they spend time (social environment) | C4 events | asked when the Segment socialises "Online & in person" or "Mostly in person" (Questions 12, Box 4, 2); a business Segment's Profile is always asked (owner, 2026-11-08) |
 
 The app also **proposes Profiles** (up to three): one for each age term of the group (not built yet). The App User presses Add on the ones they want. *(For a Proxy or Dual-Intent buyer a second Profile for the end user was proposed here; since 2026-11-08 every Profile of such a Segment holds the end user in its own part instead: 2.4.)*
@@ -70,15 +70,15 @@ The app also **proposes Profiles** (up to three): one for each age term of the g
 
 Nothing is proposed before the question is answered, or for people. The kinds of business of the industry are not proposed: a different kind of business is a different Segment, not a different person.
 
-### 2.1 How the Profile follows the Segment's kind (proposed)
+### 2.1 How the Profile follows the Segment's kind (built)
 
 | The Segment is | The Profiles | Asked | Not asked |
 |---|---|---|---|
-| **B2C, Direct Buyers** | one typical person, who pays and uses | A1, A2, A7, A3, A6; B1; C; D; E (and A5 where the age group includes Minors) | A5 (the person plays every part), unless the age group includes Minors |
-| **B2C, Proxy or Dual-Intent** | each Profile in two parts, the buyer and the end user (2.4, built 2026-11-08; it replaces the second Profile proposed beside the payer's, Questions 2, 6.5) | the buyer: A2, A1, A7, A3, A5, B1, C, D, E3; the end user: A1 (end user), A7 (end user, an adult only), A8, E4, E1, E2, the Needs | the end user's Box D (the buyer runs the purchase), A2, A3, A5, B1, C and E3 |
-| **B2B** | the person who decides (or the one asked to use it) | A1, A3b, A4, A5, B1, C, D, E; for a Proxy or Dual-Intent business buyer (staff, clients) in two parts as above (2.4): the end user's A1 (end user), A8, E4, E1, E2 and the Needs | A2 and A6 (they are asked only where the owner turns them on) |
+| **B2C, Direct Buyers** | one typical person, who pays and uses | A1, A2, A7, A3; B1; C; D; E (and A5 where the age group includes Minors) | A5 (the person plays every part), unless the age group includes Minors |
+| **B2C, Proxy or Dual-Intent** | each Profile in two parts, the buyer and the end user (2.4, built 2026-11-08; it replaces the second Profile proposed beside the payer's, Questions 2, 6.5) | the buyer: A2, A1, A7, A3, A5, B1, C, D, E3; the end user: A1 (end user), A7 (end user, an adult only), E4, E1, E2, the Needs | the end user's Box D (the buyer runs the purchase), A2, A3, A5, B1, C and E3 |
+| **B2B** | the person who decides (or the one asked to use it) | A1, A3b, A5, B1, C, D, E; for a Proxy or Dual-Intent business buyer (staff, clients) in two parts as above (2.4): the end user's A1 (end user), E4, E1, E2 and the Needs | A2; A3b and A5 for self-employed customers (9.1, P1 and H1) |
 
-**A5 (owner, 2026-11-01).** A pure B2C Direct Segment whose age group does not include Minors: A5 is not asked and leaves no gap (the one person plays every part). A B2C Proxy or Dual-Intent Segment: A5 is asked in the buyer's part, starting with "Places the order" and "Makes the final decision" ticked, as starting values the App User can change; nothing is locked (the end user's part asks no role in buying: 2.4). A B2B Segment: A5 is always asked.
+**A5 (owner, 2026-11-01).** A pure B2C Direct Segment whose age group does not include Minors: A5 is not asked and leaves no gap (the one person plays every part). A B2C Proxy or Dual-Intent Segment: A5 is asked in the buyer's part, starting with "Places the order" and "Makes the final decision" ticked, as starting values the App User can change; nothing is locked (the end user's part asks no role in buying: 2.4). A B2B Segment: A5 is asked, except for self-employed customers or a Positioning of Solopreneurs & Freelancers only, where every role is set (9.1, H1).
 
 ### 2.2 When an answer above changes
 
@@ -127,9 +127,9 @@ The card is built and its layout is in section 1 ("The Profile card's layout"): 
 
 Payment-related items (how they pay, the household income, who authorises the purchase) are the Segment's questions, of the buyers; the Profile asks none. Minors keep their rules: an end user of under 18 is asked no household and no work or income (none is asked of the end user at all), a Baby no online comfort.
 
-**How the card shows it.** Two sections, each the existing section band with its fold and its "i" (the level 3 headings "The buyer" and "The end user", split by the shared double rule), and under each the existing boxes (level 4 bands) with their questions and their Notes: the buyer's Specific Personal Information, Psychographics, Social & Interest Hubs, Information & Shopping Habits and Objections; the end user's Specific Personal Information (its own Notes), Goals & Desires (E4 then E1), Challenges & Problems (E2) and Needs (the Functional jobs and the numbered list of their own tasks, the Emotional and Social ticks with their Notes). The end user's questions are written of the end user ("How old is the end user?", "What does the end user want to achieve?"). No new look: the same `BusinessGroup`, box, `FieldRow`, `OptionalNote` and controls (A8 the `RatingScale` the Segment's comfort uses; E4 a radio while the stage allows one, else ticks that lock at the limit, as it was on the Segment).
+**How the card shows it.** Two sections, each the existing section band with its fold and its "i" (the level 3 headings "The buyer" and "The end user", split by the shared double rule), and under each the existing boxes (level 4 bands) with their questions and their Notes: the buyer's Specific Personal Information, Psychographics, Social & Interest Hubs, Information & Shopping Habits and Objections; the end user's Specific Personal Information (its own Notes), Goals & Desires (E4 then E1), Challenges & Problems (E2) and Needs (the Functional jobs and the numbered list of their own tasks, the Emotional and Social ticks with their Notes). The end user's questions are written of the end user ("How old is the end user?", "What does the end user want to achieve?"). No new look: the same `BusinessGroup`, box, `FieldRow`, `OptionalNote` and controls (E4 a radio while the stage allows one, else ticks that lock at the limit, as it was on the Segment).
 
-**Saved data (no key changed for the buyer).** The Profile's answers stay where they were (`questions`, `description`, `goals`, `challenges`, `objections`, `needs`), and on a Proxy or Dual-Intent Segment they are the buyer's, except E1, E2, the Needs and the Goals & Desires and Challenges & Problems Notes, which keep their keys and are the end user's there (a Direct Segment asks them of its one person, and the Offerings tick the functional tasks by id, so the ids stay stable and Functional Needs Addressed, the open items and the Customer Engagement relationships read them as before). The end user's own answers are saved under **`user.questions`** on the Profile (`a1`, `a7`, `comfort`, `outcome`), and its Personal Notes under **`user.note`**. They start empty, except A8 (from the Segment's End user, 8) and E4 (from the Segment's End user, 9 saved before, else Positioning's `organisation.outcomeUser`, within the stage's limit); the saved value in the new place wins, even cleared (an empty list). Old data stays readable and nothing is lost: the Segment's `u-outcome` is kept and settled as E4's start.
+**Saved data (no key changed for the buyer).** The Profile's answers stay where they were (`questions`, `description`, `goals`, `challenges`, `objections`, `needs`), and on a Proxy or Dual-Intent Segment they are the buyer's, except E1, E2, the Needs and the Goals & Desires and Challenges & Problems Notes, which keep their keys and are the end user's there (a Direct Segment asks them of its one person, and the Offerings tick the functional tasks by id, so the ids stay stable and Functional Needs Addressed, the open items and the Customer Engagement relationships read them as before). The end user's own answers are saved under **`user.questions`** on the Profile (`a1`, `a7`, `comfort`, `outcome`), and its Personal Notes under **`user.note`**. They start empty, except E4 (from the Segment's End user, 9 saved before, else Positioning's `organisation.outcomeUser`, within the stage's limit); the saved value in the new place wins, even cleared (an empty list). Old data stays readable and nothing is lost: the Segment's `u-outcome` is kept and settled as E4's start.
 
 **When the Segment loses its end user** (2.2): the end user's part is no longer shown or read (not in the documents, the exports, the drafts), and `user` is removed with the Profile's next answer; a later change back to Proxy starts it empty. E1, E2 and the Needs stay, as the one person's.
 
@@ -137,7 +137,7 @@ Payment-related items (how they pay, the household income, who authorises the pu
 
 **Naming, Dual-Intent and a minor end user (2026-11-09; built).**
 - *The end user named.* The end user's part names the end user from the Segment's relationship (Positioning's End User) where one name fits every relationship chosen: Parent or guardian, "the child"; Spouse or partner, "the partner"; Caregiver, "the person cared for"; Employer, "the employee"; Business serving clients, "the client"; Institution or membership body, "the person it serves" (offered since 2026-11-09; its end user's age follows the end-user stage, of any age, not the working ages of a business Segment's staff); otherwise "the end user" ("How old is the child?"). The section title stays "The end user" for a Proxy buyer. The documents keep "the end user" (`profileUserName`, `profileUserWho`).
-- *Dual-Intent.* The buyer uses it too, so the sections are titled **"The buyer (who also uses it)"** and **"The others who use it"**. E1, E2 and the Needs stay asked once, in the second part, of **"a typical user"** (the buyer or the others: "What does a typical user want to achieve?"); its "i" says so. The end user's own questions (A1, A7, A8, E4) are of the others, named by the relationship. No question is asked twice. A5 starts with Uses it, Places the order and Makes the final decision.
+- *Dual-Intent.* The buyer uses it too, so the sections are titled **"The buyer (who also uses it)"** and **"The others who use it"**. E1, E2 and the Needs stay asked once, in the second part, of **"a typical user"** (the buyer or the others: "What does a typical user want to achieve?"); its "i" says so. The end user's own questions (A1, A7, E4) are of the others, named by the relationship. No question is asked twice. A5 starts with Uses it, Places the order and Makes the final decision.
 - *A minor end user of a Proxy buyer* (End user, 1: Baby, Child or Teenager; or only Minors chosen in Positioning while that is not answered): E1 and E2 stay asked, their lists tailored: E1 without Revenue, Compliance and Efficiency (an adult's goals), E2 without Cost (the buyer's, asked as E3's Price). The social need (N4) stays asked: a Baby or Child is offered Stylish and Included only (Exclusive, Altruistic and Impactful are an older person's); a Teenager all but Impactful (a legacy). A tick saved before stays shown until unticked (`profileOptionsShown`).
 
 **Decided for the owner (2026-11-08), to confirm.** A2 is the buyer's only (no end-user gender: the Segment holds no end users' gender mix). C1 to C4 are the buyer's. E2 is the end user's although Cost may be felt by the buyer (the rule: what goes wrong with the way they do it now, for the person who uses it). A business Segment's end user keeps the business Needs lists (N3, N5) and is not offered E1's Enjoyment, as every Profile of a business Segment; whether staff should be offered the people's lists is left open. The Segment's Box 4 (online comfort) stays the buyers'.
@@ -243,15 +243,9 @@ A typical person of the Segment, asked specifically.
   - *Read by (built):* A5's starting value (Owner / partner or Senior executive: Makes the final decision; Specialist / team member: Uses it); the documents and the exports.
   - *Read by (not built yet):* the Review ("nobody makes the final decision"). The proposed B2B Profiles (2) tick A5 directly and do not set the level.
 
-### A4. Which kind of business is it?
+### A4. Which kind of business is it? (removed)
 
-- **Control:** one choice (a radio, or the existing picker where the list is long).
-- **Asked when:** the Segment's buyer is a business and its industry is answered.
-- **Options:** the level-2 list (Research 3, 5.4) of the Segment's industry, each with its example.
-- **The "i" would say:** The finer kind of business within the Segment's industry. If the customer fits another kind, that is another Segment.
-- **Connections:**
-  - *Comes from:* the Segment's sector and industry; the country's crosswalk (Research 3, 5.3).
-  - *Read by (not built yet):* the industry pack's examples for this customer; competitor industry overlap.
+*Removed from the plan (the Profile plan, A4; owner's go 2026-12-24 00:27 UTC+2):* a different kind of business is a different Segment (2), so the Segment's industry owns it.
 
 ### A5. What is this person's role in buying?
 
@@ -271,25 +265,13 @@ A typical person of the Segment, asked specifically.
   - *Comes from:* the Segment's decision authorisation and end-user part. **Starts:** every role where one person decides; on a Proxy Segment, Places the order and Makes the final decision; on a Dual-Intent Segment also Uses it (2026-11-09).
   - *Read by (not built yet):* the Review (nobody makes the final decision); context on the Customer Engagement page. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
-### A6. Specialised needs
+### A6. Specialised needs (removed)
 
-*Moved from the Segment card (owner, 2026-11-01); the words are the owner's.* Behind one optional tick, **Add specialised accessibility or caregiving profiles**, a block of four questions.
-
-**A6a. Do they have specific accessibility or user needs?** One choice: Standard needs; Temporary needs; Permanent needs. *"i":* Temporary: short-term limitations, for example healing from surgery or acute medical recovery. Permanent: long-term or progressive conditions that affect the tools they use every day. Choosing temporary or permanent opens the functional categories.
-
-**A6b. What is their primary functional limitation category?** Ticks. Asked when the needs are temporary or permanent. Options: Physical and mobility needs; Sensory needs; Cognitive and neurodivergent needs. *"i":* Motor coordination and fine motor limitations; visual impairments, hearing loss and sensory sensitivities; ADHD, autism and age-related slowing. Select all that apply, so that the later parts can adapt the accessibility of what you offer, digital and physical.
-
-**A6c. Do they balance high-intensity caregiving or family life roles?** One choice: No primary caregiving responsibilities; Yes, primary childcare provider; Yes, primary eldercare provider; Yes, specialised care provider; Yes, "Sandwich Generation" provider. *"i":* A parent or legal guardian of minors; ageing parents or senior relatives; a spouse, sibling or child with permanent needs; balancing children and elders at once. The person mainly responsible for daily care and lifestyle choices; "Sandwich Generation" flags extreme time poverty across several generations of one household.
-
-**A6d. What is their household or caregiving structure?** Ticks, up to 2. Asked when A6c is any "Yes". Options: Single-parent / Solo-caregiver household; Multigenerational household; Co-caregiver / Shared support. *"i":* Choose up to two. A multigenerational household shares care with the extended family; co-caregivers share the load with a partner or professional aides.
-
-- **Connections (A6):**
-  - *Comes from:* the tick; each question the answer above it.
-  - *Read by (not built yet):* flags the owner's text asks for, kept as a thought (Guide 3, section 8.3, thought 6): a solo or single-parent household raises a time-poverty and churn-risk note in a customer journey; sensory or physical needs raise a "compliance validation required" badge on an Offering. They would only highlight, never decide. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
+*Removed from the plan (the Profile plan, A6; owner's go 2026-12-24 00:27 UTC+2):* never built; the accessibility of what is offered stays with the Offering, and the household with A7.
 
 ## 4. Box B. Psychographics
 
-### A8. How comfortable is the end user online? (the end user's part only)
+### A8. How comfortable is the end user online? (retired 2026-11-17: the Segment's End user, 8 owns it)
 
 *Retired (owner, 2026-11-17): the Segment's End user, 8 owns it; the code stays listed as retired. What follows is its history.*
 
@@ -598,7 +580,8 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
 
 | Question | Set when | To |
 |---|---|---|
-| A3b job level | the Segment's customers are self-employed | Owner / partner (built: not asked; set, so the documents show it) |
+| A3b job level | the Segment's customers are self-employed, or Positioning chose Solopreneurs & Freelancers only (the Segment's settled answer: 9.1, P1) | Owner / partner (built: not asked; set, so the documents show it) |
+| A5 role in buying | the same (9.1, H1) | every role (built: not asked) |
 
 **Starting values the App User can change (owner, 2026-11-01).** Each follows the Segment until that field is changed (another answer does not fix it), and the export and the Value Proposition read it too (built 2026-11-08). D1 and D2 start from the Segment's path to purchase and online comfort ("After comparing options": Online reviews / ratings; "On a recommendation": Word of mouth / referrals; online comfort rated 4 or 5: Works it out alone; rated 1 or 2: Wants to talk to a person); D2 starts at a formal proposal where the Segment's decision includes a formal procurement loop; A2 starts from the Segment's gender mix when it leans (60 to 80%) or is mostly (80%+) one way, and stays visible; C1 as in 5. A Segment that buys "On impulse" or "When they urgently need it" skips D1 (2026-11-08). A5 starts with all five roles ticked where the Segment's "Who decides to buy?" includes "One person decides" (which is all it offers for a self-employed customer). **E3** starts with "Price" ticked where the Segment's household income is rated 1, a starting value the App User can change without any validation in the way (owner, 2026-11-01).
 
@@ -608,7 +591,38 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
 
 **Also decided (owner, 2026-11-01).** A5 is asked only for a business buyer, a Segment with an end-user part, or a group that includes Minors (2.1); an end user's Profile is deleted completely when its Segment loses its end user (2.2).
 
-**Not built.** A4, A6, the proposed Profiles other than the B2B ones by buying role (2), and the reads marked "not built yet", which are built when the Segment's are. (The end user's own Profile is built as the end user's part of each Profile, 2.4.)
+**Not built.** The proposed Profiles other than the B2B ones by buying role (2), and the reads marked "not built yet", which are built when the Segment's are. (The end user's own Profile is built as the end user's part of each Profile, 2.4.)
+
+### 9.1 The Profile plan (owner's go 2026-12-24 00:27 UTC+2; built)
+
+An option is hidden only where an earlier answer makes it impossible; every other link only orders, so no option is lost (the rule above). A saved tick stays shown. The orders run: the card's own answers first, then the Segment's, then Positioning's (`profileOrder`, `ProfileQuestions.ts`).
+
+| Code | Reads | Does |
+|---|---|---|
+| P1 | the Segment's settled answers (Questions 12, settling) | a question left with one option counts as answered, so Solopreneurs & Freelancers only sets A3b to Owner and does not ask it |
+| P2 | a Direct Segment whose age group is Minors only | the same goals and ways of being seen as a teenage end user (no Revenue, Compliance, Efficiency or Impactful); Cost stays, as a teenage buyer pays |
+| H1 | self-employed customers, or Solopreneurs only | A5 set to every role, not asked |
+| H2 | where they work (workenv) | A3 hides: in an office, Farming and Operator; at home, Operator; on the road, Office |
+| G1 | Positioning's purposes; the end user's outcome | E1 order: learning Development, creation Expression, growth Revenue, productivity Efficiency, compliance Compliance, access Accessibility, entertainment and social Enjoyment; the outcome learning Development, enjoy Enjoyment |
+| G2 | Differentiation | B1 order: cost Affordability, convenience Convenience, compliance Safety, premium Quality, performance Quality and Speed, personal Personalisation |
+| G3 | discover Events | C4 asked |
+| G4 | where they buy only online or on a marketplace, and reach only online | D1 hides "Seeing or trying it in person" |
+| G5 | a baby or child end user | Emotional hides Attractive and Nostalgic |
+| G6 | where they work | A3 order: office Office, Professional, Manager; on site Service, Trade; on the road Operator, Trade; at home Professional, Office |
+| S1 | trigger | a need puts Resolution first in E1; boredom puts Entertained first in Emotional |
+| S2 | discover | creators: YouTube, Instagram, TikTok first in C2; friends: "What other people recommend" first in D1; search: reviews online first; passing by: seeing it in person first |
+| S3 | industry, Main changes | see the table in 2 |
+| S4 | where they buy | shops: seeing it in person first in D1; a marketplace: reviews online first |
+| W2 | A1 under 25 | TikTok and Instagram first in C2 |
+| W3 | A3 Manager or Professional | LinkedIn first in C2, Talks first in C4 |
+| W4 | C3 ticked | "What other people recommend" and reviews online first in D1 |
+| W5 | B1, the highest rated first | E2 order: Speed Delays, Affordability Cost, Quality Inconsistency, Reputation Trust, Expertise Skills gap, Convenience Hassle |
+| W6 | E2 | E3 order: Trust Credibility, Skills gap Complexity, Hassle Onboarding |
+| W7 | E1 | Functional order: Development Information; Efficiency Organisation and Integration; Accessibility Connection |
+| W8 | E1 | Emotional: Enjoyment Entertained; Social: Expression Stylish; the business lists: Revenue Prosperous and Respected |
+| W1 | | "Glad to work with you" is named Satisfied (10) |
+
+Both examples keep their saved answers: an order moves no tick, and a hide keeps a saved tick shown.
 
 ## 10. The Needs as choices (decided, 2026-11-03)
 
@@ -623,7 +637,7 @@ The owner asked (2026-11-03) whether the three Needs lists could be choices inst
 **Emotional (N2 for people, N3 for a business): "How do they want to feel?"** Ticks, up to 3. The options follow the Segment's kind (Questions 12, the buyer type).
 - People (B2C): Calm; Rewarded; Nurtured; Entertained; Attractive; Healthy; Delighted; Nostalgic; Motivated; Hopeful; Fulfilled; Proud.
 - **Proud** (added, owner 2026-11-07: "create an option that would work as an umbrella to include all the similar feelings"): a sense of self-worth or achievement in what they own or made. None of the eleven held it: Rewarded is being treated, Fulfilled is growing as a person, Delighted is how it looks. Desmet's 25 positive emotions in human-product interactions name pride as one, "an enjoyable sense of self-worth or achievement", taking in self-satisfaction and triumph [FUN-72]. Id `proud-of-what-they-own-or-made`. The example: the Considered Nester's Note "Pride in owning something handmade" is now the tick Proud (rated 4; her third tick, so nothing was swapped), and the Note is empty.
-- Business (B2B): Confident; Glad to work with you; Prosperous; Optimistic; Inspired.
+- Business (B2B): Confident; Satisfied (named "Glad to work with you" until 2026-12-24, the id kept: one word for each option, owner 2026-11-06); Prosperous; Optimistic; Inspired.
 
 **Social (N4 for people, N5 for a business): "How do they want to be seen?"** Ticks, up to 3.
 - People (B2C): Stylish; Included; Exclusive; Altruistic; Impactful.
