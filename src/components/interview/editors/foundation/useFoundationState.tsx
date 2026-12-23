@@ -2,6 +2,7 @@
  * THE EDITOR'S STATE: the folds, the writes and the small cells (label, text, note, group, description).
  * One part of BusinessFoundationEditor (see BusinessFoundationEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
+import { leftColumnIds } from "./segmentColumns.ts";
 import TickField from "../../../controls/TickField.tsx";
 import { CSSProperties, Fragment, ReactNode, isValidElement, useEffect, useRef, useState } from "react";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
@@ -385,24 +386,8 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
             ? "repeat(" + (half - 1) + ", auto) 1fr"
             : "auto";
 
-        // The columns of the questions' layout are of one height: the boxes are shared between them, each column keeping the order of the boxes, in the way that leaves the two nearest in height
-        // (the first box stays in the left column).
-        const weights = parts.map(part => part.weight ?? 1);
-        const total = weights.reduce((sum, weight) => sum + weight, 0);
-        let leftSet = new Set(parts.slice(0, Math.min(half, parts.length)).map(part => part.id));
-        let best = Infinity;
-        for (let mask = 1; mask < (1 << parts.length) - 1; mask++) {
-            // (A box that stays with the first, the Segment's End user part, stands in the left column too.)
-            if (!(mask & 1) || parts.some((part, at) => part.withFirst && !(mask & (1 << at)))) {
-                continue;
-            }
-            const left = weights.reduce((sum, weight, at) => sum + (mask & (1 << at) ? weight : 0), 0);
-            const gap = Math.abs(total - 2 * left);
-            if (gap < best) {
-                best = gap;
-                leftSet = new Set(parts.filter((_part, at) => mask & (1 << at)).map(part => part.id));
-            }
-        }
+        // The columns of the questions' layout: the boxes cut into two runs in their order (O1, `segmentColumns.ts`).
+        const leftSet = leftColumnIds(parts);
         const leftBoxes = parts.filter(part => leftSet.has(part.id));
         const rightBoxes = parts.filter(part => !leftSet.has(part.id));
 

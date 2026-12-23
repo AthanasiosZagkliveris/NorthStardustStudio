@@ -116,20 +116,20 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,856 tests in 282 files.**
+**2,877 tests in 284 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,144 | 119 |
-| [Business rules](#business-rules-every-test) | 1,219 | 107 |
+| [Screens](#screens-every-test) | 1,147 | 120 |
+| [Business rules](#business-rules-every-test) | 1,233 | 108 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 189 | 24 |
-| [Whole pages](#whole-pages-every-test) | 111 | 10 |
+| [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
 
 ## Screens: every test
 
-119 files, 1,144 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+120 files, 1,147 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1153,7 +1153,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **EngagementBox** (1)
   - folds a box under its title band: the label arrow before the title, the bands shown once unfolded
 
-### src/components/interview/editors/foundation/ (1 file, 7 tests)
+### src/components/interview/editors/foundation/ (2 files, 10 tests)
 
 #### identityLink.test.ts (7)
 
@@ -1165,6 +1165,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads each Segment's end user from its own relationship: B2C Direct and B2B Proxy (S9; owner, 2026-11-08)
   - offers a business Segment's end user only working ages (owner, 2026-11-08; no retirees, phase 5)
   - takes the user's life stage that fits where only one does, even if it was never saved
+
+#### segmentColumns.test.ts (3)
+
+- **The Segment Description's columns (O1)** (3)
+  - a people Segment reads in its order
+  - a business Segment reads in its order
+  - lengths that a pick would balance better still keep the order
 
 ### src/components/interview/editors/legal/ (5 files, 62 tests)
 
@@ -2045,9 +2052,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-107 files, 1,219 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+108 files, 1,233 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (45 files, 523 tests)
+### src/framework/engine/ (46 files, 533 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2222,6 +2229,20 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - are the plan's start, the registration, the opening and the ends of the stage windows, in time order, each behind or ahead
     - leave out a date that is missing, and the windows with no Opening Date
     - say how far each is: today, days, months, years
+
+#### BusinessUnlock.test.ts (10)
+
+- **Business System unlock (U1)** (10)
+  - 1. both examples open every page
+  - 2. a new Organisation waits for everything, Positioning said once
+  - 3. B2C Direct needs the buyer's life stage and category
+  - 4. B2B needs a scale, not a life stage
+  - 5. both models need a category for each
+  - 6. a B2C Proxy buyer needs the relationship and the end user's life stage
+  - 7. a B2B Dual-Intent buyer needs the relationship only
+  - 8. pages 2 and 3 wait for the Legal Form and a named founder; page 1 does not
+  - 9. an Activity named without a code counts; an empty first row does not
+  - 10. the waiting line names each need in order
 
 #### CapabilityDescriptions.test.ts (1)
 
@@ -3149,7 +3170,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (9 files, 208 tests)
+### src/framework/engine/choices/ (9 files, 212 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3370,7 +3391,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (50)
+#### SegmentQuestions.test.ts (54)
 
 - **the Segment's questions** (26)
   - gives every question unique option ids and every industry a sector
@@ -3434,6 +3455,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - orders the ways by the help the Profiles want before buying, hiding none (owner's pick, 2026-12-19 12:49 UTC+2)
   - gives each named social platform, community and marketplace its own tick, and prints it (owner's plan, 2026-12-17)
   - lets Only when they get in touch stand alone
+- **the plan "Segment card & Business System unlock" (owner's go 2026-12-23 16:44 UTC+2)** (4)
+  - F1: asks the school stage only where the End User's Life-Stage has Minors
+  - F2: starts Who decides to buy at Formal procurement, and Invoice or purchase order, from the Large size Enterprise or Public Sector sets
+  - T1: Workers / Professionals alone settle Are your customers working? at Yes, not shown
+  - M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it
 
 #### StrategyChoices.test.ts (7)
 
@@ -4303,11 +4329,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Whole pages: every test
 
-10 files, 111 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
+10 files, 115 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
 
-### src/pages/ (10 files, 111 tests)
+### src/pages/ (10 files, 115 tests)
 
-#### Conversation.test.tsx (16)
+#### Conversation.test.tsx (18)
 
 - **Conversation Escape** (3)
   - closes the Strategy confirmation and stays on the page
@@ -4329,6 +4355,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - closes it with Escape, staying on the page, and with a press outside it
 - **3. Infrastructure & Capability: each title's guidance is its 'i'** (1)
   - has no Hide Help button: each column title has its own 'i' (owner, 2026-12-03), the guidance closed to begin with
+- **The Business System's waiting pages** (2)
+  - a new Organisation's page 1 lists list A, each with Go there
+  - page 3 waits for the Legal Form and a founder while page 1 opens
 
 #### examplePages.lumen.test.tsx (19)
 
@@ -4439,7 +4468,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens on the same page from either section, as a note or link to Customer Engagement does
   - shows a hidden Segment when a jump reaches a part of it
 
-#### SystemSelection.test.tsx (6)
+#### SystemSelection.test.tsx (8)
 
 - **SystemSelection: the Capabilities as tiles** (3)
   - is titled Capabilities, with a tile for each Capability listing its Systems
@@ -4449,6 +4478,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers one line back to the last place worked, and opens it there
   - is hidden when nothing has been worked on
   - is hidden when the place no longer exists
+- **SystemSelection: the Business System waits for Identity** (2)
+  - draws the Business tile waiting, names what to answer, and a press opens page 1
+  - opens as before once Identity holds the minimum
 
 #### Workbook.test.tsx (18)
 

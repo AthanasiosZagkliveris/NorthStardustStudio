@@ -17,6 +17,10 @@ import AppHeader from "../components/shell/AppHeader";
 import AppFooter from "../components/shell/AppFooter";
 import OrganizationCalendarPanel from "../components/calendar/OrganizationCalendarPanel";
 import { openPlace as openLinkTarget } from "../components/interview/tiles/openPlace";
+import { goToReviewPlace } from "../components/workbook/OrganizationReview";
+import { businessTileNeeds } from "./businessUnlockReader.ts";
+import { businessNeedsLine } from "../framework/engine/BusinessUnlock.ts";
+import { BUSINESS_SYSTEM_NUMBER } from "./conversationHelpers.ts";
 import type { CalendarTask } from "../services/CalendarTaskService";
 
 import CapabilityDescriptionDialog from "../components/capabilities/CapabilityDescriptionDialog";
@@ -470,6 +474,12 @@ export default function SystemSelection() {
     function systemTile(system: FrameworkSystem) {
         const status = systemStatuses[system.number];
         const contents = systemContents(system, sectionStatuses[system.number]);
+        // (THE BUSINESS SYSTEM WAITS FOR IDENTITY'S MINIMUM (the plan "Segment card & Business System unlock", U2; owner, 2026-12-23 15:51 UTC+2: "business system requires
+        // the minimum, information / data from the identity system to be unlocked"): until list A holds (BusinessUnlock.ts) its tile is deactivated (Interface 4, R12)
+        // and drawn waiting (muted and flat, Interface 4, R12); a press opens the page that lists what to answer first (BusinessWaiting.tsx), and where the tile has
+        // room it lists them too -- in words, so a phone, which shows no tooltip (Interface 7, rule 7), says it as well.)
+        const needs = system.number === BUSINESS_SYSTEM_NUMBER ? businessTileNeeds(organizationId) : [];
+        const waiting = needs.length > 0;
         // (A System's tile (owner, 2026-11-22 21:00 and 2026-11-23 17:28 UTC+2): its name -- its order number kept in its accessible name and the documents,
         // not drawn ("Hide the Systems order numbers on their tiles, and titles") --, its icon under it, then what it holds under a heading, each line's bullet
         // its status; no status word ("Remove the note (not started, defines) under their symbols": the Handbook's App Guide says what the shapes mean).)
@@ -478,9 +488,9 @@ export default function SystemSelection() {
                 key={system.id}
                 // (THE TILE GROWS FROM ITS OUTER CORNER (owner, 2026-11-23 17:52 UTC+2: "Fix the direction the Tiles scale up"), as a chapter's master tiles do: a
                 // tile at the frame's left grows to the right, one at its right to the left, the top row down, the bottom row up -- never out of the frame.)
-                frame={{ className: "section-tile-slot capability-system-slot", style: { transformOrigin: originOf(shownSystems.indexOf(system)) } }}
+                frame={{ className: "section-tile-slot capability-system-slot", style: { transformOrigin: originOf(shownSystems.indexOf(system)) }, ...(waiting ? { "data-waiting": "" } : {}) }}
                 className="section-tile"
-                aria-label={String(system.number).padStart(2, "0") + ". " + system.title + (status ? ", " + PAGE_STATUS_WORDS[status] : "")}
+                aria-label={String(system.number).padStart(2, "0") + ". " + system.title + (waiting ? ". " + businessNeedsLine(needs) : status ? ", " + PAGE_STATUS_WORDS[status] : "")}
                 face={(
                     <>
                         {/* (Its number and name, whole, on as many lines as it takes; "System" is the dialog's word for all of them, so a tile says the name
@@ -494,12 +504,26 @@ export default function SystemSelection() {
                         </TileTitle>
                     </>
                 )}
-                onClick={() => handleSystemSelection(system)}
+                // (A press on a waiting tile opens the page that says what to answer, never the Introduction: the tile's own list is hidden where the tile is short
+                // of room, as on a laptop beside the System's symbol and on a phone.)
+                onClick={() => waiting ? navigate("/introduction", { state: { system, targetSectionNumber: 1, resume: {} } }) : handleSystemSelection(system)}
             >
                 {/* (WHAT IT HOLDS, UNDER ITS HEADING (owner, 2026-11-23 17:28 UTC+2): its PAGES, the CHAPTERS of its one page, or the SECTIONS of its one chapter --
                     systemContents --, EACH A LINK THERE (18:27 UTC+2: "Add links also, so by clicking on a page to get there"): laid over the tile as every tile's
                     links are (section-tile-links-layer), so the tile's own press stays the System's.) */}
-                {contents.lines.length > 0 && (
+                {waiting && organizationId && (
+                    <div className="section-tile-links-layer capability-system-links">
+                        <div className="capability-system-body">
+                            <span className="capability-system-kind">Answer first</span>
+                            <TileList
+                                items={needs.map(need => need.label)}
+                                links={needs.map(need => ({ go: () => goToReviewPlace(navigate, organizationId, need.place) }))}
+                                onLink={(link) => { if ("go" in link) link.go(); }}
+                            />
+                        </div>
+                    </div>
+                )}
+                {!waiting && contents.lines.length > 0 && (
                     <div className="section-tile-links-layer capability-system-links">
                         <div className="capability-system-body">
                             <span className="capability-system-kind">{contents.kind}</span>

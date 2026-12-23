@@ -284,7 +284,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-faint` | Text | #666d7a | #acafb5 | #7a6653 | 21 | 6, 7, 8 |
 | `--text-good` | Text | #067e39 | #76c788 | #2a633a | 1 | 6 |
 | `--text-met-ink` | Text | #025122 | #a6daaf | #144f27 | 1 | 6 |
-| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 47 | 3, 4, 6, 8 |
+| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 48 | 3, 4, 6, 8 |
 | `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
 | `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
@@ -711,7 +711,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
-| `section-tiles/04-tile-slot-and-floating-card.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--shadow-12`, `--text-completed-ink`, `--text-default`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge` |
+| `section-tiles/04-tile-slot-and-floating-card.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--shadow-12`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge` |
 | `section-tiles/05-card-statuses-and-completed.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-line-accent` |
 | `section-tiles/06-floating-card-links-and-rows.css` | `--bg-hover`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `section-tiles/07-floating-cards-and-page-layout.css` | `--bg-card-tint`, `--bg-hover`, `--bg-page`, `--line-card`, `--line-rule`, `--shadow-18`, `--text-completed-ink`, `--text-default`, `--text-on-fill`, `--text-strong`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--title-ink` |
@@ -729,5 +729,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 91 stylesheets. The most shared: `--text-default` (58), `--text-muted` (44), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
+**147 colour tokens** are drawn by 91 stylesheets. The most shared: `--text-default` (58), `--text-muted` (45), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
 <!-- /colours:register -->

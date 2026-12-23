@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-rou
 
 import Conversation from "./Conversation";
 import { OrganizationService } from "../services/OrganizationService";
+import lumen from "../data/examples/lumen-and-loom-studio.json";
 import { systems } from "../data/systems";
 import { FocusModeService } from "../services/FocusModeService";
 
@@ -407,6 +408,8 @@ describe("3. Infrastructure & Capability: each title's guidance is its 'i'", () 
 
         const organization = OrganizationService.create("Quillfield");
         vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
+        // (Identity holds what the Business System waits for (U1): Lumen's answers.)
+        OrganizationService.saveSystemState(organization.id, 1, (lumen as unknown as { systems: Record<string, unknown> }).systems["1"]);
         const business = systems.find(system => system.id === "business")!;
 
         const renderPage = (targetSectionNumber: number) => render(
@@ -438,6 +441,51 @@ describe("3. Infrastructure & Capability: each title's guidance is its 'i'", () 
         renderPage(1);
         expect(screen.queryByRole("button", { name: /Hide Help|Need Help/ })).toBeNull();
         expect(document.querySelector(".card-title-row .info-note-button")).toBeNull();
+
+    });
+
+});
+
+/* A WAITING PAGE (U3; owner, 2026-12-23 15:58 UTC+2: "A- for foundation and Engagement / B - for the rest"): whatever opens a Business page, a page whose list is not
+   answered in Identity says what to answer, each answer with Go there, in place of its content; nothing saved is touched. */
+describe("The Business System's waiting pages", () => {
+
+    const business = () => systems.find(system => system.id === "business")!;
+    const renderPage = (targetSectionNumber: number) => render(
+        <MemoryRouter initialEntries={[{ pathname: "/conversation", state: { system: business(), targetSectionNumber, resume: {} } }]}>
+            <Routes>
+                <Route path="/conversation" element={<Conversation />} />
+            </Routes>
+        </MemoryRouter>
+    );
+
+    it("a new Organisation's page 1 lists list A, each with Go there", () => {
+
+        const organization = OrganizationService.create("Quillfield");
+        vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
+
+        renderPage(1);
+        expect(screen.getByText("Answer Country, Activities and Seller & Buyer Relationship in Identity first.")).toBeTruthy();
+        expect(screen.getAllByRole("button", { name: /Go there/ }).length + screen.queryAllByRole("link", { name: /Go there/ }).length).toBe(3);
+
+    });
+
+    it("page 3 waits for the Legal Form and a founder while page 1 opens", () => {
+
+        const organization = OrganizationService.create("Quillfield");
+        vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
+        const state = structuredClone((lumen as unknown as { systems: Record<string, unknown> }).systems["1"]) as { responses: Array<{ value?: { organisation?: Record<string, unknown>; founders?: unknown[] } }> };
+        const entity = state.responses.find(response => response.value?.organisation)!.value!;
+        entity.organisation!.legalForm = "";
+        entity.organisation!.legalFormOther = "";
+        OrganizationService.saveSystemState(organization.id, 1, state);
+
+        const first = renderPage(1);
+        expect(document.querySelector(".business-waiting")).toBeNull();
+        first.unmount();
+
+        renderPage(3);
+        expect(screen.getByText("Answer Legal Form in Identity first.")).toBeTruthy();
 
     });
 

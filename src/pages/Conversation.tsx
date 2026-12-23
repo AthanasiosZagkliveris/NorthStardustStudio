@@ -41,6 +41,8 @@ import { offerRemovalUndo, UndoService } from "../services/UndoService";
 import { FocusModeService } from "../services/FocusModeService";
 import { useFocusMode } from "../components/menu/FocusModeButton";
 import { systems } from "../data/systems";
+import BusinessWaiting from "../components/systems/BusinessWaiting.tsx";
+import { businessPageNeeds } from "./businessUnlockReader.ts";
 import { focusCard, focusField, focusText } from "../components/interview/tiles/jumpTo.ts";
 import { FieldPageProvider } from "../components/interview/fields/fieldMarks.tsx";
 import BulletRail from "../components/interview/rails/BulletRail";
@@ -56,7 +58,7 @@ import useRailTab from "../hooks/useRailTab.ts";
 import { useRailsInBand } from "../hooks/useVerticalLayout.ts";
 import useScrollRules from "../hooks/useScrollRules.ts";
 
-import { IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf } from "./conversationHelpers";
+import { BUSINESS_SYSTEM_NUMBER, IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf } from "./conversationHelpers";
 import { readCrossSystem } from "./crossSystemReaders.ts";
 import { sectionName } from "../framework/engine/answers/dynamicSources.ts";
 import { readStrategy } from "./strategyReaders.ts";
@@ -917,6 +919,8 @@ export default function Conversation() {
     // (Only a System with words to say has the arrow: the four of the Foundation.)
     const describes = introduction.introductionText.trim() !== "" || !!introduction.guidingQuestion;
     const currentSection = session.getCurrentSection();
+    // (A Business System page waits for Identity's minimum (the plan "Segment card & Business System unlock", U3): list A on page 1, list B on pages 2 and 3.)
+    const waitingNeeds = system.number === BUSINESS_SYSTEM_NUMBER && currentSection ? businessPageNeeds(organizationId, currentSection.number) : [];
 
     // The page arrows (above the rails) and ← / →: no further back than the first page, and no further on than the last.
     // (The page's arrows in its tab where the rail stands beside the frame: BulletRail `arms`.)
@@ -1404,7 +1408,9 @@ export default function Conversation() {
                     />
 
 
-                        <>
+                        {waitingNeeds.length > 0 && organizationId
+                            ? <BusinessWaiting organizationId={organizationId} needs={waitingNeeds} />
+                            : <>
                             {showProductSubtitle && (
                                 <div className="product-name-banner">
                                     {selectedProductName}
@@ -1461,7 +1467,7 @@ export default function Conversation() {
                                 then the export options) is not reached from here for
                                 now -- the user will decide how it is offered. Its code,
                                 dialogs and route stay as they are. */}
-                        </>
+                        </>}
                 </div>
             </main>
 

@@ -4,7 +4,7 @@ Status: **specification**, written 2026-11-01. Every question of the Segment car
 
 Related: Questions 13 (the Profile's questions, in the same form), Questions 2 (6.3a, the Segment card in the specification), Research 5 (the age terms), Questions 4 (the first version; its section 15 holds the thoughts), `src/framework/engine/choices/SegmentQuestions.ts` (where these words are kept; where the two differ, the latest dated decision wins, `standard.md`, section 3).
 
-The rules that hold for all of them: a radio is one choice, ticks are several (with a limit where stated; every question that makes channels has one, "Choose up to N." in its "i", a name written under Other counting as one, and a saved answer over its limit stays and is listed on the Review: I10, 2026-12-19); an option says its few words, and what is added in brackets or after a colon (an example, a range, an explanation, a platform or brand) is in the "i" of the question; a box has no free-text note; where they buy online ("Online"; "On a phone" until 2026-12-19) and no way of paying is chosen yet, "Digital wallets" starts ticked, a starting value the App User can change; a question that the answers above settle is **answered for the App User and not shown** (owner, 2026-11-01): the Positioning scale of a business buyer sets the organisation's type and size; a self-employed customer decides alone; a retiree is not working and retired; an end user's age sets the school stage and removes the work and tool questions that do not apply. A question with only one option left is likewise not shown (there is nothing to choose) and its answer is that option; an answer to a question that is no longer asked, or to an option no longer offered, is removed when the next choice is made. Where Identity chose both relationships (or none), there is no Business Data tick (owner, 2026-11-02): a Segment of people has no Business Data and a Segment of businesses has it and no Demographics. Where Positioning chose both B2C and B2B, the first two Segment cards are made for the App User, with no question: the first of people (B2C), the second of businesses (B2B); one "+ Segment" button adds more, and a Segment added after them has one question that opens its first box, "Who is this Segment's customer?" (People (B2C), Businesses (B2B)). The kind is kept as the presence of the Business Data key in the Segment's Description and is asked the business's questions only (a Segment is one group, never both). What Positioning or the answers above have set in a box is said in one small line under its title ("Set for you from Positioning and your answers above: Size: no employees."), so an answer that is not asked is never silent. A radio of 2 to 6 options whose options are short (each of 24 characters or fewer, 90 in all) stands in one row where the whole row fits its column and in one column where it does not, never in a row that wraps; the others stand in one column. The starting values (the work situation from the age group, a wallet from Online) are said in the "i". Where Identity chose no relationship, the buyer is read from the buyer's category, then from the audience (a business scale is a business buyer, a life stage a person). Choosing an age term starts the work situation with the one that goes with it (a minor or a young adult: Student; an established, peak or mature adult: Employed; a retiree: Retired) where none is chosen; the App User changes it freely. The two columns are of nearly one height: the boxes are shared between them by their length, each column keeping the order of the boxes. The card is laid out as the Positioning card is (two columns with a divider, each question a band, a double rule between boxes). The box titles are in capitals. **The documents word each question as the card does** (owner, 2026-11-16): on a Proxy or Dual-Intent Segment the end user's questions say "your end users" and the buyer's "your buyers" in the Business Plan and the export too (`segmentAnswerLines` with the Segment's context, `segmentWho`).
+The rules that hold for all of them: a radio is one choice, ticks are several (with a limit where stated; every question that makes channels has one, "Choose up to N." in its "i", a name written under Other counting as one, and a saved answer over its limit stays and is listed on the Review: I10, 2026-12-19); an option says its few words, and what is added in brackets or after a colon (an example, a range, an explanation, a platform or brand) is in the "i" of the question; a box has no free-text note; where they buy online ("Online"; "On a phone" until 2026-12-19) and no way of paying is chosen yet, "Digital wallets" starts ticked, a starting value the App User can change; a question that the answers above settle is **answered for the App User and not shown** (owner, 2026-11-01): the Positioning scale of a business buyer sets the organisation's type and size; a self-employed customer decides alone; a retiree is not working and retired; an end user's age sets the school stage and removes the work and tool questions that do not apply. A question with only one option left is likewise not shown (there is nothing to choose) and its answer is that option; an answer to a question that is no longer asked, or to an option no longer offered, is removed when the next choice is made. Where Identity chose both relationships, there is no Business Data tick (owner, 2026-11-02): a Segment of people has no Business Data and a Segment of businesses has it and no Demographics. Where Positioning chose both B2C and B2B, the first two Segment cards are made for the App User, with no question: the first of people (B2C), the second of businesses (B2B); one "+ Segment" button adds more, and a Segment added after them has one question that opens its first box, "Who is this Segment's customer?" (People (B2C), Businesses (B2B)). The kind is kept as the presence of the Business Data key in the Segment's Description and is asked the business's questions only (a Segment is one group, never both). What Positioning or the answers above have set in a box is said in one small line under its title ("Set for you from Positioning and your answers above: Size: no employees."), so an answer that is not asked is never silent. A radio of 2 to 6 options whose options are short (each of 24 characters or fewer, 90 in all) stands in one row where the whole row fits its column and in one column where it does not, never in a row that wraps; the others stand in one column. The starting values (the work situation from the age group, a wallet from Online) are said in the "i". Choosing an age term starts the work situation with the one that goes with it (a minor or a young adult: Student; an established, peak or mature adult: Employed; a retiree: Retired) where none is chosen; the App User changes it freely. The boxes are cut into two runs in their order (O1, the plan "Segment card & Business System unlock", owner's go 2026-12-23 16:44 UTC+2): the left column holds the first boxes and the right column the rest, at the cut that leaves the two columns nearest one height, so the boxes read in their order down the left column and on down the right (a people Segment: Demographics, the end user, Geographics, Purchasing Power & Behaviour, Market Size & Industry Outlook; a business Segment: Business Data, the end user, Geographics, Purchasing Power & Behaviour, Market Size & Industry Outlook). The card is laid out as the Positioning card is (two columns with a divider, each question a band, a double rule between boxes). The box titles are in capitals. **The documents word each question as the card does** (owner, 2026-11-16): on a Proxy or Dual-Intent Segment the end user's questions say "your end users" and the buyer's "your buyers" in the Business Plan and the export too (`segmentAnswerLines` with the Segment's context, `segmentWho`).
 
 
 
@@ -26,15 +26,6 @@ The rules that hold for all of them: a radio is one choice, ticks are several (w
 | Size of their organisations | | named employee ranges (the EU's) |
 | How many potential customers | | named ranges (under 1,000 to 500,000 or more) |
 | Work, schedule, pay, socialising, deciding, where they shop | | kinds, not degrees |
-
-**Contents**
-
-- [Box 1. Demographics](#box-1-demographics)
-- [Box 2. Geographics](#box-2-geographics)
-- [Box 3. Business Data](#box-3-business-data)
-- [Box 4. Purchasing Power & Behaviour](#box-4-purchasing-power--behaviour)
-- [Box 5. Market Size & Industry Outlook](#box-5-market-size--industry-outlook)
-- [The end user (a part of the same card)](#the-end-user-a-part-of-the-same-card)
 
 ## Contents
 
@@ -66,7 +57,7 @@ The people who pay (the buyer is people: B2C alone, or the first of the two Segm
 ### 1. How old are your customers?
 
 - **Control:** one choice (a radio).
-- **Asked when:** The buyer is people. The terms offered follow the buyer's life stage chosen in Positioning: Students / Young Adults: Minors, semi-dependent and Young adults; Workers / Professionals: Established, Peak, Mature; Seniors: Active Retirees and Dependent seniors; none chosen: all seven. Choosing a term starts the work situation (below) where none is chosen.
+- **Asked when:** The buyer is people. The terms offered follow the buyer's life stage chosen in Positioning: Students / Young Adults: Minors, semi-dependent and Young adults; Workers / Professionals: Established, Peak, Mature; Seniors: Active Retirees and Dependent seniors. Choosing a term starts the work situation (below) where none is chosen.
 - **Options:**
   - Minors, semi-dependent 13–17
   - Young adults 18–24
@@ -105,7 +96,7 @@ The people who pay (the buyer is people: B2C alone, or the first of the two Segm
 ### 3. Are your customers working?
 
 - **Control:** one choice (a radio).
-- **Asked when:** The buyer is people. For Active Retirees and Dependent seniors it is set to No and not shown.
+- **Asked when:** The buyer is people. For Active Retirees and Dependent seniors it is set to No and not shown. **Where Positioning's buyer's life stage is Workers / Professionals alone, it is set to Yes and not shown** (T1, owner's pick 2026-12-23, go 16:44 UTC+2): the questions Yes opens follow (`onlyWorkers`).
 - **Options:**
   - Yes
   - No
@@ -253,7 +244,7 @@ Both.
 ### 2. Where do your customers live or work?
 
 - **Control:** a rating, 1 to 5 (`RatingScale`; owner, 2026-11-04). Answers saved before are read as: Rural / remote 1, Suburban 3, Urban 5.
-- **Asked when:** Managing and Growing only (held back while Planning and Launching), and only when the answer above is the city or town, the state or region, or the country.
+- **Asked when:** From Planning (owner, 2026-11-18 00:46, the review's second batch, 1.11: the countryside's order reaches an early founder), and only when the answer above is the city or town, the state or region, or the country.
 - **Options:** the points 1 to 5.
 - **The "i" says:**
   - 1 is countryside or remote places, 3 the suburbs and towns around a city, 5 a city centre.
@@ -362,7 +353,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
 
 ## Box 4. Purchasing Power & Behaviour
 
-**Order (owner, 2026-11-08, P3): the order of a purchase.** Online comfort (1) and how they socialise (2), what makes them shop (5), where they discover (3), how they decide (6; a business: who decides, 9), where they shop (7), how they pay (8), then how they share it (4). One box, as before; the numbers are the permanent codes (Questions 6), not positions. Every Segment is asked 1, 3, 7 and 8; the buyer is people: 2, 4, 5 and 6 (since 2026-11-06); the buyer is a business: 9.
+**Order (owner, 2026-11-08, P3): the order of a purchase.** Online comfort (1) and how they socialise (2), what makes them shop (5), where they discover (3), how they decide (6; a business: who decides, 9), where they shop (7), how they pay (8), then how they share it (4; moved up after what makes them shop on 2026-11-18, below). One box, as before; the numbers are the permanent codes (Questions 6), not positions. Every Segment is asked 1, 3, 7 and 8; the buyer is people: 2, 4, 5 and 6 (since 2026-11-06); the buyer is a business: 9.
 
 ### 1. How comfortable are your customers online?
 
@@ -402,7 +393,6 @@ The buyer is a business, or the Segment is of businesses where both relationship
 - **Asked when:** The buyer is people.
 - **Options:**
   - Boredom or entertainment (browsing feeds, window shopping)
-  - Seeing a friend or creator use it
   - A need / problem to solve
   - Sales, seasons or planned gifts
 - **The "i" says:**
@@ -413,7 +403,23 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Read by (built):* The Market document and the export.
   - *Read by (not built yet):* The customer journey. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
-**Box 4 in two sections (owner, 2026-11-16 16:31).** Finding & Choosing: questions 1, 2, 5, 3, 4 (how they share, moved up) and 6, then 9 for a business. Buying & Paying: 7, 7a, 7b, 8 (8a removed 2026-12-14). The codes stay; each section is headed as a group of fields.
+### 4. How do your customers share what they like?
+
+- **Control:** ticks, as many as apply.
+- **Asked when:** The buyer is people. **Held back while Planning (owner, 2026-11-08, P5):** not asked while the business stage is Planning (the stage from the Opening Date; no date is Planning), asked from Launching; a saved answer is kept, not removed (the settling keeps an answer held back only by the stage), and the documents still print it.
+- **Exclusion:** choosing "They keep what they buy to themselves" clears every other choice, and choosing any other way clears it.
+- **Options** (three, owner, 2026-11-17; private chats and telling people in person saved before are read as telling friends and family):
+  - They post it publicly on social media
+  - They tell friends and family
+  - They keep what they buy to themselves
+- **The "i" says:**
+  - Telling friends and family includes private chats, such as WhatsApp. "They keep what they buy to themselves" excludes the other two.
+- **Connections:**
+  - *Comes from:* Early Positioning: the relationship (people).
+  - *Read by (built):* The Market document and the export. **Posting publicly** and **telling friends and family** make Customer Referral a channel at Support & Follow Up (at Discover it comes from "Friends, family & colleagues" on where they discover, so the Referrals Customer Source stays; I8, 2026-12-19), where the answers make one action each, once: "Ask for a photo or review after each sale", "Invite them to refer a friend" (`withAnswerActions`). **Keeping it to themselves** makes no referral channel, and Discover (Box 4, 3) puts search, reviews and adverts first.
+- **Asked before where they discover** (built; owner, 2026-11-18 00:46, the review's second batch, 1.6): its answer orders that list (keeping it to themselves puts search, reviews and adverts first). The code stays Box 4, 4. Its "i" matches the three options: telling friends includes private chat apps; keeping it to themselves stands alone.
+
+**Box 4 in two sections (owner, 2026-11-16 16:31).** Finding & Choosing: questions 1, 2, 5, 4 (how they share, moved up), 3, 3a and 6, then 9 for a business; this document lists them in that order. Buying & Paying: 7, 7a, 7b, 8 (8a removed 2026-12-14). The codes stay; each section is headed as a group of fields.
 
 ### 3. Where do your customers discover new products?
 
@@ -478,7 +484,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - When they urgently need it: They buy what solves it now
 - **Connections:**
   - *Comes from:* Early Positioning: the relationship (people).
-  - *Comes from (an order, 2026-11-09):* What makes them go shopping (Box 4, 5): Boredom or entertainment, or Seeing a friend or creator use it, puts On impulse first; A need / problem to solve puts When they urgently need it and After comparing options first. Never a lock.
+  - *Comes from (an order, 2026-11-09):* What makes them go shopping (Box 4, 5): Boredom or entertainment puts On impulse first ("Seeing a friend or creator use it" removed, M1, owner's go 2026-12-23 16:44 UTC+2: it was read by this order alone; a saved answer of it is dropped when read); A need / problem to solve puts When they urgently need it and After comparing options first. Never a lock.
   - *Read by (built):* The Market document and the export; the Profile's D1 is not asked on "On impulse" or "When they urgently need it" (neither compares first), is asked with no start on "Out of habit", and otherwise starts from this answer (Questions 13).
   - *Read by (built):* the Profiles' D1 (asked unless on impulse or urgently; its starts) and the Repeat customers row of Sales Forecast (out of habit); the time to buy shown on a funnel or contracts source (`monthsToClose`); the Keep and Grow goals (`startGoals`). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
@@ -503,7 +509,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Comes from:* Early Positioning: the relationship (business). **Starts (2026-11-09):** where it is not answered yet, choosing a Public body (Box 3, 1) or Large (Box 3, 2) sets Formal procurement, and Micro or Self-employed sets One person decides; change it freely (a saved answer wins).
   - *Read by (built):* The Market document and the export; the Profile's role in buying (A5 starts with every role where one person decides) and the proposed B2B Profiles by buying role (Questions 13, 2); Formal procurement starts the Profile's D2 at "formal" (Questions 13).
   - *Read by (built):* the Contracts or tenders row of Sales Forecast and Direct Payment › Invoice at Purchase (formal procurement); the time to buy (`monthsToClose`); the relationship types (`autoRelationshipTypes`); the Profiles' A5 and D2 starts (Questions 17). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
-- **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Formal procurement for a public body or a large organisation, One person decides for a micro or self-employed one, worked out each time from Box 3, 1 and 2 until answered (Micro then Large: Formal procurement); a saved copy unchanged since was taken out once.
+- **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Formal procurement for a public body or a large organisation, One person decides for a micro or self-employed one, worked out each time from Box 3, 1 and 2 until answered (Micro then Large: Formal procurement); a saved copy unchanged since was taken out once. **The starts read the answers as the card shows them** (F2, owner's go 2026-12-23 16:44 UTC+2): a size the Positioning scale sets (Enterprise: Large) starts Formal procurement and invoice payment as a chosen size does (`segmentAnswerStarts` after `segmentSettle`).
 
 ### 7. Where do your customers buy?
 
@@ -581,22 +587,6 @@ The buyer is a business, or the Segment is of businesses where both relationship
 ### 8a. Which payment services do you take payments with? (removed)
 
 - **Removed** (owner, 2026-12-14 09:55 UTC+2: "I think this question should not exist anymore"): the code stays retired. A payment service is the founder's own expense: its card on the sales place (a card reader on Direct Payment › Card, Shopify Payments on Website › Online Store) names it, and its fee comes from the Channel Fee Table row that card's name takes (Questions 18 s1.4). Cards made from an earlier answer go while untouched; an edited one stays. A saved answer is dropped by the settling.
-
-### 4. How do your customers share what they like?
-
-- **Control:** ticks, as many as apply.
-- **Asked when:** The buyer is people. **Held back while Planning (owner, 2026-11-08, P5):** not asked while the business stage is Planning (the stage from the Opening Date; no date is Planning), asked from Launching; a saved answer is kept, not removed (the settling keeps an answer held back only by the stage), and the documents still print it.
-- **Exclusion:** choosing "They keep what they buy to themselves" clears every other choice, and choosing any other way clears it.
-- **Options** (three, owner, 2026-11-17; private chats and telling people in person saved before are read as telling friends and family):
-  - They post it publicly on social media
-  - They tell friends and family
-  - They keep what they buy to themselves
-- **The "i" says:**
-  - Telling friends and family includes private chats, such as WhatsApp. "They keep what they buy to themselves" excludes the other two.
-- **Connections:**
-  - *Comes from:* Early Positioning: the relationship (people).
-  - *Read by (built):* The Market document and the export. **Posting publicly** and **telling friends and family** make Customer Referral a channel at Support & Follow Up (at Discover it comes from "Friends, family & colleagues" on where they discover, so the Referrals Customer Source stays; I8, 2026-12-19), where the answers make one action each, once: "Ask for a photo or review after each sale", "Invite them to refer a friend" (`withAnswerActions`). **Keeping it to themselves** makes no referral channel, and Discover (Box 4, 3) puts search, reviews and adverts first.
-- **Asked before where they discover** (built; owner, 2026-11-18 00:46, the review's second batch, 1.6): its answer orders that list (keeping it to themselves puts search, reviews and adverts first). The code stays Box 4, 4. Its "i" matches the three options: telling friends includes private chat apps; keeping it to themselves stands alone.
 
 ## Box 5. Market Size & Industry Outlook
 
@@ -713,7 +703,7 @@ Asked when the Segment's own buyer relationship has a Proxy or Dual-Intent buyer
 ### 2. Which school stage are your customers in?
 
 - **Control:** one choice (a radio).
-- **Asked when:** As the end user's life stage, and the relationship is Parent or guardian, Caregiver, Family member (a grandparent buying for a child; owner, 2026-11-09) or Institution or membership body (a school for its pupils; 2026-11-09). "Secondary school" is not offered when the end user is a Baby or a Child; one already chosen goes when the life stage changes. Not asked of an end user of 18 or more. A Baby: Early years only (set, not shown); a Child: Early years or Primary school; a Teenager: Secondary school only (set, not shown).
+- **Asked when:** As the end user's life stage, and the relationship is Parent or guardian, Caregiver, Family member (a grandparent buying for a child; owner, 2026-11-09) or Institution or membership body (a school for its pupils; 2026-11-09). "Secondary school" is not offered when the end user is a Baby or a Child; one already chosen goes when the life stage changes. Not asked of an end user of 18 or more, by the age term or, before one is chosen, by Positioning's End User's Life-Stage (F1, owner's go 2026-12-23 16:44 UTC+2: an end user who is Adults or Seniors only, with no Minors stage, is never asked it). A Baby: Early years only (set, not shown); a Child: Early years or Primary school; a Teenager: Secondary school only (set, not shown).
 - **Options:**
   - Early years
   - Primary school

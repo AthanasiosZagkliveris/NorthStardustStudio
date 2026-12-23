@@ -383,7 +383,7 @@ None.
     - Mostly online: gaming, community servers, chat apps
     - Mostly in person: events, hospitality, clubs, sports
 - **Box 4, 5. What makes your customers go shopping?**
-  - Options: Boredom or entertainment; Seeing a friend or creator use it; A need / problem to solve; Sales, seasons or planned gifts.
+  - Options: Boredom or entertainment; A need / problem to solve; Sales, seasons or planned gifts.
   - "i":
     - Choose up to two.
     - Boredom or entertainment: browsing feeds, window shopping

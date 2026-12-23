@@ -49,7 +49,7 @@ What the app does when a part of it is pointed at, pressed, focused, ticked, ope
 | Text link | R5 at rest: blue, regular, no underline | R5 and R6 | R5 and outline | - | grey |
 | Fold arrow (card, 36px) | the ground and the card-line edge | its ground | focus ring | open or closed (information, help and links start closed; content starts open) | n/a |
 | Label arrow (beside a label) | the outline triangle | the triangle fills | the same | open or closed (information, help and links start closed; content starts open) | n/a |
-| Master tile (page tile) | the tile, its list | R8 | outline | R10 while its card is open | n/a |
+| Master tile (page tile) | the tile, its list | R8 | outline | R10 while its card is open | R12 for a System's tile while the System waits for Identity (the Business System, U2, owner's go 2026-12-23 16:44 UTC+2): flat, no growth, its title muted, `data-waiting`; the exception to R12's no reaction, a press opens the page that says what to answer first, so its cursor stays the pointer |
 | Box in a dialog (subcategory, card, founder, add) | inset light and shade | R1 | outline | R10 while its card is open | n/a |
 | Colour or image block of a master tile | a tile (inset light and shade), 6px corners | R8 (10% inwards, inset kept) | outline | R10 | n/a |
 | Typeface of the Typography tile | text | underlined | underlined and outline | underlined while its card is open (no halo) | n/a |

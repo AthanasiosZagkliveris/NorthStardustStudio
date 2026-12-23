@@ -1019,8 +1019,14 @@ function childrenKept(context: OfferingContext): "yes" | "no" | null {
         }
         return users.every(stage => stage === "age:minor") ? "yes" : users.includes("age:minor") ? null : "no";
     }
-    // (A Dual-Intent buyer buys for themselves and for others: asked.)
-    return null;
+    // (A DUAL-INTENT BUYER buys for themselves and for others (F3, the plan "Segment card & Business System unlock", owner's go 2026-12-23 16:44 UTC+2): a minor on
+    // either side is Yes; both sides adult or senior, No; otherwise it is asked.)
+    const buyer = context.segmentAge ? (context.segmentAge === "minor" ? "yes" : "no")
+        : (context.lifeStages ?? []).length > 0 && (context.lifeStages ?? []).every(stage => stage === "adult" || stage === "senior") ? "no" : null;
+    const users = context.userStages ?? [];
+    const user = context.userAge ? (["baby", "child", "teen"].includes(context.userAge) ? "yes" : "no")
+        : users.length === 0 ? null : users.every(stage => stage === "age:minor") ? "yes" : users.includes("age:minor") ? null : "no";
+    return buyer === "yes" || user === "yes" ? "yes" : buyer === "no" && user === "no" ? "no" : null;
 }
 
 /*

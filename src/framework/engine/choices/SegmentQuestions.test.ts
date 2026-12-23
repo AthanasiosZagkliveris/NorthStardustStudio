@@ -15,7 +15,8 @@ import {
     segmentSettle,
     segmentWho,
     writtenInNames,
-    writtenInRows, segmentAnswerStarts, withoutCopiedStarts } from "./SegmentQuestions.ts";
+    writtenInRows, segmentAnswerStarts, withoutCopiedStarts, type SegmentBox } from "./SegmentQuestions.ts";
+import { segmentContextFor, segmentPositioningShown } from "../SegmentContext.ts";
 
 const OPEN: SegmentContext = { frame: "open", stage: "manage", lifeStages: [], endsUser: false, userStages: [], relations: [], scales: [] };
 const question = (id: string) => SEGMENT_QUESTIONS.find(entry => entry.id === id)!;
@@ -504,5 +505,39 @@ describe("the Segment's Support & Communication", () => {
     it("lets Only when they get in touch stand alone", () => {
         expect(segmentChoose(question("keep"), { keep: ["newsletter"] }, ["newsletter", "none"]).keep).toEqual(["none"]);
         expect(segmentChoose(question("keep"), { keep: ["none"] }, ["none", "social"]).keep).toEqual(["social"]);
+    });
+});
+
+describe("the plan \"Segment card & Business System unlock\" (owner's go 2026-12-23 16:44 UTC+2)", () => {
+    const of = (relationships: string[], audience: string[], buyerCategory: string[], endUser: string[], business = false) =>
+        segmentContextFor({ relationships, marketType: "", audience, buyerCategory, endUser, stage: "plan" }, business);
+    const asked = (box: SegmentBox, answers: SegmentAnswers, context: SegmentContext) => segmentQuestionsOf(box, answers, context).map(question => question.id);
+    it("F1: asks the school stage only where the End User's Life-Stage has Minors", () => {
+        expect(asked("user", {}, of(["b2c"], ["adult"], ["b2c:dual"], ["rel:caregiver", "age:senior"]))).toEqual(["u-age", "u-comfort"]);
+        expect(asked("user", {}, of(["b2c"], ["adult"], ["b2c:proxy"], ["rel:family", "age:adult"]))).toEqual(["u-age", "u-comfort"]);
+        expect(asked("user", {}, of(["b2c"], ["adult"], ["b2c:proxy"], ["rel:parent", "age:minor"]))).toEqual(["u-age", "u-school", "u-comfort"]);
+        // (A business buyer's end user has no life stage: an institution is asked it, as before.)
+        expect(asked("user", {}, of(["b2b"], ["enterprise"], ["b2b:proxy"], ["rel:institution"], true))).toContain("u-school");
+    });
+    it("F2: starts Who decides to buy at Formal procurement, and Invoice or purchase order, from the Large size Enterprise or Public Sector sets", () => {
+        const enterprise = of(["b2b"], ["enterprise"], ["b2b:direct"], [], true);
+        const shown = segmentPositioningShown({ orgtype: ["private"] }, undefined, enterprise);
+        expect(shown.authorise).toEqual(["procurement"]);
+        expect(shown.pay).toEqual(["invoicepo"]);
+        // (Mid-Market sets Medium-sized, which starts nothing.)
+        expect(segmentPositioningShown({ orgtype: ["private"] }, undefined, of(["b2b"], ["mid"], ["b2b:direct"], [], true)).authorise).toBeUndefined();
+    });
+    it("T1: Workers / Professionals alone settle Are your customers working? at Yes, not shown", () => {
+        const workers = of(["b2c"], ["adult"], ["b2c:direct"], []);
+        expect(asked("demographics", {}, workers)).not.toContain("work");
+        expect(segmentSettle({}, workers).work).toEqual(["working"]);
+        expect(asked("demographics", {}, workers)).not.toContain("work2");
+        // (Two life stages: still asked.)
+        expect(asked("demographics", {}, of(["b2c"], ["young", "adult"], ["b2c:direct"], []))).toContain("work");
+    });
+    it("M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it", () => {
+        const trigger = SEGMENT_QUESTIONS.find(question => question.id === "trigger")!;
+        expect(trigger.options.map(option => option.id)).toEqual(["boredom", "need", "seasonal"]);
+        expect(asSegmentAnswers({ trigger: ["proof", "need"] }).trigger).toEqual(["need"]);
     });
 });
