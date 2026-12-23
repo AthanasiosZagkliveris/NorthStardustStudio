@@ -3,6 +3,7 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import LegalEntityEditor, { foundersTileFace } from "./LegalEntityEditor";
 import { typeInto } from "../../../test/interviewTestUtils";
+import { legalFormBeside, legalFormShort } from "./legal/shared";
 import { asLegalEntityValue, createLegalEntityExpense, createLegalEntityFounder, createLegalEntityRequirement, legalEntityOwnership, legalEntitySectionsEmpty } from "../../../framework/engine/answers/AnswerUtils";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
 import quillText from "../../../data/examples/quillfield-automation-llc.json?raw";
@@ -574,6 +575,25 @@ describe("LegalEntityEditor the country, the legal form and the activities (the 
         fireEvent.change(screen.getByRole("textbox", { name: "Code of the primary activity" }), { target: { value: "62.01" } });
         expect(saved!.organisation.activities).toEqual([{ code: "62.01", edition: "", name: "Web design" }]);
 
+    });
+
+});
+
+describe("a legal form's full name beside its short words (owner, 2026-12-23: \"set the full name of the Ltd next to it\")", () => {
+
+    it("names the words the short ones leave out, and nothing for a name with no brackets", () => {
+        expect(legalFormShort("Private Company Limited by Shares (Ltd)")).toBe("Ltd");
+        expect(legalFormBeside("Private Company Limited by Shares (Ltd)")).toBe("Private Company Limited by Shares");
+        expect(legalFormBeside("Private Limited Company (LLC / Ltd / GmbH)")).toBe("Private Limited Company");
+        expect(legalFormShort("Avoin yhtiö (general partnership)")).toBe("Avoin yhtiö");
+        expect(legalFormBeside("Avoin yhtiö (general partnership)")).toBe("general partnership");
+        expect(legalFormBeside("Sole Trader")).toBe("");
+        expect(legalFormBeside("Private Company (Pty) Ltd")).toBe("");
+    });
+
+    it("draws the line under the box beside the chosen form", () => {
+        render(<LegalEntityEditor value={asLegalEntityValue({ organisation: { country: "GB", legalForm: "Private Company Limited by Shares (Ltd)" } })} onChange={() => undefined} />);
+        expect(document.querySelector(".option-picker-beside")?.textContent).toBe("Private Company Limited by Shares");
     });
 
 });

@@ -45,6 +45,19 @@ export function legalFormShort(option: string): string {
     return abbreviation ? match[2] : match[1];
 }
 
+/**
+ * THE WORDS BESIDE A LEGAL FORM'S SHORT WORDS (OptionPicker's besideShort; owner, 2026-12-23: "set the full name of the Ltd next to it"): the words
+ * `legalFormShort` leaves out, shown on the line under the box while it shows the short ones: "Private Company Limited by Shares" beside "Ltd",
+ * "general partnership" beside "Avoin yhtiö". A name with nothing in brackets has none.
+ */
+export function legalFormBeside(option: string): string {
+    const match = /^(.*?)\s*\(([^()]+)\)$/.exec(option.trim());
+    if (!match) {
+        return "";
+    }
+    return legalFormShort(option) === match[2] ? match[1] : match[2];
+}
+
 export function savedOther(value: string): string {
     return value === OTHER_OPTION ? LEGAL_FORM_OTHER : value;
 }
