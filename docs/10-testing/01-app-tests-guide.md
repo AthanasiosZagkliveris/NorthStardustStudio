@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,933 tests in 290 files.**
+**2,944 tests in 291 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,284 | 114 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
+| [Business rules](#business-rules-every-test) | 1,294 | 115 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-114 files, 1,284 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+115 files, 1,294 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3183,7 +3183,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (14 files, 258 tests)
+### src/framework/engine/choices/ (15 files, 268 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3517,7 +3517,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - does not ask where they work, how they are paid or how they share while Planning (an empty stage too), and asks them from Launching
   - keeps a saved answer through a stage change back and forth
 - **the follow-ups of Where do your customers usually shop?** (2)
-  - asks Which marketplaces on a marketplace, Which shops in other shops, and neither online or in your own shop
+  - asks Which marketplaces on a marketplace; Which shops is each Offering's since 2026-12-24 (O40), so the Segment no longer asks it
   - keeps the marketplace written in under Other while Other is ticked, and reads it back as saved
 - **an Other's list (owner, 2026-11-16 14:24)** (1)
   - shows one empty row to type in, keeps the rows as typed, and reads an old text once by its commas
@@ -3543,6 +3543,23 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - M1: What makes your customers go shopping? no longer offers Seeing a friend or creator use it
 - **a rating's "i"** (1)
   - names its points as ratings, never as numbered steps
+
+#### ShopPlan.test.ts (10)
+
+- **the Segment's one shop option (Questions 12, Box 4, 7)** (1)
+  - offers In a shop for people and From a shop or supplier for businesses, and no longer asks which shops
+- **Which shops sell it? (Questions 16, O40)** (4)
+  - is asked only where the Segment buys in a shop, once the Type is chosen
+  - hides only what an earlier answer makes impossible, and keeps a saved tick
+  - orders by who buys, where they are, the role, where it is given and the activity codes
+  - starts from the Offering before it, and unticked to none it stays none
+- **what Which shops sell it? makes** (3)
+  - makes each shop its channel for that Offering, a stockist a wholesale account for a business Segment
+  - makes a wholesale account where the customers are shops that buy directly from you
+  - asks How do you take payments? only for an Offering your own shop sells, where the Segment buys only in shops
+- **the five scenarios of the plan (section 5) and Lumen & Loom** (2)
+  - gives each scenario its options and channels
+  - keeps Lumen & Loom's studio for both its Offerings
 
 #### StrategyChoices.test.ts (7)
 
@@ -4077,7 +4094,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 191 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 192 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (6 files, 44 tests)
 
@@ -4179,7 +4196,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 137 tests)
+### src/services/ (14 files, 138 tests)
 
 #### AppInstallService.test.ts (6)
 
@@ -4324,7 +4341,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never resurrects a removed document from a pending write
   - parses a saved Organisation once, and again only when the stored text changes
 
-#### olderAnswers.test.ts (27)
+#### olderAnswers.test.ts (28)
 
 - **an income tax rate saved in the Global Settings** (3)
   - **moving a Global Settings income tax rate into Page 4** (3)
@@ -4364,6 +4381,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **an Offering's What comes with it? saved before 2026-12-17** (2)
   - adds the ticks, None left out, as one line at the end of the Notes, and takes O17 off
   - runs once per Organisation
+- **the Segment's shops moved to each Offering's Which shops sell it? (Questions 16, O40; owner's go 2026-12-24 14:53 UTC+2)** (1)
+  - reads the two shop options as In a shop, starts each Offering without an answer from the own shop and the shops ticked, and takes 7b off the Segment
 - **How do you take payments? moved from the Segment to each Offering (Questions 16, O38; owner, 2026-12-23 23:22 UTC+2)** (2)
   - starts each Offering without one from the Segment's ticks, Invoice read as Invoice or purchase order and Bank transfer, and takes it off the Segment
   - runs once per Organisation

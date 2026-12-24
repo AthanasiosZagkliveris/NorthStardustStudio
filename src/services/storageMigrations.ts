@@ -663,6 +663,61 @@ export function movePaymentsToOfferings(organizationId: string): void {
 
     }
 
+/**
+ * WHOSE SHOP SELLS EACH OFFERING (owner's go 2026-12-24 14:53 UTC+2, "Ok, build it"; Questions 16, O40): the Segment's Your own shop or studio and Other shops or
+ * sellers become In a shop; its own shop and its Which shops or sellers do they buy from? (Box 4, 7b) ticks start each of its Offerings' O40 where the Offering has
+ * none (the card shows only those its answers allow), and 7b leaves the Segment.
+ */
+export function shopsMovedToOfferings(segment: Loose): Loose {
+    const answers = looseOf(segment.questions);
+    const setting = answers ? idsOf(answers.setting) : [];
+    if (!answers || !(setting.includes("own") || setting.includes("shops") || "shops" in answers)) {
+        return segment;
+    }
+    const shops = [...(setting.includes("own") ? ["own"] : []), ...(setting.includes("shops") ? idsOf(answers.shops).filter(id => id !== "own") : [])];
+    const rest: Loose = Object.fromEntries(Object.entries(answers).filter(([key]) => key !== "shops"));
+    if ("setting" in answers) {
+        rest.setting = [...new Set(setting.map(id => id === "own" || id === "shops" ? "shop" : id))];
+    }
+    const offerings = Array.isArray(segment.offerings) ? segment.offerings.map(item => {
+        const offering = looseOf(item);
+        const questions = offering ? looseOf(offering.questions) ?? {} : null;
+        return !offering || !questions || "o40" in questions || shops.length === 0 ? item : { ...offering, questions: { ...questions, o40: shops.slice(0, 3) } };
+    }) : segment.offerings;
+    return { ...segment, questions: rest, ...(Array.isArray(segment.offerings) ? { offerings } : {}) };
+}
+
+/** Once per Organisation: every Segment's shops move to its Offerings (shopsMovedToOfferings). */
+export function moveShopsToOfferings(organizationId: string): void {
+
+        const document = OrganizationService.loadDocument(organizationId);
+
+        if (!document || document.shopsMovedToOfferings) {
+            return;
+        }
+
+        const stored = looseOf(document.systems[String(BUSINESS_SYSTEM_NUMBER)]);
+
+        if (stored && Array.isArray(stored.responses)) {
+            stored.responses = stored.responses.map(entry => {
+                const response = looseOf(entry);
+                const value = response && response.sectionNumber === 1 ? looseOf(response.value) : null;
+                if (!response || !value || !Array.isArray(value.segments)) {
+                    return entry;
+                }
+                return { ...response, value: { ...value, segments: value.segments.map(item => {
+                    const segment = looseOf(item);
+                    return segment ? shopsMovedToOfferings(segment) : item;
+                }) } };
+            });
+        }
+
+        document.shopsMovedToOfferings = true;
+
+        OrganizationService.saveDocument(document);
+
+    }
+
 /** One Segment's relationships with the types its Offerings' O7 made added, where not there already nor removed by the founder. */
 function withMovedTypes(entry: Loose, types: Record<string, string[]>): Loose {
     if (!Array.isArray(entry.offerings)) {

@@ -103,7 +103,7 @@ describe("the Offering's boxes (the Offering cards plan, 2026-12-22)", () => {
             function: ["o31", "o32", "o36", "o37", "o33", "o34"],
             benefit: ["o8", "o4"],
             scope: ["o25", "o25m", "o26", "o26m", "o26a", "o27", "o35"],
-            delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o39", "o38", "o30"]
+            delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o40", "o39", "o38", "o30"]
         });
         // (THE ORDER PLAN, O1 TO O3 (2026-12-24): the card's questions in the boxes' order, so every question comes after each answer it reads.)
         const boxOf = (id: string) => ["function", "scope", "benefit", "delivery"].findIndex(box => OFFERING_BOX_QUESTIONS[box].includes(id as never));

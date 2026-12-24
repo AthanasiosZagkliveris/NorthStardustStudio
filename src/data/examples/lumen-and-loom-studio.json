@@ -555,7 +555,7 @@
                   ],
                   "setting": [
                     "marketplace",
-                    "own",
+                    "shop",
                     "markets"
                   ],
                   "tam": [
@@ -1198,6 +1198,9 @@
                       "o20": [
                         "postal"
                       ],
+                      "o40": [
+                        "own"
+                      ],
                       "o38": [
                         "card",
                         "wallet"
@@ -1250,6 +1253,9 @@
                       ],
                       "o29w": [
                         "yours"
+                      ],
+                      "o40": [
+                        "own"
                       ],
                       "o39": [
                         "classbento",

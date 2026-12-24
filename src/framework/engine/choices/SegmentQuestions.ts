@@ -513,8 +513,10 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         id: "setting", name: "Where they buy", box: "purchasing", group: "Buying", label: "Where do your customers buy?", many: true, max: 3,
         options: [
             { id: "online", label: "Online" },
-            { id: "own", label: "Your own shop or studio" },
-            { id: "shops", label: "Other shops or sellers" },
+            // (ONE SHOP OPTION (owner's go 2026-12-24 14:53 UTC+2, "Ok, build it"; his question 14:21: "The segment is to define it, the app user probably does not
+            // have yet a studio"): it says how the customers like to buy; whose shop sells each Offering is the Offering's O40. A business Segment reads "From a
+            // shop or supplier". Your own shop or studio and Other shops or sellers, saved before, read as it: asSegmentAnswers.)
+            { id: "shop", label: "In a shop" },
             { id: "markets", label: "Markets, fairs & events" },
             { id: "marketplace", label: "On a marketplace or app store" },
             { id: "direct", label: "Directly from you (by phone, message, email or in person)" }
@@ -537,17 +539,8 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         other: true,
         info: ["The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees.", "Tick Other to write another.", "Choose up to two. A name written under Other counts as one."]
     },
-    {
-        id: "shops", name: "Shops and sellers", box: "purchasing", group: "Buying", label: "Which shops or sellers do they buy from?", many: true, max: 2,
-        options: [
-            // ("Your own shop or studio" moved to where they buy (I2, 2026-12-19); a saved one reads there: asSegmentAnswers.)
-            { id: "stockists", label: "Shops that stock your products" },
-            { id: "concession", label: "A space inside another shop" },
-            { id: "distributors", label: "Distributors or wholesalers" },
-            { id: "resellers", label: "Resellers, online or in shops" }
-        ],
-        info: ["The shops where they buy what you sell: each becomes a channel on Foundation & Engagement.", "A space inside another shop is a concession or shop-in-shop.", "Choose up to two."]
-    },
+    // (WHICH SHOPS OR SELLERS DO THEY BUY FROM? (Box 4, 7b) moved to each Offering as O40, Which shops sell it? (owner's go 2026-12-24 14:53 UTC+2): a saved
+    // answer starts the Segment's Offerings once, storageMigrations.moveShopsToOfferings.)
     // (HOW YOU TAKE PAYMENTS, Box 4, 8, moved to each Offering (O38; owner's pick 2026-12-23 23:22 UTC+2, "Move it to the Offering"): it sits beside How do they
     // pay? and is asked only where you take the money yourself; a saved answer moved to the Segment's Offerings, storageMigrations.movePaymentsToOfferings.)
     // (WHICH PAYMENT SERVICES, Box 4, 8a, removed (owner, 2026-12-14 09:55 UTC+2: "this question should not exist anymore"): a service's fees are an expense card on
@@ -748,11 +741,11 @@ export function segmentHeldBack(question: SegmentQuestion, answers: SegmentAnswe
     return SEGMENT_HELD_WHILE_PLANNING.includes(question.id) && onlyPlanning(context.stage) && segmentQuestionAsked(question, answers, { ...context, stage: "launch" });
 }
 
-/** WHERE THEY PAY YOU YOURSELF (I2, 2026-12-19): online, in your own shop or studio, at markets and fairs, or directly from you; or nothing said yet. A
- *  marketplace or another shop takes the payment itself. */
+/** WHERE THEY PAY YOU YOURSELF (I2, 2026-12-19): online, at markets and fairs, or directly from you; or nothing said yet. A marketplace takes the payment
+ *  itself; in a shop, each Offering's O40 says whose shop it is, and your own shop takes it (takesPayment, OfferingQuestions.ts; 2026-12-24). */
 export function sellsDirectly(answers: SegmentAnswers): boolean {
     const setting = answers.setting ?? [];
-    return setting.length === 0 || setting.some(id => id === "online" || id === "own" || id === "markets" || id === "direct");
+    return setting.length === 0 || setting.some(id => id === "online" || id === "markets" || id === "direct");
 }
 
 /**
@@ -805,8 +798,6 @@ export function segmentQuestionAsked(question: SegmentQuestion, answers: Segment
             return has(answers, "setting", "marketplace");
         case "advertising":
             return has(answers, "discover", "adverts");
-        case "shops":
-            return has(answers, "setting", "shops");
         case "u-age": case "u-outcome":
             return context.endsUser;
         case "u-comfort":
@@ -926,8 +917,9 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
         case "setting": {
             // (K1b: "On a marketplace" names the first marketplaces kept, with "or app store" where one is; not offered where none fits.)
             const label = marketplaceSettingLabel(segmentMarketplaces(answers, context).map(item => item.entry));
-            return question.options.flatMap(option => option.id !== "marketplace" ? [option]
-                : label ? [{ ...option, label }] : keep(option, false) ? [option] : []);
+            // (The shop option: "From a shop or supplier" for a business Segment, whose customers buy through trade suppliers too; owner, 2026-12-24.)
+            return question.options.flatMap(option => option.id === "shop" && context.frame === "business" ? [{ ...option, label: "From a shop or supplier" }]
+                : option.id !== "marketplace" ? [option] : label ? [{ ...option, label }] : keep(option, false) ? [option] : []);
         }
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)
@@ -943,7 +935,7 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
                 contact: !reach || online, faq: !reach || online,
                 marketplace: !reach || has(answers, "setting", "marketplace"),
                 video: !reach || reach.video || context.frame === "business",
-                inperson: !reach || reach.inperson || has(answers, "setting", "own") || has(answers, "setting", "markets")
+                inperson: !reach || reach.inperson || has(answers, "setting", "shop") || has(answers, "setting", "markets")
             };
             // (EACH PLACE ITS OWN TICK (owner's plan, 2026-12-17: "Messages on [each named social platform] · [each named community] · Marketplace messages on
             // [each marketplace]"): where the places are named, the generic tick gives way to one a place; a tick saved on a place no longer named stays shown.)
@@ -1245,6 +1237,10 @@ export function asSegmentAnswers(source: unknown): SegmentAnswers {
         if (Array.isArray(migrated.setting) && !(migrated.setting as unknown[]).includes("own")) {
             migrated.setting = [...(migrated.setting as unknown[]), "own"];
         }
+    }
+    // ONE SHOP OPTION (owner's go 2026-12-24 14:53 UTC+2): Your own shop or studio and Other shops or sellers read as In a shop, in the place of the first.
+    if (Array.isArray(migrated.setting) && (migrated.setting as unknown[]).some(id => id === "own" || id === "shops")) {
+        migrated.setting = [...new Set((migrated.setting as unknown[]).map(id => id === "own" || id === "shops" ? "shop" : id))];
     }
 
     // OPTIONS MERGED (owner, 2026-11-17): the education levels, and the ways of sharing, saved before.

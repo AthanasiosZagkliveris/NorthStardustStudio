@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { OrganizationService } from "./OrganizationService";
-import { purposeChoicesMoved, comesWithMovedToNotes, followSegmentStarts, markIdentitySegments, moveComesWithToNotes, moveGlobalIncomeTax, movePaymentsToOfferings, paymentsMovedToOfferings, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
+import { purposeChoicesMoved, comesWithMovedToNotes, followSegmentStarts, markIdentitySegments, moveComesWithToNotes, moveGlobalIncomeTax, movePaymentsToOfferings, paymentsMovedToOfferings, shopsMovedToOfferings, moveSupportToSegments, supportMovedToSegment, swapFinancialPages } from "./storageMigrations";
 import { StorageService } from "./StorageService";
 import { InterviewSession } from "../framework/interview";
 import { frameworkRegistry } from "../framework/engine/FrameworkRegistry";
@@ -452,6 +452,22 @@ describe("an Offering's What comes with it? saved before 2026-12-17", () => {
         const offerings = (saved.systems["3"] as { responses: { value: { segments: { offerings: { questions: Record<string, string[]> }[] }[] } }[] }).responses[0].value.segments[0].offerings;
         expect(offerings.some(offering => "o17" in offering.questions)).toBe(false);
         expect(saved.comesWithMovedToNotes).toBe(true);
+    });
+});
+
+describe("the Segment's shops moved to each Offering's Which shops sell it? (Questions 16, O40; owner's go 2026-12-24 14:53 UTC+2)", () => {
+
+    it("reads the two shop options as In a shop, starts each Offering without an answer from the own shop and the shops ticked, and takes 7b off the Segment", () => {
+        const segment = {
+            id: "s", name: "Makers", questions: { setting: ["online", "own", "shops"], shops: ["stockists", "concession"] },
+            offerings: [{ id: "a", name: "Throws", questions: { o27: ["before"] } }, { id: "b", name: "Kits", questions: { o40: ["resellers"] } }, { id: "c", name: "Cushions" }]
+        };
+        const moved = shopsMovedToOfferings(segment) as { questions: Record<string, string[]>; offerings: { questions?: Record<string, string[]> }[] };
+        expect(moved.questions).toEqual({ setting: ["online", "shop"] });
+        expect(moved.offerings.map(offering => offering.questions?.o40)).toEqual([["own", "stockists", "concession"], ["resellers"], ["own", "stockists", "concession"]]);
+        // (Other shops ticked without naming them: the Segment's option alone; your own shop alone.)
+        expect((shopsMovedToOfferings({ id: "t", questions: { setting: ["own"] }, offerings: [{ id: "x", questions: {} }] }) as { offerings: { questions: Record<string, string[]> }[] }).offerings[0].questions.o40).toEqual(["own"]);
+        expect(shopsMovedToOfferings({ id: "u", questions: { setting: ["online"] }, offerings: [] })).toEqual({ id: "u", questions: { setting: ["online"] }, offerings: [] });
     });
 });
 
