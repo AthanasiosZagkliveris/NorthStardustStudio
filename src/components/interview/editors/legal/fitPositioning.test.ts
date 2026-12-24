@@ -11,21 +11,23 @@ describe("the Positioning answers follow the business stage", () => {
         expect(fitPositioningToStage(fits, "launch")).toBe(fits);
     });
 
-    it("sends a question with more answers than the stage allows back to its default (empty)", () => {
+    // (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2: a stage change keeps an answer over the new limit, and the Review lists it. Until then it went
+    // back to empty.)
+    it("keeps a question with more answers than the stage allows, as it was", () => {
         // Managing allowed two scales and two outcomes; launching allows one scale and two outcomes.
         const fitted = fitPositioningToStage(organisation({ customerType: ["b2b"], audience: ["smb", "mid"], outcome: ["cost", "premium"] }), "launch");
-        expect(fitted.audience).toEqual([]);
+        expect(fitted.audience).toEqual(["smb", "mid"]);
         expect(fitted.outcome).toEqual(["cost", "premium"]);
-        // Planning allows one outcome too.
-        expect(fitPositioningToStage(organisation({ customerType: ["b2b"], outcome: ["cost", "premium"] }), "plan").outcome).toEqual([]);
-        // Two relationships go back while launching.
-        expect(fitPositioningToStage(organisation({ customerType: ["b2b", "b2c"] }), "launch").customerType).toEqual([]);
+        // Planning allows one outcome: two stay.
+        expect(fitPositioningToStage(organisation({ customerType: ["b2b"], outcome: ["cost", "premium"] }), "plan").outcome).toEqual(["cost", "premium"]);
+        // Two relationships stay while launching.
+        expect(fitPositioningToStage(organisation({ customerType: ["b2b", "b2c"] }), "launch").customerType).toEqual(["b2b", "b2c"]);
     });
 
-    it("holds the purpose to the same limit as the outcome", () => {
+    it("keeps the purpose over the limit, like the outcome", () => {
         const held = organisation({ customerType: ["b2c"], purpose: ["learning", "gifting"] });
         expect(fitPositioningToStage(held, "launch")).toBe(held);
-        expect(fitPositioningToStage(held, "plan").purpose).toEqual([]);
+        expect(fitPositioningToStage(held, "plan").purpose).toEqual(["learning", "gifting"]);
     });
 
     it("leaves a growing business free", () => {
@@ -43,9 +45,9 @@ describe("fitPositioningToStage: the buyer's category and the End User", () => {
         expect(fitPositioningToStage(held, "manage")).toBe(held);
     });
 
-    it("empties a group with more answers than the stage allows, and the others stay", () => {
+    it("keeps a group with more answers than the stage allows, and the others", () => {
         const held = { ...base, endUser: ["rel:parent", "rel:family", "age:minor"] };
-        expect(fitPositioningToStage(held, "launch").endUser).toEqual(["age:minor"]);
+        expect(fitPositioningToStage(held, "launch").endUser).toEqual(["rel:parent", "rel:family", "age:minor"]);
     });
 
     it("keeps the End User for a Dual-Intent buyer too, and drops it for a Direct Buyer", () => {
@@ -70,10 +72,10 @@ describe("fitPositioningToStage: the buyer's category and the End User", () => {
         expect(fitPositioningToStage({ ...base, buyerCategory: ["b2c:dual"], endUser: ["rel:friend", "rel:partner"] }, "grow").endUser).toEqual(["rel:partner"]);
     });
 
-    it("keeps the user's outcome only while a buyer is a Proxy or Dual-Intent Buyer, to the stage's limit", () => {
+    it("keeps the user's outcome only while a buyer is a Proxy or Dual-Intent Buyer, over the stage's limit too", () => {
         expect(fitPositioningToStage({ ...base, outcomeUser: ["safety"] }, "grow").outcomeUser).toEqual(["safety"]);
         expect(fitPositioningToStage({ ...base, buyerCategory: ["b2c:direct"], outcomeUser: ["safety"] }, "grow").outcomeUser).toEqual([]);
-        expect(fitPositioningToStage({ ...base, outcomeUser: ["safety", "enjoy", "comfort"] }, "manage").outcomeUser).toEqual([]);
+        expect(fitPositioningToStage({ ...base, outcomeUser: ["safety", "enjoy", "comfort"] }, "manage").outcomeUser).toEqual(["safety", "enjoy", "comfort"]);
     });
 
     it("gives a parent or legal guardian a minor or a young adult as the user: an adult or a senior goes", () => {

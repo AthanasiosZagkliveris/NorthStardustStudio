@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,991 tests in 295 files.**
+**2,993 tests in 295 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,341 | 119 |
+| [Business rules](#business-rules-every-test) | 1,343 | 119 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1210,17 +1210,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **the Positioning answers follow the business stage** (4)
   - keeps answers that fit the stage, and returns the same object
-  - sends a question with more answers than the stage allows back to its default (empty)
-  - holds the purpose to the same limit as the outcome
+  - keeps a question with more answers than the stage allows, as it was
+  - keeps the purpose over the limit, like the outcome
   - leaves a growing business free
 - **fitPositioningToStage: the buyer's category and the End User** (9)
   - keeps the End User's answers that fit the stage
-  - empties a group with more answers than the stage allows, and the others stay
+  - keeps a group with more answers than the stage allows, and the others
   - keeps the End User for a Dual-Intent buyer too, and drops it for a Direct Buyer
   - asks the user's life stage of a consumer buyer only, and the business relationships of a business buyer
   - drops the buyer's category of a relationship that is no longer chosen, and the End User with it
   - takes a relationship that cannot be the category away: a partner is not a Proxy Buyer's
-  - keeps the user's outcome only while a buyer is a Proxy or Dual-Intent Buyer, to the stage's limit
+  - keeps the user's outcome only while a buyer is a Proxy or Dual-Intent Buyer, over the stage's limit too
   - gives a parent or legal guardian a minor or a young adult as the user: an adult or a senior goes
   - takes the Commercial & Professional away from a Student or Young Adult buyer
 
@@ -2056,9 +2056,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-119 files, 1,341 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+119 files, 1,343 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (47 files, 538 tests)
+### src/framework/engine/ (47 files, 540 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2823,14 +2823,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - DV5's Constraints text is still read as what can hold up delivery
   - a stray key on a revenue stream (never saved as RV2) is ignored
 
-#### ReviewItems.test.ts (21)
+#### ReviewItems.test.ts (23)
 
-- **the Review page's items** (17)
+- **the Review page's items** (19)
   - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
   - a saved marketplace the rules no longer offer is one second look (K1, 2026-12-23)
   - a saved answer over its limit stays and is one second look, a name written under Other counting as one (I10, 2026-12-19)
+  - a Positioning answer over the stage's limit stays and is one second look, at Positioning
+  - keeping in touch takes three ticks, and a fourth is one second look; Differentiation takes the stage's limit
   - a System not started is one item, with the way to it
   - a card with information missing is one item, naming the card and what it lacks
   - an empty Mission is said where it is drawn, Purpose, and keeps its saved key in Definition (Questions 9)

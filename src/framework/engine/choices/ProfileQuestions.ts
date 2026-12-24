@@ -315,8 +315,8 @@ export function profileOutcomeLimit(context: Pick<SegmentContext, "stage">): num
 }
 
 /**
- * The end user's own answers settled: an age within the end-user stage, an option offered, the outcome within the stage's limit (over it, back to empty, as on Positioning; a
- * cleared outcome stays cleared, an empty list saved). Nothing is kept where the Segment has no end user.
+ * The end user's own answers settled: an age within the end-user stage, an option offered, the outcome as saved (over the stage's limit it stays and the Review lists it, as
+ * on Positioning; a cleared outcome stays cleared, an empty list saved). Nothing is kept where the Segment has no end user.
  */
 export function profileUserSettle(saved: SegmentAnswers, segment: SegmentAnswers, context: SegmentContext): SegmentAnswers {
     const settled: SegmentAnswers = {};
@@ -334,11 +334,6 @@ export function profileUserSettle(saved: SegmentAnswers, segment: SegmentAnswers
             continue;
         }
         const offered = chosen.filter(id => question.options.some(option => option.id === id));
-        if (question.id === "outcome") {
-            const limit = profileOutcomeLimit(context);
-            settled[question.id] = limit !== null && offered.length > limit ? [] : offered;
-            continue;
-        }
         settled[question.id] = question.many ? offered : offered.slice(0, 1);
     }
     return settled;

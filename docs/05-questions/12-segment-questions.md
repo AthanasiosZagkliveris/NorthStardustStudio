@@ -389,7 +389,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
 
 ### 5. What makes your customers go shopping?
 
-- **Control:** ticks, up to 2.
+- **Control:** ticks, up to 2. *Why two* '+PA+': two of the three reasons (a need, sales and seasons, boredom) say which matters; ticking all three says nothing about these customers.
 - **Asked when:** The buyer is people.
 - **Options:**
   - Boredom or entertainment (browsing feeds, window shopping)
@@ -633,7 +633,7 @@ Both.
 
 ### 3. What is changing most for your customers?
 
-- **Control:** ticks, up to 2.
+- **Control:** ticks, up to 2. *Why two* '+PA+': the main changes only; the Competitor's K9 rates how each change affects every competitor anyway, so a longer list adds rows, not insight.
 - **Asked when:** Always.
 - **Options:**
   - Technology
@@ -826,7 +826,7 @@ Asked when the Segment's own buyer relationship has a Proxy or Dual-Intent buyer
 
 *Moved on to each Profile's end-user part (Questions 13, 2.1, E4; owner, 2026-11-08: "If the buyer is proxy, the profile should contain questions for both buyer and end user."): the outcome is what one typical end user gets, so it stands with the end user's goals. It is no longer shown on the Segment, nor printed with its answers; the saved key `u-outcome` stays readable and settled (its stage limit holds), and it is the starting value of each Profile's E4 until the Profile saves its own (the saved value in the Profile wins, even cleared). Its code here, End user, 9, is retired (Questions 6). What follows is the question as it was asked here.*
 
-- **Control:** a radio while the stage allows one choice, else ticks that lock at the limit with "2 max" beside the label, as on Positioning: Planning 1, Launching 2, Managing 2, Growing free (`choiceLimit`, the outcome's limit). A saved answer over the stage's limit goes back to empty.
+- **Control:** a radio while the stage allows one choice, else ticks that lock at the limit with "2 max" beside the label, as on Positioning: Planning 1, Launching 2, Managing 2, Growing free (`choiceLimit`, the outcome's limit). A saved answer over the stage's limit stays and the Review lists it (`limitItems`) (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2).
 - **Asked when:** no longer asked here (2026-11-08): the Profile's E4 asks it where the Segment has an end user. (Positioning's question 10 until 2026-11-08, owner, "Move all three".)
 - **Options:** as built on Positioning: Enjoyment & fun; Comfort & ease; Safety & care; Learning & growth; Looks & belonging; Practical use. Ordered as before by Positioning's purposes, then the buyer's and the end user's life stages (`userOutcomeOptionsFor`).
 - **Starts:** Positioning's answer saved before 2026-11-08 (`organisation.outcomeUser`), within the stage's limit, until the Segment saves its own; a value saved here wins, even cleared (saved as an empty list).

@@ -122,7 +122,7 @@ The audience scale is **the app user's audience** (the customers of the business
 | Chooses or removes a relationship | The audience question and the buyer's category of the other relationship are removed; the End User answers of a relationship no longer chosen go |
 | Chooses a buyer's category | The End User questions appear for Proxy and Dual-Intent and go for Direct; a relationship that cannot be the new category goes with the change; the user's outcome goes where no buyer is Proxy or Dual-Intent any more |
 | Chooses a relationship or a life stage | The lists of the other questions are re-shaped as above, and answers no longer allowed go (`fitPositioningToStage`) |
-| The stage changes | Each question is checked against the new stage: an answer with more choices than the stage allows, or an option it locks, returns to empty, **without a notice**; the "i" of the Opening Date and the "i" of each choice question say that an answer over the limit goes back to empty when the stage changes; a question that still fits keeps its answers |
+| The stage changes | Each question is checked against the new stage: an option it locks returns to empty; an answer with more choices than the stage allows stays and the Review lists it: "[Positioning]: “[question]” has N, more than M: keep the main one(s)." (`positioningLimitItems`, `ReviewItems.ts`) (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2); the "i" of the Opening Date says that an answer over the new limit stays and the Review lists it; a question that still fits keeps its answers |
 
 ## 6. The Mission tile
 
