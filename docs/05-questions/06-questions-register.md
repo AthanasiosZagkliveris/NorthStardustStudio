@@ -584,7 +584,7 @@ None.
     - Write the names of the groups in the note.
     - Choose up to two. A name written under Other counts as one.
 - **C4. Which events does this person attend?**
-  - Options: Market / Pop-up; Trade Fair / Exhibition; Workshop / Class; Talk / Conference; Other (written in).
+  - Options: Market / Pop-up; Trade Fair / Exhibition; Workshop / Class; Event / Talk; Other (written in).
   - "i":
     - The kinds of events a typical person of the Segment goes to.
     - Write the names of the events in the note.
@@ -842,7 +842,7 @@ None.
 | 6 | K5 | `k5` | How do they reach customers? | TickField per channel, then OptionPicker per sub-channel | – | Direct competitor, Indirect competitor | – | built | Questions 14, K5 |
 
 - **K5. How do they reach customers?**
-  - Options: Social Media (Instagram; Facebook; LinkedIn; YouTube; TikTok; Pinterest; X (Twitter)); Community (Facebook Group; Discord; Reddit; Slack; Meetup); Website (Main Website; Online Store; Landing Page; Booking / Registration Page; Contact Page; Live Chat; Help Centre / FAQ); Marketplace (Etsy; Folksy; Not On The High Street; Amazon; eBay; Trade Me; TikTok Shop; Faire; Bandcamp; CGTrader; Envato; Creative Market; Amazon KDP; Apple Books; Kobo; Leanpub; Steam; itch.io; Apple App Store; Google Play; Gumroad; MyTutor; Preply; ClassBento; Eventbrite; Airbnb Services & Experiences; Udemy; Tes; Teachers Pay Teachers; Fiverr; Upwork; PeoplePerHour; Freelancer.com; Airtasker; TaskRabbit; Treatwell; Fresha; Mad Paws; Rover; Pawshake; Substack); In Person (Market / Pop-up; Trade Fair / Exhibition; Workshop / Class; Talk / Conference); Email (Direct Email; Newsletter; Email Campaign; Automated Email); Phone & Messaging (Phone Call; Text / SMS; WhatsApp; Viber; Telegram); Online / Live (Zoom; Google Meet; Microsoft Teams; Live Stream); Retail & Wholesale (Retail Stockist; Distributor; Wholesale Account; Reseller; Concession / Shop-in-shop); Referral & Affiliates (Referral Partner; Affiliate; Influencer / Ambassador; Customer Referral); Advertising (Newspaper / Magazine; Radio; TV; Billboard / Outdoor); Print & Mail (Flyers / Posters; Direct Mail; Catalogue / Brochure); Samples & Trials (Free Sample; Free Trial; Demo; Taster Session / Free Class).
+  - Options: Social Media (Instagram; Facebook; LinkedIn; YouTube; TikTok; Pinterest; X (Twitter)); Community (Facebook Group; Discord; Reddit; Slack; Meetup); Website (Main Website; Online Store; Landing Page; Booking / Registration Page; Contact Page; Live Chat; Help Centre / FAQ); Marketplace (Etsy; Folksy; Not On The High Street; Amazon; eBay; Trade Me; TikTok Shop; Faire; Bandcamp; CGTrader; Envato; Creative Market; Amazon KDP; Apple Books; Kobo; Leanpub; Steam; itch.io; Apple App Store; Google Play; Gumroad; MyTutor; Preply; ClassBento; Eventbrite; Airbnb Services & Experiences; Udemy; Tes; Teachers Pay Teachers; Fiverr; Upwork; PeoplePerHour; Freelancer.com; Airtasker; TaskRabbit; Treatwell; Fresha; Mad Paws; Rover; Pawshake; Substack); In Person (Market / Pop-up; Trade Fair / Exhibition; Workshop / Class; Event / Talk); Email (Direct Email; Newsletter; Email Campaign; Automated Email); Phone & Messaging (Phone Call; Text / SMS; WhatsApp; Viber; Telegram); Online / Live (Zoom; Google Meet; Microsoft Teams; Live Stream); Retail & Wholesale (Retail Stockist; Distributor; Wholesale Account; Reseller; Concession / Shop-in-shop); Referral & Affiliates (Referral Partner; Affiliate; Influencer / Ambassador; Customer Referral); Advertising (Newspaper / Magazine; Radio; TV; Billboard / Outdoor); Print & Mail (Flyers / Posters; Direct Mail; Catalogue / Brochure); Samples & Trials (Free Sample; Free Trial; Demo; Taster Session / Free Class).
   - "i":
     - Tick each channel they use to find customers, then which ones. The lists are your Profiles', so the openings below show the channels they leave free.
     - Write their account and shop names in the note. The list holds the channels that reach new customers.
@@ -1082,7 +1082,7 @@ No questions: the tile shows a draft sentence and the open items, read from the 
   - "i":
     - A pickup point or locker: the carrier leaves it there for them.
 - **O20. How is it sent?**
-  - Options: Courier; Postal service; Your own local delivery; Other.
+  - Options: Courier; Postal Service; Your own local delivery; Other.
   - "i":
     - The way each order travels to them: each becomes a delivery channel on Foundation & Engagement.
     - Tick Other to write another.
@@ -1099,12 +1099,12 @@ No questions: the tile shows a draft sentence and the open items, read from the 
   - "i":
     - At their home or site: you travel to them. Your activity code puts one first.
 - **O22. Which tool do you meet them on?**
-  - Options: Zoom; Google Meet; Microsoft Teams; Live stream; Other.
+  - Options: Zoom; Google Meet; Microsoft Teams; Live Stream; Other.
   - "i":
     - The tool each live session runs on: each becomes a channel on Foundation & Engagement.
     - Tick Other to write another.
 - **O21. How do you send the files?**
-  - Options: Email attachment; WeTransfer; Google Drive; Dropbox; OneDrive; Client portal; Other.
+  - Options: Email Attachment; WeTransfer; Google Drive; Dropbox; OneDrive; Client Portal; Other.
   - "i":
     - The way they receive the files: each becomes a delivery channel on Foundation & Engagement.
     - Tick Other to write another.

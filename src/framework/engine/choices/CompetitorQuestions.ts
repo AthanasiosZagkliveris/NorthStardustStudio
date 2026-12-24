@@ -167,7 +167,16 @@ export const COMPETITOR_CHANNEL_OPTIONS: readonly SegmentOption[] = K5_IDS.map(i
 });
 
 /**
- * K5'S OPTIONS FOR A SEGMENT (owner, 2026-11-17): the channel groups the Segment's own answers use first, headed "Your customers' channels", then the others,
+ * The channel groups of a Segment, by id, for K5's first group: those of the channels its answers make (journeySuggestions), as its Channels & Journey cards
+ * hold them. A faded suggestion (offered, never made) is no channel of the founder's (owner, 2026-12-24, "At competitor's - yours does not match").
+ */
+export function segmentChannelCategoryIds(suggestions: readonly { category: string; offered?: boolean }[]): string[] {
+    return [...new Set(suggestions.filter(suggestion => !suggestion.offered).map(suggestion => BUSINESS_CHANNEL_CATEGORIES.find(category => category.label === suggestion.category)?.id ?? ""))].filter(Boolean);
+}
+
+/**
+ * K5'S OPTIONS FOR A SEGMENT (owner, 2026-11-17): the channel groups the Segment's own answers use first, headed "Your customers' channels" (only the channels
+ * its answers make, as its Channels & Journey cards: owner, 2026-12-24, heading kept), then the others,
  * headed "Others"; with none known, the list as it stands.
  */
 export function competitorChannelOptions(segmentCategoryIds: readonly string[]): SegmentOption[] {
@@ -210,7 +219,7 @@ const SUBCHANNEL_PROFILE: Readonly<Record<string, string>> = { "social-media": "
 
 /** K10's words for a sub-channel the customers use and the competitor does not. */
 const reachWords = (channel: string, sub: SegmentOption): string => channel === "in-person"
-    ? "Meet customers at " + ({ market: "markets and pop-ups", fair: "trade fairs and exhibitions", workshop: "workshops and classes", talk: "talks and conferences" } as Record<string, string>)[sub.id]
+    ? "Meet customers at " + ({ market: "markets and pop-ups", fair: "trade fairs and exhibitions", workshop: "workshops and classes", talk: "events and talks" } as Record<string, string>)[sub.id]
     : sub.id === "facebook-group" ? "Reach customers in Facebook groups" : "Reach customers on " + sub.label;
 
 /** K7's rows: the Journey Stages of page 2. */

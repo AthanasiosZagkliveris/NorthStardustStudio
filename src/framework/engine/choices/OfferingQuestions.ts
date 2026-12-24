@@ -209,16 +209,16 @@ const TO_WHERE: readonly SegmentOption[] = [o("address", "Their address"), o("lo
 /* HOW IT IS SENT, NAMED (owner, 2026-11-15 16:08 and 16:26): each tick a delivery subchannel on Customer Engagement (JourneySuggestions.ts), each list ending in
    Other, written in. */
 const SEND: readonly SegmentOption[] = [
-    o("courier", "Courier"), o("postal", "Postal service"), o("local", "Your own local delivery"),
+    o("courier", "Courier"), o("postal", "Postal Service"), o("local", "Your own local delivery"),
     // (A pallet or freight service for a business Segment only: larger orders to their premises, section 5.5.)
     o("freight", "A pallet or freight service"), o("other", "Other")
 ];
 const FILES: readonly SegmentOption[] = [
     // (Owner, 2026-11-16 16:31: each file service by name, each its own File Delivery channel; a saved "A download link" shows until unticked, OFFERING_RETIRED.)
-    o("attachment", "Email attachment"), o("wetransfer", "WeTransfer"), o("googledrive", "Google Drive"), o("dropbox", "Dropbox"), o("onedrive", "OneDrive"), o("portal", "Client portal"),
+    o("attachment", "Email Attachment"), o("wetransfer", "WeTransfer"), o("googledrive", "Google Drive"), o("dropbox", "Dropbox"), o("onedrive", "OneDrive"), o("portal", "Client Portal"),
     o("other", "Other")
 ];
-const MEET: readonly SegmentOption[] = [o("zoom", "Zoom"), o("meet", "Google Meet"), o("teams", "Microsoft Teams"), o("stream", "Live stream"), o("other", "Other")];
+const MEET: readonly SegmentOption[] = [o("zoom", "Zoom"), o("meet", "Google Meet"), o("teams", "Microsoft Teams"), o("stream", "Live Stream"), o("other", "Other")];
 const PICKUP: readonly SegmentOption[] = [o("shop", "Your shop, studio or workshop"), o("stall", "Your market stall or event")];
 const DOWNLOAD: readonly SegmentOption[] = [o("website", "Your website"), o("marketplace", "A marketplace or shop platform"), o("appstore", "An app store")];
 const WHERE: readonly SegmentOption[] = [o("yours", "At your place"), o("theirs", "At their home or site")];

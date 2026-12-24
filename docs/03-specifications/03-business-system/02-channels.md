@@ -329,7 +329,7 @@ The categories are intentionally limited to cover the main ways small organisati
 | | | Profile, compare: Seeing or trying it in person, where they buy only at markets | Evaluation |
 | In Person | Workshop / Class | Profile, events: Workshop / Class | Discover, Evaluation |
 | | | Offering, "How do they get it?": In person at your place, for a class or a course | Delivery |
-| In Person | Event / Talk | Profile, events: Talk / Conference | Discover |
+| In Person | Event / Talk | Profile, events: Event / Talk | Discover |
 | In Person | Sales Visit | Segment, discover: Sales calls or tenders | Discover |
 | In Person | Customer Location | Offering, "How do they get it?": In person, "Where?": At their home or site | Delivery |
 | In Person | Pickup / Collection | Offering, "How do they get it?": They pick it up from you | Delivery |

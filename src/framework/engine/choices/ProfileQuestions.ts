@@ -160,7 +160,7 @@ const QUESTIONS: readonly ProfileQuestion[] = [
         id: "c4", box: "hubs", label: "Which events does {s} attend?", many: true, max: 2,
         // (Named as the In Person channels a founder adds for them, so a Profile's events, a Competitor's and the founder's own channels read alike: owner,
         // 2026-12-13, "Values, and texts should be the same".)
-        options: [{ id: "market", label: "Market / Pop-up" }, { id: "fair", label: "Trade Fair / Exhibition" }, { id: "workshop", label: "Workshop / Class" }, { id: "talk", label: "Talk / Conference" }, OTHER], other: true,
+        options: [{ id: "market", label: "Market / Pop-up" }, { id: "fair", label: "Trade Fair / Exhibition" }, { id: "workshop", label: "Workshop / Class" }, { id: "talk", label: "Event / Talk" }, OTHER], other: true,
         info: ["The kinds of events a typical person of the Segment goes to.", "Write the names of the events in the note.", "Choose up to two. A name written under Other counts as one."]
     },
     // C1 opens Information & Shopping Habits (owner, 2026-11-08, P8): the devices they find and buy on are a shopping habit, not a place they meet (the code stays C1).

@@ -47,7 +47,7 @@ export function legalFormShort(option: string): string {
 
 /**
  * THE WORDS BESIDE A LEGAL FORM'S SHORT WORDS (OptionPicker's besideShort; owner, 2026-12-23: "set the full name of the Ltd next to it"): the words
- * `legalFormShort` leaves out, shown on the line under the box while it shows the short ones: "Private Company Limited by Shares" beside "Ltd",
+ * `legalFormShort` leaves out, shown after them in the box while it shows the short ones (PR 722): "Private Company Limited by Shares" beside "Ltd",
  * "general partnership" beside "Avoin yhtiö". A name with nothing in brackets has none. A UK or Irish company limited by shares shows its everyday name,
  * "Private limited company" (owner, 2026-12-23: "Yes that sound good"; GOV.UK's own words); the list and the documents keep the formal name.
  */
