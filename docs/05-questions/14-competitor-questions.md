@@ -4,13 +4,28 @@ Status: **specification**, written 2026-11-03; built. Every question of the Comp
 
 Related: Questions 12 (the Segment, whose answers give K2, K3 and K9 their options and rows), Questions 13 (the Profile, whose priorities order K8's rows), Questions 8 (Positioning, whose Differentiation moved here as K14 on 2026-11-08), Questions 15 (the Value Proposition, which reads K8 and will read K10, not built yet), Questions 16 (the Offering, whose Type list K1 shares; a Review check against the Offerings waits until one exists), Research 3 (the list L1 and the value crosswalk, 5.2a), Questions 2 (6.6, the design this refines), Research 1 (FUN-47, FUN-50 to FUN-58, the sources of the 2026-11-04 research), `src/framework/engine/answers/AnswerBusinessFoundation.ts` and `src/components/interview/editors/foundation/shared.tsx` (the card today).
 
+**Contents**
+
+- [Box. Offerings](#box-offerings)
+- [Box. Market](#box-market)
+- [Box. Customer Acquisition](#box-customer-acquisition)
+- [Box. Customer Experience](#box-customer-experience)
+- [Band. Strengths and Weaknesses](#band-strengths-and-weaknesses)
+- [Band. Opportunities and Threats](#band-opportunities-and-threats)
+- [Section. Insights](#section-insights)
+- [As built: the readings chosen (2026-11-04)](#as-built-the-readings-chosen-2026-11-04)
+- [Other ways to answer (proposed, 2026-11-04)](#other-ways-to-answer-proposed-2026-11-04)
+- [What changes when an answer above changes](#what-changes-when-an-answer-above-changes)
+- [Decided, and still to decide](#decided-and-still-to-decide)
+- [Numbers changed on 2026-11-04](#numbers-changed-on-2026-11-04)
+
 **What the card is.** A Competitor belongs to its Segment, as a Profile does. The tile "Competitors" in the Segment's frame lists that Segment's competitors as small tiles, and each opens as a floating card.
 - **The small tile:** the number and the name and, under them, the Type ("Direct competitor"). A tile with no Type chosen shows only the number and the name.
 
 The card has these parts, in order:
 - **The head:** the number, the name cell and the one x (built).
 - **The Type** (built): Direct competitor, Indirect competitor, Substitute, Internal solution, Status quo. Each type has its explanation in the "i" (`BUSINESS_COMPETITOR_TYPES`).
-  - Direct: "Sells the same kind of offering to the same customers, for the same need." Indirect: "Sells a different kind of offering that meets the same need for the same customers." (owner, 2026-12-24). Sources: Open University (no date) *Know your competitors*. Available at: https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=146077; Monash Business School (no date) *Marketing Dictionary*, "Direct competition", "Indirect competition". Available at: https://www.monash.edu/business/marketing/marketing-dictionary (both accessed: 24 December 2026).
+  - Direct: "Sells the same kind of offering to the same customers, for the same need." Indirect: "Sells a different kind of offering that meets the same need for the same customers." (owner, 2026-12-24). Substitute: "A different kind of product or activity that meets the same need, offered by many sellers." (owner's pick, 2026-12-24 17:20 UTC+2; was "Offers an alternative way to satisfy the exact same customer need."): a whole kind of alternative, so K3 and K5 are not asked of it. Porter defines a substitute as another product that meets the same underlying need another way (Harvard Business School, Institute for Strategy & Competitiveness (no date) *The five forces*. Available at: https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx (Accessed: 24 December 2026)). Sources: Open University (no date) *Know your competitors*. Available at: https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=146077; Monash Business School (no date) *Marketing Dictionary*, "Direct competition", "Indirect competition". Available at: https://www.monash.edu/business/marketing/marketing-dictionary (both accessed: 24 December 2026).
 - **Description** (built): the boxes Offerings, Market, Customer Acquisition and Customer Experience. K1 to K7 are asked inside them (built).
 - **SWOT Analysis** (built): the bands Strengths, Weaknesses, Opportunities and Threats. K8 and K9 are asked inside them (built): K8 is one band across Strengths and Weaknesses, K9 one across Opportunities and Threats.
 - **Insights** (built; named "Insights & Differentiation" until 2026-11-09): a section of its own after the SWOT. K10 is asked above its text (built); the text stays the App User's own conclusion.
