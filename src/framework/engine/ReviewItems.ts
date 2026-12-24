@@ -24,7 +24,8 @@ import { effectiveOfferingAnswers, segmentMarketplaceOptions } from "./answers/E
 import { MARKETPLACES } from "./choices/Marketplaces.ts";
 import { offeringFormOf } from "./choices/OfferingQuestions.ts";
 import { SEGMENT_QUESTIONS, ticksUsed } from "./choices/SegmentQuestions.ts";
-import { PROFILE_QUESTIONS, profileWho } from "./choices/ProfileQuestions.ts";
+import { PROFILE_QUESTIONS, PROFILE_USER_QUESTIONS, profileOutcomeLimit, profileWho } from "./choices/ProfileQuestions.ts";
+import { AUDIENCE_IDS, RELATION_IDS_B2B, RELATION_IDS_B2C, USER_AGE_IDS, choiceLimit } from "./PositioningIds.ts";
 import { countWords, floorFit, productionDateFaults } from "./capability/production.ts";
 
 /** A page as the rail names it: "4. Revenue & Pricing". */
@@ -452,12 +453,19 @@ function limitItems(input: ReviewInput): ReviewItem[] {
     const where = input.titles[3] + " → " + pageName(page) + ": ";
     const key = fieldKey({ systemNumber: 3, sectionNumber: page.number, path: [sectionSegment(BUSINESS_FOUNDATION_SUBSECTIONS[0])] });
     const items: ReviewItem[] = [];
-    const over = (answers: Readonly<Record<string, readonly string[] | undefined>>, questions: readonly { id: string; label: string; many: boolean; max?: number }[], whose: string, anchor: string) => {
-        questions.filter(question => question.many && question.max !== undefined).forEach(question => {
+    // (A question that left Positioning takes the stage's limit, Positioning's outcome limit: an answer over it stays after a stage change and is listed here (Plan A of the
+    // "max" limits, owner's go 2026-12-25 00:45 UTC+2).)
+    const stageMax = choiceLimit(f.stage, "outcome");
+    const over = (answers: Readonly<Record<string, readonly string[] | undefined>>, questions: readonly { id: string; label: string; many: boolean; max?: number; fromPositioning?: boolean }[], whose: string, anchor: string) => {
+        questions.forEach(question => {
+            const max = question.max ?? (question.fromPositioning ? stageMax ?? undefined : undefined);
+            if (!question.many || max === undefined) {
+                return;
+            }
             const used = ticksUsed(answers, question.id);
-            if (used > question.max!) {
+            if (used > max) {
                 items.push({ group: "second-look", capability: "foundation", place: { systemNumber: 3, sectionNumber: page.number, key, anchors: [anchor] },
-                    text: where + whose + ": “" + profileWho(question.label) + "” has " + used + ", more than " + question.max + ": keep the main ones." });
+                    text: where + whose + ": “" + profileWho(question.label) + "” has " + used + ", more than " + max + ": " + keepWords(max) });
             }
         });
     };
@@ -474,9 +482,51 @@ function limitItems(input: ReviewInput): ReviewItem[] {
             items.push({ group: "second-look", capability: "foundation", place: { systemNumber: 3, sectionNumber: page.number, key, anchors: [segment.id] },
                 text: where + name + ": " + hidden.join(" and ") + (hidden.length === 1 ? " no longer fits" : " no longer fit") + " this Segment's answers: choose the marketplaces they shop on again." });
         }
-        segment.profiles.forEach((profile, index) => over(profile.questions ?? {}, PROFILE_QUESTIONS, name + ", " + (profile.name.trim() || "Profile " + (index + 1)), profile.id));
+        segment.profiles.forEach((profile, index) => {
+            const who = name + ", " + (profile.name.trim() || "Profile " + (index + 1));
+            over(profile.questions ?? {}, PROFILE_QUESTIONS, who, profile.id);
+            // (The end user's outcome takes the stage's limit too.)
+            const outcomeMax = profileOutcomeLimit({ stage: f.stage });
+            over(profile.user?.questions ?? {}, PROFILE_USER_QUESTIONS.filter(question => question.id === "outcome").map(question => ({ ...question, max: outcomeMax ?? undefined })), who, profile.id);
+        });
     });
-    return items;
+    return [...positioningLimitItems(input, f), ...items];
+}
+
+/** "keep the main one." for a limit of one, "keep the main ones." for more. */
+function keepWords(max: number): string {
+    return max === 1 ? "keep the main one." : "keep the main ones.";
+}
+
+/**
+ * POSITIONING'S ANSWERS OVER THE STAGE'S LIMIT (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2): when the stage changes, an answer that holds more than the new
+ * stage allows stays as it is (fitPositioningToStage) and is listed here, at Identity's Positioning, so the founder keeps the main ones: the relationship, each relationship's
+ * audience, the buyer and end user relationships, the end user's life stage and the purpose (choiceLimit).
+ */
+function positioningLimitItems(input: ReviewInput, f: ReturnType<typeof readFoundation>): ReviewItem[] {
+    const identity = input.sessions[1];
+    const legal = pageOf(identity, AnswerType.LegalEntity);
+    if (!legal) {
+        return [];
+    }
+    const organisation = f.legalEntity.organisation;
+    const where = input.titles[1] + " → " + pageName(legal) + ": " + positioningName(f.stage) + ": ";
+    const place = { systemNumber: 1, sectionNumber: legal.number, key: fieldKey({ systemNumber: 1, sectionNumber: legal.number, path: ["positioning"] }) };
+    const audience = choiceLimit(f.stage, "audience");
+    const among = (ids: readonly string[], within: readonly string[]) => ids.filter(id => within.includes(id)).length;
+    const questions: [string, number, number | null][] = [
+        ["Seller & Buyer Relationship", organisation.customerType.length, choiceLimit(f.stage, "relationship")],
+        ["Life-Stage / Scale", among(organisation.audience, AUDIENCE_IDS.slice(0, 4)), audience],
+        ["Life-Stage / Scale", among(organisation.audience, AUDIENCE_IDS.slice(4)), audience],
+        ["Buyer & End User relationship", among(organisation.endUser ?? [], RELATION_IDS_B2C), audience],
+        ["Buyer & End User relationship", among(organisation.endUser ?? [], RELATION_IDS_B2B), audience],
+        ["End User's Life-Stage", among(organisation.endUser ?? [], USER_AGE_IDS), audience],
+        ["Purpose", (organisation.purpose ?? []).length, choiceLimit(f.stage, "outcome")]
+    ];
+    return questions.filter(([, used, max]) => max !== null && used > max).map(([label, used, max]) => ({
+        group: "second-look" as const, capability: "foundation", place,
+        text: where + "“" + label + "” has " + used + ", more than " + max + ": " + keepWords(max!)
+    }));
 }
 
 /** Everything left to look at, in the Review page's order. */

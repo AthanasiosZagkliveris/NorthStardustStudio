@@ -1,7 +1,6 @@
 import type { StageKey } from "../../../../framework/engine/BusinessStage.ts";
 import { ReactNode } from "react";
 import { BUSINESS_STAGE_WORDS, SCHEME_CODE_LABEL, schemeKeyOf } from "../../../../framework/engine/ActivityClassification.ts";
-import { choiceLimit } from "../../../../framework/engine/PositioningIds.ts";
 import { isoToDisplay } from "../../fields/DateCellInput.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { FoundersProfileValue, LegalEntityValue, todayIsoDate, createLegalEntityExpense } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -250,12 +249,12 @@ export { choiceLimit, type PositioningQuestion } from "../../../../framework/eng
 
 /**
  * What the business stage allows in a question, for its "i" (before its sources): "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the
- * limit goes back to empty." One sentence for Positioning's questions and for the ones that left it for the Business System (2026-11-08).
+ * new limit stays, and the Review lists it." One sentence for Positioning's questions and for the ones that left it for the Business System (2026-11-08).
  */
 export function stageLimitLine(stage: string, limit: number | null): string {
     return "At this stage (" + (BUSINESS_STAGE_WORDS[stage] ?? "Planning") + "): "
         + (limit === null ? "choose as many as apply." : limit === 1 ? "choose one." : "choose up to " + limit + ".")
-        + " When the stage changes (the Opening Date), an answer over the limit goes back to empty.";
+        + " When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it.";
 }
 
 /** An "i" with the stage's line added before its sources. */
@@ -265,45 +264,35 @@ export function withStageLine(info: readonly InfoPoint[], line: string): InfoPoi
 }
 
 /**
- * THE ANSWERS FOLLOW THE STAGE (owner, 2026-10-25): when the Opening Date, or a duration, moves the business into another stage, the questions of Early Positioning take that stage's set-up. A question whose answers do not fit
- * it (more than the stage allows, or a choice the stage locks) goes back to its default, empty; a question that fits keeps its answers. The last question is asked once, or once for each side of a platform
- * (while managing or growing, with several relationships chosen), so answers of the other form go. Returns the organisation itself where nothing changes.
+ * THE ANSWERS FOLLOW THE STAGE (owner, 2026-10-25; Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2, "Build plan 1"): when the Opening Date, or a duration, moves the business into another stage, the
+ * questions of Early Positioning take that stage's set-up. An answer over the new stage's limit stays as it is and the Review lists it (positioningLimitItems), so nothing typed is lost; a
+ * choice the stage no longer asks goes (the buyer's category of a relationship not chosen, an end user where no buyer is a Proxy or Dual-Intent Buyer, a relationship or life stage that no
+ * longer fits). The last question is asked once, or once for each side of a platform (while managing or growing, with several relationships chosen), so answers of the other form go.
+ * Returns the organisation itself where nothing changes.
  */
-export function fitPositioningToStage<T extends { customerType: string[]; marketType: string; audience: string[]; outcome: string[]; differentiation?: string[]; outcomeUser?: string[]; buyerCategory?: string[]; purpose?: string[]; endUser?: string[] }>(organisation: T, stage: string): T {
-    const relationship = choiceLimit(stage, "relationship");
-    const customerType = relationship !== null && organisation.customerType.length > relationship ? [] : organisation.customerType;
-    // The audience question of each relationship: its options.
-    const audienceOptions: Record<string, readonly { id: string }[]> = { b2b: AUDIENCE_SCALES, b2c: LIFE_STAGES };
-    const audienceLimit = choiceLimit(stage, "audience");
-    let audience = organisation.audience;
-    for (const options of Object.values(audienceOptions)) {
-        const ids = options.map(option => option.id);
-        if (audienceLimit !== null && audience.filter(id => ids.includes(id)).length > audienceLimit) {
-            audience = audience.filter(id => !ids.includes(id));
-        }
-    }
-    // The outcome and the purpose: one question each, up to the stage's limit.
-    const outcomeLimit = choiceLimit(stage, "outcome");
-    const outcome = outcomeLimit !== null && organisation.outcome.length > outcomeLimit ? [] : organisation.outcome;
+export function fitPositioningToStage<T extends { customerType: string[]; marketType: string; audience: string[]; outcome: string[]; differentiation?: string[]; outcomeUser?: string[]; buyerCategory?: string[]; purpose?: string[]; endUser?: string[] }>(organisation: T, _stage: string): T {
+    const customerType = organisation.customerType;
+    const audience = organisation.audience;
+    const outcome = organisation.outcome;
     const differentiationBefore = organisation.differentiation ?? [];
-    const differentiation = outcomeLimit !== null && differentiationBefore.length > outcomeLimit ? [] : differentiationBefore;
+    const differentiation = differentiationBefore;
     const purposeBefore = organisation.purpose ?? [];
-    const purpose = outcomeLimit !== null && purposeBefore.length > outcomeLimit ? [] : purposeBefore;
+    const purpose = purposeBefore;
     // The buyer's category is asked for a relationship that is chosen; the End User for a relationship whose category is Proxy or Dual-Intent.
     const categoryBefore = organisation.buyerCategory ?? [];
     const buyerCategory = categoryBefore.filter(id => customerType.includes(id.split(":")[0]));
     const endUserBefore = organisation.endUser ?? [];
     const endsUser = (model: string) => buyerCategory.some(id => id === model + ":proxy" || id === model + ":dual");
-    const groups: [readonly { id: string }[], string, number | null][] = [
-        [BUYER_USER_RELATIONS.b2c, "b2c", audienceLimit], [BUYER_USER_RELATIONS.b2b, "b2b", audienceLimit], [USER_LIFE_STAGES, "b2c", audienceLimit]
+    const groups: [readonly { id: string }[], string][] = [
+        [BUYER_USER_RELATIONS.b2c, "b2c"], [BUYER_USER_RELATIONS.b2b, "b2b"], [USER_LIFE_STAGES, "b2c"]
     ];
     // The user has an outcome of their own only where some buyer is a Proxy or Dual-Intent Buyer.
     const outcomeUserBefore = organisation.outcomeUser ?? [];
-    const outcomeUser = !(endsUser("b2c") || endsUser("b2b")) || (outcomeLimit !== null && outcomeUserBefore.length > outcomeLimit) ? [] : outcomeUserBefore;
+    const outcomeUser = !(endsUser("b2c") || endsUser("b2b")) ? [] : outcomeUserBefore;
     let endUser = endUserBefore;
-    for (const [options, model, limit] of groups) {
+    for (const [options, model] of groups) {
         const ids = options.map(option => option.id);
-        if (!endsUser(model) || (limit !== null && endUser.filter(id => ids.includes(id)).length > limit)) {
+        if (!endsUser(model)) {
             endUser = endUser.filter(id => !ids.includes(id));
         }
         // (A Student or Young Adult buyer is not a Commercial & Professional buyer.)

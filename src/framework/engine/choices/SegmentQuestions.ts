@@ -5,7 +5,6 @@
  */
 
 import { DIFFERENTIATION_WORDS, OUTCOME_USER_WORDS } from "../ActivityClassification.ts";
-import { choiceLimit } from "../PositioningIds.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
 import { APP_STORES, MARKETPLACES, awaitingFee, marketplacesFor, marketplaceSettingLabel } from "./Marketplaces.ts";
 
@@ -73,8 +72,8 @@ export interface SegmentQuestion {
     /** An option's words in the Business Plan where its label reads only beside the question ("Yes": "Working"; `segmentDocumentLines`). */
     printed?: Readonly<Record<string, string>>;
     /**
-     * A question that left Positioning for the Segment (owner, 2026-11-08): its limit is the business stage's (Positioning's outcome limit, `choiceLimit`), an answer over it goes back to
-     * empty, and an answer cleared stays cleared (saved as an empty list), so the Positioning answer saved before, its start, does not come back (`segmentPositioningShown`).
+     * A question that left Positioning for the Segment (owner, 2026-11-08): its limit is the business stage's (Positioning's outcome limit, `choiceLimit`), an answer over it stays and the
+     * Review lists it, and an answer cleared stays cleared (saved as an empty list), so the Positioning answer saved before, its start, does not come back (`segmentPositioningShown`).
      */
     fromPositioning?: boolean;
     /**
@@ -539,7 +538,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "other", label: "Other" }
         ],
         other: true,
-        info: ["The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees.", "Tick Other to write another.", "Choose up to two. A name written under Other counts as one."]
+        info: ["The marketplaces where they find and buy what you sell: each becomes a channel on Foundation & Engagement, with its fees.", "Tick Other to write another.", "Choose up to three. A name written under Other counts as one."]
     },
     // (WHICH SHOPS OR SELLERS DO THEY BUY FROM? (Box 4, 7b) moved to each Offering as O40, Which shops sell it? (owner's go 2026-12-24 14:53 UTC+2): a saved
     // answer starts the Segment's Offerings once, storageMigrations.moveShopsToOfferings.)
@@ -661,12 +660,12 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         info: ["How soon your customers hear back, on every way to reach you above."]
     },
     {
-        id: "keep", name: "Keeping in touch", box: "support", label: "How do you keep in touch after the sale?", many: true, other: true, max: 2,
+        id: "keep", name: "Keeping in touch", box: "support", label: "How do you keep in touch after the sale?", many: true, other: true, max: 3,
         options: [
             { id: "newsletter", label: "A newsletter" }, { id: "offers", label: "Offers & launches by email" }, { id: "auto", label: "Automatic emails (a thank-you, a reminder, a review request)" }, { id: "social", label: "Posts on social media" },
             { id: "personal", label: "Personal messages" }, { id: "none", label: "Only when they get in touch" }, { id: "other", label: "Other" }
         ],
-        info: ["How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.", "Only when they get in touch stands alone: ticking it clears the others.", "Tick Other to write another.", "Choose up to two. A name written under Other counts as one."]
+        info: ["How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.", "Only when they get in touch stands alone: ticking it clears the others.", "Tick Other to write another.", "Choose up to three. A name written under Other counts as one."]
     }
 
 ];
@@ -1165,11 +1164,10 @@ export function segmentSettle(answers: SegmentAnswers, context: SegmentContext):
                 continue;
             }
 
-            // A question moved from Positioning: kept even when empty (cleared), and back to empty when the stage allows fewer choices than it holds (as on Positioning).
+            // A question moved from Positioning: kept even when empty (cleared), and kept when the stage allows fewer choices than it holds: the Review lists it (Plan A of
+            // the "max" limits, owner's go 2026-12-25 00:45 UTC+2).
             if (question.fromPositioning) {
-                const limit = choiceLimit(context.stage, "outcome");
-                const kept = chosen.filter(id => offered.includes(id));
-                next[question.id] = limit !== null && kept.length > limit ? [] : kept;
+                next[question.id] = chosen.filter(id => offered.includes(id));
                 continue;
             }
 

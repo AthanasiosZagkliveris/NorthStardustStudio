@@ -378,8 +378,8 @@ describe("a Proxy or Dual-Intent Segment's Profile holds the buyer and the end u
         expect(effectiveProfileUserAnswers(own.profiles[0], own, parent)).toMatchObject({ outcome: ["safety"] });
         const cleared = segmentOf({ "u-outcome": ["enjoy"] }, { user: { questions: { outcome: [] } } });
         expect(effectiveProfileUserAnswers(cleared.profiles[0], cleared, parent).outcome).toEqual([]);
-        // The stage's limit holds (Launching: two); over it, back to empty.
-        expect(profileUserSettle({ outcome: ["enjoy", "safety", "learning"] }, {}, segmentContextFor(parent, false)).outcome).toEqual([]);
+        // Over the stage's limit (Launching: two), a saved answer stays and the Review lists it (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2).
+        expect(profileUserSettle({ outcome: ["enjoy", "safety", "learning"] }, {}, segmentContextFor(parent, false)).outcome).toEqual(["enjoy", "safety", "learning"]);
         // The Segment no longer shows its End user, 9, nor prints it; its saved answer stays as the Profile's start.
         const context = segmentContextFor(parent, false);
         expect(segmentQuestionsOf("user", {}, context).map(entry => entry.id)).not.toContain("u-outcome");
