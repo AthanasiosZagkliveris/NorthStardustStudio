@@ -20,15 +20,15 @@ describe("the Offering's questions (Questions 16; owner, 2026-11-07)", () => {
         const asked = (type: string, answers: Record<string, string[]> = {}) => OFFERING_QUESTIONS.map(question => question.id).filter(id => offeringAsks(id, { type, worries: ["the-price-or-their-budget"] }, answers));
         // (Made before the order and sent by you, in one country, a Physical product is theirs at once and paid before: both kept, not asked. How you take
         // payments (O38) is asked while the Segment says nothing of where they buy: OfferingPayments.test.ts.)
-        expect(asked("Physical product")).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29", "o38"]);
-        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o31", "o8", "o4", "o25", "o26", "o27", "o28", "o29", "o38", "o30", "o15"]);
+        expect(asked("Physical product")).toEqual(["o31", "o25", "o26", "o27", "o8", "o4", "o28", "o29", "o38"]);
+        expect(asked("Physical product", { o27: ["after"] })).toEqual(["o31", "o25", "o26", "o27", "o8", "o4", "o28", "o29", "o15", "o38", "o30"]);
         // (Which? once the kind is chosen; Is it made for children? where the Which? leaves it open: Questions 16, O31, O32 and O36.)
         expect(asked("Physical product", { o31: ["home"], o32: ["soft"] }).slice(0, 3)).toEqual(["o31", "o32", "o36"]);
-        expect(asked("Physical product", { o31: ["toys"], o32: ["toys"] }).slice(0, 3)).toEqual(["o31", "o32", "o8"]);
-        expect(asked("Digital product")).toEqual(["o31", "o8", "o4", "o25", "o28", "o29", "o38", "o30"]);
+        expect(asked("Physical product", { o31: ["toys"], o32: ["toys"] }).slice(0, 3)).toEqual(["o31", "o32", "o25"]);
+        expect(asked("Digital product")).toEqual(["o31", "o25", "o8", "o4", "o28", "o29", "o38", "o30"]);
         // (Which? and where it is used once its kind is chosen; a Digital product is theirs at once: How long is kept.)
-        expect(asked("Digital product", { o31: ["software"] })).toEqual(["o31", "o32", "o33", "o8", "o4", "o25", "o28", "o29", "o38", "o30"]);
-        expect(asked("Service")).toEqual(["o34", "o8", "o4", "o25", "o35", "o28", "o29", "o38", "o30", "o15"]);
+        expect(asked("Digital product", { o31: ["software"] })).toEqual(["o31", "o32", "o33", "o25", "o8", "o4", "o28", "o29", "o38", "o30"]);
+        expect(asked("Service")).toEqual(["o34", "o25", "o35", "o8", "o4", "o28", "o29", "o15", "o38", "o30"]);
         expect(asked("")).toEqual(["o8", "o4"]);
         expect(offeringAsks("o8", { type: "Service", worries: [] })).toBe(false);
     });
@@ -102,9 +102,14 @@ describe("the Offering's boxes (the Offering cards plan, 2026-12-22)", () => {
         expect(OFFERING_BOX_QUESTIONS).toEqual({
             function: ["o31", "o32", "o36", "o37", "o33", "o34"],
             benefit: ["o8", "o4"],
-            scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
-            delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o40", "o39", "o38", "o30", "o15"]
+            scope: ["o25", "o25m", "o26", "o26m", "o26a", "o27", "o35"],
+            delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o40", "o39", "o38", "o30"]
         });
+        // (THE ORDER PLAN, O1 TO O3 (2026-12-24): the card's questions in the boxes' order, so every question comes after each answer it reads.)
+        const boxOf = (id: string) => ["function", "scope", "benefit", "delivery"].findIndex(box => OFFERING_BOX_QUESTIONS[box].includes(id as never));
+        const boxes = OFFERING_QUESTIONS.map(question => boxOf(question.id));
+        expect(boxes).toEqual([...boxes].sort((a, b) => a - b));
+        expect(OFFERING_BOX_QUESTIONS.delivery.slice(3, 5)).toEqual(["o29d", "o26s"]);
         // (Every question sits in one box, once.)
         const boxed = Object.values(OFFERING_BOX_QUESTIONS).flat();
         expect(new Set(boxed).size).toBe(boxed.length);

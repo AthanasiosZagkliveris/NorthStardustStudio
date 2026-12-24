@@ -146,8 +146,9 @@ export const SUBSECTIONS = {
         ],
         description: [
             { id: "function", title: "Function", text: "What does it do, and what result should it deliver?" },
-            { id: "benefit", title: "Customer Benefit", text: "Which problem does it solve, in your customers' words?" },
-            { id: "scope", title: "Content & Scope", text: "What does it include, and what are its boundaries?" }
+            // (Content & Scope before Customer Benefit (the order plan, O3; owner's go 2026-12-24 16:38 UTC+2): what it includes, then why customers choose it.)
+            { id: "scope", title: "Content & Scope", text: "What does it include, and what are its boundaries?" },
+            { id: "benefit", title: "Customer Benefit", text: "Which problem does it solve, in your customers' words?" }
         ],
         // The second section of the card, "Terms & Service" (owner, 2026-11-09): how it is bought and delivered, and what the customers give and agree to.
         // (Its Support & Communication left for the Offerings dialog on 2026-12-17: the help is the whole Segment's, SUPPORT_SECTION_TITLE; what comes with it is Purchase & Delivery's.)
