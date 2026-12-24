@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,983 tests in 294 files.**
+**2,987 tests in 295 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,333 | 118 |
+| [Business rules](#business-rules-every-test) | 1,337 | 119 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-118 files, 1,333 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+119 files, 1,337 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3189,7 +3189,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (17 files, 305 tests)
+### src/framework/engine/choices/ (18 files, 309 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3451,6 +3451,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen's weaving and craft teaching fit eight purposes, Creation & Expression among them
   - Quillfield's systems design fits Productivity and not Everyday Needs
   - a shop, software or no code fits every purpose
+
+#### ProfileCompare.test.ts (4)
+
+- **D1 offers a quote and the calls only where the price can depend on the job** (4)
+  - hides them for a set-price class and a product from stock, keeps every other option
+  - keeps them for work, a task or advice, a product made after the order, a business Segment, and an Offering not yet described
+  - offers every option while no Offering has a Type, and keeps a saved tick
+  - Lumen & Loom's throws from stock and weaving workshops: hidden; Quillfield's audits and builds: kept
 
 #### ProfilePlan.test.ts (17)
 

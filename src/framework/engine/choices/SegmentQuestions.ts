@@ -110,6 +110,8 @@ export interface SegmentContext {
     scales: readonly string[];
     /** The ways the Segment's Offerings can be tried first (segmentTrials: sample, trial, demo, taster, catalogue); not given, every way is offered. */
     trials?: readonly string[];
+    /** Whether one of the Segment's Offerings can be priced for each customer (segmentQuoted): false hides D1's quote and calls; not given, every option. */
+    quoted?: boolean;
     /** The forms of the Segment's Offerings (O1; segmentForms): the marketplaces offered follow them (owner, 2026-11-17); not given, every one. */
     forms?: readonly string[];
     /**
