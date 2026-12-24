@@ -25,13 +25,13 @@ describe("How do they book it?", () => {
     it("offers the ways that follow where the Segment buys, the marketplaces that take this end result, and the studio only at your place", () => {
         const answers = { o34: ["experience"], o25: ["session"], o29: ["inperson"], o29w: ["yours"] };
         const all = service("GB", { buysAt: ["online", "marketplace", "direct"], marketplaces: ["treatwell", "etsy", "mytutor"] });
-        expect(ids(offeringOptions("o39", all, answers))).toEqual(["page", "treatwell", "phone"]);
+        expect(ids(offeringOptions("o39", all, answers))).toEqual(["page", "treatwell", "phone", "studio"]);
         expect(offeringOptions("o39", all, answers).find(option => option.id === "treatwell")?.label).toBe("On Treatwell");
-        // (Your own shop or studio sells it (O40, since 2026-12-24 the Offering's), and Where? at your place.)
-        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop"] }), { ...answers, o40: ["own"] }))).toEqual(["studio"]);
-        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop"] }), { ...answers, o40: ["own"], o29w: ["theirs"] }))).toEqual([]);
+        // (At your place, Where? alone: they book when they are there (2026-12-24 18:41 UTC+2); before, Which shops sell it? had to tick Your own shop or studio too.)
+        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop"] }), answers))).toEqual(["studio"]);
+        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop"] }), { ...answers, o29w: ["theirs"] }))).toEqual([]);
         // (Another business's shop and markets add no way to book.)
-        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop", "markets"] }), { ...answers, o40: ["concession"] }))).toEqual([]);
+        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop", "markets"] }), { ...answers, o29w: ["theirs"], o40: ["concession"] }))).toEqual([]);
         // (A marketplace booked for in-person work is not offered for a live online session.)
         const tasks = service("AU", { buysAt: ["marketplace"], marketplaces: ["airtasker", "preply"] });
         expect(ids(offeringOptions("o39", tasks, { o34: ["task"], o25: ["hours"], o29: ["inperson"] }))).toEqual(["airtasker"]);

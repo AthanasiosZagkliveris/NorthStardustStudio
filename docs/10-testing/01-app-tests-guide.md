@@ -3565,7 +3565,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks How do you take payments? only for an Offering your own shop sells, where the Segment buys only in shops
 - **the five scenarios of the plan (section 5) and Lumen & Loom** (2)
   - gives each scenario its options and channels
-  - keeps Lumen & Loom's studio for both its Offerings
+  - keeps Lumen & Loom's studio for both its Offerings: the throws on Which shops sell it?, the workshops at your place
 
 #### StrategyChoices.test.ts (7)
 
