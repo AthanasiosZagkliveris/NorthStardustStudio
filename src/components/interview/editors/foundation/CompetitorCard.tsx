@@ -21,7 +21,7 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
-import { competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import { segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
@@ -34,7 +34,6 @@ import { countryCurrency } from "../../../../framework/engine/legal/LegalEntityJ
 const COMPETITOR_SIDE_LABELS = ".business-card-first-band .business-field-run-compact > .business-field-inline > .business-foundation-label-info > .field-label, .business-demand-range > .business-field-inline:first-child > .field-label, .business-demand-per > .business-field-inline > .field-label";
 
 import { journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
-import { BUSINESS_CHANNEL_CATEGORIES } from "../../../../framework/engine/answers/AnswerUtils.ts";
 
 /** Which of the card's questions each box of its Description asks (Questions 14): K1 in Offerings, K2 to K4 in Market, K5 in Customer Acquisition, K6 and K7 in Customer Experience. */
 const PART_QUESTIONS: Record<string, CompetitorQuestionId[]> = { offerings: ["k1", "k15", "k16"], market: ["k2", "k3", "k4"], acquisition: ["k5"], experience: ["k6", "k7"] };
@@ -273,8 +272,9 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     // Profile's own (C2 to C4), so they compare with the customers; a sub-channel chosen in one row is not offered in another.
     k5: () => {
         const channels = answers.k5 ?? [];
-        // (The Segment's channel groups first, then the others: competitorChannelOptions; owner, 2026-11-17.)
-        const segmentCategories = [...new Set(journeySuggestions(segment, identity).map(suggestion => BUSINESS_CHANNEL_CATEGORIES.find(category => category.label === suggestion.category)?.id ?? ""))].filter(Boolean);
+        // (The Segment's channel groups first, then the others: competitorChannelOptions; owner, 2026-11-17. Only those of the channels its answers make:
+        // segmentChannelCategoryIds, owner, 2026-12-24.)
+        const segmentCategories = segmentChannelCategoryIds(journeySuggestions(segment, identity));
         const channelOptions = competitorChannelOptions(segmentCategories);
         const subsOf = (channel: string) => (answers["k5-sub"] ?? []).filter(entry => entry.startsWith(channel + ":")).map(entry => entry.slice(channel.length + 1));
         const setSubs = (channel: string, list: readonly string[]) => write({ ...answers, "k5-sub": [...(answers["k5-sub"] ?? []).filter(entry => !entry.startsWith(channel + ":")), ...list.filter(Boolean).map(id => channel + ":" + id)] });

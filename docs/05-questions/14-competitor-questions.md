@@ -138,7 +138,7 @@ This follows the type rules already built for the text boxes: a substitute has n
   - Community: the Profile's own list (C3): Facebook Group, Discord, Reddit, Slack, Meetup
   - Website
   - Marketplace: the Segment's own list, "Which marketplaces do your customers shop on?" (Questions 12, 7a), with its filters, the app stores included (owner, 2026-12-22 22:43 UTC+2); a saved tick no longer offered stays shown; a saved Not On The High Street moves to the Segment's id (no Profile question to compare with; recorded only)
-  - In person: the Profile's own list (C4): Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Talk / Conference
+  - In person: the Profile's own list (C4): Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Event / Talk
   - Email
   - Online / live
   - Retail & Wholesale
@@ -149,7 +149,7 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Kept as:** the channels under `k5`; the sub-channels under `k5-sub`, each "channel:sub" (`social-media:instagram`), kept while their channel is ticked. A channel's rating saved before 2026-11-04 (`k5-rating`) is dropped on the next answer and read by nothing.
 - **Follows the Profiles and K1 (the Competitor card plan, 1 and 3; owner's go 2026-12-24 13:37 UTC+2; built):** social media, communities and events list those the Segment's Profiles tick (C2 to C4) first, the most ticked first (`competitorSubchannelOrder`); a physical product is offered no app store among its marketplaces, a chosen one kept (`competitorMarketplaces`).
 - **Not yet:** the sub-channels in the order of the App User's industry and country, as K6's platforms are: no source by industry was found for social media, communities or events; they stay in the Profile's order.
-- **Options (owner, 2026-11-17):** Advertising, Print & mail and Samples & trials join the list; the channel groups the customers' own answers use come first, headed "Your customers' channels", then the rest, headed "Others" (`competitorChannelOptions`).
+- **Options (owner, 2026-11-17):** Advertising, Print & mail and Samples & trials join the list; the channel groups the customers' own answers use come first, headed "Your customers' channels", then the rest, headed "Others" (`competitorChannelOptions`). "Your customers' channels" holds only the channels the answers make, as the Segment's Channels & Journey cards hold them; a faded suggestion (offered, never made) stays under Others (owner, 2026-12-24, "At competitor's - yours does not match"; heading kept, his pick; until then built from every suggestion).
 - **Connections:**
   - *Comes from:* the channel categories of Customer Engagement by id (`BUSINESS_CHANNEL_CATEGORIES`); the sub-channel lists from the Profile's C2, C3 and C4 (Questions 13).
   - *Read by (built, 2026-11-04):* K10: once K5 is answered, each social medium, community or kind of event a Profile of the Segment ticks (C2 to C4) that this competitor's sub-channels do not hold is an opening: "Reach customers on TikTok", "Reach customers in Facebook groups", "Meet customers at workshops and classes". It compares with the customers, never with the App User's own channels (The purpose).
