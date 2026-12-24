@@ -21,8 +21,8 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
-import { competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
-import { effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { competitorKindAsked, competitorKindOptions, competitorKindWording, competitorWhichOptions, competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorKindOrder, effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
@@ -37,7 +37,7 @@ const COMPETITOR_SIDE_LABELS = ".business-card-first-band .business-field-run-co
 import { journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 
 /** Which of the card's questions each box of its Description asks (Questions 14): K1 in Offerings, K2 to K4 in Market, K5 in Customer Acquisition, K6 and K7 in Customer Experience. */
-const PART_QUESTIONS: Record<string, CompetitorQuestionId[]> = { offerings: ["k1", "k15", "k16"], market: ["k2", "k3", "k4"], acquisition: ["k5"], experience: ["k6", "k7"] };
+const PART_QUESTIONS: Record<string, CompetitorQuestionId[]> = { offerings: ["k1", "k17", "k18", "k15", "k16"], market: ["k2", "k3", "k4"], acquisition: ["k5"], experience: ["k6", "k7"] };
 
 export function competitorCard(scope: FoundationCardScope, competitor: BusinessCompetitorValue, index: number): ReactNode {
 
@@ -67,7 +67,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     // A change of answers is settled against the type: a question it does not ask, an option or a row not offered, loses its answer.
     const write = (next: CompetitorAnswers) => change({ questions: competitorSettle(next, competitor.type) });
     // (K8 reads the buyer's B1: "your buyers" where the Segment has an end user, 2026-11-09.)
-    const words = (id: CompetitorQuestionId) => id === "k8" && segmentEndsUser ? competitorWording(competitor.type, id).replace("your customers", "your buyers") : competitorWording(competitor.type, id);
+    const words = (id: CompetitorQuestionId) => id === "k8" && segmentEndsUser ? competitorWording(competitor.type, id).replace("your customers", "your buyers")
+        : id === "k17" ? competitorKindWording(competitor.type, answers) : competitorWording(competitor.type, id);
     // A radio of short options stands in one row, as on the Segment and the Profile.
     const radio = (id: CompetitorQuestionId, options: readonly { id: string; label: string }[]) => segmentRowChoice({ id, label: words(id), box: "demographics", many: false, options } as unknown as SegmentQuestion, options.map(option => ({ ...option })))
     ? <FittingRadioChoice label={words(id)} group={competitor.id + "-" + id} disabled={disabled} value={answers[id]?.[0] ?? ""} onChange={(next) => write({ ...answers, [id]: [next] })} options={options.map(option => ({ ...option }))} />
@@ -152,6 +153,10 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     const openings = competitorOpenings(answers, competitor.type, context);
     const openingTicks = (answers.k10 ?? []).filter(id => openings.some(opening => opening.id === id));
     const controls: Record<CompetitorQuestionId, () => ReactNode> = {
+    // K17 and K18 (the plan "Competitor card: what they offer, described as your Offerings are"): the Offering's own lists, every option offered; for a direct
+    // competitor, the kinds your activity code names first, as on your Offering (competitorKindOrder).
+    k17: () => radio("k17", competitorKindOrder(competitorKindOptions(answers), competitor.type, answers, segment, identity, "o31")),
+    k18: () => radio("k18", competitorKindOrder(competitorWhichOptions(answers), competitor.type, answers, segment, identity, "o32")),
     k1: () => <FittingRadioChoice label={words("k1")} group={competitor.id + "-k1"} disabled={disabled} value={answers.k1?.[0] ?? ""} onChange={(next) => write({ ...answers, k1: [next] })} options={COMPETITOR_OFFER_OPTIONS} />,
     // K15 (owner, 2026-11-18 03:08: "Build K15 and P7 now"; Questions 20, 12.2): From and To in the organisation's currency (no "Not known yet" box: owner, 2026-12-09,
     // round 3), and Per (owner, 2026-12-15, superseding round 3's "no per line": a range per order beside a price per piece misled).
@@ -190,7 +195,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     <OptionPicker
                         label={"Per, " + words("k15") + ", " + whose}
                         hug
-                        options={competitorPriceUnits(answers.k1?.[0] ?? "", identity?.country ?? "")}
+                        options={((units) => range.per && !units.includes(range.per) ? [...units, range.per] : units)(competitorPriceUnits(answers.k1?.[0] ?? "", identity?.country ?? "", [answers.k17?.[0], answers.k18?.[0]].filter(Boolean).join(":")))}
                         disabled={disabled}
                         value={range.per}
                         placeholder="Unit"
@@ -288,7 +293,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     // (The other lists by their main offer, the Segment's kind and its customers' own answers; an indirect competitor's marketplaces follow only the
                     // customers: the Competitor drop-downs plan, owner's go 2026-12-24 17:18 UTC+2.)
                     const list = !on ? undefined : channel.id === "marketplace"
-                        ? competitorMarketplaces(segmentMarketplaceOptions(segment, identity, subsOf(channel.id), { offer: competitorOffer(answers), indirect: competitor.type === "indirect" }), answers, subsOf(channel.id))
+                        ? competitorMarketplaces(segmentMarketplaceOptions(segment, identity, subsOf(channel.id), { offer: competitorOffer(answers), indirect: competitor.type === "indirect", kind: [answers.k17?.[0], answers.k18?.[0]].filter(Boolean).join(":") }), answers, subsOf(channel.id))
                         : competitorSubchannelOrder(channel.id, COMPETITOR_SUBCHANNELS[channel.id] ?? [], segment.profiles.map(profile => profile.questions ?? {}),
                             { offer: competitorOffer(answers), business: segmentIsBusiness(segment), segment: effectiveSegmentAnswers(segment, identity) });
                     const chosen = subsOf(channel.id);
@@ -442,7 +447,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
         {description(
             whose,
             competitorParts(competitor.type).map(part => {
-                const questions = (PART_QUESTIONS[part.id] ?? []).filter(id => competitorAsks(competitor.type, id, { stage: identity?.stage })).map(id => <CardBody key={id} parts={[question(id)]} />);
+                const questions = (PART_QUESTIONS[part.id] ?? []).filter(id => competitorAsks(competitor.type, id, { stage: identity?.stage }) && (id !== "k17" && id !== "k18" || competitorKindAsked(competitor.type, id, answers))).map(id => <CardBody key={id} parts={[question(id)]} />);
                 return {
                     ...part,
                     extra: part.id === "experience" ? [COMPETITOR_EXPERIENCE_HOW] : part.extra,

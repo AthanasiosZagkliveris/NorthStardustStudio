@@ -12,7 +12,7 @@
  * The Segment's answers (effectiveSegmentAnswers) are read here only, by offeringContextOf.
  */
 import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessOfferingValue } from "./AnswerBusinessFoundation.ts";
-import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
+import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringOptions, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
 import { type CompetitorMarketplaceFor, SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, competitorMarketplaceList, segmentOptions, segmentSettle, sellsDirectly } from "../choices/SegmentQuestions.ts";
@@ -93,10 +93,36 @@ export function segmentTrials(segment: BusinessCustomerSegmentValue): string[] |
     return ["sample", "trial", "demo", "taster", "catalogue"].filter(kind => kinds.has(kind));
 }
 
+/**
+ * WHETHER ITS PRICE CAN DEPEND ON THE JOB (owner's go 2026-12-24 21:03 UTC+2, "Yes build", on D1 "How does {s} compare options?"; Questions 13 s9): a quote and a
+ * phone or video call to talk it through fit only where one of the Segment's Offerings is priced for each customer: a business Segment; a service whose customers
+ * have work made, a task done or advice at the end (O34); a physical product made after the order (O27); an Offering not described that far yet. A class with a
+ * set price, a product from stock and a digital product are bought as they stand. While no Offering has a Type, not given: every option is offered.
+ */
+export function segmentQuoted(segment: BusinessCustomerSegmentValue): boolean | undefined {
+    if (!segment.offerings.some(offering => offering.category.trim() !== "")) {
+        return undefined;
+    }
+    if (segmentIsBusiness(segment)) {
+        return true;
+    }
+    return segment.offerings.some(offering => {
+        const answers = offering.questions ?? {};
+        if (offering.category === "Service") {
+            const end = (answers.o34 ?? [])[0];
+            return !end || end === "work" || end === "task" || end === "advice";
+        }
+        if (offering.category === "Physical product") {
+            return (answers.o27 ?? [])[0] !== "before";
+        }
+        return offering.category !== "Digital product";
+    });
+}
+
 /** A Profile's answers as its card shows them: its own, with each start for a question it never answered. */
 export const effectiveProfileAnswers = sameTask(function effectiveProfileAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
     // (The Segment's answers as its card shows them, its starts included: B4, owner, 2026-11-17 08:38.)
-    const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), trials: segmentTrials(segment), forms: segmentForms(segment) };
+    const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), trials: segmentTrials(segment), quoted: segmentQuoted(segment), forms: segmentForms(segment) };
     // (Settled, a question with one option left set to it, as the card reads them: P1, the Profile plan.)
     return profileShown(profile.questions ?? {}, segmentSettle(segmentPositioningShown(segment.questions, identity, context, segment.competitors), context), context);
 });
@@ -356,4 +382,22 @@ export function segmentMarketplaceOptions(segment: BusinessCustomerSegmentValue,
         : segmentOptions(question, effectiveSegmentAnswers(segment, identity), context, false).filter(option => option.id !== "other");
     const saved = question.options.filter(option => chosen.includes(option.id) && !offered.some(entry => entry.id === option.id));
     return [...offered, ...saved];
+}
+
+/**
+ * K17 AND K18 IN ORDER (Questions 14; the plan "Competitor card: what they offer, described as your Offerings are", rule 3): a direct competitor sells what you
+ * sell, so the kinds your activity code and Segment put first on an Offering of that Type come first; every option stays offered. Another type of competitor
+ * sells another kind by definition: its list keeps its own order.
+ */
+export function competitorKindOrder<T extends SegmentOption>(list: readonly T[], type: string, answers: Readonly<Record<string, readonly string[] | undefined>>,
+    segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, id: "o31" | "o32"): T[] {
+    const offer = (answers.k1 ?? [])[0] ?? "";
+    if ((type !== "" && type !== "direct") || list.length === 0 || offer === "") {
+        return [...list];
+    }
+    const context = offeringContextOf({ id: "competitor-kind", name: "", needsAddressed: [], category: offer, categoryOther: "", description: {} }, segment, identity);
+    const question = offer === "Service" ? "o34" : id;
+    const first = offeringOptions(question, context, id === "o32" ? { o31: [...(answers.k17 ?? [])] } : {}).map(option => option.id);
+    const at = (option: T) => first.includes(option.id) ? first.indexOf(option.id) : first.length;
+    return list.map((option, position) => ({ option, position })).sort((a, b) => at(a.option) - at(b.option) || a.position - b.position).map(entry => entry.option);
 }

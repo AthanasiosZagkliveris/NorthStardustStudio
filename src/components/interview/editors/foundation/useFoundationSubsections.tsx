@@ -18,7 +18,7 @@ import { AutoDraft } from "../../fields/useAutoDraft.ts";
 import { differentiationSourceCards, namesInSentence } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
 import { type OfferingContext, draftOffered, valuePropositionDraft, valuePropositionOpenItems } from "../../../../framework/engine/choices/OfferingQuestions.ts";
-import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUserAnswers, offeringContextOf, segmentTrials, withFieldSet , segmentForms, segmentHelpReach } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUserAnswers, offeringContextOf, segmentQuoted, segmentTrials, withFieldSet , segmentForms, segmentHelpReach } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { NUMBER_LIMITS } from "../../fields/numberInput.ts";
 import { type ProfileBox, type ProfilePart, type ProfileQuestion, DUAL_USER, OWN_TASKS_INFO, PROFILE_NOTE_HINTS, profileAgeRange, profileChoose, profileOutcomeLimit, profileRate, profileRatings, profileWho, profileQuestionsOf, profileSettle, profileUserAgeRange, profileUserQuestionsOf, profileUserSettle, profileUserWho, profileUserName, profileOptionsShown, proposedBusinessProfiles, segmentNeedTicks } from "../../../../framework/engine/choices/ProfileQuestions.ts";
@@ -279,7 +279,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         // asks it without the tick; otherwise (nothing chosen, or several) every box stands, as before. The audience chosen in Identity is added to the "i" of the box it belongs to.
         const frame = segmentFrame(identity);
         // (The ways its Offerings can be tried first narrow the Profiles' D1: segmentTrials.)
-        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), trials: segmentTrials(segment), forms: segmentForms(segment), help: helpReachOf(segment, identity) };
+        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), trials: segmentTrials(segment), quoted: segmentQuoted(segment), forms: segmentForms(segment), help: helpReachOf(segment, identity) };
         // (The Competitor cards name their type's own `asked`: the Segment's end user is read through this.)
         const segmentEndsUser = asked.endsUser;
 

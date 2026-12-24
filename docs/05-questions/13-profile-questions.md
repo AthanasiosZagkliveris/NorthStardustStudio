@@ -414,6 +414,7 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
   - A quote / proposal
   - Word of mouth / referrals
   - A phone call · A video call (owner, 2026-12-17, the support channels proposal: in place of "A meeting or call"; a saved meeting or call reads as A video call, `d1Migrated`)
+  - A quote / proposal and the two calls are shown only where one of the Segment's Offerings can be priced for each customer (Q1 in s9.1; owner's go 2026-12-24 21:03 UTC+2): a class with a set price or a product from stock has nothing to quote; a saved tick stays.
 - **The "i" says:**
   - How they weigh options before choosing.
   - How they pay and where they buy are the Segment's questions.
@@ -607,6 +608,7 @@ An option is hidden only where an earlier answer makes it impossible; every othe
 | G2 | Differentiation | B1 order: cost Affordability, convenience Convenience, compliance Safety, premium Quality, performance Quality and Speed, personal Personalisation |
 | G3 | discover Events | C4 asked |
 | G4 | where they buy only online or on a marketplace, and reach only online | D1 hides "Seeing or trying it in person" |
+| Q1 | whether an Offering of the Segment can be priced for each customer (`segmentQuoted`) | D1 hides "A quote / proposal", "A phone call" and "A video call" where none can: a people Segment whose Services are all a skill or an experience, whose physical products are all made before the order, or digital products; a business Segment, a service of work, a task or advice, a product made after the order, or an Offering not described yet keeps them; no Offering with a Type: every option (owner's go 2026-12-24 21:03 UTC+2, "Yes build"). The one place a set price narrows a tendency: a set price leaves nothing to quote or talk through |
 | G5 | a baby or child end user | Emotional hides Attractive and Nostalgic |
 | G6 | where they work | A3 order: office Office, Professional, Manager; on site Service, Trade; on the road Operator, Trade; at home Professional, Office |
 | S1 | trigger | a need puts Resolution first in E1; boredom puts Entertained first in Emotional |

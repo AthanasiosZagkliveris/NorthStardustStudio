@@ -750,6 +750,9 @@
                         "need-1f10ah4",
                         "need-masu55",
                         "need-bpzdza"
+                      ],
+                      "k17": [
+                        "work"
                       ]
                     }
                   },
@@ -825,6 +828,9 @@
                         "need-1f10ah4",
                         "need-bpzdza",
                         "need-1bj6mz"
+                      ],
+                      "k17": [
+                        "work"
                       ]
                     }
                   },
@@ -902,6 +908,9 @@
                       "k16": [
                         "need-bpzdza",
                         "need-1f10ah4"
+                      ],
+                      "k17": [
+                        "advice"
                       ]
                     }
                   },
@@ -969,6 +978,12 @@
                       "k16": [
                         "need-1f10ah4",
                         "need-1bj6mz"
+                      ],
+                      "k17": [
+                        "software"
+                      ],
+                      "k18": [
+                        "business"
                       ]
                     }
                   },

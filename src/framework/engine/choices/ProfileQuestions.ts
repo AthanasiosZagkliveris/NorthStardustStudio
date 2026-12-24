@@ -585,7 +585,11 @@ export function profileOptionsShown(question: ProfileQuestion, segment: SegmentA
         : question.id === "a3" && working(segment) ? WORK_NOT_THERE[(segment.workenv ?? [])[0] ?? ""] ?? [] : [];
     // (D1's ways to try it first: those the Segment's Offerings fit, where they are known; owner, 2026-11-16 17:38.)
     const untried = question.id === "d1" && context.trials ? Object.keys(TRIAL_OPTIONS).filter(id => !context.trials!.includes(TRIAL_OPTIONS[id])) : [];
-    const options = question.options.filter(option => (!hidden.includes(option.id) && !untried.includes(option.id) && !impossible.includes(option.id)) || chosen.includes(option.id));
+    // (A quote and a call to talk it through only where an Offering's price can depend on the job (segmentQuoted; owner's go 2026-12-24 21:03 UTC+2, "Yes build"):
+    // a set-price class or a product from stock has nothing to quote. The one narrowing of a tendency on D1 (Questions 13 s9).)
+    const unquoted = question.id === "d1" && context.quoted === false ? NEEDS_A_QUOTE : [];
+    const options = question.options.filter(option => (!hidden.includes(option.id) && !untried.includes(option.id) && !impossible.includes(option.id) && !unquoted.includes(option.id))
+        || chosen.includes(option.id));
     let first: string[] = [];
     if (question.id === "a7") {
         first = [...new Set(context.relations.flatMap(id => HOUSEHOLD_FIRST[id] ?? []))];
@@ -738,6 +742,9 @@ export const TRIAL_OPTIONS: Readonly<Record<string, string>> = {
     "a-free-sample": "sample", "a-free-trial": "trial", "a-demo": "demo", "a-taster-session-or-free-class": "taster", "a-catalogue-or-brochure": "catalogue"
 };
 /** D1's options where they tried it: the sales funnel's middle step is a trial (funnelIsTrial). */
+/** D1's options that fit only an Offering priced for each customer (segmentQuoted). */
+const NEEDS_A_QUOTE: readonly string[] = ["a-quote-or-proposal", "a-phone-call", "a-video-call"];
+
 export const TRIED_OPTIONS: readonly string[] = ["a-free-sample", "a-free-trial", "a-demo", "a-taster-session-or-free-class"];
 /** D1's single option before 2026-11-16, read as the ways that fit. */
 const OLD_DEMO = "a-demo-trial-or-sample";
