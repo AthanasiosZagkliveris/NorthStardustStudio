@@ -9,16 +9,18 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 **What the card is.** An Offering belongs to its Segment, as a Profile does. Sections 2 to 5 read it by id and never copy it. The card has, in order:
 - **The head:** the number, the name cell and the one x.
 - **The Type:** Physical product, Digital product or Service (since 2026-12-18). A product and a service sold together are two Offerings. Saved answers from before are read once as today's Type (`offeringTypeRead`).
-- **Two sections, five boxes.** **Description** holds Function, Customer Benefit and Content & Scope; **Terms & Service** holds Purchase & Delivery and the Segment's Support & Communication. Requirements & Conditions left on 2026-12-22 (the plan, section 5.7): its Notes joined Purchase & Delivery's, a minimum order is a wholesale term, the notice to cancel is set in the shop and the law sets the cancelling rules (the Legal lines). Each box ends in its optional Notes.
+- **Two sections, five boxes.** **Description** holds Function, Content & Scope and Customer Benefit (in that order since 2026-12-24, the order plan's O3: what it includes, then why customers choose it); **Terms & Service** holds Purchase & Delivery and the Segment's Support & Communication. Requirements & Conditions left on 2026-12-22 (the plan, section 5.7): its Notes joined Purchase & Delivery's, a minimum order is a wholesale term, the notice to cancel is set in the shop and the law sets the cancelling rules (the Legal lines). Each box ends in its optional Notes.
 
 **Each Type asks its own questions** (`offeringAsks`):
 
 | Box | Physical product | Digital product | Service |
 |---|---|---|---|
 | Function | O31, O32, O36, O37 | O31, O32, O33 | O34 |
+| Content & Scope | O25 (O25m), O26 (O26m, O26a), O27 | O25 | O25, O35 |
 | Customer Benefit | Functional Needs Addressed, O8, O4 | the same | the same |
-| Content & Scope | O25 (O25m), O26 (O26m, O26a, O26s), O27 | O25 | O25, O35 |
-| Purchase & Delivery | O28 (O28f), O29 (O29d, O20, O29p), O40, O38, O30, O15 | O28 (O28f), O29 (O29s), O40, O38, O30 | O28 (O28f), O29 (O29w, O22, O21), O40, O39, O38, O30, O15 |
+| Purchase & Delivery | O28 (O28f), O29 (O29d, O26s, O20, O29p), O15, O40, O38, O30 | O28 (O28f), O29 (O29s), O40, O38, O30 | O28 (O28f), O29 (O29w, O22, O21), O15, O40, O39, O38, O30 |
+
+**The order plan, O1 to O3** (owner's go 2026-12-24 16:38 UTC+2, "Start working on the 2. Offering card offer"; the plan "Offering card order: plan"): O26s Who sends it? moved from Content & Scope to Purchase & Delivery, after O29d To where?; O15 How long until they have it? moved before the shops, the booking and the payment; the Customer Benefit box moved after Content & Scope. No question reads an answer below it, so no filter changed; Is it made for children? (O36) stays before What is it? (O37), which hides its children's groups until O36 is Yes. The documents and the export print the boxes and answers in the same order.
 
 **An answer the card can work out is kept, not shown** (owner, 2026-12-21 22:48 UTC+2; `offeringKept`): it feeds every reader as an answer does, and the question is not asked. The kept answers are listed under each question.
 
@@ -31,8 +33,8 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 ## Contents
 
 - [Box. Function](#box-function)
-- [Box. Customer Benefit](#box-customer-benefit)
 - [Box. Content & Scope](#box-content--scope)
+- [Box. Customer Benefit](#box-customer-benefit)
 - [Box. Purchase & Delivery](#box-purchase--delivery)
 - [Support & Communication (the Segment's, once in the Offerings dialog)](#support--communication-the-segments-once-in-the-offerings-dialog)
 - [Retired codes](#retired-codes)
@@ -192,6 +194,47 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - **Detects:** each Type, and a class, has the activity code families it fits (`KIND_CODES`, `OfferingActivities.ts`: UK SIC 2007 and NACE by division, NAICS, ANZSIC, NZ BIC; the digital codes 74.10, 74.20 and 85.59 added 2026-12-22); an Offering whose kind none of the Organisation's codes fits gets, first in its Function box, a warning naming the codes that fit, with a button for each that adds it to the Organisation's activities.
 - **Required:** until fixed, the Review keeps an open item (`offeringItems`, `ReviewItems.ts`).
 
+## Box. Content & Scope
+
+### O25. What is one sale?
+
+- **Control:** radio. **"i":** "What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices." A Digital product adds: "A personal and a business licence of one file are two prices of one Offering: add them as Price Options on its Revenue Stream." A Service adds: "A pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription."
+- **Options by the Type:** Physical product: A single item; A pack, set or kit; An amount. Digital product: A copy to keep; Access to it online; A seat or user; A pack of credits. Service, by O34: Work made for them: A project; An amount of words, pages or images; Hours or days of work; A session or visit; A retainer. A task done for them: A retainer; Hours or days of work; A session or visit; A project; A share of each sale you bring them. Advice or a plan: A project; A session or visit; Hours or days of work; A retainer. A skill they learn, or An experience or treatment: A session or visit; A course.
+- **Start:** a Physical product, A single item; a Digital product, from O31 and O32; a Service, the first its end result offers.
+- **Narrowed:** a Physical product offers An amount only where Which? is Yarn, fabric & thread, Paints, dyes & resins, or Beads & parts, or not answered yet (N4); a Digital product's Something to read, watch or listen to offers A copy to keep and Access to it online, and A seat or user for a business Segment (N7).
+- **A pack, set or kit** opens **What is in it?**: one row an item, its name with how many beside it, the "+" on the first row adding another and an x on each other row (`packItems`; owner, 2026-12-22 23:48 UTC+2: "Place the number cell and the name next to each other. Also a kit could have different item in different amounts, so add a + control next to that row"). Its "i": "Each item in one pack and how many of it, such as 4 candles and 1 box of matches." and "Press + to add another item." A pack saved with one item and its number (`packItem`, `packCount`) reads as its first row.
+- **Feeds:** the Revenue Stream's Per (`UNITS_BY_SALE`, `EffectiveAnswers.ts`): an item, a pack or a copy per Product; credits per Product or Order; access per Client or User, a seat per User; a project per Project, Day or Hour; words per Word, Page or Image; hours per Hour or Day; a session per Session, Participant or Hour (a class per Participant first); a course per Participant; a retainer per Client; a share per Order. Charged per project for a project. The route to a sale (`offeringRoute`): a project is bought by enquiry. The Review opens "what one sale is: not chosen yet" where the Type is set and nothing starts it.
+
+### O25m. By what? (An amount)
+
+- **Control:** radio. **Options:** Weight (kg); Length (m); Area (m²); Volume (litres). **"i":** "The measure its price is for."
+- **Narrowed** (N8): Yarn, fabric & thread, Length or Weight; Paints, dyes & resins, Volume or Weight; Beads & parts, Weight, kept.
+- **Feeds:** Per: Kilogram, Metre, Square Metre or Litre; in the US, Pound, Yard, Square Foot or Gallon first.
+
+### O26. What is your role? (a Physical product)
+
+- **Control:** radio. **Options:** You make it, or it carries your name or brand; You resell another brand's product. **"i":** "Whose name stands on the product. Selling under your own name or brand makes you its maker in law, even where another business makes it." and "Your activity code puts one first."
+- **Start:** from the activity code (`roleFromCodes`): manufacturing codes (SIC 13 to 33, NAICS 31 to 33, ANZSIC 13 to 25), You make it; wholesale and retail (SIC 45 to 47, NAICS 42, 44, 45, ANZSIC 33 to 42), You resell.
+
+### O26m. Who makes it? (You make it)
+
+- **Options:** Your organisation; Another business, to your design or with your label. **Start:** Your organisation.
+
+### O26a. Is it made outside {country}? and O26s. Who sends it to your customers? (made or bought from another business)
+
+- **O26a** names the Organisation's country ("Is it made outside the UK?"; for a resold product, "Is your supplier outside the UK?"). **"i":** duty and clearance go on the maker's or supplier's card. **Start:** No.
+- **O26s:** asked in Purchase & Delivery, straight after O29d To where? (since 2026-12-24, the order plan's O1), as How is it sent? follows from it. You; The maker. **"i":** the maker who sends it packs and posts it for you. **Start:** You. The maker sending it means How is it sent? (O20) is not asked. The maker or supplier makes, packs and sends it, its price covering all of it, and it makes no channel (owner, 2026-12-23 01:16-01:20 UTC+2: "A Third-party Fulfilment should not create a channel card", "Just disconnect the Third-party Fulfilment with the channels"; Channels spec s6.1).
+
+### O27. When is it made? (a Physical product you make)
+
+- **Options:** Before the order; After the order. **"i":** "Before the order: kept in stock, made in batches. After the order: made for each buyer, with no finished stock." **Start:** Before the order. **Kept:** Before the order when you resell.
+- **Feeds:** a batch set-up on the Delivery card (made before), a deposit in O30 (made after), and How long (O15).
+
+### O35. Who does the work? (a Service)
+
+- **Options:** Your organisation; Another business. **"i":** "Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name." and "Its cost then comes from that business's card, and its limit sets how many you can sell." **Start:** Your organisation.
+- **Feeds:** the Delivery card: with another business, it lists only the linked partners and suppliers, not the staff or founders (`doneByOther`).
+
 ## Box. Customer Benefit
 
 ### O8. Which of their worries does it answer?
@@ -269,47 +312,6 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - Not built: it changes the Profile's and the Offering's code.
 
 
-## Box. Content & Scope
-
-### O25. What is one sale?
-
-- **Control:** radio. **"i":** "What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices." A Digital product adds: "A personal and a business licence of one file are two prices of one Offering: add them as Price Options on its Revenue Stream." A Service adds: "A pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription."
-- **Options by the Type:** Physical product: A single item; A pack, set or kit; An amount. Digital product: A copy to keep; Access to it online; A seat or user; A pack of credits. Service, by O34: Work made for them: A project; An amount of words, pages or images; Hours or days of work; A session or visit; A retainer. A task done for them: A retainer; Hours or days of work; A session or visit; A project; A share of each sale you bring them. Advice or a plan: A project; A session or visit; Hours or days of work; A retainer. A skill they learn, or An experience or treatment: A session or visit; A course.
-- **Start:** a Physical product, A single item; a Digital product, from O31 and O32; a Service, the first its end result offers.
-- **Narrowed:** a Physical product offers An amount only where Which? is Yarn, fabric & thread, Paints, dyes & resins, or Beads & parts, or not answered yet (N4); a Digital product's Something to read, watch or listen to offers A copy to keep and Access to it online, and A seat or user for a business Segment (N7).
-- **A pack, set or kit** opens **What is in it?**: one row an item, its name with how many beside it, the "+" on the first row adding another and an x on each other row (`packItems`; owner, 2026-12-22 23:48 UTC+2: "Place the number cell and the name next to each other. Also a kit could have different item in different amounts, so add a + control next to that row"). Its "i": "Each item in one pack and how many of it, such as 4 candles and 1 box of matches." and "Press + to add another item." A pack saved with one item and its number (`packItem`, `packCount`) reads as its first row.
-- **Feeds:** the Revenue Stream's Per (`UNITS_BY_SALE`, `EffectiveAnswers.ts`): an item, a pack or a copy per Product; credits per Product or Order; access per Client or User, a seat per User; a project per Project, Day or Hour; words per Word, Page or Image; hours per Hour or Day; a session per Session, Participant or Hour (a class per Participant first); a course per Participant; a retainer per Client; a share per Order. Charged per project for a project. The route to a sale (`offeringRoute`): a project is bought by enquiry. The Review opens "what one sale is: not chosen yet" where the Type is set and nothing starts it.
-
-### O25m. By what? (An amount)
-
-- **Control:** radio. **Options:** Weight (kg); Length (m); Area (m²); Volume (litres). **"i":** "The measure its price is for."
-- **Narrowed** (N8): Yarn, fabric & thread, Length or Weight; Paints, dyes & resins, Volume or Weight; Beads & parts, Weight, kept.
-- **Feeds:** Per: Kilogram, Metre, Square Metre or Litre; in the US, Pound, Yard, Square Foot or Gallon first.
-
-### O26. What is your role? (a Physical product)
-
-- **Control:** radio. **Options:** You make it, or it carries your name or brand; You resell another brand's product. **"i":** "Whose name stands on the product. Selling under your own name or brand makes you its maker in law, even where another business makes it." and "Your activity code puts one first."
-- **Start:** from the activity code (`roleFromCodes`): manufacturing codes (SIC 13 to 33, NAICS 31 to 33, ANZSIC 13 to 25), You make it; wholesale and retail (SIC 45 to 47, NAICS 42, 44, 45, ANZSIC 33 to 42), You resell.
-
-### O26m. Who makes it? (You make it)
-
-- **Options:** Your organisation; Another business, to your design or with your label. **Start:** Your organisation.
-
-### O26a. Is it made outside {country}? and O26s. Who sends it to your customers? (made or bought from another business)
-
-- **O26a** names the Organisation's country ("Is it made outside the UK?"; for a resold product, "Is your supplier outside the UK?"). **"i":** duty and clearance go on the maker's or supplier's card. **Start:** No.
-- **O26s:** You; The maker. **"i":** the maker who sends it packs and posts it for you. **Start:** You. The maker sending it means How is it sent? (O20) is not asked. The maker or supplier makes, packs and sends it, its price covering all of it, and it makes no channel (owner, 2026-12-23 01:16-01:20 UTC+2: "A Third-party Fulfilment should not create a channel card", "Just disconnect the Third-party Fulfilment with the channels"; Channels spec s6.1).
-
-### O27. When is it made? (a Physical product you make)
-
-- **Options:** Before the order; After the order. **"i":** "Before the order: kept in stock, made in batches. After the order: made for each buyer, with no finished stock." **Start:** Before the order. **Kept:** Before the order when you resell.
-- **Feeds:** a batch set-up on the Delivery card (made before), a deposit in O30 (made after), and How long (O15).
-
-### O35. Who does the work? (a Service)
-
-- **Options:** Your organisation; Another business. **"i":** "Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name." and "Its cost then comes from that business's card, and its limit sets how many you can sell." **Start:** Your organisation.
-- **Feeds:** the Delivery card: with another business, it lists only the linked partners and suppliers, not the staff or founders (`doneByOther`).
-
 ## Box. Purchase & Delivery
 
 ### O28. How do they buy it?
@@ -335,6 +337,12 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - **The reach note** under it: customers in several countries or anywhere online, and an Offering only given in person or picked up: "Add a live online session or delivery, or narrow where your customers are." (`offeringReachNote`).
 - **Feeds:** the delivery channels (Questions 18: `RECEIVE`, `JourneySuggestions.ts`): Physical Delivery and its subchannels, Pallet / Freight, In Person › Market / Pop-up for a stall, In Person › Customer Location or Studio / Shop, In Person › Workshop / Class for a class, File Delivery, Online / Live; the GB13 online-selling Legal check; Support & Communication's In person and Video call ticks.
 - **Named as the channel cards (owner, 2026-12-24, "At competitor's - yours does not match"; 2026-12-13, "Values, and texts should be the same"):** an option that names a delivery subchannel says it as the channel card does: Postal Service (O20), Email Attachment and Client Portal (O21), Live Stream (O22); they were sentence case until 2026-12-24. Saved ids stay.
+
+### O15. How long until they have it?
+
+- **Options:** Straight away; Within a week; One to four weeks; One to three months; Longer. **"i":** "From the order until they have it." People in the UK, a Physical product: "goods reach people without undue delay and within 30 days, unless you agree another time (Consumer Rights Act 2015, section 28)."
+- **Kept:** a Digital product, Straight away; a Service on a subscription, none; a session, Straight away; a Physical product made before the order and sent by you: One to four weeks where customers are abroad, Within a week where a carrier sends it, else Straight away.
+- **Feeds:** the Delivery card's Calendar Time: the band's upper end less the sending weeks (`SENDING_WEEKS`), a week at least.
 
 ### O40. Which shops sell it?
 
@@ -374,12 +382,6 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - **Options by the Type:** Physical product: Before they get it; A deposit, then the rest (made after the order); When they get it (picked up or delivered yourself). Digital product: Before they get it; In instalments, or on a subscription After a free trial. Service, by O25 (N5): a project, Before they get it; A deposit, then the rest; In stages as the work is done; After they get it; an amount of words, hours or days, or a session, Before, A deposit or After; a course, Before, A deposit or In instalments; none chosen yet, the project's four. A Digital pack of credits, Before they get it. On invoice terms only where this Offering takes Invoice or purchase order (O38).
 - **Start:** a project, A deposit, then the rest; else Before they get it. **Kept:** a marketplace, a one-off app store sale, a Physical subscription, a retainer or a Service on a subscription, Before; a share, After; otherwise the single option left. An app store subscription asks Before they get it or After a free trial (owner, 2026-12-22: Apple's and Google's introductory offers include a free trial).
 - **Feeds:** After a free trial makes Samples & Trials › Free Trial at Discover and Evaluation for that Offering, or links the Offering to the card a Segment or Profile answer made, so the Sales Forecast's trial funnel ("Tried it") counts it (owner, 2026-12-22). The Revenue Stream's Payment Timing as a record: before or a free trial, Upfront; a deposit, Split; after or on invoice terms, Completion (invoice terms a month later); in stages or in instalments, Milestones on a charge paid once.
-
-### O15. How long until they have it?
-
-- **Options:** Straight away; Within a week; One to four weeks; One to three months; Longer. **"i":** "From the order until they have it." People in the UK, a Physical product: "goods reach people without undue delay and within 30 days, unless you agree another time (Consumer Rights Act 2015, section 28)."
-- **Kept:** a Digital product, Straight away; a Service on a subscription, none; a session, Straight away; a Physical product made before the order and sent by you: One to four weeks where customers are abroad, Within a week where a carrier sends it, else Straight away.
-- **Feeds:** the Delivery card's Calendar Time: the band's upper end less the sending weeks (`SENDING_WEEKS`), a week at least.
 
 ## Support & Communication (the Segment's, once in the Offerings dialog)
 

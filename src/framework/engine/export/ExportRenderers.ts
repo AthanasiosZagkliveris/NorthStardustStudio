@@ -507,7 +507,7 @@ const COMPETITOR_FIELDS: [string, string][] = [
     ["offerings", "Offerings"], ["market", "Market"], ["acquisition", "Customer Acquisition"], ["experience", "Customer Experience"]
 ];
 const OFFERING_FIELDS: [string, string][] = [
-    ["function", "Function"], ["benefit", "Customer Benefit"], ["scope", "Content & Scope"],
+    ["function", "Function"], ["scope", "Content & Scope"], ["benefit", "Customer Benefit"],
     ["delivery", "Purchase & Delivery"], ["requirements", "Requirements & Conditions"]
 ];
 
