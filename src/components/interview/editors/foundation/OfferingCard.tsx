@@ -377,7 +377,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                         weight: 2 + questions.length * 4
                     };
                 });
-                // Two sections, as the Profile's (owner, 2026-11-09): Description (Function, Customer Benefit, Content & Scope) and Terms & Service (Purchase & Delivery;
+                // Two sections, as the Profile's (owner, 2026-11-09): Description (Function, Content & Scope, Customer Benefit: the order plan, O3, 2026-12-24) and Terms & Service (Purchase & Delivery;
                 // Requirements & Conditions left on 2026-12-22, the plan's section 5.7), the shared double rule between them; both keep their text in the Offering's one Description.
                 return (
                     <>

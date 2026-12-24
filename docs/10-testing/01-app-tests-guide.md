@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,961 tests in 293 files.**
+**2,965 tests in 293 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,311 | 117 |
+| [Business rules](#business-rules-every-test) | 1,315 | 117 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-117 files, 1,311 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+117 files, 1,315 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3189,7 +3189,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (16 files, 283 tests)
+### src/framework/engine/choices/ (16 files, 287 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3203,7 +3203,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers BA9 the Values by their ids, keeps a tick on a Value still there, and writes the Lasting impression (Questions 11, BA9)
   - puts the trade's own terms first only where every Segment is a business
 
-#### CompetitorDropdowns.test.ts (15)
+#### CompetitorDropdowns.test.ts (19)
 
 - **What do they offer? orders their lists, never hides (Questions 14, K5)** (3)
   - reads K1 as the kind of main offer
@@ -3215,6 +3215,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never reads the founder's own answers: Email stays in its order whatever How do you keep in touch? says
 - **Marketplace: the main offer's groups first; an indirect competitor follows only the customers** (1)
   - orders the groups by the main offer
+- **What do they charge? Per follows what they offer, every unit kept (Questions 14, K15)** (4)
+  - puts a service's participant and its words, pages and images among its first units
+  - puts a physical product's measures next, in the country's units as an Offering's amount (O25)
+  - puts Client among a digital product's first units, for a subscription per account
+  - keeps every unit for every offer
 - **five scenarios** (5)
   - 1. Bristol refill cleaning products (B2C) against a supermarket's eco range: the stockists and a free sample first, billboards as their customers see them
   - 2. Denver dog-training app (B2C) against a local trainer (indirect, a service): the Booking Page and a taster first, Rover among its marketplaces
