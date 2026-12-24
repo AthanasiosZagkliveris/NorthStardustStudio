@@ -295,7 +295,9 @@ const RESERVED = [
     ["PB18", "What will your business be by then?", "Identity, section 1, `visionBusiness`", "Questions 9, 9", "built 2026-12-23 (`MissionChoices.ts`, owner)"],
     ["PB13", "What matters most in how you work?", "Identity, section 2, `valueKinds`", "Questions 9, 8", "built 2026-11-20 (approved 22:08 UTC+2, option A)"],
     ["SW2", "Which of these fit you?", "Strategy, the quadrant's list, `strategyFoundation.swot`", "Questions 21, 10", "built 2026-11-20 (approved 22:08 UTC+2)"],
-    ["K16", "Which of the Profile's needs do they meet?", "Business, a Competitor card, `k16`", "Questions 14, K16; Questions 20, 15.3", "built 2026-11-21 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`)"]
+    ["K16", "Which of the Profile's needs do they meet?", "Business, a Competitor card, `k16`", "Questions 14, K16; Questions 20, 15.3", "built 2026-11-21 (`CompetitorQuestions.ts`, `CompetitorCard.tsx`)"],
+    ["K17", "What kind is it? (a service: What do customers have at the end?)", "Business, a Competitor card, `k17`", "Questions 14, K17; Questions 20, 12", "built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner)"],
+    ["K18", "Which?", "Business, a Competitor card, `k18`", "Questions 14, K18; Questions 20, 12", "built 2026-12-24 (`CompetitorQuestions.ts`, `OfferingKinds.ts`, owner)"]
 ];
 /** Codes withdrawn before they were ever registered: kept so they are never reused. [code, what it asked, why]. */
 const RESERVED_WITHDRAWN = [

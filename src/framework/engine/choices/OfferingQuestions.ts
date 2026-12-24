@@ -6,6 +6,7 @@
  */
 import { MARKETPLACES } from "./Marketplaces.ts";
 import type { SegmentOption } from "./SegmentQuestions.ts";
+import { END, KIND, PHYSICAL_KIND, PHYSICAL_WHICH, WHICH } from "./OfferingKinds.ts";
 export { offeringTypeRead } from "../businessFoundation/offeringTypes.ts";
 import { COMPETITOR_VALUES, clearOpenings, valueInSentence } from "./CompetitorQuestions.ts";
 import { PROFILE_QUESTIONS, profileRatings } from "./ProfileQuestions.ts";
@@ -244,23 +245,6 @@ const LEAD_TIME: readonly SegmentOption[] = [
     options for each Type, as O25's): the marketplaces' top groups (Etsy's 15, Shopify's Standard Product Taxonomy), food left out (Questions 4, section 17). Each Which?
     names the safety kinds whose rules apply (Questions 10, section 9).
 */
-const PHYSICAL_KIND: readonly SegmentOption[] = [
-    o("clothing", "Clothing, shoes & bags"), o("jewellery", "Jewellery"), o("home", "Home & living"), o("art", "Art, prints & paper"), o("toys", "Toys, games & baby"),
-    o("beauty", "Beauty, bath & soap"), o("craft", "Craft supplies"), o("electronics", "Electronics"), o("sport", "Sport & outdoor"), o("pets", "Pet supplies")
-];
-const PHYSICAL_WHICH: Readonly<Record<string, readonly SegmentOption[]>> = {
-    clothing: [o("clothes", "Clothing"), o("shoes", "Shoes"), o("hats", "Hats, scarves & gloves"), o("bags", "Bags & accessories")],
-    jewellery: [o("precious", "Silver, gold or platinum"), o("fashion", "Other metals, beads or resin")],
-    home: [o("furniture", "Furniture"), o("soft", "Soft furnishings & bedding"), o("tableware", "Kitchen & tableware"), o("candles", "Candles & home fragrance"),
-        o("lighting", "Lamps & lighting"), o("decor", "Decor & ornaments")],
-    art: [o("original", "Original art"), o("prints", "Prints & posters"), o("cards", "Cards & stationery"), o("books", "Books & zines")],
-    toys: [o("toys", "Toys & soft toys"), o("games", "Games & puzzles"), o("baby", "Baby items")],
-    beauty: [o("skincare", "Skin, hair & bath care"), o("soap", "Soap"), o("makeup", "Make-up, nails & fragrance")],
-    craft: [o("yarn", "Yarn, fabric & thread"), o("paints", "Paints, dyes & resins"), o("beads", "Beads & parts"), o("kits", "Kits & tools")],
-    electronics: [o("mains", "Plugs into the mains"), o("battery", "Runs on batteries or USB"), o("parts", "Parts & accessories")],
-    sport: [o("fitness", "Sports & fitness"), o("outdoor", "Camping & outdoor"), o("safety", "Safety gear (helmets, hi-vis)")],
-    pets: [o("collars", "Collars, leads & harnesses"), o("beds", "Beds & bowls"), o("pettoys", "Pet toys")]
-};
 /** The safety kinds each `kind:which` names (Questions 10, section 9); a whole kind under its name alone. */
 const PHYSICAL_SAFETY: Readonly<Record<string, readonly SafetyKind[]>> = {
     "clothing:clothes": ["textiles"], "clothing:shoes": ["textiles"], "clothing:hats": ["textiles"], jewellery: ["jewellery"],
@@ -366,18 +350,7 @@ export function physicalSafetyKinds(country: string, answers: OfferingAnswers): 
     return { kinds, named: which !== "" && PHYSICAL_WHICH[kind] !== undefined, precious: key === "jewellery:precious", liability: kinds.some(entry => LIABILITY.includes(entry)), lines };
 }
 
-const KIND: readonly SegmentOption[] = [o("read", "Something to read, watch or listen to"), o("files", "Files they use in their own work"), o("software", "Software or an app")];
-const WHICH: Readonly<Record<string, readonly SegmentOption[]>> = {
-    read: [o("book", "A book or guide"), o("course", "A course or lessons"), o("newsletter", "A newsletter or articles"), o("music", "Music or audio"), o("video", "Video or film")],
-    files: [o("printables", "Printables"), o("templates", "Templates"), o("graphics", "Graphics or illustrations"), o("fonts", "Fonts"), o("presets", "Presets or brushes"),
-        o("patterns", "Patterns"), o("stock", "Stock photos, video or sounds"), o("models", "3D models")],
-    software: [o("business", "Business & productivity"), o("finance", "Finance & money"), o("marketing", "Marketing & sales"), o("design", "Design, photo, video & audio"),
-        o("developer", "Developer tools"), o("learning", "Learning"), o("health", "Health & fitness"), o("games", "Games"), o("communication", "Communication"), o("utilities", "Utilities")]
-};
 const RUNS: readonly SegmentOption[] = [o("browser", "In a web browser"), o("computer", "On a computer"), o("phone", "On a phone or tablet"), o("plugin", "Inside another program")];
-const END: readonly SegmentOption[] = [
-    o("work", "Work made for them"), o("task", "A task done for them"), o("advice", "Advice or a plan"), o("skill", "A skill they learn"), o("experience", "An experience or treatment")
-];
 const DOES: readonly SegmentOption[] = [o("own", "Your organisation"), o("other", "Another business")];
 
 const WORRIES: readonly SegmentOption[] = PROFILE_QUESTIONS.find(question => question.id === "e3")?.options ?? [];

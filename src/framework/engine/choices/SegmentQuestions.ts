@@ -110,6 +110,8 @@ export interface SegmentContext {
     scales: readonly string[];
     /** The ways the Segment's Offerings can be tried first (segmentTrials: sample, trial, demo, taster, catalogue); not given, every way is offered. */
     trials?: readonly string[];
+    /** Whether one of the Segment's Offerings can be priced for each customer (segmentQuoted): false hides D1's quote and calls; not given, every option. */
+    quoted?: boolean;
     /** The forms of the Segment's Offerings (O1; segmentForms): the marketplaces offered follow them (owner, 2026-11-17); not given, every one. */
     forms?: readonly string[];
     /**
@@ -834,13 +836,15 @@ function segmentMarketplaces(answers: SegmentAnswers, context: SegmentContext, c
     // follows only the customers (country, people or business, reach, age), not the founder's activity codes or purposes; its main offer (K1) orders the groups.)
     const own = !competitor?.indirect;
     return marketplacesFor({ country: context.country, codes: own ? context.codes : [], purposes: own ? context.purposes : [], frame: context.frame, relations: context.relations, answers,
-        offer: competitor?.offer });
+        offer: competitor?.offer, kind: competitor?.kind });
 }
 
 /** Which competitor a marketplace list is for (K5): its main offer (K1) and whether it is an indirect competitor. */
 export interface CompetitorMarketplaceFor {
     offer?: "physical" | "digital" | "service";
     indirect?: boolean;
+    /** What kind it is (K17, with K18 as "kind:which"): its own marketplace groups come first. */
+    kind?: string;
 }
 
 /** The marketplaces a competitor's K5 offers, in their groups and order, without Other (Questions 14, K5). */

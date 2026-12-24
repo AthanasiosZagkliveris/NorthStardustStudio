@@ -228,7 +228,15 @@ interface MarketplaceContext {
     answers: Readonly<Record<string, readonly string[] | undefined>>;
     /** A competitor's main offer (Questions 14, K1: physical, digital or service): its groups come first (the Competitor drop-downs plan, owner's go 2026-12-24 17:18 UTC+2). */
     offer?: "physical" | "digital" | "service";
+    /** What kind it is (Questions 14, K17, with K18 as "kind:which"): its own groups come before the main offer's (the plan "Competitor card: what they offer", 2026-12-24). */
+    kind?: string;
 }
+
+/** The groups that sell each kind a competitor's K17 (and K18) names, in order: an order only. */
+const KIND_GROUPS: Readonly<Record<string, readonly MarketplaceGroup[]>> = {
+    skill: ["classes", "courses"], experience: ["classes", "services"], task: ["services"], work: ["services"], advice: ["services"], "read:course": ["courses"],
+    software: ["downloads"]
+};
 
 /** The groups that sell each kind of main offer, in order (a competitor's K1): an order only, the other groups follow. */
 const OFFER_GROUPS: Readonly<Record<"physical" | "digital" | "service", readonly MarketplaceGroup[]>> = {
@@ -372,7 +380,8 @@ export function marketplacesFor(context: MarketplaceContext): { entry: Marketpla
     const kinds = [...new Set(codes.flatMap(code => kindsFromCode(country, code)))];
     const kindOf: Readonly<Record<MarketplaceGroup, Kind>> = { products: "physical", downloads: "digital", classes: "classes", courses: kinds.includes("classes") ? "classes" : "digital", services: "service" };
     // (A competitor's main offer (K1) puts its groups before the codes' order.)
-    const offerGroups = context.offer ? OFFER_GROUPS[context.offer] : [];
+    const kindGroups = context.kind ? KIND_GROUPS[context.kind] ?? KIND_GROUPS[context.kind.split(":")[0]] ?? [] : [];
+    const offerGroups = [...kindGroups, ...(context.offer ? OFFER_GROUPS[context.offer] : []).filter(group => !kindGroups.includes(group))];
     const groupRank = (group: MarketplaceGroup) => {
         const at = kinds.indexOf(kindOf[group]);
         const byOffer = offerGroups.includes(group) ? offerGroups.indexOf(group) : offerGroups.length;
