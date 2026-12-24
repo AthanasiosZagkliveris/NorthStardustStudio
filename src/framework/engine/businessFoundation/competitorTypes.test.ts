@@ -15,5 +15,7 @@ describe("the competitor types' explanations", () => {
         const of = (id: string) => BUSINESS_COMPETITOR_TYPES.find(type => type.id === id)?.explanation ?? "";
         expect(of("direct")).toContain("the same kind of offering");
         expect(of("indirect")).toContain("a different kind of offering");
+        // (A Substitute is a whole kind of alternative, from many sellers: owner's pick, 2026-12-24.)
+        expect(of("substitutes")).toContain("offered by many sellers");
     });
 });
