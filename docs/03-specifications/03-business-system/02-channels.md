@@ -318,7 +318,7 @@ The categories are intentionally limited to cover the main ways small organisati
 | Online Reviews | Review Sites | Segment, discover: Media, reviews & comparison sites | Discover |
 | | | Profile, compare: Reviews and recommendations online | Evaluation |
 | In Person | Studio / Shop | Segment, discover: Seeing it in person / passing by | Discover |
-| | | Segment, where they buy: Your own shop or studio | Evaluation, Purchase |
+| | | Offering, "Which shops sell it?": Your own shop or studio (for that Offering; the Segment's own shop until 2026-12-24) | Evaluation, Purchase |
 | | | Profile, compare: Seeing or trying it in person (unless they buy only at markets) | Evaluation |
 | | | Offering, "How do they get it?": In person, "Where?": At your place; a Physical product picked up from your shop | Delivery |
 | | | Segment, help: In person | Support & Follow Up |
@@ -358,7 +358,7 @@ The categories are intentionally limited to cover the main ways small organisati
 | Physical Delivery | Courier, Postal Service, Local Delivery, Pallet / Freight (a business Segment) | Offering, "How is it sent?": that way | Delivery |
 | Physical Delivery | (none) | Offering, "Who sends it to your customers?": The maker, or Your supplier; "How is it sent?": A fulfilment service. No channel: the maker makes, packs and sends it, its price covering all of it; the customer meets only the parcel (owner, 2026-12-23 01:16-01:20 UTC+2: "A Third-party Fulfilment should not create a channel card", "Just disconnect the Third-party Fulfilment with the channels"; Third-party Fulfilment removed from the list) | — |
 | Physical Delivery | (category only) | Offering, "How do they get it?": Delivered to them, until "How is it sent?" names the way | Delivery |
-| Retail & Wholesale | Retail Stockist (Wholesale Account for a business Segment), Concession / Shop-in-shop, Distributor, Reseller | Segment, "Other shops or sellers": that kind of shop | Purchase |
+| Retail & Wholesale | Retail Stockist (Wholesale Account for a business Segment), Concession / Shop-in-shop, Distributor, Reseller | Offering, "Which shops sell it?": that kind of shop, for that Offering (the Segment's 7b until 2026-12-24); Segment in Wholesale and retail trade, where they buy: Directly from you, Wholesale Account | Purchase |
 | Referral & Affiliates | Customer Referral | Segment, discover: Friends, family & colleagues | Discover |
 | | | Profile, compare: What other people recommend | Evaluation |
 | | | Segment, "How do your customers share what they like?": They post it publicly, or They tell friends and family | Support & Follow Up |

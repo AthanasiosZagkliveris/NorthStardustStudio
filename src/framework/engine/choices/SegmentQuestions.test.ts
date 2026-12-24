@@ -155,8 +155,10 @@ describe("the Segment's questions", () => {
     it("reads an older saved Where do your customers usually shop? as where they buy (I2, 2026-12-19)", () => {
         expect(asSegmentAnswers({ setting: ["mobile"] }).setting).toEqual(["online"]);
         expect(asSegmentAnswers({ setting: ["desktop"] }).setting).toEqual(["online"]);
-        expect(asSegmentAnswers({ setting: ["store"], shops: ["own"] }).setting).toEqual(["own"]);
-        expect(asSegmentAnswers({ setting: ["store"], shops: ["stockists"] }).setting).toEqual(["shops"]);
+        // (Your own shop or studio and Other shops or sellers read as the one shop option since 2026-12-24.)
+        expect(asSegmentAnswers({ setting: ["store"], shops: ["own"] }).setting).toEqual(["shop"]);
+        expect(asSegmentAnswers({ setting: ["store"], shops: ["stockists"] }).setting).toEqual(["shop"]);
+        expect(asSegmentAnswers({ setting: ["online", "own", "shops"] }).setting).toEqual(["online", "shop"]);
     });
 
     it("reads an older saved work situation as working or not, and the situation", () => {
@@ -351,14 +353,12 @@ describe("the questions held back while Planning", () => {
 /* WHERE THEY SHOP, NAMED (owner, 2026-11-15 16:08 and 16:26): the marketplaces and the shops follow Where do your customers usually shop?. */
 describe("the follow-ups of Where do your customers usually shop?", () => {
 
-    it("asks Which marketplaces on a marketplace, Which shops in other shops, and neither online or in your own shop", () => {
+    it("asks Which marketplaces on a marketplace; Which shops is each Offering's since 2026-12-24 (O40), so the Segment no longer asks it", () => {
         const asked = (setting: string) => ids(segmentQuestionsOf("purchasing", { setting: [setting] }, OPEN));
         expect(asked("marketplace")).toContain("marketplaces");
-        expect(asked("marketplace")).not.toContain("shops");
-        expect(asked("shops")).toContain("shops");
-        expect(asked("own")).not.toContain("shops");
         expect(asked("online")).not.toEqual(expect.arrayContaining(["marketplaces"]));
-        expect(asked("online")).not.toContain("shops");
+        expect(SEGMENT_QUESTIONS.some(question => question.id === "shops")).toBe(false);
+        expect(asked("shop")).not.toContain("shops");
     });
 
     it("keeps the marketplace written in under Other while Other is ticked, and reads it back as saved", () => {
@@ -439,7 +439,7 @@ describe("the Segment's Support & Communication", () => {
         // (A video call for a live online session or a business buyer; in person for a session in person, a collection or a shop.)
         expect(help({}, { ...people, help: { ...reach, video: true } })).toContain("video");
         expect(help({}, { ...people, frame: "business", help: reach })).toContain("video");
-        expect(help({ setting: ["own"] }, { ...people, help: reach })).toContain("inperson");
+        expect(help({ setting: ["shop"] }, { ...people, help: reach })).toContain("inperson");
         expect(help({ setting: ["markets"] }, { ...people, help: reach })).toContain("inperson");
         // (Nothing known yet: every way.)
         expect(help({}, people)).toHaveLength(10);

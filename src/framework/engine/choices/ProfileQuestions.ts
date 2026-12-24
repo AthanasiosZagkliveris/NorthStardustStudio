@@ -697,7 +697,7 @@ function profileOrder(id: string, segment: SegmentAnswers, context: SegmentConte
                 ...((answers.c3 ?? []).length > 0 ? ["what-other-people-recommend", "reviews-and-recommendations-online"] : []),
                 ...(discover.includes("peers") ? ["what-other-people-recommend"] : []),
                 ...(discover.includes("search") ? ["reviews-and-recommendations-online"] : []),
-                ...(discover.includes("passing") || setting.some(entry => entry === "shops" || entry === "own" || entry === "markets") ? ["seeing-or-trying-it-in-person"] : []),
+                ...(discover.includes("passing") || setting.some(entry => entry === "shop" || entry === "markets") ? ["seeing-or-trying-it-in-person"] : []),
                 ...(setting.includes("marketplace") ? ["reviews-and-recommendations-online"] : []),
                 // (Owner's yes 2026-12-24 01:46 UTC+2: your website where they buy online; a quote where a business buys formally; a call where they buy directly from you.)
                 ...(setting.includes("online") ? ["your-website"] : []),
