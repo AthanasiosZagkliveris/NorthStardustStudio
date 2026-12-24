@@ -107,6 +107,8 @@ export interface OrganizationDocument {
     comesWithMovedToNotes?: boolean;
     /** Set once every Segment's How do you take payments? has moved to its Offerings' O38 (storageMigrations.movePaymentsToOfferings). */
     paymentsMovedToOfferings?: boolean;
+    /** Set once every Segment's own shop and its shops (Box 4, 7b) have moved to its Offerings' O40 (storageMigrations.moveShopsToOfferings). */
+    shopsMovedToOfferings?: boolean;
     /** Set once the Mission's and the Vision's choices (PB7, PB8, PB10 to PB12) have moved into their text questions and gone (storageMigrations.movePurposeChoicesToTexts). */
     purposeChoicesMovedToTexts?: boolean;
     /**

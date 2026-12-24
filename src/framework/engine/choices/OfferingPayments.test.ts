@@ -31,9 +31,10 @@ describe("How do you take payments? on the Offering (Questions 16, O38)", () => 
 
     it("is asked only where they buy from you yourself: online, in your own shop, at markets or directly, or nothing said yet", () => {
         expect(offeringAsks("o38", contextOf({ setting: ["marketplace"] }), {})).toBe(false);
-        expect(offeringAsks("o38", contextOf({ setting: ["shops"], shops: ["stockists", "resellers"] }), {})).toBe(false);
-        expect(offeringAsks("o38", contextOf({ setting: ["shops", "own"], shops: ["stockists"] }), {})).toBe(true);
-        expect(offeringAsks("o38", contextOf({ setting: ["shops", "markets"] }), {})).toBe(true);
+        // (In a shop: your own takes the money, another business's takes it for you; each Offering's Which shops sell it?, O40, since 2026-12-24.)
+        expect(offeringAsks("o38", contextOf({ setting: ["shop"] }), { o40: ["stockists", "resellers"] })).toBe(false);
+        expect(offeringAsks("o38", contextOf({ setting: ["shop"] }), { o40: ["own", "stockists"] })).toBe(true);
+        expect(offeringAsks("o38", contextOf({ setting: ["shop", "markets"] }), {})).toBe(true);
         expect(offeringAsks("o38", contextOf({ setting: ["direct"] }), {})).toBe(true);
         expect(offeringAsks("o38", contextOf({}), {})).toBe(true);
         // (A saved answer where they no longer buy from you is not shown.)
@@ -76,13 +77,13 @@ describe("How do you take payments? on the Offering (Questions 16, O38)", () => 
     });
 
     it("offers On invoice terms in How do they pay? only where this Offering takes invoices", () => {
-        const context: OfferingContext = contextOf({ setting: ["own"] });
+        const context: OfferingContext = contextOf({ setting: ["direct"] });
         expect(ids(offeringOptions("o30", context, { o25: ["project"], o38: ["invoicepo"] }))).toContain("invoice");
         expect(ids(offeringOptions("o30", context, { o25: ["project"], o38: ["card"] }))).not.toContain("invoice");
     });
 
     it("makes each way a Direct Payment channel for the Offerings that take it", () => {
-        const segment = segmentOf({ setting: ["own"] }, [{ questions: { o38: ["card"] } }, { questions: { o38: ["card", "bnpl"] } }]);
+        const segment = segmentOf({ setting: ["shop"] }, [{ questions: { o40: ["own"], o38: ["card"] } }, { questions: { o40: ["own"], o38: ["card", "bnpl"] } }]);
         const purchase = journeySuggestions(segment, firms).filter(entry => entry.stage === "purchase" && entry.category === "Direct Payment");
         expect(purchase.map(entry => [entry.name, entry.offeringIds])).toEqual([["Card", ["o0", "o1"]], ["Payment Link", ["o1"]]]);
         const marketplace = segmentOf({ setting: ["marketplace"] }, [{ questions: { o38: ["card"] } }]);

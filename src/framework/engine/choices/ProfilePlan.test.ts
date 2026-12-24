@@ -133,7 +133,7 @@ describe("the orders added on the owner's yes (2026-12-24 01:46 UTC+2)", () => {
     it("orders how they compare options by where and how the Segment buys", () => {
         expect(ids("d1", { setting: ["online"] }, people)[0]).toBe("your-website");
         expect(ids("d1", { setting: ["markets"] }, people)[0]).toBe("seeing-or-trying-it-in-person");
-        expect(ids("d1", { setting: ["own"] }, people)[0]).toBe("seeing-or-trying-it-in-person");
+        expect(ids("d1", { setting: ["shop"] }, people)[0]).toBe("seeing-or-trying-it-in-person");
         expect(ids("d1", { authorise: ["procurement"] }, business)[0]).toBe("a-quote-or-proposal");
         expect(ids("d1", { setting: ["direct"] }, people).slice(0, 2)).toEqual(["a-phone-call", "a-video-call"]);
         expect(ids("d1", { setting: ["direct"] }, people)).toHaveLength(ids("d1", {}, people).length);
