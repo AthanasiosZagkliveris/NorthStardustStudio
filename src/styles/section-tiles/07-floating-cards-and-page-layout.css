@@ -4344,4 +4344,20 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 
 }
 
+/* THE MISSION'S PARAGRAPH (MissionChoices, owner, 2026-12-24: "autogenerate a paragraph at the mission, from the organisation and positioning as information"):
+   read-only words in the body size and ink of a cell's text, wrapping in the field's width (docs/08-design/02-layout-rules.md section 6, "A read-only paragraph under its label"). */
+.purpose-context {
+
+    margin: 0;
+
+    font-size: var(--font-body);
+
+    line-height: var(--field-line);
+
+    color: var(--text-default);
+
+    overflow-wrap: anywhere;
+
+}
+
 }
