@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,928 tests in 289 files.**
+**2,931 tests in 290 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,279 | 113 |
+| [Business rules](#business-rules-every-test) | 1,282 | 114 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,9 +2056,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-113 files, 1,279 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+114 files, 1,282 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (46 files, 535 tests)
+### src/framework/engine/ (47 files, 538 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2300,6 +2300,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the minimum order (X6)** (2)
   - without a minimum the cost follows the units sold
   - buys the minimum when a purchase is needed, carries the excess, and buys nothing while stock covers the demand
+
+#### channelNamesMatch.test.ts (3)
+
+- **a channel is named the same on every card** (3)
+  - the Profile's events (C4) and the Competitor's In Person list are the In Person channel cards' names
+  - the Offering's named ways of sending are the delivery channel cards' names
+  - K5's first group holds the channels the answers make, never a faded suggestion
 
 #### CostNature.test.ts (22)
 
