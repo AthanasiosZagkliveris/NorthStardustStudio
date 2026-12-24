@@ -602,17 +602,73 @@ export function competitorMarketplaces<T extends { id: string }>(list: readonly 
     return list.filter(option => !physical || !APP_STORES.includes(option.id) || chosen.includes(option.id));
 }
 
+/** K1's answer as the kind of main offer (Questions 14, K1): physical, digital or service; none while unanswered. */
+export function competitorOffer(answers: CompetitorAnswers): "physical" | "digital" | "service" | undefined {
+    const offer = (answers.k1 ?? [])[0];
+    return offer === "Physical product" ? "physical" : offer === "Digital product" ? "digital" : offer === "Service" ? "service" : undefined;
+}
+
+/** What orders K5's other lists (the Competitor drop-downs plan): the competitor's main offer (K1), whether the Segment is of businesses, and the Segment's own answers. */
+export interface CompetitorChannelContext {
+    offer?: "physical" | "digital" | "service";
+    business?: boolean;
+    segment?: Readonly<Record<string, readonly string[] | undefined>>;
+}
+
 /**
- * K5'S SOCIAL MEDIA, COMMUNITIES AND EVENTS (the Competitor card plan, 3): those the Segment's Profiles tick (C2 to C4) first, the most ticked first, so the
- * channels the customers use are compared first. An order only.
+ * THE SUB-CHANNELS EACH ANSWER PUTS FIRST (the Competitor drop-downs plan, owner's go 2026-12-24 17:18 UTC+2): K1 is the competitor's main offer and K5 covers its
+ * whole business, so these only order a list, never hide (Questions 14, K5). The Segment's answers are its customers' (adverts they see, where they discover, how
+ * they share and decide), never the founder's own; the Profiles' "How does {s} compare options?" (D1) speaks for the phone and print.
  */
-export function competitorSubchannelOrder<T extends { id: string }>(channel: string, list: readonly T[], profiles: readonly CompetitorAnswers[]): T[] {
-    const question = SUBCHANNEL_QUESTION[channel];
-    if (!question) {
-        return [...list];
+function channelLeads(channel: string, context: CompetitorChannelContext, profiles: readonly CompetitorAnswers[]): string[][] {
+    const { offer, business } = context;
+    const segment = context.segment ?? {};
+    const has = (id: string, option: string) => (segment[id] ?? []).includes(option);
+    const profilesTick = (option: string) => profiles.filter(profile => (profile.d1 ?? []).includes(option)).length;
+    const each = (n: number, ids: string[]) => Array.from({ length: n }, () => ids);
+    switch (channel) {
+        case "website":
+            return [offer === "service" ? ["booking-registration-page"] : offer === "digital" ? ["online-store", "landing-page"] : offer === "physical" ? ["online-store"] : []];
+        case "retail-wholesale":
+            // (As an Offering's "Which shops sell it?" orders them: a digital product's resellers, a business Segment's wholesale and distributors, a product's stockists.)
+            return [offer === "digital" ? ["reseller"] : [], business ? ["wholesale-account", "distributor"] : [],
+                offer === "physical" ? ["retail-stockist", "concession-shop-in-shop"] : offer === "service" ? ["concession-shop-in-shop", "reseller"] : []];
+        case "samples-trials":
+            // (As the Profile's D1 matches the ways to try it first to each kind of Offering: segmentTrials.)
+            return [offer === "physical" ? (business ? ["free-sample", "demo"] : ["free-sample"]) : offer === "digital" ? ["free-trial", "demo"] : offer === "service" ? ["taster-session-free-class", "demo"] : []];
+        case "advertising":
+            return [has("advertising", "press") || has("advertising", "journals") ? ["newspaper-magazine"] : [], has("advertising", "radio") ? ["radio"] : [],
+                has("advertising", "tv") ? ["tv"] : [], has("advertising", "outdoor") ? ["billboard-outdoor"] : []];
+        case "print-mail":
+            return [has("discover", "flyers") ? ["flyers-posters"] : [], has("discover", "post") ? ["direct-mail", "catalogue-brochure"] : [],
+                ...each(profilesTick("a-catalogue-or-brochure"), ["catalogue-brochure"])];
+        case "referral-affiliates":
+            return [has("discover", "creators") ? ["influencer-ambassador"] : [], has("discover", "affiliates") ? ["affiliate"] : [], has("discover", "partners") ? ["referral-partner"] : [],
+                has("discover", "peers") || has("share", "friends") || has("path", "validator") ? ["customer-referral"] : [],
+                ...each(profilesTick("what-other-people-recommend"), ["customer-referral"])];
+        case "phone-messaging":
+            return each(profilesTick("a-phone-call"), ["phone-call"]);
+        default:
+            return [];
     }
-    const count = (id: string) => profiles.filter(profile => (profile[question] ?? []).includes(id)).length;
-    return list.map((option, at) => ({ option, at, n: count(option.id) })).sort((a, b) => b.n - a.n || a.at - b.at).map(entry => entry.option);
+}
+
+/**
+ * K5'S SUB-CHANNELS IN ORDER (the Competitor card plan, 3, and the Competitor drop-downs plan): social media, communities and events, those the Segment's Profiles
+ * tick (C2 to C4) first, the most ticked first, so the channels the customers use are compared first; the other lists by the answers that speak for them
+ * (channelLeads), the most named first, then the order the answers name them. An order only.
+ */
+export function competitorSubchannelOrder<T extends { id: string }>(channel: string, list: readonly T[], profiles: readonly CompetitorAnswers[], context: CompetitorChannelContext = {}): T[] {
+    const question = SUBCHANNEL_QUESTION[channel];
+    if (question) {
+        const count = (id: string) => profiles.filter(profile => (profile[question] ?? []).includes(id)).length;
+        return list.map((option, at) => ({ option, at, n: count(option.id) })).sort((a, b) => b.n - a.n || a.at - b.at).map(entry => entry.option);
+    }
+    const leads = channelLeads(channel, context, profiles);
+    const named = leads.flat();
+    const votes = (id: string) => leads.filter(lead => lead.includes(id)).length;
+    const first = (id: string) => named.includes(id) ? named.indexOf(id) : named.length;
+    return list.map((option, at) => ({ option, at })).sort((a, b) => votes(b.option.id) - votes(a.option.id) || first(a.option.id) - first(b.option.id) || a.at - b.at).map(entry => entry.option);
 }
 
 /** The Profile question each K5 channel's list is (Questions 13, C2 to C4). */

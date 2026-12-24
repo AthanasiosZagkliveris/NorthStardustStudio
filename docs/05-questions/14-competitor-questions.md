@@ -4,6 +4,21 @@ Status: **specification**, written 2026-11-03; built. Every question of the Comp
 
 Related: Questions 12 (the Segment, whose answers give K2, K3 and K9 their options and rows), Questions 13 (the Profile, whose priorities order K8's rows), Questions 8 (Positioning, whose Differentiation moved here as K14 on 2026-11-08), Questions 15 (the Value Proposition, which reads K8 and will read K10, not built yet), Questions 16 (the Offering, whose Type list K1 shares; a Review check against the Offerings waits until one exists), Research 3 (the list L1 and the value crosswalk, 5.2a), Questions 2 (6.6, the design this refines), Research 1 (FUN-47, FUN-50 to FUN-58, the sources of the 2026-11-04 research), `src/framework/engine/answers/AnswerBusinessFoundation.ts` and `src/components/interview/editors/foundation/shared.tsx` (the card today).
 
+**Contents**
+
+- [Box. Offerings](#box-offerings)
+- [Box. Market](#box-market)
+- [Box. Customer Acquisition](#box-customer-acquisition)
+- [Box. Customer Experience](#box-customer-experience)
+- [Band. Strengths and Weaknesses](#band-strengths-and-weaknesses)
+- [Band. Opportunities and Threats](#band-opportunities-and-threats)
+- [Section. Insights](#section-insights)
+- [As built: the readings chosen (2026-11-04)](#as-built-the-readings-chosen-2026-11-04)
+- [Other ways to answer (proposed, 2026-11-04)](#other-ways-to-answer-proposed-2026-11-04)
+- [What changes when an answer above changes](#what-changes-when-an-answer-above-changes)
+- [Decided, and still to decide](#decided-and-still-to-decide)
+- [Numbers changed on 2026-11-04](#numbers-changed-on-2026-11-04)
+
 **What the card is.** A Competitor belongs to its Segment, as a Profile does. The tile "Competitors" in the Segment's frame lists that Segment's competitors as small tiles, and each opens as a floating card.
 - **The small tile:** the number and the name and, under them, the Type ("Direct competitor"). A tile with no Type chosen shows only the number and the name.
 
@@ -150,6 +165,16 @@ This follows the type rules already built for the text boxes: a substitute has n
 - **Kept as:** the channels under `k5`; the sub-channels under `k5-sub`, each "channel:sub" (`social-media:instagram`), kept while their channel is ticked. A channel's rating saved before 2026-11-04 (`k5-rating`) is dropped on the next answer and read by nothing.
 - **Follows the Profiles and K1 (the Competitor card plan, 1 and 3; owner's go 2026-12-24 13:37 UTC+2; built):** social media, communities and events list those the Segment's Profiles tick (C2 to C4) first, the most ticked first (`competitorSubchannelOrder`); a physical product is offered no app store among its marketplaces, a chosen one kept (`competitorMarketplaces`).
 - **Not yet:** the sub-channels in the order of the App User's industry and country, as K6's platforms are: no source by industry was found for social media, communities or events; they stay in the Profile's order.
+- **The other lists follow what they offer and your customers (the Competitor drop-downs plan; owner's go 2026-12-24 17:18 UTC+2; built):** K1 is their main offer and K5 covers their whole business, so these only order a list and never hide an option (`competitorSubchannelOrder`, `channelLeads`). The Segment's answers read are the customers' own, never the founder's (The purpose): "How do you keep in touch after the sale?" orders nothing, so Email stays in its order.
+  - *Website:* Online Store first for a product (Landing Page next for a digital one), Booking / Registration Page first for a service.
+  - *Retail & Wholesale:* as an Offering's "Which shops sell it?" orders them (Questions 16, O40): a digital product's Reseller first; for a Segment of businesses Wholesale Account and Distributor; a physical product's Retail Stockist and Concession; a service's Concession and Reseller.
+  - *Samples & Trials:* as the Profile's D1 matches the ways to try it first to each kind of Offering (`segmentTrials`): Free Sample for a physical product (and Demo for a Segment of businesses), Free Trial and Demo for a digital product, Taster Session / Free Class and Demo for a service.
+  - *Advertising:* the Segment's "Where do they see adverts?" first (Journals / trade magazines read as Newspaper / Magazine).
+  - *Print & Mail:* "Where do your customers discover new products?" Flyers or posters, then Letters or catalogues in the post; a Profile comparing by a catalogue or brochure (D1).
+  - *Referral & Affiliates:* the same question's Creators, Affiliate sites, Partner businesses and Friends, family & colleagues; "They tell friends and family" and buying on a recommendation; a Profile comparing by word of mouth (D1).
+  - *Phone & Messaging:* Phone Call first where a Profile compares options by a phone call (D1).
+  - *Marketplace:* the groups that sell their main offer first (products for a physical product; downloads and online courses for a digital one; classes and hired services for a service; `marketplacesFor`, `offer`). For an **indirect competitor**, who sells another kind of offering to the same customers, the list follows only the customers (country, people or business, where they are, their age), not the founder's activity codes or purposes (`competitorMarketplaceList`), so a digital indirect competitor is offered the download marketplaces. The app stores stay hidden for a physical product (owner, 2026-12-24 17:12 UTC+2: an app store never sells the product itself).
+  - *Online / live and Email* keep their own order: no customer answer names a meeting tool, and Email's only reader would be the founder's own answer.
 - **Options (owner, 2026-11-17):** Advertising, Print & mail and Samples & trials join the list; the channel groups the customers' own answers use come first, headed "Your customers' channels", then the rest, headed "Others" (`competitorChannelOptions`). "Your customers' channels" holds only the channels the answers make, as the Segment's Channels & Journey cards hold them; a faded suggestion (offered, never made) stays under Others (owner, 2026-12-24, "At competitor's - yours does not match"; heading kept, his pick; until then built from every suggestion).
 - **Connections:**
   - *Comes from:* the channel categories of Customer Engagement by id (`BUSINESS_CHANNEL_CATEGORIES`); the sub-channel lists from the Profile's C2, C3 and C4 (Questions 13).

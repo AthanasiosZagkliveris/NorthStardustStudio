@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,946 tests in 292 files.**
+**2,961 tests in 293 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,296 | 116 |
+| [Business rules](#business-rules-every-test) | 1,311 | 117 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-116 files, 1,296 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+117 files, 1,311 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3189,7 +3189,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (15 files, 268 tests)
+### src/framework/engine/choices/ (16 files, 283 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3202,6 +3202,29 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - writes the drafts and the Business Plan's line (Questions 11, section 3)
   - offers BA9 the Values by their ids, keeps a tick on a Value still there, and writes the Lasting impression (Questions 11, BA9)
   - puts the trade's own terms first only where every Segment is a business
+
+#### CompetitorDropdowns.test.ts (15)
+
+- **What do they offer? orders their lists, never hides (Questions 14, K5)** (3)
+  - reads K1 as the kind of main offer
+  - puts the Website, Retail & Wholesale and Samples & Trials that fit first, and keeps every option
+  - leaves a list in its own order while nothing speaks for it
+- **the customers' own answers order the rest (Questions 14, K5)** (3)
+  - Advertising follows the adverts they see; Print & Mail and Referral & Affiliates where they discover and how they share
+  - Phone & Messaging puts the phone call first where a Profile compares options by one
+  - never reads the founder's own answers: Email stays in its order whatever How do you keep in touch? says
+- **Marketplace: the main offer's groups first; an indirect competitor follows only the customers** (1)
+  - orders the groups by the main offer
+- **five scenarios** (5)
+  - 1. Bristol refill cleaning products (B2C) against a supermarket's eco range: the stockists and a free sample first, billboards as their customers see them
+  - 2. Denver dog-training app (B2C) against a local trainer (indirect, a service): the Booking Page and a taster first, Rover among its marketplaces
+  - 3. Perth mobile bike repair (B2C) against a bike shop: a concession first, every shop kept
+  - 4. Ottawa translation for small firms (B2B) against translation software: the reseller and a free trial first
+  - 5. Limerick craft spirits for bars (B2B) against another distillery: wholesale and a free sample first, trade magazines as newspapers and magazines
+- **Lumen & Loom: Premium homeware brands, an indirect competitor** (3)
+  - as a physical product, puts the product marketplaces first and the class bookings last
+  - as a digital product, is offered the download marketplaces your codes would not bring, first
+  - keeps the Segment's own list for a direct competitor
 
 #### CompetitorPlan.test.ts (5)
 

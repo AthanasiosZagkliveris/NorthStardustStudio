@@ -829,8 +829,23 @@ function helpPlaceLabel(id: string): string | undefined {
 }
 
 /** The marketplaces a Segment is offered (K1, Marketplaces.ts), in their groups and order. */
-function segmentMarketplaces(answers: SegmentAnswers, context: SegmentContext) {
-    return marketplacesFor({ country: context.country, codes: context.codes, purposes: context.purposes, frame: context.frame, relations: context.relations, answers });
+function segmentMarketplaces(answers: SegmentAnswers, context: SegmentContext, competitor?: CompetitorMarketplaceFor) {
+    // (A competitor's K5 (the Competitor drop-downs plan, owner's go 2026-12-24 17:18 UTC+2): an indirect competitor sells another kind of offering, so its list
+    // follows only the customers (country, people or business, reach, age), not the founder's activity codes or purposes; its main offer (K1) orders the groups.)
+    const own = !competitor?.indirect;
+    return marketplacesFor({ country: context.country, codes: own ? context.codes : [], purposes: own ? context.purposes : [], frame: context.frame, relations: context.relations, answers,
+        offer: competitor?.offer });
+}
+
+/** Which competitor a marketplace list is for (K5): its main offer (K1) and whether it is an indirect competitor. */
+export interface CompetitorMarketplaceFor {
+    offer?: "physical" | "digital" | "service";
+    indirect?: boolean;
+}
+
+/** The marketplaces a competitor's K5 offers, in their groups and order, without Other (Questions 14, K5). */
+export function competitorMarketplaceList(answers: SegmentAnswers, context: SegmentContext, competitor: CompetitorMarketplaceFor): SegmentOption[] {
+    return segmentMarketplaces(answers, context, competitor).map(({ entry, heading }) => heading ? { id: entry.id, label: entry.label, heading } : { id: entry.id, label: entry.label });
 }
 
 /** The options a question offers a Segment: the ones that fit what it has answered and what Identity chose. An option already chosen stays. */

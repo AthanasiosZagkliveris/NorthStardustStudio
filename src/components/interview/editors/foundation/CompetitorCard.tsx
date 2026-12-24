@@ -21,8 +21,9 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
-import { competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
-import { segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { competitorOffer, competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, segmentChannelCategoryIds, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { effectiveSegmentAnswers, segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
@@ -284,8 +285,12 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     const on = channels.includes(channel.id);
                     // (Marketplace: the Segment's own list with its filters, a saved one kept: segmentMarketplaceOptions.)
                     // (No app store for a physical product; the Profiles' own ticks first: competitorMarketplaces, competitorSubchannelOrder, the Competitor card plan.)
-                    const list = !on ? undefined : channel.id === "marketplace" ? competitorMarketplaces(segmentMarketplaceOptions(segment, identity, subsOf(channel.id)), answers, subsOf(channel.id))
-                        : competitorSubchannelOrder(channel.id, COMPETITOR_SUBCHANNELS[channel.id] ?? [], segment.profiles.map(profile => profile.questions ?? {}));
+                    // (The other lists by their main offer, the Segment's kind and its customers' own answers; an indirect competitor's marketplaces follow only the
+                    // customers: the Competitor drop-downs plan, owner's go 2026-12-24 17:18 UTC+2.)
+                    const list = !on ? undefined : channel.id === "marketplace"
+                        ? competitorMarketplaces(segmentMarketplaceOptions(segment, identity, subsOf(channel.id), { offer: competitorOffer(answers), indirect: competitor.type === "indirect" }), answers, subsOf(channel.id))
+                        : competitorSubchannelOrder(channel.id, COMPETITOR_SUBCHANNELS[channel.id] ?? [], segment.profiles.map(profile => profile.questions ?? {}),
+                            { offer: competitorOffer(answers), business: segmentIsBusiness(segment), segment: effectiveSegmentAnswers(segment, identity) });
                     const chosen = subsOf(channel.id);
                     // One dropdown to start with; each chosen sub-channel keeps its row.
                     const rows = chosen.length > 0 ? chosen : [""];
