@@ -41,35 +41,54 @@ describe("the Mission's paragraph from the Organisation and the Positioning (own
     const lumen = { name: "Lumen & Loom Studio Ltd", form: "Private limited company", country: "United Kingdom", work: ["Manufacture of soft furnishings", "Cultural education"], customers: ["b2c"], audience: ["adult"], buying: ["direct"], purposes: ["creation"] };
 
     it("says what the business is and does, then whom it sells to and what it helps them do, in two plain sentences", () => {
-        expect(missionContext(lumen)).toBe("Lumen & Loom Studio Ltd is a private limited company in the United Kingdom, working in the manufacture of soft furnishings, as well as cultural education. It sells to adults, helping them express their creativity.");
+        expect(missionContext(lumen)).toBe("Lumen & Loom Studio Ltd is a private limited company in the United Kingdom that makes soft furnishings and provides cultural education. It sells to adults, helping them express their creativity.");
         expect(missionContext({ name: "Quillfield Automation", form: "Sole Proprietorship", country: "United States of America", work: ["Computer Systems Design Services"], customers: ["b2b"], audience: ["smb"], buying: ["direct"], purposes: ["productivity"] }))
-            .toBe("Quillfield Automation is a sole proprietorship in the United States of America, working in computer systems design services. It sells to small businesses, helping them work more efficiently.");
+            .toBe("Quillfield Automation is a sole proprietorship in the United States of America that provides computer systems design services. It sells to small businesses, helping them work more efficiently.");
     });
 
     it("has no brackets, colons or slashes, and says only a buyer who buys for someone else", () => {
         const said = missionContext({ ...lumen, work: ["Retail sale of games and toys in specialised stores", "Other personal service activities n.e.c."], audience: ["young"], buying: ["proxy"], purposes: ["gifting", "entertainment"] });
-        expect(said).toBe("Lumen & Loom Studio Ltd is a private limited company in the United Kingdom, working in the retail sale of games and toys in specialised stores, as well as personal service activities. It sells to young adults who buy for someone else, helping them find the right gift and enjoy themselves.");
+        expect(said).toBe("Lumen & Loom Studio Ltd is a private limited company in the United Kingdom that sells games and toys and provides personal services. It serves young adults who buy for someone else, helping them find the right gift and enjoy themselves.");
         expect(said).not.toMatch(/[()/:]/);
     });
 
     it("reads naturally for every list's titles and every mix of answers", () => {
         const base = { name: "", form: "", country: "", work: [] as string[], customers: [] as string[], audience: [] as string[], buying: [] as string[], purposes: [] as string[] };
         expect(missionContext({ ...base, name: "Maple Toy Box", form: "Sole Proprietorship", country: "Canada", work: ["Toy and hobby goods merchant wholesalers", "Hobby, toy and game retailers"], customers: ["b2c"], audience: ["adult"], buying: ["proxy"], purposes: ["gifting", "entertainment"] }))
-            .toBe("Maple Toy Box is a sole proprietorship in Canada, working in toy and hobby goods wholesale, as well as hobby, toy and game retail. It sells to adults who buy for someone else, helping them find the right gift and enjoy themselves.");
+            .toBe("Maple Toy Box is a sole proprietorship in Canada that sells hobbies, toys and games, and toy and hobby goods wholesale. It serves adults who buy for someone else, helping them find the right gift and enjoy themselves.");
         expect(missionContext({ ...base, name: "Harbour Physio", form: "Partnership", country: "New Zealand", work: ["Physiotherapy service", "Massage therapy service", "Fitness centre operation"], customers: ["b2c"], audience: ["adult", "senior"], buying: ["direct"], purposes: ["health"] }))
-            .toBe("Harbour Physio is a partnership in New Zealand, working in physiotherapy services, as well as massage therapy services and other activities. It sells to adults and older people, helping them look after their health.");
+            .toBe("Harbour Physio is a partnership in New Zealand that provides physiotherapy and massage therapy services. It sells to adults and older people, helping them look after their health.");
         expect(missionContext({ ...base, name: "Bright Path Tutoring", form: "Sole Trader", country: "Australia", work: ["Other Education n.e.c."], customers: ["b2c"], audience: ["young"], buying: ["dual"], purposes: ["learning"] }))
-            .toBe("Bright Path Tutoring is a sole trader in Australia, working in education. It sells to young adults who buy for themselves and for others, helping them learn new skills.");
+            .toBe("Bright Path Tutoring is a sole trader in Australia that provides education. It sells to young adults who buy for themselves and for others, helping them learn new skills.");
         expect(missionContext({ ...base, name: "Oven Door Bakery", form: "Private limited company", country: "Ireland", work: ["Manufacture of bread; manufacture of fresh pastry goods and cakes"], customers: ["b2c", "b2b"], audience: ["adult", "smb"], buying: ["direct"], purposes: ["everyday"] }))
-            .toBe("Oven Door Bakery is a private limited company in Ireland, working in the manufacture of bread and manufacture of fresh pastry goods and cakes. It sells to adults and small businesses, helping them meet their everyday needs.");
-        expect(missionContext({ ...base, country: "Other", work: ["Web design"], customers: ["b2c"], purposes: ["social"] })).toBe("The business works in web design. It sells to people, helping them connect with others.");
+            .toBe("Oven Door Bakery is a private limited company in Ireland that makes bread, fresh pastry goods and cakes. It sells to adults and small businesses, helping them meet their everyday needs.");
+        expect(missionContext({ ...base, country: "Other", work: ["Web design"], customers: ["b2c"], purposes: ["social"] })).toBe("The business provides web design. It sells to people, helping them connect with others.");
         expect(missionContext({ ...base, name: "Fern & Field", country: "United Kingdom" })).toBe("Fern & Field is based in the United Kingdom.");
     });
 
     it("drops what is not given, and says nothing with nothing given", () => {
         expect(missionContext({ ...lumen, work: [], audience: [], buying: [], purposes: [] })).toBe("Lumen & Loom Studio Ltd is a private limited company in the United Kingdom. It sells to people.");
         expect(missionContext({ name: "", form: "", country: "", work: [], customers: [], audience: [], buying: [], purposes: [] })).toBe("");
-        expect(missionContext({ ...lumen, form: "LLC", country: "Ireland" }).startsWith("Lumen & Loom Studio Ltd is an LLC in Ireland, working in")).toBe(true);
+        expect(missionContext({ ...lumen, form: "LLC", country: "Ireland" }).startsWith("Lumen & Loom Studio Ltd is an LLC in Ireland that makes soft furnishings")).toBe(true);
     });
 
+
+    it("says each kind of work by a plain verb, in all six lists, and a long list by its first two things", () => {
+        const doing = (work: string[]) => missionContext({ name: "X", form: "", country: "", work, customers: [], audience: [], buying: [], purposes: [] });
+        expect(doing(["Retail sale of flowers, plants, seeds, fertilisers, pet animals and pet food in specialised stores"])).toBe("X sells flowers and plants.");
+        expect(doing(["Heavy Duty Truck Manufacturing"])).toBe("X makes heavy duty trucks.");
+        expect(doing(["Ready-mix concrete manufacturing"])).toBe("X makes ready-mix concrete.");
+        expect(doing(["Plastic bag and pouch manufacturing"])).toBe("X makes plastic bags and pouches.");
+        expect(doing(["Cotton Growing"])).toBe("X grows cotton.");
+        expect(doing(["House Construction"])).toBe("X builds houses.");
+        expect(doing(["Art pottery mfg"])).toBe("X makes art pottery.");
+        expect(doing(["Boat building or repair (all vessels under 50 tonnes displacement)"])).toBe("X builds boats.");
+        expect(doing(["Operation of sports facilities"])).toBe("X runs sports facilities.");
+        expect(doing(["Advertising agencies"])).toBe("X works in advertising.");
+        expect(doing(["Road Freight Transport"])).toBe("X works in road freight transport.");
+        expect(doing(["Writer"])).toBe("X works as a writer.");
+        expect(doing(["Manufacture of other food products n.e.c."])).toBe("X makes food products.");
+        expect(doing(["Wholesale of metals and metal ores"])).toBe("X sells metals and metal ores wholesale.");
+        expect(doing(["Fruit juice or fruit juice drink mfg - less than single strength"])).toBe("X makes fruit juice or fruit juice drinks.");
+    });
 });
