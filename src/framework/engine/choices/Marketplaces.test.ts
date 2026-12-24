@@ -121,3 +121,14 @@ describe("the Segment's marketplaces (K1)", () => {
     });
 
 });
+
+describe("Vimeo On Demand and Substack are not marketplaces (owner, 2026-12-23 20:35 and 2026-12-24 22:41 UTC+2)", () => {
+    it("are gone from the one list, the fee rows and the Marketplace subchannels", async () => {
+        const { BUSINESS_CHANNEL_CATEGORIES } = await import("../businessFoundation/channelCategories");
+        const gone = ["Vimeo On Demand", "Substack"];
+        expect(MARKETPLACES.filter(entry => gone.includes(entry.provider) || entry.id === "vimeo" || entry.id === "substack")).toEqual([]);
+        expect(CHANNEL_FEE_DATA.filter(row => gone.includes(row.provider))).toEqual([]);
+        const subchannels = BUSINESS_CHANNEL_CATEGORIES.find(category => category.label === "Marketplace")!.channels.map(channel => channel.label);
+        expect(subchannels.filter(label => gone.includes(label))).toEqual([]);
+    });
+});

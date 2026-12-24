@@ -68,8 +68,6 @@ export interface Marketplace {
     terms: { subscribe: boolean; files: boolean };
     /** Its words on Customer Engagement's subchannel list. */
     description: string;
-    /** No longer offered (not a marketplace, owner 2026-12-23 20:35 UTC+2): a saved tick still reads. */
-    retired?: boolean;
 }
 
 const DESIGN: Prefixes = { sic: ["741"], naics: ["5414"], anzsic: ["6924"] };
@@ -192,13 +190,7 @@ export const MARKETPLACES: readonly Marketplace[] = [
     { id: "rover", label: "Rover", provider: "Rover", group: "services", countries: ["GB", "IE", "US", "CA"], trades: PET_CARE, inPerson: true, books: ["task"], terms: ONE_OFF,
         description: "A marketplace for pet sitting and dog walking." },
     { id: "pawshake", label: "Pawshake", provider: "Pawshake", group: "services", countries: ["AU", "NZ", "GB"], trades: PET_CARE, inPerson: true, books: ["task"], terms: ONE_OFF,
-        description: "A marketplace for pet sitting and dog walking." },
-
-    // (Not marketplaces (owner, 2026-12-23 20:35 UTC+2): the seller's own page, the buyer does not choose among sellers there. A saved tick still reads.)
-    { id: "vimeo", label: "Vimeo On Demand", provider: "Vimeo On Demand", group: "downloads", retired: true, terms: { subscribe: true, files: true },
-        description: "A platform for selling or renting films and video series." },
-    { id: "substack", label: "Substack", provider: "Substack", group: "downloads", retired: true, terms: { subscribe: true, files: true },
-        description: "A platform for paid newsletters and subscriptions." }
+        description: "A marketplace for pet sitting and dog walking." }
 ];
 
 
@@ -301,7 +293,7 @@ export function marketplacesFor(context: MarketplaceContext): { entry: Marketpla
     const wolfBadgerFits = goodsKinds.length === 0 || goodsKinds.some(kind => WOLF_BADGER_KINDS.includes(kind) || WOLF_BADGER_KINDS.includes(kind.split(":")[0]));
 
     const kept = MARKETPLACES.flatMap(entry => {
-        if (entry.retired || !sellsIn(entry, context.country)) {
+        if (!sellsIn(entry, context.country)) {
             return [];
         }
         // Rule 1.

@@ -540,7 +540,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
 
 - **Control:** ticks, up to two (I10, 2026-12-19), ending in Other, written in as a numbered list (one name a row); a name written under Other counts as one.
 - **Asked when:** question 7 has On a marketplace (owner, 2026-11-15 16:26).
-- **Options (K1, the plan "Segment card & Business System unlock", section 2; owner's go 2026-12-23 20:37 UTC+2, "Build it"):** one list, `Marketplaces.ts`, read by this question, question 7's words, the Marketplace subchannels and the fee rows. A marketplace is a platform where third-party sellers sell, the buyer chooses on the platform, and the terms, the payment and the order happen there (HMRC, Online marketplaces; DST18100). Vimeo On Demand and Substack fail that test and are no longer offered (owner's pick 2026-12-23 20:35 UTC+2); a saved tick still reads.
+- **Options (K1, the plan "Segment card & Business System unlock", section 2; owner's go 2026-12-23 20:37 UTC+2, "Build it"):** one list, `Marketplaces.ts`, read by this question, question 7's words, the Marketplace subchannels and the fee rows. A marketplace is a platform where third-party sellers sell, the buyer chooses on the platform, and the terms, the payment and the order happen there (HMRC, Online marketplaces; DST18100). Vimeo On Demand and Substack fail that test (owner's pick 2026-12-23 20:35 UTC+2) and are removed from the list, its fee rows and the Marketplace subchannels; nothing is kept for saved answers, as no founder has used the app yet (owner, 2026-12-24 22:41 UTC+2).
 
 The headings name the kind of Offering alone, with no "For your" in front (owner, 2026-12-23 23:01 UTC+2).
 

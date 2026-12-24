@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,990 tests in 295 files.**
+**2,991 tests in 295 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,340 | 119 |
+| [Business rules](#business-rules-every-test) | 1,341 | 119 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-119 files, 1,340 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+119 files, 1,341 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3189,7 +3189,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (18 files, 312 tests)
+### src/framework/engine/choices/ (18 files, 313 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3304,7 +3304,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps the competitors of the same kind that meet the Offering's needs, each with the Offering it is closest to
   - places the price by the Offering's strengths against the competitors' ratings
 
-#### Marketplaces.test.ts (12)
+#### Marketplaces.test.ts (13)
 
 - **the Segment's marketplaces (K1)** (12)
   - Kiln & Clay, Nottingham: goods and classes, gifts and Status & Premium first, Udemy hidden for want of Learning; Wolf & Badger and OnBuy wait for their fees
@@ -3319,6 +3319,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - K1b: "On a marketplace" says its few words, "or app store" where one is kept, its examples in the "i" (owner, 2026-12-24 14:21 UTC+2), and is not offered where none fits
   - no new marketplace is offered before its fee is checked (the plan's 2.8): Wolf & Badger, OnBuy, Redbubble, Skillshare and Domestika wait
   - every marketplace has a fee row in each of the six countries, so none costs nothing unseen
+- **Vimeo On Demand and Substack are not marketplaces (owner, 2026-12-23 20:35 and 2026-12-24 22:41 UTC+2)** (1)
+  - are gone from the one list, the fee rows and the Marketplace subchannels
 
 #### MissionChoices.test.ts (9)
 

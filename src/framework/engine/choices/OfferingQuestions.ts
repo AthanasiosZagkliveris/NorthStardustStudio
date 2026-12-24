@@ -576,7 +576,7 @@ function bookingOptions(context: OfferingContext, answers: OfferingAnswers): Seg
     const end = first(answers, "o34");
     const inPerson = (answers.o29 ?? []).includes("inperson");
     const sites = at.includes("marketplace") ? (context.marketplaces ?? []).flatMap(id => {
-        const site = MARKETPLACES.find(entry => entry.id === id && !entry.retired);
+        const site = MARKETPLACES.find(entry => entry.id === id);
         return site && (site.books ?? []).some(kind => kind === end) && (inPerson || !site.inPerson) ? [o(site.id, "On " + site.label)] : [];
     }) : [];
     return [
