@@ -70,7 +70,9 @@ export const BUSINESS_COMPETITOR_TYPES = [
     {
         id: "substitutes",
         label: "Substitute",
-        explanation: "Offers an alternative way to satisfy the exact same customer need."
+        // (A whole kind of alternative, from many sellers, as the card asks it: no size, no reach (Questions 14). Owner's pick, 2026-12-24 17:20 UTC+2;
+        // Harvard Business School, Institute for Strategy & Competitiveness, "The five forces".)
+        explanation: "A different kind of product or activity that meets the same need, offered by many sellers."
     },
     {
         id: "internal",
