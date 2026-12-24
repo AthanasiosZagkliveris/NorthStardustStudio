@@ -12,7 +12,7 @@
  * The Segment's answers (effectiveSegmentAnswers) are read here only, by offeringContextOf.
  */
 import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessOfferingValue } from "./AnswerBusinessFoundation.ts";
-import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
+import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringOptions, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
 import { type CompetitorMarketplaceFor, SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, competitorMarketplaceList, segmentOptions, segmentSettle, sellsDirectly } from "../choices/SegmentQuestions.ts";
@@ -356,4 +356,22 @@ export function segmentMarketplaceOptions(segment: BusinessCustomerSegmentValue,
         : segmentOptions(question, effectiveSegmentAnswers(segment, identity), context, false).filter(option => option.id !== "other");
     const saved = question.options.filter(option => chosen.includes(option.id) && !offered.some(entry => entry.id === option.id));
     return [...offered, ...saved];
+}
+
+/**
+ * K17 AND K18 IN ORDER (Questions 14; the plan "Competitor card: what they offer, described as your Offerings are", rule 3): a direct competitor sells what you
+ * sell, so the kinds your activity code and Segment put first on an Offering of that Type come first; every option stays offered. Another type of competitor
+ * sells another kind by definition: its list keeps its own order.
+ */
+export function competitorKindOrder<T extends SegmentOption>(list: readonly T[], type: string, answers: Readonly<Record<string, readonly string[] | undefined>>,
+    segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, id: "o31" | "o32"): T[] {
+    const offer = (answers.k1 ?? [])[0] ?? "";
+    if ((type !== "" && type !== "direct") || list.length === 0 || offer === "") {
+        return [...list];
+    }
+    const context = offeringContextOf({ id: "competitor-kind", name: "", needsAddressed: [], category: offer, categoryOther: "", description: {} }, segment, identity);
+    const question = offer === "Service" ? "o34" : id;
+    const first = offeringOptions(question, context, id === "o32" ? { o31: [...(answers.k17 ?? [])] } : {}).map(option => option.id);
+    const at = (option: T) => first.includes(option.id) ? first.indexOf(option.id) : first.length;
+    return list.map((option, position) => ({ option, position })).sort((a, b) => at(a.option) - at(b.option) || a.position - b.position).map(entry => entry.option);
 }
