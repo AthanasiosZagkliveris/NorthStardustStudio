@@ -41,7 +41,6 @@ describe("the starting values", () => {
             ["Leanpub", "20", "0", "0"],
             ["Apple App Store", "15", "0", "0"],
             ["Google Play", "15", "0", "0"],
-            ["Substack", "10", "0", "0"],
             ["TikTok Shop", "9", "0", "0"],
             // (Checked 2026-12-23, K1: the marketplaces added that publish their share in the UK.)
             ["Faire", "15", "0", "0"],

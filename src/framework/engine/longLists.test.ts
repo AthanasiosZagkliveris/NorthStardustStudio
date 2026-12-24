@@ -16,8 +16,8 @@ describe("the Segment's long lists", () => {
         const offered = (forms: string[]) => ids(segmentOptions(segmentQuestion("marketplaces"), {}, { ...OPEN, forms }, false));
         expect(offered(["physical"])).toEqual(offered([]));
         expect(offered(["service"])).toEqual(offered([]));
-        // (K1, 2026-12-23: the 45 marketplaces of the plan's 2.2, Faire for businesses only, Vimeo On Demand and Substack no longer offered, five waiting for
-        // their fees (Wolf & Badger, OnBuy, Redbubble, Skillshare, Domestika); Other.)
+        // (K1, 2026-12-23: the 43 marketplaces of the plan's 2.2, Faire for businesses only, five waiting for their fees (Wolf & Badger, OnBuy, Redbubble,
+        // Skillshare, Domestika); Other. Vimeo On Demand and Substack, not marketplaces, removed from the list (owner, 2026-12-24 22:41 UTC+2).)
         expect(offered([])).toHaveLength(40);
         expect(offered([])).not.toContain("faire");
         expect(offered([])).not.toContain("vimeo");

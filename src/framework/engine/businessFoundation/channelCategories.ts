@@ -127,7 +127,7 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         description: "Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.",
         stages: ["discovery", "evaluation", "purchase", "delivery", "support"],
         channels: [
-            // (The one list of marketplaces, K1 (Marketplaces.ts): its subchannels, the two no longer offered included, so a channel saved by them still reads; one still waiting for its fee is left out.)
+            // (The one list of marketplaces, K1 (Marketplaces.ts): its subchannels; one still waiting for its fee is left out.)
             ...MARKETPLACES.filter(entry => !awaitingFee(entry)).map(entry => ({ label: entry.provider, description: entry.description }))
         ],
         otherDescription: "Another marketplace."

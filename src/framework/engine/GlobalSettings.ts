@@ -270,7 +270,7 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
 }
 
 /** The providers new in version 5 (the Offering cards plan, 2026-12-22): the booking sites and digital platforms. */
-const NEW_IN_VERSION_5 = ["Treatwell", "ClassBento", "Airtasker", "Mad Paws", "MyTutor", "Bandcamp", "Leanpub", "Steam", "CGTrader", "Vimeo On Demand", "Substack"];
+const NEW_IN_VERSION_5 = ["Treatwell", "ClassBento", "Airtasker", "Mad Paws", "MyTutor", "Bandcamp", "Leanpub", "Steam", "CGTrader"];
 
 /** The providers new in version 6 (owner, 2026-12-22 22:16 UTC+2): the app stores. */
 const NEW_IN_VERSION_6 = ["Apple App Store", "Google Play"];
