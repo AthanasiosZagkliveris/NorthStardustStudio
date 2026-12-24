@@ -78,7 +78,7 @@ const WORDS: Record<string, string> = {
     // Emotional needs.
     "calm-and-worry-free": "Calm", "rewarded-treated": "Rewarded", "relaxed-looked-after": "Nurtured", "healthy-and-well": "Healthy", "delighted-by-how-it-looks": "Delighted",
     "reminded-of-good-times": "Nostalgic", "fulfilled-as-they-grow": "Fulfilled", "proud-of-what-they-own-or-made": "Proud",
-    "sure-they-made-the-right-choice": "Confident", "growing-in-their-work": "Prosperous", "hopeful-about-their-business": "Optimistic", "inspired-about-what-comes-next": "Inspired",
+    "sure-they-made-the-right-choice": "Confident", "glad-to-work-with-you": "Satisfied", "growing-in-their-work": "Prosperous", "hopeful-about-their-business": "Optimistic", "inspired-about-what-comes-next": "Inspired",
     // Social needs.
     "as-having-good-taste-style": "Stylish", "as-part-of-a-group-they-value": "Included", "as-one-of-the-few-with-access": "Exclusive",
     "as-caring-for-others-or-the-planet": "Altruistic", "as-leaving-something-for-their-family": "Impactful",
@@ -189,7 +189,7 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     // The Needs (Questions 13, section 10): Emotional and Social ticked and rated, by the Segment's kind; Functional stays the numbered list. Each kind's list stays as its note.
     { id: "functional", box: "needs", label: "What does {s} need?", many: true, max: 3, options: list(FUNCTIONAL), rating: { low: "Mild", high: "Strong" }, info: ["The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below.", "Organisation: keeps tasks, records or belongings in order.", "Integration: works with the tools or routines they already use.", "Connection: helps them reach or work with other people.", "Variety: gives more options than they had.", "Information: gives the answers or facts they need right now.", "Based on: the Elements of Value {elementsOfValue}."] },
     { id: "emotional", box: "needs", label: "How does {s} want to feel?", many: true, max: 3, options: list(EMOTIONAL_PEOPLE), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("feelings", "For example, calm when a delivery arrives on time, or delighted by how a room looks."), "Rewarded: treated to something special.", "Nurtured: looked after.", "Delighted: by how it looks.", "Nostalgic: reminded of good times.", "Fulfilled: growing as a person.", "Proud: a sense of self-worth or achievement in what they own or made (Desmet's 25 product emotions, 2012)."] },
-    { id: "emotional-b2b", box: "needs", label: "How does {s} want to feel?", many: true, max: 3, options: list(EMOTIONAL_BUSINESS), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("feelings", "For example, sure they chose the right supplier, or glad to work with you again."), "Confident: sure they made the right choice.", "Prosperous: growing in their work.", "Optimistic: hopeful about their business."] },
+    { id: "emotional-b2b", box: "needs", label: "How does {s} want to feel?", many: true, max: 3, options: list(EMOTIONAL_BUSINESS), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("feelings", "For example, sure they chose the right supplier, or satisfied enough to come back."), "Confident: sure they made the right choice.", "Satisfied: glad to work with you again.", "Prosperous: growing in their work.", "Optimistic: hopeful about their business."] },
     { id: "social", box: "needs", label: "How does {s} want to be seen?", many: true, max: 3, options: list(SOCIAL_PEOPLE), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("ways of being seen by others", "For example, as stylish when friends visit, or as caring for the planet."), "Included: part of a group they value.", "Exclusive: one of the few with access.", "Altruistic: caring for others or the planet.", "Impactful: leaving a legacy."] },
     { id: "social-b2b", box: "needs", label: "How does {s} want to be seen?", many: true, max: 3, options: list(SOCIAL_BUSINESS), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("ways of being seen by others", "For example, as someone colleagues trust, or as a responsible business."), "Influential: well connected.", "Respected: valued in their field."] },
     { id: "e3", box: "objections", label: "What might hold {o} back?", many: true, max: 3, options: list(WORRIES), rating: { low: "Minor", high: "Blocking" }, info: ["Their doubts about buying from you; today's frustrations have their own question. Choose up to three, then rate each.", "For example, whether a beginner can keep up, or whether you will still be there after the sale.", "Credibility: whether you can be trusted.", "Onboarding: the time to get started.", "Complexity: how hard it is to use.", "Fit: whether it suits their need.", "Support: help after buying.", "Migration: the work of leaving what they use now.", "Risk: risk or security.", "Image: what others will think of them.", "Starts with the price where the Segment's household income is rated 1; change it freely."] }
@@ -478,7 +478,9 @@ export function profileQuestionAsked(question: ProfileQuestion, segment: Segment
             return !business && !(ages.length > 0 && ages.every(id => id === "minor"));
         }
         case "a5":
-            return business || context.endsUser || (segment.age ?? []).includes("minor");
+            // (SELF-EMPLOYED CUSTOMERS (H1, the Profile plan; owner's go 2026-12-24 00:27 UTC+2): the one person uses it, decides, orders and pays, so every role is set
+            // and not asked (profileSettle).)
+            return (business && !selfEmployed(segment, context)) || (!business && (context.endsUser || (segment.age ?? []).includes("minor")));
         case "c2":
             // Asked unless the Segment's online comfort is rated 1, Uneasy (Questions 13).
             return !(segment.comfort ?? []).includes("1");
@@ -486,7 +488,8 @@ export function profileQuestionAsked(question: ProfileQuestion, segment: Segment
             return (segment.discover ?? []).includes("communities");
         case "c4":
             // A business Segment is not asked how it socialises: its Profiles are asked about events always (owner, 2026-11-08).
-            return business || (segment.social ?? []).some(id => id === "mixed" || id === "inperson");
+            // (And where the Segment discovers at events or trade shows (G3, the Profile plan): which events, even where it socialises mostly online.)
+            return business || (segment.social ?? []).some(id => id === "mixed" || id === "inperson") || (segment.discover ?? []).includes("events");
         case "d1":
             // A Segment that buys on impulse, or when it urgently needs it, does not compare options first (2026-11-08); one that buys out of habit is asked, with no start.
             return !(segment.path ?? []).some(id => id === "impulse" || id === "urgent");
@@ -535,6 +538,20 @@ const VALUE_WORRY: Readonly<Record<string, string>> = {
     "lower-price": "the-price-or-their-budget", "trust-and-reputation": "whether-they-can-trust-you", "safety-and-low-risk": "risk-or-security", "good-support": "support-after-they-buy"
 };
 
+/** Whether the Segment's customers are self-employed, or Positioning chose Solopreneurs & Freelancers only (H1): one person in every buying role. */
+function selfEmployed(segment: SegmentAnswers, context: SegmentContext): boolean {
+    return (segment.orgtype ?? []).includes("self") || ((context.scales ?? []).length > 0 && (context.scales ?? []).every(scale => scale === "solo"));
+}
+
+/**
+ * A MINOR BUYING FOR THEMSELVES (P2, the Profile plan; owner's go 2026-12-24 00:27 UTC+2): a Direct Segment of Minors only gets the goals and the ways of being seen of a
+ * teenage end user, one rule for a minor; Cost stays offered, as a teenage buyer pays.
+ */
+function profileMinorBuyer(segment: SegmentAnswers, context: SegmentContext): boolean {
+    const ages = segment.age ?? [];
+    return !context.endsUser && context.frame !== "business" && ages.length > 0 && ages.every(id => id === "minor");
+}
+
 /** Whether the Segment's end user is a minor of a Proxy buyer: a baby, a child or a teenager (End user, 1), or only minors chosen in Positioning where that is not answered. */
 function profileMinorUser(segment: SegmentAnswers, context: SegmentContext): "baby" | "child" | "teen" | "" {
     if (!context.endsUser || context.dual) {
@@ -554,12 +571,21 @@ function profileMinorUser(segment: SegmentAnswers, context: SegmentContext): "ba
  */
 export function profileOptionsShown(question: ProfileQuestion, segment: SegmentAnswers, context: SegmentContext, answers: SegmentAnswers): ProfileQuestion["options"] {
     const chosen = answers[question.id] ?? [];
-    const minor = profileMinorUser(segment, context);
+    const buyer = profileMinorBuyer(segment, context);
+    const minor = profileMinorUser(segment, context) || (buyer ? "teen" : "");
     const unfit = question.id === "social" ? question.options.map(option => option.id).filter(id => minor === "teen" ? NOT_SEEN_BY_A_TEEN.includes(id) : !SEEN_BY_A_CHILD.includes(id)) : [];
-    const hidden = minor ? [...(NOT_FOR_MINORS[question.id] ?? []), ...unfit] : [];
+    // (A baby or a child does not want to feel attractive or nostalgic (G5, the Profile plan); a teenager keeps them.)
+    const young = question.id === "emotional" && (minor === "baby" || minor === "child") ? NOT_FELT_BY_A_CHILD : [];
+    const hidden = minor ? [...(NOT_FOR_MINORS[question.id] ?? []).filter(id => !(buyer && id === "it-costs-too-much")), ...unfit, ...young] : [];
+    // (HIDDEN WHERE AN EARLIER ANSWER MAKES IT IMPOSSIBLE (the Profile plan, 6a; Questions 13 s9): a Segment that buys and is reached only online is not seen or tried in
+    // person (G4); a kind of work that cannot happen where the customers work (H2). Every other link below only orders.)
+    const setting = segment.setting ?? [];
+    const online = setting.length > 0 && setting.every(id => id === "online" || id === "marketplace") && (segment.reach ?? []).length > 0 && (segment.reach ?? []).every(id => id === "online");
+    const impossible = question.id === "d1" && online ? ["seeing-or-trying-it-in-person"]
+        : question.id === "a3" && working(segment) ? WORK_NOT_THERE[(segment.workenv ?? [])[0] ?? ""] ?? [] : [];
     // (D1's ways to try it first: those the Segment's Offerings fit, where they are known; owner, 2026-11-16 17:38.)
     const untried = question.id === "d1" && context.trials ? Object.keys(TRIAL_OPTIONS).filter(id => !context.trials!.includes(TRIAL_OPTIONS[id])) : [];
-    const options = question.options.filter(option => (!hidden.includes(option.id) && !untried.includes(option.id)) || chosen.includes(option.id));
+    const options = question.options.filter(option => (!hidden.includes(option.id) && !untried.includes(option.id) && !impossible.includes(option.id)) || chosen.includes(option.id));
     let first: string[] = [];
     if (question.id === "a7") {
         first = [...new Set(context.relations.flatMap(id => HOUSEHOLD_FIRST[id] ?? []))];
@@ -583,8 +609,128 @@ export function profileOptionsShown(question: ProfileQuestion, segment: SegmentA
         const ratings = profileRatings(answers, b1);
         first = [...(answers.b1 ?? [])].sort((a, b) => (ratings[b] ?? 0) - (ratings[a] ?? 0)).map(value => VALUE_WORRY[value]).filter((id): id is string => !!id);
     }
-    const rank = (id: string) => first.includes(id) ? first.indexOf(id) : first.length;
-    return first.length > 0 ? [...options].sort((a, b) => rank(a.id) - rank(b.id)) : options;
+    // (THE ORDERS OF THE PROFILE PLAN (owner's go 2026-12-24 00:27 UTC+2; Questions 13 s9): after the orders above, the card's own answers (W2 to W8), then the
+    // Segment's (G2, G6, S1 to S4), then Positioning's (G1). Only an order: every option stays.)
+    first = [...new Set([...first, ...profileOrder(question.id, segment, context, answers)])];
+    // (Last: what an earlier answer makes rare, never impossible -- Professional work for school or college only.)
+    const educations = segment.education ?? [];
+    const last = question.id === "a3" && !educations.some(entry => entry === "degree" || entry === "postgraduate") ? [...new Set(educations.flatMap(entry => WORK_LAST[entry] ?? []))] : [];
+    const rank = (id: string) => last.includes(id) ? first.length + 1 : first.includes(id) ? first.indexOf(id) : first.length;
+    return first.length > 0 || last.length > 0 ? [...options].sort((a, b) => rank(a.id) - rank(b.id)) : options;
+}
+
+/** The kinds of work that cannot happen where the Segment's customers work (H2): an office has no farming or driving; at home, no driving; on the road, no office work. */
+const WORK_NOT_THERE: Readonly<Record<string, readonly string[]>> = { office: ["farming", "operator"], remote: ["operator"], field: ["office"] };
+/**
+ * The kinds of work most likely at each level of education (owner's yes 2026-12-24 01:46 UTC+2). Professional work is skill level 4 in ISCO-08, which normally
+ * takes a degree but can come from long experience (ILO, 2012), so it goes last for school or college, never hidden (WORK_LAST).
+ */
+const WORK_BY_EDUCATION: Readonly<Record<string, readonly string[]>> = {
+    degree: ["professional", "manager", "technician"], college: ["technician", "trade", "service"], school: ["service", "trade", "routine"]
+};
+/** The kinds of work that go last at each level of education. */
+const WORK_LAST: Readonly<Record<string, readonly string[]>> = { college: ["professional"], school: ["professional"] };
+/** The kinds of work most likely where the customers work (G6). */
+const WORK_THERE: Readonly<Record<string, readonly string[]>> = { office: ["office", "professional", "manager"], onsite: ["service", "trade"], field: ["operator", "trade"], remote: ["professional", "office"] };
+/** How a baby or a child does not want to feel (G5): attractive and nostalgic are an older person's feelings. */
+const NOT_FELT_BY_A_CHILD = ["attractive", "reminded-of-good-times"];
+/** Positioning's purposes, the goal each puts first (G1). */
+const PURPOSE_GOAL: Readonly<Record<string, string>> = {
+    learning: "learn-something-new", creation: "express-who-they-are", growth: "win-customers-or-earn-more", productivity: "save-time-money", compliance: "meet-a-requirement",
+    access: "get-easier-access", entertainment: "enjoy-themselves", social: "enjoy-themselves"
+};
+/** The end user's outcome (End user, 9), the goal it puts first (G1). */
+const OUTCOME_GOAL: Readonly<Record<string, string>> = { learning: "learn-something-new", enjoy: "enjoy-themselves" };
+/** The Segment's Differentiation, the values it puts first in B1 (G2). */
+const DIFFERENCE_VALUES: Readonly<Record<string, readonly string[]>> = {
+    cost: ["lower-price"], convenience: ["ease-and-convenience"], compliance: ["safety-and-low-risk"], premium: ["quality-and-results"], performance: ["quality-and-results", "speed"],
+    personal: ["a-service-made-for-them"]
+};
+/** The industries where buyers carry compliance work (S3): Compliance first in E1, Risk first in E3. */
+const REGULATED = ["health", "finance", "education", "government", "construction"];
+/** A value in B1, the frustration it puts first in E2 (W5). */
+const VALUE_FRUSTRATION: Readonly<Record<string, string>> = {
+    speed: "it-takes-too-long", "lower-price": "it-costs-too-much", "quality-and-results": "the-quality-is-inconsistent", "trust-and-reputation": "it-is-hard-to-find-someone-they-trust",
+    "expert-knowledge": "they-lack-the-know-how", "ease-and-convenience": "it-is-too-complicated"
+};
+/** A frustration in E2, the worry it puts first in E3 (W6). */
+const FRUSTRATION_WORRY: Readonly<Record<string, string>> = {
+    "it-is-hard-to-find-someone-they-trust": "whether-they-can-trust-you", "they-lack-the-know-how": "how-hard-it-is-to-use", "it-is-too-complicated": "how-long-it-takes-to-start"
+};
+/** A goal in E1, the needs it puts first (W7, W8). */
+const GOAL_NEEDS: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
+    functional: { "learn-something-new": ["information"], "save-time-money": ["organisation", "integration"], "get-easier-access": ["connection"] },
+    emotional: { "enjoy-themselves": ["entertained"] },
+    "emotional-b2b": { "win-customers-or-earn-more": ["growing-in-their-work"] },
+    social: { "express-who-they-are": ["as-having-good-taste-style"] },
+    "social-b2b": { "win-customers-or-earn-more": ["as-more-valued-in-their-field"] }
+};
+
+/** A rated question's ticks, the highest rated first. */
+function byRating(answers: SegmentAnswers, id: string): string[] {
+    const question = QUESTIONS.find(entry => entry.id === id);
+    const ratings = question ? profileRatings(answers, question) : {};
+    return [...(answers[id] ?? [])].sort((a, b) => (ratings[b] ?? 0) - (ratings[a] ?? 0));
+}
+
+/** The options a question puts first from the card's own answers, the Segment's and Positioning's (the Profile plan): an order only. */
+function profileOrder(id: string, segment: SegmentAnswers, context: SegmentContext, answers: SegmentAnswers): string[] {
+    const discover = segment.discover ?? [];
+    const setting = segment.setting ?? [];
+    const industry = (segment.industry ?? [])[0] ?? "";
+    switch (id) {
+        case "c2": {
+            const age = Number((answers.a1 ?? [])[0]);
+            const job = (answers.a3 ?? [])[0];
+            return [
+                ...(Number.isFinite(age) && (answers.a1 ?? [])[0] !== "" && age > 0 && age < 25 ? ["tiktok", "instagram"] : []),
+                ...(job === "manager" || job === "professional" ? ["linkedin"] : []),
+                ...(discover.includes("creators") ? ["youtube", "instagram", "tiktok"] : [])
+            ];
+        }
+        case "c4": {
+            const job = (answers.a3 ?? [])[0];
+            return [...(job === "manager" || job === "professional" ? ["talk"] : []), ...(industry === "manufacturing" || industry === "construction" ? ["fair"] : [])];
+        }
+        case "d1":
+            return [
+                ...((answers.c3 ?? []).length > 0 ? ["what-other-people-recommend", "reviews-and-recommendations-online"] : []),
+                ...(discover.includes("peers") ? ["what-other-people-recommend"] : []),
+                ...(discover.includes("search") ? ["reviews-and-recommendations-online"] : []),
+                ...(discover.includes("passing") || setting.some(entry => entry === "shops" || entry === "own" || entry === "markets") ? ["seeing-or-trying-it-in-person"] : []),
+                ...(setting.includes("marketplace") ? ["reviews-and-recommendations-online"] : []),
+                // (Owner's yes 2026-12-24 01:46 UTC+2: your website where they buy online; a quote where a business buys formally; a call where they buy directly from you.)
+                ...(setting.includes("online") ? ["your-website"] : []),
+                ...(context.frame === "business" && (segment.authorise ?? []).some(entry => entry === "executive" || entry === "multi" || entry === "procurement") ? ["a-quote-or-proposal"] : []),
+                ...(setting.includes("direct") ? ["a-phone-call", "a-video-call"] : [])
+            ];
+        case "a3":
+            // (Education before the workplace: owner's yes 2026-12-24 01:46 UTC+2.)
+            return [...(segment.education ?? []).flatMap(entry => WORK_BY_EDUCATION[entry] ?? []), ...(WORK_THERE[(segment.workenv ?? [])[0] ?? ""] ?? [])];
+        case "b1":
+            return (segment.differentiation ?? []).flatMap(entry => DIFFERENCE_VALUES[entry] ?? []);
+        case "e1":
+            return [
+                ...((segment.trigger ?? []).includes("need") ? ["get-a-problem-fixed"] : []),
+                ...(REGULATED.includes(industry) || (segment.trends ?? []).includes("regulation") ? ["meet-a-requirement"] : []),
+                ...(context.endsUser ? (segment["u-outcome"] ?? []).flatMap(entry => OUTCOME_GOAL[entry] ?? []) : []),
+                ...(context.purposes ?? []).flatMap(entry => PURPOSE_GOAL[entry] ?? [])
+            ];
+        case "e2":
+            return byRating(answers, "b1").map(value => VALUE_FRUSTRATION[value]).filter((entry): entry is string => !!entry);
+        case "e3":
+            return [
+                ...byRating(answers, "e2").map(entry => FRUSTRATION_WORRY[entry]).filter((entry): entry is string => !!entry),
+                ...(REGULATED.includes(industry) ? ["risk-or-security"] : [])
+            ];
+        case "functional": case "emotional": case "emotional-b2b": case "social": case "social-b2b":
+            return [
+                ...byRating(answers, "e1").flatMap(goal => GOAL_NEEDS[id]?.[goal] ?? []),
+                ...(id === "emotional" && (segment.trigger ?? []).includes("boredom") ? ["entertained"] : [])
+            ];
+        default:
+            return [];
+    }
 }
 
 /** D1's ways to try it first (owner, 2026-11-16 17:38), each by the way the Segment's Offerings can be tried (segmentTrials). */
@@ -756,6 +902,9 @@ export function profileSettle(saved: SegmentAnswers, segment: SegmentAnswers, co
     }
     if (business && (segment.orgtype ?? []).includes("self")) {
         settled.a3b = ["owner"];
+    }
+    if (business && selfEmployed(segment, context)) {
+        settled.a5 = [...ALL_ROLES];
     }
     if (answers.d1) {
         answers.d1 = d1Migrated(answers.d1, context);

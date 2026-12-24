@@ -22,7 +22,7 @@ import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUser
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { NUMBER_LIMITS } from "../../fields/numberInput.ts";
 import { type ProfileBox, type ProfilePart, type ProfileQuestion, DUAL_USER, OWN_TASKS_INFO, PROFILE_NOTE_HINTS, profileAgeRange, profileChoose, profileOutcomeLimit, profileRate, profileRatings, profileWho, profileQuestionsOf, profileSettle, profileUserAgeRange, profileUserQuestionsOf, profileUserSettle, profileUserWho, profileUserName, profileOptionsShown, proposedBusinessProfiles, segmentNeedTicks } from "../../../../framework/engine/choices/ProfileQuestions.ts";
-import { type SegmentBox, type SegmentQuestion, SEGMENT_QUESTIONS, writtenInNames, writtenInRows, segmentChoose, segmentOptions, segmentQuestionsOf, segmentRowChoice, segmentSettleSaved, ticksUsed } from "../../../../framework/engine/choices/SegmentQuestions.ts";
+import { type SegmentBox, type SegmentQuestion, SEGMENT_QUESTIONS, writtenInNames, writtenInRows, segmentChoose, segmentOptions, segmentQuestionsOf, segmentRowChoice, segmentSettle, segmentSettleSaved, ticksUsed } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { DIFFERENTIATIONS, INFO as POSITIONING_INFO, choiceLimit, differentiationOptionsFor, stageLimitLine, userOutcomeOptionsFor, withStageLine } from "../legal/shared.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -287,6 +287,9 @@ export function useFoundationSubsections(earlier: Earlier) {
         // answer saved before starts each where the Segment has none saved (segmentPositioningShown); the business stage sets their limit, and they keep Positioning's order and "i".
         // (Where Positioning saved none, the Differentiation starts from the Competitors' K10 ticks, through the crosswalk: Questions 14, K14.)
         const shownAnswers = segmentPositioningShown(segment.questions, identity, asked, segment.competitors);
+        // (The Profiles read the Segment's settled answers, a question with one option left set to it, as the Offerings do (P1, the Profile plan; owner's go 2026-12-24
+        // 00:27 UTC+2): Solopreneurs only leaves the customers self-employed, so A3b is Owner and not asked.)
+        const profileSegment = segmentSettle(shownAnswers, asked);
         // (Beside each Differentiation the K10 ticks argue for, the competitors it came from: owner, 2026-11-09.)
         const sources = differentiationSourceCards(segment.competitors);
         // (A bullet list under the option, a competitor a line; owner, 2026-11-10: "under its option make a bullet list".)
@@ -470,11 +473,11 @@ export function useFoundationSubsections(earlier: Earlier) {
             const group = profile.id + (own ? "-user-" : "-") + question.id;
             // (The end user's part names the end user by the relationship, "the child"; a Dual-Intent Segment asks E1, E2 and the Needs of a typical user, the buyer using it too: 2026-11-09.)
             const label = part === "buyer" ? profileWho(question.label, shown.a2?.[0]) : profileUserWho(question.label, part === "user" && asked.dual ? DUAL_USER : profileUserName(asked));
-            const ageRange = question.number ? (own ? profileUserAgeRange(shownAnswers, asked) : profileAgeRange(shownAnswers)) : null;
+            const ageRange = question.number ? (own ? profileUserAgeRange(profileSegment, asked) : profileAgeRange(profileSegment)) : null;
             const chosen = shown[question.id] ?? [];
             // Only this field is saved (with its ratings and Other); every other field keeps following its start (Questions 13 and 16; owner, 2026-11-08).
             const saved = (own ? profile.user?.questions : profile.questions) ?? {};
-            const settle = (answers: Record<string, string[]>) => own ? profileUserSettle(answers, shownAnswers, asked) : profileSettle(answers, shownAnswers, asked);
+            const settle = (answers: Record<string, string[]>) => own ? profileUserSettle(answers, profileSegment, asked) : profileSettle(answers, profileSegment, asked);
             // (A Profile whose Segment has no end user any more loses its end user's part with its next answer: Questions 13, 2.2.)
             const put = (answers: Record<string, string[]>) => updateProfile(segmentIndex, profileIndex, own ? { user: { ...profile.user, questions: answers } } : { questions: answers, ...(!asked.endsUser && profile.user ? { user: undefined } : {}) });
             const write = (next: Record<string, string[]>) => put(settle(withFieldSet(saved, next, question.id)));
@@ -485,7 +488,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             const max = outcome ? stageMax : question.max;
             const radio = outcome && stageMax === 1 && chosen.length <= 1;
             // (Tailored and ordered by the answers, never locked: a minor end user's goals and frustrations, the household by the relationship, the worries by B1; profileOptionsShown.)
-            const options = (outcome ? userOutcomeOptionsFor(positioningOrder) : own ? question.options : profileOptionsShown(question, shownAnswers, asked, shown)).map(option => ({ ...option }));
+            const options = (outcome ? userOutcomeOptionsFor(positioningOrder) : own ? question.options : profileOptionsShown(question, profileSegment, asked, shown)).map(option => ({ ...option }));
             const info: InfoPoint[] = question.rating ? withRatingMeaning(question.info, question.rating)
                 : outcome ? withStageLine(question.info, stageLimitLine(asked.stage, stageMax ?? null))
                     : [...question.info];
@@ -585,8 +588,8 @@ export function useFoundationSubsections(earlier: Earlier) {
                 note: true,
                 level: 4,
                 extra: [PROFILE_NOTE_HINTS[part.id as ProfileBox]],
-                questions: profileQuestionsOf(part.id as ProfileBox, shownAnswers, asked).map(question => profileQuestionOf(profile, profileIndex, shown, question)),
-                weight: 2 + profileQuestionsOf(part.id as ProfileBox, shownAnswers, asked).length * 4
+                questions: profileQuestionsOf(part.id as ProfileBox, profileSegment, asked).map(question => profileQuestionOf(profile, profileIndex, shown, question)),
+                weight: 2 + profileQuestionsOf(part.id as ProfileBox, profileSegment, asked).length * 4
             }));
         };
         /**
@@ -615,7 +618,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                                 </span>
                             </div>
                         ) },
-                        ...profileQuestionsOf(entry.box, shownAnswers, asked).map((question, position): CardPart => ({ band: [{ shared: profileQuestionOf(profile, profileIndex, shown, question) }], key: question.id, tint: position % 2 === 1 })),
+                        ...profileQuestionsOf(entry.box, profileSegment, asked).map((question, position): CardPart => ({ band: [{ shared: profileQuestionOf(profile, profileIndex, shown, question) }], key: question.id, tint: position % 2 === 1 })),
                         { band: [{
                             note: "Notes",
                             bare: true,
@@ -624,7 +627,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                             disabled,
                             value: entry.text,
                             onChange: (next: string) => updateProfile(segmentIndex, profileIndex, { [entry.field]: next })
-                        }], key: "notes", note: true, tint: profileQuestionsOf(entry.box, shownAnswers, asked).length % 2 === 1 }
+                        }], key: "notes", note: true, tint: profileQuestionsOf(entry.box, profileSegment, asked).length % 2 === 1 }
                     ] }
                 ]) }]} />
             );
@@ -638,7 +641,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         const NEEDS_INFO = ["Functional: tick and rate up to three jobs, then write their own tasks, one numbered line each; the Offerings choose from these lines.", "Emotional and Social: tick and rate up to three each, then add Notes."];
         const needsBands = (profile: BusinessCustomerProfileValue, profileIndex: number, inBox: boolean) => SUBSECTIONS.segments.needs.map((kind, at) => {
             // Emotional and Social are ticked and rated (Questions 13, section 10), their numbered list kept as the note; Functional stays the list.
-            const choices = profileQuestionsOf("needs", shownAnswers, asked).find(question => question.id.split("-")[0] === kind.id);
+            const choices = profileQuestionsOf("needs", profileSegment, asked).find(question => question.id.split("-")[0] === kind.id);
             const shown = effectiveProfileAnswers(profile, segment, identity);
             // Emotional and Social: the ticks in their band, then the shared Notes in a band of its own, as every box's Notes
             // (owner, 2026-11-05), one line a need, kept as the list the Value Proposition reads. Functional stays the numbered list
@@ -710,11 +713,11 @@ export function useFoundationSubsections(earlier: Earlier) {
             const shown = effectiveProfileAnswers(profile, segment, identity);
             const userShown = effectiveProfileUserAnswers(profile, segment, identity);
             const parts = SUBSECTIONS.segments.profileParts;
-            const own = (box: ProfileBox) => profileUserQuestionsOf(box, shownAnswers, asked).map(question => profileQuestionOf(profile, profileIndex, userShown, question, "own"));
+            const own = (box: ProfileBox) => profileUserQuestionsOf(box, profileSegment, asked).map(question => profileQuestionOf(profile, profileIndex, userShown, question, "own"));
             const motivation = (box: "goals" | "challenges" | "objections", title: string, part: ProfilePart, before: ReactNode[] = []): DescriptionPart => ({
                 id: box, title, text: SUBSECTIONS.segments.motivations[box][0], extra: [PROFILE_NOTE_HINTS[box]], level: 4, note: true,
                 noteValue: profile[box], onNote: (next) => updateProfile(segmentIndex, profileIndex, { [box]: next }),
-                questions: [...before, ...profileQuestionsOf(box, shownAnswers, asked, part).map(question => profileQuestionOf(profile, profileIndex, shown, question, part))]
+                questions: [...before, ...profileQuestionsOf(box, profileSegment, asked, part).map(question => profileQuestionOf(profile, profileIndex, shown, question, part))]
             });
             const buyer: DescriptionPart[] = [...profileParts(profile, profileIndex), motivation("objections", "Objections", "buyer")];
             const user: DescriptionPart[] = [
@@ -823,7 +826,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 {/* The Profiles proposed by buying role (Questions 13, 2), read from the Segment's "Who decides to buy?": each is added
                     with its name and its roles in buying ticked, and is not offered again once a Profile has its name. */}
                 {(() => {
-                    const proposals = proposedBusinessProfiles(shownAnswers, asked, segment.profiles.map(profile => profile.name));
+                    const proposals = proposedBusinessProfiles(profileSegment, asked, segment.profiles.map(profile => profile.name));
                     return proposals.length > 0 && (
                         <div className="profile-proposals" aria-label={"Proposed Profiles for " + segmentPath}>
                             {proposals.map(proposal => (

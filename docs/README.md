@@ -45,9 +45,9 @@ How the app is entered, its Systems and pages, the places in it, and the terms.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [01-app/01-contents.md](01-app/01-contents.md) | contents | The contents of the app: how it is entered, the Systems and pages, where the figures and dates come from, where things are in the code. | 2026-12-14 |
+| [01-app/01-contents.md](01-app/01-contents.md) | contents | The contents of the app: how it is entered, the Systems and pages, where the figures and dates come from, where things are in the code. | 2026-12-23 |
 | [01-app/02-index.md](01-app/02-index.md) | index | An alphabetical index of the places in the app (pages, tiles, cards, the header): where each is, and which document describes it. | 2026-12-15 |
-| [01-app/03-glossary.md](01-app/03-glossary.md) | reference | One line per term: the framework, the app, the business stage, positioning, buyer and user, the question ids, the documents. | 2026-12-20 |
+| [01-app/03-glossary.md](01-app/03-glossary.md) | reference | One line per term: the framework, the app, the business stage, positioning, buyer and user, the question ids, the documents. | 2026-12-23 |
 
 ## 3. The user guide (`02-guide/`)
 
@@ -68,9 +68,9 @@ The pages of the four Systems (Identity, Brand, Business, Strategy), the Invento
 | [03-specifications/01-identity-system/01-definition.md](03-specifications/01-identity-system/01-definition.md) | current design | 1. Identity System, 1. Definition: the master tile with its four tiles (Organisation, Early Positioning, Mission, Vision), its layout, reactions and readers, and the extra information that is neither built nor a future feature. | 2026-12-23 |
 | [03-specifications/02-brand-system/01-brand.md](03-specifications/02-brand-system/01-brand.md) | current design | 2. Brand System: the one page, its two chapters and their tiles, what each asks, reads and writes, and the rules it follows. | 2026-11-28 |
 | [03-specifications/03-business-system/README.md](03-specifications/03-business-system/README.md) | index | The Business System: its five sections on three pages, the file, editor and data module of each, and what crosses between the pages. | 2026-12-23 |
-| [03-specifications/03-business-system/01-foundation.md](03-specifications/03-business-system/01-foundation.md) | specification | Page 1, Foundation & Engagement, Section 1: the Foundation. | 2026-12-17 |
+| [03-specifications/03-business-system/01-foundation.md](03-specifications/03-business-system/01-foundation.md) | specification | Page 1, Foundation & Engagement, Section 1: the Foundation. | 2026-12-23 |
 | [03-specifications/03-business-system/02-channels.md](03-specifications/03-business-system/02-channels.md) | specification | Page 1, Foundation & Engagement, Section 2, part 1: the channels. | 2026-12-23 |
-| [03-specifications/03-business-system/03-customer-relationships.md](03-specifications/03-business-system/03-customer-relationships.md) | specification | Page 1, Foundation & Engagement, Section 2, part 2: customer relationships (section 18 holds a worked example and the column rules). | 2026-12-15 |
+| [03-specifications/03-business-system/03-customer-relationships.md](03-specifications/03-business-system/03-customer-relationships.md) | specification | Page 1, Foundation & Engagement, Section 2, part 2: customer relationships (section 18 holds a worked example and the column rules). | 2026-12-23 |
 | [03-specifications/03-business-system/04-infrastructure-and-capability.md](03-specifications/03-business-system/04-infrastructure-and-capability.md) | specification | Page 2, Section 3: Infrastructure & Capability. | 2026-12-22 |
 | [03-specifications/03-business-system/05-revenue-and-pricing.md](03-specifications/03-business-system/05-revenue-and-pricing.md) | specification | Section 4: Revenue & Pricing, drawn on the page Financials. | 2026-12-22 |
 | [03-specifications/03-business-system/06-costs-funding-and-position.md](03-specifications/03-business-system/06-costs-funding-and-position.md) | specification | Section 5: Costs, Funding & Position, drawn on the page Financials. | 2026-12-22 |
@@ -95,7 +95,7 @@ How the questions work, then one document for each tile in the order the app sho
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [05-questions/01-questionnaire-plan.md](05-questions/01-questionnaire-plan.md) | proposal | The questionnaire plan: the goal, the funnel, the one test (does an answer save the founder work?), the order of building and what was cut, the order of work for Questions 9, 11, 17, 20 and 21 (section 10), and the form of a tile document with where each tile stands (section 11). | 2026-11-28 |
-| [05-questions/02-questionnaire-specification.md](05-questions/02-questionnaire-specification.md) | proposal | The questionnaire specification: every question, option and rule for the Identity, Segment, Profile, Competitor, Offering and Engagement cards, the connections and the evidence. | 2026-12-19 |
+| [05-questions/02-questionnaire-specification.md](05-questions/02-questionnaire-specification.md) | proposal | The questionnaire specification: every question, option and rule for the Identity, Segment, Profile, Competitor, Offering and Engagement cards, the connections and the evidence. | 2026-12-23 |
 | [05-questions/03-question-guide.md](05-questions/03-question-guide.md) | proposal | The question guide: the flow of the questions as trees, the key branches and how a question earns its place. | 2026-11-28 |
 | [05-questions/04-specs-and-limitations.md](05-questions/04-specs-and-limitations.md) | specification | The first published version (language, countries, legal forms, market structure, relationships, buyer and user, ages; it governs the other questionnaire documents, sections 1 to 9) and everything left for later (sections 10 to 15: other languages and countries, multi-sided, B2G, G2B, the detailed positioning data, age rules, research to do). | 2026-12-20 |
 | [05-questions/05-auto-filled-answers.md](05-questions/05-auto-filled-answers.md) | reference | Auto-filled answers: every answer the app drafts, starts, offers or works out from an earlier one (about 120): the field, the kind, its sources, the code and the document that describes it. | 2026-12-23 |
@@ -106,7 +106,7 @@ How the questions work, then one document for each tile in the order the app sho
 | [05-questions/10-legal-starts.md](05-questions/10-legal-starts.md) | proposal | Legal starts: the registrations, taxes and legal expenses the Legal Entity can start from Definition and the Business pages, by country, each with its official source; the eight decisions; stages 1 to 4 built (section 6). | 2026-12-23 |
 | [05-questions/11-ambassador.md](05-questions/11-ambassador.md) | specification | The Ambassador: the Brand System's four tiles with their choices BA1 to BA4 and BA6 to BA9, the drafts and the Style suggestions; built in part (the Style suggestions are still to build). | 2026-11-28 |
 | [05-questions/12-segment-questions.md](05-questions/12-segment-questions.md) | specification | The Segment card's questions as built: every question and option in order, when it is asked, what its help says and what it comes from and is read by. | 2026-12-23 |
-| [05-questions/13-profile-questions.md](05-questions/13-profile-questions.md) | specification | The Profile card's questions, built in part: every question and option in order (the specialised needs and the kind of business are not built yet), when it is asked, the starting values, the help, and the layout of the card. | 2026-12-19 |
+| [05-questions/13-profile-questions.md](05-questions/13-profile-questions.md) | specification | The Profile card's questions, built in part: every question and option in order (the specialised needs and the kind of business are not built yet), when it is asked, the starting values, the help, and the layout of the card. | 2026-12-23 |
 | [05-questions/14-competitor-questions.md](05-questions/14-competitor-questions.md) | specification | The Competitor card: every question and option, as built (K1 to K10, in the card's order, by the competitor's type). | 2026-12-22 |
 | [05-questions/15-value-proposition.md](05-questions/15-value-proposition.md) | specification | The Value Proposition tile: what it asks, the draft sentence it writes and the open items it lists, built in part. | 2026-12-17 |
 | [05-questions/16-offering-questions.md](05-questions/16-offering-questions.md) | specification | The Offering card: every question and option (O1 to O18), built in part. | 2026-12-23 |
@@ -130,7 +130,7 @@ The smaller things every screen shares, down to the smallest text: the text hold
 | [06-interface/06-popups.md](06-interface/06-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-12-19 |
 | [06-interface/07-tooltips.md](06-interface/07-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-12-19 |
 | [06-interface/08-help-texts.md](06-interface/08-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-23 |
-| [06-interface/09-help-texts-guide.md](06-interface/09-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-19 |
+| [06-interface/09-help-texts-guide.md](06-interface/09-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-23 |
 | [06-interface/10-symbols.md](06-interface/10-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-12-11 |
 | [06-interface/11-first-visit-tour.md](06-interface/11-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-18 |
 
@@ -141,7 +141,7 @@ The source register (1), the research behind the design (2), the lists and class
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [07-research/01-references.md](07-research/01-references.md) | reference | The source register: the rule for what counts as a reference, and every decision in the app and in these documents with the source behind it. | 2026-12-23 |
-| [07-research/02-research.md](07-research/02-research.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-11-29 |
+| [07-research/02-research.md](07-research/02-research.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-12-23 |
 | [07-research/03-lists-and-classifications.md](07-research/03-lists-and-classifications.md) | proposal | The countries, the shared lists, the national crosswalks, the industry lists, the activity cascade, the codes and the classification data (section 5 of the former questionnaire specification). | 2026-12-17 |
 | [07-research/04-age-limits-by-activity.md](07-research/04-age-limits-by-activity.md) | research | Age limits by activity and country: which kinds of business are connected with a minimum age (direct or possible) in the six countries, with sources and status. | 2026-11-28 |
 | [07-research/05-positioning-categories.md](07-research/05-positioning-categories.md) | collection | The owner's positioning data as given (age stages, buyer categories, relationships, purposes), the register of decisions on it and the reference tables. | 2026-12-22 |
@@ -178,11 +178,11 @@ Every rule of how the app looks, in one place: the map of who owns which rule (1
 | [08-design/04-shared-components.md](08-design/04-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-12-21 |
 | [08-design/05-colours.md](08-design/05-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-23 |
 | [08-design/06-library-system.md](08-design/06-library-system.md) | specification | The library system: the tables, the library, the inventory and the two logs, with the procedure to change an asset and the steps built. | 2026-11-28 |
-| [08-design/07-assets-library.md](08-design/07-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-12-14 |
-| [08-design/08-components-list.md](08-design/08-components-list.md) | generated | The components, and which fields and cards use each. | 2026-12-11 |
-| [08-design/09-fields-list.md](08-design/09-fields-list.md) | generated | The fields, the add buttons and the field names. | 2026-12-08 |
+| [08-design/07-assets-library.md](08-design/07-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-12-23 |
+| [08-design/08-components-list.md](08-design/08-components-list.md) | generated | The components, and which fields and cards use each. | 2026-12-23 |
+| [08-design/09-fields-list.md](08-design/09-fields-list.md) | generated | The fields, the add buttons and the field names. | 2026-12-23 |
 | [08-design/10-library-vs-app.md](08-design/10-library-vs-app.md) | generated | The library measured against the running app. | 2026-11-21 |
-| [08-design/11-library-log.md](08-design/11-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-12-13 |
+| [08-design/11-library-log.md](08-design/11-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-12-23 |
 | [08-design/12-app-structure-log.md](08-design/12-app-structure-log.md) | log | The app structure log: every change of the tables, that is of the structure of the app, newest on top. | 2026-12-02 |
 
 ## 10. The records (`09-records/`, Records 1 to 4)
@@ -194,7 +194,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 | [09-records/01-log.md](09-records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-23 |
 | [09-records/02-to-do-list.md](09-records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-23 |
 | [09-records/03-catalogue-record.md](09-records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-14 |
-| [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-14 |
+| [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-23 |
 
 ## 11. The tests (`10-testing/`)
 
@@ -240,7 +240,7 @@ Plans that are still open and not started; each leaves for the archive when it i
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [13-proposals/workspace-d-duplicate-scenarios-compare.md](13-proposals/workspace-d-duplicate-scenarios-compare.md) | proposal | Workspace features D, not started: duplicate an Organisation or a card, financial scenarios, compare. | 2026-11-28 |
-| [13-proposals/workspace-e-founder-helpers.md](13-proposals/workspace-e-founder-helpers.md) | proposal | Workspace features E, not started: helpers for founders (what would it take, the lender-ready check, the one-pager, glossary hints). | 2026-11-28 |
+| [13-proposals/workspace-e-founder-helpers.md](13-proposals/workspace-e-founder-helpers.md) | proposal | Workspace features E, not started: helpers for founders (what would it take, the lender-ready check, the one-pager, glossary hints). | 2026-12-23 |
 | [13-proposals/apps-on-every-system.md](13-proposals/apps-on-every-system.md) | proposal | The app on every system, the web app built (batches 2, 3, 3b, 4a), the stores still to do: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-12-11 |
 
 ## 15. The archive (`14-archive/`)

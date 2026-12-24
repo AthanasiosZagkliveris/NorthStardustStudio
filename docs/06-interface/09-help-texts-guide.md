@@ -68,7 +68,7 @@ In the order of section 8 (owner, 2026-12-15, which replaces the order written h
 | 1 | **Helpful app information** | What the question is for, in the user's words (or the owner's prompt); the option notes, one line per option that needs one, "Option: meaning", at most six | "How steady their pay is." / "Direct Buyers: purchasing exclusively for their own personal use." |
 | 2 | **From previous parts** | What the place shows or uses that was answered before it | "The age groups offered follow the life stage chosen in Positioning." |
 | 3 | **From following parts** | One line on what the answer starts or changes further on, where the user can see it | "Your choice starts the ratings on Body Language." |
-| 4 | **Instructions** | The rule of the control and what to do when it does not fit; what 1 and 5 mean on a rating | "Choose up to three." / "1 = Weak, 5 = Strong." |
+| 4 | **Instructions** | The rule of the control and what to do when it does not fit; what 1 and 5 mean on a rating. A rating's points in between are written "Rated 1, ...; 3, ...; 5, ...", never "1:" or "1 is", which read as the steps of a list (owner, 2026-12-23 00:19 UTC+2); a number before a colon is never drawn bold as a name (`InfoNote`) | "Choose up to three." / "1 = Weak, 5 = Strong." / "Rated 1, countryside or remote places; 3, the suburbs and towns around a city; 5, a city centre." |
 | 5 | **References** | Last, only where the idea or a figure rests on evidence: its Harvard in-text citation | "Based on: the buying-centre roles (Webster and Wind, 1972)." |
 
 ### 3.3 The "i" of each kind of place

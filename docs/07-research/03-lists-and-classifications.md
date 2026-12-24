@@ -125,7 +125,7 @@ An industry with no row here (farming, mining, energy, transport, finance, real 
 
 #### 5.2c Functional jobs (L17): what each means, and what was left out
 
-Approved (owner, 2026-11-07: "Approved. Please go ahead and write the updated specification sections"); **built** the same day (owner: "Update the app"): the Profile's question "What kind of job does [she] need done?" (`functional`, `ProfileQuestions.ts`), its "i" the meanings below. The Profile's Functional needs are ticks from this list, up to three, each rated 1 to 5 from Mild to Strong, above the numbered list of the customer's own tasks (Questions 13, Needs). The words are Bain's functional elements of value (Almquist, Senior and Bloch, HBR 2016) [FUN-48], one word each, as the Profile's other lists are (owner, 2026-11-06).
+Approved (owner, 2026-11-07: "Approved. Please go ahead and write the updated specification sections"); **built** the same day (owner: "Update the app"): the Profile's question "What does [she] need?" (`functional`, `ProfileQuestions.ts`), its "i" the meanings below. The Profile's Functional needs are ticks from this list, up to three, each rated 1 to 5 from Mild to Strong, above the numbered list of the customer's own tasks (Questions 13, Needs). The words are Bain's functional elements of value (Almquist, Senior and Bloch, HBR 2016) [FUN-48], one word each, as the Profile's other lists are (owner, 2026-11-06).
 
 | Option | Its "i" | Bain's element |
 |---|---|---|

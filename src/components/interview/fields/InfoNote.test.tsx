@@ -90,6 +90,14 @@ describe("InfoNote", () => {
 
     });
 
+    it("never draws a number before a colon as a name: a rating's point is no step of a list (owner, 2026-12-23)", () => {
+
+        render(<InfoNote label="Trend" points={["Where the market is heading.", "1: falling demand. 3: flat."]} />);
+        fireEvent.click(screen.getByRole("button", { name: "Trend: what this means" }));
+        expect(document.querySelectorAll(".info-note-point-title")).toHaveLength(0);
+
+    });
+
     it("draws an option's name before its colon bold", () => {
 
         render(<InfoNote label="Buyer" points={["What the buyer buys for.", "Direct Buyers: purchasing for their own use."]} />);

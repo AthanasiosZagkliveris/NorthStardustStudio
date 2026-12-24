@@ -235,7 +235,8 @@ function BasedOnLine({ text: line }: { text: string }) {
  */
 function pointText(text: string): ReactNode[] {
     const named = /^([^:.!?()]{1,48}):\s/.exec(text);
-    if (!named) {
+    // (A number is never a name: "1:" bold read as the first step of a list, not the rating's point 1; owner, 2026-12-23 00:19 UTC+2, Interface 9 s3.2.)
+    if (!named || /^\d+$/.test(named[1].trim())) {
         return withKeyValues(text);
     }
     return [<strong key="name" className="info-note-point-title">{named[1] + ":"}</strong>, " ", ...withKeyValues(text.slice(named[0].length))];
