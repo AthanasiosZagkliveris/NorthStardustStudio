@@ -12,6 +12,7 @@ import { SEGMENT_QUESTIONS, type SegmentOption } from "./SegmentQuestions.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
 import { BUSINESS_CHANNEL_CATEGORIES } from "../businessFoundation/channelCategories.ts";
 import { REVENUE_UNITS, asRevenueUnit } from "../financial/revenueStored.ts";
+import { APP_STORES } from "./Marketplaces.ts";
 
 /** One saved answer: question id to the ids chosen. */
 export type CompetitorAnswers = Record<string, string[]>;
@@ -555,10 +556,59 @@ export function competitorReviewStarts(answers: CompetitorAnswers): string[] {
  * £68 cushion; 09:32 UTC+2, the price proposal's P1 to P3): the same units an Offering's price is per (REVENUE_UNITS), "Other" with its name typed, and how
  * often it is paid where the unit is paid again and again, so a range is only set beside a price per the same thing.
  */
-export function competitorPriceUnits(): string[] {
+export function competitorPriceUnits(offer = ""): string[] {
     // (A function, not a list made on loading: the financial lists load after this file in some import orders.)
-    return [...REVENUE_UNITS];
+    // (The units that fit what they offer (K1) come first, so the range is per the unit customers compare: the Competitor card plan, 4; owner's go 2026-12-24
+    // 13:37 UTC+2. An order only: every unit stays.)
+    const first = UNITS_OF_OFFER[offer] ?? [];
+    return [...first, ...REVENUE_UNITS.filter(unit => !first.includes(unit))];
 }
+
+/** K15's units that fit each K1 answer (the Competitor card plan, 4). */
+const UNITS_OF_OFFER: Readonly<Record<string, readonly string[]>> = {
+    "Physical product": ["Product", "Order"], Service: ["Hour", "Session", "Client", "Project", "Day"], "Digital product": ["User", "Product"]
+};
+
+/**
+ * K6'S ROWS FOR THIS COMPETITOR (the Competitor card plan, 1 and 2; owner's go 2026-12-24 13:37 UTC+2): the industry and country order (reviewPlatformOrder),
+ * with Marketplace first where the Segment buys on a marketplace, and without the platforms what they offer (K1) rules out: an app store reviews only apps, so
+ * not a physical product; food delivery, table booking and stays are not a digital product. A platform ticked or started stays shown.
+ */
+export function competitorReviewRows(order: { first: readonly ReviewPlatform[]; rest: readonly ReviewPlatform[] }, answers: CompetitorAnswers, setting: readonly string[]): ReviewPlatform[] {
+    const kept = competitorReviewStarts(answers);
+    const ruledOut = NOT_REVIEWED_FOR[(answers.k1 ?? [])[0] ?? ""] ?? [];
+    const marketplace = setting.includes("marketplace") ? REVIEW_PLATFORMS.filter(platform => platform.id === "marketplace") : [];
+    const rows = [...marketplace, ...order.first.filter(platform => !marketplace.includes(platform)), ...order.rest.filter(platform => kept.includes(platform.id) && !marketplace.includes(platform))];
+    return rows.filter(platform => !ruledOut.includes(platform.id) || kept.includes(platform.id));
+}
+
+/** The review platforms each K1 answer rules out (the Competitor card plan, 1). */
+const NOT_REVIEWED_FOR: Readonly<Record<string, readonly string[]>> = {
+    "Physical product": ["app-store"], "Digital product": ["food-delivery", "opentable", "booking", "airbnb"]
+};
+
+/** K5's marketplaces for this competitor (the Competitor card plan, 1): a physical product is not sold in an app store; a chosen one stays. */
+export function competitorMarketplaces<T extends { id: string }>(list: readonly T[], answers: CompetitorAnswers, chosen: readonly string[]): T[] {
+    const physical = (answers.k1 ?? [])[0] === "Physical product";
+    return list.filter(option => !physical || !APP_STORES.includes(option.id) || chosen.includes(option.id));
+}
+
+/**
+ * K5'S SOCIAL MEDIA, COMMUNITIES AND EVENTS (the Competitor card plan, 3): those the Segment's Profiles tick (C2 to C4) first, the most ticked first, so the
+ * channels the customers use are compared first. An order only.
+ */
+export function competitorSubchannelOrder<T extends { id: string }>(channel: string, list: readonly T[], profiles: readonly CompetitorAnswers[]): T[] {
+    const question = SUBCHANNEL_QUESTION[channel];
+    if (!question) {
+        return [...list];
+    }
+    const count = (id: string) => profiles.filter(profile => (profile[question] ?? []).includes(id)).length;
+    return list.map((option, at) => ({ option, at, n: count(option.id) })).sort((a, b) => b.n - a.n || a.at - b.at).map(entry => entry.option);
+}
+
+/** The Profile question each K5 channel's list is (Questions 13, C2 to C4). */
+const SUBCHANNEL_QUESTION: Readonly<Record<string, string>> = { "social-media": "c2", community: "c3", "in-person": "c4" };
+
 
 /** The units a customer pays for again and again: their price is asked with How Often. */
 export const COMPETITOR_RECURRING_UNITS: readonly string[] = ["Client", "User"];

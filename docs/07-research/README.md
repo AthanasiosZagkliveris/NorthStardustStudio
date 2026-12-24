@@ -1,6 +1,6 @@
 # The research and the sources (Research 1 to 25)
 
-Status: **index**, written 2026-12-23. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
+Status: **index**, written 2026-12-24. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
 The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12), how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), what TILES lacks against the planning apps (16), the help and data pages (17), welcoming new users (18), app tour videos (19), stopping layout regressions (20), calendars (21), settings (22), the competitors (23) and receiving funding (24).
 
@@ -9,8 +9,8 @@ The standard for these documents is [the standard of the documents](../standard.
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [01-references.md](01-references.md) | reference | The source register: the rule for what counts as a reference, and every decision in the app and in these documents with the source behind it. | 2026-12-23 |
-| [02-research.md](02-research.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-12-23 |
-| [03-lists-and-classifications.md](03-lists-and-classifications.md) | proposal | The countries, the shared lists, the national crosswalks, the industry lists, the activity cascade, the codes and the classification data (section 5 of the former questionnaire specification). | 2026-12-17 |
+| [02-research.md](02-research.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-12-24 |
+| [03-lists-and-classifications.md](03-lists-and-classifications.md) | proposal | The countries, the shared lists, the national crosswalks, the industry lists, the activity cascade, the codes and the classification data (section 5 of the former questionnaire specification). | 2026-12-24 |
 | [04-age-limits-by-activity.md](04-age-limits-by-activity.md) | research | Age limits by activity and country: which kinds of business are connected with a minimum age (direct or possible) in the six countries, with sources and status. | 2026-11-28 |
 | [05-positioning-categories.md](05-positioning-categories.md) | collection | The owner's positioning data as given (age stages, buyer categories, relationships, purposes), the register of decisions on it and the reference tables. | 2026-12-22 |
 | [06-positioning-sources.md](06-positioning-sources.md) | research | The sources behind each positioning list of Research 5, what has none, and the pages checked. | 2026-11-28 |

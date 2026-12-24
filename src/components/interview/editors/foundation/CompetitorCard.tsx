@@ -21,7 +21,7 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
-import { competitorPriceUnits, competitorChannelOptions, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorMarketplaces, competitorReviewRows, competitorSubchannelOrder, competitorPriceUnits, competitorChannelOptions, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import { segmentMarketplaceOptions } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
@@ -138,7 +138,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     const platforms = reviewPlatformOrder(identity?.country ?? "", identity?.activityCode ?? "");
     // (K6 starts from K5: competitorReviewStarts.)
     const reviewed = competitorReviewStarts(answers);
-    const platformRows = [...platforms.first, ...platforms.rest.filter(platform => reviewed.includes(platform.id))];
+    // (Marketplace first where the Segment buys on one; the platforms K1 rules out not offered: competitorReviewRows, the Competitor card plan.)
+    const platformRows = competitorReviewRows(platforms, answers, segment.questions.setting ?? []);
     const context = { profiles: segment.profiles.map(profile => profile.questions ?? {}), others: segment.competitors.filter(other => other.id !== competitor.id).map(other => other.questions ?? {}), reach: segment.questions.reach?.[0] };
     // K8 (Questions 14; owner, 2026-11-04): every value, the Profiles' highest rated first, each chosen value with a band of one colour, darker the more
     // Profiles chose it (bandTone: the count only).
@@ -189,7 +190,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     <OptionPicker
                         label={"Per, " + words("k15") + ", " + whose}
                         hug
-                        options={competitorPriceUnits()}
+                        options={competitorPriceUnits(answers.k1?.[0] ?? "")}
                         disabled={disabled}
                         value={range.per}
                         placeholder="Unit"
@@ -282,7 +283,9 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                 {channelOptions.map(channel => {
                     const on = channels.includes(channel.id);
                     // (Marketplace: the Segment's own list with its filters, a saved one kept: segmentMarketplaceOptions.)
-                    const list = !on ? undefined : channel.id === "marketplace" ? segmentMarketplaceOptions(segment, identity, subsOf(channel.id)) : COMPETITOR_SUBCHANNELS[channel.id];
+                    // (No app store for a physical product; the Profiles' own ticks first: competitorMarketplaces, competitorSubchannelOrder, the Competitor card plan.)
+                    const list = !on ? undefined : channel.id === "marketplace" ? competitorMarketplaces(segmentMarketplaceOptions(segment, identity, subsOf(channel.id)), answers, subsOf(channel.id))
+                        : competitorSubchannelOrder(channel.id, COMPETITOR_SUBCHANNELS[channel.id] ?? [], segment.profiles.map(profile => profile.questions ?? {}));
                     const chosen = subsOf(channel.id);
                     // One dropdown to start with; each chosen sub-channel keeps its row.
                     const rows = chosen.length > 0 ? chosen : [""];

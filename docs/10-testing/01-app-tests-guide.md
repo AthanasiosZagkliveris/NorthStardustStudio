@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,919 tests in 287 files.**
+**2,924 tests in 288 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,270 | 111 |
+| [Business rules](#business-rules-every-test) | 1,275 | 112 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-111 files, 1,270 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+112 files, 1,275 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (46 files, 535 tests)
 
@@ -3176,7 +3176,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (12 files, 247 tests)
+### src/framework/engine/choices/ (13 files, 252 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3189,6 +3189,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - writes the drafts and the Business Plan's line (Questions 11, section 3)
   - offers BA9 the Values by their ids, keeps a tick on a Value still there, and writes the Lasting impression (Questions 11, BA9)
   - puts the trade's own terms first only where every Segment is a business
+
+#### CompetitorPlan.test.ts (5)
+
+- **the Competitor card plan** (5)
+  - 1: what they offer rules out review platforms: no app store for a physical product; no food delivery, table booking or stays for a digital product
+  - 1: no app store among a physical product's marketplaces, a chosen one kept
+  - 2: Marketplace is the first review row where the Segment buys on a marketplace
+  - 3: the social media the Profiles tick come first, the most ticked first, and none is lost
+  - 4: the price units that fit what they offer come first, every unit kept
 
 #### CompetitorQuestions.test.ts (25)
 
