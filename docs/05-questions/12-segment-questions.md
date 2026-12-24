@@ -521,13 +521,13 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - Your own shop or studio
   - Other shops or sellers
   - Markets, fairs & events
-  - On a marketplace or app store, such as Etsy, Amazon or the App Store
+  - On a marketplace or app store
   - Directly from you (by phone, message, email or in person)
 - **The "i" says:**
   - Where most of their purchases happen. The devices they buy on are asked on each Profile.
   - A marketplace is a site where many sellers sell, such as (the first three marketplaces 7a offers this Segment). An app store is Apple's App Store or Google Play (where 7a offers one).
   - Choose up to three.
-- **"On a marketplace" follows 7a** (K1b, owner's go 2026-12-23 20:37 UTC+2): its words name the first two marketplaces 7a offers ("On a marketplace, such as Treatwell or Fresha"), with "or app store" where an app store is among them; where 7a would offer Other alone, the option is not offered (a saved tick stays shown).
+- **"On a marketplace" follows 7a** (K1b, owner's go 2026-12-23 20:37 UTC+2): "On a marketplace", or "On a marketplace or app store" where an app store is among the marketplaces 7a offers; the examples are named in the question's "i" only (owner, 2026-12-24 14:21 UTC+2: "no need to place such as..., place it in the i"); where 7a would offer Other alone, the option is not offered (a saved tick stays shown).
 - **Devices are the Profile's** (I2): the phone or computer they buy on is C1 on each Profile (Questions 13); Online starts each Profile's C1 at Smartphone and Laptop or desktop, and Digital wallets on each Offering's How do you take payments? (Questions 16, O38).
 - **A saved answer of the old question reads as** (`asSegmentAnswers`): Online, on a phone or on a computer, as Online; In a shop as Your own shop or studio (or Other shops or sellers where the saved shops held only others); Both online & in shops as Online with those; Your own shop or studio saved under question 7b moves here.
 - **Connections:**
