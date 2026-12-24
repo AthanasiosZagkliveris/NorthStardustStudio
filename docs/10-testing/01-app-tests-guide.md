@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,987 tests in 295 files.**
+**2,990 tests in 295 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,337 | 119 |
+| [Business rules](#business-rules-every-test) | 1,340 | 119 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-119 files, 1,337 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+119 files, 1,340 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3189,7 +3189,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (18 files, 309 tests)
+### src/framework/engine/choices/ (18 files, 312 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3320,7 +3320,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - no new marketplace is offered before its fee is checked (the plan's 2.8): Wolf & Badger, OnBuy, Redbubble, Skillshare and Domestika wait
   - every marketplace has a fee row in each of the six countries, so none costs nothing unseen
 
-#### MissionChoices.test.ts (6)
+#### MissionChoices.test.ts (9)
 
 - **the Mission's and the Vision's drafts** (2)
   - write the Mission as "We [what] for [who], so that [why].", a part left empty dropping out
@@ -3328,9 +3328,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Values' kinds and the drafts that follow them** (2)
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
-- **the Mission's paragraph from the Organisation and the Positioning (owner, 2026-12-24)** (2)
-  - says what the business is, does and whom it sells to
+- **the Mission's paragraph from the Organisation and the Positioning (owner, 2026-12-24: "read and flow naturally, without brackets")** (5)
+  - says what the business is and does, then whom it sells to and what it helps them do, in two plain sentences
+  - has no brackets, colons or slashes, and says only a buyer who buys for someone else
+  - reads naturally for every list's titles and every mix of answers
   - drops what is not given, and says nothing with nothing given
+  - says each kind of work by a plain verb, in all six lists, and a long list by its first two things
 
 #### OfferingBooking.test.ts (4)
 
