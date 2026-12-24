@@ -226,7 +226,16 @@ interface MarketplaceContext {
     frame: "people" | "business" | "open";
     relations: readonly string[];
     answers: Readonly<Record<string, readonly string[] | undefined>>;
+    /** A competitor's main offer (Questions 14, K1: physical, digital or service): its groups come first (the Competitor drop-downs plan, owner's go 2026-12-24 17:18 UTC+2). */
+    offer?: "physical" | "digital" | "service";
 }
+
+/** The groups that sell each kind of main offer, in order (a competitor's K1): an order only, the other groups follow. */
+const OFFER_GROUPS: Readonly<Record<"physical" | "digital" | "service", readonly MarketplaceGroup[]>> = {
+    physical: ["products"],
+    digital: ["downloads", "courses"],
+    service: ["classes", "services"]
+};
 
 /** The marketplaces offered before K1 (Questions 12, Box 4, 7a, 2026-12-22): offered as before, their fee rows checked or not. */
 const BEFORE_K1: readonly string[] = ["etsy", "amazon", "ebay", "noths", "folksy", "gumroad", "fiverr", "upwork", "treatwell", "classbento", "airtasker", "madpaws", "mytutor",
@@ -362,9 +371,12 @@ export function marketplacesFor(context: MarketplaceContext): { entry: Marketpla
     // THE GROUPS: the kind the codes name first comes first; within a group, the trade-named marketplaces before the general ones.
     const kinds = [...new Set(codes.flatMap(code => kindsFromCode(country, code)))];
     const kindOf: Readonly<Record<MarketplaceGroup, Kind>> = { products: "physical", downloads: "digital", classes: "classes", courses: kinds.includes("classes") ? "classes" : "digital", services: "service" };
+    // (A competitor's main offer (K1) puts its groups before the codes' order.)
+    const offerGroups = context.offer ? OFFER_GROUPS[context.offer] : [];
     const groupRank = (group: MarketplaceGroup) => {
         const at = kinds.indexOf(kindOf[group]);
-        return (at === -1 ? kinds.length : at) * GROUP_ORDER.length + GROUP_ORDER.indexOf(group);
+        const byOffer = offerGroups.includes(group) ? offerGroups.indexOf(group) : offerGroups.length;
+        return byOffer * 1000 + (at === -1 ? kinds.length : at) * GROUP_ORDER.length + GROUP_ORDER.indexOf(group);
     };
     // (Etsy sells designers' downloads too: with no goods code, it stands with the downloads.)
     const groupOf = (entry: Marketplace): MarketplaceGroup => entry.id === "etsy" && codes.length > 0 && goodsCodes.length === 0 ? "downloads" : entry.group;

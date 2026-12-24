@@ -15,7 +15,7 @@ import type { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, Busine
 import { type OfferingAnswers, type OfferingContext, offeringFormOf, offeringInSessions, offeringShown, SENDING_WEEKS } from "../choices/OfferingQuestions.ts";
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
-import { SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, segmentOptions, segmentSettle, sellsDirectly } from "../choices/SegmentQuestions.ts";
+import { type CompetitorMarketplaceFor, SEGMENT_QUESTIONS, type SegmentAnswers, type SegmentOption, competitorMarketplaceList, segmentOptions, segmentSettle, sellsDirectly } from "../choices/SegmentQuestions.ts";
 import { sameTask } from "./sameTask.ts";
 
 /**
@@ -342,15 +342,18 @@ export function withFieldSet(saved: SegmentAnswers, next: SegmentAnswers, field:
 
 /**
  * THE MARKETPLACES A COMPETITOR'S CHANNELS OFFER (K5; owner, 2026-12-22 22:43 UTC+2): the Segment's own list, "Which marketplaces do your customers shop on?",
- * with its filters (the Offerings' Types, the app stores for a phone or tablet app, the country), Other left out; a saved tick no longer offered stays shown.
+ * with its filters (the Offerings' Types, the app stores for a phone or tablet app, the country), Other left out; a saved tick no longer offered stays shown. For a
+ * competitor (K5), its main offer orders the groups and an indirect competitor's list follows only the customers (competitorMarketplaceList).
  */
-export function segmentMarketplaceOptions(segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, chosen: readonly string[] = []): SegmentOption[] {
+export function segmentMarketplaceOptions(segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined, chosen: readonly string[] = [], competitor?: CompetitorMarketplaceFor): SegmentOption[] {
     const question = SEGMENT_QUESTIONS.find(entry => entry.id === "marketplaces");
     if (!question) {
         return [];
     }
     const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), forms: segmentForms(segment) };
-    const offered = segmentOptions(question, effectiveSegmentAnswers(segment, identity), context, false).filter(option => option.id !== "other");
+    // (A competitor's own: its main offer orders the groups, and an indirect one follows only the customers: competitorMarketplaceList.)
+    const offered = competitor ? competitorMarketplaceList(effectiveSegmentAnswers(segment, identity), context, competitor)
+        : segmentOptions(question, effectiveSegmentAnswers(segment, identity), context, false).filter(option => option.id !== "other");
     const saved = question.options.filter(option => chosen.includes(option.id) && !offered.some(entry => entry.id === option.id));
     return [...offered, ...saved];
 }
