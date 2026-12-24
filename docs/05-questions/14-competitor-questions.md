@@ -9,7 +9,8 @@ Related: Questions 12 (the Segment, whose answers give K2, K3 and K9 their optio
 
 The card has these parts, in order:
 - **The head:** the number, the name cell and the one x (built).
-- **The Type** (built): Direct competitor, Indirect competitor, Substitute, Internal solution, Status quo. Each type has its explanation in the "i".
+- **The Type** (built): Direct competitor, Indirect competitor, Substitute, Internal solution, Status quo. Each type has its explanation in the "i" (`BUSINESS_COMPETITOR_TYPES`).
+  - Direct: "Sells the same kind of offering to the same customers, for the same need." Indirect: "Sells a different kind of offering that meets the same need for the same customers." (owner, 2026-12-24). Sources: Open University (no date) *Know your competitors*. Available at: https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=146077; Monash Business School (no date) *Marketing Dictionary*, "Direct competition", "Indirect competition". Available at: https://www.monash.edu/business/marketing/marketing-dictionary (both accessed: 24 December 2026).
 - **Description** (built): the boxes Offerings, Market, Customer Acquisition and Customer Experience. K1 to K7 are asked inside them (built).
 - **SWOT Analysis** (built): the bands Strengths, Weaknesses, Opportunities and Threats. K8 and K9 are asked inside them (built): K8 is one band across Strengths and Weaknesses, K9 one across Opportunities and Threats.
 - **Insights** (built; named "Insights & Differentiation" until 2026-11-09): a section of its own after the SWOT. K10 is asked above its text (built); the text stays the App User's own conclusion.

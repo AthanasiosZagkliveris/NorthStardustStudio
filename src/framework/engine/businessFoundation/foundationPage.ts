@@ -54,14 +54,18 @@ export const BUSINESS_COMPETITOR_TYPES = [
     {
         id: "direct",
         label: "Direct competitor",
-        explanation: "Offers a similar solution to the same need in your area."
+        // (Owner, 2026-12-24: "improve the wording for the direct and indirect competitors". The same need met the same way, the same kind of
+        // offering: Open University (no date) "Know your competitors"; Monash Business School, Marketing Dictionary, "Direct competition".)
+        explanation: "Sells the same kind of offering to the same customers, for the same need."
     },
     {
         id: "indirect",
         // The id stays "indirect": it is what is stored, and
         // renaming the label must not orphan an answer.
         label: "Indirect competitor",
-        explanation: "Offers a different solution but solves the same customer problem."
+        // (The same need met another way, a different kind of offering: Open University, "Know your competitors" (Eurostar beside the airlines);
+        // Monash Business School, Marketing Dictionary, "Indirect competition".)
+        explanation: "Sells a different kind of offering that meets the same need for the same customers."
     },
     {
         id: "substitutes",
