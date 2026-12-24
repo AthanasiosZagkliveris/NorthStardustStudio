@@ -106,3 +106,56 @@ export function manifestoDraft(values: readonly string[], philosophy: string): s
     const first = (philosophy.trim().match(/^[^.!?]*[.!?]/)?.[0] ?? "").trim();
     return [words.length > 0 ? "We are for " + joined(words) + "." : "", first].filter(Boolean).join(" ");
 }
+
+/** The facts the Mission's paragraph is written from, in the words the app shows: the Organisation's and the Positioning's answers (Questions 9, section 9.1). */
+interface MissionContextFacts {
+    name: string;
+    /** The legal form in everyday words ("Private limited company", "Sole Trader"). */
+    form: string;
+    country: string;
+    /** The activities' titles, the primary first; else the typed main activity. */
+    work: readonly string[];
+    /** Who buys: "consumers", "businesses". */
+    customers: readonly string[];
+    /** The Positioning's audience words ("Workers / Professionals"). */
+    audience: readonly string[];
+    /** How they buy: "direct", "proxy", "dual". */
+    buying: readonly string[];
+    /** The offering's purposes ("Creation & Expression"). */
+    purposes: readonly string[];
+}
+
+/** Words as a sentence says them mid-way: each word in lower case but an abbreviation ("Computer Systems Design Services" → "computer systems design services", "LLC" kept). */
+const lowerFirst = (words: string) => words.split(" ").map(word => /^[A-Z][a-z]/.test(word) ? word.toLowerCase() : word).join(" ");
+/** "a" or "an" as the words are said: "an LLC", "a private limited company". */
+const article = (words: string) => ((/^[A-Z]{2,}\b/.test(words) ? /^[AEFHILMNORSX]/.test(words) : /^[aeiou]/i.test(words)) ? "an " : "a ") + words;
+const BUYING_WORDS: Readonly<Record<string, string>> = { direct: "who buy for themselves", proxy: "who buy for someone else", dual: "who buy for themselves and for others" };
+
+/**
+ * THE MISSION'S PARAGRAPH (owner, 2026-12-24: "autogenerate a paragraph at the mission, from the organisation and positioning as information. And place it on the
+ * top of that part"): what the business is, does and whom it sells to, said from the Organisation's and the Positioning's answers, read-only, at the top of
+ * the Mission's column, so the founder answers PB14 to PB16 with it in view. A fact not given drops out; "" with none.
+ */
+export function missionContext(facts: MissionContextFacts): string {
+    const name = facts.name.trim();
+    const sentences: string[] = [];
+    const where = facts.country.trim() ? " in " + (/^United|Netherlands|Philippines/.test(facts.country.trim()) ? "the " : "") + facts.country.trim() : "";
+    if (name || facts.form.trim()) {
+        sentences.push((name || "The business") + (facts.form.trim() ? " is " + article(lowerFirst(facts.form.trim())) + where : where ? " is based" + where : "") + ".");
+    }
+    const work = facts.work.map(text => lowerFirst(text.trim())).filter(Boolean);
+    if (work.length > 0) {
+        sentences.push("Its work: " + joined(work) + ".");
+    }
+    const customers = facts.customers.filter(Boolean);
+    if (customers.length > 0) {
+        const audience = facts.audience.filter(Boolean);
+        const buying = facts.buying.map(id => BUYING_WORDS[id] ?? "").filter(Boolean);
+        sentences.push("It sells to " + joined(customers) + (audience.length > 0 ? " (" + joined(audience) + ")" : "") + (buying.length > 0 ? " " + joined([...new Set(buying)]) : "") + ".");
+    }
+    const purposes = facts.purposes.filter(Boolean);
+    if (purposes.length > 0) {
+        sentences.push("What it offers is for " + joined(purposes.map(text => text.toLowerCase())) + ".");
+    }
+    return sentences.length > 0 && (name || work.length > 0 || customers.length > 0) ? sentences.join(" ") : "";
+}
