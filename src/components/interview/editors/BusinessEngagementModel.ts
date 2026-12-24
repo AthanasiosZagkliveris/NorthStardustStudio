@@ -294,7 +294,7 @@ export function segmentQuestions(
             parts: ["geographics"]
         },
         {
-            label: "Purchasing Power & Behaviour",
+            label: "Buying Behaviour",
             question: "What influences purchasing decisions?",
             parts: ["purchasing"]
         },
@@ -305,7 +305,7 @@ export function segmentQuestions(
                 parts: ["business-data"]
             }
             : {
-                label: "Market Size & Industry Outlook",
+                label: "Market Size & Outlook",
                 question: "How large is this group, and where is its market heading?",
                 parts: ["market-size"]
             }

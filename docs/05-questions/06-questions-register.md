@@ -354,7 +354,7 @@ None.
     - Government and public administration includes embassies and international bodies.
     - Other services includes households that employ staff, such as cleaners and nannies.
 
-### 3.5 Purchasing Power & Behaviour
+### 3.5 Buying Behaviour
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -444,7 +444,7 @@ None.
     - A space inside another shop is a concession or shop-in-shop.
     - Choose up to two.
 
-### 3.6 Market Size & Industry Outlook
+### 3.6 Market Size & Outlook
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -498,7 +498,7 @@ None.
 
 *Business System, page 1, a Profile of a Segment; where the Segment's buyer is Proxy or Dual-Intent, in two parts, the buyer and the end user (Questions 13, 2.1). Owner: Questions 13.* From `PROFILE_QUESTIONS` in `src/framework/engine/choices/ProfileQuestions.ts`; saved under `questions` on the Profile (a rating as `<id>-rating`, an Other as `<id>-other`). The words say "this person" until A2 is answered (`profileWho`). A3 and A3b, and the people's and the business's Needs, are one place on the card (one or the other is asked). Where the Segment has an end user, E1, E2 and the Needs stand in the end user's part (`profilePartOf`), written of the end user, the others in the buyer's; the end user's own questions (`PROFILE_USER_QUESTIONS`) are listed last, saved under `user.questions`.
 
-### 4.1 Specific Personal Information
+### 4.1 Personal Details
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -626,7 +626,7 @@ None.
   - "i":
     - When they actually buy; the Segment's work schedule says when they work.
 
-### 4.5 Goals & Desires
+### 4.5 Goals
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -648,7 +648,7 @@ None.
     - 1 = Minor, 5 = Main.
     - Based on: gains (Osterwalder et al., 2014).
 
-### 4.6 Challenges & Problems
+### 4.6 Challenges
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -695,13 +695,13 @@ None.
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| 17 | N1 | `functional` | What kind of job does this person need done? | RatingScaleGroup (selectable) | 3 | always (above the numbered list "Their own tasks"); in the end user's part where the Segment has an end user | – | built | Questions 13, 10 |
+| 17 | N1 | `functional` | What does this person need? | RatingScaleGroup (selectable) | 3 | always (above the numbered list "Their own tasks"); in the end user's part where the Segment has an end user | – | built | Questions 13, 10 |
 | 18 | N2 | `emotional` | How does this person want to feel? | RatingScaleGroup (selectable) | 3 | a people Segment; in the end user's part where it has one | – | built | Questions 13, 10 |
 | 18 | N3 | `emotional-b2b` | How does this person want to feel? | RatingScaleGroup (selectable) | 3 | a business Segment; in the end user's part where it has one | – | built | Questions 13, 10 |
 | 19 | N4 | `social` | How does this person want to be seen? | RatingScaleGroup (selectable) | 3 | a people Segment; in the end user's part where it has one; a Baby or Child end user of a Proxy buyer is offered Stylish and Included only, a Teenager all but Impactful | – | built | Questions 13, 10 |
 | 19 | N5 | `social-b2b` | How does this person want to be seen? | RatingScaleGroup (selectable) | 3 | a business Segment; in the end user's part where it has one | – | built | Questions 13, 10 |
 
-- **N1. What kind of job does this person need done?**
+- **N1. What does this person need?**
   - Options: ticked, then each rated 1 to 5: Organisation; Integration; Connection; Information; Variety.
   - "i":
     - The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below.

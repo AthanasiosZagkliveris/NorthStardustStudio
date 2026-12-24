@@ -2270,7 +2270,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 /* (12PX INSIDE EVERY BAND ON A PHONE, ROUND 25 (owner, 2026-12-03 04:27 and 04:30 UTC+2: "What have you done about it?"; "Check on phone also, if the coloured
    bands, lines, double lines, and their size and thickness are proper and follow the style's standards"; layout rules section 4, "One rhythm on a phone,
    checked"): the four bands the phone check found with more or less than 12px under their last line --
-   a box's title band (Profile, "Specific Personal Information"): its label keeps a field label's 4px under it and the band none, so the words stood 7px over
+   a box's title band (Profile, "Personal Details"): its label keeps a field label's 4px under it and the band none, so the words stood 7px over
    its foot -- the band's 12px less the label's 4px;
    a value the app placed, on a row of its own (a Partner's one Frequency, "Annually"): drawn as the 44px cell it stands for, its words 24px over the band's
    foot -- on a phone each value is a row of its own, so it takes its words' line;

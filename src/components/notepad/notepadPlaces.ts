@@ -248,7 +248,22 @@ export function openPage(navigate: Navigate, systemNumber: number, pageNumber: n
     })();
 }
 
-export function openLink(navigate: Navigate, link: NoteLink): void {
+/**
+ * A FIELD'S KEY AFTER A TITLE WAS RENAMED: a field's key is its title's words, so a note linked before a rename keeps the old words. Each renamed title's
+ * old words are read as the new, so the link still opens its field (owner, 2026-12-24 01:18 UTC+2, the Segment and Profile subsection names: "All").
+ */
+const RENAMED_KEY_WORDS: readonly (readonly [string, string])[] = [
+    ["purchasing-power-and-behaviour", "buying-behaviour"], ["buying-and-paying", "buying"], ["market-size-and-industry-outlook", "market-size-and-outlook"],
+    ["specific-personal-information", "personal-details"], ["goals-and-desires", "goals"], ["challenges-and-problems", "challenges"]
+];
+
+/** A saved link's field key in today's words (RENAMED_KEY_WORDS). */
+export function currentFieldKey(key: string): string {
+    return RENAMED_KEY_WORDS.reduce((current, [before, after]) => current.replace(new RegExp("(^|[/:-])" + before + "(?=$|[/-])", "g"), "$1" + after), key);
+}
+
+export function openLink(navigate: Navigate, saved: NoteLink): void {
+    const link = saved.key ? { ...saved, key: currentFieldKey(saved.key) } : saved;
 
     if (OrganizationService.getSelected() !== link.organizationId) {
         OrganizationService.setSelected(link.organizationId);
@@ -367,7 +382,8 @@ function savedPage(organizationId: string, systemNumber: number, sectionNumber: 
  * field's label ("Registration Number"), or, for a whole card, the
  * section it is in. Never what was typed into it.
  */
-export function linkDetail(link: NoteLink): { number: string; name: string } {
+export function linkDetail(saved: NoteLink): { number: string; name: string } {
+    const link = saved.key ? { ...saved, key: currentFieldKey(saved.key) } : saved;
 
     const base = [String(link.systemNumber), ...(link.sectionNumber !== undefined ? [String(link.sectionNumber)] : [])];
     const address = link.key ? parseFieldKey(link.key) : null;

@@ -166,12 +166,12 @@ In the source of the app, but not reached by the walk (a deeper card, or built f
 | FLD.073 | Image name | text (TXS.001): the label of the field; text box (TXT.001): text | Image name |  |  |
 | FLD.074 | Image description | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Image description |  |  |
 | FLD.075 | Segment, Profile name | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Segment, Profile name |  |  |
-| FLD.076 | Specific Personal Information | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Specific Personal Information |  |  |
+| FLD.076 | Personal Details | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Personal Details |  |  |
 | FLD.077 | Psychographics | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Psychographics |  |  |
 | FLD.078 | Social & Interest Hubs | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Social & Interest Hubs |  |  |
 | FLD.079 | Information & Shopping Habits | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Information & Shopping Habits |  |  |
-| FLD.080 | Goals & Desires | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Goals & Desires |  |  |
-| FLD.081 | Challenges & Problems | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Challenges & Problems |  |  |
+| FLD.080 | Goals | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Goals |  |  |
+| FLD.081 | Challenges | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Challenges |  |  |
 | FLD.082 | Objections | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Objections |  |  |
 | FLD.083 | Functional | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Functional |  |  |
 | FLD.084 | Emotional | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Emotional |  |  |
@@ -279,12 +279,12 @@ One row per field asset (FLD), from the library and Foundation 1 Part F: its nam
 | FLD.073 | Image name | (found by a probe, not described in Part F) | text (the label of the field); text box (text) | 1 | Psychographics: what this means | found by a probe, not in Part F: the name may be the probe's |
 | FLD.074 | Image description | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Psychographicsi | found by a probe, not in Part F: the name may be the probe's |
 | FLD.075 | Segment, Profile name | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Social & Interest Hubs: what this means | found by a probe, not in Part F: the name may be the probe's |
-| FLD.076 | Specific Personal Information | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Information & Shopping Habitsi | found by a probe, not in Part F: the name may be the probe's |
-| FLD.077 | Psychographics | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Goals & Desiresi | found by a probe, not in Part F: the name may be the probe's |
-| FLD.078 | Social & Interest Hubs | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Challenges & Problemsi | found by a probe, not in Part F: the name may be the probe's |
+| FLD.076 | Personal Details | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Information & Shopping Habitsi | found by a probe, not in Part F: the name may be the probe's |
+| FLD.077 | Psychographics | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Goalsi | found by a probe, not in Part F: the name may be the probe's |
+| FLD.078 | Social & Interest Hubs | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Challengesi | found by a probe, not in Part F: the name may be the probe's |
 | FLD.079 | Information & Shopping Habits | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Objectionsi | found by a probe, not in Part F: the name may be the probe's |
-| FLD.080 | Goals & Desires | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Functionali | found by a probe, not in Part F: the name may be the probe's |
-| FLD.081 | Challenges & Problems | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Emotionali | found by a probe, not in Part F: the name may be the probe's |
+| FLD.080 | Goals | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Functionali | found by a probe, not in Part F: the name may be the probe's |
+| FLD.081 | Challenges | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Emotionali | found by a probe, not in Part F: the name may be the probe's |
 | FLD.082 | Objections | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Sociali | found by a probe, not in Part F: the name may be the probe's |
 | FLD.083 | Functional | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Typei | found by a probe, not in Part F: the name may be the probe's |
 | FLD.084 | Emotional | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 1 | Typei | found by a probe, not in Part F: the name may be the probe's |
@@ -326,12 +326,12 @@ One row per field asset (FLD), from the library and Foundation 1 Part F: its nam
 - FLD.073 Image name: found by a probe, not in Part F: the name may be the probe's
 - FLD.074 Image description: found by a probe, not in Part F: the name may be the probe's
 - FLD.075 Segment, Profile name: found by a probe, not in Part F: the name may be the probe's
-- FLD.076 Specific Personal Information: found by a probe, not in Part F: the name may be the probe's
+- FLD.076 Personal Details: found by a probe, not in Part F: the name may be the probe's
 - FLD.077 Psychographics: found by a probe, not in Part F: the name may be the probe's
 - FLD.078 Social & Interest Hubs: found by a probe, not in Part F: the name may be the probe's
 - FLD.079 Information & Shopping Habits: found by a probe, not in Part F: the name may be the probe's
-- FLD.080 Goals & Desires: found by a probe, not in Part F: the name may be the probe's
-- FLD.081 Challenges & Problems: found by a probe, not in Part F: the name may be the probe's
+- FLD.080 Goals: found by a probe, not in Part F: the name may be the probe's
+- FLD.081 Challenges: found by a probe, not in Part F: the name may be the probe's
 - FLD.082 Objections: found by a probe, not in Part F: the name may be the probe's
 - FLD.083 Functional: found by a probe, not in Part F: the name may be the probe's
 - FLD.084 Emotional: found by a probe, not in Part F: the name may be the probe's

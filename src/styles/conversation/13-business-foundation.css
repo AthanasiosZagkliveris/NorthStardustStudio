@@ -1118,7 +1118,7 @@
 
 }
 
-/* THE PROFILE CARD HAS THREE LEVELS, ONE DESIGN FOR EACH. The SECTIONS (Description, Motivations, Needs) are bands on the primary fill with light letters in capitals, in the Segment card's title style (18px, regular). The QUESTIONS are the labels over their options, as in the Segment card. BETWEEN them, the SUBSECTIONS (the boxes: Specific Personal Information, Psychographics, Goals & Desires ...) are lighter: a band on a tint of the primary fill with a 4px primary bar at its left and the title a size under the section's, in bold capitals spaced wide, in the title ink. */
+/* THE PROFILE CARD HAS THREE LEVELS, ONE DESIGN FOR EACH. The SECTIONS (Description, Motivations, Needs) are bands on the primary fill with light letters in capitals, in the Segment card's title style (18px, regular). The QUESTIONS are the labels over their options, as in the Segment card. BETWEEN them, the SUBSECTIONS (the boxes: Personal Details, Psychographics, Goals ...) are lighter: a band on a tint of the primary fill with a 4px primary bar at its left and the title a size under the section's, in bold capitals spaced wide, in the title ink. */
 /* (The double rule over a section band runs side to side with the band it stands over (owner, 2026-11-30 23:40 UTC+2, "check the double line": the rule over
    TERMS & SERVICE stopped 12px short of each side).) */
 :root .floating-card-body .column-tile-content > .business-foundation-card > .business-capability-card-rule{
@@ -2001,7 +2001,7 @@
     }
 
 /* A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3: "ok, so in design system, that style would reflects the sub section"; Design 2 s8, "A card's parts,
-   their use and their tint": the title band's "a box's title, with its 4px bar"): Finding & Choosing and Buying & Paying, the two halves of Purchasing Power &
+   their use and their tint": the title band's "a box's title, with its 4px bar"): Finding & Choosing and Buying, the two halves of Purchasing Power &
    Behaviour, stand in a box title's band -- the 24% tint, the 4px bar in the card's ink, the light line at its foot -- in its words' style (600, capitals,
    0.05em, the title ink), with no "i" and no Notes; the bands under it alternate afresh. Was: a bold title as typed in a field band, one-off. Walk row
    "box-subtitle-is-box-title". */
@@ -2028,7 +2028,7 @@
 }
 
 /* ONE BOX TITLE BAND (owner, 2026-12-10: "Are they (subsection) the same (colour, style, text, size, alignment)?", FINDING & CHOOSING beside a Profile's
-   PSYCHOGRAPHICS): a box's title band with its "i" (a Profile's Psychographics, Goals & Desires) is the sub-title's band -- 12px over its words, 12px
+   PSYCHOGRAPHICS): a box's title band with its "i" (a Profile's Psychographics, Goals) is the sub-title's band -- 12px over its words, 12px
    under them, the words centred -- where it stood as a field label over a control, 18px over and 11px under its words in a 50px band. Same tint, bar,
    size, weight, tracking and capitals as before. Walk row "box-subtitle-is-box-title". */
 .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {

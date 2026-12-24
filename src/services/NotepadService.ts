@@ -28,7 +28,7 @@ export interface NoteLink {
     anchors?: string[];
     /** The page tile whose dialog holds the field (the dialog's `data-tile`): opened on the way, so the field appears. */
     tile?: string;
-    /** What the chip says ("Market Size & Industry Outlook"). */
+    /** What the chip says ("Market Size & Outlook"). */
     label: string;
     /** Where it is, in words ("3. Business System → 1. Foundation"). */
     place: string;

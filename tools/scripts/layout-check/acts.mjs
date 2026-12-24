@@ -1340,7 +1340,7 @@ export async function layerLooks(page, ctx) {
         const titles = [...layer.querySelectorAll('[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]')].filter(node => shown(node) && node.getBoundingClientRect().height > 2 && !bandNodes.some(band => band === node || band.contains(node) || node.contains(band)) && !node.matches(".capability-overview-bar") && !(node.closest(".purpose-pair") && getComputedStyle(wordsOf(node) ?? node).textTransform === "uppercase")).map(node => ({ kind: (node.getAttribute("data-part").match(/(dialog|card|layer)-title/) ?? ["title"])[0] + (unnumbered(node) ? " name" : ""), name: node.textContent.trim().slice(0, 30), ...look(node, false) }));
         // (A label that is a band's words (a section band, a group's head) takes the band's look, compared with the bands.)
         const inBand = node => bandNodes.some(band => band.contains(node)) || node.closest(".section-band, .fold-group-head, .business-section-band, [data-part~='field-band'][class*='band-head']");
-        // (A box's title -- a Profile's "Specific Personal Information" -- is drawn by the label but is a kind of its own, with its bar (Design 2 s8, the title band's
+        // (A box's title -- a Profile's "Personal Details" -- is drawn by the label but is a kind of its own, with its bar (Design 2 s8, the title band's
         // strength): compared with the other box titles.)
         const BOX_TITLE = ".business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child";
         // (A table's column heading -- a Journey Stage table's head row -- is a heading, not a field's label.)

@@ -96,7 +96,7 @@ describe("BusinessFoundationEditor industry outlook", () => {
         expect(screen.getByRole("radiogroup", { name: "Is your market growing or shrinking?" })).toBeTruthy();
         expect(screen.getByRole("group", { name: "What is changing most for your customers?" })).toBeTruthy();
         expect(screen.queryByLabelText(/Segment 1 description:/)).toBeNull();
-        expect(screen.getByRole("button", { name: "Market Size & Industry Outlook: what this means" })).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Market Size & Outlook: what this means" })).toBeTruthy();
 
     });
 

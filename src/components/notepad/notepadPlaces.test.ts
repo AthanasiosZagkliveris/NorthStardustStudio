@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pagePlace } from "./notepadPlaces";
+import { currentFieldKey, pagePlace } from "./notepadPlaces";
 
 /* A PAGE OF SEVERAL SECTIONS IS SAID WHERE IT STANDS (PageGroups.ts): its group's title and its place among the pages the rail shows -- a Glossary entry or a
    note saved on either of its sections names the one page. */
@@ -21,4 +21,14 @@ describe("a page said in words", () => {
         expect(pagePlace(2, 2)).toBe("2. Brand System → Brand System");
     });
 
+});
+
+describe("a note linked before a title was renamed (owner, 2026-12-24 01:18 UTC+2)", () => {
+    it("reads the old title's words in the key as the new, so the link still opens its field", () => {
+        expect(currentFieldKey("3.1:customer-segment-and-profile/seg-1/market-size-and-industry-outlook")).toBe("3.1:customer-segment-and-profile/seg-1/market-size-and-outlook");
+        expect(currentFieldKey("3.1:customer-segment-and-profile/seg-1/profile-2-specific-personal-information-notes")).toBe("3.1:customer-segment-and-profile/seg-1/profile-2-personal-details-notes");
+        expect(currentFieldKey("3.1:x/goals-and-desires")).toBe("3.1:x/goals");
+        expect(currentFieldKey("3.1:x/my-goals-and-desires-list")).toBe("3.1:x/my-goals-list");
+        expect(currentFieldKey("3.1:x/demographics")).toBe("3.1:x/demographics");
+    });
 });

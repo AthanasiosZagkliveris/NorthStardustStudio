@@ -38,7 +38,7 @@ The two stages as defined on 2026-11-27. An item marked **(owner decides)** is o
 
 **The road**: the Tile System is built but for the items of 5.3 (Beta); the clean-up and optimisation (5.6) are V1. Batches D and E (5.4) and the extraction (5.7) **(owner decides)**: Beta, V1 or after.
 
-**On hold (owner, 2026-11-09; V1 if taken up; owner decides)**: P2, the Profile's Needs before its Motivations; P4, the Segment's Box 4 (Purchasing Power & Behaviour) split in two; a full third example Organisation. None is built; each waits for the owner's word.
+**On hold (owner, 2026-11-09; V1 if taken up; owner decides)**: P2, the Profile's Needs before its Motivations; P4, the Segment's Box 4 (Buying Behaviour) split in two; a full third example Organisation. None is built; each waits for the owner's word.
 
 **Waiting for the owner**: the generated cards' inputs beyond "adding, not removing"; the open decisions of 5.8; the sizes and gaps that are not on a step (5.6).
 

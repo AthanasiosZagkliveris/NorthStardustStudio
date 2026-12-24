@@ -27,13 +27,13 @@ export const SUBSECTIONS = {
             { id: "demographics", title: "Demographics", text: "What are their age group, education, work situation, household income and gender mix?" },
             { id: "geographics", title: "Geographics", text: "Where do they live, work or operate?" },
             { id: "business-data", title: "Business Data", text: "If you sell to companies, what type of organisation are they, how big, and in which sector and industry?" },
-            { id: "purchasing", title: "Purchasing Power & Behaviour", text: "How do they find, choose, buy and pay, and who decides?" },
+            { id: "purchasing", title: "Buying Behaviour", text: "How do they find, choose, buy and pay, and who decides?" },
             // The specification's Market Size, with Industry Outlook &
             // Trends asked in the same box: not the specification's,
             // added at the product owner's request for the Business
             // Plan's Market Analysis. Optional, like every Description
             // parameter.
-            { id: "market-size", title: "Market Size & Industry Outlook", text: "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?" }
+            { id: "market-size", title: "Market Size & Outlook", text: "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?" }
         ],
         // What the "i" of the Segment Description adds to the two instructions (which stand above the line on the page): how the questions of its boxes come and go.
         // (Two points since 2026-11-08: an answer held back while Planning is kept.)
@@ -65,7 +65,7 @@ export const SUBSECTIONS = {
             ]
         } as Record<string, string[]>,
         profileDescription: [
-            { id: "personal", title: "Specific Personal Information", text: "What are their age, gender, household and work?", textBusiness: "What are their age, job level and role in buying?" },
+            { id: "personal", title: "Personal Details", text: "What are their age, gender, household and work?", textBusiness: "What are their age, job level and role in buying?" },
             { id: "psychographics", title: "Psychographics", text: "What do they value, believe in, enjoy and consider important?" },
             { id: "hubs", title: "Social & Interest Hubs", text: "Which communities, professional networks, events and other places do they regularly visit or take part in?" },
             { id: "habits", title: "Information & Shopping Habits", text: "How do they find, learn about, compare and buy products or services?" }

@@ -204,12 +204,12 @@ The text describes the Customer Segment as a **connected information model** rat
 | Category | Group | Segment (one choice, or several for what they do) | Profile (a specific) |
 |---|---|---|---|
 | **1 Demographics** | Age and life stage | G6 age group (one choice) | P1 an age |
-| | Household and family | | the note of Specific Personal Information (not asked) |
-| | Education and qualifications | G7 education levels | the note of Specific Personal Information |
+| | Household and family | | the note of Personal Details (not asked) |
+| | Education and qualifications | G7 education levels | the note of Personal Details |
 | | Occupation and employment | G13 work situations; G15 industries (business customers) | P6 work situation or job level |
-| | Income and economic status | G8 household income, one of five steps | the note of Specific Personal Information |
+| | Income and economic status | G8 household income, one of five steps | the note of Personal Details |
 | | Nationality and cultural background | the note only (section 12) | the note only |
-| | Language | G5 languages | the note of Specific Personal Information |
+| | Language | G5 languages | the note of Personal Details |
 | | Gender and sex | G10 the usual gender mix (a ramp) | P5 gender (when the mix is not "not relevant") |
 | | Other relevant characteristics | the note | the note |
 | **2 Geography** | Country | G3 countries (when G2 is several countries or anywhere) | |
@@ -272,8 +272,8 @@ The five boxes and what they ask:
 | 1 Demographics | the age group (a term of the buyer's life stage chosen in Positioning), education, work status and what follows from it, household income, gender mix | a buyer that is people |
 | 2 Geographics | where the customers are; the kind of area (Managing and Growing only) | both |
 | 3 Business Data | the type and size of the organisation, the sector, the industry | a buyer that is a business; it comes before Geographics |
-| 4 Purchasing Power & Behaviour | comfort with online tools; the social environment (people only); where they discover new products; sharing, shopping triggers and path to purchase (people only); where they buy; how they pay; who decides to buy (business only) | both, by part |
-| 5 Market Size & Industry Outlook | the size of the market, the trajectory, the macro trend, how competitive (in this order since 2026-11-06, Questions 12) | both |
+| 4 Buying Behaviour | comfort with online tools; the social environment (people only); where they discover new products; sharing, shopping triggers and path to purchase (people only); where they buy; how they pay; who decides to buy (business only) | both, by part |
+| 5 Market Size & Outlook | the size of the market, the trajectory, the macro trend, how competitive (in this order since 2026-11-06, Questions 12) | both |
 
 A **user** part (a life stage, then the questions that follow from the Positioning relationship) is asked when a relationship chosen in Positioning has a Proxy or Dual-Intent buyer. The kind of a Segment (people or businesses) and the two Segments made where Positioning chose both are in Questions 12. The code is `src/framework/engine/choices/SegmentQuestions.ts`; the card reads Identity through `segmentContext` (`src/framework/engine/SegmentContext.ts`).
 
@@ -795,7 +795,7 @@ Left column: the ids of `north_stardust_multiple_choice_review.md`, written with
 | G19 | Withdrawn | Merged into O3 |
 | G20 to G22 | Note | The Market Size box, outside this plan |
 | P1 | Check | Age against the Segment's range |
-| P2 | Withdrawn | Merged into the note of Specific Personal Information (2026-10-26) |
+| P2 | Withdrawn | Merged into the note of Personal Details (2026-10-26) |
 | P5 | Check | The equality notice |
 | P6 | Check | Work situation against the Segment's |
 | P7 | Withdrawn | Merged into the same note |

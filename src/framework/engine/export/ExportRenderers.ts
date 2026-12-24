@@ -500,7 +500,7 @@ export function brandInventoryBlocks(value: unknown): ExportBlock[] {
 ========================================================== */
 
 const PROFILE_FIELDS: [string, string][] = [
-    ["personal", "Specific Personal Information"], ["psychographics", "Psychographics"],
+    ["personal", "Personal Details"], ["psychographics", "Psychographics"],
     ["hubs", "Social & Interest Hubs"], ["habits", "Information & Shopping Habits"]
 ];
 const COMPETITOR_FIELDS: [string, string][] = [
@@ -527,8 +527,8 @@ function segmentBlocks(segment: BusinessCustomerSegmentValue, index: number, org
             const answers = effectiveProfileAnswers(profile, segment, identity);
             const lines = (entries: { label: string; value: string }[]) => details(entries.map((line): [string, string] => [line.label, line.value]));
             const userNeeds = [
-                ...paragraph(profile.goals, "Goals & Desires"),
-                ...paragraph(profile.challenges, "Challenges & Problems")
+                ...paragraph(profile.goals, "Goals"),
+                ...paragraph(profile.challenges, "Challenges")
             ];
             const needs = [
                 ...paragraph(profile.needs.functional.filter(Boolean).join("; "), "Functional needs"),
@@ -545,7 +545,7 @@ function segmentBlocks(segment: BusinessCustomerSegmentValue, index: number, org
                     ...paragraph(profile.objections, "Objections"),
                     { kind: "paragraph", label: "The end user", text: "who it is for" } as ExportBlock,
                     ...lines([...profileUserAnswerLines(effectiveProfileUserAnswers(profile, segment, identity)), ...profileAnswerLines(answers, "user")]),
-                    ...paragraph(profile.user?.note ?? "", "Specific Personal Information"),
+                    ...paragraph(profile.user?.note ?? "", "Personal Details"),
                     ...userNeeds,
                     ...needs
                 ];

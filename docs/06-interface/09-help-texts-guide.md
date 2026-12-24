@@ -76,7 +76,7 @@ In the order of section 8 (owner, 2026-12-15, which replaces the order written h
 | Place | What its "i" holds | Size budget |
 |---|---|---|
 | **A question or field label** (a radio, ticks, a number, a date, a picker) | the structure above | 3 points and the option notes; **a point of at most 160 characters** (owner, 2026-11-01) |
-| **A group of questions** (the box of a Description, a section of a tile: Demographics, Purchasing Power & Behaviour) | the owner's prompt first; then what the group asks **of whom**, and what its questions follow (the answers they follow, the stage) | 3 points, each at most 160 characters |
+| **A group of questions** (the box of a Description, a section of a tile: Demographics, Buying Behaviour) | the owner's prompt first; then what the group asks **of whom**, and what its questions follow (the answers they follow, the stage) | 3 points, each at most 160 characters |
 | **A tile or a card title** (Segment Description, Early Positioning, an Offering) | what the tile or card itself is for: the owner's instructions about it first; then, in one point, how the questions inside it come and go. An instruction for a field of its cards stands in that field's "i" (s3.7) | the instructions plus 1 point |
 | **A column or page instruction** | the owner's text, as it is | as written |
 | **An option** | none: its meaning is a line in its question's "i" | none |

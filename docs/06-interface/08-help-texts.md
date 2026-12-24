@@ -443,9 +443,10 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Business Data | tile dialog | 12 | 3 | 228 | If you sell to companies, what type of organisation are they, how big, and in which sector and industry? Your Positioning (Identity) chose: Startups & SMBs. The... |
-| Challenges & Problems | floating card | 7 | 2 | 125 | What problems, difficulties, or frustrations does the customer face? Use Notes for what goes wrong for them, in their words. |
+| Buying Behaviour | tile dialog | 9 | 2 | 187 | How do they find, choose, buy and pay, and who decides? Socialising, what makes them shop, how they decide and how they share are asked about people; who decide... |
+| Challenges | floating card | 7 | 2 | 125 | What problems, difficulties, or frustrations does the customer face? Use Notes for what goes wrong for them, in their words. |
 | Geographics | tile dialog | 10 | 3 | 190 | Where do they live, work or operate? Where most of your customers are. Once you are managing or growing, and for customers in one place or one country: the kind... |
-| Goals & Desires | floating card | 7 | 2 | 111 | What does the customer want to achieve, experience, or have? Use Notes for what they want, in their own words. |
+| Goals | floating card | 7 | 2 | 111 | What does the customer want to achieve, experience, or have? Use Notes for what they want, in their own words. |
 | How big are your customers' organisations? | tile dialog | 16 | 4 | 334 | The EU's definition of small and medium-sized enterprises: micro under 10 employees, small under 50, medium-sized under 250. Countries define them a little diff... |
 | How comfortable are your customers online? | tile dialog | 6 | 2 | 82 | How easily they use websites, apps and online payment. 1 = Uneasy, 5 = Confident. |
 | How crowded is your market? | tile dialog | 13 | 3 | 272 | Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one. 1: very few direct competitors; the niche is ... |
@@ -458,21 +459,20 @@ Listed, never failed (Interface 9, 3.6). The budget is 160 characters a point; t
 | How old is this person? | floating card | 9 | 2 | 164 | One age within the Segment's age group: a typical person, as you picture them. If the Segment's age group changes and this age falls outside it, the age is clea... |
 | Information & Shopping Habits | floating card | 8 | 2 | 113 | How do they find, learn about, compare and buy products or services? Use Notes for how they buy, in their words. |
 | Is your market growing or shrinking? | tile dialog | 13 | 3 | 268 | Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast. 1: falling demand, or deep structural change... |
-| Market Size & Industry Outlook | tile dialog | 9 | 2 | 168 | How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is? These answers describe the market the customers be... |
+| Market Size & Outlook | tile dialog | 9 | 2 | 168 | How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is? These answers describe the market the customers be... |
 | Needs | floating card | 10 | 2 | 204 | Functional: tick and rate up to three jobs, then write their own tasks, one numbered line each; the Offerings choose from these lines. Emotional and Social: tic... |
 | Objections | floating card | 8 | 2 | 123 | What concerns or reasons might stop the customer from choosing a solution? Use Notes for their doubts, in their own words. |
+| Personal Details | floating card | 7 | 2 | 105 | What are their age, job level and role in buying? Use Notes for a name, a job title and where they live. |
 | Psychographics | floating card | 7 | 2 | 130 | What do they value, believe in, enjoy and consider important? Use Notes for what they value, believe in and enjoy, in your words. |
-| Purchasing Power & Behaviour | tile dialog | 9 | 2 | 187 | How do they find, choose, buy and pay, and who decides? Socialising, what makes them shop, how they decide and how they share are asked about people; who decide... |
 | Segment Description | tile dialog | 23 | 5 | 486 | Divide your Target Audience into segments, starting with the groups worth most or easiest to reach. Define up to 3 customer profiles. Some questions wait until ... |
 | Social & Interest Hubs | floating card | 10 | 2 | 170 | Which communities, professional networks, events and other places do they regularly visit or take part in? Use Notes for names: their groups, accounts, events a... |
-| Specific Personal Information | floating card | 7 | 2 | 105 | What are their age, job level and role in buying? Use Notes for a name, a job title and where they live. |
+| What does this person need? | floating card | 26 | 8 | 483 | The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below. Organisation: keeps tasks, records or belongings in ... |
 | What does this person want to achieve? | floating card | 37 | 12 | 606 | The results they are after; what they weigh when choosing goes in "What matters most". Choose up to three, then rate each. For example, to learn a new craft, or... |
 | What does this person want to achieve? | floating card | 20 | 4 | 436 | The practical tasks this person is trying to get done, one a line, in their own words: "furnish my home to last", "send an invoice in a minute". Your Offerings ... |
 | What frustrates this person today? | floating card | 30 | 11 | 530 | What goes wrong with the way they do it now, before they buy from you. Choose up to three, then rate how much each bothers them. For example, the cheap version ... |
 | What is changing most for your customers? | tile dialog | 27 | 8 | 517 | The changes that affect your customers most. Choose up to two. Technology: Automation, AI, old systems being replaced Rules & law: New compliance, tax changes T... |
 | What is this person's job level? | floating card | 17 | 4 | 305 | Senior executive: the chief executive, a C-level or a vice president. Trainees and interns: Specialist / team member. It starts the role in buying: an owner or ... |
 | What is this person's role in buying? | floating card | 10 | 2 | 185 | The five buying-centre roles credited to Webster and Wind (1972). "Uses it" is the person who uses the offering day to day; the one who pays and the one who dec... |
-| What kind of job does this person need done? | floating card | 26 | 8 | 483 | The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below. Organisation: keeps tasks, records or belongings in ... |
 | What kind of organisation are your customers? | tile dialog | 18 | 5 | 355 | Private business includes co-operatives. A social enterprise belongs here or under non-profit, by how it is owned. Non-profit includes membership and profession... |
 | What matters most to this person? | floating card | 30 | 11 | 528 | What they weigh when choosing between offers. Tick up to five, then rate how much each matters. For example, a busy parent may weigh Speed and Convenience; a co... |
 | What might hold this person back? | floating card | 33 | 12 | 617 | Their doubts about buying from you; today's frustrations have their own question. Choose up to three, then rate each. For example, whether a beginner can keep u... |

@@ -187,7 +187,7 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     { id: "e1", box: "goals", label: "What does {s} want to achieve?", many: true, max: 3, options: list(GOALS), rating: { low: "Minor", high: "Main" }, info: ["The results they are after; what they weigh when choosing goes in \"What matters most\". Choose up to three, then rate each.", "For example, to learn a new craft, or to win more clients.", "Accessibility: getting something hard to reach.", "Development: learning something new.", "Expression: showing who they are.", "Revenue: winning customers or income.", "Compliance: meeting a requirement or staying within the rules, at work or by law.", "Efficiency: saving time or money.", "Resolution: getting a specific problem fixed.", "Enjoyment: having fun or a good time.", "Based on: gains {valuePropositionDesign}."] },
     { id: "e2", box: "challenges", label: "What frustrates {o} today?", many: true, max: 3, options: list(FRUSTRATIONS), rating: { low: "Mild", high: "Severe" }, info: ["What goes wrong with the way they do it now, before they buy from you. Choose up to three, then rate how much each bothers them.", "For example, the cheap version breaks too soon, or nobody explains how to start.", "Cost: too costly, or unclear prices.", "Delays: it takes too long.", "Inconsistency: results vary.", "Trust: hard to find someone reliable.", "Skills gap: not knowing how, or fearing a mistake.", "Capacity: no time or staff.", "Hassle: too complicated, or poor support.", "Based on: pains {valuePropositionDesign}."] },
     // The Needs (Questions 13, section 10): Emotional and Social ticked and rated, by the Segment's kind; Functional stays the numbered list. Each kind's list stays as its note.
-    { id: "functional", box: "needs", label: "What kind of job does {s} need done?", many: true, max: 3, options: list(FUNCTIONAL), rating: { low: "Mild", high: "Strong" }, info: ["The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below.", "Organisation: keeps tasks, records or belongings in order.", "Integration: works with the tools or routines they already use.", "Connection: helps them reach or work with other people.", "Variety: gives more options than they had.", "Information: gives the answers or facts they need right now.", "Based on: the Elements of Value {elementsOfValue}."] },
+    { id: "functional", box: "needs", label: "What does {s} need?", many: true, max: 3, options: list(FUNCTIONAL), rating: { low: "Mild", high: "Strong" }, info: ["The main jobs they need done. Choose up to three and rate each, then add their own tasks in the list below.", "Organisation: keeps tasks, records or belongings in order.", "Integration: works with the tools or routines they already use.", "Connection: helps them reach or work with other people.", "Variety: gives more options than they had.", "Information: gives the answers or facts they need right now.", "Based on: the Elements of Value {elementsOfValue}."] },
     { id: "emotional", box: "needs", label: "How does {s} want to feel?", many: true, max: 3, options: list(EMOTIONAL_PEOPLE), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("feelings", "For example, calm when a delivery arrives on time, or delighted by how a room looks."), "Rewarded: treated to something special.", "Nurtured: looked after.", "Delighted: by how it looks.", "Nostalgic: reminded of good times.", "Fulfilled: growing as a person.", "Proud: a sense of self-worth or achievement in what they own or made (Desmet's 25 product emotions, 2012)."] },
     { id: "emotional-b2b", box: "needs", label: "How does {s} want to feel?", many: true, max: 3, options: list(EMOTIONAL_BUSINESS), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("feelings", "For example, sure they chose the right supplier, or satisfied enough to come back."), "Confident: sure they made the right choice.", "Satisfied: glad to work with you again.", "Prosperous: growing in their work.", "Optimistic: hopeful about their business."] },
     { id: "social", box: "needs", label: "How does {s} want to be seen?", many: true, max: 3, options: list(SOCIAL_PEOPLE), rating: { low: "Mild", high: "Strong" }, info: [...NEEDS_INFO("ways of being seen by others", "For example, as stylish when friends visit, or as caring for the planet."), "Included: part of a group they value.", "Exclusive: one of the few with access.", "Altruistic: caring for others or the planet.", "Impactful: leaving a legacy."] },
@@ -612,12 +612,24 @@ export function profileOptionsShown(question: ProfileQuestion, segment: SegmentA
     // (THE ORDERS OF THE PROFILE PLAN (owner's go 2026-12-24 00:27 UTC+2; Questions 13 s9): after the orders above, the card's own answers (W2 to W8), then the
     // Segment's (G2, G6, S1 to S4), then Positioning's (G1). Only an order: every option stays.)
     first = [...new Set([...first, ...profileOrder(question.id, segment, context, answers)])];
-    const rank = (id: string) => first.includes(id) ? first.indexOf(id) : first.length;
-    return first.length > 0 ? [...options].sort((a, b) => rank(a.id) - rank(b.id)) : options;
+    // (Last: what an earlier answer makes rare, never impossible -- Professional work for school or college only.)
+    const educations = segment.education ?? [];
+    const last = question.id === "a3" && !educations.some(entry => entry === "degree" || entry === "postgraduate") ? [...new Set(educations.flatMap(entry => WORK_LAST[entry] ?? []))] : [];
+    const rank = (id: string) => last.includes(id) ? first.length + 1 : first.includes(id) ? first.indexOf(id) : first.length;
+    return first.length > 0 || last.length > 0 ? [...options].sort((a, b) => rank(a.id) - rank(b.id)) : options;
 }
 
 /** The kinds of work that cannot happen where the Segment's customers work (H2): an office has no farming or driving; at home, no driving; on the road, no office work. */
 const WORK_NOT_THERE: Readonly<Record<string, readonly string[]>> = { office: ["farming", "operator"], remote: ["operator"], field: ["office"] };
+/**
+ * The kinds of work most likely at each level of education (owner's yes 2026-12-24 01:46 UTC+2). Professional work is skill level 4 in ISCO-08, which normally
+ * takes a degree but can come from long experience (ILO, 2012), so it goes last for school or college, never hidden (WORK_LAST).
+ */
+const WORK_BY_EDUCATION: Readonly<Record<string, readonly string[]>> = {
+    degree: ["professional", "manager", "technician"], college: ["technician", "trade", "service"], school: ["service", "trade", "routine"]
+};
+/** The kinds of work that go last at each level of education. */
+const WORK_LAST: Readonly<Record<string, readonly string[]>> = { college: ["professional"], school: ["professional"] };
 /** The kinds of work most likely where the customers work (G6). */
 const WORK_THERE: Readonly<Record<string, readonly string[]>> = { office: ["office", "professional", "manager"], onsite: ["service", "trade"], field: ["operator", "trade"], remote: ["professional", "office"] };
 /** How a baby or a child does not want to feel (G5): attractive and nostalgic are an older person's feelings. */
@@ -685,11 +697,16 @@ function profileOrder(id: string, segment: SegmentAnswers, context: SegmentConte
                 ...((answers.c3 ?? []).length > 0 ? ["what-other-people-recommend", "reviews-and-recommendations-online"] : []),
                 ...(discover.includes("peers") ? ["what-other-people-recommend"] : []),
                 ...(discover.includes("search") ? ["reviews-and-recommendations-online"] : []),
-                ...(discover.includes("passing") || setting.includes("shops") ? ["seeing-or-trying-it-in-person"] : []),
-                ...(setting.includes("marketplace") ? ["reviews-and-recommendations-online"] : [])
+                ...(discover.includes("passing") || setting.some(entry => entry === "shops" || entry === "own" || entry === "markets") ? ["seeing-or-trying-it-in-person"] : []),
+                ...(setting.includes("marketplace") ? ["reviews-and-recommendations-online"] : []),
+                // (Owner's yes 2026-12-24 01:46 UTC+2: your website where they buy online; a quote where a business buys formally; a call where they buy directly from you.)
+                ...(setting.includes("online") ? ["your-website"] : []),
+                ...(context.frame === "business" && (segment.authorise ?? []).some(entry => entry === "executive" || entry === "multi" || entry === "procurement") ? ["a-quote-or-proposal"] : []),
+                ...(setting.includes("direct") ? ["a-phone-call", "a-video-call"] : [])
             ];
         case "a3":
-            return [...(WORK_THERE[(segment.workenv ?? [])[0] ?? ""] ?? [])];
+            // (Education before the workplace: owner's yes 2026-12-24 01:46 UTC+2.)
+            return [...(segment.education ?? []).flatMap(entry => WORK_BY_EDUCATION[entry] ?? []), ...(WORK_THERE[(segment.workenv ?? [])[0] ?? ""] ?? [])];
         case "b1":
             return (segment.differentiation ?? []).flatMap(entry => DIFFERENCE_VALUES[entry] ?? []);
         case "e1":

@@ -807,7 +807,7 @@ Method: read-only audits of the code and the specifications, plus web research g
 ### R10.2 Relationship types and goals
 
 - The types follow the Business Model Canvas relationship types (self-service, personal assistance, dedicated assistance, automated services, communities, co-creation; motives acquisition, retention, upselling). Source grade: practitioner (Research 1, section 2.3).
-- The spec chain is Profile, Relationship Type, Purpose, Offering, Journey Stage, Channel, Approach, Goal. The Profile's "Goals & Desires" is deliberately not the relationship Purpose.
+- The spec chain is Profile, Relationship Type, Purpose, Offering, Journey Stage, Channel, Approach, Goal. The Profile's "Goals" is deliberately not the relationship Purpose.
 - **Goals:** Get, Keep and Grow are optional ticks per interaction. The only completeness rule for the page is one named channel and one Relationship Type with a purpose. Missing: a target, a link to the figure each goal affects (Get to the funnel and expected sales; Keep to cancel per month; Grow to repeat purchases), any roll-up above the interaction, and any use in Strategy.
 - **Demand** is optional by design ("nothing here is required") and feeds expected sales, which Sustainability and the capacity check use.
 
