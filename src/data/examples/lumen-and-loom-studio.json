@@ -1251,6 +1251,10 @@
                       "o29w": [
                         "yours"
                       ],
+                      "o39": [
+                        "classbento",
+                        "studio"
+                      ],
                       "o38": [
                         "card",
                         "wallet"
@@ -1864,8 +1868,7 @@
                   "social media|pinterest",
                   "social media|substack",
                   "social media|tiktok",
-                  "social media|youtube",
-                  "website|booking / registration page"
+                  "social media|youtube"
                 ],
                 "profiles": []
               }

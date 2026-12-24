@@ -425,7 +425,7 @@ None.
     - Several departments check: IT or security, legal and finance.
     - Formal procurement: A tender or a request for proposals (RFP), with strict compliance.
 - **Box 4, 7. Where do your customers buy?**
-  - Options: Online; Your own shop or studio; Other shops or sellers; Markets, fairs & events; On a marketplace or app store, such as Etsy, Amazon or the App Store; Directly from you.
+  - Options: Online; Your own shop or studio; Other shops or sellers; Markets, fairs & events; On a marketplace or app store; Directly from you.
   - "i":
     - Where most of their purchases happen. The devices they buy on are asked on each Profile.
     - A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.
@@ -1065,9 +1065,10 @@ No questions: the tile shows a draft sentence and the open items, read from the 
 | 24 | O29w | `o29w` | Where? | BusinessTicks | – | a Service given in person | from the activity code where it says where | built | Questions 16, O29w |
 | 25 | O22 | `o22` | Which tool do you meet them on? | BusinessTicks (ends in Other, written in) | – | a Service in a live online session; ends in Other, written in as a numbered list | – | built | Questions 16, O22 |
 | 26 | O21 | `o21` | How do you send the files? | BusinessTicks (ends in Other, written in) | – | a Service sent by you online, unless every marketplace hands the files over; ends in Other, written in as a numbered list | – | built | Questions 16, O21 |
-| 27 | O38 | `o38` | How do you take payments? | BusinessTicks | – | the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors | the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides | built | Questions 16, O38 |
-| 28 | O30 | `o30` | How do they pay? | RadioChoice | – | more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38) | a Service sold as a project: A deposit; else Before they get it | built | Questions 16, O30 |
-| 29 | O15 | `o15` | How long until they have it? | FittingRadioChoice | – | a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country) | – | built | Questions 16, O15 |
+| 27 | O39 | `o39` | How do they book it? | BusinessTicks | – | a Service sold by the session or visit, the course or hours or days of work, given live online or in person; more than one way offered (one is kept); options from the Segment's Where do your customers buy? and its booking marketplaces that fit the end result | On your booking page, where offered | built | Questions 16, O39 |
+| 28 | O38 | `o38` | How do you take payments? | BusinessTicks | – | the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors | the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides | built | Questions 16, O38 |
+| 29 | O30 | `o30` | How do they pay? | RadioChoice | – | more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38) | a Service sold as a project: A deposit; else Before they get it | built | Questions 16, O30 |
+| 30 | O15 | `o15` | How long until they have it? | FittingRadioChoice | – | a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country) | – | built | Questions 16, O15 |
 | – | O12 | – | Is a minimum age to buy it set by law? | none | – | no longer a question: a derived Review item from the activities and the country (proposed, owner 2026-11-06) | – | not built | Questions 16, O12 |
 
 - **O28. How do they buy it?**
@@ -1113,6 +1114,11 @@ No questions: the tile shows a draft sentence and the open items, read from the 
   - "i":
     - The way they receive the files: each becomes a delivery channel on Foundation & Engagement.
     - Tick Other to write another.
+- **O39. How do they book it?**
+  - Options: –.
+  - "i":
+    - Where customers book a time or a place. The Segment's Where do your customers buy? gives the options.
+    - A booking tool puts a Book button on your Google profile and on Instagram, and it opens your booking page.
 - **O38. How do you take payments?**
   - Options: Credit / debit card; Digital wallets; Cash; Buy Now, Pay Later or financing; Invoice or purchase order; Bank transfer.
   - "i":
@@ -1133,9 +1139,9 @@ No questions: the tile shows a draft sentence and the open items, read from the 
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| 30 | Support, 1 | `help` on the Segment (`questions`) | Where can customers reach you for help? | BusinessTicks (ends in Other, written in) | 3 | always; the options follow the answers: Phone call, Text / SMS, Messaging apps, Email and Other always; one tick for each social platform and each community the Profiles name (Messages on Instagram, Your community on Slack; C2, C3); live chat, contact form and help centre where they shop online; one tick for each marketplace they buy on (Messages on Etsy); video call for a live online Offering (O6) or a business Segment; in person for a shop or studio, or an Offering received in person or collected | where an Offering's help after the sale (O7) was saved before 2026-12-17: Email for personal, dedicated or automatic help, Help centre / FAQ for guides | built | Questions 16, Support & Communication |
-| 31 | Support, 2 | `reply` on the Segment (`questions`) | How fast do you reply? | FittingRadioChoice | – | always from Launching; held back while Planning, its saved answer kept | the fastest reply saved on the Segment's Offerings (O16) before 2026-12-17 | built | Questions 16, Support & Communication |
-| 32 | Support, 3 | `keep` on the Segment (`questions`) | How do you keep in touch after the sale? | BusinessTicks (ends in Other, written in) | 2 | always from Launching; held back while Planning, its saved answer kept; Only when they get in touch stands alone; ends in Other, written in as a numbered list | the ticks saved on the Segment's Offerings (O23) before 2026-12-17, merged | built | Questions 16, Support & Communication |
+| 31 | Support, 1 | `help` on the Segment (`questions`) | Where can customers reach you for help? | BusinessTicks (ends in Other, written in) | 3 | always; the options follow the answers: Phone call, Text / SMS, Messaging apps, Email and Other always; one tick for each social platform and each community the Profiles name (Messages on Instagram, Your community on Slack; C2, C3); live chat, contact form and help centre where they shop online; one tick for each marketplace they buy on (Messages on Etsy); video call for a live online Offering (O6) or a business Segment; in person for a shop or studio, or an Offering received in person or collected | where an Offering's help after the sale (O7) was saved before 2026-12-17: Email for personal, dedicated or automatic help, Help centre / FAQ for guides | built | Questions 16, Support & Communication |
+| 32 | Support, 2 | `reply` on the Segment (`questions`) | How fast do you reply? | FittingRadioChoice | – | always from Launching; held back while Planning, its saved answer kept | the fastest reply saved on the Segment's Offerings (O16) before 2026-12-17 | built | Questions 16, Support & Communication |
+| 33 | Support, 3 | `keep` on the Segment (`questions`) | How do you keep in touch after the sale? | BusinessTicks (ends in Other, written in) | 2 | always from Launching; held back while Planning, its saved answer kept; Only when they get in touch stands alone; ends in Other, written in as a numbered list | the ticks saved on the Segment's Offerings (O23) before 2026-12-17, merged | built | Questions 16, Support & Communication |
 
 - **Support, 1. Where can customers reach you for help?**
   - Options: Phone, text or messaging apps; Email; Messages on social media; Your community; Live chat or contact form; Help centre / FAQ; Marketplace messages; Video call; In person; Other.
@@ -1233,6 +1239,6 @@ Registered before they are built, so their codes are fixed (the owner's approved
 | Profile | 25 | 6 | 7 |
 | Competitor | 12 | 0 | 3 |
 | Value Proposition | 0 | 0 | 0 |
-| Offering | 32 | 1 | 17 |
+| Offering | 33 | 1 | 17 |
 | Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 27 | 6 | 2 |
-| **All** | **149** | **13** | **39** |
+| **All** | **150** | **13** | **39** |

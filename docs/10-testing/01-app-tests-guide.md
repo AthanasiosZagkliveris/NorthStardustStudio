@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,926 tests in 288 files.**
+**2,930 tests in 289 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,277 | 112 |
+| [Business rules](#business-rules-every-test) | 1,281 | 113 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-112 files, 1,277 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+113 files, 1,281 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (46 files, 535 tests)
 
@@ -3176,7 +3176,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (13 files, 254 tests)
+### src/framework/engine/choices/ (14 files, 258 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3248,7 +3248,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Rules 5 to 7 for product sellers: retail codes lose the makers' marketplaces, cost first, no TikTok Shop for Active Retirees
   - Rule 4: customers anywhere online hide the booking sites for local work; ClassBento and Eventbrite stay
   - a code that names no kind leaves every marketplace that sells in the country; a business Segment's MyTutor only for an institution
-  - K1b: "On a marketplace" names the first marketplaces kept, "or app store" where one is, and is not offered where none fits
+  - K1b: "On a marketplace" says its few words, "or app store" where one is kept, its examples in the "i" (owner, 2026-12-24 14:21 UTC+2), and is not offered where none fits
   - no new marketplace is offered before its fee is checked (the plan's 2.8): Wolf & Badger, OnBuy, Redbubble, Skillshare and Domestika wait
   - every marketplace has a fee row in each of the six countries, so none costs nothing unseen
 
@@ -3263,6 +3263,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Mission's paragraph from the Organisation and the Positioning (owner, 2026-12-24)** (2)
   - says what the business is, does and whom it sells to
   - drops what is not given, and says nothing with nothing given
+
+#### OfferingBooking.test.ts (4)
+
+- **How do they book it?** (4)
+  - is asked only of a Service sold by the session, the course or hours or days of work, given live online or in person
+  - offers the ways that follow where the Segment buys, the marketplaces that take this end result, and the studio only at your place
+  - keeps one way left, starts on the booking page, and names the buyer of a Proxy Segment
+  - the five scenarios of the plan
 
 #### OfferingNarrowing.test.ts (14)
 
