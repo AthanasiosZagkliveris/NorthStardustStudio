@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { MISSION_QUESTIONS, VISION_QUESTIONS, missionContext, missionDraft, visionDraft } from "../../../../framework/engine/choices/MissionChoices.ts";
 import type { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import { COUNTRIES } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
-import { AUDIENCE_WORDS, PURPOSE_WORDS, loadClassification, loadedClassification, pathOf, schemeKeyOf, shownTitle } from "../../../../framework/engine/ActivityClassification.ts";
+import { loadClassification, loadedClassification, pathOf, schemeKeyOf, shownTitle } from "../../../../framework/engine/ActivityClassification.ts";
 import { legalFormBeside } from "../legal/shared.tsx";
 import { asText } from "../../../../framework/engine/answers/Readers.ts";
 import { useAutoDraft } from "../../fields/useAutoDraft.ts";
@@ -45,10 +45,10 @@ function useMissionContext(organisation: Organisation | undefined): string {
         form: legalFormBeside(form) || form,
         country: COUNTRIES.find(country => country.code === organisation.country)?.name ?? "",
         work: titles.length > 0 ? titles : organisation.mainActivity.trim() ? [organisation.mainActivity.trim().replace(/\.$/, "")] : [],
-        customers: organisation.customerType.map(model => model === "b2c" ? "consumers" : model === "b2b" ? "businesses" : "").filter(Boolean),
-        audience: organisation.audience.map(id => AUDIENCE_WORDS[id] ?? "").filter(Boolean),
+        customers: organisation.customerType,
+        audience: organisation.audience,
         buying: organisation.buyerCategory.map(id => id.split(":")[1] ?? ""),
-        purposes: organisation.purpose.map(id => PURPOSE_WORDS[id] ?? "").filter(Boolean)
+        purposes: organisation.purpose
     });
 }
 

@@ -107,21 +107,21 @@ export function manifestoDraft(values: readonly string[], philosophy: string): s
     return [words.length > 0 ? "We are for " + joined(words) + "." : "", first].filter(Boolean).join(" ");
 }
 
-/** The facts the Mission's paragraph is written from, in the words the app shows: the Organisation's and the Positioning's answers (Questions 9, section 9.1). */
+/** The facts the Mission's paragraph is written from: the Organisation's answers in the app's words, the Positioning's as their saved ids (Questions 9, section 9.1). */
 interface MissionContextFacts {
     name: string;
-    /** The legal form in everyday words ("Private limited company", "Sole Trader"). */
+    /** The legal form in everyday words ("Private limited company", "Sole Proprietorship"). */
     form: string;
     country: string;
-    /** The activities' titles, the primary first; else the typed main activity. */
+    /** The activities' official titles, the primary first; else the typed main activity. */
     work: readonly string[];
-    /** Who buys: "consumers", "businesses". */
+    /** The Positioning's relationships: "b2c", "b2b". */
     customers: readonly string[];
-    /** The Positioning's audience words ("Workers / Professionals"). */
+    /** The Positioning's audience ids: "adult", "smb". */
     audience: readonly string[];
     /** How they buy: "direct", "proxy", "dual". */
     buying: readonly string[];
-    /** The offering's purposes ("Creation & Expression"). */
+    /** The offering's purpose ids: "creation", "productivity". */
     purposes: readonly string[];
 }
 
@@ -129,33 +129,76 @@ interface MissionContextFacts {
 const lowerFirst = (words: string) => words.split(" ").map(word => /^[A-Z][a-z]/.test(word) ? word.toLowerCase() : word).join(" ");
 /** "a" or "an" as the words are said: "an LLC", "a private limited company". */
 const article = (words: string) => ((/^[A-Z]{2,}\b/.test(words) ? /^[AEFHILMNORSX]/.test(words) : /^[aeiou]/i.test(words)) ? "an " : "a ") + words;
-const BUYING_WORDS: Readonly<Record<string, string>> = { direct: "who buy for themselves", proxy: "who buy for someone else", dual: "who buy for themselves and for others" };
+
+/**
+ * An activity's official title as a sentence says it, for the six countries' lists: lower case; no "n.e.c.", bracketed notes, "except ..." or "- ..." tails; a
+ * semicolon as "and"; a trade's name as its trade ("Meat Retailers" → "meat retail", "Office Equipment Merchant Wholesalers" → "office equipment wholesale");
+ * "Other ..." as the work itself ("Other Education" → "education"); New Zealand's "... service" as "... services"; "the" before a title that names a kind of work ("the manufacture of soft furnishings", "the retail sale of toys").
+ */
+function workWords(title: string): string {
+    const plain = lowerFirst(title
+        .replace(/\s*\([^()]*\)/g, "")
+        .replace(/,?\s*n\.e\.c\.?/gi, "")
+        .replace(/\s+-\s+.*$/, "")
+        .replace(/,\s*(except|excluding)\b.*$/i, "")
+        .replace(/;\s*/g, " and ")
+        .replace(/\s+/g, " ").trim())
+        .replace(/\.$/, "")
+        .replace(/\bmerchant wholesalers$/, "wholesale").replace(/\bwholesalers$/, "wholesale").replace(/\bretailers$/, "retail")
+        .replace(/ service$/, " services").replace(/^(all )?other /, "");
+    return /^([a-z-]+ ){0,2}[a-z-]+ of /.test(plain) ? "the " + plain : plain;
+}
+
+/** The activities said in a line: one; two as "A, as well as B"; more as "A, as well as B and other activities" (official titles hold their own "and"s and commas). */
+function workLine(work: readonly string[]): string {
+    return work.length <= 1 ? work.join("") : work[0] + ", as well as " + work[1] + (work.length > 2 ? " and other activities" : "");
+}
+
+/** Whom it sells to, by the Positioning's audience (an age band or a business size, never a job: owner, 2026-12-23). */
+const AUDIENCE_SAID: Readonly<Record<string, string>> = {
+    solo: "freelancers", smb: "small businesses", mid: "mid-sized companies", enterprise: "large organisations",
+    young: "young adults", adult: "adults", senior: "older people"
+};
+/** Whom it sells to where no audience is chosen, by the relationship. */
+const CUSTOMERS_SAID: Readonly<Record<string, string>> = { b2c: "people", b2b: "businesses" };
+/** How they buy, said only where they buy for someone else. */
+const BUYING_SAID: Readonly<Record<string, string>> = { proxy: "who buy for someone else", dual: "who buy for themselves and for others" };
+/** One way of buying said, the widest: buying for themselves and for others covers buying for someone else. */
+const buyingOf = (ids: readonly string[]) => ids.includes("dual") || (ids.includes("proxy") && ids.includes("direct")) ? BUYING_SAID.dual : ids.includes("proxy") ? BUYING_SAID.proxy : "";
+/** What it helps them do, by the offering's purpose. */
+const PURPOSE_SAID: Readonly<Record<string, string>> = {
+    learning: "learn new skills", health: "look after their health", gifting: "find the right gift", entertainment: "enjoy themselves", social: "connect with others",
+    productivity: "work more efficiently", growth: "grow their business", creation: "express their creativity", everyday: "meet their everyday needs",
+    protection: "protect what matters to them", compliance: "meet their obligations", access: "get the support they need"
+};
 
 /**
  * THE MISSION'S PARAGRAPH (owner, 2026-12-24: "autogenerate a paragraph at the mission, from the organisation and positioning as information. And place it on the
- * top of that part"): what the business is, does and whom it sells to, said from the Organisation's and the Positioning's answers, read-only, at the top of
- * the Mission's column, so the founder answers PB14 to PB16 with it in view. A fact not given drops out; "" with none.
+ * top of that part"; the same day: "look like as a paragraph, read and flow naturally, without brackets and overexplanations. Simple and smooth."): two plain
+ * sentences, what the business is and does, then whom it sells to and what it helps them do. "[Name] is a [form] in [country], working in [the activities]. It
+ * sells to [audience], helping them [purposes]." A fact not given drops out; "" with none.
  */
 export function missionContext(facts: MissionContextFacts): string {
     const name = facts.name.trim();
+    // (A country outside the six lists ("Other") is not said.)
+    const country = facts.country.trim() === "Other" ? "" : facts.country.trim();
+    const where = country ? " in " + (/^United|Netherlands|Philippines/.test(country) ? "the " : "") + country : "";
+    const work = [...new Set(facts.work.map(workWords).filter(Boolean))];
     const sentences: string[] = [];
-    const where = facts.country.trim() ? " in " + (/^United|Netherlands|Philippines/.test(facts.country.trim()) ? "the " : "") + facts.country.trim() : "";
-    if (name || facts.form.trim()) {
-        sentences.push((name || "The business") + (facts.form.trim() ? " is " + article(lowerFirst(facts.form.trim())) + where : where ? " is based" + where : "") + ".");
+    if (name || work.length > 0) {
+        const form = facts.form.trim();
+        const is = form ? " is " + article(lowerFirst(form)) + where : where ? " is based" + where : "";
+        const doing = work.length > 0 ? (is ? ", working in " : " works in ") + workLine(work) : "";
+        sentences.push((name || "The business") + is + doing + ".");
     }
-    const work = facts.work.map(text => lowerFirst(text.trim())).filter(Boolean);
-    if (work.length > 0) {
-        sentences.push("Its work: " + joined(work) + ".");
+    const audience = [...new Set(facts.audience.map(id => AUDIENCE_SAID[id] ?? ""))].filter(Boolean);
+    const whom = audience.length > 0 ? audience : [...new Set(facts.customers.map(id => CUSTOMERS_SAID[id] ?? ""))].filter(Boolean);
+    const buying = buyingOf(facts.buying);
+    const helping = [...new Set(facts.purposes.map(id => PURPOSE_SAID[id] ?? ""))].filter(Boolean);
+    if (whom.length > 0) {
+        sentences.push("It sells to " + joined(whom) + (buying ? " " + buying : "") + (helping.length > 0 ? ", helping them " + joined(helping) : "") + ".");
+    } else if (helping.length > 0) {
+        sentences.push("It helps its customers " + joined(helping) + ".");
     }
-    const customers = facts.customers.filter(Boolean);
-    if (customers.length > 0) {
-        const audience = facts.audience.filter(Boolean);
-        const buying = facts.buying.map(id => BUYING_WORDS[id] ?? "").filter(Boolean);
-        sentences.push("It sells to " + joined(customers) + (audience.length > 0 ? " (" + joined(audience) + ")" : "") + (buying.length > 0 ? " " + joined([...new Set(buying)]) : "") + ".");
-    }
-    const purposes = facts.purposes.filter(Boolean);
-    if (purposes.length > 0) {
-        sentences.push("What it offers is for " + joined(purposes.map(text => text.toLowerCase())) + ".");
-    }
-    return sentences.length > 0 && (name || work.length > 0 || customers.length > 0) ? sentences.join(" ") : "";
+    return name || work.length > 0 || whom.length > 0 ? sentences.join(" ") : "";
 }
