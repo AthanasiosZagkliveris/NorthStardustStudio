@@ -7,7 +7,7 @@ import { type HelpPlaces, MARKETPLACES_OF_FORM, appStoresByIncome, sellsDirectly
 import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
 import { type SegmentIdentity, segmentIsBusiness } from "./SegmentContext.ts";
-import { offeringFormOf } from "./choices/OfferingQuestions.ts";
+import { offeringFormOf, ownShopSells } from "./choices/OfferingQuestions.ts";
 
 /*
     CUSTOMER ENGAGEMENT FOLLOWS THE FOUNDATION (Questions 17, section 3; Questions 2, section 7.4): what Page 1 already says about a Segment proposes its channels, stage by
@@ -304,7 +304,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     // WHERE THEY BUY (I2): up to three places, read once for the stages below.
     const setting = answers.setting ?? [];
     // (Your own shop or studio sells one of its Offerings (O40, 2026-12-24).)
-    const ownShop = offerings.some(entry => (entry.o40 ?? []).includes("own"));
+    const ownShop = offerings.some((entry, at) => ownShopSells(segment.offerings[at]?.category, entry, setting));
     // (An item is sold where an Offering is a product, or while none is known yet.)
     const sellsItems = segment.offerings.length === 0 || segment.offerings.some(offering => offering.category === "Physical product" || offering.category === "Digital product");
     const markets = (): Pick[] => {
@@ -385,7 +385,8 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     segmentWrittenIn(answers, "marketplaces").forEach(name => add("purchase", ["Marketplace", name], "the marketplaces they shop on", true));
     // (THE SHOPS THAT SELL EACH OFFERING (O40, owner's go 2026-12-24 14:53 UTC+2): each that very subchannel for that Offering; Shops that stock it a stockist for a
     // people Segment, a wholesale account for a business one (owner, 2026-11-16 16:31).)
-    offerings.forEach((entry, at) => (entry.o40 ?? []).forEach(id => SHOPS[id] && add("purchase", id === "stockists" && segmentIsBusiness(segment) ? ["Retail & Wholesale", "Wholesale Account"] : SHOPS[id], "the shops that sell it", id !== "own", idAt(at))));
+    // (A Service held at your place is sold there too: ownShopSells, 2026-12-24.)
+    offerings.forEach((entry, at) => [...new Set([...(ownShopSells(segment.offerings[at]?.category, entry, setting) ? ["own"] : []), ...(entry.o40 ?? [])])].forEach(id => SHOPS[id] && add("purchase", id === "stockists" && segmentIsBusiness(segment) ? ["Retail & Wholesale", "Wholesale Account"] : SHOPS[id], "the shops that sell it", id !== "own", idAt(at))));
     // (A BUSINESS THAT BUYS TO RESELL (the plan, 4.3; 2026-12-24): a business Segment in Wholesale and retail trade that buys directly from you is the shop
     // itself, your wholesale account.)
     if (segmentIsBusiness(segment) && (answers.industry ?? []).includes("trade") && setting.includes("direct")) {

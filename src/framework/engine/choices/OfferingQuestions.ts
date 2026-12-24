@@ -569,10 +569,19 @@ const otherSends = (answers: OfferingAnswers) => first(answers, "o26s") === "mak
 const otherMakes = (answers: OfferingAnswers) => first(answers, "o26") === "resell" || (first(answers, "o26") === "make" && first(answers, "o26m") === "other");
 
 /** Whether you take the money for this Offering yourself (O38): the Segment buys from you, and a download is not handed over only by a marketplace or an app store. */
+/**
+ * WHETHER YOUR OWN SHOP OR STUDIO SELLS IT (O40's Your own shop or studio; the owner's go 2026-12-24 18:41 UTC+2, "Go on", on the check of the card's filtering):
+ * ticked on Which shops sell it?, or, for a Service held at your place where the Segment buys in a shop, Where? At your place, which is that same place. Before,
+ * a Service at your place was asked it three times (Where?, Which shops sell it?, How do they book it?), each making the same In Person, Studio / Shop card.
+ */
+export function ownShopSells(type: string | undefined, answers: OfferingAnswers, buysAt: readonly string[] = []): boolean {
+    return (answers.o40 ?? []).includes("own") || type === "Service" && buysAt.includes("shop") && (answers.o29w ?? []).includes("yours");
+}
+
 function takesPayment(context: OfferingContext, answers: OfferingAnswers): boolean {
     const from = answers.o29s ?? [];
     // (In a shop, your own takes the money; another business's takes it for you: O40, 2026-12-24.)
-    const direct = context.sellsDirect !== false || (answers.o40 ?? []).includes("own");
+    const direct = context.sellsDirect !== false || ownShopSells(context.type, answers, context.buysAt);
     return !!context.type && direct && !(isDigital(context) && (answers.o29 ?? []).includes("download") && from.length > 0 && from.every(id => id === "marketplace" || id === "appstore"));
 }
 
@@ -601,7 +610,8 @@ function bookingOptions(context: OfferingContext, answers: OfferingAnswers): Seg
         ...(at.includes("online") ? [o("page", "On your booking page")] : []),
         ...sites,
         ...(at.includes("direct") ? [o("phone", "By phone, message or email")] : []),
-        ...((answers.o40 ?? []).includes("own") && (answers.o29w ?? []).includes("yours") ? [o("studio", "At your shop or studio")] : [])
+        // (At your place, they can book when they are there (2026-12-24 18:41 UTC+2): Where? alone, as Which shops sell it? no longer asks a Service's own place.)
+        ...((answers.o29w ?? []).includes("yours") ? [o("studio", "At your shop or studio")] : [])
     ];
 }
 
@@ -617,6 +627,9 @@ function shopOptions(context: OfferingContext, answers: OfferingAnswers): Segmen
     const subscription = first(answers, "o28") === "subscription";
     const hidden = [
         ...(isService(context) || subscription ? ["stockists", "distributors"] : []),
+        // (A Service: its own place is Where? At your place (ownShopSells), and another shop's space holds it only in person (2026-12-24 18:41 UTC+2).)
+        ...(isService(context) ? ["own"] : []),
+        ...(isService(context) && !(answers.o29 ?? []).includes("inperson") ? ["concession"] : []),
         ...(isPhysical(context) && made === "after" ? ["distributors"] : [])
     ];
     const reach = context.reach ?? [];
@@ -634,7 +647,7 @@ function shopOptions(context: OfferingContext, answers: OfferingAnswers): Segmen
     const last = [...(isPhysical(context) && made === "after" ? ["stockists"] : []), ...(isDigital(context) ? ["concession"] : [])];
     const ordered = putFirst(SHOPS, [...new Set(lead)].filter(id => !last.includes(id)));
     return [...ordered.filter(option => !last.includes(option.id)), ...ordered.filter(option => last.includes(option.id))]
-        .filter(option => !hidden.includes(option.id) || saved.includes(option.id));
+        .filter(option => !hidden.includes(option.id) || saved.includes(option.id) && !(option.id === "own" && (answers.o29w ?? []).includes("yours")));
 }
 
 /** Whether a question is asked of this Offering (Questions 16, "Asked when"), by its Type and the answers shown above it. */
