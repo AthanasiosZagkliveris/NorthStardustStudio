@@ -301,7 +301,7 @@ The categories are intentionally limited to cover the main ways small organisati
 | Website | Online Store | Segment, where they buy: Online, where an Offering is a physical or digital product | Purchase |
 | | | Offering, "How do they get it?": They download it, then "From where?": Your website | Delivery |
 | Website | Landing Page | Segment, discover: Feeds, ads & marketplace suggestions | Discover |
-| Website | Booking / Registration Page | Offering, a Service sold by the session or the course ("What is one sale?") | Purchase |
+| Website | Booking / Registration Page | Offering, "How do they book it?": On your booking page (since 2026-12-24; before, every Service sold by the session or the course) | Purchase |
 | Website | Contact Page | Made wherever the Main Website is made | Evaluation |
 | | | Segment, help: Live chat or contact form | Support & Follow Up |
 | Website | Live Chat | Segment, help: Live chat or contact form (offered, faded: made only when pressed) | Support & Follow Up |

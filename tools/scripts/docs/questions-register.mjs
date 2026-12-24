@@ -221,6 +221,7 @@ const OFFERING_CODES = {
     o29w: ["O29w", "a Service given in person", "from the activity code where it says where"],
     o22: ["O22", "a Service in a live online session; ends in Other, written in as a numbered list"],
     o21: ["O21", "a Service sent by you online, unless every marketplace hands the files over; ends in Other, written in as a numbered list"],
+    o39: ["O39", "a Service sold by the session or visit, the course or hours or days of work, given live online or in person; more than one way offered (one is kept); options from the Segment's Where do your customers buy? and its booking marketplaces that fit the end result", "On your booking page, where offered"],
     o38: ["O38", "the Segment buys from you yourself (online, your own shop, markets or directly, or nothing said), and no marketplace or app store alone hands over its download; more than one way offered; no Cash online only, no invoicing for people, no Buy Now, Pay Later for Minors", "the Offering before it in the Segment; for the first, Digital wallets where they buy online, Invoice or purchase order where a manager signs off or a formal procurement decides"],
     o30: ["O30", "more than one option is offered (else kept); invoice terms only where the Offering takes invoices (O38)", "a Service sold as a project: A deposit; else Before they get it"],
     o15: ["O15", "a Physical product or a Service, unless the card works it out (a download, a session, a subscription; a product made before and sent in one country)"]

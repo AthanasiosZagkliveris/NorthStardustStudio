@@ -18,7 +18,7 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 | Function | O31, O32, O36, O37 | O31, O32, O33 | O34 |
 | Customer Benefit | Functional Needs Addressed, O8, O4 | the same | the same |
 | Content & Scope | O25 (O25m), O26 (O26m, O26a, O26s), O27 | O25 | O25, O35 |
-| Purchase & Delivery | O28 (O28f), O29 (O29d, O20, O29p), O38, O30, O15 | O28 (O28f), O29 (O29s), O38, O30 | O28 (O28f), O29 (O29w, O22, O21), O38, O30, O15 |
+| Purchase & Delivery | O28 (O28f), O29 (O29d, O20, O29p), O38, O30, O15 | O28 (O28f), O29 (O29s), O38, O30 | O28 (O28f), O29 (O29w, O22, O21), O39, O38, O30, O15 |
 
 **An answer the card can work out is kept, not shown** (owner, 2026-12-21 22:48 UTC+2; `offeringKept`): it feeds every reader as an answer does, and the question is not asked. The kept answers are listed under each question.
 
@@ -335,6 +335,16 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - **The reach note** under it: customers in several countries or anywhere online, and an Offering only given in person or picked up: "Add a live online session or delivery, or narrow where your customers are." (`offeringReachNote`).
 - **Feeds:** the delivery channels (Questions 18: `RECEIVE`, `JourneySuggestions.ts`): Physical Delivery and its subchannels, Pallet / Freight, In Person › Market / Pop-up for a stall, In Person › Customer Location or Studio / Shop, In Person › Workshop / Class for a class, File Delivery, Online / Live; the GB13 online-selling Legal check; Support & Communication's In person and Video call ticks.
 
+### O39. How do they book it? (a Service that is booked)
+
+- **Built 2026-12-24** (owner's go 2026-12-24 14:12 UTC+2, "Build the booking parr"; the plan "Booking an offering: which offerings need it and how people book", section 5, and the research behind it: the business's own booking page first, then the phone, Google's Book button, booking marketplaces and messages).
+- **Control:** ticks, as many as apply.
+- **Asked when:** a Service whose one sale (O25) is A session or visit, A course, or Hours or days of work, and How do they get it? (O29) ticks In a live online session or In person. A project, an amount of words, a retainer and a share are quoted or agreed once, and a Physical or Digital product is bought, so none of them is booked. A subscription still books each session. Asked only where more than one option is offered; one option left is kept and not asked; none, nothing is kept.
+- **Options, each from the Segment's Where do your customers buy? (the Segment narrows the Offering, owner 2026-12-23 00:05 UTC+2):** On your booking page (Online); On {marketplace}, one tick each marketplace the Segment ticked that takes bookings for this end result (O34) (On a marketplace; `Marketplace.books`: MyTutor and Preply a skill; ClassBento, Eventbrite and Airbnb Services & Experiences a skill or an experience; Treatwell and Fresha an experience; Airtasker, TaskRabbit, Mad Paws, Rover and Pawshake a task), and a marketplace booked for in-person work only where O29 ticks In person; By phone, message or email (Directly from you); At your shop or studio (Your own shop or studio, and Where? (O29w) ticks At your place). Other shops, markets and fairs add no way to book: customers buy there on the spot. Fiverr, Upwork and the course marketplaces are ordered, not booked.
+- **"i":** "Where customers book a time or a place. The Segment's Where do your customers buy? gives the options." · "A booking tool puts a Book button on your Google profile and on Instagram, and it opens your booking page."
+- **Start:** On your booking page, where it is offered. A start unticked to none stays none (`TICK_STARTS`).
+- **Feeds:** Customer Engagement's channels at Purchase, for this Offering (Questions 18, `JourneySuggestions.ts`): On your booking page, Website › Booking / Registration Page; a marketplace, its Marketplace subchannel; By phone, message or email, Phone & Messaging › Phone Call; At your shop or studio, In Person › Studio / Shop. It replaces the rule that made a Booking / Registration Page for every session or course (2026-11-15). The export, under each Offering.
+
 ### O38. How do you take payments?
 
 - **Moved here from the Segment** (owner's pick 2026-12-23 23:22 UTC+2, "Move it to the Offering": "Asked beside "How do they pay?", only for Offerings sold directly by you, started from your last Offering's answer"). It was the Segment's Box 4, 8 (Questions 12); the option ids are kept, and a saved answer starts each of the Segment's Offerings once (`storageMigrations.movePaymentsToOfferings`: the retired Invoice reads as Invoice or purchase order and Bank transfer; an Offering's own answer stays).
@@ -412,6 +422,7 @@ Codes are permanent: a retired code is never used again (Questions 6 lists them)
 - A change of O28 asks or drops O28f, the free trial and O15.
 - A change of O38 changes the start of the next Offering's O38, whether O30 offers On invoice terms, and the Direct Payment channels; a change of the Segment's Where do your customers buy? asks or drops O38 and changes its Cash.
 - A change of O29 asks or drops its follow-ups and moves the suggested delivery channels.
+- A change of O25, O29, O29w or O34, or of the Segment's Where do your customers buy? or its marketplaces, asks or drops O39 and changes its options; a change of O39 moves the booking channels at Purchase.
 - A change of a Profile's E3 changes O8's options.
 - A change of the activity codes changes the starts of O26, O31, O32, O34 and O29w, and narrows the Type, O31 and O32 and O34; an answer already chosen stays.
 - A change of a Physical product's O31 changes O32's options and whether O36 is asked; a change of O32 or O36 changes O37's groups (and whether it is asked); a change of O32, O36 or O37 changes the safety lines and key dates of the Review (Questions 10, section 9), and the starts of O25, O27 and the order of O25m and O20.

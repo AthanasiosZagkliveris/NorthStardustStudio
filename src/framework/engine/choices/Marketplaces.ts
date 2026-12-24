@@ -57,6 +57,11 @@ export interface Marketplace {
     purposes?: readonly string[];
     /** Booked for local, in-person work (Rule 4). */
     inPerson?: boolean;
+    /**
+     * WHAT CUSTOMERS BOOK THERE (the Offering's O39, "How do they book it?"; owner's go 2026-12-24 14:12 UTC+2): the end results (O34) of a Service it takes
+     * bookings for. Not given, nothing is booked there: a product, a download, a course to watch, hired work ordered as a project.
+     */
+    books?: readonly ("skill" | "experience" | "task")[];
     /** For makers and designers: not for retail-only codes (Rule 5). */
     makers?: boolean;
     /** Its own marketplace sells files and subscriptions (OfferingQuestions' MARKETPLACE_TERMS): what the Offering card asks follows. */
@@ -141,16 +146,16 @@ export const MARKETPLACES: readonly Marketplace[] = [
         description: "A platform for digital products, memberships and creator offerings." },
 
     // Classes & workshops: tuition first, then classes, events and experiences.
-    { id: "mytutor", label: "MyTutor", provider: "MyTutor", group: "classes", countries: ["GB"], trades: COURSES, business: "institution", purposes: ["learning"], terms: ONE_OFF,
+    { id: "mytutor", label: "MyTutor", provider: "MyTutor", group: "classes", countries: ["GB"], trades: COURSES, business: "institution", purposes: ["learning"], books: ["skill"], terms: ONE_OFF,
         description: "A UK marketplace for online tutoring with school pupils." },
-    { id: "preply", label: "Preply", provider: "Preply", group: "classes", trades: COURSES, purposes: ["learning"], terms: ONE_OFF,
+    { id: "preply", label: "Preply", provider: "Preply", group: "classes", trades: COURSES, purposes: ["learning"], books: ["skill"], terms: ONE_OFF,
         description: "A marketplace for one-to-one online lessons with tutors." },
-    { id: "classbento", label: "ClassBento", provider: "ClassBento", group: "classes", countries: ["AU", "GB", "US"], kinds: ["classes"], business: true, terms: ONE_OFF,
+    { id: "classbento", label: "ClassBento", provider: "ClassBento", group: "classes", countries: ["AU", "GB", "US"], kinds: ["classes"], business: true, books: ["skill", "experience"], terms: ONE_OFF,
         description: "A marketplace for workshops and classes, in person and online." },
-    { id: "eventbrite", label: "Eventbrite", provider: "Eventbrite", group: "classes", kinds: ["classes"], purposes: TO_ENJOY, terms: ONE_OFF,
+    { id: "eventbrite", label: "Eventbrite", provider: "Eventbrite", group: "classes", kinds: ["classes"], purposes: TO_ENJOY, books: ["skill", "experience"], terms: ONE_OFF,
         description: "A marketplace for event tickets, from workshops to festivals." },
     { id: "airbnb", label: "Airbnb Services & Experiences", provider: "Airbnb Services & Experiences", group: "classes", kinds: ["classes"], trades: EXPERIENCES,
-        purposes: TO_ENJOY, inPerson: true, terms: ONE_OFF,
+        purposes: TO_ENJOY, inPerson: true, books: ["skill", "experience"], terms: ONE_OFF,
         description: "Airbnb's marketplace for local experiences and services, booked city by city." },
 
     // Online courses.
@@ -174,19 +179,19 @@ export const MARKETPLACES: readonly Marketplace[] = [
         description: "A UK marketplace for freelance work, by the hour or the project." },
     { id: "freelancer", label: "Freelancer.com", provider: "Freelancer.com", group: "services", trades: PROFESSIONAL, purposes: FOR_OWN_WORK, terms: { subscribe: false, files: true },
         description: "A marketplace where clients post projects and freelancers bid." },
-    { id: "airtasker", label: "Airtasker", provider: "Airtasker", group: "services", countries: ["AU", "NZ", "GB", "IE", "US"], trades: TRADES, business: true, inPerson: true, terms: ONE_OFF,
+    { id: "airtasker", label: "Airtasker", provider: "Airtasker", group: "services", countries: ["AU", "NZ", "GB", "IE", "US"], trades: TRADES, business: true, inPerson: true, books: ["task"], terms: ONE_OFF,
         description: "A marketplace for local tasks: cleaning, repairs, removals and odd jobs." },
-    { id: "taskrabbit", label: "TaskRabbit", provider: "TaskRabbit", group: "services", countries: ["GB", "US", "CA"], trades: TRADES, inPerson: true, terms: ONE_OFF,
+    { id: "taskrabbit", label: "TaskRabbit", provider: "TaskRabbit", group: "services", countries: ["GB", "US", "CA"], trades: TRADES, inPerson: true, books: ["task"], terms: ONE_OFF,
         description: "A marketplace for help at home: handyman jobs, assembly and moving." },
-    { id: "treatwell", label: "Treatwell", provider: "Treatwell", group: "services", countries: ["GB", "IE"], trades: HAIR_BEAUTY, inPerson: true, terms: ONE_OFF,
+    { id: "treatwell", label: "Treatwell", provider: "Treatwell", group: "services", countries: ["GB", "IE"], trades: HAIR_BEAUTY, inPerson: true, books: ["experience"], terms: ONE_OFF,
         description: "A booking marketplace for hair, beauty and wellbeing appointments." },
-    { id: "fresha", label: "Fresha", provider: "Fresha", group: "services", trades: HAIR_BEAUTY, inPerson: true, terms: ONE_OFF,
+    { id: "fresha", label: "Fresha", provider: "Fresha", group: "services", trades: HAIR_BEAUTY, inPerson: true, books: ["experience"], terms: ONE_OFF,
         description: "A booking marketplace for salons, barbers and spas." },
-    { id: "madpaws", label: "Mad Paws", provider: "Mad Paws", group: "services", countries: ["AU"], trades: PET_CARE, inPerson: true, terms: ONE_OFF,
+    { id: "madpaws", label: "Mad Paws", provider: "Mad Paws", group: "services", countries: ["AU"], trades: PET_CARE, inPerson: true, books: ["task"], terms: ONE_OFF,
         description: "An Australian marketplace for pet sitting, dog walking and pet care." },
-    { id: "rover", label: "Rover", provider: "Rover", group: "services", countries: ["GB", "IE", "US", "CA"], trades: PET_CARE, inPerson: true, terms: ONE_OFF,
+    { id: "rover", label: "Rover", provider: "Rover", group: "services", countries: ["GB", "IE", "US", "CA"], trades: PET_CARE, inPerson: true, books: ["task"], terms: ONE_OFF,
         description: "A marketplace for pet sitting and dog walking." },
-    { id: "pawshake", label: "Pawshake", provider: "Pawshake", group: "services", countries: ["AU", "NZ", "GB"], trades: PET_CARE, inPerson: true, terms: ONE_OFF,
+    { id: "pawshake", label: "Pawshake", provider: "Pawshake", group: "services", countries: ["AU", "NZ", "GB"], trades: PET_CARE, inPerson: true, books: ["task"], terms: ONE_OFF,
         description: "A marketplace for pet sitting and dog walking." },
 
     // (Not marketplaces (owner, 2026-12-23 20:35 UTC+2): the seller's own page, the buyer does not choose among sellers there. A saved tick still reads.)

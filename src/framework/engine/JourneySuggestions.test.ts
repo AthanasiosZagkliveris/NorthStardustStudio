@@ -55,8 +55,8 @@ describe("the channels the Foundation suggests, stage by stage", () => {
         const list = journeySuggestions(lumen.foundation.segments[0]);
         expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "In Person › Trade Fair / Exhibition"]));
         // Purchase (I2): a marketplace (Etsy for the throws, ClassBento for the workshops: no website of its own at first, owner 2026-12-23), its own studio, the
-        // fair from its Profiles' events; card and wallet; the workshops booked (the Booking Page dismissed in the example: ClassBento takes the bookings).
-        expect(named(list, "purchase")).toEqual(["Marketplace", "In Person › Studio / Shop", "In Person › Trade Fair / Exhibition", "Marketplace › Etsy", "Marketplace › ClassBento", "Direct Payment › Card", "Direct Payment › Payment Link", "Website › Booking / Registration Page"]);
+        // fair from its Profiles' events; card and wallet; the workshops booked on ClassBento and at the studio (How do they book it?, O39): no Booking Page.
+        expect(named(list, "purchase")).toEqual(["Marketplace", "In Person › Studio / Shop", "In Person › Trade Fair / Exhibition", "Marketplace › Etsy", "Marketplace › ClassBento", "Direct Payment › Card", "Direct Payment › Payment Link"]);
         // A physical item: shipped (Physical Delivery); compared by what other people recommend (D1).
         expect(named(list, "delivery")).toContain("Physical Delivery");
         expect(named(list, "evaluation")).toEqual(expect.arrayContaining(["Referral & Affiliates › Customer Referral"]));
@@ -442,8 +442,8 @@ describe("B3: a channel the answers make serves the Offerings whose answers made
     it("serves the Offerings received that way, and every Offering where the Segment's own answer made it", () => {
         const segment = segmentOf([
             { id: "kit", category: "Product", questions: { o1: ["physical"], o6: ["shipped"], o20: ["courier"] } },
-            { id: "class", category: "Service", questions: { o1: ["live"] } }
-        ], { discover: ["search"] });
+            { id: "class", category: "Service", questions: { o34: ["skill"], o25: ["session"], o29: ["live"] } }
+        ], { discover: ["search"], setting: ["online"] });
         const channels = withAnswerChannels([], [], segment, people);
         const courier = channels.find(channel => channel.stages.includes("delivery") && channel.category !== "Online / Live");
         expect(courier?.offerings).toEqual(["kit"]);

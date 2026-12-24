@@ -24,7 +24,7 @@ export type OfferingAnswers = Record<string, string[]>;
 */
 export type OfferingQuestionId =
     "o4" | "o8" | "o15" | "o20" | "o21" | "o22"
-    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36" | "o37" | "o38";
+    | "o25" | "o25m" | "o26" | "o26m" | "o26a" | "o26s" | "o27" | "o28" | "o28f" | "o29" | "o29d" | "o29p" | "o29s" | "o29w" | "o30" | "o31" | "o32" | "o33" | "o34" | "o35" | "o36" | "o37" | "o38" | "o39";
 
 interface OfferingQuestion {
     id: OfferingQuestionId;
@@ -54,6 +54,8 @@ export interface OfferingContext {
      */
     sellsDirect?: boolean;
     onlineOnly?: boolean;
+    /** Where the Segment's customers buy (Box 4, 7, `setting`): How do they book it? (O39) offers the ways to book that follow from it. */
+    buysAt?: readonly string[];
     payStart?: readonly string[];
     /** The marketplaces the Segment's customers shop on, where they shop on a marketplace (Box 4, 7a): a marketplace takes the payment and sets how they buy. */
     marketplaces?: readonly string[];
@@ -433,6 +435,8 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     { id: "o29w", label: "Where?", many: true, info: ["At their home or site: you travel to them. Your activity code puts one first."] },
     { id: "o22", label: "Which tool do you meet them on?", many: true, other: true, info: ["The tool each live session runs on: each becomes a channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o21", label: "How do you send the files?", many: true, other: true, info: ["The way they receive the files: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
+    { id: "o39", label: "How do they book it?", many: true, info: ["Where customers book a time or a place. The Segment's Where do your customers buy? gives the options.",
+        "A booking tool puts a Book button on your Google profile and on Instagram, and it opens your booking page."] },
     { id: "o38", label: "How do you take payments?", many: true, info: [
         "The ways you take the money yourself, in your shop, on your website or by invoice. On a marketplace or in another shop, they take it for you.",
         "Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.",
@@ -528,7 +532,7 @@ export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQu
     function: ["o31", "o32", "o36", "o37", "o33", "o34"],
     benefit: ["o8", "o4"],
     scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
-    delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o38", "o30", "o15"]
+    delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o39", "o38", "o30", "o15"]
 };
 
 /** O4 keeps the order they were ticked in, so the first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last. */
@@ -557,6 +561,35 @@ const otherMakes = (answers: OfferingAnswers) => first(answers, "o26") === "rese
 function takesPayment(context: OfferingContext, answers: OfferingAnswers): boolean {
     const from = answers.o29s ?? [];
     return !!context.type && context.sellsDirect !== false && !(isDigital(context) && (answers.o29 ?? []).includes("download") && from.length > 0 && from.every(id => id === "marketplace" || id === "appstore"));
+}
+
+/*
+    HOW DO THEY BOOK IT? (O39; owner's go 2026-12-24 14:12 UTC+2, "Build the booking parr"; the plan "Booking an offering", section 5): a Service is booked where one
+    sale takes a set time of the founder's day or a place in a group, given live online or in person. A project, words, a retainer and a share are quoted or agreed
+    once; a product is bought. The ways to book follow where the Segment buys (the Segment narrows the Offering, owner 2026-12-23 00:05 UTC+2).
+*/
+const BOOKED_SALES: readonly string[] = ["session", "course", "hours"];
+function booked(context: OfferingContext, answers: OfferingAnswers): boolean {
+    const get = answers.o29 ?? [];
+    return isService(context) && BOOKED_SALES.includes(first(answers, "o25")) && (get.includes("live") || get.includes("inperson"));
+}
+function bookingOptions(context: OfferingContext, answers: OfferingAnswers): SegmentOption[] {
+    if (!booked(context, answers)) {
+        return [];
+    }
+    const at = context.buysAt ?? [];
+    const end = first(answers, "o34");
+    const inPerson = (answers.o29 ?? []).includes("inperson");
+    const sites = at.includes("marketplace") ? (context.marketplaces ?? []).flatMap(id => {
+        const site = MARKETPLACES.find(entry => entry.id === id && !entry.retired);
+        return site && (site.books ?? []).some(kind => kind === end) && (inPerson || !site.inPerson) ? [o(site.id, "On " + site.label)] : [];
+    }) : [];
+    return [
+        ...(at.includes("online") ? [o("page", "On your booking page")] : []),
+        ...sites,
+        ...(at.includes("direct") ? [o("phone", "By phone, message or email")] : []),
+        ...(at.includes("own") && (answers.o29w ?? []).includes("yours") ? [o("studio", "At your shop or studio")] : [])
+    ];
 }
 
 /** Whether a question is asked of this Offering (Questions 16, "Asked when"), by its Type and the answers shown above it. */
@@ -595,6 +628,7 @@ export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, a
         case "o21": return isService(context) && get.includes("byyou") && !(marketplaceTerms(context)?.every(entry => entry.files) ?? false);
         // (Where you take the money yourself: not where the Segment buys only on a marketplace or in other shops, nor for a download handed over only by a
         // marketplace or an app store, which take the payment.)
+        case "o39": return booked(context, answers) && offeringOptions("o39", context, answers).length > 1;
         case "o38": return takesPayment(context, answers) && offeringOptions("o38", context, answers).length > 1;
         case "o30": return offeringOptions("o30", context, answers).length > 1;
         case "o15": return isPhysical(context) || isService(context);
@@ -692,6 +726,11 @@ export function offeringKept(id: OfferingQuestionId, context: OfferingContext, a
             }
             return ["now"];
         }
+        // (One way to book left: kept, and the next question follows.)
+        case "o39": {
+            const ways = bookingOptions(context, answers);
+            return ways.length === 1 ? [ways[0].id] : null;
+        }
         default: return null;
     }
 }
@@ -774,6 +813,7 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         case "o29w": return putFirst(putFirst(WHERE, buyerFirst(context, "o29w")), serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]));
         case "o22": return MEET;
         case "o21": return FILES;
+        case "o39": return bookingOptions(context, answers);
         case "o38": return PAY_METHODS.filter(option => !(option.id === "invoicepo" && context.frame === "people") && !(option.id === "cash" && context.onlineOnly)
             && !(option.id === "bnpl" && context.segmentAge === "minor"));
         case "o30": {
@@ -1153,6 +1193,7 @@ export function offeringWho(id: OfferingQuestionId, label: string, context: Pick
         case "o29": return label.replace("do they get", "do your end users get");
         case "o28": return label.replace("do they buy", "do your buyers buy");
         case "o30": return label.replace("do they pay", "do your buyers pay");
+        case "o39": return label.replace("do they book", "do your buyers book");
         // What matters most to the buyer, who chooses (owner, 2026-11-09), as K8 reads the buyer's B1.
         case "o4": return label.replace("your customers", "your buyers");
         default: return label;
@@ -1240,6 +1281,8 @@ function offeringStart(id: OfferingQuestionId, context: OfferingContext, answers
             const where = serviceCodes(context).first.filter(entry => entry.includes(":")).map(entry => entry.split(":")[1]);
             return where.length === 1 ? where : [];
         }
+        // (Their own booking page first, the most popular way to book; the plan "Booking an offering", section 2.)
+        case "o39": return offered("page");
         case "o38": return (context.payStart ?? []).filter(entry => options.some(option => option.id === entry));
         // (A project starts with a deposit; everything else is paid before they get it.)
         case "o30": return offered(isService(context) && first(answers, "o25") === "project" ? "deposit" : "before");
@@ -1248,7 +1291,7 @@ function offeringStart(id: OfferingQuestionId, context: OfferingContext, answers
 }
 
 /** The questions whose ticks may be saved as none: unticked, they stay unticked rather than follow their start again (OFFERING_TICK_STARTS, foundationPage.ts). */
-const TICK_STARTS: readonly string[] = ["o20", "o38"];
+const TICK_STARTS: readonly string[] = ["o20", "o38", "o39"];
 
 /**
  * The answers as the card shows them, in the card's order: an answer the card works out (offeringKept), else the one saved where the question is asked and its options
