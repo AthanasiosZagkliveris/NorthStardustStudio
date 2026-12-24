@@ -7,7 +7,7 @@ import { type HelpPlaces, MARKETPLACES_OF_FORM, appStoresByIncome, sellsDirectly
 import { TRIED_OPTIONS } from "./choices/ProfileQuestions.ts";
 import { businessProfileOfferings } from "./businessFoundation/engagementPage.ts";
 import { type SegmentIdentity, segmentIsBusiness } from "./SegmentContext.ts";
-import { offeringFormOf, offeringInSessions } from "./choices/OfferingQuestions.ts";
+import { offeringFormOf } from "./choices/OfferingQuestions.ts";
 
 /*
     CUSTOMER ENGAGEMENT FOLLOWS THE FOUNDATION (Questions 17, section 3; Questions 2, section 7.4): what Page 1 already says about a Segment proposes its channels, stage by
@@ -449,12 +449,15 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
             add("evaluation", ["Samples & Trials", "Free Trial"], "after a free trial", true, idAt(at));
         }
     });
-    // (A session, live online or in person, is booked: the website's booking page at Purchase, for a class or event, and for a service paid per session.)
-    offerings.forEach((entry, at) => {
-        if (offeringInSessions(entry)) {
-            add("purchase", ["Website", "Booking / Registration Page"], "your sessions", false, idAt(at));
+    // (HOW DO THEY BOOK IT? (O39; owner's go 2026-12-24 14:12 UTC+2): each way to book its channel at Purchase, for that Offering -- the booking page, the
+    // marketplace, a call or a message, the shop or studio. Before, every session or course made a Booking / Registration Page.)
+    const BOOK: Readonly<Record<string, Pick>> = { page: ["Website", "Booking / Registration Page"], phone: ["Phone & Messaging", "Phone Call"], studio: ["In Person", "Studio / Shop"] };
+    offerings.forEach((entry, at) => (entry.o39 ?? []).forEach(id => {
+        const pick: Pick | undefined = BOOK[id] ?? (MARKETPLACES[id] ? ["Marketplace", MARKETPLACES[id]] : undefined);
+        if (pick) {
+            add("purchase", pick, "how they book it", id !== "page", idAt(at));
         }
-    });
+    }));
 
     // THE WEBSITE'S OWN PAGES (owner, 2026-11-16 16:31): a Contact Page wherever the Main Website is suggested, for the questions before buying; a Landing Page where they
     // discover through feeds, ads and marketplace suggestions, the page an advert opens.

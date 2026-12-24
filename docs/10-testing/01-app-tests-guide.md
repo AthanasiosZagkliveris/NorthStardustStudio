@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,924 tests in 288 files.**
+**2,928 tests in 289 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,275 | 112 |
+| [Business rules](#business-rules-every-test) | 1,279 | 113 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 191 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-112 files, 1,275 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+113 files, 1,279 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (46 files, 535 tests)
 
@@ -3176,7 +3176,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (13 files, 252 tests)
+### src/framework/engine/choices/ (14 files, 256 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3260,6 +3260,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Values' kinds and the drafts that follow them** (2)
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
+
+#### OfferingBooking.test.ts (4)
+
+- **How do they book it?** (4)
+  - is asked only of a Service sold by the session, the course or hours or days of work, given live online or in person
+  - offers the ways that follow where the Segment buys, the marketplaces that take this end result, and the studio only at your place
+  - keeps one way left, starts on the booking page, and names the buyer of a Proxy Segment
+  - the five scenarios of the plan
 
 #### OfferingNarrowing.test.ts (14)
 
