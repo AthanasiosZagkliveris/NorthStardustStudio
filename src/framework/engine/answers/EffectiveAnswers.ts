@@ -133,7 +133,10 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
     const sellsDirect = sellsDirectly(settled);
     const onlineOnly = setting.includes("online") && setting.every(id => id === "online" || id === "marketplace");
     const at = segment.offerings.findIndex(entry => entry.id === offering.id);
-    const before = at > 0 ? effectiveOfferingAnswers(segment.offerings[at - 1], segment, identity).o38 : undefined;
+    const previous = at > 0 ? effectiveOfferingAnswers(segment.offerings[at - 1], segment, identity) : undefined;
+    const before = previous?.o38;
+    // (Which shops sell it? (O40, 2026-12-24) starts from the Offering before it.)
+    const shopStart = previous?.o40 ?? [];
     const decides = settled.authorise ?? [];
     const payStart = before ?? [...(setting.includes("online") ? ["wallet"] : []), ...(decides.includes("procurement") || decides.includes("executive") ? ["invoicepo"] : [])];
     const marketplaces = (settled.setting ?? []).includes("marketplace") ? settled.marketplaces ?? [] : [];
@@ -162,7 +165,7 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
         ...(buyer ? { buyer } : {}), scales: context.scales ?? [], lifeStages: context.lifeStages ?? [], userStages: context.userStages ?? [], relations: context.relations ?? [],
         ...(settled.age?.[0] ? { segmentAge: settled.age[0] } : {}), ...(userAge ? { userAge } : {}), purposes: identity?.purpose ?? []
     };
-    return { ...(children ? { children } : {}), ...who, reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", industry: settled.industry?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), goalWeights: weights("e1"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], sellsDirect, onlineOnly, buysAt: setting, payStart, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    return { ...(children ? { children } : {}), ...who, reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", industry: settled.industry?.[0] ?? "", path: settled.path?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), goalWeights: weights("e1"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], sellsDirect, onlineOnly, buysAt: setting, shopStart, payStart, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, activityCodes: identity?.activityCodes ?? [], frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */

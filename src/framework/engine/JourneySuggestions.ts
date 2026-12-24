@@ -103,7 +103,7 @@ const COMPARE: Readonly<Record<string, Pick>> = {
 /** Where the Segment buys (`setting`, up to three since 2026-12-19, I2) → a Purchase channel. Online, the markets and directly from you are worked out in
  *  journeySuggestions (an Online Store only where an item is sold; the Profiles' markets; the ways they reach you); other shops are the shops they name. */
 const SETTING: Readonly<Record<string, readonly Pick[]>> = {
-    own: [["In Person", "Studio / Shop"]],
+    // (In a shop: whose shop is each Offering's O40, below; 2026-12-24.)
     // (A marketplace the founder names: Etsy, Amazon and the rest are the Marketplace channel's subchannels.)
     marketplace: [["Marketplace", ""]]
 };
@@ -114,7 +114,8 @@ const DIRECT_WAYS = ["phone", "email", "inperson"];
 /** The marketplaces the Segment shops on (Box 4, 7a, `marketplaces`) → that Marketplace subchannel; Other by the name written in. */
 const MARKETPLACES: Readonly<Record<string, string>> = Object.fromEntries(MARKETPLACE_LIST.map(entry => [entry.id, entry.provider]));
 
-/** The shops the Segment buys from (Box 4, 7b, `shops`) → its own shop, or Retail & Wholesale's stockist, concession or distributor. */
+/** The shops that sell each Offering (O40, Which shops sell it?; the Segment's Box 4, 7b until 2026-12-24) → your own shop, or Retail & Wholesale's stockist,
+ *  concession, distributor or reseller. */
 const SHOPS: Readonly<Record<string, Pick>> = {
     own: ["In Person", "Studio / Shop"],
     stockists: ["Retail & Wholesale", "Retail Stockist"],
@@ -302,6 +303,8 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
 
     // WHERE THEY BUY (I2): up to three places, read once for the stages below.
     const setting = answers.setting ?? [];
+    // (Your own shop or studio sells one of its Offerings (O40, 2026-12-24).)
+    const ownShop = offerings.some(entry => (entry.o40 ?? []).includes("own"));
     // (An item is sold where an Offering is a product, or while none is known yet.)
     const sellsItems = segment.offerings.length === 0 || segment.offerings.some(offering => offering.category === "Physical product" || offering.category === "Digital product");
     const markets = (): Pick[] => {
@@ -319,7 +322,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         }
         // (Seeing or trying it in person: at your own shop or studio, or at the markets where they buy.)
         if (id === "seeing-or-trying-it-in-person") {
-            (setting.includes("markets") && !setting.includes("own") ? markets() : [["In Person", "Studio / Shop"] as Pick]).forEach(pick => add("evaluation", pick, "how they compare options", true));
+            (setting.includes("markets") && !ownShop ? markets() : [["In Person", "Studio / Shop"] as Pick]).forEach(pick => add("evaluation", pick, "how they compare options", true));
         }
     });
     // (The reviews on a marketplace are its own: where they read reviews and buy on one, the marketplace carries Evaluation (I13).)
@@ -361,7 +364,7 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
         add("evaluation", ["In Person", EVENTS.workshop], "your Profiles' events", true);
     }
     // (E5: your own shop or studio, and the markets, where they buy: they see it there first.)
-    if (setting.includes("own")) {
+    if (ownShop) {
         add("evaluation", ["In Person", "Studio / Shop"], "where they buy");
     }
     if (setting.includes("markets")) {
@@ -380,13 +383,20 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     // (The marketplaces and shops they name: each that very subchannel, made as a platform the Profiles name is; owner, 2026-11-15 16:08.)
     (answers.marketplaces ?? []).forEach(id => MARKETPLACES[id] && add("purchase", ["Marketplace", MARKETPLACES[id]], "the marketplaces they shop on", true));
     segmentWrittenIn(answers, "marketplaces").forEach(name => add("purchase", ["Marketplace", name], "the marketplaces they shop on", true));
-    // (Shops that stock the products: a stockist for a people Segment, a wholesale account for a business one; owner, 2026-11-16 16:31.)
-    (answers.shops ?? []).forEach(id => SHOPS[id] && add("purchase", id === "stockists" && segmentIsBusiness(segment) ? ["Retail & Wholesale", "Wholesale Account"] : SHOPS[id], "the shops they buy from", true));
-    // (ON A MARKETPLACE OR IN OTHER SHOPS, NO DIRECT PAYMENT (owner, 2026-12-14; I2): they take the payment, so how they pay makes a channel only where they
-    // buy from you yourself.)
-    const direct = sellsDirectly(answers);
-    // (How you take payments is each Offering's since 2026-12-23 (O38): each way makes its Direct Payment channel for the Offerings that take it.)
-    offerings.forEach((entry, at) => (direct ? entry.o38 ?? [] : []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how you take payments", false, idAt(at))));
+    // (THE SHOPS THAT SELL EACH OFFERING (O40, owner's go 2026-12-24 14:53 UTC+2): each that very subchannel for that Offering; Shops that stock it a stockist for a
+    // people Segment, a wholesale account for a business one (owner, 2026-11-16 16:31).)
+    offerings.forEach((entry, at) => (entry.o40 ?? []).forEach(id => SHOPS[id] && add("purchase", id === "stockists" && segmentIsBusiness(segment) ? ["Retail & Wholesale", "Wholesale Account"] : SHOPS[id], "the shops that sell it", id !== "own", idAt(at))));
+    // (A BUSINESS THAT BUYS TO RESELL (the plan, 4.3; 2026-12-24): a business Segment in Wholesale and retail trade that buys directly from you is the shop
+    // itself, your wholesale account.)
+    if (segmentIsBusiness(segment) && (answers.industry ?? []).includes("trade") && setting.includes("direct")) {
+        add("purchase", ["Retail & Wholesale", "Wholesale Account"], "who they are", true);
+    }
+    // (ON A MARKETPLACE OR IN ANOTHER BUSINESS'S SHOP, NO DIRECT PAYMENT (owner, 2026-12-14; I2): they take the payment, so how they pay makes a channel only where they
+    // buy from you yourself: online, at markets, directly, or in your own shop.)
+    const direct = sellsDirectly(answers) || ownShop;
+    // (How you take payments is each Offering's since 2026-12-23 (O38): each way makes its Direct Payment channel for the Offerings that take it; O38 is asked only
+    // where that Offering takes the money itself.)
+    offerings.forEach((entry, at) => (entry.o38 ?? []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how you take payments", false, idAt(at))));
     if (direct && (answers.authorise ?? []).includes("procurement")) {
         add("purchase", ["Direct Payment", "Invoice"], "how they decide to buy");
     }

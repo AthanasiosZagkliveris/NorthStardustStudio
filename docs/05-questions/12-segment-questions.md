@@ -518,8 +518,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
 - **Asked when:** Always.
 - **Options:**
   - Online
-  - Your own shop or studio
-  - Other shops or sellers
+  - In a shop (a people Segment) or From a shop or supplier (a business Segment)
   - Markets, fairs & events
   - On a marketplace or app store
   - Directly from you (by phone, message, email or in person)
@@ -528,12 +527,13 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - A marketplace is a site where many sellers sell, such as (the first three marketplaces 7a offers this Segment). An app store is Apple's App Store or Google Play (where 7a offers one).
   - Choose up to three.
 - **"On a marketplace" follows 7a** (K1b, owner's go 2026-12-23 20:37 UTC+2): "On a marketplace", or "On a marketplace or app store" where an app store is among the marketplaces 7a offers; the examples are named in the question's "i" only (owner, 2026-12-24 14:21 UTC+2: "no need to place such as..., place it in the i"); where 7a would offer Other alone, the option is not offered (a saved tick stays shown).
+- **One shop option** (owner's go 2026-12-24 14:53 UTC+2, "Ok, build it"; the plan "One shop option on the Segment, whose shop on each Offering"; the owner, 2026-12-24 14:21 UTC+2: "The segment is to define it, the app user probably does not have yet a studio"): the option says how the customers like to buy, so a founder with no studio yet can answer it. Whose shop sells each Offering, your own or another business's, is each Offering's "Which shops sell it?" (Questions 16, O40), asked only where this option is ticked.
 - **Devices are the Profile's** (I2): the phone or computer they buy on is C1 on each Profile (Questions 13); Online starts each Profile's C1 at Smartphone and Laptop or desktop, and Digital wallets on each Offering's How do you take payments? (Questions 16, O38).
-- **A saved answer of the old question reads as** (`asSegmentAnswers`): Online, on a phone or on a computer, as Online; In a shop as Your own shop or studio (or Other shops or sellers where the saved shops held only others); Both online & in shops as Online with those; Your own shop or studio saved under question 7b moves here.
+- **A saved answer of the old question reads as** (`asSegmentAnswers`): Online, on a phone or on a computer, as Online; In a shop as Your own shop or studio (or Other shops or sellers where the saved shops held only others); Both online & in shops as Online with those; Your own shop or studio saved under question 7b moves here. Since 2026-12-24, a saved Your own shop or studio or Other shops or sellers reads as the one shop option, and the old ticks start each of the Segment's Offerings' O40 once (`storageMigrations.moveShopsToOfferings`).
 - **Connections:**
   - *Comes from:* Nothing.
   - *Read by (built):* The Market document and the export; the Profile's C1 (devices) starts from Online (Questions 13).
-  - *Read by (built):* Customer Engagement's Purchase channels (Questions 17): Online, Website › Online Store where an Offering is a product (or none is known), else Website › Main Website; Your own shop or studio, In Person › Studio / Shop at Discover, Evaluation, Purchase and Delivery; Markets, fairs & events, the Profiles' market or fair events (C4) or In Person › Market / Pop-up; a marketplace, the Marketplace channel; Directly from you, Purchase on the ways they reach you for help (a call, a text, a messaging app, an email, in person) and on the Main Website or Booking Page where one is suggested. Each Offering's How do you take payments? (Questions 16, O38) is asked only where they buy from you yourself (`sellsDirectly`).
+  - *Read by (built):* Customer Engagement's Purchase channels (Questions 17): Online, Website › Online Store where an Offering is a product (or none is known), else Website › Main Website; the shop option, each Offering's O40 (Questions 16: Your own shop or studio, In Person › Studio / Shop at Evaluation and Purchase; the others, Retail & Wholesale); a business Segment in Wholesale and retail trade (Box 1) that buys Directly from you, Retail & Wholesale › Wholesale Account (the shop buys to resell and is the customer); Markets, fairs & events, the Profiles' market or fair events (C4) or In Person › Market / Pop-up; a marketplace, the Marketplace channel; Directly from you, Purchase on the ways they reach you for help (a call, a text, a messaging app, an email, in person) and on the Main Website or Booking Page where one is suggested. Each Offering's How do you take payments? (Questions 16, O38) is asked only where they buy from you yourself (`sellsDirectly`: online, at markets, directly, or an Offering whose O40 ticks Your own shop or studio).
   - *Read by (not built yet):* the customer journey. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
 ### 7a. Which marketplaces do your customers shop on?
@@ -571,10 +571,11 @@ NAICS and ANZSIC codes read the same way (the table in `Marketplaces.ts`). Then 
 - **Tests:** `Marketplaces.test.ts`, the plan's examples 2.6 (Kiln & Clay, Pixel Fjord, Tidy Ledger, Willow Chair, Northline Beats, Lumen & Loom, Quillfield, the three product sellers).
 - **Connections:** *Read by (built):* each tick, and each name written in, is the Marketplace subchannel of that name at Purchase (Questions 17); its fees are the Channel Fee Table's row for the Legal Entity's country ([Settings](../03-specifications/07-settings/README.md#the-settings-screen)).
 
-### 7b. Which shops or sellers do they buy from?
+### 7b. Which shops or sellers do they buy from? (moved to the Offering)
 
-- **Control:** ticks, up to two (I10, 2026-12-19; no Other: the kinds are closed).
-- **Asked when:** question 7 has Other shops or sellers.
+- **Moved to each Offering** (owner's go 2026-12-24 14:53 UTC+2, "Ok, build it"; the plan "One shop option on the Segment, whose shop on each Offering"): it is O40 Which shops sell it? (Questions 16), with Your own shop or studio among its options; the code 7b stays retired here. A saved answer starts each of the Segment's Offerings once (`storageMigrations.moveShopsToOfferings`) and leaves the Segment.
+- *As it was:* **Control:** ticks, up to two (I10, 2026-12-19; no Other: the kinds are closed).
+- **Asked when:** question 7 had Other shops or sellers.
 - **Options:** Shops that stock your products · A space inside another shop · Distributors or wholesalers · Resellers, online or in shops (added 2026-11-16). Your own shop or studio moved to question 7 (I2, 2026-12-19); a saved one reads there.
 - **The "i" says:** The shops where they buy what you sell: each becomes a channel on Foundation & Engagement. · A space inside another shop is a concession or shop-in-shop. · Choose up to two.
 - **Connections:** *Read by (built):* Retail & Wholesale › Retail Stockist (a people Segment) or Wholesale Account (a business Segment), Concession / Shop-in-shop, Distributor, Reseller, at Purchase (Questions 17).

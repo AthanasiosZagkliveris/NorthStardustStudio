@@ -27,11 +27,11 @@ describe("How do they book it?", () => {
         const all = service("GB", { buysAt: ["online", "marketplace", "direct"], marketplaces: ["treatwell", "etsy", "mytutor"] });
         expect(ids(offeringOptions("o39", all, answers))).toEqual(["page", "treatwell", "phone"]);
         expect(offeringOptions("o39", all, answers).find(option => option.id === "treatwell")?.label).toBe("On Treatwell");
-        // (Your own shop or studio, and Where? at your place.)
-        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["own"] }), answers))).toEqual(["studio"]);
-        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["own"] }), { ...answers, o29w: ["theirs"] }))).toEqual([]);
-        // (Other shops and markets add no way to book.)
-        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shops", "markets"] }), answers))).toEqual([]);
+        // (Your own shop or studio sells it (O40, since 2026-12-24 the Offering's), and Where? at your place.)
+        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop"] }), { ...answers, o40: ["own"] }))).toEqual(["studio"]);
+        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop"] }), { ...answers, o40: ["own"], o29w: ["theirs"] }))).toEqual([]);
+        // (Another business's shop and markets add no way to book.)
+        expect(ids(offeringOptions("o39", service("GB", { buysAt: ["shop", "markets"] }), { ...answers, o40: ["concession"] }))).toEqual([]);
         // (A marketplace booked for in-person work is not offered for a live online session.)
         const tasks = service("AU", { buysAt: ["marketplace"], marketplaces: ["airtasker", "preply"] });
         expect(ids(offeringOptions("o39", tasks, { o34: ["task"], o25: ["hours"], o29: ["inperson"] }))).toEqual(["airtasker"]);
@@ -52,8 +52,8 @@ describe("How do they book it?", () => {
 
     it("the five scenarios of the plan", () => {
         // Belfast sports massage therapist: online, own studio, Treatwell.
-        const belfast = service("GB", { buysAt: ["online", "own", "marketplace"], marketplaces: ["treatwell"] });
-        expect(ids(offeringOptions("o39", belfast, { o34: ["experience"], o25: ["session"], o29: ["inperson"], o29w: ["yours"] }))).toEqual(["page", "treatwell", "studio"]);
+        const belfast = service("GB", { buysAt: ["online", "shop", "marketplace"], marketplaces: ["treatwell"] });
+        expect(ids(offeringOptions("o39", belfast, { o34: ["experience"], o25: ["session"], o29: ["inperson"], o29w: ["yours"], o40: ["own"] }))).toEqual(["page", "treatwell", "studio"]);
         // Lunenburg kayak tour guide: online, markets and events: the booking page, kept.
         expect(offeringKept("o39", service("CA", { buysAt: ["online", "markets"] }), { o34: ["experience"], o25: ["session"], o29: ["inperson"], o29w: ["theirs"] })).toEqual(["page"]);
         // Adelaide piano tuner: directly from you, at their home: by phone, kept.
@@ -61,7 +61,7 @@ describe("How do they book it?", () => {
         // Dunedin wedding celebrant: online and directly, hours or days of work: asked.
         expect(ids(offeringOptions("o39", service("NZ", { buysAt: ["online", "direct"] }), { o34: ["work"], o25: ["hours"], o29: ["inperson"], o29w: ["theirs"] }))).toEqual(["page", "phone"]);
         // Plymouth surf school: online, own shop, ClassBento, a course.
-        const plymouth = service("GB", { buysAt: ["online", "own", "marketplace"], marketplaces: ["classbento"] });
-        expect(ids(offeringOptions("o39", plymouth, { o34: ["skill"], o25: ["course"], o29: ["inperson"], o29w: ["yours"] }))).toEqual(["page", "classbento", "studio"]);
+        const plymouth = service("GB", { buysAt: ["online", "shop", "marketplace"], marketplaces: ["classbento"] });
+        expect(ids(offeringOptions("o39", plymouth, { o34: ["skill"], o25: ["course"], o29: ["inperson"], o29w: ["yours"], o40: ["own"] }))).toEqual(["page", "classbento", "studio"]);
     });
 });

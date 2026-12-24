@@ -54,9 +54,11 @@ describe("the channels the Foundation suggests, stage by stage", () => {
     test("Lumen & Loom's London Homemakers: social media and events from the Profiles; card and wallet from how they pay", () => {
         const list = journeySuggestions(lumen.foundation.segments[0]);
         expect(named(list, "discovery")).toEqual(expect.arrayContaining(["Social Media › Instagram", "In Person › Trade Fair / Exhibition"]));
-        // Purchase (I2): a marketplace (Etsy for the throws, ClassBento for the workshops: no website of its own at first, owner 2026-12-23), its own studio, the
-        // fair from its Profiles' events; card and wallet; the workshops booked on ClassBento and at the studio (How do they book it?, O39): no Booking Page.
-        expect(named(list, "purchase")).toEqual(["Marketplace", "In Person › Studio / Shop", "In Person › Trade Fair / Exhibition", "Marketplace › Etsy", "Marketplace › ClassBento", "Direct Payment › Card", "Direct Payment › Payment Link"]);
+        // Purchase (I2): a marketplace (Etsy for the throws, ClassBento for the workshops: no website of its own at first, owner 2026-12-23), the fair from its
+        // Profiles' events, its own studio (both Offerings' Which shops sell it?, O40, since 2026-12-24); card and wallet; the workshops booked on ClassBento and at
+        // the studio (How do they book it?, O39): no Booking Page.
+        expect(named(list, "purchase")).toEqual(["Marketplace", "In Person › Trade Fair / Exhibition", "Marketplace › Etsy", "Marketplace › ClassBento", "In Person › Studio / Shop", "Direct Payment › Card", "Direct Payment › Payment Link"]);
+        expect(list.find(entry => entry.stage === "purchase" && entry.name === "Studio / Shop")?.offeringIds).toEqual(lumen.foundation.segments[0].offerings.map(offering => offering.id));
         // A physical item: shipped (Physical Delivery); compared by what other people recommend (D1).
         expect(named(list, "delivery")).toContain("Physical Delivery");
         expect(named(list, "evaluation")).toEqual(expect.arrayContaining(["Referral & Affiliates › Customer Referral"]));
@@ -264,8 +266,12 @@ describe("the marketplaces and shops a Segment names (owner, 2026-11-15 16:26)",
         const base = asBusinessFoundationValue(undefined).segments[0];
         const market = { ...base, id: "m", profiles: [], offerings: [], questions: { setting: ["marketplace"], marketplaces: ["etsy", "noths", "other"], "marketplaces-other": ["Vinted"] } } as never;
         expect(named(journeySuggestions(market), "purchase")).toEqual(["Marketplace", "Marketplace › Etsy", "Marketplace › Not On The High Street", "Marketplace › Vinted"]);
-        const shops = { ...base, id: "s", profiles: [], offerings: [], questions: { setting: ["online", "own", "shops"], shops: ["stockists", "concession", "distributors"] } } as never;
-        expect(named(journeySuggestions(shops), "purchase")).toEqual(["In Person › Studio / Shop", "Website › Online Store", "Retail & Wholesale › Retail Stockist", "Retail & Wholesale › Concession / Shop-in-shop", "Retail & Wholesale › Distributor"]);
+        // (Whose shop is each Offering's, Which shops sell it? (O40, 2026-12-24): each tick that very subchannel, for that Offering.)
+        const kits = { id: "k", name: "Kits", category: "Physical product", questions: { o40: ["own", "stockists", "concession"] } };
+        const packs = { id: "p", name: "Packs", category: "Physical product", questions: { o40: ["distributors"] } };
+        const shops = { ...base, id: "s", profiles: [], offerings: [kits, packs], questions: { setting: ["online", "shop"] } } as never;
+        expect(named(journeySuggestions(shops), "purchase").filter(entry => !entry.startsWith("Direct Payment"))).toEqual(["Website › Online Store", "In Person › Studio / Shop", "Retail & Wholesale › Retail Stockist", "Retail & Wholesale › Concession / Shop-in-shop", "Retail & Wholesale › Distributor"]);
+        expect(journeySuggestions(shops).find(entry => entry.name === "Distributor")?.offeringIds).toEqual(["p"]);
         // (Its Offering takes Digital wallets online, a start of How do you take payments? (O38, the Offering's since 2026-12-23): the Payment Link.)
         const selling = { ...(shops as object), offerings: [{ id: "k", name: "Kits", category: "Physical product", questions: {} }] } as never;
         expect(named(journeySuggestions(selling), "purchase")).toContain("Direct Payment › Payment Link");

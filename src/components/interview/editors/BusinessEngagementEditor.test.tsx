@@ -504,8 +504,9 @@ describe("BusinessEngagementEditor without a physical item (Questions 2, 11.7)",
         const segment = createBusinessCustomerSegment([]);
         const foundation = {
             ...asBusinessFoundationValue(undefined),
-            // (Where they shop names a website and stockists: their channels are suggested; the physical ones hide while no Offering is physical.)
-            segments: [{ ...segment, name: "Firms", questions: { setting: ["multi"], shops: ["stockists"] }, offerings: types.map((category, at) => ({ ...createBusinessOffering(), name: "Offering " + (at + 1), category })) }]
+            // (Where they shop names a website and shops, and each Offering stockists (Which shops sell it?, O40, since 2026-12-24): their channels are suggested; the
+            // physical ones hide while no Offering is physical.)
+            segments: [{ ...segment, name: "Firms", questions: { setting: ["online", "shop"] }, offerings: types.map((category, at) => ({ ...createBusinessOffering(), name: "Offering " + (at + 1), category, questions: { o40: ["stockists"] } })) }]
         };
         const engagement = {
             ...asBusinessEngagementValue(undefined),

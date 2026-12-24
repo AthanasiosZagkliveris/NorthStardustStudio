@@ -4,7 +4,7 @@ import { systems } from "../data/systems";
 import { OrganizationService } from "./OrganizationService";
 import { AnswerType } from "../framework/enums/AnswerType";
 import { holdsOfferings, removedOfferingIds, withoutOfferings } from "../framework/engine/offeringRemoval";
-import { IDENTITY_SYSTEM_NUMBER, BRAND_SYSTEM_NUMBER, STRATEGY_SYSTEM_NUMBER, BUSINESS_SYSTEM_NUMBER, swapBusinessAndStrategySequence, makeRoomForBusinessFoundationPage, makeRoomForCustomerEngagementPage, makeRoomForCapabilityPage, makeRoomForFinancialFoundationPage, makeRoomForFinancialSustainabilityPage, retireLegacyBusinessPages, moveGlobalIncomeTax, followSegmentStarts, markIdentitySegments, moveSupportToSegments, moveComesWithToNotes, movePaymentsToOfferings, movePurposeChoicesToTexts, swapFinancialPages, mergeBrandInventoryIntoStyle, handOverAmbassadorPageToBrandSystem, migrateLegacyBrandData, migrateLegacyStrategyData, migrateLegacyIdentityData, migrateLegacyOperationsData, normalizeOperationsSectionsForCurrentSchema } from "./storageMigrations";
+import { IDENTITY_SYSTEM_NUMBER, BRAND_SYSTEM_NUMBER, STRATEGY_SYSTEM_NUMBER, BUSINESS_SYSTEM_NUMBER, swapBusinessAndStrategySequence, makeRoomForBusinessFoundationPage, makeRoomForCustomerEngagementPage, makeRoomForCapabilityPage, makeRoomForFinancialFoundationPage, makeRoomForFinancialSustainabilityPage, retireLegacyBusinessPages, moveGlobalIncomeTax, followSegmentStarts, markIdentitySegments, moveSupportToSegments, moveComesWithToNotes, movePaymentsToOfferings, moveShopsToOfferings, movePurposeChoicesToTexts, swapFinancialPages, mergeBrandInventoryIntoStyle, handOverAmbassadorPageToBrandSystem, migrateLegacyBrandData, migrateLegacyStrategyData, migrateLegacyIdentityData, migrateLegacyOperationsData, normalizeOperationsSectionsForCurrentSchema } from "./storageMigrations";
 
 export class StorageService {
 
@@ -122,6 +122,8 @@ export class StorageService {
             // (Each Offering's What comes with it? (O17) ticks join its Notes, and O17 goes: 2026-12-17.)
             moveComesWithToNotes(organizationId);
             movePaymentsToOfferings(organizationId);
+            // (Each Offering says whose shop sells it, O40: the Segment's shops move to its Offerings, 2026-12-24.)
+            moveShopsToOfferings(organizationId);
             // (Last of all: Revenue & Pricing to Section 4, Costs, Funding & Position to 5; Questions 20, section 11.)
             swapFinancialPages(organizationId);
         }
