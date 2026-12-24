@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,944 tests in 291 files.**
+**2,946 tests in 292 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,294 | 115 |
+| [Business rules](#business-rules-every-test) | 1,296 | 116 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-115 files, 1,294 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+116 files, 1,296 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -2976,7 +2976,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/businessFoundation/ (1 file, 3 tests)
+### src/framework/engine/businessFoundation/ (2 files, 5 tests)
+
+#### competitorTypes.test.ts (2)
+
+- **the competitor types' explanations** (2)
+  - say what each type is, with no contrast words
+  - part a direct competitor from an indirect one by the kind of offering
 
 #### packItems.test.ts (3)
 
