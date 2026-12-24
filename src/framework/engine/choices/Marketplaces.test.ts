@@ -89,10 +89,10 @@ describe("the Segment's marketplaces (K1)", () => {
         expect(shown({}, context("GB", ["68200"], "business", [], ["rel:institution"]))).toContain("MyTutor");
     });
 
-    it("K1b: \"On a marketplace\" names the first marketplaces kept, \"or app store\" where one is, and is not offered where none fits", () => {
+    it("K1b: \"On a marketplace\" says its few words, \"or app store\" where one is kept, its examples in the \"i\" (owner, 2026-12-24 14:21 UTC+2), and is not offered where none fits", () => {
         const setting = (at: SegmentContext, answers: SegmentAnswers = {}) => segmentOptions(question("setting"), answers, at, false).find(option => option.id === "marketplace")?.label;
-        expect(setting(context("IE", ["96.02"], "people", []))).toBe("On a marketplace, such as Treatwell or Fresha");
-        expect(setting(context("CA", ["513210"], "people", []))).toBe("On a marketplace or app store, such as Steam or itch.io");
+        expect(setting(context("IE", ["96.02"], "people", []))).toBe("On a marketplace");
+        expect(setting(context("CA", ["513210"], "people", []))).toBe("On a marketplace or app store");
         expect(setting(context("GB", ["96.02"], "people", []), { reach: ["online"] })).toBeUndefined();
         // (A saved tick stays while the card keeps the chosen.)
         expect(segmentOptions(question("setting"), { reach: ["online"], setting: ["marketplace"] }, context("GB", ["96.02"], "people", [])).map(option => option.id)).toContain("marketplace");

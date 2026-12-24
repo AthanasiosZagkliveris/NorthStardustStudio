@@ -4,7 +4,7 @@ import { CHANNEL_FEE_DATA, providerOffered } from "../channels/ChannelFeeData.ts
 
 /*
     THE MARKETPLACES A SEGMENT IS OFFERED (K1, the plan "Segment card & Business System unlock", section 2; owner's go 2026-12-23 20:37 UTC+2, "Build it").
-    One list, read by the Segment's "Which marketplaces do your customers shop on?" (Box 4, 7a), its "On a marketplace, such as ..." option (Box 4, 7), the
+    One list, read by the Segment's "Which marketplaces do your customers shop on?" (Box 4, 7a), its "On a marketplace" option (Box 4, 7), the
     Customer Engagement subchannels it makes (JourneySuggestions.ts) and the fee rows (ChannelFeeData.ts). A marketplace is a platform where third-party sellers
     sell, the buyer chooses on the platform, and the terms, the payment and the order happen there (HMRC, "Online marketplaces"; DST18100; owner's pick
     2026-12-23 20:35 UTC+2). The rules, each from the plan's section 2:
@@ -371,12 +371,14 @@ export function marketplacesFor(context: MarketplaceContext): { entry: Marketpla
         .map((item, at) => at === 0 && headed ? { entry: item.entry, heading: GROUP_HEADINGS[group] } : { entry: item.entry }));
 }
 
-/** The words of "On a marketplace" (K1b): the first two marketplaces kept, and "or app store" where an app store is kept; undefined where none is kept. */
+/**
+ * The words of "On a marketplace" (K1b): "or app store" where an app store is kept; undefined where none is kept. The examples are named in the question's "i",
+ * not in the option (owner, 2026-12-24 14:21 UTC+2: "On a marketplace (no need to place such as..., place it in the i)"; Interface 9: an option says its few words,
+ * the example goes in the "i").
+ */
 export function marketplaceSettingLabel(kept: readonly Marketplace[]): string | undefined {
     if (kept.length === 0) {
         return undefined;
     }
-    const names = kept.slice(0, 2).map(entry => entry.id === "apple" ? "the App Store" : entry.label);
-    const stores = kept.some(entry => APP_STORES.includes(entry.id));
-    return "On a " + (stores ? "marketplace or app store" : "marketplace") + ", such as " + names.join(" or ");
+    return kept.some(entry => APP_STORES.includes(entry.id)) ? "On a marketplace or app store" : "On a marketplace";
 }

@@ -516,7 +516,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "own", label: "Your own shop or studio" },
             { id: "shops", label: "Other shops or sellers" },
             { id: "markets", label: "Markets, fairs & events" },
-            { id: "marketplace", label: "On a marketplace or app store, such as Etsy, Amazon or the App Store" },
+            { id: "marketplace", label: "On a marketplace or app store" },
             { id: "direct", label: "Directly from you (by phone, message, email or in person)" }
         ],
         info: [

@@ -425,7 +425,7 @@ None.
     - Several departments check: IT or security, legal and finance.
     - Formal procurement: A tender or a request for proposals (RFP), with strict compliance.
 - **Box 4, 7. Where do your customers buy?**
-  - Options: Online; Your own shop or studio; Other shops or sellers; Markets, fairs & events; On a marketplace or app store, such as Etsy, Amazon or the App Store; Directly from you.
+  - Options: Online; Your own shop or studio; Other shops or sellers; Markets, fairs & events; On a marketplace or app store; Directly from you.
   - "i":
     - Where most of their purchases happen. The devices they buy on are asked on each Profile.
     - A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.
