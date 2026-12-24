@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { asValueKinds, manifestoDraft, missionDraft, principlesDraft, valuesDraft, visionDraft } from "./MissionChoices.ts";
+import { asValueKinds, manifestoDraft, missionContext, missionDraft, principlesDraft, valuesDraft, visionDraft } from "./MissionChoices.ts";
 
 /* PB13 to PB18 (Questions 9, sections 8 and 9; the owner's ask of 2026-12-23, free-text Mission & Vision questions). */
 
@@ -34,4 +34,20 @@ describe("the Values' kinds and the drafts that follow them", () => {
         expect(manifestoDraft(["Craft: by hand", "Care: we listen"], "We believe slow things last. So we make fewer.")).toBe("We are for craft and care. We believe slow things last.");
         expect(manifestoDraft([], "")).toBe("");
     });
+});
+
+describe("the Mission's paragraph from the Organisation and the Positioning (owner, 2026-12-24)", () => {
+
+    const lumen = { name: "Lumen & Loom Studio Ltd", form: "Private limited company", country: "United Kingdom", work: ["Manufacture of soft furnishings", "Cultural education"], customers: ["consumers"], audience: ["Workers / Professionals"], buying: ["direct"], purposes: ["Creation & Expression"] };
+
+    it("says what the business is, does and whom it sells to", () => {
+        expect(missionContext(lumen)).toBe("Lumen & Loom Studio Ltd is a private limited company in the United Kingdom. Its work: manufacture of soft furnishings and cultural education. It sells to consumers (Workers / Professionals) who buy for themselves. What it offers is for creation & expression.");
+    });
+
+    it("drops what is not given, and says nothing with nothing given", () => {
+        expect(missionContext({ ...lumen, work: [], audience: [], buying: [], purposes: [] })).toBe("Lumen & Loom Studio Ltd is a private limited company in the United Kingdom. It sells to consumers.");
+        expect(missionContext({ name: "", form: "", country: "", work: [], customers: [], audience: [], buying: [], purposes: [] })).toBe("");
+        expect(missionContext({ ...lumen, form: "LLC", country: "Ireland" }).startsWith("Lumen & Loom Studio Ltd is an LLC in Ireland.")).toBe(true);
+    });
+
 });

@@ -1295,7 +1295,8 @@
 
 }
 
-/* A label over a text holder (a list of lines, a text box) has no line under it: the line is for a label over options. */
+/* A label over a text holder (a list of lines, a text box, the Mission's paragraph) has no line under it: the line is for a label over options. */
+.legal-entity-pair:has(> .purpose-context) > .legal-entity-label-info,
 .legal-entity-pair:has(> .numbered-list) > .legal-entity-label-info,
 .legal-entity-pair:has(> .business-numbered-list) > .legal-entity-label-info,
 .legal-entity-pair:has(> textarea) > .legal-entity-label-info{
