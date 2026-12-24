@@ -565,17 +565,24 @@ export function competitorReviewStarts(answers: CompetitorAnswers): string[] {
  * £68 cushion; 09:32 UTC+2, the price proposal's P1 to P3): the same units an Offering's price is per (REVENUE_UNITS), "Other" with its name typed, and how
  * often it is paid where the unit is paid again and again, so a range is only set beside a price per the same thing.
  */
-export function competitorPriceUnits(offer = ""): string[] {
+export function competitorPriceUnits(offer = "", country = ""): string[] {
     // (A function, not a list made on loading: the financial lists load after this file in some import orders.)
     // (The units that fit what they offer (K1) come first, so the range is per the unit customers compare: the Competitor card plan, 4; owner's go 2026-12-24
-    // 13:37 UTC+2. An order only: every unit stays.)
-    const first = UNITS_OF_OFFER[offer] ?? [];
+    // 13:37 UTC+2. An order only: every unit stays. A physical product's measures follow the country as an Offering's "What is one sale?" does (O25): the US
+    // units first in the US, the metric ones elsewhere; owner, 2026-12-24 17:58 UTC+2, "Review, test it and fix it".)
+    const measures = country === "US" ? [...US_MEASURES, ...METRIC_MEASURES] : [...METRIC_MEASURES, ...US_MEASURES];
+    const first = offer === "Physical product" ? [...(UNITS_OF_OFFER[offer] ?? []), ...measures] : UNITS_OF_OFFER[offer] ?? [];
     return [...first, ...REVENUE_UNITS.filter(unit => !first.includes(unit))];
 }
 
+/** The measures one sale can be per (REVENUE_UNITS), metric and US, as an Offering's amount is (O25). */
+const METRIC_MEASURES: readonly string[] = ["Kilogram", "Metre", "Square Metre", "Litre"];
+const US_MEASURES: readonly string[] = ["Pound", "Yard", "Square Foot", "Gallon"];
+
 /** K15's units that fit each K1 answer (the Competitor card plan, 4). */
 const UNITS_OF_OFFER: Readonly<Record<string, readonly string[]>> = {
-    "Physical product": ["Product", "Order"], Service: ["Hour", "Session", "Client", "Project", "Day"], "Digital product": ["User", "Product"]
+    // (A class is per participant; translation, writing and photography per word, page or image; a subscription per client (owner, 2026-12-24 17:58 UTC+2).)
+    "Physical product": ["Product", "Order"], Service: ["Hour", "Session", "Client", "Participant", "Project", "Day", "Word", "Page", "Image"], "Digital product": ["User", "Product", "Client"]
 };
 
 /**

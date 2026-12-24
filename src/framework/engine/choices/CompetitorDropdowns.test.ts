@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { asBusinessFoundationValue } from "../answers/AnswerBusinessFoundation";
 import { segmentMarketplaceOptions } from "../answers/EffectiveAnswers";
 import { segmentIdentityOf } from "../SegmentContext";
-import { COMPETITOR_SUBCHANNELS, competitorOffer, competitorSubchannelOrder, type CompetitorChannelContext } from "./CompetitorQuestions";
+import { COMPETITOR_SUBCHANNELS, competitorOffer, competitorPriceUnits, competitorSubchannelOrder, type CompetitorChannelContext } from "./CompetitorQuestions";
 import { marketplacesFor } from "./Marketplaces";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
 
@@ -69,11 +69,31 @@ describe("Marketplace: the main offer's groups first; an indirect competitor fol
     });
 });
 
+describe("What do they charge? Per follows what they offer, every unit kept (Questions 14, K15)", () => {
+    it("puts a service's participant and its words, pages and images among its first units", () => {
+        const service = competitorPriceUnits("Service", "GB");
+        expect(service.slice(0, 9)).toEqual(["Hour", "Session", "Client", "Participant", "Project", "Day", "Word", "Page", "Image"]);
+    });
+    it("puts a physical product's measures next, in the country's units as an Offering's amount (O25)", () => {
+        expect(competitorPriceUnits("Physical product", "GB").slice(0, 6)).toEqual(["Product", "Order", "Kilogram", "Metre", "Square Metre", "Litre"]);
+        expect(competitorPriceUnits("Physical product", "US").slice(0, 6)).toEqual(["Product", "Order", "Pound", "Yard", "Square Foot", "Gallon"]);
+    });
+    it("puts Client among a digital product's first units, for a subscription per account", () => {
+        expect(competitorPriceUnits("Digital product", "CA").slice(0, 3)).toEqual(["User", "Product", "Client"]);
+    });
+    it("keeps every unit for every offer", () => {
+        for (const offer of ["Physical product", "Digital product", "Service", ""]) {
+            expect([...competitorPriceUnits(offer, "US")].sort()).toEqual([...competitorPriceUnits()].sort());
+        }
+    });
+});
+
 describe("five scenarios", () => {
     it("1. Bristol refill cleaning products (B2C) against a supermarket's eco range: the stockists and a free sample first, billboards as their customers see them", () => {
         expect(order("retail-wholesale", { offer: "physical" })[0]).toBe("retail-stockist");
         expect(order("samples-trials", { offer: "physical" })[0]).toBe("free-sample");
         expect(order("advertising", { segment: { advertising: ["outdoor"] } })[0]).toBe("billboard-outdoor");
+        expect(competitorPriceUnits("Physical product", "GB")).toContain("Litre");
     });
     it("2. Denver dog-training app (B2C) against a local trainer (indirect, a service): the Booking Page and a taster first, Rover among its marketplaces", () => {
         expect(order("website", { offer: "service" })[0]).toBe("booking-registration-page");
@@ -87,6 +107,8 @@ describe("five scenarios", () => {
     it("4. Ottawa translation for small firms (B2B) against translation software: the reseller and a free trial first", () => {
         expect(order("retail-wholesale", { offer: "digital", business: true }).slice(0, 3)).toEqual(["reseller", "wholesale-account", "distributor"]);
         expect(order("samples-trials", { offer: "digital", business: true })[0]).toBe("free-trial");
+        // (A rival translation agency, a service, charges per word.)
+        expect(competitorPriceUnits("Service", "CA").indexOf("Word")).toBeLessThan(9);
     });
     it("5. Limerick craft spirits for bars (B2B) against another distillery: wholesale and a free sample first, trade magazines as newspapers and magazines", () => {
         expect(order("retail-wholesale", { offer: "physical", business: true }).slice(0, 2)).toEqual(["wholesale-account", "distributor"]);

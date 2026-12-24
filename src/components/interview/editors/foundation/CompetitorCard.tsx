@@ -190,7 +190,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     <OptionPicker
                         label={"Per, " + words("k15") + ", " + whose}
                         hug
-                        options={competitorPriceUnits(answers.k1?.[0] ?? "")}
+                        options={competitorPriceUnits(answers.k1?.[0] ?? "", identity?.country ?? "")}
                         disabled={disabled}
                         value={range.per}
                         placeholder="Unit"
