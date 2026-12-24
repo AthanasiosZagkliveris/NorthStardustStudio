@@ -3248,7 +3248,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Rules 5 to 7 for product sellers: retail codes lose the makers' marketplaces, cost first, no TikTok Shop for Active Retirees
   - Rule 4: customers anywhere online hide the booking sites for local work; ClassBento and Eventbrite stay
   - a code that names no kind leaves every marketplace that sells in the country; a business Segment's MyTutor only for an institution
-  - K1b: "On a marketplace" names the first marketplaces kept, "or app store" where one is, and is not offered where none fits
+  - K1b: "On a marketplace" says its few words, "or app store" where one is kept, its examples in the "i" (owner, 2026-12-24 14:21 UTC+2), and is not offered where none fits
   - no new marketplace is offered before its fee is checked (the plan's 2.8): Wolf & Badger, OnBuy, Redbubble, Skillshare and Domestika wait
   - every marketplace has a fee row in each of the six countries, so none costs nothing unseen
 
