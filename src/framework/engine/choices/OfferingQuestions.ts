@@ -410,9 +410,6 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     { id: "o37", label: "What is it?", many: false, info: ["Items of one group follow the same safety rules. Your Review page names them.", "Your activity code puts one first."] },
     { id: "o34", label: "What do they have at the end?", many: false, info: ["What your customers have once it is done. Your activity code puts one first.",
         "A product and a service sold together: make one Offering for each."] },
-    // Customer Benefit.
-    { id: "o8", label: "Which of their worries does it answer?", many: true, info: ["The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.", "Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication."] },
-    { id: "o4", label: "Which of what matters most to your customers does it do best?", many: true, max: 3, info: ["The first you tick is the main benefit. The same list as \"What matters most\" on your Profiles and Competitors, so they can be compared.", "The Segment's Differentiation (under its Competitors) starts the ticks; change them freely."] },
     // Content & Scope.
     { id: "o25", label: "What is one sale?", many: false, info: ["What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices."] },
     { id: "o25m", label: "By what?", many: false, info: ["The measure its price is for."] },
@@ -420,21 +417,25 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
         "Your activity code puts one first."] },
     { id: "o26m", label: "Who makes it?", many: false, info: ["Another business makes it to your design or puts your label on it."] },
     { id: "o26a", label: "Is it made outside {country}?", many: false, info: ["Goods brought in from abroad pass customs: duty and clearance go on the maker's or supplier's card."] },
-    { id: "o26s", label: "Who sends it to your customers?", many: false, info: ["The maker or supplier who sends it packs and posts it for you: no sending work for you."] },
     { id: "o27", label: "When is it made?", many: false, info: ["Before the order: kept in stock, made in batches. After the order: made for each buyer, with no finished stock."] },
     { id: "o35", label: "Who does the work?", many: false, info: ["Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name.",
         "Its cost then comes from that business's card, and its limit sets how many you can sell."] },
+    // Customer Benefit.
+    { id: "o8", label: "Which of their worries does it answer?", many: true, info: ["The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition.", "Support is answered by the ways customers reach you for help, in the Offerings' Support & Communication."] },
+    { id: "o4", label: "Which of what matters most to your customers does it do best?", many: true, max: 3, info: ["The first you tick is the main benefit. The same list as \"What matters most\" on your Profiles and Competitors, so they can be compared.", "The Segment's Differentiation (under its Competitors) starts the ticks; change them freely."] },
     // Purchase & Delivery.
     { id: "o28", label: "How do they buy it?", many: false, info: ["On a subscription: it renews on its own until they cancel. A gift paid ahead for some months that ends by itself is one sale of a pack."] },
     { id: "o28f", label: "How often?", many: false, info: ["How often it renews and they pay. A second period, such as a yearly plan beside a monthly one, is a Price Option on its Revenue Stream."] },
     { id: "o29", label: "How do they get it?", many: true, info: ["Tick each way, as one Offering is often given in several."] },
     { id: "o29d", label: "To where?", many: true, info: ["A pickup point or locker: the carrier leaves it there for them."] },
+    { id: "o26s", label: "Who sends it to your customers?", many: false, info: ["The maker or supplier who sends it packs and posts it for you: no sending work for you."] },
     { id: "o20", label: "How is it sent?", many: true, other: true, info: ["The way each order travels to them: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o29p", label: "From where?", many: true, info: ["Where they collect it."] },
     { id: "o29s", label: "From where?", many: true, info: ["Where they download it."] },
     { id: "o29w", label: "Where?", many: true, info: ["At their home or site: you travel to them. Your activity code puts one first."] },
     { id: "o22", label: "Which tool do you meet them on?", many: true, other: true, info: ["The tool each live session runs on: each becomes a channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o21", label: "How do you send the files?", many: true, other: true, info: ["The way they receive the files: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
+    { id: "o15", label: "How long until they have it?", many: false, info: ["From the order until they have it."] },
     { id: "o39", label: "How do they book it?", many: true, info: ["Where customers book a time or a place. The Segment's Where do your customers buy? gives the options.",
         "A booking tool puts a Book button on your Google profile and on Instagram, and it opens your booking page."] },
     { id: "o38", label: "How do you take payments?", many: true, info: [
@@ -443,8 +444,7 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
         "Invoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults.",
         "Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it; change it freely."
     ] },
-    { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in."] },
-    { id: "o15", label: "How long until they have it?", many: false, info: ["From the order until they have it."] }
+    { id: "o30", label: "How do they pay?", many: false, info: ["When the money comes in."] }
 ];
 
 /** The age a product made for children is for, by country (Questions 16, O36). */
@@ -530,9 +530,11 @@ export function offeringInfo(id: OfferingQuestionId, context: OfferingContext, a
  */
 export const OFFERING_BOX_QUESTIONS: Readonly<Record<string, readonly OfferingQuestionId[]>> = {
     function: ["o31", "o32", "o36", "o37", "o33", "o34"],
+    scope: ["o25", "o25m", "o26", "o26m", "o26a", "o27", "o35"],
+    // (THE ORDER PLAN, O1 TO O3 (owner's go 2026-12-24 16:38 UTC+2, "Start working on the 2. Offering card offer"): Who sends it? with the delivery, after To
+    // where?; How long until they have it? before the booking and the payment; the Customer Benefit box after Content & Scope. No question reads a later one.)
     benefit: ["o8", "o4"],
-    scope: ["o25", "o25m", "o26", "o26m", "o26a", "o26s", "o27", "o35"],
-    delivery: ["o28", "o28f", "o29", "o29d", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o39", "o38", "o30", "o15"]
+    delivery: ["o28", "o28f", "o29", "o29d", "o26s", "o20", "o29p", "o29s", "o29w", "o22", "o21", "o15", "o39", "o38", "o30"]
 };
 
 /** O4 keeps the order they were ticked in, so the first ticked is the main benefit (Questions 16, O4): a tick kept stays where it was, a new one goes last. */
