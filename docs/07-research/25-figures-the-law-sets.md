@@ -21,8 +21,8 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 | F1 | Consumption-tax registration threshold (VAT, GST, GST/HST) | GB, IE, CA, AU, NZ: one national value each | `legal/LegalFigures.ts` row `consumption-tax-threshold` | £90,000; €42,500 services / €85,000 goods; $30,000; $75,000; $60,000 | 2026-12-14 | none published |
 | F2 | Company formation and yearly filing fees (Companies House, Corporations Canada, ASIC, NZ Companies Office) | GB, AU, NZ national; CA federal incorporation only | `legal/LegalFigures.ts` row `company-fees` (read by `LegalStarts.ts`: GB1, GB2, CA1, CA2, AU1, AU2, NZ1, NZ2) | GB £100 incorporation, £50 confirmation statement; CA $200, $12; AU $636, $342; NZ $136.55, $57.20 | 2026-11-19 (AU from its 1 July 2026 values) | AU fees index each 1 July |
 | F3 | US state filing fees, fixed yearly taxes, statewide sales tax | each of the 50 states and DC | `legal/UsStates.ts` | per state | 2026-11-19 (`US_STATES_CHECKED`) | varies by state |
-| F4 | Data protection fee (ICO) | UK | `legal/LegalSuggestions.ts` (GB13), in the sentence | £52 smallest tier | not dated | set by regulation |
-| F5 | Deadlines in the legal starts (confirmation statement 12 months, Company Tax Return 12 months, Corporation Tax 9 months and 1 day, PSC changes 14 days, PAYE before first payday, RBO 5 months) | UK, IE | `legal/LegalStarts.ts`, in each `says`; the confirmation statement is also a key date (`KeyDates.ts`) | as text | 2026-11-19 | none published |
+| F4 | Data protection fee (ICO) | UK | `legal/LegalSuggestions.ts` (GB13), in the sentence | £52 smallest tier | 2026-12-26 | set by regulation |
+| F5 | Deadlines in the legal starts (confirmation statement 12 months, Company Tax Return 12 months, Corporation Tax 9 months and 1 day, PSC changes 14 days, PAYE before first payday, RBO 5 months) | UK, IE | `legal/LegalStarts.ts`, in each `says`; the confirmation statement is also a key date (`KeyDates.ts`) | as text | 2026-12-26 | none published |
 | F6 | Channel fees (commission, fixed fee, chargeback) of 93 payment providers and marketplaces | each provider, by country | `channels/ChannelFeeData.ts` | 60 rows checked, the rest not checked or not available | 2026-11-15 and 2026-11-17 (in each note) | providers change without notice |
 | F7 | **Minimum wage by age** | GB (UK-wide), IE, AU, NZ national; CA federal and each of the 13 provinces and territories; US federal and each of the 50 states and DC | `legal/LegalFigures.ts` rows `minimum-wage` | GB £12.71 / £10.85 / £8.00 / apprentice £8.00; IE €14.15 (19: 90%, 18: 80%, under 18: 70%); NZ $23.95, starting-out $19.16; AU $26.44 (from 1 July 2026); CA federal $18.15 and each province's; US federal $7.25 and each state's | 2026-12-14 | GB £13.21 / £11.27 / £8.31 from 1 April 2027; IE €14.94 from 1 January 2027; PE $17.60 from 1 April 2027; Michigan $15.00 from 1 January 2027 |
 | F8 | Default useful lives of assets | a reference schedule | `UsefulLifeReferences.ts` | Texas state asset schedule | 2026-10-10 | — |
@@ -32,13 +32,13 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 | F12 | Consumption-tax standard rate (VAT, GST); a marketplace's fee carries it for a business not registered (`feeTaxFactor`) | GB, IE, AU, NZ national; CA the 5% GST only | `legal/LegalFigures.ts` row `consumption-tax-rate` | 20%; 23%; 5%; 10%; 15% | 2026-12-14 | none published |
 | F13 | The least paid leave a year (a Staff card's Time Off never goes under it) | GB, IE, AU, NZ national; US federal (none); CA Ontario's, for every province | `legal/LegalFigures.ts` rows `annual-leave-least` | GB 5.6 weeks; IE 4; US 0; CA 2 (3 after five years); AU 4; NZ 4 (after 12 months) | 2026-12-15 | NZ: the Employment Leave Act 2026 replaces the Holidays Act 2003 on 6 August 2028 (Employment New Zealand, read 2026-12-26) |
 | F14 | The week overtime starts after, and its rate | US federal; CA Ontario's, for every province; GB, IE, AU, NZ set none in law | `legal/LegalFigures.ts` rows `overtime-week` | US 40 hours, 1.5 times; CA 44 hours, 1.5 times | 2026-12-16 | none published |
-| F15 | Breaks in a working day (placed by the Taskbook) | GB, IE, AU, NZ national; CA Ontario's, for every province; US none (federal) | `capability/taskbookPlan.ts` `breakRuleOf` | GB 20 minutes unpaid over 6 hours; IE 15 over 4.5 hours and 15 more over 6; CA 30 unpaid for every 5 hours; AU 30 unpaid over 5 hours (most modern awards); NZ 10 paid over 2 hours, 30 unpaid over 4, 10 paid over 6 | not dated | — |
-| F16 | Pay for a public holiday worked | CA Ontario's, for every province; NZ national | `financial/taskbookCosts.ts` `HOLIDAY_PREMIUM` | 1.5 times the regular rate | not dated | NZ: the Employment Leave Act 2026 from 6 August 2028 |
-| F17 | Employers' liability insurance, least cover | UK, from Great Britain's guide (HSE40) | `legal/LegalSuggestions.ts` (GB11), in the sentence | £5 million | not dated | — |
-| F18 | Small business rate relief | UK, England's scheme | `legal/LegalSuggestions.ts` (GB17), in the sentence | nothing to pay up to a rateable value of £12,000, tapering to £15,000 | not dated | — |
-| F19 | Hallmarking weights | GB, IE | `legal/LegalSuggestions.ts` (GB-hallmark, IE-hallmark) | GB gold over 1 g, silver over 7.78 g, platinum over 0.5 g, palladium over 1 g; IE every item | not dated | — |
-| F20 | The right to cancel a sale made at a distance | GB, IE | `legal/LegalSuggestions.ts` (`-cancel-digital`, `-cancel-service`) | 14 days | not dated | — |
-| F21 | Product safety dates | US (the CPSC's small batch registration, each 1 January); GB (importer details on the packaging of a toy or protective equipment from the EEA) | `KeyDates.ts` | each 1 January; until 31 December 2027 | not dated | GB 31 December 2027 |
+| F15 | Breaks in a working day (placed by the Taskbook) | GB, IE, AU, NZ national; CA Ontario's, for every province; US none (federal) | `capability/taskbookPlan.ts` `breakRuleOf`; every country's, state's and province's rule in Research 27 s5 | GB 20 minutes unpaid over 6 hours; IE 15 over 4.5 hours and 15 more over 6; CA 30 unpaid for every 5 hours; AU 30 unpaid over 5 hours (most modern awards); NZ 10 paid over 2 hours, 30 unpaid over 4, 10 paid over 6 | 2026-12-26 | — |
+| F16 | Pay for a public holiday worked | CA Ontario's, for every province; NZ national | `financial/taskbookCosts.ts` `HOLIDAY_PREMIUM` | 1.5 times the regular rate | 2026-12-26 | NZ: the Employment Leave Act 2026 from 6 August 2028 |
+| F17 | Employers' liability insurance, least cover | UK, from Great Britain's guide (HSE40) | `legal/LegalSuggestions.ts` (GB11), in the sentence | £5 million | 2026-12-26 | — |
+| F18 | Small business rate relief | UK, England's scheme | `legal/LegalSuggestions.ts` (GB17), in the sentence | nothing to pay up to a rateable value of £12,000, tapering to £15,000 | 2026-12-26 | — |
+| F19 | Hallmarking weights | GB, IE | `legal/LegalSuggestions.ts` (GB-hallmark, IE-hallmark) | GB gold over 1 g, silver over 7.78 g, platinum over 0.5 g, palladium over 1 g; IE every item | 2026-12-26 | — |
+| F20 | The right to cancel a sale made at a distance | GB, IE | `legal/LegalSuggestions.ts` (`-cancel-digital`, `-cancel-service`) | 14 days | 2026-12-26 | — |
+| F21 | Product safety dates | US (the CPSC's small batch registration, each 1 January); GB (importer details on the packaging of a toy or protective equipment from the EEA) | `KeyDates.ts` | each 1 January; until 31 December 2027 | 2026-12-26 | GB 31 December 2027 |
 
 **Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), employer on-costs (Global Settings, `onCostRate`), loan interest (Funding card), the Personal Survival Budget's own amounts (Questions 20 s13). National Insurance bands, the personal allowance, SEIS/EIS limits and the Start Up Loans rate are **not in the app**. They enter the register only when a card or check uses them (section 5.6).
 
@@ -56,14 +56,14 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 | L8 | Age limits by activity | — | Research 4 (designed, not built) | — | — | Enters the register when built |
 | L9 | Currencies by country | each country | `financial/Currencies.ts`, `LegalEntityJurisdictions.ts` | ISO 4217 | — | Rarely changes |
 | L10 | Public holidays | GB by nation (England & Wales, Scotland, Northern Ireland); IE; US federal; CA federal and each of the 13 provinces and territories; AU each of the 8 states and territories and 11 Queensland show areas; NZ national and 12 anniversary regions | `legal/PublicHolidays.ts` | each list as its official page gives it | — | Read 2026-12-16; each list reviewed every 1 November by the nightly check (section 5.4) |
-| L11 | Product safety: 10 kinds of product (toys, children's products, electrical, cosmetics, protective equipment, textiles, furniture, chemicals, food contact, jewellery) and 10 product lines (blind cords, furniture tipping, nightwear, drawstrings, cribs, bicycles and others), each with its rule and source by country | each country; GB as Great Britain | `legal/ProductSafety.ts`, `legal/OfferingSafety.ts` | as written | — | Not dated; each line cites its page |
+| L11 | Product safety: 10 kinds of product (toys, children's products, electrical, cosmetics, protective equipment, textiles, furniture, chemicals, food contact, jewellery) and 10 product lines (blind cords, furniture tipping, nightwear, drawstrings, cribs, bicycles and others), each with its rule and source by country | each country; GB as Great Britain | `legal/ProductSafety.ts`, `legal/OfferingSafety.ts` | as written | — | Each line cites a government or regulator page (section 2.4) |
 | L12 | The official test of employee or in business | each country | `capability/partnerGroups.ts` (sources in `Sources.ts`) | the page of each country | — | Dated in `Sources.ts` |
-| L13 | Checks for working with children | GB by nation (an enhanced DBS check in England & Wales, the PVG scheme in Scotland, AccessNI in Northern Ireland); IE Garda vetting; AU the check of the state or territory | `legal/LegalSuggestions.ts` (`-children-checks`) | as written | — | Not dated; the nation is read from the postcode |
-| L14 | Children online | GB the ICO's Children's code; IE the DPC's Fundamentals; US COPPA (under 13); AU the Children's Online Privacy Code from 10 December 2027 | `legal/LegalSuggestions.ts` (`-children-online`) | as written | AU code from 10 December 2027 | Not dated |
-| L15 | Shop trading hours | GB by nation; IE, NZ national; US as a pointer to the state and city; CA Ontario's; AU as a pointer to the state | `capability/openingHours.ts` `shopHoursLaw` (the Opening Hours' "i") | as written | — | Not dated |
-| L16 | Who sets the most people a space holds | GB, IE, NZ the fire risk assessment; US the posted occupant load; CA the room's design number; AU the state's rules | `legal/RoomCapacity.ts` (the "i" beside a class's Max) | as written | — | Not dated |
+| L13 | Checks for working with children | GB by nation (an enhanced DBS check in England & Wales, the PVG scheme in Scotland, AccessNI in Northern Ireland); IE Garda vetting; AU the check of the state or territory | `legal/LegalSuggestions.ts` (`-children-checks`) | as written | — | The nation is read from the postcode; each check cites its government page (section 2.4) |
+| L14 | Children online | GB the ICO's Children's code; IE the DPC's Fundamentals; US COPPA (under 13); AU the Children's Online Privacy Code from 10 December 2027 | `legal/LegalSuggestions.ts` (`-children-online`) | as written | AU code from 10 December 2027 | Each line cites its regulator's page (section 2.4) |
+| L15 | Shop trading hours | GB by nation; IE, NZ national; US as a pointer to the state and city; CA Ontario's; AU as a pointer to the state | `capability/openingHours.ts` `shopHoursLaw` (the Opening Hours' "i") | as written | — | Each law in Research 27 s6 |
+| L16 | Who sets the most people a space holds | GB, IE, NZ the fire risk assessment; US the posted occupant load; CA the room's design number; AU the state's rules | `legal/RoomCapacity.ts` (the "i" beside a class's Max) | as written | — | Each law in Research 27 s6 |
 | L17 | Statements of law behind an "i" (who pays tax on profit; what an employer pays on top of pay) | one national page each | `legal/LawSources.ts` | the page of each country | — | Dated in `Sources.ts` |
-| L18 | Zero rates and digital VAT abroad | GB (children's clothing and shoes, books, e-publications; the One Stop Shop for digital sales to the EU); IE (children's clothing and shoes; the Union One Stop Shop past €10,000 a year of sales to people in other EU countries) | `legal/LegalSuggestions.ts` (`-zero-rate`, `GB-e-publications`, `-digital-vat`) | as written | — | Not dated |
+| L18 | Zero rates and digital VAT abroad | GB (children's clothing and shoes, books, e-publications; the One Stop Shop for digital sales to the EU); IE (children's clothing and shoes; the Union One Stop Shop past €10,000 a year of sales to people in other EU countries) | `legal/LegalSuggestions.ts` (`-zero-rate`, `GB-e-publications`, `-digital-vat`) | as written | — | Each line cites HMRC's or Revenue's page (section 2.4) |
 
 **In the register:** L1 to L5 are the `activity-codes` rows, one per country and a "default" row for ISIC. Each holds the edition the registry uses, with the newer edition and its status as the note, and is read again every 6 months, so the nightly check opens an issue twice a year to look for a move (Companies House to UK SIC 2026, the CRO to NACE Rev. 2.1, NAICS 2027 once adopted, a newer BIC list). A test fails when a list in `src/data/classifications` and its row name different editions. The Review's Figures in force shows the Organisation's edition (R5).
 
@@ -73,7 +73,45 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 
 - **In the register, with a checked date and a review rhythm**: F1, F2, F7, F10 to F14 and L1 to L5 (`LegalFigures.ts`), and the holiday lists L10 (`PublicHolidays.ts`). The nightly check lists every one whose review has passed (section 5.4).
 - **With a checked date of their own form**: F3 (`US_STATES_CHECKED`), F6 (in each note).
-- **Written as text in the line that uses it, with no checked date**: F4, F5, F15 to F21 and L11, L13 to L16, L18. Each cites its page; none is reviewed by the nightly check.
+- **Written as text in the line that uses it**: F4, F5, F15 to F21 and L11, L13 to L16, L18. Each was read against its official page on 2026-12-26 (section 2.4); none is reviewed by the nightly check yet.
+
+### 2.4 The official page behind each row
+
+Every row rests on the government's or regulator's own page. The pages of the figures held as text were opened on 26 December 2026 and each value matched; the laws behind every row are in Research 27 s6. Section 3's sources (OpenFisca, PolicyEngine, NQA) show how other projects keep such a register; no figure rests on them.
+
+| # | Official page |
+|---|---|
+| F1 | HMRC, Revenue, the CRA, the ATO, Inland Revenue (cited in `LegalFigures.ts`); the acts in Research 27 s6 |
+| F2 | Companies House, Corporations Canada, ASIC, the NZ Companies Office (cited in `LegalFigures.ts`) |
+| F3 | Each state's secretary of state and revenue department (`UsStates.ts`) |
+| F4 | ICO, *Data protection fee FAQs* (£52 to £3,763), and GOV.UK, *Data protection fee regime: government response* (tier 1 £52) |
+| F5 | GOV.UK, *Company Tax Returns* (file in 12 months, pay in 9 months and 1 day); *People with significant control* (14 days); *Register as an employer* (before the first payday); Companies House, *Confirmation statement* (each 12 months, 14 days to file); RBO, *FAQs* (5 months, S.I. 110/2019 reg.20(2)) |
+| F6 | Each provider's own fee page: a commercial price, not law, so a provider's page is the only source |
+| F7 | GOV.UK, the WRC, the DOL and each state's labour office, Canada and each province, the Fair Work Commission, Employment New Zealand (`LegalFigures.ts`) |
+| F8 | Texas Department of Family and Protective Services, *Asset Management Handbook*, Appendix B (a state agency's schedule, not a law) |
+| F9 | Statistics (`Sources.ts`), not law |
+| F10, F11 | GOV.UK (Universal Credit), gov.ie, Services Australia, Work and Income, the IRS (`LegalFigures.ts`) |
+| F12 | HMRC, Revenue, the CRA, the ATO, Inland Revenue |
+| F13, F14 | GOV.UK, the WRC, the DOL, Ontario, Fair Work, Employment New Zealand; the NZ Employment Leave Act 2026 on Employment New Zealand |
+| F15 | Research 27 s5: each country's, state's and province's own page |
+| F16 | Ontario, *Your guide to the ESA: public holidays* (1.5 times); Employment New Zealand, *Public holiday pay* (time and a half) |
+| F17 | HSE, *Employers' liability insurance (HSE40)* (£5 million); HSENI for Northern Ireland |
+| F18 | GOV.UK, *Small business rate relief* (none to pay to £12,000, taper to £15,000) |
+| F19 | GOV.UK, *Hallmarking is the law* (gold 1 g, silver 7.78 g, platinum 0.5 g, palladium 1 g); the Hallmarking Act 1981 (IE) |
+| F20 | legislation.gov.uk, Consumer Contracts Regulations 2013 reg.30 (14 days); Ireland's Consumer Rights Act 2022 |
+| F21 | CPSC, *Small batch manufacturers* (registration for each calendar year); GOV.UK, *Toys (Safety) Regulations 2011: Great Britain* (importer details from the EEA until 31 December 2027) |
+| L1 to L5 | GOV.UK (Companies House and the ONS), the CSO and Eurostat, the UN Statistics Division, the US Census Bureau and Statistics Canada, the ABS, and the NZ Business Industry Classification on business.govt.nz |
+| L6 | Each country's registrar (`LegalEntityJurisdictions.ts`) |
+| L7 | Each registration's government page (`LegalStarts.ts`, `LegalSuggestions.ts`) |
+| L9 | ISO 4217 |
+| L10 | Each country's, nation's, state's and province's holiday page (`PublicHolidays.ts`) |
+| L11 | GOV.UK (OPSS), the CCPC, the CPSC, Health Canada, the ACCC, the Commerce Commission (`ProductSafety.ts`, `OfferingSafety.ts`) |
+| L12 | HMRC, Revenue, the IRS and DOL, the CRA, the ATO and Fair Work, Inland Revenue (`Sources.ts`) |
+| L13 | GOV.UK (DBS), Disclosure Scotland, AccessNI on nidirect, the National Vetting Bureau Act 2012, the ACIC |
+| L14 | ICO, *Children's code*; DPC, *Fundamentals*; the Federal Register, *COPPA Rule*; OAIC, *Children's Online Privacy Code* |
+| L15, L16 | The acts and regulations in Research 27 s6 |
+| L17 | One national page each (`LawSources.ts`, dated in `Sources.ts`) |
+| L18 | HMRC, VAT Notices 714 and 701/10, *Zero rate for e-publications*, *Digital services to private consumers*; Revenue, *Clothing* and *VAT One Stop Shop* |
 
 ## 3. How it is usually done
 

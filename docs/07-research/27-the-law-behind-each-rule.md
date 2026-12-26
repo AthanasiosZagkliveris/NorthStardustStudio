@@ -8,7 +8,7 @@ Related: Research 25 (each figure and its dates: the rows F1 to F21 and L1 to L1
 
 **In the app.** Every rule in `src/framework/engine/legal/` on main at `68a1cb74`: the 20 legal starts of `LegalStarts.ts` (GB1 to GB10, IE2 and IE3, US1 to US10, CA1 and CA2, AU1 and AU2, NZ1 and NZ2), the suggestions of `LegalSuggestions.ts` (VAT and GST, professional registration, product safety, hallmarks, zero rates, product liability, children online, working with children, professional indemnity, public liability, GB13, GB18, GB11, GB17, the right to cancel, digital VAT, the fees, the US state lines), the figures of `LegalFigures.ts` and the lists of Research 25.
 
-**At the source.** Each rule was traced to the body that makes it, read on that body's own page, without assuming that a national law sits above a regional one. The bodies found are of eight kinds (section 2). Section 5 lists the official page of each act that was opened, and the acts still to open.
+**At the source.** Each rule was traced to the body that makes it, read on that body's own page, without assuming that a national law sits above a regional one. The bodies found are of eight kinds (section 2). Section 5 gives the breaks in a working day for every country, US state and province, and section 6 the official page of each act.
 
 ## 2. Who makes a rule
 
@@ -66,7 +66,7 @@ Each table gives the app's rule, then the maker and the law, then where inside t
 | Minimum wage (F7) | GB: the National Minimum Wage Act 1998, UK-wide. IE: the National Minimum Wage Act 2000. US: the FLSA, 29 U.S.C. s.206; s.218(a) keeps every higher state or local minimum. CA: each **province's** act; the Canada Labour Code for federally regulated work. AU: the Fair Work Act 2009 (the annual wage review). NZ: the Minimum Wage Act 1983 | **Sector orders above the floor:** AU modern awards (each award's rates for its industry); IE Employment Regulation Orders (contract cleaning, security, early years) and the Sectoral Employment Order for construction; GB the Agricultural Wages Orders of Scotland and Wales, and Northern Ireland's Agricultural Wages Board; Quebec's collective agreement decrees. US: **city** minimum wages (Denver's is $19.29 in 2026; Seattle sets its own) | National, state and provincial floors held. **Gap G15 (new):** no sector order is named; an Australian staff card uses the national minimum where an award sets its own minimum rates |
 | Least paid leave a year (F13) | GB: the Working Time Regulations 1998 (Great Britain) and the Working Time Regulations (Northern Ireland) 2016. IE: the Organisation of Working Time Act 1997 s.19, writing in the EU Working Time Directive 2003/88/EC. US: no federal or state law sets paid vacation. CA: each **province's** act. AU: the Fair Work Act s.87. NZ: the Holidays Act 2003 s.16; the Employment Leave Act 2026 replaces the Holidays Act from 6 August 2028 | GB: Northern Ireland's own regulations, with the same 5.6 weeks. CA: each province's own weeks | Gap G1: Ontario's for every province |
 | Overtime week and rate (F14) | US: the FLSA, 29 U.S.C. s.207, 40 hours; s.218(a) keeps every state rule that is better for the worker. CA: each **province's** act. AU: **awards** set overtime; the Fair Work Act sets none. GB, IE, NZ: no law sets an overtime rate | US: **California** pays 1.5 times after 8 hours in a day and double after 12; other states set daily overtime too. CA: Ontario after 44 hours a week; British Columbia after 8 hours a day and 40 a week | Gaps G1 and G10; AU awards (G15) |
-| Breaks in a day (F15) | GB: the Working Time Regulations 1998 reg.12 (Great Britain), Northern Ireland's 2016 regulations. IE: the Organisation of Working Time Act s.12. US: **states only**; federal law sets none. CA: each **province's** act. AU: **awards**; the Fair Work Act sets none. NZ: the Employment Relations Act 2000 s.69ZD | Taken from the breaks proposal: 21 US states require a meal break for adults; each of the 13 provinces and territories has its own rule | Gaps G1, G5 and G10, answered by the breaks proposal |
+| Breaks in a day (F15) | GB: the Working Time Regulations 1998 reg.12 (Great Britain), Northern Ireland's 2016 regulations. IE: the Organisation of Working Time Act s.12. US: **states only**; federal law sets none. CA: each **province's** act. AU: **awards**; the Fair Work Act sets none. NZ: the Employment Relations Act 2000 s.69ZD | 21 US states set a break for adults; each of the 13 provinces and territories has its own rule (section 5) | Gaps G1, G5 and G10, answered by the breaks proposal |
 | Pay for a public holiday worked (F16) | CA: each **province's** act. NZ: the Holidays Act 2003 s.50. AU: **awards** set the penalty rate. GB, IE: no premium in law (IE s.21: a paid day off on the day, a paid day off within a month, an extra day of annual leave or an extra day's pay, as the employer chooses) | CA by province; AU by award | Gap G1 (Ontario's for every province); AU award premiums not held (G15) |
 | Public holidays (L10) | GB: the Banking and Financial Dealings Act 1971, with the **Scottish** St Andrew's Day Bank Holiday Act 2007 and Northern Ireland's own days. IE: the Organisation of Working Time Act Sch. 2. US: 5 U.S.C. s.6103, for federal staff only; **states** set their own. CA: each **province's** act. AU: each **state's** Holidays Act. NZ: the Holidays Act s.44, with regional anniversary days | As in the column before | Held by nation, province and state. No gap |
 | Employee or in business (L12) | GB: the tax and employment tests, UK-wide. IE: Revenue's code of practice. US: the IRS common-law test and the DOL's economic reality test, with **state** tests such as California's ABC test (Labor Code s.2775). CA: the CRA's test; Revenu Québec in Quebec. AU: the Fair Work Act s.15AA. NZ: the Employment Relations Act s.6 | US states; Quebec | One national page each. **Gap G16 (new):** the US "i" does not say that some states apply a stricter test |
@@ -132,7 +132,73 @@ Research 26 names G1 to G12. This research adds:
 
 Two points first thought to be gaps hold: Northern Ireland's least employers' liability cover is £5 million, as in Great Britain, and New Zealand's Fair Pay Agreements Act was repealed from 20 December 2023, so no fair pay agreement applies there.
 
-## 5. The laws, on their official legislation sites
+## 5. Breaks in a working day, by country, state and province
+
+Each rule below was read on its government's own page on 26 December 2026. A break is unpaid unless the row says paid. "In a row" means hours worked without a break. The two right-hand columns give the least break for a 6-hour and an 8-hour day.
+
+### 5.1 By country
+
+| Country | Maker and law | Rule for adults | 6:00 Hrs | 8:00 Hrs |
+|---|---|---|---|---|
+| GB | Working Time Regulations 1998 reg.12; Northern Ireland's 2016 regulations | 20 minutes once the day passes 6 hours, not at its start or end; under-18s 30 minutes over 4:30 hours | none | 20 |
+| IE | Organisation of Working Time Act 1997 s.12 | 15 minutes over 4:30 hours; 30 over 6, the 15 counting towards it; a break at the end of the day does not count | 15 | 30 |
+| US | No federal rule. A short break of 5 to 20 minutes that an employer gives is paid; a meal of 30 minutes or more is not (29 C.F.R. 785.18 and 785.19). The state sets any break (section 5.2) | by state | by state | by state |
+| CA | Each province's and territory's act (section 5.3); the Canada Labour Code for federally regulated work | by province | by province | by province |
+| AU | The modern award or agreement; the Fair Work Act sets none | most awards: 30 minutes over 5 hours | as the award says | as the award says |
+| NZ | Employment Relations Act 2000 s.69ZD | 10 minutes paid from 2 hours, 30 unpaid over 4, another 10 paid over 6, a third 10 paid from 10 hours | 10 paid + 30 | 2 × 10 paid + 30 |
+
+### 5.2 The 21 US states that set a break
+
+| State | Law and page | Rule for adults | 6:00 Hrs | 8:00 Hrs |
+|---|---|---|---|---|
+| California | Labor Code s.512; Industrial Welfare Commission orders (DIR) | Meal 30 minutes over 5 hours (waived by agreement up to 6), a second over 10; rest 10 minutes paid per 4 hours or more than 2, none under 3:30 | 10 paid + 30 | 2 × 10 paid + 30 |
+| Colorado | COMPS Order (CDLE, INFO #4) | Meal 30 minutes over 5 hours in a row; rest 10 minutes paid per 4 hours | 10 paid + 30 | 2 × 10 paid + 30 |
+| Connecticut | Gen. Stat. s.31-51ii (CGA research report) | Meal 30 minutes for 7:30 hours in a row, after the first 2 and before the last 2 | none | 30 |
+| Delaware | Code tit.19 s.707 (Division of Industrial Affairs) | Meal 30 minutes for 7:30 hours in a row, after the first 2 and before the last 2 | none | 30 |
+| Illinois | One Day Rest in Seven Act (IDOL) | Meal 20 minutes for 7:30 hours, starting within the first 5; another 20 for 12 hours | none | 20 |
+| Kentucky | KRS 337.355 and 337.365 (Education and Labor Cabinet) | Meal "a reasonable period" between the 3rd and 5th hour, no minutes set; rest 10 minutes paid per 4 hours | 10 paid + meal | 2 × 10 paid + meal |
+| Maine | 26 M.R.S. s.601 (Maine Department of Labor) | 30 minutes, paid or unpaid, after 6 hours | none | 30 |
+| Maryland, retail with 50 or more staff only | Healthy Retail Employee Act (Division of Labor and Industry) | 15 minutes for 4 to 6 hours in a row; 30 over 6; 15 more for each further 4 hours over 8 | 15 | 30 |
+| Massachusetts | M.G.L. c.149 s.100 (Mass.gov) | Meal 30 minutes for more than 6 hours | none | 30 |
+| Minnesota | Minn. Stat. ss.177.253 and 177.254, from 1 January 2026 (DLI) | Rest 15 minutes paid for every 4 hours in a row; meal 30 minutes for 6 hours or more in a row | 15 paid + 30 | 2 × 15 paid + 30 |
+| Nebraska, assembly plants, workshops and mechanical work only | Rev. Stat. s.48-212 | Meal 30 minutes off the premises in each 8-hour shift | none | 30 |
+| Nevada | NRS 608.019; NAC 608.145 (Labor Commissioner) | Meal 30 minutes for 8 hours in a row; rest 10 minutes paid from 3:30 hours, 2 from 7, 3 from 11 | 10 paid | 2 × 10 paid + 30 |
+| New Hampshire | RSA 275:30-a | Meal 30 minutes after 5 hours in a row, unless the employee can eat while working | 30 | 30 |
+| New York | Labor Law s.162 (NYSDOL) | Meal 30 minutes between 11:00 and 14:00 for a day over 6 hours; 20 more between 17:00 and 19:00 for a day from before 11:00 to after 19:00 | none | 30 |
+| North Dakota | Admin. Code 46-02-07 (Department of Labor) | Meal 30 minutes for a shift over 5 hours when 2 or more staff are on duty; the employee may waive it | 30 | 30 |
+| Oregon | OAR 839-020-0050 (BOLI) | Meal 30 minutes for 6 hours or more; rest 10 minutes paid per 4 hours | 2 × 10 paid + 30 | 2 × 10 paid + 30 |
+| Rhode Island | Gen. Laws s.28-3-14 | Meal 20 minutes in a 6-hour shift, 30 in an 8-hour shift; not for an employer with fewer than 3 people on the shift | 20 | 30 |
+| Tennessee | Code s.50-2-103(h) (Department of Labor) | 30 minutes for 6 hours in a row, not in the first hour | 30 | 30 |
+| Vermont | 21 V.S.A. s.304 | "Reasonable opportunities" to eat and use the toilet; no minutes set | reasonable time | reasonable time |
+| Washington | WAC 296-126-092 (L&I) | Meal 30 minutes over 5 hours, starting in the 2nd to 5th hour; rest 10 minutes paid per 4 hours, never more than 3 hours without | 10 paid + 30 | 2 × 10 paid + 30 |
+| West Virginia | Code s.21-3-10a | Meal 20 minutes for 6 hours or more | 20 | 20 |
+
+The other 29 states and DC set no break for adults; a break the employer gives follows the federal rule in section 5.1.
+
+### 5.3 The 13 provinces and territories, and federal work
+
+| Province or territory | Rule | 6:00 or 8:00 Hrs | 10:00 Hrs |
+|---|---|---|---|
+| Alberta | 30 minutes after the first 5 hours, paid or unpaid; two for 10 hours or more | 30 | 2 × 30 |
+| British Columbia | 30 minutes for more than 5 hours in a row | 30 | 30 |
+| Manitoba | 30 minutes after every 5 hours in a row | 30 | 30 |
+| New Brunswick | 30 minutes after each 5 hours in a row (General Regulation 91-191 s.8) | 30 | 30 |
+| Newfoundland and Labrador | 1 hour after each 5 hours in a row, unless a contract sets another (Labour Standards Act s.24) | 1 Hr | 1 Hr |
+| Northwest Territories | 30 minutes after 5 hours in a row | 30 | 30 |
+| Nova Scotia | 30 minutes; never more than 5 hours in a row without one | 30 | 30 |
+| Nunavut | None in the Labour Standards Act | none | none |
+| Ontario | 30 minutes in each 5 hours in a row, or two parts that add up to 30 by agreement (ESA 2000 s.20) | 30 | 30 |
+| Prince Edward Island | 30 minutes every 5 hours in a row; paid if split | 30 | 30 |
+| Quebec | 30 minutes after 5 hours in a row; paid if the worker must stay at the workstation (Act respecting labour standards s.79, CNESST) | 30 | 30 |
+| Saskatchewan | 30 minutes within every 5 hours | 30 | 30 |
+| Yukon | 30 minutes; no more than 5 hours in a row, or 6 on a day over 10 hours | 30 | 30 |
+| Federally regulated work | 30 minutes in each 5 hours in a row, in one piece (Canada Labour Code) | 30 | 30 |
+
+### 5.4 How the app works it out today
+
+`breakRuleOf` in `capability/taskbookPlan.ts` holds one rule per country and lays it in the middle of a staff member's day: GB 20 minutes over 6 hours; IE 15 over 4:30 and 15 more over 6; CA Ontario's 30 over 5 for every province; AU 30 over 5; NZ 10 paid over 2, 30 over 4 and 10 paid over 6; the US none. Gaps: each US state's and province's own rule (G1, G10), the GB under-18 rule (no age is held), and NZ's third rest break from 10 hours. The breaks proposal answers all four and waits for the owner's word.
+
+## 6. The laws, on their official legislation sites
 
 Each act, section or page below was opened on its government's own site on 26 December 2026.
 
@@ -205,10 +271,20 @@ Each act, section or page below was opened on its government's own site on 26 De
 | NZ | Minimum Wage Act 1983; KiwiSaver Act 2006; Fair Trading Act 1986; Children's Act 2014 | https://legislation.govt.nz/act/public/1983/115/en/latest/ ; https://www.legislation.govt.nz/act/public/2006/40/en/2018-04-01/ ; https://www.legislation.govt.nz/act/public/1986/121/en/latest/ ; https://www.legislation.govt.nz/act/public/2014/0040/latest/whole.html |
 | NZ | ACC restricts suing for personal injury | https://mbie.govt.nz/cross-government-functions/regulatory-stewardship/regulatory-systems/accident-compensation-regulatory-system |
 | EU | General Product Safety Regulation 2023/988 | https://eur-lex.europa.eu/eli/reg/2023/988/2026-05-29/eng |
+| GB | Corporation Tax Act 2009 | https://www.legislation.gov.uk/ukpga/2009/4/contents |
+| GB | Hallmarking Act 1973 | https://www.legislation.gov.uk/ukpga/1973/43/enacted |
+| GB | Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regs.28 and 30 (14 days) | https://www.legislation.gov.uk/uksi/2013/3134/regulation/30/made?view=plain |
+| GB | Toys (Safety) Regulations 2011 (importer details from the EEA until 31 December 2027) | https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain |
+| AU | Privacy Act 1988 | https://www.legislation.gov.au/C2004A03712/latest/details |
+| CA | Canada Consumer Product Safety Act | https://laws-lois.justice.gc.ca/eng/acts/c-1.68/page-1.html |
+| US | 26 U.S.C. s.3111 (employer FICA); s.3301 (FUTA) | https://www.law.cornell.edu/uscode/text/26/3111 ; https://www.law.cornell.edu/uscode/text/26/3301 |
+| US | 29 U.S.C. s.206 (minimum wage); s.207 (overtime) | https://www.law.cornell.edu/uscode/text/29/206 ; https://www.law.cornell.edu/uscode/text/29/207 |
+| EU | VAT Directive 2006/112/EC | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32006L0112 |
+| EU | General Data Protection Regulation 2016/679 | https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng |
+| EU | Consumer Rights Directive 2011/83/EU | https://eur-lex.europa.eu/eli/dir/2011/83/oj |
+| EU | Working Time Directive 2003/88/EC | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32003L0088 |
 
-**Not yet opened on their own page.** The Corporation Tax Act 2009, the Hallmarking Act 1973 (GB), the Privacy Act 1988 (AU, read through the OAIC's own page instead), the Canada Consumer Product Safety Act, 26 U.S.C. ss.3111 and 3301 and 29 U.S.C. ss.206 and 207 (read through the IRS's and the Department of Labor's own pages, which the app cites), and the EU's VAT Directive 2006/112/EC, GDPR 2016/679, Consumer Rights Directive 2011/83/EU and Working Time Directive 2003/88/EC (read through each country's own law that writes them in).
-
-## 6. Sources
+## 7. Sources
 
 All opened on 26 December 2026.
 
@@ -230,4 +306,44 @@ All opened on 26 December 2026.
 - Welsh Government (2026) *Agricultural minimum wage changes from 1 April 2026*. Available at: https://www.gov.wales/agricultural-wages-minimum-rates-pay (Accessed: 26 December 2026).
 - Workplace Relations Commission (n.d.) *Sectoral Employment Orders*. Available at: https://workplacerelations.ie/en/what_you_should_know/hours-and-wages/sectoral%20employment%20orders/ (Accessed: 26 December 2026).
 
-Each US state's breaks and daily overtime are read on that state's own labour office page, as the breaks proposal sets out.
+- California Department of Industrial Relations (n.d.) *Meal periods*. Available at: https://www.dir.ca.gov/dlse/faq_mealperiods.htm (Accessed: 26 December 2026).
+- California Department of Industrial Relations (n.d.) *Rest periods*. Available at: https://www.dir.ca.gov/dlse/faq_RestPeriods.htm (Accessed: 26 December 2026).
+- CNESST (n.d.) *Time worked, breaks and 3-hour indemnity*. Available at: https://www.cnesst.gouv.qc.ca/en/working-conditions/work-schedule-and-termination-employment/work-schedule/presence-work-breaks-and-weekly-rest-period (Accessed: 26 December 2026).
+- Colorado Department of Labor and Employment (2025) *INFO #4: Meal and rest periods*. Available at: https://cdle.colorado.gov/sites/cdle/files/info_%234_meal_and_rest_periods_09.15.25.pdf (Accessed: 26 December 2026).
+- Connecticut General Assembly, Office of Legislative Research (1998) *Part-time employment; lunch breaks*. Available at: https://www.cga.ct.gov/PS98/rpt/olr/htm/98-R-1197.htm (Accessed: 26 December 2026).
+- Delaware Division of Industrial Affairs (n.d.) *Are meal breaks required in Delaware?*. Available at: https://industrialaffairs.delaware.gov/en-us/knowledgebase-employee/are-meal-breaks-required-in-delaware (Accessed: 26 December 2026).
+- Employment New Zealand (n.d.) *Rest and breaks*. Available at: https://employment.govt.nz/pay-and-hours/hours-and-breaks/rest-and-breaks (Accessed: 26 December 2026).
+- Fair Work Ombudsman (n.d.) *Breaks*. Available at: https://www.fairwork.gov.au/employment-conditions/hours-of-work-breaks-and-rosters/breaks (Accessed: 26 December 2026).
+- Government of Alberta (n.d.) *Hours of work and rest*. Available at: https://www.alberta.ca/hours-work-rest (Accessed: 26 December 2026).
+- Government of British Columbia (n.d.) *Hours of work*. Available at: https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/hours (Accessed: 26 December 2026).
+- Government of Canada (n.d.) *Breaks and rest period: federally regulated workplaces*. Available at: https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/work-hours/breaks-rest-period.html (Accessed: 26 December 2026).
+- Government of Manitoba (n.d.) *Hours of work and breaks*. Available at: https://gov.mb.ca/labour/standards/print,doc,hours-and-breaks,factsheet.html (Accessed: 26 December 2026).
+- Government of Nova Scotia (n.d.) *Breaks, period of rest*. Available at: https://novascotia.ca/lwd/employmentrights/hours.asp (Accessed: 26 December 2026).
+- Government of Nunavut (n.d.) *Labour Standards Act*. Available at: https://gov.nu.ca/sites/default/files/labour_standards_act.pdf (Accessed: 26 December 2026).
+- Government of Ontario (n.d.) *Your guide to the Employment Standards Act: hours of work*. Available at: https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work (Accessed: 26 December 2026).
+- Government of Prince Edward Island (n.d.) *Breaks: meal and rest periods*. Available at: https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/breaks-meal-and-rest-periods (Accessed: 26 December 2026).
+- Government of Saskatchewan (n.d.) *Work schedules and breaks*. Available at: https://www.saskatchewan.ca/business/employment-standards/work-schedules-modified-work-arrangements-and-permits/work-schedules-and-breaks (Accessed: 26 December 2026).
+- Government of the Northwest Territories (n.d.) *Employment standards fact sheet*. Available at: https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet (Accessed: 26 December 2026).
+- Government of Yukon (n.d.) *Employment standards: general fact sheet*. Available at: https://yukon.ca/sites/yukon.ca/files/cs/cs-general-fact-sheet-employment-standards.pdf (Accessed: 26 December 2026).
+- GOV.UK (n.d.) *Rest breaks at work*. Available at: https://www.gov.uk/rest-breaks-work/exceptions (Accessed: 26 December 2026).
+- House of Assembly Newfoundland and Labrador (n.d.) *Labour Standards Act*. Available at: https://assembly.nl.ca/Legislation/sr/statutes/l02.htm (Accessed: 26 December 2026).
+- Illinois Department of Labor (n.d.) *One Day Rest in Seven Act: FAQ*. Available at: https://labor.illinois.gov/faqs/odrisa-faq.html (Accessed: 26 December 2026).
+- Kentucky Education and Labor Cabinet (n.d.) *Wages and hours*. Available at: https://elc.ky.gov/workplace-standards/Pages/Wages-and-Hours.aspx (Accessed: 26 December 2026).
+- Kentucky General Assembly (n.d.) *KRS 337.365 Rest periods for employees*. Available at: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49845 (Accessed: 26 December 2026).
+- Maine Department of Labor (n.d.) *Frequently asked questions*. Available at: https://www.maine.gov/labor/labor_laws/faq/index.shtml (Accessed: 26 December 2026).
+- Maryland Division of Labor and Industry (n.d.) *Shift breaks: the Healthy Retail Employee Act FAQs*. Available at: https://www.dllr.state.md.us/labor/wages/essretailfaqs.shtml (Accessed: 26 December 2026).
+- Mass.gov (n.d.) *Breaks and time off*. Available at: https://www.mass.gov/guides/breaks-and-time-off (Accessed: 26 December 2026).
+- Minnesota Department of Labor and Industry (2025) *New minimum-wage rates, changes to meal and rest break laws take effect Jan. 1, 2026*. Available at: https://www.dli.mn.gov/news/new-minimum-wage-rates-changes-meal-and-rest-break-laws-take-effect-jan-1-2026 (Accessed: 26 December 2026).
+- Nebraska Legislature (n.d.) *Revised Statute 48-212*. Available at: https://nebraskalegislature.gov/laws/statutes.php?statute=48-212 (Accessed: 26 December 2026).
+- Nevada Office of the Labor Commissioner (2023) *Meals and rest periods*. Available at: https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/Meals%20and%20Rest%20Periods%2011.2023.pdf (Accessed: 26 December 2026).
+- New Hampshire General Court (n.d.) *RSA 275:30-a*. Available at: https://gc.nh.gov/rsa/html/XXIII/275/275-mrg.htm (Accessed: 26 December 2026).
+- New York State Department of Labor (n.d.) *Guidelines for meal periods*. Available at: https://dol.ny.gov/ls443-guidelines-meal-periods (Accessed: 26 December 2026).
+- North Dakota Department of Labor and Human Rights (n.d.) *Wage and hour FAQ*. Available at: https://www.nd.gov/labor/wage-and-hour-faq (Accessed: 26 December 2026).
+- Oregon Bureau of Labor and Industries (n.d.) *Meals and breaks*. Available at: https://www.oregon.gov/boli/workers/Pages/meals-and-breaks.aspx (Accessed: 26 December 2026).
+- Rhode Island General Assembly (n.d.) *Gen. Laws s.28-3-14*. Available at: https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-14.htm (Accessed: 26 December 2026).
+- Tennessee Department of Labor and Workforce Development (n.d.) *Wages and breaks*. Available at: https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/wages-breaks.html (Accessed: 26 December 2026).
+- U.S. Department of Labor (n.d.) *Breaks and meal periods*. Available at: https://www.dol.gov/node/21820 (Accessed: 26 December 2026).
+- Vermont General Assembly (n.d.) *21 V.S.A. s.304*. Available at: https://legislature.vermont.gov/statutes/section/21/005/00304 (Accessed: 26 December 2026).
+- Washington State Department of Labor & Industries (n.d.) *Rest breaks, meal periods and schedules*. Available at: https://lni.wa.gov/workers-rights/workplace-policies/rest-breaks-meal-periods-and-schedules (Accessed: 26 December 2026).
+- West Virginia Legislature (n.d.) *Code s.21-3-10a*. Available at: https://code.wvlegislature.gov/pdf/21-3-10A/ (Accessed: 26 December 2026).
+- WorkSafeNB (n.d.) *Food and rest period: effect of short break*. Available at: https://www.worksafenb.ca/policy-and-legal/legal/interpretations/food-rest-period-effect-of-short-break (Accessed: 26 December 2026).
