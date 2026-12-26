@@ -345,14 +345,31 @@ function lay(at: number, duration: number, taken: readonly Span[]): Span[] {
  * closing follow the slot's choice. Changes made in later sections replace the work of their days; a change whose basis no longer matches shows "changed since".
  */
 export function planPerson(input: PersonPlanInput, from: string, to: string): PlanBlock[] {
+    // (Work moved to an EARLIER date: the days are planned in order, so the day it leaves is planned first (past `to` when it lies after it), and a second
+    // pass lands the moved work on its date.)
+    const sources = input.changes.filter(change => change.personId === input.personId && change.date && change.moveTo && change.moveTo < change.date && change.moveTo >= from && change.moveTo <= to);
+    const end = sources.reduce((last, change) => change.date! > last ? change.date! : last, to);
+    const first = planDays(input, from, end, new Map());
+    const plan = first.missed.size ? planDays(input, from, end, first.missed).out : first.out;
+    return plan.filter(block => block.date <= to);
+}
+
+/** The days of one person's plan in order (planPerson); `early` holds work moved to a date before the day it left, and `missed` gathers it for the next pass. */
+function planDays(input: PersonPlanInput, from: string, to: string, early: ReadonlyMap<string, readonly PlanBlock[]>): { out: PlanBlock[]; missed: Map<string, PlanBlock[]> } {
     const { activities, changes, context, away, partner, personId } = input;
     const ordered = TASKBOOK_SECTIONS.flatMap(section => activities
         .filter(activity => sectionOf(activity) === section.id && activity.performerIds.includes(personId))
         .map(activity => ({ activity, section: section.id, slots: slotsOf(activity, personId, context, away), arranged: !!activity.placements?.[personId]?.slots || hasLegacyPlacing(activity, personId) })));
     const mine = changes.filter(change => change.personId === personId);
-    const spill = new Map<string, PlanBlock[]>();
+    const spill = new Map<string, PlanBlock[]>([...early].map(([day, blocks]) => [day, [...blocks]]));
+    const missed = new Map<string, PlanBlock[]>();
     const out: PlanBlock[] = [];
     for (let date = from, guard = 0; date <= to && guard < 4000; date = addDays(date, 1), guard++) {
+        // (Work moved on to a later date waits for it; to a date already planned, it is kept for the second pass; before `from`, it is outside the plan.)
+        const moveTo = (day: string, block: PlanBlock) => {
+            const into = day > date ? spill : day >= from && !early.has(day) ? missed : undefined;
+            if (into) (into.get(day) ?? into.set(day, []).get(day)!).push(block);
+        };
         const closed = !workingDay(date, context);
         const holiday = closedDay(date, context);
         const onLeave = away.has(date);
@@ -384,7 +401,7 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
                 ...(hours > before + 0.005 ? { added: hours - before } : {})
             };
             if (change.moveTo && change.moveTo !== date) {
-                (spill.get(change.moveTo) ?? spill.set(change.moveTo, []).get(change.moveTo)!).push({ ...block, date: change.moveTo });
+                moveTo(change.moveTo, { ...block, date: change.moveTo });
                 out.push({ ...block, hours: 0, removed: true, start: "", end: "" });
                 continue;
             }
@@ -452,7 +469,7 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
                     const over = (duration - kept.reduce((sum, piece) => sum + piece.to - piece.from, 0)) / 60;
                     pieces = kept;
                     if (choice === "move" && slot?.moveTo && over > 0.005) {
-                        (spill.get(slot.moveTo) ?? spill.set(slot.moveTo, []).get(slot.moveTo)!).push({ ...block, date: slot.moveTo, hours: over, start: "", slotId: block.slotId + ":moved" });
+                        moveTo(slot.moveTo, { ...block, date: slot.moveTo, hours: over, start: "", slotId: block.slotId + ":moved" });
                     } else if (over > 0.005) {
                         out.push({ ...stripUntimed(block), hours: 0, start: "", end: "", notPlaced: over });
                     }
@@ -474,7 +491,7 @@ export function planPerson(input: PersonPlanInput, from: string, to: string): Pl
             }
         }
     }
-    return out;
+    return { out, missed };
 }
 
 function stripUntimed(block: PlanBlock & { untimed?: boolean }): PlanBlock {
