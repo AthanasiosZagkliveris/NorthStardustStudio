@@ -8,7 +8,7 @@ Related: Research 25 (each figure and its dates: the rows F1 to F21 and L1 to L1
 
 **In the app.** Every rule in `src/framework/engine/legal/` on main at `68a1cb74`: the 20 legal starts of `LegalStarts.ts` (GB1 to GB10, IE2 and IE3, US1 to US10, CA1 and CA2, AU1 and AU2, NZ1 and NZ2), the suggestions of `LegalSuggestions.ts` (VAT and GST, professional registration, product safety, hallmarks, zero rates, product liability, children online, working with children, professional indemnity, public liability, GB13, GB18, GB11, GB17, the right to cancel, digital VAT, the fees, the US state lines), the figures of `LegalFigures.ts` and the lists of Research 25.
 
-**At the source.** Each rule was traced to the body that makes it, read on that body's own page, without assuming that a national law sits above a regional one. The bodies found are of eight kinds (section 2). Pages that were not opened again in this research are named as "to check at build".
+**At the source.** Each rule was traced to the body that makes it, read on that body's own page, without assuming that a national law sits above a regional one. The bodies found are of eight kinds (section 2). Section 5 lists the official page of each act that was opened, and the acts still to open.
 
 ## 2. Who makes a rule
 
@@ -75,7 +75,7 @@ Each table gives the app's rule, then the maker and the law, then where inside t
 
 | Rule | Maker and law | Where another body makes it | App today and gap |
 |---|---|---|---|
-| Employers' liability insurance (GB11, F17) | **Great Britain**: the Employers' Liability (Compulsory Insurance) Act 1969. **Northern Ireland**: the Employers' Liability (Defence and Insurance) Act (Northern Ireland) 1972 and the 1999 regulations | Northern Ireland's own law, with the same £5 million least cover (HSENI) | Held for the UK; the figure holds in Northern Ireland. Gap G5 is only the law's name in the "i" |
+| Employers' liability insurance (GB11, F17) | **Great Britain**: the Employers' Liability (Compulsory Insurance) Act 1969. **Northern Ireland**: the Employer's Liability (Defective Equipment and Compulsory Insurance) (Northern Ireland) Order 1972 and the Employer's Liability (Compulsory Insurance) Regulations (Northern Ireland) 1999 | Northern Ireland's own law, with the same £5 million least cover (HSENI) | Held for the UK; the figure holds in Northern Ireland. Gap G5 is only the law's name in the "i" |
 | Workers' compensation | US: each **state's** law. CA: each **province's** board. AU: each **state's** scheme. NZ: ACC, national. IE: none compulsory | As in the column before | Not held as a suggestion. Part of G8 |
 | Safety at work | GB: the Health and Safety at Work etc. Act 1974 (Great Britain); the 1978 Order in Northern Ireland. AU: the **model** WHS laws passed by each state; Victoria's own act. Others: national acts | As in the column before | Not held as a rule. No gap for the app's rules |
 
@@ -132,7 +132,46 @@ Research 26 names G1 to G12. This research adds:
 
 Two points first thought to be gaps hold: Northern Ireland's least employers' liability cover is £5 million, as in Great Britain, and New Zealand's Fair Pay Agreements Act was repealed from 20 December 2023, so no fair pay agreement applies there.
 
-## 5. Sources
+## 5. The laws, on their official legislation sites
+
+Each act or section below was opened on its government's legislation site on 26 December 2026.
+
+| Country | Law | Official page |
+|---|---|---|
+| GB | Value Added Tax Act 1994 | https://www.legislation.gov.uk/ukpga/1994/23/contents |
+| GB | Company, Limited Liability Partnership and Business (Names and Trading Disclosures) Regulations 2015 | https://www.legislation.gov.uk/uksi/2015/17/made |
+| GB | Working Time Regulations 1998, reg.12 | https://www.legislation.gov.uk/uksi/1998/1833/regulation/12 |
+| GB (NI) | Working Time Regulations (Northern Ireland) 2016 | https://www.legislation.gov.uk/nisr/2016/49/body |
+| GB (NI) | Employer's Liability (Defective Equipment and Compulsory Insurance) (Northern Ireland) Order 1972 | https://www.legislation.gov.uk/nisi/1972/963 |
+| GB (NI) | Employer's Liability (Compulsory Insurance) Regulations (Northern Ireland) 1999 | https://www.legislation.gov.uk/nisr/1999/448/contents/made |
+| GB (NI) | Agricultural Wages (Regulation) (Northern Ireland) Order 1977, and the Board's orders | https://www.legislation.gov.uk/nisi/1977/2151/article/4 ; https://www.daera-ni.gov.uk/articles/awb-agricultural-rates-pay-orders-and-reports |
+| GB | Data Protection (Charges and Information) Regulations 2018 | https://www.legislation.gov.uk/uksi/2018/480/pdfs/uksi_20180480_en.pdf |
+| GB (Scotland) | Disclosure (Scotland) Act 2020 | https://www.legislation.gov.uk/asp/2020/13/introduction/enacted |
+| GB | Copyright, Designs and Patents Act 1988 | https://www.legislation.gov.uk/ukpga/1988/48 |
+| IE | Companies Act 2014, s.343 | https://revisedacts.lawreform.ie/eli/2014/act/38/section/343/revised/en/html |
+| IE | S.I. No. 110/2019 (beneficial ownership) | https://www.irishstatutebook.ie/eli/2019/si/110/ |
+| IE | Organisation of Working Time Act 1997, ss.12, 19 and 21 | https://revisedacts.lawreform.ie/eli/1997/act/20/section/12/revised/en/html ; https://revisedacts.lawreform.ie/eli/1997/act/20/section/19/revised/en/html ; https://revisedacts.lawreform.ie/eli/1997/act/20/section/21/revised/en/html |
+| IE | Hallmarking Act 1981 | https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/html |
+| IE | Liability for Defective Products Act 1991 | https://www.irishstatutebook.ie/eli/1991/act/28/enacted/en/print.html |
+| IE | National Vetting Bureau (Children and Vulnerable Persons) Act 2012 | https://www.irishstatutebook.ie/eli/2012/act/47/enacted/en/html |
+| IE | Fire Services Act 1981 | https://www.irishstatutebook.ie/eli/1981/act/30/enacted/en/print |
+| US | 29 U.S.C. s.218 (state laws that do more) | https://www.law.cornell.edu/uscode/text/29/218 |
+| US (New York) | Publication of a new LLC (LLC Law s.206) | https://dos.ny.gov/certificate-publication-domestic-limited-liability-company-0 |
+| US (California) | The ABC test, Labor Code ss.2775 to 2787 | https://www.dir.ca.gov/dlse/faq_independentcontractor.htm |
+| US (California) | Proposition 65: warnings by a business with 10 or more employees | https://www.p65warnings.ca.gov/business-resources/frequently-asked-questions-businesses |
+| CA | Canada Business Corporations Act, s.263 | https://laws-lois.justice.gc.ca/eng/acts/C-44/section-263.html |
+| CA | Excise Tax Act, s.148 (small supplier) | https://laws-lois.justice.gc.ca/eng/acts/E-15/section-148.html |
+| CA (Quebec) | Act respecting collective agreement decrees (CQLR c. D-2) | https://www.legisquebec.gouv.qc.ca/en/document/cs/d-2 |
+| AU | Fair Work Act 2009 (ss.15AA and 87) | https://www.legislation.gov.au/C2009A00028/latest/text |
+| AU | A New Tax System (Goods and Services Tax) Act 1999 | https://www.legislation.gov.au/C2004A00446/2024-12-11/text |
+| NZ | Employment Relations Act 2000, s.69ZD | https://www.legislation.govt.nz/act/public/2000/0024/latest/DLM1940671.html |
+| NZ | Companies Act 1993, s.214 | https://www.legislation.govt.nz/act/public/1993/0105/latest/DLM321131.html |
+| NZ | Shop Trading Hours Act 1990 | https://www.legislation.govt.nz/act/public/1990/57/en/latest/ |
+| NZ | Building Act 2004 | https://www.legislation.govt.nz/act/public/2004/72/en/latest/ |
+
+**Still to open, each on its legislation site, before a change rests on it.** The rest of the laws named in section 3 were not opened in this research. Some are already cited by the app in `Sources.ts` (the consumer cancellation rules, the employment status tests, the employer contributions) or by Research 26 section 7. The others are: the Finance Act 1998 Sch. 18, the Corporation Tax Act 2009, the PAYE Regulations 2003, the Social Security Contributions and Benefits Act 1992, the National Minimum Wage Act 1998, the Banking and Financial Dealings Act 1971, the St Andrew's Day Bank Holiday (Scotland) Act 2007, the Employers' Liability (Compulsory Insurance) Act 1969, the Health and Safety at Work etc. Act 1974, the Hallmarking Act 1973, the Consumer Protection Act 1987, the General Product Safety Regulations 2005, the Data Protection Act 2018 s.123, the Safeguarding Vulnerable Groups Act 2006, the Sunday Trading Act 1994, the Regulatory Reform (Fire Safety) Order 2005 and the Fire (Scotland) Act 2005 (GB); the VAT Consolidation Act 2010, the National Minimum Wage Act 2000, the Consumer Rights Act 2022 and the Social Welfare Consolidation Act 2005 (IE); 26 U.S.C. ss.3111, 3301 and 6109, 29 U.S.C. ss.206 and 207, 5 U.S.C. s.6103, 15 U.S.C. s.6501 and the Consumer Product Safety Act (US); the Canada Consumer Product Safety Act and the Criminal Records Act (CA); the Corporations Act 2001, the Superannuation Guarantee (Administration) Act 1992 and the Privacy Act 1988 (AU); the Minimum Wage Act 1983, the Holidays Act 2003, the KiwiSaver Act 2006, the Goods and Services Tax Act 1985 s.51, the Fair Trading Act 1986 and the Children's Act 2014 (NZ); and the EU's VAT Directive 2006/112/EC, GDPR 2016/679, Consumer Rights Directive 2011/83/EU, General Product Safety Regulation 2023/988 and Working Time Directive 2003/88/EC.
+
+## 6. Sources
 
 All opened on 26 December 2026.
 
@@ -154,4 +193,4 @@ All opened on 26 December 2026.
 - Welsh Government (2026) *Agricultural minimum wage changes from 1 April 2026*. Available at: https://www.gov.wales/agricultural-wages-minimum-rates-pay (Accessed: 26 December 2026).
 - Workplace Relations Commission (n.d.) *Sectoral Employment Orders*. Available at: https://workplacerelations.ie/en/what_you_should_know/hours-and-wages/sectoral%20employment%20orders/ (Accessed: 26 December 2026).
 
-The acts named in section 3 without a page here are cited by the app in `Sources.ts`, or by Research 26 section 7, on their government's own legislation site. To check at build: Northern Ireland's Agricultural Wages Board order, Quebec's collective agreement decrees (CQLR c. D-2), and each US state's breaks and daily overtime on its own labour office page (as the breaks proposal sets out).
+Each US state's breaks and daily overtime are read on that state's own labour office page, as the breaks proposal sets out.
