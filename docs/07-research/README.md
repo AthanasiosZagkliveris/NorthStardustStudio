@@ -1,4 +1,4 @@
-# The research and the sources (Research 1 to 25)
+# The research and the sources (Research 1 to 26)
 
 Status: **index**, written 2026-12-26. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
@@ -33,3 +33,4 @@ The standard for these documents is [the standard of the documents](../standard.
 | [23-competitors.md](23-competitors.md) | research | The competitors in one document: who they are, what they charge and how popular they are, what they offer (needs, AI, working with others, languages, currencies), how they look and welcome a new person, their terms, how they promote themselves, what users praise and complain about, how large they are, and TILES compared. | 2026-12-11 |
 | [24-receiving-funding.md](24-receiving-funding.md) | research | Receiving funding: what the documents already say about funding and who owns it, how start-up funding reaches the founder in the six countries (one payment, regular payments, uneven instalments, milestones, once a year, after the spending), the Funding tile's every field and option compared, the gaps, and Periodic laid out as the Payment Plan's Instalments. | 2026-12-11 |
 | [25-figures-the-law-sets.md](25-figures-the-law-sets.md) | research | Figures the law sets: every figure, list and edition in TILES that a law, a regulator or a standard sets (thresholds, fees, minimum wage, activity codes, legal forms, registrations), where each lives, when it was checked and next changes; how a register of rules in force is usually kept; the register proposed, its nightly review check, and the Review section's improvements. | 2026-12-16 |
+| [26-how-each-countrys-law-is-divided.md](26-how-each-countrys-law-is-divided.md) | research | How each country's law is divided: the levels of government in the six countries, and for each area the app covers (forming a business, tax on profit and sales, employer costs, pay and working time, safety and insurance, consumer law, product safety, data protection, licences and local rules) which level sets it, where it differs inside the country, which place the app reads, and where it reads one place for the whole country. | 2026-12-26 |

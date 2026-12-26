@@ -42,6 +42,7 @@ Status: **index**, written 2026-12-26, written by `npm run docs:index` (the subj
 - **Components, shared**: [Design 4](08-design/04-shared-components.md)
 - **Cost model**: [Foundation 1 Part D](04-foundation/01-current-design.md)
 - **Countries of the first version**: [Questions 4 section 3](05-questions/04-specs-and-limitations.md)
+- **Country law levels (nation, state, province, council) by area**: [Research 26](07-research/26-how-each-countrys-law-is-divided.md); [Research 25 (the figures)](07-research/25-figures-the-law-sets.md)
 - **Currencies (one currency, from the country)**: [Research 15](07-research/15-currencies.md); [specifications, Business System](03-specifications/03-business-system/README.md)
 - **Customer Engagement**: [Questions 17 (built in part)](05-questions/17-customer-engagement.md); [specifications, page 1 (Engagement)](03-specifications/03-business-system/02-channels.md); [Questions 17 section 6 (was Questions 2, 7)](05-questions/17-customer-engagement.md)
 ## D
