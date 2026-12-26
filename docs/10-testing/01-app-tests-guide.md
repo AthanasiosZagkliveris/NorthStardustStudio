@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,991 tests in 295 files.**
+**2,992 tests in 295 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,341 | 119 |
+| [Business rules](#business-rules-every-test) | 1,342 | 119 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-119 files, 1,341 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+119 files, 1,342 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -2991,7 +2991,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps every row, different items in different amounts, a row being typed too
   - has no rows where nothing was typed
 
-### src/framework/engine/capability/ (9 files, 58 tests)
+### src/framework/engine/capability/ (9 files, 59 tests)
 
 #### activityHours.test.ts (5)
 
@@ -3065,9 +3065,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
 
-#### taskbookPlan.test.ts (10)
+#### taskbookPlan.test.ts (11)
 
-- **the organisation planner** (10)
+- **the organisation planner** (11)
   - stands Daily work on every open day untimed, and keeps Weekly work waiting until arranged
   - reads a placing saved before the slots as slots, timed
   - splits a row's Hrs into its Times, spread over the day from its Start
@@ -3075,6 +3075,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follows the row's choice at closing time
   - removes the work of a holiday and of leave, moves nothing, and flags due work
   - lets a later section change earlier work, never the other way round, and says when the work above changed since
+  - moves a change's work to its new date, earlier or later, also when the day it leaves lies past the plan's last day
   - gives staff the country's breaks inside the working day
   - puts the Hrs taken off a row in a row directly below
   - places a Production card's Unit in its own lane with the section's Hrs, any time of day, and flags a run another card pushes (P4, 2026-12-20)
