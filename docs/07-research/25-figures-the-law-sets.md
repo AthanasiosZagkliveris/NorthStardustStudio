@@ -69,7 +69,7 @@ Each row is a figure, list or rule that a law, a regulator or a standard sets. *
 
 ### 2.3 The sources and their dates
 
-`Sources.ts` holds 169 references, each with a `checked` date. Three kinds of row carry dates of their own:
+`Sources.ts` holds 158 references, each with a `checked` date (every part that uses them: section 2.5). Three kinds of row carry dates of their own:
 
 - **In the register, with a checked date and a review rhythm**: F1, F2, F7, F10 to F14 and L1 to L5 (`LegalFigures.ts`), and the holiday lists L10 (`PublicHolidays.ts`). The nightly check lists every one whose review has passed (section 5.4).
 - **With a checked date of their own form**: F3 (`US_STATES_CHECKED`), F6 (in each note).
@@ -112,6 +112,31 @@ Every row rests on the government's or regulator's own page. The pages of the fi
 | L15, L16 | The acts and regulations in Research 27 s6 |
 | L17 | One national page each (`LawSources.ts`, dated in `Sources.ts`) |
 | L18 | HMRC, VAT Notices 714 and 701/10, *Zero rate for e-publications*, *Digital services to private consumers*; Revenue, *Clothing* and *VAT One Stop Shop* |
+
+### 2.5 Every part of the app that rests on an outside source
+
+Every outside page the app cites, by the part that uses it, read on 2026-12-26 on main. `Sources.ts` holds 158 references, each with a checked date; four files cite their pages directly. Each host passes the source rule (`isAcceptedHost`, tested in `Sources.test.ts`). **Watched by** says what tells the team that a page may have changed: the register's nightly check (section 5.4), the holiday review each 1 November, or nothing yet (the refresh proposal, R1 to R7, covers these).
+
+| Part of the app | Where it lives | Pages | Kind | Oldest check | Watched by |
+|---|---|---|---|---|---|
+| Figures the law sets (F1, F2, F7, F10 to F14) and the activity code editions (L1 to L5) | `legal/LegalFigures.ts` | 55 | law, regulator, statistics office | 2026-10-23 | nightly check |
+| US state fees, yearly taxes and sales tax (F3) | `legal/UsStates.ts` | 193 | state secretaries of state and revenue departments | 2026-11-19 | nothing yet |
+| Public holidays (L10) | `legal/PublicHolidays.ts` | 21 | government holiday pages | 2026-12-16 | review each 1 November |
+| Legal starts (L7, F5) | `legal/LegalStarts.ts` | 8 | registrars, tax offices | 2026-11-19 | nothing yet |
+| Legal suggestions (F4, F17 to F20, L13, L14, L18) | `legal/LegalSuggestions.ts` | 25 | legislation, regulators | 2026-12-26 | nothing yet |
+| Product safety (L11) | `legal/ProductSafety.ts` | 23 | product safety regulators | 2026-12-26 | nothing yet |
+| The law behind an "i" (L17) | `legal/LawSources.ts` | 12 | tax offices | 2026-12-15 | nothing yet |
+| Employee or in business (L12) | `capability/partnerGroups.ts` | 6 | tax and employment offices | 2026-12-16 | nothing yet |
+| Funding you can apply for | `financial/fundingSchemes.ts` | 7 | government schemes, the British Business Bank's Start Up Loans, Futurpreneur | 2026-12-15 | nothing yet |
+| Useful lives of assets (F8) | `UsefulLifeReferences.ts` | 1 | a state agency's schedule | 2026-12-26 | nothing yet |
+| Intangible assets' lives (Global Settings) | `pages/GlobalSettings.tsx` | 5 | IFRS, ACCA, the IRS, the SEC | 2026-10-12 | nothing yet |
+| Glossary and the "i" of the Financials | `data/glossary.ts`, the Financials editors | 23 + 20 | textbooks (OpenStax), universities, the SBA, the Federal Reserve | 2026-10-12 | not needed: definitions, not law |
+| Demand, conversion and repeat-customer benchmarks (F9) | `DemandCapacity.ts`, `BusinessEngagementModel.ts` and six more (`useEngagementDemand.tsx`, `numberInput.ts`, `channelActivities.ts`, `JourneySuggestions.ts`, `BusinessCapabilityModel.ts`, `offeringShares.ts`) | 14 | universities, the US Trade Administration | 2026-12-15 | not needed: statistics, not law |
+| Question choices (Profiles, Competitors, Segments, Strategy, Mission, Ambassador, Positioning) | `choices/*.ts`, `legal/shared.tsx`, `foundation/useFoundationSubsections.tsx` | 23 | universities and business schools | 2026-10-25 | not needed: methods, not law |
+| Colour contrast in Brand Style | `BrandStyleEditor.tsx` | 1 | W3C (WCAG) | 2026-12-26 | not needed: a fixed standard |
+| Channel fees (F6) | `channels/ChannelFeeData.ts`, in each note | 93 providers | each provider's own fee page | 2026-11-15 | nothing yet |
+
+Two references are cited only in these documents (`weeksToMonths` in Research 1, `marketingManagement` in Interface 9). Ten that no part used were removed on 2026-12-26: the door-to-door and cooling-off pages of five countries (`LegalSuggestions.ts` cites the consumer law directly), two queueing references, the SBA's first-employee and personal-statement pages.
 
 ## 3. How it is usually done
 
