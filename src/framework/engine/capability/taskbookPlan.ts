@@ -1,5 +1,7 @@
 import { asObject, asText } from "../answers/Readers.ts";
 import { WEEKDAYS, type WeekdayId } from "./openingHours.ts";
+import { leastBreak, type BreakRule } from "../legal/BreakRules.ts";
+import { breakOn, type StaffBreakValue, type TaskbookBreaksValue } from "./taskbookBreaks.ts";
 import { addDays, asSlots, clock, closedDay, dayHours, daysIn, iso, keyDayIn, minutes, oneOffDates, weekdayOf, weekdayOpen, workingDay, type ActivityPlacementValue, type AtClosing, type PlacementSlot, type PlacingContext } from "./activityPlacement.ts";
 
 export { asSlots, type AtClosing, type PlacementSlot };
@@ -288,15 +290,14 @@ export interface PersonPlanInput {
     unit?: boolean;
     /** The person's Usual Start ("" none): where an arranged slot with no Start begins. */
     usualStart?: string;
-    /** A staff member's break rule (section 6), or none. */
+    /** A staff member's break rule (section 6; legal/BreakRules.ts), or none: a founder's day has no law break. */
     breaks?: BreakRule | null;
+    /** The Taskbook's break, where it is taken (taskbookBreaks.ts): everyone's at the same time; it holds the law's meal break. */
+    sharedBreak?: TaskbookBreaksValue;
+    /** A Staff card's own length and pay for the shared break. */
+    staffBreak?: StaffBreakValue;
     /** The times already taken by the person's sessions, by date (a session runs at its own hours: the work is laid around it). */
     busy?: ReadonlyMap<string, readonly { start: string; end: string }[]>;
-}
-
-/** A break rule: after `after` Hrs worked in a day, a break of `minutes`, paid or not (the staff rights document, section 1). */
-interface BreakRule {
-    steps: readonly { after: number; minutes: number; paid: boolean }[];
 }
 
 /** An interval of a day in minutes. */
@@ -423,12 +424,12 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
         const openMin = minutes(opening);
         const closeMin = partner ? DAY_END : minutes(closing);
         const timedHours = raw.filter(block => !block.untimed).reduce((sum, block) => sum + block.hours, 0);
-        if (input.breaks && timedHours > 0) {
-            for (const breakBlock of breaksOf(input.breaks, timedHours, minutes(input.usualStart || opening), date, personId)) {
-                taken.push({ from: minutes(breakBlock.start), to: minutes(breakBlock.end) });
-                out.push(breakBlock);
-            }
+        const hoursOfDay = raw.reduce((sum, block) => sum + block.hours, 0);
+        const breaks = timedHours > 0 ? breaksOf(input, hoursOfDay, minutes(input.usualStart || opening), date, taken) : { shared: null, blocks: [] };
+        for (const breakBlock of [...(breaks.shared ? [breaks.shared] : []), ...breaks.blocks]) {
+            taken.push({ from: minutes(breakBlock.start), to: minutes(breakBlock.end) });
         }
+        out.push(...breaks.blocks);
         // (Work with no Start of its own begins at the person's Usual Start; on a day the place opens later than its usual hours (a short Saturday), a Usual Start
         // kept with the usual opening moves with it, so the day's first work is not laid before the door opens.)
         const usual = minutes(input.usualStart || opening);
@@ -490,6 +491,10 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
                 out.push({ ...stripUntimed(block), hours: 0, start: "", end: "", notPlaced: (duration - laid) / 60, ...(clash ? { clash: true } : {}) });
             }
         }
+        // (The shared break stands on a day whose work goes on after it: a morning's work alone takes none.)
+        if (breaks.shared && out.some(block => block.date === date && !block.isBreak && block.start && minutes(block.start) >= minutes(breaks.shared!.end) - 0.01)) {
+            out.push(breaks.shared);
+        }
     }
     return { out, missed };
 }
@@ -506,38 +511,44 @@ function hasLegacyPlacing(activity: BusinessActivityValue, personId: string): bo
 }
 
 /**
- * A staff member's breaks on a day (section 6): each break the country's rule gives for the Hrs worked, laid in the middle of the working day (never at its start
- * or end), one after the other.
+ * A PERSON'S BREAKS ON A DAY (section 6; the Taskbook's break, taskbookBreaks.ts): the shared break at its From, as long as the longest of its own length, the
+ * Staff card's and the law's least for the day's Hrs (Research 27 s5: "it can go up, never lower"); without one, a member of staff's meal break is laid in the
+ * middle of the day, as long as the law's least. The law's short rests and a further meal on a long day are laid by the app, each near its hour.
  */
-function breaksOf(rule: BreakRule, workedHours: number, dayStart: number, date: string, personId: string): PlanBlock[] {
-    const due = rule.steps.filter(step => workedHours > step.after + 0.005);
-    if (!due.length) {
-        return [];
+function breaksOf(input: PersonPlanInput, dayHours: number, dayStart: number, date: string, taken: readonly Span[]): { shared: PlanBlock | null; blocks: PlanBlock[] } {
+    const { personId } = input;
+    const rule = input.breaks ?? null;
+    const block = (slotId: string, at: number, length: number, paid: boolean): PlanBlock => ({ date, activityId: "", personId, section: "daily", slotId, hours: length / 60, start: clock(at), end: clock(at + length), isBreak: true, paid });
+    const least = leastBreak(rule, dayHours);
+    const times = input.sharedBreak ? breakOn(input.sharedBreak, date) : null;
+    let shared: PlanBlock | null = null;
+    const blocks: PlanBlock[] = [];
+    const held: Span[] = [...taken];
+    if (times) {
+        const own = minutes(times.to) - minutes(times.from);
+        const length = Math.max(own, Number(input.staffBreak?.minutes) || 0, least);
+        shared = block("break", minutes(times.from), length, !!input.staffBreak?.paid);
+        held.push({ from: minutes(times.from), to: minutes(times.from) + length });
+    } else if (least > 0) {
+        const at = dayStart + Math.round(dayHours * 60 / 2 / 15) * 15;
+        blocks.push(block("break", at, least, !!input.staffBreak?.paid));
+        held.push({ from: at, to: at + least });
     }
-    const out: PlanBlock[] = [];
-    let at = dayStart + Math.round(workedHours * 60 / 2 / 15) * 15;
-    for (const [index, step] of due.entries()) {
-        out.push({ date, activityId: "", personId, section: "daily", slotId: "break-" + index, hours: step.minutes / 60, start: clock(at), end: clock(at + step.minutes), isBreak: true, paid: step.paid });
-        at += step.minutes;
+    for (const [index, rest] of (rule?.rests ?? []).entries()) {
+        if (dayHours > rest.after + 0.005) {
+            const at = freeFrom(dayStart + Math.round(Math.ceil(rest.after) * 60 / 15) * 15, held).at;
+            blocks.push(block("rest-" + index, at, rest.minutes, rest.paid));
+            held.push({ from: at, to: at + rest.minutes });
+        }
     }
-    return out;
-}
-
-/**
- * THE BREAK RULES BY COUNTRY (the staff rights document, section 1; owner, 2026-12-19 12:46 UTC+2: "breaks are included in the working hours"): GB a 20-minute
- * unpaid break over 6 hours (Working Time Regulations 1998, reg. 12); IE 15 minutes over 4.5 hours, 30 over 6 (Organisation of Working Time Act 1997, s12);
- * Ontario 30 minutes unpaid for every 5 hours (ESA 2000, s20); AU a 30-minute unpaid meal break over 5 hours (most modern awards); NZ a 10-minute paid rest
- * over 2 hours, a 30-minute unpaid meal over 4, another paid rest over 6 (Employment Relations Act 2000, s69ZD); the US sets none federally.
- */
-export function breakRuleOf(country: string): BreakRule | null {
-    switch (country) {
-        case "GB": return { steps: [{ after: 6, minutes: 20, paid: false }] };
-        case "IE": return { steps: [{ after: 4.5, minutes: 15, paid: false }, { after: 6, minutes: 15, paid: false }] };
-        case "CA": return { steps: [{ after: 5, minutes: 30, paid: false }] };
-        case "AU": return { steps: [{ after: 5, minutes: 30, paid: false }] };
-        case "NZ": return { steps: [{ after: 2, minutes: 10, paid: true }, { after: 4, minutes: 30, paid: false }, { after: 6, minutes: 10, paid: true }] };
-        default: return null;
+    for (const [index, meal] of (rule?.more ?? []).entries()) {
+        if (dayHours > meal.after + 0.005) {
+            const at = freeFrom(dayStart + Math.round(dayHours * 60 * 3 / 4 / 15) * 15, held).at;
+            blocks.push(block("meal-" + index, at, meal.minutes, false));
+            held.push({ from: at, to: at + meal.minutes });
+        }
     }
+    return { shared, blocks };
 }
 
 /** A section's rows as "Pack and send orders: 02:24 Hrs" (the section head's tip, an activity row and the planner's warnings): hours and minutes, the app's time style. */

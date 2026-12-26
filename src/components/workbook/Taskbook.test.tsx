@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 
 import Taskbook from "./Taskbook";
 import { OrganizationService, type OrganizationDocument } from "../../services/OrganizationService";
-import { taskbookActivities, taskbookLog, taskbookOverview, taskbookPeople, taskbookPlanDays, saveActivityPlacement } from "../../services/TaskbookService";
+import { taskbookActivities, taskbookLog, taskbookOverview, taskbookPeople, taskbookPlanDays, taskbookPlanBlocks, saveActivityPlacement } from "../../services/TaskbookService";
 import { placementText } from "../../framework/engine/capability/activityPlacement";
 import { MemoryRouter } from "react-router-dom";
 import { asBusinessCapabilityValue } from "../../framework/engine/answers/AnswerUtils";
@@ -244,6 +244,44 @@ describe("the Taskbook", () => {
         expect(names()[0]).toBe("activity-lm-weaving");
         act(() => { fireEvent.click(screen.getByRole("radio", { name: "A to Z" })); });
         expect(names()[0]).toBe("activity-lm-upkeep");
+    });
+
+    it("shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Choose which sections and people show" })); });
+        act(() => { fireEvent.click(screen.getByRole("radio", { name: "Team member" })); });
+        const weekly = document.querySelector<HTMLElement>("[data-group='weekly']")!;
+        expect(weekly.querySelectorAll("[data-activity]").length).toBe(0);
+        expect([...weekly.querySelectorAll<HTMLElement>("[data-member] .taskbook-activity-name")].map(row => row.textContent?.split(":")[0])).toEqual(["Maya Chen", "Oliver Grant"]);
+        const oliver = () => weekly.querySelector<HTMLElement>("[data-member='founder-z2jgpf8v']")!;
+        act(() => { fireEvent.click(within(oliver()).getByRole("button", { name: "Open Oliver Grant" })); });
+        const titles = [...oliver().querySelectorAll(".taskbook-person-name")].map(title => title.textContent);
+        expect(titles).toContain("Pack and send orders: 02:24 Hrs");
+        expect(within(oliver()).getByLabelText("Pack and send orders for Oliver Grant row 1 Total Hrs")).toHaveProperty("value", "00:30");
+        expect(within(oliver()).getByRole("button", { name: "Open Pack and send orders" })).toBeTruthy();
+        act(() => { fireEvent.click(screen.getByRole("radio", { name: "Activity" })); });
+        expect(weekly.querySelectorAll("[data-member]").length).toBe(0);
+    });
+
+    it("keeps one break for the owners in Weekly, Optional by its tick, each open weekday with its own times (owner, 2026-12-27 00:10 UTC+2)", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
+        const part = () => document.querySelector<HTMLElement>("[data-group='weekly'] [data-anchor='breaks']")!;
+        expect(within(part()).getByLabelText("Usual Break from")).toHaveProperty("value", "13:30");
+        expect(within(part()).getByLabelText("Monday break to")).toHaveProperty("value", "14:00");
+        // (The example's Saturday course is open, so Saturday has a row; Sunday is closed and has none.)
+        expect(within(part()).queryByLabelText("Sunday break from")).toBeNull();
+        expect(taskbookPlanBlocks(id, "2027-03-01", "2027-03-01").filter(block => block.isBreak).map(block => block.personId + " " + block.start + " " + block.end))
+            .toEqual(expect.arrayContaining(["founder-3aux8uyh 13:30 14:00"]));
+        act(() => { fireEvent.click(within(part()).getByRole("checkbox", { name: "Take a break" })); });
+        expect(within(part()).queryByLabelText("Usual Break from")).toBeNull();
+        expect(taskbookPlanBlocks(id, "2027-03-01", "2027-03-01").filter(block => block.isBreak)).toEqual([]);
+        act(() => { fireEvent.click(within(part()).getByRole("checkbox", { name: "Take a break" })); });
+        act(() => { fireEvent.change(within(part()).getByLabelText("Monday break from"), { target: { value: "12:30" } }); });
+        act(() => { fireEvent.change(within(part()).getByLabelText("Monday break to"), { target: { value: "13:00" } }); });
+        expect(taskbookActivities(id)!.breaks?.days.mon).toEqual({ from: "12:30", to: "13:00" });
+        expect(taskbookActivities(id)!.breaks?.days.tue).toEqual({ from: "", to: "" });
     });
 
     it("opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs", () => {

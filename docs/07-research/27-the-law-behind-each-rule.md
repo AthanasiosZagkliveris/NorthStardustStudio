@@ -196,7 +196,7 @@ The other 29 states and DC set no break for adults; a break the employer gives f
 
 ### 5.4 How the app works it out today
 
-`breakRuleOf` in `capability/taskbookPlan.ts` holds one rule per country and lays it in the middle of a staff member's day: GB 20 minutes over 6 hours; IE 15 over 4:30 and 15 more over 6; CA Ontario's 30 over 5 for every province; AU 30 over 5; NZ 10 paid over 2, 30 over 4 and 10 paid over 6; the US none. Gaps: each US state's and province's own rule (G1, G10), the GB under-18 rule (no age is held), and NZ's third rest break from 10 hours. The breaks proposal answers all four and waits for the owner's word.
+`breakRuleOf(country, subdivision)` in `legal/BreakRules.ts` holds every rule of 5.1 to 5.3, each with its page and the day it was read: the meal break's tiers (its least length is the longest tier the day reaches), its window (`within`, `notFirst`), the short rests and a further meal on a long day. The Legal Entity's state or province picks its own; a US state with none takes the federal sentences (no break); a Canadian place not chosen takes Ontario's. The Taskbook's break holds the meal (one time for everyone; at least the law's least for each Staff card's day; its From kept inside the window); the app lays the rests and a further meal near their hours (Workbook spec, "Breaks"). NZ's third rest from 10 hours and Alberta's second meal at 10 hours are in. Left in the "i" only: the GB under-18 rule (no age is held), and the conditions of Maryland (retail, 50 staff), Nebraska (assembly and mechanical work), North Dakota (2 on duty), Rhode Island (3 on the shift) and New York's second meal; they are laid as written.
 
 ## 6. The laws, on their official legislation sites
 

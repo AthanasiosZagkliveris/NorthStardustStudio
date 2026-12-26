@@ -4,6 +4,7 @@
 import type { DateAwayValue } from "./datesAway.ts";
 import type { TaskValue } from "./tasks.ts";
 import type { OpeningHoursValue } from "./openingHours.ts";
+import type { TaskbookBreaksValue } from "./taskbookBreaks.ts";
 import type { TaskbookChange } from "./taskbookPlan.ts";
 import type { ActivityPlacementValue, SessionPlacementValue } from "./activityPlacement.ts";
 import { type DeliveryValue, type FounderPeriod } from "../DemandCapacity.ts";
@@ -524,6 +525,9 @@ export interface BusinessCapabilityValue {
 
     /** Each person's Usual Start ("HH:MM"), by founder, staff or partner id (the Taskbook, T9): when their activities start where a row has no Start Time. */
     usualStarts?: Record<string, string>;
+
+    /** The Taskbook's break, one time for everyone (taskbookBreaks.ts); absent until set in the Taskbook. */
+    breaks?: TaskbookBreaksValue;
 
     /** Each session Offering's day in the week and whether its people take it by turn, by Offering id (the Taskbook; activityPlacement.ts). */
     sessions?: Record<string, SessionPlacementValue>;

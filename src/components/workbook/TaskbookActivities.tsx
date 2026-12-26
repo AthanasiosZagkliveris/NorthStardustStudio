@@ -16,14 +16,104 @@ import type { PlannedDay, TaskbookSession } from "../../services/TaskbookService
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import type { SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
+import { hrsText } from "../../framework/engine/capability/taskbookPlan.ts";
+import { breakLimitsOf, minutesOf, newBreaks, timeOf, type StaffBreakValue, type TaskbookBreaksValue } from "../../framework/engine/capability/taskbookBreaks.ts";
+import { leastBreak, type BreakRule } from "../../framework/engine/legal/BreakRules.ts";
 
-/** A From and To, side by side. */
-function TimeSpan({ what, from, to, disabled, onChange }: { what: string; from: string; to: string; disabled?: boolean; onChange: (patch: { from?: string; to?: string }) => void }) {
+/** A From and To, side by side; each may keep inside a window (`TimeCell`'s least and latest), and the From may stand fixed (a Staff card's break). */
+function TimeSpan({ what, from, to, disabled, fixedFrom, fromLimits, toLimits, onChange }: {
+    what: string;
+    from: string;
+    to: string;
+    disabled?: boolean;
+    fixedFrom?: boolean;
+    fromLimits?: { earliest: string; latest: string };
+    toLimits?: { earliest: string; latest: string };
+    onChange: (patch: { from?: string; to?: string }) => void;
+}) {
     return (
         <span className="taskbook-times">
-            <TimeCell ariaLabel={what + " from"} value={from} disabled={disabled} onChange={(next) => onChange({ from: next })} />
-            <TimeCell ariaLabel={what + " to"} value={to} disabled={disabled} onChange={(next) => onChange({ to: next })} />
+            <TimeCell ariaLabel={what + " from"} value={from} disabled={disabled || fixedFrom} least={fromLimits?.earliest} latest={fromLimits?.latest} onChange={(next) => onChange({ from: next })} />
+            <TimeCell ariaLabel={what + " to"} value={to} disabled={disabled} least={toLimits?.earliest} latest={toLimits?.latest} onChange={(next) => onChange({ to: next })} />
         </span>
+    );
+}
+
+/** A Staff card's line of the Breaks part: its name, its Usual Start, and the Hrs of its longest planned day. */
+interface BreakStaff {
+    id: string;
+    name: string;
+    usualStart: string;
+    dayHours: number;
+}
+
+/**
+ * THE BREAKS (the Taskbook's Weekly, after the Sessions; the Workbook spec, "The Taskbook's break"; owner, 2026-12-27 00:10 UTC+2): one break at the same
+ * time for everyone. With only the owners, the Usual Break has its tick (Optional: owner, "If there is no staff is optional (ticked box)"); with staff, no
+ * tick and no title for it, the law in the "i" ("the information in the i, is enough"). Then each open weekday's own From and To (the Usual Break's until
+ * changed) and, with staff, each Staff card's row: its break from the same From, as long as its To says, never shorter than the law's least for its day
+ * ("It can go up but not lower"), and its Paid tick. The From stays inside the law's window for every Usual Start (limits, not warnings).
+ */
+export function BreaksParts({ value, onChange, openDays, staff, rule, opening }: {
+    value: TaskbookBreaksValue | undefined;
+    onChange: (next: TaskbookBreaksValue) => void;
+    /** The weekdays the Opening Hours keep open. */
+    openDays: readonly WeekdayId[];
+    staff: readonly BreakStaff[];
+    /** The law's break rule of the Organisation's place (legal/BreakRules.ts). */
+    rule: BreakRule | null;
+    /** The Usual Hours' From: a Usual Start where none is set. */
+    opening: string;
+}) {
+    const breaks = value ?? newBreaks();
+    const hasStaff = staff.length > 0;
+    const taken = hasStaff || breaks.on;
+    const limits = hasStaff ? breakLimitsOf(rule, staff.map(person => person.usualStart || opening)) : { earliest: "", latest: "" };
+    const setDay = (day: WeekdayId, patch: { from?: string; to?: string }) => {
+        const row = { ...breaks.days[day], ...patch };
+        onChange({ ...breaks, days: { ...breaks.days, [day]: { from: row.from === breaks.from ? "" : row.from, to: row.to === breaks.to ? "" : row.to } } });
+    };
+    const setStaff = (id: string, patch: Partial<StaffBreakValue>) => onChange({ ...breaks, staff: { ...breaks.staff, [id]: { ...(breaks.staff[id] ?? { minutes: "", paid: false }), ...patch } } });
+    const own = breaks.from && breaks.to ? Math.max(0, minutesOf(breaks.to) - minutesOf(breaks.from)) : 0;
+    const info = hasStaff && rule ? [rule.rule, { title: "Source", source: rule.source }] : [];
+    return (
+        <div className="taskbook-rows taskbook-breaks" data-anchor="breaks">
+            <FoldHead folds={false} open label="Breaks" onToggle={() => undefined} name={(
+                <>
+                    Breaks
+                    {info.length > 0 && <span className="taskbook-head-info" onClick={(event) => event.stopPropagation()}><InfoNote label="Breaks" points={info} fullList /></span>}
+                </>
+            )} />
+            <CardBody parts={[
+                {
+                    field: "Usual Break", side: true, by: "business", className: taken ? undefined : "taskbook-day-off",
+                    ...(hasStaff ? {} : { tick: { on: breaks.on, onChange: (on: boolean) => onChange({ ...breaks, on }), ariaLabel: "Take a break" } }),
+                    control: taken ? <TimeSpan what="Usual Break" from={breaks.from} to={breaks.to} fromLimits={limits} onChange={(patch) => onChange({ ...breaks, ...patch })} /> : null
+                },
+                ...(taken ? WEEKDAYS.filter(day => openDays.includes(day.id)).map(day => {
+                    const row = breaks.days[day.id];
+                    return { field: day.label, side: true, by: "business" as const, control: <TimeSpan what={day.label + " break"} from={row.from || breaks.from} to={row.to || breaks.to} fromLimits={limits} onChange={(patch) => setDay(day.id, patch)} /> };
+                }) : []),
+                ...staff.flatMap(person => {
+                    const least = leastBreak(rule, person.dayHours);
+                    const minutes = Math.max(Number(breaks.staff[person.id]?.minutes) || own, least);
+                    const from = breaks.from;
+                    return [
+                        { line: true as const },
+                        { field: person.name, side: true, by: "business" as const, control: (
+                            <TimeSpan what={person.name + " break"} fixedFrom from={from} to={from ? timeOf(minutesOf(from) + minutes) : ""} toLimits={{ earliest: from ? timeOf(minutesOf(from) + least) : "", latest: "" }}
+                                onChange={(patch) => patch.to !== undefined && from && setStaff(person.id, { minutes: String(Math.max(least, minutesOf(patch.to) - minutesOf(from))) })} />
+                        ) },
+                        { shared: (
+                            <TickField key={person.id + ":paid"} className="taskbook-turn" checked={!!breaks.staff[person.id]?.paid} onChange={(event) => setStaff(person.id, { paid: event.target.checked })}>
+                                <span>Paid</span>
+                            </TickField>
+                        ) },
+                        ...(least > 0 ? [{ shared: <p className="business-capability-total" key={person.id + ":least"}>{"At least " + least + " minutes for " + hrsText(person.dayHours)}</p> }] : [])
+                    ];
+                })
+            ]} />
+        </div>
     );
 }
 

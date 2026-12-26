@@ -103,9 +103,11 @@ function RowHeads() {
  * below that takes the Hrs a lowered Total gives up, the cap (a section never places more than the card's Hrs); a warning only for time not placed ("00:30 Hrs of the
  * card's 02:30 Hrs not placed yet"), leave, closing or clashes.
  */
-function PersonRows({ activity, person, section, openingHours, slots, blocks, onSlots }: {
+function PersonRows({ activity, person, title, section, openingHours, slots, blocks, onSlots }: {
     activity: BusinessActivityValue;
     person: PlannerPerson;
+    /** The rows' title: the person's name, or the activity's where the Plan shows by team member. */
+    title?: string;
     section: TaskbookSectionId;
     openingHours: OpeningHoursValue | undefined;
     slots: PlacementSlot[];
@@ -143,7 +145,7 @@ function PersonRows({ activity, person, section, openingHours, slots, blocks, on
     const numbered = section !== "daily" || rows.length > 1;
     return (
         <div className="taskbook-person-rows" style={{ "--tint-hue": person.hue } as CSSProperties} data-person={person.id}>
-            <p className="taskbook-person-name">{person.name}</p>
+            <p className="taskbook-person-name">{title ?? person.name}</p>
             <RowHeads />
             {rows.map((row, at) => {
                 const label = what + " row " + (at + 1);
@@ -273,6 +275,14 @@ export const PLANNER_ORDERS = [
 
 export type PlannerOrder = typeof PLANNER_ORDERS[number]["id"];
 
+/** What each section's rows are (owner, 2026-12-27 00:39 UTC+2: "I want also the option, to team members and each one to carry his activities"): the activities, each with its team, or the team members, each with their activities. */
+export const PLANNER_SHOW = [
+    { id: "activity", label: "Activity" },
+    { id: "person", label: "Team member" }
+] as const;
+
+export type PlannerShow = typeof PLANNER_SHOW[number]["id"];
+
 /** A section's activities in the order chosen; equal Hrs by name. */
 function ordered(activities: readonly BusinessActivityValue[], order: PlannerOrder): BusinessActivityValue[] {
     const name = (activity: BusinessActivityValue) => activity.name.trim() || "Unnamed activity";
@@ -387,7 +397,7 @@ function DateChanges({ date, titled, own, blocks, people, changes, onChanges }: 
  * the pointer), an activity a row ("Name: 2.40 Hrs" and a dot in each person's colour), opened into each person's rows; each later section's changes to earlier
  * work; Events & one-time's date; then Leave, the only thing created here.
  */
-export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, order = "least", changes, blocks, typical, leave, sessions, machines = [], onSlots, onChanges, onLeave }: {
+export default function TaskbookPlanner({ organizationId, sectionNumber, today, people, openingHours, holidays, hidden, order = "least", changes, blocks, typical, leave, sessions, breaks, machines = [], show = "activity", onSlots, onChanges, onLeave }: {
     organizationId: string;
     sectionNumber: number;
     today: string;
@@ -407,6 +417,10 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
     leave: readonly TaskbookLeave[];
     /** The session Offerings' rows, shown in Weekly. */
     sessions: ReactNode;
+    /** The Breaks part, shown in Weekly after the Sessions. */
+    breaks?: ReactNode;
+    /** Each section by activity (each with its team) or by team member (each with their activities): the funnel's Show by. */
+    show?: PlannerShow;
     /** The Offerings' machines and devices, for the Production cards' flags. */
     machines?: readonly BusinessResourceSlotValue[];
     onSlots: (activityId: string, personId: string, slots: PlacementSlot[] | null) => void;
@@ -455,7 +469,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                         .filter(activity => { const of = sectionOf(activity); return of && sectionBefore(of, section.id); })
                         .flatMap(activity => peopleOf(activity).map(person => ({ activity, person, hours: number(activity.hours?.[person.id]) })));
                     const hasChanges = changes.some(change => change.section === section.id);
-                    if ((!own.length && !hasChanges && !(section.id === "weekly" && sessions)) || hidden.has(section.label)) {
+                    if ((!own.length && !hasChanges && !(section.id === "weekly" && (sessions || breaks))) || hidden.has(section.label)) {
                         return null;
                     }
                     const open = openSections.has(section.id);
@@ -499,7 +513,48 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                             setReach({ activity, person });
                                         }}
                                     />
-                                    {own.map(activity => {
+                                    {show === "person" && people.filter(person => own.some(activity => peopleOf(activity).includes(person))).map(person => {
+                                        const theirs = own.filter(activity => peopleOf(activity).includes(person));
+                                        const key = section.id + ":person:" + person.id;
+                                        const rowOpen = openRows.has(key);
+                                        const total = theirs.reduce((sum, activity) => sum + number(activity.hours?.[person.id]), 0);
+                                        return (
+                                            <div className="taskbook-activity" key={person.id} data-member={person.id}>
+                                                <PressRow className="taskbook-activity-row" ownKeysOnly pressed={rowOpen} onPress={() => flip(setOpenRows, key)} aria-label={(rowOpen ? "Close " : "Open ") + person.name}>
+                                                    <FoldArrow open={rowOpen} label={person.name} onToggle={() => undefined} />
+                                                    <span className="taskbook-person-dot" style={{ "--tint-hue": person.hue } as CSSProperties} aria-hidden="true" />
+                                                    <span className="taskbook-activity-name">{withHrs(person.name, total)}</span>
+                                                </PressRow>
+                                                {rowOpen && (
+                                                    <>
+                                                        <div className="taskbook-crew">
+                                                            {theirs.map(activity => (
+                                                                <PersonRows
+                                                                    key={activity.id}
+                                                                    activity={activity}
+                                                                    person={person}
+                                                                    title={withHrs(activity.name.trim() || "Unnamed activity", number(activity.hours?.[person.id]))}
+                                                                    section={section.id}
+                                                                    openingHours={openingHours}
+                                                                    slots={activity.placements?.[person.id]?.slots ?? slotsOf(activity, person.id, context, awayOf(person.id))}
+                                                                    blocks={blocks.filter(block => block.activityId === activity.id && block.personId === person.id)}
+                                                                    onSlots={(slots) => onSlots(activity.id, person.id, slots)}
+                                                                />
+                                                            ))}
+                                                        </div>
+                                                        {theirs.flatMap(activity => productionFlags(activity, activities, machines, blocks)).map(line => (
+                                                            <p className="legal-entity-note-line legal-entity-note-warn taskbook-warning" key={line}>{line}</p>
+                                                        ))}
+                                                        {/* (Each activity's "Open ..." link, last in the part: Layout rules s11.) */}
+                                                        {theirs.map(activity => (
+                                                            <TextLink key={activity.id} aria-label={"Open " + (activity.name.trim() || "Unnamed activity")} onClick={() => openPlace(navigate, { kind: "card", organizationId, systemNumber: BUSINESS_SYSTEM, sectionNumber, card: activity.id })}>{"Open the " + (activity.name.trim() || "Unnamed activity") + " card"}</TextLink>
+                                                        ))}
+                                                    </>
+                                                )}
+                                            </div>
+                                        );
+                                    })}
+                                    {show === "activity" && own.map(activity => {
                                         const name = activity.name.trim() || "Unnamed activity";
                                         const key = section.id + ":" + activity.id;
                                         const rowOpen = openRows.has(key);
@@ -555,6 +610,7 @@ export default function TaskbookPlanner({ organizationId, sectionNumber, today, 
                                         );
                                     })}
                                     {section.id === "weekly" && sessions}
+                                    {section.id === "weekly" && breaks}
                                     {/* (A line between the section's one-offs and the chosen days' other work: two parts, Layout rules s11.) */}
                                     {section.id === "events" && own.length > 0 && <Line className="taskbook-part-rule" />}
                                     {section.id === "events" ? (
