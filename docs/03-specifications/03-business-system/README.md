@@ -1,4 +1,4 @@
-# 3. Business System — the pages and their specifications
+# Business System: the pages and their specifications
 
 Status: **index**, written 2026-09-27. The pages of the Business System (System 3 of the Foundation): its five sections, drawn on three pages (Sections 1 and 2 are one page, Foundation & Engagement; Sections 4 and 5 one page, Financials), the file that specifies each, the editor and the data module that build it, and what crosses between the pages.
 

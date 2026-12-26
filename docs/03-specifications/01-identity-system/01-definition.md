@@ -1,4 +1,4 @@
-# 1. Identity System — 1. Definition
+# Identity System: Definition
 
 Status: **current design**, written 2026-10-30. The chapter "1. Definition" of the Identity System's one page, "1. Identity System": its layout, its tiles, how each opens and reacts, and what reads what it holds.
 

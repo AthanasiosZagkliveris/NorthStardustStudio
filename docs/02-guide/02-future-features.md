@@ -1,8 +1,8 @@
-# 3. Future features: ideas for after Version 1
+# Future features: ideas for after Version 1
 
-Status: **proposal**, written 2026-11-21 (as part 5 of Guide 2). Every idea the app may take up **after Version 1**: nothing here is scheduled. The work for the Beta and Version 1 is the to-do list (Records 2). An idea leaves this document for Records 2 when the owner moves it into the Beta or Version 1, and the log records it; a built idea is marked built in its row and recorded in the log.
+Status: **proposal**, written 2026-11-21 (as part 5 of the overview of the app). Every idea the app may take up **after Version 1**: nothing here is scheduled. The work for the Beta and Version 1 is the to-do list (Records 2). An idea leaves this document for Records 2 when the owner moves it into the Beta or Version 1, and the log records it; a built idea is marked built in its row and recorded in the log.
 
-Related: Records 2 (the to-do list: the Beta and Version 1), Questions 4 (what the first published version contains), Guide 2 (the app as it is), Research 8 (the Beta questionnaire, which measures what founders want).
+Related: Records 2 (the to-do list: the Beta and Version 1), Questions 4 (what the first published version contains), App 1 (the app as it is), Research 8 (the Beta questionnaire, which measures what founders want).
 
 **Contents**
 
@@ -189,7 +189,7 @@ Asked by the owner on 2026-11-21 23:53 UTC+2: "Evaluate the future features, in 
 
 ## 8. Left out of the first version (from Questions 4)
 
-What the first published version leaves for later, as the owner gave it on 2026-10-29 to 2026-11-01 (moved from Questions 4, sections 10, 11 and 15, on 2026-11-27; the item numbers are kept, so "Guide 3, 8, item 13" is the old "Questions 4, item 13"). Questions 4 keeps what the first version contains, its open points, the research still to do and the heavy and public options (its section 14, which items 4a, 6, 7 and 10 below point to). **Rule:** an item moves into the first version only when the owner says so; then Questions 4 governs and the row leaves this list.
+What the first published version leaves for later, as the owner gave it on 2026-10-29 to 2026-11-01 (moved from Questions 4, sections 10, 11 and 15, on 2026-11-27; the item numbers are kept, so "Guide 2, 8, item 13" is the old "Questions 4, item 13"). Questions 4 keeps what the first version contains, its open points, the research still to do and the heavy and public options (its section 14, which items 4a, 6, 7 and 10 below point to). **Rule:** an item moves into the first version only when the owner says so; then Questions 4 governs and the row leaves this list.
 
 ### 8.1 Product scope
 
@@ -285,10 +285,10 @@ The requirements of Records 2, section 5.5, that are **could** (C) or new ideas 
 
 | What | Where its design lives | State |
 |---|---|---|
-| **K2, actuals**: the Repair Record draws on the Contingency Fund; plan against actual | The task plan's K2 ([the log's archive, 4.5](../14-archive/log/log-archive-2026-07-to-10.md#45-the-task-plan-f-to-k-as-locked-on-2026-10-09)); section 5, row 5 | Not built |
-| **Shared Workspace**: working together without a server | [14-archive/proposals/shared-workspace.md](../14-archive/proposals/shared-workspace.md); the Team working mode, section 2 | Not built |
-| **Card links by group**: which partner and supplier groups each resource group could link to, and which partners, suppliers and resources each activity group could | [14-archive/proposals/card-links.md](../14-archive/proposals/card-links.md) | Not built |
-| **A Customer Segment built by selection** | [14-archive/proposals/segment-by-selection-proposal.md](../14-archive/proposals/segment-by-selection-proposal.md) | Not built |
+| **K2, actuals**: the Repair Record draws on the Contingency Fund; plan against actual | The task plan's K2 ([the log's archive, 4.5](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md#45-the-task-plan-f-to-k-as-locked-on-2026-10-09)); section 5, row 5 | Not built |
+| **Shared Workspace**: working together without a server | [14-archive/archive.md](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md); the Team working mode, section 2 | Not built |
+| **Card links by group**: which partner and supplier groups each resource group could link to, and which partners, suppliers and resources each activity group could | [14-archive/archive.md](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md) | Not built |
+| **A Customer Segment built by selection** | [14-archive/archive.md](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md) | Not built |
 | **Lists and classifications for more countries** | [Research 3](../07-research/03-lists-and-classifications.md); section 8.1, items 2 to 4 | Not built |
 | **What comes with an Offering** (owner, 2026-12-17): guarantees, repairs, updates, training and refills, each marked included in the price or sold later, with the hours (an Activity) and the cost (a warranty allowance as "% of Rev", spare parts "Per unit") each one takes; most useful to makers of durable goods, software and installers | [Questions 4, section 16](../05-questions/04-specs-and-limitations.md#16-what-comes-with-an-offering-not-asked-owner-2026-12-17); the review "What comes with each Offering" (2026-12-17, W1 to W10) | Not built; O17 retired 2026-12-17 |
 | **Returns and refunds** (owner, 2026-12-19): a warning on the Revenue Stream's Expected Sales for goods sent to the customer; Returned (%) on the Revenue Stream for goods sent to the customer, taken off the revenue; the refund paid a month after the sale; a refund liability on the balance sheet; the stock put back; the founder's own rate once trading | [Questions 4, section 18](../05-questions/04-specs-and-limitations.md#18-returns-and-refunds-not-counted-owner-2026-12-19); the proposal "Expected Sales from the other customer journeys" (2026-12-19, P3) | Not built (the warning too: owner, 2026-12-19, "Not in the app") |

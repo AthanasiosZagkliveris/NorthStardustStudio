@@ -1,4 +1,4 @@
-# 10. Protecting the app from copying and digging
+# 10. Protecting Tiles' code from copying
 
 Status: **research**, written 2026-11-27. What can be protected in a web app that runs on the founder's device, the ways to protect it, how well each works, what each costs Tiles, and a recommendation in layers. Asked by the owner on 2026-11-27 (19:21 UTC+2): "Do a deep online research regarding the best ways to secure your app, from digging it."
 
@@ -24,7 +24,7 @@ Related: Research 9 (the kinds of app), the proposal `apps-on-every-system.md` (
 | **Obfuscate** (for example javascript-obfuscator, Jscrambler) | renames, flattens control flow, encrypts strings | raises the effort; most outputs of the common free obfuscator were turned back close to the original by free automatic tools, a commercial one with string encryption held up better [3]; Google runs an AI deobfuscator in production [4]; vendors themselves call it a deterrent, not a boundary [1][2] | slower start and run (a large app), harder bug reports; strong tools are paid |
 | **WebAssembly** for chosen parts | the logic compiled to a binary | harder to read than obfuscated JavaScript, still disassemblable (wasm2wat) [6][7] | the parts rewritten in another language (Rust, C); fits a small core (for example the sealing of export files), never the whole app |
 | **Integrity and anti-tamper checks** | the app notices it was changed or debugged | detects; a determined person removes the check [1][2] | small; useful around the download lock and the sealed files |
-| **Logic on a server** | the valuable part never reaches the device | the only way the code is truly not dug [1][7] | the app stops working offline; a server to run and secure; the answers leave the device (privacy policy, GDPR); against the local-first plan (Guide 3, section 6) |
+| **Logic on a server** | the valuable part never reaches the device | the only way the code is truly not dug [1][7] | the app stops working offline; a server to run and secure; the answers leave the device (privacy policy, GDPR); against the local-first plan (Guide 2, section 6) |
 | **Store integrity** (Google Play Integrity API) | a server checks the request came from the genuine app from Play | strong for Play installs [8] | a server; only for the Play app; the web app has no equivalent |
 
 ## 3. The law

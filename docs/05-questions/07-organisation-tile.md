@@ -1,4 +1,4 @@
-# 7. The Organisation tile: every field and option, as built
+# 7. The Organisation tile: every field and option
 
 Status: **specification**, written 2026-11-01. Every field of the Organisation tile (Identity System, page 1, the tile before Early Positioning) in the order it is asked, with its control, when it is asked, its options, what its "i" says and what it connects to.
 
