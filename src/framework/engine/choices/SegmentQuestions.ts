@@ -108,18 +108,11 @@ export interface SegmentContext {
     relations: readonly string[];
     /** The scales of a business buyer chosen in Positioning (solo, smb, mid, enterprise). */
     scales: readonly string[];
-    /** The ways the Segment's Offerings can be tried first (segmentTrials: sample, trial, demo, taster, catalogue); not given, every way is offered. */
-    trials?: readonly string[];
-    /** Whether one of the Segment's Offerings can be priced for each customer (segmentQuoted): false hides D1's quote and calls; not given, every option. */
-    quoted?: boolean;
-    /** The forms of the Segment's Offerings (O1; segmentForms): the marketplaces offered follow them (owner, 2026-11-17); not given, every one. */
-    forms?: readonly string[];
     /**
-     * What the Profiles and the Offerings say about where help can reach the customers (segmentHelpReach): the Profiles' social media (C2) and communities (C3), a
-     * live online session or a business buyer (a video call), a session in person or a collection (in person). Not given, every way is offered. `places` names each
+     * What the Profiles say about where help can reach the customers (segmentHelpReach): their social media (C2) and communities (C3). Not given, every way is offered. `places` names each
      * social platform, community and marketplace (segmentHelpPlaces): each is a tick of its own ("Messages on Instagram"; owner's plan, 2026-12-17).
      */
-    help?: { social: boolean; community: boolean; video: boolean; inperson: boolean; wants?: readonly string[]; places?: HelpPlaces };
+    help?: { social: boolean; community: boolean; wants?: readonly string[]; places?: HelpPlaces };
 }
 
 /** One saved answer: question id to the ids chosen. */
@@ -163,6 +156,8 @@ const COMFORT_RATING = { low: "Uneasy", high: "Confident", words: ["Uneasy", "Fa
 const INCOME_RATING = { low: "Low", high: "High", words: ["Low", "Below the median", "Around the median", "Above the median", "High"] };
 const GENDER_RATING = { low: "Mostly men", high: "Mostly women", words: ["Mostly men", "More men than women", "Balanced", "More women than men", "Mostly women"] };
 const AREA_RATING = { low: "Rural", high: "Urban", words: ["Countryside or remote", "Mostly countryside", "Suburbs and towns", "Mostly city", "City centre"] };
+/** How they like to socialise, rated from one end to the other as the gender mix is (owner, 2026-12-26 21:13 UTC+2; Vagias, 2006). */
+const SOCIAL_RATING = { low: "Online", high: "In person", words: ["Online", "Mostly online", "Online & in person", "Mostly in person", "In person"] };
 
 /** The answers saved before a question became a rating, and the point each now is (Questions 12). */
 const RATED_BEFORE: Record<string, Record<string, string>> = {
@@ -172,7 +167,9 @@ const RATED_BEFORE: Record<string, Record<string, string>> = {
     competition: { blue: "1", fragmented: "3", red: "5" },
     income: { low: "1", "lower-middle": "2", middle: "3", "upper-middle": "4", high: "5" },
     gender: { men: "1", "leans-men": "2", balanced: "3", "leans-women": "4", women: "5" },
-    area: { rural: "1", suburban: "3", urban: "5" }
+    area: { rural: "1", suburban: "3", urban: "5" },
+    // (Each choice keeps its own words: Mostly online is 2, Online & in person 3, Mostly in person 4; owner's go 2026-12-26 23:16 UTC+2.)
+    social: { digital: "2", mixed: "3", inperson: "4" }
 };
 
 const ORG_TYPES = [
@@ -413,13 +410,8 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     },
     {
         id: "social", name: "Socialising", box: "purchasing", group: "Finding & Choosing", label: "How do your customers like to socialise?", many: false,
-        options: [
-            { id: "digital", label: "Mostly online (gaming, community servers, chat apps)" },
-            { id: "mixed", label: "Online & in person" },
-            { id: "inperson", label: "Mostly in person (events, hospitality, clubs, sports)" }
-            // ("Mostly on their own" removed, owner 2026-11-04: it contradicted the question and fed nothing; a saved answer of it is dropped when read.)
-        ],
-        info: ["Where they spend their free time. It decides how they meet brands and products."]
+        rating: SOCIAL_RATING, options: ratingOptions(SOCIAL_RATING),
+        info: ["Where they spend their free time. It decides how they meet brands and products.", "Rated 1, online; 2, mostly online (gaming, community servers, chat apps); 3, online & in person; 4, mostly in person (events, hospitality, clubs, sports); 5, in person."]
     },
     {
         id: "trigger", name: "What makes them shop", box: "purchasing", group: "Finding & Choosing", label: "What makes your customers go shopping?", many: true, max: 2,
@@ -909,9 +901,14 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             // flyers and events; a Segment anywhere online the online ways.
             const comfort = Number((answers.comfort ?? [])[0] ?? 0);
             const reach = answers.reach ?? [];
+            const social = (answers.social ?? [])[0] ?? "";
             // (Customers who keep what they buy to themselves: search, reviews and adverts first; owner, 2026-11-17.)
             const first = has(answers, "share", "none") ? ["search", "media", "adverts"]
                 : comfort >= 1 && comfort <= 2 ? ["passing", "flyers", "post", "adverts", "events"]
+                // (HOW THEY SOCIALISE (R, the Profile & Segment plan, change 10; owner's go 2026-12-26 23:16 UTC+2): 1 or 2, online, the communities and creators first;
+                // 4 or 5, in person, friends, family & colleagues, events and passing by first; 3 orders nothing. After the two orders above, before the reach.)
+                : social === "1" || social === "2" ? ["communities", "creators"]
+                : social === "4" || social === "5" ? ["peers", "events", "passing"]
                 : reach.includes("city") ? ["passing", "flyers", "events"]
                     : reach.includes("online") ? ["communities", "creators", "media", "algorithmic", "search", "affiliates"]
                         : [];
@@ -946,15 +943,18 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
         case "help": {
             // (TAILORED (owner, 2026-12-17: "Could these support channels filtered so to offer them as tailored options?"): a phone, texts, messaging apps, email and Other
             // always; messages on social media and the community where the Profiles name one; live chat, a contact form and a help centre where they buy online;
-            // marketplace messages where they buy on one; a video call for a live online session or a business buyer; in person for a shop, a session or a collection.)
+            // marketplace messages where they buy on one; a video call for a business buyer or where they buy online; in person where they buy in a shop or at markets.
+            // The Offering never shapes the Segment (owner, 2026-12-26 22:47 UTC+2), so neither reads how an Offering is received.)
             const online = has(answers, "setting", "online");
+            const unset = (answers.setting ?? []).length === 0;
             const reach = context.help;
             const fits: Readonly<Record<string, boolean>> = {
                 social: !reach || reach.social, community: !reach || reach.community,
                 contact: !reach || online, faq: !reach || online,
                 marketplace: !reach || has(answers, "setting", "marketplace"),
-                video: !reach || reach.video || context.frame === "business",
-                inperson: !reach || reach.inperson || has(answers, "setting", "shop") || has(answers, "setting", "markets")
+                // (Where they buy not answered yet: both, as every way is offered while nothing is known.)
+                video: unset || context.frame === "business" || online,
+                inperson: unset || has(answers, "setting", "shop") || has(answers, "setting", "markets")
             };
             // (EACH PLACE ITS OWN TICK (owner's plan, 2026-12-17: "Messages on [each named social platform] · [each named community] · Marketplace messages on
             // [each marketplace]"): where the places are named, the generic tick gives way to one a place; a tick saved on a place no longer named stays shown.)
