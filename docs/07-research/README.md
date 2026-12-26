@@ -29,16 +29,16 @@ The standard for these documents is [the standard of the documents](../standard.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [02-costs-resources-and-activities.md](02-costs-resources-and-activities.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-12-26 |
+| [02-costs-resources-and-activities.md](02-costs-resources-and-activities.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-12-24 |
 | [07-delivery-and-capacity-research.md](07-delivery-and-capacity-research.md) | research | Delivery and capacity: what the sources say, what the app asked, what was missing, and the seven additions, built as Questions 19. | 2026-12-17 |
-| [24-start-up-funding.md](24-start-up-funding.md) | research | How start-up funding reaches a founder: what the documents already say about funding and who owns it, how start-up funding reaches the founder in the six countries (one payment, regular payments, uneven instalments, milestones, once a year, after the spending), the Funding tile's every field and option compared, the gaps, and Periodic laid out as the Payment Plan's Instalments. | 2026-12-26 |
+| [24-start-up-funding.md](24-start-up-funding.md) | research | How start-up funding reaches a founder: what the documents already say about funding and who owns it, how start-up funding reaches the founder in the six countries (one payment, regular payments, uneven instalments, milestones, once a year, after the spending), the Funding tile's every field and option compared, the gaps, and Periodic laid out as the Payment Plan's Instalments. | 2026-12-11 |
 
 ## Similar apps
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [16-what-tiles-lacks-against-planning-apps.md](16-what-tiles-lacks-against-planning-apps.md) | research | What Tiles lacks against planning apps: what TILES lacks against them, each with its importance (M1 to M19), a matrix of effort against value, and the split between the Beta batches and the future features; the facts about the competitors are in Research 23. | 2026-12-26 |
-| [23-tiles-competitors.md](23-tiles-competitors.md) | research | Tiles' competitors, the planning apps, in one document: who they are, what they charge and how popular they are, what they offer (needs, AI, working with others, languages, currencies), how they look and welcome a new person, their terms, how they promote themselves, what users praise and complain about, how large they are, and TILES compared. | 2026-12-26 |
+| [16-what-tiles-lacks-against-planning-apps.md](16-what-tiles-lacks-against-planning-apps.md) | research | What Tiles lacks against planning apps: what TILES lacks against them, each with its importance (M1 to M19), a matrix of effort against value, and the split between the Beta batches and the future features; the facts about the competitors are in Research 23. | 2026-12-11 |
+| [23-tiles-competitors.md](23-tiles-competitors.md) | research | Tiles' competitors, the planning apps, in one document: who they are, what they charge and how popular they are, what they offer (needs, AI, working with others, languages, currencies), how they look and welcome a new person, their terms, how they promote themselves, what users praise and complain about, how large they are, and TILES compared. | 2026-12-11 |
 
 ## Screens & behaviour
 
@@ -49,14 +49,14 @@ The standard for these documents is [the standard of the documents](../standard.
 | [17-help-and-data-pages.md](17-help-and-data-pages.md) | research | The help page and the data page: how apps present their help and how they keep people's data, what TILES and the website have, and what is left to design and build (Research 16, M10 and M14). | 2026-12-01 |
 | [18-welcoming-new-users.md](18-welcoming-new-users.md) | research | Welcoming new users: what the research says about first-visit tours and help, what the planning apps do, what TILES has, and a welcome for TILES (Research 16, M2). | 2026-12-11 |
 | [19-app-tour-videos.md](19-app-tour-videos.md) | research | App tour videos: how long they last, how fast people read, picture quality, captions, how other apps' tours look, the two TILES preview videos compared, and what was changed in them (Interface 11). | 2026-12-11 |
-| [21-calendar-apps.md](21-calendar-apps.md) | research | Calendar apps: how Google, Apple and Outlook calendars look and work, the pattern they share, the TILES Calendar today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-26 |
-| [22-settings-screens.md](22-settings-screens.md) | research | Settings screens: how Apple, Android, Windows, Notion, Google Calendar and Outlook lay out and run settings, the pattern they share, the TILES Settings today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-26 |
+| [21-calendar-apps.md](21-calendar-apps.md) | research | Calendar apps: how Google, Apple and Outlook calendars look and work, the pattern they share, the TILES Calendar today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-17 |
+| [22-settings-screens.md](22-settings-screens.md) | research | Settings screens: how Apple, Android, Windows, Notion, Google Calendar and Outlook lay out and run settings, the pattern they share, the TILES Settings today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-13 |
 
 ## The app's technology
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [09-app-formats-and-store-rules.md](09-app-formats-and-store-rules.md) | research | The kinds of app (web, installable web, store-packaged, web view, native) and what each system and store requires of an app (Android, iPhone and iPad, Windows, macOS, Linux), matched to Tiles. | 2026-12-26 |
+| [09-app-formats-and-store-rules.md](09-app-formats-and-store-rules.md) | research | The kinds of app (web, installable web, store-packaged, web view, native) and what each system and store requires of an app (Android, iPhone and iPad, Windows, macOS, Linux), matched to Tiles. | 2026-11-28 |
 | [10-protecting-the-app.md](10-protecting-the-app.md) | research | Protecting Tiles' code from copying: what a web app exposes, the ways to protect it (obfuscation, WebAssembly, integrity checks, a server, store integrity), the law (EU copyright, trade secrets), a recommendation in layers, and the GitHub check minutes. | 2026-11-28 |
 | [12-app-speed.md](12-app-speed.md) | research | How fast the app answers: the speed targets (Core Web Vitals, RAIL), the tools most used to check speed, the ways recommended to make a web app faster, and what was done in Tiles with its measures before and after. | 2026-12-14 |
 | [13-organising-documents-and-code.md](13-organising-documents-and-code.md) | research | Organising the documents and the code: the practices most recommended (one purpose for each document, an entry point for each folder, one owner for each fact, current or deleted, nothing unused), the list of ideas they give, each checked against `docs/` and `src/`, and what was applied. | 2026-11-28 |
