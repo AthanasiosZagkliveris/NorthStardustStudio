@@ -2,9 +2,9 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Responsibilities |\n| --- | --- | --- | --- |\n| Maya Chen |  | £1,500 | Loom and warping-mill upkeep; Stock count; Book the Handmade Chelsea stand for 2027; File the confirmation statement; Investigate Warping mill (completed); Source yarns (completed); Weave the first throws (completed); Run first workshops (completed); New colourways on published drafts; Weaving on the looms |\n| Oliver Grant |  | £1,500 | Register trade mark and ICO (completed); Set up VAT and payroll with the accountant (completed); Monthly bookkeeping; Set up Product photography (completed); Order yarn, frames, tea and cake; Operating a studio or shop; Send the spring workshop dates to the mailing list; Pay the ICO data protection fee; Open the Etsy shop and the ClassBento class (completed); Plan the Handmade Chelsea stand (completed); Promote on social media and in groups; Set up repair service (completed); Pack and send orders; Online representation; Customer communication; Christmas open studio weekend (completed); Run the Handmade Chelsea stand; Accountant – Hale & Co; Lawyer; Landlord – Maker Yard; Electrician – Sparks; Courier – Royal Mail; Card fees – Square; Marketplace fees – Etsy; Booking fees – ClassBento |\n\n",
     "forecast": "169b0cce0134b2:14317",
-    "plan": "1f2528d2106b04:144555",
+    "plan": "12c5d403af2d1a:145141",
     "exported": "8e68f78c549da:37888",
-    "planSettings": "1a78005d3bd548:144750",
+    "planSettings": "337e815d339f0:145336",
     "forecastSettings": "ee0497873f108:15119"
   },
   "quillfield": {
@@ -2146,7 +2146,7 @@
       0,
       0
     ],
-    "planShape": "4153872f8c806:141318",
+    "planShape": "1454cae17ba8f3:141898",
     "planNumbers": [
       64,
       2,
@@ -2266,7 +2266,8 @@
       2026,
       2026,
       36,
-      2030,
+      2025,
+      2028,
       2,
       2025,
       1,
@@ -2421,7 +2422,8 @@
       2026,
       2025,
       2028,
-      2030,
+      2025,
+      2028,
       19,
       8,
       2027,

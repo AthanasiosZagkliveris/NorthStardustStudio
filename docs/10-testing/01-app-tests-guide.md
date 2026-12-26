@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,031 tests in 296 files.**
+**3,038 tests in 296 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,381 | 120 |
+| [Screens](#screens-every-test) | 1,153 | 120 |
+| [Business rules](#business-rules-every-test) | 1,385 | 120 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-120 files, 1,150 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+120 files, 1,153 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1275,13 +1275,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **LegalEntityEditor requirement note** (1)
   - names a requirement's note as the expenses name theirs
 
-### src/components/interview/editors/purpose/ (1 file, 5 tests)
+### src/components/interview/editors/purpose/ (1 file, 8 tests)
 
-#### PurposeChoices.test.tsx (5)
+#### PurposeChoices.test.tsx (8)
 
-- **the Mission's and the Vision's questions, PB14 to PB18** (3)
+- **the Mission's and the Vision's questions, PB14 to PB19** (6)
   - draw the Mission's three questions and write its draft into an empty Mission
+  - draw the text itself as a labelled box, always shown, with no tick to hide it
+  - ask PB19 last in the Mission and write its sentence into the draft
   - draw the Vision's two questions and write its draft into an empty Vision
+  - ask the Vision by the year the Opening Date gives, and start its draft with it
   - never write into a Mission the founder wrote
 - **the Values' kinds, PB13** (2)
   - start a line of the Values for each kind ticked, in empty Values
@@ -2056,7 +2059,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-120 files, 1,381 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+120 files, 1,385 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3185,7 +3188,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (19 files, 355 tests)
+### src/framework/engine/choices/ (19 files, 359 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3318,11 +3321,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Vimeo On Demand and Substack are not marketplaces (owner, 2026-12-23 20:35 and 2026-12-24 22:41 UTC+2)** (1)
   - are gone from the one list, the fee rows and the Marketplace subchannels
 
-#### MissionChoices.test.ts (9)
+#### MissionChoices.test.ts (13)
 
-- **the Mission's and the Vision's drafts** (2)
-  - write the Mission as "We [what] for [who], so that [why].", a part left empty dropping out
-  - write the Vision as "In five to ten years, [customers]. We will be [business]."
+- **the Mission's and the Vision's drafts** (6)
+  - write the Mission as "For [who], we [what], so that [why].", the customers first, a part left empty dropping out
+  - keep "they" after the people it means where the answer to PB15 ends in its own phrase (the fault of the old order, "... how they work for small firms")
+  - add PB19 as its own sentence, "We also help [PB19].", only when it is answered
+  - write the Vision as "By [year], [customers]. We will be [business].", "In five to ten years" with no year
+  - take the Vision's year from the end of the Growing window, at least three years from today, none with no Opening Date
+  - ask PB17 by the year, or in five to ten years without one, its example in the future tense
 - **the Values' kinds and the drafts that follow them** (2)
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
