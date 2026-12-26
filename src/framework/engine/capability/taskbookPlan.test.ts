@@ -73,6 +73,16 @@ describe("the organisation planner", () => {
         expect(plan([monthly], { changes: [change({ activityId: "books", hours: "0" })] }).map(block => block.removed ?? false)).toEqual([false]);
     });
 
+    it("moves a change's work to its new date, earlier or later, also when the day it leaves lies past the plan's last day", () => {
+        const count = activity("count", slots([{ id: "c", day: "fri", hours: "1", times: "1", start: "14:00" }]));
+        const move = (moveTo: string): TaskbookChange => ({ id: "m", section: "events", activityId: "count", personId: "p", date: "2027-03-05", hours: "", start: "", moveTo, basis: 1 });
+        const landed = (blocks: ReturnType<typeof plan>) => blocks.filter(block => !block.removed).map(block => block.date + " " + block.hours);
+        // (Earlier: Wednesday 3 March, in a week's plan and in a plan of that day alone; later: Monday 8 March.)
+        expect(landed(plan([count], { changes: [move("2027-03-03")] }, "2027-03-01", "2027-03-07"))).toEqual(["2027-03-03 1"]);
+        expect(landed(plan([count], { changes: [move("2027-03-03")] }, "2027-03-03", "2027-03-03"))).toEqual(["2027-03-03 1"]);
+        expect(landed(plan([count], { changes: [move("2027-03-08")] }, "2027-03-01", "2027-03-08"))).toEqual(["2027-03-08 1"]);
+    });
+
     it("gives staff the country's breaks inside the working day", () => {
         const long = activity("make", slots([{ id: "w", day: "mon", hours: "7", times: "1", start: "09:00" }]));
         const blocks = plan([long], { breaks: breakRuleOf("GB") });
