@@ -20,7 +20,7 @@ Status: **index**, written 2026-12-26. One line per document: where it is, what 
 5. [The design of the Foundation (`04-foundation/`, Foundation 1 and 2)](#5-the-design-of-the-foundation-04-foundation-foundation-1-and-2)
 6. [The questions (`05-questions/`, Questions 1 to 21)](#6-the-questions-05-questions-questions-1-to-21)
 7. [The interface (`06-interface/`, Interface 1 to 11)](#7-the-interface-06-interface-interface-1-to-11)
-8. [The research and the sources (`07-research/`, Research 1 to 26)](#8-the-research-and-the-sources-07-research-research-1-to-26)
+8. [The research and the sources (`07-research/`, Research 1 to 27)](#8-the-research-and-the-sources-07-research-research-1-to-27)
 9. [The design system (`08-design/`, Design 1 to 12)](#9-the-design-system-08-design-design-1-to-12)
 10. [The records (`09-records/`, Records 1 to 4)](#10-the-records-09-records-records-1-to-4)
 11. [The tests](#11-the-tests-10-testing)
@@ -134,7 +134,7 @@ The smaller things every screen shares, down to the smallest text: the text hold
 | [06-interface/10-symbols.md](06-interface/10-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-12-11 |
 | [06-interface/11-first-visit-tour.md](06-interface/11-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-18 |
 
-## 8. The research and the sources (`07-research/`, Research 1 to 26)
+## 8. The research and the sources (`07-research/`, Research 1 to 27)
 
 The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12), how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), what TILES lacks against the planning apps (16), the help and data pages (17), welcoming new users (18), app tour videos (19), stopping layout regressions (20), calendars (21), settings (22), the competitors (23) and receiving funding (24).
 
@@ -166,6 +166,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [07-research/24-receiving-funding.md](07-research/24-receiving-funding.md) | research | Receiving funding: what the documents already say about funding and who owns it, how start-up funding reaches the founder in the six countries (one payment, regular payments, uneven instalments, milestones, once a year, after the spending), the Funding tile's every field and option compared, the gaps, and Periodic laid out as the Payment Plan's Instalments. | 2026-12-11 |
 | [07-research/25-figures-the-law-sets.md](07-research/25-figures-the-law-sets.md) | research | Figures the law sets: every figure, list and edition in TILES that a law, a regulator or a standard sets (thresholds, fees, minimum wage, activity codes, legal forms, registrations), where each lives, when it was checked and next changes; how a register of rules in force is usually kept; the register proposed, its nightly review check, and the Review section's improvements. | 2026-12-26 |
 | [07-research/26-how-each-countrys-law-is-divided.md](07-research/26-how-each-countrys-law-is-divided.md) | research | How each country's law is divided: the levels of government in the six countries, and for each area the app covers (forming a business, tax on profit and sales, employer costs, pay and working time, safety and insurance, consumer law, product safety, data protection, licences and local rules) which level sets it, where it differs inside the country, which place the app reads, and where it reads one place for the whole country. | 2026-12-26 |
+| [07-research/27-the-law-behind-each-rule.md](07-research/27-the-law-behind-each-rule.md) | research | The law behind each rule: for every rule, option and behaviour the app rests on a law for, the body that makes it (the EU, the national parliament, a devolved, state or provincial legislature, a model law, a council, a sector order such as an award, a regulator's code or a licence), the act and section, where another body makes it inside the country, what the app holds and the gaps G13 to G20. | 2026-12-26 |
 
 ## 9. The design system (`08-design/`, Design 1 to 12)
 
