@@ -127,6 +127,7 @@ Status: **index**, written 2026-12-26, written by `npm run docs:index` (the subj
 - **Tests (what each one checks)**: [testing/app-tests-guide](10-testing/01-app-tests-guide.md); [Research 20 (stopping layout regressions)](07-research/20-stopping-layout-regressions.md)
 - **Text holders**: [Interface 1](06-interface/01-text-holders.md)
 - **Text links**: [Interface 5](06-interface/05-text-links.md)
+- **The law behind each rule (who makes it, act and section, sector orders)**: [Research 27](07-research/27-the-law-behind-each-rule.md); [Research 26 (the levels)](07-research/26-how-each-countrys-law-is-divided.md)
 - **Tile and card pattern**: [layout-rules sections 6, 8 to 10](08-design/02-layout-rules.md)
 - **Tile documents (the form and the list)**: [Questions 1 section 11](05-questions/01-questionnaire-plan.md)
 - **To-do list (Beta and Version 1)**: [Records 2](09-records/02-to-do-list.md)
