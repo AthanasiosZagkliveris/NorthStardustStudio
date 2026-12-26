@@ -3239,30 +3239,58 @@
                           {
                             "id": "slot-qf-calls-1",
                             "on": "2-wed",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
                             "start": ""
+                          },
+                          {
+                            "id": "slot-qf-calls-1-pm",
+                            "on": "2-wed",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00"
                           },
                           {
                             "id": "slot-qf-calls-2",
                             "on": "3-wed",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
                             "start": ""
+                          },
+                          {
+                            "id": "slot-qf-calls-2-pm",
+                            "on": "3-wed",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00"
                           },
                           {
                             "id": "slot-qf-calls-3",
                             "on": "4-wed",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
                             "start": ""
                           },
                           {
+                            "id": "slot-qf-calls-3-pm",
+                            "on": "4-wed",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00"
+                          },
+                          {
                             "id": "slot-qf-calls-4",
                             "on": "3-fri",
-                            "hours": "7.25",
+                            "hours": "4.25",
                             "times": "1",
                             "start": ""
+                          },
+                          {
+                            "id": "slot-qf-calls-4-pm",
+                            "on": "3-fri",
+                            "hours": "3",
+                            "times": "1",
+                            "start": "14:00"
                           }
                         ]
                       }
@@ -3339,7 +3367,7 @@
                             "month": "12",
                             "hours": "0.25",
                             "times": "1",
-                            "start": ""
+                            "start": "15:45"
                           }
                         ]
                       }
@@ -4243,9 +4271,16 @@
                         {
                           "id": "slot-qf-social-1",
                           "on": "2-thu",
-                          "hours": "6",
+                          "hours": "4.25",
                           "times": "1",
                           "start": ""
+                        },
+                        {
+                          "id": "slot-qf-social-1-pm",
+                          "on": "2-thu",
+                          "hours": "1.75",
+                          "times": "1",
+                          "start": "14:00"
                         }
                       ]
                     }
@@ -4675,7 +4710,7 @@
             },
             "openingHours": {
               "from": "09:00",
-              "to": "17:00",
+              "to": "17:30",
               "days": {
                 "mon": {
                   "open": true,
