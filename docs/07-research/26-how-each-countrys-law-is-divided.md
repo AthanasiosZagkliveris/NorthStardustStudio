@@ -14,7 +14,7 @@ Related: Research 25 (the figures each law sets, with their dates), Research 3 (
 
 | Country | Levels that make law for a business | Parts below the country | How the app knows the place today |
 |---|---|---|---|
-| **GB** United Kingdom | UK Parliament; the Scottish Parliament, the Senedd (Wales) and the Northern Ireland Assembly for devolved matters; local councils | 4 nations: England, Scotland, Wales, Northern Ireland. Scotland and Wales make law on whatever is not reserved to the UK; Northern Ireland on "transferred" matters, with others "reserved" or "excepted" | No question. The nation is read from the postcode in the address (BT is Northern Ireland, the Scottish areas are Scotland, the rest England & Wales), for public holidays only |
+| **GB** United Kingdom | UK Parliament; the Scottish Parliament, the Senedd (Wales) and the Northern Ireland Assembly for devolved matters; local councils | 4 nations: England, Scotland, Wales, Northern Ireland. Scotland and Wales make law on whatever is not reserved to the UK; Northern Ireland on "transferred" matters, with others "reserved" or "excepted" | No question. The nation is read from the postcode in the address (BT is Northern Ireland, the Scottish areas are Scotland, the rest England & Wales), for public holidays and the check for working with children |
 | **IE** Ireland | The Oireachtas; EU law, which applies directly; 31 local authorities | None with law-making powers | Not needed: one national law |
 | **US** United States | Congress and federal agencies; each state's legislature; counties and cities | 50 states and the District of Columbia | The **State** question on the Legal Entity (the state of formation), read for the state's filings, fees, sales tax and minimum wage |
 | **CA** Canada | Parliament (the matters the Constitution gives it); each province's and territory's legislature; municipalities | 10 provinces, 3 territories | The **Province or Territory** question on the Legal Entity, with "Federal (Corporations Canada)" as a choice, read for the minimum wage and public holidays |
@@ -133,7 +133,7 @@ Each table says who sets the rule, where it differs inside the country, and what
 | GB | **Councils** grant most licences (food registration, alcohol, street trading); business rates are set **by nation**: England's councils collect them, and Scotland, Wales and Northern Ireland run their own schemes and reliefs | Rates, reliefs and licensing law differ by nation; Sunday trading differs by nation | Business rates with England's small business rate relief (GB17), for the whole UK; Sunday trading by nation as text |
 | IE | National law; the **local authorities** collect commercial rates and grant planning and some trading licences | Each authority's rate | Not held |
 | US | **Federal, state and local**: "States tend to regulate a broader range of activities than the federal government"; counties and cities set their own licences and permits | Each state, county and city | Not held |
-| CA | **Provincial and municipal**: provinces license trades and activities; cities issue business licences | Each province and city | Ontario's retail holiday closing as text |
+| CA | **Provincial and municipal**: provinces license trades and activities; cities issue business licences | Each province and city | Ontario's retail holidays as text, for every province |
 | AU | **State, territory and local**: occupational and activity licences by state; councils for food premises, signage and trading | Each state and council | Public holidays by state |
 | NZ | National law; **councils** register most food businesses (MPI registers custom food control plans), grant alcohol licences and make bylaws | Each council's bylaws and fees | Not held |
 
@@ -154,6 +154,7 @@ These are the places where the law differs inside the country and the app gives 
 | G9 | AU | Employment (3.5) | The national system for every business | Western Australia's state system for a sole trader, partnership or trust without a company |
 | G10 | US | Working time (3.5) | The federal overtime week, no break | Daily overtime and breaks in some states |
 | G11 | US, CA | The place (section 2) | The state or province of formation | The rules of where the business works and sells |
+| G12 | CA | Shop trading hours (3.10) | Ontario's retail holidays in the Opening Hours' "i" | Each province sets its own |
 
 ## 5. What this means for each country
 
@@ -161,7 +162,40 @@ These are the places where the law differs inside the country and the app gives 
 - **One law with a split inside:** the United Kingdom (Scotland's Income Tax; Northern Ireland's employment, safety and product law; each nation's rates and holidays) and Australia (one company, tax, consumer and employment law, with payroll tax, workers' compensation, safety and holidays by state).
 - **Two full levels:** the United States and Canada, where the state or province sets most of what an employer and a seller follow, beside the federal law.
 
-## 6. Sources
+## 6. The figures and lists of Research 25, by level
+
+Each row of Research 25, section 2, beside the level of the country that sets it (section 3). **Held as the law is divided** means the app holds a value for each part where the law differs; **one place for the country** means one value stands for parts that differ (the gap in section 4).
+
+| Row (Research 25) | The level that sets it | Held for | How it compares |
+|---|---|---|---|
+| F1 Consumption-tax threshold | national in GB, IE, AU, NZ; federal in CA; state in the US | one value each; the US by state (F3) | Held as the law is divided |
+| F2 Company fees | national in GB, AU, NZ; federal or provincial in CA | CA federal incorporation only | One place for the country: a provincial incorporation's fees are not held |
+| F3 US state filings, fees, sales tax | state | each state and DC | Held as the law is divided; county and city sales tax not held |
+| F4 ICO fee | UK | UK | Held as the law is divided |
+| F5 Legal start deadlines | UK, IE | UK, IE | Held as the law is divided |
+| F7 Minimum wage | national in GB, IE, AU, NZ; federal and provincial in CA; federal and state in the US | each province and state | Held as the law is divided; city rates (New York City, Portland) only as a note |
+| F10, F11 Least to live on | national | national | Held as the law is divided |
+| F12 Consumption-tax rate | national in GB, IE, AU, NZ; federal and provincial in CA | CA the 5% GST | One place for the country (G2) |
+| F13 Least paid leave | provincial in CA | Ontario's | One place for the country (G1) |
+| F14 Overtime week | federal and state in the US; provincial in CA | US federal; Ontario's | One place for the country (G1, G10) |
+| F15 Breaks | provincial in CA; state in the US; Great Britain and Northern Ireland each their own | Ontario's for CA; none for the US; Great Britain's for the UK | One place for the country (G1, G5, G10) |
+| F16 Holiday premium | provincial in CA | Ontario's | One place for the country (G1) |
+| F17 Employers' liability cover | Great Britain and Northern Ireland each their own law | Great Britain's guide | One place for the country (G5); the least cover, £5 million, is the same |
+| F18 Business rates relief | each UK nation | England's | One place for the country (G4) |
+| F19, F20 Hallmarks, right to cancel | national in GB and IE | GB, IE | Held as the law is divided |
+| F21 Product safety dates | US federal; GB | US, GB | Held as the law is divided; Northern Ireland follows the EU (G6) |
+| L1 to L5 Activity codes | each country's registry | each country | Held as the law is divided |
+| L6 Legal forms | state in the US; federal or provincial in CA | the forms by country; the registry by state or province | Held as the law is divided |
+| L10 Public holidays | each UK nation; each province, state and region | each nation, province, state, show area and region | Held as the law is divided |
+| L11 Product safety | Great Britain and Northern Ireland differ | Great Britain's | One place for the country (G6) |
+| L13 Working with children | each UK nation; each Australian state | each UK nation; AU named by state | Held as the law is divided |
+| L15 Shop trading hours | each UK nation; each province; each state | each UK nation; Ontario's; AU and the US as a pointer to the state | One place for the country in CA (G12) |
+| L16 Room capacity | AU by state | AU named by state | Held as the law is divided |
+| L17 Statements of law | Scotland's Income Tax; Quebec's QPP | one national page each | One place for the country (G3, G7) |
+
+What Research 26 adds that Research 25 holds no row for: payroll tax and workers' compensation by Australian state (G8), the provincial sales taxes of Canada (G2), Western Australia's state employment system (G9), and the state and provincial consumer and privacy laws (sections 3.7 and 3.9), which the app holds no rule for.
+
+## 7. Sources
 
 All opened on 26 December 2026 unless another date is given.
 
