@@ -348,6 +348,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     its full cost of £323 (from £312.35); funding need £31,352 -> £30,027, break even still Feb 2026. WRITE_GOLDEN=all.
     2026-12-23, How do you take payments? on each Offering (owner's pick 23:22 UTC+2, "Move it to the Offering"; O38): the export prints it under each Offering,
     not the Segment; the Business Plan's "Payments taken" reads the Offerings, word for word as before. Every figure as it was. WRITE_GOLDEN=1.
+    2026-12-26, How do your customers like to socialise? rated 1 to 5 (owner's go 23:16 UTC+2, the Profile & Segment plan): Lumen's "Online & in person" is 3,
+    so the export prints "3 of 5". Only the export's hash moved; every figure as it was. WRITE_GOLDEN=all.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

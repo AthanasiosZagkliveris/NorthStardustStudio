@@ -1,5 +1,6 @@
 import { JOB_INFO, JOB_LEVELS, JOB_RENAMED, SEGMENT_QUESTIONS, ratingWords, segmentServesPeople, type SegmentAnswers, type SegmentContext, type SegmentOption } from "./SegmentQuestions.ts";
 import { choiceLimit } from "../PositioningIds.ts";
+import { kindsFromCodes, quotedFromCodes } from "../legal/OfferingActivities.ts";
 
 /**
  * THE PROFILE'S QUESTIONS (Questions 13): a typical person of the Segment, asked only what the Segment cannot. A Profile keeps its answers as `questions` (question id -> the option ids chosen; the
@@ -172,7 +173,8 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     {
         id: "d1", box: "habits", label: "How does {s} compare options?", many: true, max: 3,
         // The ids stay those of the first wording (they are saved answers and the Segment reads them): only the words changed, so a review online and a recommendation by people are told apart.
-        // (Owner, 2026-11-16 17:38: "A demo, trial or sample" is five ways to try it first, each shown where one of the Segment's Offerings fits it: TRIAL_OPTIONS.)
+        // (Owner, 2026-11-16 17:38: "A demo, trial or sample" is five ways to try it first. Every one is shown: the Offering never shapes the Profile (owner, 2026-12-26
+        // 22:47 UTC+2); the activity codes put first the ways that fit their kinds, TRIES_OF_KIND.)
         // (Owner, 2026-12-17: "A meeting or call" is a phone call or a video call, each its own channel; a saved one reads as a video call, d1Migrated.)
         // (I9, 2026-12-19: "Comparison sites" merged into the online reviews, a saved one reads there (d1Migrated); I1: "Seeing or trying it in person" added.)
         options: list(["Your website", "Reviews and recommendations online", "Seeing or trying it in person", "A free sample", "A free trial", "A demo", "A taster session or free class", "A catalogue or brochure", "A quote or proposal", "What other people recommend", "A phone call", "A video call"]).map(option => option.id === "reviews-and-recommendations-online" ? { ...option, label: "Online reviews & comparison sites" } : option.id === "what-other-people-recommend" ? { ...option, label: "Word of mouth / referrals" } : option),
@@ -489,7 +491,8 @@ export function profileQuestionAsked(question: ProfileQuestion, segment: Segment
         case "c4":
             // A business Segment is not asked how it socialises: its Profiles are asked about events always (owner, 2026-11-08).
             // (And where the Segment discovers at events or trade shows (G3, the Profile plan): which events, even where it socialises mostly online.)
-            return business || (segment.social ?? []).some(id => id === "mixed" || id === "inperson") || (segment.discover ?? []).includes("events");
+            // (Socialising rated 3 to 5, online & in person to in person: the Profile & Segment plan, change 9.)
+            return business || (segment.social ?? []).some(id => id === "3" || id === "4" || id === "5") || (segment.discover ?? []).includes("events");
         case "d1":
             // A Segment that buys on impulse, or when it urgently needs it, does not compare options first (2026-11-08); one that buys out of habit is asked, with no start.
             return !(segment.path ?? []).some(id => id === "impulse" || id === "urgent");
@@ -583,13 +586,9 @@ export function profileOptionsShown(question: ProfileQuestion, segment: SegmentA
     const online = setting.length > 0 && setting.every(id => id === "online" || id === "marketplace") && (segment.reach ?? []).length > 0 && (segment.reach ?? []).every(id => id === "online");
     const impossible = question.id === "d1" && online ? ["seeing-or-trying-it-in-person"]
         : question.id === "a3" && working(segment) ? WORK_NOT_THERE[(segment.workenv ?? [])[0] ?? ""] ?? [] : [];
-    // (D1's ways to try it first: those the Segment's Offerings fit, where they are known; owner, 2026-11-16 17:38.)
-    const untried = question.id === "d1" && context.trials ? Object.keys(TRIAL_OPTIONS).filter(id => !context.trials!.includes(TRIAL_OPTIONS[id])) : [];
-    // (A quote and a call to talk it through only where an Offering's price can depend on the job (segmentQuoted; owner's go 2026-12-24 21:03 UTC+2, "Yes build"):
-    // a set-price class or a product from stock has nothing to quote. The one narrowing of a tendency on D1 (Questions 13 s9).)
-    const unquoted = question.id === "d1" && context.quoted === false ? NEEDS_A_QUOTE : [];
-    const options = question.options.filter(option => (!hidden.includes(option.id) && !untried.includes(option.id) && !impossible.includes(option.id) && !unquoted.includes(option.id))
-        || chosen.includes(option.id));
+    // (THE OFFERING NEVER SHAPES THE PROFILE (owner, 2026-12-26 22:47 UTC+2: "positioning (identity) could effect segment and profile, segment and profile, could effect the
+    // offering. But offering cannot effect the segment or the profile."): D1 shows every way to try it, the quote and the calls; Identity's codes only order them.)
+    const options = question.options.filter(option => (!hidden.includes(option.id) && !impossible.includes(option.id)) || chosen.includes(option.id));
     let first: string[] = [];
     if (question.id === "a7") {
         first = [...new Set(context.relations.flatMap(id => HOUSEHOLD_FIRST[id] ?? []))];
@@ -641,8 +640,29 @@ const NOT_FELT_BY_A_CHILD = ["attractive", "reminded-of-good-times"];
 /** Positioning's purposes, the goal each puts first (G1). */
 const PURPOSE_GOAL: Readonly<Record<string, string>> = {
     learning: "learn-something-new", creation: "express-who-they-are", growth: "win-customers-or-earn-more", productivity: "save-time-money", compliance: "meet-a-requirement",
-    access: "get-easier-access", entertainment: "enjoy-themselves", social: "enjoy-themselves"
+    access: "get-easier-access", entertainment: "enjoy-themselves", social: "enjoy-themselves",
+    // (P1 to P3, the Profile & Segment plan: Everyday Needs saves time or money; Health and Protection fix a problem.)
+    everyday: "save-time-money", health: "get-a-problem-fixed", protection: "get-a-problem-fixed"
 };
+/**
+ * THE PROFILE & SEGMENT PLAN'S ORDERS (owner's go 2026-12-26 23:16 UTC+2, every pairing as proposed but C8): what Positioning's purposes put first on each
+ * question (P4 to P26). Sources: Research 5 and the Elements of Value (FUN-48, FUN-49); the rest are the owner's assumptions, kept on his go. Only an order.
+ */
+const PURPOSE_FIRST: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
+    b1: { protection: ["safety-and-low-risk"], compliance: ["safety-and-low-risk"], everyday: ["ease-and-convenience", "lower-price"], learning: ["expert-knowledge"], social: ["shared-values-or-identity"] },
+    c2: { growth: ["linkedin"], creation: ["pinterest", "instagram"], gifting: ["pinterest", "instagram"] },
+    c3: { social: ["meetup", "facebook-group"] },
+    c4: { learning: ["workshop"], creation: ["workshop"], growth: ["talk"] },
+    e2: { productivity: ["it-takes-too-long", "they-have-no-time-or-capacity"], learning: ["they-lack-the-know-how"] },
+    emotional: {
+        health: ["healthy-and-well"], gifting: ["rewarded-treated"], protection: ["calm-and-worry-free"], creation: ["proud-of-what-they-own-or-made"],
+        learning: ["fulfilled-as-they-grow"], entertainment: ["entertained"]
+    },
+    social: { gifting: ["as-caring-for-others-or-the-planet"], social: ["as-part-of-a-group-they-value"] },
+    e3: { health: ["risk-or-security", "whether-they-can-trust-you"], protection: ["risk-or-security", "whether-they-can-trust-you"], gifting: ["what-others-will-think"] }
+};
+/** One social medium, the community of the same platform it puts first (C1, C2). */
+const MEDIUM_COMMUNITY: Readonly<Record<string, string>> = { facebook: "facebook-group", linkedin: "slack" };
 /** The end user's outcome (End user, 9), the goal it puts first (G1). */
 const OUTCOME_GOAL: Readonly<Record<string, string>> = { learning: "learn-something-new", enjoy: "enjoy-themselves" };
 /** The Segment's Differentiation, the values it puts first in B1 (G2). */
@@ -682,6 +702,11 @@ function profileOrder(id: string, segment: SegmentAnswers, context: SegmentConte
     const discover = segment.discover ?? [];
     const setting = segment.setting ?? [];
     const industry = (segment.industry ?? [])[0] ?? "";
+    const purposes = (context.purposes ?? []).flatMap(entry => PURPOSE_FIRST[id]?.[entry] ?? []);
+    const age = (answers.a1 ?? [])[0] ? Number((answers.a1 ?? [])[0]) : NaN;
+    const ageGroup = (segment.age ?? [])[0] ?? "";
+    const comfort = Number((segment.comfort ?? [])[0] ?? 0);
+    const uneasy = comfort >= 1 && comfort <= 2;
     switch (id) {
         case "c2": {
             const age = Number((answers.a1 ?? [])[0]);
@@ -689,15 +714,36 @@ function profileOrder(id: string, segment: SegmentAnswers, context: SegmentConte
             return [
                 ...(Number.isFinite(age) && (answers.a1 ?? [])[0] !== "" && age > 0 && age < 25 ? ["tiktok", "instagram"] : []),
                 ...(job === "manager" || job === "professional" ? ["linkedin"] : []),
-                ...(discover.includes("creators") ? ["youtube", "instagram", "tiktok"] : [])
+                ...(discover.includes("creators") ? ["youtube", "instagram", "tiktok"] : []),
+                ...purposes
             ];
         }
+        case "c3": {
+            // (C1 to C3, S5, P26: the community of a platform she uses; Discord and Reddit for the young (Ofcom, 2025) or a Segment that socialises online.)
+            const social = Number((segment.social ?? [])[0] ?? 0);
+            return [
+                ...(answers.c2 ?? []).map(entry => MEDIUM_COMMUNITY[entry]).filter((entry): entry is string => !!entry),
+                ...((age > 0 && age < 25) || ageGroup === "minor" || ageGroup === "young" ? ["discord", "reddit"] : []),
+                ...(social === 1 || social === 2 ? ["discord", "reddit"] : []),
+                ...purposes
+            ];
+        }
+        case "c1":
+            // (C4: 65 or over, or a Segment of 65 or over, the tablet first.)
+            return age >= 65 || ageGroup === "active" || ageGroup === "dependent" ? ["tablet"] : [];
         case "c4": {
             const job = (answers.a3 ?? [])[0];
-            return [...(job === "manager" || job === "professional" ? ["talk"] : []), ...(industry === "manufacturing" || industry === "construction" ? ["fair"] : [])];
+            // (S4: a Segment that buys at markets, the market first; then Positioning's purposes, P23 and P24.)
+            return [
+                ...(job === "manager" || job === "professional" ? ["talk"] : []), ...(industry === "manufacturing" || industry === "construction" ? ["fair"] : []),
+                ...(setting.includes("markets") ? ["market"] : []), ...purposes
+            ];
         }
         case "d1":
             return [
+                // (C5, C6: a market or a fair, seeing or trying it in person; a workshop, a taster.)
+                ...((answers.c4 ?? []).some(entry => entry === "market" || entry === "fair") ? ["seeing-or-trying-it-in-person"] : []),
+                ...((answers.c4 ?? []).includes("workshop") ? ["a-taster-session-or-free-class"] : []),
                 ...((answers.c3 ?? []).length > 0 ? ["what-other-people-recommend", "reviews-and-recommendations-online"] : []),
                 ...(discover.includes("peers") ? ["what-other-people-recommend"] : []),
                 ...(discover.includes("search") ? ["reviews-and-recommendations-online"] : []),
@@ -706,13 +752,23 @@ function profileOrder(id: string, segment: SegmentAnswers, context: SegmentConte
                 // (Owner's yes 2026-12-24 01:46 UTC+2: your website where they buy online; a quote where a business buys formally; a call where they buy directly from you.)
                 ...(setting.includes("online") ? ["your-website"] : []),
                 ...(context.frame === "business" && (segment.authorise ?? []).some(entry => entry === "executive" || entry === "multi" || entry === "procurement") ? ["a-quote-or-proposal"] : []),
-                ...(setting.includes("direct") ? ["a-phone-call", "a-video-call"] : [])
+                ...(setting.includes("direct") ? ["a-phone-call", "a-video-call"] : []),
+                ...(discover.includes("samples") ? TRIED_OPTIONS : []),
+                // (Identity last (Questions 13 s9.1): the ways to try it the activity codes' kinds fit, and a quote where a business buys or a code is work priced
+                // for each customer; the Profile & Segment plan, change 11.)
+                ...(context.frame === "business" || quotedFromCodes(context.country ?? "", context.codes ?? []) ? ["a-quote-or-proposal"] : []),
+                ...kindsFromCodes(context.country ?? "", context.codes ?? []).flatMap(kind => kind === "service" && context.frame === "business" ? ["a-demo"] : TRIES_OF_KIND[kind] ?? [])
             ];
         case "a3":
             // (Education before the workplace: owner's yes 2026-12-24 01:46 UTC+2.)
             return [...(segment.education ?? []).flatMap(entry => WORK_BY_EDUCATION[entry] ?? []), ...(WORK_THERE[(segment.workenv ?? [])[0] ?? ""] ?? [])];
         case "b1":
-            return (segment.differentiation ?? []).flatMap(entry => DIFFERENCE_VALUES[entry] ?? []);
+            // (C7: a household with children, safety first; then the Differentiation, then Positioning's purposes, P4 to P9.)
+            return [
+                ...((answers.a7 ?? []).some(entry => entry === "family" || entry === "single-parent") ? ["safety-and-low-risk"] : []),
+                ...(segment.differentiation ?? []).flatMap(entry => DIFFERENCE_VALUES[entry] ?? []),
+                ...purposes
+            ];
         case "e1":
             return [
                 ...((segment.trigger ?? []).includes("need") ? ["get-a-problem-fixed"] : []),
@@ -720,30 +776,55 @@ function profileOrder(id: string, segment: SegmentAnswers, context: SegmentConte
                 ...(context.endsUser ? (segment["u-outcome"] ?? []).flatMap(entry => OUTCOME_GOAL[entry] ?? []) : []),
                 ...(context.purposes ?? []).flatMap(entry => PURPOSE_GOAL[entry] ?? [])
             ];
-        case "e2":
-            return byRating(answers, "b1").map(value => VALUE_FRUSTRATION[value]).filter((entry): entry is string => !!entry);
+        case "e2": {
+            // (C11: saving time or money, delays and cost; S1: a low income, cost; S2: uneasy online, hassle; then P18 and P19.)
+            const income = Number((segment.income ?? [])[0] ?? 0);
+            return [
+                ...byRating(answers, "b1").map(value => VALUE_FRUSTRATION[value]).filter((entry): entry is string => !!entry),
+                ...((answers.e1 ?? []).includes("save-time-money") ? ["it-takes-too-long", "it-costs-too-much"] : []),
+                ...(income >= 1 && income <= 2 ? ["it-costs-too-much"] : []),
+                ...(uneasy ? ["it-is-too-complicated"] : []),
+                ...purposes
+            ];
+        }
         case "e3":
             return [
                 ...byRating(answers, "e2").map(entry => FRUSTRATION_WORRY[entry]).filter((entry): entry is string => !!entry),
-                ...(REGULATED.includes(industry) ? ["risk-or-security"] : [])
+                // (C9, C10: the one who decides weighs the price and the risk, the one who uses it how hard it is (OU); C12: who compares by reviews or
+                // word of mouth weighs trust; C13, C14: a way to be seen, what others think; a need, whether it fits.)
+                ...((answers.a5 ?? []).includes("decide") ? ["the-price-or-their-budget", "risk-or-security"] : []),
+                ...((answers.a5 ?? []).includes("use") ? ["how-hard-it-is-to-use"] : []),
+                ...((answers.d1 ?? []).some(entry => entry === "reviews-and-recommendations-online" || entry === "what-other-people-recommend") || discover.includes("peers") ? ["whether-they-can-trust-you"] : []),
+                ...([...(answers.social ?? []), ...(answers["social-b2b"] ?? [])].some(Boolean) ? ["what-others-will-think"] : []),
+                ...((answers.functional ?? []).some(Boolean) ? ["whether-it-fits-their-needs"] : []),
+                // (S3: uneasy online, how hard it is to use.)
+                ...(uneasy ? ["how-hard-it-is-to-use"] : []),
+                ...(REGULATED.includes(industry) ? ["risk-or-security"] : []),
+                ...purposes
             ];
         case "functional": case "emotional": case "emotional-b2b": case "social": case "social-b2b":
             return [
                 ...byRating(answers, "e1").flatMap(goal => GOAL_NEEDS[id]?.[goal] ?? []),
-                ...(id === "emotional" && (segment.trigger ?? []).includes("boredom") ? ["entertained"] : [])
+                ...(id === "emotional" && (segment.trigger ?? []).includes("boredom") ? ["entertained"] : []),
+                // (S6: who shop for sales, seasons or planned gifts, rewarded; S7: a premium Differentiation, delighted by how it looks.)
+                ...(id === "emotional" && (segment.trigger ?? []).includes("seasonal") ? ["rewarded-treated"] : []),
+                ...(id === "emotional" && (segment.differentiation ?? []).includes("premium") ? ["delighted-by-how-it-looks"] : []),
+                ...purposes
             ];
         default:
             return [];
     }
 }
 
-/** D1's ways to try it first (owner, 2026-11-16 17:38), each by the way the Segment's Offerings can be tried (segmentTrials). */
-export const TRIAL_OPTIONS: Readonly<Record<string, string>> = {
-    "a-free-sample": "sample", "a-free-trial": "trial", "a-demo": "demo", "a-taster-session-or-free-class": "taster", "a-catalogue-or-brochure": "catalogue"
+/**
+ * D1's ways to try it that fit each kind of Offering the activity codes name (kindsFromCodes; the Profile & Segment plan, change 11): goods a free sample and a
+ * catalogue; software or publishing a free trial and a demo; education, arts or recreation a taster; another service a demo, and a taster for people (a business
+ * buyer is shown a demo). Only an order.
+ */
+const TRIES_OF_KIND: Readonly<Record<string, readonly string[]>> = {
+    physical: ["a-free-sample", "a-catalogue-or-brochure"], digital: ["a-free-trial", "a-demo"], classes: ["a-taster-session-or-free-class"], service: ["a-demo", "a-taster-session-or-free-class"]
 };
 /** D1's options where they tried it: the sales funnel's middle step is a trial (funnelIsTrial). */
-/** D1's options that fit only an Offering priced for each customer (segmentQuoted). */
-const NEEDS_A_QUOTE: readonly string[] = ["a-quote-or-proposal", "a-phone-call", "a-video-call"];
 
 export const TRIED_OPTIONS: readonly string[] = ["a-free-sample", "a-free-trial", "a-demo", "a-taster-session-or-free-class"];
 /** D1's single option before 2026-11-16, read as the ways that fit. */
@@ -753,15 +834,13 @@ const OLD_MEETING = "a-meeting-or-call";
 /** D1's "Comparison sites" before 2026-12-19 (I9), read as the online reviews it merged into. */
 const OLD_COMPARISON = "comparison-sites";
 
-/** D1 saved before 2026-11-16: "A demo, trial or sample" becomes the ways to try it the Segment's Offerings fit (a catalogue aside), A demo where none fits. */
-function d1Migrated(saved: readonly string[], context: SegmentContext): string[] {
+/** D1 saved before 2026-11-16: "A demo, trial or sample" becomes A demo (the Offering never shapes the Profile: owner, 2026-12-26 22:47 UTC+2). */
+function d1Migrated(saved: readonly string[]): string[] {
     const chosen = [...new Set(saved.map(id => id === OLD_MEETING ? "a-video-call" : id === OLD_COMPARISON ? "reviews-and-recommendations-online" : id))];
     if (!chosen.includes(OLD_DEMO)) {
         return chosen;
     }
-    const fitting = TRIED_OPTIONS.filter(id => (context.trials ?? []).includes(TRIAL_OPTIONS[id]));
-    const ways = fitting.length > 0 ? fitting : ["a-demo"];
-    return [...new Set(chosen.flatMap(id => id === OLD_DEMO ? ways : [id]))];
+    return [...new Set(chosen.flatMap(id => id === OLD_DEMO ? ["a-demo"] : [id]))];
 }
 
 /** Whether the Segment's customers are working (Are your customers working? Yes): its work questions count only then, and Why are they not working? only otherwise. */
@@ -811,12 +890,11 @@ function startOf(question: ProfileQuestion, segment: SegmentAnswers, context: Se
         case "d1": {
             const path = first(segment.path);
             const byPath = path === "researcher" ? ["reviews-and-recommendations-online"] : path === "validator" ? ["what-other-people-recommend"] : [];
-            // (FROM WHERE THE SEGMENT DISCOVERS (1.3 and 2.6, the second batch of the review; owner, 2026-11-18 00:46): free samples, tasters or trials start the ways to
-            // try it first its Offerings fit -- none while an Offering does not yet say what it is (O1) --; media, reviews and comparison sites start Online reviews / ratings.)
+            // (FROM WHERE THE SEGMENT DISCOVERS (1.3 and 2.6, the second batch of the review; owner, 2026-11-18 00:46): media, reviews and comparison sites start Online
+            // reviews / ratings. Free samples, tasters or trials put the four ways to try it first, unticked (profileOrder): the Offering never shapes the Profile.)
             const discover = segment.discover ?? [];
-            const tried = discover.includes("samples") && context.trials && (context.forms ?? []).length > 0 ? TRIED_OPTIONS.filter(id => context.trials!.includes(TRIAL_OPTIONS[id])) : [];
             const reviews = discover.includes("media") ? ["reviews-and-recommendations-online"] : [];
-            const started = [...new Set([...byPath, ...tried, ...reviews])];
+            const started = [...new Set([...byPath, ...reviews])];
             return started.length > 0 ? started : undefined;
         }
         case "d2": {
@@ -914,7 +992,7 @@ export function profileSettle(saved: SegmentAnswers, segment: SegmentAnswers, co
         settled.a5 = [...ALL_ROLES];
     }
     if (answers.d1) {
-        answers.d1 = d1Migrated(answers.d1, context);
+        answers.d1 = d1Migrated(answers.d1);
     }
     for (const question of QUESTIONS) {
         const chosen = answers[question.id];

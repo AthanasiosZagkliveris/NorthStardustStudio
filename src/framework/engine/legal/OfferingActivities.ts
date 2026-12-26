@@ -60,8 +60,27 @@ export function kindsFromCode(country: string, code: string): OfferingKind[] {
 }
 
 /** The kinds the Organisation's codes fit, in the order of its codes (the first is the main activity). */
-function kindsFromCodes(country: string, codes: readonly string[]): OfferingKind[] {
+export function kindsFromCodes(country: string, codes: readonly string[]): OfferingKind[] {
     return [...new Set(codes.flatMap(code => kindsFromCode(country, code)))];
+}
+
+/**
+ * THE CODES OF WORK PRICED FOR EACH CUSTOMER (the Profile & Segment plan, change 11; owner's go 2026-12-26 23:16 UTC+2): construction, IT and professional, scientific
+ * and technical services, where a price usually follows the job, so a quote comes first on the Profile's D1. SIC 2007 / NACE: 41 to 43, 62, 69 to 74; NAICS 2022: 23,
+ * 541; ANZSIC 2006: 30 to 32, 69, 70. Only an order: a code says what the business may sell, not how each Offering is priced.
+ */
+const QUOTED_CODES: Readonly<Record<Family, readonly string[]>> = {
+    sic: ["41", "42", "43", "62", "69", "70", "71", "72", "73", "74"],
+    naics: ["23", "541"],
+    anzsic: ["30", "31", "32", "69", "70"]
+};
+
+/** Whether one of the Organisation's codes is work usually priced for each customer (QUOTED_CODES). */
+export function quotedFromCodes(country: string, codes: readonly string[]): boolean {
+    return codes.some(code => {
+        const plain = digits(code);
+        return plain !== "" && QUOTED_CODES[familyOf(country)].some(prefix => plain.startsWith(prefix));
+    });
 }
 
 /** An Offering's kind, from its Type and, for a Service, its form ("classes": a skill they learn in a session or a course, offeringFormOf); null where it is not known yet. */

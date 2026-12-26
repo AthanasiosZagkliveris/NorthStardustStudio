@@ -422,7 +422,7 @@ describe("2.8: no payment service where they buy on a marketplace", () => {
 describe("the Segment's Support & Communication", () => {
     const people = { ...OPEN, frame: "people" as const };
     const help = (answers: SegmentAnswers, context: SegmentContext) => ids(segmentOptions(question("help"), answers, context));
-    const reach = { social: false, community: false, video: false, inperson: false };
+    const reach = { social: false, community: false };
 
     it("asks where they reach you for help, how fast you reply and how you keep in touch, in its own box, outside the Description", () => {
         expect(SEGMENT_QUESTIONS.filter(entry => entry.box === "support").map(entry => entry.id)).toEqual(["help", "reply", "keep"]);
@@ -433,12 +433,15 @@ describe("the Segment's Support & Communication", () => {
         expect(segmentSettle({ reply: ["oneday"] }, { ...people, stage: "plan" }).reply).toEqual(["oneday"]);
     });
     it("always offers a phone, text or messaging apps, email and Other; the rest where the Segment's answers fit them", () => {
-        expect(help({}, { ...people, help: reach })).toEqual(["phone", "email", "other"]);
-        expect(help({ setting: ["online"] }, { ...people, help: { ...reach, social: true } })).toEqual(["phone", "email", "social", "contact", "faq", "other"]);
+        expect(help({ setting: ["direct"] }, { ...people, help: reach })).toEqual(["phone", "email", "other"]);
+        expect(help({ setting: ["online"] }, { ...people, help: { ...reach, social: true } })).toEqual(["phone", "email", "social", "contact", "faq", "video", "other"]);
         expect(help({ setting: ["marketplace"] }, { ...people, help: { ...reach, community: true } })).toEqual(["phone", "email", "community", "marketplace", "other"]);
-        // (A video call for a live online session or a business buyer; in person for a session in person, a collection or a shop.)
-        expect(help({}, { ...people, help: { ...reach, video: true } })).toContain("video");
-        expect(help({}, { ...people, frame: "business", help: reach })).toContain("video");
+        // (A video call for a business buyer or where they buy online; in person where they buy in a shop or at markets. The Offering never shapes the Segment
+        // (owner, 2026-12-26 22:47 UTC+2): how an Offering is received is not read; while where they buy is not answered, both are offered.)
+        expect(help({ setting: ["online"] }, { ...people, help: reach })).toContain("video");
+        expect(help({ setting: ["direct"] }, { ...people, frame: "business", help: reach })).toContain("video");
+        expect(help({ setting: ["shop"] }, { ...people, help: reach })).not.toContain("video");
+        expect(help({}, { ...people, help: reach })).toEqual(expect.arrayContaining(["video", "inperson"]));
         expect(help({ setting: ["shop"] }, { ...people, help: reach })).toContain("inperson");
         expect(help({ setting: ["markets"] }, { ...people, help: reach })).toContain("inperson");
         // (Nothing known yet: every way.)
@@ -452,9 +455,9 @@ describe("the Segment's Support & Communication", () => {
     });
     it("orders the ways by the help the Profiles want before buying, hiding none (owner's pick, 2026-12-19 12:49 UTC+2)", () => {
         const online = { setting: ["online"] };
-        expect(help(online, { ...people, help: { ...reach, wants: ["alone"] } })).toEqual(["faq", "phone", "email", "contact", "other"]);
-        expect(help(online, { ...people, help: { ...reach, wants: ["alone", "person"] } })).toEqual(["phone", "email", "contact", "faq", "other"]);
-        expect(help(online, { ...people, help: { ...reach, wants: ["little"] } })).toEqual(["phone", "email", "contact", "faq", "other"]);
+        expect(help(online, { ...people, help: { ...reach, wants: ["alone"] } })).toEqual(["faq", "phone", "email", "contact", "video", "other"]);
+        expect(help(online, { ...people, help: { ...reach, wants: ["alone", "person"] } })).toEqual(["phone", "email", "contact", "faq", "video", "other"]);
+        expect(help(online, { ...people, help: { ...reach, wants: ["little"] } })).toEqual(["phone", "email", "contact", "faq", "video", "other"]);
     });
     it("gives each named social platform, community and marketplace its own tick, and prints it (owner's plan, 2026-12-17)", () => {
         const places = { social: ["Instagram", "LinkedIn"], community: ["Slack"], marketplace: ["Etsy"] };

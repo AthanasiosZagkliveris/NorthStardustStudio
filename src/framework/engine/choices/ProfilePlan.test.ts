@@ -75,8 +75,8 @@ describe("the Profile plan: orders", () => {
     });
 
     it("G3: asks which events where the Segment discovers at events", () => {
-        expect(profileQuestionAsked(question("c4"), { social: ["digital"], discover: ["events"] }, people)).toBe(true);
-        expect(profileQuestionAsked(question("c4"), { social: ["digital"] }, people)).toBe(false);
+        expect(profileQuestionAsked(question("c4"), { social: ["2"], discover: ["events"] }, people)).toBe(true);
+        expect(profileQuestionAsked(question("c4"), { social: ["2"] }, people)).toBe(false);
     });
 
     it("G6: the customers' workplace puts its kinds of work first", () => {
