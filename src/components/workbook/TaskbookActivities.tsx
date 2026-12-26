@@ -17,7 +17,7 @@ import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import type { SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { dayWords } from "../../framework/engine/capability/taskbookLog.ts";
 import { hrsText } from "../../framework/engine/capability/taskbookPlan.ts";
-import { breakLimitsOf, minutesOf, newBreaks, timeOf, type StaffBreakValue, type TaskbookBreaksValue } from "../../framework/engine/capability/taskbookBreaks.ts";
+import { breakLimitsOf, minutesOf, newBreaks, startLimitsOf, timeOf, type StaffBreakValue, type TaskbookBreaksValue } from "../../framework/engine/capability/taskbookBreaks.ts";
 import { leastBreak, type BreakRule } from "../../framework/engine/legal/BreakRules.ts";
 
 /** A From and To, side by side; each may keep inside a window (`TimeCell`'s least and latest), and the From may stand fixed (a Staff card's break). */
@@ -51,12 +51,14 @@ interface BreakStaff {
  * THE BREAKS (the Taskbook's Weekly, after the Sessions; the Workbook spec, "The Taskbook's break"; owner, 2026-12-27 00:10 UTC+2): one break at the same
  * time for everyone. With only the owners, the Usual Break has its tick (Optional: owner, "If there is no staff is optional (ticked box)"); with staff, no
  * tick and no title for it, the law in the "i" ("the information in the i, is enough"). Then each open weekday's own From and To (the Usual Break's until
- * changed) and, with staff, each Staff card's row: its break from the same From, as long as its To says, never shorter than the law's least for its day
+ * changed) and, with staff, each Staff card's row: its break from the same From, its Usual Start (inside the law's window for that From), as long as its To says, never shorter than the law's least for its day
  * ("It can go up but not lower"), and its Paid tick. The From stays inside the law's window for every Usual Start (limits, not warnings).
  */
-export function BreaksParts({ value, onChange, openDays, staff, rule, opening }: {
+export function BreaksParts({ value, onChange, onUsualStart, openDays, staff, rule, opening }: {
     value: TaskbookBreaksValue | undefined;
     onChange: (next: TaskbookBreaksValue) => void;
+    /** A Staff card's Usual Start changed ("" none). */
+    onUsualStart: (personId: string, time: string) => void;
     /** The weekdays the Opening Hours keep open. */
     openDays: readonly WeekdayId[];
     staff: readonly BreakStaff[];
@@ -104,6 +106,11 @@ export function BreaksParts({ value, onChange, openDays, staff, rule, opening }:
                             <TimeSpan what={person.name + " break"} fixedFrom from={from} to={from ? timeOf(minutesOf(from) + minutes) : ""} toLimits={{ earliest: from ? timeOf(minutesOf(from) + least) : "", latest: "" }}
                                 onChange={(patch) => patch.to !== undefined && from && setStaff(person.id, { minutes: String(Math.max(least, minutesOf(patch.to) - minutesOf(from))) })} />
                         ) },
+                        // (Its Usual Start, kept inside the law's window for the break's From (owner, 2026-12-27 01:45 UTC+2: "This could change on the weekly section").)
+                        { field: "Usual Start", side: true, by: "business" as const, control: (() => {
+                            const window = startLimitsOf(rule, from);
+                            return <TimeCell ariaLabel={person.name + " Usual Start"} value={person.usualStart || opening} least={window.earliest} latest={window.latest} onChange={(time) => onUsualStart(person.id, time === opening ? "" : time)} />;
+                        })() },
                         { shared: (
                             <TickField key={person.id + ":paid"} className="taskbook-turn" checked={!!breaks.staff[person.id]?.paid} onChange={(event) => setStaff(person.id, { paid: event.target.checked })}>
                                 <span>Paid</span>

@@ -104,3 +104,14 @@ export function breakLimitsOf(rule: BreakRule | null, starts: readonly string[])
     const latest = rule.within ? Math.min(...starts.map(start => minutesOf(start) + rule.within! * 60)) : null;
     return { earliest: earliest === null ? "" : timeOf(earliest), latest: latest === null ? "" : timeOf(latest) };
 }
+
+/** A Staff card's Usual Start window for a break that starts at `from`: no sooner than `within` Hrs before it, no later than `notFirst` Hrs before it. */
+export function startLimitsOf(rule: BreakRule | null, from: string): { earliest: string; latest: string } {
+    if (!rule || !from) {
+        return { earliest: "", latest: "" };
+    }
+    return {
+        earliest: rule.within ? timeOf(minutesOf(from) - rule.within * 60) : "",
+        latest: rule.notFirst ? timeOf(minutesOf(from) - rule.notFirst * 60) : ""
+    };
+}

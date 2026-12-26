@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import Taskbook from "./Taskbook";
+import { BreaksParts } from "./TaskbookActivities";
+import { newBreaks } from "../../framework/engine/capability/taskbookBreaks";
+import { breakRuleOf } from "../../framework/engine/legal/BreakRules";
 import { OrganizationService, type OrganizationDocument } from "../../services/OrganizationService";
 import { taskbookActivities, taskbookLog, taskbookOverview, taskbookPeople, taskbookPlanDays, taskbookPlanBlocks, saveActivityPlacement } from "../../services/TaskbookService";
 import { placementText } from "../../framework/engine/capability/activityPlacement";
@@ -282,6 +285,25 @@ describe("the Taskbook", () => {
         act(() => { fireEvent.change(within(part()).getByLabelText("Monday break to"), { target: { value: "13:00" } }); });
         expect(taskbookActivities(id)!.breaks?.days.mon).toEqual({ from: "12:30", to: "13:00" });
         expect(taskbookActivities(id)!.breaks?.days.tue).toEqual({ from: "", to: "" });
+    });
+
+    it("gives each Staff card its break, never under the law's least, and a Usual Start kept inside the law's window (owner, 2026-12-27 01:45 UTC+2)", () => {
+        const saved: string[] = [];
+        let breaks = { ...newBreaks(), from: "13:30", to: "14:00" };
+        const draw = () => render(<BreaksParts value={breaks} onChange={(next) => { breaks = next; }} onUsualStart={(person, time) => saved.push(person + " " + time)} openDays={["mon"]} staff={[{ id: "s1", name: "Ava", usualStart: "", dayHours: 8 }]} rule={breakRuleOf("CA", "Ontario")} opening="09:00" />);
+        draw();
+        // (No tick with staff; the law's "i".)
+        expect(screen.queryByRole("checkbox", { name: "Take a break" })).toBeNull();
+        expect(screen.getByText("At least 30 minutes for 08:00 Hrs")).toBeTruthy();
+        const start = screen.getByLabelText("Ava Usual Start");
+        expect(start.getAttribute("min")).toBe("08:30");
+        // (07:00 puts the break 6:30 Hrs in: once the cell is left it comes to the window's earliest.)
+        act(() => { fireEvent.change(start, { target: { value: "07:00" } }); });
+        act(() => { fireEvent.blur(start, { target: { value: "07:00" } }); });
+        expect(saved).toEqual(["s1 07:00", "s1 08:30"]);
+        cleanup();
+        draw();
+        expect(screen.getByLabelText("Usual Break from").getAttribute("max")).toBe("14:00");
     });
 
     it("opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs", () => {

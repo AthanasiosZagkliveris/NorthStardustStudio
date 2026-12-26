@@ -296,6 +296,7 @@ export default function Taskbook({ organizationId, landing }: {
                             <BreaksParts
                                 value={work.breaks}
                                 onChange={(breaks) => saveWork({ breaks })}
+                                onUsualStart={(person, time) => saveWork({ usualStart: { person, time } })}
                                 openDays={WEEKDAYS.filter(day => work.openingHours ? work.openingHours.days[day.id].open : day.id !== "sat" && day.id !== "sun").map(day => day.id)}
                                 staff={work.people.filter(person => person.group === "Delivery Team" || person.group === "Admin Team").map(person => ({ id: person.id, name: person.name, usualStart: person.usualStart, dayHours: longestDay(typical.weekly, person.id) }))}
                                 rule={work.rule}
