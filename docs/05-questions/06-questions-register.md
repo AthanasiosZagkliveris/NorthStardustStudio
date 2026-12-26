@@ -359,7 +359,7 @@ None.
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
 | 20 | Box 4, 1 | `comfort` | How comfortable are your customers online? | RatingScale | – | always | – | built | Questions 12, Box 4 |
-| 21 | Box 4, 2 | `social` | How do your customers like to socialise? | FittingRadioChoice | – | the buyer is people | – | built | Questions 12, Box 4 |
+| 21 | Box 4, 2 | `social` | How do your customers like to socialise? | RatingScale | – | the buyer is people | – | built | Questions 12, Box 4 |
 | 22 | Box 4, 5 | `trigger` | What makes your customers go shopping? | BusinessTicks | 2 | the buyer is people | – | built | Questions 12, Box 4 |
 | 23 | Box 4, 4 | `share` | How do your customers share what they like? | BusinessTicks | – | the buyer is people; held back while Planning (owner, 2026-11-08), its saved answer kept; asked before Box 4, 3 (owner, 2026-11-18) | – | built | Questions 12, Box 4 |
 | 24 | Box 4, 3 | `discover` | Where do your customers discover new products? | BusinessTicks (ends in Other, written in) | 3 | always (Sales calls or tenders for a business only); ordered by Box 4, 1 (1 or 2: the printed and in-person ways first) and Box 2, 1 (a city: passing by, flyers and events first; anywhere online: the online ways first) | – | built | Questions 12, Box 4 |
@@ -375,11 +375,11 @@ None.
     - How easily they use websites, apps and online payment.
     - 1 = Uneasy, 5 = Confident.
 - **Box 4, 2. How do your customers like to socialise?**
-  - Options: Mostly online; Online & in person; Mostly in person.
+  - Options: the points 1 to 5 (Online to In person).
   - "i":
     - Where they spend their free time. It decides how they meet brands and products.
-    - Mostly online: gaming, community servers, chat apps
-    - Mostly in person: events, hospitality, clubs, sports
+    - Rated 1, online; 2, mostly online (gaming, community servers, chat apps); 3, online & in person; 4, mostly in person (events, hospitality, clubs, sports); 5, in person.
+    - 1 = Online, 5 = In person.
 - **Box 4, 5. What makes your customers go shopping?**
   - Options: Boredom or entertainment; A need / problem to solve; Sales, seasons or planned gifts.
   - "i":

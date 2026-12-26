@@ -18,7 +18,7 @@ import { AutoDraft } from "../../fields/useAutoDraft.ts";
 import { differentiationSourceCards, namesInSentence } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
 import { type OfferingContext, draftOffered, valuePropositionDraft, valuePropositionOpenItems } from "../../../../framework/engine/choices/OfferingQuestions.ts";
-import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUserAnswers, offeringContextOf, segmentQuoted, segmentTrials, withFieldSet , segmentForms, segmentHelpReach } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUserAnswers, offeringContextOf, segmentHelpReach, withFieldSet } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { NUMBER_LIMITS } from "../../fields/numberInput.ts";
 import { type ProfileBox, type ProfilePart, type ProfileQuestion, DUAL_USER, OWN_TASKS_INFO, PROFILE_NOTE_HINTS, profileAgeRange, profileChoose, profileOutcomeLimit, profileRate, profileRatings, profileWho, profileQuestionsOf, profileSettle, profileUserAgeRange, profileUserQuestionsOf, profileUserSettle, profileUserWho, profileUserName, profileOptionsShown, proposedBusinessProfiles, segmentNeedTicks } from "../../../../framework/engine/choices/ProfileQuestions.ts";
@@ -278,8 +278,8 @@ export function useFoundationSubsections(earlier: Earlier) {
         // The boxes follow the Seller and Buyer Relationship (Identity): people only asks Demographics (not Business Data); businesses only asks Business Data (not Demographics) and
         // asks it without the tick; otherwise (nothing chosen, or several) every box stands, as before. The audience chosen in Identity is added to the "i" of the box it belongs to.
         const frame = segmentFrame(identity);
-        // (The ways its Offerings can be tried first narrow the Profiles' D1: segmentTrials.)
-        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), trials: segmentTrials(segment), quoted: segmentQuoted(segment), forms: segmentForms(segment), help: helpReachOf(segment, identity) };
+        // (The Offerings never shape the Segment or its Profiles: owner, 2026-12-26 22:47 UTC+2. The Profiles name where help reaches them: helpReachOf.)
+        const asked = { ...segmentContextFor(identity, segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined), help: helpReachOf(segment, identity) };
         // (The Competitor cards name their type's own `asked`: the Segment's end user is read through this.)
         const segmentEndsUser = asked.endsUser;
 
@@ -597,27 +597,34 @@ export function useFoundationSubsections(earlier: Earlier) {
          * boxes stand in (one column), which is also what keeps them in the card's content column.
          */
         const motivations = (profile: BusinessCustomerProfileValue, profileIndex: number) => {
-            const boxes: { box: ProfileBox; title: string; info: InfoPoint[]; text: string; field: "goals" | "challenges" | "objections" }[] = [
+            // NEEDS IN MOTIVATIONS, BETWEEN CHALLENGES AND OBJECTIONS (the Profile & Segment plan, change 1; owner's go 2026-12-26 23:16 UTC+2): her doubts come last,
+            // after what she needs and how she wants to be seen, as the Value Proposition Canvas reads jobs, pains, gains and then the worries (Osterwalder et al., 2014).
+            const boxes: { box: ProfileBox; title: string; info: InfoPoint[]; text: string; field: "goals" | "challenges" | "objections" | "needs" }[] = [
                 { box: "goals", title: "Goals", info: [...SUBSECTIONS.segments.motivations.goals, PROFILE_NOTE_HINTS.goals], text: profile.goals, field: "goals" },
                 { box: "challenges", title: "Challenges", info: [...SUBSECTIONS.segments.motivations.challenges, PROFILE_NOTE_HINTS.challenges], text: profile.challenges, field: "challenges" },
+                { box: "needs", title: "Needs", info: NEEDS_INFO, text: "", field: "needs" },
                 { box: "objections", title: "Objections", info: [...SUBSECTIONS.segments.motivations.objections, PROFILE_NOTE_HINTS.objections], text: profile.objections, field: "objections" }
             ];
             const shown = effectiveProfileAnswers(profile, segment, identity);
+            const heading = (entry: typeof boxes[number]) => (
+                <div className="legal-entity-org-section">
+                    <span className="business-foundation-label-info legal-entity-label-info">
+                        <FieldLabel className="business-foundation-label" role="heading" aria-level={4}>
+                            <InfoText text={entry.title}>
+                                <InfoNote label={entry.title} points={entry.info} fullList />
+                            </InfoText>
+                        </FieldLabel>
+                    </span>
+                </div>
+            );
             return (
                 <CardBody parts={[{ single: boxes.flatMap((entry, at) => [
                     at > 0 && { line: true, className: "legal-entity-org-rule legal-entity-group-rule" },
-                    { group: "business-segment-box", parts: [
-                        { shared: (
-                            <div className="legal-entity-org-section">
-                                <span className="business-foundation-label-info legal-entity-label-info">
-                                    <FieldLabel className="business-foundation-label" role="heading" aria-level={4}>
-                                        <InfoText text={entry.title}>
-                                            <InfoNote label={entry.title} points={entry.info} fullList />
-                                        </InfoText>
-                                    </FieldLabel>
-                                </span>
-                            </div>
-                        ) },
+                    entry.field === "needs" ? { group: "business-segment-box", parts: [
+                        { shared: heading(entry) },
+                        { shared: <SingleColumn>{needsBands(profile, profileIndex, false)}</SingleColumn> }
+                    ] } : { group: "business-segment-box", parts: [
+                        { shared: heading(entry) },
                         ...profileQuestionsOf(entry.box, profileSegment, asked).map((question, position): CardPart => ({ band: [{ shared: profileQuestionOf(profile, profileIndex, shown, question) }], key: question.id, tint: position % 2 === 1 })),
                         { band: [{
                             note: "Notes",
@@ -780,40 +787,13 @@ export function useFoundationSubsections(earlier: Earlier) {
                             true
                         )}
 
-                        {/* What the Profile wants and what stands in
-                            the way -- questions about the same thing,
-                            asked under one title rather than as three
-                            unrelated boxes.
-
-                            Named "Motivations" rather than
-                            "Motivations and Needs": the needs now
-                            have a titled section of their own just
-                            below, and a section called "... and
-                            Needs" containing a section called "Needs"
-                            says it twice. */}
+                        {/* MOTIVATIONS: what she wants, what frustrates her, what she needs, then what might hold her back (the Profile & Segment plan, change 1). */}
 
                         {group("Motivations", <>
 
                         {motivations(profile, profileIndex)}
 
                         </>, undefined, groupFold(profile.id, "Motivations", segmentPath + ", Profile " + (profileIndex + 1)))}
-
-                        {/* Three kinds of need under one title, a
-                            numbered list each. The list needs no
-                            Add button -- Enter opens the next line
-                            and Backspace on an empty one takes it
-                            away, the way every other list in this
-                            Framework behaves (see
-                            NumberedListInput) -- and a numbered
-                            line is what the Offerings subsection
-                            picks from. */}
-                        {/* NEEDS is a section as Description and Motivations are: its heading, then its labelled bands (Functional, Emotional, Social), each label over its numbered list. */}
-
-                        {group("Needs", (
-                            <SingleColumn>
-                                {needsBands(profile, profileIndex, false)}
-                            </SingleColumn>
-                        ), NEEDS_INFO, groupFold(profile.id, "Needs", segmentPath + ", Profile " + (profileIndex + 1)))}
 
                     </>
                 ))}

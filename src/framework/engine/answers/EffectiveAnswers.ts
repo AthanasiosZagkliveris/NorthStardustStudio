@@ -19,110 +19,27 @@ import { type CompetitorMarketplaceFor, SEGMENT_QUESTIONS, type SegmentAnswers, 
 import { sameTask } from "./sameTask.ts";
 
 /**
- * THE WAYS THE SEGMENT'S OFFERINGS CAN BE TRIED FIRST (owner, 2026-11-16 17:38), by each Offering's Type and form (O1, as saved: it has no start): a physical item a
- * free sample and a catalogue (and a demo for a business Segment); an app or online access a free trial; an app or project work a demo; a live online or in-person
- * session a taster. Read from the saved form, not the effective answers, so a Profile's answers can read it (the Offering's read the Profiles').
- */
-/** The forms of the Segment's Offerings, as each card shows them (O1): the marketplaces the Segment is offered follow them (owner, 2026-11-17). */
-export function segmentForms(segment: BusinessCustomerSegmentValue): string[] {
-    // (EVERYTHING WHILE AN OFFERING'S FORM IS UNKNOWN (1.5, the second batch of the review; owner, 2026-11-18 00:46): an Offering with no O1 yet could be any form,
-    // so no list is filtered by the forms -- the empty list -- until every Offering has one.)
-    if (segment.offerings.some(offering => offeringFormOf(offering) === "")) {
-        return [];
-    }
-    // (A PHONE OR TABLET APP (owner, 2026-12-22 22:27 UTC+2): a Digital product of the kind Software that runs on a phone or tablet adds "app", the form the app
-    // stores are offered to.)
-    const app = segment.offerings.some(offering => offeringFormOf(offering) === "digital" && (offering.questions?.o31 ?? []).includes("software") && (offering.questions?.o33 ?? []).includes("phone"));
-    return [...new Set([...segment.offerings.map(offeringFormOf), ...(app ? ["app"] : [])])];
-}
-
-/**
  * WHERE HELP CAN REACH THE SEGMENT'S CUSTOMERS (the Support & Communication's tailored ticks; owner, 2026-12-17): its Profiles name a social platform (C2) or a
- * community (C3); an Offering is a live online session (How do they get it?) or the buyer a business (a video call); an Offering is given in person or collected (in person).
- * Read from the saved answers, as segmentTrials is, so the Segment's own answers can read it. Undefined while the Segment has no Profile and no Offering: every way is offered.
+ * community (C3), and how much help they want before buying (D2). The Offerings are not read: the Offering never shapes the Segment (owner, 2026-12-26 22:47 UTC+2).
+ * Undefined while the Segment has no Profile: every way is offered.
  */
-export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { social: boolean; community: boolean; video: boolean; inperson: boolean; wants: string[] } | undefined {
-    if (segment.profiles.length === 0 && segment.offerings.length === 0) {
+export function segmentHelpReach(segment: BusinessCustomerSegmentValue): { social: boolean; community: boolean; wants: string[] } | undefined {
+    if (segment.profiles.length === 0) {
         return undefined;
     }
     const named = (key: string) => segment.profiles.some(profile => (profile.questions?.[key] ?? []).length > 0);
-    const received = segment.offerings.flatMap(offering => offering.questions?.o29 ?? []);
     return {
         social: named("c2"),
         community: named("c3"),
-        video: received.includes("live"),
-        inperson: received.some(id => id === "inperson" || id === "pickup"),
         // (How much help the Profiles want before buying (D2): it orders the ways to reach you; owner's pick, 2026-12-19 12:49 UTC+2.)
         wants: [...new Set(segment.profiles.flatMap(profile => profile.questions?.d2 ?? []))]
     };
 }
 
-export function segmentTrials(segment: BusinessCustomerSegmentValue): string[] | undefined {
-    // (WHILE NO OFFERING SAYS WHAT IT IS (B2; owner, 2026-11-17 08:38): no Type and no form yet, so every way to try it first is offered.)
-    if (!segment.offerings.some(offering => offering.category.trim() !== "")) {
-        return undefined;
-    }
-    const kinds = new Set<string>();
-    for (const offering of segment.offerings) {
-        const form = offeringFormOf(offering);
-        // (An Offering whose form is unknown yet could be tried any way: every way, 1.5 of the review's second batch.)
-        if (!form) {
-            ["sample", "trial", "demo", "taster", "catalogue"].forEach(kind => kinds.add(kind));
-            continue;
-        }
-        if (form === "physical") {
-            kinds.add("sample");
-            kinds.add("catalogue");
-            if (segmentIsBusiness(segment)) {
-                kinds.add("demo");
-            }
-        }
-        // (A digital product is a file, an app or online access since 2026-12-18: a free trial or a demo.)
-        if (form === "digital") {
-            kinds.add("trial");
-            kinds.add("demo");
-        }
-        // (A class or event, a taster; any other service, a demo or a taster: 2026-12-18, no groups.)
-        if (form === "classes" || form === "service") {
-            kinds.add("taster");
-        }
-        if (form === "service") {
-            kinds.add("demo");
-        }
-    }
-    return ["sample", "trial", "demo", "taster", "catalogue"].filter(kind => kinds.has(kind));
-}
-
-/**
- * WHETHER ITS PRICE CAN DEPEND ON THE JOB (owner's go 2026-12-24 21:03 UTC+2, "Yes build", on D1 "How does {s} compare options?"; Questions 13 s9): a quote and a
- * phone or video call to talk it through fit only where one of the Segment's Offerings is priced for each customer: a business Segment; a service whose customers
- * have work made, a task done or advice at the end (O34); a physical product made after the order (O27); an Offering not described that far yet. A class with a
- * set price, a product from stock and a digital product are bought as they stand. While no Offering has a Type, not given: every option is offered.
- */
-export function segmentQuoted(segment: BusinessCustomerSegmentValue): boolean | undefined {
-    if (!segment.offerings.some(offering => offering.category.trim() !== "")) {
-        return undefined;
-    }
-    if (segmentIsBusiness(segment)) {
-        return true;
-    }
-    return segment.offerings.some(offering => {
-        const answers = offering.questions ?? {};
-        if (offering.category === "Service") {
-            const end = (answers.o34 ?? [])[0];
-            return !end || end === "work" || end === "task" || end === "advice";
-        }
-        if (offering.category === "Physical product") {
-            return (answers.o27 ?? [])[0] !== "before";
-        }
-        return offering.category !== "Digital product";
-    });
-}
-
 /** A Profile's answers as its card shows them: its own, with each start for a question it never answered. */
 export const effectiveProfileAnswers = sameTask(function effectiveProfileAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
     // (The Segment's answers as its card shows them, its starts included: B4, owner, 2026-11-17 08:38.)
-    const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), trials: segmentTrials(segment), quoted: segmentQuoted(segment), forms: segmentForms(segment) };
+    const context = segmentContextFor(identity, segmentIsBusiness(segment));
     // (Settled, a question with one option left set to it, as the card reads them: P1, the Profile plan.)
     return profileShown(profile.questions ?? {}, segmentSettle(segmentPositioningShown(segment.questions, identity, context, segment.competitors), context), context);
 });
@@ -376,7 +293,7 @@ export function segmentMarketplaceOptions(segment: BusinessCustomerSegmentValue,
     if (!question) {
         return [];
     }
-    const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), forms: segmentForms(segment) };
+    const context = segmentContextFor(identity, segmentIsBusiness(segment));
     // (A competitor's own: its main offer orders the groups, and an indirect one follows only the customers: competitorMarketplaceList.)
     const offered = competitor ? competitorMarketplaceList(effectiveSegmentAnswers(segment, identity), context, competitor)
         : segmentOptions(question, effectiveSegmentAnswers(segment, identity), context, false).filter(option => option.id !== "other");

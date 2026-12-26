@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,992 tests in 295 files.**
+**3,032 tests in 296 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,150 | 120 |
-| [Business rules](#business-rules-every-test) | 1,342 | 119 |
+| [Business rules](#business-rules-every-test) | 1,382 | 120 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2056,7 +2056,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-119 files, 1,342 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+120 files, 1,382 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -2579,7 +2579,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **discovery and trial options** (4)
   - adverts by where they are seen, flyers and post: each named at Discover
   - free samples, tasters or trials: one way per Offering's form, a Demo with none
-  - D1 offers the ways the Segment's Offerings fit, each its channel at Evaluation; the old demo migrates to them
+  - D1 offers every way to try it whatever the Offerings, each its channel at Evaluation; the old demo becomes A demo (owner, 2026-12-26 22:47 UTC+2)
   - a Free Sample is hidden from its picker while no Offering is physical
 - **relationship types and Customer Sources from the answers** (3)
   - where they reach you for help makes the types: a help centre Self-Service, the community Community, every direct way Personal Assistance (2026-12-17)
@@ -2617,7 +2617,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### longLists.test.ts (6)
 
 - **the Segment's long lists** (1)
-  - offers every marketplace that sells in the country, whatever the Offerings' forms (owner, 2026-12-23: the Segment narrows the Offering), Other always
+  - offers every marketplace that sells in the country (owner, 2026-12-26 22:47 UTC+2: the Offering never shapes the Segment), Other always
 - **the Profile's social media (C2)** (1)
   - puts LinkedIn first for a business Segment, TikTok and Instagram for customers under 25
 - **the Offering's How do they get it? (O29), O20 and O15 (the Offering cards plan, 2026-12-22)** (3)
@@ -2631,7 +2631,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **C1: the app stores** (3)
   - two Marketplace subchannels, each with a fee row
-  - a phone or tablet app is the app form; the Segment offers both stores whatever its Offerings (owner, 2026-12-23), the household income orders the two
+  - the Segment offers both stores whatever its Offerings (owner, 2026-12-26 22:47 UTC+2: the Offering never shapes the Segment), the household income orders the two
   - the Competitors' Marketplace list is the Segment's, a saved one kept; Not On The High Street moves; an app store starts the App store row
 - **C2: where they download it names the Delivery channel** (3)
   - T1, a Wellington habit-tracker app: the app store the income points to, the other offered faded
@@ -2890,7 +2890,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - tells two lines of the same words apart by a suffix only
   - reads no Values as none
 
-### src/framework/engine/answers/ (2 files, 32 tests)
+### src/framework/engine/answers/ (2 files, 30 tests)
 
 #### dynamicSources.test.ts (4)
 
@@ -2901,7 +2901,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a page's name** (1)
   - leaves out the period placeholder
 
-#### EffectiveAnswers.test.ts (28)
+#### EffectiveAnswers.test.ts (26)
 
 - **a field set saves that field only** (1)
   - takes the field, its ratings and its Other from the answers shown, and nothing else
@@ -2928,8 +2928,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **an Offering without a physical item (Questions 2, 11.7)** (2)
   - is a Service or a Digital product; an Offering with no Type may have one
   - hides the physical groups only when every Offering is without one, and not when there are no Offerings
-- **1.5: lists filtered by the Offerings' forms show everything until every Offering has its Type** (1)
-  - filters by the forms only once each Offering has one; a class is a Service teaching a skill by the session or course
 - **a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)** (4)
   - keeps the Segment's Who decides, and an Offering's How do you take payments?, empty through a reload and a change of their source
   - keeps a Profile's D1 and D3, and an Offering's O20, empty through a reload and a change of their source
@@ -2937,8 +2935,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps DV12 unticked to none on the saved card
 - **B1: Calendar Time starts from O15 less the sending** (1)
   - takes the sending weeks off O15's upper end, a week at least
-- **B2: every way to try it first while no Offering says what it is** (1)
-  - gives no list of ways (so all show) until an Offering has a Type or a form
 - **3.4, 3.7, 3.9: O15 and O20 start from the answers above them** (2)
   - starts O20 with one way from the Segment's reach
   - keeps O15 from how they get it: a download at once, a product made before the order and sent abroad in weeks
@@ -3190,7 +3186,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (18 files, 313 tests)
+### src/framework/engine/choices/ (19 files, 355 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3460,11 +3456,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 #### ProfileCompare.test.ts (4)
 
-- **D1 offers a quote and the calls only where the price can depend on the job** (4)
-  - hides them for a set-price class and a product from stock, keeps every other option
-  - keeps them for work, a task or advice, a product made after the order, a business Segment, and an Offering not yet described
-  - offers every option while no Offering has a Type, and keeps a saved tick
-  - Lumen & Loom's throws from stock and weaving workshops: hidden; Quillfield's audits and builds: kept
+- **the Offering never shapes the Profile** (3)
+  - D1 shows every way to try it, the quote and the calls, whatever the Offerings say
+  - free samples, tasters or trials put the four ways to try it first, unticked
+  - the activity codes order the ways to try it by their kinds, and a quote first for a business buyer or work priced for each customer
+- **the Offering never shapes the Segment** (1)
+  - offers a video call for a business buyer or where they buy online, in person where they buy in a shop or at markets
 
 #### ProfilePlan.test.ts (17)
 
@@ -3549,7 +3546,56 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Profile's answers the Segment's education and end user shape (owner, 2026-11-17)** (1)
   - starts B1 at Safety for an end user in the early years; orders C4, C2 and A3 by education
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
-  - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
+  - starts D1 from media and reviews, D3 from seasons; free samples tick nothing (the Offering never shapes the Profile: owner, 2026-12-26 22:47 UTC+2)
+
+#### ProfileTailoring.test.ts (42)
+
+- **Positioning's purposes put options first (P1 to P26)** (25)
+  - e1 with ["everyday"] puts save-time-money first, every option still shown
+  - e1 with ["health"] puts get-a-problem-fixed first, every option still shown
+  - e1 with ["protection"] puts get-a-problem-fixed first, every option still shown
+  - b1 with ["protection"] puts safety-and-low-risk first, every option still shown
+  - b1 with ["compliance"] puts safety-and-low-risk first, every option still shown
+  - b1 with ["everyday"] puts ease-and-convenience first, every option still shown
+  - b1 with ["learning"] puts expert-knowledge first, every option still shown
+  - b1 with ["social"] puts shared-values-or-identity first, every option still shown
+  - emotional with ["health"] puts healthy-and-well first, every option still shown
+  - emotional with ["gifting"] puts rewarded-treated first, every option still shown
+  - emotional with ["protection"] puts calm-and-worry-free first, every option still shown
+  - emotional with ["creation"] puts proud-of-what-they-own-or-made first, every option still shown
+  - emotional with ["learning"] puts fulfilled-as-they-grow first, every option still shown
+  - emotional with ["entertainment"] puts entertained first, every option still shown
+  - social with ["gifting"] puts as-caring-for-others-or-the-planet first, every option still shown
+  - social with ["social"] puts as-part-of-a-group-they-value first, every option still shown
+  - e2 with ["productivity"] puts it-takes-too-long first, every option still shown
+  - e2 with ["learning"] puts they-lack-the-know-how first, every option still shown
+  - e3 with ["health"] puts risk-or-security first, every option still shown
+  - e3 with ["gifting"] puts what-others-will-think first, every option still shown
+  - c2 with ["growth"] puts linkedin first, every option still shown
+  - c2 with ["creation"] puts pinterest first, every option still shown
+  - c3 with ["social"] puts meetup first, every option still shown
+  - c4 with ["learning"] puts workshop first, every option still shown
+  - c4 with ["growth"] puts talk first, every option still shown
+- **the card's own answers put options first (C1 to C14, C8 dropped)** (6)
+  - C1, C2: the community of a platform she uses; C3: under 25, Discord and Reddit
+  - C4: 65 or over, or a Segment of 65 or over, the tablet first
+  - C5, C6: a market or fair puts seeing it in person first, a workshop a taster
+  - C7: a household with children puts safety first; a single parent is not singled out (C8 dropped)
+  - C9 to C14: what holds her back follows her role, how she compares, how she wants to be seen and what she needs
+  - C11: saving time or money puts delays and cost first
+- **the Segment puts options first (S1 to S7)** (8)
+  - e2 with {"income":["2"]} puts it-costs-too-much first
+  - e2 with {"comfort":["1"]} puts it-is-too-complicated first
+  - e3 with {"comfort":["2"]} puts how-hard-it-is-to-use first
+  - c4 with {"setting":["markets"]} puts market first
+  - c3 with {"social":["1"]} puts discord first
+  - emotional with {"trigger":["seasonal"]} puts rewarded-treated first
+  - emotional with {"differentiation":["premium"]} puts delighted-by-how-it-looks first
+  - the card's own answers come before the Segment's, the Segment's before Positioning's
+- **the Segment's socialising, rated 1 to 5 (the plan, changes 9 and 10)** (2)
+  - is a rating with five points
+  - orders the discovery ways: online first for 1 or 2, in person first for 4 or 5, nothing for 3; nothing hidden
+- every option the orders name is a real option of its question
 
 #### SegmentQuestions.test.ts (52)
 

@@ -371,21 +371,15 @@ The buyer is a business, or the Segment is of businesses where both relationship
 
 ### 2. How do your customers like to socialise?
 
-- **Control:** one choice (a radio).
+- **Control:** a 1 to 5 rating (`RatingField`, Interface 1), from one end to the other as the gender mix is (owner's go 2026-12-26 23:16 UTC+2; Vagias, 2006).
 - **Asked when:** The buyer is people.
-- **Options:**
-  - Mostly online (gaming, community servers, chat apps)
-  - Online & in person
-  - Mostly in person (events, hospitality, clubs, sports)
-  - ("Mostly on their own" removed, owner 2026-11-04: it contradicted the question, which asks how they socialise, and nothing read it; a saved answer of it is dropped when read.)
+- **Options:** 1 Online · 2 Mostly online · 3 Online & in person · 4 Mostly in person · 5 In person. A saved answer keeps its words: Mostly online reads as 2, Online & in person as 3, Mostly in person as 4.
 - **The "i" says:**
   - Where they spend their free time. It decides how they meet brands and products.
-  - Mostly online: gaming, community servers, chat apps
-  - Mostly in person: events, hospitality, clubs, sports
+  - Rated 1, online; 2, mostly online (gaming, community servers, chat apps); 3, online & in person; 4, mostly in person (events, hospitality, clubs, sports); 5, in person.
 - **Connections:**
   - *Comes from:* Early Positioning: the relationship (people).
-  - *Read by (built):* The Market document and the export; the Profile's C4 (events) is asked when this is Online & in person or Mostly in person (Questions 13).
-  - *Read by (not built yet):* The Profile's social and interest hubs.
+  - *Read by (built):* The Market document and the export; where they discover new products (3), ordered: 1 or 2 puts Online communities / forums and Creators / influencers / experts first, 4 or 5 Friends, family & colleagues, Events / trade shows and Seeing it in person / passing by first, 3 orders nothing (after share none and online comfort 1 or 2, before the reach); the Profile's C4 (events) is asked at 3 to 5, and C3 puts Discord and Reddit first at 1 or 2 (Questions 13).
 
 ### 5. What makes your customers go shopping?
 

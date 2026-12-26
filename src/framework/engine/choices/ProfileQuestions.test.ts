@@ -88,8 +88,8 @@ describe("the Profile's questions follow the Segment", () => {
 
     it("removes the answer of a question no longer asked", () => {
         const answers = { c3: ["reddit"], c4: ["market"] };
-        expect(profileSettle(answers, { discover: ["peers"], social: ["digital"] }, people)).toEqual({});
-        expect(profileSettle(answers, { discover: ["communities"], social: ["mixed"] }, people)).toEqual(answers);
+        expect(profileSettle(answers, { discover: ["peers"], social: ["2"] }, people)).toEqual({});
+        expect(profileSettle(answers, { discover: ["communities"], social: ["3"] }, people)).toEqual(answers);
     });
 
     it("asks a business Segment's Profile about events, without the consumer's Market / Pop-up (owner, 2026-11-08)", () => {
@@ -97,7 +97,7 @@ describe("the Profile's questions follow the Segment", () => {
         expect(profileQuestionsOf("hubs", {}, business).find(entry => entry.id === "c4")!.options.map(option => option.id)).toEqual(["fair", "workshop", "talk", "other"]);
         expect(profileSettle({ c4: ["market", "fair"] }, {}, business).c4).toEqual(["fair"]);
         // A people Segment still asks it from how they socialise.
-        expect(profileQuestionAsked(question("c4"), { social: ["digital"] }, people)).toBe(false);
+        expect(profileQuestionAsked(question("c4"), { social: ["2"] }, people)).toBe(false);
     });
 
     it("holds a limit, and keeps what is written under Other only while Other is ticked", () => {
@@ -313,7 +313,7 @@ describe("a Proxy or Dual-Intent Segment's Profile holds the buyer and the end u
     it("splits the questions by who chooses and pays (the buyer) and who it is for (the end user), for Proxy and Dual-Intent alike", () => {
         for (const identity of [parent, family]) {
             const context = segmentContextFor(identity, false);
-            const segment = { age: ["peak"], work: ["working"], gender: ["4"], discover: ["communities"], social: ["mixed"], "u-age": ["child"] };
+            const segment = { age: ["peak"], work: ["working"], gender: ["4"], discover: ["communities"], social: ["3"], "u-age": ["child"] };
             expect(partIds(segment, context, "buyer")).toEqual(["a2", "a1", "a7", "a3", "a5", "b1", "c2", "c3", "c4", "c1", "d1", "d2", "d3", "e3"]);
             expect(partIds(segment, context, "user")).toEqual(["e1", "e2", "functional", "emotional", "social"]);
             // The end user's own questions: the age (within the end-user stage) and the outcome; no household for a child. (The online comfort, A8, is the Segment's: End user, 8; owner, 2026-11-17.)
@@ -420,7 +420,7 @@ describe("a Proxy or Dual-Intent Segment's Profile holds the buyer and the end u
 describe("the Profile's devices question", () => {
     it("stands first in Information & Shopping Habits, no longer in Social & Interest Hubs", () => {
         const context = segmentContextFor({ relationships: ["b2c"], marketType: "single", audience: ["adult"], buyerCategory: ["b2c:direct"], endUser: [], stage: "manage" }, false);
-        const segment = { age: ["peak"], discover: ["communities"], social: ["mixed"] };
+        const segment = { age: ["peak"], discover: ["communities"], social: ["3"] };
         expect(profileQuestionsOf("hubs", segment, context).map(entry => entry.id)).toEqual(["c2", "c3", "c4"]);
         expect(profileQuestionsOf("habits", segment, context).map(entry => entry.id)).toEqual(["c1", "d1", "d2", "d3"]);
     });
@@ -461,13 +461,10 @@ describe("1.3, 2.6 and 2.12: the Profile's starts from where the Segment discove
         segments: [{ id: "s", name: "Makers", questions, profiles: [{ id: "p", name: "A", questions: profile }], offerings: offerings.map(offering => ({ name: offering.id, ...offering })) }]
     }).segments[0];
 
-    it("starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons", () => {
+    it("starts D1 from media and reviews, D3 from seasons; free samples tick nothing (the Offering never shapes the Profile: owner, 2026-12-26 22:47 UTC+2)", () => {
         const segment = segmentOf([{ id: "rug", category: "Physical product" }], { discover: ["samples", "media"], trigger: ["seasonal"] });
         const shown = effectiveProfileAnswers(segment.profiles[0], segment, people);
-        expect(shown.d1).toEqual(expect.arrayContaining(["a-free-sample", "reviews-and-recommendations-online"]));
+        expect(shown.d1).toEqual(["reviews-and-recommendations-online"]);
         expect(shown.d3).toContain("around-seasons-holidays");
-        // (No way to try it first while an Offering's Type is unknown.)
-        const unknown = segmentOf([{ id: "rug", category: "" }], { discover: ["samples"] });
-        expect(effectiveProfileAnswers(unknown.profiles[0], unknown, people).d1 ?? []).not.toContain("a-free-sample");
     });
 });
