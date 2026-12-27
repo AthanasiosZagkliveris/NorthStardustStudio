@@ -5,7 +5,7 @@ vi.mock("./figuresChecked.ts", () => ({ FIGURES_CHECKED: {} }));
 import { InterviewSession } from "../../interview";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import { reviewItems } from "../ReviewItems.ts";
-import { thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
+import { productLiability, thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
 import { paidStaffOf } from "./LegalStarts.ts";
 import { asBusinessCapabilityValue, createBusinessResourceSlot } from "../answers/AnswerUtils.ts";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
@@ -109,6 +109,18 @@ describe("the legal suggestions", () => {
         const engagement = saved.systems["3"].responses.find(response => response.sectionNumber === 2)!.value;
         engagement.segments[0].channels.push({ id: "market", category: "In Person", name: "Market / Pop-up", offerings: [], stages: ["purchase"], actionIds: {}, actions: {} });
         expect(music(Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(saved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])))).toBe(true);
+        // (The same stall in Ireland, Australia and New Zealand: each country's own licence and page; none yet in the US and Canada. The law by place proposal P7.)
+        const where = (country: string, addressLine1: string) => {
+            const moved = JSON.parse(JSON.stringify(saved)) as typeof saved;
+            Object.assign((moved.systems["1"] as unknown as { responses: { value?: { organisation?: Record<string, string>; formation?: unknown } }[] }).responses
+                .find(response => response.value?.formation)!.value!.organisation!, { country, addressLine1 });
+            return reviewItems({ sessions: Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(moved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])), titles, organisationName: "Lumen", today: new Date("2026-11-20T12:00:00") })
+                .filter(item => /music licen/i.test(item.text)).map(item => item.source);
+        };
+        expect(where("IE", "Limerick V94 X2N3")).toEqual(["https://www.ipoi.gov.ie/media/ulcoq3gf/imro-public-performance-licences-2026.pdf"]);
+        expect(where("AU", "Perth WA 6000")).toEqual(["https://business.gov.au/legal/playing-music-in-your-business"]);
+        expect(where("NZ", "Auckland 1010")).toEqual(["https://www.iponz.govt.nz/get-ip/copyright/use-of-copyright-works/"]);
+        expect(where("US", "Sacramento 95811")).toEqual([]);
     });
 
     // PRODUCT SAFETY FROM THE ACTIVITY CODE (Questions 10, section 8): it replaces GB16, in every country of the six.
@@ -164,6 +176,18 @@ describe("the legal suggestions", () => {
         expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("Product liability"))).toBe(false);
         expect(as({ o31: ["toys"], o32: ["toys"] }).some(text => text.includes("Product liability"))).toBe(false);
         expect(as({ o31: ["toys"], o32: ["toys"] }, true).some(text => text.includes("Product liability: the maker or importer answers"))).toBe(true);
+        // (New Zealand: ACC and the bar on suing for injury, the law by place proposal P7, G17.)
+        expect(productLiability("NZ").text).toContain("ACC covers a person hurt by it, and the law bars suing for the injury, so the cover is for damage to property.");
+        expect(productLiability("NZ").source).toBe("https://www.legislation.govt.nz/act/public/2001/49/en/latest");
+        expect(productLiability("AU").text).not.toContain("ACC");
+    });
+
+    // CALIFORNIA'S PROPOSITION 65 (the law by place proposal P3, G18): Lumen's throws sold from Sacramento, as a test.
+    test("say Proposition 65 for physical products from a business working in California", () => {
+        expect(movedTo({ country: "US", subdivision: "Delaware", legalForm: "Limited Liability Company (LLC)", addressLine1: "1820 K Street\nSacramento\n95811" })
+            .some(text => text.includes("Proposition 65 (California): a business with 10 or more employees gives a clear and reasonable warning"))).toBe(true);
+        expect(movedTo({ country: "US", subdivision: "Delaware", legalForm: "Limited Liability Company (LLC)", addressLine1: "Portland 97201" })
+            .some(text => text.includes("Proposition 65"))).toBe(false);
     });
 
     // DIGITAL PRODUCTS AND SERVICES (Questions 10, section 10): children online, working with children, e-publications and insurance.

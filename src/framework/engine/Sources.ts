@@ -2018,6 +2018,52 @@ export const SOURCES = {
         publisher: "OAIC",
         url: "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
         checked: "2026-12-27"
+    },
+
+    imroPublicPerformance: {
+        authors: ["Irish Music Rights Organisation"],
+        year: "2026",
+        title: "IMRO public performance licences 2026",
+        in: "Register of Copyright Licensing Bodies",
+        publisher: "Intellectual Property Office of Ireland",
+        url: "https://www.ipoi.gov.ie/media/ulcoq3gf/imro-public-performance-licences-2026.pdf",
+        checked: "2026-12-27"
+    },
+
+    auPlayingMusic: {
+        authors: ["business.gov.au"],
+        year: "2024",
+        title: "Playing music in your business",
+        publisher: "Australian Government",
+        url: "https://business.gov.au/legal/playing-music-in-your-business",
+        checked: "2026-12-27"
+    },
+
+    nzPublicUse: {
+        authors: ["Intellectual Property Office of New Zealand"],
+        year: "2026",
+        title: "Public use of copyright works",
+        publisher: "IPONZ",
+        url: "https://www.iponz.govt.nz/get-ip/copyright/use-of-copyright-works/",
+        checked: "2026-12-27"
+    },
+
+    prop65Businesses: {
+        authors: ["Office of Environmental Health Hazard Assessment"],
+        year: "2016",
+        title: "Businesses and Proposition 65",
+        publisher: "State of California",
+        url: "https://oehha.ca.gov/proposition-65/businesses-and-proposition-65",
+        checked: "2026-12-27"
+    },
+
+    nzAccBar: {
+        authors: ["New Zealand Parliament"],
+        year: "2001",
+        title: "Accident Compensation Act 2001, section 317: Proceedings for personal injury",
+        publisher: "New Zealand Legislation",
+        url: "https://www.legislation.govt.nz/act/public/2001/49/en/latest",
+        checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;
 

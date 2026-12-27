@@ -143,7 +143,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         out.push({ rule: "IE-zero-rate", text: "The zero rate: certain clothing and shoes for children under 11 carry 0% VAT once you are registered, so their prices have no VAT to add.", source: "https://www.revenue.ie/en/vat/vat-on-goods/clothing-footwear/clothing.aspx" });
     }
     if (safety.liability && !insured(f, /products?( and [a-z]+)? liabilit/i)) {
-        out.push({ rule: "product-liability", text: "Product liability: the maker or importer answers for harm a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. Add an Insurances card for product liability cover.", source: "" });
+        out.push(productLiability(country));
     }
 
     // DIGITAL PRODUCTS AND SERVICES: CHILDREN, E-PUBLICATIONS AND INSURANCE (Questions 10, section 10; the plan "Physical product: Function questions", its review R3, R5, R6).
@@ -203,12 +203,6 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         if ((online || personalDataFromCode(country, code) === "other") && !said(f, /\bICO\b|data protection/i)) {
             out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£" + held<{ fee: number }>("data-protection-fee").fee + " at the smallest tier, £" + held<{ directDebitOff: number }>("data-protection-fee").directDebitOff + " less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: page("data-protection-fee") });
         }
-        // MUSIC (GB18; owner, 2026-11-19 21:05 UTC+2: "Use it only wherever is required"): no question; the licence is suggested where it is required in practice --
-        // an activity code of PPL PRS's sectors (musicFromCode), or an In Person channel of public gatherings, Event / Talk or Market / Pop-up.
-        const gatherings = f.engagement.segments.some(entry => entry.channels.some(channel => channel.name === "Event / Talk" || channel.name === "Market / Pop-up"));
-        if ((musicFromCode(country, code) || gatherings) && !said(f, /music licen/i)) {
-            out.push({ rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work (to customers, guests or staff) or on a phone's hold line needs it; a one-off event can use a temporary permit, and royalty-free music needs none. It is costed with the premises or the activity.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" });
-        }
         // (c) EMPLOYERS' LIABILITY INSURANCE, once someone is employed: a paid Staff card, never a Partner or Supplier (a contractor is not employed). HSE40 (the HSE's
         // guide to the Act): close relatives are exempt, but not in a business incorporated as a limited company; a company employing only its owner, who holds 50% or more
         // of its shares, is exempt.
@@ -254,11 +248,25 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         }
     }
 
+    // MUSIC (GB18; owner, 2026-11-19 21:05 UTC+2: "Use it only wherever is required"): no question; the licence is suggested where it is required in practice --
+    // an activity code of the licensing bodies' sectors (musicFromCode), or an In Person channel of public gatherings, Event / Talk or Market / Pop-up. Ireland,
+    // Australia and New Zealand each by their own licence and official page (the law by place proposal P7, G20); the US and Canada wait for an official page
+    // that names the licence plainly.
+    const gatherings = f.engagement.segments.some(entry => entry.channels.some(channel => channel.name === "Event / Talk" || channel.name === "Market / Pop-up"));
+    const licence = MUSIC_LICENCES[country];
+    if (licence && (musicFromCode(country, code) || gatherings) && !said(f, /music licen/i)) {
+        out.push({ rule: licence.rule, text: licence.text + " It is costed with the premises or the activity.", source: licence.source });
+    }
+
     // EVERY US STATE FROM ITS ROW (owner, 2026-11-19 21:44 UTC+2: "the whole USA, not only NY"; UsStates.ts): the state's sales tax registration where the business
     // sells goods and the state has a sales tax; where the row holds no confirmed filing for the legal form, the founder checks the state's own page.
     if (country === "US" && legalForm.trim()) {
         const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
         out.push(...usStateSuggestions(subdivision, legalForm, goods, f.legalEntity.tax.consumptionTaxStatus === "yes" || said(f, /sales tax|seller'?s permit/i), workPlaceOf(f.legalEntity.organisation) || subdivision));
+        // (California's Proposition 65, for physical products from a business working there: the law by place proposal P3, G18; OEHHA.)
+        if (goods && workPlaceOf(f.legalEntity.organisation) === "CA" && !said(f, /proposition 65|prop\.? ?65/i)) {
+            out.push({ rule: "US-CA-prop65", text: "Proposition 65 (California): a business with 10 or more employees gives a clear and reasonable warning before it exposes anyone to a chemical on the state's list, on the product or its label.", source: SOURCES.prop65Businesses.url });
+        }
     }
 
     // AUSTRALIA'S PRIVACY ACT (the law by place proposal P5, G19; OAIC "Small business"): it covers a business over the turnover line, and some whatever their
@@ -294,6 +302,22 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
 function identityOf(f: Foundation) {
     return segmentIdentityOf(f.legalEntity.organisation, f.stage);
 }
+
+/** The product liability line. New Zealand: ACC covers a person's injury and the law bars suing for it (Accident Compensation Act 2001 s.317), so the cover there
+    is for damage to property (the law by place proposal P7, G17). */
+export function productLiability(country: string): LegalSuggestion {
+    return country === "NZ"
+        ? { rule: "product-liability", text: "Product liability: the maker or importer answers for damage a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. ACC covers a person hurt by it, and the law bars suing for the injury, so the cover is for damage to property. Add an Insurances card for product liability cover.", source: SOURCES.nzAccBar.url }
+        : { rule: "product-liability", text: "Product liability: the maker or importer answers for harm a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. Add an Insurances card for product liability cover.", source: "" };
+}
+
+/** Each country's music licence, by its own official page (GB18; the law by place proposal P7, G20). */
+const MUSIC_LICENCES: Readonly<Record<string, { rule: string; text: string; source: string }>> = {
+    GB: { rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work (to customers, guests or staff) or on a phone's hold line needs it; a one-off event can use a temporary permit, and royalty-free music needs none.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" },
+    IE: { rule: "IE-music", text: "Music licences (IMRO and PPI): music, radio or TV played at work, to customers or staff, needs both, each by its tariff for the kind of premises.", source: SOURCES.imroPublicPerformance.url },
+    AU: { rule: "AU-music", text: "Music licence (OneMusic): copyrighted music played in a commercial setting, from streaming, CDs, radio or live, needs a licence, and OneMusic's single licence covers almost any song. A recording made public over 70 years ago generally needs none.", source: SOURCES.auPlayingMusic.url },
+    NZ: { rule: "NZ-music", text: "Music licence (OneMusic): music or radio played at business premises is a public performance under the Copyright Act 1994 and needs the copyright owners' permission; a OneMusic licence covers APRA's and Recorded Music NZ's.", source: SOURCES.nzPublicUse.url }
+};
 
 /** The register's row of small business rate relief for the nation where the business works (England's is "GB"). */
 const ratesRow = (nation: string) => ["WLS", "SCT", "NIR"].includes(nation) ? "GB-" + nation : "GB";
