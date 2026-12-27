@@ -6,7 +6,7 @@ import { givesWorkingHours } from "../../../../framework/engine/capability/partn
 import AddButton from "../../../controls/AddButton.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import HoursCell from "../../../controls/HoursCell.tsx";
-import { HOURS_LIMITS, hoursLimitOfPeriod } from "../../../controls/hoursInput.ts";
+import { HOURS_LIMITS, TEAM_HOURS_MOST, hoursLimitOfPeriod } from "../../../controls/hoursInput.ts";
 import { Fragment, ReactNode, useEffect } from "react";
 import TickField from "../../../controls/TickField.tsx";
 import TextLink from "../../fields/TextLink.tsx";
@@ -276,14 +276,15 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                         />
                                     )}
 
-                                    {/* (The person's hours, beside their dropdown at the row's end; a row with nobody chosen keeps the place, so the dropdowns end at one x.) */}
+                                    {/* (The person's hours, beside their dropdown at the row's end; a row with nobody chosen keeps the place, so the dropdowns end at one x. Up to
+                        999:59 on every card, the XS step (TEAM_HOURS_MOST); an answer saved above it keeps its hours and its period's wider cell.) */}
                                     {hours && (id !== ""
                                         ? (() => {
                                             const label = who.find(choice => choice.id === id)?.label ?? "Unnamed";
                                             const value = hours.values[id] ?? "";
                                             return (
                                                 <HoursCell
-                                                    maxHours={hoursLimitOfPeriod(hours.period)}
+                                                    maxHours={Number.parseFloat(value) > TEAM_HOURS_MOST ? hoursLimitOfPeriod(hours.period) : Math.min(hoursLimitOfPeriod(hours.period), TEAM_HOURS_MOST)}
                                                     className="business-capability-performer-hours"
                                                     aria-label={what + " hours of " + label}
                                                     title={"Hours " + hours.period}
@@ -556,7 +557,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const unitRows = [{ id: production.unitId, hours: production.hours, linked: false }, ...(production.more ?? []).map(row => ({ id: row.id, hours: row.hours, linked: row.linked === true }))];
         const setMore = (next: NonNullable<typeof production.more>) => set({ more: next });
         const anyHours = unitRows.some(row => unitHasHours(units.find(candidate => candidate.id === row.id)) && row.id !== "");
-        // (More of the Unit is its Qty cell, in front of it where its card holds more than one; the further rows are only helpers. Owner, 2026-12-22.)
+        // (More of the Unit is its Qty cell, after it where its card holds more than one; the further rows are only helpers. Owner, 2026-12-22.)
         const askQty = unit !== undefined && MACHINE_GROUPS.includes(unit.group) && unitCount(unit) > 1;
         const moreOffered = unit !== undefined && units.some(candidate => isHelper(candidate) && candidate.id !== production.unitId && !unitRows.some(row => row.id === candidate.id));
         const canAddUnit = unit !== undefined && unitRows.every(row => row.id !== "") && moreOffered;
@@ -585,7 +586,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             in the x column. In one stack the side rows took the Inputs' label above them and their link symbols out of the card; nightly
                             layout check 2026-12-20, issues 664 and 666.) */}
                         <div className="business-capability-stack business-capability-activity-fields">
-                            {/* (THE UNIT ROWS (the plan's rule 6): the Unit, its Qty in front where its card holds more than one (owner, 2026-12-22), and its Hrs beside it, then
+                            {/* (THE UNIT ROWS (the plan's rule 6): the Unit, its Qty after it where its card holds more than one (owner, 2026-12-22; 2026-12-27, as an Input's amount), and its Hrs beside it, then
                                 helpers -- a machine whose Production rate is clear -- whose Hrs follow the Unit's (the link symbol pressed) or are their own. A
                                 Unit that takes no Hrs (a hand machine, one that needs nothing to work, a space) shows none.) */}
                             <CardBody parts={[{ field: "Unit", info: PRODUCTION_UNIT_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
@@ -606,23 +607,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                 const setRow = (patch: Partial<{ id: string; hours: string; linked: boolean }>) => setMore((production.more ?? []).map((entry, at) => at === position - 1 ? { ...entry, ...patch } : entry));
                                                 return (
                                                     <div className="business-capability-performer business-capability-resource-row" key={position}>
-                                                        {askQty && first && unit && (
-                                                            <NumberCell
-                                                                limits={NUMBER_LIMITS.rowCount}
-                                                                className="business-capability-people business-capability-production-qty"
-                                                                aria-label={what + " " + nameOf(unit) + " Qty, up to " + unitCount(unit)}
-                                                                title={"Qty, up to " + unitCount(unit)}
-                                                                placeholder="1"
-                                                                disabled={disabled}
-                                                                value={production.qty ?? ""}
-                                                                onChange={(event) => {
-                                                                    const next = limitedNumberText(event.target.value, production.qty ?? "", NUMBER_LIMITS.rowCount);
-                                                                    const most = unitCount(unit);
-                                                                    set({ qty: next !== "" && Number(next) > most ? String(most) : next });
-                                                                }}
-                                                            />
-                                                        )}
-                                                        {askQty && !first && <span className="business-capability-row-spacer business-capability-row-spacer-units business-capability-row-spacer-qty" aria-hidden="true" />}
                                                         <OptionPicker
                                                             label={what + " production unit" + (first ? "" : " " + (position + 1))}
                                                             keepChoice
@@ -642,6 +626,23 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                                 }
                                                             }}
                                                         />
+                                                        {askQty && first && unit && (
+                                                            <NumberCell
+                                                                limits={NUMBER_LIMITS.rowCount}
+                                                                className="business-capability-people business-capability-production-qty"
+                                                                aria-label={what + " " + nameOf(unit) + " Qty, up to " + unitCount(unit)}
+                                                                title={"Qty, up to " + unitCount(unit)}
+                                                                placeholder="1"
+                                                                disabled={disabled}
+                                                                value={production.qty ?? ""}
+                                                                onChange={(event) => {
+                                                                    const next = limitedNumberText(event.target.value, production.qty ?? "", NUMBER_LIMITS.rowCount);
+                                                                    const most = unitCount(unit);
+                                                                    set({ qty: next !== "" && Number(next) > most ? String(most) : next });
+                                                                }}
+                                                            />
+                                                        )}
+                                                        {askQty && !first && <span className="business-capability-row-spacer business-capability-row-spacer-units business-capability-row-spacer-qty" aria-hidden="true" />}
                                                         {anyHours && !hours && <span className="business-capability-row-spacer business-capability-row-spacer-hours" aria-hidden="true" />}
                                                         {hours && (
                                                             <HoursCell

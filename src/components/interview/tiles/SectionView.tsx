@@ -219,6 +219,7 @@ export default function SectionView({
                                 lines={item.lines ?? (item.summary && item.summary.trim().length > 0 ? [item.summary] : [])}
                                 links={item.links}
                                 tone={item.tone ?? (entry.category.channel ? "channel" : "infrastructure")}
+                                hue={item.hue}
                                 inactive={item.inactive}
                                 missing={item.missing}
                                 label={what + " " + item.number + ": " + (item.name.trim() || item.unnamed)}

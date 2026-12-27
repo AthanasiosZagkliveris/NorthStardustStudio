@@ -23,6 +23,7 @@ import { HOURS_LIMITS } from "../../../controls/hoursInput.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerBusinessCapability.ts";
+import { NEW_WORKSHOP, chosenWorkshop, withWorkshopChosen, workshopsOf } from "../../../../framework/engine/capability/workshopChoice.ts";
 import { createDelivery, type DeliveryValue } from "../../../../framework/engine/DemandCapacity.ts";
 import { KIND_WORDS, SCHEME_EDITIONS, fittingCodes, kindFitsCodes, offeringKindOf, offeringOrder } from "../../../../framework/engine/legal/OfferingActivities.ts";
 import { schemeKeyOf } from "../../../../framework/engine/ActivityClassification.ts";
@@ -308,6 +309,23 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                         />
                     </> }]} />
                 );
+                // (WHICH WORKSHOP? (the Offering-made cards plan, step 4): a product you make yourself, where the Organisation already holds a Workshop & Storage card,
+                // says which one it is made in, or A new one; the answer is that card's Offerings tick (workshopChoice.ts).)
+                const workshops = capability ? workshopsOf(capability) : [];
+                const workshopBand = capability && offeringFacts?.onChangeCapability && type === "Physical product" && (shown.o26 ?? [])[0] === "make"
+                    && (shown.o26m ?? [])[0] !== "other" && workshops.length > 0 && (
+                    <CardBody key="workshop" parts={[{ pair: true, fullList: true, field: "Which workshop?", info: ["The Workshop & Storage card it is made in. A new one makes its card on Infrastructure & Capability."], control: <>
+                        <RadioChoice
+                            label="Which workshop?"
+                            group={offering.id + "-workshop"}
+                            className="legal-entity-radio-stack"
+                            disabled={disabled}
+                            value={chosenWorkshop(capability, offering.id)}
+                            onChange={(next) => offeringFacts.onChangeCapability?.(withWorkshopChosen(capability, offering.id, next, offering.name))}
+                            options={[...workshops.map(slot => ({ id: slot.id, label: slot.name.trim() || "Unnamed Workshop & Storage" })), { id: NEW_WORKSHOP, label: "A new one" }]}
+                        />
+                    </> }]} />
+                );
                 // Only the question answered is saved; the others keep following their starts (owner, 2026-11-08).
                 const write = (id: OfferingQuestionId, next: string[]) => change({ questions: { ...(offering.questions ?? {}), [id]: offeringChoose(id, shown[id] ?? [], next) } as OfferingAnswers });
                 // (No longer a session or a course: its participants, duration and sessions are cleared from its Delivery card, so the plan no longer shares its hours
@@ -361,7 +379,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     const asked = (OFFERING_BOX_QUESTIONS[part.id] ?? []).filter(id => offeringAsks(id, context, shown));
                     // (The bands that follow an answer: a session's or a course's facts and a pack's after one sale, how far you travel after Where?, the trial's days after
                     // how they pay.)
-                    const after: Partial<Record<OfferingQuestionId, ReactNode[]>> = { o25: [...classBands, ...packBands], o29w: travelBand ? [travelBand] : [], o30: trialBand ? [trialBand] : [] };
+                    const after: Partial<Record<OfferingQuestionId, ReactNode[]>> = { o25: [...classBands, ...packBands], o27: workshopBand ? [workshopBand] : [], o29w: travelBand ? [travelBand] : [], o30: trialBand ? [trialBand] : [] };
                     const bands = asked.flatMap(id => {
                         // (Under How do they get it?: where the customers are and how they get it do not fit; owner, 2026-11-17.)
                         const reach = id === "o29" ? offeringReachNote(shown, context) : null;

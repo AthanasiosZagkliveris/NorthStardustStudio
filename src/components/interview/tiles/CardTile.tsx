@@ -152,6 +152,8 @@ export interface CardTileProps {
     marks?: readonly (ItemMark | undefined)[];
     links?: readonly FloorLink[];
     tone: FloorTone;
+    /** A hue of its own, over its tone's: an activity card an Offering made. */
+    hue?: number;
 
     /** Keeps the hue of the card the tile stands in (see CardBox.own). */
     own?: boolean;
@@ -179,10 +181,10 @@ export interface CardTileProps {
     plus?: { what: string; onAdd: () => void; disabled?: boolean };
 }
 
-export default function CardTile({ id, name, unnamed = "", number, linkedLines, onLine, lineCards, lines, marks, links = [], tone, own, centred, inactive, faded, missing, label, onOpen, origin, focusId, onFocus, title, plus }: CardTileProps) {
+export default function CardTile({ id, name, unnamed = "", number, linkedLines, onLine, lineCards, lines, marks, links = [], tone, hue, own, centred, inactive, faded, missing, label, onOpen, origin, focusId, onFocus, title, plus }: CardTileProps) {
     const shown = name.trim() || unnamed;
     rememberCardName(id, shown);
-    const style = { ...(tone === "legal" || own ? {} : { "--strategy-theme-hue": toneHue(tone) }), transformOrigin: origin } as CSSProperties;
+    const style = { ...(tone === "legal" || own ? {} : { "--strategy-theme-hue": hue ?? toneHue(tone) }), transformOrigin: origin } as CSSProperties;
     const className = "section-tile card-tile" +
         (tone === "channel" ? " section-tile-channel" : "") +
         (tone === "legal" ? " card-tile-legal" : "") +
