@@ -1038,7 +1038,7 @@
                     "categoryOther": "",
                     "description": {
                       "function": "A fixed-price discovery of how the firm works today, ending in a prioritised automation roadmap.",
-                      "benefit": "The firm learns where AI and automation will save the most hours, what it will cost, and what to leave alone.",
+                      "benefit": "The firm learns where AI and automation will save the most hours, what it will cost, and what to leave alone; the roadmap is the firm's to use with any builder.",
                       "scope": "Two interviews, a review of up to eight core workflows and the software stack, a privacy and risk check, and a written roadmap with estimated hours saved and costs.\nOne decision-maker and one day-to-day user; read-only access to the tools under review; a signed mutual NDA.",
                       "delivery": "Booked through the website after a free 30-minute call; a recorded walkthrough and a written report.\nWeekly email updates during the audit; a follow-up call after 30 days."
                     },
@@ -1180,6 +1180,9 @@
                       "o38": [
                         "invoicepo",
                         "transfer"
+                      ],
+                      "o30": [
+                        "before"
                       ]
                     }
                   }
@@ -3070,7 +3073,7 @@
                     "id": "activity-g3c7t4nl",
                     "category": "pre-operational",
                     "name": "Contract templates",
-                    "description": "Standard client contracts: master services agreement, NDA and retainer terms drafted with the lawyer.",
+                    "description": "Standard client contracts: master services agreement, NDA and retainer terms drafted with the lawyer; each statement of work gives a right to payment for the work done so far.",
                     "performerIds": [
                       "founder-q7m2x4ke",
                       "professional-lawyer"
@@ -5063,7 +5066,7 @@
                 "variableCost": "",
                 "itemsPerOrder": "",
                 "deliveryCharge": "",
-                "paymentTiming": "",
+                "paymentTiming": "upfront",
                 "paymentDelay": "",
                 "firstPercent": "",
                 "description": "Assumptions: the first retainer client from July 2027, as builds are handed over; about 0.5 new clients a month and 10% cancelling level off at about five active clients within about 22 months; billed monthly."
