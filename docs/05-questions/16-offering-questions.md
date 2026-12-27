@@ -259,7 +259,7 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 
 *Worded on 2026-11-08 (owner, P10) as one phrase with B1 ("What matters most to this person?") and K8 ("How do they do on what matters most to your customers?"), the three questions of list L1; it read "What does it do best for the customer?". The "i" keeps "The first you tick is the main benefit."*
 
-- **Control:** ticks, up to 3. The first ticked is the main benefit.
+- **Control:** ticks, up to 3. The first ticked is the main benefit. *Why three* (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2): the elements of value that matter most are a few per offering, and the strongest offers lead with one (Almquist, Senior and Bloch, 2016) [FUN-82].
 - **Asked when:** always.
 - **Wording by buyer (owner, 2026-11-09):** on a Proxy Segment "Which of what matters most to your buyers does it do best?", as K8 (the buyer chooses); a Dual-Intent or Direct one keeps "your customers" (`offeringWho`).
 - **Options:** the list L1, the Profile's "What matters most" (Questions 13, B1):
@@ -409,9 +409,9 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 
 ### Support, 3. How do you keep in touch after the sale?
 
-- **Control:** ticks, up to two (I10, 2026-12-19); "Only when they get in touch" stands alone; ends in Other, written in as a numbered list; a name written under Other counts as one. **Asked when:** always (I4, 2026-12-19: a founder plans how they keep in touch before opening; held back while Planning until then).
+- **Control:** ticks, up to three (I10, 2026-12-19; three since 2026-12-25, Plan A of the "max" limits, owner's go 00:45 UTC+2: a newsletter, offers by email and automatic emails are often one tool, so two left no room for posts or a personal note); "Only when they get in touch" stands alone; ends in Other, written in as a numbered list; a name written under Other counts as one. **Asked when:** always (I4, 2026-12-19: a founder plans how they keep in touch before opening; held back while Planning until then).
 - **Options:** A newsletter · Offers & launches by email · Automatic emails (a thank-you, a reminder, a review request; added I4, 2026-12-19) · Posts on social media · Personal messages · Only when they get in touch · Other.
-- **The "i" says:** How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note. · Only when they get in touch stands alone: ticking it clears the others. · Tick Other to write another. · Choose up to two. A name written under Other counts as one.
+- **The "i" says:** How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note. · Only when they get in touch stands alone: ticking it clears the others. · Tick Other to write another. · Choose up to three. A name written under Other counts as one.
 - **Connections:** *Read by (built):* at Support & Follow Up on Customer Engagement, Email › Newsletter, Email Campaign, Automated Email or Direct Email; posts on social media the Profiles' social platforms (C2); Other a channel of the Other category per name (Questions 17).
 
 
