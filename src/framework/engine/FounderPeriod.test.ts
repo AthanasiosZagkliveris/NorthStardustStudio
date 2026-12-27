@@ -361,6 +361,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     every figure as it was. WRITE_GOLDEN=1.
     2026-12-27 (owner, 03:00 UTC+2, "Which shops sell it? - Needs to be tailored out"): a Physical product picked up from your shop no longer ticks Your own
     shop or studio again (Questions 16, O40); Lumen's throws drop the tick. Only the export's words moved; every figure as it was. WRITE_GOLDEN=1.
+    2026-12-27, Quillfield's Automation agencies checked against the companies' own pages (opened 27 Dec 2026): AutomateNexus offers a free audit, a
+    $500 pilot and builds from $7,500; XRAY.Tech's design sprint is $2,500 and its maintenance from $2,500 a month. Only Quillfield's export words moved;
+    every figure as it was. WRITE_GOLDEN=all.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
