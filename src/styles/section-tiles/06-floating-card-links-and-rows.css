@@ -457,26 +457,10 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 }
 
-/* The dates of an opened category: at the dialog's foot, at the right, on the level of its Back button. */
+/* A dialog is the frame its absolutely placed parts stand in. */
 .section-tile-dialog {
 
     position: relative;
-
-}
-
-.business-capability-period-line {
-
-    position: absolute;
-    right: var(--card-padding);
-    bottom: calc(var(--card-padding) + 6px);
-
-    margin: 0;
-
-    font-size: var(--font-body);
-    font-weight: 600;
-    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
-
-    color: var(--text-muted);
 
 }
 

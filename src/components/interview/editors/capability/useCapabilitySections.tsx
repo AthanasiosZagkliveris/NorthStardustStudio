@@ -1167,14 +1167,8 @@ export function useCapabilitySections(earlier: Earlier) {
             return {
                 ...view,
                 active: active.length,
-                period: periodText,
-                // (Opened, the category says its dates above its cards.)
-                content: () => (
-                    <>
-                        {periodText && <p className="business-capability-period-line">{periodText}</p>}
-                        {view.content()}
-                    </>
-                )
+                // (Opened, the category says its dates on the dialog's title band, beside its count: CrumbNote.aside.)
+                period: periodText
             };
         });
     }

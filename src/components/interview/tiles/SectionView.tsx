@@ -169,7 +169,10 @@ export default function SectionView({
     const [openId, setOpenId] = useState<string | null>(() => initial !== null && categories.some(category => category.id === initial) ? initial : null);
     const open = categories.find(category => category.id === openId) ?? null;
 
-    useDialogInnerBack(open ? () => setOpenId(null) : null, open ? plainTitle(open.title) : undefined, open?.info);
+    // (Its dates stand on the title band, beside its count (owner, 2026-12-27 13:15 UTC+2: "There is text intersecting, place it better on the top of the card, next
+    // to active 8"; Design 2 s8, "The dialog header").)
+    useDialogInnerBack(open ? () => setOpenId(null) : null, open ? plainTitle(open.title) : undefined,
+        open?.period ? { label: open.info?.label ?? plainTitle(open.title), points: open.info?.points ?? [], aside: open.period } : open?.info);
     // The carousel arrows keep to this level: with a category open they go to the next category (of the section's tiles), not out to another tile of the page.
     useDialogInnerStep(open
         ? (direction) => {

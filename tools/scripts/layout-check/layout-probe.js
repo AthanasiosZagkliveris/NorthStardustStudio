@@ -1281,6 +1281,21 @@
             }
         }
 
+        // 16g. A CATEGORY'S DATES STAND ON ITS TITLE BAND (owner, 2026-12-27 13:15 UTC+2: "There is text intersecting, place it better on the top of the card,
+        //      next to active 8"; Design 2 s8, "The dialog header"): an opened category's "FROM ..." is inside the dialog's title band, after its count, and
+        //      meets no tile or Add Card of the dialog.
+        for (const aside of [...document.querySelectorAll(".dialog-heading-aside")].filter(visible)) {
+            const band = aside.closest('[data-part="dialog-title"]');
+            const box = rect(aside);
+            const frame = band ? rect(band) : null;
+            const outside = !frame || box.left < frame.left - 0.5 || box.right > frame.right + 0.5 || box.top < frame.top - 0.5 || box.bottom > frame.bottom + 0.5;
+            const met = [...(aside.closest(".section-tile-dialog") || document).querySelectorAll(".section-tile, .add-card-slot")].filter(visible)
+                .find(tile => { const other = rect(tile); return other.left < box.right && other.right > box.left && other.top < box.bottom && other.bottom > box.top; });
+            if (outside || met) {
+                fail("a category's dates stand on its title band, clear of its tiles", aside, { text: aside.textContent, outside, met: met ? met.className : null });
+            }
+        }
+
         // 16a. The page grids (answer columns, Brand's columns, Legal Entity's
         //      section boxes): columns, rows and stacked boxes all 12px apart
         //      (--space-column / --space-field / --space-card), never 24px.
