@@ -359,6 +359,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     The same day (owner, 03:07 UTC+2, "No need to repeat existing information. If a note does not need text, there is no reason to create one"): Notes that
     only repeated a card's cost, stock, dates, people or debts are empty, and the rest drop the repeated amounts. The plan's and the export's words moved;
     every figure as it was. WRITE_GOLDEN=1.
+    2026-12-27 (owner, 03:00 UTC+2, "Which shops sell it? - Needs to be tailored out"): a Physical product picked up from your shop no longer ticks Your own
+    shop or studio again (Questions 16, O40); Lumen's throws drop the tick. Only the export's words moved; every figure as it was. WRITE_GOLDEN=1.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
