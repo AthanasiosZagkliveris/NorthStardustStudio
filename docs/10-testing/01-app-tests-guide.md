@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,045 tests in 296 files.**
+**3,048 tests in 297 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,156 | 120 |
-| [Business rules](#business-rules-every-test) | 1,389 | 120 |
+| [Business rules](#business-rules-every-test) | 1,392 | 121 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2062,9 +2062,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-120 files, 1,389 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+121 files, 1,392 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (47 files, 538 tests)
+### src/framework/engine/ (48 files, 541 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2887,6 +2887,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - finds no external URL in the app outside the accepted sources
 - **the references of the "i" (Interface 9, section 8)** (1)
   - cites every work of a "Based on:" line as {sourceId} of a registered reference
+
+#### staffPerHour.test.ts (3)
+
+- **a Staff card paid per hour** (3)
+  - costs its pay an hour times its Working Hours each month, the same as that pay typed Monthly
+  - counts every person on the card
+  - does the same on an Admin Team card
 
 #### ValueIds.test.ts (4)
 

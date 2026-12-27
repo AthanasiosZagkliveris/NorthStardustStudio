@@ -401,6 +401,20 @@ export function consolidateCosts(
 
     const capability = sources.capability;
 
+    /* A STAFF CARD PAID PER HOUR (Business System 6 s5.3; owner, 2026-12-27): its pay an hour times its Working Hours a month and the people on it, a
+       monthly pay line, the same as that pay typed Monthly. A card with no Working Hours has no pay to count yet. Any other card keeps its own cost. */
+    const staffHours = (slot: BusinessResourceSlotValue, groupId: string): string | null | undefined => {
+        if (!(BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId) || slot.cost.frequency !== "per-unit" || slot.cost.unit !== "hour") {
+            return undefined;
+        }
+        const hours = parseDecimal(slot.hoursAvailable);
+        const people = parseDecimal(slot.quantity) ?? 1;
+        return hours !== null && hours > 0 && people > 0 ? String(Math.round(hours * people * 100) / 100) : null;
+    };
+    const staffCost = (slot: BusinessResourceSlotValue, hours: string | null): BusinessCostValue =>
+        ({ ...slot.cost, price: hours === null ? "" : slot.cost.price, frequency: "monthly" });
+
+
     /* Founders' salaries -- given for the founder's Frequency (a week,
        a month or a year) on Page 3, and counted here a month. */
     if (sources.foundersLinked) {
@@ -513,6 +527,7 @@ export function consolidateCosts(
                 if (!isCostingStatus(slot.status)) {
                     return;
                 }
+                const hours = staffHours(slot, subsection.id);
                 fromCost(
                     slot.id,
                     slot.name,
@@ -520,7 +535,7 @@ export function consolidateCosts(
                     "Infrastructure → " +
                         (sources.resourceGroupLabels[groupId] ?? groupId) +
                         " → " + subsectionName,
-                    slot.cost, "operating", [], slot.quantity,
+                    hours === undefined ? slot.cost : staffCost(slot, hours), "operating", [], hours === undefined ? slot.quantity : hours ?? "",
                     [slot.id, "subsection-" + groupId + "-" + subsection.id, "resource-group-" + groupId,
                         "contains-" + groupId, "section-infrastructure-resources", "capability-infrastructure"],
                     isPurchaseGroup(subsection.id)
@@ -570,10 +585,12 @@ export function consolidateCosts(
         const hourly = slot.cost.frequency === "per-unit" && slot.cost.unit === "hour" && PRODUCTION_UNIT_GROUPS.includes(slot.group);
         const used = slot.group === "process-utilities" && slot.cost.frequency === "per-unit" ? utilityUseAMonth(capability, slot.id)
             : hourly ? bookedHours(capability, slot.id)?.booked ?? null : null;
+        const hours = staffHours(slot, slot.group);
         fromCost(
             slot.id, slot.name, "offering-capability",
             "Offering's Capability → Resources",
-            used !== null ? { ...slot.cost, frequency: "monthly" } : slot.cost, "offering", slot.offeringIds, used !== null ? String(used) : needOf(slot) ?? slot.quantity,
+            hours !== undefined ? staffCost(slot, hours) : used !== null ? { ...slot.cost, frequency: "monthly" } : slot.cost, "offering", slot.offeringIds,
+            hours !== undefined ? hours ?? "" : used !== null ? String(used) : needOf(slot) ?? slot.quantity,
             [slot.id, "section-offering-resources", "capability-offering-capability"],
             isPurchaseGroup(slot.group) && !hourly, slot.offeringShares, needOf(slot) !== null
         );
