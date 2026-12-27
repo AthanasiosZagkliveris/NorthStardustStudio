@@ -31,6 +31,7 @@ import { useCapabilityCardFields } from "./capability/useCapabilityCardFields.ts
 import { useCapabilityPeopleCards } from "./capability/useCapabilityPeopleCards.tsx";
 import { useCapabilityActivityAndDelivery } from "./capability/useCapabilityActivityAndDelivery.tsx";
 import { useCapabilitySections } from "./capability/useCapabilitySections.tsx";
+import { workPlaceOf } from "../../../framework/engine/legal/PlaceOfWork.ts";
 
 /**
  * The Business System's Infrastructure & Capability section (see
@@ -269,7 +270,7 @@ export default function BusinessCapabilityEditor(props: BusinessCapabilityEditor
                             .filter(link => rows.some(row => row.id === link.resourceId && isPercentRow(row) && !referralOnly((row.channel?.places ?? []).map(place => place.channel))))
                             .map(link => link.channelId)))}
                     // (A share of revenue's whole fee, as the forecast charges it, and one order's value for its fixed fee per order: owner, 2026-11-16.)
-                    feeOf={(row) => chargedFeeFor(row.name, globalSettings ?? createGlobalSettings(), asLegalEntityValue(legalEntity).organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes")}
+                    feeOf={(row) => chargedFeeFor(row.name, globalSettings ?? createGlobalSettings(), asLegalEntityValue(legalEntity).organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes", workPlaceOf(asLegalEntityValue(legalEntity).organisation))}
                     orderValue={Object.fromEntries(asFinancialSustainabilityValue(props.financialSustainability).streams.map(stream => [stream.offeringId, (Number.parseFloat(stream.price) || 0) * (Number.parseFloat(stream.itemsPerOrder) || 1)]))}
                     onOpenAction={openEngagementAction} onOpenLegal={legalEntity !== undefined && onChangeLegalEntity ? (id: string) => openLegalExpense(id) : undefined} />;
             }

@@ -47,6 +47,7 @@ import { offeringAnswersById } from "../../../../framework/engine/answers/Effect
 import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import { OfferingInfo } from "../OfferingInfo.tsx";
+import { workPlaceOf } from "../../../../framework/engine/legal/PlaceOfWork.ts";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
@@ -1176,7 +1177,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             ...[...capability.offering.professionals, ...capability.offering.providers].filter(card => card.offeringIds.includes(offeringId))
                 .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, quantity: card.quantity, multiply: partnerHasQuantity(supplierConnections(capability, card.id), card.cost), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true,
                     // (A fee as the forecast charges it: the Channel Fee Table's rate and fixed fee an order, where its name takes a row.)
-                    charged: card.cost.frequency === "percent-revenue" ? chargedFeeFor(card.name, globalSettings ?? createGlobalSettings(), asLegalEntityValue(legalEntity).organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes") ?? undefined : undefined }))
+                    charged: card.cost.frequency === "percent-revenue" ? chargedFeeFor(card.name, globalSettings ?? createGlobalSettings(), asLegalEntityValue(legalEntity).organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes", workPlaceOf(asLegalEntityValue(legalEntity).organisation)) ?? undefined : undefined }))
         ]).map(use => saleUseText(use, formatMoney));
         const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
         const limits = offeringLimits(

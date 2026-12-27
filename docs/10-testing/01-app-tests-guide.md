@@ -4095,6 +4095,29 @@ Each test runs the app's logic without drawing anything: the questions and choic
 
 ### src/framework/engine/legal/
 
+#### figuresChecked.test.ts (2)
+
+- **the refresh's readings in the register** (2)
+  - moves a row's check to the day the refresh found its value on the page, and so its next review
+  - keeps a row's own check where the reading is older
+
+#### figuresEvidence.test.ts (10)
+
+- **the evidence behind each row of the figures register** (3)
+  - has an entry for every row, on the row's own page
+  - gives each entry its quote, time and fingerprint, or the reason it waits for a person
+  - keeps no entry for a row the register no longer holds
+- **the reader's quote** (4)
+  - finds a number in the forms a page writes it, never inside a larger one
+  - reads a page of many places by the part under the place's name
+  - says nothing where the page no longer shows the value, or the value holds no number
+  - takes the line that names a part first, and a date in the words a page uses
+- **the nightly refresh's change and log (the refresh proposal R4 and R5)** (2)
+  - sees a changed figure where a line of the last quote now stands with another number, and only proposes it
+  - keeps every change for good and the last 24 unchanged readings of a row
+- **the reader on saved copies of pages (the refresh proposal R7)** (1)
+  - finds a value its page shows, says when the page shows another, and leaves a page it has no copy of to a person
+
 #### FiguresInForce.test.ts (4)
 
 - **figures in force for an Organisation (Research 25 s6, R5)** (4)
@@ -4103,12 +4126,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - says an expected value and its basis once the published ones run out
   - holds nothing for a country the register has no rows for
 
-#### LawSources.test.ts (3)
+#### LawSources.test.ts (4)
 
-- **the country law behind an "i"** (3)
+- **the country law behind an "i"** (4)
   - cites an official page for income tax and employer costs in each of the six countries
   - cites nothing where the app holds no page for the country
   - cites the least to live on from the register's own source
+  - names Scotland's Income Tax for a business working in Scotland only
 
 #### LegalFacts.test.ts (6)
 
@@ -4141,18 +4165,19 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (5)
+#### LegalStarts.test.ts (6)
 
-- **the legal starts** (5)
+- **the legal starts** (6)
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
   - make no incorporation fee once the company is registered, and nothing for a sole trader
   - make a New York LLC's state items and the federal EIN; every other state its own row's
   - make each item once, by its rule or its name, and never one the founder removed
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
+  - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (10)
+#### LegalSuggestions.test.ts (15)
 
-- **the legal suggestions** (10)
+- **the legal suggestions** (15)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
@@ -4162,7 +4187,12 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
   - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
   - say the hallmark, the zero rate and product liability from the Offering's kind
+  - say Proposition 65 for physical products from a business working in California
   - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
+  - say the small business rate relief of the UK nation where the premises are
+  - say Northern Ireland's rules for goods
+  - say whom Australia's Privacy Act covers, its turnover line from the register
+  - say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province
 
 #### OfferingActivities.test.ts (3)
 
@@ -4170,6 +4200,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - reads what each code fits, in each scheme family
   - finds Lumen's Workshops outside SIC 13921, and fits them once 85520 is added; Quillfield's Offerings all fit NAICS 541512
   - narrows the Types to those clear codes cover, keeps a saved one, and starts where only one fits (N1, 2026-12-23)
+
+#### PlaceOfWork.test.ts (4)
+
+- **the place where the business works** (4)
+  - reads the US state from the ZIP code, the last one in the address, a ZIP+4 too
+  - reads the Canadian province from the postal code's first letter, and keeps X for the two territories that share it
+  - reads the Australian state and the UK nation from the postcode
+  - takes the place from the address over the place of formation, and keeps the place of formation where the address names none
 
 #### ProductSafety.test.ts (5)
 

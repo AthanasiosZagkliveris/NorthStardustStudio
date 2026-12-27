@@ -482,6 +482,15 @@ describe("the VAT or GST a marketplace adds to its fee (owner, 2026-12-14 10:27 
         expect(feeTaxFactor(channelFeeRowFor("Etsy", table, "NZ")!, true)).toBeCloseTo(1.15, 5);
         expect(feeTaxNote(channelFeeRowFor("Etsy", table, "AU")!, true)).toBe("Plus GST at 10%: the business is not GST registered.");
         expect(feeTaxFactor(channelFeeRowFor("Etsy", table, "US")!, true)).toBe(1);
+        // (Canada by the province where the business works, the law by place proposal P2: Ontario's 13% HST, Nova Scotia's 14% since 1 April 2025, the 5% GST
+        // in British Columbia, whose PST is its own.)
+        const canada = channelFeeRowFor("Etsy", table, "CA")!;
+        expect(feeTaxFactor(canada, true, "2027-01-10", "ON")).toBeCloseTo(1.13, 5);
+        expect(feeTaxFactor(canada, true, "2025-03-31", "NS")).toBeCloseTo(1.15, 5);
+        expect(feeTaxFactor(canada, true, "2027-01-10", "NS")).toBeCloseTo(1.14, 5);
+        expect(feeTaxFactor(canada, true, "2027-01-10", "BC")).toBeCloseTo(1.05, 5);
+        expect(feeTaxNote(canada, true, "2027-01-10", "ON")).toBe("Plus HST at 13%: the business is not GST/HST registered.");
+        expect(feeTaxNote(canada, true, "2027-01-10", "")).toBe("Plus GST at 5%: the business is not GST/HST registered.");
         expect(feeTaxFactor(channelFeeRowFor("TikTok Shop", table)!, true)).toBe(1);
         expect(feeTaxFactor(channelFeeRowFor("Stripe", table)!, true)).toBe(1);
         expect(feeTaxFactor({ ...channelFeeRowFor("Etsy", table)!, status: "" }, true)).toBe(1);

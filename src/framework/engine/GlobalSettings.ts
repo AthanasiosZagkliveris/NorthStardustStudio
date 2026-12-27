@@ -2,7 +2,7 @@ import { parseAmount } from "./financial/Amounts.ts";
 import { randomId } from "./answers/Readers.ts";
 import { DEFAULT_STAGE_DURATIONS, type StageDurations } from "./BusinessStage.ts";
 import { CHANNEL_FEE_DATA, FEE_COUNTRIES, K1_PROVIDERS, feeTaxed, type ChannelFeeStatus } from "./channels/ChannelFeeData.ts";
-import { figureOn } from "./legal/LegalFigures.ts";
+import { figureWhere } from "./legal/LegalFigures.ts";
 
 /*
     GLOBAL SETTINGS (the cost model, section 6): the rates and limits the calculated lines read, held in ONE place so that when a rate changes
@@ -388,23 +388,27 @@ export function channelFeeOf(row: ChannelFeeRow, revenue: number, orders: number
  * business is not registered for it, the fee costs that much more -- 1 plus the country's standard rate (the register's "consumption-tax-rate") --; 1 for
  * a registered business (it reclaims the tax), a row the founder made, or a marketplace that adds none. Etsy UK for a business not VAT registered: 1.2.
  */
-export function feeTaxFactor(row: ChannelFeeRow, notRegistered: boolean, date: Date | string = new Date()): number {
+export function feeTaxFactor(row: ChannelFeeRow, notRegistered: boolean, date: Date | string = new Date(), place = ""): number {
     const country = row.country.trim() || "GB";
     if (!notRegistered || row.status === "" || !feeTaxed(row.channel, country)) {
         return 1;
     }
-    return 1 + (figureOn<number>("consumption-tax-rate", country, date)?.value ?? 0) / 100;
+    // (Where the business works: an HST province's rate in Canada, PlaceOfWork.ts; the country's standard rate everywhere else.)
+    return 1 + (figureWhere<number>("consumption-tax-rate", country, place, date)?.value ?? 0) / 100;
 }
 
 /** The note beside a fee the tax is added to: "Plus VAT at 20%: the business is not VAT registered." Null where none is added. */
-export function feeTaxNote(row: ChannelFeeRow, notRegistered: boolean, date: Date | string = new Date()): string | null {
-    const factor = feeTaxFactor(row, notRegistered, date);
+export function feeTaxNote(row: ChannelFeeRow, notRegistered: boolean, date: Date | string = new Date(), place = ""): string | null {
+    const factor = feeTaxFactor(row, notRegistered, date, place);
     if (factor === 1) {
         return null;
     }
-    const taxName = ["GB", "IE"].includes(row.country.trim() || "GB") ? "VAT" : "GST";
+    const country = row.country.trim() || "GB";
+    const taxName = ["GB", "IE"].includes(country) ? "VAT" : country === "CA" && factor > 1.05 ? "HST" : "GST";
+    // (Canada registers the GST and the HST as one account.)
+    const registered = country === "CA" ? "GST/HST" : taxName;
     const rate = Math.round((factor - 1) * 10000) / 100;
-    return "Plus " + taxName + " at " + rate + "%: the business is not " + taxName + " registered.";
+    return "Plus " + taxName + " at " + rate + "%: the business is not " + registered + " registered.";
 }
 
 /**

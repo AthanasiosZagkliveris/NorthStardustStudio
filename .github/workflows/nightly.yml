@@ -17,11 +17,18 @@ permissions:
   issues: write
 
 jobs:
-  # THE FIGURES DUE FOR REVIEW (Research 25 s5.4): every row of the figures register whose review day has come; one open issue holds them, a later night
-  # adds a comment to it rather than opening another. No dependencies: the register is plain TypeScript, which Node runs as it is.
-  figures-due:
+  # THE FIGURES REFRESH (Research 25 s5.4 and s5.8; the refresh proposal R4): every row of the figures register read on its official page. A row found as held
+  # moves its evidence and checked day on; when one that was due is found so, one pull request holds the evidence and merges by itself once its checks pass
+  # (it changes no figure). A changed figure, and a row due that a machine cannot read, go to the one open issue "Figures due for review" for a person.
+  # No dependencies beyond poppler's pdftotext: the register is plain TypeScript, which Node runs as it is.
+  figures-refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
 
@@ -29,31 +36,48 @@ jobs:
         with:
           node-version: 22
 
-      - name: Figures due for review
-        id: due
-        # (Exit 0: nothing due; 3: rows due; anything else is a fault in the check, which fails the job rather than opening an issue.)
+      - name: The PDF reader
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Read every figure on its page
+        # (A fault exits 1 and fails the job, so it never opens an issue or a pull request.)
+        run: node tools/scripts/figures/refresh.mjs --write && node tools/scripts/figures/log.mjs
+
+      - name: The evidence as a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # (Only when a row that was due was found as held. A pull request opened by this job starts no checks of its own, so the job starts the three the
+        # ruleset requires on its branch; the pull request merges once they pass.)
         run: |
-          set +e
-          node tools/scripts/figures/due.mjs > figures-due.md
-          code=$?
-          set -e
-          if [ "$code" = 3 ]; then echo "due=yes" >> "$GITHUB_OUTPUT"; elif [ "$code" != 0 ]; then cat figures-due.md; exit "$code"; fi
+          if [ "$(node -p 'require("./refresh.json").pr')" != "true" ]; then echo "No row due was read again."; exit 0; fi
+          branch="figures/read-again-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add tools/scripts/figures/evidence.json tools/scripts/figures/log.jsonl src/framework/engine/legal/figuresChecked.ts docs/09-records/05-figures-evidence.md
+          git commit -m "Figures read again from their pages, $(date -u +%Y-%m-%d) (Research 25 s5.8)"
+          git push -u origin "$branch"
+          rows=$(node -p 'require("./refresh.json").refreshed.join(", ")')
+          gh pr create --base main --head "$branch" --title "Figures read again, $(date -u +%Y-%m-%d)" \
+            --body "The nightly refresh read these rows on their pages and found each value as held, so only their evidence and checked days change: ${rows}. No figure changes (Research 25 s5.8). Screens: none"
+          gh pr merge "$branch" --auto --squash
+          for workflow in ci.yml layout.yml screens.yml; do gh workflow run "$workflow" --ref "$branch"; done
 
       - name: Open, add to or close the issue
         env:
           GH_TOKEN: ${{ github.token }}
-          DUE: ${{ steps.due.outputs.due }}
         # (One open issue at a time. A night adds a comment only when the list differs from the last one it holds, so an unchanged list is not repeated
-        # every night; a night with nothing due closes the open issue.)
+        # every night; a night with nothing for a person closes the open issue.)
         run: |
+          issue=$(node -p 'require("./refresh.json").issue')
           open=$(gh issue list --state open --search "Figures due for review in:title" --json number --jq '.[0].number // empty')
-          if [ "$DUE" = "yes" ]; then
-            if [ -z "$open" ]; then gh issue create --title "Figures due for review" --body-file figures-due.md; exit 0; fi
+          if [ "$issue" = "true" ]; then
+            if [ -z "$open" ]; then gh issue create --title "Figures due for review" --body-file refresh.md; exit 0; fi
             last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
-            if [ "$(printf '%s' "$last" | sed '1d')" = "$(sed '1d' figures-due.md)" ]; then echo "The list is unchanged."; exit 0; fi
-            gh issue comment "$open" --body-file figures-due.md
+            if [ "$(printf '%s' "$last" | sed '1d')" = "$(sed '1d' refresh.md)" ]; then echo "The list is unchanged."; exit 0; fi
+            gh issue comment "$open" --body-file refresh.md
           elif [ -n "$open" ]; then
-            gh issue close "$open" --comment "No figure is due for review: every row has been read again."
+            gh issue close "$open" --comment "Nothing is waiting for a person: every figure was read again on its page."
           fi
 
   # THE LOG'S ENTRIES TO GATHER (docs/standard.md, section 3): each pull request writes its log entry as its own file in docs/09-records/log/, so open

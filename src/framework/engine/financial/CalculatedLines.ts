@@ -143,19 +143,19 @@ function rateOf(line: CostLine, settings: GlobalSettingsValue): number | null {
  * A SHARE OF REVENUE AS THE FORECAST CHARGES IT, for the places that show it (the Inventory, the Channel Costs): the fee row a card's name takes -- commission and
  * chargebacks, and the fixed fee per order (left out where it is in another currency, with its note) --; null where no row takes the name.
  */
-export function chargedFeeFor(name: string, settings: GlobalSettingsValue, country: string, organisationCurrency: string, notTaxRegistered = false): { percent: number; perOrder: number; text: string; note: string | null } | null {
+export function chargedFeeFor(name: string, settings: GlobalSettingsValue, country: string, organisationCurrency: string, notTaxRegistered = false, taxPlace = ""): { percent: number; perOrder: number; text: string; note: string | null } | null {
     const row = channelFeeRowFor(name, settings.channelFees, country);
     if (!row) {
         return null;
     }
     // (The tax a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
-    const taxed = feeTaxFactor(row, notTaxRegistered);
+    const taxed = feeTaxFactor(row, notTaxRegistered, new Date(), taxPlace);
     const percent = Math.round(((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed * 100) / 100;
     const fixed = Math.round((settingNumber(row.fixedFee) ?? 0) * taxed * 100) / 100;
     const foreign = foreignFixedFee(row, organisationCurrency);
     const figure = (amount: number) => amount.toLocaleString(undefined, Number.isInteger(amount) ? { maximumFractionDigits: 2 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const text = percent.toLocaleString(undefined, { maximumFractionDigits: 2 }) + "%" + (fixed > 0 ? " and " + (foreign ? row.currency.trim().toUpperCase() + " " : "") + figure(fixed) + " an order" : "");
-    const notes = [foreignFeeNote(row, organisationCurrency), feeTaxNote(row, notTaxRegistered)].filter((entry): entry is string => entry !== null);
+    const notes = [foreignFeeNote(row, organisationCurrency), feeTaxNote(row, notTaxRegistered, new Date(), taxPlace)].filter((entry): entry is string => entry !== null);
     return { percent, perOrder: foreign ? 0 : fixed, text, note: notes.length > 0 ? notes.join(" ") : null };
 }
 
@@ -245,6 +245,8 @@ interface CalculationInput {
     engagement?: BusinessEngagementValue;
     /** Whether the Legal Entity is not registered for VAT or GST: a marketplace's fee then carries the tax it adds (feeTaxFactor). */
     notTaxRegistered?: boolean;
+    /** Where the business works (PlaceOfWork.ts workPlaceOf): an HST province's rate on that tax. */
+    taxPlace?: string;
     /** The Offerings whose Type is Physical product: only they have opening stock in units (openingStock, the opening stock plan C1). */
     physicalOfferings?: ReadonlySet<string>;
 }
@@ -372,7 +374,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         const active = activeMonths(line, start);
         const table = channelFeeRowFor(line.name, settings.channelFees, input.country ?? "");
         // (The tax a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
-        const taxed = table ? feeTaxFactor(table, input.notTaxRegistered === true) : 1;
+        const taxed = table ? feeTaxFactor(table, input.notTaxRegistered === true, new Date(), input.taxPlace) : 1;
         const percent = table ? ((settingNumber(table.commission) ?? 0) + (settingNumber(table.chargeback) ?? 0)) * taxed : rateOf(line, settings);
         // (A fixed fee in another currency is left out of the totals, and said so: foreignFixedFee.)
         const fixed = table && !foreignFixedFee(table, organisationCurrency) ? (settingNumber(table.fixedFee) ?? 0) * taxed : 0;
@@ -380,7 +382,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         if (foreign && !notes.includes(line.name + ": " + foreign)) {
             notes.push(line.name + ": " + foreign);
         }
-        const tax = table ? feeTaxNote(table, input.notTaxRegistered === true) : null;
+        const tax = table ? feeTaxNote(table, input.notTaxRegistered === true, new Date(), input.taxPlace) : null;
         if (tax && !notes.includes(line.name + ": " + tax)) {
             notes.push(line.name + ": " + tax);
         }
@@ -413,14 +415,14 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
             const ids = card.offeringIds.length > 0 && !card.offeringIds.includes("*") ? card.offeringIds : [...flows.keys()];
             const shares = revenueFractions(card.id, ids, input.engagement, input.revenuePage, feeIds.has(card.id) ? paying : undefined);
             const active = activeMonths({ startDate: card.startDate, endDate: card.endDate } as CostLine, start);
-            const taxed = feeTaxFactor(row, input.notTaxRegistered === true);
+            const taxed = feeTaxFactor(row, input.notTaxRegistered === true, new Date(), input.taxPlace);
             const percent = ((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed;
             const fixed = foreignFixedFee(row, organisationCurrency) ? 0 : (settingNumber(row.fixedFee) ?? 0) * taxed;
             const foreign = foreignFeeNote(row, organisationCurrency);
             if (foreign && !notes.includes(card.name + ": " + foreign)) {
                 notes.push(card.name + ": " + foreign);
             }
-            const tax = feeTaxNote(row, input.notTaxRegistered === true);
+            const tax = feeTaxNote(row, input.notTaxRegistered === true, new Date(), input.taxPlace);
             if (tax && !notes.includes(card.name + ": " + tax)) {
                 notes.push(card.name + ": " + tax);
             }
@@ -461,8 +463,8 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
                 const whole = Object.entries(places).filter(([place]) => !place.startsWith("Direct Payment\u0001")).reduce((sum, [, amount]) => sum + amount, 0);
                 return whole > 0 ? (places[key] ?? 0) / whole : 0;
             };
-            const taxed = feeTaxFactor(row, input.notTaxRegistered === true);
-            const taxNote = feeTaxNote(row, input.notTaxRegistered === true);
+            const taxed = feeTaxFactor(row, input.notTaxRegistered === true, new Date(), input.taxPlace);
+            const taxNote = feeTaxNote(row, input.notTaxRegistered === true, new Date(), input.taxPlace);
             const note = (text: string | null) => {
                 if (text && !notes.includes(name + ": " + text)) {
                     notes.push(name + ": " + text);
