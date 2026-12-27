@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,066 tests in 299 files.**
+**3,070 tests in 299 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,156 | 120 |
-| [Business rules](#business-rules-every-test) | 1,410 | 123 |
+| [Business rules](#business-rules-every-test) | 1,414 | 123 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2062,7 +2062,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-123 files, 1,410 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+123 files, 1,414 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 540 tests)
 
@@ -4071,7 +4071,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (14 files, 97 tests)
+### src/framework/engine/legal/ (14 files, 101 tests)
 
 #### figuresChecked.test.ts (2)
 
@@ -4104,12 +4104,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says an expected value and its basis once the published ones run out
   - holds nothing for a country the register has no rows for
 
-#### LawSources.test.ts (3)
+#### LawSources.test.ts (4)
 
-- **the country law behind an "i"** (3)
+- **the country law behind an "i"** (4)
   - cites an official page for income tax and employer costs in each of the six countries
   - cites nothing where the app holds no page for the country
   - cites the least to live on from the register's own source
+  - names Scotland's Income Tax for a business working in Scotland only
 
 #### LegalFacts.test.ts (6)
 
@@ -4152,9 +4153,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
   - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (11)
+#### LegalSuggestions.test.ts (14)
 
-- **the legal suggestions** (11)
+- **the legal suggestions** (14)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
@@ -4165,6 +4166,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
   - say the hallmark, the zero rate and product liability from the Offering's kind
   - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
+  - say the small business rate relief of the UK nation where the premises are
+  - say Northern Ireland's rules for goods
+  - say whom Australia's Privacy Act covers, its turnover line from the register
   - say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province
 
 #### OfferingActivities.test.ts (3)

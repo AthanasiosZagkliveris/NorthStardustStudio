@@ -27,6 +27,13 @@ const LAW_SOURCES: Record<"income-tax" | "employer-costs", Record<string, Source
 };
 
 /** The "i"'s reference point for a law in the Organisation's country; none where the app holds no official page for it. */
+/** Where the place the business works taxes a sole trader's or partner's profit by its own bands: Scotland's Income Tax (the law by place proposal P4, G7). */
+export function incomeTaxOfPlace(country: string, place: string): (string | { title: string; source: Source })[] {
+    return country === "GB" && place === "SCT"
+        ? ["In Scotland, a sole trader's or partner's Income Tax follows Scotland's own bands and rates.", { title: "Income Tax in Scotland", source: SOURCES.scottishIncomeTax }]
+        : [];
+}
+
 export function lawReference(law: keyof typeof LAW_SOURCES, country: string): { title: string; source: Source }[] {
     const source = LAW_SOURCES[law][country];
     return source ? [{ title: "Source", source }] : [];

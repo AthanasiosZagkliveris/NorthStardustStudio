@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auStateOf, caProvinceOfPostalCode, ukNationOf, usStateOfZip, workPlaceOf } from "./PlaceOfWork.ts";
+import { auStateOf, caProvinceOfPostalCode, inWales, ukNationOf, usStateOfZip, workPlaceOf } from "./PlaceOfWork.ts";
 
 /* THE PLACE WHERE THE BUSINESS WORKS (the law by place proposal P1, owner's go 2026-12-27 07:19 UTC+2): read from the address the founder already types. */
 describe("the place where the business works", () => {
@@ -23,6 +23,11 @@ describe("the place where the business works", () => {
         expect(ukNationOf("Glasgow G1 1XQ")).toBe("GB-SCT");
         expect(ukNationOf("Belfast BT1 5GS")).toBe("GB-NIR");
         expect(ukNationOf("London E9 5LN")).toBe("GB-ENG");
+        // (Wales by its postcode areas and districts: Cardiff, Wrexham, Mold in Flintshire; Chester is England.)
+        expect(inWales("Cardiff CF10 1EP")).toBe(true);
+        expect(workPlaceOf({ country: "GB", subdivision: "", addressLine1: "Wrexham LL11 1AY" })).toBe("WLS");
+        expect(workPlaceOf({ country: "GB", subdivision: "", addressLine1: "Mold CH7 1AB" })).toBe("WLS");
+        expect(workPlaceOf({ country: "GB", subdivision: "", addressLine1: "Chester CH1 2HJ" })).toBe("ENG");
     });
 
     it("takes the place from the address over the place of formation, and keeps the place of formation where the address names none", () => {

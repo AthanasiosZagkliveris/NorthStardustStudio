@@ -124,6 +124,8 @@ const ACCEPTED_DOMAINS = [
     "cro.ie",             // Companies Registration Office, Ireland (Questions 10)
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
     "revenuquebec.ca",    // Revenu Québec, Quebec's tax authority (the QST; the law by place proposal P2)
+    "gov.wales",          // the Welsh Government (Business Wales; the law by place proposal P4)
+    "mygov.scot",         // the Scottish Government's public services site (non-domestic rates relief; the law by place proposal P4)
     "irishstatutebook.ie", // Irish Statute Book, the Office of the Attorney General's official text of Irish Acts (the Hallmarking Act 1981; Questions 10, section 9)
     "dataprotection.ie",  // Ireland's Data Protection Commission (children online, Questions 10 s10)
     "ico.org.uk",         // Information Commissioner's Office, the UK data protection regulator (Questions 10)
@@ -1951,6 +1953,70 @@ export const SOURCES = {
         title: "Registering for the GST and QST",
         publisher: "Revenu Québec",
         url: "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/registering-for-the-gst-and-qst/",
+        checked: "2026-12-27"
+    },
+
+    walesRateRelief: {
+        authors: ["Business Wales"],
+        year: "2026",
+        title: "Non-domestic rates: small business rates relief",
+        publisher: "Welsh Government",
+        url: "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
+        checked: "2026-12-27"
+    },
+
+    scotlandRateRelief: {
+        authors: ["mygov.scot"],
+        year: "2026",
+        title: "Reliefs you may be able to get",
+        in: "Non-domestic rates relief",
+        publisher: "Scottish Government",
+        url: "https://www.mygov.scot/non-domestic-rates-relief/reliefs-available",
+        checked: "2026-12-27"
+    },
+
+    niRateRelief: {
+        authors: ["Department of Finance (Northern Ireland)"],
+        year: "2010",
+        title: "The Rates (Small Business Hereditament Relief) Regulations (Northern Ireland) 2010, regulation 3",
+        publisher: "legislation.gov.uk",
+        url: "https://www.legislation.gov.uk/nisr/2010/4/regulation/3",
+        checked: "2026-12-27"
+    },
+
+    niManufacturedGoods: {
+        authors: ["Office for Product Safety and Standards"],
+        year: "2026",
+        title: "Placing manufactured goods on the market in Northern Ireland",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/placing-manufactured-goods-on-the-market-in-northern-ireland",
+        checked: "2026-12-27"
+    },
+
+    hseniEmployersLiability: {
+        authors: ["Health and Safety Executive for Northern Ireland"],
+        year: "n.d.",
+        title: "Employers' Liability Compulsory Insurance",
+        publisher: "HSENI",
+        url: "https://www.hseni.gov.uk/node/625",
+        checked: "2026-12-27"
+    },
+
+    scottishIncomeTax: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Income Tax in Scotland",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/scottish-income-tax",
+        checked: "2026-12-27"
+    },
+
+    oaicSmallBusiness: {
+        authors: ["Office of the Australian Information Commissioner"],
+        year: "2024",
+        title: "Small business",
+        publisher: "OAIC",
+        url: "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
         checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;

@@ -434,8 +434,13 @@ const ROWS: readonly LegalFigure[] = [
     figure("holiday-premium", "NZ", "Pay for a public holiday worked", "times the regular rate", 1.5, SOURCES.nzPublicHolidayPay, { months: 12 },
         "the Employment Leave Act 2026 replaces the Holidays Act 2003 from 6 August 2028"),
     figure("employers-liability-cover", "GB", "Employers' liability insurance, least cover", "per claim", 5_000_000, SOURCES.employersLiability, { months: 12 }),
-    figure("rate-relief", "GB", "Small business rate relief (England)", "rateable value", { none: 12_000, taper: 15_000 }, SOURCES.smallBusinessRateRelief, { yearlyOn: "04-01" },
-        "Wales, Scotland and Northern Ireland have schemes of their own"),
+    // SMALL BUSINESS RATE RELIEF BY NATION (the law by place proposal P4, G4), read for the nation where the business works (PlaceOfWork.ts, figureWhere): England's
+    // as "GB"; Wales's and Scotland's from their governments' pages; Northern Ireland's, by net annual value, from its regulations (amended to £15,000 from 2013).
+    figure("rate-relief", "GB", "Small business rate relief (England)", "rateable value", { none: 12_000, taper: 15_000 }, SOURCES.smallBusinessRateRelief, { yearlyOn: "04-01" }),
+    figure("rate-relief", "GB-WLS", "Small business rates relief (Wales)", "rateable value", { none: 6_000, taper: 12_000 }, SOURCES.walesRateRelief, { yearlyOn: "04-01" }),
+    figure("rate-relief", "GB-SCT", "Small Business Bonus Scheme (Scotland)", "rateable value", { none: 12_000, quarter: 15_000, taper: 20_000 }, SOURCES.scotlandRateRelief, { yearlyOn: "04-01" }),
+    figure("privacy-turnover", "AU", "Privacy Act, small business line", "annual turnover", 3_000_000, SOURCES.oaicSmallBusiness, { months: 12 }),
+    figure("rate-relief", "GB-NIR", "Small Business Rate Relief (Northern Ireland)", "net annual value", { half: 2_000, quarter: 5_000, fifth: 15_000 }, SOURCES.niRateRelief, { yearlyOn: "04-01" }),
     figure("hallmark-weights", "GB", "Hallmarking, least weight", "grams", { gold: 1, silver: 7.78, platinum: 0.5, palladium: 1 }, SOURCES.hallmarkingSummary, { months: 12 }),
     figure("hallmark-weights", "IE", "Hallmarking, least weight", "grams", { gold: 0, silver: 0, platinum: 0, palladium: 0 }, SOURCES.ieHallmarkingAct, { months: 12 },
         "every item, whatever it weighs"),

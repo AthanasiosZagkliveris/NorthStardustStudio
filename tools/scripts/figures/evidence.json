@@ -669,6 +669,10 @@
     "quote": "You must register before the first payday to get your employer PAYE reference number. This will be sent to you in a letter. You cannot register more than 2 months before you start paying people.",
     "fingerprint": "b45d76f4f9a5bd48"
   },
+  "privacy-turnover|AU": {
+    "url": "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
+    "waiting": "the site could not be reached (0)"
+  },
   "provincial-sales-tax|CA-BC": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
     "read": "2026-12-27T06:29:51Z",
@@ -704,6 +708,20 @@
     "read": "2026-12-27T06:02:33Z",
     "quote": "your property’s rateable value is less than £15,000 … You will not pay business rates on a property with a rateable value of £12,000 or less, if that’s the only property you use.",
     "fingerprint": "55d1cb67a63c6536"
+  },
+  "rate-relief|GB-NIR": {
+    "url": "https://www.legislation.gov.uk/nisr/2010/4/regulation/3",
+    "read": "2026-12-27T06:44:51Z",
+    "quote": "(a) 50% if the net annual value of the hereditament does not exceed £2,000; … (b) 25% if the net annual value of the hereditament exceeds £2,000 but does not exceed £5,000; … (c) 20% if the net annual value of the hereditament exceeds £5,000 but does not exceed [ F2 £15,000 ] .",
+    "fingerprint": "4c9fa48564439886"
+  },
+  "rate-relief|GB-SCT": {
+    "url": "https://www.mygov.scot/non-domestic-rates-relief/reliefs-available",
+    "waiting": "the site could not be reached (0)"
+  },
+  "rate-relief|GB-WLS": {
+    "url": "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
+    "waiting": "the site could not be reached (0)"
   },
   "uc-child-amounts|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",

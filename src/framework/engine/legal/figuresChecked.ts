@@ -106,6 +106,7 @@ export const FIGURES_CHECKED: Readonly<Record<string, string>> = {
     "provincial-sales-tax|CA-SK": "2026-12-27",
     "psc-change-days|GB": "2026-12-27",
     "rate-relief|GB": "2026-12-27",
+    "rate-relief|GB-NIR": "2026-12-27",
     "uc-child-amounts|GB": "2026-12-27",
     "uc-standard-allowance|GB": "2026-12-27"
 };

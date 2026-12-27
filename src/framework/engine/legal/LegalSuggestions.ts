@@ -122,6 +122,10 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
             out.push({ rule: country + "-safety-open", text: "Product safety: some products have safety rules of their own (" + names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + "). Before you sell one, check its rules: the “i” beside your activity code lists them.", source });
         }
         out.push({ rule: country + "-safety-duties", text: "Product safety duties: " + (safety.making ? safetyRoleText(country, false) : "") + (safety.making && safety.trade ? " " : "") + (safety.trade ? safetyRoleText(country, true) : ""), source });
+        // (Northern Ireland, under the Windsor Framework, keeps the EU's rules for manufactured goods: the law by place proposal P4, G6.)
+        if (country === "GB" && workPlaceOf(f.legalEntity.organisation) === "NIR") {
+            out.push({ rule: "GB-NI-goods", text: "Goods sold in Northern Ireland: the EU's rules for manufactured goods apply there under the Windsor Framework. A product that needs a conformity mark carries the CE mark, with UKNI beside it where a UK body in Northern Ireland assessed it.", source: SOURCES.niManufacturedGoods.url });
+        }
     }
 
     // HALLMARKS, THE ZERO RATE AND PRODUCT LIABILITY, from each Physical product's kind (Questions 10, section 9).
@@ -212,20 +216,22 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         // (Where every paid member of staff is a close relative and the business is not a company, it is exempt: LF3, on the Staff card.)
         const employees = paidStaffOf(f.capability);
         const allFamily = !company && employees.length > 0 && employees.every(person => person.family === "yes");
-        if (employees.length > 0 && !allFamily && !said(f, /employers.? liability/i)) {
+        // (Northern Ireland: HSENI's page, the same least cover; it names no exemption, so none is said there. The law by place proposal P4, G5.)
+        const ulster = workPlaceOf(f.legalEntity.organisation) === "NIR";
+        if (employees.length > 0 && (ulster || !allFamily) && !said(f, /employers.? liability/i)) {
             out.push({
                 rule: "GB11",
                 text: "Employers' liability insurance: required once you employ someone, at least £" + held<number>("employers-liability-cover") / 1_000_000 + " million of cover, its certificate on show. "
-                    + (company ? "A limited company needs it for family members too; one that employs only its owner, holding 50% or more of its shares, is exempt." : "A business whose employees are all close relatives is exempt.")
-                    + " Its premium is costed once, as an Insurance card on Infrastructure & Capability (Documents & Rights).",
-                source: page("employers-liability-cover")
+                    + (ulster ? "" : company ? "A limited company needs it for family members too; one that employs only its owner, holding 50% or more of its shares, is exempt. " : "A business whose employees are all close relatives is exempt. ")
+                    + "Its premium is costed once, as an Insurance card on Infrastructure & Capability (Documents & Rights).",
+                source: ulster ? SOURCES.hseniEmployersLiability.url : page("employers-liability-cover")
             });
         }
         // (c) BUSINESS RATES on premises of the business's own; small business rate relief takes them to nothing up to a rateable value (the register, `rate-relief`).
         // (A home is no business premises: the Workspace's kind says it, with no question; Questions 10, stage 4.)
         const premises = (f.capability.resources[WORKSPACE_GROUP_ID] ?? []).some(subsection => subsection.id === PREMISES_GROUP_ID && subsection.slots.some(slot => slot.workspaceKind !== "home"));
         if (premises && !said(f, /business rates/i)) {
-            out.push({ rule: "GB17", text: "Business rates: premises of the business's own pay them to the council; small business rate relief takes them to nothing at a rateable value up to " + money("£", held<{ none: number }>("rate-relief").none) + ", tapering to " + money("£", held<{ taper: number }>("rate-relief").taper) + ". Your council's bill says which; they are costed with the premises, on Infrastructure & Capability.", source: page("rate-relief") });
+            out.push({ rule: "GB17", text: ratesText(workPlaceOf(f.legalEntity.organisation), where => held("rate-relief", where)), source: page("rate-relief", ratesRow(workPlaceOf(f.legalEntity.organisation))) });
         }
     }
 
@@ -255,6 +261,12 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         out.push(...usStateSuggestions(subdivision, legalForm, goods, f.legalEntity.tax.consumptionTaxStatus === "yes" || said(f, /sales tax|seller'?s permit/i), workPlaceOf(f.legalEntity.organisation) || subdivision));
     }
 
+    // AUSTRALIA'S PRIVACY ACT (the law by place proposal P5, G19; OAIC "Small business"): it covers a business over the turnover line, and some whatever their
+    // size. The register's `privacy-turnover` holds the line.
+    if (country === "AU" && !said(f, /privacy act|privacy principles/i)) {
+        out.push({ rule: "AU-privacy", text: "Privacy Act 1988: it covers a business with an annual turnover over " + money("$", held<number>("privacy-turnover")) + ", and, whatever its turnover, a health service provider, a business that trades in personal information and a contractor under a Commonwealth contract, among others. A business it covers follows the Australian Privacy Principles.", source: page("privacy-turnover") });
+    }
+
     // THE PROVINCE'S OWN SALES TAX (the law by place proposal P2, G2; the CRA's table of rates): beside the 5% GST, British Columbia and Saskatchewan keep a PST,
     // Manitoba its RST and Quebec its QST, each registered for with the province where the business works (PlaceOfWork.ts). The province's page says which sales
     // it taxes and who registers. The HST provinces' tax is one, with the GST.
@@ -281,6 +293,21 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
 /** Identity as the Segments read it, for the Offerings' effective answers. */
 function identityOf(f: Foundation) {
     return segmentIdentityOf(f.legalEntity.organisation, f.stage);
+}
+
+/** The register's row of small business rate relief for the nation where the business works (England's is "GB"). */
+const ratesRow = (nation: string) => ["WLS", "SCT", "NIR"].includes(nation) ? "GB-" + nation : "GB";
+
+/** Business rates and the small business rate relief of the nation where the business works (the law by place proposal P4, G4; the register's `rate-relief`). */
+function ratesText(nation: string, held: (where: string) => unknown): string {
+    const relief = held(ratesRow(nation)) as Record<string, number>;
+    const pound = (amount: number) => money("£", amount);
+    if (nation === "NIR") {
+        return "Business rates: premises of the business's own pay them to Land & Property Services; Small Business Rate Relief takes 50% off at a net annual value up to " + pound(relief.half) + ", 25% up to " + pound(relief.quarter) + " and 20% up to " + pound(relief.fifth) + ". The rate bill says which; they are costed with the premises, on Infrastructure & Capability.";
+    }
+    const scheme = nation === "SCT" ? "the Small Business Bonus Scheme takes them to nothing at a rateable value up to " + pound(relief.none) + ", tapering to 25% off at " + pound(relief.quarter) + " and to nothing at " + pound(relief.taper)
+        : "small business rate relief takes them to nothing at a rateable value up to " + pound(relief.none) + ", tapering to " + pound(relief.taper);
+    return "Business rates: premises of the business's own pay them to the council; " + scheme + ". Your council's bill says which; they are costed with the premises, on Infrastructure & Capability.";
 }
 
 /** The four provinces' own sales taxes: what each is called, who collects it and where it is registered for (the CA-PST suggestion). */

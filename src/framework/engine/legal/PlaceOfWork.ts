@@ -8,7 +8,7 @@ import { subdivisionOption } from "./LegalEntityJurisdictions.ts";
       returns with that prefix were filed (one prefix, 834, crosses into Wyoming by a few hundred returns).
     - The Canadian province or territory from the postal code's first letter (Statistics Canada, after Canada Post). X serves both the Northwest Territories and
       Nunavut, so there the territory chosen is kept.
-    - The Australian state or territory from Australia Post's postcode ranges; the UK nation from the postcode area (BT is Northern Ireland).
+    - The Australian state or territory from Australia Post's postcode ranges; the UK nation from the postcode area (BT is Northern Ireland; Wales by its areas and districts).
     Where the address holds no code the place of formation stands (a code that no list holds, too); Ireland and New Zealand make their rules nationally.
 */
 
@@ -24,6 +24,11 @@ const CA_LETTERS: Readonly<Record<string, string>> = {
 
 // (GOV.UK and Royal Mail's postcode areas: BT is Northern Ireland; these areas are Scotland. TD15, Berwick-upon-Tweed, is England.)
 const SCOTTISH_AREAS = ["AB", "DD", "DG", "EH", "FK", "G", "HS", "IV", "KA", "KW", "KY", "ML", "PA", "PH", "TD", "ZE"];
+
+// (Royal Mail's postcode areas and districts in Wales: the whole of CF, LD, LL, NP and SA; Flintshire's CH5 to CH8; Powys's and Ceredigion's SY15 to SY25.
+// A district on the border can hold a few addresses over it.)
+const WELSH_AREAS = ["CF", "LD", "LL", "NP", "SA"];
+const WELSH_DISTRICTS = ["CH5", "CH6", "CH7", "CH8", ...Array.from({ length: 11 }, (_, index) => "SY" + (15 + index))];
 
 /** Australia Post's postcode ranges of each state and territory, the first that holds the postcode. */
 const AU_RANGES: readonly [string, number, number][] = [
@@ -47,6 +52,12 @@ export function ukNationOf(address: string): string | undefined {
     return letters === "BT" ? "GB-NIR" : SCOTTISH_AREAS.includes(letters) && !(letters === "TD" && area[2] === "15") ? "GB-SCT" : "GB-ENG";
 }
 
+/** Whether a postcode in an address is in Wales (WELSH_AREAS, WELSH_DISTRICTS): England's holidays, its own rate relief. */
+export function inWales(address: string): boolean {
+    const area = /\b([A-Z]{1,2})(\d[A-Z\d]?)\s*\d[A-Z]{2}\b/i.exec(address);
+    return !!area && (WELSH_AREAS.includes(area[1].toUpperCase()) || WELSH_DISTRICTS.includes((area[1] + area[2]).toUpperCase()));
+}
+
 /** The Australian state or territory of the postcode in an address ("WA"); undefined with none. */
 export function auStateOf(address: string): string | undefined {
     const code = fourDigits(address);
@@ -66,7 +77,7 @@ export function caProvinceOfPostalCode(address: string): string | undefined {
 }
 
 /**
- * The code of the place where an organisation works: "CA" for California, "BC" for British Columbia, "WA" for Western Australia, "SCT" for Scotland;
+ * The code of the place where an organisation works: "CA" for California, "BC" for British Columbia, "WA" for Western Australia, "SCT" for Scotland, "WLS" for Wales;
  * "" for Ireland and New Zealand, and where neither the address nor the place of formation names one.
  */
 export function workPlaceOf(organisation: { country: string; subdivision: string; addressLine1: string }): string {
@@ -82,7 +93,7 @@ export function workPlaceOf(organisation: { country: string; subdivision: string
         case "AU":
             return auStateOf(address) ?? formed;
         case "GB":
-            return ukNationOf(address)?.slice(3) ?? "";
+            return inWales(address) ? "WLS" : ukNationOf(address)?.slice(3) ?? "";
         default:
             return "";
     }
