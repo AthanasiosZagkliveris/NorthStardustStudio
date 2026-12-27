@@ -60,15 +60,16 @@ describe("employer on-costs and key-person or health cover (X3)", () => {
 
     const team = { resources: { hr: [{ id: "admin-team", name: "", slots: [slot("clerk", "hr", "admin-team", { startDate: "2027-01-01", offeringIds: [], quantity: "2", cost: cost("3000", "monthly") })] }] } };
 
-    it("each country's own employer tax on the pay (Questions 19 s4.28): two clerks at 3,000 in Ireland pay 11.40% PRSI, 684 a month", () => {
+    it("each country's own employer tax and pension on the pay (Questions 19 s4.28): two clerks at 3,000 in Ireland pay 11.40% PRSI and 1.5% MyFutureFund, 774 a month", () => {
         const { result } = scenario(team, {}, { country: "IE" });
-        expect(result.onCosts.values.slice(0, 3)).toEqual([684, 684, 684]);
-        expect(result.employerLines.map(line => line.id)).toEqual(["clerk:employer:prsi"]);
+        expect(result.onCosts.values.slice(0, 3)).toEqual([774, 774, 774]);
+        expect(result.employerLines.map(line => line.id)).toEqual(["clerk:employer:prsi", "clerk:employer:pension"]);
     });
 
-    it("nothing where the country sets no national employer tax on pay", () => {
+    it("Australia: no national employer tax, the 12% super guarantee", () => {
         const { result } = scenario(team, {}, { country: "AU" });
-        expect(sum(result.onCosts.values)).toBe(0);
+        expect(result.onCosts.values[0]).toBe(720);
+        expect(result.employerLines.map(line => line.id)).toEqual(["clerk:employer:super"]);
     });
 
     it("no on-costs on owners' drawings", () => {

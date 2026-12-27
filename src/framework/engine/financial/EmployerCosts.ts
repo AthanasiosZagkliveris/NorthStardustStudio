@@ -2,7 +2,7 @@ import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
 import { subdivisionOption } from "../legal/LegalEntityJurisdictions.ts";
 
 /**
- * WHAT AN EMPLOYER PAYS ON TOP OF THE PAY, BY COUNTRY (Questions 19 s4.28; owner's go 2026-12-27 07:49 UTC+2 on "Staff cards: the build plan", PR 2): each
+ * WHAT AN EMPLOYER PAYS ON TOP OF THE PAY, BY COUNTRY: TAX AND PENSION (Questions 19 s4.28; owner's go 2026-12-27 07:49 UTC+2 on "Staff cards: the build plan", PR 2): each
  * country's own employer tax on each person's pay, month by month, as a line of its own beside the pay. It replaces the one Settings % (Records 2 A4: a figure
  * the law sets belongs where it applies). The rules read the figures register (`employer-tax`), so a new year's rate is a new dated value, never code.
  *
@@ -22,6 +22,8 @@ interface EmployerFacts {
     monthPay: number;
     /** That person's pay in the tax year before this month. */
     yearPaySoFar: number;
+    /** A founder paid as a company director. */
+    director: boolean;
 }
 
 interface EmployerRule {
@@ -42,9 +44,9 @@ interface EmployerRule {
 }
 
 type Rates = Record<string, number>;
-const ratesOn = (country: string, month: string): Rates | null =>
-    figureOn<Rates>("employer-tax", country, month + "-15")?.value
-    ?? ((legalFigure("employer-tax", country)?.values[0]?.value as Rates | undefined) ?? null);
+const ratesOn = (country: string, month: string, id = "employer-tax"): Rates | null =>
+    figureOn<Rates>(id, country, month + "-15")?.value
+    ?? ((legalFigure(id, country)?.values[0]?.value as Rates | undefined) ?? null);
 /** The part of this month's pay that falls between two yearly amounts, given the year so far. */
 const between = (facts: EmployerFacts, from: number, to: number) =>
     Math.max(0, Math.min(facts.yearPaySoFar + facts.monthPay, to) - Math.max(facts.yearPaySoFar, from));
@@ -110,6 +112,44 @@ const EMPLOYER_RULES: readonly EmployerRule[] = [
             const rates = ratesOn("CA", facts.month);
             return rates ? between(facts, 0, rates.mie) * (facts.place === "QC" ? rates.eiQc : rates.ei) * rates.eiTimes / 100 : 0;
         }
+    },
+    // THE PENSION DUTY (PR 2 S2; register rows `employer-pension`). No age is asked (Questions 20 s19), so each person is counted as in the duty's ages.
+    {
+        // (GOV.UK: at least 3% of pay between £6,240 and £50,270 a year, a month's twelfth, for a worker earning at least £10,000 a year. A director with no
+        // contract of employment is not a worker for the duty (The Pensions Regulator), so a founder's salary carries none.)
+        id: "pension", country: "GB", label: "Workplace pension", figureId: "employer-pension", yearStarts: 4,
+        applies: facts => facts.country === "GB",
+        monthly: facts => {
+            const rates = ratesOn("GB", facts.month, "employer-pension");
+            return !rates || facts.director || facts.monthPay * 12 < rates.trigger ? 0 : Math.max(0, Math.min(facts.monthPay, rates.upper / 12) - rates.lower / 12) * rates.rate / 100;
+        }
+    },
+    {
+        // (gov.ie: MyFutureFund, 1.5% of gross pay from 2026, rising every 3 years, for pay of €20,000 a year or more; pay over €80,000 not counted.)
+        id: "pension", country: "IE", label: "MyFutureFund", figureId: "employer-pension", yearStarts: 1,
+        applies: facts => facts.country === "IE",
+        monthly: facts => {
+            const rates = ratesOn("IE", facts.month, "employer-pension");
+            return !rates || facts.monthPay * 12 < rates.trigger ? 0 : between(facts, 0, rates.cap) * rates.rate / 100;
+        }
+    },
+    {
+        // (ATO: 12% of ordinary time earnings, up to the maximum contribution base, over the year from 1 July.)
+        id: "super", country: "AU", label: "Super guarantee", figureId: "employer-pension", yearStarts: 7,
+        applies: facts => facts.country === "AU",
+        monthly: facts => {
+            const rates = ratesOn("AU", facts.month, "employer-pension");
+            return rates ? between(facts, 0, rates.cap) * rates.rate / 100 : 0;
+        }
+    },
+    {
+        // (Inland Revenue: the compulsory 3.5% from 1 April 2026, on a member's gross pay.)
+        id: "kiwisaver", country: "NZ", label: "KiwiSaver employer contribution", figureId: "employer-pension", yearStarts: 4,
+        applies: facts => facts.country === "NZ",
+        monthly: facts => {
+            const rates = ratesOn("NZ", facts.month, "employer-pension");
+            return rates ? facts.monthPay * rates.rate / 100 : 0;
+        }
     }
 ];
 
@@ -167,7 +207,7 @@ export function employerCosts(streams: readonly PayStream[], facts: { country: s
                     yearSoFar = 0;
                 }
                 const monthPay = amount / people;
-                values[index] = monthPay > 0 ? Math.round(rule.monthly({ ...facts, month, monthPay, yearPaySoFar: yearSoFar }) * people * 100) / 100 : 0;
+                values[index] = monthPay > 0 ? Math.round(rule.monthly({ ...facts, month, monthPay, yearPaySoFar: yearSoFar, director: stream.director }) * people * 100) / 100 : 0;
                 yearSoFar += monthPay;
             });
             if (values.some(value => value > 0)) {

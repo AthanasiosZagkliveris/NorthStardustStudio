@@ -126,7 +126,7 @@ describe("a Staff card's pay periods (Questions 19 s4.27)", () => {
         fireEvent.click(screen.getByRole("button", { name: /Resource 1 charged/ }));
         fireEvent.click(screen.getByRole("option", { name: "Monthly" }));
         fireEvent.change(screen.getByRole("textbox", { name: /Resource 1 price/ }), { target: { value: "3000" } });
-        expect(screen.getByText("Employer costs a month: Employer's PRSI €342.")).toBeTruthy();
+        expect(screen.getByText("Employer costs a month: Employer's PRSI €342, MyFutureFund €45.")).toBeTruthy();
     });
 
 });

@@ -583,6 +583,30 @@ export const SOURCES = {
         url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
         checked: "2026-12-27"
     },
+    gbWorkplacePensionPay: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "Workplace pensions: what you, your employer and the government pay; Joining a workplace pension",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
+        checked: "2026-12-27"
+    },
+    ieMyFutureFund: {
+        authors: ["Department of Social Protection"],
+        year: "2026",
+        title: "Auto-enrolment retirement savings system for employers; MyFutureFund Contributions",
+        publisher: "gov.ie",
+        url: "https://www.gov.ie/en/department-of-social-protection/publications/auto-enrolment-retirement-savings-system-for-employers/",
+        checked: "2026-12-27"
+    },
+    nzKiwiSaverRate: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Changes to the KiwiSaver contribution rate",
+        publisher: "Inland Revenue",
+        url: "https://www.ird.govt.nz/updates/news-folder/2026/changes-to-the-kiwisaver-contribution-rate",
+        checked: "2026-12-27"
+    },
     usSalaryLevel: {
         authors: ["U.S. Department of Labor"],
         year: "2026",

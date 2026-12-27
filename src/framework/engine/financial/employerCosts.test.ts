@@ -45,8 +45,17 @@ describe("employer costs by country", () => {
         expect(of(quebec, "ei")[0]).toBeCloseTo(5000 * 0.0129 * 1.4, 2);
     });
 
-    it("Australia and New Zealand: no national employer tax on pay here", () => {
-        expect(employerCosts([stream({ pay: 5000 })], { country: "AU", place: "VIC", legalForm: "", start: START })).toEqual([]);
+    it("the pension duty: GB 3% between the limits from GBP 10,000 a year, IE 1.5% from EUR 20,000, AU 12%, NZ 3.5%", () => {
+        // (A Derby dog groomer at GBP 2,000 a month: 3% of (2,000 - 520) = 44.40; at GBP 800 a month, under GBP 10,000 a year, none.)
+        expect(of(employerCosts([stream({ pay: 2000 })], { country: "GB", place: "", legalForm: "", start: START, allowance: false }), "pension")[0]).toBeCloseTo(44.4, 2);
+        expect(of(employerCosts([stream({ pay: 800 })], { country: "GB", place: "", legalForm: "", start: START }), "pension")).toEqual([]);
+        expect(of(employerCosts([stream({ pay: 2000 })], { country: "IE", place: "", legalForm: "", start: START }), "pension")[0]).toBeCloseTo(30, 2);
+        expect(of(employerCosts([stream({ pay: 1500 })], { country: "IE", place: "", legalForm: "", start: START }), "pension")).toEqual([]);
+        // (A Bendigo plumber at AUD 5,000 a month: 600; no national employer tax. A Rotorua tour guide at NZD 4,000: 140.)
+        const au = employerCosts([stream({ pay: 5000 })], { country: "AU", place: "VIC", legalForm: "", start: START });
+        expect(au.map(line => line.ruleId)).toEqual(["super"]);
+        expect(of(au, "super")[0]).toBe(600);
+        expect(of(employerCosts([stream({ pay: 4000 })], { country: "NZ", place: "", legalForm: "", start: START }), "kiwisaver")[0]).toBe(140);
     });
 
 });

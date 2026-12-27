@@ -327,6 +327,23 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
             { from: "2026-01-01", value: { cpp: 5.95, exemption: 3500, ympe: 74600, cpp2: 4, yampe: 85000, ei: 1.63, eiQc: 1.3, mie: 68900, eiTimes: 1.4 } },
             { from: "2027-01-01", value: { cpp: 5.75, exemption: 3500, ympe: 76700, cpp2: 4, yampe: 87400, ei: 1.64, eiQc: 1.29, mie: 70800, eiTimes: 1.4 } }
         ], source: SOURCES.caCppRates, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
+    // THE EMPLOYER'S PENSION DUTY, NATIONAL (Questions 19 s4.28, PR 2 S2): read by EmployerCosts.ts. The United States and Canada set none beyond the CPP above.
+    { id: "employer-pension", country: "GB", label: "Workplace pension", unit: "per year", note: "At least 3% of pay between the lower and upper limits, for a worker earning at least £10,000 a year.",
+        values: [{ from: "2026-04-06", startKnown: false, value: { rate: 3, lower: 6240, upper: 50270, trigger: 10000 } }], source: SOURCES.gbWorkplacePensionPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "employer-pension", country: "IE", label: "MyFutureFund", unit: "per year", note: "For an employee aged 23 to 60 earning €20,000 or more with no pension through payroll; pay over €80,000 is not counted.",
+        values: [
+            { from: "2026-01-01", value: { rate: 1.5, cap: 80000, trigger: 20000 } },
+            { from: "2029-01-01", value: { rate: 3, cap: 80000, trigger: 20000 } },
+            { from: "2032-01-01", value: { rate: 4.5, cap: 80000, trigger: 20000 } },
+            { from: "2035-01-01", value: { rate: 6, cap: 80000, trigger: 20000 } }
+        ], source: SOURCES.ieMyFutureFund, checked: "2026-12-27", review: { yearlyOn: "10-15" } },
+    { id: "employer-pension", country: "AU", label: "Super guarantee", unit: "per year", note: "12% of ordinary time earnings, up to the maximum contribution base.",
+        values: [
+            { from: "2025-07-01", value: { rate: 12, cap: 250000 } },
+            { from: "2026-07-01", value: { rate: 12, cap: 270830 } }
+        ], source: SOURCES.auSuperGuarantee, checked: "2026-12-27", review: { yearlyOn: "05-15" } },
+    { id: "employer-pension", country: "NZ", label: "KiwiSaver employer contribution", unit: "per year", note: "The compulsory rate on a member's gross pay.",
+        values: [{ from: "2026-04-01", value: { rate: 3.5 } }], source: SOURCES.nzKiwiSaverRate, checked: "2026-12-27", review: { yearlyOn: "02-01" } },
     // THE SALARY LEVEL FOR THE OVERTIME EXEMPTION (US, Questions 19 s4.27): a salaried manager or professional paid under it is owed overtime; in the Pay "i".
     { id: "salary-level", country: "US", label: "Salary level for the overtime exemption", unit: "per week",
         values: [{ from: "2026-12-27", startKnown: false, value: 684 }], source: SOURCES.usSalaryLevel, checked: "2026-12-27", review: { months: 12 } },
