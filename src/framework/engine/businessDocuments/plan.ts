@@ -21,7 +21,8 @@ import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
 import { neededSkillLine, neededSkills, skillsOf } from "../capability/skills.ts";
-import { openingStock, productionMakesText } from "../capability/production.ts";
+import { dateText, productionMakesText } from "../capability/production.ts";
+import { openingStockReady } from "../capability/openingStock.ts";
 import { strategySwotShown } from "../answers/AnswerStrategy.ts";
 import { withRatedLines } from "../choices/StrategyChoices.ts";
 import { competitorTable } from "../choices/CompetitorQuestions.ts";
@@ -434,13 +435,13 @@ function operationsBlocks(f: Foundation): ExportBlock[] {
             }))),
         // READY AT THE OPENING (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C4): each Physical product's opening stock, as a plan's
         // operations say what is ready on day one (Questions 19 s4.25), made by its Production cards or bought before the opening.
-        ...titled("Ready at the Opening", table(["Offering", "Units", "From"], Object.entries(f.openingStock ? openingStock(capability, f.openingStock.physical, f.openingStock.date) : {})
-            .map(([offeringId, units]) => [
+        ...titled("Ready at the Opening", table(["Offering", "Units", "From"], Object.entries(f.openingStock ? openingStockReady(capability, f.openingStock.physical, f.openingStock.date, f.openingStock.place) : {})
+            // (A made unit still finishing on the opening day is stock from the day it is ready: a row of its own (H3).)
+            .flatMap(([offeringId, stock]) => stock.ready.map(entry => [
                 offeringName(f.foundationValue, offeringId) || "An Offering",
-                String(units),
-                capability.offering.activities.some(activity => activity.category === "production" && activity.offeringIds.length === 1 && activity.offeringIds[0] === offeringId)
-                    ? "Made before the opening" : "Bought before the opening"
-            ]))),
+                String(entry.units),
+                stock.made ? dateText(entry.from) : "Bought before the opening"
+            ])))),
         ...titled("Launch and Setup Tasks", table(["Task", "Category", "State"], [
             ...capability.activities.flatMap(category => category.activities
                 .filter(activity => activity.name.trim())

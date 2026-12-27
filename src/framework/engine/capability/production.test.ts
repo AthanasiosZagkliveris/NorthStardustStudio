@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { asMachine, asProduction, bookedHours, floorFit, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock, productionAllowed } from "./production.ts";
+import { asMachine, asProduction, bookedHours, floorFit, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock, productionAllowed } from "./production.ts";
+import { openingStock } from "./openingStock.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {

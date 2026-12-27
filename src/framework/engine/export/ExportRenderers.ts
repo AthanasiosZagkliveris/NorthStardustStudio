@@ -937,7 +937,7 @@ function exportCalculated(context: ExportContext, page: FinancialFoundationValue
         foundation: page, revenuePage, lines, capability, settings, openingDate: settings.openingDate,
         drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation),
         engagement: asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement)),
-        physicalOfferings: openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), settings.openingDate)?.physical
+        openingStock: openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), settings.openingDate, legalEntity.organisation)
     }, incomeTaxRate(page));
     const launched = launchNeedOf(
         lines,
@@ -1135,7 +1135,7 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
         ...(document ? [] : capacityBlocks(
             salesCapacity(withDemand(asFinancialSustainabilityValue(value), demandOf(context), context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, foundationPage.planStart), foundationPage,
                 capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context),
-                openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate)),
+                openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), context.globalSettings?.openingDate, (context.legalEntity ?? asLegalEntityValue(undefined)).organisation)),
             foundationPage.planStart
         ))
     ];

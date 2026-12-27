@@ -2257,6 +2257,16 @@ What the business needs to deliver: activities and their hours, people, founders
   - names the music licence by country on a session card, and nothing on a card with no documents
   - keeps short forms in capitals and puts every other name in a small letter
 
+#### openingStock.test.ts (6)
+
+- **the opening stock from the Taskbook's hours** (6)
+  - adds up two founders' hours: Aoife 32 and Cian 18 a week, 10 hours a bag, 3 to 28 February 2025 with St Brigid's Day closed, make 19 bags, not 14
+  - lowers the stock for leave and public holidays: Tama's 4 days, 8 hours a bike, a day off on 4 July and Matariki take 16 of 160 hours, 18 bikes
+  - counts a unit still finishing as stock from the day it is ready: Jake's boards cure for a week, 8 on the opening day and 2 after it
+  - leaves a unit partly made at the opening out: 215:40 hours at 12 a throw are 17 throws, the 18th is finished after the opening
+  - never counts more under way at once than the Units: three people on one loom weave no faster than its busiest weaver
+  - counts a card the Taskbook has not placed by its Team's hours together, as one
+
 #### partnerGroups.test.ts (4)
 
 - **partnerGroupInfo** (4)
@@ -2976,7 +2986,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 13 throws ready and the yarn for 17 with its spares, and the first workshop kits, £2,472.88 of materials and £747.43 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 17 throws woven in the Taskbook's hours before the opening, the yarn for them with its spares, and the first workshop kits, £2,472.88 of materials and £977.41 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3234,7 +3244,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £13,282 both; with its stools bought on the opening day, £13,150 before and £13,270 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 13 throws, £3,220; Quillfield has none) (the opening stock plan, C4)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws, all ready on 1 April, £3,450; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
