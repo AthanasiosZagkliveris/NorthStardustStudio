@@ -1,3 +1,6 @@
+import { contractLoading, contractName, contractOf, type ContractKind } from "../../../../framework/engine/legal/Contracts.ts";
+import { staffWeeks } from "../../../../framework/engine/financial/taskbookCosts.ts";
+import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../../../../framework/engine/legal/PublicHolidays.ts";
 import { cardEmployerCosts } from "../../../../framework/engine/financial/EmployerCosts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
@@ -45,6 +48,9 @@ import type { useCapabilityState } from "./useCapabilityState.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState>;
 
+/** Each page value's Staff card contracts, read from the Taskbook (Questions 19 s4.28). */
+const CONTRACTS = new WeakMap<object, Map<string, ContractKind | null>>();
+
 export function useCapabilityCardFields(earlier: Earlier) {
 
     const { channelLinks, linkChannelAdd, shareWeights, activityRows, capability, cardDates, legalEntity, costOptionRows, dateNotice, defaultRateOf, disabled, foundation, latestPaymentOf, linksOpen, offeringCategoryCells, onChange, onOpenFoundation, openPair, organisationCurrency, rentRow, resourceCategoryCells, setDateNotice, setLinksOpen, supplierRows, withDefaultRate } = earlier;
@@ -79,7 +85,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
         /** The card is a purchase of an asset (an asset group's): a Per unit price is then multiplied by the Qty. */
         purchase = false,
         /** Where the card is filed: its group offers its own frequencies and units. A Staff card adds the hours a month they give and the day its pay starts. */
-        where?: { scope: Scope; groupId: string; costOption?: string; hoursAMonth?: string; payFrom?: string }
+        where?: { scope: Scope; groupId: string; costOption?: string; hoursAMonth?: string; payFrom?: string; contract?: ContractKind | null }
     ) {
         const place = where?.scope ?? "infrastructure";
         const groupId = where?.groupId ?? "";
@@ -91,7 +97,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
         const organisation = asLegalEntityValue(legalEntity).organisation;
         const staff = (BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId);
         const payDay = where?.payFrom && /^\d{4}-\d{2}-\d{2}$/.test(where.payFrom) ? where.payFrom : todayIsoDate();
-        const wageRange = staff ? minimumWageRange(organisation.country, payDay, subdivisionOption(organisation.country, organisation.subdivision)?.code) : null;
+        const bareRange = staff ? minimumWageRange(organisation.country, payDay, subdivisionOption(organisation.country, organisation.subdivision)?.code) : null;
+        // (A casual's least pay carries Australia's 25% loading: the contract read from the Taskbook, Questions 19 s4.28.)
+        const loading = contractLoading(where?.contract ?? null, organisation.country);
+        const wageRange = bareRange && loading > 0 ? { lowest: Math.round(bareRange.lowest * (1 + loading) * 100) / 100, adult: Math.round(bareRange.adult * (1 + loading) * 100) / 100 } : bareRange;
         const payCheck = (next: BusinessCostValue) => payAgainstMinimum(hourlyPayOf(next, where?.hoursAMonth ?? ""), wageRange);
         // (THE PAY "i" BY COUNTRY, Questions 19 s4.27: the country's minimum wage by band, what its law adds, each with its source; under the adult rate it opens
         // with the warning and its "!".)
@@ -625,7 +634,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     quantityField,
                     undefined,
                     purchase,
-                    { scope, groupId, costOption: slot.costOption, hoursAMonth: slot.hoursAvailable, payFrom: slot.startDate }
+                    { scope, groupId, costOption: slot.costOption, hoursAMonth: slot.hoursAvailable, payFrom: slot.startDate, contract: staffContract(slot) }
                 )}
 
                 {isCostingStatus(slot.status) && slot.cost.frequency === "per-project" && paymentPlanFields(what, slot.startDate, slot.endDate, slot.paymentPlan, (next, dates) => onSlot({ paymentPlan: next, ...dates }), planTotalOf(slot.cost.price, slot.quantity))}
@@ -964,6 +973,26 @@ export function useCapabilityCardFields(earlier: Earlier) {
         ];
     }
 
+    /** A Staff card's contract from its End date and the 13 weeks the Taskbook plans from its start (Questions 19 s4.28); null for other cards. */
+    function staffContract(slot: BusinessResourceSlotValue): ContractKind | null {
+        if (!(BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(slot.group)) {
+            return null;
+        }
+        const organisation = asLegalEntityValue(legalEntity).organisation;
+        const from = /^\d{4}-\d{2}-\d{2}$/.test(slot.startDate) ? slot.startDate : todayIsoDate();
+        const to = new Date(Date.parse(from + "T00:00:00Z") + 13 * 7 * 86400000 - 86400000).toISOString().slice(0, 10);
+        const place = holidayPlaceOfOrganisation(organisation);
+        const holidays = new Set(place ? publicHolidaysBetween(place.lists, from, to).map(holiday => holiday.date) : []);
+        // (Read once a page value: the plan is walked once a card, however often the card draws.)
+        const known = CONTRACTS.get(capability) ?? new Map<string, ContractKind | null>();
+        CONTRACTS.set(capability, known);
+        const key = slot.id + "|" + slot.endDate + "|" + from + "|" + organisation.country + "|" + organisation.subdivision;
+        if (!known.has(key)) {
+            known.set(key, contractOf(slot.endDate, staffWeeks(capability, slot.id, organisation.country, holidays, from, to, organisation.subdivision)));
+        }
+        return known.get(key) ?? null;
+    }
+
     function resourceCard(
         scope: Scope,
         slot: BusinessResourceSlotValue,
@@ -1144,6 +1173,20 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         )
                     },
+                    // (THE CONTRACT, READ FROM THE TASKBOOK, Questions 19 s4.28: no field; a line under the Working Hours, in the country's words.)
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && (() => {
+                        const kind = staffContract(slot);
+                        if (!kind) {
+                            return false;
+                        }
+                        const country = asLegalEntityValue(legalEntity).organisation.country;
+                        const why = kind === "fixed-term" ? "it has an End date" : kind === "permanent" ? "the Taskbook plans the same hours each week" : "the Taskbook plans different hours from week to week";
+                        return { shared: (
+                            <p className="business-capability-total">
+                                {"Contract: " + contractName(kind, country) + ", as " + why + "." + (contractLoading(kind, country) > 0 ? " Its least pay carries the 25% casual loading." : "")}
+                            </p>
+                        ) };
+                    })(),
                     // (OVERTIME (holidays 9; Questions 19 s4.20): Working Hours past the country's overtime week, each such hour paid at the law's rate; the extra is a
                     // cost line of the card's own a month. No field: a line under the Working Hours where there is overtime.)
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (() => {

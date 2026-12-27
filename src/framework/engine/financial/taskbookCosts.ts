@@ -62,6 +62,32 @@ function overtimeWeek(country: string, date: string): { hours: number; times: nu
  * The Taskbook's cost lines from `from` to `to` (both included): nothing unless the Organisation has staff, or a change adds Hrs, so a plan with neither (both
  * examples) moves no figure.
  */
+/**
+ * THE HOURS THE TASKBOOK PLANS A STAFF CARD EACH WEEK (Questions 19 s4.28, the contract read from the plan): its weeks from `from` to `to`, Monday first,
+ * each with its planned hours (0 for a week with none).
+ */
+export function staffWeeks(capability: BusinessCapabilityValue, slotId: string, country: string, holidays: ReadonlySet<string>, from: string, to: string, subdivision = ""): number[] {
+    const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
+    const slot = staff.find(entry => entry.id === slotId);
+    if (!slot) {
+        return [];
+    }
+    const activities = [...capability.activities.flatMap(category => category.activities), ...capability.offering.activities];
+    const blocks = planPerson({
+        personId: slotId, activities, changes: capability.taskbookChanges ?? [], context: { openingHours: capability.openingHours, holidays }, away: leaveDays(slot.datesAway), partner: false,
+        usualStart: capability.usualStarts?.[slotId] ?? "", breaks: breakRuleOf(country, subdivision),
+        sharedBreak: breakTaken(capability.breaks, true) ? capability.breaks : undefined, staffBreak: capability.breaks?.staff[slotId]
+    }, from, to).filter(block => !block.skipped && !block.removed && !block.isBreak);
+    const weeks = new Map<string, number>();
+    for (let monday = mondayOf(from); monday <= to; monday = new Date(Date.parse(monday + "T00:00:00Z") + 7 * 86400000).toISOString().slice(0, 10)) {
+        weeks.set(monday, 0);
+    }
+    for (const block of blocks) {
+        weeks.set(mondayOf(block.date), (weeks.get(mondayOf(block.date)) ?? 0) + block.hours);
+    }
+    return [...weeks.values()];
+}
+
 export function taskbookCosts(capability: BusinessCapabilityValue, country: string, holidays: ReadonlySet<string>, from: string, to: string, subdivision = ""): TaskbookCostLine[] {
     const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
     const changes = capability.taskbookChanges ?? [];
