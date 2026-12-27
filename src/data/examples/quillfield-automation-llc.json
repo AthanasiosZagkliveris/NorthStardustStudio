@@ -119,7 +119,7 @@
                 "type": "other",
                 "name": "Self-employment tax",
                 "reference": "First estimated payment due 2027-04-15",
-                "notes": "As a sole proprietor, Jordan pays income tax and self-employment tax (Social Security and Medicare, 15.3% of net earnings; the Social Security part up to the wage base, $184,500 in 2026) personally, in quarterly estimated payments. The first income comes in 2027, so the first payment is the one due on 15 April 2027. The business itself pays no income tax. To be confirmed with the accountant.\nEstimated payments: IRS Schedule SE, Form 1040-ES.",
+                "notes": "As a sole proprietor, Jordan pays income tax and self-employment tax (Social Security and Medicare, 15.3% of net earnings; the Social Security part up to the wage base, $192,300 in 2027) personally, in quarterly estimated payments. The first income comes in 2027, so the first payment is the one due on 15 April 2027. The business itself pays no income tax. To be confirmed with the accountant.\nEstimated payments: IRS Schedule SE, Form 1040-ES.",
                 "offerInExpenses": false
               },
               {
@@ -762,14 +762,14 @@
                     "name": "Automation agencies",
                     "type": "direct",
                     "description": {
-                      "offerings": "Small Zapier and Make partner agencies: AutomateNexus (Seattle) sells a $2,500 \"Hidden Hours Audit\" and fixed-fee builds; Christina Savage LLC (Denver) serves legal and professional-services firms from $2,500, most projects $5,000–$10,000; XRAY.Tech sells $250-an-hour blocks and a $15,000 design sprint.",
+                      "offerings": "Small Zapier and Make partner agencies: AutomateNexus (Seattle) offers a free audit, a $500 pilot and builds from $7,500; Christina Savage LLC (Denver) serves legal and professional-services firms from $2,500, most projects $5,000–$10,000; XRAY.Tech sells $250-an-hour blocks, a $2,500 design sprint and maintenance from $2,500 a month.",
                       "market": "Small and mid-size firms across the United States, served remotely.",
                       "acquisition": "The Zapier and Make partner directories, their websites and referrals.",
                       "experience": "Capable and well documented; remote, with a project team rather than one person, and few focus on New York or on one profession."
                     },
                     "strengths": "Strengths: Partner badges and directory listings; teams that can run several builds at once.\nWeaknesses: Remote and general; most do not know a law or accounting firm's confidentiality rules.",
                     "weaknesses": "",
-                    "opportunities": "Opportunities: Their published prices show firms will pay $2,500 for an audit.\nThreats: Partner agencies packaging lower-cost offers for small firms.",
+                    "opportunities": "Opportunities: XRAY's $2,500 design sprint shows firms will pay $2,500 for planning before a build.\nThreats: Free audits, such as AutomateNexus's, and partner agencies packaging lower-cost offers for small firms.",
                     "threats": "",
                     "insights": "Compete on being local and specialised: in person in New York, focused on law and accounting firms, with one accountable person from audit to care.",
                     "questions": {
@@ -2840,7 +2840,7 @@
                       "name": "QuickBooks Online",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Bookkeeping, invoices and recurring billing on the Simple Start plan, shared with the accountant (NerdWallet's QuickBooks pricing, 2026).",
+                      "description": "Bookkeeping, invoices and recurring billing on the Simple Start plan, shared with the accountant (Intuit's QuickBooks pricing page, December 2026).",
                       "status": "costs",
                       "cost": {
                         "price": "38",
@@ -3610,10 +3610,10 @@
                   "name": "Squarespace Core",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Hosts the website, the service pages with their fixed prices and the hours-saved calculator, billed monthly (TechRadar's Squarespace pricing).",
+                  "description": "Hosts the website, the service pages with their fixed prices and the hours-saved calculator, billed monthly (Squarespace's pricing page, December 2026).",
                   "status": "costs",
                   "cost": {
-                    "price": "36",
+                    "price": "39",
                     "frequency": "monthly",
                     "frequencyOther": "",
                     "unit": "",
@@ -3979,7 +3979,7 @@
                   "name": "Cyber insurance",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Technology errors & omissions and cyber liability in one policy, which most client contracts ask for; Insureon's medians for IT consultants: E&O $899, cyber $1,540.",
+                  "description": "Technology errors & omissions and cyber liability in one policy, which most client contracts ask for. Estimate.",
                   "status": "costs",
                   "cost": {
                     "price": "1500",
@@ -5083,7 +5083,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, Agency founder communities, Contact Page and Demo.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Sep 2027. The plan still has a funding gap of $15,273.",
+            "situation": "We sell AI Workflow Audit ($2,500 a project), Automation Build ($7,500 a project) and Automation Care Retainer ($1,200 a month) to NYC Service Firms.\nThe market for NYC Service Firms is growing.\nWe have named 5 competitors for NYC Service Firms; we stand out for making things easy.\nCustomers find and reach us through LinkedIn, Main Website, Newsletter, Direct Email, Referral Partner, Event / Talk, Invoice, Zoom, Slack, Customer Referral, Agency founder communities, Contact Page, Demo, Review Sites and Help Centre / FAQ.\nWe start with $10,700 in hand and are seeking $15,000 (SBA Microloan). At the normal level we expect $14,250 a month in revenue, breaking even in Aug 2027. The plan still has a funding gap of $15,794.",
             "situationSource": "auto",
             "swot": {
               "strengths": [
