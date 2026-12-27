@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { asBusinessCapabilityValue } from "../answers/AnswerUtils.ts";
 import type { BusinessActivityValue, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue } from "../capability/types.ts";
 import { newOpeningHours } from "../capability/openingHours.ts";
-import { taskbookCosts } from "./taskbookCosts.ts";
+import { staffWeeks, taskbookCosts } from "./taskbookCosts.ts";
+import { contractOf } from "../legal/Contracts.ts";
 
 /* WHAT THE TASKBOOK'S HOURS COST (the organisation planner, section 7; owner, 2026-12-19, U1 and U2). 1 March 2027 is a Monday. */
 
@@ -48,5 +49,16 @@ describe("the Taskbook's costs", () => {
         expect(taskbookCosts(capability, "GB", none, "2027-03-01", "2027-03-07").map(line => [line.id, line.amount])).toEqual([]);
         const partner = { ...supplier, category: "partners" } as BusinessPartnerValue;
         expect(taskbookCosts({ ...capability, offering: { ...capability.offering, providers: [partner] } }, "GB", none, "2027-03-01", "2027-03-07")).toEqual([]);
+    });
+    it("gives a Staff card's planned hours week by week, and the contract they make (Questions 19 s4.28)", () => {
+        // (A Mackay ice-cream van's server: 5 Hrs every day; then the same work done by 11 April, 6 weeks of the 13.)
+        const every = capabilityWith({}, { resources: [staff()], activities: [activity("van", "staff-1", {})] });
+        const weeks = staffWeeks(every, "staff-1", "AU", none, "2027-03-01", "2027-05-30");
+        expect(weeks).toHaveLength(13);
+        expect(new Set(weeks).size).toBe(1);
+        expect(contractOf("", weeks)).toBe("permanent");
+        const ending = capabilityWith({}, { resources: [staff()], activities: [activity("van", "staff-1", { endDate: "2027-04-11", completed: true })] });
+        expect(contractOf("", staffWeeks(ending, "staff-1", "AU", none, "2027-03-01", "2027-05-30"))).toBe("irregular");
+        expect(staffWeeks(every, "nobody", "AU", none, "2027-03-01", "2027-05-30")).toEqual([]);
     });
 });

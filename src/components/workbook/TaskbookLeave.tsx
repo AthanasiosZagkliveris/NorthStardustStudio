@@ -7,6 +7,7 @@ import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import { randomId } from "../../framework/engine/answers/Readers.ts";
 import { DATE_AWAY_KINDS, type DateAwayKind, type DateAwayValue } from "../../framework/engine/capability/datesAway.ts";
 import type { TaskbookLeave } from "../../services/TaskbookService.ts";
+import InfoNote from "../interview/fields/InfoNote.tsx";
 
 /** A count of days: "1 day", "4 days", "2.5 days". */
 const daysText = (days: number) => (Math.round(days * 10) / 10) + (days === 1 ? " day" : " days");
@@ -33,8 +34,10 @@ export function yearTotals(rows: readonly DateAwayValue[], days: Readonly<Record
  * as a waiting"): a row is its number, its period (`PeriodCell`: the calendar button, the days in words), its working days and its x; under the last row a
  * waiting period cell books the next. A row already taken (its last day before today) is frozen: its button off, its words faint, no x.
  */
-function KindRows({ who, kind, rows, days, today, year, frozenAll = false, onAdd, onSet, onRemove }: {
+function KindRows({ who, kind, rows, days, today, year, frozenAll = false, notes = [], onAdd, onSet, onRemove }: {
     who: string;
+    /** What this kind of leave means for a member of staff's pay, in the business's country: the "i" beside its name (Questions 19 s4.29). */
+    notes?: TaskbookLeave["notes"][DateAwayKind];
     kind: DateAwayKind;
     rows: readonly DateAwayValue[];
     days: Readonly<Record<string, number>>;
@@ -51,7 +54,10 @@ function KindRows({ who, kind, rows, days, today, year, frozenAll = false, onAdd
     const first = year ? (year + "-01-01" > today ? year + "-01-01" : today) : undefined;
     return (
         <div className="taskbook-leave-kind" data-kind={kind}>
-            <p className="field-label business-foundation-label taskbook-leave-kind-name">{name}</p>
+            <p className="field-label business-foundation-label taskbook-leave-kind-name">
+                {name}
+                {notes && notes.length > 0 && <InfoNote label={name} points={notes.map(note => note.source ? { title: "Source", source: note.source } : note.text!)} />}
+            </p>
             {rows.map((row, index) => {
                 const label = who + " " + name + " " + (index + 1);
                 const frozen = frozenAll || (lastDay(row) !== "" && lastDay(row) < today);
@@ -123,6 +129,7 @@ export default function TaskbookLeaveRows({ person, today, onChange }: {
                                 rows={person.leave.filter(row => row.kind === kind.id && yearOf(row) === year).sort((a, b) => a.from.localeCompare(b.from))}
                                 days={person.days}
                                 today={today}
+                                notes={person.notes[kind.id]}
                                 onAdd={(from, to) => onChange([...person.leave, { id: randomId("away"), from, to, kind: kind.id }])}
                                 onSet={(id, patch) => onChange(person.leave.map(row => row.id === id ? { ...row, ...patch } : row))}
                                 onRemove={(id) => onChange(person.leave.filter(row => row.id !== id))}

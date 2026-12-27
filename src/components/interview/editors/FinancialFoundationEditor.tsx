@@ -1,3 +1,4 @@
+import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
@@ -6,6 +7,8 @@ import { countedCapability } from "../../../framework/engine/cards/CardCompleten
 import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
 import { calculatedLines, openingStockMonths } from "../../../framework/engine/financial/CalculatedLines.ts";
+import { staffCardIds, staffCheck, withoutStaff } from "../../../framework/engine/financial/staffCheck.ts";
+import { staffContract } from "../../../framework/engine/financial/taskbookCosts.ts";
 import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds.ts";
 import { expenseNature, ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { COST_NATURE_LABELS } from "../../../framework/engine/financial/natures.ts";
@@ -175,10 +178,11 @@ export default function FinancialFoundationEditor({
     const countedCards = countedCapability(capability);
     const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(countedCards) };
     const chosenNatures = Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined]));
-    const calculated = calculatedLines(
-        { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
+    const calculatedFor = (costLines: CostLine[]) => calculatedLines(
+        { foundation: page, revenuePage, lines: costLines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
         incomeTaxRate(page)
     );
+    const calculated = calculatedFor(lines);
     const funds = contingencyFunds(lines, natureContext, settings, chosenNatures, calculated);
     // With an Opening Date, the Establishment need is the cash to raise before it.
     const launched = launchNeedOf(lines, natureContext, settings, chosenNatures, calculated);
@@ -336,6 +340,64 @@ export default function FinancialFoundationEditor({
             }
         }
         return { rows, uncounted };
+    }
+
+    /*
+        THE MONEY CHECK (Questions 19 s4.31; plan "Staff cards", PR 4 S8): each Staff card's full cost a month, and break even and the lowest cash with the
+        Staff cards and without them, month by month; when they move break even later or take the cash below zero, what lowers their cost.
+    */
+    function staffMoneyCheck(): ReactNode {
+        if (staffCardIds(lines).size === 0) {
+            return null;
+        }
+        const outlook = sustainability(revenuePage, page, lines, legalEntity, format, calculated);
+        const rest = withoutStaff(lines);
+        const check = staffCheck(lines, calculated, page.planStart, planLength(page), outlook, sustainability(revenuePage, page, rest, legalEntity, format, calculatedFor(rest)));
+        if (!check) {
+            return null;
+        }
+        const monthText = (month: number | null) => month === null ? "not in the plan" : planMonthLabel(page.planStart, month);
+        const country = legalEntity.organisation.country;
+        const planDay = page.planStart.year + "-" + String(page.planStart.month).padStart(2, "0") + "-01";
+        const casual = country === "AU" && check.cards.some(card => staffContract(countedCards, card.id, country, new Set(), planDay).contract === "irregular");
+        const line = lines.find(entry => entry.id === check.cards[0].id);
+        return (
+            <div className="financial-total" data-anchor="financial-staff-check">
+                <strong>
+                    <InfoText text="Staff cards">
+                        <InfoNote
+                            label="Staff cards"
+                            points={[
+                                "Each Staff card's full cost a month: its pay with its extra hours and overtime, and the employer's own costs on it, averaged over the months it is paid.",
+                                "Break even and the cash read each card's full cost month by month, from its Start date. Without them is the same plan with no Staff card.",
+                                "Open a card to change its Start date, Working Hours or pay where it was recorded."
+                            ]}
+                            fullList
+                        />
+                    </InfoText>
+                </strong>
+                <ul className="financial-list">
+                    {check.cards.map(card => {
+                        const source = lines.find(entry => entry.id === card.id) ?? line;
+                        const open = source ? openCostSource(source) : null;
+                        return (
+                            <li key={card.id}>
+                                {open ? <TextLink type="button" className="business-engagement-link" onClick={open}>{card.name}</TextLink> : card.name}
+                                {": " + format(card.pay + card.employer) + " a month in full (pay " + format(card.pay) + ", employer's costs " + format(card.employer) + "), from " + planMonthLabel(page.planStart, card.from)}
+                            </li>
+                        );
+                    })}
+                    <li>{"Break even: " + monthText(check.breakEven) + " with the Staff cards, " + monthText(check.breakEvenWithout) + " without them"}</li>
+                    {check.lowest && <li>{"Lowest cash: " + planMonthLabel(page.planStart, check.lowest.month) + ", " + format(check.lowest.balance)}</li>}
+                </ul>
+                {check.short && (
+                    <p className="financial-muted financial-inline-note" role="note">
+                        {"A later Start date or fewer Working Hours lowers a Staff card's cost; more sales or funding covers it." +
+                            (casual ? " A part-time Permanent contract carries no 25% casual loading." : "")}
+                    </p>
+                )}
+            </div>
+        );
     }
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
@@ -564,6 +626,8 @@ export default function FinancialFoundationEditor({
                         </ul>
                     </div>
                 )}
+
+                {staffMoneyCheck()}
 
                 {/* ENOUGH, WITHOUT FINANCIAL RISK (owner, 2026-12-14 07:40 UTC+2, point 4; Questions 20 s1, "Less risk while sales are unproven"): the largest asset bought
                     outright, and how long the opening stock lasts at the expected sales, each one note, never blocking. */}

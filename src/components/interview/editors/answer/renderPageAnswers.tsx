@@ -2,7 +2,7 @@
  * THE PAGE ANSWERS of the Business, Financial, Identity and Brand Systems: each hands its value to the editor of its page. One function per Answer Structure, each given the scope of the renderer (scope.ts). Split out of AnswerRenderer.tsx.
  */
 import { lazy, Suspense, useLayoutEffect, useState, type ComponentType } from "react";
-import { paysAnyone } from "../../../../framework/engine/legal/LegalStarts.ts";
+import { paidStaffOf, paysAnyone } from "../../../../framework/engine/legal/LegalStarts.ts";
 import BrandStyleEditor from "../BrandStyleEditor.tsx";
 import LegalEntityEditor from "../LegalEntityEditor.tsx";
 import FoundersProfileEditor from "../FoundersProfileEditor.tsx";
@@ -237,6 +237,8 @@ export function renderLegalEntity(scope: AnswerScope) {
             value={value}
             // (Whether anyone on the payroll is paid, for the PAYE registration the app makes: Questions 10, GB10.)
             paysAnyone={paysAnyone(businessCapability)}
+            // (Whether a member of staff is paid: the employer registration of every legal form, Questions 19 s4.28.)
+            paysStaff={paidStaffOf(businessCapability).length > 0}
             prefill={legalEntityPrefill}
             foundersProfile={foundersProfile}
             onChangeFoundersProfile={onChangeFoundersProfile as ((value: FoundersProfileValue) => void) | undefined}

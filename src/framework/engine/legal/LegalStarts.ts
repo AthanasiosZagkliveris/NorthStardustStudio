@@ -48,6 +48,32 @@ export interface LegalFacts {
     entity: LegalEntityValue;
     /** A founder with a salary, or a member of staff. */
     paid: boolean;
+    /** A member of staff is paid (every legal form registers as an employer then: Questions 19 s4.28). */
+    staff?: boolean;
+}
+
+/**
+ * REGISTERING AS AN EMPLOYER, EVERY COUNTRY AND LEGAL FORM (Questions 19 s4.28; plan "Staff cards", PR 2): a tax row once a member of staff is paid, or a
+ * company pays its directors. The day-one paperwork is in the row's words. The United States has its EIN (US1).
+ */
+function employerStarts(country: string, form: string, paid: boolean, staff: boolean, today: Date): LegalStart[] {
+    const company = /Limited by Shares|Limited by Guarantee|Community Interest Company|\(LLP\)|\((LTD|DAC|CLG)\)|Corporation|Pty Ltd|Limited Company|\(LTC\)/.test(form);
+    if (!(staff || (paid && company))) {
+        return [];
+    }
+    switch (country) {
+        // (GOV.UK: register before the first payday; "You must register even if you're only employing yourself".)
+        case "GB": return [{ rule: "GB10", kind: "tax-row", name: "PAYE Employer Reference", says: "Registered with HMRC before the first payday, at most " + law<number>("paye-earliest", "GB", today) + " months before.", source: legalFigure("paye-earliest", "GB")!.source.url }];
+        // (Revenue: register "before paying an employee"; a company registers for its directors' pay too.)
+        case "IE": return [{ rule: "IE5", kind: "tax-row", name: "PAYE employer registration", says: "Registered with Revenue before paying an employee.", source: "https://www.revenue.ie/en/employing-people/becoming-an-employer-and-ongoing-obligations/registration-of-employers-for-paye-purposes/index.aspx" }];
+        // (CRA: a payroll program account before the first remittance, due the 15th of the month after the first pay.)
+        case "CA": return [{ rule: "CA4", kind: "tax-row", name: "Payroll program account (RP)", says: "Opened with the CRA before the first remittance, due on the 15th of the month after the first pay.", source: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/open-manage-payroll-account/determine-need-register.html" }];
+        // (ATO: register "before your first payment that is a payment you need to withhold from"; a default super fund is chosen then too.)
+        case "AU": return [{ rule: "AU4", kind: "tax-row", name: "PAYG withholding", says: "Registered with the ATO before the first payment to withhold from; a default super fund is chosen too.", source: "https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/engaging-a-worker/before-you-hire-your-first-worker" }];
+        // (Inland Revenue: "as soon as you start employing staff".)
+        case "NZ": return [{ rule: "NZ4", kind: "tax-row", name: "Employer registration (IRD)", says: "Registered with Inland Revenue as soon as you start employing staff.", source: "https://www.ird.govt.nz/employing-staff/register-as-an-employer" }];
+        default: return [];
+    }
 }
 
 
@@ -57,7 +83,7 @@ function law<T>(id: string, country: string, today: Date): T {
     return figureOn<T>(id, country, today)!.value;
 }
 
-export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new Date()): LegalStart[] {
+export function legalStartsFor({ entity, paid, staff = false }: LegalFacts, today: Date = new Date()): LegalStart[] {
     const { country, subdivision, legalForm } = entity.organisation;
     const form = legalForm.trim();
     const confirmation = country === "GB" ? law<{ months: number }>("confirmation-statement", "GB", today) : null;
@@ -65,10 +91,12 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
     const rbo = country === "IE" ? law<{ fileMonths: number; changeDays: number }>("beneficial-owner-deadlines", "IE", today) : null;
     // (Registered or not is worked out, never chosen: a registration number is the proof; formationStatusOf.)
     const planned = formationStatusOf(legalForm, entity.formation.registrationNumber, entity.formation.date) === "planned";
+    // (An employer registers whatever its legal form, a sole trader with staff too.)
+    const employer = form ? employerStarts(country, form, paid, staff, today) : [];
     if (!form || NO_REGISTRY_FORM.test(form)) {
-        return [];
+        return employer;
     }
-    const starts: LegalStart[] = [];
+    const starts: LegalStart[] = [...employer];
     if (country === "GB") {
         const company = /Limited by Shares|Limited by Guarantee|Community Interest Company/.test(form);
         const llp = /\(LLP\)/.test(form);
@@ -83,10 +111,6 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
         if (company) {
             starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period; the Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
             starts.push({ rule: "GB7", kind: "requirement", type: "other", name: "Company details on the website, order forms and letters", says: "The registered number, the registered office, the place of registration and \"Limited\".", source: "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material" });
-        }
-        // (PAYE: anyone on the payroll paid, a sole director of a limited company too: "You must register even if you're only employing yourself".)
-        if (paid && (company || llp)) {
-            starts.push({ rule: "GB10", kind: "tax-row", name: "PAYE Employer Reference", says: "Registered with HMRC before the first payday, at most " + law<number>("paye-earliest", "GB", today) + " months before.", source: legalFigure("paye-earliest", "GB")!.source.url });
         }
     }
     if (country === "US") {
@@ -202,7 +226,7 @@ export function withLegalStarts(entity: LegalEntityValue, starts: readonly Legal
 
 /** The rule behind an item, for its source line ("Official fee, checked 19 Nov 2026"). */
 export function legalStartOf(entity: LegalEntityValue, rule: string): LegalStart | undefined {
-    return legalStartsFor({ entity, paid: true }).find(start => start.rule === rule);
+    return legalStartsFor({ entity, paid: true, staff: true }).find(start => start.rule === rule);
 }
 
 /** Whether anyone on the payroll is paid (Questions 10, GB10): a founder with a salary, or a member of staff, on Infrastructure & Capability. */

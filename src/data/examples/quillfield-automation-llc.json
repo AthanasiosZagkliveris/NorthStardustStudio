@@ -5386,7 +5386,6 @@
   "financialPagesSwapped": true,
   "globalSettings": {
     "openingDate": "2027-02-01",
-    "onCostRate": "",
     "channelFees": [
       {
         "id": "fee-stripe-terminal-gb",

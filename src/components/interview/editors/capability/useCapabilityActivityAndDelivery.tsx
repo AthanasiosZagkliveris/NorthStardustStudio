@@ -15,7 +15,7 @@ import NotesField from "../../fields/NotesField.tsx";
 import { writtenInNames, writtenInRows } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } from "../../../../framework/engine/capability/skills.ts";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
-import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { activityHoursByOffering, activityHoursPeriod, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText, productionRate, rateTimeWords, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
@@ -929,7 +929,10 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             label: "Resource",
             disabled,
             onAdd: () => {
-                const slot = { ...createBusinessResourceSlot(), category: categoryId, group: groupId };
+                // (A DELIVERY TEAM CARD ALWAYS HAS AN OFFERING TICKED (owner, 2026-12-27 05:25 UTC+2: "If a staff is in delivery team (offering) it should have ticked
+                // an offering"; Questions 19 s4.27): a new one starts with the first Offering; left with nothing else written it is still empty and taken away.)
+                const first = groupId === DELIVERY_TEAM_GROUP_ID ? offeringChoices.slice(0, 1).map(choice => choice.id) : [];
+                const slot = { ...createBusinessResourceSlot(), category: categoryId, group: groupId, offeringIds: first, offeringShares: equalOfferingShares(first) };
                 set([...storedNow(), slot]);
                 return slot.id;
             },

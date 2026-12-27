@@ -1,4 +1,8 @@
 {
+  "acc-work-levy|NZ": {
+    "url": "https://www.acc.co.nz/assets/business/Levy-Guidebook-2026-2027.pdf",
+    "waiting": "the page no longer shows the value held"
+  },
   "activity-codes|AU": {
     "url": "https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-industrial-classification-anzsic/2006-revision-2-0/numbering-system-and-titles/division-subdivision-group-and-class-codes-and-titles",
     "waiting": "the site answered 503"
@@ -219,6 +223,46 @@
     "quote": "retain the £5 discount applicable to Direct Debit payments across all tiers; and … Having carefully considered the consultation feedback, the government intends to proceed with increasing the fees for Tier 1, but at a lower rate of 29.8%. This is below the 37.2% increase consulted on and below historic RPI increases since 2018. This means that the fee payable will go up from £40 t",
     "fingerprint": "47afa249ff46e3a2"
   },
+  "employer-pension|AU": {
+    "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+    "waiting": "the site answered 403"
+  },
+  "employer-pension|GB": {
+    "url": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
+    "waiting": "the page no longer shows the value held"
+  },
+  "employer-pension|IE": {
+    "url": "https://www.gov.ie/en/department-of-social-protection/publications/auto-enrolment-retirement-savings-system-for-employers/",
+    "read": "2026-12-27T08:50:31Z",
+    "quote": "you will be required to match members’ contributions up to an eventual maximum of 6% subject to an earnings threshold of €80,000 … earning €20,000 or more per annum across all employments … Year 1 to 3 (contribution rate at 1.5%)",
+    "fingerprint": "468f2a151963a6ee"
+  },
+  "employer-pension|NZ": {
+    "url": "https://www.ird.govt.nz/updates/news-folder/2026/changes-to-the-kiwisaver-contribution-rate",
+    "read": "2026-12-27T08:50:32Z",
+    "quote": "Employers can reduce their contribution to match the employee’s reduced rate once their reduced rate takes effect. However, when an employee moves to a higher contribution rate, the employer must also increase their employer contributions to match the compulsory 3.5% rate, or higher if they choose.",
+    "fingerprint": "597559a6944fa70a"
+  },
+  "employer-tax|CA": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "waiting": "the page no longer shows the value held"
+  },
+  "employer-tax|GB": {
+    "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+    "read": "2026-12-27T08:49:24Z",
+    "quote": "£5,000 per year … The National Insurance Class 1A rate on expenses and benefits for 2026 to 2027 is 15%. … Employment Allowance for 2026 to 2027 is £10,500.",
+    "fingerprint": "9d6019e0f24734f6"
+  },
+  "employer-tax|IE": {
+    "url": "https://assets.gov.ie/static/documents/64de05a7/20260623_20250620_Mid_Year_Advance_Notice_-_June_2026_final.pdf_FINAL_3.pdf",
+    "read": "2026-12-27T08:49:25Z",
+    "quote": " The Class A employer rates of 9.00% and 11.25% will increase by 0.15% to 9.15% and 11.40% respectively. … Weekly €38 to €352 * up to and including €352 … Weekly €424.01 to €552",
+    "fingerprint": "df3849c8b942ec86"
+  },
+  "employer-tax|US": {
+    "url": "https://www.ssa.gov/oact/cola/cbb.html",
+    "waiting": "the site could not be reached (0)"
+  },
   "employers-liability-cover|GB": {
     "url": "https://www.hse.gov.uk/pubns/hse40.pdf",
     "read": "2026-12-27T06:02:33Z",
@@ -234,6 +278,24 @@
   "hallmark-weights|IE": {
     "url": "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print",
     "waiting": "the row holds no figure to look for (the law sets none here)"
+  },
+  "holiday-pay-rate|GB": {
+    "url": "https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024",
+    "read": "2026-12-27T08:49:29Z",
+    "quote": "For leave years beginning on or after 1 April 2024, there is a new accrual method for irregular hour workers and part-year workers in the first year of employment and beyond. Holiday entitlement for these workers will be calculated as 12.07% of actual hours worked in a pay period.",
+    "fingerprint": "4eda96e2881e34cf"
+  },
+  "holiday-pay-rate|IE": {
+    "url": "https://www.workplacerelations.ie/en/what_you_should_know/leave/annual-leave/",
+    "read": "2026-12-27T08:49:29Z",
+    "quote": "8% of the hours an employee works in a leave year (but subject to a maximum of 4 working weeks).",
+    "fingerprint": "fe2a8a38fa87a819"
+  },
+  "holiday-pay-rate|NZ": {
+    "url": "https://www.employment.govt.nz/pay-and-hours/pay-and-wages/leave-and-holiday-pay/pay-as-you-go-annual-holiday-payments",
+    "read": "2026-12-27T08:49:30Z",
+    "quote": "In limited circumstances, some employees can be paid holiday pay as ‘pay-as-you-go’. This means they are paid 8% of their gross earnings on top of their pay instead of getting 4 weeks of paid annual holidays each year.",
+    "fingerprint": "cc3c73a69d56962b"
   },
   "holiday-premium|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
@@ -272,6 +334,10 @@
     "read": "2026-12-27T06:02:33Z",
     "quote": "Total | $867 | $1,558 | $1,857 | $2,176 … For each additional person, add to four-person total allowance: | $397",
     "fingerprint": "d9538fdacc6896dc"
+  },
+  "maternity-pay|GB": {
+    "url": "https://www.gov.uk/employers-maternity-pay-leave/pay",
+    "waiting": "the page no longer shows the value held"
   },
   "minimum-wage|AU": {
     "url": "https://www.fwc.gov.au/documents/resources/annual-wage-review-2026-decision-announcement.pdf",
@@ -723,6 +789,44 @@
     "url": "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
     "waiting": "the site could not be reached (0)"
   },
+  "salary-level|US": {
+    "url": "https://www.dol.gov/agencies/whd/overtime/salary-levels",
+    "read": "2026-12-27T08:50:37Z",
+    "quote": "Standard Salary Level | $684 per week (equivalent to a $35,568 annual salary)",
+    "fingerprint": "8648ece24e8b24ba"
+  },
+  "self-employed-contributions|GB": {
+    "url": "https://www.gov.uk/self-employed-national-insurance-rates",
+    "read": "2026-12-27T08:49:32Z",
+    "quote": "Class 2 contributions are treated as having been paid to protect your National Insurance record. This means you do not have to pay Class 2 contributions. … If your profits are more than £12,570 a year, you must pay Class 4 contributions. … 6% on profits over £12,570 up to £50,270",
+    "fingerprint": "1606ced7fb2385df"
+  },
+  "self-employed-contributions|US": {
+    "url": "https://www.irs.gov/taxtopics/tc554",
+    "read": "2026-12-27T08:49:33Z",
+    "quote": "You're self-employed for this purpose if you're a sole proprietor (including an independent contractor), a partner in a partnership (including a member of a multi-member limited liability company (LLC) that is treated as a partnership for federal tax purposes) or are otherwise in business for yourse",
+    "fingerprint": "0a2f7108628fee8c"
+  },
+  "sick-pay|AU": {
+    "url": "https://www.fairwork.gov.au/leave/sick-and-carers-leave",
+    "waiting": "the site could not be reached (TimeoutError)"
+  },
+  "sick-pay|GB": {
+    "url": "https://www.gov.uk/statutory-sick-pay",
+    "read": "2026-12-27T08:49:40Z",
+    "quote": "You can get up to £123.25 per week Statutory Sick Pay ( SSP ) if you’re too ill to work. It’s paid by your employer for up to 28 weeks.",
+    "fingerprint": "65cbadf885a0e950"
+  },
+  "sick-pay|IE": {
+    "url": "https://workplacerelations.ie/en/what_you_should_know/leave/sick-leave/",
+    "waiting": "the site could not be reached (0)"
+  },
+  "sick-pay|NZ": {
+    "url": "https://www.employment.govt.nz/leave-and-holidays/sick-leave/sick-leave-entitlements/",
+    "read": "2026-12-27T08:50:26Z",
+    "quote": "Eligible employees are entitled to 10 days of paid sick leave each year, to care for themselves, their partners and children, or other dependants. … you have been working for the same employer continuously for 6 months, or … You can accumulate up to 20 days of sick leave, which means you can carry over 10 days of unused sick leave into the next year.",
+    "fingerprint": "2b9084e6c8589cc1"
+  },
   "uc-child-amounts|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",
     "read": "2026-12-27T06:02:33Z",
@@ -734,5 +838,35 @@
     "read": "2026-12-27T06:02:33Z",
     "quote": "£338.58 … £424.90 … £528.34 (for you both) … £666.97 (for you both)",
     "fingerprint": "2058cedeb517e54f"
+  },
+  "weekly-hours|AU": {
+    "url": "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/maximum-weekly-hours",
+    "waiting": "the site answered 403"
+  },
+  "weekly-hours|CA-NT": {
+    "url": "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
+    "waiting": "the site could not be reached (0)"
+  },
+  "weekly-hours|CA-NU": {
+    "url": "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-11/Labour_Standards_Act__2022_.pdf",
+    "waiting": "the site answered 403"
+  },
+  "weekly-hours|GB": {
+    "url": "https://www.gov.uk/maximum-weekly-working-hours/weekly-working-hours-and-rest",
+    "read": "2026-12-27T08:49:34Z",
+    "quote": "You cannot work more than 48 hours a week on average - normally averaged over 17 weeks . This law is sometimes called the ‘working time directive’ or ‘working time regulations’.",
+    "fingerprint": "f7ac6752688dcbb8"
+  },
+  "weekly-hours|IE": {
+    "url": "https://www.workplacerelations.ie/en/what_you_should_know/hours-and-wages",
+    "read": "2026-12-27T08:49:34Z",
+    "quote": "The maximum number of hours that an employee should work in an average working week is 48 hours. This working week average should be calculated over a 4-month period. There are, however some exceptions to this average period. … for employees generally - 4 months",
+    "fingerprint": "82684166a428c92d"
+  },
+  "weekly-hours|NZ": {
+    "url": "https://www.employment.govt.nz/pay-and-hours/hours-and-breaks/hours-of-work",
+    "read": "2026-12-27T08:49:38Z",
+    "quote": "and employee agree otherwise. If the maximum number of hours (not including overtime) is less than 40, the employer and employee must try to fix the hours, so they are worked on no more than five days of the week.",
+    "fingerprint": "112774ce92d12b07"
   }
 }

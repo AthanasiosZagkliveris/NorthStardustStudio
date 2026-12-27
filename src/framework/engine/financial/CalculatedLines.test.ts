@@ -29,7 +29,7 @@ const supplier = (id: string, group: string, fields: Record<string, unknown> = {
 const PLAN = { month: "01", year: "2027" };
 const OPENING = "2027-04-01";
 
-function scenario(capability: object, settings: Partial<GlobalSettingsValue> = {}, options: { price?: string; volume?: string; drawings?: boolean; taxRate?: string; vatBasis?: string } = {}) {
+function scenario(capability: object, settings: Partial<GlobalSettingsValue> = {}, options: { price?: string; volume?: string; drawings?: boolean; taxRate?: string; vatBasis?: string; country?: string } = {}) {
     const base = asBusinessCapabilityValue(undefined);
     const value = asBusinessCapabilityValue({ ...base, ...capability, offering: { ...base.offering, ...(capability as { offering?: object }).offering } });
     const foundation = { ...asFinancialFoundationValue({ ...(options.taxRate ? { incomeTax: "rate", incomeTaxRate: options.taxRate } : {}), ...(options.vatBasis ? { vatBasis: options.vatBasis } : {}) }), planStart: PLAN, planYears: "1" };
@@ -39,7 +39,7 @@ function scenario(capability: object, settings: Partial<GlobalSettingsValue> = {
         legalEntity: asLegalEntityValue({}), capability: value, resourceGroupLabels: {}, subsectionLabels: {}, currency: "EUR", foundersLinked: false
     });
     const merged = { ...createGlobalSettings(), ...settings };
-    const result = calculatedLines({ foundation, revenuePage, lines, capability: value, settings: merged, openingDate: OPENING, drawings: options.drawings ?? false }, options.taxRate ? Number(options.taxRate) / 100 : null);
+    const result = calculatedLines({ foundation, revenuePage, lines, capability: value, settings: merged, openingDate: OPENING, drawings: options.drawings ?? false, country: options.country }, options.taxRate ? Number(options.taxRate) / 100 : null);
     return { value, foundation, revenuePage, lines, result, settings: merged };
 }
 
@@ -60,20 +60,21 @@ describe("employer on-costs and key-person or health cover (X3)", () => {
 
     const team = { resources: { hr: [{ id: "admin-team", name: "", slots: [slot("clerk", "hr", "admin-team", { startDate: "2027-01-01", offeringIds: [], quantity: "2", cost: cost("3000", "monthly") })] }] } };
 
-    it("gross salaries x the coefficient: 6,000 at 25% is 1,500 a month", () => {
-        const { result } = scenario(team, { onCostRate: "25" });
-        expect(result.onCosts.values.slice(0, 3)).toEqual([1500, 1500, 1500]);
+    it("each country's own employer tax and pension on the pay (Questions 19 s4.28): two clerks at 3,000 in Ireland pay 11.40% PRSI and 1.5% MyFutureFund, 774 a month", () => {
+        const { result } = scenario(team, {}, { country: "IE" });
+        expect(result.onCosts.values.slice(0, 3)).toEqual([774, 774, 774]);
+        expect(result.employerLines.map(line => line.id)).toEqual(["clerk:employer:prsi", "clerk:employer:pension"]);
     });
 
-    it("nothing while no coefficient is set, and it says so", () => {
-        const { result } = scenario(team, { onCostRate: "" });
-        expect(sum(result.onCosts.values)).toBe(0);
-        expect(result.notes.join(" ")).toMatch(/on-cost coefficient/);
+    it("Australia: no national employer tax, the 12% super guarantee", () => {
+        const { result } = scenario(team, {}, { country: "AU" });
+        expect(result.onCosts.values[0]).toBe(720);
+        expect(result.employerLines.map(line => line.id)).toEqual(["clerk:employer:super"]);
     });
 
     it("no on-costs on owners' drawings", () => {
         const founderPay = { founders: [{ id: "f1", name: "Ann", salary: "2000", period: "month", startDate: "2027-01-01", roles: [""], extras: {} }] };
-        const { result } = scenario(founderPay, { onCostRate: "25" }, { drawings: true });
+        const { result } = scenario(founderPay, {}, { drawings: true, country: "IE" });
         expect(sum(result.onCosts.values)).toBe(0);
     });
 
@@ -280,7 +281,7 @@ describe("the forecast with the calculated lines", () => {
     };
 
     function run(withCalculated: boolean) {
-        const ready = scenario(capability, { onCostRate: "25", capitalisationLimit: "500" }, { taxRate: "20" });
+        const ready = scenario(capability, { capitalisationLimit: "500" }, { taxRate: "20", country: "IE" });
         const forecast = financialForecast(ready.foundation, ready.revenuePage, ready.lines, asLegalEntityValue({}), String, withCalculated ? ready.result : undefined);
         return { forecast, ready };
     }
@@ -297,7 +298,7 @@ describe("the forecast with the calculated lines", () => {
     it("shows the calculated lines: on-costs, fees, depreciation and amortisation, the opening inventory sold, the accumulated start-up row", () => {
         const { forecast } = run(true);
         const labels = forecast.profitAndLoss.rows.map(entry => entry.label);
-        for (const label of ["Employer on-costs", "Channel fees", "Cost of opening inventory sold", "Depreciation (cost of sales)", "Amortisation (cost of sales)", "Accumulated Start-up & Pre-Operating Expenses"]) {
+        for (const label of ["Employer's PRSI", "Channel fees", "Cost of opening inventory sold", "Depreciation (cost of sales)", "Amortisation (cost of sales)", "Accumulated Start-up & Pre-Operating Expenses"]) {
             expect(labels).toContain(label);
         }
         // (Written off in April, the first operating month; not in the months before.)
@@ -322,7 +323,7 @@ describe("the forecast with the calculated lines", () => {
     it("without the calculated lines the forecast is as it was", () => {
         const { forecast } = run(false);
         const labels = forecast.profitAndLoss.rows.map(entry => entry.label);
-        expect(labels).not.toContain("Employer on-costs");
+        expect(labels).not.toContain("Employer's PRSI");
         expect(labels).not.toContain("Accumulated Start-up & Pre-Operating Expenses");
     });
 

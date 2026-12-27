@@ -30,6 +30,8 @@ export function useLegalState(props: LegalEntityEditorProps) {
 
     paysAnyone = false,
 
+    paysStaff = false,
+
     openingDate = "",
 
     onChangeOpeningDate,
@@ -146,11 +148,11 @@ export function useLegalState(props: LegalEntityEditorProps) {
         if (disabled || !pageItself) {
             return;
         }
-        const pending = pendingLegalStarts({ entity, paid: paysAnyone });
+        const pending = pendingLegalStarts({ entity, paid: paysAnyone, staff: paysStaff });
         if (pending.length > 0) {
             onChange(withExpensesInOrder(withAutoExpenses(withLegalStarts(entity, pending, randomId, entity.formation.date || openingDate), true)));
         }
-    }, [disabled, pageItself, entity, paysAnyone, openingDate, onChange]);
+    }, [disabled, pageItself, entity, paysAnyone, paysStaff, openingDate, onChange]);
 
     useEffect(() => {
 

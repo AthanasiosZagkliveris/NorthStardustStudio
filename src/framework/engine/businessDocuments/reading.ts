@@ -1,5 +1,6 @@
 /* Part of BusinessDocuments.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; BusinessDocuments.ts re-exports every part). */
 
+import { employerPlaceOf } from "../financial/EmployerCosts.ts";
 import { stageOf } from "../BusinessStage.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
 import { type InterviewSession } from "../../interview";
@@ -284,7 +285,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const drawings = ownersTakeDrawings(legalEntity.organisation.legalForm);
 
     const calculated = settings
-        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement, physicalOfferings: openingStockInputOf(foundationValue, settings.openingDate)?.physical }, incomeTaxRate(financial))
+        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement, physicalOfferings: openingStockInputOf(foundationValue, settings.openingDate)?.physical }, incomeTaxRate(financial))
         : undefined;
     // The cash to raise before the opening, which the Establishment need is (ContingencyFunds.ts).
     const natureContext = settings ? { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(capability) } : undefined;
