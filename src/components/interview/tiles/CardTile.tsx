@@ -1,3 +1,4 @@
+import EyeButton from "../../controls/EyeButton.tsx";
 import { CSSProperties, RefObject, useLayoutEffect, useRef, useState } from "react";
 import Tile from "./Tile.tsx";
 import { stableCardHue } from "../../../framework/engine/answers/AnswerUtils.ts";
@@ -179,9 +180,11 @@ export interface CardTileProps {
     title?: string;
     /** A "+" box at its lower right, as a page tile has one (TilePlus): what it adds, and the add. */
     plus?: { what: string; onAdd: () => void; disabled?: boolean };
+    /** The eye at its lower right, in the "+" box's place (an Offering's): whether its card is switched off, and the switch (EyeButton). */
+    eye?: { label: string; off: boolean; onToggle: () => void; disabled?: boolean; title?: string };
 }
 
-export default function CardTile({ id, name, unnamed = "", number, linkedLines, onLine, lineCards, lines, marks, links = [], tone, hue, own, centred, inactive, faded, missing, label, onOpen, origin, focusId, onFocus, title, plus }: CardTileProps) {
+export default function CardTile({ id, name, unnamed = "", number, linkedLines, onLine, lineCards, lines, marks, links = [], tone, hue, own, centred, inactive, faded, missing, label, onOpen, origin, focusId, onFocus, title, plus, eye }: CardTileProps) {
     const shown = name.trim() || unnamed;
     rememberCardName(id, shown);
     const style = { ...(tone === "legal" || own ? {} : { "--strategy-theme-hue": hue ?? toneHue(tone) }), transformOrigin: origin } as CSSProperties;
@@ -197,7 +200,7 @@ export default function CardTile({ id, name, unnamed = "", number, linkedLines, 
         <Tile
             as={onOpen ? "button" : "div"}
             frame={{
-            className: "section-tile-slot card-tile-slot" + (faded ? " section-tile-slot-empty" : "") + (plus ? " section-tile-slot-plus" : "") + (missing && missing.length > 0 ? " card-tile-incomplete" : ""),
+            className: "section-tile-slot card-tile-slot" + (faded ? " section-tile-slot-empty" : "") + (plus || eye ? " section-tile-slot-plus" : "") + (missing && missing.length > 0 ? " card-tile-incomplete" : ""),
             style
             }}
             face={face}
@@ -228,6 +231,7 @@ export default function CardTile({ id, name, unnamed = "", number, linkedLines, 
                     />
             )}
             {plus && <TilePlus what={plus.what} title={shown} disabled={plus.disabled} onClick={() => plus.onAdd()} />}
+            {eye && <EyeButton className="section-tile-plus" off={eye.off} disabled={eye.disabled} aria-label={eye.label} title={eye.title ?? eye.label} onClick={(event) => { event.stopPropagation(); eye.onToggle(); }} />}
         </Tile>
     );
 }

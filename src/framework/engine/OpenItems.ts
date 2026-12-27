@@ -334,7 +334,7 @@ export function openItemsOf(
                 cards.forEach(card => {
                     const fields = missing.get(card.id);
                     if (fields) {
-                        add(card.name.trim() + ": " + list(fields.map(field => field.toLowerCase())) + " missing; it is not counted yet.", { key: key(card.rail, card.id), anchors: [card.id] });
+                        add(card.name.trim() + ": " + list(fields.map(field => field.toLowerCase())) + " missing. It is not counted yet.", { key: key(card.rail, card.id), anchors: [card.id] });
                     }
                 });
                 // Several founders: every activity needs one of them responsible.

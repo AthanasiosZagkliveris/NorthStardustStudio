@@ -294,7 +294,7 @@ function clearRemovedOfferings(organizationId: string, session: InterviewSession
     if (before === undefined) {
         return;
     }
-    const removed = removedOfferingIds(savedOfferingIds(before), savedOfferingIds(session.getResponse(foundation.number)));
+    const removed = removedOfferingIds(savedOfferingIds(before), savedOfferingIds(session.getSavedResponse(foundation.number)));
     if (removed.length === 0) {
         return;
     }

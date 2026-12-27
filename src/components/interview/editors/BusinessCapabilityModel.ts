@@ -1,6 +1,6 @@
 import { hoursMinutesText } from "../../controls/hoursInput.ts";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
+import { figureChecked, figurePeriods, leastTimeOffWeeks, legalFigureWhere } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../framework/engine/financial/Amounts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
@@ -97,13 +97,13 @@ export const NEW_TEAM_CARD: Readonly<Record<TeamKind, string>> = { staff: "+ New
 
 /** The "i" of an Activity's Working Hours, by person (the time budget, T1; Questions 19 s4.7). */
 export const ACTIVITY_HOURS_HELP = [
-    "The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year); for a one-off, in all, spread over its months.",
+    "The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year). For a one-off, in all, spread over its months.",
     "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
 ];
 
 export const DELIVERY_HELP = {
     section: [
-        "How each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it; then each person's month at the expected sales, and the skills the business still needs.",
+        "How each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it, then each person's month at the expected sales, and the skills the business still needs.",
         "Every Offering has its card here. Leave a card empty if it does not apply."
     ],
     period: ["The period of the salary: a week, a month or a year, whichever you know. Every calculation turns it into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month, a year's divided by 12."],
@@ -112,7 +112,7 @@ export const DELIVERY_HELP = {
         { title: "Every month", text: "Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it is served first." },
         "Match how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month."
     ],
-    recurring: ["A subscription or retainer is served every period. Give each client's hours a week or a month; weekly hours become monthly at about 4.33 weeks a month."],
+    recurring: ["A subscription or retainer is served every period. Give each client's hours a week or a month. Weekly hours become monthly at about 4.33 weeks a month."],
     effort: [
         "The working hours one unit of this Offering takes, by each person who works on it.",
         "A founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.",
@@ -170,14 +170,26 @@ export function fullMonthLabel(label: string): string {
  * as information only for now"; Questions 19 s4.21): in a Staff card's Working Hours "i", the country's least paid leave (the figures register,
  * `annual-leave-least`) and its note; no figure takes it out of the hours.
  */
-export function paidLeaveInfo(country: string): InfoPoint[] {
-    const figure = legalFigure("annual-leave-least", country);
-    const least = leastTimeOffWeeks(country, todayIsoDate());
+export function paidLeaveInfo(country: string, place = ""): InfoPoint[] {
+    // (A province's or territory's own row first, "CA-BC": the law by place proposal, 2026-12-27.)
+    const figure = legalFigureWhere("annual-leave-least", country, place);
+    const least = leastTimeOffWeeks(country, todayIsoDate(), place);
     if (!figure || least === null) {
         return [];
     }
+    // (Laid out as every law's figure is, Interface 9 s8.9: its name, the day it holds from, the value on its own row, the note and the check.)
+    const day = todayIsoDate();
+    const first = figure.values[0].from;
     return [
-        (least > 0 ? figure.label + ": at least " + least + " weeks of paid leave a year." : figure.label + ": none in law.") + (figure.note ? " " + figure.note : "") + " For information: it is not taken out of the hours.",
+        {
+            title: figure.label,
+            figure: {
+                periods: figurePeriods<number>("annual-leave-least", figure.country, day < first ? first : day, weeks => [weeks > 0 ? { label: "At least", value: weeks + " weeks a year" } : { label: "", value: "None in law" }]),
+                note: figure.note,
+                checked: figureChecked("annual-leave-least", figure.country)
+            }
+        },
+        "For information: it is not taken out of the hours.",
         { title: "Source", source: figure.source }
     ];
 }

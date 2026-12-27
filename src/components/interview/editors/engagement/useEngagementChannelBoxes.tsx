@@ -786,7 +786,7 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                     const countedStage = channel.stages.find(stage => stage === "discovery" || stage === "purchase");
                                     const stageInfo = (stageId: string): InfoPoint[] => [
                                         ...(STAGE_MEANINGS[stageId] ? [STAGE_MEANINGS[stageId]] : []),
-                                        ...((answerSources[stageId] ?? []).length > 0 ? ["Made by your answers: " + answerSources[stageId].join("; ") + "."] : []),
+                                        ...((answerSources[stageId] ?? []).length > 0 ? ["Made by your answers: " + answerSources[stageId].join(", ") + "."] : []),
                                         ...(stageId === countedStage ? countedIn(segment.id, channel.id, offeringOptions, channel.stages) : [])
                                     ];
                                     const stageRows = channel.stages.length > 0

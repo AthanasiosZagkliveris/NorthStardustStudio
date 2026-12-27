@@ -31,14 +31,14 @@ export const APP_GUIDE: readonly HandbookPart[] = [
     {
         heading: "Getting started",
         blocks: [
-            { text: "Tiles helps you write down the decisions a business runs on: who it is, what it sells and to whom, what it needs, what it costs and whether the money works. You answer questions on cards; the app keeps every answer, adds up the figures and writes the documents from them." },
+            { text: "Tiles helps you write down the decisions a business runs on: who it is, what it sells and to whom, what it needs, what it costs and whether the money works. You answer questions on cards. The app keeps every answer, adds up the figures and writes the documents from them." },
             { points: [
                 "Everything saves as you type. \"Saved\" in the header says the last answer is kept.",
                 "Your answers stay in this browser on this device. Export an Organisation to keep a copy or to move it to another device.",
                 "Every \"i\" is help: press it beside a title, a question or a tile to read what it means and how to answer it.",
                 {
                     pointer: "Back and Escape take you back to where you came from. Back stands at the bottom left.",
-                    touch: "Back takes you back to where you came from. It stands at the bottom left; on an upright phone it is the arrow beside the open dialog's or card's title, which stays at the top while you scroll."
+                    touch: "Back takes you back to where you came from. It stands at the bottom left. On an upright phone it is the arrow beside the open dialog's or card's title, which stays at the top while you scroll."
                 }
             ] },
             // (Interface 11, section 2: both tours, played again from the Organisations screen.)
@@ -50,26 +50,26 @@ export const APP_GUIDE: readonly HandbookPart[] = [
         blocks: [
             { points: [
                 "Write your name in the box at the top.",
-                "Add: makes a new Organisation; type its name in its row. Press a row to select it: the selected Organisation is the one you work on.",
+                "Add: makes a new Organisation. Type its name in its row. Press a row to select it: the selected Organisation is the one you work on.",
                 "Import: opens an Organisation saved as a file. Export: saves the selected Organisation as a file.",
                 "The x inside a row removes that Organisation, after you confirm.",
                 "The arrow beside a row opens that Organisation's Capabilities.",
                 "Calendar, in the Menu, opens your own Calendar: your general notes, and each Organisation's dates when you tick it under Calendars. Other, in its funnel, sets a period of your own."
             ] },
-            { text: "Two example Organisations come with the app, Lumen & Loom Studio and Quillfield Automation: open them to see every page answered. Reload, beside Add, Export and Import, reloads the app and refreshes them; it glows blue while a new version of the app waits." }
+            { text: "Two example Organisations come with the app, Lumen & Loom Studio and Quillfield Automation: open them to see every page answered. Reload, beside Add, Export and Import, reloads the app and refreshes them. It glows blue while a new version of the app waits." }
         ]
     },
     {
         heading: "Systems, pages and tiles",
         blocks: [
             { points: [
-                "On the Capabilities page, choose a Capability: its page shows its Systems, each listing its pages, chapters or sections; press a line to go straight there. The arrow beside the Capability's name opens what it is. The arrows go round the Capabilities. Then choose a System: it opens at its page, and the arrow beside its name opens what it does.",
-                "A System's tile lists what it holds: its PAGES; the CHAPTERS of its one page; or the SECTIONS of its one chapter.",
+                "On the Capabilities page, choose a Capability: its page shows its Systems, each listing its pages, chapters or sections. Press a line to go straight there. The arrow beside the Capability's name opens what it is. The arrows go round the Capabilities. Then choose a System: it opens at its page, and the arrow beside its name opens what it does.",
+                "A System's tile lists what it holds: its PAGES. The CHAPTERS of its one page, or the SECTIONS of its one chapter.",
                 {
                     pointer: "The rail at the left lists the System's pages, each bullet showing its state: empty, in progress or defined. The arrows, or the left and right keys, go to the previous and the next page.",
-                    touch: "The rail lists the System's pages, each bullet showing its state: empty, in progress or defined; on a phone, and on a tablet held sideways, it runs along the foot of the screen. The arrows go to the previous and the next page."
+                    touch: "The rail lists the System's pages, each bullet showing its state: empty, in progress or defined. On a phone, and on a tablet held sideways, it runs along the foot of the screen. The arrows go to the previous and the next page."
                 },
-                "A page holds large tiles. Press a tile to open its dialog; press a card in it to open the card beside the dialog. The arrows beside a card step through its list.",
+                "A page holds large tiles. Press a tile to open its dialog. Press a card in it to open the card beside the dialog. The arrows beside a card step through its list.",
                 "A card that still lacks an answer shows the field in red with a short reason, and its tile flashes until it is given.",
                 "Answer the Systems in order: each later page starts from what the earlier ones say."
             ] }
@@ -82,8 +82,8 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "○ An empty circle: not started. Nothing is answered yet.",
                 "◐ A half-filled circle: in progress. Some answers are given, some still wait.",
                 "● A filled circle: defined. Every answer the page asks for is given.",
-                "The shapes stand beside a Capability's Systems, a System's pages, chapters and tiles, and on the rails; the colour is never the only sign.",
-                "› and ‹ arrows go to the next and the previous page; a ▷ beside a title drops its help under it.",
+                "The shapes stand beside a Capability's Systems, a System's pages, chapters and tiles, and on the rails. The colour is never the only sign.",
+                "› and ‹ arrows go to the next and the previous page. A ▷ beside a title drops its help under it.",
                 "+ adds a card or a line. An x removes one, after you confirm where a removal cannot be undone.",
                 "The funnel picks what a list shows: All first, or one choice at a time."
             ] },
@@ -196,12 +196,12 @@ export const SPECS_AND_LIMITATIONS: readonly HandbookPart[] = [
         heading: "Screens and access",
         blocks: [
             { points: [
-                "Works from a phone's width to a wide monitor; the pages stack in a narrow or tall window.",
+                "Works from a phone's width to a wide monitor. The pages stack in a narrow or tall window.",
                 "Built to WCAG 2.2 AA: every control can be reached with the keyboard, and text keeps its contrast.",
             ] },
             { on: "pointer", points: [
                 "Every shortcut pairs Ctrl or ⌘ with a key, so a single letter typed or spoken starts nothing by mistake.",
-                "On a Mac's web browser, ⌘, opens the browser's own settings; in the installed app it opens Settings."
+                "On a Mac's web browser, ⌘, opens the browser's own settings. In the installed app it opens Settings."
             ] }
         ]
     },
@@ -232,7 +232,7 @@ export const FUTURE_FEATURES: readonly HandbookPart[] = [
                 "What comes with an Offering: guarantees, repairs, updates, training and refills, with the time and cost each one takes.",
                 "Returns and refunds: a warning on Expected Sales for goods sent to the customer, the share of sales sent back taken off the revenue, the refund paid in the month after the sale, and the stock put back."
             ] },
-            { text: "None of these is built yet. They are listed so you know what is coming; the order may change." }
+            { text: "None of these is built yet. They are listed so you know what is coming. The order may change." }
         ]
     }
 ];

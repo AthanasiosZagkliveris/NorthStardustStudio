@@ -378,8 +378,8 @@ button.card-tile-symbol[aria-pressed="true"] {
 }
 
 /* ...and the halo of a completed card is the Completed grey, like the card, its tab and its arrows. */
-body:has(.floating-card-host .business-capability-activity-completed) .section-tile[data-opener-tile],
-body:has(.floating-card-host .business-capability-activity-completed) .section-tile [data-card][data-opener-tile] {
+body:has(.floating-card-host :is(.business-capability-activity-completed, .business-card-off)) .section-tile[data-opener-tile],
+body:has(.floating-card-host :is(.business-capability-activity-completed, .business-card-off)) .section-tile [data-card][data-opener-tile] {
 
     --opener-tone: var(--line-rule);
 

@@ -2878,20 +2878,20 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
     /* (A COMPLETED CARD IS GREY FROM SIDE TO SIDE (point 24: "At the completed floated cards, check the colours"): the screen under it takes the Completed card's
        ground, its caption and its "Recorded" note stand on it as words (no box), and every "i" in it is the Completed grey.) */
 
-        .floating-card-host:has(.business-capability-activity-completed) {
+        .floating-card-host:has(:is(.business-capability-activity-completed, .business-card-off)) {
 
         background: var(--bg-hover);
 
     }
 
-        .floating-card-host .floating-card-item:has(.business-capability-activity-completed) {
+        .floating-card-host .floating-card-item:has(:is(.business-capability-activity-completed, .business-card-off)) {
 
         --info-ink: var(--text-completed-ink);
         --info-fill: var(--bg-hover);
 
     }
 
-        .floating-overlay .floating-card-host .floating-card-item:has(.business-capability-activity-completed) :is(.floating-card-caption, .floating-card-recorded) {
+        .floating-overlay .floating-card-host .floating-card-item:has(:is(.business-capability-activity-completed, .business-card-off)) :is(.floating-card-caption, .floating-card-recorded) {
 
         border-color: transparent;
 
@@ -2901,7 +2901,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close, [data
 
     /* (A Completed card's bands meet on the Completed line's own colour.) */
 
-        .floating-card-item:has(.business-capability-activity-completed) {
+        .floating-card-item:has(:is(.business-capability-activity-completed, .business-card-off)) {
 
         --band-divider: var(--line-rule);
 

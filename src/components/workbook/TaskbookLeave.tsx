@@ -56,7 +56,7 @@ function KindRows({ who, kind, rows, days, today, year, frozenAll = false, notes
         <div className="taskbook-leave-kind" data-kind={kind}>
             <p className="field-label business-foundation-label taskbook-leave-kind-name">
                 {name}
-                {notes && notes.length > 0 && <InfoNote label={name} points={notes.map(note => note.source ? { title: "Source", source: note.source } : note.text!)} />}
+                {notes && notes.length > 0 && <InfoNote label={name} points={notes.map(note => note.figure ?? (note.source ? { title: "Source", source: note.source } : note.text!))} />}
             </p>
             {rows.map((row, index) => {
                 const label = who + " " + name + " " + (index + 1);

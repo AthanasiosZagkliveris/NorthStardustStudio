@@ -51,6 +51,16 @@ describe("holiday pay on hours that change", () => {
         expect(holiday("US", "irregular")).toBe(0);
     });
 
+    it("adds Canada's vacation pay by province on hours that change: 4%, Saskatchewan's 3/52, Ontario's where no province is known (the law by place proposal)", () => {
+        // (A Regina bakery's weekend packer and a Halifax café's casual server, CA$1,000 a month on hours that change.)
+        const vacation = (place: string, contract: PayStream["contract"]) =>
+            employerCosts([stream(contract)], { country: "CA", place, legalForm: "", start: START }).find(line => line.ruleId === "vacation")?.values[0] ?? 0;
+        expect(vacation("SK", "irregular")).toBe(57.7);
+        expect(vacation("NS", "irregular")).toBe(40);
+        expect(vacation("", "irregular")).toBe(40);
+        expect(vacation("SK", "permanent")).toBe(0);
+    });
+
     it("counts the holiday pay as pay for the employer's tax on it", () => {
         // (GB: 15% above GBP 416.67 a month on 1,120.70 is 105.61.)
         const ni = employerCosts([stream("irregular")], { country: "GB", place: "", legalForm: "Sole Trader", start: START, allowance: false }).find(line => line.ruleId === "ni")?.values[0];
@@ -85,7 +95,11 @@ describe("a Staff card's Parental dates in the costs", () => {
 describe("the leave \"i\" by country", () => {
     const text = (country: string, kind: "parental" | "training" | "holiday") => leaveNotes(country, kind).map(note => note.text ?? "").join(" ");
     it("says who pays Parental leave, in the business's own country only", () => {
-        expect(text("GB", "parental")).toContain("Statutory Maternity Pay");
+        // (Great Britain's Statutory Maternity Pay is laid out as every law's figure is: one part a row, whom it is for first, Interface 9 s8.9.)
+        const maternity = leaveNotes("GB", "parental").find(note => note.figure)!.figure!;
+        expect(maternity.title).toBe("Statutory Maternity Pay");
+        expect(maternity.figure.periods[0].rows).toEqual([{ label: "First 6 weeks", value: "90% of average weekly earnings" }, { label: "Weeks 7 to 39", value: "£194.32 a week, or 90% if lower" }]);
+        expect(maternity.figure.note).toBe("It takes the place of the pay. HMRC pays back 92%, or 109% to a small employer.");
         expect(text("IE", "parental")).toContain("Maternity Benefit");
         expect(text("CA", "parental")).toContain("Employment Insurance");
         expect(text("AU", "parental")).toContain("Parental Leave Pay");
@@ -98,5 +112,7 @@ describe("the leave \"i\" by country", () => {
         expect(text("NZ", "holiday")).toContain("fixed term under 12 months");
         expect(leaveNotes("AU", "holiday")).toEqual([]);
         expect(text("CA", "training")).toBe("Training is paid time: the pay runs on through these dates.");
+        expect(leaveNotes("CA", "holiday", "SK").map(note => note.text ?? "").join(" ")).toContain("5.77% of their pay as vacation pay");
+        expect(leaveNotes("CA", "holiday", "BC").map(note => note.text ?? "").join(" ")).toContain("6% after five years.");
     });
 });

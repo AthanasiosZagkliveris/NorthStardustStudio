@@ -15,9 +15,9 @@ export const SW1_CHANGES = COMPETITOR_CHANGES;
 export const SW1_LABEL = "How could these changes affect you?";
 /** SW2 (Questions 21, sections 2.3 and 10; the owner's approval of 2026-11-20 22:08 UTC+2): each quadrant's suggestions from the Business System, ticked into its list. */
 export const SW2_LABEL = "Which of these fit you?";
-export const SW2_INFO = ["Read from your answers on the Business System and the Profiles; a tick adds the line to the list above.", "Your own lines stay; untick one to take it out."] as const;
+export const SW2_INFO = ["Read from your answers on the Business System and the Profiles. A tick adds the line to the list above.", "Your own lines stay. Untick one to take it out."] as const;
 export const SW1_INFO = [
-    "1 = Threat, 5 = Opportunity; 3 = little effect either way.",
+    "1 = Threat, 5 = Opportunity. 3 = little effect either way.",
     "How each change could help or hurt your business. The changes your Segments named start ticked.",
     "A change rated 4 or 5 is written into your Opportunities, one rated 1 or 2 into your Threats.",
     "Based on: the external scan behind PESTLE {aguilarScanning}."
@@ -47,7 +47,7 @@ export const SC_LABELS = {
 } as const;
 
 export const SC_INFO = {
-    sc1: ["Match what is inside your business with what is outside it, then choose where the effort goes.", "Your gaps are your SWOT's Weaknesses. Your SWOT suggests a start; change it freely.", "Based on: the TOWS matrix {towsMatrix}."],
+    sc1: ["Match what is inside your business with what is outside it, then choose where the effort goes.", "Your gaps are your SWOT's Weaknesses. Your SWOT suggests a start. Change it freely.", "Based on: the TOWS matrix {towsMatrix}."],
     sc2: ["The direction your sales grow in during this period: Ansoff's four directions, plus a first launch for a business yet to sell.", "Based on: Ansoff's growth directions {ansoffMatrix}."],
     sc3: ["The customers you focus on first in this period. Your other Segments stay in the plan, with less of your time."]
 } as const;

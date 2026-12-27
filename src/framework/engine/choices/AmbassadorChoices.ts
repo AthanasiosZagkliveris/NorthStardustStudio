@@ -95,7 +95,7 @@ export const BA_INFO = {
     ba2: ["Clothing speaks before a word is said.", "Colours, grooming and scent go in the text below."],
     ba3: ["Picture your Ambassador somewhere: the surroundings that carry your brand's feel, in your photos and your spaces."],
     ba4: ["How your Ambassador stands, moves and reacts.", "Your character choice starts both ratings."],
-    ba6: ["Your voice stays the same; your tone shifts with the moment. Rate the tone you use most.", "Your character choice starts all four ratings.", "Based on: Nielsen Norman Group, The four dimensions of tone of voice."],
+    ba6: ["Your voice stays the same. Your tone shifts with the moment. Rate the tone you use most.", "Your character choice starts all four ratings.", "Based on: Nielsen Norman Group, The four dimensions of tone of voice."],
     ba7: ["Choose the words your customers use themselves.", "Words to use and words to leave out go in the text below."],
     ba8: ["Chosen from what your customers want to feel, on their Profiles.", "Your Value Proposition shows how each Offering gives it."],
     ba9: ["The lasting impression: what people repeat about you to a friend."]

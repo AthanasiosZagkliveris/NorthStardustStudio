@@ -143,6 +143,7 @@ This section owns how a question is worded; Interface 9 owns what its "i" says. 
 | **Reuse an established wording** (the statistics offices') where there is one | QST-10 |
 | **Test the wording** with a few real users before it is built | QST-10, QST-15 |
 | **Affirmative, natural voice**: say what something is and does; the rule is owned by `standard.md`, section 3 | owner, 2026-11-09 |
+| **No semicolon and no em dash**: two sentences, or one joined by a comma or a word, as `standard.md`, section 3 says | owner, 2026-12-27 |
 
 | Avoid | Source |
 |---|---|

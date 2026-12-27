@@ -30,13 +30,34 @@ describe("workingWeek", () => {
         expect(workingHoursMost("GB", "", "2027-03-01", false)).toBeNull();
     });
 
-    it("names each country's own week and sick pay in the \"i\"", () => {
-        expect(texts(workingWeekInfo("GB", "", "2027-03-01", money)).join(" ")).toContain("Statutory Sick Pay: up to £123.25 a week");
-        expect(texts(workingWeekInfo("GB", "", "2027-03-01", money))[0]).toContain("the worker may opt out");
-        expect(texts(workingWeekInfo("IE", "", "2027-03-01", money)).join(" ")).toContain("48 hours a week, so the box takes no more");
-        expect(texts(workingWeekInfo("IE", "", "2027-03-01", money)).join(" ")).toContain("5 days a year");
-        expect(texts(workingWeekInfo("NZ", "", "2027-03-01", money)).join(" ")).toContain("After 6 months");
-        expect(texts(workingWeekInfo("US", "TX", "2027-03-01", money))).toEqual(["Federal law sets no limit on the hours a week; each hour past 40 is overtime."]);
+    it("names each country's own week and sick pay in the \"i\", each figure laid out by date with one value a row (Interface 9 s8.9)", () => {
+        const figures = (country: string, place = "") => workingWeekInfo(country, place, "2027-03-01", money).filter(point => typeof point === "object" && "figure" in point) as { title: string; figure: { periods: { heading: string; rows: { label: string; value: string }[] }[]; note?: string } }[];
+        const gb = figures("GB");
+        expect(gb.map(point => point.title)).toEqual(["Maximum weekly working hours", "Statutory Sick Pay"]);
+        expect(gb[0].figure.note).toBe("On average, normally over 17 weeks. The worker may opt out.");
+        expect(gb[1].figure.periods[0].rows).toEqual([{ label: "Up to", value: "£123.25 a week" }]);
+        expect(figures("IE")[0].figure.periods[0].rows).toEqual([{ label: "", value: "48 hours a week" }]);
+        expect(figures("IE")[0].figure.note).toContain("The box takes no more.");
+        expect(figures("IE")[1].figure.periods[0].rows).toEqual([{ label: "", value: "5 days a year" }]);
+        expect(figures("NZ")[1].figure.note).toContain("After 6 months");
+        expect(figures("CA", "NT")[0].figure.periods[0].rows).toEqual([{ label: "A week", value: "60 hours" }, { label: "A day", value: "10 hours" }]);
+        expect(texts(workingWeekInfo("GB", "", "2027-03-01", money))).toContain("Sick days are kept in the Log, so they are not planned or costed.");
+        expect(texts(workingWeekInfo("US", "TX", "2027-03-01", money))).toEqual(["Federal law sets no limit on the hours a week. Each hour past 40 is overtime.", "Federal law sets no paid sick leave. Some states and cities set their own."]);
         expect(texts(workingWeekInfo("CA", "ON", "2027-03-01", money))).toEqual(["Each province and territory sets its own hours of work."]);
+    });
+
+    it("names a state's or province's own paid sick leave, laid out by date with one value a row (the law by place proposal, Interface 9 s8.9)", () => {
+        const sick = (country: string, place: string) => (workingWeekInfo(country, place, "2027-03-01", money).filter(point => typeof point === "object" && "figure" in point) as { title: string; figure: { periods: { rows: { label: string; value: string }[] }[] } }[])
+            .find(point => /sick/i.test(point.title));
+        expect(sick("US", "CA")?.title).toBe("Paid sick leave (California)");
+        expect(sick("US", "CA")?.figure.periods[0].rows).toEqual([{ label: "Up to", value: "40 hours a year" }, { label: "Earned", value: "1 hour for each 30 hours worked" }]);
+        expect(sick("US", "WA")?.figure.periods[0].rows).toEqual([{ label: "", value: "No yearly limit" }, { label: "Earned", value: "1 hour for each 40 hours worked" }]);
+        expect(sick("CA", "BC")?.figure.periods[0].rows).toEqual([{ label: "", value: "5 days a year" }]);
+        expect(sick("CA", "QC")?.title).toBe("Paid sick days (Quebec)");
+        expect(sick("CA", "QC")?.figure.periods[0].rows).toEqual([{ label: "", value: "2 days a year" }]);
+        // (No point holds a semicolon or an em dash: owner, 2026-12-27.)
+        for (const place of ["CA", "NY", "WA", "NE", "AK"]) {
+            expect(JSON.stringify(workingWeekInfo("US", place, "2027-03-01", money))).not.toMatch(/[;—]/);
+        }
     });
 });

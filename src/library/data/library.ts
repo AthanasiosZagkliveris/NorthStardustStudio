@@ -206,11 +206,11 @@ export const library: Library = {
    "values": [
     {
      "name": "bullets only",
-     "description": "A narrow tab (37px wide) of bullets; each name shows as a tooltip on hover."
+     "description": "A narrow tab (37px wide) of bullets. Each name shows as a tooltip on hover."
     },
     {
      "name": "with names",
-     "description": "The names stand beside the bullets; the rail is as wide as its longest name (145 to 229px measured)."
+     "description": "The names stand beside the bullets. The rail is as wide as its longest name (145 to 229px measured)."
     }
    ]
   },
@@ -274,7 +274,7 @@ export const library: Library = {
    "values": [
     {
      "name": "as required",
-     "description": "Only digits can be typed, and no more digits than the field requires; the limit is set by the field. A decimal always shows exactly 2 digits (5.5 shows as 5.50, a whole number stays whole); a typed 39.258 turns into 39.26 when the cell is left; a value the app works out keeps its full precision underneath, so three equal owners show 33.33% each and make 100% (owner, 2026-12-08)."
+     "description": "Only digits can be typed, and no more digits than the field requires. The limit is set by the field. A decimal always shows exactly 2 digits (5.5 shows as 5.50, a whole number stays whole). A typed 39.258 turns into 39.26 when the cell is left. A value the app works out keeps its full precision underneath, so three equal owners show 33.33% each and make 100% (owner, 2026-12-08)."
     }
    ]
   },
@@ -330,11 +330,11 @@ export const library: Library = {
   {
    "code": "VAR019",
    "name": "width step",
-   "description": "How wide a cell is. The width is picked by what the cell holds, never by the page: a number cell by the characters its field allows (its digits, the decimal point and up to 2 decimals), a dropdown by its longest option, a date cell always the same. Steps of Design 2 s4, owned here (owner, 2026-12-08: one cell-size system for the whole app; research: GOV.UK, USWDS, Baymard, Microsoft Dynamics 365, Atlassian).",
+   "description": "How wide a cell is. The width is picked by what the cell holds, never by the page: a number cell by the characters its field allows (its digits, the decimal point and up to 2 decimals), a dropdown by its longest option, a date cell always the same. Steps of Design 2 s4, owned here (owner, 2026-12-08: one cell-size system for the whole app, research: GOV.UK, USWDS, Baymard, Microsoft Dynamics 365, Atlassian).",
    "values": [
     {
      "name": "square",
-     "description": "44px, a square: a whole number of up to 3 characters with its unit beside it, years or months (Useful life, Amortisation period, Target operating reserve). Design 7 TXT.SQR.001.005 (owner, 2026-10-15; percents moved to XS, owner, 2026-12-08).",
+     "description": "44px, a square: a whole number of up to 3 characters with its unit beside it, years or months (Useful life, Amortisation period, Target operating reserve). Design 7 TXT.SQR.001.005 (owner, 2026-10-15, percents moved to XS, owner, 2026-12-08).",
      "width": 44
     },
     {
@@ -373,7 +373,7 @@ export const library: Library = {
     },
     {
      "name": "column",
-     "description": "Fills its column: free text, a name, an address, a country; on a phone also every dropdown, from the control column to the name cell's right edge (Design 2 round 10)."
+     "description": "Fills its column: free text, a name, an address, a country. On a phone also every dropdown, from the control column to the name cell's right edge (Design 2 round 10)."
     }
    ]
   }
@@ -387,7 +387,7 @@ export const library: Library = {
     "Filled in by the person",
     "Text and numbers use the body text, 18px",
     "A cell is 44px high, with 6px corners and a 1px edge",
-    "Under the pointer the edge glows; on focus a blue ring; in use the glow and a wire in the contrast colour",
+    "Under the pointer the edge glows. On focus a blue ring. In use the glow and a wire in the contrast colour",
     "A hint (background text) stands behind an empty cell"
    ],
    "groups": [
@@ -437,7 +437,7 @@ export const library: Library = {
   {
    "code": "READ",
    "name": "Readers",
-   "description": "The texts that are only read, not filled in: one text component whose variants are presentations; the purpose is given in the field.",
+   "description": "The texts that are only read, not filled in: one text component whose variants are presentations. The purpose is given in the field.",
    "characteristics": [
     "Read, not filled in",
     "No cell edge: no border and no fill",
@@ -454,7 +454,7 @@ export const library: Library = {
      "description": "The text component: size, weight, capitals, italics and underline. A label, a title, a link, a help text and a message are texts used for a purpose, and are told apart by the field or card, not by the component.",
      "characteristics": [
       "Read, not filled in",
-      "The body text is 18px; the scale is 14, 18, 24, 28 and 36"
+      "The body text is 18px. The scale is 14, 18, 24, 28 and 36"
      ]
     }
    ]
@@ -493,7 +493,7 @@ export const library: Library = {
      "description": "What moves a person between pages, sections, views and cards: the Back, the arrows and the bullets of the page tags.",
      "characteristics": [
       "Shows where the person is and moves them on",
-      "The arrow grows under the pointer; the bullet changes colour or opacity, and the selected bullet is larger"
+      "The arrow grows under the pointer. The bullet changes colour or opacity, and the selected bullet is larger"
      ]
     },
     {
@@ -501,7 +501,7 @@ export const library: Library = {
      "name": "Fold controls",
      "description": "The triangles that fold and unfold a card, a list or a label.",
      "characteristics": [
-      "A triangle; outline at rest, filled under the pointer"
+      "A triangle. Outline at rest, filled under the pointer"
      ]
     }
    ]
@@ -562,7 +562,7 @@ export const library: Library = {
    "code": "BTN.001",
    "name": "box button",
    "category": "component",
-   "summary": "The box button: a square of 32px with a symbol in it, outlined with no fill at rest, which fills with its colour under the pointer. By default it is the x that removes a card or a field; its variants are the plus that adds and the shrink that shows the nested cards as tiles.",
+   "summary": "The box button: a square of 32px with a symbol in it, outlined with no fill at rest, which fills with its colour under the pointer. By default it is the x that removes a card or a field. Its variants are the plus that adds and the shrink that shows the nested cards as tiles.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -615,8 +615,8 @@ export const library: Library = {
     {
      "code": "BTN.XCL.001.003",
      "name": "In-cell x",
-     "description": "The x that stands inside a cell, at its right end (owner, 2026-11-14 12:29 and 12:33): no frame, no outline, no fill, only the X in the danger red. Under the pointer or the keyboard focus the X grows by a fifth and takes a soft red glow; the focus adds the focus ring; with reduced motion it does not grow and keeps the glow. Its target is 24px (WCAG 2.2 SC 2.5.8).",
-     "edits": "No box: the X alone, 24px; grows 20% with a soft glow under the pointer and the focus.",
+     "description": "The x that stands inside a cell, at its right end (owner, 2026-11-14 12:29 and 12:33): no frame, no outline, no fill, only the X in the danger red. Under the pointer or the keyboard focus the X grows by a fifth and takes a soft red glow. The focus adds the focus ring. With reduced motion it does not grow and keeps the glow. Its target is 24px (WCAG 2.2 SC 2.5.8).",
+     "edits": "No box: the X alone, 24px. Grows 20% with a soft glow under the pointer and the focus.",
      "values": {},
      "look": {
       "height": 24,
@@ -656,17 +656,17 @@ export const library: Library = {
     "places": 11
    },
    "lookNotes": [
-    "merged by the owner's decision (owner, 2026-10-15): x height 32, type 18, corners 6px, padding 0/0, border 2; found 20 times (8.4% of the default's 237); largest difference 18.0px",
-    "merged into the default: x height 32, type 0, corners 6px, padding 0/0, border 1; found 4 times (1.7% of the default's 237); largest difference 1.0px",
+    "merged by the owner's decision (owner, 2026-10-15): x height 32, type 18, corners 6px, padding 0/0, border 2. Found 20 times (8.4% of the default's 237). Largest difference 18.0px",
+    "merged into the default: x height 32, type 0, corners 6px, padding 0/0, border 1. Found 4 times (1.7% of the default's 237). Largest difference 1.0px",
     "plus: one size, by the owner's decision (owner, 2026-10-15): 32px, the size of the x and of the plus in cards (107 found). The plus on a master tile (36px, 55 found: Customer Engagement 13, Infrastructure Resources 9, Infrastructure 5, Brand 3, Foundation 3 in the five largest places) takes this size.",
-    "plus corners: the corners of the x, 6px, by the owner's decision (owner, 2026-10-15); the plus measured 8px (107 found).",
-    "shrink button (make it tiles): measured 32 by 32px, 8px corners, 2px border, with an icon; by the one rule of the box button (the owner's decision on the x and the plus, owner, 2026-10-15) its corners are 6px.",
-    "plus boxes measured 2026-10-16: 32px in cards and rows (107 found) and 36px on the tiles (55, and one of 39px), 8px corners and a 2px line today; the owner's decision is one size, 32px with 6px corners.",
-    "walk of the running app 2026-10-16: the plus box on a tile is 36px (about 2,000 found; 39.6px in a few); the plus of a nested head (strategy-box-add) and of a card row (plus-box-small) 32px (the owner's decision: one size, 32px); the x of a nested head 32px (strategy-box-remove) and the x of a list 32px (numbered-list-remove)."
+    "plus corners: the corners of the x, 6px, by the owner's decision (owner, 2026-10-15). The plus measured 8px (107 found).",
+    "shrink button (make it tiles): measured 32 by 32px, 8px corners, 2px border, with an icon. By the one rule of the box button (the owner's decision on the x and the plus, owner, 2026-10-15) its corners are 6px.",
+    "plus boxes measured 2026-10-16: 32px in cards and rows (107 found) and 36px on the tiles (55, and one of 39px), 8px corners and a 2px line today. The owner's decision is one size, 32px with 6px corners.",
+    "walk of the running app 2026-10-16: the plus box on a tile is 36px (about 2,000 found, 39.6px in a few). The plus of a nested head (strategy-box-add) and of a card row (plus-box-small) 32px (the owner's decision: one size, 32px). The x of a nested head 32px (strategy-box-remove) and the x of a list 32px (numbered-list-remove)."
    ],
    "group": "CTRL.ACT",
    "kind": "Button that removes",
-   "belongs": "The x of cards and fields; the plus of rows and tiles (Add {card} to {tile}, Add {status} to {card}, Add row, Add item, Add entry, Add another {column}); the shrink of nested cards"
+   "belongs": "The x of cards and fields. The plus of rows and tiles (Add {card} to {tile}, Add {status} to {card}, Add row, Add item, Add entry, Add another {column}). The shrink of nested cards"
   },
   {
    "code": "BTN.002",
@@ -701,10 +701,10 @@ export const library: Library = {
     "places": 9
    },
    "lookNotes": [
-    "merged by the owner's decision (owner, 2026-10-15): info height 22, type 18, corners 50%, padding 0/0, border 1; found 70 times (12.3% of the default's 567); largest difference 4.0px",
+    "merged by the owner's decision (owner, 2026-10-15): info height 22, type 18, corners 50%, padding 0/0, border 1. Found 70 times (12.3% of the default's 567). Largest difference 4.0px",
     "enlarged, by the owner's decision (owner, 2026-10-15): from 22px to 24px, the WCAG 2.5.8 minimum, so that it no longer needs the spacing exception (567 found at 22px).",
-    "walk of the running app 2026-10-16: the info button (info-note-button) is 22 by 22px today (816 found); the owner's decision is 24px.",
-    "one size on every screen, by the owner's decision (owner, 2026-12-13: \"make them smaller to fit the body text, but keep the reaction space as it is\", then \"If the other controls do not change size per device, then, just adjust the i, and use that one everywhere\"): the circle is 16px (--info-disc: the laptop's body text, as other apps draw their \"i\" beside their words; the radio's round), its letter 12px (--info-letter); the press area stays 24 by 24px (--size-mark, the ::after), 44px on a touch screen (--press-area). The 24 above is the press area."
+    "walk of the running app 2026-10-16: the info button (info-note-button) is 22 by 22px today (816 found). The owner's decision is 24px.",
+    "one size on every screen, by the owner's decision (owner, 2026-12-13: \"make them smaller to fit the body text, but keep the reaction space as it is\", then \"If the other controls do not change size per device, then, just adjust the i, and use that one everywhere\"): the circle is 16px (--info-disc: the laptop's body text, as other apps draw their \"i\" beside their words, the radio's round), its letter 12px (--info-letter). The press area stays 24 by 24px (--size-mark, the ::after), 44px on a touch screen (--press-area). The 24 above is the press area."
    ],
    "group": "CTRL.ACT",
    "kind": "Button, round: shows a note",
@@ -714,7 +714,7 @@ export const library: Library = {
    "code": "BTN.003",
    "name": "back button",
    "category": "component",
-   "summary": "The button that goes back: a word with an arrow or a triangle. By default it is the main Back of the footer of every page (an arrow, BACK in capitals, 18px, weight 500, 83 by 22px); its variant is the section Back of a dialog or a description.",
+   "summary": "The button that goes back: a word with an arrow or a triangle. By default it is the main Back of the footer of every page (an arrow, BACK in capitals, 18px, weight 500, 83 by 22px). Its variant is the section Back of a dialog or a description.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -752,8 +752,8 @@ export const library: Library = {
    ],
    "group": "CTRL.NAV",
    "lookNotes": [
-    "two backs (the owner, owner, 2026-10-15): the main Back of the footer, measured 83 by 22px, 18px, weight 500, capitals, tracking 0.1em; the Back of a dialog or a description, 25 by 76px, 18px, weight 400.",
-    "walk of the running app 2026-10-16: the Back of the carousel (carousel-rail-back) is 75.69 by 25px, the Back of a tile view (section-tile-back) 66.56 by 33px, both 18px, weight 400; the main Back 83 by 22px."
+    "two backs (the owner, owner, 2026-10-15): the main Back of the footer, measured 83 by 22px, 18px, weight 500, capitals, tracking 0.1em. The Back of a dialog or a description, 25 by 76px, 18px, weight 400.",
+    "walk of the running app 2026-10-16: the Back of the carousel (carousel-rail-back) is 75.69 by 25px, the Back of a tile view (section-tile-back) 66.56 by 33px, both 18px, weight 400. The main Back 83 by 22px."
    ],
    "kind": "Button, a word: goes back",
    "look": {
@@ -774,7 +774,7 @@ export const library: Library = {
    "code": "BTN.004",
    "name": "wide add button",
    "category": "component",
-   "summary": "A text button that adds a row, a card or an entry (+ ADD CHANNEL, + ADD OFFERING, + ADD REGISTRATION NUMBER, + ADD JOURNEY STAGE): 44px high, the words in capitals (18px, weight 500, spaced 0.1em), centred in the button; a 1px solid line in the colour family of the place, 6px corners, a ground of that family. It hugs its words and stands at the left of its column (196 to 310px wide today). Under the pointer the ground takes its hover tone and a 4px glow (18%) appears; on the focus only the glow (28%), no outline; disabled it is faint, with the card's line and the not-allowed cursor. Its variants: the add button across a whole column, and the small text buttons of the notes panel.",
+   "summary": "A text button that adds a row, a card or an entry (+ ADD CHANNEL, + ADD OFFERING, + ADD REGISTRATION NUMBER, + ADD JOURNEY STAGE): 44px high, the words in capitals (18px, weight 500, spaced 0.1em), centred in the button. A 1px solid line in the colour family of the place, 6px corners, a ground of that family. It hugs its words and stands at the left of its column (196 to 310px wide today). Under the pointer the ground takes its hover tone and a 4px glow (18%) appears. On the focus only the glow (28%), no outline. Disabled it is faint, with the card's line and the not-allowed cursor. Its variants: the add button across a whole column, and the small text buttons of the notes panel.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -786,7 +786,7 @@ export const library: Library = {
      "code": "BTN.ROW.004.001",
      "name": "Full-row add",
      "description": "The add button across a whole column (width 100%), the words centred: 668px in the list of the Legal Entity card, 1304px across a chapter (card-list-add and legal-entity-list-add).",
-     "edits": "Fills its column; the words are centred.",
+     "edits": "Fills its column. The words are centred.",
      "values": {},
      "look": {
       "height": 44,
@@ -843,11 +843,11 @@ export const library: Library = {
     "found": 12
    },
    "lookNotes": [
-    "found 15 times: Customer Engagement 7, Financial Foundation 3, Foundation 1, Identity (Founders and Registrations) 4; 39px high, type 18, padding 14/8, border 1. They are not a plus box; the one look measured.",
-    "height and plus: by the owner's decision (owner, 2026-10-15) the button looks like a cell, so it is 44px high like every cell (it measured 39px); the plus inside it has the size and the place of the plus box, 32px, at the left, like the plus box.",
-    "measured 2026-10-16: + Add Channel is 196.95 by 39px in the app today (the 44px height is the owner's decision, with the plus box at the left); text capitals, 18px, weight 500; centred label; the button is left aligned in its column (align-self start); the full-row versions are stretched to 100% with centred words (global.css .card-list-add, .legal-entity-list-add); the notes panel version is 14px with padding 4/10; line 1px solid, radius 6px.",
-    "measured 2026-10-16: 39px high today (the 44px is the owner's decision); widths 196.95, 199.94, 287.53, 310.02 (hugging), 668 (the Legal Entity list) and 1304 (a chapter); the notes panel's Add Date and Link a field are 14px with padding 4/10; also found: the option + Add at the end of a dropdown list (an option, not a button) and the plus boxes of the rows.",
-    "walk of the running app 2026-10-16: the text add buttons found are + Add Channel (196.95px, 29 pages and cards), + Add Segment (199.94px, Business: Foundation), + Add Funding Source (287.53px, Financial Foundation), and + Add founder, + Add registration number, + Add tax registration (668px, across the column, Identity: Organization); all 39px high, 18px, weight 500, capitals. Words found only in the source, not reached by the walk: + Add Offering, + Add Relationship Type, + Add resource, + Add Colour, + Add Typeface, + Add expense(s)."
+    "found 15 times: Customer Engagement 7, Financial Foundation 3, Foundation 1, Identity (Founders and Registrations) 4. 39px high, type 18, padding 14/8, border 1. They are not a plus box. The one look measured.",
+    "height and plus: by the owner's decision (owner, 2026-10-15) the button looks like a cell, so it is 44px high like every cell (it measured 39px). The plus inside it has the size and the place of the plus box, 32px, at the left, like the plus box.",
+    "measured 2026-10-16: + Add Channel is 196.95 by 39px in the app today (the 44px height is the owner's decision, with the plus box at the left). Text capitals, 18px, weight 500. Centred label. The button is left aligned in its column (align-self start). The full-row versions are stretched to 100% with centred words (global.css .card-list-add, .legal-entity-list-add). The notes panel version is 14px with padding 4/10. Line 1px solid, radius 6px.",
+    "measured 2026-10-16: 39px high today (the 44px is the owner's decision). Widths 196.95, 199.94, 287.53, 310.02 (hugging), 668 (the Legal Entity list) and 1304 (a chapter). The notes panel's Add Date and Link a field are 14px with padding 4/10. Also found: the option + Add at the end of a dropdown list (an option, not a button) and the plus boxes of the rows.",
+    "walk of the running app 2026-10-16: the text add buttons found are + Add Channel (196.95px, 29 pages and cards), + Add Segment (199.94px, Business: Foundation), + Add Funding Source (287.53px, Financial Foundation), and + Add founder, + Add registration number, + Add tax registration (668px, across the column, Identity: Organization). All 39px high, 18px, weight 500, capitals. Words found only in the source, not reached by the walk: + Add Offering, + Add Relationship Type, + Add resource, + Add Colour, + Add Typeface, + Add expense(s)."
    ],
    "group": "CTRL.ACT",
    "kind": "Button, wide with words: adds",
@@ -858,7 +858,7 @@ export const library: Library = {
    "name": "add card tile",
    "category": "component",
    "group": "CTRL.ACT",
-   "summary": "The button that ends every grid of tiles in an opened tile view: a square tile with a dashed 1px line (the theme's line colour), 8px corners, a plus (24px, weight 400) above the words ADD CARD (14px, weight 700, capitals, the bold tracking), centred both ways. Under the pointer and the focus the dashed line goes, the ground becomes 16% of the tile's colour and the plus and the words take the dark tint of the card's colour; nothing scales. Disabled it is 60% opaque with the not-allowed cursor. One component for every kind of card.",
+   "summary": "The button that ends every grid of tiles in an opened tile view: a square tile with a dashed 1px line (the theme's line colour), 8px corners, a plus (24px, weight 400) above the words ADD CARD (14px, weight 700, capitals, the bold tracking), centred both ways. Under the pointer and the focus the dashed line goes, the ground becomes 16% of the tile's colour and the plus and the words take the dark tint of the card's colour. Nothing scales. Disabled it is 60% opaque with the not-allowed cursor. One component for every kind of card.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -870,7 +870,7 @@ export const library: Library = {
     {
      "code": "BTN.PLS.005.001",
      "name": "Plus tile",
-     "description": "The add tile of the profile cards (Identity and Brand): 180px wide, at least 120px high, a dashed 1px line, 10px corners, only a plus in the size of a column title (28px, weight 400); hover: the ground and the line take the colour family's hover tone and the plus its ink.",
+     "description": "The add tile of the profile cards (Identity and Brand): 180px wide, at least 120px high, a dashed 1px line, 10px corners, only a plus in the size of a column title (28px, weight 400). Hover: the ground and the line take the colour family's hover tone and the plus its ink.",
      "edits": "Only a plus, wider and with 10px corners.",
      "values": {},
      "look": {
@@ -904,11 +904,11 @@ export const library: Library = {
    },
    "lookNotes": [
     "measured 107.5 by 107.5px, a dashed 1px edge, 8px corners, 14px bold words under the plus (the Add Card tile moved from the tiles to the buttons, owner, 2026-10-15).",
-    "line measured 2026-10-16 (card-tile.css): 1px dashed, in the theme's line colour; the plus is 24px (h3); the words 14px, weight 600, capitals; hover and focus: the line turns transparent, ground 16% of the tile colour, nothing scales.",
+    "line measured 2026-10-16 (card-tile.css): 1px dashed, in the theme's line colour. The plus is 24px (h3). The words 14px, weight 600, capitals. Hover and focus: the line turns transparent, ground 16% of the tile colour, nothing scales.",
     "second version found 2026-10-16: the add tile of the profile cards (profile-card-add-tile): 180px wide, 120px high at least, 1px dashed, 10px corners, a single plus of 28px."
    ],
    "kind": "Button, a tile: adds a card",
-   "belongs": "The end of the grid in an opened tile view (+ Add Card); the profile pages (the plus tile)"
+   "belongs": "The end of the grid in an opened tile view (+ Add Card). The profile pages (the plus tile)"
   },
   {
    "code": "BTN.006",
@@ -976,7 +976,7 @@ export const library: Library = {
      "code": "BTN.STR.006.008",
      "name": "Start Interview",
      "description": "The primary button of an introduction: the words Start Interview and an arrow, white on the primary colour, 268 by 52px.",
-     "edits": "Primary fill; larger than a tool button.",
+     "edits": "Primary fill. Larger than a tool button.",
      "values": {},
      "look": {
       "height": 52,
@@ -1005,7 +1005,7 @@ export const library: Library = {
     "found": 62
    },
    "lookNotes": [
-    "measured: 36px high, 100 to 135px wide (it follows its words), 14px type, 6px corners, 1px border (header tools; Reload 109 by 36px).",
+    "measured: 36px high, 100 to 135px wide (it follows its words), 14px type, 6px corners, 1px border (header tools, Reload 109 by 36px).",
     "found 62 header tool words on 11 pages, measured 2026-10-16."
    ],
    "kind": "Button, an icon with a word: a tool of the app",
@@ -1016,7 +1016,7 @@ export const library: Library = {
    "name": "link button",
    "category": "component",
    "group": "CTRL.ACT",
-   "summary": "A 24px symbol that stands beside a chosen dropdown option and opens the card that the option links to. It was the link symbol; it is a button (the owner, owner, 2026-10-16). Its look is not measured yet.",
+   "summary": "A 24px symbol that stands beside a chosen dropdown option and opens the card that the option links to. It was the link symbol. It is a button (the owner, owner, 2026-10-16). Its look is not measured yet.",
    "variables": [
     "VAR001",
     "VAR003",
@@ -1040,9 +1040,9 @@ export const library: Library = {
    "kind": "Button, a symbol: opens the linked card",
    "belongs": "Beside a dropdown choice in a card, between the dropdown and the plus box",
    "lookNotes": [
-    "24px, by the owner's decision (owner, 2026-10-16); found 72 times in the card tables (the link symbol rows); it stands between the dropdown and the plus box.",
-    "the symbol today is the emoji 🔗, which looks different on every platform; no proper icon exists in the app yet. To do: a 24px chain-link drawn in the text colour (an SVG), in place of the emoji; the calendar symbol 📅 of the date cell is an emoji in the same way.",
-    "decided 2026-10-17 (owner): the symbol is a drawn chain (an SVG, 24px), not an emoji, in the tone of the card it stands in (the + box's tone); under the pointer or the keyboard it is 20% larger about its centre, and the box it stands in does not change, so nothing moves."
+    "24px, by the owner's decision (owner, 2026-10-16). Found 72 times in the card tables (the link symbol rows). It stands between the dropdown and the plus box.",
+    "the symbol today is the emoji 🔗, which looks different on every platform. No proper icon exists in the app yet. To do: a 24px chain-link drawn in the text colour (an SVG), in place of the emoji. The calendar symbol 📅 of the date cell is an emoji in the same way.",
+    "decided 2026-10-17 (owner): the symbol is a drawn chain (an SVG, 24px), not an emoji, in the tone of the card it stands in (the + box's tone). Under the pointer or the keyboard it is 20% larger about its centre, and the box it stands in does not change, so nothing moves."
    ]
   },
   {
@@ -1072,9 +1072,9 @@ export const library: Library = {
     "found": 59
    },
    "kind": "Button, small text: toggles all the folds",
-   "belongs": "Business: the pages with folding cards (Expand all, Collapse all); the help toggle of the pages",
+   "belongs": "Business: the pages with folding cards (Expand all, Collapse all). The help toggle of the pages",
    "lookNotes": [
-    "found 59 times by the walk of the running app (fold-all-toggle, Expand all, 95.39 by 20px, 14px, weight 400); its reactions are not read yet.",
+    "found 59 times by the walk of the running app (fold-all-toggle, Expand all, 95.39 by 20px, 14px, weight 400). Its reactions are not read yet.",
     "corners corrected 2026-10-16: 4px, as the walk of the app measured them (the library had 0 by assumption)."
    ]
   },
@@ -1083,7 +1083,7 @@ export const library: Library = {
    "name": "text",
    "category": "component",
    "group": "READ.TXT",
-   "summary": "By default the body text (regular; 14px on a phone, 16 on a tablet or laptop, 18 on a monitor). Every text that is only read: a label, a title, a link, a help text, a message, a unit word. It is one component; its variants differ only in presentation: size (the six steps of Design 2 s4, \"Text sizes by screen group\", 2026-12-08: small, body, item, h3, h2, h1, each fixed per screen group; on a monitor 14, 18, 18, 24, 28, 34), weight, capitals, italics, underline, struck through. The purpose of a text (label, title, help text, message) and its reaction (a link, a toggle) are given in the field or card that uses it. Weights: regular 400 is the ordinary reading weight; medium 500 is a touch heavier (numbers, buttons); bold 700 is clearly heavy (headings, emphasis). Semibold 600 was merged into bold, to keep three steps that can be told apart. Each variant records where its style was seen.",
+   "summary": "By default the body text (regular, 14px on a phone, 16 on a tablet or laptop, 18 on a monitor). Every text that is only read: a label, a title, a link, a help text, a message, a unit word. It is one component. Its variants differ only in presentation: size (the six steps of Design 2 s4, \"Text sizes by screen group\", 2026-12-08: small, body, item, h3, h2, h1, each fixed per screen group, on a monitor 14, 18, 18, 24, 28, 34), weight, capitals, italics, underline, struck through. The purpose of a text (label, title, help text, message) and its reaction (a link, a toggle) are given in the field or card that uses it. Weights: regular 400 is the ordinary reading weight. Medium 500 is a touch heavier (numbers, buttons). Bold 700 is clearly heavy (headings, emphasis). Semibold 600 was merged into bold, to keep three steps that can be told apart. Each variant records where its style was seen.",
    "variables": [
     "VAR001",
     "VAR003",
@@ -1096,7 +1096,7 @@ export const library: Library = {
     "T01"
    ],
    "kind": "Text you read",
-   "belongs": "Used as: Labels of every field, introduction text, options of a dropdown, the hint inside an empty cell, shown values, generated help text, unit words (the Global Settings page: %, USD, months). Seen on: Identity, Brand, Business, Strategy; classes td 73; span 55; section-tile-list-line 35; intro-sentence 18; 101 of its texts can be pressed.",
+   "belongs": "Used as: Labels of every field, introduction text, options of a dropdown, the hint inside an empty cell, shown values, generated help text, unit words (the Global Settings page: %, USD, months). Seen on: Identity, Brand, Business, Strategy. Classes td 73, span 55, section-tile-list-line 35, intro-sentence 18. 101 of its texts can be pressed.",
    "look": {
     "height": null,
     "fontSize": 18,
@@ -1109,9 +1109,9 @@ export const library: Library = {
     "found": 227
    },
    "lookNotes": [
-    "simplified (the owner, owner, 2026-10-16): the label, title, link, help text and message are no longer components; one text with 21 presentations covers all 619 texts measured on the four systems. The old purposes stay in each variant's note, so that it is known in which field, card or tile a style was used.",
-    "optimised (the owner, owner, 2026-10-16): 18 presentations; three weights (400, 500, 700; 600 merged into 700); the styles seen only in the Financial sections are left out because they will change (the data excludes the financial classes); a style was added for a completed responsibility; two rare styles (18px capitals, 14px bold) are merged into their neighbours.",
-    "walk of the running app 2026-10-16: the unit word px stands after the number cells of Brand: Typography & Text Hierarchy (brand-hierarchy-unit, 18px, weight 400, 15 found); the dropdown values of currencies and periods (USD, Per unit) are body text; the channel table's resource buttons are 14px, weight 600 (the library: 700) and are pressed."
+    "simplified (the owner, owner, 2026-10-16): the label, title, link, help text and message are no longer components. One text with 21 presentations covers all 619 texts measured on the four systems. The old purposes stay in each variant's note, so that it is known in which field, card or tile a style was used.",
+    "optimised (the owner, owner, 2026-10-16): 18 presentations. Three weights (400, 500, 700, 600 merged into 700). The styles seen only in the Financial sections are left out because they will change (the data excludes the financial classes). A style was added for a completed responsibility. Two rare styles (18px capitals, 14px bold) are merged into their neighbours.",
+    "walk of the running app 2026-10-16: the unit word px stands after the number cells of Brand: Typography & Text Hierarchy (brand-hierarchy-unit, 18px, weight 400, 15 found). The dropdown values of currencies and periods (USD, Per unit) are body text. The channel table's resource buttons are 14px, weight 600 (the library: 700) and are pressed."
    ],
    "variants": [
     {
@@ -1134,7 +1134,7 @@ export const library: Library = {
       "found": 15
      },
      "kind": "Text you read",
-     "belongs": "Used as: List numbers, the names in a page tag, the help toggle. Seen on: Identity, Business; classes list-number 7; bullet-rail-label-text 7; interview-help-toggle.interview-instructions-toggle 1; 54 of its texts can be pressed."
+     "belongs": "Used as: List numbers, the names in a page tag, the help toggle. Seen on: Identity, Business. Classes list-number 7, bullet-rail-label-text 7, interview-help-toggle.interview-instructions-toggle 1. 54 of its texts can be pressed."
     },
     {
      "code": "TXS.BBD.001.002",
@@ -1156,7 +1156,7 @@ export const library: Library = {
       "found": 130
      },
      "kind": "Text you read",
-     "belongs": "Used as: Table heads, headings of a group of fields, the title of a generated tile or card (a link to its input), strong words, info notes. Seen on: Identity, Brand, Business, Strategy; classes th 53; strong 22; info-note-glue 19; span 17; 2 of its texts can be pressed."
+     "belongs": "Used as: Table heads, headings of a group of fields, the title of a generated tile or card (a link to its input), strong words, info notes. Seen on: Identity, Brand, Business, Strategy. Classes th 53, strong 22, info-note-glue 19, span 17. 2 of its texts can be pressed."
     },
     {
      "code": "TXS.BUL.001.003",
@@ -1178,7 +1178,7 @@ export const library: Library = {
       "found": 11
      },
      "kind": "Text you read, underlined",
-     "belongs": "Used as: Page links of an introduction, engagement links. Seen on: Identity, Brand, Business, Strategy; classes intro-page-link 9; business-engagement-link 2; 12 of its texts can be pressed."
+     "belongs": "Used as: Page links of an introduction, engagement links. Seen on: Identity, Brand, Business, Strategy. Classes intro-page-link 9, business-engagement-link 2. 12 of its texts can be pressed."
     },
     {
      "code": "TXS.BUC.001.004",
@@ -1200,12 +1200,12 @@ export const library: Library = {
       "found": 15
      },
      "kind": "Text you read, underlined, capitals",
-     "belongs": "Used as: Underlined subtitles of an introduction, the title of a rail. Seen on: Identity, Brand, Business, Strategy; classes intro-fact-label 8; intro-fact-label.intro-covers-label 4; bullet-rail-title 3."
+     "belongs": "Used as: Underlined subtitles of an introduction, the title of a rail. Seen on: Identity, Brand, Business, Strategy. Classes intro-fact-label 8, intro-fact-label.intro-covers-label 4, bullet-rail-title 3."
     },
     {
      "code": "TXS.BBC.001.005",
      "name": "Body bold capitals",
-     "description": "The title of a master tile: bold capitals; a long title wraps. (Semibold 600 is merged into bold.)",
+     "description": "The title of a master tile: bold capitals. A long title wraps. (Semibold 600 is merged into bold.)",
      "edits": "Bold, capitals.",
      "values": {
       "VAR012": "prefilled"
@@ -1222,7 +1222,7 @@ export const library: Library = {
       "found": 18
      },
      "kind": "Text you read, capitals",
-     "belongs": "Used as: Master tile titles. Seen on: Identity, Brand, Strategy; classes section-tile-title 17; section-tile-title.section-tile-title-broken 1; 34 of its texts can be pressed."
+     "belongs": "Used as: Master tile titles. Seen on: Identity, Brand, Strategy. Classes section-tile-title 17, section-tile-title.section-tile-title-broken 1. 34 of its texts can be pressed."
     },
     {
      "code": "TXS.BMC.001.006",
@@ -1244,12 +1244,12 @@ export const library: Library = {
       "found": 14
      },
      "kind": "Text you read, capitals",
-     "belongs": "Used as: Back, Start Interview, the words of the add buttons, the rail labels. Seen on: Identity, Brand, Business, Strategy; classes back-link 8; primary-button.start-arrow-button 4; bullet-rail-label 2; 23 of its texts can be pressed."
+     "belongs": "Used as: Back, Start Interview, the words of the add buttons, the rail labels. Seen on: Identity, Brand, Business, Strategy. Classes back-link 8, primary-button.start-arrow-button 4, bullet-rail-label 2. 23 of its texts can be pressed."
     },
     {
      "code": "TXS.BDN.001.007",
      "name": "Body done",
-     "description": "A completed responsibility: the text is muted and struck through; a tag in the Completed fold's grey says so in words, because the strike-through alone reads as cancelled (the tag is not a text style).",
+     "description": "A completed responsibility: the text is muted and struck through. A tag in the Completed fold's grey says so in words, because the strike-through alone reads as cancelled (the tag is not a text style).",
      "edits": "Regular, muted, struck through.",
      "values": {
       "VAR012": "prefilled"
@@ -1288,7 +1288,7 @@ export const library: Library = {
       "found": 13
      },
      "kind": "Text you read",
-     "belongs": "Used as: Summary lines, bulleted lists of a tile, the save status, notes, the verification message (danger colour, under the cell, after a missed fill). Seen on: Identity, Brand, Business, Strategy; classes save-status-text 8; business-card-summary 3; brand-specimens-note 1; fold-all-toggle 1; 4 of its texts can be pressed."
+     "belongs": "Used as: Summary lines, bulleted lists of a tile, the save status, notes, the verification message (danger colour, under the cell, after a missed fill). Seen on: Identity, Brand, Business, Strategy. Classes save-status-text 8, business-card-summary 3, brand-specimens-note 1, fold-all-toggle 1. 4 of its texts can be pressed."
     },
     {
      "code": "TXS.SCP.001.009",
@@ -1332,7 +1332,7 @@ export const library: Library = {
       "found": 20
      },
      "kind": "Text you read, italic",
-     "belongs": "Used as: The i of the info button. Seen on: Business; classes info-note-button 20; 56 of its texts can be pressed."
+     "belongs": "Used as: The i of the info button. Seen on: Business. Classes info-note-button 20. 56 of its texts can be pressed."
     },
     {
      "code": "TXS.HTB.001.011",
@@ -1354,7 +1354,7 @@ export const library: Library = {
       "found": 1
      },
      "kind": "Text you read",
-     "belongs": "Used as: Dialog titles, box names above a floating card. Seen on: Business; classes strong 1."
+     "belongs": "Used as: Dialog titles, box names above a floating card. Seen on: Business. Classes strong 1."
     },
     {
      "code": "TXS.HTC.001.012",
@@ -1376,7 +1376,7 @@ export const library: Library = {
       "found": 12
      },
      "kind": "Text you read, capitals",
-     "belongs": "Used as: The organisation name in the header, answer column labels. Seen on: Identity, Brand, Business, Strategy; classes app-header-organization-name 8; answer-column-label-number 2; answer-column-label-text 2."
+     "belongs": "Used as: The organisation name in the header, answer column labels. Seen on: Identity, Brand, Business, Strategy. Classes app-header-organization-name 8, answer-column-label-number 2, answer-column-label-text 2."
     },
     {
      "code": "TXS.HTI.001.013",
@@ -1398,13 +1398,13 @@ export const library: Library = {
       "found": 4
      },
      "kind": "Text you read, italic",
-     "belongs": "Used as: The guiding question of an introduction. Seen on: Identity, Brand, Business, Strategy; classes intro-guiding-question 4."
+     "belongs": "Used as: The guiding question of an introduction. Seen on: Identity, Brand, Business, Strategy. Classes intro-guiding-question 4."
     },
     {
      "code": "TXS.HDC.001.014",
      "name": "Heading 2 bold capitals",
      "description": "A chapter or column title and the subhead of a card. (Semibold 600 is merged into bold.)",
-     "edits": "Bold, capitals, 28px; a long title moves horizontally.",
+     "edits": "Bold, capitals, 28px. A long title moves horizontally.",
      "values": {
       "VAR012": "prefilled"
      },
@@ -1420,7 +1420,7 @@ export const library: Library = {
       "found": 5
      },
      "kind": "Text you read, capitals",
-     "belongs": "Used as: Chapter titles, column titles, field group subheads. Seen on: Identity, Brand, Strategy; classes field-group-title.business-foundation-subhead 5."
+     "belongs": "Used as: Chapter titles, column titles, field group subheads. Seen on: Identity, Brand, Strategy. Classes field-group-title.business-foundation-subhead 5."
     },
     {
      "code": "TXS.HOB.001.015",
@@ -1442,7 +1442,7 @@ export const library: Library = {
       "found": 8
      },
      "kind": "Text you read",
-     "belongs": "Used as: The system title (after the system icon). Seen on: Identity, Brand, Business, Strategy; classes h1 8."
+     "belongs": "Used as: The system title (after the system icon). Seen on: Identity, Brand, Business, Strategy. Classes h1 8."
     },
     {
      "code": "TXS.HOC.001.016",
@@ -1464,7 +1464,7 @@ export const library: Library = {
       "found": 4
      },
      "kind": "Text you read, capitals",
-     "belongs": "Used as: The page title. Seen on: Identity, Brand, Business, Strategy; classes interview-header-page-title.interview-header-page-title-capitals 4."
+     "belongs": "Used as: The page title. Seen on: Identity, Brand, Business, Strategy. Classes interview-header-page-title.interview-header-page-title-capitals 4."
     },
     {
      "code": "TXS.HOR.001.017",
@@ -1486,7 +1486,7 @@ export const library: Library = {
       "found": 2
      },
      "kind": "Text you read",
-     "belongs": "Used as: The page title. Seen on: Identity, Business; classes interview-header-page-title 2."
+     "belongs": "Used as: The page title. Seen on: Identity, Business. Classes interview-header-page-title 2."
     },
     {
      "code": "TXS.SBD.001.018",
@@ -1495,7 +1495,7 @@ export const library: Library = {
       "VAR012": "generated"
      },
      "description": "A small bold text that opens something: the names of the linked resources in a channel's table (Squarespace Core, Calendly Standard) and their numbers (#12). Weight 600 today, 700 in the library.",
-     "edits": "Bold, 14px; pressed.",
+     "edits": "Bold, 14px. Pressed.",
      "look": {
       "height": null,
       "fontSize": 14,
@@ -1508,7 +1508,7 @@ export const library: Library = {
       "found": 290
      },
      "kind": "Text you read, pressed",
-     "belongs": "Used as: the linked resources of a channel (channel-resource-open, channel-resource-action). Seen on: Business, Customer Engagement; 290 found by the walk."
+     "belongs": "Used as: the linked resources of a channel (channel-resource-open, channel-resource-action). Seen on: Business, Customer Engagement. 290 found by the walk."
     }
    ],
    "requires": []
@@ -1517,7 +1517,7 @@ export const library: Library = {
    "code": "DRP.001",
    "name": "dropdown",
    "category": "component",
-   "summary": "A cell that opens a list to choose one value from. 44px high, 6px corners, a border, an inset edge. The default is a list of choices; the one variant is the searchable dropdown, whose list has a search box (Currency). Any option may have a reaction (Other opens a text box under the cell); that belongs to the option, not to a variant.",
+   "summary": "A cell that opens a list to choose one value from. 44px high, 6px corners, a border, an inset edge. The default is a list of choices. The one variant is the searchable dropdown, whose list has a search box (Currency). Any option may have a reaction (Other opens a text box under the cell). That belongs to the option, not to a variant.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -1534,7 +1534,7 @@ export const library: Library = {
      "description": "The same dropdown with a search box at the top of its list, for a long list: the person types and the list narrows (Currency).",
      "edits": "The list has a search box.",
      "values": {},
-     "kind": "Cell you choose in; the list has a search box"
+     "kind": "Cell you choose in. The list has a search box"
     }
    ],
    "requires": [],
@@ -1557,11 +1557,11 @@ export const library: Library = {
     "places": 8
    },
    "lookNotes": [
-    "merged by the owner's decision (owner, 2026-10-15): dropdown height 45, type 18, corners 6px, padding 6/8, border 1; found 43 times (8.7% of the default's 493); largest difference 2.0px",
+    "merged by the owner's decision (owner, 2026-10-15): dropdown height 45, type 18, corners 6px, padding 6/8, border 1. Found 43 times (8.7% of the default's 493). Largest difference 2.0px",
     "cell height, by the owner's decision (owner, 2026-10-15): every cell is 44px high (it measured 45).",
-    "options source (the owner asked how dropdowns are divided, owner, 2026-10-15): prefilled (Status, Frequency, Currency, Unit, Plan, Cost option, Category, Type), dependent (Group), generated (Performer, Activity, Resource, Responsibility, Linked registration); With Other adds free entry to a list. The list of every dropdown cell is in tools/catalogue/exports/dropdowns.csv.",
-    "Other is a reaction of an option, not a variant (the owner, owner, 2026-10-16); the generated list (Registrations, Expenses) is the variant.",
-    "default and searchable only (the owner, owner, 2026-10-16); other forms (a generated list, With Other) are not variants for now, the names can be added later.",
+    "options source (the owner asked how dropdowns are divided, owner, 2026-10-15): prefilled (Status, Frequency, Currency, Unit, Plan, Cost option, Category, Type), dependent (Group), generated (Performer, Activity, Resource, Responsibility, Linked registration). With Other adds free entry to a list. The list of every dropdown cell is in tools/catalogue/exports/dropdowns.csv.",
+    "Other is a reaction of an option, not a variant (the owner, owner, 2026-10-16). The generated list (Registrations, Expenses) is the variant.",
+    "default and searchable only (the owner, owner, 2026-10-16). Other forms (a generated list, With Other) are not variants for now, the names can be added later.",
     "an option may be + Add at the end of a list (the activities): choosing it makes an ordinary activity, chooses it and asks its name (a reaction of the option, scanned 2026-10-16)."
    ],
    "group": "HOLD.CEL",
@@ -1572,7 +1572,7 @@ export const library: Library = {
    "code": "TIK.001",
    "name": "tick box",
    "category": "component",
-   "summary": "A square box with a tick, 24px. Only the box is the component; the words beside it are a label, and the box with its label is a field.",
+   "summary": "A square box with a tick, 24px. Only the box is the component. The words beside it are a label, and the box with its label is a field.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -1598,13 +1598,13 @@ export const library: Library = {
     "places": 8
    },
    "lookNotes": [
-    "merged into the default: tick box height 18, type 16, corners 0px, padding 0/0, border 0; found 5 times (0.7% of the default's 721); largest difference 2.0px",
+    "merged into the default: tick box height 18, type 16, corners 0px, padding 0/0, border 0. Found 5 times (0.7% of the default's 721). Largest difference 2.0px",
     "enlarged, by the owner's decision (owner, 2026-10-15): from 18px to 24px, the WCAG 2.5.8 minimum, so that it no longer needs the spacing exception (721 found at 18px).",
     "the box with its words is a field, not a component (the owner, owner, 2026-10-16): the words are a label.",
-    "decided 2026-10-16 (owner): the tick box is 24px with rounded corners of 4px, drawn by the app (not the browser's box); the check is white on the fill.",
+    "decided 2026-10-16 (owner): the tick box is 24px with rounded corners of 4px, drawn by the app (not the browser's box). The check is white on the fill.",
     "line corrected 2026-10-16: the drawn tick box has a 2px line in the text colour (the fill when ticked).",
-    "decided 2026-10-16 (owner): the tick box has a text input's look: no visible stroke (a 1px transparent line), the recessed inset, the soft glow under the pointer and the ring when active; ticked it is filled with the app's blue with a white check in its exact centre; no bold on hover.",
-    "decided 2026-10-17 (owner): ticked, the box is flat (the fill and the check, no inner light or shade); under the pointer it takes a field's soft glow, with no wire drawn on it."
+    "decided 2026-10-16 (owner): the tick box has a text input's look: no visible stroke (a 1px transparent line), the recessed inset, the soft glow under the pointer and the ring when active. Ticked it is filled with the app's blue with a white check in its exact centre. No bold on hover.",
+    "decided 2026-10-17 (owner): ticked, the box is flat (the fill and the check, no inner light or shade). Under the pointer it takes a field's soft glow, with no wire drawn on it."
    ],
    "group": "HOLD.TIK",
    "kind": "Tick box: yes or no",
@@ -1631,7 +1631,7 @@ export const library: Library = {
      "code": "TXT.ARE.001.001",
      "name": "Free text",
      "description": "A description text: the cell gets bigger as you type or press Enter (Description, Offerings, Market).",
-     "edits": "Starts at two lines (Design 2 s4, \"Text boxes\"), then grows with the words; Enter adds a line inside it.",
+     "edits": "Starts at two lines (Design 2 s4, \"Text boxes\"), then grows with the words. Enter adds a line inside it.",
      "values": {
       "VAR017": "text",
       "VAR014": "grows down"
@@ -1655,7 +1655,7 @@ export const library: Library = {
      "code": "TXT.NAM.001.002",
      "name": "Name cell",
      "description": "The name of a card, on top of the card. The order number is generated automatically and stands inside the cell.",
-     "edits": "At the top of a card; the order number is automatic and inside the cell; it wraps and grows.",
+     "edits": "At the top of a card. The order number is automatic and inside the cell. It wraps and grows.",
      "values": {
       "VAR017": "text",
       "VAR014": "grows down"
@@ -1677,8 +1677,8 @@ export const library: Library = {
     {
      "code": "TXT.WHL.001.003",
      "name": "Whole number",
-     "description": "Whole numbers only; no more digits than the field requires.",
-     "edits": "Numbers only; the digit limit is set by the field.",
+     "description": "Whole numbers only. No more digits than the field requires.",
+     "edits": "Numbers only. The digit limit is set by the field.",
      "values": {
       "VAR017": "numbers only",
       "VAR015": "as required",
@@ -1689,7 +1689,7 @@ export const library: Library = {
     {
      "code": "TXT.DEC.001.004",
      "name": "Decimal",
-     "description": "A number with decimals; no more digits than the field requires.",
+     "description": "A number with decimals. No more digits than the field requires.",
      "edits": "Numbers and the decimal point.",
      "values": {
       "VAR017": "numbers only",
@@ -1701,8 +1701,8 @@ export const library: Library = {
     {
      "code": "TXT.SQR.001.005",
      "name": "Square number",
-     "description": "A whole number in a square box, 44 by 44px, with its unit beside it: years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only; the digit limit is set by the field. Percents keep their decimals and take the XS step (owner, 2026-12-08).",
-     "edits": "A square box; the unit (years, months) stands beside it.",
+     "description": "A whole number in a square box, 44 by 44px, with its unit beside it: years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only. The digit limit is set by the field. Percents keep their decimals and take the XS step (owner, 2026-12-08).",
+     "edits": "A square box. The unit (years, months) stands beside it.",
      "values": {
       "VAR017": "numbers only",
       "VAR015": "as required",
@@ -1743,17 +1743,17 @@ export const library: Library = {
    },
    "lookNotes": [
     "text box with square corners and no border (the name of Brand Images 1 to 3, 3 found): by the owner's decision (owner, 2026-10-15) the Brand Images follow the new layout, that is, the standard text box.",
-    "moved to the name cell, by the owner's decision (owner, 2026-10-15): the text box with padding 38 (the theme name in Strategy, Strategic Period, Financial Stability; 1 found) is a name cell. It is counted in the standard name cell.",
+    "moved to the name cell, by the owner's decision (owner, 2026-10-15): the text box with padding 38 (the theme name in Strategy, Strategic Period, Financial Stability, 1 found) is a name cell. It is counted in the standard name cell.",
     "free text with square corners and no border (the note of Brand Images 1 to 3, 3 found): by the owner's decision (owner, 2026-10-15) the Brand Images follow the new layout, that is, the standard free text.",
-    "app error, by the owner's decision (owner, 2026-10-15): the name cell with padding 12 (the name with suggestions in Customer Engagement, Other, Referral partners; 2 found) is an error of the app and has to take the standard name cell look (padding 38, the number inside). It is counted in the standard name cell.",
-    "the holders (owner, 2026-10-15): text and number holders all use the body text (18px); their variants depend on their function. A text that is only read is not a holder.",
-    "a holder is one asset with variants (owner, 2026-10-15): its size can change and it takes features (only numbers, the amount of digits, growing down, growing under conditions); the number box is therefore a set of variants of the holder. Measured defaults of the number box: 44px high, 6px corners, padding 10/8 (166 found in 11 places); the percent, years and months boxes are squares of 44 by 44px.",
-    "percent boxes: by the owner's decision (owner, 2026-10-15) they are squares, 45 by 45px, padding 4/8 (the 12 percent boxes of Meetup and event costs measured 44 by 45; the 5 size boxes of Typography and Text Hierarchy measured 45 by 45; 2 people boxes 44 by 45; 1 count box 48 by 45).",
+    "app error, by the owner's decision (owner, 2026-10-15): the name cell with padding 12 (the name with suggestions in Customer Engagement, Other, Referral partners, 2 found) is an error of the app and has to take the standard name cell look (padding 38, the number inside). It is counted in the standard name cell.",
+    "the holders (owner, 2026-10-15): text and number holders all use the body text (18px). Their variants depend on their function. A text that is only read is not a holder.",
+    "a holder is one asset with variants (owner, 2026-10-15): its size can change and it takes features (only numbers, the amount of digits, growing down, growing under conditions). The number box is therefore a set of variants of the holder. Measured defaults of the number box: 44px high, 6px corners, padding 10/8 (166 found in 11 places). The percent, years and months boxes are squares of 44 by 44px.",
+    "percent boxes: by the owner's decision (owner, 2026-10-15) they are squares, 45 by 45px, padding 4/8 (the 12 percent boxes of Meetup and event costs measured 44 by 45, the 5 size boxes of Typography and Text Hierarchy measured 45 by 45, 2 people boxes 44 by 45, 1 count box 48 by 45).",
     "cell height, by the owner's decision (owner, 2026-10-15): every cell is 44px high (it measured 45). The percent box is a square of 44 by 44px.",
     "years boxes: by the owner's decision (owner, 2026-10-15) they are squares, 44 by 44px, like the percent boxes (8 found: Useful life and Amortisation period).",
     "months box: by the owner's decision (owner, 2026-10-15) months boxes are squares, 44 by 44px, like the percent and years boxes (Target operating reserve in Business, Financial Foundation: the catalogue has no scan of that field, so 1 is the one named by the owner).",
     "digits: by the owner's description (owner, 2026-10-15) a number cell accepts only numbers, and no more digits than the field requires.",
-    "the percent, years and months boxes are one variant, the square number (the owner, owner, 2026-10-15): 44 by 44px; the unit is beside it.",
+    "the percent, years and months boxes are one variant, the square number (the owner, owner, 2026-10-15): 44 by 44px. The unit is beside it.",
     "the default is the text box, which exists in the app with specific characteristics (the owner, owner, 2026-10-16): 44px high, 6px corners, 1 line, fixed space.",
     "widths (owner, 2026-12-08): every cell takes its width step (VAR019) from what it holds, never from its page: square 44 for years and months, XS 80 for percents with their decimals and short figures, code 128, S 220 for money, date 160, dropdowns S/M/L or hug, text its column. Decimals show 2 digits. Percents leave the square box: a decimal does not fit 44px. Findings and research: the Claude doc Cell sizes across TILES, 2026-12-08."
    ],
@@ -1765,7 +1765,7 @@ export const library: Library = {
    "code": "LST.001",
    "name": "list",
    "category": "component",
-   "summary": "A text that needs a list is ONE cell that holds numbered rows divided by thin lines, the numbers inside the cell (Values, Principles, SWOT points, Initiatives, Responsibilities). It grows as rows are added; Enter opens the next row; the rows can be moved and removed.",
+   "summary": "A text that needs a list is ONE cell that holds numbered rows divided by thin lines, the numbers inside the cell (Values, Principles, SWOT points, Initiatives, Responsibilities). It grows as rows are added. Enter opens the next row. The rows can be moved and removed.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -1791,7 +1791,7 @@ export const library: Library = {
     "places": 5
    },
    "lookNotes": [
-    "measured (the owner's description, owner, 2026-10-15): the list is one cell, 6px corners and a 1px border; each row is at least 43 to 44px high, divided from the next by a thin line, with its number inside the cell at the left and the text wrapping; the row's own box has 8px corners and no border (inside the cell). The earlier reading, a single line with its number outside the cell, was wrong."
+    "measured (the owner's description, owner, 2026-10-15): the list is one cell, 6px corners and a 1px border. Each row is at least 43 to 44px high, divided from the next by a thin line, with its number inside the cell at the left and the text wrapping. The row's own box has 8px corners and no border (inside the cell). The earlier reading, a single line with its number outside the cell, was wrong."
    ],
    "group": "HOLD.CEL",
    "kind": "Text cell with numbered rows: grows down, the numbers inside",
@@ -1801,7 +1801,7 @@ export const library: Library = {
    "code": "DIV.001",
    "name": "divider",
    "category": "component",
-   "summary": "A thin line that divides two groups. By default it is the horizontal line (the page rule, 2px high, and the rule between two groups of rows in a card, 1px, with 12px of space either side); its variant is the vertical line between two columns.",
+   "summary": "A thin line that divides two groups. By default it is the horizontal line (the page rule, 2px high, and the rule between two groups of rows in a card, 1px, with 12px of space either side). Its variant is the vertical line between two columns.",
    "variables": [
     "VAR003"
    ],
@@ -1830,8 +1830,8 @@ export const library: Library = {
    ],
    "requires": [],
    "lookNotes": [
-    "horizontal: the page rule measured 2px (interview-divider); the card rule is 1px (the card rules); the vertical line (answer-columns-divider) was not measured.",
-    "measured 2026-10-15: the page rule is 2px high and 1400px wide (.interview-divider); the vertical line (1px) exists only in the handbook card, not in the four systems."
+    "horizontal: the page rule measured 2px (interview-divider). The card rule is 1px (the card rules). The vertical line (answer-columns-divider) was not measured.",
+    "measured 2026-10-15: the page rule is 2px high and 1400px wide (.interview-divider). The vertical line (1px) exists only in the handbook card, not in the four systems."
    ],
    "group": "MARK.DIV",
    "kind": "Line that divides",
@@ -1852,7 +1852,7 @@ export const library: Library = {
    "code": "DAT.001",
    "name": "date cell",
    "category": "component",
-   "summary": "A date cell: one long cell that holds the date, with the calendar symbol inside the cell at its right (a button 32px high, like the box buttons), not in a separate square. The cell works as a dropdown: the calendar symbol takes the place of the arrow and the calendar list opens under the cell, where the person chooses. By default it asks for a day, a month and a year; its variant asks only for a month and a year.",
+   "summary": "A date cell: one long cell that holds the date, with the calendar symbol inside the cell at its right (a button 32px high, like the box buttons), not in a separate square. The cell works as a dropdown: the calendar symbol takes the place of the arrow and the calendar list opens under the cell, where the person chooses. By default it asks for a day, a month and a year. Its variant asks only for a month and a year.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -1867,7 +1867,7 @@ export const library: Library = {
      "code": "DAT.MON.001.001",
      "name": "Month and year",
      "description": "Only a month and a year are asked, in a calendar of months with a Month and Year switch (the Strategic Period, the Financial Plan).",
-     "edits": "The calendar offers months; the day is not asked.",
+     "edits": "The calendar offers months. The day is not asked.",
      "values": {
       "VAR010": "month"
      },
@@ -1897,11 +1897,11 @@ export const library: Library = {
    },
    "lookNotes": [
     "cell height, by the owner's decision (owner, 2026-10-15): every cell is 44px high (it measured 44). Already 44px.",
-    "dates in the Strategic Period, the Objective cards of a Theme and the Revenue card (Begins): by the owner's decision (owner, 2026-10-15) they are this date cell with a calendar and the choice of a day or only a month; they are month pickers with their own look today (bold, wide-spaced type that cuts the year off: 'September 202').",
-    "decided by the owner, owner, 2026-10-16: the long cell and the square calendar symbol are unified (the symbol inside the cell, 32px high); one default for days, months and years, and one for months and years only; the cell works as a dropdown. The day popup today is the browser's own calendar and the symbol is the emoji 📅; both are to be replaced by the app's own.",
-    "done 2026-10-16: the calendar button is inside the cell, 32px high with a drawn calendar symbol (an SVG in the text colour, not an emoji); the month-and-year form (the Strategic Period, the Financial Plan) is the same cell with the same symbol inside; the browser's native date input is no longer used.",
-    "decided 2026-10-16 (owner): the day cell and the month-and-year cell are one component in two forms: the same cell, width, calendar button (24px symbol on a 32px button), calendar card, arrows, keys and closing; only the grid differs (days, or the months of a year).",
-    "decided 2026-10-16 (owner): the date cell and the month cell take a text input's look (no stroke, recessed inset, glow, ring, no bold on hover); the calendar button follows the \"+\" box (BTN.ADD.001.001): the ground of the card, a 2px stroke and the symbol in the darker tone, filled on hover; the cell shows its months as Jan Feb Mar Apr May June July Aug Sept Oct Nov Dec; the calendar closes on a click anywhere outside it."
+    "dates in the Strategic Period, the Objective cards of a Theme and the Revenue card (Begins): by the owner's decision (owner, 2026-10-15) they are this date cell with a calendar and the choice of a day or only a month. They are month pickers with their own look today (bold, wide-spaced type that cuts the year off: 'September 202').",
+    "decided by the owner, owner, 2026-10-16: the long cell and the square calendar symbol are unified (the symbol inside the cell, 32px high). One default for days, months and years, and one for months and years only. The cell works as a dropdown. The day popup today is the browser's own calendar and the symbol is the emoji 📅. Both are to be replaced by the app's own.",
+    "done 2026-10-16: the calendar button is inside the cell, 32px high with a drawn calendar symbol (an SVG in the text colour, not an emoji). The month-and-year form (the Strategic Period, the Financial Plan) is the same cell with the same symbol inside. The browser's native date input is no longer used.",
+    "decided 2026-10-16 (owner): the day cell and the month-and-year cell are one component in two forms: the same cell, width, calendar button (24px symbol on a 32px button), calendar card, arrows, keys and closing. Only the grid differs (days, or the months of a year).",
+    "decided 2026-10-16 (owner): the date cell and the month cell take a text input's look (no stroke, recessed inset, glow, ring, no bold on hover). The calendar button follows the \"+\" box (BTN.ADD.001.001): the ground of the card, a 2px stroke and the symbol in the darker tone, filled on hover. The cell shows its months as Jan Feb Mar Apr May June July Aug Sept Oct Nov Dec. The calendar closes on a click anywhere outside it."
    ],
    "group": "HOLD.DAT",
    "kind": "Date cell: a day",
@@ -1911,7 +1911,7 @@ export const library: Library = {
    "code": "DAT.002",
    "name": "calendar list",
    "category": "component",
-   "summary": "The list a date cell opens, like the list of a dropdown: the person chooses the day (a calendar of days, with Clear and Today) or the month (a calendar of months with a Month and Year switch). It opens under the cell and has rounded corners, 6px like the cells. Today the day list is the browser's own calendar, so its text size and corners are the browser's and cannot be measured or styled; only the month list is the app's own.",
+   "summary": "The list a date cell opens, like the list of a dropdown: the person chooses the day (a calendar of days, with Clear and Today) or the month (a calendar of months with a Month and Year switch). It opens under the cell and has rounded corners, 6px like the cells. Today the day list is the browser's own calendar, so its text size and corners are the browser's and cannot be measured or styled. Only the month list is the app's own.",
    "variables": [
     "VAR001",
     "VAR003",
@@ -1954,11 +1954,11 @@ export const library: Library = {
     "found": 0
    },
    "lookNotes": [
-    "rounded corners: by the owner's decision (owner, 2026-10-15) the popup window has rounded corners of 6px, like the cells. The day popup is the browser's own picker today (square corners, and it cannot be styled), so the app needs its own day calendar to give it rounded corners; the month popup has rounded corners already.",
-    "measured 2026-10-16: the day popup is the browser's own calendar (a date input), so its text size and corners are the browser's and cannot be measured or styled; only the month popup of the Strategy pages is the app's own.",
-    "done 2026-10-16: the day calendar is the app's own (the list under the date cell: month and year with previous and next arrows, the days from Monday, Today and Clear, 6px corners, a day after the latest or before the earliest allowed is dimmed and cannot be chosen); it closes on a choice, on Escape and on a click elsewhere, as a dropdown's list does.",
-    "decided 2026-10-16 (owner): the month calendar is the day calendar's card (head with the double and single arrows and the title, the grid in the same width, a foot), the grid being the twelve months of the year in four columns; its foot offers This month.",
-    "decided 2026-10-16 (owner): the calendar card stands on the ground of the card it opens from (the + box's ground), its buttons share one 2px frame so hovering or choosing never changes their size, numbers and letters at the body size; months: Jan Feb Mar Apr May June July Aug Sept Oct Nov Dec."
+    "rounded corners: by the owner's decision (owner, 2026-10-15) the popup window has rounded corners of 6px, like the cells. The day popup is the browser's own picker today (square corners, and it cannot be styled), so the app needs its own day calendar to give it rounded corners. The month popup has rounded corners already.",
+    "measured 2026-10-16: the day popup is the browser's own calendar (a date input), so its text size and corners are the browser's and cannot be measured or styled. Only the month popup of the Strategy pages is the app's own.",
+    "done 2026-10-16: the day calendar is the app's own (the list under the date cell: month and year with previous and next arrows, the days from Monday, Today and Clear, 6px corners, a day after the latest or before the earliest allowed is dimmed and cannot be chosen). It closes on a choice, on Escape and on a click elsewhere, as a dropdown's list does.",
+    "decided 2026-10-16 (owner): the month calendar is the day calendar's card (head with the double and single arrows and the title, the grid in the same width, a foot), the grid being the twelve months of the year in four columns. Its foot offers This month.",
+    "decided 2026-10-16 (owner): the calendar card stands on the ground of the card it opens from (the + box's ground), its buttons share one 2px frame so hovering or choosing never changes their size, numbers and letters at the body size. Months: Jan Feb Mar Apr May June July Aug Sept Oct Nov Dec."
    ],
    "group": "HOLD.DAT",
    "kind": "List of a date cell: where the day or the month is chosen",
@@ -1969,7 +1969,7 @@ export const library: Library = {
    "name": "colour picker",
    "category": "component",
    "group": "HOLD.PIC",
-   "summary": "A square swatch that opens the colour picker of the browser, 44 by 44px, dashed while empty. The hex cell beside it is a holder (a text box that takes #000000); the swatch, the hex cell and their label make the Colour field.",
+   "summary": "A square swatch that opens the colour picker of the browser, 44 by 44px, dashed while empty. The hex cell beside it is a holder (a text box that takes #000000). The swatch, the hex cell and their label make the Colour field.",
    "variables": [
     "VAR001",
     "VAR003",
@@ -1998,12 +1998,12 @@ export const library: Library = {
     "places": 1
    },
    "lookNotes": [
-    "measured 44 by 45px, 8px corners, a dashed 1px edge while empty; by the owner's rules (every cell 44px, the corners of the cells) it is 44 by 44px with 6px corners.",
+    "measured 44 by 45px, 8px corners, a dashed 1px edge while empty. By the owner's rules (every cell 44px, the corners of the cells) it is 44 by 44px with 6px corners.",
     "the swatch with its hex holder and label is a field, not a component (the owner, owner, 2026-10-16).",
     "decided 2026-10-16 (owner): the cell is a square (44px) with rounded corners, and the colour in it is a square with rounded corners (one step smaller).",
-    "decided 2026-10-16 (owner): the colour is a 32px square with rounded corners INSIDE the hex cell at its right end, 6px from the top, bottom and right (as the date cell's calendar button); an x beside the cell, in the card's x column, clears the colour.",
+    "decided 2026-10-16 (owner): the colour is a 32px square with rounded corners INSIDE the hex cell at its right end, 6px from the top, bottom and right (as the date cell's calendar button). An x beside the cell, in the card's x column, clears the colour.",
     "size corrected 2026-10-16: the colour is a 32 by 32px box inside the 44px hex cell (the 44px square cell it was is now the hex cell).",
-    "decided 2026-10-17 (owner): the colour picker opens a card of the app's own (a square of shades, the hue bar and the R, G and B numbers) on the ground of the card, with the calendar card's corners and closing; the box has no frame.",
+    "decided 2026-10-17 (owner): the colour picker opens a card of the app's own (a square of shades, the hue bar and the R, G and B numbers) on the ground of the card, with the calendar card's corners and closing. The box has no frame.",
     "corrected 2026-10-17: the colour box has no frame (the owner took the wire off) and no text."
    ],
    "kind": "Colour chooser: a swatch",
@@ -2025,8 +2025,8 @@ export const library: Library = {
     {
      "code": "IMG.LOG.001.001",
      "name": "Logo",
-     "description": "The logo of the brand: a wide picture in a slot as wide as the card (668px by 216px); the picture is 650px wide and keeps its own proportions (about 122px high).",
-     "edits": "A wide slot; the x at its corner.",
+     "description": "The logo of the brand: a wide picture in a slot as wide as the card (668px by 216px). The picture is 650px wide and keeps its own proportions (about 122px high).",
+     "edits": "A wide slot. The x at its corner.",
      "values": {},
      "look": {
       "corners": "0px",
@@ -2047,7 +2047,7 @@ export const library: Library = {
      "code": "IMG.ICO.001.002",
      "name": "Icon",
      "description": "The icon of the brand: a square picture, about 249px by 249px, in a slot 300px high with the description cell beside it.",
-     "edits": "A square picture; the description beside it.",
+     "edits": "A square picture. The description beside it.",
      "values": {},
      "look": {
       "corners": "0px",
@@ -2084,8 +2084,8 @@ export const library: Library = {
     "found": 3
    },
    "lookNotes": [
-    "measured 448 by 252px in a card of 492px; the layout of the Brand Images card will change (the owner, owner, 2026-10-15).",
-    "three sizes measured 2026-10-16 (Lumen & Loom, 1920px): the logo slot 668 by 216px (picture 650 by 122px), the icon 249 by 249px in a slot 668 by 300px, the brand image 448 by 252px (Quillfield). They differ because the cards differ; the sizes are not yet one rule.",
+    "measured 448 by 252px in a card of 492px. The layout of the Brand Images card will change (the owner, owner, 2026-10-15).",
+    "three sizes measured 2026-10-16 (Lumen & Loom, 1920px): the logo slot 668 by 216px (picture 650 by 122px), the icon 249 by 249px in a slot 668 by 300px, the brand image 448 by 252px (Quillfield). They differ because the cards differ. The sizes are not yet one rule.",
     "the default is the brand image (448 by 252px), the one image holder measured in a card's own list of images (the owner, owner, 2026-10-16)."
    ],
    "kind": "Image holder: a picture",
@@ -2095,7 +2095,7 @@ export const library: Library = {
    "code": "ARW.001",
    "name": "arrow",
    "category": "component",
-   "summary": "A triangle button that moves to the next or the previous one, 24px wide and 44px high; it grows 1.2 times on hover. By default it is the page arrow at the sides of a page; its variant is the carousel arrow of a dialog or a card.",
+   "summary": "A triangle button that moves to the next or the previous one, 24px wide and 44px high. It grows 1.2 times on hover. By default it is the page arrow at the sides of a page. Its variant is the carousel arrow of a dialog or a card.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -2140,7 +2140,7 @@ export const library: Library = {
      "code": "ARW.LAB.002.001",
      "name": "Label arrow",
      "description": "A frameless arrow beside a label that opens a list under it.",
-     "edits": "No frame; 24px; sits 6px from the label.",
+     "edits": "No frame. 24px. Sits 6px from the label.",
      "values": {},
      "look": {
       "height": 24,
@@ -2203,10 +2203,10 @@ export const library: Library = {
     "places": 3
    },
    "lookNotes": [
-    "merged by the owner's decision (owner, 2026-10-15): fold arrow height 36, type 18, corners 6px, padding 0/0, border 1; found 10 times (90.9% of the default's 11); largest difference 18.0px",
-    "label arrow and title arrow are variants (the owner's decision, owner, 2026-10-15): the same component, function and style; the size follows the text beside it (24px beside a field label, 28px beside a title).",
-    "found by the scan 2026-10-16: 21 fold arrows of 36px, on the Business pages (Customer Engagement 11, Financial Foundation 5, Sustainability 5); and 10 label arrows of 24 to 28px. They are the triangles that fold a card or a list (the toggles measured in Arial, not in the app's font).",
-    "corrected 2026-10-16: the default is the 36px fold arrow of a card (319 found by the walk of the app, strategy-box-toggle, 36 by 36px, 6px corners, a 1px line); the label arrow and the title arrow are its variants, as decided on 2026-10-15. The default merge had made the label arrow the main asset."
+    "merged by the owner's decision (owner, 2026-10-15): fold arrow height 36, type 18, corners 6px, padding 0/0, border 1. Found 10 times (90.9% of the default's 11). Largest difference 18.0px",
+    "label arrow and title arrow are variants (the owner's decision, owner, 2026-10-15): the same component, function and style. The size follows the text beside it (24px beside a field label, 28px beside a title).",
+    "found by the scan 2026-10-16: 21 fold arrows of 36px, on the Business pages (Customer Engagement 11, Financial Foundation 5, Sustainability 5), and 10 label arrows of 24 to 28px. They are the triangles that fold a card or a list (the toggles measured in Arial, not in the app's font).",
+    "corrected 2026-10-16: the default is the 36px fold arrow of a card (319 found by the walk of the app, strategy-box-toggle, 36 by 36px, 6px corners, a 1px line). The label arrow and the title arrow are its variants, as decided on 2026-10-15. The default merge had made the label arrow the main asset."
    ],
    "group": "CTRL.FLD",
    "kind": "Fold control: a triangle that folds and unfolds",
@@ -2216,7 +2216,7 @@ export const library: Library = {
    "code": "BUL.001",
    "name": "bullet",
    "category": "component",
-   "summary": "The one dot of every page tag. Rest: 12px, the card's tint, no ring. Hover and focus: 15.6px (1.3 times), the fill turns darker, a 3px ring of the tint appears, the label is underlined and, in the compact tag, its name shows as a tooltip. Selected: 17.4px (1.45 times), the fill stays the tint, a 4px light bloom surrounds it (25px in all, the largest mark of the tag) and the label is bold. Hovering the selected bullet only underlines its label. All changes run in 0.2 seconds. Contrast (WCAG 1.4.11, 3:1): the plain dot, used for the Introduction and for every bullet of a card stack, has only 1.7:1 in light, 1.85:1 in dark and 1.7:1 in sepia against the rail, so it fails; the status dot has 5.2, 4.9 and 4.9:1, the hovered dot 7.3, 6.6 and 6.6:1 and the selected dot 5.2, 4.9 and 4.9:1. The rule: every bullet takes at least the status ink at rest.",
+   "summary": "The one dot of every page tag. Rest: 12px, the card's tint, no ring. Hover and focus: 15.6px (1.3 times), the fill turns darker, a 3px ring of the tint appears, the label is underlined and, in the compact tag, its name shows as a tooltip. Selected: 17.4px (1.45 times), the fill stays the tint, a 4px light bloom surrounds it (25px in all, the largest mark of the tag) and the label is bold. Hovering the selected bullet only underlines its label. All changes run in 0.2 seconds. Contrast (WCAG 1.4.11, 3:1): the plain dot, used for the Introduction and for every bullet of a card stack, has only 1.7:1 in light, 1.85:1 in dark and 1.7:1 in sepia against the rail, so it fails. The status dot has 5.2, 4.9 and 4.9:1, the hovered dot 7.3, 6.6 and 6.6:1 and the selected dot 5.2, 4.9 and 4.9:1. The rule: every bullet takes at least the status ink at rest.",
    "variables": [
     "VAR001",
     "VAR002",
@@ -2235,9 +2235,9 @@ export const library: Library = {
    "lookNotes": [
     "the one bullet of every page tag (the owner, owner, 2026-10-15): there is one type of bullet.",
     "the bullets are navigation controls (the owner, owner, 2026-10-15): they move between pages, sections, views and cards, like the page and carousel arrows.",
-    "states measured 2026-10-16 on the Business page tag: rest 12px; hover and focus 15.6px (scale 1.3) with a 3px ring of 40% opacity; selected 17.4px (scale 1.45) with a 4px bloom of 28% opacity. The owner says the selection is much bigger and that this size should be the hovering: waiting for the answer, not applied.",
-    "reactions read 2026-10-16 in the app (Business page tag, 1920px): rest 12px, fill rgb(139, 85, 108); hover 15.6px, fill rgb(101, 70, 89), ring 3px; selected 17.4px, fill rgb(139, 85, 108), bloom 4px; transitions 0.2s for size, colour and ring. In the pictures the selected bullet reads as much larger than the hovered one (25px against 22px with its ring).",
-    "contrast measured 2026-10-16 against the rail's own ground (Business page tag, light, dark and sepia): plain 1.70, 1.85, 1.67; status 5.17, 4.87, 4.94; hover 7.28, 6.55, 6.61; selected 5.17, 4.87, 4.94. The plain dot (--rail-dot, the ice blue) fails 3:1: the owner asks that no bullet has a contrast problem, so the rest ink of every bullet becomes the status ink; to be applied in the app."
+    "states measured 2026-10-16 on the Business page tag: rest 12px. Hover and focus 15.6px (scale 1.3) with a 3px ring of 40% opacity. Selected 17.4px (scale 1.45) with a 4px bloom of 28% opacity. The owner says the selection is much bigger and that this size should be the hovering: waiting for the answer, not applied.",
+    "reactions read 2026-10-16 in the app (Business page tag, 1920px): rest 12px, fill rgb(139, 85, 108). Hover 15.6px, fill rgb(101, 70, 89), ring 3px. Selected 17.4px, fill rgb(139, 85, 108), bloom 4px. Transitions 0.2s for size, colour and ring. In the pictures the selected bullet reads as much larger than the hovered one (25px against 22px with its ring).",
+    "contrast measured 2026-10-16 against the rail's own ground (Business page tag, light, dark and sepia): plain 1.70, 1.85, 1.67. Status 5.17, 4.87, 4.94. Hover 7.28, 6.55, 6.61. Selected 5.17, 4.87, 4.94. The plain dot (--rail-dot, the ice blue) fails 3:1: the owner asks that no bullet has a contrast problem, so the rest ink of every bullet becomes the status ink. To be applied in the app."
    ],
    "group": "CTRL.NAV",
    "kind": "Navigation control: a dot that shows and moves to a page",
@@ -2304,7 +2304,7 @@ export const library: Library = {
    "kind": "Symbol on a tile, pressed: opens the linked card",
    "belongs": "The card tiles of Business: Infrastructure (activities and resources) and Customer Engagement",
    "lookNotes": [
-    "found 63 times by the walk of the running app 2026-10-16 (card-tile-symbol: 33 activity, 30 resource), 12 by 12px, round; its reactions are not read yet."
+    "found 63 times by the walk of the running app 2026-10-16 (card-tile-symbol: 33 activity, 30 resource), 12 by 12px, round. Its reactions are not read yet."
    ]
   },
   {
@@ -2393,7 +2393,7 @@ export const library: Library = {
      "code": "FRM.CHP.001.001",
      "name": "Chapter",
      "description": "The frame of a chapter: its title, its fold arrow and its master tiles.",
-     "edits": "The surface of a chapter; 1px edge.",
+     "edits": "The surface of a chapter. 1px edge.",
      "values": {},
      "look": {
       "height": null,
@@ -2426,7 +2426,7 @@ export const library: Library = {
     {
      "code": "FRM.MTL.001.002",
      "name": "Master tile",
-     "description": "The surface of a master tile: no edge, an inset shadow, 8px corners; 328px wide at 1920px.",
+     "description": "The surface of a master tile: no edge, an inset shadow, 8px corners. 328px wide at 1920px.",
      "edits": "A tile of a chapter.",
      "values": {},
      "look": {
@@ -2484,7 +2484,7 @@ export const library: Library = {
      "code": "FRM.NSC.001.005",
      "name": "Nested card",
      "description": "The surface of a card inside another card (Goal, Objective, Metric): it takes the width of the chapter and follows the card rules.",
-     "edits": "A card inside a card; 1px edge.",
+     "edits": "A card inside a card. 1px edge.",
      "values": {},
      "look": {
       "height": null,
@@ -2516,13 +2516,13 @@ export const library: Library = {
       "scale": "symbol, no text",
       "found": 0
      },
-     "belongs": "The side of a page or a card; a single card (a Resource card) has no tag of its own"
+     "belongs": "The side of a page or a card. A single card (a Resource card) has no tag of its own"
     },
     {
      "code": "FRM.TIL.001.007",
      "name": "Tile",
      "description": "The regular tile: a rounded, coloured surface that carries a title and what it holds. The master tile and the nested tile are its variants by where they stand.",
-     "edits": "The regular tile surface; 8px corners.",
+     "edits": "The regular tile surface. 8px corners.",
      "values": {},
      "look": {
       "height": null,
@@ -2541,7 +2541,7 @@ export const library: Library = {
      "code": "FRM.CRD.001.008",
      "name": "Card",
      "description": "The regular card: a rounded, coloured surface that carries fields and tools. The floating card and the nested card are its variants by where they stand.",
-     "edits": "The regular card surface; 8px corners.",
+     "edits": "The regular card surface. 8px corners.",
      "values": {},
      "look": {
       "height": null,
@@ -2560,7 +2560,7 @@ export const library: Library = {
      "code": "FRM.SEC.001.009",
      "name": "Section band",
      "description": "Opens a Section of a card or dialog (Description, Motivations).",
-     "edits": "The card's ink itself, white words; 48px; its double line its own top edge, none under the layer's title. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "edits": "The card's ink itself, white words. 48px. Its double line its own top edge, none under the layer's title. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
      "values": {},
      "look": {
       "height": 48,
@@ -2579,7 +2579,7 @@ export const library: Library = {
     {
      "code": "FRM.TTL.001.010",
      "name": "Title band",
-     "description": "The top of a tile, card, floating card, dialog or panel, side to side down to the end of its title row; a box's title with its 4px bar.",
+     "description": "The top of a tile, card, floating card, dialog or panel, side to side down to the end of its title row. A box's title with its 4px bar.",
      "edits": "24% of the card's ink. Nothing else takes 24%. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
      "values": {},
      "look": {
@@ -2619,7 +2619,7 @@ export const library: Library = {
     {
      "code": "FRM.FLB.001.012",
      "name": "Field band",
-     "description": "One question or field, side to side; the bands alternate with the card's ground question by question, the first under any title band on the ground; the Notes the next step of the run.",
+     "description": "One question or field, side to side. The bands alternate with the card's ground question by question, the first under any title band on the ground. The Notes the next step of the run.",
      "edits": "12% of the card's ink, or the card's ground. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
      "values": {},
      "look": {
@@ -2659,7 +2659,7 @@ export const library: Library = {
     {
      "code": "FRM.GRD.001.014",
      "name": "Card ground",
-     "description": "The card's own surface: the card's hue on paper. A nested card takes the other of its hue's two tints; a table's column-head row the ground's hover tint; the card's end its last band's colour.",
+     "description": "The card's own surface: the card's hue on paper. A nested card takes the other of its hue's two tints. A table's column-head row the ground's hover tint. The card's end its last band's colour.",
      "edits": "0% of the ink: the ground. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
      "values": {},
      "look": {
@@ -2679,8 +2679,8 @@ export const library: Library = {
     {
      "code": "FRM.GRP.001.015",
      "name": "Question group line",
-     "description": "The parts of one question (In person / Online; Ongoing / One purchase) on the question's one ground, each group after the first under the bands' 1px line, side to side.",
-     "edits": "A 1px line in the bands' divider tone; no tint of its own. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "description": "The parts of one question (In person / Online, Ongoing / One purchase) on the question's one ground, each group after the first under the bands' 1px line, side to side.",
+     "edits": "A 1px line in the bands' divider tone. No tint of its own. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
      "values": {},
      "look": {
       "height": null,
@@ -2706,10 +2706,10 @@ export const library: Library = {
    ],
    "group": "FRAME.SUR",
    "lookNotes": [
-    "one frame (the owner, owner, 2026-10-15): chapter, tile (master, nested), card (floating, nested) and tag are its variants; corners 8px (measured on the chapter, the tiles and the cards; the tag was not measured).",
+    "one frame (the owner, owner, 2026-10-15): chapter, tile (master, nested), card (floating, nested) and tag are its variants. Corners 8px (measured on the chapter, the tiles and the cards, the tag was not measured).",
     "the frame also has a regular tile and a regular card, and the tag is the page tag (the owner, owner, 2026-10-15).",
-    "the master tile and the nested tile have 12px of padding, by the owner's decision (owner, 2026-10-16); measured 13px on every side.",
-    "the tag hugs its content (the owner, owner, 2026-10-16): measured 37px wide with bullets only (Business pages, 230px high for 5 pages), 360px for the longest name box; a card stack's tag is 12px wide and 16px per card."
+    "the master tile and the nested tile have 12px of padding, by the owner's decision (owner, 2026-10-16). Measured 13px on every side.",
+    "the tag hugs its content (the owner, owner, 2026-10-16): measured 37px wide with bullets only (Business pages, 230px high for 5 pages), 360px for the longest name box. A card stack's tag is 12px wide and 16px per card."
    ],
    "kind": "Surface that carries information and tools"
   },
@@ -3846,7 +3846,7 @@ export const library: Library = {
    "code": "FLD.043",
    "name": "Team",
    "category": "field",
-   "summary": "The Team field (an activity's; once Performer): a label and dropdown, its choices headed Founders, Staff, Partners, Suppliers.",
+   "summary": "The Team field (an activity's, once Performer): a label and dropdown, its choices headed Founders, Staff, Partners, Suppliers.",
    "variables": [
     "VAR005",
     "VAR006",
@@ -4152,7 +4152,7 @@ export const library: Library = {
    "code": "FLD.054",
    "name": "Linked Offerings",
    "category": "field",
-   "summary": "The Offerings field of a card (its label says Offerings): a label and tick list (+ number); with several Offerings on a cost paid once or each period, \"How is it shared?\" (by hours, by revenue, in equal parts, or My own split in %).",
+   "summary": "The Offerings field of a card (its label says Offerings): a label and tick list (+ number). With several Offerings on a cost paid once or each period, \"How is it shared?\" (by hours, by revenue, in equal parts, or My own split in %).",
    "variables": [
     "VAR005",
     "VAR006",
@@ -8758,7 +8758,7 @@ export const library: Library = {
    "code": "FLD.106",
    "name": "page tag",
    "category": "field",
-   "summary": "The page tag: the bullets that move between the pages, the sections of a page, the views or cards of a dialog or a floating card, or the Objectives of a nested card, with their names, the arrow and the Back button. It shows bullets only or the names too (the variable rail display); its height follows the number of items and the elements it holds, and its width the length of the names.",
+   "summary": "The page tag: the bullets that move between the pages, the sections of a page, the views or cards of a dialog or a floating card, or the Objectives of a nested card, with their names, the arrow and the Back button. It shows bullets only or the names too (the variable rail display). Its height follows the number of items and the elements it holds, and its width the length of the names.",
    "variables": [
     "VAR001",
     "VAR003",
@@ -8770,21 +8770,21 @@ export const library: Library = {
     {
      "code": "FLD.PAG.106.001",
      "name": "Pages rail",
-     "description": "The rail at the left of the page: one bullet per page of the system. Bullets only: 37px wide (94px high for two pages, 128px for three, 230px for six); with names: 209 to 229px wide, 133px high for two pages.",
+     "description": "The rail at the left of the page: one bullet per page of the system. Bullets only: 37px wide (94px high for two pages, 128px for three, 230px for six). With names: 209 to 229px wide, 133px high for two pages.",
      "edits": "At the left of the page, with the page arrows.",
      "values": {}
     },
     {
      "code": "FLD.SEC.106.002",
      "name": "Sections rail",
-     "description": "The rail at the right of the page: one bullet per section of the page (Customer Channel, Customer Relationship). Bullets only: 37px wide (94px high for two sections, 162px for four); with names: 190px wide, 133px high for two. A page with no sections has only the Next arrow there, 25 by 44px.",
+     "description": "The rail at the right of the page: one bullet per section of the page (Customer Channel, Customer Relationship). Bullets only: 37px wide (94px high for two sections, 162px for four). With names: 190px wide, 133px high for two. A page with no sections has only the Next arrow there, 25 by 44px.",
      "edits": "At the right of the page.",
      "values": {}
     },
     {
      "code": "FLD.CAR.106.003",
      "name": "Card rail",
-     "description": "The rail beside a dialog or a floating card: one bullet per view or card in it. Bullets only: a 37px tab (76px high for two items, 110 for three, 144 for four, 178 for five, 351 for eight); with names: 145 to 217px wide (131px high for two items, 174 for three, 217 for four, 502 for nine, 668 for thirteen).",
+     "description": "The rail beside a dialog or a floating card: one bullet per view or card in it. Bullets only: a 37px tab (76px high for two items, 110 for three, 144 for four, 178 for five, 351 for eight). With names: 145 to 217px wide (131px high for two items, 174 for three, 217 for four, 502 for nine, 668 for thirteen).",
      "edits": "Beside a dialog or a floating card.",
      "values": {}
     },
@@ -8792,13 +8792,13 @@ export const library: Library = {
      "code": "FLD.NST.106.004",
      "name": "Nested card rail",
      "description": "The rail of a nested card (Goal, Objective, Metric): 88 by 88px, two arrows and the bullets, without a tab.",
-     "edits": "Inside a nested card; two arrows and the bullets.",
+     "edits": "Inside a nested card. Two arrows and the bullets.",
      "values": {}
     },
     {
      "code": "FLD.PHN.106.005",
      "name": "Phone rail",
-     "description": "The rail of every page and every layer on a phone (owner, 2026-12-08): two arrows and two bullets or more, on one line. Upright it is the footer's band, 48px, the arrows 16px in from the screen's sides; held sideways it stands upright at the right, the previous arrow at the top, the next at the foot, 16px in from the screen's edge. The arrows keep their place whatever the number of bullets; the bullets spread evenly between them, at least 12px apart and at least 24px from an arrow.",
+     "description": "The rail of every page and every layer on a phone (owner, 2026-12-08): two arrows and two bullets or more, on one line. Upright it is the footer's band, 48px, the arrows 16px in from the screen's sides. Held sideways it stands upright at the right, the previous arrow at the top, the next at the foot, 16px in from the screen's edge. The arrows keep their place whatever the number of bullets. The bullets spread evenly between them, at least 12px apart and at least 24px from an arrow.",
      "edits": "One part for the page's rail and a dialog's or a floating card's: the arrows fixed, the bullets spread between them.",
      "values": {},
      "look": {
@@ -8825,7 +8825,7 @@ export const library: Library = {
    "requires": [
     {
      "asset": "BUL.001",
-     "role": "one bullet per item; the bullet colour follows the card's colour and the reaction"
+     "role": "one bullet per item. The bullet colour follows the card's colour and the reaction"
     },
     {
      "asset": "ARW.001",
@@ -8837,11 +8837,11 @@ export const library: Library = {
     },
     {
      "asset": "TXS.001",
-     "role": "the names of the items; the title of the tag"
+     "role": "the names of the items. The title of the tag"
     }
    ],
    "lookNotes": [
-    "moved from the components (owner, 2026-10-15): the rail is not a component. The bullet (BUL.001) is the component; the page tag is a field made of bullets, names, the arrow and the Back button."
+    "moved from the components (owner, 2026-10-15): the rail is not a component. The bullet (BUL.001) is the component. The page tag is a field made of bullets, names, the arrow and the Back button."
    ]
   }
  ]

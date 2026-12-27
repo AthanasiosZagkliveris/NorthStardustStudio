@@ -724,6 +724,55 @@
 /* (On a phone the System's name gives way to the page's (app-header.css): its "i" follows the page's title, as every title's "i" does, never between the
    symbol and the words (owner, 2026-12-03 11:04: the "i" stood before "2. Infrastructure & C..."); the words are cut with "…", the "i" stays whole.) */
 
+
+    /* A FIGURE THE LAW SETS (Interface 9 s8.9; owner, 2026-12-27: "well structured ... people with dyslexia and other reading problems"): its name, then each
+       dated part on its own line with its values under it, one a row, whom each is for in the first column and the value in the second (its amounts bold), so the values line
+       up and are read down, never along a sentence; the lines after it (the basis, the note, the check) each a line of their own. Gaps from the note's own steps:
+       4px under a heading (as .info-note-point-text), 8px between parts (as between points), the values set in 12px (the note's 12px step, Design 2). */
+    .info-note-figure-period{
+
+        margin-top:var(--gap-8);
+
+    }
+
+    .info-note-figure-heading,
+    .info-note-figure-line{
+
+        margin:var(--gap-4) 0 0;
+
+    }
+
+    .info-note-figure-rows{
+
+        display:grid;
+        grid-template-columns:max-content minmax(0, 1fr);
+        column-gap:var(--gap-12);
+
+        margin:var(--gap-4) 0 0;
+        padding-left:var(--gap-12);
+
+    }
+
+    .info-note-figure-row{
+
+        display:contents;
+
+    }
+
+    .info-note-figure-row dt,
+    .info-note-figure-row dd{
+
+        margin:0;
+
+    }
+
+    /* A value with no one named (a figure of one value) stands in the first column. */
+    .info-note-figure-row dd:only-child{
+
+        grid-column:1 / -1;
+
+    }
+
 }
 @layer screen {
 

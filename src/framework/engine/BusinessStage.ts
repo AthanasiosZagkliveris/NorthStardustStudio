@@ -137,7 +137,7 @@ export function stageMessages(openingDate: string, planStart: string, today: Dat
     const end = addMonths(open, ends.growing);
     return [sinceGrowing >= durations.growing * 12
         ? "Growing: " + years + " years since the stage began, past its " + durations.growing + "-year window that ended on " + words(end) + ". Review the Corporate & Portfolio Positioning and its future positioning."
-        : "Growing: year " + (years + 1) + " of " + durations.growing + " of the stage (the Opening Date was " + words(open) + "); the Corporate & Portfolio Positioning looks ahead to " + words(end) + "."];
+        : "Growing: year " + (years + 1) + " of " + durations.growing + " of the stage (the Opening Date was " + words(open) + "). The Corporate & Portfolio Positioning looks ahead to " + words(end) + "."];
 }
 
 /** "1 Oct 2026". */

@@ -862,7 +862,7 @@ export default function BrandStyleEditor({
             [
                 "Choose typefaces that support your brand's character while remaining appropriate for their intended use.", ...TYPEFACE_STYLES,
                 "Use complementary typefaces and prioritise readability over personality.", ...TYPEFACE_PAIRINGS,
-                "Recommended: use 1–2 typefaces for most brands; use 3 only when each has a clearly defined purpose."
+                "Recommended: use 1–2 typefaces for most brands. Use 3 only when each has a clearly defined purpose."
             ],
             [
                 "Use larger sizes for more important headings, and smaller sizes for longer text to keep it comfortable to read.", ...HIERARCHY_LEVEL_HELP,
@@ -1083,7 +1083,7 @@ export default function BrandStyleEditor({
                             <InfoNote label="Common pairings & examples" points={TYPEFACE_PAIRINGS} fullList />
                         </InfoText>
                     </>,
-                    "Recommended: use 1–2 typefaces for most brands; use 3 only when each has a clearly defined purpose."
+                    "Recommended: use 1–2 typefaces for most brands. Use 3 only when each has a clearly defined purpose."
                 ])}
             </div>
 

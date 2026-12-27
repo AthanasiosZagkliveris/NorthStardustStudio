@@ -109,7 +109,8 @@ describe("a Staff card's pay periods (Questions 19 s4.27)", () => {
         expect(us).toContain("A salaried manager or professional is owed overtime unless paid at least $684 a week.");
         expect(nz).toContain("first 6 months with you");
         expect(au).toContain("type the award's rate");
-        expect(ie).toContain("€12.74 (19), €11.32 (18), €9.91 (under 18)");
+        // (The bands laid out one a row, whom each is for, then the rate: Interface 9 s8.9.)
+        expect(ie).toContain("19€12.74" + "18€11.32" + "Under 18€9.91");
         for (const [text, others] of [[gb, ["youth wage", "award", "starting-out"]], [ie, ["apprentice", "youth wage", "award", "starting-out"]], [us, ["apprentice", "award", "starting-out"]], [au, ["apprentice", "youth wage", "starting-out"]], [nz, ["apprentice", "youth wage", "award"]]] as const) {
             for (const other of others) {
                 expect(text).not.toContain(other);

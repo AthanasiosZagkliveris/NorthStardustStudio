@@ -74,7 +74,7 @@ export default function Looks() {
                                     <strong>Look {i + 1}: found {look.count} times.</strong> Type {look.font}px, weight {look.weight}, corners {look.radius}, padding left {look.padL} and top {look.padT}, border {look.border}
                                     {look.height !== null ? ", height " + look.height + "px" : ", height " + look.hMin + " to " + look.hMax + "px (follows the words)"}; width {look.wMin} to {look.wMax}px.
                                     <br />Classes: {look.classes.join(", ")}.
-                                    <br />Where: {look.places.join("; ")}.
+                                    <br />Where: {look.places.join(", ")}.
                                 </p>
                             </article>
                         ))}

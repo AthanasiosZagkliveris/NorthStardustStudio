@@ -82,6 +82,25 @@
 
 }
 
+/* THE EYE OF AN OFFERING'S CARD (EyeButton, Design 2 s8): at the right end of the name's column, the x in its own column after it. The name cell ends a gap before it. */
+.floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head:has(> .eye-box) > :is(.strategy-name-input, .strategy-name-static, .card-name-input) {
+
+    grid-row: 1;
+
+    width: calc(100% - var(--size-box-button) - var(--card-marker-gap));
+
+}
+
+.floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head > .eye-box {
+
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+
+    margin-top: calc((44px - var(--size-box-button)) / 2);
+
+}
+
 .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head > .fold-card-head-row {
 
     grid-column: 2;
@@ -853,8 +872,9 @@
 
 }
 
-/* ...except a COMPLETED activity's card: it is grey (the Completed tiles' ground) wherever it floats. */
-.floating-card-host .floating-card-body > .business-capability-activity.business-capability-activity-completed {
+/* ...except a COMPLETED activity's card, and an Offering's switched off with its eye: it is grey (the Completed tiles' ground) wherever it floats. */
+.floating-card-host .floating-card-body > .business-capability-activity.business-capability-activity-completed,
+.floating-card-host .floating-card-body .column-tile-content > .business-foundation-card.business-card-off {
 
     background: var(--bg-hover) !important;
 

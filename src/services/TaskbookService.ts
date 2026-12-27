@@ -16,6 +16,7 @@ import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../framework/
 import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
 import { WEEKDAYS } from "../framework/engine/capability/openingHours.ts";
 import { leastTimeOffWeeks } from "../framework/engine/legal/LegalFigures.ts";
+import { workPlaceOf } from "../framework/engine/legal/PlaceOfWork.ts";
 import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
 import { breakRuleOf, type BreakRule } from "../framework/engine/legal/BreakRules.ts";
 import { breakTaken, type TaskbookBreaksValue } from "../framework/engine/capability/taskbookBreaks.ts";
@@ -568,14 +569,16 @@ export function taskbookLeave(organizationId: string, today: string = todayIsoDa
     const first = [year + "-01-01", ...dates].sort()[0];
     const last = [year + "-12-31", ...dates].sort().reverse()[0];
     const { context } = placingOf(found, first, last);
-    const weeks = leastTimeOffWeeks(found.organisation.country, today);
+    // (The province's or territory's own least leave, "CA-SK": the law by place proposal, 2026-12-27.)
+    const place = workPlaceOf(found.organisation);
+    const weeks = leastTimeOffWeeks(found.organisation.country, today, place);
     const openDays = WEEKDAYS.filter(day => found.capability.openingHours ? found.capability.openingHours.days[day.id].open : day.id !== "sat" && day.id !== "sun").length;
     return people.map(person => {
         const days = Object.fromEntries(person.leave.map(row => [row.id, [...leaveDays([row])].filter(date => workingDay(date, context)).length]));
         return {
             id: person.id, name: person.name, leave: person.leave, days,
             allowance: person.group !== "Founder" && weeks !== null && weeks > 0 ? { days: Math.round(weeks * openDays * 10) / 10 } : null,
-            notes: person.group === "Founder" ? {} : Object.fromEntries((["holiday", "parental", "training"] as const).map(kind => [kind, leaveNotes(found.organisation.country, kind)]))
+            notes: person.group === "Founder" ? {} : Object.fromEntries((["holiday", "parental", "training"] as const).map(kind => [kind, leaveNotes(found.organisation.country, kind, place)]))
         };
     });
 }

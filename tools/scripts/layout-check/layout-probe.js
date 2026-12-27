@@ -2284,10 +2284,19 @@
                             fail("a tile's list stays clear of its + box", plus, { line: end, plus: p.left });
                         }
                     }
-                    if (!/^Add [A-Z][A-Za-z ]* to /.test(plus.getAttribute("aria-label") || "")) {
-                        fail("a tile's + box is named 'Add <Item> to <tile>'", plus, { label: plus.getAttribute("aria-label") });
+                    // (THE EYE TAKES THE SAME CORNER (Design 2 s6, owner 2026-12-27): an Offering's tile carries its eye, .eye-box.section-tile-plus, where
+                    // other tiles carry the "+". Size and place are checked above for both. The "+" name and bars are the plus box's own, and the eye
+                    // is named for what it switches.)
+                    if (plus.classList.contains("eye-box")) {
+                        if (!/^Include [A-Z]/.test(plus.getAttribute("aria-label") || "")) {
+                            fail("a tile's eye is named 'Include <Item> in the plan'", plus, { label: plus.getAttribute("aria-label") });
+                        }
+                    } else {
+                        if (!/^Add [A-Z][A-Za-z ]* to /.test(plus.getAttribute("aria-label") || "")) {
+                            fail("a tile's + box is named 'Add <Item> to <tile>'", plus, { label: plus.getAttribute("aria-label") });
+                        }
+                        plusBoxChecks(plus, "a tile's + box", fail, rules);
                     }
-                    plusBoxChecks(plus, "a tile's + box", fail, rules);
                 }
             }
             // THE HOVER (150%): the aim is taken the way the pointer does (pointerover), the scale applied by hand (a stylesheet's :hover
@@ -4190,7 +4199,7 @@
                 }
                 await leave();
             }
-            const plus = slot.querySelector(":scope > .section-tile-plus");
+            const plus = slot.querySelector(":scope > .section-tile-plus:not(.eye-box)");
             if (plus) {
                 const counted = slot.querySelectorAll(".section-tile-list > li").length;
                 const column = slot.closest(".business-foundation-input");

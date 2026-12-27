@@ -154,10 +154,10 @@ export function hasLoan(value: { funding: readonly { type: string }[] }): boolea
 export const FUNDING_STATUSES = [
     { id: "planned", label: "Planned", explanation: "Identified, waiting to be pursued." },
     { id: "preparing", label: "Preparing", explanation: "An application or proposal is being prepared." },
-    { id: "requested", label: "Requested / Applied", explanation: "Asked for; no answer yet." },
+    { id: "requested", label: "Requested / Applied", explanation: "Asked for. No answer yet." },
     { id: "approved", label: "Approved / Agreed", explanation: "Confirmed, but not all of it has arrived." },
     { id: "received", label: "Received / Available", explanation: "The money has arrived and can be used." },
-    { id: "closed", label: "Completed / Closed", explanation: "Fully received; nothing more to come." }
+    { id: "closed", label: "Completed / Closed", explanation: "Fully received. Nothing more to come." }
 ] as const;
 
 export type FundingStatus = typeof FUNDING_STATUSES[number]["id"];
@@ -199,7 +199,7 @@ export const LOAN_METHODS = [
     {
         id: "annuity",
         label: "Equal payments",
-        explanation: "The same payment every time; the interest part shrinks as the loan is repaid."
+        explanation: "The same payment every time. The interest part shrinks as the loan is repaid."
     },
     {
         id: "equal-principal",

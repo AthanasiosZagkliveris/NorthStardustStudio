@@ -394,7 +394,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - opens a lone type's card at once from its Offering's tile while nothing is removed (owner, 2026-11-14 13:54; kept 2026-11-16 19:18)
   - makes a source again while its answer stands, with no Removed list or x; a relationship dialog lists no removed type
 
-#### BusinessFoundationEditor.test.tsx (26)
+#### BusinessFoundationEditor.test.tsx (28)
 
 - **BusinessFoundationEditor folding** (4)
   - starts Profile cards collapsed but the Segment open
@@ -433,6 +433,9 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - reads the text first, then Emotional and Social Needs side by side, one band each in two columns
 - **BusinessFoundationEditor's Segment title (layout rules, section 9, "Tile title")** (1)
   - carries the full name as its tooltip, and is one line cut by an ellipsis that ends 12px before the x
+- **the eye of an Offering (Questions 16, "The eye"; Design 2 s6, "The eye switches a card off")** (2)
+  - switches an Offering off and on: its card frozen and grey, the last one counted kept on
+  - draws the struck eye on a filled box, and its gap in the box's fill
 
 #### CountryScenarios.test.tsx (24)
 
@@ -1351,9 +1354,9 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - puts a Watch out after the instructions and before the references
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (12)
+#### InfoNote.test.tsx (13)
 
-- **InfoNote** (12)
+- **InfoNote** (13)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws one Watch out after the instructions, kept with the references beyond the three points
@@ -1366,6 +1369,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - leaves a label without a note as plain text
   - opens inside a locked card's disabled fieldset, by tap and by key (owner, 2026-12-03)
   - draws a warning as a red "!" that opens its note as an "i" does (owner, 2026-12-14)
+  - lays a law's figure out by date, one value a row with whom it is for first, each line its own (Interface 9 s8.9; owner, 2026-12-27)
 
 #### InterviewInput.test.tsx (5)
 
@@ -2352,6 +2356,37 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
+#### countedOfferings.test.ts (17)
+
+- **an Offering switched off with its eye** (17)
+  - Lumen & Loom: offering-nvfuu2km is read as switched off and left out of the Foundation every other page reads
+  - Lumen & Loom: offering-nvfuu2km is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Lumen & Loom: offering-nvfuu2km survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Lumen & Loom: offering-8e935f0e is read as switched off and left out of the Foundation every other page reads
+  - Lumen & Loom: offering-8e935f0e is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Lumen & Loom: offering-8e935f0e survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Quillfield: offering-a4k9r2td is read as switched off and left out of the Foundation every other page reads
+  - Quillfield: offering-a4k9r2td is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Quillfield: offering-a4k9r2td survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Quillfield: offering-b7w3m5qx is read as switched off and left out of the Foundation every other page reads
+  - Quillfield: offering-b7w3m5qx is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Quillfield: offering-b7w3m5qx survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Quillfield: offering-c2p8j6nv is read as switched off and left out of the Foundation every other page reads
+  - Quillfield: offering-c2p8j6nv is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Quillfield: offering-c2p8j6nv survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - keeps an edit made on the page and puts back only what the page never saw
+  - changes nothing while no Offering is switched off, and a card serving every Offering stays
+
+#### countedOfferingsDocuments.test.ts (5)
+
+- **Lumen & Loom Studio** (2)
+  - switched off, Handwoven Throws is in no document
+  - switched off, Needle Weaving Workshops is in no document
+- **Quillfield Automation** (3)
+  - switched off, AI Workflow Audit is in no document
+  - switched off, Automation Build is in no document
+  - switched off, Automation Care Retainer is in no document
+
 #### DemandCapacity.test.ts (52)
 
 - **demandResult: answers saved with one model** (12)
@@ -3047,11 +3082,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - makes the first month's sales before the opening, at the making's rate, and orders the Lead weeks before
   - names a card that starts before the one it waits for has ended
 
-#### offeringActivityHelp.test.ts (2)
+#### offeringActivityHelp.test.ts (5)
 
 - **what an Offering-made card often needs (owner, 2026-12-27 06:56 UTC+2)** (2)
   - lists a Service's preparation by what they have at the end
   - lists the making by the product's kind, and a common list for the rest
+- **the Documents & Rights a made card's Resources "i" names (owner, 2026-12-27 11:03 and 11:30 UTC+2)** (3)
+  - names a Service's cover and the children check in the country's own words
+  - names the music licence by country on a session card, and nothing on a card with no documents
+  - keeps short forms in capitals and puts every other name in a small letter
 
 #### partnerGroups.test.ts (4)
 
@@ -4076,14 +4115,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
   - nothing on a loss
 
-#### parentalLeave.test.ts (9)
+#### parentalLeave.test.ts (10)
 
 - **Parental days on the pay** (3)
   - gives the share of each month's working days on Parental leave, and nothing for Training or Holiday
   - stops that share of a monthly pay line in the forecast
   - leaves Great Britain's employer 8% of Statutory Maternity Pay, or nothing under Small Employers' Relief
-- **holiday pay on hours that change** (2)
+- **holiday pay on hours that change** (3)
   - adds GB 12.07%, IE 8% and NZ 8% for irregular hours, and NZ 8% on a fixed term under 12 months
+  - adds Canada's vacation pay by province on hours that change: 4%, Saskatchewan's 3/52, Ontario's where no province is known (the law by place proposal)
   - counts the holiday pay as pay for the employer's tax on it
 - **a Staff card's Parental dates in the costs** (2)
   - stops the pay where the state pays the parent (a Galway café's barista)
@@ -4200,12 +4240,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the reader on saved copies of pages (the refresh proposal R7)** (1)
   - finds a value its page shows, says when the page shows another, and leaves a page it has no copy of to a person
 
-#### FiguresInForce.test.ts (4)
+#### FiguresInForce.test.ts (5)
 
-- **figures in force for an Organisation (Research 25 s6, R5)** (4)
+- **figures in force for an Organisation (Research 25 s6, R5)** (5)
   - lists a UK Organisation's minimum wage bands, VAT threshold and registry fees, each with when it came into force and was checked
   - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
   - says an expected value and its basis once the published ones run out
+  - lays each figure out for the "i" by date, one value a row with whom it is for first, never run together in one sentence (Interface 9 s8.9)
   - holds nothing for a country the register has no rows for
 
 #### LawSources.test.ts (4)
@@ -4374,13 +4415,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - writes every amount as plain dollars in digits
   - marks every formation and publication fee as one time
 
-#### workingWeek.test.ts (4)
+#### workingWeek.test.ts (5)
 
-- **workingWeek** (4)
+- **workingWeek** (5)
   - reads a week where the country pays by the week, a month in Great Britain or for a Monthly pay
   - keeps the hours a month: a week is x 52 / 12
   - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
-  - names each country's own week and sick pay in the "i"
+  - names each country's own week and sick pay in the "i", each figure laid out by date with one value a row (Interface 9 s8.9)
+  - names a state's or province's own paid sick leave, laid out by date with one value a row (the law by place proposal, Interface 9 s8.9)
 
 ### src/framework/engine/status/
 
@@ -5176,6 +5218,14 @@ The look stays on the tokens, the design library agrees with the app, the docume
 
 - **the app's texts** (1)
   - name a page or a chapter by its name, never by a fixed number
+
+#### noSemicolon.test.ts (4)
+
+- **no semicolon and no em dash in the app's wording** (4)
+  - finds a semicolon between words, and passes code and entities over
+  - finds none in the source's strings
+  - finds none in the content Markdown
+  - finds none in the two examples
 
 ## Content files: every test
 

@@ -109,7 +109,7 @@ export const APP_TERMS: readonly AppTerm[] = [
         id: "buyer-end-user",
         term: "Buyer and end user",
         places: [{ system: 1, page: 1, part: "Core Market Positioning, Seller & Buyer Relationship", tile: "button.section-tile[data-field-key=\"1.1:positioning\"]", field: "[data-field-key=\"1.1:positioning/seller-and-buyer-relationship\"]" }],
-        meaning: "The buyer is the one who pays; the end user is the one who uses what is bought. They are the same person for a Direct Buyer and different people for a Proxy Buyer.",
+        meaning: "The buyer is the one who pays. The end user is the one who uses what is bought. They are the same person for a Direct Buyer and different people for a Proxy Buyer.",
         also: ["buyer", "end user", "economic buyer", "decision maker"],
         sources: ["buyingRoles"]
     },

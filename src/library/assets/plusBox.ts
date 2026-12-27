@@ -14,7 +14,7 @@ import { lookHeight } from "../componentTokens.ts";
 export const plusBox: AssetContract = {
     name: "Plus box",
     kind: "add button",
-    summary: "A square button with a drawn plus that adds a card or a row. A swap of two colours between rest and hover or focus (transparent with a stroke at rest, filled under the pointer); it never changes size.",
+    summary: "A square button with a drawn plus that adds a card or a row. A swap of two colours between rest and hover or focus (transparent with a stroke at rest, filled under the pointer). It never changes size.",
     component: "(a <button className=\"plus-box\"> in SectionTiles.tsx, SectionView.tsx, SubTiles.tsx, BusinessCapabilityEditor.tsx)",
     stylesheet: "src/styles/section-tiles.css",
     parts: ["button (the square, 2px stroke)", "two bars (::before, ::after) drawn from the middle of the box"],

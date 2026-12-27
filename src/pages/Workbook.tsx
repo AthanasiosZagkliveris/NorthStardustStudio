@@ -114,7 +114,7 @@ export const GLOSSARY_INFO: Record<"glossary" | "references" | "documents" | "fi
     taskbook: [
         "The Plan arranges the Activity cards' hours, from Daily to Events & one-time. A later section changes the earlier ones, never the other way round.",
         "Leave and public holidays replace the work of their days. Staff hours past their Working Hours, and Hrs a change adds, are costed in the documents.",
-        "The Log keeps each passed day, to edit; the Overview shows everyone's time on one timeline. Work and leave stand on the Calendar too."
+        "The Log keeps each passed day, to edit. The Overview shows everyone's time on one timeline. Work and leave stand on the Calendar too."
     ]
 };
 

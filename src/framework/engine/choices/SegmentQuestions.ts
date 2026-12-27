@@ -277,7 +277,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         id: "age", name: "Age", box: "demographics", label: "How old are your customers?", many: false,
         options: BUYER_AGES.map(({ id, label }) => ({ id, label })),
         info: [
-            "Minors, semi-dependent: Mid and Late Adolescence, with limited buying power; mostly cash, wallets and gift cards.",
+            "Minors, semi-dependent: Mid and Late Adolescence, with limited buying power. Mostly cash, wallets and gift cards.",
             "Credit and long contracts are for adults. Look up the country's online-consent age and its minimum working age.",
             "Choose the group that pays, even when another group uses it.",
             AGE_NOTE
@@ -301,7 +301,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         id: "work", name: "Work status", box: "demographics", label: "Are your customers working?", many: false,
         printed: { working: "Working", notworking: "Not working" },
         options: WORKING,
-        info: [...WORKING_INFO, "Choosing an age group starts this with the one that goes with it; change it freely."]
+        info: [...WORKING_INFO, "Choosing an age group starts this with the one that goes with it. Change it freely."]
     },
     {
         id: "work2", name: "Non-working situation", box: "demographics", label: "Why are your customers not working?", many: false,
@@ -316,7 +316,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "onsite", label: "On site (Retail, hospitality, healthcare, construction)" },
             { id: "field", label: "On the road (Logistics, sales, field engineering)" }
         ],
-        info: ["Where they spend most of their working hours.", "Remote workers are online through the day; frontline and field workers are mobile, with little screen time on shift."]
+        info: ["Where they spend most of their working hours.", "Remote workers are online through the day. Frontline and field workers are mobile, with little screen time on shift."]
     },
     {
         id: "workschedule", name: "Working hours", box: "demographics", label: "What is your customers' work schedule?", many: false,
@@ -325,7 +325,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "shift", label: "Shifts / varying hours (Nights, weekends, rotating rosters)" },
             { id: "flexible", label: "Flexible / their own hours (Freelancers, business owners, autonomous professionals)" }
         ],
-        info: ["When they are free to shop and to be reached. Standard daytime workers shop at lunch and in the evening; shift workers have a very different daily routine."]
+        info: ["When they are free to shop and to be reached. Standard daytime workers shop at lunch and in the evening. Shift workers have a very different daily routine."]
     },
     {
         id: "workincome", name: "Pay", box: "demographics", label: "How are your customers paid?", many: false,
@@ -334,7 +334,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "hourly", label: "Hourly wage (Fluctuating based on scheduled shifts)" },
             { id: "variable", label: "Variable pay (Freelance invoices, commission, seasonal contracts)" }
         ],
-        info: ["How steady their pay is; how much they earn is the household income below.", "A fixed salary suits regular subscriptions; variable or hourly earners feel sudden cash-flow dips."]
+        info: ["How steady their pay is. How much they earn is the household income below.", "A fixed salary suits regular subscriptions. Variable or hourly earners feel sudden cash-flow dips."]
     },
     {
         id: "income", name: "Household income", box: "demographics", label: "How high is your customers' household income?", many: false,
@@ -344,7 +344,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "gender", name: "Gender mix", box: "demographics", label: "What is the gender mix of your customers?", many: false,
         rating: GENDER_RATING, options: ratingOptions(GENDER_RATING),
-        info: ["Rated 1, 80% or more are men; 2, 60 to 80% men; 3, a balanced mix (40 to 60%); 4, 60 to 80% women; 5, 80% or more women.", "Choose 3 when what you sell suits everyone alike."]
+        info: ["Rated 1, 80% or more are men. Rated 2, 60 to 80% men. Rated 3, a balanced mix (40 to 60%). Rated 4, 60 to 80% women. Rated 5, 80% or more women.", "Choose 3 when what you sell suits everyone alike."]
     },
 
     /* ---- Box 2, Geographics ---- */
@@ -363,7 +363,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "area", name: "Kind of place", box: "geographics", label: "Where do your customers live or work?", many: false,
         rating: AREA_RATING, options: ratingOptions(AREA_RATING),
-        info: ["Rated 1, countryside or remote places; 3, the suburbs and towns around a city; 5, a city centre."]
+        info: ["Rated 1, countryside or remote places. Rated 3, the suburbs and towns around a city. Rated 5, a city centre."]
     },
 
     /* ---- Box 3, Business Data ---- */
@@ -381,7 +381,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "size", name: "Size", box: "business-data", label: "How big are your customers' organisations?", many: false,
         options: ORG_SIZES,
-        info: ["The EU's definition of small and medium-sized enterprises: micro under 10 employees, small under 50, medium-sized under 250.", "Countries define them a little differently; the United States and Canada use other limits.", "The sizes follow the scale chosen in Positioning.", "A public body can be of any size, so every size is offered for one."]
+        info: ["The EU's definition of small and medium-sized enterprises: micro under 10 employees, small under 50, medium-sized under 250.", "Countries define them a little differently. The United States and Canada use other limits.", "The sizes follow the scale chosen in Positioning.", "A public body can be of any size, so every size is offered for one."]
     },
     {
         // (A RECORD OF THE INDUSTRY'S SECTOR (1.1, the second batch of the review; owner, 2026-11-18 00:46): never asked; the industry below carries its sector, so the one choice sets both.)
@@ -410,7 +410,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
     {
         id: "social", name: "Socialising", box: "purchasing", group: "Finding & Choosing", label: "How do your customers like to socialise?", many: false,
         rating: SOCIAL_RATING, options: ratingOptions(SOCIAL_RATING),
-        info: ["Where they spend their free time. It decides how they meet brands and products.", "Rated 1, online; 2, mostly online (gaming, community servers, chat apps); 3, online & in person; 4, mostly in person (events, hospitality, clubs, sports); 5, in person."]
+        info: ["Where they spend their free time. It decides how they meet brands and products.", "Rated 1, online. Rated 2, mostly online (gaming, community servers, chat apps). Rated 3, online & in person. Rated 4, mostly in person (events, hospitality, clubs, sports). Rated 5, in person."]
     },
     {
         id: "trigger", name: "What makes them shop", box: "purchasing", group: "Finding & Choosing", label: "What makes your customers go shopping?", many: true, max: 2,
@@ -456,7 +456,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         ],
         other: true,
         info: [
-            "Examples: communities such as Reddit, Discord and Facebook Groups; creators on TikTok, Instagram, YouTube and LinkedIn.",
+            "Examples: communities such as Reddit, Discord and Facebook Groups. Creators on TikTok, Instagram, YouTube and LinkedIn.",
             "Partner businesses: a shop, venue or firm that sends its customers to you.",
             "Seeing it in person / passing by: a shop window, a stall, a sign or a vehicle.",
             "Flyers or posters: handed out, through the door or on a noticeboard.",
@@ -485,7 +485,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "habit", label: "Out of habit: They buy again what they bought before, as a routine" },
             { id: "urgent", label: "When they urgently need it: They buy what solves it now" }
         ],
-        info: ["Their usual way of buying, the one that fits most of them. Reviews read online count as comparing; advice from people they know is a recommendation.",
+        info: ["Their usual way of buying, the one that fits most of them. Reviews read online count as comparing. Advice from people they know is a recommendation.",
             "On impulse or when they urgently need it, their Profiles skip the question of how they compare options."]
     },
     {
@@ -557,7 +557,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         options: ratingOptions({ low: "Shrinking", high: "Booming" }),
         info: [
             "Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.",
-            "Rated 1, demand is falling or the market is changing deeply; 3, it is flat and saturated; 5, it is new and growing fast every year."
+            "Rated 1, demand is falling or the market is changing deeply. Rated 3, it is flat and saturated. Rated 5, it is new and growing fast every year."
         ]
     },
     {
@@ -579,7 +579,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
         options: ratingOptions({ low: "Open", high: "Crowded" }),
         info: [
             "Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.",
-            "Rated 1, very few direct competitors in a new niche; 3, many small players, none in control; 5, big established players and price wars."
+            "Rated 1, very few direct competitors in a new niche. Rated 3, many small players, none in control. Rated 5, big established players and price wars."
         ]
     },
 
@@ -1336,13 +1336,13 @@ export function segmentDocumentLines(answers: SegmentAnswers, context?: SegmentC
     return answeredQuestions(answers).map(({ question, chosen, words }) => ({
         label: question.name ?? questionLabel(question, context),
         value: question.rating?.words?.[Number(chosen[0]) - 1]
-            ?? (question.printed ? question.options.filter(option => chosen.includes(option.id)).map(option => question.printed?.[option.id] ?? option.label).join("; ") : words.join("; "))
+            ?? (question.printed ? question.options.filter(option => chosen.includes(option.id)).map(option => question.printed?.[option.id] ?? option.label).join(", ") : words.join(", "))
     }));
 }
 
 export function segmentAnswerLines(answers: SegmentAnswers, context?: SegmentContext): { label: string; value: string }[] {
     // (A question moved on to the Profile is printed there: Questions 13, E4.)
-    return answeredQuestions(answers).map(({ question, words }) => ({ label: questionLabel(question, context), value: words.join("; ") }));
+    return answeredQuestions(answers).map(({ question, words }) => ({ label: questionLabel(question, context), value: words.join(", ") }));
 }
 
 /** The Segment's questions answered, in the card's order, each with its words (a rating as its point); a question moved on to the Profile is left out. */

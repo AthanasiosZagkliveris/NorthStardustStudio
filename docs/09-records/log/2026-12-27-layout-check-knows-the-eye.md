@@ -1,0 +1,1 @@
+| 2026-12-27 | **The layout check knows the Offering tile's eye** (Design 2 s6, The eye switches a card off): it stands in the "+" box's corner and size, is named "Include <Item> in the plan" and is never pressed by the check. | layout-probe.js, Design 2 s6 |

@@ -89,7 +89,7 @@
     --bg-page: #ffffff;
     --bg-panel: #fafafa;
 
-    /* The neutral card ground: white boxes stand out on it; every text
+    /* The neutral card ground: white boxes stand out on it. Every text
        token keeps 4.5:1 on it (the faint one as --text-subtle). */
     --bg-card-tint: #f3f4f6;
     --bg-primary: #0b57d0;
@@ -248,7 +248,7 @@
    The same tokens for the dark theme, set when <html> carries
    data-theme="dark" (ThemeService: the user's choice, or the
    system's under Auto). Dark neutrals, not black: the page at
-   #121417 and cards a step lighter; text light enough for 4.5:1 on
+   #121417 and cards a step lighter. Text light enough for 4.5:1 on
    the grounds it sits on. Every System colour keeps its hue: its
    grounds and tints go dark, its text and lines go light, and a
    filled bar or button keeps the fill that carries white text.
@@ -319,7 +319,7 @@
     --bg-page: #121417;
     --bg-panel: #212121;
 
-    /* The neutral card ground: white boxes stand out on it; every text
+    /* The neutral card ground: white boxes stand out on it. Every text
        token keeps 4.5:1 on it (the faint one as --text-subtle). */
     --bg-card-tint: #23272c;
     --bg-primary: #2563d8;
@@ -449,12 +449,12 @@
    Sepia
 
    The paper theme, set when <html> carries data-theme="sepia" (the
-   switch's Sepia; Auto never picks it). A warm, low-glare reading
+   switch's Sepia, Auto never picks it). A warm, low-glare reading
    ground like natural paper: the page #f4ebdd, cards #fbf5ea, ink
    #3b2f25 and a warm brown for secondary text, every text at 4.5:1
    on the grounds it sits on. The app's blue becomes a muted ink blue
-   (#3e5f7e, white on it 6.6:1); success, warning and danger go warm
-   and muted; neutrals, the completed grey and the highlights take
+   (#3e5f7e, white on it 6.6:1). Success, warning and danger go warm
+   and muted. Neutrals, the completed grey and the highlights take
    the paper's warmth. Every System colour keeps its hue, its inks
    and lines a little less saturated, and its grounds mixed 38%
    toward the paper (--theme-ground-weight), so a card sits warm on
@@ -531,7 +531,7 @@
     --bg-page: #f4ebdd;
     --bg-panel: #f1e4d4;
 
-    /* The neutral card ground: white boxes stand out on it; every text
+    /* The neutral card ground: white boxes stand out on it. Every text
        token keeps 4.5:1 on it (the faint one as --text-subtle). */
     --bg-card-tint: #f3e8d8;
     --bg-primary: #3e5f7e;

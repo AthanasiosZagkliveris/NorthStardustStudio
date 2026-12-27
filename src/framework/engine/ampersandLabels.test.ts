@@ -14,6 +14,9 @@ const KEPT = new Set([
     "Several departments check: IT or security, legal and finance.",
     "The team agrees: The people who use it try it and push it upward.",
     "They tell friends and family",
+    // A province's official name (the law by place proposal, 2026-12-27).
+    "Vacation time (Newfoundland and Labrador)",
+    "Vacation pay (Newfoundland and Labrador)",
     // The sectors, by their classifications' names.
     "Administrative and support services",
     "Arts, sport and recreation",

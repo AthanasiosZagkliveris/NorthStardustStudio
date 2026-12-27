@@ -101,7 +101,7 @@ describe("the figures register", () => {
         expect(figureExpectedOn("minimum-wage", "CA", "2029-04-01")).toMatchObject({ value: { "0": 19.75 }, basis: "formula" });
         // (No forecast for 2029: the trend takes over, and the value is labelled by its weakest step.)
         expect(figureExpectedOn("minimum-wage", "CA", "2030-04-01")).toMatchObject({ value: { "0": Math.round(19.75 * (18.15 / 17.75) * 100) / 100 }, basis: "trend" });
-        expect(figureNote("minimum-wage", "CA", "2027-06-01", () => "")).toBe("Expected from 1 Apr 2027, the law's yearly rise by consumer prices, with the Bank of Canada's forecast. Checked 14 Dec 2026.");
+        expect(figureNote("minimum-wage", "CA", "2027-06-01", () => "")).toBe("Expected from 1 Apr 2027. The law's yearly rise by consumer prices, with the Bank of Canada's forecast. Checked 14 Dec 2026.");
         expect(figureExpectedOn("minimum-wage", "GB", "2028-04-01")?.basis).toBe("trend");
         expect(figureExpectedOn("minimum-wage", "GB", "2026-12-14")?.basis).toBe("published");
 
@@ -111,7 +111,7 @@ describe("the figures register", () => {
         try {
             expect(figureOn("minimum-wage", "GB", "2028-06-01")?.from).toBe("2027-04-01");
             expect(figureExpectedOn("minimum-wage", "GB", "2028-06-01")).toMatchObject({ value: estimate.value, basis: "estimate" });
-            expect(figureNote("minimum-wage", "GB", "2028-06-01", () => "")).toBe("Expected from 1 Apr 2028, Low Pay Commission's estimate. Checked 14 Dec 2026.");
+            expect(figureNote("minimum-wage", "GB", "2028-06-01", () => "")).toBe("Expected from 1 Apr 2028. The Low Pay Commission's estimate. Checked 14 Dec 2026.");
             expect(figureExpectedOn("minimum-wage", "GB", "2029-06-01")?.basis).toBe("trend");
         } finally {
             gb.values.pop();
@@ -130,9 +130,9 @@ describe("the figures register", () => {
 
     it("says in the \"i\" when a value started, the next one, and when it was checked", () => {
         const adult = (bands: Record<string, number>) => "£" + bands["21"].toFixed(2);
-        expect(figureNote("minimum-wage", "GB", "2026-12-14", adult)).toBe("In force from 1 Apr 2026; £13.21 from 1 Apr 2027. Checked 14 Dec 2026.");
+        expect(figureNote("minimum-wage", "GB", "2026-12-14", adult)).toBe("In force from 1 Apr 2026. From 1 Apr 2027: £13.21. Checked 14 Dec 2026.");
         expect(figureNote("minimum-wage", "GB", "2027-06-01", adult)).toBe("In force from 1 Apr 2027. Checked 14 Dec 2026.");
-        expect(figureNote("minimum-wage", "GB", "2028-06-01", adult)).toBe("Expected from 1 Apr 2028, the average of the last 3 rises. Checked 14 Dec 2026.");
+        expect(figureNote("minimum-wage", "GB", "2028-06-01", adult)).toBe("Expected from 1 Apr 2028. The average of the last 3 rises. Checked 14 Dec 2026.");
         expect(figureNote("company-fees", "GB", "2026-12-14", () => "")).toBe("In force on 19 Nov 2026. Checked 19 Nov 2026.");
         expect(figureNote("minimum-wage", "XX", "2026-12-14", () => "")).toBe("");
     });
@@ -196,5 +196,10 @@ describe("the least paid leave a year", () => {
         expect(leastTimeOffWeeks("NZ", "2027-01-01")).toBe(4);
         expect(leastTimeOffWeeks("GB", "2025-03-01")).toBe(5.6);
         expect(leastTimeOffWeeks("FR", "2027-01-01")).toBeNull();
+        // (By province and territory, Ontario's for a business with no province: the law by place proposal.)
+        expect(leastTimeOffWeeks("CA", "2027-01-01", "SK")).toBe(3);
+        expect(leastTimeOffWeeks("CA", "2027-01-01", "BC")).toBe(2);
+        expect(leastTimeOffWeeks("CA", "2027-01-01", "ON")).toBe(2);
+        expect(leastTimeOffWeeks("US", "2027-01-01", "CA")).toBe(0);
     });
 });

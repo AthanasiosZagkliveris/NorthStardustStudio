@@ -174,7 +174,7 @@ export const DEMAND_BUYING_HELP: InfoPoint[] = [
     { title: DEMAND_BUY_ONCE, text: "Each sale is paid for once: a product, a session, a project." },
     {
         title: DEMAND_BUY_MONTHLY,
-        text: "A subscription, membership or retainer. The sources give the new clients joining each month; the share cancelling gives the active clients at the normal level."
+        text: "A subscription, membership or retainer. The sources give the new clients joining each month. The share cancelling gives the active clients at the normal level."
     },
     "It follows the Offering's terms on the Foundation (On what terms do they pay for it?), and is asked here only where those terms leave it open."
 ];
@@ -234,7 +234,7 @@ export const DEMAND_SOURCE_FORMULA_HELP: Record<string, InfoPoint[]> = {
     ],
     repeat: [
         { title: "Formula", text: "Sales from other sources × Buy again% × Purchases in their first year" },
-        "Repeat rate is the share of customers who buy again; only their extra purchases are counted, never the customers twice. Weekly is 52 purchases a year, Monthly 12, Quarterly 4, Semiannually 2, Annually 1.",
+        "Repeat rate is the share of customers who buy again. Only their extra purchases are counted, never the customers twice. Weekly is 52 purchases a year, Monthly 12, Quarterly 4, Semiannually 2, Annually 1.",
         { title: "Based on", source: SOURCES.repeatCustomers }
     ]
 };

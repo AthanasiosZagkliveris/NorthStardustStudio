@@ -61,6 +61,8 @@ export interface CardBox {
     faded?: boolean;
     /** A "+" box on the tile (CardTile.plus): adds to this card (a relationship type to an Offering). */
     plus?: { what: string; onAdd: () => void; disabled?: boolean };
+    /** The eye on the tile (CardTile.eye): switches its card off or on for the whole plan (an Offering). */
+    eye?: { label: string; off: boolean; onToggle: () => void; disabled?: boolean; title?: string };
 
     /** What pressing it does instead of opening its card (an inactive tile that makes the card). */
     press?: () => void;
@@ -203,6 +205,7 @@ export default function CardBoxes({
                             inactive={item.inactive}
                             faded={item.faded}
                             plus={item.plus}
+                            eye={item.eye}
                             missing={freshCards.has(item.id) ? undefined : item.missing}
                             label={what + " " + item.number + ": " + name}
                             origin={inwardOrigin(index, items.length, across)}

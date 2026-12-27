@@ -37,8 +37,8 @@ export const SUBSECTIONS = {
         ],
         // What the "i" of the Segment Description adds to the two instructions (which stand above the line on the page): how the questions of its boxes come and go.
         // (Two points since 2026-11-08: an answer held back while Planning is kept.)
-        questionsNote: "The choices in each box follow your Positioning (who buys, their life stage and category) and your stage; a question that leaves a box takes its answer with it.",
-        questionsHeldNote: "Some questions wait until you launch; an answer given to one of them is kept.",
+        questionsNote: "The choices in each box follow your Positioning (who buys, their life stage and category) and your stage. A question that leaves a box takes its answer with it.",
+        questionsHeldNote: "Some questions wait until you launch. An answer given to one of them is kept.",
         // What the "i" of each box adds to its prompt: what it asks and what its questions follow.
         boxNotes: {
             demographics: [
@@ -55,7 +55,7 @@ export const SUBSECTIONS = {
             ],
             // In the order of a purchase (owner, 2026-11-08, P3).
             purchasing: [
-                "Socialising, what makes them shop, how they decide and how they share are asked about people; who decides to buy, about businesses."
+                "Socialising, what makes them shop, how they decide and how they share are asked about people. Who decides to buy, about businesses."
             ],
             "market-size": [
                 "These answers describe the market the customers belong to."

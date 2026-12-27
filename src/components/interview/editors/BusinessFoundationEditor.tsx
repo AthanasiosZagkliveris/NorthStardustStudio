@@ -1,3 +1,4 @@
+import { offeringEye, offeringsInOrder } from "./foundation/OfferingCard.tsx";
 import { CSSProperties, ReactNode, useRef, useState } from "react";
 import CardShell from "../cards/CardShell.tsx";
 import CardHead from "../cards/CardHead.tsx";
@@ -82,7 +83,8 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
         // WHAT A CARD STILL LACKS (SystemCardCompleteness.ts): a card with something written but no name lights its tile, flashing red.
         const missingFoundation = new Map<string, readonly string[]>();
         foundation.segments.forEach(segment => (["profiles", "competitors", "offerings"] as const).forEach(kind => (segment[kind] as unknown as ({ id: string; name: string } & Record<string, unknown>)[]).forEach(entry => {
-            const lacks = cardNameMissing(entry);
+            // (An Offering switched off with its eye lacks nothing: its card is frozen until it is back on.)
+            const lacks = entry.inactive === true ? [] : cardNameMissing(entry);
             if (lacks.length > 0) {
                 missingFoundation.set(entry.id, lacks);
             }
@@ -123,7 +125,20 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
         // (The Segment, the Competitors and the Offerings each hold questions that wait while Planning, owner 2026-11-08: their "i" says so; the Value Proposition's none.)
         const info = (section: number): InfoPoint[] => [...heads[section].instructions, ...(section === 0 ? [SUBSECTIONS.segments.questionsNote] : []), ...(section < 3 ? [SUBSECTIONS.segments.questionsHeldNote] : [])];
         const written = (names: readonly string[], count = 6) => names.map(name => name.trim()).filter(name => name.length > 0).slice(0, count);
-        const boxesOf = (segment: BusinessCustomerSegmentValue, kind: Kind): CardBox[] => listOf(segment, kind).map((entry, at) => ({
+        /** A Segment's card tiles, numbered in the order they were made. An Offering switched off with its eye stands grey after the counted ones, its eye at the tile's lower right (offeringEye). */
+        const boxesOf = (segment: BusinessCustomerSegmentValue, kind: Kind): CardBox[] => {
+            const boxes = plainBoxesOf(segment, kind);
+            if (kind !== "offerings") {
+                return boxes;
+            }
+            const segmentIndex = foundation.segments.findIndex(entry => entry.id === segment.id);
+            const withEyes = boxes.map((box, at) => {
+                const eye = offeringEye(foundation, segment, segmentIndex, segment.offerings[at], at + 1, disabled, updateSegment);
+                return { ...box, eye, inactive: eye.off };
+            });
+            return offeringsInOrder(withEyes);
+        };
+        const plainBoxesOf = (segment: BusinessCustomerSegmentValue, kind: Kind): CardBox[] => listOf(segment, kind).map((entry, at) => ({
             id: entry.id,
             missing: missingFoundation.get(entry.id),
             number: at + 1,

@@ -196,7 +196,7 @@ In the source of the app, but not reached by the walk (a deeper card, or built f
 | FLD.103 | Journey Stage | text (TXS.001): the label of the field; dropdown (DRP.001): choice | Journey Stage |  |  |
 | FLD.104 | Legal requirement name | text (TXS.001): the label of the field; text box, Free text (TXT.ARE.001.001): text | Legal requirement name |  |  |
 | FLD.105 | Reference or Number | text (TXS.001): the label of the field; tick box (TIK.001): tick | Reference or Number |  |  |
-| FLD.106 | page tag | bullet (BUL.001): one bullet per item; the bullet colour follows the card's colour and the reaction; arrow (ARW.001): the arrow placed in the tag; back button (BTN.003): the Back button, where the tag has one; text (TXS.001): the names of the items; the title of the tag | page tag |  |  |
+| FLD.106 | page tag | bullet (BUL.001): one bullet per item. The bullet colour follows the card's colour and the reaction; arrow (ARW.001): the arrow placed in the tag; back button (BTN.003): the Back button, where the tag has one; text (TXS.001): the names of the items. The title of the tag | page tag |  |  |
 
 ## The field names
 
@@ -309,7 +309,7 @@ One row per field asset (FLD), from the library and Foundation 1 Part F: its nam
 | FLD.103 | Journey Stage | (found by a probe, not described in Part F) | text (the label of the field); dropdown (choice) | 12 | Journey Stage 1 for Subchannel 4: Select; Journey Stage 1 for Subchannel 6: Select; Offerings of Subchannel 7: Automation Ca; Journey Stage 1 for Subchannel 8: Select; Journey Stage 1 for Subchannel 9: Select; Journey Stage 1 for Subchannel 10: Selec; Journey Stage 1 for Subchannel 11: Selec | found by a probe, not in Part F: the name may be the probe's; made from 7 names |
 | FLD.104 | Legal requirement name | (found by a probe, not described in Part F) | text (the label of the field); Free text (text) | 0 |  | found by a probe, not in Part F: the name may be the probe's |
 | FLD.105 | Reference or Number | (found by a probe, not described in Part F) | text (the label of the field); tick box (tick) | 0 |  | found by a probe, not in Part F: the name may be the probe's |
-| FLD.106 | page tag | (found by a probe, not described in Part F) | bullet (one bullet per item; the bullet colour follows the card's colour and the reaction); arrow (the arrow placed in the tag); back button (the Back button, where the tag has one); text (the names of the items; the title of the tag) | 0 |  | found by a probe, not in Part F: the name may be the probe's; more than two components |
+| FLD.106 | page tag | (found by a probe, not described in Part F) | bullet (one bullet per item. The bullet colour follows the card's colour and the reaction); arrow (the arrow placed in the tag); back button (the Back button, where the tag has one); text (the names of the items. The title of the tag) | 0 |  | found by a probe, not in Part F: the name may be the probe's; more than two components |
 
 ### Names that need a look (43)
 

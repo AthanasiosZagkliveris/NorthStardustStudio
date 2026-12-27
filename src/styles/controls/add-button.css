@@ -104,3 +104,8 @@
     background: transparent !important;
 
 }
+
+/* THE EYE (EyeButton.tsx): switched off it is filled as the funnel is, and the gap beside its strike is the box's own fill, so the strike stands apart from the eye. */
+.plus-box.eye-box[data-active] .eye-box-gap {
+    stroke: var(--plus-fill, var(--text-default));
+}

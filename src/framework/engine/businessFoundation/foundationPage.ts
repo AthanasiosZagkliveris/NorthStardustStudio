@@ -280,6 +280,8 @@ export interface BusinessOfferingValue {
     wasHybrid?: boolean;
     /** O24 said Food or drink before 2026-12-18: the Review says Tiles does not cover food, until the Type is changed (offeringTypeRead). */
     wasFood?: boolean;
+    /** Switched off with its eye (owner, 2026-12-27): kept with every answer and link, but no page, total or document counts it (countedOfferings.ts). */
+    inactive?: boolean;
 }
 
 /**
@@ -631,7 +633,8 @@ function asBusinessOffering(entry: unknown): BusinessOfferingValue {
         ...(packItems.length > 0 ? { packItems } : {}),
         ...(trialDays ? { trialDays } : {}),
         ...(typed.wasHybrid || offering.wasHybrid === true ? { wasHybrid: true } : {}),
-        ...(typed.wasFood || offering.wasFood === true ? { wasFood: true } : {})
+        ...(typed.wasFood || offering.wasFood === true ? { wasFood: true } : {}),
+        ...(offering.inactive === true ? { inactive: true } : {})
     };
 
 }
