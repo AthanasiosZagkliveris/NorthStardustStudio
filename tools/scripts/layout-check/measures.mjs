@@ -859,7 +859,7 @@ export function measureTextLook() {
         ["1. Page, the page's name", ".interview-header h1 > .interview-header-page-title", { weight: [700], caps: null, spacing: 0.05, after: [400], afterSpacing: 0 }],
         ["2. Section, chapter", ".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label", { weight: [600], caps: true, spacing: 0.05 }],
         ["2. Section, dialog", ".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title:not([data-top-back] *)", { weight: [700], caps: true, spacing: 0.05 }],
-        ["3. Item, tile", ".section-tile:not(.card-tile) > .section-tile-title:not(.card-box-add-words)", { weight: [600], caps: true, spacing: 0.05 }],
+        ["4. Body, tile", ".section-tile:not(.card-tile) > .section-tile-title:not(.card-box-add-words)", { weight: [600], caps: true, spacing: 0.05 }],
         ["4. Body, label", ".field-label:not(.business-engagement-section-head *, .section-band *, .section-band-stacked *, [data-top-back] [data-top-title] *, [data-part~='dialog-title'] *, .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child *, th *, [role='columnheader'] *)", { weight: [400], caps: false, spacing: 0 }],
     ];
     const out = [];
@@ -2851,6 +2851,13 @@ export function measureFloatedCardGrid() {
         // 344 to 424, the dropdown ending 8px before it, at 336.)
         const hoursRow = !!row && [...row.children].some(part => part.matches(".business-capability-performer-hours, .business-capability-row-spacer-hours") && shown(part));
         if (hoursRow && control.matches(".business-capability-performer-hours") && near(left, [344]) && near(right, [424])) continue;
+        // (A one-off's or an annual routine's hours in the Code cell beside it, 296 to 424, the dropdown to 288 (owner, 2026-12-27 09:59 UTC+2: "Follow the green's
+        // card, place the hrs next to the names"); a Production card's Unit with its Qty in the XS cell after it, as an Input's amount (owner, 2026-12-27).)
+        const codeRow = hoursRow && !!row.closest(".business-capability-performers")?.querySelector(":scope > .business-capability-performer > .business-capability-performer-hours[data-size='code']");
+        if (codeRow && control.matches(".business-capability-performer-hours") && near(left, [296]) && near(right, [424])) continue;
+        if (codeRow && control.matches(".option-picker-trigger") && near(left, linked ? [...STARTS, 44] : STARTS) && near(right, [288])) continue;
+        const qtyRow = !!row && [...row.children].some(part => part.matches(".business-capability-production-qty") && shown(part));
+        if (qtyRow && control.matches(".option-picker-trigger") && near(left, linked ? [...STARTS, 44] : STARTS) && near(right, [336])) continue;
         if (hoursRow && control.matches(".option-picker-trigger") && near(left, linked ? [...STARTS, 44] : STARTS) && near(right, [336])) continue;
         // (A Dates Away row (Design 2 s4, "Milestones": "its Kind's dropdown in the name's place, then its From and To on the last two columns, each the Date
         // step"): the From from 92 and the To from 264, both 160; the Kind from 30 to the x -- on a card with no x column (a Founder's, `ownEdge`) the x stands
@@ -3061,7 +3068,8 @@ export function measureTextSizes() {
         ["page", ".interview-header h1 > .interview-header-page-title"],
         ["chapter", ".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label"],
         ["dialog", ".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title:not([data-top-back] *)"],
-        ["item", ".section-tile:not(.card-tile, [data-title-small]) > .section-tile-title:not(.card-box-add-words, .section-tile-dialog[data-symbol-layout] *, .section-tiles-completed[data-squeezed] *)"],
+        // (A tile's title at the body step, one under the item step: owner, 2026-12-27 09:48 UTC+2, "the next lower in the hierarchy".)
+        ["body", ".section-tile:not(.card-tile, [data-title-small]) > .section-tile-title:not(.card-box-add-words, .section-tile-dialog[data-symbol-layout] *, .section-tiles-completed[data-squeezed] *)"],
         // (A band's words: whatever element an editor puts them in, section-band.css's "Its words"; the band box itself is not text.)
         ["item", ":is(.section-band, .section-band-stacked):not([data-top-back] *) :not(button, button *, svg, svg *, .info-note, .info-note *)"],
         // (A dialog tile's list at the small step, a master tile's -- a page's or a chapter's -- at the body step: owner, 2026-12-12, "Keep the text in the listed
@@ -3080,7 +3088,7 @@ export function measureTextSizes() {
             if (purpose === "item" && node.closest('[data-part~="dialog-title"]') && (!phone || getComputedStyle(node).textTransform !== "uppercase")) continue;
             // (A dialog's tile titles on a phone take the small step (owner, 2026-12-15: "I prefer the smaller text, use that one on mobiles, for the in dialogue
             // card tiles"): row dialog-tile-titles-item-size checks them.)
-            if (purpose === "item" && phone && node.matches(".section-tile-title") && node.closest(".section-tile-dialog")) continue;
+            if (purpose === "body" && phone && node.matches(".section-tile-title") && node.closest(".section-tile-dialog")) continue;
             if (node.matches(":is(.section-band, .section-band-stacked) *") && ![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) continue;
             const size = parseFloat(getComputedStyle(node).fontSize);
             // (A chapter heading too long for its frame steps down 2px at a time to 18px, on one line (fitHeading; Design 2 s4, "Text sizes by screen group", Rules).)
@@ -5156,7 +5164,7 @@ export function measureDialogTileItemSize() {
     }
     const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
     const small = stepSize("--font-small");
-    const item = stepSize("--font-item");
+    const item = stepSize("--font-body");
     const tiles = [...dialog.querySelectorAll(phone ? ".section-tile" : ".section-tile:not(.card-tile)")].filter(tile => tile.closest(".section-tile-dialog") === dialog);
     const anySmall = tiles.some(tile => tile.hasAttribute("data-title-small"));
     const want = phone || anySmall ? small : item;
@@ -5167,7 +5175,7 @@ export function measureDialogTileItemSize() {
         const words = title.querySelector(":scope > :is(.section-tile-title-named, .section-tile-title-lines)") ?? title;
         const size = parseFloat(getComputedStyle(words).fontSize);
         if (Math.abs(size - want) > 0.1) {
-            out.push({ rule: "a dialog's tile titles are the item step, the small step together where one does not fit, the small step on a phone", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, wanted " + want + "px" + (phone ? " (a phone)" : anySmall ? " (one title does not fit)" : "") });
+            out.push({ rule: "a dialog's tile titles are the body step, the small step together where one does not fit, the small step on a phone", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, wanted " + want + "px" + (phone ? " (a phone)" : anySmall ? " (one title does not fit)" : "") });
         }
     }
     return out;

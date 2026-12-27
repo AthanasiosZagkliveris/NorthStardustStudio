@@ -4031,42 +4031,10 @@
               ],
               "activities": [
                 {
-                  "id": "activity-r7c2m9fk",
-                  "category": "production",
-                  "name": "Build component library",
-                  "description": "Reusable automation components: tested Make and Zapier templates for intake forms, document requests, reminders and reporting.",
-                  "performerIds": [
-                    "founder-q7m2x4ke",
-                    "partner-d8f3v6ls"
-                  ],
-                  "responsibleId": "founder-q7m2x4ke",
-                  "completed": false,
-                  "offeringIds": [
-                    "offering-b7w3m5qx",
-                    "offering-c2p8j6nv"
-                  ],
-                  "type": "",
-                  "madeBy": "",
-                  "timing": "one-off",
-                  "frequency": "",
-                  "startDate": "2027-01-04",
-                  "endDate": "2027-03-31",
-                  "offeringShares": {
-                    "offering-b7w3m5qx": "50",
-                    "offering-c2p8j6nv": "50"
-                  },
-                  "resources": [],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-q7m2x4ke": "60",
-                    "partner-d8f3v6ls": "30"
-                  }
-                },
-                {
                   "id": "activity-a8u2d5kx",
                   "category": "production",
                   "name": "Prepare the service: AI Workflow Audit",
-                  "description": "Get your equipment ready, and write your method, questions and report templates.",
+                  "description": "Get your equipment ready, and write your method, questions and report templates, and the audit's fixed-price proposal.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4085,7 +4053,7 @@
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-q7m2x4ke": "16"
+                    "founder-q7m2x4ke": "21"
                   },
                   "offeringActivity": "prepare:offering-a4k9r2td"
                 },
@@ -4093,9 +4061,10 @@
                   "id": "activity-b1h6q3zr",
                   "category": "production",
                   "name": "Prepare the service: Automation Build",
-                  "description": "Get your equipment ready, and set up your method, templates and tools.",
+                  "description": "Get your equipment ready, and set up your method, templates and tools: tested Make and Zapier components for intake forms, document requests, reminders and reporting, and the statement-of-work template.",
                   "performerIds": [
-                    "founder-q7m2x4ke"
+                    "founder-q7m2x4ke",
+                    "partner-d8f3v6ls"
                   ],
                   "responsibleId": "founder-q7m2x4ke",
                   "completed": false,
@@ -4106,13 +4075,14 @@
                   "madeBy": "",
                   "timing": "one-off",
                   "frequency": "",
-                  "startDate": "2027-01-11",
-                  "endDate": "2027-02-26",
+                  "startDate": "2027-01-04",
+                  "endDate": "2027-03-31",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "hours": {
-                    "founder-q7m2x4ke": "12"
+                    "founder-q7m2x4ke": "47",
+                    "partner-d8f3v6ls": "15"
                   },
                   "offeringActivity": "prepare:offering-b7w3m5qx"
                 },
@@ -4120,9 +4090,10 @@
                   "id": "activity-c5m9r7wj",
                   "category": "production",
                   "name": "Prepare the service: Automation Care Retainer",
-                  "description": "Get your equipment ready, and write the checklist and set up the kit.",
+                  "description": "Get your equipment ready, write the checklist and set up the kit, with the tested components the retainer keeps running.",
                   "performerIds": [
-                    "founder-q7m2x4ke"
+                    "founder-q7m2x4ke",
+                    "partner-d8f3v6ls"
                   ],
                   "responsibleId": "founder-q7m2x4ke",
                   "completed": false,
@@ -4133,7 +4104,7 @@
                   "madeBy": "",
                   "timing": "one-off",
                   "frequency": "",
-                  "startDate": "2027-01-18",
+                  "startDate": "2027-01-04",
                   "endDate": "2027-04-02",
                   "offeringShares": {},
                   "resources": [
@@ -4144,7 +4115,8 @@
                   ],
                   "performerPeople": {},
                   "hours": {
-                    "founder-q7m2x4ke": "24"
+                    "founder-q7m2x4ke": "54",
+                    "partner-d8f3v6ls": "15"
                   },
                   "offeringActivity": "prepare:offering-c2p8j6nv"
                 },
@@ -4276,36 +4248,6 @@
                   "performerPeople": {},
                   "hours": {
                     "founder-q7m2x4ke": "18"
-                  }
-                },
-                {
-                  "id": "activity-o6p3t8qa",
-                  "category": "sales",
-                  "name": "Proposal templates",
-                  "description": "Fixed-price proposal for the audit and a statement-of-work template for builds.",
-                  "performerIds": [
-                    "founder-q7m2x4ke"
-                  ],
-                  "responsibleId": "founder-q7m2x4ke",
-                  "completed": false,
-                  "offeringIds": [
-                    "offering-a4k9r2td",
-                    "offering-b7w3m5qx"
-                  ],
-                  "type": "",
-                  "madeBy": "",
-                  "timing": "one-off",
-                  "frequency": "",
-                  "startDate": "2027-02-08",
-                  "endDate": "2027-03-05",
-                  "offeringShares": {
-                    "offering-a4k9r2td": "50",
-                    "offering-b7w3m5qx": "50"
-                  },
-                  "resources": [],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-q7m2x4ke": "10"
                   }
                 },
                 {

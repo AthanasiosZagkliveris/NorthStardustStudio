@@ -230,6 +230,12 @@ The purposes chosen on Positioning put their options first (`PURPOSE_FIRST`), af
 - **Options:** Before the order; After the order. **"i":** "Before the order: kept in stock, made in batches. After the order: made for each buyer, with no finished stock." **Start:** Before the order. **Kept:** Before the order when you resell.
 - **Feeds:** a batch set-up on the Delivery card (made before), a deposit in O30 (made after), and How long (O15).
 
+### Which workshop? (a Physical product your organisation makes)
+
+- **Asked when:** O26 is You make it, O26m Your organisation, and the Organisation already holds a Workshop & Storage card (Infrastructure & Capability, Workspace); after O27. The first Offering, made before any workshop exists, is not asked: its Set up the workshop card makes the first one (the Offering-made cards plan, step 4; owner, 2026-12-27 04:51 UTC+2: "how could I control that they use the same or different workshop or stock?"; proposal https://claude.ai/artifact/5FCMDdHkX4prqd2qpEokUa).
+- **Control:** radio. **Options:** each Workshop & Storage card by its name, then A new one. **"i":** "The Workshop & Storage card it is made in. A new one makes its card on Infrastructure & Capability."
+- **Saved as:** the card's own Offerings tick (`workshopChoice.ts`): the chosen card is ticked for the Offering and every other Workshop & Storage card unticked, with its share for it. A new one makes a Workshop & Storage card named "Workshop & Storage: [Offering]", ticked for it. Changing the answer moves the tick; a card made earlier stays on Infrastructure & Capability.
+
 ### O35. Who does the work? (a Service)
 
 - **Options:** Your organisation; Another business. **"i":** "Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name." and "Its cost then comes from that business's card, and its limit sets how many you can sell." **Start:** Your organisation.

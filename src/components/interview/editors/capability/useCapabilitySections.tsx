@@ -62,7 +62,7 @@ export function useCapabilitySections(earlier: Earlier) {
     }, [dated]);
     const tileData = (id: string) => {
         const row = floorById.get(id);
-        return row ? { lines: tileLines(row, formatMoney, organisationCurrency ?? ""), marks: tileMarks(row, tileLines(row, formatMoney, organisationCurrency ?? "")), links: row.links, tone: row.tone, missing: row.missing } : {};
+        return row ? { lines: tileLines(row, formatMoney, organisationCurrency ?? ""), marks: tileMarks(row, tileLines(row, formatMoney, organisationCurrency ?? "")), links: row.links, tone: row.tone, hue: row.hue, missing: row.missing } : {};
     };
     /** A resource card's box: its number and name, the status and the cost on one line. */
     function resourceBox(
@@ -951,6 +951,8 @@ export function useCapabilitySections(earlier: Earlier) {
             empty: false,
             view: true,
             isChannelCard: (cardId: string) => channelToneIds.has(cardId),
+            // (An activity card an Offering made floats in its one blue.)
+            hueFor: (cardId: string) => floorById.get(cardId)?.hue,
             items: lined.flatMap(category => big(category) ? [category.title] : category.cards.map(card => card.name.trim() || card.unnamed)),
             // A category with no card is faded; Offering's Channel line (Resources) is teal; a line of Offering's Activities / Partners & Suppliers that holds cards a channel made has a teal bullet behind its own.
             itemMarks: lined.flatMap((category): ItemMark[] => big(category)
