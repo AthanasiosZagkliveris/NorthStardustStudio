@@ -4394,6 +4394,19 @@
                   "offeringActivity": "quote:offering-a4k9r2td",
                   "hours": {
                     "founder-q7m2x4ke": "2.75"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "slots": [
+                        {
+                          "id": "slot-qf-quote-audit",
+                          "hours": "2.75",
+                          "times": "1",
+                          "start": "14:00",
+                          "day": "mon"
+                        }
+                      ]
+                    }
                   }
                 },
                 {
@@ -4422,6 +4435,19 @@
                   "offeringActivity": "quote:offering-b7w3m5qx",
                   "hours": {
                     "founder-q7m2x4ke": "2.75"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "slots": [
+                        {
+                          "id": "slot-qf-quote-build",
+                          "hours": "2.75",
+                          "times": "1",
+                          "start": "14:00",
+                          "day": "tue"
+                        }
+                      ]
+                    }
                   }
                 },
                 {
@@ -4450,6 +4476,19 @@
                   "offeringActivity": "quote:offering-c2p8j6nv",
                   "hours": {
                     "founder-q7m2x4ke": "1.25"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "slots": [
+                        {
+                          "id": "slot-qf-quote-care",
+                          "hours": "1.25",
+                          "times": "1",
+                          "start": "14:00",
+                          "day": "wed"
+                        }
+                      ]
+                    }
                   }
                 }
               ],
