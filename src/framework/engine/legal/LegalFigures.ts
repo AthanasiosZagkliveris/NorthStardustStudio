@@ -336,6 +336,38 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-27", review: { months: 12 } },
     { id: "holiday-pay-rate", country: "NZ", label: "Pay-as-you-go holiday pay", unit: "% of gross earnings", note: "Irregular or intermittent work, or a genuine fixed term under 12 months; never less than 8%.",
         values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.nzPayAsYouGoHolidayPay, checked: "2026-12-27", review: { months: 12 } },
+    // THE OWNERS' OWN CONTRIBUTIONS (Questions 19 s4.30): what an owner who takes drawings pays personally on their share of the profit, read by
+    // ownContributions.ts. Great Britain's Class 4 (Class 2 is treated as paid from £7,105 of profit); the United States' self-employment tax on 92.35% of the
+    // net earnings, at both halves of the Social Security and Medicare rates of the employer-tax row; Canada's both halves of CPP and CPP2 read from the
+    // employer-tax row too, so no figure is held twice.
+    { id: "self-employed-contributions", country: "GB", label: "Class 4 National Insurance", unit: "per year", note: "6% of profits between the Lower and Upper Profits Limits, 2% above.",
+        values: [{ from: "2024-04-06", value: { lower: 12570, upper: 50270, main: 6, additional: 2 } }], source: SOURCES.gbSelfEmployedNi, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "self-employed-contributions", country: "US", label: "Self-employment tax", unit: "per year", note: "On 92.35% of the net earnings, once they come to $400 or more: Social Security 12.4% up to the wage base, Medicare 2.9% on all.",
+        values: [{ from: "2026-01-01", startKnown: false, value: { share: 92.35, least: 400 } }], source: SOURCES.usSelfEmploymentTax, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
+    // THE WEEKLY HOURS THE LAW HOLDS (Questions 19 s4.32; plan "Staff cards", PR 4 S5): a hard limit where `hard` is true -- Ireland's 48 a week on average,
+    // the Northwest Territories' and Nunavut's 60 a week (10 a day) -- so a Staff card's Working Hours take no more; elsewhere the law's week, for the "i".
+    { id: "weekly-hours", country: "GB", label: "Maximum weekly working hours", unit: "hours a week", note: "On average, normally over 17 weeks; the worker may opt out.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: false, averaged: "17 weeks" } }], source: SOURCES.gbMaximumWeeklyHours, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "IE", label: "Maximum average working week", unit: "hours a week", note: "On average over 4 months, 6 for seasonal work.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: true, averaged: "4 months" } }], source: SOURCES.ieHoursAndWages, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "CA-NT", label: "Maximum hours of work", unit: "hours a week", note: "10 a day and 60 a week without an extended hours order.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 60, hard: true, day: 10 } }], source: SOURCES.ntEmploymentStandards, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "CA-NU", label: "Maximum hours of work", unit: "hours a week", note: "10 a day and 60 a week (Labour Standards Act, s. 5) without a permit.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 60, hard: true, day: 10 } }], source: SOURCES.nuGeneralHolidays, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "AU", label: "Maximum weekly hours (National Employment Standards)", unit: "hours a week", note: "For a full-time employee, plus reasonable additional hours.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 38, hard: false } }], source: SOURCES.auMaximumWeeklyHours, checked: "2026-12-27", review: { months: 12 } },
+    { id: "weekly-hours", country: "NZ", label: "Maximum hours in the employment agreement", unit: "hours a week", note: "Not counting overtime, unless the employer and employee agree otherwise.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { hours: 40, hard: false } }], source: SOURCES.nzHoursOfWork, checked: "2026-12-27", review: { months: 12 } },
+    // PAID SICK LEAVE, NATIONAL (Questions 19 s4.32): Sick is kept in the Log, never planned, so it is named in the Working Hours "i" only. The United States'
+    // and each Canadian province's are the place rules'.
+    { id: "sick-pay", country: "GB", label: "Statutory Sick Pay", unit: "per week", note: "Paid by the employer, for up to 28 weeks.",
+        values: [{ from: "2026-04-06", startKnown: false, value: { weekly: 123.25, weeks: 28 } }], source: SOURCES.gbStatutorySickPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
+    { id: "sick-pay", country: "IE", label: "Statutory sick leave", unit: "days a year", note: "Certified sick days at 70% of the usual daily pay, at most €110 a day, after 13 weeks' service.",
+        values: [{ from: "2024-01-01", value: { days: 5, share: 70, cap: 110, serviceWeeks: 13 } }], source: SOURCES.ieSickLeave, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
+    { id: "sick-pay", country: "AU", label: "Paid sick & carer's leave", unit: "days a year", note: "For full-time employees, pro rata for part-time; casuals get none paid.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { days: 10 } }], source: SOURCES.auSickCarersLeave, checked: "2026-12-27", review: { months: 12 } },
+    { id: "sick-pay", country: "NZ", label: "Sick leave", unit: "days a year", note: "After 6 months with the same employer; unused days roll over to at most 20.",
+        values: [{ from: "2026-12-27", startKnown: false, value: { days: 10, afterMonths: 6, most: 20 } }], source: SOURCES.nzSickLeave, checked: "2026-12-27", review: { months: 12 } },
     // STATUTORY MATERNITY PAY (Great Britain, Questions 19 s4.29): 90% of average weekly earnings for 6 weeks, then the flat rate or 90% if lower, to 39 weeks;
     // the employer claims back 92%, or 109% under Small Employers' Relief (Class 1 National Insurance of £45,000 or less in the last tax year).
     { id: "maternity-pay", country: "GB", label: "Statutory Maternity Pay", unit: "per week", note: "Claimed back from HMRC: 92%, or 109% for a small employer (Recover statutory payments, GOV.UK).",

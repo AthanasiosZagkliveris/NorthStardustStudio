@@ -1,7 +1,8 @@
 import { contractLoading, contractName, type ContractKind } from "../../../../framework/engine/legal/Contracts.ts";
 import { staffContract as staffContractOf } from "../../../../framework/engine/financial/taskbookCosts.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../../../../framework/engine/legal/PublicHolidays.ts";
-import { accUnitOf, cardEmployerCosts } from "../../../../framework/engine/financial/EmployerCosts.ts";
+import { accUnitOf, cardEmployerCosts, employerPlaceOf } from "../../../../framework/engine/financial/EmployerCosts.ts";
+import { monthOfWeek, weekOfMonth, workingHoursMost, workingHoursWeekly, workingWeekInfo } from "../../../../framework/engine/legal/workingWeek.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
  * THE FIELDS OF A CARD: cost, payment plan, deposit, warranty, rate, links and the resource card.
@@ -1157,11 +1158,19 @@ export function useCapabilityCardFields(earlier: Earlier) {
                        the Delivery Team's and the Admin Team's, says the hours a month the person is paid to work. Their ongoing activities come
                        out of them first; what is left delivers their part of each sale. Stored as `hoursAvailable`, so a saved "Hours a month they can give" reads
                        as Working Hours and no figure moves. A Partner's or Supplier's card keeps "Hours a month they can give": their time is bought by the job.) */
-                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && {
+                    // (A WEEK OR A MONTH, AND THE LAW'S WEEK (Questions 19 s4.32): a week where the pay is weekly or the country pays by the week, the kept answer
+                    // still the hours a month; a hard limit holds the box, Ireland's 48 and the Northwest Territories' and Nunavut's 60.)
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && (() => {
+                        const organisation = asLegalEntityValue(legalEntity).organisation;
+                        const weekly = workingHoursWeekly(organisation.country, slot.cost.frequency);
+                        const place = employerPlaceOf(organisation).place;
+                        const most = workingHoursMost(organisation.country, place, slot.startDate || todayIsoDate(), weekly);
+                        return {
                         field: "Working Hours", by: "business", keyLabel: "Working Hours", side: true,
                         info: [
-                            "The hours a month they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.",
-                            ...paidLeaveInfo(asLegalEntityValue(legalEntity).organisation.country),
+                            "The hours " + (weekly ? "a week" : "a month") + " they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.",
+                            ...workingWeekInfo(organisation.country, place, slot.startDate || todayIsoDate(), moneyFormatter(organisationCurrency)),
+                            ...paidLeaveInfo(organisation.country),
                             // (England's apprenticeship rule, so only in Great Britain's "i": Questions 19 s4.27, every "i" by country.)
                             ...(asLegalEntityValue(legalEntity).organisation.country === "GB" ? [
                                 "Add an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.",
@@ -1170,14 +1179,15 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         ],
                         control: (
                             <HoursCell
-                                maxHours={HOURS_LIMITS.month}
-                                aria-label={"Resource " + number + " working hours a month"}
+                                maxHours={most ?? (weekly ? HOURS_LIMITS.week : HOURS_LIMITS.month)}
+                                aria-label={"Resource " + number + " working hours " + (weekly ? "a week" : "a month")}
                                 disabled={disabled}
-                                value={slot.hoursAvailable}
-                                onChange={(next) => onSlot({ hoursAvailable: next })}
+                                value={weekly ? weekOfMonth(slot.hoursAvailable) : slot.hoursAvailable}
+                                onChange={(next) => onSlot({ hoursAvailable: weekly ? monthOfWeek(next) : next })}
                             />
                         )
-                    },
+                        };
+                    })(),
                     // (THE CONTRACT, READ FROM THE TASKBOOK, Questions 19 s4.28: no field; a line under the Working Hours, in the country's words.)
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && (() => {
                         const kind = cardContract(slot).contract;

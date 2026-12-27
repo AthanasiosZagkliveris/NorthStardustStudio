@@ -476,8 +476,27 @@ Supersedes the place of s4.17's rows (Founder and Staff cards) and the Calendar 
 
 - **Holiday pay on hours that change** (register rows `holiday-pay-rate`, Research 25 F26; EmployerCosts.ts rule `holiday`): a card whose contract reads Irregular hours (s4.28) carries Great Britain's rolled-up 12.07% of its pay (irregular hours and part-year workers, leave years from 1 April 2024), Ireland's 8% of the hours worked, or New Zealand's pay-as-you-go 8%, which New Zealand also gives a genuine fixed term under 12 months. It is a line of its own beside the pay ("Holiday pay") and counts as pay for the employer's tax and pension on it. A steady contract's pay already runs on through its holidays; Australia's casual loading stands in for leave; Canada's vacation pay is each province's (place rules).
 - **Parental dates** (the Taskbook's Leave tab; parentalLeave.ts): where the state pays the parent (Ireland's Maternity Benefit, Canada's EI benefits, Australia's Parental Leave Pay, New Zealand's paid parental leave) the card's pay stops on those working days, month by month (`unpaidShares`, read by `costSchedule`). In Great Britain the employer pays Statutory Maternity Pay in place of the pay (90% of average weekly earnings for 6 weeks, then the flat rate or 90% if lower, to 39 weeks; register row `maternity-pay`, Research 25 F27) and claims back 92%, or 109% under Small Employers' Relief (Class 1 National Insurance of £45,000 or less a year): only what is left is a cost ("Statutory Maternity Pay not claimed back"), none for a small employer. The earnings test for Statutory Maternity Pay is not checked. In the United States no federal law pays the leave, and the pay runs on.
-- **Training** is paid time: the pay runs on through it. **Sick** days are written in the Log (its pay "i" comes with PR 4).
+- **Training** is paid time: the pay runs on through it. **Sick** days are written in the Log (their pay is named in the Working Hours "i", s4.32).
 - **The "i" beside each kind** on the Leave tab, for staff only, says what it means for the pay in the business's own country, with its official page (`leaveNotes`).
+
+### 4.30 The owners' own contributions (owner's go 2026-12-27 07:49 UTC+2 on "Staff cards: the build plan", PR 4)
+
+- **Who:** owners who take drawings (a sole trader, a partnership, an LLC: `ownersTakeDrawings`). A company's directors are paid a salary, so their tax is the employer's (s4.28).
+- **What** (ownContributions.ts; register rows `self-employed-contributions`, Research 25 F28): Great Britain's Class 4 National Insurance, 6% of the profit between the Lower and Upper Profits Limits and 2% above; the United States' self-employment tax on 92.35% of the net earnings once that comes to $400, Social Security at 12.4% up to the wage base and Medicare at 2.9%; Canada's both halves of CPP and CPP2, read from the `employer-tax` row, so no figure is held twice. Quebec's QPP is the place rules'. Ireland, Australia and New Zealand: none here.
+- **On what:** each owner's share of each plan year's profit before tax, by the Ownership on the Legal Entity, else in equal shares; accrued month by month like the income tax, nothing on a loss.
+- **Where:** the Financial Forecast's table "Owners' Own Contributions", after "Profit Kept in the Business", with a note. Never a line of the profit and loss or the cash flow: the owners pay it personally, so the drawings need to cover it.
+
+### 4.31 The money check (PR 4)
+
+- **What** (staffCheck.ts): each Staff card's full cost a month (its pay, extra hours and overtime, and the employer's own costs on them, averaged over the months it is paid) and the month it starts; break even with the Staff cards and without them; the lowest cash month.
+- **Where:** the Costs tile, under the largest expenses, as "Staff cards" with its "i"; each card's name opens it where it was recorded.
+- **When short** (the Staff cards move break even later, or the cash is below zero in a month one is paid): one note names what lowers the cost, a later Start date or fewer Working Hours, or more sales or funding; in Australia, with a Casual card, that a part-time Permanent contract carries no 25% casual loading.
+
+### 4.32 Working Hours a week or a month, the law's week and sick pay (PR 4)
+
+- **A week or a month, no new field** (workingWeek.ts): the Working Hours read a week where the pay is Per week, or where the country pays by the week (Ireland, the US, Canada, Australia, New Zealand) and the pay is not Monthly; else a month. The kept answer stays the hours a month (a week x 52 / 12), so no figure moves.
+- **Hard limits** (register rows `weekly-hours`, Research 25 F29): Ireland's 48 hours a week on average and the Northwest Territories' and Nunavut's 60 hold the box at that most. Great Britain's 48 (the worker may opt out), Australia's 38 plus reasonable extra hours and New Zealand's 40 unless agreed are named in the "i"; the US names its federal overtime week, Canada's other provinces their own rules (the place rules).
+- **Sick pay in the "i"** (register rows `sick-pay`, Research 25 F30): Great Britain's Statutory Sick Pay, Ireland's statutory sick leave, Australia's sick and carer's leave and New Zealand's sick leave, each with its official page. Sick days stay in the Log, so they are not planned or costed.
 
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 

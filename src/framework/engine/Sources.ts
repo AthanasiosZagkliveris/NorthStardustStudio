@@ -616,6 +616,94 @@ export const SOURCES = {
         url: "https://www.ird.govt.nz/paid-parental-leave",
         checked: "2026-12-27"
     },
+    gbMaximumWeeklyHours: {
+        authors: ["Department for Business and Trade"],
+        year: "2026",
+        title: "Maximum weekly working hours",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/maximum-weekly-working-hours/weekly-working-hours-and-rest",
+        checked: "2026-12-27"
+    },
+    ieHoursAndWages: {
+        authors: ["Workplace Relations Commission"],
+        year: "2026",
+        title: "Hours and wages",
+        publisher: "Workplace Relations Commission",
+        url: "https://www.workplacerelations.ie/en/what_you_should_know/hours-and-wages",
+        checked: "2026-12-27"
+    },
+    ntEmploymentStandards: {
+        authors: ["Government of the Northwest Territories"],
+        year: "2026",
+        title: "Employment standards fact sheet",
+        publisher: "Government of the Northwest Territories",
+        url: "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
+        checked: "2026-12-27"
+    },
+    auMaximumWeeklyHours: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Maximum weekly hours fact sheet",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/maximum-weekly-hours",
+        checked: "2026-12-27"
+    },
+    nzHoursOfWork: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Hours of work",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/pay-and-hours/hours-and-breaks/hours-of-work",
+        checked: "2026-12-27"
+    },
+    gbStatutorySickPay: {
+        authors: ["Department for Work and Pensions"],
+        year: "2026",
+        title: "Statutory Sick Pay (SSP)",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/statutory-sick-pay",
+        checked: "2026-12-27"
+    },
+    ieSickLeave: {
+        authors: ["Workplace Relations Commission"],
+        year: "2026",
+        title: "Sick leave",
+        publisher: "Workplace Relations Commission",
+        url: "https://workplacerelations.ie/en/what_you_should_know/leave/sick-leave/",
+        checked: "2026-12-27"
+    },
+    auSickCarersLeave: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Sick and carer's leave",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/leave/sick-and-carers-leave",
+        checked: "2026-12-27"
+    },
+    nzSickLeave: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Sick leave entitlements",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/leave-and-holidays/sick-leave/sick-leave-entitlements/",
+        checked: "2026-12-27"
+    },
+    gbSelfEmployedNi: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Self-employed National Insurance rates",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/self-employed-national-insurance-rates",
+        checked: "2026-12-27"
+    },
+    usSelfEmploymentTax: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "Topic no. 554, Self-employment tax",
+        publisher: "IRS",
+        url: "https://www.irs.gov/taxtopics/tc554",
+        checked: "2026-12-27"
+    },
     gbHolidayPayReforms2024: {
         authors: ["Department for Business and Trade"],
         year: "2024",

@@ -49,6 +49,8 @@
 
 import type { LegalEntityValue } from "../answers/AnswerUtils.ts";
 import type { CalculatedResult } from "./CalculatedLines.ts";
+import { employerPlaceOf } from "./EmployerCosts.ts";
+import { ownContributions } from "./ownContributions.ts";
 import {
     monthlyEquivalent,
     scheduledAmount,
@@ -114,6 +116,11 @@ export interface Forecast {
      * where founders are paid a salary (a cost already).
      */
     profitKept: ForecastTable | null;
+    /**
+     * Where the owners take drawings: what each pays personally on their share of the profit (ownContributions.ts, Questions 19 s4.30). Null where the
+     * country holds none, or the founders are paid a salary.
+     */
+    ownContributions: ForecastTable | null;
     balanceSheet: ForecastTable;
     cashFlow: ForecastTable;
     /** Equipment bought and deposits paid: the capital-expenditure budget. */
@@ -126,6 +133,7 @@ function forecastTables(forecast: Forecast): ForecastTable[] {
     return [
         forecast.profitAndLoss,
         ...(forecast.profitKept ? [forecast.profitKept] : []),
+        ...(forecast.ownContributions ? [forecast.ownContributions] : []),
         forecast.balanceSheet,
         forecast.cashFlow
     ];
@@ -672,6 +680,21 @@ export function financialForecast(
         }
         : null;
 
+    /* THE OWNERS' OWN CONTRIBUTIONS (Questions 19 s4.30): paid by each owner on their share of the profit, so never a line of the statements above. */
+    const own = drawingsTaken
+        ? ownContributions(legalEntity.organisation.country, employerPlaceOf(legalEntity.organisation).place, legalEntity.founders, cut(profit), start)
+        : null;
+    const ownTable: ForecastTable | null = own && own.owners.some(owner => some(owner.values))
+        ? {
+            title: "Owners' Own Contributions",
+            note: "What each owner pays personally on their share of the profit: " + own.label + ". It is not a cost of the business, so the drawings need to cover it.",
+            rows: [
+                ...own.owners.map(owner => flow(owner.name + ": " + own.label, owner.values)),
+                ...(own.owners.length > 1 ? [{ ...flow("Total", own.owners.reduce((sum, owner) => sum.map((amount, index) => amount + owner.values[index]), cut(zeros()))), total: true }] : [])
+            ]
+        }
+        : null;
+
     /* The cash flow, by activity (direct method). Money in is positive,
        money out negative; each activity nets to its own total. */
     const operatingRows = [
@@ -838,6 +861,7 @@ export function financialForecast(
         months: Array.from({ length }, (_, index) => planMonthLabel(start, index + 1)),
         profitAndLoss,
         profitKept,
+        ownContributions: ownTable,
         balanceSheet,
         cashFlow,
         capitalExpenditure,
@@ -868,6 +892,10 @@ export function financialForecast(
                 ? [taxRate !== null
                     ? "Profit kept in the business is the profit after tax less the drawings. It matches Sustainability's revenue less costs, month by month, except where the profit and loss also counts one-time costs, depreciation, grants, loan interest or income tax as they fall."
                     : "Profit kept in the business matches Sustainability's revenue less costs, month by month, except where the profit and loss also counts one-time costs, depreciation, grants or loan interest as they fall."]
+                : []),
+            ...(ownTable && own
+                ? ["Owners' own contributions (" + own.label + ") are worked out on each owner's share of each plan year's profit before tax, by the Ownership on the Legal Entity, else in equal shares, at the rates of " + own.source.publisher + ". " +
+                    "They are paid by the owners personally, so they are in no statement of the business."]
                 : []),
             "The cash flow is grouped into operating, investing and financing activities (direct method); interest paid is an operating payment.",
             "Cash below zero is shown as a current liability, Cash shortfall (unfunded): money the plan still has to find.",

@@ -43,6 +43,21 @@ describe("the forecast's accounting conventions", () => {
         organisationName: "Quillfield Automation"
     };
 
+    test("a sole proprietor's own self-employment tax: on 92.35% of each plan year's profit, in no statement (Questions 19 s4.30)", () => {
+        const { forecast } = businessForecast(quillSessions);
+        const own = forecast.ownContributions!;
+        expect(own.title).toBe("Owners' Own Contributions");
+        expect(own.rows.map(row => row.label)).toEqual(["Jordan Ellis: Self-employment tax"]);
+        const profit = forecast.profitAndLoss.rows.find(entry => entry.label === "Profit before tax")!.values;
+        const year = (values: number[], from: number) => values.slice(from, from + 12).reduce((sum, amount) => sum + amount, 0);
+        for (const from of [0, 12, 24]) {
+            const earnings = Math.max(0, year(profit, from)) * 0.9235;
+            expect(year(own.rows[0].values, from)).toBeCloseTo(earnings < 400 ? 0 : earnings * 0.153, 1);
+        }
+        expect(forecast.profitAndLoss.rows.some(entry => /self-employment/i.test(entry.label))).toBe(false);
+        expect(forecast.cashFlow.rows.some(entry => /self-employment/i.test(entry.label))).toBe(false);
+    });
+
     test("a sole proprietor's founder pay is drawings, and the balance sheet still balances", () => {
         const { forecast } = businessForecast(quillSessions);
         const pl = (label: string) => forecast.profitAndLoss.rows.find(entry => entry.label === label);
@@ -392,7 +407,7 @@ describe("Quillfield: the documents tie together", () => {
     test("the projections: Year 1 by quarter, the later years by year, capital expenditure and assumptions", () => {
         const projections = planMd.slice(planMd.indexOf("## 13. Financial Appendix A: Funding Request, Financial Projections"), planMd.indexOf("## 14. "));
         const headings = [...projections.matchAll(/^### (.+)$/gm)].map(match => match[1]);
-        expect(headings).toEqual(["Profit & Loss", "Profit Kept in the Business", "Balance Sheet", "Cash Flow", "Capital Expenditure", "Assumptions"]);
+        expect(headings).toEqual(["Profit & Loss", "Profit Kept in the Business", "Owners' Own Contributions", "Balance Sheet", "Cash Flow", "Capital Expenditure", "Assumptions"]);
         expect(projections).toContain("| USD | Q1 | Q2 | Q3 | Q4 | Year 1 | Year 2 | Year 3 |");
         expect(projections).toContain("**Periods:** Q1: Aug – Oct 2026; Q2: Nov 2026 – Jan 2027; Q3: Feb – Apr 2027; Q4: May – Jul 2027; Year 2: Aug 2027 – Jul 2028; Year 3: Aug 2028 – Jul 2029.");
         expect(projections).toContain("they are not extended to five years");
@@ -541,7 +556,7 @@ describe("Quillfield: the documents tie together", () => {
             .filter(row => !row.heading && !row.total && row.text === undefined)
             .forEach(row => expect(row.values.some(amount => Math.abs(amount) > 0.005), row.label).toBe(true)));
         expect(annual.tables.map(table => table.title))
-            .toEqual(["Profit & Loss Forecast", "Profit Kept in the Business", "Balance Sheet", "Cash-Flow Forecast"]);
+            .toEqual(["Profit & Loss Forecast", "Profit Kept in the Business", "Owners' Own Contributions", "Balance Sheet", "Cash-Flow Forecast"]);
         const byTitle = (view: typeof annual, title: string) => view.tables.find(table => table.title === title)!;
         expect(byTitle(annual, "Cash-Flow Forecast").rows.some(row => row.label === "Interest paid")).toBe(false);
         const monthly = forecastView(forecast, "monthly", 2);
@@ -582,6 +597,7 @@ describe("Quillfield: the documents tie together", () => {
         expect(monthly.sections.map(entry => entry.title)).toEqual([
             "Profit & Loss Forecast: Year 1", "Profit & Loss Forecast: Year 2", "Profit & Loss Forecast: Year 3",
             "Profit Kept in the Business: Year 1", "Profit Kept in the Business: Year 2", "Profit Kept in the Business: Year 3",
+            "Owners' Own Contributions: Year 1", "Owners' Own Contributions: Year 2", "Owners' Own Contributions: Year 3",
             "Balance Sheet: Year 1", "Balance Sheet: Year 2", "Balance Sheet: Year 3",
             "Cash-Flow Forecast: Year 1", "Cash-Flow Forecast: Year 2", "Cash-Flow Forecast: Year 3",
             "Loan Repayments", "Notes"
@@ -598,14 +614,14 @@ describe("Quillfield: the documents tie together", () => {
         // A single plan year is already narrow enough: left as one table.
         const oneYear = businessForecastContent(all, "monthly", 1);
         expect(oneYear.sections.map(entry => entry.title)).toEqual([
-            "Profit & Loss Forecast", "Profit Kept in the Business", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Notes"
+            "Profit & Loss Forecast", "Profit Kept in the Business", "Owners' Own Contributions", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Notes"
         ]);
 
         // The annual view is narrow regardless of plan length: never split.
         const annual = businessForecastContent(all, "annual", 3);
         expect(annual.landscape).toBe(true);
         expect(annual.sections.map(entry => entry.title)).toEqual([
-            "Profit & Loss Forecast", "Profit Kept in the Business", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Notes"
+            "Profit & Loss Forecast", "Profit Kept in the Business", "Owners' Own Contributions", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Notes"
         ]);
     });
 

@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,093 tests in 302 files.**
+**3,107 tests in 305 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,163 | 121 |
-| [Business rules](#business-rules-every-test) | 1,430 | 125 |
+| [Business rules](#business-rules-every-test) | 1,444 | 128 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2074,9 +2074,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-125 files, 1,430 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+128 files, 1,444 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (48 files, 546 tests)
+### src/framework/engine/ (48 files, 547 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2170,9 +2170,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the plan's Market Analysis gives each segment's market size and outlook, or leaves the part out
   - the Business System's export carries it
 
-#### BusinessForecast.test.ts (54)
+#### BusinessForecast.test.ts (55)
 
-- **the forecast's accounting conventions** (3)
+- **the forecast's accounting conventions** (4)
+  - a sole proprietor's own self-employment tax: on 92.35% of each plan year's profit, in no statement (Questions 19 s4.30)
   - a sole proprietor's founder pay is drawings, and the balance sheet still balances
   - reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)
   - a company's founders are paid a salary; a grant is never capital
@@ -3777,7 +3778,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (20 files, 219 tests)
+### src/framework/engine/financial/ (22 files, 228 tests)
 
 #### Amounts.test.ts (9)
 
@@ -4053,6 +4054,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
 
+#### ownContributions.test.ts (5)
+
+- **ownContributions** (5)
+  - Great Britain: Class 4, 6% between the profits limits and 2% above
+  - United States: self-employment tax on 92.35% of the earnings, Social Security up to the wage base
+  - Canada: both halves of CPP and CPP2; Quebec's QPP is the province's
+  - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
+  - nothing on a loss
+
 #### parentalLeave.test.ts (9)
 
 - **Parental days on the pay** (3)
@@ -4101,6 +4111,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - raises a Max under the Min to the Min
   - leaves empty boxes empty
 
+#### staffCheck.test.ts (4)
+
+- **staffCheck** (4)
+  - finds the Staff cards with their extra hours, never the founders' pay
+  - gives each card's full cost a month from its Start date
+  - is short when the Staff cards move break even later, or the cash below zero once they are paid
+  - says nothing with no Staff card
+
 #### survivalBudget.test.ts (7)
 
 - **the survival budget** (7)
@@ -4121,7 +4139,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
   - gives a Staff card's planned hours week by week, and the contract they make (Questions 19 s4.28)
 
-### src/framework/engine/legal/ (13 files, 95 tests)
+### src/framework/engine/legal/ (14 files, 99 tests)
 
 #### Contracts.test.ts (6)
 
@@ -4285,6 +4303,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **amounts** (2)
   - writes every amount as plain dollars in digits
   - marks every formation and publication fee as one time
+
+#### workingWeek.test.ts (4)
+
+- **workingWeek** (4)
+  - reads a week where the country pays by the week, a month in Great Britain or for a Monthly pay
+  - keeps the hours a month: a week is x 52 / 12
+  - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
+  - names each country's own week and sick pay in the "i"
 
 ### src/framework/engine/status/ (2 files, 12 tests)
 
