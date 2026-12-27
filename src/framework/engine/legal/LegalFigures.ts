@@ -225,6 +225,16 @@ const ROWS: readonly LegalFigure[] = [
     taxRate("CA", [{ from: "2008-01-01", value: 5 }], SOURCES.caGstHstWhichRate, "05-01"),
     taxRate("AU", [{ from: "2000-07-01", value: 10 }], SOURCES.auNzGstCompared, "06-01"),
     taxRate("NZ", [{ from: "2010-10-01", value: 15 }], SOURCES.auNzGstCompared, "06-01"),
+    // CANADA BY PROVINCE (the law by place proposal P2; the CRA's own table, read 2026-12-27): the HST provinces' rate, GST and the province's part in one, where the
+    // business works (PlaceOfWork.ts; figureWhere falls back to the 5% GST of "CA"). Nova Scotia's provincial part fell to 9% on 1 April 2025. Reviewed after each
+    // spring budget.
+    ...([["NB", [{ from: "2016-07-01", value: 15 }]], ["NL", [{ from: "2016-07-01", value: 15 }]], ["NS", [{ from: "2013-04-01", startKnown: false, value: 15 }, { from: "2025-04-01", value: 14 }]],
+        ["ON", [{ from: "2013-04-01", startKnown: false, value: 13 }]], ["PE", [{ from: "2016-10-01", value: 15 }]]] as [string, DatedValue<number>[]][])
+        .map(([province, values]) => ({ ...taxRate("CA-" + province, values, SOURCES.caGstHstRates, "05-01"), label: "HST rate", checked: "2026-12-27" })),
+    // THE PROVINCE'S OWN SALES TAX, beside the 5% GST, in the four provinces that keep one (PST in British Columbia and Saskatchewan, RST in Manitoba, QST in
+    // Quebec), from the same table: each registered for with the province, for its own suggestion (LegalSuggestions.ts "CA-PST").
+    ...([["BC", 7], ["MB", 7], ["SK", 6], ["QC", 9.975]] as [string, number][]).map(([province, value]) =>
+        figure("provincial-sales-tax", "CA-" + province, "Provincial sales tax", "%", value, SOURCES.caGstHstRates, { yearlyOn: "05-01" })),
     // THE UNIVERSAL CREDIT STANDARD ALLOWANCE, a month (the floor of a founder's Personal Survival Budget, Questions 20 s13; Start Up Loans): a single person under
     // 25 or 25 and over, a couple both under 25 or either 25 and over. Uprated each April with the first assessment period from 6 April.
     {
@@ -455,6 +465,11 @@ function dayOf(date: Date | string): string {
 /** The register's row for a figure in a country; undefined where the app holds none. */
 export function legalFigure(id: string, country: string): LegalFigure | undefined {
     return LEGAL_FIGURES.find(figure => figure.id === id && figure.country === country);
+}
+
+/** A place's own value where it has one (a state's or province's row, "US-CA", "CA-BC"), else the country's: figureOn for the place where the business works. */
+export function figureWhere<T = unknown>(id: string, country: string, place: string, date: Date | string): { value: T; from: string; until: string | null } | null {
+    return (place ? figureOn<T>(id, country + "-" + place, date) : null) ?? figureOn<T>(id, country, date);
 }
 
 /** The value in force on a day, with the day it started and the day the next starts (null when none is known yet); null before the first value or where there is no row. */

@@ -123,6 +123,7 @@ const ACCEPTED_DOMAINS = [
     "ccpc.ie",            // Competition and Consumer Protection Commission, Ireland's product safety authority (Questions 10, section 8)
     "cro.ie",             // Companies Registration Office, Ireland (Questions 10)
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
+    "revenuquebec.ca",    // Revenu Québec, Quebec's tax authority (the QST; the law by place proposal P2)
     "irishstatutebook.ie", // Irish Statute Book, the Office of the Attorney General's official text of Irish Acts (the Hallmarking Act 1981; Questions 10, section 9)
     "dataprotection.ie",  // Ireland's Data Protection Commission (children online, Questions 10 s10)
     "ico.org.uk",         // Information Commissioner's Office, the UK data protection regulator (Questions 10)
@@ -1896,6 +1897,60 @@ export const SOURCES = {
         title: "Toys (Safety) Regulations 2011: Great Britain",
         publisher: "GOV.UK",
         url: "https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain",
+        checked: "2026-12-27"
+    },
+
+    caGstHstRates: {
+        authors: ["Canada Revenue Agency"],
+        year: "2025",
+        title: "GST/HST calculator (and rates)",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+        checked: "2026-12-27"
+    },
+
+    caExtraProvincial: {
+        authors: ["Corporations Canada"],
+        year: "2026",
+        title: "Provincial registration of federal business corporations",
+        publisher: "Innovation, Science and Economic Development Canada",
+        url: "https://ised-isde.canada.ca/site/corporations-canada/en/node/168",
+        checked: "2026-12-27"
+    },
+
+    bcPstRegister: {
+        authors: ["Government of British Columbia"],
+        year: "2026",
+        title: "Register to collect PST",
+        publisher: "Government of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/register",
+        checked: "2026-12-27"
+    },
+
+    skPstNumber: {
+        authors: ["Government of Saskatchewan"],
+        year: "2026",
+        title: "Apply for a PST number",
+        publisher: "Government of Saskatchewan",
+        url: "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax/apply-for-a-pst-number",
+        checked: "2026-12-27"
+    },
+
+    mbRstRegister: {
+        authors: ["Manitoba Finance"],
+        year: "2026",
+        title: "Bulletin No. 004: Registration requirements",
+        publisher: "Government of Manitoba",
+        url: "https://www.gov.mb.ca/finance/taxation/pubs/bulletins/004.pdf",
+        checked: "2026-12-27"
+    },
+
+    qcQstRegister: {
+        authors: ["Revenu Québec"],
+        year: "2026",
+        title: "Registering for the GST and QST",
+        publisher: "Revenu Québec",
+        url: "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/registering-for-the-gst-and-qst/",
         checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;

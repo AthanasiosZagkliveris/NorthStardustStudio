@@ -37,6 +37,9 @@ describe("the legal suggestions", () => {
         expect(rules("Kansas", "Limited Liability Company (LLC)", false)).toEqual(["US-state"]);
         expect(rules("New York", "Limited Liability Company (LLC)", false)).toEqual([]);
         expect(rules("", "Limited Liability Company (LLC)", true)).toEqual([]);
+        // (The sales tax is the state's where the business works, the place of work proposal P1: a Delaware LLC selling from Sacramento registers in California.)
+        expect(usStateSuggestions("Delaware", "Limited Liability Company (LLC)", true, false, "CA")[0].text).toContain("Seller's Permit");
+        expect(usStateSuggestions("California", "Limited Liability Company (LLC)", true, false, "OR").map(item => item.rule)).not.toContain("US-sales-tax");
     });
 
     test("find the month turnover passes a threshold, over 12 months or in one month alone", () => {
@@ -197,4 +200,20 @@ describe("the legal suggestions", () => {
         expect(legal("Quillfield", new Date("2026-12-22T12:00:00")).some(item => /Errors and omissions|Professional indemnity|General liability/.test(item.text))).toBe(false);
     });
 
+
+    // THE PROVINCE'S OWN SALES TAX (the law by place proposal P2, G2): Lumen's studio moved, as a test, to a federal corporation in Vancouver, then Toronto.
+    test("say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province", () => {
+        const moved = (address: string) => {
+            const saved: Saved = JSON.parse(lumenText);
+            const section = saved.systems["1"] as unknown as { responses: { value?: { organisation?: Record<string, string>; formation?: unknown } }[] };
+            const organisation = section.responses.find(response => response.value?.formation)!.value!.organisation!;
+            Object.assign(organisation, { country: "CA", subdivision: "Federal (Corporations Canada)", legalForm: "Corporation (federal)", addressLine1: address });
+            const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
+                InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+            return reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2027-01-10T12:00:00") }).map(item => item.text);
+        };
+        expect(moved("1100 Main St\nVancouver BC\nV6A 2T1").some(text => text.includes("British Columbia's PST at 7%, beside the 5% GST"))).toBe(true);
+        expect(moved("1 Front St W\nToronto ON\nM5J 2X6").some(text => /PST|QST|RST/.test(text))).toBe(false);
+    });
 });
+

@@ -11,7 +11,8 @@ const FRACTIONS = { 0.5: "½", 0.25: "¼", 0.75: "¾" };
 /** The forms a page may write a number in. */
 export function formsOf(number) {
     const forms = new Set();
-    const fixed = Number.isInteger(number) ? String(number) : String(Number(number.toFixed(2)));
+    // (The number as held first: three decimals stay three, as Quebec's 9.975%.)
+    const fixed = String(number);
     forms.add(fixed);
     if (!Number.isInteger(number) && Number(number.toFixed(2)) === Number(number.toFixed(1))) {
         forms.add(number.toFixed(2));

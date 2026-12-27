@@ -144,7 +144,6 @@ These are the places where the law differs inside the country and the app gives 
 | # | Country | Area | The app today | What differs |
 |---|---|---|---|---|
 | G1 | CA | Working time (3.5) | Ontario's overtime week (44 hours), break, vacation and holiday premium for every province | Each province sets its own; the territories and federally regulated industries follow the Canada Labour Code |
-| G2 | CA | Tax on sales (3.3) | The 5% GST for every province | HST in 5 provinces; PST in 3; QST in Quebec |
 | G3 | CA | Employer costs (3.4) | One national source | Quebec's QPP and QPIP |
 | G4 | GB | Business rates (3.10) | England's small business rate relief for the whole UK | Scotland, Wales and Northern Ireland have their own schemes |
 | G5 | GB | Employment and safety (3.5, 3.6) | Great Britain's rules and the HSE guide for the whole UK | Northern Ireland's own employment law, the HSENI and its own insurance order |
@@ -153,8 +152,10 @@ These are the places where the law differs inside the country and the app gives 
 | G8 | AU | Employer costs, safety (3.4, 3.6) | No state question; the state is read from the postcode for holidays only | Payroll tax, workers' compensation and WHS by state |
 | G9 | AU | Employment (3.5) | The national system for every business | Western Australia's state system for a sole trader, partnership or trust without a company |
 | G10 | US | Working time (3.5) | The federal overtime week, no break | Daily overtime and breaks in some states |
-| G11 | US, CA | The place (section 2) | The state or province of formation | The rules of where the business works and sells |
+| G11 | US | Company filings (section 2) | The state of formation's filings only | A business that works in another state registers there too |
 | G12 | CA | Shop trading hours (3.10) | Ontario's retail holidays in the Opening Hours' "i" | Each province sets its own |
+
+The place where the business works is read from the address (`legal/PlaceOfWork.ts`: the ZIP code, the postal code, the postcode; else the place of formation), and Canada's tax on sales follows it: each HST province's rate (Research 25 F12), the PST, RST and QST of British Columbia, Saskatchewan, Manitoba and Quebec (F12a), and a corporation's registration in the province where it works (legal start CA3).
 
 ## 5. What this means for each country
 
@@ -168,7 +169,6 @@ Research 25, section 2, gives the level each row is held for (its Held for colum
 
 | Row (Research 25) | Gap (section 4) |
 |---|---|
-| F12 Consumption-tax rate | G2 |
 | F13 Least paid leave, F14 Overtime week, F15 Breaks, F16 Holiday premium | G1; F14 and F15 also G10, F15 also G5 |
 | F17 Employers' liability cover | G5 |
 | F18 Business rates relief | G4 |
@@ -177,7 +177,7 @@ Research 25, section 2, gives the level each row is held for (its Held for colum
 | L17 Statements of law | G3, G7 |
 | F2 Company fees | CA: only the federal incorporation's fees |
 
-The gaps with no row in Research 25: G8 (Australian payroll tax and workers' compensation by state), G9 (Western Australia's employment system), G11 (the place of formation), and the state and provincial consumer and privacy laws (sections 3.7 and 3.9).
+The gaps with no row in Research 25: G8 (Australian payroll tax and workers' compensation by state), G9 (Western Australia's employment system), and the state and provincial consumer and privacy laws (sections 3.7 and 3.9).
 
 ## 7. Sources
 

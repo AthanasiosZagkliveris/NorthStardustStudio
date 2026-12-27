@@ -48,6 +48,7 @@ describe("the reader's quote", () => {
         expect(formsOf(12000)).toContain("12,000");
         expect(formsOf(5_000_000)).toContain("5 million");
         expect(formsOf(1.5)).toContain("1½");
+        expect(formsOf(9.975)[0]).toBe("9.975");
         expect(formsOf(14)).toContain("14.00");
         expect(quoteOf("Founded in 2014\nYou have 14 days to cancel.", 14, "", "days")).toBe("You have 14 days to cancel.");
         expect(quoteOf("Rates for 2012.71\nThe rate is £12.71 an hour.", 12.71)).toBe("The rate is £12.71 an hour.");

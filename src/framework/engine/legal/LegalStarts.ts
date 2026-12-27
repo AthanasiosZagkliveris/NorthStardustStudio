@@ -4,6 +4,9 @@ import { parseAmount } from "../financial/Amounts.ts";
 import { founderMonthlySalary } from "../DemandCapacity.ts";
 import { US_STATES_CHECKED, usStateOf } from "./UsStates.ts";
 import { figureOn, legalFigure } from "./LegalFigures.ts";
+import { workPlaceOf } from "./PlaceOfWork.ts";
+import { jurisdictionProfile, subdivisionOption } from "./LegalEntityJurisdictions.ts";
+import { SOURCES } from "../Sources.ts";
 
 /*
     THE LEGAL STARTS, STAGE 1 (Questions 10, section 6, decisions 1 (a), 5 and 8; the owner's delegation of 2026-11-19 19:48 UTC+2): what a fact the app holds makes
@@ -124,6 +127,16 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
             starts.push({ rule: "CA1", kind: "expense", name: "Incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Incorporation" }, source: fees });
         }
         starts.push({ rule: "CA2", kind: "requirement", type: "additional", name: "Annual return", says: "Filed with Corporations Canada every year.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
+    }
+    // REGISTERED IN THE PROVINCE IT WORKS IN (the law by place proposal P2, G13; Corporations Canada: "Corporations are required to register in the provinces in
+    // which they will conduct business"): a federal corporation in the province where it works (PlaceOfWork.ts), a provincial one in a province other than its
+    // own. The province's registry and fee are its own; the source is Corporations Canada's page, which links each.
+    const works = country === "CA" && /Corporation/.test(form) ? workPlaceOf(entity.organisation) : "";
+    const formedIn = subdivisionOption(country, subdivision)?.code ?? "";
+    const province = works && works !== formedIn ? jurisdictionProfile("CA").subdivision?.options.find(option => option.code === works) : undefined;
+    if (province) {
+        const together = form === "Corporation (federal)" && ["ON", "NS", "NL"].includes(works) ? " It can be filed with the federal incorporation, in one application." : "";
+        starts.push({ rule: "CA3", kind: "requirement", type: "additional", name: "Registration in " + province.name, says: "Filed with " + province.authority + " before the corporation carries on business there." + together, source: SOURCES.caExtraProvincial.url });
     }
     if (country === "AU" && /Pty Ltd/.test(form)) {
         const fees = registryFee(country, "formation", today).source;

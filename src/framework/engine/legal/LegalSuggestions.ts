@@ -3,6 +3,7 @@ import { legalFeesChecked, paidStaffOf } from "./LegalStarts.ts";
 import { effectiveOfferingAnswers } from "../answers/EffectiveAnswers.ts";
 import { segmentIdentityOf, segmentIsBusiness } from "../SegmentContext.ts";
 import { usStateOf } from "./UsStates.ts";
+import { workPlaceOf } from "./PlaceOfWork.ts";
 import { COMPANY_FORM, musicFromCode, personalDataFromCode, professionFromCode } from "./LegalFacts.ts";
 import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_LINES, SAFETY_SAID, SAFETY_SOURCES, safetyLineSource, safetyLineText, safetyRoleText, safetyRule } from "./ProductSafety.ts";
 import { organisationSafety } from "./OfferingSafety.ts";
@@ -12,6 +13,7 @@ import { streamRevenue } from "../financial/revenue.ts";
 import { planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
 import { figureNote, figureOn, legalFigure } from "./LegalFigures.ts";
+import { SOURCES } from "../Sources.ts";
 
 /*
     (Stage 3, decisions 3 and 4: an insurance premium is costed once, on its Insurance card in Infrastructure & Capability, and business rates with the premises;
@@ -250,7 +252,19 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     // sells goods and the state has a sales tax; where the row holds no confirmed filing for the legal form, the founder checks the state's own page.
     if (country === "US" && legalForm.trim()) {
         const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
-        out.push(...usStateSuggestions(subdivision, legalForm, goods, f.legalEntity.tax.consumptionTaxStatus === "yes" || said(f, /sales tax|seller'?s permit/i)));
+        out.push(...usStateSuggestions(subdivision, legalForm, goods, f.legalEntity.tax.consumptionTaxStatus === "yes" || said(f, /sales tax|seller'?s permit/i), workPlaceOf(f.legalEntity.organisation) || subdivision));
+    }
+
+    // THE PROVINCE'S OWN SALES TAX (the law by place proposal P2, G2; the CRA's table of rates): beside the 5% GST, British Columbia and Saskatchewan keep a PST,
+    // Manitoba its RST and Quebec its QST, each registered for with the province where the business works (PlaceOfWork.ts). The province's page says which sales
+    // it taxes and who registers. The HST provinces' tax is one, with the GST.
+    if (country === "CA") {
+        const province = workPlaceOf(f.legalEntity.organisation);
+        const rate = province ? figureOn<number>("provincial-sales-tax", "CA-" + province, today)?.value : undefined;
+        const tax = PROVINCIAL_TAX[province];
+        if (rate !== undefined && tax && f.segments.length > 0 && !said(f, tax.mention)) {
+            out.push({ rule: "CA-PST", text: tax.name + " at " + rate + "%, beside the 5% GST: " + tax.where + " collects it on the goods and services it taxes. Register with " + tax.with + " before your first taxed sale; its page says which sales it covers and who must register.", source: tax.source });
+        }
     }
 
     // A FEE WHOSE OFFICIAL CHECK IS OVER 12 MONTHS OLD (decision 5).
@@ -269,16 +283,26 @@ function identityOf(f: Foundation) {
     return segmentIdentityOf(f.legalEntity.organisation, f.stage);
 }
 
-/** A US state's own notes (UsStates.ts): its sales tax registration where the business sells goods, the state has a sales tax and nothing says it is done; where
-    the state's row holds no confirmed filing for an LLC or a corporation, the founder checks the state's own page. Nothing for a state the row confirms. */
-export function usStateSuggestions(subdivision: string, legalForm: string, sellsGoods: boolean, salesTaxDone: boolean): LegalSuggestion[] {
+/** The four provinces' own sales taxes: what each is called, who collects it and where it is registered for (the CA-PST suggestion). */
+const PROVINCIAL_TAX: Readonly<Record<string, { name: string; where: string; with: string; mention: RegExp; source: string }>> = {
+    BC: { name: "British Columbia's PST", where: "a business in British Columbia", with: "the province", mention: /\bPST\b|provincial sales tax/i, source: SOURCES.bcPstRegister.url },
+    SK: { name: "Saskatchewan's PST", where: "a business in Saskatchewan", with: "the province", mention: /\bPST\b|provincial sales tax/i, source: SOURCES.skPstNumber.url },
+    MB: { name: "Manitoba's RST", where: "a business in Manitoba", with: "the province", mention: /\bRST\b|retail sales tax/i, source: SOURCES.mbRstRegister.url },
+    QC: { name: "Quebec's QST", where: "a business in Quebec", with: "Revenu Québec", mention: /\bQST\b|\bTVQ\b/i, source: SOURCES.qcQstRegister.url }
+};
+
+/** A US state's own notes (UsStates.ts): the sales tax registration of the state where the business works (PlaceOfWork.ts: the ZIP code, else the state of
+    formation) where it sells goods, that state has a sales tax and nothing says it is done; where the state of formation's row holds no confirmed filing for an
+    LLC or a corporation, the founder checks that state's own page. Nothing for a state the row confirms. */
+export function usStateSuggestions(subdivision: string, legalForm: string, sellsGoods: boolean, salesTaxDone: boolean, workState: string = subdivision): LegalSuggestion[] {
     const state = usStateOf(subdivision);
-    if (!state) {
-        return [];
-    }
+    const works = usStateOf(workState);
     const out: LegalSuggestion[] = [];
-    if (sellsGoods && state.salesTax && state.salesTaxRegistration && !salesTaxDone) {
-        out.push({ rule: "US-sales-tax", text: "Register for sales tax before your first sale: " + state.salesTaxRegistration + ".", source: state.sources[0] });
+    if (works && sellsGoods && works.salesTax && works.salesTaxRegistration && !salesTaxDone) {
+        out.push({ rule: "US-sales-tax", text: "Register for sales tax before your first sale: " + works.salesTaxRegistration + ".", source: works.sources[0] });
+    }
+    if (!state) {
+        return out;
     }
     const filings = /(LLC)/.test(legalForm) ? state.llc : /Corporation/.test(legalForm) ? state.corporation : undefined;
     if (/(LLC)|Corporation/.test(legalForm) && !filings?.formation && !filings?.report) {

@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,060 tests in 298 files.**
+**3,066 tests in 299 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,156 | 120 |
-| [Business rules](#business-rules-every-test) | 1,404 | 122 |
+| [Business rules](#business-rules-every-test) | 1,410 | 123 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2062,7 +2062,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-122 files, 1,404 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+123 files, 1,410 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 540 tests)
 
@@ -4071,7 +4071,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (13 files, 91 tests)
+### src/framework/engine/legal/ (14 files, 97 tests)
 
 #### figuresChecked.test.ts (2)
 
@@ -4142,18 +4142,19 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (5)
+#### LegalStarts.test.ts (6)
 
-- **the legal starts** (5)
+- **the legal starts** (6)
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
   - make no incorporation fee once the company is registered, and nothing for a sole trader
   - make a New York LLC's state items and the federal EIN; every other state its own row's
   - make each item once, by its rule or its name, and never one the founder removed
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
+  - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (10)
+#### LegalSuggestions.test.ts (11)
 
-- **the legal suggestions** (10)
+- **the legal suggestions** (11)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
@@ -4164,6 +4165,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
   - say the hallmark, the zero rate and product liability from the Offering's kind
   - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
+  - say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province
 
 #### OfferingActivities.test.ts (3)
 
@@ -4171,6 +4173,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads what each code fits, in each scheme family
   - finds Lumen's Workshops outside SIC 13921, and fits them once 85520 is added; Quillfield's Offerings all fit NAICS 541512
   - narrows the Types to those clear codes cover, keeps a saved one, and starts where only one fits (N1, 2026-12-23)
+
+#### PlaceOfWork.test.ts (4)
+
+- **the place where the business works** (4)
+  - reads the US state from the ZIP code, the last one in the address, a ZIP+4 too
+  - reads the Canadian province from the postal code's first letter, and keeps X for the two territories that share it
+  - reads the Australian state and the UK nation from the postcode
+  - takes the place from the address over the place of formation, and keeps the place of formation where the address names none
 
 #### ProductSafety.test.ts (5)
 

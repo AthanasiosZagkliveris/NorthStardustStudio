@@ -139,6 +139,36 @@
     "quote": "If Emma instead picks up the laptop in Winnipeg, the place of supply is Manitoba (a non‑participating province). The electronics store charges GST of 5% and the PST that applies in Manitoba of 7%.",
     "fingerprint": "d97b6fc062e209fe"
   },
+  "consumption-tax-rate|CA-NB": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:38Z",
+    "quote": "15%",
+    "fingerprint": "08271a7cc81eed79"
+  },
+  "consumption-tax-rate|CA-NL": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:39Z",
+    "quote": "15%",
+    "fingerprint": "08271a7cc81eed79"
+  },
+  "consumption-tax-rate|CA-NS": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:41Z",
+    "quote": "As of April 1, 2025 , the HST rate has decreased to 14% in Nova Scotia.",
+    "fingerprint": "08271a7cc81eed79"
+  },
+  "consumption-tax-rate|CA-ON": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:44Z",
+    "quote": "13%",
+    "fingerprint": "08271a7cc81eed79"
+  },
+  "consumption-tax-rate|CA-PE": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:48Z",
+    "quote": "15%",
+    "fingerprint": "08271a7cc81eed79"
+  },
   "consumption-tax-rate|GB": {
     "url": "https://www.gov.uk/vat-rates",
     "read": "2026-12-27T06:02:33Z",
@@ -638,6 +668,30 @@
     "read": "2026-12-27T06:02:33Z",
     "quote": "You must register before the first payday to get your employer PAYE reference number. This will be sent to you in a letter. You cannot register more than 2 months before you start paying people.",
     "fingerprint": "b45d76f4f9a5bd48"
+  },
+  "provincial-sales-tax|CA-BC": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:51Z",
+    "quote": "7%",
+    "fingerprint": "08271a7cc81eed79"
+  },
+  "provincial-sales-tax|CA-MB": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:54Z",
+    "quote": "7%",
+    "fingerprint": "08271a7cc81eed79"
+  },
+  "provincial-sales-tax|CA-QC": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:30:15Z",
+    "quote": "9.975%",
+    "fingerprint": "08271a7cc81eed79"
+  },
+  "provincial-sales-tax|CA-SK": {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "read": "2026-12-27T06:29:58Z",
+    "quote": "6%",
+    "fingerprint": "08271a7cc81eed79"
   },
   "psc-change-days|GB": {
     "url": "https://www.gov.uk/guidance/people-with-significant-control-pscs",
