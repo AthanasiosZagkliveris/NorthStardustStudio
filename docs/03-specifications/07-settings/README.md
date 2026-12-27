@@ -41,7 +41,7 @@ The rates and limits the calculated lines read, held in one place (the cost mode
 
 ### The Channel Fee Table
 
-**What a row is.** A provider (a payment service or a marketplace) in one country: commission (% of the channel's revenue), fixed fee per order (in the row's currency), chargeback or risk allowance (%), and a note that says where the rate comes from and when it was checked. Charged as revenue x (commission + allowance) + the fixed fee x orders (`channelFeeOf`).
+**What a row is.** A provider (a payment service or a marketplace) in one country: commission (% of the channel's revenue), fixed fee per order (in the row's currency), chargeback or risk allowance (%), and a note that says where the rate comes from and when it was checked. Charged as revenue x (commission + allowance) + the fixed fee x orders (`chargedFeeFor` and `calculatedLines`, CalculatedLines.ts).
 
 **Where the rows come from.** The app's fee data (`framework/engine/ChannelFeeData.ts`) holds a row for every provider and marketplace the app lists, in each of the six first-version countries (GB, IE, US, CA, AU, NZ): **checked** (its rate and the date it was read), **not checked** (no rate yet, or a figure from a secondary source, said in its note) or **not available** there. A new Organisation's table starts from all of them; a saved table migrates once (data version 2): its rows become the UK's, the rows it lacks are added, and the old combined "Wolt, Amazon" row is gone. The figures and their sources: Questions 18, section 1.4.
 

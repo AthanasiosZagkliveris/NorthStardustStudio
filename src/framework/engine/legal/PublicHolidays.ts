@@ -398,11 +398,6 @@ export function publicHolidaysBetween(listIds: readonly string[], from: string, 
     return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/** The weekdays (Monday to Friday) that are public holidays between two days: the working days they take, each counted once. */
-export function holidayWeekdays(listIds: readonly string[], from: string, to: string): string[] {
-    return [...new Set(publicHolidaysBetween(listIds, from, to).map(holiday => holiday.date).filter(date => !isWeekend(date)))];
-}
-
 /** The day a list is next due for review: its review day after the day it was last checked. */
 export function holidayListReview(list: HolidayList): string {
     const checkedYear = Number(list.checked.slice(0, 4));

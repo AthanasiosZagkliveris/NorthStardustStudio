@@ -392,7 +392,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--shadow-ink-12` | Shadows and their tints | rgba(22, 24, 28, 0.12) | rgba(0, 0, 0, 0.3) | rgba(73, 65, 53, 0.12) | 2 |  |
 | `--shadow-ink-16` | Shadows and their tints | rgba(22, 24, 28, 0.16) | rgba(0, 0, 0, 0.4) | rgba(73, 65, 53, 0.16) | 3 | 2 |
 | `--shadow-ink-18` | Shadows and their tints | rgba(22, 24, 28, 0.18) | rgba(0, 0, 0, 0.45) | rgba(73, 65, 53, 0.18) | 2 |  |
-| `--pattern-alt` | The second colour of a striped / cross-hatched action mark | #1b1d21 | #eff0f1 | #262118 | 2 | 7 |
+| `--pattern-alt` | The second colour of a striped / cross-hatched action mark | #1b1d21 | #eff0f1 | #262118 | 1 | 7 |
 | `--theme-ground-weight` | A system ground -- a card, a tint inside it, a roadmap bar -- | 100% | 100% | 62% | 32 | 2 |
 | `--theme-ground-paper` | A system ground -- a card, a tint inside it, a roadmap bar -- | #ffffff | #ffffff | #f4ebdd | 32 | 2 |
 | `--capability-ink-weight` | A capability or system colour used as text or a thin line is | 100% | 45% | 100% | 3 | 2, 7 |
@@ -420,7 +420,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-line-edge` | Card-tint family | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 21 | 3 |
 | `--theme-line-edge-soft` | Card-tint family | hue 24% 62% | hue 24% 50.8% | hue 20% 58% | **never drawn** |  |
 | `--theme-line-ink` | Card-tint family | hue 28% 34% | hue 28% 67.6% | hue 24% 33% | 6 |  |
-| `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 7 | 3, 6, 7 |
+| `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 6 | 3, 6, 7 |
 | `--theme-line-meter` | Card-tint family | hue 30% 84% | hue 18% 33.6% | hue 24% 78% | 1 |  |
 | `--theme-line-result-edge` | Card-tint family | hue 40% 44% | hue 40% 61.6% | hue 30% 44% | 1 |  |
 | `--theme-line-rule-light` | Card-tint family | hue 24% 42% | hue 14% 50% | hue 20% 40% | 1 |  |

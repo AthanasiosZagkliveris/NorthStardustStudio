@@ -215,20 +215,6 @@ export function shownChannelFees(table: readonly ChannelFeeRow[], country: strin
         usedNames.some(name => channelFeeRowFor(name, [{ ...row, status: "checked", commission: row.commission || "0" }], where) !== undefined));
 }
 
-/**
- * THE ROW OF THE CHANNEL FEE TABLE A SUBCHANNEL PAYS (Questions 18, section 1.4: "Match by the name, as the cost lines already do"): the row its own name takes
- * ("Etsy"), else the row the first of its expense cards takes ("SumUp card reader", "Shopify Payments"); with the name it was matched by.
- */
-export function channelFeeFor(names: readonly string[], table: readonly ChannelFeeRow[], country = ""): { row: ChannelFeeRow; by: string } | undefined {
-    for (const name of names) {
-        const row = channelFeeRowFor(name, table, country);
-        if (row) {
-            return { row, by: name.trim() };
-        }
-    }
-    return undefined;
-}
-
 interface CalculationInput {
     foundation: FinancialFoundationValue;
     revenuePage: FinancialSustainabilityValue;

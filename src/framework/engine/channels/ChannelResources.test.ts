@@ -12,8 +12,6 @@ import {
 } from "../answers/AnswerUtils.ts";
 import { businessForecast } from "../BusinessDocuments.ts";
 import {
-    actionResourceLinks,
-    actionsServing,
     capabilityCards,
     channelActionIds,
     channelsMonthlyCost,
@@ -132,11 +130,7 @@ describe("a channel's resources", () => {
         expect(channelResourceLinks(engagement, "seg-1", "pin", cards)).toHaveLength(0);
         // Pinterest holds the action: the card shows there, "via" it, and reaches it.
         expect(sharedResourceLinks(engagement, "seg-1", "pin", cards).map(entry => entry.card.name)).toEqual(["Meta ads"]);
-        expect(actionsServing(engagement, "seg-1", "pin", made)).toEqual(["action-pins"]);
-        expect(actionsServing(engagement, "seg-1", "insta", made)).toEqual([]);
         expect(resourceReach(engagement, made)).toEqual(["pin"]);
-        // The action knows its resource, from whichever channel it was made.
-        expect(actionResourceLinks(engagement, "seg-1", "action-pins", cards).map(entry => entry.card.name)).toEqual(["Meta ads"]);
         // Instagram's cell is not served by it (nothing of its own rows is linked).
         expect(sharedResourceLinks(engagement, "seg-1", "insta", cards)).toHaveLength(0);
     });

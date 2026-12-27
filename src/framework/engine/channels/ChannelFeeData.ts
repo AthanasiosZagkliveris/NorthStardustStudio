@@ -144,11 +144,6 @@ export function providerOffered(provider: string, country: string | undefined): 
     return !country || !CHANNEL_FEE_DATA.some(row => row.provider === provider && row.country === country && row.status === "not-available");
 }
 
-/** A payment service's name in a country: Zettle is PayPal Point of Sale in the US (owner, 2026-11-17 07:16). */
-export function paymentServiceName(name: string, country: string | undefined): string {
-    return name === "Zettle" && country === "US" ? "PayPal Point of Sale" : name;
-}
-
 export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("Stripe Terminal", "GB", "1.4", "0.10", "0.5", "In person, UK cards; " + CHECKED + " on Stripe's UK pricing page"),
     checked("Stripe Terminal", "IE", "1.4", "0.10", "0.5", "In person, EEA cards; " + CHECKED + " on Stripe's Ireland pricing page"),
