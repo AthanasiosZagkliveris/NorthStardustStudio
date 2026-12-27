@@ -150,7 +150,7 @@
                 "links": [
                   "formation-registration-number"
                 ],
-                "description": "Kings County Clerk's filing fee, paid at filing in August 2026.",
+                "description": "",
                 "fromRequirement": ""
               }
             ],
@@ -840,7 +840,7 @@
                     "name": "AI consultancies",
                     "type": "indirect",
                     "description": {
-                      "offerings": "AI strategy, custom model work and enterprise integrations; readiness audits for law firms are quoted at £3,500–£8,000 in the UK, with day rates of £800–£1,200.",
+                      "offerings": "AI strategy, custom model work and enterprise integrations, sold as large engagements with a minimum size.",
                       "market": "Mid-size and enterprise firms, often in finance and healthcare.",
                       "acquisition": "",
                       "experience": "Polished and thorough."
@@ -2672,7 +2672,7 @@
                       "name": "Google Workspace",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Email, calendar, shared folders and documents for one user on the Business Standard plan: $14 a month on the annual plan (Google Workspace, 2025 prices).",
+                      "description": "Email, calendar, shared folders and documents for one user on the Business Standard plan, paid annually (Google Workspace, 2025 prices).",
                       "status": "costs",
                       "cost": {
                         "price": "14",
@@ -2714,7 +2714,7 @@
                       "name": "Make.com Core plan",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Internal automations and prototyping on the Core plan: $12 a month (Make's annual price, Zapier's Make pricing guide).",
+                      "description": "Internal automations and prototyping on the Core plan, paid annually (Zapier's Make pricing guide).",
                       "status": "costs",
                       "cost": {
                         "price": "12",
@@ -2756,7 +2756,7 @@
                       "name": "Zapier Professional",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Testing client builds and internal workflows: $29.99 a month billed monthly (Zapier's pricing page).",
+                      "description": "Testing client builds and internal workflows, billed monthly (Zapier's pricing page).",
                       "status": "costs",
                       "cost": {
                         "price": "30",
@@ -2840,7 +2840,7 @@
                       "name": "QuickBooks Online",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "Bookkeeping, invoices and recurring billing on the Simple Start plan, shared with the accountant: $38 a month (NerdWallet's QuickBooks pricing, 2026).",
+                      "description": "Bookkeeping, invoices and recurring billing on the Simple Start plan, shared with the accountant (NerdWallet's QuickBooks pricing, 2026).",
                       "status": "costs",
                       "cost": {
                         "price": "38",
@@ -2924,7 +2924,7 @@
                       "name": "Domain",
                       "quantity": "1",
                       "hoursAvailable": "",
-                      "description": "quillfieldautomation.com, renewed each year. Approximate price.",
+                      "description": "quillfieldautomation.com. Approximate price.",
                       "status": "costs",
                       "cost": {
                         "price": "20",
@@ -3022,7 +3022,7 @@
                     "id": "activity-f2l8c4ow",
                     "category": "pre-operational",
                     "name": "Register business name",
-                    "description": "Certificate of Assumed Name filed with the Kings County Clerk in August 2026; EIN issued by the IRS the same week.",
+                    "description": "Certificate of Assumed Name filed with the Kings County Clerk; the EIN issued by the IRS the same week.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3214,7 +3214,7 @@
                     "id": "activity-qf-calls-admin",
                     "category": "operational",
                     "name": "Discovery calls and proposals",
-                    "description": "Discovery calls with prospects and the proposals that follow, about 29 hours a month.",
+                    "description": "",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3273,7 +3273,7 @@
                     "id": "activity-qf-books",
                     "category": "operational",
                     "name": "Bookkeeping",
-                    "description": "Invoice. Invoices out on the first working day, late payers chased, payouts matched in QuickBooks with the accountant.",
+                    "description": "Invoices sent, late payers chased, and payouts matched in QuickBooks with the accountant.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3517,7 +3517,7 @@
                 "startDate": "2027-01-01",
                 "endDate": "",
                 "name": "Coworking desk",
-                "description": "Hot desk membership in Downtown Brooklyn; electricity, Wi-Fi and air conditioning included. Provides the Workspace. About $270 a month: Regus's Brooklyn coworking access plan runs from $9 a person a day, every day of the month.",
+                "description": "Regus's Brooklyn coworking access plan runs from $9 a person a day, every day of the month.",
                 "responsibleId": "founder-q7m2x4ke",
                 "cost": {
                   "price": "270",
@@ -3537,7 +3537,7 @@
                   "name": "AI usage (Build)",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "AI model API calls and premium connector usage while building and testing, about $120 per project. Approximate.",
+                  "description": "AI model API calls and premium connector usage while building and testing. Approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "120",
@@ -3581,7 +3581,7 @@
                   "name": "AI usage (Retainer)",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Running and monitoring costs per retainer client per month: AI model calls, operations and a monitoring tool seat. About $45 per client a month. Approximate.",
+                  "description": "Running and monitoring costs per retainer client per month: AI model calls, operations and a monitoring tool seat. Approximate.",
                   "status": "costs",
                   "cost": {
                     "price": "45",
@@ -3669,7 +3669,7 @@
                   "name": "Squarespace Core",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Hosts the website, the service pages with their fixed prices and the hours-saved calculator: $36 a month billed monthly (TechRadar's Squarespace pricing).",
+                  "description": "Hosts the website, the service pages with their fixed prices and the hours-saved calculator, billed monthly (TechRadar's Squarespace pricing).",
                   "status": "costs",
                   "cost": {
                     "price": "36",
@@ -3819,7 +3819,7 @@
                   "name": "Zoom Workplace Pro",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "One licence on the annual plan, $14.16 a month (Zoom), for the discovery call, audit sessions, handover calls and retainer check-ins: clients’ teams join without installing anything.",
+                  "description": "One licence on the annual plan (Zoom), for the discovery call, audit sessions, handover calls and retainer check-ins: clients’ teams join without installing anything.",
                   "status": "costs",
                   "cost": {
                     "price": "14.16",
@@ -4038,7 +4038,7 @@
                   "name": "Cyber insurance",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "Technology errors & omissions and cyber liability in one policy, which most client contracts ask for; a one-person firm with modest revenue pays about $1,500 a year (Insureon's medians for IT consultants: E&O $899, cyber $1,540).",
+                  "description": "Technology errors & omissions and cyber liability in one policy, which most client contracts ask for; Insureon's medians for IT consultants: E&O $899, cyber $1,540.",
                   "status": "costs",
                   "cost": {
                     "price": "1500",
@@ -4205,7 +4205,7 @@
                   "id": "activity-l8i3n6kd",
                   "category": "marketing",
                   "name": "Promote on social media and in groups",
-                  "description": "LinkedIn, Slack and Agency founder communities. Three LinkedIn posts a week for the first six months: demos, teardowns and lessons learned; answers in the communities.",
+                  "description": "Three LinkedIn posts a week, written and scheduled in one sitting each month: demos, teardowns and lessons learned; answers in the communities.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4257,7 +4257,7 @@
                   "id": "activity-n4e1w7zo",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Newsletter, Direct Email, Zoom, Client Portal, Customer Referral, Email Attachment, Contact Page and Demo. First thing each working day, a quarter of an hour: client email and portal messages, and from February 2027 a few lines a day towards the monthly newsletter.",
+                  "description": "Client email and portal messages, and a few lines a day towards the monthly newsletter.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4392,7 +4392,7 @@
                   "id": "activity-qf-online",
                   "category": "sales",
                   "name": "Online representation",
-                  "description": "Main Website, Review Sites and Help Centre / FAQ. Prices and help pages kept right; new reviews answered.",
+                  "description": "Prices and help pages kept up to date; new reviews answered.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4440,7 +4440,7 @@
                   "id": "activity-qf-events",
                   "category": "marketing",
                   "name": "Markets, fairs and events",
-                  "description": "Event / Talk. A talk at a small-business meetup in Brooklyn: prepare, travel and present.",
+                  "description": "A talk at a small-business meetup in Brooklyn: prepare, travel and present.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4543,7 +4543,7 @@
                   "startDate": "2027-01-01",
                   "endDate": "",
                   "name": "Developer",
-                  "description": "An external developer brought in for custom code and overflow work on larger builds: about 20 hours of each build, at about $75 an hour (most US Zapier developers on Upwork charge $55–$100 an hour): $1,500 a project on average.",
+                  "description": "An external developer brought in for custom code and overflow work on larger builds: about 20 hours of each build, at about $75 an hour (most US Zapier developers on Upwork charge $55–$100 an hour).",
                   "responsibleId": "founder-q7m2x4ke",
                   "cost": {
                     "price": "1500",
@@ -4945,7 +4945,7 @@
                 "dependantCosts": {},
                 "debtsOn": false,
                 "debts": [],
-                "notes": "Shares the household costs with a partner; one child at school."
+                "notes": ""
               }
             }
           }
