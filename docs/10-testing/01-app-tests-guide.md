@@ -2881,6 +2881,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the references of the "i" (Interface 9, section 8)** (1)
   - cites every work of a "Based on:" line as {sourceId} of a registered reference
 
+#### staffPerHour.test.ts (3)
+
+- **a Staff card paid per hour** (3)
+  - costs its pay an hour times its Working Hours each month, the same as that pay typed Monthly
+  - counts every person on the card
+  - does the same on an Admin Team card
+
 #### ValueIds.test.ts (4)
 
 - **the Values gain ids** (4)
