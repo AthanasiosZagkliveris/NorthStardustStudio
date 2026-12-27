@@ -285,7 +285,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const drawings = ownersTakeDrawings(legalEntity.organisation.legalForm);
 
     const calculated = settings
-        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement, physicalOfferings: openingStockInputOf(foundationValue, settings.openingDate)?.physical }, incomeTaxRate(financial))
+        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement, openingStock: openingStockInputOf(foundationValue, settings.openingDate, legalEntity.organisation) }, incomeTaxRate(financial))
         : undefined;
     // The cash to raise before the opening, which the Establishment need is (ContingencyFunds.ts).
     const natureContext = settings ? { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(capability) } : undefined;
@@ -300,7 +300,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     // (With the break even where each founder is paid at least the adult minimum wage for their hours, the hours their work takes (Questions 19 s4.19):
     // the Revenue Streams dialog's "Break even with a fair pay".)
     // (What is ready on the opening day serves the first sales: Plan C2.)
-    const openingStock = openingStockInputOf(foundationValue, settings?.openingDate);
+    const openingStock = openingStockInputOf(foundationValue, settings?.openingDate, legalEntity.organisation);
     const founderHours = foundersMonthsOf(revenuePage, financial, capability, openingStock);
     const outlook = sustainability(revenuePage, financial, lines, legalEntity, format, calculated,
         fairPayTopUp(capability.founders, founderHours, lines, legalEntity.organisation.country, financial.planStart, subdivisionOption(legalEntity.organisation.country, legalEntity.organisation.subdivision)?.code));

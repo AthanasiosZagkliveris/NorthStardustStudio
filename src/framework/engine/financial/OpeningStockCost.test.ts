@@ -15,16 +15,16 @@ function foundationOf(text: string) {
 const sum = (values: readonly number[]) => Math.round(values.reduce((total, amount) => total + amount, 0) * 100) / 100;
 
 describe("the opening stock at cost (the opening stock plan, C3)", () => {
-    test("Lumen: 13 throws ready, the yarn of the two orders before the opening (65 cones), the labels and boxes for 17 throws and the first workshop kits, £3,470.38 of materials and £747.43 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
+    test("Lumen: 18 throws woven in the Taskbook's hours before the opening (17 ready on 1 April, the 18th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £1,034.91 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
         const f = foundationOf(lumenText);
         const inventory = f.calculated!.inventory;
-        expect(sum(inventory.purchased)).toBe(3470.38);
-        expect(sum(inventory.absorbed)).toBe(747.43);
-        expect(sum(inventory.released)).toBe(4217.81);
+        expect(sum(inventory.purchased)).toBe(3472.58);
+        expect(sum(inventory.absorbed)).toBe(1034.91);
+        expect(sum(inventory.released)).toBe(4507.48);
         // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, the 65 cones of yarn bought on 1 and 18 March, and the workshop yarn, frames and tea bought on 26 March; each month rounded to the penny, a penny under in all.)
-        expect(sum(inventory.covered)).toBe(3470.37);
+        expect(sum(inventory.covered)).toBe(3472.57);
         // (Moved on the opening month, April 2025.)
-        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(747.43);
+        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(1034.91);
     });
     test("Lumen's studio deposit is an asset returned later, apart from the launch budget", () => {
         const f = foundationOf(lumenText);

@@ -158,7 +158,7 @@ export default function FinancialSustainabilityEditor({
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings
-        ? calculatedLines({ foundation: financial, revenuePage: effective, lines, capability: countedCapability(capability), settings: globalSettings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagement), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical }, incomeTaxRate(financial))
+        ? calculatedLines({ foundation: financial, revenuePage: effective, lines, capability: countedCapability(capability), settings: globalSettings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagement), openingStock: openingStockInputOf(foundation, openingDate, legalEntity.organisation) }, incomeTaxRate(financial))
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)
@@ -1124,7 +1124,7 @@ export default function FinancialSustainabilityEditor({
         const organisation = legalEntity.organisation;
         const region = subdivisionOption(organisation.country, organisation.subdivision)?.code;
         // (Each founder's hours, from their work: Questions 19 s4.19.)
-        const months = foundersMonthsOf(effective, financial, capability, openingStockInputOf(foundation, openingDate));
+        const months = foundersMonthsOf(effective, financial, capability, openingStockInputOf(foundation, openingDate, legalEntity.organisation));
         if (!Object.values(months).some(entries => entries.some(month => month.total > 0))) {
             return null;
         }

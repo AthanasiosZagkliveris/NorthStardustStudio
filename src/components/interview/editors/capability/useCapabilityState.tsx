@@ -194,7 +194,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     const rampPlan = withPlanStart(asFinancialFoundationValue(financialFoundation), undefined,
         derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(asLegalEntityValue(legalEntity))], withPlanStart(asFinancialFoundationValue(financialFoundation)).planStart));
     const rampRevenue = withDemand(asFinancialSustainabilityValue(props.financialSustainability), engagementValue.demand, foundation, openingDate, rampPlan.planStart);
-    const capacityRamp = salesCapacity(rampRevenue, rampPlan, capability, openingStockInputOf(foundation, openingDate));
+    const capacityRamp = salesCapacity(rampRevenue, rampPlan, capability, openingStockInputOf(foundation, openingDate, asLegalEntityValue(legalEntity).organisation));
     /** Each Offering's sales in the Opening Date's month: what Make the products makes before the opening (madeCardDates). */
     const firstMonthSales = firstMonthUnits(rampRevenue, rampPlan.planStart, openingDate);
     /**
