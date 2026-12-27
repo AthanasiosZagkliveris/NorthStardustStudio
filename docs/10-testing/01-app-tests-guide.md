@@ -35,6 +35,7 @@ How to run them:
 | --- | --- | --- |
 | `npm run test:changed` | only the tests that reach the files you changed | while working |
 | `npx vitest run` | every test (about 2 minutes) | before a push |
+| `node tools/scripts/ci/changed-tests.mjs` | only the tests the branch's last commit reaches (CI's pull request run) | to see what CI will run |
 | `npm run docs:tests` | writes the list of every test in this guide again (about a minute) | after adding, renaming or removing a test |
 | `npm run verify` | every test, then the code and docs checks, this guide's list included | before a push; CI runs the same checks, plus a build, on every push |
 | `npx vitest run src/framework/engine/financial` | one folder or one file | when looking at one area |
@@ -50,6 +51,10 @@ Measured on 2026-12-27 (owner: "far too many"): the number of tests costs little
 - **One place for each check.** A test does not repeat what a verify script already fails on (`tokens:check`, `lint:styles`, `docs:values:check`, `docs:assets:check`); a test of app code that nothing else in the app calls goes with that code. Every rule keeps at least one test, proven by breaking the code and seeing a test fail.
 - **No history in a test.** Why a golden file or a snapshot moved is said in the commit message; the file's own history is `git log -p`. (Until 2026-12-27 `FounderPeriod.test.ts` kept a dated line for every rewrite: 200 lines, edited in 29 of 55 changes to the examples.)
 - **Slow tests are made faster at the source.** A test that draws a whole example takes as long as the app takes; the Taskbook's tests went from 27 s to about 15 s when the plan worked each date's weekday and each month's key day out once, which the app gains too (Research 12).
+
+### Only the tests a change reaches
+
+On a pull request, CI runs only the tests a change can reach (owner, 2026-12-27 14:58 UTC+2: "if a change is on a specific part and knowing that it cannot effect some other parts, we could avoid to tests them all, but only the involved parts"). The chain is the code's own: Vitest reads the imports and runs each test file that imports, directly or through other files, a file the change touched. The answers flow one way (Identity into Business, Segments into Profiles, Offerings and channels, Foundation & Engagement into Infrastructure & Capability into Financials), and so do the imports: a change to the Financials reaches the Financials' tests, a change to the Legal Entity reaches every part that reads it. Always run as well: the test files that read the disk themselves (a document, a stylesheet), which no import shows. Every test runs on each merge to main, and on a pull request that changes what every test stands on (the packages, `src/test/`, the configs). Measured on 2026-12-27: a change to an example's words reached 168 of 3,139 tests; the staff cards, which touch parts every page reads, about 2,600. The script is `tools/scripts/ci/changed-tests.mjs`; this guide's list is then checked for the files that ran (`tests-list.mjs --partial`), every other part kept as written.
 
 ### The groups, by purpose
 
@@ -4995,12 +5000,13 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - find the token rows of a table and a number that differs
   - compare a good number of rows
 
-#### generatedDocsStable.test.ts (3)
+#### generatedDocsStable.test.ts (4)
 
-- **the generated documents hold nothing that changes by itself** (3)
+- **the generated documents hold nothing that changes by itself** (4)
   - the indexes are the same on another day and without the history
   - the questions register names no commit
   - a new test changes only its own file's part of the tests list
+  - a run of some files writes the same list, keeping every other file's part as written
 
 #### interfaceDocs.test.ts (5)
 

@@ -13,7 +13,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error: a plain script, without types
-import { write } from "../../tools/scripts/docs/tests-list.mjs";
+import { partsOf, write } from "../../tools/scripts/docs/tests-list.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 // (Another day: every new Date() without a value is 2031-06-15.)
@@ -42,5 +42,17 @@ describe("the generated documents hold nothing that changes by itself", () => {
         expect(now.length).toBe(old.length);
         const changed = now.map((part, at) => part === old[at] ? null : part.split("\n")[0]).filter(Boolean);
         expect(changed).toEqual(["#### b.test.tsx (2)"]);
+    });
+
+    it("a run of some files writes the same list, keeping every other file's part as written", () => {
+        // (A pull request runs only the tests its change reaches: tools/scripts/ci/changed-tests.mjs, then tests-list.mjs --partial.)
+        const test = (file: string, ...titles: string[]) => ({ file, titles });
+        const all = [test("src/components/workbook/a.test.tsx", "block", "one"), test("src/components/workbook/a.test.tsx", "block", "inner", "two"),
+            test("src/framework/engine/financial/c.test.ts", "three"), test("src/framework/engine/legal/d.test.ts", "four")];
+        const whole = write(all);
+        const kept = new Map([...partsOf(whole)].filter(([file]) => file !== "src/framework/engine/financial/c.test.ts"));
+        expect(write(all.filter(entry => entry.file === "src/framework/engine/financial/c.test.ts"), kept)).toBe(whole);
+        // (A test renamed in the file that ran shows; the parts kept stay word for word.)
+        expect(write([test("src/framework/engine/financial/c.test.ts", "three again")], kept)).not.toBe(whole);
     });
 });

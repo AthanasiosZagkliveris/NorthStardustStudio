@@ -26,7 +26,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # (Two commits: on a pull request, the merge commit and main as it stood, so the unit tests can run only what the change reaches.)
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-node@v7
         with:
@@ -41,8 +44,10 @@ jobs:
 
       # Must exit 0: a hard gate (the playbook lists no expected failures today).
       # (Its report, kept for the tests guide's check below, so the tests are collected once: about a minute saved.)
+      # (Only the tests the change reaches on a pull request, every test on main; tools/scripts/ci/changed-tests.mjs, the tests guide "Only the tests a
+      # change reaches".)
       - name: Unit tests
-        run: npm test -- --reporter=default --reporter=json --outputFile.json=/tmp/tests.json
+        run: node tools/scripts/ci/changed-tests.mjs | tee /tmp/tests-run.txt
 
       # (The app's build without npm run build's own tsc: the typecheck above has just run it.)
       - name: Build
@@ -76,7 +81,7 @@ jobs:
       - name: Documents
         run: npm run docs:check
       - name: The tests guide lists every test
-        run: node tools/scripts/docs/tests-list.mjs --from /tmp/tests.json --check
+        run: node tools/scripts/docs/tests-list.mjs --from /tmp/tests.json --check $( [ "$(tail -n 1 /tmp/tests-run.txt)" = partial ] && echo --partial )
       - name: Tables
         run: npm run tables:check
       - name: Library

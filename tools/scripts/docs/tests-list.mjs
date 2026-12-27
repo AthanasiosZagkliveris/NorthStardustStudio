@@ -8,10 +8,14 @@
         npm run docs:tests:check    fails where the guide is not what it would write (npm run verify and CI)
         node tools/scripts/docs/tests-list.mjs --from list.json [--check]   from a list already collected (npx vitest list --json=list.json), or from
                                                                             a run's report (npx vitest run --reporter=json --outputFile.json=list.json; CI)
+        ... --from report.json --partial [--check]   from a run of SOME files (a pull request runs only the tests its change reaches,
+                                                     tools/scripts/ci/changed-tests.mjs): the files it ran are written again, every other file keeps
+                                                     its part as the guide holds it, and a file no longer on disk leaves the list. A test file a
+                                                     change touches always runs, so a part kept is a part whose file did not change.
 */
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -122,7 +126,7 @@ function collect(from) {
 const count = n => n.toLocaleString("en-GB");
 
 /** The generated part of the guide. */
-export function write(tests) {
+export function write(tests, kept = new Map()) {
     // (Files in name order, as on a disk; the tests of a file in the order they are written.)
     const byFile = new Map();
     for (const test of tests) {
@@ -131,7 +135,7 @@ export function write(tests) {
         }
         byFile.get(test.file).push(test.titles);
     }
-    const files = [...byFile.keys()].sort((a, b) => a.localeCompare(b, "en"));
+    const files = [...new Set([...byFile.keys(), ...kept.keys()])].sort((a, b) => a.localeCompare(b, "en"));
     const groupOf = file => GROUPS.find(group => group.test(file)) ?? null;
     const lost = files.filter(file => !groupOf(file));
     if (lost.length) {
@@ -149,6 +153,10 @@ export function write(tests) {
             const inFolder = own.filter(file => file.slice(0, file.lastIndexOf("/") + 1) === folder);
             out.push("### " + folder, "");
             for (const file of inFolder) {
+                if (!byFile.has(file)) {
+                    out.push(kept.get(file));
+                    continue;
+                }
                 const own = byFile.get(file);
                 out.push("#### " + file.slice(folder.length) + " (" + count(own.length) + ")", "");
                 // (Each describe block once, with the number of tests under it, then what is in it, a level deeper.)
@@ -173,14 +181,41 @@ export function write(tests) {
     return out.join("\n");
 }
 
+/** Each file's part of a list already written (its "####" heading, its tests and the blank line after), by the file's path. */
+export function partsOf(list) {
+    const parts = new Map();
+    let folder = "";
+    let file = null;
+    for (const line of list.split("\n")) {
+        if (line.startsWith("## ")) {
+            file = null;
+        } else if (line.startsWith("### ")) {
+            folder = line.slice(4);
+            file = null;
+        } else if (line.startsWith("#### ")) {
+            file = folder + line.slice(5).replace(/ \([\d,]+\)$/, "");
+            parts.set(file, [line]);
+        } else if (file) {
+            parts.get(file).push(line);
+        }
+    }
+    return new Map([...parts].map(([path, lines]) => [path, lines.join("\n").replace(/\n+$/, "\n")]));
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const fromAt = process.argv.indexOf("--from");
-    const generated = write(collect(fromAt > 0 ? process.argv[fromAt + 1] : null));
     const guide = readFileSync(GUIDE, "utf8").replace(/\r\n/g, "\n");
     const at = guide.indexOf("\n" + START + "\n");
     if (at < 0) {
         throw new Error("The guide has no \"" + START + "\" heading.");
     }
+    const tests = collect(fromAt > 0 ? process.argv[fromAt + 1] : null);
+    // (A run of some files: every other file still on disk keeps its part as written.)
+    const ran = new Set(tests.map(test => test.file));
+    const kept = process.argv.includes("--partial")
+        ? new Map([...partsOf(guide.slice(at + 1))].filter(([file]) => !ran.has(file) && existsSync(join(ROOT, file))))
+        : new Map();
+    const generated = write(tests, kept);
     const next = guide.slice(0, at + 1) + generated;
     if (process.argv.includes("--check")) {
         if (next !== guide) {
