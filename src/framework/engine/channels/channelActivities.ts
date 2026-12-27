@@ -220,7 +220,7 @@ function withActivityChanged(capability: BusinessCapabilityValue, id: string, ch
  * - a subchannel stands under it and no card holds it: made once (and remembered in channelActivitiesMade), routine, at its frequency, starting Before
  *   Opening Date (marketing, at the plan's first month) or with the Opening Date, its Description naming the subchannels, the Offerings they serve ticked (Offering's Capability only);
  * - one made before that the founder deleted is not made again;
- * - while it stands: its Offerings follow the subchannels' while it is untouched, its Description while it is still the list the app wrote;
+ * - while it stands: its Offerings always follow the subchannels', its Description while it is still the list the app wrote;
  * - its last subchannel gone: an untouched card goes, an edited one stays.
  * The founder's own card standing in its place (usedInstead) is never changed. The capability is returned as it was where nothing changes.
  */
@@ -275,8 +275,9 @@ export function withChannelActivities(
         // (Kept in step: the card the channels made, still under its name, never the founder's own card standing in its place.)
         cards.filter(card => card.name.trim() === made.name).forEach(card => {
             const inOffering = next.offering.activities.some(activity => activity.id === card.id);
-            // (Its Offerings follow while it is untouched: once the founder has given it hours or a Team, its shares of the Offerings' costs are theirs.)
-            const nextOfferings = inOffering && untouchedChannelActivity(card) ? offeringIds : card.offeringIds;
+            // (Its Offerings always follow the channels' own answers, and can't be ticked on the card (owner, 2026-12-27 14:45 UTC+2, 9: "better to not be
+            // editable the options on the offerings, once they have been generated from existed options").)
+            const nextOfferings = inOffering ? offeringIds : card.offeringIds;
             const nextDescription = writtenByApp(card.description) ? description : card.description;
             if (nextDescription !== card.description || JSON.stringify(nextOfferings) !== JSON.stringify(card.offeringIds)) {
                 next = withActivityChanged(next, card.id, activity => ({ ...activity, description: nextDescription, offeringIds: nextOfferings }));
@@ -287,6 +288,12 @@ export function withChannelActivities(
         next = { ...next, channelActivitiesMade: madeNext };
     }
     return next;
+}
+
+/** Whether a card the channels made still stands under its own name (not the founder's own card in its place): its Offerings follow the channels, not ticked. */
+export function underChannelName(activity: Pick<BusinessActivityValue, "name" | "channelActivity">): boolean {
+    const made = CHANNEL_ACTIVITIES.find(entry => entry.id === activity.channelActivity);
+    return made !== undefined && activity.name.trim() === made.name;
 }
 
 /** The capability with an activity in Infrastructure's Operational activities (the category made when it is not there yet). */

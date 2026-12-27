@@ -4431,7 +4431,8 @@
                   "responsibleId": "founder-z2jgpf8v",
                   "completed": false,
                   "offeringIds": [
-                    "offering-nvfuu2km"
+                    "offering-nvfuu2km",
+                    "offering-8e935f0e"
                   ],
                   "type": "",
                   "madeBy": "",
@@ -4593,37 +4594,37 @@
                 {
                   "id": "activity-lm-prepare",
                   "category": "production",
-                  "name": "Prepare the service: Needle Weaving Workshops",
+                  "name": "Prepare the session: Needle Weaving Workshops",
                   "description": "Get your equipment ready, plan the lessons, make the kits and handouts, and try a session out.",
                   "performerIds": [
                     "founder-3aux8uyh"
                   ],
                   "responsibleId": "founder-3aux8uyh",
-                  "completed": false,
+                  "completed": true,
                   "offeringIds": [
                     "offering-8e935f0e"
                   ],
                   "type": "",
                   "madeBy": "",
-                  "timing": "routine",
-                  "frequency": "weekly",
+                  "timing": "one-off",
+                  "frequency": "",
                   "startDate": "2025-04-01",
                   "endDate": "2025-04-11",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
                   "offeringActivity": "prepare:offering-8e935f0e",
-                  "endsOn": "date",
                   "hours": {
-                    "founder-3aux8uyh": "3"
+                    "founder-3aux8uyh": "6"
                   }
                 },
                 {
-                  "id": "activity-lm-sessions",
+                  "id": "activity-lm-deliver",
                   "category": "production",
-                  "name": "Set up & clear away sessions: Needle Weaving Workshops",
-                  "description": "Set up before each session, clear away after, and restock the materials.",
+                  "name": "Deliver the session: Needle Weaving Workshops",
+                  "description": "Give each session of 04:00 hours, set up before it, clear away after, and restock the materials.",
                   "performerIds": [
+                    "founder-3aux8uyh",
                     "founder-z2jgpf8v"
                   ],
                   "responsibleId": "founder-z2jgpf8v",
@@ -4641,9 +4642,10 @@
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},
-                  "offeringActivity": "sessions:offering-8e935f0e",
+                  "offeringActivity": "deliver:offering-8e935f0e",
                   "hours": {
-                    "founder-z2jgpf8v": "1"
+                    "founder-3aux8uyh": "2.5",
+                    "founder-z2jgpf8v": "2.5"
                   }
                 },
                 {
@@ -5202,7 +5204,7 @@
               "stock:offering-nvfuu2km",
               "make:offering-nvfuu2km",
               "prepare:offering-8e935f0e",
-              "sessions:offering-8e935f0e",
+              "deliver:offering-8e935f0e",
               "stock:offering-8e935f0e"
             ]
           }

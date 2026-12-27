@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { asBusinessCapabilityValue, type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { offeringActivitiesFor, untouchedOfferingActivity, usedOfferingInstead, withOfferingActivities, type OfferingWork } from "./offeringActivities.ts";
+import { offeringActivitiesFor, underMadeName, untouchedOfferingActivity, usedOfferingInstead, withOfferingActivities, type OfferingWork } from "./offeringActivities.ts";
 import { dayBefore, madeCardDates, madeCardOrderFaults } from "./madeCardDates.ts";
 
 /* THE ACTIVITY CARDS AN OFFERING'S ANSWERS MAKE (the Offering-made cards plan; offeringActivities.ts and madeCardDates.ts). */
@@ -20,7 +20,7 @@ describe("the cards each Offering's answers make", () => {
         expect(offeringActivitiesFor(offering("d", "Digital product", { o31: ["software"] }))).toEqual(["build", "update"]);
         expect(offeringActivitiesFor(offering("d", "Digital product", { o31: ["read"], o32: ["book"] }))).toEqual(["write"]);
         expect(offeringActivitiesFor(offering("d", "Digital product", { o31: ["files"] }))).toEqual(["design"]);
-        expect(offeringActivitiesFor(classes)).toEqual(["prepare", "sessions"]);
+        expect(offeringActivitiesFor(classes)).toEqual(["prepare", "deliver"]);
         expect(offeringActivitiesFor(offering("s", "Service", { o34: ["advice"], o35: ["own"], o25: ["project"] }, true))).toEqual(["prepare", "quote"]);
         expect(offeringActivitiesFor(offering("s", "Service", { o34: ["task"], o35: ["other"], o25: ["retainer"] }))).toEqual(["suppliers", "quote"]);
         // (Any Type sold to a business Segment is quoted.)
@@ -31,14 +31,14 @@ describe("the cards each Offering's answers make", () => {
         const made = withOfferingActivities(empty(), [throws, classes], dates);
         const names = all(made).map(activity => activity.name);
         expect(names).toContain("Make the products: Handwoven Throws");
-        expect(names).toContain("Prepare the service: Needle Weaving Workshops");
+        expect(names).toContain("Prepare the session: Needle Weaving Workshops");
         const workshop = made.activities.find(category => category.id === "pre-operational")?.activities.find(activity => activity.offeringActivity === "workshop:o1");
         expect(workshop).toMatchObject({ type: "capex", timing: "one-off", startsOn: "before", offeringIds: ["o1"], startDate: "2027-01-01", endDate: "2027-02-28" });
         const make = made.offering.activities.find(activity => activity.offeringActivity === "make:o1");
         // (No rate or sales yet: the making starts with the Opening Date.)
         expect(make).toMatchObject({ category: "production", timing: "routine", frequency: "weekly", startsOn: "before", startDate: "2027-03-01" });
         const prepare = made.offering.activities.find(activity => activity.offeringActivity === "prepare:o2");
-        expect(prepare).toMatchObject({ startsOn: "before", endsOn: "opening", startDate: "2027-01-01", endDate: "2027-02-28", description: "Get your equipment ready, plan the lessons, make the kits and handouts, and try a session out." });
+        expect(prepare).toMatchObject({ timing: "one-off", frequency: "", startsOn: "before", startDate: "2027-01-01", endDate: "2027-02-28", description: "Get your equipment ready, plan the lessons, make the kits and handouts, and try a session out." });
         expect(made.offeringActivitiesMade).toHaveLength(6);
         // (Run again: nothing moves.)
         expect(withOfferingActivities(made, [throws, classes], dates)).toBe(made);
@@ -53,6 +53,47 @@ describe("the cards each Offering's answers make", () => {
         const edited = { ...made, offering: { ...made.offering, activities: made.offering.activities.map(activity => activity.offeringActivity === "make:o1" ? { ...activity, hours: { f1: "6" }, performerIds: ["f1"] } : activity) } };
         const gone = withOfferingActivities(edited, [], dates);
         expect(all(gone).map(activity => activity.offeringActivity)).toEqual(["make:o1"]);
+    });
+
+    it("names Prepare in the Offering card's words, by What is one sale?", () => {
+        const name = (sale: string) => all(withOfferingActivities(empty(), [{ ...classes, answers: { ...classes.answers, o25: [sale] } }], dates))
+            .find(activity => activity.offeringActivity === "prepare:o2")?.name;
+        expect(name("session")).toBe("Prepare the session: Needle Weaving Workshops");
+        expect(name("course")).toBe("Prepare the course: Needle Weaving Workshops");
+        expect(name("project")).toBe("Prepare the service: Needle Weaving Workshops");
+        // (The answer changed: the card's name follows, even once edited.)
+        const made = withOfferingActivities(empty(), [classes], dates);
+        const edited = { ...made, offering: { ...made.offering, activities: made.offering.activities.map(activity => ({ ...activity, hours: { f1: "6" }, performerIds: ["f1"] })) } };
+        const course = withOfferingActivities(edited, [{ ...classes, answers: { ...classes.answers, o25: ["course"] } }], dates);
+        expect(course.offering.activities.find(activity => activity.offeringActivity === "prepare:o2")?.name).toBe("Prepare the course: Needle Weaving Workshops");
+    });
+
+    it("keeps a made card on its own Offering, even once edited; the founder's own card in its place keeps its own", () => {
+        const made = withOfferingActivities(empty(), [throws, classes], dates);
+        const ticked = { ...made, offering: { ...made.offering, activities: made.offering.activities.map(activity => activity.offeringActivity === "make:o1" ? { ...activity, hours: { f1: "6" }, performerIds: ["f1"], offeringIds: ["o1", "o2"] } : activity) } };
+        const kept = withOfferingActivities(ticked, [throws, classes], dates).offering.activities.find(activity => activity.offeringActivity === "make:o1")!;
+        expect(kept.offeringIds).toEqual(["o1"]);
+        expect(underMadeName(kept)).toBe(true);
+        expect(underMadeName({ name: "Weaving on the looms", offeringActivity: "make:o1" })).toBe(false);
+    });
+
+    it("makes the session itself, with its Duration and the setting up and clearing away inside it", () => {
+        const withDuration = asBusinessCapabilityValue({ delivery: { o2: { sessionHours: "4" } } });
+        const card = withOfferingActivities(withDuration, [classes], dates).offering.activities.find(activity => activity.offeringActivity === "deliver:o2")!;
+        expect(card).toMatchObject({ name: "Deliver the session: Needle Weaving Workshops", timing: "routine", frequency: "weekly", startsOn: "opening", startDate: "2027-03-01",
+            description: "Give each session of 04:00 hours, set up before it, clear away after, and restock the materials." });
+        const course = withOfferingActivities(empty(), [{ ...classes, answers: { ...classes.answers, o25: ["course"] } }], dates).offering.activities.find(activity => activity.offeringActivity === "deliver:o2")!;
+        expect(course).toMatchObject({ name: "Deliver the course: Needle Weaving Workshops", description: "Give each course, set up before it, clear away after, and restock the materials." });
+        // (A project is not given in sessions.)
+        expect(offeringActivitiesFor({ ...classes, answers: { ...classes.answers, o25: ["project"] } })).toEqual(["prepare", "quote"]);
+    });
+
+    it("an untouched Prepare made weekly before becomes one-off", () => {
+        const made = withOfferingActivities(empty(), [classes], dates);
+        const weekly = { ...made, offering: { ...made.offering, activities: made.offering.activities.map(activity => activity.offeringActivity === "prepare:o2" ? { ...activity, timing: "routine" as const, frequency: "weekly", endsOn: "opening" as const } : activity) } };
+        const card = withOfferingActivities(weekly, [classes], dates).offering.activities.find(activity => activity.offeringActivity === "prepare:o2")!;
+        expect(card).toMatchObject({ timing: "one-off", frequency: "" });
+        expect(card.endsOn).toBeUndefined();
     });
 
     it("a card the founder deleted is not made again for that Offering", () => {

@@ -3070,12 +3070,16 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
   - lays every day of leave on the Calendar, each kind named, its link the person's Leave in the Taskbook
 
-#### offeringActivities.test.ts (7)
+#### offeringActivities.test.ts (11)
 
-- **the cards each Offering's answers make** (5)
+- **the cards each Offering's answers make** (9)
   - by Type and answers
   - makes them named for the Offering, in their places, dated
   - follows the Offering's name and answers; goes while untouched, stays once edited
+  - names Prepare in the Offering card's words, by What is one sale?
+  - keeps a made card on its own Offering, even once edited; the founder's own card in its place keeps its own
+  - makes the session itself, with its Duration and the setting up and clearing away inside it
+  - an untouched Prepare made weekly before becomes one-off
   - a card the founder deleted is not made again for that Offering
   - the founder's own card can stand in its place
 - **the dates Tiles works out** (2)
@@ -3229,7 +3233,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - changes nothing when nothing is to change
   - does not make again a card the founder deleted
   - follows the subchannels while untouched, and goes with the last of them
-  - keeps a card the founder edited when its last subchannel goes, and its Offerings and Description as they made them
+  - keeps a card the founder edited when its last subchannel goes, and its Description as they wrote it; its Offerings follow the channels
   - files the studio or shop in Infrastructure when it serves every Offering, else with the Offerings it serves
   - lets the founder's own card of the same category stand in its place
 
