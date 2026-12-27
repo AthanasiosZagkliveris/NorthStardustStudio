@@ -33,6 +33,7 @@ import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
 import { productionAllowed } from "../../../../framework/engine/capability/production.ts";
+import { OFFERING_MADE_TILE_HUE } from "../../tiles/SectionTileGeometry.tsx";
 import { activityHoursPeriod, routineMonthFactor } from "../../../../framework/engine/capability/activityHours.ts";
 import type { OpeningHoursValue } from "../../../../framework/engine/capability/openingHours.ts";
 import CardBody from "../../cards/CardBody.tsx";
@@ -963,7 +964,7 @@ export function useCapabilitySections(earlier: Earlier) {
                     teal: args.scope === "offering" && args.id === "resources" && !!category.channel,
                     channel: args.scope === "offering" && args.id !== "resources" && category.cards.some(card => channelToneIds.has(card.id))
                 }]
-                : category.cards.map((card): ItemMark => ({ teal: card.tone === "channel" }))),
+                : category.cards.map((card): ItemMark => ({ teal: card.tone === "channel", made: floorById.get(card.id)?.hue === OFFERING_MADE_TILE_HUE }))),
             // ("No category" holds the cards still to be filed: its line opens the first card floating, the arrows going through the others.)
             links: lined.flatMap((category): TileLink[] => big(category) ? [category.id === UNASSIGNED_CATEGORY && category.cards.length > 0 ? { card: category.cards[0].id } : { box: category.id }] : category.cards.map(card => ({ card: card.id }))),
             boxHolds: Object.fromEntries(lined.filter(big).map(category => [category.id, category.cards.map(card => card.id)])),

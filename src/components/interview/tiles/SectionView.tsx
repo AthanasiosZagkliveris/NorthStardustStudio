@@ -5,6 +5,7 @@ import TileGrid from "./TileGrid.tsx";
 import AddButton from "../../controls/AddButton.tsx";
 import {
     CHANNEL_TILE_HUE,
+    OFFERING_MADE_TILE_HUE,
     CrumbNote,
     InitialBoxContext,
     InnerLevel,
@@ -117,10 +118,10 @@ export function AddTile({ label, words, disabled, across, onAdd, after, column, 
 }
 
 /** The incomplete ones first, each flagged: the lines of a category tile's list. */
-function listOf(cards: readonly { id: string; name: string; unnamed: string; missing?: readonly string[]; tone?: string }[]) {
+function listOf(cards: readonly { id: string; name: string; unnamed: string; missing?: readonly string[]; tone?: string; hue?: number }[]) {
     const ordered = [...cards].sort((one, other) => Number(!!other.missing?.length) - Number(!!one.missing?.length));
-    // (A card made by a Customer Channel -- the channel's tone -- has its line in the channel's teal.)
-    return { names: ordered.map(card => card.name.trim() || card.unnamed), ids: ordered.map(card => card.id), alerts: ordered.map(card => card.missing), marks: ordered.map((card): ItemMark => ({ teal: card.tone === "channel" })) };
+    // (A card made by a Customer Channel -- the channel's tone -- has its line in the channel's teal; a card an Offering made, in the primary blue.)
+    return { names: ordered.map(card => card.name.trim() || card.unnamed), ids: ordered.map(card => card.id), alerts: ordered.map(card => card.missing), marks: ordered.map((card): ItemMark => ({ teal: card.tone === "channel", made: card.hue === OFFERING_MADE_TILE_HUE })) };
 }
 
 /** One category of a section's cards (Utilities, Operational, Partners, the channel's ...). */

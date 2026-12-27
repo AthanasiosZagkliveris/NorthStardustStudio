@@ -242,6 +242,8 @@ export interface ItemMark {
     empty?: boolean;
     /** The Channel line of Offering's Resources: its text and bullet in the channel's teal. */
     teal?: boolean;
+    /** A card an Offering made (Infra spec §4, "One colour for the cards an Offering made"): its text and bullet in the primary blue, as a channel's card's in teal. */
+    made?: boolean;
     /** The line holds cards made by a Customer Channel: a second bullet, in the channel's teal, beside the first. */
     channel?: boolean;
     /** On a column page's tile (text, no bullets): this line is one of a list, so it has its bullet. */

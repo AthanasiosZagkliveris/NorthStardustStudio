@@ -3565,6 +3565,8 @@ export function measureCardHue() {
         const meaning = new Set(["--text-danger", "--line-danger", "--line-danger-strong", "--text-met-ink", "--text-totals-ok", "--line-met", "--text-completed-ink", "--text-faint", "--channel-marker"].map(tokenInk));
         for (const [node, what, prop] of parts) {
             if (meaning.has(getComputedStyle(node)[prop])) continue;
+            // (A card an Offering made has its line in the primary blue, as a channel's in teal: the made mark, Design 2 s9; owner, 2026-12-27 11:37 UTC+2.)
+            if (node.closest?.(".section-tile-list-made")) continue;
             const hue = parseFloat(getComputedStyle(node).getPropertyValue("--strategy-theme-hue"));
             if (!Number.isFinite(hue)) continue;
             const ink = getComputedStyle(node)[prop];
