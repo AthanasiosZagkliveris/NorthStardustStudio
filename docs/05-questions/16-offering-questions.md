@@ -7,9 +7,16 @@ Related: Questions 12 (the Segment: how they pay, the marketplaces, the reach), 
 **The card's order:** Questions 6 (the questions register) lists the Offering's questions box by box in the card's order; the codes are permanent ids, not positions, and a retired code is never used again.
 
 **What the card is.** An Offering belongs to its Segment, as a Profile does. Sections 2 to 5 read it by id and never copy it. The card has, in order:
-- **The head:** the number, the name cell and the one x.
+- **The head:** the number, the name cell, the eye and the one x.
 - **The Type:** Physical product, Digital product or Service (since 2026-12-18). A product and a service sold together are two Offerings. Saved answers from before are read once as today's Type (`offeringTypeRead`).
 - **Two sections, five boxes.** **Description** holds Function, Content & Scope and Customer Benefit (in that order since 2026-12-24, the order plan's O3: what it includes, then why customers choose it); **Terms & Service** holds Purchase & Delivery and the Segment's Support & Communication. Requirements & Conditions left on 2026-12-22 (the plan, section 5.7): its Notes joined Purchase & Delivery's, a minimum order is a wholesale term, the notice to cancel is set in the shop and the law sets the cancelling rules (the Legal lines). Each box ends in its optional Notes.
+
+**The eye: an Offering switched off** (owner, 2026-12-27: "each offering card, could be deactivated, and automatically to hide and not include / count any information related to this offering. Let's create the eye symbol that is a common one". His pick of placement, 2026-12-27 03:56 UTC+2: it stays in its box, grey). The eye (`EyeButton`, Design 2 s6 "The eye switches a card off") stands at the lower right of the Offering's tile and in its card's head before the x. Pressed, the Offering is saved with `inactive: true` and:
+- Every page, total, report and document reads the business without it (`countedOfferings.ts`: `countedFoundation` for the Foundation, `countedAnswer` for the answers of sections 2 to 5, read by `InterviewSession.getResponse` and `crossSystemReaders`). A card that serves only switched-off Offerings (an activity, a resource, a partner, a revenue stream, a channel's share) is left out with it. A card that serves others too keeps them, its shares spread over the rest.
+- Nothing is deleted. The save guard (`withSwitchedOffKept`, `withSwitchedOffOfferingsKept`) writes back every link, share and figure of the switched-off Offering whenever a page saves, so switching it on again brings everything back as it was. Removing an Offering with its x still clears it for good (`offeringRemoval.ts`).
+- Its tile stays in its box in the completed grey, after the counted ones, keeping its number. Its card is grey and frozen as a finished activity's (Design 2 s6, rule 14): only the eye and the "i" answer. The x waits until it is back on.
+- The last Offering counted keeps its eye on: its eye is disabled, and its tooltip says "The plan keeps at least one Offering."
+- The eye's name stays "Include Offering N: name in the plan", and `aria-pressed` says whether it is counted. What the founder typed in a free text keeps their words.
 
 **Each Type asks its own questions** (`offeringAsks`):
 

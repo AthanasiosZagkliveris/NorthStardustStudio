@@ -1,3 +1,4 @@
+import CardFreeze from "../../cards/CardFreeze.tsx";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 /**
  * THE CARDS AND SUBSECTIONS: the remove and add buttons, the target-audience note and the four subsections.
@@ -33,7 +34,7 @@ import { BusinessNeedKind, DescriptionPart, OPTIONAL_DESCRIPTION_PART, SUBSECTIO
 import { BUSINESS_AUDIENCE, PEOPLE_AUDIENCE, audienceLine, segmentContextFor, segmentFrame, segmentPositioningShown } from "./identityLink.ts";
 import type { useFoundationState } from "./useFoundationState.tsx";
 import { competitorCard } from "./CompetitorCard.tsx";
-import { offeringCard } from "./OfferingCard.tsx";
+import { offeringCard, offeringsInOrder } from "./OfferingCard.tsx";
 import { segmentHelpPlaces } from "../../../../framework/engine/JourneySuggestions.ts";
 
 type Earlier = ReturnType<typeof useFoundationState>;
@@ -52,10 +53,12 @@ interface FoundationCardHead {
     summary?: string;
     /** A field under the name, from the name box's edge (see BusinessCard). */
     headRow?: ReactNode;
+    /** Switched off with its eye (an Offering's, offeringEye): the card is grey and frozen, only the controls in `actions` that keep their own state still answer. */
+    frozen?: boolean;
 }
 
 /** What a Competitor's or an Offering's card reads of its Segment and of the page (CompetitorCard.tsx, OfferingCard.tsx). */
-export interface FoundationCardScope extends Pick<Earlier, "description" | "disabled" | "group" | "groupFold" | "identity" | "labelled" | "updateSegment" | "offeringFacts"> {
+export interface FoundationCardScope extends Pick<Earlier, "description" | "disabled" | "foundation" | "group" | "groupFold" | "identity" | "labelled" | "updateSegment" | "offeringFacts"> {
     card: (head: FoundationCardHead, children: ReactNode) => ReactNode;
     remove: (what: string, onRemove: () => void) => ReactNode;
     segment: BusinessCustomerSegmentValue;
@@ -138,7 +141,7 @@ function ProfileAgeCell({ value, label, disabled, onType, onDone }: { value: str
 
 export function useFoundationSubsections(earlier: Earlier) {
 
-    const { built, description, disabled, folds, forceOpen, group, groupFold, labelled, targetAudience, identity, offeringFacts, updateProfile, updateSegment } = earlier;
+    const { built, description, disabled, folds, forceOpen, foundation, group, groupFold, labelled, targetAudience, identity, offeringFacts, updateProfile, updateSegment } = earlier;
 
     /** The delete control every card on this page carries. */
     function remove(what: string, onRemove: () => void) {
@@ -171,7 +174,8 @@ export function useFoundationSubsections(earlier: Earlier) {
             actions = null,
             ariaPrefix,
             summary,
-            headRow
+            headRow,
+            frozen = false
         }: FoundationCardHead,
         children: ReactNode
     ) {
@@ -181,6 +185,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         // through the shared `folds` state (see useItemFolds). The
         // Segment card that holds them is built inline below and
         // stays on `collapsed`.
+        const body = <CardBody parts={[!!headRow && { band: [{ shared: headRow }], key: "type", className: "business-card-first-band" }, { shared: children }]} />;
         const node = (
             <BusinessCard
                 key={key}
@@ -192,13 +197,14 @@ export function useFoundationSubsections(earlier: Earlier) {
                 ariaPrefix={ariaPrefix}
                 open={forceOpen.current || folds.isOpen(key)}
                 onToggle={forceOpen.current ? undefined : () => folds.toggle(key)}
-                actions={actions}
-                disabled={disabled}
+                actions={frozen ? <>{actions}<CardFreeze /></> : actions}
+                disabled={disabled || frozen}
                 summary={summary}
+                className={frozen ? "business-card-off" : undefined}
             >
                 {/* (THE TYPE IS THE CARD'S FIRST BAND, not a row of its head (owner, 2026-12-05: "Make them all to follow the rules"): the head holds the number,
                     the name and the x, as every floating card's; the Type is a question band under the title band, its label in the card's label column.) */}
-                <CardBody parts={[!!headRow && { band: [{ shared: headRow }], key: "type", className: "business-card-first-band" }, { shared: children }]} />
+                {body}
             </BusinessCard>
         );
         built.set(key, node);
@@ -836,7 +842,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         /* ---- 2. The competitors facing this Segment ---- */
 
         /** What a Competitor's and an Offering's card read of this Segment and of the page (CompetitorCard.tsx, OfferingCard.tsx). */
-        const scope: FoundationCardScope = { card, description, disabled, group, groupFold, identity, labelled, offeringFacts, remove, segment, segmentEndsUser, segmentIndex, segmentPath, updateSegment };
+        const scope: FoundationCardScope = { card, description, disabled, foundation, group, groupFold, identity, labelled, offeringFacts, remove, segment, segmentEndsUser, segmentIndex, segmentPath, updateSegment };
         /**
          * THE DIFFERENTIATION (Questions 14, K14; owner, 2026-11-08: "Move all three"): once for the Segment, after its Competitors, since what the offering does differently is set against all
          * of them (Dunford, Obviously Awesome). A question of the Segment, drawn as the Segment's are; the Competitors' dialog stands it under their tiles, the column under their cards.
@@ -897,7 +903,7 @@ export function useFoundationSubsections(earlier: Earlier) {
         const openItems = valuePropositionOpenItems(segment, offeringAnswers, profileAnswers);
         // (The whole draft, every Offering's sentence, written in while the text is empty or still the app's.)
         const fullDraft = draftOffered(segment)
-            ? segment.offerings.map((offering, at) => offering.category.trim() ? valuePropositionDraft(segment, offering, offeringAnswers[at], offeringContext(offering), profileAnswers, userAnswers) : "").filter(Boolean).join(String.fromCharCode(10, 10))
+            ? segment.offerings.map((offering, at) => offering.category.trim() && offering.inactive !== true ? valuePropositionDraft(segment, offering, offeringAnswers[at], offeringContext(offering), profileAnswers, userAnswers) : "").filter(Boolean).join(String.fromCharCode(10, 10))
             : "";
 
         // In the bands every card has (one band pattern, as the Profiles' and the Differentiation's sections): the text untinted, then Emotional Needs and Social Needs side by side,
@@ -1029,7 +1035,8 @@ export function useFoundationSubsections(earlier: Earlier) {
         const offerings = (
             <>
 
-                {segment.offerings.map((offering, index) => offeringCard(scope, offering, index, { needs, offeringContext, offeringAnswers }))}
+                {/* (Those switched off with their eye after the counted ones, each keeping its number: offeringsInOrder.) */}
+                {offeringsInOrder(segment.offerings.map((offering, index) => ({ offering, index, inactive: offering.inactive }))).map(({ offering, index }) => offeringCard(scope, offering, index, { needs, offeringContext, offeringAnswers }))}
 
                 {addButton("Offering", () => {
                     const offering = createBusinessOffering();

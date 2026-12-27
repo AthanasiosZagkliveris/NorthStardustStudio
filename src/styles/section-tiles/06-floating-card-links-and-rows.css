@@ -25,7 +25,7 @@
 
 }
 
-.floating-card-host:has(.business-capability-activity-completed) .floating-card-back.floating-card-back {
+.floating-card-host:has(:is(.business-capability-activity-completed, .business-card-off)) .floating-card-back.floating-card-back {
 
     --plus-fill: var(--text-completed-ink);
     --plus-ground: var(--bg-hover);
@@ -1127,7 +1127,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 
 /* THE TAGS OF A COMPLETED CARD are grey, as the card is: its ground, its line and its ink are the Completed line's, whatever hue the page gives its neighbours. */
-.floating-overlay .floating-card-item:has(.business-capability-activity-completed) :is(.floating-card-caption, .floating-card-recorded) {
+.floating-overlay .floating-card-item:has(:is(.business-capability-activity-completed, .business-card-off)) :is(.floating-card-caption, .floating-card-recorded) {
 
     --info-ink: var(--text-completed-ink);
     --info-fill: var(--bg-hover);

@@ -394,7 +394,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - opens a lone type's card at once from its Offering's tile while nothing is removed (owner, 2026-11-14 13:54; kept 2026-11-16 19:18)
   - makes a source again while its answer stands, with no Removed list or x; a relationship dialog lists no removed type
 
-#### BusinessFoundationEditor.test.tsx (26)
+#### BusinessFoundationEditor.test.tsx (28)
 
 - **BusinessFoundationEditor folding** (4)
   - starts Profile cards collapsed but the Segment open
@@ -433,6 +433,9 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - reads the text first, then Emotional and Social Needs side by side, one band each in two columns
 - **BusinessFoundationEditor's Segment title (layout rules, section 9, "Tile title")** (1)
   - carries the full name as its tooltip, and is one line cut by an ellipsis that ends 12px before the x
+- **the eye of an Offering (Questions 16, "The eye"; Design 2 s6, "The eye switches a card off")** (2)
+  - switches an Offering off and on: its card frozen and grey, the last one counted kept on
+  - draws the struck eye on a filled box, and its gap in the box's fill
 
 #### CountryScenarios.test.tsx (24)
 
@@ -2352,6 +2355,37 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - a card priced per unit is bought as its price times its Qty, also where each sale uses part of it (DV17): 9 kg at £85 a kg is £765, 12 boxes at £2.20 are £26.40
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
+
+#### countedOfferings.test.ts (17)
+
+- **an Offering switched off with its eye** (17)
+  - Lumen & Loom: offering-nvfuu2km is read as switched off and left out of the Foundation every other page reads
+  - Lumen & Loom: offering-nvfuu2km is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Lumen & Loom: offering-nvfuu2km survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Lumen & Loom: offering-8e935f0e is read as switched off and left out of the Foundation every other page reads
+  - Lumen & Loom: offering-8e935f0e is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Lumen & Loom: offering-8e935f0e survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Quillfield: offering-a4k9r2td is read as switched off and left out of the Foundation every other page reads
+  - Quillfield: offering-a4k9r2td is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Quillfield: offering-a4k9r2td survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Quillfield: offering-b7w3m5qx is read as switched off and left out of the Foundation every other page reads
+  - Quillfield: offering-b7w3m5qx is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Quillfield: offering-b7w3m5qx survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - Quillfield: offering-c2p8j6nv is read as switched off and left out of the Foundation every other page reads
+  - Quillfield: offering-c2p8j6nv is nowhere in the other pages' answers as read, and every one comes back whole on save
+  - Quillfield: offering-c2p8j6nv survives Infrastructure & Capability's clean-up of gone Offerings (the save guard)
+  - keeps an edit made on the page and puts back only what the page never saw
+  - changes nothing while no Offering is switched off, and a card serving every Offering stays
+
+#### countedOfferingsDocuments.test.ts (5)
+
+- **Lumen & Loom Studio** (2)
+  - switched off, Handwoven Throws is in no document
+  - switched off, Needle Weaving Workshops is in no document
+- **Quillfield Automation** (3)
+  - switched off, AI Workflow Audit is in no document
+  - switched off, Automation Build is in no document
+  - switched off, Automation Care Retainer is in no document
 
 #### DemandCapacity.test.ts (52)
 

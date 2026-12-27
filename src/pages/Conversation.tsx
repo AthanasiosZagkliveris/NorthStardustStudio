@@ -495,7 +495,7 @@ export default function Conversation() {
 
         // What the page held before, so a removal can be undone.
         const changedSection = session.getCurrentSectionNumber();
-        const before = session.getResponse(changedSection);
+        const before = session.getEditedResponse(changedSection);
 
         session.saveCurrentResponse(value);
 
@@ -551,7 +551,7 @@ export default function Conversation() {
         // page as it is then: through this same path while the page is
         // open (so whatever it keeps in step is kept), otherwise
         // straight into its stored answer.
-        offerRemovalUndo(before, value, () => session.getResponse(changedSection), next => {
+        offerRemovalUndo(before, value, () => session.getEditedResponse(changedSection), next => {
             if (session.getCurrentSectionNumber() === changedSection) {
                 answerChangeRef.current(next);
             } else {
@@ -967,8 +967,8 @@ export default function Conversation() {
     // is editing that System -- there is deliberately no second copy
     // to keep in step.
     const effectiveValue = sharedSource
-        ? sharedSource.session.getResponse(sharedSource.section.number)
-        : session.getCurrentResponse();
+        ? sharedSource.session.getEditedResponse(sharedSource.section.number)
+        : session.getEditedResponse(session.getCurrentSectionNumber());
 
     function handleSharedAnswerChange(value: unknown) {
 
@@ -977,7 +977,7 @@ export default function Conversation() {
         }
 
         const { session: source, section } = sharedSource;
-        const before = source.getResponse(section.number);
+        const before = source.getEditedResponse(section.number);
 
         source.saveResponse(section.number, value);
 
@@ -986,7 +986,7 @@ export default function Conversation() {
         redraw();
 
         // As handleAnswerChange: a removal can be undone.
-        offerRemovalUndo(before, value, () => source.getResponse(section.number), next => {
+        offerRemovalUndo(before, value, () => source.getEditedResponse(section.number), next => {
             source.saveResponse(section.number, next);
             StorageService.saveInterview(organizationId, source);
             redraw();
@@ -1249,7 +1249,7 @@ export default function Conversation() {
                 number,
                 title: other.title,
                 definition: own ? (effectiveAnswer ?? other.answer) : other.answer,
-                value: own ? effectiveValue : session.getResponse(number),
+                value: own ? effectiveValue : session.getEditedResponse(number),
                 onChange: own
                     ? (sharedSource ? handleSharedAnswerChange : handleAnswerChange)
                     : (next: unknown) => {
@@ -1447,7 +1447,7 @@ export default function Conversation() {
                                         {pageGroup.members.slice(1).map(number => {
                                             const companion = session.getSections().find(candidate => candidate.number === number);
                                             return companion
-                                                ? renderAnswer(companion, companion.answer, session.getResponse(companion.number), (next: unknown) => {
+                                                ? renderAnswer(companion, companion.answer, session.getEditedResponse(companion.number), (next: unknown) => {
                                                     session.saveResponse(companion.number, next);
                                                     persistAndRedraw(session);
                                                 }, false)

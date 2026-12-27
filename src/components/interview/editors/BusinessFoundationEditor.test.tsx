@@ -524,3 +524,53 @@ describe("BusinessFoundationEditor's Segment title (layout rules, section 9, \"T
     });
 
 });
+
+describe("the eye of an Offering (Questions 16, \"The eye\"; Design 2 s6, \"The eye switches a card off\")", () => {
+
+    function twoOfferings() {
+        const segment = createBusinessCustomerSegment([]);
+        return {
+            ...asBusinessFoundationValue(undefined),
+            segments: [{ ...segment, offerings: [{ ...createBusinessOffering(), name: "Throws" }, { ...createBusinessOffering(), name: "Workshops" }] }]
+        };
+    }
+    const eye = (name: string) => screen.getAllByRole("button", { name: "Include Offering " + (name === "Throws" ? 1 : 2) + ": " + name + " in the plan" })[0];
+
+    it("switches an Offering off and on: its card frozen and grey, the last one counted kept on", () => {
+
+        const { container } = render(<Harness initial={twoOfferings()} />);
+        expect(eye("Throws").getAttribute("aria-pressed")).toBe("true");
+        expect(container.querySelector(".business-card-off")).toBeNull();
+
+        fireEvent.click(eye("Throws"));
+
+        expect(eye("Throws").getAttribute("aria-pressed")).toBe("false");
+        const off = container.querySelector<HTMLElement>(".business-card-off")!;
+        expect(off).toBeTruthy();
+        // (Frozen: every control but the eye and an "i" is disabled; the x too.)
+        const live = [...off.querySelectorAll<HTMLButtonElement | HTMLInputElement>("input, textarea, select, button")].filter(control => !control.disabled && !control.matches(".info-note-button"));
+        expect(live.map(control => control.getAttribute("aria-label"))).toEqual(["Include Offering 1: Throws in the plan"]);
+        // (The last Offering counted keeps its eye on, and says why.)
+        expect((eye("Workshops") as HTMLButtonElement).disabled).toBe(true);
+        expect(eye("Workshops").getAttribute("title")).toContain("The plan keeps at least one Offering.");
+        // (Switched off, it stands after the counted ones, keeping its number.)
+        const order = [...container.querySelectorAll<HTMLElement>(".business-foundation-card[data-anchor^='offering-']")].map(card => card.querySelector(".list-number")?.textContent);
+        expect(order).toEqual(["2.", "1."]);
+
+        fireEvent.click(eye("Throws"));
+
+        expect(eye("Throws").getAttribute("aria-pressed")).toBe("true");
+        expect(container.querySelector(".business-card-off")).toBeNull();
+        expect((eye("Workshops") as HTMLButtonElement).disabled).toBe(false);
+        const back = container.querySelector<HTMLElement>(".business-foundation-card[data-anchor^='offering-']")!;
+        expect([...back.querySelectorAll<HTMLButtonElement>("button")].some(button => button.disabled && !button.matches(".eye-box"))).toBe(false);
+
+    });
+
+    it("draws the struck eye on a filled box, and its gap in the box's fill", () => {
+
+        expect(stylesheet("add-button.css")).toContain(".plus-box.eye-box[data-active] .eye-box-gap");
+
+    });
+
+});
