@@ -6,8 +6,8 @@ import CardTitleRow from "../controls/CardTitleRow.tsx";
 import ResponsibilityFilter from "../interview/fields/ResponsibilityFilter.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
 import { land } from "../interview/tiles/jumpTo.ts";
-import { OpeningHoursCard, SessionsParts } from "./TaskbookActivities.tsx";
-import TaskbookPlanner, { PLANNER_ORDERS, withHues, type PlannerOrder } from "./TaskbookPlanner.tsx";
+import { BreaksParts, OpeningHoursCard, SessionsParts } from "./TaskbookActivities.tsx";
+import TaskbookPlanner, { PLANNER_ORDERS, PLANNER_SHOW, withHues, type PlannerOrder, type PlannerShow } from "./TaskbookPlanner.tsx";
 import RadioChoice from "../controls/RadioChoice.tsx";
 import PersonLog from "./TaskbookLog.tsx";
 import { EarlierLeave } from "./TaskbookLeave.tsx";
@@ -17,6 +17,7 @@ import { saveActivitySlots, saveTaskbookActivities, saveTaskbookChanges, saveTas
 import { addDays, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { stepWindow, windowOf, type TimelineZoom } from "../../framework/engine/capability/timelineWindow.ts";
 import type { LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
+import { WEEKDAYS } from "../../framework/engine/capability/openingHours.ts";
 import { sectionOf, TASKBOOK_SECTIONS, TYPICAL_YEAR, type TaskbookSectionId } from "../../framework/engine/capability/taskbookPlan.ts";
 
 type TypicalSection = Exclude<TaskbookSectionId, "events">;
@@ -50,6 +51,15 @@ function typicalBlocks(organizationId: string): Record<TypicalSection, ReturnTyp
 }
 
 /** The Overview funnel's first set: the kinds of work on the timeline (owner, 2026-12-18 14:03 UTC+2: "Use filters"). */
+/** A person's longest day of the typical week, in Hrs (their work and sessions): the day the law's least break is read for (BreaksParts). */
+function longestDay(blocks: ReturnType<typeof taskbookPlanBlocks>, personId: string): number {
+    const days = new Map<string, number>();
+    for (const block of blocks) {
+        if (block.personId === personId && block.kind !== "break" && !block.removed && !block.skipped) days.set(block.date, (days.get(block.date) ?? 0) + block.hours);
+    }
+    return Math.max(0, ...days.values());
+}
+
 const ACTIVITIES = "Activities";
 const SESSIONS = "Sessions";
 const LEAVE = "Leave";
@@ -95,6 +105,8 @@ export default function Taskbook({ organizationId, landing }: {
     // (The Plan's order of the activities in a section: the least Hrs first at first (owner, 2026-12-21: "The default sequence should be from least to most
     // hours activity. There should be option to arrange the order most, least, A-Z, Z-A").)
     const [order, setOrder] = useState<PlannerOrder>("least");
+    // (The Plan by activity at first, or by team member, each with their activities (owner, 2026-12-27 00:39 UTC+2).)
+    const [show, setShow] = useState<PlannerShow>("activity");
     const section = useRef<HTMLElement | null>(null);
 
     // (Everything read again after a change, so every part shows what was saved.)
@@ -166,8 +178,17 @@ export default function Taskbook({ organizationId, landing }: {
                         sets={sets}
                         label={tab === "plan" ? "Choose which sections and people show" : tab === "log" ? "Choose whose records show" : "Choose which work and people show"}
                         allOption
-                        active={off.size > 0 || (tab === "plan" && order !== "least")}
+                        active={off.size > 0 || (tab === "plan" && (order !== "least" || show !== "activity"))}
                         after={tab === "plan" ? (
+                            <>
+                            <RadioChoice
+                                className="workbook-forecast-choice"
+                                label="Show by"
+                                group="taskbook-show"
+                                options={PLANNER_SHOW.map(entry => ({ id: entry.id, label: entry.label }))}
+                                value={show}
+                                onChange={(next) => setShow(next as PlannerShow)}
+                            />
                             <RadioChoice
                                 className="workbook-forecast-choice"
                                 label="Order of the activities"
@@ -176,6 +197,7 @@ export default function Taskbook({ organizationId, landing }: {
                                 value={order}
                                 onChange={(next) => setOrder(next as PlannerOrder)}
                             />
+                            </>
                         ) : undefined}
                         onToggle={(option) => setOff(current => {
                             const next = new Set(current);
@@ -263,12 +285,24 @@ export default function Taskbook({ organizationId, landing }: {
                         holidays={work.holidays}
                         hidden={off}
                         order={order}
+                        show={show}
                         changes={work.changes}
                         blocks={blocks}
                         typical={typical}
                         leave={leave.filter(person => !off.has(person.name))}
                         machines={work.machines}
                         sessions={sessions.length ? <SessionsParts sessions={sessions} plan={plan} onChange={saveSession} /> : null}
+                        breaks={(
+                            <BreaksParts
+                                value={work.breaks}
+                                onChange={(breaks) => saveWork({ breaks })}
+                                onUsualStart={(person, time) => saveWork({ usualStart: { person, time } })}
+                                openDays={WEEKDAYS.filter(day => work.openingHours ? work.openingHours.days[day.id].open : day.id !== "sat" && day.id !== "sun").map(day => day.id)}
+                                staff={work.people.filter(person => person.group === "Delivery Team" || person.group === "Admin Team").map(person => ({ id: person.id, name: person.name, usualStart: person.usualStart, dayHours: longestDay(typical.weekly, person.id) }))}
+                                rule={work.rule}
+                                opening={work.openingHours?.from || "09:00"}
+                            />
+                        )}
                         onSlots={(activity, person, slots) => { saveActivitySlots(organizationId, activity, person, slots); refresh(); }}
                         onChanges={(changes) => { saveTaskbookChanges(organizationId, changes); refresh(); }}
                         onLeave={(person, rows) => { saveTaskbookPerson(organizationId, person, { leave: rows }); refresh(); }}

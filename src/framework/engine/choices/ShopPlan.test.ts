@@ -137,13 +137,14 @@ describe("the five scenarios of the plan (section 5) and Lumen & Loom", () => {
         expect(ids(offeringOptions("o40", shopOf("Digital product", { country: "NZ" }), {})).slice(-1)).toEqual(["concession"]);
     });
 
-    it("keeps Lumen & Loom's studio for both its Offerings: the throws on Which shops sell it?, the workshops at your place", () => {
+    it("keeps Lumen & Loom's studio for both its Offerings: the throws picked up there, the workshops at your place", () => {
         const systems = JSON.parse(lumenText).systems as Record<string, { responses?: { sectionNumber: number; value: unknown }[] }>;
         const foundation = Object.values(systems).flatMap(system => system.responses ?? []).find(entry => Array.isArray((entry.value as { segments?: unknown })?.segments));
         const segment = asBusinessFoundationValue(foundation!.value).segments[0];
         expect(segment.questions.setting).toContain("shop");
-        // (The throws: Which shops sell it? Your own shop or studio; the workshops: Where? At your place (2026-12-24).)
-        expect(segment.offerings.map(offering => offering.questions?.o40 ?? [])).toEqual([["own"], []]);
+        // (The throws: picked up from your shop, studio or workshop (2026-12-27); the workshops: Where? At your place (2026-12-24). Neither ticks it again.)
+        expect(segment.offerings.map(offering => offering.questions?.o40 ?? [])).toEqual([[], []]);
+        expect(segment.offerings[0].questions?.o29p).toEqual(["shop"]);
         expect(segment.offerings[1].questions?.o29w).toEqual(["yours"]);
     });
 });
