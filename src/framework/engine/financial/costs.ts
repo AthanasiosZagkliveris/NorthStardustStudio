@@ -608,7 +608,7 @@ export function consolidateCosts(
         const holidays = new Set(place ? publicHolidaysBetween(place.lists, from, last).map(holiday => holiday.date) : []);
         const paths = new Map<string, string[]>(lines.map(line => [line.id, line.sourcePath]));
         const origins = new Map<string, Pick<CostLine, "origin" | "sourceLabel">>(lines.map(line => [line.id, { origin: line.origin, sourceLabel: line.sourceLabel }]));
-        taskbookCosts(capability, sources.legalEntity.organisation.country, holidays, from, last).forEach(cost => {
+        taskbookCosts(capability, sources.legalEntity.organisation.country, holidays, from, last, sources.legalEntity.organisation.subdivision).forEach(cost => {
             const forOffering = cost.offeringIds.length > 0 || capability.offering.resources.some(slot => slot.id === cost.cardId)
                 || capability.offering.professionals.some(partner => partner.id === cost.cardId) || capability.offering.providers.some(partner => partner.id === cost.cardId);
             const own = origins.get(cost.cardId);

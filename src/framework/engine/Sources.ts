@@ -133,6 +133,8 @@ const ACCEPTED_DOMAINS = [
     "gov.mb.ca",          // Government of Manitoba
     "gnb.ca",             // Government of New Brunswick
     "gov.nl.ca",          // Government of Newfoundland and Labrador (incl. its statistics agency, stats.gov.nl.ca)
+    "assembly.nl.ca",     // House of Assembly of Newfoundland and Labrador, its consolidated statutes (the Labour Standards Act's breaks; legal/BreakRules.ts, Research 27 s5.3)
+    "worksafenb.ca",      // WorkSafeNB, New Brunswick's statutory workplace health, safety and employment standards body (breaks; legal/BreakRules.ts, Research 27 s5.3)
     "novascotia.ca",      // Province of Nova Scotia (incl. news.novascotia.ca)
     "gov.nt.ca",          // Government of the Northwest Territories
     "gov.nu.ca",          // Government of Nunavut

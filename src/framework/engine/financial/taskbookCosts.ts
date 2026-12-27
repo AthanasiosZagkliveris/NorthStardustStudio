@@ -1,5 +1,7 @@
 import { leaveDays, type PlacingContext } from "../capability/activityPlacement.ts";
-import { breakRuleOf, planPerson, type PlanBlock } from "../capability/taskbookPlan.ts";
+import { planPerson, type PlanBlock } from "../capability/taskbookPlan.ts";
+import { breakRuleOf } from "../legal/BreakRules.ts";
+import { breakTaken } from "../capability/taskbookBreaks.ts";
 import type { BusinessCapabilityValue, BusinessResourceSlotValue } from "../capability/types.ts";
 import { figureOn, hourlyPayOf, legalFigure } from "../legal/LegalFigures.ts";
 
@@ -60,7 +62,7 @@ function overtimeWeek(country: string, date: string): { hours: number; times: nu
  * The Taskbook's cost lines from `from` to `to` (both included): nothing unless the Organisation has staff, or a change adds Hrs, so a plan with neither (both
  * examples) moves no figure.
  */
-export function taskbookCosts(capability: BusinessCapabilityValue, country: string, holidays: ReadonlySet<string>, from: string, to: string): TaskbookCostLine[] {
+export function taskbookCosts(capability: BusinessCapabilityValue, country: string, holidays: ReadonlySet<string>, from: string, to: string, subdivision = ""): TaskbookCostLine[] {
     const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
     const changes = capability.taskbookChanges ?? [];
     const adds = changes.some(change => number(change.hours) > change.basis + 0.005);
@@ -76,7 +78,8 @@ export function taskbookCosts(capability: BusinessCapabilityValue, country: stri
     ]);
     const plan = (personId: string, isStaff: boolean): PlanBlock[] => planPerson({
         personId, activities, changes, context, away: awayOf.get(personId) ?? new Set(), partner: partners.some(partner => partner.id === personId),
-        usualStart: capability.usualStarts?.[personId] ?? "", breaks: isStaff ? breakRuleOf(country) : null
+        usualStart: capability.usualStarts?.[personId] ?? "", breaks: isStaff ? breakRuleOf(country, subdivision) : null,
+        sharedBreak: breakTaken(capability.breaks, staff.length > 0) ? capability.breaks : undefined, staffBreak: isStaff ? capability.breaks?.staff[personId] : undefined
     }, from, to).filter(block => !block.skipped && !block.removed && (!block.isBreak || block.paid));
     const out: TaskbookCostLine[] = [];
     const add = (line: TaskbookCostLine) => {
