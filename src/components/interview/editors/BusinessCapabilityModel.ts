@@ -1,6 +1,6 @@
 import { hoursMinutesText } from "../../controls/hoursInput.ts";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { figureChecked, figurePeriods, leastTimeOffWeeks, legalFigure, legalFigureWhere } from "../../../framework/engine/legal/LegalFigures.ts";
+import { figureChecked, figurePeriods, leastTimeOffWeeks, legalFigureWhere } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../framework/engine/financial/Amounts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";

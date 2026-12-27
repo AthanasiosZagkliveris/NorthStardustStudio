@@ -10,7 +10,7 @@ import { lookHeight } from "../componentTokens.ts";
 export const eyeToggle: AssetContract = {
     name: "Eye toggle",
     kind: "toggle button",
-    summary: "A square toggle with a drawn eye that switches a card on or off for the whole plan. Open eye on an outline box while the card is counted; struck-through eye on a filled box while it is switched off.",
+    summary: "A square toggle with a drawn eye that switches a card on or off for the whole plan. Open eye on an outline box while the card is counted. Struck-through eye on a filled box while it is switched off.",
     component: "src/components/controls/EyeButton.tsx",
     stylesheet: "src/styles/controls/add-button.css",
     alsoStylesheets: ["src/styles/section-tiles/09-segment-frame-and-dialogs.css"],

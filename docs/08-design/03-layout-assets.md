@@ -545,7 +545,7 @@ An optional cell on one row: its tick (TickBox), its label beside the tick, and,
 
 ### Eye toggle
 
-A square toggle with a drawn eye that switches a card on or off for the whole plan. Open eye on an outline box while the card is counted; struck-through eye on a filled box while it is switched off.
+A square toggle with a drawn eye that switches a card on or off for the whole plan. Open eye on an outline box while the card is counted. Struck-through eye on a filled box while it is switched off.
 
 - **Kind:** toggle button. **Code:** `src/components/controls/EyeButton.tsx`. **Stylesheet:** `src/styles/controls/add-button.css` (also `src/styles/section-tiles/09-segment-frame-and-dialogs.css`).
 - **Parts:** button (the square, the "+" box's); svg: the eye's outline and its pupil; switched off: a strike from top left to bottom right, with a gap in the box's fill on each side.
