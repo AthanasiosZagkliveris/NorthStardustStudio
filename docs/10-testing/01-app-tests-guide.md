@@ -302,7 +302,7 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - moves a row's check to the day the refresh found its value on the page, and so its next review
   - keeps a row's own check where the reading is older
 
-#### figuresEvidence.test.ts (10)
+#### figuresEvidence.test.ts (13)
 
 - **the evidence behind each row of the figures register** (3)
   - has an entry for every row, on the row's own page
@@ -313,6 +313,10 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - reads a page of many places by the part under the place's name
   - says nothing where the page no longer shows the value, or the value holds no number
   - takes the line that names a part first, and a date in the words a page uses
+- **a next value announced on its page (owner, 2026-12-27: check a law on the day it changes)** (3)
+  - finds a later year's line beside the quoted one, with a number the row does not hold
+  - says nothing once the register holds the next value, nor for a past year's line
+  - gathers every number a row holds across its dated values
 - **the nightly refresh's change and log (the refresh proposal R4 and R5)** (2)
   - sees a changed figure where a line of the last quote now stands with another number, and only proposes it
   - keeps every change for good and the last 24 unchanged readings of a row
@@ -347,9 +351,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (14)
+#### LegalFigures.test.ts (16)
 
-- **the figures register** (12)
+- **the figures register** (14)
   - keeps every row sourced, checked and its values in date order
   - gives the value in force on a day, with when it started and when the next starts
   - gives the minimum wage by age and apprenticeship (gov.uk)
@@ -361,7 +365,9 @@ What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and t
   - says in the "i" when a value started, the next one, and when it was checked
   - holds the company registry fees and the Universal Credit standard allowance
   - clears a row once it is read again: never due on the day it is checked, on any day of the year (no repeat loop)
+  - names, for each part of a value read on another page, a key the row holds and an accepted page (the US youth wage, Fact Sheet #32)
   - dates the next review and lists the rows due
+  - dates a row's review on its next value's start where that comes sooner (owner, 2026-12-27: check a law on the day it changes)
 - **the activity-code editions (Research 25 L1 to L5)** (1)
   - holds, for every list the app ships, the edition that list is built from, never projected
 - **the least paid leave a year** (1)
@@ -1214,7 +1220,7 @@ Who the business sells to and how: Segments, Profiles, Offerings, Competitors an
   - changes nothing when nothing is to change
   - does not make again a card the founder deleted
   - follows the subchannels while untouched, and goes with the last of them
-  - keeps a card the founder edited when its last subchannel goes, and its Offerings and Description as they made them
+  - keeps a card the founder edited when its last subchannel goes, and its Description as they wrote it; its Offerings follow the channels
   - files the studio or shop in Infrastructure when it serves every Offering, else with the Offerings it serves
   - lets the founder's own card of the same category stand in its place
 
@@ -2224,12 +2230,16 @@ What the business needs to deliver: activities and their hours, people, founders
   - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
   - lays every day of leave on the Calendar, each kind named, its link the person's Leave in the Taskbook
 
-#### offeringActivities.test.ts (7)
+#### offeringActivities.test.ts (11)
 
-- **the cards each Offering's answers make** (5)
+- **the cards each Offering's answers make** (9)
   - by Type and answers
   - makes them named for the Offering, in their places, dated
   - follows the Offering's name and answers; goes while untouched, stays once edited
+  - names Prepare in the Offering card's words, by What is one sale?
+  - keeps a made card on its own Offering, even once edited; the founder's own card in its place keeps its own
+  - makes the session itself, with its Duration and the setting up and clearing away inside it
+  - an untouched Prepare made weekly before becomes one-off
   - a card the founder deleted is not made again for that Offering
   - the founder's own card can stand in its place
 - **the dates Tiles works out** (2)

@@ -17,7 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { LEGAL_FIGURES, figuresDue, nextReview } from "../../../src/framework/engine/legal/LegalFigures.ts";
 import { holidayListReview, holidayListsDue } from "../../../src/framework/engine/legal/PublicHolidays.ts";
 import { CHECKED_FILE, EVIDENCE_FILE, checkedSource, evidenceAfter, keyOf, nearOfRow, readFigures } from "./read.mjs";
-import { changeOf } from "./quote.mjs";
+import { announcedOf, changeOf, numbersHeld } from "./quote.mjs";
 import { LOG_FILE, logAfter } from "./log.mjs";
 
 const option = name => process.argv.find(arg => arg.startsWith("--" + name + "="))?.slice(name.length + 3);
@@ -51,6 +51,18 @@ for (const reading of readings) {
         waiting.push({ reading, figure });
     }
 }
+// (A next value announced on a page that still shows the value held: said at once, due or not, for a person to add the dated value. owner, 2026-12-27.)
+const announced = [];
+for (const reading of readings) {
+    if (reading.result !== "found" || !reading.text) {
+        continue;
+    }
+    const figure = byKey.get(reading.key);
+    const next = announcedOf(reading.text, reading.quote, numbersHeld(figure.values), day, nearOfRow(figure));
+    if (next) {
+        announced.push({ reading, figure, next });
+    }
+}
 const refreshed = readings.filter(reading => reading.result === "found" && due.has(reading.key));
 const holidays = holidayListsDue(day);
 
@@ -60,6 +72,14 @@ if (changed.length) {
     lines.push("| Figure | Place | Was | Now | The page now says | Source |", "|---|---|---|---|---|---|");
     for (const { reading, figure, change } of changed) {
         lines.push("| " + figure.label + " (`" + figure.id + "`) | " + figure.country + " | " + change.changes.map(c => c.was).join(", ") + " | " + change.changes.map(c => c.is).join(", ") + " | " + change.quote.replace(/\|/g, "/") + " | " + reading.url + " |");
+    }
+    lines.push("");
+}
+if (announced.length) {
+    lines.push("**" + announced.length + " page" + (announced.length === 1 ? " announces" : "s announce") + " a next value** (read on " + day + "): the page still shows the value held, and a line beside it names a later one. Add the new dated value with its start (keep the old one) and merge:", "");
+    lines.push("| Figure | Place | New numbers | The page says | Source |", "|---|---|---|---|---|");
+    for (const { reading, figure, next } of announced) {
+        lines.push("| " + figure.label + " (`" + figure.id + "`) | " + figure.country + " | " + next.numbers.join(", ") + " | " + next.quote.replace(/\|/g, "/") + " | " + reading.url + " |");
     }
     lines.push("");
 }
@@ -84,7 +104,7 @@ if (waiting.length || holidays.length) {
 }
 const issue = lines.length > 0;
 writeFileSync("refresh.md", issue ? lines.join("\n") : "Nothing for a person on " + day + ": " + readings.filter(r => r.result === "found").length + " of " + readings.length + " figures read again from their pages.\n");
-writeFileSync("refresh.json", JSON.stringify({ pr: refreshed.length > 0, issue, refreshed: refreshed.map(r => r.key), changed: changed.map(c => c.reading.key), waiting: waiting.map(w => w.reading.key) }, null, 2) + "\n");
+writeFileSync("refresh.json", JSON.stringify({ pr: refreshed.length > 0, issue, refreshed: refreshed.map(r => r.key), changed: changed.map(c => c.reading.key), announced: announced.map(a => a.reading.key), waiting: waiting.map(w => w.reading.key) }, null, 2) + "\n");
 console.log(readFileSync("refresh.md", "utf8"));
 
 if (process.argv.includes("--write")) {

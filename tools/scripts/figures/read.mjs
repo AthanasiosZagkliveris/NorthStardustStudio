@@ -81,18 +81,38 @@ for (const figure of LEGAL_FIGURES) {
 /** The place whose part of its page a row is read in, or "" where the page is the place's own. */
 export const nearOfRow = figure => (PLACES.get(figure.source.url)?.size ?? 0) > 1 ? nearOf(figure.country) : "";
 
+/** A value without some of its keys, or with only them (`alsoFrom`). */
+const keysOf = (value, keys, keep) => value && typeof value === "object" ? Object.fromEntries(Object.entries(value).filter(([key]) => keys.includes(key) === keep)) : value;
+
 export async function readFigures({ figures = LEGAL_FIGURES, pages, now = new Date() } = {}) {
     const cache = new Map();
     const out = [];
-    for (const figure of figures) {
-        const url = figure.source.url;
+    const load = async url => {
         if (!cache.has(url)) {
             const page = await pageOf(url, pages);
             const text = page.bytes ? textOf(page.bytes, page.type) : null;
             cache.set(url, page.bytes ? (text ? { text, fingerprint: fingerprintOf(text) } : { error: "the page holds no text a machine can read" }) : page);
         }
-        const page = cache.get(url);
-        const value = figureOn(figure.id, figure.country, now)?.value;
+        return cache.get(url);
+    };
+    for (const figure of figures) {
+        const url = figure.source.url;
+        const page = await load(url);
+        const held = figureOn(figure.id, figure.country, now)?.value;
+        // (The keys another page shows are read there, and left out here: the US youth wage on Fact Sheet #32.)
+        const value = figure.alsoFrom ? keysOf(held, figure.alsoFrom.keys, false) : held;
+        if (figure.alsoFrom && held !== undefined) {
+            const other = await load(figure.alsoFrom.source.url);
+            const base = { key: keyOf(figure), url, read: now.toISOString().slice(0, 19) + "Z" };
+            if (other.error) {
+                out.push({ ...base, result: "person", reason: "its other page: " + other.error });
+                continue;
+            }
+            if (!quoteOf(other.text, keysOf(held, figure.alsoFrom.keys, true), "", figure.unit)) {
+                out.push({ ...base, result: "missing", reason: "its other page no longer shows the value held (" + figure.alsoFrom.source.url + ")", fingerprint: other.fingerprint });
+                continue;
+            }
+        }
         const base = { key: keyOf(figure), url, read: now.toISOString().slice(0, 19) + "Z" };
         if (page.error) {
             out.push({ ...base, result: "person", reason: page.error });
@@ -104,7 +124,8 @@ export async function readFigures({ figures = LEGAL_FIGURES, pages, now = new Da
         }
         const quote = quoteOf(page.text, value, nearOfRow(figure), figure.unit);
         // (The page's text goes with a missing row, for the refresh to see what the page says now; it is never saved.)
-        out.push(quote ? { ...base, result: "found", quote, fingerprint: page.fingerprint } : { ...base, result: "missing", reason: "the page no longer shows the value held", fingerprint: page.fingerprint, text: page.text });
+        // (The text goes with a found row too, for the refresh to see whether the page announces a next value: announcedOf.)
+        out.push(quote ? { ...base, result: "found", quote, fingerprint: page.fingerprint, text: page.text } : { ...base, result: "missing", reason: "the page no longer shows the value held", fingerprint: page.fingerprint, text: page.text });
     }
     return out;
 }

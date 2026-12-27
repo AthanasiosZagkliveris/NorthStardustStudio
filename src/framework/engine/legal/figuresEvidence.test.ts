@@ -12,7 +12,7 @@ const evidence: Record<string, { url: string; read?: string; quote?: string; fin
     JSON.parse(readFileSync(new URL("../../../../tools/scripts/figures/evidence.json", import.meta.url), "utf8"));
 // (The tools are plain JavaScript, loaded by path.)
 const quotes = "../../../../tools/scripts/figures/quote.mjs";
-const { quoteOf, formsOf, changeOf } = await import(/* @vite-ignore */ quotes);
+const { quoteOf, formsOf, changeOf, announcedOf, numbersHeld } = await import(/* @vite-ignore */ quotes);
 const logs = "../../../../tools/scripts/figures/log.mjs";
 const { logAfter } = await import(/* @vite-ignore */ logs);
 
@@ -68,6 +68,22 @@ describe("the reader's quote", () => {
     it("takes the line that names a part first, and a date in the words a page uses", () => {
         expect(quoteOf("gold 1 gram\npalladium 1 gram", { palladium: 1 }, "", "grams")).toBe("palladium 1 gram");
         expect(quoteOf("may not be used after 31 December 2027.", "2027-12-31")).toBe("may not be used after 31 December 2027.");
+    });
+});
+
+describe("a next value announced on its page (owner, 2026-12-27: check a law on the day it changes)", () => {
+    // (A Swansea florist's minimum wage row: the page lists this year's rate and next year's, the register holds only this year's.)
+    const page = "National Living Wage rates\nFrom 1 April 2026: £12.71\nFrom 1 April 2027: £13.21\nFrom 1 April 2025: £12.21";
+    it("finds a later year's line beside the quoted one, with a number the row does not hold", () => {
+        expect(announcedOf(page, "From 1 April 2026: £12.71", new Set([12.71, 12.21]), "2026-12-27")).toEqual({ quote: "From 1 April 2027: £13.21", numbers: [13.21] });
+    });
+    it("says nothing once the register holds the next value, nor for a past year's line", () => {
+        expect(announcedOf(page, "From 1 April 2026: £12.71", new Set([12.71, 13.21]), "2026-12-27")).toBeNull();
+        expect(announcedOf("From 1 April 2026: £12.71\nFrom 1 April 2024: £11.44", "From 1 April 2026: £12.71", new Set([12.71]), "2026-12-27")).toBeNull();
+        expect(announcedOf(page, undefined, new Set([12.71]), "2026-12-27")).toBeNull();
+    });
+    it("gathers every number a row holds across its dated values", () => {
+        expect([...numbersHeld([{ value: 12.71 }, { value: { rate: 15, threshold: 5000 } }])]).toEqual([12.71, 15, 5000]);
     });
 });
 

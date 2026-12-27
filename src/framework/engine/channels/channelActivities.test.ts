@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { asBusinessCapabilityValue, asBusinessEngagementValue, type BusinessCapabilityValue } from "../answers/AnswerUtils.ts";
-import { cardsToUseInstead, channelActivityOf, subchannelList, untouchedChannelActivity, usedInstead, withChannelActivities } from "./channelActivities.ts";
+import { cardsToUseInstead, channelActivityOf, subchannelList, underChannelName, untouchedChannelActivity, usedInstead, withChannelActivities } from "./channelActivities.ts";
 
 /* THE TEN ACTIVITY CARDS THE CHANNELS MAKE (the channels plan, Part B; channelActivities.ts). */
 
@@ -71,12 +71,14 @@ describe("the cards the channels make", () => {
         expect(all(withChannelActivities(engagementWith(), followed, segments, dates))).toEqual([]);
     });
 
-    it("keeps a card the founder edited when its last subchannel goes, and its Offerings and Description as they made them", () => {
+    it("keeps a card the founder edited when its last subchannel goes, and its Description as they wrote it; its Offerings follow the channels", () => {
         const once = withChannelActivities(engagementWith(channel("c1", "Social Media", "Instagram", ["o1"])), asBusinessCapabilityValue(undefined), segments, dates);
         const edited = { ...once, offering: { ...once.offering, activities: once.offering.activities.map(activity => ({ ...activity, hours: { f1: "3" }, description: "Reels on Tuesday" })) } };
         expect(untouchedChannelActivity(edited.offering.activities[0])).toBe(false);
         const more = withChannelActivities(engagementWith(channel("c1", "Social Media", "Instagram", ["o1"]), channel("c2", "Social Media", "TikTok", ["o2"])), edited, segments, dates);
-        expect(more.offering.activities[0]).toMatchObject({ description: "Reels on Tuesday", offeringIds: ["o1"] });
+        expect(more.offering.activities[0]).toMatchObject({ description: "Reels on Tuesday", offeringIds: ["o1", "o2"] });
+        expect(underChannelName(more.offering.activities[0])).toBe(true);
+        expect(underChannelName({ ...more.offering.activities[0], name: "Our socials" })).toBe(false);
         expect(all(withChannelActivities(engagementWith(), edited, segments, dates))).toHaveLength(1);
     });
 
