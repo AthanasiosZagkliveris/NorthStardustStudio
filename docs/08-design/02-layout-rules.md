@@ -6,7 +6,7 @@ The measured rules every card, field and list on the Foundation pages (Identity,
 
 Each rule is in one place; the sections are in reading order; the token table (section 2) is kept equal to the stylesheets by `npm run docs:values:check`; the values are the current ones; a change is written in the log (Records 1). The Customer Engagement tables and the action markers are in section 11. Rules are cited by section and number ("rule 14 of section 6"), so the numbers are kept as they are.
 
-Older citations (the tile and card pattern, sections 21 and 22, folded in on 2026-11-21) are mapped in the history of these rules, [layout-rules-history.md](../14-archive/log/layout-rules-history.md).
+Older citations (the tile and card pattern, sections 21 and 22, folded in on 2026-11-21) are mapped in the history of these rules, [layout-rules-history.md](../14-archive/archive.md#5-the-layout-rules-history).
 
 Where the rules need a decision the code could not give, section 20 lists it. Where each kind of design fact lives (tokens, part sizes, components, layout, history): the design system map, [08-design/01-design-system-map.md](../08-design/01-design-system-map.md).
 
@@ -605,7 +605,7 @@ The owner, 2026-12-08 (12:57 to 13:45 UTC+2, the Claude doc "Text sizes in TILES
 | Laptop | Mouse or trackpad (also a screen that names no pointer) | 601 to 1799 | any | 1366x768, 1536x864, MacBooks 1280x832 to 1728x1117 |
 | Monitor | Any | 1800 and over | any | 1920x1080, 2560x1440 |
 
-A tablet held sideways keeps the laptop's layout and takes the tablet's text sizes, and a dialog's tiles stand two a row (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)", after the experiment on six pages; it replaces 15:11's laptop sizes for a sideways tablet; history: docs/14-archive/log/layout-rules-history.md). It keeps a touch screen's behaviour (section 4, "A touch screen"). Where it is set: global.css (the tablet's sizes, `(pointer: coarse) and (min-width: 601px) and (min-height: 480px)`), `SIDEWAYS_TABLET_QUERY` (useVerticalLayout.ts), TileGrid, 07-floating-cards-and-page-layout.css.
+A tablet held sideways keeps the laptop's layout and takes the tablet's text sizes, and a dialog's tiles stand two a row (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)", after the experiment on six pages; it replaces 15:11's laptop sizes for a sideways tablet; history: docs/14-archive/archive.md). It keeps a touch screen's behaviour (section 4, "A touch screen"). Where it is set: global.css (the tablet's sizes, `(pointer: coarse) and (min-width: 601px) and (min-height: 480px)`), `SIDEWAYS_TABLET_QUERY` (useVerticalLayout.ts), TileGrid, 07-floating-cards-and-page-layout.css.
 
 **Checked** once in each screen group, on every page and layer: the six tokens hold the group's sizes (`text-group-tokens`), every text its level's size (`text-size-purpose`), weight (`text-level-weight`), case (`text-level-case`) and letter spacing (`text-level-spacing`).
 

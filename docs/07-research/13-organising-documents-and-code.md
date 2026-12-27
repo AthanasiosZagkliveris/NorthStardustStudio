@@ -48,7 +48,7 @@ Each idea, what `docs/` does today, and what was done. "Holds" means the practic
 | D9 | Replaced numbers keep pointing to their documents | P8 | Holds: the index's table of the old numbers. Three rows (12, 25, 40) stood at the end out of order. | The table sorted by the old number. |
 | D10 | Shallow folders | P7 | Holds: at most three levels below `docs/` (`docs/05-questions/`). | Nothing to do. |
 | D11 | Plain, front-loaded writing | P6 | Holds: the standard, section 3. The research chapter's sentence in the index had lost its commas. | Its sentence written again, with Research 13. |
-| D12 | Archive on a written rule | P9 | Holds: old log rows move to `14-archive/log/` by date; a finished proposal moves to `14-archive/proposals/`. | Nothing to do. |
+| D12 | Archive on a written rule | P9 | Holds: the archive is one document, `14-archive/archive.md`; a finished or replaced document gets a row there with where its information lives and a link to its full text in the history, and leaves its shelf (the standard, section 1). | Nothing to do. |
 | D13 | The date of the last change in one place | P4, P5 | Two dates say when a document changed: the "updated" date of its status line (written by hand) and the index's Updated column (the date of its last commit). They differed in about half of the documents (63 of 119 on 2026-11-28). | Decided by the owner on 2026-11-28 ("Do as you recommend"): the status line keeps the date the document was written, and the index's Updated column is the one date of the last change (the standard, section 2, item 2). |
 
 ## 3. The list for the code

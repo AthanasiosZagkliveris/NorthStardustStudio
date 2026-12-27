@@ -91,7 +91,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 | 20 | E2 | How much did TILES help you with each of these? | Rating group, four rows | Seeing my business as a whole · Knowing my customers · Knowing whether the money works · Having a plan to act on; each 1 Not at all to 5 A great deal (the documents are rated in E1) | The strengths to keep and to market first, and the ones to improve |
 | 21 | E3 | How useful was each tool you used? | Rating group, one row for each tool the founder opened (from the summary of use) | Workbook · Review · Notes · Calendar · Search · Focus · Glossary · Handbook · Keyboard shortcuts · Appearance; each 1 Not useful to 5 Very useful | Which tools are used, and which help: what to keep, improve or show better in the welcome; a tool never opened is read from the summary of use, so it is never asked about |
 | | | **What it could do next** | | | |
-| 22 | E4 | Which features should TILES add next? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | Orders the future features (Guide 3) by what users want. Ticks here, because rating nine features one by one would double the end's length |
+| 22 | E4 | Which features should TILES add next? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | Orders the future features (Guide 2) by what users want. Ticks here, because rating nine features one by one would double the end's length |
 | | | **How it felt** | | | |
 | 23 | E5 | How did you feel while planning with TILES? | Rating group, three rows, each between two feelings | Confused to Confident · Stressed to Calm · Lost to In control | Shows how founders feel while planning, from release to release; strong scores become a marketing message, weak ones design work |
 | 24 | E6 | How easy and comfortable was TILES to use? | Rating group, seven rows, each between two ends | Using TILES overall: Hard to Easy · Reading the text: Hard to Easy · Understanding the words: Hard to Easy · After a session: Tired to Fresh · Contrast and colours: Hard to see to Clear · Text size: Too small to Comfortable · The reading mode you used (Light, Sepia, Dark or Auto): Uncomfortable to Comfortable | Accessibility and reading comfort (WCAG 2.2 AA; the reading modes): a low row points to the contrast, the text sizes, the wording or the length of a session; the reading mode used comes from the plan |
@@ -170,7 +170,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | **Time in each System** | Active time per page answered, and the "i" texts opened | Never by itself: it explains the rows above | Where a System's questions flag a part, a long time there confirms it |
 | **Where people stop** | The Systems completed and the documents opened, from the plan | Many founders stop before a System | The System where they stop, before the ones after it |
 | **What TILES does for founders** | E1, E2 | An average under 3.5 on a row | The document rated lowest (E1); the help rated highest (E2) becomes the marketing message, the lowest is improved |
-| **What to build next** | E4 | The three features chosen most | The order of Guide 3 |
+| **What to build next** | E4 | The three features chosen most | The order of Guide 2 |
 | **How it felt** | E5 | An average under 3.5 on a row; or a fall from one release to the next | The tour (Interface 11) and the help (Research 17) |
 | **Reading and access** | E6 | An average under 3.5 on a row | The row that is low: the wording (Understanding), the contrast and colours, the text sizes, the reading modes, or the length of a session (After a session); checked against WCAG 2.2 AA |
 | **The tools** | E3, and the tools opened from the summary of use | A tool used by few, or rated under 3.5 | Show it in the tour (Interface 11), or improve it |
@@ -211,7 +211,7 @@ What the business planning apps ask at the start, and that none publishes its fe
 ### 6.3 TILES checked
 
 - **Four Systems** (Identity, Brand, Business, Strategy), **five documents** (Business Plan, Business Model Canvas, Financial Forecast, Funding Request, Financial Plan) and **the tools** of the Handbook's App Guide.
-- **The Systems are answered in order, from Identity** (Guide 2, section 1; Guide 1): each builds on the one before, so a founder rates only the Systems completed.
+- **The Systems are answered in order, from Identity** (App 1; Guide 1): each builds on the one before, so a founder rates only the Systems completed.
 - **Each System's questions come from its purpose,** as its Introduction states it (`src/assets/systems-introduction.md`), and the parts its pages hold (Questions 5 to 21).
 
 ### 6.4 Five founders, one flow

@@ -1,4 +1,4 @@
-# 2. Layout rule coverage
+# Layout rule coverage
 
 Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/coverage.mjs` from Design 2 (`docs/08-design/02-layout-rules.md`) and the rule table (`tools/scripts/layout-check/rules.mjs`); do not edit it by hand. Which written layout rule has a check (Research 20, section 4, step 2). The rows are the rows of Design 2's tables in sections 1, 3, 4, 5 and 6; the tokens of section 2 are checked by `npm run tokens:check`.
 

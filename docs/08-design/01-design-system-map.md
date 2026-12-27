@@ -23,7 +23,7 @@ The split follows how public design systems keep their documents (GOV.UK, Carbon
 | **How a screen is judged** (criteria and the report) | AI 2 (`11-ai/02-review.md`) | |
 | **Which rule has a check** | Design 2, section 18, the rule table (`tools/scripts/layout-check/rules.mjs`) and Testing 2 (`10-testing/02-layout-rule-coverage.md`, generated) | `npm run docs:coverage:check` |
 | **Open questions** on the layout | Design 2, section 20 | |
-| **Decisions and history**: what changed, when, and the words a later decision replaced | Records 1 (`09-records/01-log.md`); the layout rules' replaced words in [layout-rules-history.md](../14-archive/log/layout-rules-history.md) | |
+| **Decisions and history**: what changed, when, and the words a later decision replaced | Records 1 (`09-records/01-log.md`); the layout rules' replaced words in [layout-rules-history.md](../14-archive/archive.md#5-the-layout-rules-history) | |
 | **What is still to do** | Records 2 (`09-records/02-to-do-list.md`) | |
 
 ## How a rule is written

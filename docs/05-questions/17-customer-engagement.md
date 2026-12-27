@@ -1,4 +1,4 @@
-# 17. Customer Engagement: the chapter, its tiles and the Offering's four faces, as proposed
+# 17. Customer Engagement: the chapter, its tiles and the Offering's four faces
 
 Status: **specification**, written 2026-11-12. Customer Engagement: the Engagement subchapter of each Segment's chapter on the page Foundation & Engagement, beside its Business Foundation subchapter in one frame of the Segment's hue (layout rules, section 13): three Master Tiles, Channels & Journey, Customer's Relationship and Sales Forecast, the Offering's four faces and the journey rebuild, with the owner's decision D6. The section keeps its number and its saved answer, keyed by the Segment's id. Built in part: the tiles (section 3) and the answers the page reads from the Foundation (the suggested channels, the suggested relationship type, the proposed Demand rows; section 3, "Built"); still to build: the rest of step two (the stage-first Journey, the channel card with J1 and J2, the goals reading Demand, the cost per customer), in phase 5 of the order of work (Questions 1, section 10). The dates of each step are in the log.
 

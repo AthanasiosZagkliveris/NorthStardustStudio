@@ -1,4 +1,4 @@
-# 10. Legal starts: the registrations, taxes and legal expenses the app can start, as proposed
+# 10. Legal starts: the registrations, taxes and legal expenses the app can start
 
 Status: **proposal**, written 2026-11-19, decided (section 6, the owner's delegation of 2026-11-19 19:48 UTC+2); **stages 1 to 4 built 2026-11-19** (section 6, the build). Asked by the owner on 2026-11-19 16:52 UTC+2 (2.1: "check, according to the country, activity, and other information from the 1. Identity System — 1. Definition, what registrations, taxes and other legal documents could be auto-generated"; 2.3: "Check according to the 3. Business System — 1. Foundation & Engagement, and 2. Infrastructure & Capability, if it can be auto-generated, any registrations, taxes, or legal expenses"). Every figure below comes from an official government page fetched on **2026-11-19**, unless a row says otherwise. Rows whose figure rests only on a search excerpt of an official page (the page itself refused the fetch tool) are marked **(excerpt)**; anything with no official page behind it is listed in section 5 as **unverified** and kept out of the rules.
 

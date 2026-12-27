@@ -1,4 +1,4 @@
-# 2. Brand System — the page
+# Brand System: Brand
 
 Status: **current design**, written 2026-11-20. The Brand System's one page: its two chapters, their tiles, what each asks, what it reads and writes, and the rules it follows. The questions are Questions 11's; the tile and card layout is the rulebook's (`08-design/02-layout-rules.md`); this file names them and does not repeat them.
 

@@ -1,4 +1,4 @@
-# Business System — Page 1, Foundation & Engagement: Channels
+# Business System: Channels (Foundation & Engagement)
 
 Status: **specification**, written 2026-09-27, brought up to date with the app on 2026-12-18 ("Today" below). The requirement as written, with what the app does where it differs marked "as built"; where an older note and "Today" differ, "Today" is the app. The page is called Customer Engagement in the app; the order of the page's sections and how they are built are in `README.md` (Section 2); the requirement's old page numbers are listed in `README.md`.
 
