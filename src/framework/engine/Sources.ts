@@ -147,6 +147,7 @@ const ACCEPTED_DOMAINS = [
     "cso.ie",             // Central Statistics Office, Ireland's national statistics office (NACE; LegalFigures.ts, Research 25)
     "statcan.gc.ca",      // Statistics Canada, the national statistics office (NAICS Canada; LegalFigures.ts, Research 25)
     "startuploans.co.uk", // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
+    "acc.co.nz",          // ACC, the Accident Compensation Corporation, New Zealand's Crown entity for injury cover (its levy rates; legal/LegalFigures.ts, Research 25 F25)
     "workplacerelations.ie", // Workplace Relations Commission, Ireland's statutory employment rights body (annual leave; LegalFigures.ts, Questions 19 s4.8)
     "futurpreneur.ca"     // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
 ];
@@ -597,6 +598,14 @@ export const SOURCES = {
         title: "Auto-enrolment retirement savings system for employers; MyFutureFund Contributions",
         publisher: "gov.ie",
         url: "https://www.gov.ie/en/department-of-social-protection/publications/auto-enrolment-retirement-savings-system-for-employers/",
+        checked: "2026-12-27"
+    },
+    nzAccLevyGuidebook: {
+        authors: ["ACC"],
+        year: "2026",
+        title: "Levy Guidebook 2026/27: your guide to 2026/27 levy rates and classification units",
+        publisher: "Accident Compensation Corporation",
+        url: "https://www.acc.co.nz/assets/business/Levy-Guidebook-2026-2027.pdf",
         checked: "2026-12-27"
     },
     nzKiwiSaverRate: {

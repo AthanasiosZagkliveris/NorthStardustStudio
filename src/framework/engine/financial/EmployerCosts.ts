@@ -1,5 +1,6 @@
 import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
 import { subdivisionOption } from "../legal/LegalEntityJurisdictions.ts";
+import accWorkLevy from "../../../data/levies/nz-acc-work-levy-2026-27.json";
 
 /**
  * WHAT AN EMPLOYER PAYS ON TOP OF THE PAY, BY COUNTRY: TAX AND PENSION (Questions 19 s4.28; owner's go 2026-12-27 07:49 UTC+2 on "Staff cards: the build plan", PR 2): each
@@ -24,6 +25,8 @@ interface EmployerFacts {
     yearPaySoFar: number;
     /** A founder paid as a company director. */
     director: boolean;
+    /** The organisation's main activity: the first code of its classification (New Zealand's ACC work levy reads it). */
+    activity: string;
 }
 
 interface EmployerRule {
@@ -38,7 +41,7 @@ interface EmployerRule {
     figureId: string;
     /** The first month of the tax year (1 = January; Great Britain's starts on 6 April, held as April). */
     yearStarts: number;
-    applies: (facts: Pick<EmployerFacts, "country" | "place" | "legalForm">) => boolean;
+    applies: (facts: Pick<EmployerFacts, "country" | "place" | "legalForm" | "activity">) => boolean;
     /** One person's cost that month; 0 where none is due. */
     monthly: (facts: EmployerFacts) => number;
 }
@@ -150,8 +153,30 @@ const EMPLOYER_RULES: readonly EmployerRule[] = [
             const rates = ratesOn("NZ", facts.month, "employer-pension");
             return rates ? facts.monthPay * rates.rate / 100 : 0;
         }
+    },
+    {
+        // (ACC, Levy Guidebook 2026/27: the employer's Work Account levy for the classification unit of the business's main BIC code, and WorkSafe's Working
+        // Safer levy, each per $100 of a person's liable earnings, up to the maximum liable earnings of the year (Inland Revenue, IR335). Excluding GST.)
+        id: "acc", country: "NZ", label: "ACC work levy", figureId: "acc-work-levy", yearStarts: 4,
+        applies: facts => facts.country === "NZ" && accUnitOf(facts.activity) !== null,
+        monthly: facts => {
+            const unit = accUnitOf(facts.activity);
+            const rates = ratesOn("NZ", facts.month, "acc-work-levy");
+            return unit && rates ? between(facts, 0, rates.maxLiable) * (unit.rate + rates.workingSafer) / 100 : 0;
+        }
     }
 ];
+
+/** The ACC classification unit of a New Zealand BIC code, from ACC's levy rates table (Levy Guidebook 2026/27); null for a code it does not list. */
+export function accUnitOf(bic: string): { code: string; title: string; rate: number } | null {
+    const units = accWorkLevy.units as Record<string, { title: string; rate: number; bic: string[] }>;
+    for (const [code, unit] of Object.entries(units)) {
+        if (unit.bic.includes(bic)) {
+            return { code, title: unit.title, rate: unit.rate };
+        }
+    }
+    return null;
+}
 
 /** One person's or one card's pay, month by month over the plan. */
 export interface PayStream {
@@ -193,7 +218,8 @@ function allowanceGiven(streams: readonly PayStream[], legalForm: string, thresh
  * EVERY EMPLOYER LINE OF A PLAN: for each card and each rule that holds, its cost each month (every person on the card). Great Britain's Employment Allowance
  * then takes the first £10,500 of the year's National Insurance off, the earliest months first, across the cards in their order.
  */
-export function employerCosts(streams: readonly PayStream[], facts: { country: string; place: string; legalForm: string; start: { month: string; year: string }; allowance?: boolean }): EmployerLine[] {
+export function employerCosts(streams: readonly PayStream[], given: { country: string; place: string; legalForm: string; activity?: string; start: { month: string; year: string }; allowance?: boolean }): EmployerLine[] {
+    const facts = { ...given, activity: given.activity ?? "" };
     const rules = EMPLOYER_RULES.filter(rule => rule.applies(facts) && (rule.place === undefined || rule.place === facts.place));
     const lines: EmployerLine[] = [];
     for (const stream of streams) {
@@ -237,15 +263,15 @@ export function employerCosts(streams: readonly PayStream[], facts: { country: s
 }
 
 /** The place and legal form the employer costs read, from the Legal Entity's organisation. */
-export function employerPlaceOf(organisation: { country: string; subdivision: string; legalForm: string }): { place: string; legalForm: string } {
-    return { place: subdivisionOption(organisation.country, organisation.subdivision)?.code ?? "", legalForm: organisation.legalForm };
+export function employerPlaceOf(organisation: { country: string; subdivision: string; legalForm: string; activities?: readonly { code: string }[] }): { place: string; legalForm: string; activity: string } {
+    return { place: subdivisionOption(organisation.country, organisation.subdivision)?.code ?? "", legalForm: organisation.legalForm, activity: organisation.activities?.[0]?.code ?? "" };
 }
 
 /**
  * A STAFF CARD'S OWN EMPLOYER COSTS IN ITS FIRST MONTH (Questions 19 s4.28), each rule's, before Great Britain's Employment Allowance (which is the whole payroll's):
  * the line under its Pay. Empty where the country sets none or the pay is not known.
  */
-export function cardEmployerCosts(monthPay: number, people: number, organisation: { country: string; subdivision: string; legalForm: string }, startDay: string): { label: string; amount: number }[] {
+export function cardEmployerCosts(monthPay: number, people: number, organisation: { country: string; subdivision: string; legalForm: string; activities?: readonly { code: string }[] }, startDay: string): { label: string; amount: number }[] {
     if (!(monthPay > 0) || !/^\d{4}-\d{2}/.test(startDay)) {
         return [];
     }

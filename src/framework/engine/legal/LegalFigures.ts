@@ -344,6 +344,10 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         ], source: SOURCES.auSuperGuarantee, checked: "2026-12-27", review: { yearlyOn: "05-15" } },
     { id: "employer-pension", country: "NZ", label: "KiwiSaver employer contribution", unit: "per year", note: "The compulsory rate on a member's gross pay.",
         values: [{ from: "2026-04-01", value: { rate: 3.5 } }], source: SOURCES.nzKiwiSaverRate, checked: "2026-12-27", review: { yearlyOn: "02-01" } },
+    // NEW ZEALAND'S ACC WORK LEVY (Questions 19 s4.28): the levy year's Working Safer levy and the maximum liable earnings; each classification unit's rate is in
+    // src/data/levies (ACC's levy rates table, from the guidebook the owner uploaded 2026-12-27). ACC's site refuses a machine, so the nightly refresh hands it to a person.
+    { id: "acc-work-levy", country: "NZ", label: "ACC work levy", unit: "per $100 of liable earnings", note: "The classification unit's rate plus WorkSafe's Working Safer levy, up to the maximum liable earnings ($156,641 from 1 April 2026, Inland Revenue IR335).",
+        values: [{ from: "2026-04-01", value: { workingSafer: 0.08, maxLiable: 156641 } }], source: SOURCES.nzAccLevyGuidebook, checked: "2026-12-27", review: { yearlyOn: "03-01" } },
     // THE SALARY LEVEL FOR THE OVERTIME EXEMPTION (US, Questions 19 s4.27): a salaried manager or professional paid under it is owed overtime; in the Pay "i".
     { id: "salary-level", country: "US", label: "Salary level for the overtime exemption", unit: "per week",
         values: [{ from: "2026-12-27", startKnown: false, value: 684 }], source: SOURCES.usSalaryLevel, checked: "2026-12-27", review: { months: 12 } },

@@ -248,6 +248,8 @@ interface CalculationInput {
     place?: string;
     /** The Legal Entity's legal form, as it reads ("Private Limited by Shares"): Great Britain's Employment Allowance. */
     legalForm?: string;
+    /** The organisation's main activity code (New Zealand's ACC work levy reads it). */
+    activity?: string;
     /** Customer Engagement: which subchannels hold an expense, and each Offering's Customer Sources through them (a channel's share of revenue). */
     engagement?: BusinessEngagementValue;
     /** Whether the Legal Entity is not registered for VAT or GST: a marketplace's fee then carries the tax it adds (feeTaxFactor). */
@@ -352,7 +354,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         });
     });
     /* THE EMPLOYER'S OWN COSTS, BY COUNTRY (Questions 19 s4.28): each card's employer tax, a line of its own; on-costs are their total. */
-    const employerLines = employerCosts([...streams.values()], { country: input.country ?? "", place: input.place ?? "", legalForm: input.legalForm ?? "", start });
+    const employerLines = employerCosts([...streams.values()], { country: input.country ?? "", place: input.place ?? "", legalForm: input.legalForm ?? "", activity: input.activity ?? "", start });
     const onCosts: CalculatedLine = { id: "on-costs", label: "Employer on-costs", values: salaries.map((_, index) => round(employerLines.reduce((sum, line) => sum + (line.values[index] ?? 0), 0))) };
 
     const keyPersonCards = counted.filter(line => line.costOption === "key-person-health");

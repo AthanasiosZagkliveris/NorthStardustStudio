@@ -58,4 +58,16 @@ describe("employer costs by country", () => {
         expect(of(employerCosts([stream({ pay: 4000 })], { country: "NZ", place: "", legalForm: "", start: START }), "kiwisaver")[0]).toBe(140);
     });
 
+    it("New Zealand's ACC work levy: the main BIC code's unit rate plus Working Safer, per $100, up to the maximum liable earnings", () => {
+        // (A Napier map publisher, BIC J541910, CU 24231 at $0.05, and WorkSafe's $0.08: NZD 4,000 a month costs 5.20. Levy Guidebook 2026/27.)
+        const nz = (pay: number, activity: string, start = START) => employerCosts([stream({ pay })], { country: "NZ", place: "", legalForm: "", activity, start });
+        expect(of(nz(4000, "J541910"), "acc")[0]).toBe(5.2);
+        // (A Timaru meat works, CU 21110 at $3.40: NZD 20,000 a month from April, the levy stops once the year's pay passes $156,641, in November.)
+        const meat = of(nz(20000, "C111110", { month: "04", year: "2026" }), "acc");
+        expect(meat.slice(0, 7)).toEqual(Array(7).fill(696));
+        expect(meat[7]).toBe(579.11);
+        expect(meat.slice(8)).toEqual([0, 0, 0, 0]);
+        // (No activity chosen yet: no ACC line, KiwiSaver still.)
+        expect(nz(4000, "").map(line => line.ruleId)).toEqual(["kiwisaver"]);
+    });
 });

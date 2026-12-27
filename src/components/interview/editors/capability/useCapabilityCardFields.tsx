@@ -1,7 +1,7 @@
 import { contractLoading, contractName, contractOf, type ContractKind } from "../../../../framework/engine/legal/Contracts.ts";
 import { staffWeeks } from "../../../../framework/engine/financial/taskbookCosts.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../../../../framework/engine/legal/PublicHolidays.ts";
-import { cardEmployerCosts } from "../../../../framework/engine/financial/EmployerCosts.ts";
+import { accUnitOf, cardEmployerCosts } from "../../../../framework/engine/financial/EmployerCosts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
  * THE FIELDS OF A CARD: cost, payment plan, deposit, warranty, rate, links and the resource card.
@@ -270,9 +270,14 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     const people = Number.parseFloat(quantity.replace(/,/g, "")) || 1;
                     const lines = month === null ? [] : cardEmployerCosts(month, people, organisation, payDay);
                     const money = moneyFormatter(organisationCurrency);
-                    return lines.length > 0 && (
+                    // (New Zealand: the ACC work levy follows the main activity's classification unit, named so the founder can match ACC's invoice.)
+                    const unit = organisation.country === "NZ" ? accUnitOf(organisation.activities[0]?.code ?? "") : null;
+                    const acc = organisation.country !== "NZ" || month === null ? "" : unit
+                        ? " The ACC work levy is for classification unit " + unit.code + " " + unit.title + ": $" + unit.rate.toFixed(2) + " for every $100 of pay, and WorkSafe's $0.08."
+                        : " The ACC work levy follows the main activity on the Organisation card, once it is chosen.";
+                    return (lines.length > 0 || acc !== "") && (
                         <p className="business-capability-total">
-                            {"Employer costs a month: " + lines.map(line => line.label + " " + money(line.amount)).join(", ") + (organisation.country === "GB" ? ", before the Employment Allowance." : ".")}
+                            {((lines.length > 0 ? "Employer costs a month: " + lines.map(line => line.label + " " + money(line.amount)).join(", ") + (organisation.country === "GB" ? ", before the Employment Allowance." : ".") : "") + acc).trim()}
                         </p>
                     );
                 })()}

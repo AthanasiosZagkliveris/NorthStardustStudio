@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,075 tests in 300 files.**
+**3,082 tests in 301 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,162 | 121 |
-| [Business rules](#business-rules-every-test) | 1,413 | 123 |
+| [Business rules](#business-rules-every-test) | 1,420 | 124 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2073,7 +2073,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-123 files, 1,413 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+124 files, 1,420 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (48 files, 546 tests)
 
@@ -3776,7 +3776,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (19 files, 208 tests)
+### src/framework/engine/financial/ (19 files, 209 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3879,14 +3879,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
 
-#### employerCosts.test.ts (5)
+#### employerCosts.test.ts (6)
 
-- **employer costs by country** (5)
+- **employer costs by country** (6)
   - Great Britain: 15% above the Secondary Threshold, the Employment Allowance off first
   - Ireland: the lower PRSI rate up to EUR 552 a week, the higher above, the October 2026 rates
   - United States: Social Security to the wage base, Medicare on all, FUTA on the first $7,000
   - Canada: CPP above the monthly exemption, CPP2 past the YMPE, EI at 1.4 times; Quebec has no CPP here
   - the pension duty: GB 3% between the limits from GBP 10,000 a year, IE 1.5% from EUR 20,000, AU 12%, NZ 3.5%
+  - New Zealand's ACC work levy: the main BIC code's unit rate plus Working Safer, per $100, up to the maximum liable earnings
 
 #### fairPay.test.ts (4)
 
@@ -4102,7 +4103,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (12 files, 89 tests)
+### src/framework/engine/legal/ (13 files, 95 tests)
+
+#### Contracts.test.ts (6)
+
+- **contractOf** (4)
+  - is fixed-term once the card has an End date, whatever the plan
+  - waits for 4 planned weeks before naming a contract
+  - reads the same hours each week as permanent, a public holiday week included
+  - reads hours that change week to week as irregular
+- **contractName and contractLoading** (2)
+  - names the irregular contract in each country's words
+  - adds the 25% casual loading in Australia only
 
 #### FiguresInForce.test.ts (4)
 
