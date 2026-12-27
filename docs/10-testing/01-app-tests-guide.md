@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,045 tests in 296 files.**
+**3,046 tests in 296 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,156 | 120 |
+| [Screens](#screens-every-test) | 1,157 | 120 |
 | [Business rules](#business-rules-every-test) | 1,389 | 120 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-120 files, 1,156 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+120 files, 1,157 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -300,7 +300,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws at once, with no mark, once its code has arrived
   - the page's rails, bullets and arrows, are not shown while the mark is on the page
 
-### src/components/interview/editors/ (18 files, 240 tests)
+### src/components/interview/editors/ (18 files, 241 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -352,7 +352,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
   - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 
-#### BusinessEngagementEditor.test.tsx (28)
+#### BusinessEngagementEditor.test.tsx (29)
 
 - **BusinessEngagementEditor folding** (6)
   - starts the per-Offering blocks and the page sections open (they are content)
@@ -379,12 +379,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **BusinessEngagementEditor without a physical item (Questions 2, 11.7)** (2)
   - hides the Physical Delivery and Retail & Wholesale channels while no Offering is physical, as Page 3 hides its physical categories
   - says which channel categories are hidden: only the two physical ones, only with no physical item, only while unused
-- **Customer Engagement follows the Foundation (Questions 17, section 3)** (5)
+- **Customer Engagement follows the Foundation (Questions 17, section 3)** (6)
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
   - says in the first Discover or Purchase stage's "i" that no Sales Forecast counts its customers, only on a channel that could bring them (owner's screenshot 2026-12-16 15:14 UTC; the "i", 2026-12-19 14:12 UTC+2)
   - lists no Removed channels: an answer-made subchannel the founder removed is simply gone and is not made again (owner, 2026-12-19 11:46 UTC+2)
   - makes the Customer Sources the Foundation proposes, as the channels are, with no add of its own; a removed one comes back from Removed (owner, 2026-11-16 19:18)
+  - shows Ready From under Customers Buy in the Offering's Sales Forecast dialog, where it can be changed (Questions 18, s2; fault 2026-12-27)
 - **every Offering has at least one relationship type (owner, 2026-11-13 00:29)** (2)
   - gives an Offering with no answers Personal Assistance, its card with no x while it is the only type; a second type is a card of its own, with its x
   - makes Personal Assistance of a direct way to reach you for help, and keeps a type of the founder's own, named (owner, 2026-11-16 19:18 and 2026-12-17)
