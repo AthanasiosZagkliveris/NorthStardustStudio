@@ -16,7 +16,8 @@ import { settingAnchor } from "../../menu/settingsIndex.ts";
 import InfoNote, { type InfoPoint } from "../fields/InfoNote.tsx";
 import { watchOut } from "../fields/infoGroups.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
-import { lawReference } from "../../../framework/engine/legal/LawSources.ts";
+import { incomeTaxOfPlace, lawReference } from "../../../framework/engine/legal/LawSources.ts";
+import { workPlaceOf } from "../../../framework/engine/legal/PlaceOfWork.ts";
 import { NUMBER_LIMITS, limitedNumberText } from "../fields/numberInput.ts";
 import OptionPicker from "../fields/OptionPicker.tsx";
 
@@ -114,7 +115,7 @@ export default function FinancialPlanSettings({
             {row(
                 "Income Tax",
                 ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate; ask your accountant.",
-                    ...lawReference("income-tax", legalEntity.organisation.country)],
+                    ...lawReference("income-tax", legalEntity.organisation.country), ...incomeTaxOfPlace(legalEntity.organisation.country, workPlaceOf(legalEntity.organisation))],
                 <OptionPicker
                     hug
                     keepWidth

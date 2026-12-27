@@ -131,6 +131,7 @@ import { offeringShareWeights } from "../DemandCapacity.ts";
 import { costIsShared, offeringFractions } from "../capability/offeringShares.ts";
 import { isPurchaseGroup } from "../answers/AnswerBusinessCapability.ts";
 import { holdUpsText } from "../DemandCapacity.ts";
+import { workPlaceOf } from "../legal/PlaceOfWork.ts";
 
 /* ==========================================================
    Building blocks
@@ -933,7 +934,7 @@ function exportCalculated(context: ExportContext, page: FinancialFoundationValue
     const capability = capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context);
     const calculated = calculatedLines({
         foundation: page, revenuePage, lines, capability, settings, openingDate: settings.openingDate,
-        drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes",
+        drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation),
         engagement: asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement)),
         physicalOfferings: openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), settings.openingDate)?.physical
     }, incomeTaxRate(page));

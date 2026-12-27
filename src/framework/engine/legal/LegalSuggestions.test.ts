@@ -1,9 +1,11 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
+// (The register as written: the day the nightly refresh last read each row, figuresChecked.ts, moves every night, and is tested in figuresChecked.test.ts.)
+vi.mock("./figuresChecked.ts", () => ({ FIGURES_CHECKED: {} }));
 
 import { InterviewSession } from "../../interview";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import { reviewItems } from "../ReviewItems.ts";
-import { thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
+import { productLiability, thresholdMonth, usStateSuggestions } from "./LegalSuggestions.ts";
 import { paidStaffOf } from "./LegalStarts.ts";
 import { asBusinessCapabilityValue, createBusinessResourceSlot } from "../answers/AnswerUtils.ts";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
@@ -18,6 +20,16 @@ const load = (which: "Lumen" | "Quillfield") => Object.fromEntries([1, 2, 3, 4].
     InterviewSession.fromJSON(examples[which].systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
 const legal = (which: "Lumen" | "Quillfield", today = new Date("2026-11-20T12:00:00")) => reviewItems({ sessions: load(which), titles, organisationName: which, today })
     .filter(item => item.group === "second-look" && item.text.startsWith("1. Identity System → "));
+
+/** Lumen's Review texts with its Legal Entity's organisation changed, as a test (the place where the business works, the law by place proposal). */
+const movedTo = (change: Record<string, string>) => {
+    const saved: Saved = JSON.parse(lumenText);
+    const section = saved.systems["1"] as unknown as { responses: { value?: { organisation?: Record<string, string>; formation?: unknown } }[] };
+    Object.assign(section.responses.find(response => response.value?.formation)!.value!.organisation!, change);
+    const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number,
+        InterviewSession.fromJSON(saved.systems[String(number)], frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+    return reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2027-01-10T12:00:00") }).map(item => item.text);
+};
 
 describe("the legal suggestions", () => {
 
@@ -35,6 +47,9 @@ describe("the legal suggestions", () => {
         expect(rules("Kansas", "Limited Liability Company (LLC)", false)).toEqual(["US-state"]);
         expect(rules("New York", "Limited Liability Company (LLC)", false)).toEqual([]);
         expect(rules("", "Limited Liability Company (LLC)", true)).toEqual([]);
+        // (The sales tax is the state's where the business works, the place of work proposal P1: a Delaware LLC selling from Sacramento registers in California.)
+        expect(usStateSuggestions("Delaware", "Limited Liability Company (LLC)", true, false, "CA")[0].text).toContain("Seller's Permit");
+        expect(usStateSuggestions("California", "Limited Liability Company (LLC)", true, false, "OR").map(item => item.rule)).not.toContain("US-sales-tax");
     });
 
     test("find the month turnover passes a threshold, over 12 months or in one month alone", () => {
@@ -74,6 +89,13 @@ describe("the legal suggestions", () => {
         const text = found?.text ?? "";
         expect(text).toContain("A limited company needs it for family members too");
         expect(found?.source ?? "").toContain("https://www.hse.gov.uk/pubns/hse40.pdf");
+        // (The same studio in Belfast: HSENI's page, the same least cover, and no exemption it does not name; the law by place proposal P4, G5.)
+        (saved.systems["1"] as unknown as { responses: { value?: { organisation?: Record<string, string>; formation?: unknown } }[] }).responses
+            .find(response => response.value?.formation)!.value!.organisation!.addressLine1 = "Belfast\nBT1 5GS";
+        const ulster = Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(saved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
+        const there = reviewItems({ sessions: ulster, titles, organisationName: "Lumen", today: new Date("2026-11-20T12:00:00") }).find(item => item.text.includes("Employers' liability"))!;
+        expect(there.text).toContain("at least £5 million of cover, its certificate on show. Its premium is costed once");
+        expect(there.source).toBe("https://www.hseni.gov.uk/node/625");
     });
 
 
@@ -87,6 +109,18 @@ describe("the legal suggestions", () => {
         const engagement = saved.systems["3"].responses.find(response => response.sectionNumber === 2)!.value;
         engagement.segments[0].channels.push({ id: "market", category: "In Person", name: "Market / Pop-up", offerings: [], stages: ["purchase"], actionIds: {}, actions: {} });
         expect(music(Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(saved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])))).toBe(true);
+        // (The same stall in Ireland, Australia and New Zealand: each country's own licence and page; none yet in the US and Canada. The law by place proposal P7.)
+        const where = (country: string, addressLine1: string) => {
+            const moved = JSON.parse(JSON.stringify(saved)) as typeof saved;
+            Object.assign((moved.systems["1"] as unknown as { responses: { value?: { organisation?: Record<string, string>; formation?: unknown } }[] }).responses
+                .find(response => response.value?.formation)!.value!.organisation!, { country, addressLine1 });
+            return reviewItems({ sessions: Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(moved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])), titles, organisationName: "Lumen", today: new Date("2026-11-20T12:00:00") })
+                .filter(item => /music licen/i.test(item.text)).map(item => item.source);
+        };
+        expect(where("IE", "Limerick V94 X2N3")).toEqual(["https://www.ipoi.gov.ie/media/ulcoq3gf/imro-public-performance-licences-2026.pdf"]);
+        expect(where("AU", "Perth WA 6000")).toEqual(["https://business.gov.au/legal/playing-music-in-your-business"]);
+        expect(where("NZ", "Auckland 1010")).toEqual(["https://www.iponz.govt.nz/get-ip/copyright/use-of-copyright-works/"]);
+        expect(where("US", "Sacramento 95811")).toEqual([]);
     });
 
     // PRODUCT SAFETY FROM THE ACTIVITY CODE (Questions 10, section 8): it replaces GB16, in every country of the six.
@@ -142,6 +176,18 @@ describe("the legal suggestions", () => {
         expect(as({ o31: ["clothing"], o32: ["clothes"], o36: ["yes"] }).some(text => text.includes("Product liability"))).toBe(false);
         expect(as({ o31: ["toys"], o32: ["toys"] }).some(text => text.includes("Product liability"))).toBe(false);
         expect(as({ o31: ["toys"], o32: ["toys"] }, true).some(text => text.includes("Product liability: the maker or importer answers"))).toBe(true);
+        // (New Zealand: ACC and the bar on suing for injury, the law by place proposal P7, G17.)
+        expect(productLiability("NZ").text).toContain("ACC covers a person hurt by it, and the law bars suing for the injury, so the cover is for damage to property.");
+        expect(productLiability("NZ").source).toBe("https://www.legislation.govt.nz/act/public/2001/49/en/latest");
+        expect(productLiability("AU").text).not.toContain("ACC");
+    });
+
+    // CALIFORNIA'S PROPOSITION 65 (the law by place proposal P3, G18): Lumen's throws sold from Sacramento, as a test.
+    test("say Proposition 65 for physical products from a business working in California", () => {
+        expect(movedTo({ country: "US", subdivision: "Delaware", legalForm: "Limited Liability Company (LLC)", addressLine1: "1820 K Street\nSacramento\n95811" })
+            .some(text => text.includes("Proposition 65 (California): a business with 10 or more employees gives a clear and reasonable warning"))).toBe(true);
+        expect(movedTo({ country: "US", subdivision: "Delaware", legalForm: "Limited Liability Company (LLC)", addressLine1: "Portland 97201" })
+            .some(text => text.includes("Proposition 65"))).toBe(false);
     });
 
     // DIGITAL PRODUCTS AND SERVICES (Questions 10, section 10): children online, working with children, e-publications and insurance.
@@ -195,4 +241,35 @@ describe("the legal suggestions", () => {
         expect(legal("Quillfield", new Date("2026-12-22T12:00:00")).some(item => /Errors and omissions|Professional indemnity|General liability/.test(item.text))).toBe(false);
     });
 
+
+    // BUSINESS RATES BY NATION (the law by place proposal P4, G4): Lumen's studio, a premises of its own, moved as a test to Glasgow, Cardiff and Belfast.
+    test("say the small business rate relief of the UK nation where the premises are", () => {
+        const rates = (address: string) => movedTo({ addressLine1: address }).find(text => text.includes("Business rates:"))!;
+        expect(rates("Unit 4, Hackney Wick Maker Yard\nLondon\nE9 5LN")).toContain("small business rate relief takes them to nothing at a rateable value up to £12,000, tapering to £15,000");
+        expect(rates("Glasgow\nG1 1XQ")).toContain("the Small Business Bonus Scheme takes them to nothing at a rateable value up to £12,000, tapering to 25% off at £15,000 and to nothing at £20,000");
+        expect(rates("Cardiff\nCF10 1EP")).toContain("up to £6,000, tapering to £12,000");
+        expect(rates("Belfast\nBT1 5GS")).toContain("Land & Property Services; Small Business Rate Relief takes 50% off at a net annual value up to £2,000, 25% up to £5,000 and 20% up to £15,000");
+    });
+
+    // NORTHERN IRELAND'S OWN (the law by place proposal P4, G6): the EU's rules for goods.
+    test("say Northern Ireland's rules for goods", () => {
+        const belfast = movedTo({ addressLine1: "Belfast\nBT1 5GS" });
+        expect(belfast.some(text => text.includes("Goods sold in Northern Ireland: the EU's rules for manufactured goods apply there under the Windsor Framework."))).toBe(true);
+        expect(movedTo({}).some(text => text.includes("Goods sold in Northern Ireland"))).toBe(false);
+    });
+
+    // AUSTRALIA'S PRIVACY ACT (the law by place proposal P5, G19).
+    test("say whom Australia's Privacy Act covers, its turnover line from the register", () => {
+        const perth = movedTo({ country: "AU", legalForm: "Proprietary Limited Company (Pty Ltd)", addressLine1: "12 Hay St\nPerth WA\n6000" });
+        expect(perth.some(text => text.includes("Privacy Act 1988: it covers a business with an annual turnover over $3,000,000, and, whatever its turnover, a health service provider"))).toBe(true);
+        expect(movedTo({}).some(text => text.includes("Privacy Act 1988"))).toBe(false);
+    });
+
+    // THE PROVINCE'S OWN SALES TAX (the law by place proposal P2, G2): Lumen's studio moved, as a test, to a federal corporation in Vancouver, then Toronto.
+    test("say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province", () => {
+        const moved = (address: string) => movedTo({ country: "CA", subdivision: "Federal (Corporations Canada)", legalForm: "Corporation (federal)", addressLine1: address });
+        expect(moved("1100 Main St\nVancouver BC\nV6A 2T1").some(text => text.includes("British Columbia's PST at 7%, beside the 5% GST"))).toBe(true);
+        expect(moved("1 Front St W\nToronto ON\nM5J 2X6").some(text => /PST|QST|RST/.test(text))).toBe(false);
+    });
 });
+

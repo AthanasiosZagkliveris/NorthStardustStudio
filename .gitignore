@@ -58,3 +58,7 @@ claude-project/
 # Pictures made for a report go to exports/ (ignored); none is kept in the main folder
 /*.png
 census.json
+
+# The nightly figures refresh writes these in the folder it runs in (tools/scripts/figures/refresh.mjs).
+/refresh.md
+/refresh.json
