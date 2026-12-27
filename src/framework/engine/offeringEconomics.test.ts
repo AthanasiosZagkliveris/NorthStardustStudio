@@ -4,6 +4,7 @@ import { offeringEconomics, type CostLine, type StreamAnalysis } from "./financi
 import { createRevenueStream } from "./financial/FinancialModel.ts";
 import { offeringEconomicsOf, rankedByEarnedAnHour } from "./financial/offeringEconomics.ts";
 import { createDelivery } from "./DemandCapacity.ts";
+import { createBusinessActivity } from "./answers/AnswerBusinessCapability.ts";
 
 /** A stream as break even reads it. */
 function analysis(offeringId: string, price: number, variable: number, volume: number): StreamAnalysis {
@@ -94,5 +95,24 @@ describe("the staff's hours in the rate, a partner's not (Questions 19 s4.6)", (
         expect(result.rate).toBeCloseTo(33.33, 2);
         expect(result.rows[0].hours).toBe(4);
         expect(result.rows[0].runningOfOne).toBeCloseTo(133.33, 2);
+    });
+});
+
+describe("a card that plans an Offering's delivery is counted once (Questions 19 s4.33)", () => {
+
+    it("shares the running costs over the hours the card plans, never over the card and the sales together", () => {
+        // A founder's Make the products card plans 10 hours a week (43.33 a month) for the product; one sale needs 4 hours on the Delivery card.
+        const outlook = { inputs: { fixed: 2000 }, streams: [analysis("product", 160, 90, 10)] };
+        const make = { ...createBusinessActivity("production"), id: "make", offeringActivity: "make:product", offeringIds: ["product"], performerIds: ["f"], timing: "routine" as const, frequency: "weekly", hours: { f: "10" } };
+        const result = offeringEconomicsOf(outlook, [monthly("Studio rent", 2000)], {
+            founders: [{ id: "f" }],
+            delivery: { product: { ...createDelivery(), effort: "4", hours: { f: "4" } } },
+            offering: { resources: [], activities: [make] }, activities: []
+        });
+        // Counted twice it read 43.33 + 10 x 4 = 83.33 hours and $24 an hour: the card's 43.33 alone, $46.15 an hour.
+        expect(result.hoursAvailable).toBeCloseTo(43.33, 2);
+        expect(result.rate).toBeCloseTo(46.15, 2);
+        // A sale carries its Delivery card's 4 hours; the card is not added to it again.
+        expect(result.rows[0].hours).toBe(4);
     });
 });

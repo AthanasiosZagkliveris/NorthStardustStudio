@@ -751,7 +751,7 @@ export interface DeliveryValue {
     constraints: string;
     /** DV6: how many customers one session serves (a class, a workshop, an event); "" is one. The hours typed are then a session's. */
     perSession: string;
-    /** DV15, Min: the fewest customers a session runs with; DV6 (perSession) is the Max. The plan counts their average (sessionMiddle). */
+    /** DV15, Min: the fewest customers a session runs with; DV6 (perSession) is the Max. The plan counts the Min (customersPerSession). */
     sessionLeast: string;
     /** Duration (hr), how long one class or event lasts (owner, 2026-12-18 14:36 UTC+2), asked on the Offering card with the participants. */
     sessionHours: string;
@@ -865,25 +865,19 @@ function mostPerSession(delivery: DeliveryValue | undefined): number {
 }
 
 /**
- * THE CUSTOMERS THE PLAN COUNTS IN ONE SESSION (owner, 2026-12-18 16:13 UTC+2: "The delivery card would choose the average"): the average of the Min (DV15) and
- * the Max (DV6), rounded; with no Min, the Max. The hours and the sessions a month read it. (A typed usual number, DV16, was retired the same day.)
+ * THE CUSTOMERS THE PLAN COUNTS IN ONE SESSION (owner, 2026-12-27 16:55 UTC+2, "why 3 workshops per month?"; his go 20:13 UTC+2 on the doc "Capacity & Delivery:
+ * what the hours should say"; Questions 19 s4.33): the Min (DV15), so the places sold make the sessions they really need (places ÷ least per session); with no
+ * Min, the Max. The sessions a card puts in the week are the hours planned, compared with these.
  */
 export function customersPerSession(delivery: DeliveryValue | undefined): number {
     const most = mostPerSession(delivery);
-    const usual = sessionMiddle(delivery);
-    return delivery && delivery.mode !== "monthly" && usual !== null && usual >= 1 ? (most > 1 ? Math.min(usual, most) : usual) : most;
-}
-
-/** The average of the Min (DV15) and the Max (DV6), rounded: the people the plan counts in a session; null where either is not said. */
-export function sessionMiddle(delivery: DeliveryValue | undefined): number | null {
     const least = readNumber(delivery?.sessionLeast ?? "");
-    const most = readNumber(delivery?.perSession ?? "");
-    return least !== null && most !== null && least >= 1 && most >= least ? Math.round((least + most) / 2) : null;
+    return delivery && delivery.mode !== "monthly" && least !== null && least >= 1 ? (most > 1 ? Math.min(least, most) : least) : most;
 }
 
 /**
- * A CLASS OR EVENT IN ONE LINE (owner, 2026-12-18, the Offering card proposal: "Workshop: 4 to 8 people, usually 5, 4 hours"; since 16:13 UTC+2 the average, "4 to 8 people, 6 on average"): what the Offering card says of it, as
- * the Delivery card shows it; "" where nothing is said.
+ * A CLASS OR EVENT IN ONE LINE (owner, 2026-12-18, the Offering card proposal: "Workshop: 4 to 8 people, 4 hours"): what the Offering card says of it, as the
+ * Delivery card shows it; "" where nothing is said.
  */
 export function sessionFactsLine(delivery: DeliveryValue | undefined): string {
     if (!delivery) {
@@ -891,13 +885,12 @@ export function sessionFactsLine(delivery: DeliveryValue | undefined): string {
     }
     const least = readNumber(delivery.sessionLeast);
     const most = readNumber(delivery.perSession);
-    const usual = sessionMiddle(delivery);
     const hours = readNumber(delivery.sessionHours);
     const number = (value: number) => String(Math.round(value * 100) / 100);
     const people = least !== null && most !== null ? number(least) + " to " + number(most) + " people"
         : most !== null ? "up to " + number(most) + " people" : least !== null ? "at least " + number(least) + " people" : "";
     const course = readNumber(delivery.courseSessions ?? "");
-    const parts = [people, usual !== null && people ? number(usual) + " on average" : "", hours !== null && hours > 0 ? number(hours) + (hours === 1 ? " hour" : " hours") : ""].filter(Boolean);
+    const parts = [people, hours !== null && hours > 0 ? number(hours) + (hours === 1 ? " hour" : " hours") : ""].filter(Boolean);
     // (What kind it is -- Class, Workshop, Event or Course -- was removed the same day: it changed only this word (owner, 21:51 UTC+2, "Remove it").)
     const courseWords = course !== null && course >= 1 ? "A course of " + number(course) + (course === 1 ? " session." : " sessions.") : "";
     return [courseWords, parts.length === 0 ? "" : "Each session: " + parts.join(", ")].filter(Boolean).join(" ");
@@ -1081,6 +1074,11 @@ export interface CapacityCheck {
     external: ExternalLoad[];
     /** Offerings with sales but no effort recorded: left out. */
     unmeasured: string[];
+    /**
+     * Of each founder's hours above (and of the unassigned, under ""), those of Offerings a card plans (`plannedOfferings`): the founder's month counts that
+     * card's Team hours instead, so these are compared with it, never added (Questions 19 s4.33).
+     */
+    planned: Record<string, number[]>;
     /** Equipment whose units at once allow fewer sales than the expected sales need (K5): the first month over, by its name. */
     equipment?: { name: string; allows: number; peak: number; firstShort: number }[];
 }
@@ -1102,7 +1100,9 @@ export function capacityCheck(
     /** The month (from the plan's start) a Staff, Partner or Supplier card starts, by its id, where it starts after the plan does. */
     starts: Readonly<Record<string, number>> = {},
     /** The last month (from the plan's start) a Staff, Partner or Supplier card works, by its id, where it ends within the plan (K1). */
-    ends: Readonly<Record<string, number>> = {}
+    ends: Readonly<Record<string, number>> = {},
+    /** The Offerings whose delivery a card plans, with the people it plans (`plannedOfferings`): their hours are also kept apart in `planned`. */
+    plannedBy: ReadonlyMap<string, ReadonlySet<string>> = new Map()
 ): CapacityCheck | null {
 
     const withHours = founders.map((founder, index) => ({
@@ -1114,6 +1114,7 @@ export function capacityCheck(
     const loads = new Map(withHours.map(founder => [founder.id, { recurring: zeros(), other: zeros() }]));
     const external = new Map<string, number[]>();
     const unassigned = zeros();
+    const planned: Record<string, number[]> = {};
     const unmeasured: string[] = [];
     let measured = false;
 
@@ -1135,6 +1136,15 @@ export function capacityCheck(
                     ? unassigned
                     : external.get(personId) ?? (external.set(personId, zeros()), external.get(personId)!);
         };
+        // (A founder's part of an Offering a card plans with their Team hours, also kept apart: `planned`. The unassigned, under "", where a card plans it.)
+        const plannedPeople = plannedBy.get(offeringId);
+        const add = (personId: string, index: number, hours: number) => {
+            targetOf(personId)[index] += hours;
+            const key = loads.has(personId) ? personId : personId === "" || founders.some(entry => entry.id === personId) ? "" : null;
+            if (plannedPeople && key !== null && (key === "" || plannedPeople.has(key))) {
+                (planned[key] ?? (planned[key] = zeros()))[index] += hours;
+            }
+        };
         // (BEFORE A PERSON STARTS (owner, 2026-12-15 11:58 UTC+2: "Staff hrs is part of the resources. Are they related with any of the offering's capacity and
         // delivery?"; Questions 19 s4.6): a Staff, Partner or Supplier's part of a sale, in the months before their start date, is done by the others who
         // deliver it, each by their own share; with nobody else named, by the founders together.)
@@ -1142,20 +1152,19 @@ export function capacityCheck(
         const working = (personId: string, index: number) => (starts[personId] ?? 0) <= index && (ends[personId] === undefined || index <= ends[personId]);
         const present = (index: number) => Object.entries(allocation).filter(([personId]) => working(personId, index));
         for (const [personId, perUnit] of Object.entries(allocation)) {
-            const target = targetOf(personId);
             volumes.slice(0, length).forEach((volume, index) => {
                 if (working(personId, index)) {
-                    target[index] += volume * perUnit;
+                    add(personId, index, volume * perUnit);
                     return;
                 }
                 const others = present(index);
                 const otherHours = others.reduce((sum, [, hours]) => sum + hours, 0);
                 if (otherHours <= 0) {
-                    unassigned[index] += volume * perUnit;
+                    add("", index, volume * perUnit);
                     return;
                 }
                 for (const [otherId, hours] of others) {
-                    targetOf(otherId)[index] += volume * perUnit * hours / otherHours;
+                    add(otherId, index, volume * perUnit * hours / otherHours);
                 }
             });
         }
@@ -1190,7 +1199,8 @@ export function capacityCheck(
         external: [...external.entries()].map(([id, hours]) => ({
             id, name: names[id] ?? "External professional", hours, peak: Math.max(0, ...hours), available: externalAvailable[id] ?? null
         })),
-        unmeasured
+        unmeasured,
+        planned
     };
 
 }

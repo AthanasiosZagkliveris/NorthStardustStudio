@@ -446,8 +446,8 @@ describe("Quillfield: the documents tie together", () => {
         expect(planMd).toContain("Formation date: Aug 2026");
         // The address's lines (street, city, ZIP), then the state and the country.
         expect(planMd).toContain("120 Clinton Street, Suite 3R, Brooklyn, 11201, New York, United States of America");
-        expect(planMd).toContain("| Jordan Ellis | 100% | $10,700 | Founder & Automation Consultant, Solutions Architect | Part-time (about 29 hours a week) | $4,500 a month (owner's drawings) |");
-        expect(planMd).toContain("| Part-time (about 29 hours a week) | $4,500 a month (owner's drawings) |");
+        expect(planMd).toContain("| Jordan Ellis | 100% | $10,700 | Founder & Automation Consultant, Solutions Architect | Full-time (about 38 hours a week) | $4,500 a month (owner's drawings) |");
+        expect(planMd).toContain("| Full-time (about 38 hours a week) | $4,500 a month (owner's drawings) |");
         // Brand & Voice under Marketing and Sales; the style guide in the Appendix.
         const marketing = planMd.slice(planMd.indexOf("## 5. Marketing and Sales"), planMd.indexOf("## 6. Operations"));
         expect(marketing).toContain("### Brand & Voice");

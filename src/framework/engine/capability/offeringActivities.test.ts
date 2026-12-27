@@ -21,7 +21,7 @@ describe("the cards each Offering's answers make", () => {
         expect(offeringActivitiesFor(offering("d", "Digital product", { o31: ["read"], o32: ["book"] }))).toEqual(["write"]);
         expect(offeringActivitiesFor(offering("d", "Digital product", { o31: ["files"] }))).toEqual(["design"]);
         expect(offeringActivitiesFor(classes)).toEqual(["prepare", "deliver"]);
-        expect(offeringActivitiesFor(offering("s", "Service", { o34: ["advice"], o35: ["own"], o25: ["project"] }, true))).toEqual(["prepare", "quote"]);
+        expect(offeringActivitiesFor(offering("s", "Service", { o34: ["advice"], o35: ["own"], o25: ["project"] }, true))).toEqual(["prepare", "deliver", "quote"]);
         expect(offeringActivitiesFor(offering("s", "Service", { o34: ["task"], o35: ["other"], o25: ["retainer"] }))).toEqual(["suppliers", "quote"]);
         // (Any Type sold to a business Segment is quoted.)
         expect(offeringActivitiesFor(offering("d", "Digital product", { o31: ["files"] }, true))).toEqual(["design", "quote"]);
@@ -84,8 +84,10 @@ describe("the cards each Offering's answers make", () => {
             description: "Give each session of 04:00 hours, set up before it, clear away after, and restock the materials." });
         const course = withOfferingActivities(empty(), [{ ...classes, answers: { ...classes.answers, o25: ["course"] } }], dates).offering.activities.find(activity => activity.offeringActivity === "deliver:o2")!;
         expect(course).toMatchObject({ name: "Deliver the course: Needle Weaving Workshops", description: "Give each course, set up before it, clear away after, and restock the materials." });
-        // (A project is not given in sessions.)
-        expect(offeringActivitiesFor({ ...classes, answers: { ...classes.answers, o25: ["project"] } })).toEqual(["prepare", "quote"]);
+        // (A project is not given in sessions: its card delivers the work each client bought (Questions 19 s4.33).)
+        expect(offeringActivitiesFor({ ...classes, answers: { ...classes.answers, o25: ["project"] } })).toEqual(["prepare", "deliver", "quote"]);
+        const project = withOfferingActivities(empty(), [{ ...classes, answers: { ...classes.answers, o25: ["project"] } }], dates).offering.activities.find(activity => activity.offeringActivity === "deliver:o2")!;
+        expect(project).toMatchObject({ name: "Deliver the service: Needle Weaving Workshops", description: "Do the work each client has bought, from the first day to the hand-over." });
     });
 
     it("an untouched Prepare made weekly before becomes one-off", () => {

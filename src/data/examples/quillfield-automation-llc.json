@@ -4058,6 +4058,54 @@
                   "offeringActivity": "prepare:offering-a4k9r2td"
                 },
                 {
+                  "id": "activity-qf-deliver-audit",
+                  "category": "production",
+                  "name": "Deliver the service: AI Workflow Audit",
+                  "description": "Do the work each client has bought, from the first day to the hand-over.",
+                  "performerIds": [
+                    "founder-q7m2x4ke"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-a4k9r2td"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "opening",
+                  "startDate": "2027-02-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "deliver:offering-a4k9r2td",
+                  "hours": {
+                    "founder-q7m2x4ke": "5.25"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "slots": [
+                        {
+                          "id": "slot-qf-deliver-audit-mon",
+                          "hours": "4.25",
+                          "times": "1",
+                          "start": "09:15",
+                          "day": "mon"
+                        },
+                        {
+                          "id": "slot-qf-deliver-audit-fri",
+                          "hours": "1",
+                          "times": "1",
+                          "start": "14:00",
+                          "day": "fri"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "id": "activity-b1h6q3zr",
                   "category": "production",
                   "name": "Prepare the service: Automation Build",
@@ -4085,6 +4133,56 @@
                     "partner-d8f3v6ls": "15"
                   },
                   "offeringActivity": "prepare:offering-b7w3m5qx"
+                },
+                {
+                  "id": "activity-qf-deliver-build",
+                  "category": "production",
+                  "name": "Deliver the service: Automation Build",
+                  "description": "Do the work each client has bought, from the first day to the hand-over.",
+                  "performerIds": [
+                    "founder-q7m2x4ke",
+                    "partner-d8f3v6ls"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-b7w3m5qx"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "opening",
+                  "startDate": "2027-02-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "deliver:offering-b7w3m5qx",
+                  "hours": {
+                    "founder-q7m2x4ke": "5.5",
+                    "partner-d8f3v6ls": "2.75"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "slots": [
+                        {
+                          "id": "slot-qf-deliver-build-tue",
+                          "hours": "4.25",
+                          "times": "1",
+                          "start": "09:15",
+                          "day": "tue"
+                        },
+                        {
+                          "id": "slot-qf-deliver-build-thu",
+                          "hours": "1.25",
+                          "times": "1",
+                          "start": "14:00",
+                          "day": "thu"
+                        }
+                      ]
+                    }
+                  }
                 },
                 {
                   "id": "activity-c5m9r7wj",
@@ -4119,6 +4217,54 @@
                     "partner-d8f3v6ls": "15"
                   },
                   "offeringActivity": "prepare:offering-c2p8j6nv"
+                },
+                {
+                  "id": "activity-qf-deliver-care",
+                  "category": "production",
+                  "name": "Deliver the service: Automation Care Retainer",
+                  "description": "Do the work each client has bought, from the first day to the hand-over.",
+                  "performerIds": [
+                    "founder-q7m2x4ke"
+                  ],
+                  "responsibleId": "founder-q7m2x4ke",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-c2p8j6nv"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "opening",
+                  "startDate": "2027-02-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "deliver:offering-c2p8j6nv",
+                  "hours": {
+                    "founder-q7m2x4ke": "7"
+                  },
+                  "placements": {
+                    "founder-q7m2x4ke": {
+                      "slots": [
+                        {
+                          "id": "slot-qf-deliver-care-wed",
+                          "hours": "4.25",
+                          "times": "1",
+                          "start": "09:15",
+                          "day": "wed"
+                        },
+                        {
+                          "id": "slot-qf-deliver-care-thu",
+                          "hours": "2.75",
+                          "times": "1",
+                          "start": "09:15",
+                          "day": "thu"
+                        }
+                      ]
+                    }
+                  }
                 },
                 {
                   "id": "activity-l8i3n6kd",
@@ -4626,7 +4772,7 @@
                 "holdUpsOther": [
                   "Needs two workshop sessions with the client team. Booked around their calendar."
                 ],
-                "effort": "",
+                "effort": "15",
                 "deliverers": [],
                 "mode": "unit",
                 "period": ""
@@ -4651,7 +4797,7 @@
                 "holdUpsOther": [
                   "The external developer takes the custom-code part (about 20 hours). Jordan designs, configures and hands over (about 40 hours)."
                 ],
-                "effort": "",
+                "effort": "60",
                 "deliverers": [],
                 "mode": "unit",
                 "period": ""
@@ -4675,7 +4821,7 @@
                 "holdUpsOther": [
                   "Monitoring and fixes each month per client. Response within one working day."
                 ],
-                "effort": "",
+                "effort": "6",
                 "deliverers": [],
                 "mode": "monthly",
                 "period": ""
@@ -4873,10 +5019,13 @@
             ],
             "offeringActivitiesMade": [
               "prepare:offering-a4k9r2td",
+              "deliver:offering-a4k9r2td",
               "quote:offering-a4k9r2td",
               "prepare:offering-b7w3m5qx",
+              "deliver:offering-b7w3m5qx",
               "quote:offering-b7w3m5qx",
               "prepare:offering-c2p8j6nv",
+              "deliver:offering-c2p8j6nv",
               "quote:offering-c2p8j6nv"
             ]
           }

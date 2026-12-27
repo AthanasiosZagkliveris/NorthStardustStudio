@@ -4,7 +4,7 @@ import { type CostLine } from "./costs.ts";
 import { offeringCosts } from "./offeringCosts.ts";
 import { type StreamAnalysis } from "./breakEven.ts";
 import { deliveryShare } from "./revenue.ts";
-import { activityHoursByOffering, steadyActivityHours } from "../capability/activityHours.ts";
+import { activityHoursByOffering, plannedOfferings, steadyActivityHours } from "../capability/activityHours.ts";
 import { deliveryAllocation, type DeliveryValue, staffWithHours } from "../DemandCapacity.ts";
 
 /* ==========================================================
@@ -153,9 +153,13 @@ export function offeringEconomicsOf(
     // (THE FOUNDERS' HOURS ARE THE HOURS THEIR WORK TAKES (owner's pick 2026-12-16 14:10 UTC+2, "From their Activities and sales"; Questions 19 s4.19): the
     // delivery the expected sales need of them -- their own and the unnamed -- and their ongoing activities' hours, at the plan's normal level; nothing typed.
     // A Staff card's hours stay what they are paid for (no Weeks Off, s4.21), so a staff hour no sale uses stays free.)
+    // (THE HOURS PLANNED (owner, 2026-12-27 20:13 UTC+2, his go on the doc "Capacity & Delivery: what the hours should say"; Questions 19 s4.33): the cost of an
+    // hour is shared over the hours the founders plan, their cards that plan an Offering's delivery included; the delivery the sales need counts only for the
+    // Offerings no card plans, so no hour is counted twice.)
     const founderIds = new Set(capability.founders.map(founder => founder.id));
+    const planned = capability.offering?.activities ? plannedOfferings({ offering: { activities: capability.offering.activities } }) : new Map<string, Set<string>>();
     const founderDelivery = outlook.streams.reduce((sum, entry) => sum + entry.volume * Object.entries(deliveryAllocation(capability.delivery[entry.stream.offeringId]))
-        .filter(([personId]) => personId === "" || founderIds.has(personId))
+        .filter(([personId]) => (personId === "" || founderIds.has(personId)) && !(planned.has(entry.stream.offeringId) && (personId === "" || planned.get(entry.stream.offeringId)!.has(personId))))
         .reduce((total, [, hours]) => total + hours, 0), 0);
     const steady = capability.activities && capability.offering?.activities
         ? steadyActivityHours({ activities: capability.activities, offering: { activities: capability.offering.activities }, openingHours: capability.openingHours })

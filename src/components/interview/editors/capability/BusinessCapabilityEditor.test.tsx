@@ -204,8 +204,8 @@ describe("BusinessCapabilityEditor legacy numbers", () => {
         openTile("Capacity & Delivery");
         openCard("Offering One");
 
-        const line = document.body.querySelector(".delivery-total")?.textContent ?? "";
-        expect(line).toContain("Total: 02:30 hours per unit");
+        // (One total a unit (Questions 19 s4.33): a card saved by person shows their sum.)
+        expect((screen.getByLabelText("Offering One working hours per unit") as HTMLInputElement).value).toBe("02:30");
 
     });
 
@@ -433,8 +433,8 @@ describe("BusinessCapabilityEditor starts from Page 1 (phase 5f, 2026-11-09)", (
         openTile("Capacity & Delivery");
         openCard("Care");
         expect(screen.getByRole("textbox", { name: "Care delivered per unit or every month: Every month" }).getAttribute("aria-readonly")).toBe("true");
-        fireEvent.change(screen.getByLabelText(/^Ann hours per client a month of Care/), { target: { value: "6" } });
-        expect(asBusinessCapabilityValue(saved).delivery["offering-2"]).toMatchObject({ mode: "monthly", hours: { f1: "6" } });
+        fireEvent.change(screen.getByLabelText("Care working hours per client a month"), { target: { value: "6" } });
+        expect(asBusinessCapabilityValue(saved).delivery["offering-2"]).toMatchObject({ mode: "monthly", effort: "6" });
     });
 
     it("keeps the page's own Delivery over the starts", () => {

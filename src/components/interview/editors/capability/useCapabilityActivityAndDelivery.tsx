@@ -17,10 +17,10 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { activityHoursByOffering, activityHoursPeriod, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { activityHoursByOffering, activityHoursPeriod, monthByWork, plannedOfferings, plannedShares, plansDelivery, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText, productionRate, rateTimeWords, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
-import { moneyFormatter, planStartDayOf, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { asFinancialFoundationValue, moneyFormatter, planStartDayOf, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { asLegalEntityValue, isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { chargedFeeFor } from "../../../../framework/engine/financial/CalculatedLines.ts";
 import { createGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
@@ -31,6 +31,8 @@ import CardBody from "../../cards/CardBody.tsx";
 import { CrumbNote, DialogHeading, TileAdd } from "../../tiles/SectionTiles.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import SumSteps from "../../cards/SumSteps.tsx";
+import FoldHead from "../../../controls/FoldHead.tsx";
+import { mostSales, timeContext, timeThereIs } from "../../../../framework/engine/capability/timeThereIs.ts";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
@@ -1140,6 +1142,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     const personName = (personId: string) => founderChoices.find(choice => choice.id === personId)?.label
         ?? (staffOf("offering").find(card => card.id === personId)?.name.trim() || "Staff");
 
+    /** The most an Offering can sell a month in the time there is (timeThereIs.ts), the others at their expected sales; null where it cannot be told. */
+    function mostSalesOf(offeringId: string): number | null {
+        const { context, from } = timeContext(capability, asLegalEntityValue(legalEntity).organisation, asFinancialFoundationValue(financialFoundation).planStart, teamStaff.length > 0);
+        const expected = Object.fromEntries(offeringChoices.map(choice => [choice.id, expectedFor(choice.id)?.volume ?? 0]));
+        return mostSales(capability, offeringId, expected, people => timeThereIs(people, context, from));
+    }
     function deliveryPace(
         offeringId: string,
         rows: { id: string; label: string; external: boolean; staff: boolean }[],
@@ -1167,9 +1175,11 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         // Hours a month for one unit or client, as the capacity counts them (deliveryAllocation: a session's hours shared, a batch's set-up spread).
         const allocation = deliveryAllocation(delivery ? { ...delivery, hours } : undefined);
         const founders = perPerson.filter(row => !row.external).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
-        // (Staff are the business's own people, not outside help: their hours stand on a line of their own (the staff proposal; owner, 2026-12-15 13:10 UTC+2).)
-        const staffHours = perPerson.filter(row => row.staff).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
-        const external = perPerson.filter(row => row.external && !row.staff).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
+        const external = perPerson.filter(row => row.external).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
+        const needed = expected ? (founders + external) * expected.volume : 0;
+        // (THE MOST THE TIME THERE IS ALLOWS (Questions 19 s4.33): information beside the expected sales, never a cut to them.)
+        const most = expected ? mostSalesOf(offeringId) : null;
+        const planned = Object.values(plannedShares(capability, offeringId)).reduce((sum, value) => sum + value, 0);
         // (Units running at once, Little's Law: what starts a month x the weeks each takes; a session serves several customers.)
         const running = expected ? Math.max(0.1, Math.round(expected.volume / perSession * weeks / WEEKS_PER_MONTH * 10) / 10) : 0;
         // (What its Production activity cards make a month: their Units limit the sales (Questions 19 s4.24).)
@@ -1248,16 +1258,31 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     </InfoText>
                                 </span>
                             </p>
+                            {/* (NEEDED AND PLANNED, COMPARED, NEVER ADDED (owner, 2026-12-27 20:13 UTC+2, his go on the doc "Capacity & Delivery: what the hours
+                                should say"; Questions 19 s4.33): the hours the expected sales need, from the total above, and the hours the cards that plan it put in
+                                the month.) */}
                             <ul className="financial-list">
                                 {[
-                                    founders > 0 ? "Founders " + inFounderUnit(founders * expected.volume) : "No founders' time",
-                                    ...(staffHours > 0 ? ["Staff " + hoursText(staffHours * expected.volume) + " a month"] : []),
-                                    ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
-                                    // (The sessions the expected customers fill at the average of the Min and the Max.)
-                                    ...(!recurring && perSession > 1 ? ["About " + formatHours(expected.volume / perSession) + " sessions a month, " + formatHours(perSession) + " in each"] : []),
-                                    ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : [])
+                                    needed > 0 ? "The sales need " + hoursText(Math.round(needed * 100) / 100) + " a month" : "No working hours given",
+                                    ...(planned > 0 ? ["Its cards plan " + hoursText(Math.round(planned * 100) / 100) + " a month"] : []),
+                                    // (The sessions the places sold fill, at the least a session runs with.)
+                                    ...(!recurring && perSession > 1 ? ["About " + formatHours(Math.ceil(expected.volume / perSession)) + " sessions a month, " + formatHours(perSession) + " in each"] : []),
+                                    ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
+                                    ...(most !== null ? ["The time there is allows " + formatHours(most) + (recurring ? " clients" : " a month")] : [])
                                 ].map(line => <li key={line}>{line}</li>)}
                             </ul>
+                            {most !== null && expected.volume > most + 0.005 && (
+                                <p className="delivery-muted" role="note">
+                                    {"The expected sales pass the " + formatHours(most) + " the time there is allows. The plan keeps your figure: add someone's hours, or plan fewer sales."}
+                                </p>
+                            )}
+                            {planned > 0 && needed > 0 && Math.abs(planned - needed) >= 1 && (
+                                <p className="delivery-muted" role="note">
+                                    {planned < needed
+                                        ? "Its cards plan " + hoursText(Math.round((needed - planned) * 100) / 100) + " fewer than the sales need. Add hours to its cards, or plan fewer sales."
+                                        : "Its cards plan " + hoursText(Math.round((planned - needed) * 100) / 100) + " more than the sales need: room for more sales, or for stock."}
+                                </p>
+                            )}
                         </>
                     )
                     : (
@@ -1353,45 +1378,22 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             ...linkedTeam.map(choice => ({ ...choice, external: true, staff: staffIds.has(choice.id) })).filter(row => !doneByOther || !row.staff)
         ].map((row, at) => ({ row, at })).sort((a, b) => rank(a.row.id) - rank(b.row.id) || a.at - b.at).map(entry => entry.row);
 
-        /* SAVED BEFORE EFFORT WAS SPLIT: one total and who delivered
-           it. Shown on its first deliverer until the hours are split,
-           and written by person the first time a row changes. */
-        const legacy = Object.keys(delivery.hours).length === 0 &&
-            delivery.effort.trim() !== "";
-
-        const legacyAllocation = legacy ? deliveryAllocation(delivery) : {};
-
-        const shownHours: Record<string, string> = legacy
-            ? Object.fromEntries(
-                Object.entries(legacyAllocation)
-                    .filter(([personId]) => rows.some(row => row.id === personId))
-                    .map(([personId, hours]) => [personId, String(hours)])
-            )
-            : delivery.hours;
-
-        /* The old total, when nobody shown here delivered it. */
-        const legacyHidden = legacy && Object.keys(shownHours).length === 0
-            ? Object.values(legacyAllocation).reduce((sum, hours) => sum + hours, 0)
-            : 0;
-
-        const setHours = (personId: string, text: string) => {
-            const hours = { ...shownHours };
-            if (text.trim() === "") {
-                delete hours[personId];
-            } else {
-                hours[personId] = text;
-            }
-            changeDelivery(offering.id, { hours });
-        };
-
-        const sumOf = (external: boolean) => rows
-            .filter(row => row.external === external)
-            .reduce((sum, row) => sum + (readHours(shownHours[row.id]) ?? 0), 0);
-
-        const foundersTotal = sumOf(false);
-        const externalTotal = sumOf(true);
-        const staffTotal = rows.filter(row => row.staff).reduce((sum, row) => sum + (readHours(shownHours[row.id]) ?? 0), 0);
-        const total = foundersTotal + externalTotal;
+        /* ONE TOTAL (owner, 2026-12-27 17:15 UTC+2: "I prefer the total time instead of each person"; his go 20:13 UTC+2; Questions 19 s4.33): the hours one
+           unit, session or client needs, whoever does them. The people come from the Team of the cards that plan it (plansDelivery); a card saved by person
+           shows their sum until the total is typed. */
+        const savedTotal = Object.values(delivery.hours).reduce((sum, text) => sum + (readHours(text) ?? 0), 0);
+        const totalText = delivery.effort.trim() !== "" ? delivery.effort : savedTotal > 0 ? String(Math.round(savedTotal * 100) / 100) : "";
+        const total = readHours(totalText) ?? 0;
+        const planningCards = capability.offering.activities.filter(activity => plansDelivery(activity) && activity.offeringIds.includes(offering.id));
+        const shareOf = Object.entries(delivery.hours).map(([personId, text]) => ({ personId, hours: readHours(text) ?? 0 })).filter(entry => entry.hours > 0);
+        const nameOfPerson = (personId: string) => rows.find(row => row.id === personId)?.label ?? (personId === "" ? "The founders" : "Unnamed card");
+        // (The results read each person's share; the founders' together ("") shared equally among them.)
+        const founderRows = rows.filter(row => !row.external);
+        const shownHours: Record<string, string> = Object.fromEntries(Object.entries(delivery.hours).flatMap(([personId, text]) => personId === "" && founderRows.length > 0
+            ? founderRows.map(row => [row.id, String((readHours(text) ?? 0) / founderRows.length)])
+            : [[personId, text]]));
+        // (Another business does the work: the total is its partners' and suppliers' linked here, shared equally.)
+        const setTotal = (text: string) => changeDelivery(offering.id, { effort: text, ...(doneByOther ? { deliverers: rows.map(row => row.id) } : {}) });
 
         /* THE FOUNDER CHOOSES how it is delivered: once per unit, over
            some weeks; or every month, for each active client (a
@@ -1470,79 +1472,46 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         ]},
                         { key: "who", title: "Who Does It & How Long", bands: [
                             <Fragment key="hours">
-                <CardBody parts={[{ field: recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + "), by person" : sessions ? "Working Hours per Session, by person" : "Working Hours per Unit, by person", info: DELIVERY_HELP.effort, by: "business", control: <>
+                <CardBody parts={[{ field: recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + ")" : sessions ? "Working Hours per Session" : "Working Hours per Unit", info: DELIVERY_HELP.effort, side: true, by: "business", control: <>
                     {rows.length === 0
                         ? (
-                            doneByOther ? (
-                                <BusinessEmpty>
-                                    Another business does the work: link its card under Partners &amp; Suppliers to this Offering, with its price, then add its hours here.
-                                </BusinessEmpty>
-                            ) : (
                             <BusinessEmpty>
-                                Nobody yet. Add founders under 1. Identity System → Definition &amp; Purpose → Founders &amp; Ownership,
-                                or a partner or supplier under Partners &amp; Suppliers.
+                                {doneByOther
+                                    ? "Another business does the work: link its card under Partners & Suppliers to this Offering, with its price, then add its hours here."
+                                    : "Nobody yet. Add founders under 1. Identity System → Definition & Purpose → Founders & Ownership, or a partner or supplier under Partners & Suppliers."}
                             </BusinessEmpty>
-                            )
                         )
                         : (
-                            <div className="delivery-effort">
-
-                            <div className="delivery-people">
-
-                                {rows.map(row => (
-                                    <div className="delivery-person" key={row.id}>
-                                        {/* (Whether a person is a founder or external is said to assistive technology and in the tooltip, not drawn.) */}
-                                        <span className="delivery-person-name" title={row.label + (row.staff ? " (staff)" : row.external ? " (external)" : " (founder)")}>
-                                            {row.label}
-                                        </span>
-                                        <HoursCell
-                                            maxHours={HOURS_LIMITS.month}
-                                            className="delivery-number delivery-person-hours"
-                                            aria-label={row.label + " hours" + perUnit + " of " + offering.label + (row.staff ? " (staff)" : row.external ? " (external)" : " (founder)")}
-                                            disabled={disabled}
-                                            value={shownHours[row.id] ?? ""}
-                                            onChange={(next) => setHours(row.id, next)}
-                                        />
-                                    </div>
-                                ))}
-
-                            </div>
-
-                    {legacy && (
-                        <p className="delivery-muted">
-                            {"Previously one total" +
-                                (legacyHidden > 0 ? " of " + hoursText(legacyHidden) : "") +
-                                ": split it by person."}
-                        </p>
-                    )}
-
-                    {total > 0 && (
-                        // (A block, not a paragraph: it holds a list, and a list in a paragraph is invalid HTML that React warns of, the console walk's finding of 2026-12-17.)
-                        <div className="delivery-total">
-                            <span>
-                                {/* (The total, then what it holds as a list, one figure a line; hours a word (Design 2 s16, "Reading for everyone", items 3 and 4): it
-                                    ran on one line joined by "·", "3 h per unit · founders 2.5 h · external 0.5 h".) */}
-                                <InfoText text={"Total: " + hoursText(total) + perUnit}>
-                                    <InfoNote label={offering.label + " unit"} points={DELIVERY_HELP.unit} fullList />
-                                </InfoText>
-                            </span>
-                            {(externalTotal > 0 || weekly || perSession > 1 || setup > 0) && (
-                                <ul className="delivery-capacity-breakdown">
-                                    {externalTotal > 0 && <li>{"Founders: " + hoursText(foundersTotal)}</li>}
-                                    {staffTotal > 0 && <li>{"Staff: " + hoursText(staffTotal)}</li>}
-                                    {externalTotal - staffTotal > 0 && <li>{"External: " + hoursText(externalTotal - staffTotal)}</li>}
-                                    {weekly && <li>{"About " + hoursText(total * WEEKS_PER_MONTH) + " a month"}</li>}
-                                    {perSession > 1 && <li>{"About " + hoursText(Math.round(total / perSession * 100) / 100) + " a participant"}</li>}
-                                    {setup > 0 && <li>{"Set-up adds " + hoursText(Math.round(setup * 100) / 100) + " a unit"}</li>}
-                                </ul>
-                            )}
-                        </div>
-                    )}
-
-
-                            </div>
+                            <HoursCell
+                                maxHours={HOURS_LIMITS.month}
+                                className="delivery-number"
+                                aria-label={offering.label + " working hours" + perUnit}
+                                disabled={disabled}
+                                value={totalText}
+                                onChange={setTotal}
+                            />
                         )}
                 </> }]} />
+                {rows.length > 0 && total > 0 && (
+                    // (A block, not a paragraph: it holds a list, and a list in a paragraph is invalid HTML that React warns of, the console walk's finding of 2026-12-17.)
+                    <div className="delivery-total">
+                        <span>
+                            {/* (Who does it, from the cards that plan it: their Team's hours share the total. One line; the hours are the total's, never typed per person.) */}
+                            <InfoText text={planningCards.length > 0
+                                ? "Done by " + shareOf.map(entry => nameOfPerson(entry.personId)).join(" and ") + ", as their Team hours on " + planningCards.map(card => card.name.trim() || "an unnamed card").join(" and ") + "."
+                                : shareOf.length > 0 ? "Done by " + shareOf.map(entry => nameOfPerson(entry.personId)).join(" and ") + "." : "Done by the founders together."}>
+                                <InfoNote label={offering.label + " unit"} points={DELIVERY_HELP.unit} fullList />
+                            </InfoText>
+                        </span>
+                        {(weekly || perSession > 1 || setup > 0) && (
+                            <ul className="delivery-capacity-breakdown">
+                                {weekly && <li>{"About " + hoursText(total * WEEKS_PER_MONTH) + " a month"}</li>}
+                                {perSession > 1 && <li>{"About " + hoursText(Math.round(total / perSession * 100) / 100) + " a participant, at " + formatHours(perSession) + " a session"}</li>}
+                                {setup > 0 && <li>{"Set-up adds " + hoursText(Math.round(setup * 100) / 100) + " a unit"}</li>}
+                            </ul>
+                        )}
+                    </div>
+                )}
 </Fragment>,
                             !recurring && (
                     <CardBody parts={[{ field: "Calendar Time (weeks)", info: DELIVERY_HELP.duration, side: true, by: "business", control: <>
@@ -1712,11 +1681,13 @@ batches && (
     }
     /** One founder's month: what each Offering takes at the expected sales. */
     function founderBudget(founderId: string) {
+        // (An Offering whose card plans this founder's hours is in their activities already: never again from its sales (Questions 19 s4.33).)
+        const planned = plannedOfferings(capability);
         const items = offeringChoices.flatMap(choice => {
             const delivery = capability.delivery[choice.id];
             const perUnit = deliveryAllocation(delivery)[founderId];
             const expected = expectedFor(choice.id);
-            if (!perUnit || !expected) {
+            if (!perUnit || !expected || planned.get(choice.id)?.has(founderId)) {
                 return [];
             }
             const monthly = delivery?.mode === "monthly";
@@ -1777,6 +1748,52 @@ batches && (
         const unit = recurring ? (delivery.period === "week" ? " a client a week" : " a client a month") : offeringStartsById(businessFoundationSegments(foundation), offeringId).sessions ? " a session" : " a unit";
         return [recurring ? "Every month" : "Per unit", ...(total > 0 ? [hoursText(total) + unit] : [])];
     }
+    /**
+     * THE HOURS THE WORK TAKES, ALL TOGETHER (owner, 2026-12-27 14:45 UTC+2: "For the capacity and delivery I am more interested about the total hrs that are
+     * required than individual"; 16:55 UTC+2: "Which sales? Why do you mix them?"; his go 20:13 UTC+2; Questions 19 s4.33): the founders' and the staff's
+     * month at the expected sales, each Offering on its own -- the hours its cards plan, or its sales need where no card plans them, and its own other work, its
+     * "i" saying the expected sales and the hours they need --, then the work for several Offerings, then the business itself, the total last.
+     */
+    function totalHoursSum(): ReactNode {
+        const needed = Object.fromEntries(offeringChoices.map(choice => {
+            const expected = expectedFor(choice.id);
+            return [choice.id, Object.fromEntries(Object.entries(deliveryAllocation(capability.delivery[choice.id])).map(([personId, perUnit]) => [personId, perUnit * (expected?.volume ?? 0)]))];
+        }));
+        const month = monthByWork(capability, teamIds, needed);
+        const offerings = offeringChoices.map(choice => {
+            const entry = month.offerings[choice.id] ?? { needed: 0, planned: 0, own: 0 };
+            const expected = expectedFor(choice.id);
+            const hours = entry.planned + entry.own;
+            return {
+                words: choice.label, value: inFounderUnit(hours), hours,
+                info: [
+                    ...(expected ? ["Expected: " + formatHours(expected.volume) + (capability.delivery[choice.id]?.mode === "monthly" ? " clients." : " a month.")] : []),
+                    ...(entry.needed > 0.005 ? ["The sales need " + inFounderUnit(entry.needed) + "."] : []),
+                    ...(entry.planned > 0.005 ? ["Its cards plan " + inFounderUnit(entry.planned) + "."] : []),
+                    ...(entry.own > 0.005 ? ["Its other activities take " + inFounderUnit(entry.own) + "."] : [])
+                ]
+            };
+        }).filter(entry => entry.hours > 0.005);
+        const parts = [
+            ...offerings,
+            ...(month.shared > 0.005 ? [{ words: "Work for several Offerings", value: inFounderUnit(month.shared), hours: month.shared }] : []),
+            ...(month.business > 0.005 ? [{ words: "The business itself", value: inFounderUnit(month.business), hours: month.business }] : [])
+        ];
+        if (parts.length === 0) {
+            return null;
+        }
+        const total = parts.reduce((sum, part) => sum + part.hours, 0);
+        return (
+            <div className="delivery-budget">
+                <SumSteps
+                    caption="Hours the work takes, a month at the expected sales"
+                    start={parts[0]}
+                    steps={parts.slice(1)}
+                    result={{ words: "Hours a month", value: inFounderUnit(total) }}
+                />
+            </div>
+        );
+    }
     function deliverySection() {
 
         // (THE DIALOG IN THE ORDER A FOUNDER THINKS IN (owner, 2026-11-18 10:38): what is delivered -- a tile for each Offering, its card floating from it --, then
@@ -1804,6 +1821,14 @@ batches && (
                 {/* (EACH PART ITS OWN BAND (owner, 2026-12-02, his phone's Capacity & Delivery: one untinted block under CAPACITY; layout rules, section 8, "One band
                     pattern": tints alternate field by field): the capacity and its breakdown, each founder's month, each person's hours, the busy times. */}
                 <DialogSectionBand title="Capacity" fields>
+                    {totalHoursSum()}
+                    <FoldHead
+                        open={collapsed.has("capacity-people")}
+                        label="Each person's month"
+                        name="Each person's month"
+                        onToggle={() => setCollapsed(current => toggledIn(current, "capacity-people"))}
+                    />
+                    {collapsed.has("capacity-people") && (<>
                     {/* EACH FOUNDER'S MONTH AT THE EXPECTED SALES, as a sum in words (Interface 9 s5; Design 2 s16): their ongoing activities and what each Offering
                         uses, adding up to their month. No limit and no bar: a founder works the hours their work takes (owner's pick 2026-12-16 14:10 UTC+2,
                         "From their Activities and sales"; Questions 19 s4.19). */}
@@ -1867,6 +1892,8 @@ batches && (
                             </div>
                         );
                     })}
+
+                    </>)}
 
                     {/* BUSY TIMES (Questions 19, 4.4): customers who buy in the evenings or at weekends, of an Offering delivered live. */}
                     {busyLine()}
