@@ -825,7 +825,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
 - **the opened card's columns: everything under the head starts and ends at the name cell** (1)
   - lays a Resource / Activity / Partner / Provider card out on three columns (the marker, the content, the x) with the head on a subgrid
 
-#### BusinessCapabilityEditor.test.tsx (20)
+#### BusinessCapabilityEditor.test.tsx (19)
 
 - **BusinessCapabilityEditor lists of cards as boxes** (7)
   - adds a Resource with the add box, which opens it at once; the earlier ones stay closed boxes
