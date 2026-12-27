@@ -58,7 +58,7 @@ describe("the Global Settings screen", () => {
     it("shows the starting values and lists the figures of the cost model", () => {
         open();
         for (const name of [
-            "Employer on-cost coefficient", "Capitalisation limit",
+            "Capitalisation limit",
             "Royalty on sales", "Affiliate network or influencer commission", "Sales agent or B2B broker commission", "Target operating reserve"
         ]) {
             expect(screen.getByLabelText(name)).toBeTruthy();
@@ -74,9 +74,9 @@ describe("the Global Settings screen", () => {
 
     it("saves a figure at once, kept to what a number box takes", () => {
         open();
-        fireEvent.change(screen.getByLabelText("Employer on-cost coefficient"), { target: { value: "25" } });
+        // (No employer on-cost coefficient: Questions 19 s4.28.)
+        expect(screen.queryByLabelText("Employer on-cost coefficient")).toBeNull();
         fireEvent.change(screen.getByLabelText("Capitalisation limit"), { target: { value: "5x00" } });
-        expect(saved().onCostRate).toBe("25");
         expect(saved().capitalisationLimit).toBe("");
         fireEvent.change(screen.getByLabelText("Capitalisation limit"), { target: { value: "500" } });
         expect(saved().capitalisationLimit).toBe("500");

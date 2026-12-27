@@ -1,3 +1,4 @@
+import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
 import { segmentIsBusiness } from "../../../framework/engine/SegmentContext.ts";
 import { figureNote, figureOn, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
@@ -157,7 +158,7 @@ export default function FinancialSustainabilityEditor({
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings
-        ? calculatedLines({ foundation: financial, revenuePage: effective, lines, capability: countedCapability(capability), settings: globalSettings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagement), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical }, incomeTaxRate(financial))
+        ? calculatedLines({ foundation: financial, revenuePage: effective, lines, capability: countedCapability(capability), settings: globalSettings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagement), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical }, incomeTaxRate(financial))
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)

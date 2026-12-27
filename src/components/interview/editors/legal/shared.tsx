@@ -502,6 +502,8 @@ export interface LegalEntityEditorProps {
 
     /** Whether anyone on the payroll is paid (a founder's salary, a member of staff: Infrastructure & Capability), for the PAYE registration the app makes (Questions 10). */
     paysAnyone?: boolean;
+    /** Whether a member of staff is paid (employer registration, Questions 19 s4.28). */
+    paysStaff?: boolean;
 
     /** The Opening Date of the Global Settings: the company cannot be formed after it. */
     openingDate?: string;

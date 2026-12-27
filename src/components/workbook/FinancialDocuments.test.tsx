@@ -41,7 +41,7 @@ describe("the Workbook's Financial Documents", () => {
         expect(tab("Financial Forecast").getAttribute("aria-selected")).toBe("true");
         const captions = [...documents().querySelectorAll(".business-forecast-caption")].map(node => node.textContent);
         // Its tables, the Profit & Loss's two charts and the Cash-Flow Forecast's two under it, each once.
-        expect(captions).toEqual(["Profit & Loss Forecast", "Break-even", "Profit or Loss by Month", "Profit Kept in the Business", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Funding Timeline", "Revenue-Adjusted Financial Position"]);
+        expect(captions).toEqual(["Profit & Loss Forecast", "Break-even", "Profit or Loss by Month", "Profit Kept in the Business", "Owners' Own Contributions", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Funding Timeline", "Revenue-Adjusted Financial Position"]);
 
         act(() => { fireEvent.click(tab("Funding Request")); });
         expect(tab("Funding Request").getAttribute("aria-selected")).toBe("true");

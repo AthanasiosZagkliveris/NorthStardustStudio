@@ -1,3 +1,5 @@
+import { staffContract } from "./taskbookCosts.ts";
+import { employerCosts, type EmployerLine, type PayStream } from "./EmployerCosts.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import {
     type BusinessCapabilityValue,
@@ -69,8 +71,10 @@ interface CapitalisedAsset {
 export interface CalculatedResult {
     /** The plan month the business opens in (0-based; negative when it opens before the plan, null with no Opening Date). */
     openingIndex: number | null;
-    /** Employer on-costs on the gross salaries (OpEx). */
+    /** The employer's own costs on the pay, all of them each month (OpEx). */
     onCosts: CalculatedLine;
+    /** Each card's employer costs, one line a rule (Questions 19 s4.28). */
+    employerLines: EmployerLine[];
     /** Key-person or health insurance for each employee (OpEx). */
     employeeInsurance: CalculatedLine;
     /** Channel fees, royalties and partner commissions: Percentage costs, each a calculated COGS line. */
@@ -227,6 +231,12 @@ interface CalculationInput {
     drawings: boolean;
     /** The Legal Entity's country (ISO code): the Channel Fee Table's rows are read for it. */
     country?: string;
+    /** The state's or province's code ("QC"): a place's employer costs (EmployerCosts.ts). */
+    place?: string;
+    /** The Legal Entity's legal form, as it reads ("Private Limited by Shares"): Great Britain's Employment Allowance. */
+    legalForm?: string;
+    /** The organisation's main activity code (New Zealand's ACC work levy reads it). */
+    activity?: string;
     /** Customer Engagement: which subchannels hold an expense, and each Offering's Customer Sources through them (a channel's share of revenue). */
     engagement?: BusinessEngagementValue;
     /** Whether the Legal Entity is not registered for VAT or GST: a marketplace's fee then carries the tax it adds (feeTaxFactor). */
@@ -312,20 +322,36 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         line.id.includes(":taskbook-staff-");
     const salaries = zeros();
     const headcount = zeros();
+    // (Each card's pay as one stream, its extra hours and overtime with it, for the employer's own costs: EmployerCosts.ts.)
+    const streams = new Map<string, PayStream>();
     counted.filter(isPay).forEach(line => {
         const paid = costSchedule(line, start);
         // (A Staff card's overtime is more of its pay, never another person: holidays 9, Questions 19 s4.20.)
-        const people = line.id.endsWith(":overtime") || line.id.includes(":taskbook-staff-") ? 0 : line.id.startsWith("salary-") ? 1 : Math.max(1, line.quantity ?? 1);
+        const extra = line.id.endsWith(":overtime") || line.id.includes(":taskbook-staff-");
+        const people = extra ? 0 : line.id.startsWith("salary-") ? 1 : Math.max(1, line.quantity ?? 1);
         paid.forEach((amount, index) => {
             salaries[index] += amount;
             headcount[index] += amount > 0 ? people : 0;
         });
+        const cardId = line.id.startsWith("salary-") ? line.id : line.id.split(":")[0];
+        const stream = streams.get(cardId) ?? { id: cardId, name: "", people: 0, director: line.id.startsWith("salary-"), months: zeros() };
+        streams.set(cardId, {
+            ...stream,
+            name: extra ? stream.name : line.name,
+            people: Math.max(stream.people, people),
+            months: stream.months.map((amount, index) => amount + (paid[index] ?? 0))
+        });
     });
-    const coefficient = settingNumber(settings.onCostRate);
-    if (coefficient === null && salaries.some(amount => amount > 0)) {
-        notes.push("No employer on-cost coefficient is set in Settings: no on-costs are calculated.");
+    /* THE EMPLOYER'S OWN COSTS, BY COUNTRY (Questions 19 s4.28): each card's employer tax, a line of its own; on-costs are their total. */
+    // (Each Staff card's contract, read from the Taskbook: holiday pay follows it, Questions 19 s4.29. Public holidays only lower one week, so none are read.)
+    const planDay = start.year + "-" + String(start.month).padStart(2, "0") + "-01";
+    for (const [cardId, stream] of streams) {
+        if (!stream.director) {
+            streams.set(cardId, { ...stream, ...staffContract(capability, cardId, input.country ?? "", new Set(), planDay) });
+        }
     }
-    const onCosts: CalculatedLine = { id: "on-costs", label: "Employer on-costs", values: salaries.map(amount => round(amount * (coefficient ?? 0) / 100)) };
+    const employerLines = employerCosts([...streams.values()], { country: input.country ?? "", place: input.place ?? "", legalForm: input.legalForm ?? "", activity: input.activity ?? "", start });
+    const onCosts: CalculatedLine = { id: "on-costs", label: "Employer on-costs", values: salaries.map((_, index) => round(employerLines.reduce((sum, line) => sum + (line.values[index] ?? 0), 0))) };
 
     const keyPersonCards = counted.filter(line => line.costOption === "key-person-health");
     // (The card's own price for each person: no Settings figure repeats it, owner 2026-12-14, "optimise".)
@@ -646,6 +672,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     return {
         openingIndex,
         onCosts,
+        employerLines,
         employeeInsurance,
         percentageLines,
         assets,

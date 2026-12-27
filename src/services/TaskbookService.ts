@@ -1,3 +1,5 @@
+import { leaveNotes } from "../framework/engine/financial/parentalLeave.ts";
+import type { DateAwayKind } from "../framework/engine/capability/datesAway.ts";
 import { StorageService } from "./StorageService";
 import { AnswerType } from "../framework/enums/AnswerType.ts";
 import { asBusinessCapabilityValue, withLegalEntityFounders, type BusinessCapabilityValue } from "../framework/engine/answers/AnswerBusinessCapability.ts";
@@ -545,6 +547,8 @@ export interface TaskbookLeave {
     days: Record<string, number>;
     /** Staff: the days the law gives a year; null for a founder. */
     allowance: { days: number } | null;
+    /** Staff: what each kind of leave means for the pay in the business's country (parentalLeave.ts, Questions 19 s4.29); empty for a founder. */
+    notes: Partial<Record<DateAwayKind, ReturnType<typeof leaveNotes>>>;
 }
 
 /**
@@ -570,7 +574,8 @@ export function taskbookLeave(organizationId: string, today: string = todayIsoDa
         const days = Object.fromEntries(person.leave.map(row => [row.id, [...leaveDays([row])].filter(date => workingDay(date, context)).length]));
         return {
             id: person.id, name: person.name, leave: person.leave, days,
-            allowance: person.group !== "Founder" && weeks !== null && weeks > 0 ? { days: Math.round(weeks * openDays * 10) / 10 } : null
+            allowance: person.group !== "Founder" && weeks !== null && weeks > 0 ? { days: Math.round(weeks * openDays * 10) / 10 } : null,
+            notes: person.group === "Founder" ? {} : Object.fromEntries((["holiday", "parental", "training"] as const).map(kind => [kind, leaveNotes(found.organisation.country, kind)]))
         };
     });
 }

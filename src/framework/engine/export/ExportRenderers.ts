@@ -1,3 +1,4 @@
+import { employerPlaceOf } from "../financial/EmployerCosts.ts";
 import { countryCurrency } from "../legal/LegalEntityJurisdictions.ts";
 import { stressTest } from "../financial/stressTest.ts";
 import { currencyMark } from "../financial/Currencies.ts";
@@ -934,7 +935,7 @@ function exportCalculated(context: ExportContext, page: FinancialFoundationValue
     const capability = capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context);
     const calculated = calculatedLines({
         foundation: page, revenuePage, lines, capability, settings, openingDate: settings.openingDate,
-        drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation),
+        drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation),
         engagement: asBusinessEngagementValue(context.responseOf?.(AnswerType.BusinessEngagement)),
         physicalOfferings: openingStockInputOf(context.responseOf?.(AnswerType.BusinessFoundation), settings.openingDate)?.physical
     }, incomeTaxRate(page));

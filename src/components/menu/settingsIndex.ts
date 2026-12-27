@@ -24,7 +24,6 @@ export const SETTINGS_INDEX: readonly SettingEntry[] = [
     ...whole("Business stages", ["Business stages", "Planning", "Launching", "Managing", "Growing"]),
     ...whole("Channel Fee Table", ["Channel Fee Table"]),
     ...rows("Royalties & commissions", ["Royalty on sales", "Affiliate network or influencer commission", "Sales agent or B2B broker commission"]),
-    ...rows("Pay & tax", ["Employer on-cost coefficient"]),
     ...whole("Assets", ["Capitalisation limit", "Useful life", "Intangible assets"]),
     ...rows("Reserve", ["Startup Contingency Fund", "Operational Contingency Fund", "Target operating reserve"])
 ];

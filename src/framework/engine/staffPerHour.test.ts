@@ -43,3 +43,27 @@ describe("a Staff card paid per hour", () => {
     });
 
 });
+
+describe("a Staff card paid by the week or the year (Questions 19 s4.27)", () => {
+
+    it("costs a week's pay x 52 / 12 each month", () => {
+        // (A bakery assistant in Wexford: EUR 520 a week = EUR 2,253.33 a month.)
+        const weekly = linesFor({ hoursAvailable: "", cost: cost("520", "weekly") }, "offering").find(line => line.id === "packer")!;
+        expect(weekly.frequency).toBe("monthly");
+        expect(weekly.behaviour).toBe("fixed");
+        expect(weekly.amount).toBeCloseTo(2253.33, 2);
+    });
+
+    it("costs a year's pay / 12 each month, never once a year", () => {
+        // (A bookings coordinator: GBP 27,600 a year = GBP 2,300 a month.)
+        const yearly = linesFor({ hoursAvailable: "150", cost: cost("27600", "annually") }, "infrastructure").find(line => line.id === "packer")!;
+        expect(yearly.frequency).toBe("monthly");
+        expect(yearly.amount).toBe(2300);
+    });
+
+    it("counts every person on the card", () => {
+        const two = linesFor({ quantity: "2", cost: cost("600", "weekly") }, "offering").find(line => line.id === "packer")!;
+        expect(two.amount).toBeCloseTo(5200, 2);
+    });
+
+});

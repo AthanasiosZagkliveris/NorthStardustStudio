@@ -32,7 +32,7 @@ Other lists that are not this one:
 | infrastructure | Documents & Rights | Licences | One-time, Annually, Every two years, Per unit | **4 fewer** (no Monthly, Quarterly, Per project, % of Rev); **1 more** (Every two years) |
 | infrastructure | Documents & Rights | Certificates | One-time, Annually | **5 fewer** (no Monthly, Quarterly, Per unit, Per project, % of Rev) |
 | infrastructure | Documents & Rights | Tickets & Trip Costs | Per unit, Per project | **5 fewer** (no One-time, Monthly, Quarterly, Annually, % of Rev) |
-| infrastructure | Human Resources | Admin Team | Monthly, Per unit | **5 fewer** (no One-time, Quarterly, Annually, Per project, % of Rev) |
+| infrastructure | Human Resources | Admin Team | Weekly, Monthly, Annually, Per unit | **4 fewer** (no One-time, Quarterly, Per project, % of Rev); **1 more** (Weekly) |
 | offering | Workspace | Site Hire | Per unit, Per project | **5 fewer** (no One-time, Monthly, Quarterly, Annually, % of Rev) |
 | offering | Workspace | Workshop & Storage | One-time | **6 fewer** (no Monthly, Quarterly, Annually, Per unit, Per project, % of Rev) |
 | offering | Utilities | Process Utilities | Per unit | **6 fewer** (no One-time, Monthly, Quarterly, Annually, Per project, % of Rev) |
@@ -49,7 +49,7 @@ Other lists that are not this one:
 | offering | Documents & Rights | Royalties | One-time, Monthly, Annually, % of Rev | **3 fewer** (no Quarterly, Per unit, Per project) |
 | offering | Documents & Rights | Certificates | Annually, Per project | **5 fewer** (no One-time, Monthly, Quarterly, Per unit, % of Rev) |
 | offering | Documents & Rights | Tickets & Trip Costs | Per unit, Per project | **5 fewer** (no One-time, Monthly, Quarterly, Annually, % of Rev) |
-| offering | Human Resources | Delivery Team | Monthly, Per unit | **5 fewer** (no One-time, Quarterly, Annually, Per project, % of Rev) |
+| offering | Human Resources | Delivery Team | Weekly, Monthly, Annually, Per unit | **4 fewer** (no One-time, Quarterly, Per project, % of Rev); **1 more** (Weekly) |
 | infrastructure | Partners | Alliances & Networks | Annually | **6 fewer** (no One-time, Monthly, Quarterly, Per unit, Per project, % of Rev) |
 | infrastructure | Suppliers | Goods & Equipment | Per unit | **6 fewer** (no One-time, Monthly, Quarterly, Annually, Per project, % of Rev) |
 | infrastructure | Suppliers | Business Services | Monthly, Annually, Per project | **4 fewer** (no One-time, Quarterly, Per unit, % of Rev) |
