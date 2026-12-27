@@ -867,7 +867,7 @@ export default function Conversation() {
     const phoneWindow = usePhoneWindow();
     const bandRails = useRailsInBand();
 
-    // THE POSITIONING ANSWERS FOLLOW THE BUSINESS STAGE (owner, 2026-10-25): where a new Opening Date or duration has put the business in another stage, the answers that no longer fit it go back to their default.
+    // THE POSITIONING ANSWERS FOLLOW THE BUSINESS STAGE (owner, 2026-10-25): where a new Opening Date or duration has put the business in another stage, the answers it no longer allows (a locked option, a category that no longer fits) go; an answer over its new limit stays and the Review lists it (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2).
     useEffect(() => {
         const identity = systems.find(candidate => candidate.id === "identity");
         const section = identity ? frameworkRegistry.getFramework(identity.id).sections.find(candidate => candidate.answer?.type === AnswerType.LegalEntity) : undefined;
