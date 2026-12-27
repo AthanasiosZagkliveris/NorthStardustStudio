@@ -4820,6 +4820,13 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - Interface 7 s4: each tooltip is said as the doc says, and its words are in the code
   - Interface 7 s5: the Ctrl keys of the table are the keys the code answers to
 
+#### logGather.test.ts (3)
+
+- **the log's entries, one file each** (3)
+  - takes one row dated as its name, word for word
+  - refuses a name without its date, a row of another day and two rows
+  - gathers the rows under the table's head, newest day on top, and keeps every row there was
+
 ### src/library/
 
 #### componentTokens.test.ts (4)
