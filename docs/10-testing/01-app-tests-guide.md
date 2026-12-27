@@ -2273,7 +2273,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - gives a partner the partners' rule and no staff line
   - leaves the source out for a country without a status test, and gives nothing without a type
 
-#### production.test.ts (21)
+#### production.test.ts (24)
 
 - **Production on an activity card (Questions 19 s4.24)** (5)
   - offers the section on a Production card, and of the cards an Offering makes on Make the products only (owner, 2026-12-27)
@@ -2300,6 +2300,10 @@ What the business needs to deliver: activities and their hours, people, founders
   - flags in the Taskbook: Team hours outside the runs, a short crew, too many sharing, mixed runs and too many at hand machines
   - measures the machines' floor, with a quarter more for walkways, against the spaces' floor
   - reads a saved machine, keeping only known answers
+- **the lines under a Production card's Unit (owner, 2026-12-27: "It is a hand loom")** (3)
+  - a hand machine says a person makes it, with no hourly rate and no Offering name
+  - a machine that runs keeps its output and hourly rate
+  - the month is in whole units, as Capacity & Delivery counts them
 
 #### resourceSupplierGroups.test.ts (4)
 
@@ -3007,6 +3011,14 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
   - Canada: both halves of CPP and CPP2; in Quebec both halves of the QPP and QPP2 (the law by place proposal P2)
   - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
   - nothing on a loss
+
+#### planStartDay.test.ts (4)
+
+- **an activity's period begins on the plan's worked-out first day** (4)
+  - Lumen: the plan begins in February 2025, not the saved April 2025
+  - Lumen & Loom Studio: no running card starts before its period
+  - Quillfield Automation: no running card starts before its period
+  - a Start date before the plan's first day still gets the note
 
 #### priceRange.test.ts (6)
 

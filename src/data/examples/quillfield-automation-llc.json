@@ -3182,6 +3182,30 @@
                       "founder-q7m2x4ke": "6",
                       "professional-accountant": "3"
                     }
+                  },
+                  {
+                    "id": "activity-task-jordan-testimonials",
+                    "category": "pre-operational",
+                    "name": "Ask three past clients for a testimonial",
+                    "description": "",
+                    "performerIds": [
+                      "founder-q7m2x4ke"
+                    ],
+                    "responsibleId": "founder-q7m2x4ke",
+                    "completed": false,
+                    "offeringIds": [],
+                    "type": "",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2027-01-15",
+                    "endDate": "2027-01-15",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-q7m2x4ke": "1"
+                    }
                   }
                 ]
               },
@@ -3267,7 +3291,7 @@
                     "madeBy": "",
                     "timing": "routine",
                     "frequency": "annually",
-                    "startDate": "2026-12-10",
+                    "startDate": "2027-12-10",
                     "endDate": "",
                     "offeringShares": {},
                     "resources": [],
@@ -3288,30 +3312,6 @@
                           }
                         ]
                       }
-                    }
-                  },
-                  {
-                    "id": "activity-task-jordan-testimonials",
-                    "category": "operational",
-                    "name": "Ask three past clients for a testimonial",
-                    "description": "",
-                    "performerIds": [
-                      "founder-q7m2x4ke"
-                    ],
-                    "responsibleId": "founder-q7m2x4ke",
-                    "completed": false,
-                    "offeringIds": [],
-                    "type": "",
-                    "madeBy": "",
-                    "timing": "one-off",
-                    "frequency": "",
-                    "startDate": "2027-01-15",
-                    "endDate": "2027-01-15",
-                    "offeringShares": {},
-                    "resources": [],
-                    "performerPeople": {},
-                    "hours": {
-                      "founder-q7m2x4ke": "1"
                     }
                   },
                   {

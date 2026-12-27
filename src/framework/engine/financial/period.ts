@@ -33,10 +33,20 @@ export function planLength(value: { planYears?: string }): number {
     return planYears(value) * 12;
 }
 
-/** The first day of the plan (Plan Start is a month on 4. Finances), an ISO date; "" until it is given. */
-export function planStartDayOf(financialFoundation: unknown): string {
-    const month = asFinancialFoundationValue(financialFoundation).planStart;
+/** The first day of a plan month, an ISO date; "" for a month not given. */
+export function monthFirstDay(month: StrategyMonthValue): string {
     return /^\d{4}$/.test(month.year) && /^\d{1,2}$/.test(month.month) ? month.year + "-" + month.month.padStart(2, "0") + "-01" : "";
+}
+
+/**
+ * THE FIRST DAY OF THE PLAN, as the forecast counts it (Questions 19 s4.25, Activities' periods): the month worked out from the Opening Date and the earliest
+ * cost (derivedPlanStart), never the month once saved on 4. Finances, which an older answer may still hold. An ISO date; "" until a month is known.
+ * (A reported fault, 2026-12-27: Lumen's Make the products card, starting 10 March 2025 to weave the opening stock, said "The Start date is before the
+ * period begins": the card read the saved April 2025, while the plan begins in February 2025 with the company's formation.)
+ */
+export function planStartDayOf(financialFoundation: unknown, openingDate: string, capability: BusinessCapabilityValue, legalEntity: LegalEntityValue): string {
+    const stored = asFinancialFoundationValue(financialFoundation);
+    return monthFirstDay(withPlanStart(stored, undefined, derivedPlanStart(openingDate, [...costStartDates(capability), ...legalExpenseDates(legalEntity)], withPlanStart(stored).planStart)).planStart);
 }
 
 /* ==========================================================
