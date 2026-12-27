@@ -11,7 +11,7 @@ describe("figures in force for an Organisation (Research 25 s6, R5)", () => {
             "Minimum wage, per hour: £12.71 (21 and over), £10.85 (18 to 20), £8.00 (16 to 17), £8.00 (apprentices). In force from 1 Apr 2026. From 1 Apr 2027: £13.21 (21 and over), £11.27 (18 to 20), £8.31 (16 to 17), £8.31 (apprentices). Checked 14 Dec 2026.",
             "VAT registration threshold, per 12 months: £90,000. In force from 1 Apr 2024. Checked 14 Dec 2026.",
             "Company registry fees: £100 (to register), £50 (each year). In force on 19 Nov 2026. Checked 19 Nov 2026.",
-            "Activity codes: UK SIC 2007. UK SIC 2026 is published by the ONS for statistics. Companies House keeps SIC 2007 until the law changes. In force from 1 Jan 2008. Checked 14 Dec 2026."
+            "Activity codes: UK SIC 2007. UK SIC 2026 is published by the ONS for statistics. Companies House keeps SIC 2007 until the law changes. In force from 1 Jan 2008. Checked 27 Dec 2026."
         ]);
         expect(figuresInForce("GB", "", "2026-12-14").every(figure => figure.source.startsWith("https://"))).toBe(true);
     });

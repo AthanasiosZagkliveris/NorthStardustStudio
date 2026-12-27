@@ -2,6 +2,7 @@ import { contractLoading, contractName, type ContractKind } from "../../../../fr
 import { staffContract as staffContractOf } from "../../../../framework/engine/financial/taskbookCosts.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../../../../framework/engine/legal/PublicHolidays.ts";
 import { accUnitOf, cardEmployerCosts, employerPlaceOf } from "../../../../framework/engine/financial/EmployerCosts.ts";
+import { employerPlaceNotes } from "../../../../framework/engine/legal/EmployerPlaceNotes.ts";
 import { monthOfWeek, weekOfMonth, workingHoursMost, workingHoursWeekly, workingWeekInfo } from "../../../../framework/engine/legal/workingWeek.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
@@ -11,7 +12,7 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum, payBandOf, payAMonth, payInPeriod, payNotes, staffPayPeriods, startingRateEnds } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { hourlyPayOf, legalFigure, overtimeOf, overtimeRuleOf, minimumWageRange, payAgainstMinimum, payBandOf, payAMonth, payInPeriod, payNotes, staffPayPeriods, startingRateEnds } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { figuresInForce } from "../../../../framework/engine/legal/FiguresInForce.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
@@ -122,7 +123,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 ...figuresInForce(organisation.country, organisation.subdivision, payDay)
                     .filter(row => (row.key === organisation.country || row.key === organisation.country + "-" + region) && legalFigure("minimum-wage", row.key) && /minimum wage/i.test(row.text))
                     .flatMap(row => [{ title: row.table.title, figure: row.table }, { title: "Source", source: legalFigure("minimum-wage", row.key)!.source }]),
-                ...payNotes(organisation.country, payDay).map(note => note.source ? { title: "Source", source: note.source } : note.text!)
+                ...payNotes(organisation.country, payDay).map(note => note.source ? { title: "Source", source: note.source } : note.text!),
+                // (What the place where the business works adds: the law by place proposal, EmployerPlaceNotes.ts.)
+                ...employerPlaceNotes(organisation.country, employerPlaceOf(organisation).place, organisation.legalForm, employerPlaceOf(organisation).activity)
             ].filter(point => point !== "")
         } : null;
         /** The pay raised to the lowest legal rate, where it was typed under it: a Per hour price to the rate, a Monthly one to the rate for the hours. */
@@ -1205,14 +1208,14 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     // (OVERTIME (holidays 9; Questions 19 s4.20): Working Hours past the country's overtime week, each such hour paid at the law's rate; the extra is a
                     // cost line of the card's own a month. No field: a line under the Working Hours where there is overtime.)
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (() => {
-                        const over = overtimeOf(slot.cost, slot.hoursAvailable, asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate());
+                        const over = overtimeOf(slot.cost, slot.hoursAvailable, asLegalEntityValue(legalEntity).organisation.country, slot.startDate || todayIsoDate(), employerPlaceOf(asLegalEntityValue(legalEntity).organisation).place);
                         if (!over || over.extra <= 0) {
                             return false;
                         }
                         const two = (hours: number) => (Math.round(hours * 100) / 100).toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(Math.round(hours * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 });
                         return { shared: (
                             <p className="business-capability-total">
-                                {"About " + two(over.weekly) + " hours a week: " + two(over.weekly - over.limit) + " over the " + over.limit + "-hour week, each paid at " + over.times + " times, so "
+                                {"About " + two(over.weekly) + " hours a week: " + two(over.weekly - over.limit) + " over the " + over.limit + "-hour week, each paid at " + over.times + " times" + (overtimeRuleOf(asLegalEntityValue(legalEntity).organisation.country, employerPlaceOf(asLegalEntityValue(legalEntity).organisation).place, slot.startDate || todayIsoDate())?.ofMinimum ? " the minimum wage" : "") + ", so "
                                     + moneyFormatter(organisationCurrency)(over.extra) + " a month more."}
                             </p>
                         ) };

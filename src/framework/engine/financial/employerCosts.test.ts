@@ -70,4 +70,13 @@ describe("employer costs by country", () => {
         // (No activity chosen yet: no ACC line, KiwiSaver still.)
         expect(nz(4000, "").map(line => line.ruleId)).toEqual(["kiwisaver"]);
     });
+
+    it("Quebec: the QPP in place of the CPP, the QPIP and the Health Services Fund (the law by place proposal P2)", () => {
+        // (A Montreal bakery, CAD 5,000 a month in 2027: QPP 6.3% of (5,000 - 291.67) = 296.62; QPIP 0.602% = 30.10; the Fund 1.65% = 82.50.)
+        const lines = employerCosts([stream({ pay: 5000 })], { country: "CA", place: "QC", legalForm: "", start: START });
+        expect(of(lines, "qpp")[0]).toBeCloseTo(296.63, 1);
+        expect(of(lines, "qpip")[0]).toBeCloseTo(30.1, 2);
+        expect(of(lines, "hsf")[0]).toBeCloseTo(82.5, 2);
+        expect(of(employerCosts([stream({ pay: 5000 })], { country: "CA", place: "ON", legalForm: "", start: START }), "qpp")).toEqual([]);
+    });
 });

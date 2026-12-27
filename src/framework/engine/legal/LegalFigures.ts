@@ -113,6 +113,9 @@ function edition(country: string, value: DatedValue<string>, note: string, sourc
     return { id: "activity-codes", country, label: "Activity codes", unit: "edition", values: [value], note, source, checked, review: { months: 6 } };
 }
 
+/** The week and day past which an hour is overtime, and what it is paid (the register's `overtime-week`). */
+interface OvertimeRule { hours: number; times: number; dayHours?: number; doubleHours?: number; ofMinimum?: boolean; dayUnder?: number; leastStaff?: number }
+
 /**
  * A figure the law sets that the app reads in one sentence or date, found in force on the day it was read (2026-12-27). Its start is not known, so it is held
  * from 2000 (`startKnown: false`): a plan's earlier months read it too, and the "i" says "In force on" the day it was read.
@@ -268,8 +271,9 @@ const ROWS: readonly LegalFigure[] = [
     {
         id: "living-least", country: "IE", label: "Jobseeker's Allowance (aged 25 or over)", unit: "per week",
         note: "A couple: the personal rate and the increase for a qualified adult.",
-        values: [{ from: "2026-01-01", value: { single: 254, couple: 422.6 } }],
-        source: SOURCES.ieBudget2026SocialWelfare, checked: "2026-12-14", review: { yearlyOn: "10-15" }
+        // (The two rates as the page gives them, so the refresh finds each: a couple's is their sum, survivalBudget.ts.)
+        values: [{ from: "2026-01-01", value: { single: 254, adultIncrease: 168.6 } }],
+        source: SOURCES.ieBudget2026SocialWelfare, checked: "2026-12-27", review: { yearlyOn: "10-15" }
     },
     {
         id: "child-least", country: "IE", label: "Child Support Payment", unit: "per week",
@@ -417,11 +421,43 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-12-27", startKnown: false, value: 684 }], source: SOURCES.usSalaryLevel, checked: "2026-12-27", review: { months: 12 } },
     { id: "overtime-week", country: "CA", label: "Overtime pay (Ontario)", unit: "hours a week", note: "Other provinces set their own week.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 44, times: 1.5 } }], source: SOURCES.onOvertime, checked: "2026-12-16", review: { months: 12 } },
+    // OVERTIME BY THE PLACE WHERE THE BUSINESS WORKS (the law by place proposal P2 and P3, G1 and G10; read with figureWhere, the place's row first, "CA" being
+    // Ontario's): the week, and where the place sets one the day (`dayHours`), past which each hour is paid at `times` the regular rate, past `doubleHours` at twice it.
+    // New Brunswick and Newfoundland and Labrador pay `times` the minimum wage (`ofMinimum`); Nevada's daily overtime holds only under an hourly pay of `dayUnder`;
+    // Alaska's only for an employer of `leastStaff` or more. The Staff card prices the week (overtimeOf); the Taskbook its days (taskbookCosts).
+    ...([
+        ["CA-AB", "Overtime (Alberta)", { hours: 44, times: 1.5, dayHours: 8 }, SOURCES.abOvertime, "The greater of the hours past 8 a day or 44 a week."],
+        ["CA-BC", "Overtime (British Columbia)", { hours: 40, times: 1.5, dayHours: 8, doubleHours: 12 }, SOURCES.bcOvertime, "Past 8 hours a day or 40 a week, double past 12 a day."],
+        ["CA-MB", "Overtime (Manitoba)", { hours: 40, times: 1.5, dayHours: 8 }, SOURCES.mbOvertime, "Past 8 hours a day or 40 a week."],
+        ["CA-NB", "Overtime (New Brunswick)", { hours: 44, times: 1.5, ofMinimum: true }, SOURCES.nbOvertime, "Past 44 hours a week, at least 1.5 times the minimum wage."],
+        ["CA-NL", "Overtime (Newfoundland and Labrador)", { hours: 40, times: 1.5, ofMinimum: true }, SOURCES.nlOvertime, "Past 40 hours a week, at least 1.5 times the minimum wage."],
+        ["CA-NS", "Overtime (Nova Scotia)", { hours: 48, times: 1.5 }, SOURCES.nsOvertime, "Past 48 hours a week."],
+        ["CA-PE", "Overtime (Prince Edward Island)", { hours: 44, times: 1.5 }, SOURCES.peOvertime, "Past 44 hours a week."],
+        ["CA-QC", "Overtime (Quebec)", { hours: 40, times: 1.5 }, SOURCES.qcOvertime, "Past 40 hours a week."],
+        ["CA-SK", "Overtime (Saskatchewan)", { hours: 40, times: 1.5, dayHours: 8 }, SOURCES.skOvertime, "Past 8 hours a day (10 on a schedule of 10-hour days) or 40 a week."],
+        ["CA-NT", "Overtime (Northwest Territories)", { hours: 40, times: 1.5, dayHours: 8 }, SOURCES.ntOvertime, "Past 8 hours a day or 40 a week."],
+        ["CA-NU", "Overtime (Nunavut)", { hours: 40, times: 1.5, dayHours: 8 }, SOURCES.nuOvertime, "Past 8 hours a day or 40 a week."],
+        ["CA-YT", "Overtime (Yukon)", { hours: 40, times: 1.5, dayHours: 8 }, SOURCES.ytOvertime, "Past 8 hours a day or 40 a week."],
+        ["US-CA", "Overtime (California)", { hours: 40, times: 1.5, dayHours: 8, doubleHours: 12 }, SOURCES.usCaOvertime, "Past 8 hours a day or 40 a week, double past 12 a day."],
+        ["US-AK", "Overtime (Alaska)", { hours: 40, times: 1.5, dayHours: 8, leastStaff: 4 }, SOURCES.usAkOvertime, "Past 8 hours a day or 40 a week, for an employer of 4 or more employees."],
+        ["US-CO", "Overtime (Colorado)", { hours: 40, times: 1.5, dayHours: 12 }, SOURCES.usCoOvertime, "Past 12 hours a day or 40 a week."],
+        ["US-NV", "Overtime (Nevada)", { hours: 40, times: 1.5, dayHours: 8, dayUnder: 18 }, SOURCES.usNvOvertime, "Past 40 hours a week, and past 8 hours a day for pay under $18.00 an hour."]
+    ] as [string, string, OvertimeRule, Source, string][]).map(([key, label, value, source, note]) =>
+        ({ ...figure("overtime-week", key, label, "hours a week", value, source, { months: 12 }, note), checked: "2026-12-27" })),
+    // QUEBEC'S OWN EMPLOYER CONTRIBUTIONS (the law by place proposal P2, G3 and G14; EmployerCosts.ts, place QC): the QPP in place of the CPP (the base and
+    // first additional rate together, above the basic exemption up to the maximum pensionable earnings, and the second additional rate up to the additional
+    // maximum), the QPIP employer premium up to its maximum insurable earnings, and the Health Services Fund on the whole payroll (its rate for a payroll of
+    // $1 million or less, other than primary and manufacturing: `hsfSmall`).
+    { id: "employer-tax", country: "CA-QC", label: "Employer's QPP, QPIP & Health Services Fund", unit: "per year", note: "QPP in place of the CPP, QPIP up to its maximum insurable earnings, the Health Services Fund on all pay (1.65% for a payroll of $1 million or less).",
+        values: [
+            { from: "2026-01-01", value: { qpp: 6.3, exemption: 3500, mpe: 74600, qpp2: 4, ampe: 85000, qpip: 0.602, qpipMie: 103000, hsfSmall: 1.65 } },
+            { from: "2027-01-01", value: { qpp: 6.3, exemption: 3500, mpe: 76700, qpp2: 4, ampe: 87400, qpip: 0.602, qpipMie: 106000, hsfSmall: 1.65 } }
+        ], source: SOURCES.qcEmployerRates2026, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
     // filing (the confirmation statement, the annual return or review). Ireland's wait for their official pages (Questions 10, section 5).
     companyFees("GB", { from: "2026-11-19", startKnown: false, value: { formation: 100, annual: 50 } }, SOURCES.ukCompaniesHouseFees, { months: 12 }),
     companyFees("CA", { from: "2026-11-19", startKnown: false, value: { formation: 200, annual: 12 } }, SOURCES.caCorporationsCanadaFees, { months: 12 }),
-    companyFees("AU", { from: "2026-07-01", value: { formation: 636, annual: 342 } }, SOURCES.auBusinessChangesJuly2026, { yearlyOn: "06-15" }),
+    { ...companyFees("AU", { from: "2026-07-01", value: { formation: 636, annual: 342 } }, SOURCES.auBusinessChangesJuly2026, { yearlyOn: "06-15" }), checked: "2026-12-27" },
     companyFees("NZ", { from: "2026-11-19", startKnown: false, value: { formation: 136.55, annual: 57.2 } }, SOURCES.nzCompaniesOfficeFees, { months: 12 }),
     // THE CANADIAN PROVINCES AND TERRITORIES (each from its own government's page, read 2026-12-14): a province's rate applies to every employer but the
     // federally regulated ones, which pay the federal rate above (`minimumWageOn`). Values held from the first one confirmed on the page.
@@ -434,7 +470,7 @@ const ROWS: readonly LegalFigure[] = [
     province("NT", [{ from: "2026-09-01", value: { "0": 17.2 } }], SOURCES.ntMinimumWage, "07-01"),
     province("NU", [{ from: "2025-09-01", value: { "0": 19.75 } }, { from: "2026-09-01", value: { "0": 20.17 } }], SOURCES.nuMinimumWage, "07-31"),
     province("ON", [{ from: "2025-10-01", value: { "0": 17.6 } }, { from: "2026-10-01", value: { "0": 17.95 } }], SOURCES.onMinimumWage, "04-01"),
-    province("PE", [{ from: "2026-10-01", value: { "0": 17.3 } }, { from: "2027-04-01", value: { "0": 17.6 } }], SOURCES.peMinimumWage, "01-01"),
+    { ...province("PE", [{ from: "2026-10-01", value: { "0": 17.3 } }, { from: "2027-04-01", value: { "0": 17.6 } }], SOURCES.peMinimumWage, "01-01"), checked: "2026-12-27" },
     province("QC", [{ from: "2026-05-01", value: { "0": 16.6 } }], SOURCES.qcMinimumWage, "02-01"),
     province("SK", [{ from: "2026-10-01", value: { "0": 15.7 } }], SOURCES.skMinimumWage, "07-01"),
     province("YT", [{ from: "2026-04-01", value: { "0": 18.51 } }], SOURCES.ytMinimumWage, "02-01"),
@@ -497,7 +533,7 @@ const ROWS: readonly LegalFigure[] = [
     usState("WY", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
     // THE ACTIVITY-CODE EDITIONS (Research 25 s2.2, L1 to L5): the edition the registry uses, the newer one and its status as the note.
     edition("GB", { from: "2008-01-01", value: "UK SIC 2007" },
-        "UK SIC 2026 is published by the ONS for statistics. Companies House keeps SIC 2007 until the law changes", SOURCES.ukSicCodes, "2026-12-14"),
+        "UK SIC 2026 is published by the ONS for statistics. Companies House keeps SIC 2007 until the law changes", SOURCES.ukSicCodes, "2026-12-27"),
     edition("IE", { from: "2008-01-01", value: "NACE Rev. 2" },
         "the Companies Act 2014 names NACE Rev. 2. The CSO uses NACE Rev. 2.1 for statistics from 2026", SOURCES.ieCsoNace, "2026-12-14"),
     edition("US", { from: "2022-01-01", value: "NAICS 2022" },
@@ -509,7 +545,7 @@ const ROWS: readonly LegalFigure[] = [
     edition("NZ", { from: "2022-04-01", value: "BIC Code List 2022" },
         "the BIC list is updated each year. A later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
     edition("default", { from: "2026-10-23", startKnown: false, value: "ISIC Rev. 4" },
-        "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-10-23"),
+        "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-12-27"),
     // THE FIGURES ONCE HELD ONLY IN A SENTENCE (Research 25 F4, F5, F16 to F21; the refresh proposal R1, owner's go 2026-12-27 07:19 UTC+2): each sentence
     // reads its figure here, so the nightly refresh watches it like every other row. (Found in force on the day of reading: the pages give no start.)
     figure("data-protection-fee", "GB", "Data protection fee, smallest tier", "per year", { fee: 52, directDebitOff: 5 }, SOURCES.dataProtectionFee, { months: 12 }),
@@ -781,7 +817,7 @@ export function payNotes(country: string, date: Date | string): ({ text: string;
                 ...(level ? [{ text: "A salaried manager or professional is owed overtime unless paid at least $" + level + " a week." }, { source: SOURCES.usSalaryLevel }] : [])
             ];
         }
-        case "AU": return [{ text: "Most jobs are covered by a modern award, whose rates by age and level can be higher: type the award's rate." }];
+        case "AU": return [{ text: "Most jobs are covered by a modern award, whose rates by age and level can be higher: type the award's rate." }, { source: SOURCES.auAboutAwards }];
         default: return [];
     }
 }
@@ -852,9 +888,8 @@ export function payAgainstMinimum(hourly: number | null, range: { lowest: number
  * it past the country's overtime week, and what those hours add a month: each paid at `times` the regular rate, of which the pay already holds one time.
  * null where the country sets no overtime week, the hours stay within it or the pay an hour is not known.
  */
-export function overtimeOf(cost: { price: string; frequency: string; unit: string }, hoursAMonth: string, country: string, date: Date | string): { weekly: number; limit: number; times: number; overMonth: number; extra: number } | null {
-    const week = figureOn<{ hours: number; times: number }>("overtime-week", country, date)?.value
-        ?? (legalFigure("overtime-week", country)?.values[0].value as { hours: number; times: number } | undefined);
+export function overtimeOf(cost: { price: string; frequency: string; unit: string }, hoursAMonth: string, country: string, date: Date | string, place = ""): { weekly: number; limit: number; times: number; overMonth: number; extra: number } | null {
+    const week = overtimeRuleOf(country, place, date);
     const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
     if (!week || !(hours > 0)) {
         return null;
@@ -865,7 +900,27 @@ export function overtimeOf(cost: { price: string; frequency: string; unit: strin
         return null;
     }
     const overMonth = (weekly - week.hours) * 52 / 12;
-    return { weekly, limit: week.hours, times: week.times, overMonth, extra: Math.round(overMonth * hourly * (week.times - 1) * 100) / 100 };
+    return { weekly, limit: week.hours, times: week.times, overMonth, extra: Math.round(overMonth * overtimePremium(week, hourly, country, place, date) * 100) / 100 };
+}
+
+/** The overtime rule where the business works (the place's row first, the country's after: "CA" is Ontario's); null where the law sets none. */
+export function overtimeRuleOf(country: string, place: string, date: Date | string): OvertimeRule | null {
+    for (const key of place ? [country + "-" + place, country] : [country]) {
+        const figure = legalFigure("overtime-week", key);
+        if (figure) {
+            return figureOn<OvertimeRule>("overtime-week", key, date)?.value ?? (figure.values[0].value as OvertimeRule);
+        }
+    }
+    return null;
+}
+
+/** What an overtime hour adds over its pay at the regular rate: `times` less one of it, or, where the rule pays `times` the minimum wage, what that is above it. */
+export function overtimePremium(rule: OvertimeRule, hourly: number, country: string, place: string, date: Date | string): number {
+    if (rule.ofMinimum) {
+        const least = minimumWageRange(country, date, place)?.adult ?? 0;
+        return Math.max(0, least * rule.times - hourly);
+    }
+    return hourly * (rule.times - 1);
 }
 
 /** A day as the app shows it: "1 Apr 2026". */

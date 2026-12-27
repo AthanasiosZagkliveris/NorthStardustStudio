@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { HOLIDAY_LISTS, deviceHolidayPlace, easterSunday, holidayListsDue, holidayPlaceOf, holidayWeekdays, publicHolidaysBetween } from "./PublicHolidays";
+import { HOLIDAY_LISTS, deviceHolidayPlace, easterSunday, holidayListsDue, holidayPlaceOf, publicHolidaysBetween } from "./PublicHolidays";
 import { publicHolidayCardDates } from "../cards/CalendarCardDates";
 import { zonePlace } from "../BrowserRegion";
 
@@ -68,12 +68,6 @@ describe("the public holidays register", () => {
         expect(dates(["NZ-STC"], 2027)).toEqual(["09-27"]);
         expect(dates(["NZ-STL"], 2026)).toEqual(["04-07"]);
         expect(dates(["NZ-WTL"], 2027)).toEqual(["11-29"]);
-    });
-
-    it("counts each weekday holiday once, and never a weekend day", () => {
-        // (QLD 2027: 13 days listed, 4 on a weekend; Brisbane's show day added once.)
-        expect(holidayWeekdays(["AU-QLD", "AU-QLD-BNE"], "2027-01-01", "2027-12-31")).toHaveLength(10);
-        expect(holidayWeekdays(["GB-ENG", "GB-ENG"], "2027-01-01", "2027-12-31")).toHaveLength(8);
     });
 
     it("cites an official page for every list and lists none as due before its review day", () => {

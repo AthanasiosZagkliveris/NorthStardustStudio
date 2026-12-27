@@ -1071,7 +1071,7 @@
   {
    "label": "Launch budget",
    "place": "tile dialog",
-   "text": "What is spent before the opening, the Total Pre-operational Budget. Opening stock and deposits are apart: a deposit is returned later.\n- Capital expenditure, the assets: $0.\n- Startup expenses: $2,880.\n- Pre-operating expenses: $5,305.\nCapital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed.",
+   "text": "What is spent before the opening, the Total Pre-operational Budget. Opening stock and deposits are apart: a deposit is returned later.\n- Capital expenditure, the assets: $0.\n- Startup expenses: $2,880.\n- Pre-operating expenses: $5,308.\nCapital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed.",
    "groups": [
     {
      "group": "app",
@@ -1079,7 +1079,7 @@
       "What is spent before the opening, the Total Pre-operational Budget. Opening stock and deposits are apart: a deposit is returned later.",
       "- Capital expenditure, the assets: $0.",
       "- Startup expenses: $2,880.",
-      "- Pre-operating expenses: $5,305.",
+      "- Pre-operating expenses: $5,308.",
       "Capital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed."
      ]
     }
@@ -1211,12 +1211,12 @@
   {
    "label": "Running costs shared",
    "place": "tile dialog",
-   "text": "The running costs a month, $5,417: $367 serve one Offering alone and are its own; the other $5,050 are shared.\nShared at $40 for each of the 125 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
+   "text": "The running costs a month, $5,420: $370 serve one Offering alone and are its own; the other $5,050 are shared.\nShared at $40 for each of the 125 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\n\nBased on: time-driven activity-based costing (Gilbert, 2007); each cost as a share of the total (Dahlquist and Knight, 2022).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The running costs a month, $5,417: $367 serve one Offering alone and are its own; the other $5,050 are shared.",
+      "The running costs a month, $5,420: $370 serve one Offering alone and are its own; the other $5,050 are shared.",
       "Shared at $40 for each of the 125 delivery hours the founders and staff have a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
@@ -1264,12 +1264,12 @@
   {
    "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 24.97 delivery hours a sale at the rate of Running costs shared, and its own $191 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 27.23 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 24.97 delivery hours a sale at the rate of Running costs shared, and its own $191 a month over its sales.",
+      "Its share: 27.23 delivery hours a sale at the rate of Running costs shared, and its own $192 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1291,12 +1291,12 @@
   {
    "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 65.74 delivery hours a sale at the rate of Running costs shared, and its own $92 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 70.44 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 65.74 delivery hours a sale at the rate of Running costs shared, and its own $92 a month over its sales.",
+      "Its share: 70.44 delivery hours a sale at the rate of Running costs shared, and its own $93 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1318,12 +1318,12 @@
   {
    "label": "Add its share of the running costs",
    "place": "floating card",
-   "text": "Its share: 9.61 delivery hours a sale at the rate of Running costs shared, and its own $84 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
+   "text": "Its share: 8.42 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.\nHow they are shared changes each Offering's cost, never the total profit.\nRunning costs shared (Cost of each Offering)",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Its share: 9.61 delivery hours a sale at the rate of Running costs shared, and its own $84 a month over its sales.",
+      "Its share: 8.42 delivery hours a sale at the rate of Running costs shared, and its own $85 a month over its sales.",
       "How they are shared changes each Offering's cost, never the total profit."
      ]
     },
@@ -1370,14 +1370,14 @@
   {
    "label": "Total Funding Need",
    "place": "tile dialog",
-   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,453, By Feb 2027.\nOperating: $16,432, Aug 2026 – Jul 2027.\nThe money that covers it is recorded below, by where it comes from.",
+   "text": "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.\nEstablishment: $9,456, By Feb 2027.\nOperating: $16,450, Aug 2026 – Jul 2027.\nThe money that covers it is recorded below, by where it comes from.",
    "groups": [
     {
      "group": "app",
      "points": [
       "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
-      "Establishment: $9,453, By Feb 2027.",
-      "Operating: $16,432, Aug 2026 – Jul 2027.",
+      "Establishment: $9,456, By Feb 2027.",
+      "Operating: $16,450, Aug 2026 – Jul 2027.",
       "The money that covers it is recorded below, by where it comes from."
      ]
     }
@@ -1867,14 +1867,14 @@
   {
    "label": "Break even with a fair pay",
    "place": "tile dialog",
-   "text": "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. Break even counts the pay as typed.\nThe adult minimum wage today: $16 an hour.\nIn force from 24 Jul 2009. Checked 14 Dec 2026.\nSource: (U.S. Department of Labor, 2026)",
+   "text": "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. Break even counts the pay as typed.\nThe adult minimum wage today: $16 an hour.\nIn force from 24 Jul 2009. Checked 27 Dec 2026.\nSource: (U.S. Department of Labor, 2026)",
    "groups": [
     {
      "group": "app",
      "points": [
       "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. Break even counts the pay as typed.",
       "The adult minimum wage today: $16 an hour.",
-      "In force from 24 Jul 2009. Checked 14 Dec 2026."
+      "In force from 24 Jul 2009. Checked 27 Dec 2026."
      ]
     },
     {
@@ -1993,12 +1993,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $1,188: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $1,279: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $1,188: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $1,279: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2282,12 +2282,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $1,188, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $1,279, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $1,188, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $1,279, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.",
@@ -2362,12 +2362,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $4,473: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $4,661: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $4,473: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $4,661: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2422,12 +2422,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $4,473, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $4,661, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $4,473, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $4,661, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "It is not on sale yet: an introductory price still has to reach the sustainable price.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
@@ -2452,12 +2452,12 @@
   {
    "label": "Price ($)",
    "place": "floating card",
-   "text": "Never under its full cost, $455: a price typed under it is raised to it, and it rises when a cost does.",
+   "text": "Never under its full cost, $405: a price typed under it is raised to it, and it rises when a cost does.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under its full cost, $455: a price typed under it is raised to it, and it rises when a cost does."
+      "Never under its full cost, $405: a price typed under it is raised to it, and it rises when a cost does."
      ]
     }
    ],
@@ -2512,12 +2512,12 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $455, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.\nIt is charged again and again: compare it with what competitors charge for the same period.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $405, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.\nIt is charged again and again: compare it with what competitors charge for the same period.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Never under the full cost, $455, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+      "Never under the full cost, $405, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
       "Then the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "It is charged again and again: compare it with what competitors charge for the same period.",
       "It is not on sale yet: an introductory price still has to reach the sustainable price.",
@@ -7348,12 +7348,12 @@
   {
    "label": "Its own activities add",
    "place": "floating card",
-   "text": "Jordan Ellis: 05:14 hours",
+   "text": "Jordan Ellis: 17:10 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 05:14 hours"
+      "Jordan Ellis: 17:10 hours"
      ]
     }
    ],
@@ -7368,12 +7368,12 @@
   {
    "label": "Its share of the shared activities adds",
    "place": "floating card",
-   "text": "Jordan Ellis: 09:43 hours",
+   "text": "Jordan Ellis: 01:11 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 09:43 hours"
+      "Jordan Ellis: 01:11 hours"
      ]
     }
    ],
@@ -7452,12 +7452,12 @@
   {
    "label": "Its own activities add",
    "place": "floating card",
-   "text": "Jordan Ellis: 05:05 hours",
+   "text": "Jordan Ellis: 17:00 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 05:05 hours"
+      "Jordan Ellis: 17:00 hours"
      ]
     }
    ],
@@ -7466,19 +7466,18 @@
    "w": 360,
    "chars": 25,
    "scenes": [
-    "Business System / Infrastructure / tile delivery / card 2",
-    "Business System / Infrastructure / tile delivery / card 3"
+    "Business System / Infrastructure / tile delivery / card 2"
    ]
   },
   {
    "label": "Its share of the shared activities adds",
    "place": "floating card",
-   "text": "Jordan Ellis: 10:22 hours",
+   "text": "Jordan Ellis: 01:16 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 10:22 hours"
+      "Jordan Ellis: 01:16 hours"
      ]
     }
    ],
@@ -7631,14 +7630,34 @@
    ]
   },
   {
-   "label": "Its share of the shared activities adds",
+   "label": "Its own activities add",
    "place": "floating card",
-   "text": "Jordan Ellis: 12:57 hours",
+   "text": "Jordan Ellis: 10:30 hours",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Jordan Ellis: 12:57 hours"
+      "Jordan Ellis: 10:30 hours"
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 25,
+   "scenes": [
+    "Business System / Infrastructure / tile delivery / card 3"
+   ]
+  },
+  {
+   "label": "Its share of the shared activities adds",
+   "place": "floating card",
+   "text": "Jordan Ellis: 01:35 hours",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Jordan Ellis: 01:35 hours"
      ]
     }
    ],
@@ -7693,21 +7712,21 @@
   {
    "label": "Activities take",
    "place": "tile dialog",
-   "text": "Renew the domain name: 00:01 hours\nDiscovery calls and proposals: 29:00 hours\nBookkeeping: 04:00 hours",
+   "text": "Renew the domain name: 00:01 hours\nBookkeeping: 04:00 hours\nMarkets, fairs and events: 02:00 hours",
    "groups": [
     {
      "group": "app",
      "points": [
       "Renew the domain name: 00:01 hours",
-      "Discovery calls and proposals: 29:00 hours",
-      "Bookkeeping: 04:00 hours"
+      "Bookkeeping: 04:00 hours",
+      "Markets, fairs and events: 02:00 hours"
      ]
     }
    ],
    "lines": 8,
    "points": 3,
    "w": 360,
-   "chars": 102,
+   "chars": 98,
    "scenes": [
     "Business System / Infrastructure / tile founders"
    ]
