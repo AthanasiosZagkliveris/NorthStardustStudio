@@ -3606,8 +3606,12 @@ export function measureCardHue() {
     // s2, "the action markers' hues"; global.css section 7, .tint-resource-N, .tint-shared-N). Seen once a channel has a lone card filling its layer,
     // Quillfield's LinkedIn, laptop, 2026-12-17.)
     const MARKER = '[class*="tint-resource-"], [class*="tint-shared-"]';
+    // (And a completed card's section band (its Offerings): the band's fill the Completed line, its title in the card's ground, as the owner asked (2026-11-22
+    // 19:14 UTC+2, "The offering part of the completed cards"; 05-card-statuses-and-completed.css). Seen once a completed Infrastructure card carries its
+    // Offerings, Quillfield's Register business name, 2026-12-27.)
+    const COMPLETED_BAND = ".business-capability-activity-completed .business-section-band";
     for (const node of [...layer.querySelectorAll("*")]) {
-        if (seen.has(node) || node.closest(FIELD) || node.closest(MARKER) || !shown(node) || getComputedStyle(node).color === completedInk) continue;
+        if (seen.has(node) || node.closest(FIELD) || node.closest(MARKER) || node.closest(COMPLETED_BAND) || !shown(node) || getComputedStyle(node).color === completedInk) continue;
         const own = [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
         if (own) parts.push([node, "words " + (node.textContent ?? "").trim().slice(0, 28), "color"]);
     }
