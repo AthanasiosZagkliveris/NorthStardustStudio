@@ -275,10 +275,14 @@ button.card-tile-symbol[aria-pressed="true"] {
     cursor: pointer;
 }
 
-/* THE ACTIVE COUNT (Activities): the overall number, next to the title of the dialog. */
+/* THE ACTIVE COUNT (Activities): the overall number, next to the title of the dialog; the dates of the category shown after it, in its style (DialogHeading's
+   HeadingAside; owner, 2026-12-27 13:15 UTC+2, "place it better on the top of the card, next to active 8"). Each stays on one line: the title's trail gives way
+   first (Design 2 s8, "A dialog's header is one row"). */
 .dialog-heading-count {
 
+    flex: 0 0 auto;
     margin-left: 16px;
+    white-space: nowrap;
 
     font-size: var(--font-small);
     font-weight: 600;
@@ -398,5 +402,24 @@ body:has(.floating-card-host :is(.business-capability-activity-completed, .busin
     justify-self: stretch;
 
     width: auto;
+
+}
+
+/* (On a phone the band is too short for the name, its count and its dates together: the dates take a second row of the band, at its start, so the name shown now
+   stays whole (Design 2 s8, "A dialog's header is one row": the current name is the last to give way; a phone's header wraps, never cut).) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    [data-part="dialog-title"]:has(> .dialog-heading-aside) {
+
+        flex-wrap: wrap;
+
+    }
+
+    [data-part="dialog-title"] > .dialog-heading-aside {
+
+        flex-basis: 100%;
+        margin-left: 0;
+
+    }
 
 }

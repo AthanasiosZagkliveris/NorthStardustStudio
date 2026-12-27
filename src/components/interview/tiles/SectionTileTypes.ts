@@ -230,6 +230,8 @@ export interface DialogRail {
 export interface CrumbNote {
     label: string;
     points: InfoPoint[];
+    /** The dates the view runs in (an Activities category: "FROM 01/04/2025"), said on the title band after its count, in the count's style (DialogHeading). */
+    aside?: string;
 }
 
 
