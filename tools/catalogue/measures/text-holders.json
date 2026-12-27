@@ -269,25 +269,6 @@
   {
    "kind": "text area",
    "cls": "interview-input.business-foundation-note",
-   "aria": "Jordan Ellis notes",
-   "label": "Notes",
-   "placeholder": "",
-   "w": 424,
-   "h": 71,
-   "size": 18,
-   "rowsAttr": 2,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 2,
-   "chars": 63,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Financials / tile Personal Budget"
-   ]
-  },
-  {
-   "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
    "aria": "Revenue Stream 1 assumptions",
    "label": "Assumptions",
    "placeholder": "",
@@ -991,25 +972,6 @@
   {
    "kind": "text area",
    "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Offering 1 description: Customer Benefit notes",
-   "label": "Notes",
-   "placeholder": "",
-   "w": 424,
-   "h": 98,
-   "size": 18,
-   "rowsAttr": 2,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 3,
-   "chars": 109,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Offerings / card 1"
-   ]
-  },
-  {
-   "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
    "aria": "Segment 1, Offering 1 description: Content & Scope notes",
    "label": "Notes",
    "placeholder": "",
@@ -1021,6 +983,25 @@
    "filled": true,
    "filledLines": 7,
    "chars": 273,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Offerings / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input.business-foundation-note",
+   "aria": "Segment 1, Offering 1 description: Customer Benefit notes",
+   "label": "Notes",
+   "placeholder": "",
+   "w": 424,
+   "h": 98,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 109,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Offerings / card 1"
@@ -1067,25 +1048,6 @@
   {
    "kind": "text area",
    "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Offering 2 description: Customer Benefit notes",
-   "label": "Notes",
-   "placeholder": "",
-   "w": 424,
-   "h": 71,
-   "size": 18,
-   "rowsAttr": 2,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 2,
-   "chars": 86,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Offerings / card 2"
-   ]
-  },
-  {
-   "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
    "aria": "Segment 1, Offering 2 description: Content & Scope notes",
    "label": "Notes",
    "placeholder": "",
@@ -1097,6 +1059,25 @@
    "filled": true,
    "filledLines": 6,
    "chars": 224,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Offerings / card 2"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input.business-foundation-note",
+   "aria": "Segment 1, Offering 2 description: Customer Benefit notes",
+   "label": "Notes",
+   "placeholder": "",
+   "w": 424,
+   "h": 71,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 86,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Offerings / card 2"
@@ -1275,25 +1256,6 @@
   },
   {
    "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Profile 1 Objections notes",
-   "label": "Notes",
-   "placeholder": "",
-   "w": 424,
-   "h": 125,
-   "size": 18,
-   "rowsAttr": 2,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 4,
-   "chars": 151,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Segment Description / card 1"
-   ]
-  },
-  {
-   "kind": "text area",
    "cls": "numbered-list-input",
    "aria": "Functional needs for Segment 1, Profile 1 1",
    "label": "What does this person need?i",
@@ -1382,6 +1344,25 @@
    "filled": true,
    "filledLines": 2,
    "chars": 61,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Segment Description / card 1"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input.business-foundation-note",
+   "aria": "Segment 1, Profile 1 Objections notes",
+   "label": "Notes",
+   "placeholder": "",
+   "w": 424,
+   "h": 125,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 4,
+   "chars": 151,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Segment Description / card 1"
@@ -1522,25 +1503,6 @@
   },
   {
    "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
-   "aria": "Segment 1, Profile 2 Objections notes",
-   "label": "Notes",
-   "placeholder": "",
-   "w": 424,
-   "h": 125,
-   "size": 18,
-   "rowsAttr": 2,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 4,
-   "chars": 146,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Foundation & Engagement / tile Segment Description / card 2"
-   ]
-  },
-  {
-   "kind": "text area",
    "cls": "numbered-list-input",
    "aria": "Functional needs for Segment 1, Profile 2 1",
    "label": "What does this person need?i",
@@ -1629,6 +1591,25 @@
    "filled": true,
    "filledLines": 2,
    "chars": 50,
+   "where": "floating card",
+   "scenes": [
+    "Business System / Foundation & Engagement / tile Segment Description / card 2"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input.business-foundation-note",
+   "aria": "Segment 1, Profile 2 Objections notes",
+   "label": "Notes",
+   "placeholder": "",
+   "w": 424,
+   "h": 125,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 4,
+   "chars": 146,
    "where": "floating card",
    "scenes": [
     "Business System / Foundation & Engagement / tile Segment Description / card 2"
@@ -1803,7 +1784,7 @@
    "minLines": null,
    "filled": true,
    "filledLines": 3,
-   "chars": 114,
+   "chars": 103,
    "where": "floating card",
    "scenes": [
     "Business System / Infrastructure / tile Completed / card 1"
@@ -2077,9 +2058,85 @@
   },
   {
    "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
-   "aria": "Mission",
-   "label": "Notes",
+   "cls": "interview-input",
+   "aria": "Who do you serve?",
+   "label": "Your Business Todayi",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 71,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 56,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "What do you do for them?",
+   "label": "Your Business Todayi",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 71,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 49,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "Why does it matter to them?",
+   "label": "Your Business Todayi",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 71,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 53,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "Who else does your business help?",
+   "label": "Your Business Todayi",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 98,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 81,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "Mission statement",
+   "label": "Your Business Todayi",
    "placeholder": "",
    "w": 294.5,
    "h": 557,
@@ -2096,9 +2153,47 @@
   },
   {
    "kind": "text area",
-   "cls": "interview-input.business-foundation-note",
-   "aria": "Vision",
-   "label": "Notes",
+   "cls": "interview-input",
+   "aria": "What will be different for your customers by 2032?",
+   "label": "What will be different for your customers by 2032?i",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 98,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 84,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "What will your business be by then?",
+   "label": "What will be different for your customers by 2032?i",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 125,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 4,
+   "chars": 102,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "Vision statement",
+   "label": "What will be different for your customers by 2032?i",
    "placeholder": "",
    "w": 294.5,
    "h": 503,
