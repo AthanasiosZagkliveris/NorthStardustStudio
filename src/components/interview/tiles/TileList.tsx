@@ -600,6 +600,7 @@ export function TileList({
                             alerts?.[position] ? "section-tile-list-alert" : "",
                             marks?.[position]?.empty ? "section-tile-list-empty" : "",
                             marks?.[position]?.teal ? "section-tile-list-teal" : "",
+                            marks?.[position]?.made ? "section-tile-list-made" : "",
                             marks?.[position]?.channel ? "section-tile-list-channel" : "",
                             marks?.[position]?.bullet ? "section-tile-list-bullet" : "",
                             marks?.[position]?.centre ? "section-tile-list-centre" : "",

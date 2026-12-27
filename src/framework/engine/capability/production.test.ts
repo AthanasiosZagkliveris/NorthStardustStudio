@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { asMachine, asProduction, bookedHours, floorFit, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock } from "./production.ts";
+import { asMachine, asProduction, bookedHours, floorFit, productionFlags, productionLimit, emptyMachine, madeBeforeOpening, openingStock, productionDateFaults, productionLanes, productionMakes, productionUses, salesBeyondStock, productionAllowed } from "./production.ts";
 import type { BusinessActivityValue, BusinessResourceSlotValue } from "./types.ts";
 
 describe("Production on an activity card (Questions 19 s4.24)", () => {
     const routine = (frequency: string) => ({ timing: "routine" as const, frequency });
+    it("offers the section on a Production card, and of the cards an Offering makes on Make the products only (owner, 2026-12-27)", () => {
+        expect(productionAllowed({ category: "production" })).toBe(true);
+        expect(productionAllowed({ category: "marketing" })).toBe(false);
+        expect(productionAllowed({ category: "production", offeringActivity: "make:o-1" })).toBe(true);
+        for (const made of ["stock", "build", "update", "write", "design", "prepare", "sessions"]) {
+            expect(productionAllowed({ category: "production", offeringActivity: made + ":o-1" })).toBe(false);
+        }
+    });
     it("makes whole runs only, times the Rate's units and the Unit's Qty", () => {
         const printer = { ...routine("daily"), production: { unitId: "p", hours: "20", rateUnits: "1", rateHours: "4", inputs: [] } };
         expect(productionMakes(printer, { quantity: "1" })).toEqual({ runs: 5, perPeriod: 5, perMonth: 108.33 });
