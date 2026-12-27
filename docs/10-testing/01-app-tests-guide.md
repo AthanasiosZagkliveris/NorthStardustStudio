@@ -3047,9 +3047,10 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - gives a partner the partners' rule and no staff line
   - leaves the source out for a country without a status test, and gives nothing without a type
 
-#### production.test.ts (20)
+#### production.test.ts (21)
 
-- **Production on an activity card (Questions 19 s4.24)** (4)
+- **Production on an activity card (Questions 19 s4.24)** (5)
+  - offers the section on a Production card, and of the cards an Offering makes on Make the products only (owner, 2026-12-27)
   - makes whole runs only, times the Rate's units and the Unit's Qty
   - gives a one-off its whole period and no month
   - makes nothing while the Unit, its Hrs or the Rate are missing

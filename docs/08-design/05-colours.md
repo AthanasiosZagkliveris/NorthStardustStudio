@@ -288,7 +288,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
 | `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
-| `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 36 | 2, 4, 5, 6, 7 |
+| `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 37 | 2, 4, 5, 6, 7 |
 | `--text-primary-ink` | Text | #023a94 | #adccff | #1a456b | 2 | 6 |
 | `--text-quiet` | Text | #9498a0 | #94999e | #85796a | 2 |  |
 | `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 18 | 6 |
@@ -603,9 +603,9 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/pages/capability-overview.css:612` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | #0f662f | `--channel-marker: #0f662f;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | #76c788 | `--channel-marker: #76c788;` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:768` | #ffffff | `color: #ffffff;` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:781` | rgba(0, 0, 0, 0.65) | `background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:791` | rgba(0, 0, 0, 0.6) | `text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:777` | #ffffff | `color: #ffffff;` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:790` | rgba(0, 0, 0, 0.65) | `background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:800` | rgba(0, 0, 0, 0.6) | `text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);` |
 <!-- /colours:written -->
 
 The colour families of section 2 are data, not stylesheet colours: the Capability colours (`src/data/capabilities.ts`, with the fallback `#111827`), the work colours (`WorkColours.ts`) and the palette hues (`Palette.ts`).
@@ -713,7 +713,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
 | `section-tiles/04-tile-slot-and-floating-card.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--shadow-12`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge` |
 | `section-tiles/05-card-statuses-and-completed.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-line-accent` |
-| `section-tiles/06-floating-card-links-and-rows.css` | `--bg-hover`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
+| `section-tiles/06-floating-card-links-and-rows.css` | `--bg-hover`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `section-tiles/07-floating-cards-and-page-layout.css` | `--bg-card-tint`, `--bg-hover`, `--bg-page`, `--line-card`, `--line-rule`, `--shadow-18`, `--text-completed-ink`, `--text-default`, `--text-on-fill`, `--text-strong`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--title-ink` |
 | `section-tiles/08-card-costs-and-payment-plans.css` | `--line-faint`, `--line-primary`, `--text-default`, `--text-muted` |
 | `section-tiles/09-segment-frame-and-dialogs.css` | `--bg-hover`, `--line-card`, `--text-secondary`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
@@ -729,5 +729,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 91 stylesheets. The most shared: `--text-default` (58), `--text-muted` (45), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
+**147 colour tokens** are drawn by 91 stylesheets. The most shared: `--text-default` (58), `--text-muted` (45), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (34), `--theme-ground-paper` (31), `--text-subtle` (25).
 <!-- /colours:register -->

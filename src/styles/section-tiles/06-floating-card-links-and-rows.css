@@ -280,6 +280,15 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 }
 
+/* A line of a card an Offering made: its text and its bullet in the primary blue (owner, 2026-12-27 11:37 UTC+2, "Make the offering made listed activities blue,
+   similarly to the channel created"; Infra spec §4). An incomplete card's red and an empty category's muted ink win over it. */
+.section-tile-list > li.section-tile-list-made:not(.section-tile-list-alert),
+.section-tile-list > li.section-tile-list-made:not(.section-tile-list-alert) .section-tile-link {
+
+    color: var(--text-primary);
+
+}
+
 /* A line that holds cards a channel made: TWO bullets, one above the other in the bullet column (the line's own bullet on top, the channel's teal one right
    under it, a 2px gap, both the normal size, together centred on the line like a single bullet). They share the x of every bullet, so the text stays in
    the column of the other lines. */
