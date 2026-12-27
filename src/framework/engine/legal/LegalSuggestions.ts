@@ -3,6 +3,7 @@ import { legalFeesChecked, paidStaffOf } from "./LegalStarts.ts";
 import { effectiveOfferingAnswers } from "../answers/EffectiveAnswers.ts";
 import { segmentIdentityOf, segmentIsBusiness } from "../SegmentContext.ts";
 import { usStateOf } from "./UsStates.ts";
+import { workPlaceOf } from "./PlaceOfWork.ts";
 import { COMPANY_FORM, musicFromCode, personalDataFromCode, professionFromCode } from "./LegalFacts.ts";
 import { SAFETY_KINDS, SAFETY_KIND_NAMES, SAFETY_LINES, SAFETY_SAID, SAFETY_SOURCES, safetyLineSource, safetyLineText, safetyRoleText, safetyRule } from "./ProductSafety.ts";
 import { organisationSafety } from "./OfferingSafety.ts";
@@ -12,6 +13,7 @@ import { streamRevenue } from "../financial/revenue.ts";
 import { planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
 import { figureNote, figureOn, legalFigure } from "./LegalFigures.ts";
+import { SOURCES } from "../Sources.ts";
 
 /*
     (Stage 3, decisions 3 and 4: an insurance premium is costed once, on its Insurance card in Infrastructure & Capability, and business rates with the premises;
@@ -70,6 +72,9 @@ export function thresholdMonth(earned: readonly number[], threshold: number): nu
 export function legalSuggestions(f: Foundation, today: Date = new Date()): LegalSuggestion[] {
     const { country, subdivision, legalForm } = f.legalEntity.organisation;
     const out: LegalSuggestion[] = [];
+    /** A figure of the register in force today, and the page it rests on (LegalFigures.ts; Research 25 F4, F17 to F20). */
+    const held = <T>(id: string, where = country): T => figureOn<T>(id, where, today)!.value;
+    const page = (id: string, where = country) => legalFigure(id, where)!.source.url;
 
     // (b) THE CONSUMPTION TAX at its threshold, from the forecast's monthly turnover; once registered, nothing is said.
     const tax = CONSUMPTION_TAXES[country];
@@ -117,13 +122,18 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
             out.push({ rule: country + "-safety-open", text: "Product safety: some products have safety rules of their own (" + names.slice(0, -1).join(", ") + " and " + names[names.length - 1] + "). Before you sell one, check its rules: the “i” beside your activity code lists them.", source });
         }
         out.push({ rule: country + "-safety-duties", text: "Product safety duties: " + (safety.making ? safetyRoleText(country, false) : "") + (safety.making && safety.trade ? " " : "") + (safety.trade ? safetyRoleText(country, true) : ""), source });
+        // (Northern Ireland, under the Windsor Framework, keeps the EU's rules for manufactured goods: the law by place proposal P4, G6.)
+        if (country === "GB" && workPlaceOf(f.legalEntity.organisation) === "NIR") {
+            out.push({ rule: "GB-NI-goods", text: "Goods sold in Northern Ireland: the EU's rules for manufactured goods apply there under the Windsor Framework. A product that needs a conformity mark carries the CE mark, with UKNI beside it where a UK body in Northern Ireland assessed it.", source: SOURCES.niManufacturedGoods.url });
+        }
     }
 
     // HALLMARKS, THE ZERO RATE AND PRODUCT LIABILITY, from each Physical product's kind (Questions 10, section 9).
     if (safety.precious && (country === "GB" || country === "IE") && !said(f, /hallmark/i)) {
+        const grams = held<Record<"gold" | "silver" | "platinum" | "palladium", number>>("hallmark-weights");
         out.push(country === "GB"
-            ? { rule: "GB-hallmark", text: "Hallmarks: an item sold as gold over 1 g, silver over 7.78 g, platinum over 0.5 g or palladium over 1 g is hallmarked by an assay office before it is sold, and the dealer's notice is shown where it is sold.", source: "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary" }
-            : { rule: "IE-hallmark", text: "Hallmarks: every item sold as gold, silver, platinum or palladium is hallmarked by the Assay Office before it is sold, whatever it weighs.", source: "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print" });
+            ? { rule: "GB-hallmark", text: "Hallmarks: an item sold as gold over " + grams.gold + " g, silver over " + grams.silver + " g, platinum over " + grams.platinum + " g or palladium over " + grams.palladium + " g is hallmarked by an assay office before it is sold, and the dealer's notice is shown where it is sold.", source: page("hallmark-weights") }
+            : { rule: "IE-hallmark", text: "Hallmarks: every item sold as gold, silver, platinum or palladium is hallmarked by the Assay Office before it is sold, whatever it weighs.", source: page("hallmark-weights") });
     }
     if (country === "GB" && (safety.childrensClothing || safety.books)) {
         const what = [safety.childrensClothing ? "young children's clothing and shoes (VAT Notice 714)" : "", safety.books ? "printed books (VAT Notice 701/10)" : ""].filter(Boolean).join(" and ");
@@ -133,7 +143,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         out.push({ rule: "IE-zero-rate", text: "The zero rate: certain clothing and shoes for children under 11 carry 0% VAT once you are registered, so their prices have no VAT to add.", source: "https://www.revenue.ie/en/vat/vat-on-goods/clothing-footwear/clothing.aspx" });
     }
     if (safety.liability && !insured(f, /products?( and [a-z]+)? liabilit/i)) {
-        out.push({ rule: "product-liability", text: "Product liability: the maker or importer answers for harm a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. Add an Insurances card for product liability cover.", source: "" });
+        out.push(productLiability(country));
     }
 
     // DIGITAL PRODUCTS AND SERVICES: CHILDREN, E-PUBLICATIONS AND INSURANCE (Questions 10, section 10; the plan "Physical product: Function questions", its review R3, R5, R6).
@@ -191,13 +201,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         // (Wherever customers' details may be kept -- a people Segment, an Offering sold online -- or the activity keeps people's details (the code), the fee is suggested with
         // its exemption named; the question that asked it is withdrawn: owner, 2026-11-19 21:44 UTC+2, "What is the point of the: What do you keep people's details for?".)
         if ((online || personalDataFromCode(country, code) === "other") && !said(f, /\bICO\b|data protection/i)) {
-            out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£52 at the smallest tier, £5 less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response" });
-        }
-        // MUSIC (GB18; owner, 2026-11-19 21:05 UTC+2: "Use it only wherever is required"): no question; the licence is suggested where it is required in practice --
-        // an activity code of PPL PRS's sectors (musicFromCode), or an In Person channel of public gatherings, Event / Talk or Market / Pop-up.
-        const gatherings = f.engagement.segments.some(entry => entry.channels.some(channel => channel.name === "Event / Talk" || channel.name === "Market / Pop-up"));
-        if ((musicFromCode(country, code) || gatherings) && !said(f, /music licen/i)) {
-            out.push({ rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work (to customers, guests or staff) or on a phone's hold line needs it; a one-off event can use a temporary permit, and royalty-free music needs none. It is costed with the premises or the activity.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" });
+            out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£" + held<{ fee: number }>("data-protection-fee").fee + " at the smallest tier, £" + held<{ directDebitOff: number }>("data-protection-fee").directDebitOff + " less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: page("data-protection-fee") });
         }
         // (c) EMPLOYERS' LIABILITY INSURANCE, once someone is employed: a paid Staff card, never a Partner or Supplier (a contractor is not employed). HSE40 (the HSE's
         // guide to the Act): close relatives are exempt, but not in a business incorporated as a limited company; a company employing only its owner, who holds 50% or more
@@ -206,20 +210,22 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         // (Where every paid member of staff is a close relative and the business is not a company, it is exempt: LF3, on the Staff card.)
         const employees = paidStaffOf(f.capability);
         const allFamily = !company && employees.length > 0 && employees.every(person => person.family === "yes");
-        if (employees.length > 0 && !allFamily && !said(f, /employers.? liability/i)) {
+        // (Northern Ireland: HSENI's page, the same least cover; it names no exemption, so none is said there. The law by place proposal P4, G5.)
+        const ulster = workPlaceOf(f.legalEntity.organisation) === "NIR";
+        if (employees.length > 0 && (ulster || !allFamily) && !said(f, /employers.? liability/i)) {
             out.push({
                 rule: "GB11",
-                text: "Employers' liability insurance: required once you employ someone, at least £5 million of cover, its certificate on show. "
-                    + (company ? "A limited company needs it for family members too; one that employs only its owner, holding 50% or more of its shares, is exempt." : "A business whose employees are all close relatives is exempt.")
-                    + " Its premium is costed once, as an Insurance card on Infrastructure & Capability (Documents & Rights).",
-                source: "https://www.hse.gov.uk/pubns/hse40.pdf"
+                text: "Employers' liability insurance: required once you employ someone, at least £" + held<number>("employers-liability-cover") / 1_000_000 + " million of cover, its certificate on show. "
+                    + (ulster ? "" : company ? "A limited company needs it for family members too; one that employs only its owner, holding 50% or more of its shares, is exempt. " : "A business whose employees are all close relatives is exempt. ")
+                    + "Its premium is costed once, as an Insurance card on Infrastructure & Capability (Documents & Rights).",
+                source: ulster ? SOURCES.hseniEmployersLiability.url : page("employers-liability-cover")
             });
         }
-        // (c) BUSINESS RATES on premises of the business's own; small business rate relief takes them to nothing at a rateable value up to £12,000, tapering to £15,000.
+        // (c) BUSINESS RATES on premises of the business's own; small business rate relief takes them to nothing up to a rateable value (the register, `rate-relief`).
         // (A home is no business premises: the Workspace's kind says it, with no question; Questions 10, stage 4.)
         const premises = (f.capability.resources[WORKSPACE_GROUP_ID] ?? []).some(subsection => subsection.id === PREMISES_GROUP_ID && subsection.slots.some(slot => slot.workspaceKind !== "home"));
         if (premises && !said(f, /business rates/i)) {
-            out.push({ rule: "GB17", text: "Business rates: premises of the business's own pay them to the council; small business rate relief takes them to nothing at a rateable value up to £12,000, tapering to £15,000. Your council's bill says which; they are costed with the premises, on Infrastructure & Capability.", source: "https://www.gov.uk/introduction-to-business-rates" });
+            out.push({ rule: "GB17", text: ratesText(workPlaceOf(f.legalEntity.organisation), where => held("rate-relief", where)), source: page("rate-relief", ratesRow(workPlaceOf(f.legalEntity.organisation))) });
         }
     }
 
@@ -230,10 +236,10 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         const where = country === "GB" ? "the UK" : "Ireland and the EU";
         const law = country === "GB" ? "Consumer Contracts Regulations 2013" : "Consumer Rights Directive 2011/83/EU";
         if (toPeople("Digital product") && !said(f, /right to cancel|cooling.off/i)) {
-            out.push({ rule: country + "-cancel-digital", text: "Right to cancel digital products: people in " + where + " who buy online have 14 days to cancel, unless they agree at checkout to lose it once the download or access starts. Ask for that agreement before they get it (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/37" : "https://eur-lex.europa.eu/eli/dir/2011/83/oj" });
+            out.push({ rule: country + "-cancel-digital", text: "Right to cancel digital products: people in " + where + " who buy online have " + held<number>("cancel-days") + " days to cancel, unless they agree at checkout to lose it once the download or access starts. Ask for that agreement before they get it (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/37" : page("cancel-days") });
         }
         if (toPeople("Service") && !said(f, /right to cancel|cooling.off/i)) {
-            out.push({ rule: country + "-cancel-service", text: "Right to cancel services: people in " + where + " who book online, by phone or away from your place have 14 days to cancel; where they ask you to start sooner and then cancel, they pay for the work done. A leisure activity booked for a set date, such as a class, a course or an event, has no right to cancel (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28" : "https://eur-lex.europa.eu/eli/dir/2011/83/oj" });
+            out.push({ rule: country + "-cancel-service", text: "Right to cancel services: people in " + where + " who book online, by phone or away from your place have " + held<number>("cancel-days") + " days to cancel; where they ask you to start sooner and then cancel, they pay for the work done. A leisure activity booked for a set date, such as a class, a course or an event, has no right to cancel (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28" : page("cancel-days") });
         }
         if (toPeople("Digital product") && !said(f, /\bOSS\b|one stop shop/i)) {
             out.push({ rule: country + "-digital-vat", text: country === "GB"
@@ -242,11 +248,43 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         }
     }
 
+    // MUSIC (GB18; owner, 2026-11-19 21:05 UTC+2: "Use it only wherever is required"): no question; the licence is suggested where it is required in practice --
+    // an activity code of the licensing bodies' sectors (musicFromCode), or an In Person channel of public gatherings, Event / Talk or Market / Pop-up. Ireland,
+    // Australia and New Zealand each by their own licence and official page (the law by place proposal P7, G20); the US and Canada wait for an official page
+    // that names the licence plainly.
+    const gatherings = f.engagement.segments.some(entry => entry.channels.some(channel => channel.name === "Event / Talk" || channel.name === "Market / Pop-up"));
+    const licence = MUSIC_LICENCES[country];
+    if (licence && (musicFromCode(country, code) || gatherings) && !said(f, /music licen/i)) {
+        out.push({ rule: licence.rule, text: licence.text + " It is costed with the premises or the activity.", source: licence.source });
+    }
+
     // EVERY US STATE FROM ITS ROW (owner, 2026-11-19 21:44 UTC+2: "the whole USA, not only NY"; UsStates.ts): the state's sales tax registration where the business
     // sells goods and the state has a sales tax; where the row holds no confirmed filing for the legal form, the founder checks the state's own page.
     if (country === "US" && legalForm.trim()) {
         const goods = f.segments.some(segment => segment.offerings.some(offering => offering.category === "Physical product"));
-        out.push(...usStateSuggestions(subdivision, legalForm, goods, f.legalEntity.tax.consumptionTaxStatus === "yes" || said(f, /sales tax|seller'?s permit/i)));
+        out.push(...usStateSuggestions(subdivision, legalForm, goods, f.legalEntity.tax.consumptionTaxStatus === "yes" || said(f, /sales tax|seller'?s permit/i), workPlaceOf(f.legalEntity.organisation) || subdivision));
+        // (California's Proposition 65, for physical products from a business working there: the law by place proposal P3, G18; OEHHA.)
+        if (goods && workPlaceOf(f.legalEntity.organisation) === "CA" && !said(f, /proposition 65|prop\.? ?65/i)) {
+            out.push({ rule: "US-CA-prop65", text: "Proposition 65 (California): a business with 10 or more employees gives a clear and reasonable warning before it exposes anyone to a chemical on the state's list, on the product or its label.", source: SOURCES.prop65Businesses.url });
+        }
+    }
+
+    // AUSTRALIA'S PRIVACY ACT (the law by place proposal P5, G19; OAIC "Small business"): it covers a business over the turnover line, and some whatever their
+    // size. The register's `privacy-turnover` holds the line.
+    if (country === "AU" && !said(f, /privacy act|privacy principles/i)) {
+        out.push({ rule: "AU-privacy", text: "Privacy Act 1988: it covers a business with an annual turnover over " + money("$", held<number>("privacy-turnover")) + ", and, whatever its turnover, a health service provider, a business that trades in personal information and a contractor under a Commonwealth contract, among others. A business it covers follows the Australian Privacy Principles.", source: page("privacy-turnover") });
+    }
+
+    // THE PROVINCE'S OWN SALES TAX (the law by place proposal P2, G2; the CRA's table of rates): beside the 5% GST, British Columbia and Saskatchewan keep a PST,
+    // Manitoba its RST and Quebec its QST, each registered for with the province where the business works (PlaceOfWork.ts). The province's page says which sales
+    // it taxes and who registers. The HST provinces' tax is one, with the GST.
+    if (country === "CA") {
+        const province = workPlaceOf(f.legalEntity.organisation);
+        const rate = province ? figureOn<number>("provincial-sales-tax", "CA-" + province, today)?.value : undefined;
+        const tax = PROVINCIAL_TAX[province];
+        if (rate !== undefined && tax && f.segments.length > 0 && !said(f, tax.mention)) {
+            out.push({ rule: "CA-PST", text: tax.name + " at " + rate + "%, beside the 5% GST: " + tax.where + " collects it on the goods and services it taxes. Register with " + tax.with + " before your first taxed sale; its page says which sales it covers and who must register.", source: tax.source });
+        }
     }
 
     // A FEE WHOSE OFFICIAL CHECK IS OVER 12 MONTHS OLD (decision 5).
@@ -265,16 +303,57 @@ function identityOf(f: Foundation) {
     return segmentIdentityOf(f.legalEntity.organisation, f.stage);
 }
 
-/** A US state's own notes (UsStates.ts): its sales tax registration where the business sells goods, the state has a sales tax and nothing says it is done; where
-    the state's row holds no confirmed filing for an LLC or a corporation, the founder checks the state's own page. Nothing for a state the row confirms. */
-export function usStateSuggestions(subdivision: string, legalForm: string, sellsGoods: boolean, salesTaxDone: boolean): LegalSuggestion[] {
-    const state = usStateOf(subdivision);
-    if (!state) {
-        return [];
+/** The product liability line. New Zealand: ACC covers a person's injury and the law bars suing for it (Accident Compensation Act 2001 s.317), so the cover there
+    is for damage to property (the law by place proposal P7, G17). */
+export function productLiability(country: string): LegalSuggestion {
+    return country === "NZ"
+        ? { rule: "product-liability", text: "Product liability: the maker or importer answers for damage a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. ACC covers a person hurt by it, and the law bars suing for the injury, so the cover is for damage to property. Add an Insurances card for product liability cover.", source: SOURCES.nzAccBar.url }
+        : { rule: "product-liability", text: "Product liability: the maker or importer answers for harm a faulty toy, baby item, cosmetic, electrical item or piece of safety gear causes. Add an Insurances card for product liability cover.", source: "" };
+}
+
+/** Each country's music licence, by its own official page (GB18; the law by place proposal P7, G20). */
+const MUSIC_LICENCES: Readonly<Record<string, { rule: string; text: string; source: string }>> = {
+    GB: { rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work (to customers, guests or staff) or on a phone's hold line needs it; a one-off event can use a temporary permit, and royalty-free music needs none.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" },
+    IE: { rule: "IE-music", text: "Music licences (IMRO and PPI): music, radio or TV played at work, to customers or staff, needs both, each by its tariff for the kind of premises.", source: SOURCES.imroPublicPerformance.url },
+    AU: { rule: "AU-music", text: "Music licence (OneMusic): copyrighted music played in a commercial setting, from streaming, CDs, radio or live, needs a licence, and OneMusic's single licence covers almost any song. A recording made public over 70 years ago generally needs none.", source: SOURCES.auPlayingMusic.url },
+    NZ: { rule: "NZ-music", text: "Music licence (OneMusic): music or radio played at business premises is a public performance under the Copyright Act 1994 and needs the copyright owners' permission; a OneMusic licence covers APRA's and Recorded Music NZ's.", source: SOURCES.nzPublicUse.url }
+};
+
+/** The register's row of small business rate relief for the nation where the business works (England's is "GB"). */
+const ratesRow = (nation: string) => ["WLS", "SCT", "NIR"].includes(nation) ? "GB-" + nation : "GB";
+
+/** Business rates and the small business rate relief of the nation where the business works (the law by place proposal P4, G4; the register's `rate-relief`). */
+function ratesText(nation: string, held: (where: string) => unknown): string {
+    const relief = held(ratesRow(nation)) as Record<string, number>;
+    const pound = (amount: number) => money("£", amount);
+    if (nation === "NIR") {
+        return "Business rates: premises of the business's own pay them to Land & Property Services; Small Business Rate Relief takes 50% off at a net annual value up to " + pound(relief.half) + ", 25% up to " + pound(relief.quarter) + " and 20% up to " + pound(relief.fifth) + ". The rate bill says which; they are costed with the premises, on Infrastructure & Capability.";
     }
+    const scheme = nation === "SCT" ? "the Small Business Bonus Scheme takes them to nothing at a rateable value up to " + pound(relief.none) + ", tapering to 25% off at " + pound(relief.quarter) + " and to nothing at " + pound(relief.taper)
+        : "small business rate relief takes them to nothing at a rateable value up to " + pound(relief.none) + ", tapering to " + pound(relief.taper);
+    return "Business rates: premises of the business's own pay them to the council; " + scheme + ". Your council's bill says which; they are costed with the premises, on Infrastructure & Capability.";
+}
+
+/** The four provinces' own sales taxes: what each is called, who collects it and where it is registered for (the CA-PST suggestion). */
+const PROVINCIAL_TAX: Readonly<Record<string, { name: string; where: string; with: string; mention: RegExp; source: string }>> = {
+    BC: { name: "British Columbia's PST", where: "a business in British Columbia", with: "the province", mention: /\bPST\b|provincial sales tax/i, source: SOURCES.bcPstRegister.url },
+    SK: { name: "Saskatchewan's PST", where: "a business in Saskatchewan", with: "the province", mention: /\bPST\b|provincial sales tax/i, source: SOURCES.skPstNumber.url },
+    MB: { name: "Manitoba's RST", where: "a business in Manitoba", with: "the province", mention: /\bRST\b|retail sales tax/i, source: SOURCES.mbRstRegister.url },
+    QC: { name: "Quebec's QST", where: "a business in Quebec", with: "Revenu Québec", mention: /\bQST\b|\bTVQ\b/i, source: SOURCES.qcQstRegister.url }
+};
+
+/** A US state's own notes (UsStates.ts): the sales tax registration of the state where the business works (PlaceOfWork.ts: the ZIP code, else the state of
+    formation) where it sells goods, that state has a sales tax and nothing says it is done; where the state of formation's row holds no confirmed filing for an
+    LLC or a corporation, the founder checks that state's own page. Nothing for a state the row confirms. */
+export function usStateSuggestions(subdivision: string, legalForm: string, sellsGoods: boolean, salesTaxDone: boolean, workState: string = subdivision): LegalSuggestion[] {
+    const state = usStateOf(subdivision);
+    const works = usStateOf(workState);
     const out: LegalSuggestion[] = [];
-    if (sellsGoods && state.salesTax && state.salesTaxRegistration && !salesTaxDone) {
-        out.push({ rule: "US-sales-tax", text: "Register for sales tax before your first sale: " + state.salesTaxRegistration + ".", source: state.sources[0] });
+    if (works && sellsGoods && works.salesTax && works.salesTaxRegistration && !salesTaxDone) {
+        out.push({ rule: "US-sales-tax", text: "Register for sales tax before your first sale: " + works.salesTaxRegistration + ".", source: works.sources[0] });
+    }
+    if (!state) {
+        return out;
     }
     const filings = /(LLC)/.test(legalForm) ? state.llc : /Corporation/.test(legalForm) ? state.corporation : undefined;
     if (/(LLC)|Corporation/.test(legalForm) && !filings?.formation && !filings?.report) {

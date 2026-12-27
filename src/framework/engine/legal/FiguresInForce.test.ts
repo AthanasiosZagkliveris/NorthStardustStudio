@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+// (The register as written: the day the nightly refresh last read each row, figuresChecked.ts, moves every night, and is tested in figuresChecked.test.ts.)
+vi.mock("./figuresChecked.ts", () => ({ FIGURES_CHECKED: {} }));
 import { figuresInForce } from "./FiguresInForce.ts";
 
 describe("figures in force for an Organisation (Research 25 s6, R5)", () => {

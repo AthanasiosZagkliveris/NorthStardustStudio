@@ -1,7 +1,7 @@
 /*
     EVERY TEST, WRITTEN FROM THE TESTS THEMSELVES (the tests review, 2026-12-11: the list was written by hand, so its counts drifted from the tests and
     every new test file meant editing it by hand). Collects every test with `vitest list` (no test runs) and writes the part of the tests guide from
-    "## Every test, in detail" to its end: the count of each group and folder, then each file's tests under the describe blocks they stand in, in the
+    "## Every test, in detail" to its end: the groups, then each file's tests under the describe blocks they stand in, in the
     words the tests use. The guide's first part, above that heading, is written by hand.
 
         npm run docs:tests          writes it (about a minute: Vitest collects every file)
@@ -56,7 +56,6 @@ function collect(from) {
 }
 
 const count = n => n.toLocaleString("en-GB");
-const plural = (n, word) => count(n) + " " + word + (n === 1 ? "" : "s");
 
 /** The generated part of the guide. */
 export function write(tests) {
@@ -76,21 +75,15 @@ export function write(tests) {
     }
     const out = [START, ""];
     out.push("Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.", "");
-    out.push("**" + plural(tests.length, "test") + " in " + plural(files.length, "file") + ".**", "");
-    out.push("| Group | Tests | Files |", "| --- | --- | --- |");
+    // (No totals for the whole list, a group or a folder: every new test would change them, so two pull requests that add tests to different files would conflict. Each file and describe block keeps its own count; standard, section 2, item 2.)
+    out.push("The groups: " + GROUPS.map(group => "[" + group.name + "](#" + group.name.toLowerCase().replace(/ /g, "-") + "-every-test)").join(", ") + ".", "");
     for (const group of GROUPS) {
         const own = files.filter(file => groupOf(file) === group);
-        out.push("| [" + group.name + "](#" + group.name.toLowerCase().replace(/ /g, "-") + "-every-test) | " + count(own.reduce((sum, file) => sum + byFile.get(file).length, 0)) + " | " + count(own.length) + " |");
-    }
-    out.push("");
-    for (const group of GROUPS) {
-        const own = files.filter(file => groupOf(file) === group);
-        const n = own.reduce((sum, file) => sum + byFile.get(file).length, 0);
-        out.push("## " + group.name + ": every test", "", plural(own.length, "file") + ", " + plural(n, "test") + ". " + group.about, "");
+        out.push("## " + group.name + ": every test", "", group.about, "");
         const folders = [...new Set(own.map(file => file.slice(0, file.lastIndexOf("/") + 1)))];
         for (const folder of folders) {
             const inFolder = own.filter(file => file.slice(0, file.lastIndexOf("/") + 1) === folder);
-            out.push("### " + folder + " (" + plural(inFolder.length, "file") + ", " + plural(inFolder.reduce((sum, file) => sum + byFile.get(file).length, 0), "test") + ")", "");
+            out.push("### " + folder, "");
             for (const file of inFolder) {
                 const own = byFile.get(file);
                 out.push("#### " + file.slice(folder.length) + " (" + count(own.length) + ")", "");

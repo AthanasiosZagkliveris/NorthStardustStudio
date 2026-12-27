@@ -123,6 +123,9 @@ const ACCEPTED_DOMAINS = [
     "ccpc.ie",            // Competition and Consumer Protection Commission, Ireland's product safety authority (Questions 10, section 8)
     "cro.ie",             // Companies Registration Office, Ireland (Questions 10)
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
+    "revenuquebec.ca",    // Revenu Québec, Quebec's tax authority (the QST; the law by place proposal P2)
+    "gov.wales",          // the Welsh Government (Business Wales; the law by place proposal P4)
+    "mygov.scot",         // the Scottish Government's public services site (non-domestic rates relief; the law by place proposal P4)
     "irishstatutebook.ie", // Irish Statute Book, the Office of the Attorney General's official text of Irish Acts (the Hallmarking Act 1981; Questions 10, section 9)
     "dataprotection.ie",  // Ireland's Data Protection Commission (children online, Questions 10 s10)
     "ico.org.uk",         // Information Commissioner's Office, the UK data protection regulator (Questions 10)
@@ -1652,7 +1655,7 @@ export const SOURCES = {
         title: "Employers' Liability (Compulsory Insurance) Act 1969: a brief guide for employers",
         details: "HSE40(rev4)",
         publisher: "Health and Safety Executive",
-        url: "https://www.hse.gov.uk/pubns/hse40.htm",
+        url: "https://www.hse.gov.uk/pubns/hse40.pdf",
         checked: "2026-12-15"
     },
 
@@ -2018,6 +2021,298 @@ export const SOURCES = {
         publisher: "Employment New Zealand",
         url: "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
         checked: "2026-12-16"
+    },
+
+    dataProtectionFee: {
+        authors: ["Department for Science, Innovation and Technology"],
+        year: "2025",
+        title: "Data protection fee regime: government response",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response",
+        checked: "2026-12-27"
+    },
+
+    smallBusinessRateRelief: {
+        authors: ["GOV.UK"],
+        year: "n.d.",
+        title: "Small business rate relief",
+        in: "Apply for business rate relief",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/apply-for-business-rate-relief/small-business-rate-relief",
+        checked: "2026-12-27"
+    },
+
+    hallmarkingSummary: {
+        authors: ["British Hallmarking Council"],
+        year: "2022",
+        title: "Hallmarking: practical guidance - summary",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary",
+        checked: "2026-12-27"
+    },
+
+    ieHallmarkingAct: {
+        authors: ["Ireland"],
+        year: "1981",
+        title: "Hallmarking Act 1981",
+        publisher: "Irish Statute Book",
+        url: "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print",
+        checked: "2026-12-27"
+    },
+
+    ukCancellationPeriod: {
+        authors: ["United Kingdom"],
+        year: "2013",
+        title: "The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regulation 30: normal cancellation period",
+        publisher: "legislation.gov.uk",
+        url: "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30",
+        checked: "2026-12-27"
+    },
+
+    euCancellationPeriod: {
+        authors: ["European Parliament and Council of the European Union"],
+        year: "2011",
+        title: "Directive 2011/83/EU on consumer rights, Article 9: right of withdrawal",
+        publisher: "EUR-Lex",
+        url: "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+        checked: "2026-12-27"
+    },
+
+    ontarioPublicHolidays: {
+        authors: ["Government of Ontario"],
+        year: "2024",
+        title: "Public holidays",
+        in: "Your guide to the Employment Standards Act",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
+        checked: "2026-12-27"
+    },
+
+    nzPublicHolidayPay: {
+        authors: ["Employment New Zealand"],
+        year: "n.d.",
+        title: "Public holidays rights for employees",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-rights-for-employees",
+        checked: "2026-12-27"
+    },
+
+    confirmationStatement: {
+        authors: ["Companies House"],
+        year: "2022",
+        title: "Confirmation statement guidance",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/confirmation-statement-guidance",
+        checked: "2026-12-27"
+    },
+
+    companyTaxReturns: {
+        authors: ["HM Revenue & Customs"],
+        year: "n.d.",
+        title: "Company Tax Returns",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/company-tax-returns",
+        checked: "2026-12-27"
+    },
+
+    pscGuidance: {
+        authors: ["Companies House"],
+        year: "2022",
+        title: "People with significant control (PSCs)",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/people-with-significant-control-pscs",
+        checked: "2026-12-27"
+    },
+
+    registerEmployer: {
+        authors: ["HM Revenue & Customs"],
+        year: "n.d.",
+        title: "Register as an employer",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/register-employer",
+        checked: "2026-12-27"
+    },
+
+    rboFaqs: {
+        authors: ["Register of Beneficial Ownership"],
+        year: "n.d.",
+        title: "Register of Beneficial Ownership",
+        publisher: "Register of Beneficial Ownership",
+        url: "https://rbo.gov.ie/",
+        checked: "2026-12-26"
+    },
+
+    gbToysImporterDetails: {
+        authors: ["Office for Product Safety and Standards"],
+        year: "2025",
+        title: "Toys (Safety) Regulations 2011: Great Britain",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain",
+        checked: "2026-12-27"
+    },
+
+    caGstHstRates: {
+        authors: ["Canada Revenue Agency"],
+        year: "2025",
+        title: "GST/HST calculator (and rates)",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+        checked: "2026-12-27"
+    },
+
+    caExtraProvincial: {
+        authors: ["Corporations Canada"],
+        year: "2026",
+        title: "Provincial registration of federal business corporations",
+        publisher: "Innovation, Science and Economic Development Canada",
+        url: "https://ised-isde.canada.ca/site/corporations-canada/en/node/168",
+        checked: "2026-12-27"
+    },
+
+    bcPstRegister: {
+        authors: ["Government of British Columbia"],
+        year: "2026",
+        title: "Register to collect PST",
+        publisher: "Government of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/register",
+        checked: "2026-12-27"
+    },
+
+    skPstNumber: {
+        authors: ["Government of Saskatchewan"],
+        year: "2026",
+        title: "Apply for a PST number",
+        publisher: "Government of Saskatchewan",
+        url: "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax/apply-for-a-pst-number",
+        checked: "2026-12-27"
+    },
+
+    mbRstRegister: {
+        authors: ["Manitoba Finance"],
+        year: "2026",
+        title: "Bulletin No. 004: Registration requirements",
+        publisher: "Government of Manitoba",
+        url: "https://www.gov.mb.ca/finance/taxation/pubs/bulletins/004.pdf",
+        checked: "2026-12-27"
+    },
+
+    qcQstRegister: {
+        authors: ["Revenu Québec"],
+        year: "2026",
+        title: "Registering for the GST and QST",
+        publisher: "Revenu Québec",
+        url: "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/registering-for-the-gst-and-qst/",
+        checked: "2026-12-27"
+    },
+
+    walesRateRelief: {
+        authors: ["Business Wales"],
+        year: "2026",
+        title: "Non-domestic rates: small business rates relief",
+        publisher: "Welsh Government",
+        url: "https://businesswales.gov.wales/non-domestic-rates-small-business-rates-relief",
+        checked: "2026-12-27"
+    },
+
+    scotlandRateRelief: {
+        authors: ["mygov.scot"],
+        year: "2026",
+        title: "Reliefs you may be able to get",
+        in: "Non-domestic rates relief",
+        publisher: "Scottish Government",
+        url: "https://www.mygov.scot/non-domestic-rates-relief/reliefs-available",
+        checked: "2026-12-27"
+    },
+
+    niRateRelief: {
+        authors: ["Department of Finance (Northern Ireland)"],
+        year: "2010",
+        title: "The Rates (Small Business Hereditament Relief) Regulations (Northern Ireland) 2010, regulation 3",
+        publisher: "legislation.gov.uk",
+        url: "https://www.legislation.gov.uk/nisr/2010/4/regulation/3",
+        checked: "2026-12-27"
+    },
+
+    niManufacturedGoods: {
+        authors: ["Office for Product Safety and Standards"],
+        year: "2026",
+        title: "Placing manufactured goods on the market in Northern Ireland",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/placing-manufactured-goods-on-the-market-in-northern-ireland",
+        checked: "2026-12-27"
+    },
+
+    hseniEmployersLiability: {
+        authors: ["Health and Safety Executive for Northern Ireland"],
+        year: "n.d.",
+        title: "Employers' Liability Compulsory Insurance",
+        publisher: "HSENI",
+        url: "https://www.hseni.gov.uk/node/625",
+        checked: "2026-12-27"
+    },
+
+    scottishIncomeTax: {
+        authors: ["HM Revenue & Customs"],
+        year: "2026",
+        title: "Income Tax in Scotland",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/scottish-income-tax",
+        checked: "2026-12-27"
+    },
+
+    oaicSmallBusiness: {
+        authors: ["Office of the Australian Information Commissioner"],
+        year: "2024",
+        title: "Small business",
+        publisher: "OAIC",
+        url: "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business",
+        checked: "2026-12-27"
+    },
+
+    imroPublicPerformance: {
+        authors: ["Irish Music Rights Organisation"],
+        year: "2026",
+        title: "IMRO public performance licences 2026",
+        in: "Register of Copyright Licensing Bodies",
+        publisher: "Intellectual Property Office of Ireland",
+        url: "https://www.ipoi.gov.ie/media/ulcoq3gf/imro-public-performance-licences-2026.pdf",
+        checked: "2026-12-27"
+    },
+
+    auPlayingMusic: {
+        authors: ["business.gov.au"],
+        year: "2024",
+        title: "Playing music in your business",
+        publisher: "Australian Government",
+        url: "https://business.gov.au/legal/playing-music-in-your-business",
+        checked: "2026-12-27"
+    },
+
+    nzPublicUse: {
+        authors: ["Intellectual Property Office of New Zealand"],
+        year: "2026",
+        title: "Public use of copyright works",
+        publisher: "IPONZ",
+        url: "https://www.iponz.govt.nz/get-ip/copyright/use-of-copyright-works/",
+        checked: "2026-12-27"
+    },
+
+    prop65Businesses: {
+        authors: ["Office of Environmental Health Hazard Assessment"],
+        year: "2016",
+        title: "Businesses and Proposition 65",
+        publisher: "State of California",
+        url: "https://oehha.ca.gov/proposition-65/businesses-and-proposition-65",
+        checked: "2026-12-27"
+    },
+
+    nzAccBar: {
+        authors: ["New Zealand Parliament"],
+        year: "2001",
+        title: "Accident Compensation Act 2001, section 317: Proceedings for personal injury",
+        publisher: "New Zealand Legislation",
+        url: "https://www.legislation.govt.nz/act/public/2001/49/en/latest",
+        checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;
 

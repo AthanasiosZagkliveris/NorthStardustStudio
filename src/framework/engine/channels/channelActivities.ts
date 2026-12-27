@@ -25,7 +25,7 @@ interface ChannelActivity {
     /** A routine's rhythm as made; the founder may change it. */
     frequency: "daily" | "weekly" | "monthly";
     /** What it starts with: marketing runs from the Plan Start, the rest from the Opening Date. */
-    startsOn: "plan" | "opening";
+    startsOn: "before" | "opening";
     /** The Resources "i": what its channels need, then the other common ones. */
     resources: { channels: readonly string[]; common: readonly string[] };
     /** The Team "i": the partners and suppliers its channels need, then the other common ones. */
@@ -38,7 +38,7 @@ const OPERATIONAL: ChannelActivityPlace = { scope: "infrastructure", category: "
 
 export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
     {
-        id: "A1", name: "Promote on social media and in groups", place: MARKETING, frequency: "weekly", startsOn: "plan",
+        id: "A1", name: "Promote on social media and in groups", place: MARKETING, frequency: "weekly", startsOn: "before",
         work: "Plan, make and post what you share on your social pages and in groups, and answer comments.",
         resources: { channels: [], common: ["Phone photo kit", "A design app (often free)", "A scheduler (often free)"] },
         team: { channels: [], common: ["Advert space (social adverts)", "An influencer", "A photographer"] }
@@ -62,7 +62,7 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
         team: { channels: ["Landlord (when rented)"], common: ["Staff for opening hours"] }
     },
     {
-        id: "A5", name: "Markets, fairs and events", place: MARKETING, frequency: "monthly", startsOn: "plan",
+        id: "A5", name: "Markets, fairs and events", place: MARKETING, frequency: "monthly", startsOn: "before",
         work: "Book, prepare, travel to and run your stall or stand, then pack down.",
         resources: { channels: ["Stall or stand fee", "Venue hire", "Stall kit", "Market trader licence (sometimes)", "Event travel", "Card reader"], common: ["Van hire", "Public liability insurance"] },
         team: { channels: ["Event organiser", "Venue"], common: [] }
@@ -86,13 +86,13 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
         team: { channels: [], common: ["A bookkeeper or accountant"] }
     },
     {
-        id: "A9", name: "Collaborations", place: MARKETING, frequency: "monthly", startsOn: "plan",
+        id: "A9", name: "Collaborations", place: MARKETING, frequency: "monthly", startsOn: "before",
         work: "Find and brief referral partners, affiliates and influencers, check what they bring and pay them.",
         resources: { channels: ["Gifted products"], common: [] },
         team: { channels: ["Influencer", "Referral partner", "Affiliates"], common: [] }
     },
     {
-        id: "A10", name: "Run adverts and printed mail", place: MARKETING, frequency: "monthly", startsOn: "plan",
+        id: "A10", name: "Run adverts and printed mail", place: MARKETING, frequency: "monthly", startsOn: "before",
         work: "Plan and run an advert or a printed mailing, then check what it brought in.",
         resources: { channels: ["Printing"], common: [] },
         team: { channels: ["Printer", "Advert space"], common: ["A designer"] }
@@ -209,8 +209,8 @@ function withActivityChanged(capability: BusinessCapabilityValue, id: string, ch
 
 /**
  * THE CARDS THE CHANNELS MAKE, kept in step with the subchannels (B2-B4). For each of the ten cards:
- * - a subchannel stands under it and no card holds it: made once (and remembered in channelActivitiesMade), routine, at its frequency, starting with the Plan
- *   Start (marketing) or the Opening Date, its Description naming the subchannels, the Offerings they serve ticked (Offering's Capability only);
+ * - a subchannel stands under it and no card holds it: made once (and remembered in channelActivitiesMade), routine, at its frequency, starting Before
+ *   Opening Date (marketing, at the plan's first month) or with the Opening Date, its Description naming the subchannels, the Offerings they serve ticked (Offering's Capability only);
  * - one made before that the founder deleted is not made again;
  * - while it stands: its Offerings follow the subchannels' while it is untouched, its Description while it is still the list the app wrote;
  * - its last subchannel gone: an untouched card goes, an edited one stays.
@@ -246,7 +246,7 @@ export function withChannelActivities(
                 continue;
             }
             const place = placeOf(made, standing, allOfferings);
-            const startDate = made.startsOn === "plan" ? dates.planStart : dates.opening;
+            const startDate = made.startsOn === "before" ? dates.planStart || dates.opening : dates.opening;
             const activity: BusinessActivityValue = {
                 ...createBusinessActivity(place.category),
                 name: made.name,

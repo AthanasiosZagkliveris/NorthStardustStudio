@@ -44,7 +44,7 @@ describe("the cards the channels make", () => {
     it("makes one card for all its subchannels, in its place, with what the app knows", () => {
         const made = withChannelActivities(engagementWith(channel("c1", "Social Media", "Instagram", ["o1"]), channel("c2", "Social Media", "TikTok", ["o2"]), channel("c3", "Direct Payment", "Card")), asBusinessCapabilityValue(undefined), segments, dates);
         const social = made.offering.activities.find(activity => activity.channelActivity === "A1")!;
-        expect(social).toMatchObject({ name: "Promote on social media and in groups", category: "marketing", description: "Instagram and TikTok", offeringIds: ["o1", "o2"], timing: "routine", frequency: "weekly", startsOn: "plan", startDate: "2027-01-01", performerIds: [] });
+        expect(social).toMatchObject({ name: "Promote on social media and in groups", category: "marketing", description: "Instagram and TikTok", offeringIds: ["o1", "o2"], timing: "routine", frequency: "weekly", startsOn: "before", startDate: "2027-01-01", performerIds: [] });
         const books = made.activities.find(category => category.id === "operational")!.activities[0];
         expect(books).toMatchObject({ name: "Bookkeeping", category: "operational", channelActivity: "A8", offeringIds: [], startsOn: "opening", startDate: "2027-03-01" });
         expect(made.channelActivitiesMade).toEqual(["A1", "A8"]);

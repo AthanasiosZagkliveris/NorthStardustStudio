@@ -6,6 +6,7 @@ import { channelTileId, openChannelCard } from "../../tiles/openChannel.ts";
 import { useEffect, useMemo, useState } from "react";
 import { asGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
 import { withChannelActivities } from "../../../../framework/engine/channels/channelActivities.ts";
+import { offeringWorkOf, withOfferingActivities } from "../../../../framework/engine/capability/offeringActivities.ts";
 import CellRemoveButton from "../../../controls/CellRemoveButton.tsx";
 import { BusinessChannelValue, BusinessOfferingRelationshipsValue, BusinessRelationshipInteractionValue, BusinessRelationshipTypeValue, BusinessSegmentEngagementValue, asBusinessEngagementValue, businessFoundationSegments, createBusinessOfferingRelationships, createBusinessRelationshipInteraction, createBusinessRelationshipType, createBusinessSegmentEngagement } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import NumberedListInput from "../../fields/NumberedListInput.tsx";
@@ -135,7 +136,9 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         // (THE ACTIVITY CARDS THE CHANNELS MAKE (the channels plan, Part B; owner, 2026-12-19 00:27 UTC+2): the ten cards follow the subchannels -- made,
         // kept in step, removed while untouched (withChannelActivities). Written only where the page can write Infrastructure & Capability too.)
         if (onChangeCapability) {
-            const made = withChannelActivities(nextEngagement, capabilityValue, segments, { planStart: planStartDay, opening: asGlobalSettings(globalSettings).openingDate });
+            const dates = { planStart: planStartDay, opening: asGlobalSettings(globalSettings).openingDate };
+            // (And the cards the Offerings' answers make, beside them: withOfferingActivities.)
+            const made = withOfferingActivities(withChannelActivities(nextEngagement, capabilityValue, segments, dates), offeringWorkOf(segments, identity), dates);
             if (made !== capabilityValue) {
                 onChangeCapability(made);
             }
@@ -477,10 +480,8 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
 
     }
 
-    // (The Opening Date (Global Settings): Ready From starts at its month; 2.5, the second batch of the review.)
-    const openingDate = asGlobalSettings(globalSettings).openingDate;
     // (No Fees fold on a subchannel's card: the fee is the fee card's on Infrastructure & Capability, read from the Channel Fee Table; owner, 2026-12-19 11:46 UTC+2.)
 
-    return { identity, openingDate, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, segmentOf, segments, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
+    return { identity, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, segmentOf, segments, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
 
 }

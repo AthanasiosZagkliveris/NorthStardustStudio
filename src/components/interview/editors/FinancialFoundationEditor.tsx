@@ -47,6 +47,7 @@ import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, FUNDING_STATUS_NOTE, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
 import { OfferingInfo } from "./OfferingInfo.tsx";
+import { workPlaceOf } from "../../../framework/engine/legal/PlaceOfWork.ts";
 
 /** A funding source card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 const FUNDING_LABELS = ".business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child";
@@ -178,7 +179,7 @@ export default function FinancialFoundationEditor({
     const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(countedCards) };
     const chosenNatures = Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined]));
     const calculatedFor = (costLines: CostLine[]) => calculatedLines(
-        { foundation: page, revenuePage, lines: costLines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
+        { foundation: page, revenuePage, lines: costLines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
         incomeTaxRate(page)
     );
     const calculated = calculatedFor(lines);

@@ -289,7 +289,13 @@ export const ACTIVITY_FREQUENCIES = [
     { id: "annually", label: "Annually", period: "year", perMonth: 1 / 12 }
 ] as const;
 
-export const ACTIVITY_STARTS = [{ id: "plan", label: "Plan Start" }, { id: "opening", label: "Opening Date" }, { id: "date", label: "On a date" }] as const;
+/**
+ * WHAT A CARD STARTS WITH (the Offering-made cards plan, step 5; owner, 2026-12-27 01:54 UTC+2: the Plan Start leaves the list): Before Opening Date, the date
+ * Tiles works out (madeCardDates.ts: worked back from the card it waits for, else the plan's first month); the Opening Date; or On a date, its own Start date.
+ */
+export const ACTIVITY_STARTS = [{ id: "before", label: "Before Opening Date" }, { id: "opening", label: "Opening Date" }, { id: "date", label: "On a date" }] as const;
+/** WHEN A ROUTINE ENDS (step 6): Ongoing; the day before the Opening Date; or On a date, its own End date. */
+export const ACTIVITY_ENDS = [{ id: "ongoing", label: "Ongoing" }, { id: "opening", label: "Opening Date" }, { id: "date", label: "On a date" }] as const;
 export const ACTIVITY_TIMINGS = [
     { id: "routine", label: "Routine" },
     { id: "one-off", label: "One-off" }
@@ -346,10 +352,15 @@ export interface BusinessActivityValue {
      * WHAT A ROUTINE STARTS WITH (owner, 2026-12-18 10:27 UTC+2: "Routine activities could start as the Plan starts, or the Opening or a specific date"): the
      * Plan Start or the Opening Date, its Start date following that date; absent: On a date, its own Start date. Never on a one-off.
      */
-    startsOn?: "plan" | "opening";
+    startsOn?: "before" | "opening";
+    /**
+     * WHEN A ROUTINE ENDS (ACTIVITY_ENDS; the Offering-made cards plan, step 6): "opening", the day before the Opening Date, its End date following it; "date",
+     * its own End date; absent: Ongoing. Never on a one-off.
+     */
+    endsOn?: "opening" | "date";
     /** The day it starts (an ISO date); asked on every card. */
     startDate: string;
-    /** The day a one-off ends (an ISO date); "" on a routine. */
+    /** The day a one-off ends (an ISO date); on a routine, the day it ends (endsOn) or Ended on (Completed), else "". */
     endDate: string;
     /** The share of the card each linked Offering carries, by Offering id, when several are linked (they total 100%). */
     offeringShares: Record<string, string>;
@@ -378,6 +389,12 @@ export interface BusinessActivityValue {
      * instead. Absent on every other card.
      */
     channelActivity?: string;
+    /**
+     * THE WORK AN OFFERING NEEDS (the Offering-made cards plan; owner's go 2026-12-27 06:33 UTC+2): the card it stands for and the Offering it was made for,
+     * "make:offering-1" (OFFERING_ACTIVITIES in offeringActivities.ts), on the card the Offering's answers made or on the founder's own card used instead.
+     * Absent on every other card.
+     */
+    offeringActivity?: string;
     /**
      * PRODUCTION (owner, 2026-12-20 03:58 UTC+2, the Production section of a Production activity; "Resources that run by themselves" s7): the machine,
      * device, booked room or space the run takes (the Unit), its hours for the card's period, its Rate (units made in hours) and the inputs a run uses.
@@ -575,6 +592,8 @@ export interface BusinessCapabilityValue {
 
     /** The channel activities ("A1" to "A10") the channels have made, so one the founder deletes is not made again (withChannelActivities). */
     channelActivitiesMade?: string[];
+    /** The Offering-made activities ("make:offering-1") made so far, so one the founder deletes is not made again for that Offering (withOfferingActivities). */
+    offeringActivitiesMade?: string[];
 
 }
 

@@ -30,8 +30,11 @@ interface TaskbookCostLine {
     offeringIds: string[];
 }
 
-/** The public holiday premium a worked hour carries over its pay, by country (Ontario: 1.5 times, ESA s24; NZ: time and a half, Holidays Act 2003 s50). */
-const HOLIDAY_PREMIUM: Record<string, number> = { CA: 0.5, NZ: 0.5 };
+/** The public holiday premium a worked hour carries over its pay (the register's `holiday-premium`, Research 25 F16: the times its regular rate, less the hour's own pay); 0 where the country sets none. */
+function holidayPremium(country: string, date: string): number {
+    const times = figureOn<number>("holiday-premium", country, date)?.value;
+    return times ? times - 1 : 0;
+}
 
 function number(text: string | undefined): number {
     const value = Number.parseFloat((text ?? "").replace(/,/g, ""));
@@ -146,8 +149,8 @@ export function taskbookCosts(capability: BusinessCapabilityValue, country: stri
         const blocks = plan(slot.id, true);
         for (const block of blocks) {
             weeks.set(mondayOf(block.date), (weeks.get(mondayOf(block.date)) ?? 0) + block.hours);
-            if (holidays.has(block.date) && HOLIDAY_PREMIUM[country]) {
-                add({ id: slot.id + ":taskbook-holiday", name: name + ": public holidays worked", month: block.date.slice(0, 7), amount: block.hours * hourly * HOLIDAY_PREMIUM[country], cardId: slot.id, kind: "staff-holiday", offeringIds: slot.offeringIds ?? [] });
+            if (holidays.has(block.date) && holidayPremium(country, block.date) > 0) {
+                add({ id: slot.id + ":taskbook-holiday", name: name + ": public holidays worked", month: block.date.slice(0, 7), amount: block.hours * hourly * holidayPremium(country, block.date), cardId: slot.id, kind: "staff-holiday", offeringIds: slot.offeringIds ?? [] });
             }
         }
         for (const [monday, worked] of weeks) {

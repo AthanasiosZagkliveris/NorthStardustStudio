@@ -47,12 +47,13 @@ import { offeringAnswersById } from "../../../../framework/engine/answers/Effect
 import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import { OfferingInfo } from "../OfferingInfo.tsx";
+import { workPlaceOf } from "../../../../framework/engine/legal/PlaceOfWork.ts";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
 export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
-    const { channelActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
+    const { channelActivityInfo, offeringActivityInfo, formatMoney, globalSettings, legalEntity, capability, collapsed, onOpenFoundation, disabled, engagementValue, financialFoundation, foundation, founderChoices, founders, foundersProfile, live, offeringChoices, onChange, openPair, organisationCurrency, partnersOf, setCollapsed, setPartners, staffOf, update } = earlier;
     /** The path that opens an Offering's card on Foundation & Engagement: the Offering, then its Segment. */
     function offeringPath(offeringId: string): string[] {
         const segment = businessFoundationSegments(foundation).find(entry => entry.offerings.some(offering => offering.id === offeringId));
@@ -412,7 +413,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             <>
             <OptionalField
                 label="Resources"
-                info={[...(channelActivityInfo(activity)?.resources ?? []), ...ACTIVITY_RESOURCES_HELP]}
+                info={[...(channelActivityInfo(activity)?.resources ?? offeringActivityInfo(activity)?.resources ?? []), ...ACTIVITY_RESOURCES_HELP]}
                 inline
                 filled={activity.resources.some(entry => entry.id !== "")}
                 onClear={() => onActivity({ resources: [] })}
@@ -1179,7 +1180,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             ...[...capability.offering.professionals, ...capability.offering.providers].filter(card => card.offeringIds.includes(offeringId))
                 .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, quantity: card.quantity, multiply: partnerHasQuantity(supplierConnections(capability, card.id), card.cost), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true,
                     // (A fee as the forecast charges it: the Channel Fee Table's rate and fixed fee an order, where its name takes a row.)
-                    charged: card.cost.frequency === "percent-revenue" ? chargedFeeFor(card.name, globalSettings ?? createGlobalSettings(), asLegalEntityValue(legalEntity).organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes") ?? undefined : undefined }))
+                    charged: card.cost.frequency === "percent-revenue" ? chargedFeeFor(card.name, globalSettings ?? createGlobalSettings(), asLegalEntityValue(legalEntity).organisation.country, organisationCurrency, asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes", workPlaceOf(asLegalEntityValue(legalEntity).organisation)) ?? undefined : undefined }))
         ]).map(use => saleUseText(use, formatMoney));
         const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
         const limits = offeringLimits(

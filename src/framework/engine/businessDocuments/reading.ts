@@ -24,6 +24,7 @@ import { asFoundersProfileValue } from "../answers/AnswerUtils.ts";
 import { changeEffectLines, type StrategyChoiceContext } from "../choices/StrategyChoices.ts";
 import { DIFFERENTIATION_PHRASES } from "../choices/AmbassadorChoices.ts";
 import { sameTask } from "../answers/sameTask.ts";
+import { workPlaceOf } from "../legal/PlaceOfWork.ts";
 
 /** The four Foundation Systems as saved -- any may be missing. */
 export interface FoundationSessions {
@@ -284,7 +285,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const drawings = ownersTakeDrawings(legalEntity.organisation.legalForm);
 
     const calculated = settings
-        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement, physicalOfferings: openingStockInputOf(foundationValue, settings.openingDate)?.physical }, incomeTaxRate(financial))
+        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement, physicalOfferings: openingStockInputOf(foundationValue, settings.openingDate)?.physical }, incomeTaxRate(financial))
         : undefined;
     // The cash to raise before the opening, which the Establishment need is (ContingencyFunds.ts).
     const natureContext = settings ? { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(capability) } : undefined;

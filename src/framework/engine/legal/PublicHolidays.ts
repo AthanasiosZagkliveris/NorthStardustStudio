@@ -1,5 +1,5 @@
+import { auStateOf, fourDigits, inRanges, ukNationOf, workPlaceOf } from "./PlaceOfWork.ts";
 import { SOURCES, type Source } from "../Sources.ts";
-import { subdivisionOption } from "./LegalEntityJurisdictions.ts";
 
 /*
     THE PUBLIC HOLIDAYS REGISTER (the merged time plan, wave 1, holidays 1; owner's go 2026-12-16 11:00 UTC+2, "Do what is the best"; Questions 19 s4.14):
@@ -417,15 +417,6 @@ export function holidayListsDue(today: Date | string, lists: readonly HolidayLis
 
 /* ---------- Whose holidays: the place read from the Legal Entity (holidays 2; Questions 19 s4.15) ---------- */
 
-// (GOV.UK and Royal Mail's postcode areas: BT is Northern Ireland; these areas are Scotland. TD15, Berwick-upon-Tweed, is England.)
-const SCOTTISH_AREAS = ["AB", "DD", "DG", "EH", "FK", "G", "HS", "IV", "KA", "KW", "KY", "ML", "PA", "PH", "TD", "ZE"];
-
-/** Australia Post's postcode ranges of each state and territory, the first that holds the postcode. */
-const AU_RANGES: readonly [string, number, number][] = [
-    ["ACT", 200, 299], ["ACT", 2600, 2618], ["ACT", 2900, 2920], ["NT", 800, 999], ["NSW", 1000, 2999],
-    ["VIC", 3000, 3999], ["VIC", 8000, 8999], ["QLD", 4000, 4999], ["QLD", 9000, 9999], ["SA", 5000, 5999], ["WA", 6000, 6999], ["TAS", 7000, 7999]
-];
-
 /** Queensland's show areas by postcode: the largest areas only, as near as a postcode tells (a postcode can cross a council's edge). */
 const QLD_SHOW_RANGES: readonly [string, number, number][] = [
     ["RQS", 4114, 4114], ["RQS", 4123, 4133], ["RQS", 4157, 4165], ["RQS", 4019, 4022], ["RQS", 4500, 4521], ["RQS", 4680, 4680],
@@ -439,15 +430,10 @@ const NZ_RANGES: readonly [string, number, number][] = [
     ["WTL", 7800, 7819], ["NSN", 7820, 7899], ["STC", 7900, 7999], ["CAN", 7300, 8999], ["OTA", 9000, 9599], ["STL", 9600, 9899]
 ];
 
-const inRanges = (ranges: readonly [string, number, number][], code: number) => ranges.find(([, from, to]) => code >= from && code <= to)?.[0];
-
-/** The last four-digit number in an address: an Australian or New Zealand postcode. */
-const fourDigits = (address: string) => [...address.matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map(match => Number(match[1])).pop();
-
 /**
  * Whose public holidays an organisation keeps: the lists of its place, read from answers already given (the merged time plan, holidays 2; owner, 2026-12-16
  * 10:49 UTC+2, "check what could be automatically be answered"). GB's nation, Australia's state and Queensland's show area, and New Zealand's anniversary
- * region come from the postcode in the address; the US state and the Canadian province are already asked. null where the postcode is needed and missing,
+ * region come from the postcode in the address; the Canadian province is where the business works (PlaceOfWork.ts). null where the postcode is needed and missing,
  * or the country is not one of the six.
  */
 export function holidayPlaceOf(country: string, subdivisionCode: string, address: string): { lists: string[]; label: string } | null {
@@ -455,13 +441,8 @@ export function holidayPlaceOf(country: string, subdivisionCode: string, address
     const place = (ids: string[]) => ({ lists: ids, label: label(ids) });
     switch (country) {
         case "GB": {
-            const area = /\b([A-Z]{1,2})(\d[A-Z\d]?)\s*\d[A-Z]{2}\b/i.exec(address);
-            if (!area) {
-                return null;
-            }
-            const letters = area[1].toUpperCase();
-            const nation = letters === "BT" ? "GB-NIR" : SCOTTISH_AREAS.includes(letters) && !(letters === "TD" && area[2] === "15") ? "GB-SCT" : "GB-ENG";
-            return place([nation]);
+            const nation = ukNationOf(address);
+            return nation ? place([nation]) : null;
         }
         case "IE":
         case "US":
@@ -469,12 +450,11 @@ export function holidayPlaceOf(country: string, subdivisionCode: string, address
         case "CA":
             return place([holidayList("CA-" + subdivisionCode) ? "CA-" + subdivisionCode : "CA"]);
         case "AU": {
-            const code = fourDigits(address);
-            const state = code === undefined ? undefined : inRanges(AU_RANGES, code);
-            if (code === undefined || !state) {
+            const state = auStateOf(address);
+            if (!state) {
                 return null;
             }
-            const show = state === "QLD" ? inRanges(QLD_SHOW_RANGES, code) : undefined;
+            const show = state === "QLD" ? inRanges(QLD_SHOW_RANGES, fourDigits(address)!) : undefined;
             return place(["AU-" + state, ...(show ? ["AU-QLD-" + show] : [])]);
         }
         case "NZ": {
@@ -487,9 +467,9 @@ export function holidayPlaceOf(country: string, subdivisionCode: string, address
     }
 }
 
-/** The place of a Legal Entity's organisation (its country, the state or province chosen, the address): holidayPlaceOf with the answers as saved. */
+/** The place of a Legal Entity's organisation: holidayPlaceOf with the province where it works (PlaceOfWork.ts: the postal code, else the one chosen). */
 export function holidayPlaceOfOrganisation(organisation: { country: string; subdivision: string; addressLine1: string }): { lists: string[]; label: string } | null {
-    return holidayPlaceOf(organisation.country, subdivisionOption(organisation.country, organisation.subdivision)?.code ?? "", organisation.addressLine1);
+    return holidayPlaceOf(organisation.country, workPlaceOf(organisation), organisation.addressLine1);
 }
 
 /* ---------- Whose holidays on the user's own Calendar: the place the device's time zone tells (holidays 3; Questions 19 s4.16) ---------- */

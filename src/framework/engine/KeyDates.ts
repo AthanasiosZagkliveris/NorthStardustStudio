@@ -80,11 +80,13 @@ export function legalKeyDates(input: { country: string; subdivision: string; leg
     const now = todayIso(today);
     const out: Omit<KeyDate, "when">[] = [];
     if (input.country === "GB" && /Limited by Shares|Limited by Guarantee|Community Interest Company|\(LLP\)/.test(input.legalForm) && ISO.test(input.registrationDate)) {
-        let years = 1;
-        while (addMonthsIso(input.registrationDate, 12 * years) < now) {
-            years++;
+        // (Each period and the days to file it are the register's, Research 25 F5.)
+        const { months, fileDays } = figureOn<{ months: number; fileDays: number }>("confirmation-statement", "GB", now)!.value;
+        let periods = 1;
+        while (addMonthsIso(input.registrationDate, months * periods) < now) {
+            periods++;
         }
-        out.push({ id: "confirmation-statement", date: addMonthsIso(input.registrationDate, 12 * years), label: "Confirmation statement due", detail: "send it to Companies House within 14 days" });
+        out.push({ id: "confirmation-statement", date: addMonthsIso(input.registrationDate, months * periods), label: "Confirmation statement due", detail: "send it to Companies House within " + fileDays + " days" });
     }
     if (input.paysStaff) {
         const region = subdivisionOption(input.country, input.subdivision)?.code;
@@ -96,13 +98,14 @@ export function legalKeyDates(input: { country: string; subdivision: string; leg
     }
     // PRODUCT SAFETY DATES, from the activity codes (the safety document, section 7): a United States maker of children's products registers as a small batch maker
     // every calendar year to keep its testing relief (saferproducts.gov); in Great Britain, a shop's or wholesaler's importer details may stand on the packaging of a
-    // toy or protective equipment brought in from the EEA only until 31 December 2027 (the Toys (Safety) Regulations guidance).
+    // toy or protective equipment brought in from the EEA only until the register's day (`importer-details-until`, the Toys (Safety) Regulations guidance).
     const safety = input.safety ?? namedSafetyKinds(input.country, input.activityCodes ?? []);
     if (input.country === "US" && safety.making && safety.kinds.some(kind => kind === "toys" || kind === "children")) {
         out.push({ id: "small-batch-registration", date: (today.getFullYear() + 1) + "-01-01", label: "Small batch registration", detail: "register with the CPSC for the new year to keep the testing relief" });
     }
-    if (input.country === "GB" && safety.trade && safety.kinds.some(kind => kind === "toys" || kind === "protective") && now <= "2027-12-31") {
-        out.push({ id: "importer-details", date: "2027-12-31", label: "Importer details on the product", detail: "after this day your name and address go on the product itself, not only its packaging" });
+    const importerUntil = figureOn<string>("importer-details-until", "GB", now)?.value;
+    if (input.country === "GB" && importerUntil && safety.trade && safety.kinds.some(kind => kind === "toys" || kind === "protective") && now <= importerUntil) {
+        out.push({ id: "importer-details", date: importerUntil, label: "Importer details on the product", detail: "after this day your name and address go on the product itself, not only its packaging" });
     }
     return out;
 }

@@ -79,4 +79,18 @@ describe("the legal starts", () => {
         expect(legalStartsFor({ entity: legalOf(quill as Example), paid: true })).toEqual([]);
     });
 
+
+    // REGISTERED IN THE PROVINCE IT WORKS IN (the law by place proposal P2, G13; Corporations Canada).
+    it("make a corporation's registration in the province where it works, where that is not its own", () => {
+        const start = (subdivision: string, legalForm: string, addressLine1: string) =>
+            legalStartsFor({ entity: entityWith({ country: "CA", subdivision, legalForm, addressLine1 }), paid: false }).find(item => item.rule === "CA3");
+        const vancouver = start("Federal (Corporations Canada)", "Corporation (federal)", "1100 Main St\nVancouver BC\nV6A 2T1")!;
+        expect(vancouver.name).toBe("Registration in British Columbia");
+        expect(vancouver.says).toBe("Filed with BC Registries and Online Services before the corporation carries on business there.");
+        expect(start("Federal (Corporations Canada)", "Corporation (federal)", "Toronto M5V 2T6")!.says).toContain("with the federal incorporation");
+        expect(start("Alberta", "Corporation (provincial)", "Calgary T2P 1J9")).toBeUndefined();
+        expect(start("Alberta", "Corporation (provincial)", "Regina S4P 3Y2")!.name).toBe("Registration in Saskatchewan");
+        expect(start("British Columbia", "Sole Proprietorship", "Regina S4P 3Y2")).toBeUndefined();
+    });
 });
+

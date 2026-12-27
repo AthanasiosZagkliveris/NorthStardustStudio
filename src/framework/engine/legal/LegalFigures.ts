@@ -1,4 +1,5 @@
 import { SOURCES, type Source } from "../Sources.ts";
+import { FIGURES_CHECKED } from "./figuresChecked.ts";
 
 /*
     THE FIGURES THE LAW SETS (Research 25, section 5; owner, 2026-12-14 08:03 UTC+2: "a kind of mechanism/tool. Identifying existing information in the app,
@@ -112,7 +113,16 @@ function edition(country: string, value: DatedValue<string>, note: string, sourc
     return { id: "activity-codes", country, label: "Activity codes", unit: "edition", values: [value], note, source, checked, review: { months: 6 } };
 }
 
-export const LEGAL_FIGURES: readonly LegalFigure[] = [
+/**
+ * A figure the law sets that the app reads in one sentence or date, found in force on the day it was read (2026-12-27). Its start is not known, so it is held
+ * from 2000 (`startKnown: false`): a plan's earlier months read it too, and the "i" says "In force on" the day it was read.
+ */
+function figure<T>(id: string, country: string, label: string, unit: string, value: T, source: Source, review: Review, note?: string): LegalFigure<T> {
+    return { id, country, label, unit, values: [{ from: "2000-01-01", startKnown: false, value }], note, source, checked: "2026-12-27", review };
+}
+
+/** The rows as written; `LEGAL_FIGURES` adds the day each was last read again by the refresh (figuresChecked.ts). */
+const ROWS: readonly LegalFigure[] = [
     {
         id: "minimum-wage",
         country: "GB",
@@ -215,6 +225,16 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     taxRate("CA", [{ from: "2008-01-01", value: 5 }], SOURCES.caGstHstWhichRate, "05-01"),
     taxRate("AU", [{ from: "2000-07-01", value: 10 }], SOURCES.auNzGstCompared, "06-01"),
     taxRate("NZ", [{ from: "2010-10-01", value: 15 }], SOURCES.auNzGstCompared, "06-01"),
+    // CANADA BY PROVINCE (the law by place proposal P2; the CRA's own table, read 2026-12-27): the HST provinces' rate, GST and the province's part in one, where the
+    // business works (PlaceOfWork.ts; figureWhere falls back to the 5% GST of "CA"). Nova Scotia's provincial part fell to 9% on 1 April 2025. Reviewed after each
+    // spring budget.
+    ...([["NB", [{ from: "2016-07-01", value: 15 }]], ["NL", [{ from: "2016-07-01", value: 15 }]], ["NS", [{ from: "2013-04-01", startKnown: false, value: 15 }, { from: "2025-04-01", value: 14 }]],
+        ["ON", [{ from: "2013-04-01", startKnown: false, value: 13 }]], ["PE", [{ from: "2016-10-01", value: 15 }]]] as [string, DatedValue<number>[]][])
+        .map(([province, values]) => ({ ...taxRate("CA-" + province, values, SOURCES.caGstHstRates, "05-01"), label: "HST rate", checked: "2026-12-27" })),
+    // THE PROVINCE'S OWN SALES TAX, beside the 5% GST, in the four provinces that keep one (PST in British Columbia and Saskatchewan, RST in Manitoba, QST in
+    // Quebec), from the same table: each registered for with the province, for its own suggestion (LegalSuggestions.ts "CA-PST").
+    ...([["BC", 7], ["MB", 7], ["SK", 6], ["QC", 9.975]] as [string, number][]).map(([province, value]) =>
+        figure("provincial-sales-tax", "CA-" + province, "Provincial sales tax", "%", value, SOURCES.caGstHstRates, { yearlyOn: "05-01" })),
     // THE UNIVERSAL CREDIT STANDARD ALLOWANCE, a month (the floor of a founder's Personal Survival Budget, Questions 20 s13; Start Up Loans): a single person under
     // 25 or 25 and over, a couple both under 25 or either 25 and over. Uprated each April with the first assessment period from 6 April.
     {
@@ -437,7 +457,7 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     usState("CT", [{ from: "2026-07-01", startKnown: false, value: { "0": 16.94 } }]),
     usState("DE", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
     usState("DC", [{ from: "2026-07-01", startKnown: false, value: { "0": 18.4 } }]),
-    usState("FL", [{ from: "2026-07-01", startKnown: false, value: { "0": 14 } }]),
+    usState("FL", [{ from: "2026-07-01", startKnown: false, value: { "0": 14 } }, { from: "2026-09-30", value: { "0": 15 } }]), // (Florida: $15.00 from 30 September 2026, the US Department of Labor's table, read 2026-12-27.)
     usState("GA", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
     usState("HI", [{ from: "2026-07-01", startKnown: false, value: { "0": 16 } }]),
     usState("ID", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
@@ -490,7 +510,41 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         "the BIC list is updated each year; a later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
     edition("default", { from: "2026-10-23", startKnown: false, value: "ISIC Rev. 4" },
         "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-10-23"),
+    // THE FIGURES ONCE HELD ONLY IN A SENTENCE (Research 25 F4, F5, F16 to F21; the refresh proposal R1, owner's go 2026-12-27 07:19 UTC+2): each sentence
+    // reads its figure here, so the nightly refresh watches it like every other row. (Found in force on the day of reading: the pages give no start.)
+    figure("data-protection-fee", "GB", "Data protection fee, smallest tier", "per year", { fee: 52, directDebitOff: 5 }, SOURCES.dataProtectionFee, { months: 12 }),
+    figure("company-tax-deadlines", "GB", "Company Tax Return and Corporation Tax", "after the accounting period", { returnMonths: 12, payMonths: 9, payDays: 1 }, SOURCES.companyTaxReturns, { months: 12 }),
+    figure("confirmation-statement", "GB", "Confirmation statement", "each period", { months: 12, fileDays: 14 }, SOURCES.confirmationStatement, { months: 12 }),
+    figure("psc-change-days", "GB", "People with significant control: a change reported", "days", 14, SOURCES.pscGuidance, { months: 12 }),
+    figure("paye-earliest", "GB", "PAYE registration, earliest before the first payday", "months", 2, SOURCES.registerEmployer, { months: 12 }),
+    figure("beneficial-owner-deadlines", "IE", "Register of Beneficial Ownership", "after incorporation, after a change", { fileMonths: 5, changeDays: 14 }, SOURCES.rboFaqs, { months: 12 }),
+    figure("holiday-premium", "CA", "Pay for a public holiday worked (Ontario's, for every province)", "times the regular rate", 1.5, SOURCES.ontarioPublicHolidays, { months: 12 }),
+    figure("holiday-premium", "NZ", "Pay for a public holiday worked", "times the regular rate", 1.5, SOURCES.nzPublicHolidayPay, { months: 12 },
+        "the Employment Leave Act 2026 replaces the Holidays Act 2003 from 6 August 2028"),
+    figure("employers-liability-cover", "GB", "Employers' liability insurance, least cover", "per claim", 5_000_000, SOURCES.employersLiability, { months: 12 }),
+    // SMALL BUSINESS RATE RELIEF BY NATION (the law by place proposal P4, G4), read for the nation where the business works (PlaceOfWork.ts, figureWhere): England's
+    // as "GB"; Wales's and Scotland's from their governments' pages; Northern Ireland's, by net annual value, from its regulations (amended to £15,000 from 2013).
+    figure("rate-relief", "GB", "Small business rate relief (England)", "rateable value", { none: 12_000, taper: 15_000 }, SOURCES.smallBusinessRateRelief, { yearlyOn: "04-01" }),
+    figure("rate-relief", "GB-WLS", "Small business rates relief (Wales)", "rateable value", { none: 6_000, taper: 12_000 }, SOURCES.walesRateRelief, { yearlyOn: "04-01" }),
+    figure("rate-relief", "GB-SCT", "Small Business Bonus Scheme (Scotland)", "rateable value", { none: 12_000, quarter: 15_000, taper: 20_000 }, SOURCES.scotlandRateRelief, { yearlyOn: "04-01" }),
+    figure("privacy-turnover", "AU", "Privacy Act, small business line", "annual turnover", 3_000_000, SOURCES.oaicSmallBusiness, { months: 12 }),
+    figure("rate-relief", "GB-NIR", "Small Business Rate Relief (Northern Ireland)", "net annual value", { half: 2_000, quarter: 5_000, fifth: 15_000 }, SOURCES.niRateRelief, { yearlyOn: "04-01" }),
+    figure("hallmark-weights", "GB", "Hallmarking, least weight", "grams", { gold: 1, silver: 7.78, platinum: 0.5, palladium: 1 }, SOURCES.hallmarkingSummary, { months: 12 }),
+    figure("hallmark-weights", "IE", "Hallmarking, least weight", "grams", { gold: 0, silver: 0, platinum: 0, palladium: 0 }, SOURCES.ieHallmarkingAct, { months: 12 },
+        "every item, whatever it weighs"),
+    figure("cancel-days", "GB", "Right to cancel a sale at a distance", "days", 14, SOURCES.ukCancellationPeriod, { months: 12 }),
+    figure("cancel-days", "IE", "Right to cancel a sale at a distance", "days", 14, SOURCES.euCancellationPeriod, { months: 12 }),
+    figure("importer-details-until", "GB", "Importer details on the packaging of a toy or protective equipment from the EEA", "last day", "2027-12-31", SOURCES.gbToysImporterDetails, { months: 6 }),
 ];
+
+/**
+ * The figures register: each row with the later of its own `checked` and the day the refresh last read its page and found the value held (Research 25 s5.8,
+ * tools/scripts/figures/read.mjs), so a row read again by a machine is due for review a full rhythm later, as one a person read.
+ */
+export const LEGAL_FIGURES: readonly LegalFigure[] = ROWS.map(row => {
+    const read = FIGURES_CHECKED[row.id + "|" + row.country];
+    return read && read > row.checked ? { ...row, checked: read } : row;
+});
 
 /** A day as YYYY-MM-DD (a Date by its own calendar day, as the forecast's months are). */
 function dayOf(date: Date | string): string {
@@ -504,6 +558,11 @@ function dayOf(date: Date | string): string {
 /** The register's row for a figure in a country; undefined where the app holds none. */
 export function legalFigure(id: string, country: string): LegalFigure | undefined {
     return LEGAL_FIGURES.find(figure => figure.id === id && figure.country === country);
+}
+
+/** A place's own value where it has one (a state's or province's row, "US-CA", "CA-BC"), else the country's: figureOn for the place where the business works. */
+export function figureWhere<T = unknown>(id: string, country: string, place: string, date: Date | string): { value: T; from: string; until: string | null } | null {
+    return (place ? figureOn<T>(id, country + "-" + place, date) : null) ?? figureOn<T>(id, country, date);
 }
 
 /** The value in force on a day, with the day it started and the day the next starts (null when none is known yet); null before the first value or where there is no row. */

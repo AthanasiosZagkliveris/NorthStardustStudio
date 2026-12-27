@@ -1,5 +1,5 @@
 import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
-import { subdivisionOption } from "../legal/LegalEntityJurisdictions.ts";
+import { workPlaceOf } from "../legal/PlaceOfWork.ts";
 import type { ContractKind } from "../legal/Contracts.ts";
 import accWorkLevy from "../../../data/levies/nz-acc-work-levy-2026-27.json";
 
@@ -292,8 +292,10 @@ export function employerCosts(streams: readonly PayStream[], given: { country: s
 }
 
 /** The place and legal form the employer costs read, from the Legal Entity's organisation. */
-export function employerPlaceOf(organisation: { country: string; subdivision: string; legalForm: string; activities?: readonly { code: string }[] }): { place: string; legalForm: string; activity: string } {
-    return { place: subdivisionOption(organisation.country, organisation.subdivision)?.code ?? "", legalForm: organisation.legalForm, activity: organisation.activities?.[0]?.code ?? "" };
+export function employerPlaceOf(organisation: { country: string; subdivision: string; legalForm: string; addressLine1?: string; activities?: readonly { code: string }[] }): { place: string; legalForm: string; activity: string } {
+    // (The place where the business works, from its address (PlaceOfWork.ts, the place rules' P1): "every rule for staff reads this"; the place of formation
+    // where the address holds no code.)
+    return { place: workPlaceOf({ ...organisation, addressLine1: organisation.addressLine1 ?? "" }), legalForm: organisation.legalForm, activity: organisation.activities?.[0]?.code ?? "" };
 }
 
 /**

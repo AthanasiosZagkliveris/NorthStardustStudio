@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21; the list of every test (from "Every t
 
 ### Where they are and how they run
 
-How many tests and files there are, in all and in each group and folder, is counted at the top of [Every test, in detail](#every-test-in-detail), written from the tests themselves. Two more tests are skipped on purpose and are not in that list: they rewrite the saved examples and the saved document words, and run only when asked. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+[Every test, in detail](#every-test-in-detail) lists every test, written from the tests themselves, with the count of each file and describe block; `npx vitest list` gives the total (the list carries no totals, so two pull requests that add tests to different files do not conflict in it). Two more tests are skipped on purpose and are not in that list: they rewrite the saved examples and the saved document words, and run only when asked. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -40,7 +40,7 @@ Measured on 2026-11-22 with `npx vitest run --coverage` (`@vitest/coverage-v8`, 
 
 ### The six groups
 
-Most tests check either the screens or the business rules behind them. The count of each group is at the top of [Every test, in detail](#every-test-in-detail).
+Most tests check either the screens or the business rules behind them.
 
 | Group | Where | What it protects |
 | --- | --- | --- |
@@ -116,22 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,107 tests in 305 files.**
-
-| Group | Tests | Files |
-| --- | --- | --- |
-| [Screens](#screens-every-test) | 1,163 | 121 |
-| [Business rules](#business-rules-every-test) | 1,444 | 128 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
-| [Whole pages](#whole-pages-every-test) | 115 | 10 |
-| [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
-| [Content files](#content-files-every-test) | 63 | 1 |
+The groups: [Screens](#screens-every-test), [Business rules](#business-rules-every-test), [Saved data and examples](#saved-data-and-examples-every-test), [Whole pages](#whole-pages-every-test), [Design system and docs](#design-system-and-docs-every-test), [Content files](#content-files-every-test).
 
 ## Screens: every test
 
-121 files, 1,163 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
-### src/components/calendar/ (1 file, 8 tests)
+### src/components/calendar/
 
 #### CalendarAlone.test.tsx (8)
 
@@ -145,7 +136,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)
 
-### src/components/controls/ (9 files, 46 tests)
+### src/components/controls/
 
 #### backWord.test.ts (2)
 
@@ -231,7 +222,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - stands above its control, on its left edge, whatever stands there
   - stands under its control only where there is no room above
 
-### src/components/interview/cards/ (6 files, 28 tests)
+### src/components/interview/cards/
 
 #### BusinessCardFields.test.tsx (13)
 
@@ -291,7 +282,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/answer/ (1 file, 3 tests)
+### src/components/interview/editors/answer/
 
 #### renderPageAnswers.test.tsx (3)
 
@@ -300,7 +291,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws at once, with no mark, once its code has arrived
   - the page's rails, bullets and arrows, are not shown while the mark is on the page
 
-### src/components/interview/editors/ (18 files, 240 tests)
+### src/components/interview/editors/
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -684,7 +675,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (24 files, 283 tests)
+### src/components/interview/editors/capability/
 
 #### activities.test.tsx (12)
 
@@ -1136,7 +1127,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks an Admin Team card its Working Hours, the saved hours read as Working Hours
   - says under a Staff card's Working Hours what the hours past the law's week add, in the US and not in Great Britain
 
-### src/components/interview/editors/engagement/ (2 files, 15 tests)
+### src/components/interview/editors/engagement/
 
 #### customerChannels.test.tsx (14)
 
@@ -1165,7 +1156,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **EngagementBox** (1)
   - folds a box under its title band: the label arrow before the title, the bands shown once unfolded
 
-### src/components/interview/editors/foundation/ (2 files, 10 tests)
+### src/components/interview/editors/foundation/
 
 #### identityLink.test.ts (7)
 
@@ -1185,7 +1176,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a business Segment reads in its order
   - lengths that a pick would balance better still keep the order
 
-### src/components/interview/editors/legal/ (5 files, 62 tests)
+### src/components/interview/editors/legal/
 
 #### earlyPositioning.test.tsx (21)
 
@@ -1287,7 +1278,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **LegalEntityEditor requirement note** (1)
   - names a requirement's note as the expenses name theirs
 
-### src/components/interview/editors/purpose/ (1 file, 8 tests)
+### src/components/interview/editors/purpose/
 
 #### PurposeChoices.test.tsx (8)
 
@@ -1302,7 +1293,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (16 files, 82 tests)
+### src/components/interview/fields/
 
 #### DateCellInput.test.ts (5)
 
@@ -1456,7 +1447,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens and closes a whole group
   - treats an empty group as not all open
 
-### src/components/interview/rails/ (3 files, 38 tests)
+### src/components/interview/rails/
 
 #### BulletRail.test.tsx (11)
 
@@ -1513,7 +1504,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens a folded section's toggle
   - scrolls the section under the header without focusing any field
 
-### src/components/interview/ (1 file, 2 tests)
+### src/components/interview/
 
 #### stickyFocus.test.ts (2)
 
@@ -1521,7 +1512,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (13 files, 210 tests)
+### src/components/interview/tiles/
 
 #### AllLinks.test.tsx (3)
 
@@ -1844,7 +1835,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - leaves the sub-title out where nothing stands under it
     - draws a dialog's titled section only where it holds something
 
-### src/components/menu/ (3 files, 26 tests)
+### src/components/menu/
 
 #### FocusModeButton.test.tsx (4)
 
@@ -1888,7 +1879,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follows the system's light or dark for Auto, nothing stored, or anything else
   - falls back to Auto when storage throws
 
-### src/components/notepad/ (3 files, 29 tests)
+### src/components/notepad/
 
 #### linkDetail.test.ts (3)
 
@@ -1940,7 +1931,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a note linked before a title was renamed (owner, 2026-12-24 01:18 UTC+2)** (1)
   - reads the old title's words in the key as the new, so the link still opens its field
 
-### src/components/shell/ (9 files, 42 tests)
+### src/components/shell/
 
 #### AppHeader.test.tsx (3)
 
@@ -2021,7 +2012,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers nothing for an empty row removed
   - marks every × named Remove on the page, and Delete on a movable box
 
-### src/components/systems/ (2 files, 3 tests)
+### src/components/systems/
 
 #### InterviewProgress.test.tsx (1)
 
@@ -2034,7 +2025,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (2 files, 28 tests)
+### src/components/workbook/
 
 #### FinancialDocuments.test.tsx (4)
 
@@ -2074,9 +2065,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-128 files, 1,444 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (48 files, 547 tests)
+### src/framework/engine/
 
 #### ActionOrder.test.ts (8)
 
@@ -2184,7 +2175,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
   - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
-  - the gap is found: $10,700 in hand against $26,473
+  - the gap is found: $10,700 in hand against $26,494
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -2922,7 +2913,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - tells two lines of the same words apart by a suffix only
   - reads no Values as none
 
-### src/framework/engine/answers/ (2 files, 30 tests)
+### src/framework/engine/answers/
 
 #### dynamicSources.test.ts (4)
 
@@ -2975,7 +2966,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
 
-### src/framework/engine/businessDocuments/ (1 file, 22 tests)
+### src/framework/engine/businessDocuments/
 
 #### documentsAsTyped.test.ts (22)
 
@@ -2990,7 +2981,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,205 before, £11,570 with the costs at the opening)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,487; Quillfield has none) (the opening stock plan, C4)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 7 throws, £1,200; Quillfield has none) (the opening stock plan, C4)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3004,7 +2995,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the Market Analysis gives each Segment answer under a short name, a rating in words: never the app's question, never "4 of 5" (Questions 20 s9)
   - the Business Plan answers what Start Up Loans' template asks: insurance and its cost, each objective's term, a back-up plan in words (Questions 20 s9)
 
-### src/framework/engine/businessFoundation/ (2 files, 5 tests)
+### src/framework/engine/businessFoundation/
 
 #### competitorTypes.test.ts (2)
 
@@ -3019,7 +3010,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps every row, different items in different amounts, a row being typed too
   - has no rows where nothing was typed
 
-### src/framework/engine/capability/ (9 files, 61 tests)
+### src/framework/engine/capability/
 
 #### activityHours.test.ts (5)
 
@@ -3046,6 +3037,24 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **dates away** (2)
   - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
   - lays every day of leave on the Calendar, each kind named, its link the person's Leave in the Taskbook
+
+#### offeringActivities.test.ts (7)
+
+- **the cards each Offering's answers make** (5)
+  - by Type and answers
+  - makes them named for the Offering, in their places, dated
+  - follows the Offering's name and answers; goes while untouched, stays once edited
+  - a card the founder deleted is not made again for that Offering
+  - the founder's own card can stand in its place
+- **the dates Tiles works out** (2)
+  - makes the first month's sales before the opening, at the making's rate, and orders the Lead weeks before
+  - names a card that starts before the one it waits for has ended
+
+#### offeringActivityHelp.test.ts (2)
+
+- **what an Offering-made card often needs (owner, 2026-12-27 06:56 UTC+2)** (2)
+  - lists a Service's preparation by what they have at the end
+  - lists the making by the product's kind, and a common list for the rest
 
 #### partnerGroups.test.ts (4)
 
@@ -3124,7 +3133,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **windowLabel** (1)
   - names the window between the arrows
 
-### src/framework/engine/cards/ (2 files, 17 tests)
+### src/framework/engine/cards/
 
 #### CardCompleteness.test.ts (11)
 
@@ -3155,7 +3164,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a generated card serve the Offerings of its parent
   - adds, never removes: another connected card's Offerings are added, the user's own stay, and the parent's change does not take them off
 
-### src/framework/engine/channels/ (5 files, 39 tests)
+### src/framework/engine/channels/
 
 #### ChannelActions.test.ts (5)
 
@@ -3220,7 +3229,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (19 files, 360 tests)
+### src/framework/engine/choices/
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3703,22 +3712,21 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a rating's "i"** (1)
   - names its points as ratings, never as numbered steps
 
-#### ShopPlan.test.ts (11)
+#### ShopPlan.test.ts (10)
 
 - **the Segment's one shop option (Questions 12, Box 4, 7)** (1)
   - offers In a shop for people and From a shop or supplier for businesses, and no longer asks which shops
-- **Which shops sell it? (Questions 16, O40)** (5)
-  - is asked only where the Segment buys in a shop, once the Type is chosen
-  - hides only what an earlier answer makes impossible, and keeps a saved tick
-  - leaves out Your own shop or studio where they pick a Physical product up from it, and sells it there (2026-12-27)
-  - orders by who buys, where they are, the role, where it is given and the activity codes
+- **Which shops sell it? (Questions 16, O40)** (4)
+  - is asked only of a business Segment that buys from a shop or supplier, once the Type is chosen
+  - offers the businesses that sell it on, hiding a distributor where there is no stock, and keeps a saved tick
+  - sells a product picked up from your shop there, with its Studio / Shop channel and payments (2026-12-27)
   - starts from the Offering before it, and unticked to none it stays none
 - **what Which shops sell it? makes** (3)
   - makes each shop its channel for that Offering, a stockist a wholesale account for a business Segment
   - makes a wholesale account where the customers are shops that buy directly from you
   - asks How do you take payments? only for an Offering your own shop sells, where the Segment buys only in shops
-- **the five scenarios of the plan (section 5) and Lumen & Loom** (2)
-  - gives each scenario its options and channels
+- **five start-ups and Lumen & Loom (the review of 2026-12-27)** (2)
+  - asks the people Segment no shop and the business Segment the businesses that sell it on
   - keeps Lumen & Loom's studio for both its Offerings: the throws picked up there, the workshops at your place
 
 #### StrategyChoices.test.ts (7)
@@ -3733,7 +3741,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers Number, Percentage and Currency only
   - reads a saved Custom unit as one of them, keeping any words in the Description
 
-### src/framework/engine/export/ (1 file, 14 tests)
+### src/framework/engine/export/
 
 #### ExportRenderers.test.ts (14)
 
@@ -3757,7 +3765,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Quillfield Automation: Page 5's export** (1)
   - gives the break-even and the exhaustion month the page gives
 
-### src/framework/engine/fields/ (1 file, 10 tests)
+### src/framework/engine/fields/
 
 #### FieldKeys.test.ts (10)
 
@@ -3778,7 +3786,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (22 files, 228 tests)
+### src/framework/engine/financial/
 
 #### Amounts.test.ts (9)
 
@@ -4049,7 +4057,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 12 throws, £797.40 of materials and £689.94 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 7 throws, £797.40 of materials and £402.46 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -4139,7 +4147,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
   - gives a Staff card's planned hours week by week, and the contract they make (Questions 19 s4.28)
 
-### src/framework/engine/legal/ (14 files, 99 tests)
+### src/framework/engine/legal/
 
 #### Contracts.test.ts (6)
 
@@ -4152,6 +4160,29 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the irregular contract in each country's words
   - adds the 25% casual loading in Australia only
 
+#### figuresChecked.test.ts (2)
+
+- **the refresh's readings in the register** (2)
+  - moves a row's check to the day the refresh found its value on the page, and so its next review
+  - keeps a row's own check where the reading is older
+
+#### figuresEvidence.test.ts (10)
+
+- **the evidence behind each row of the figures register** (3)
+  - has an entry for every row, on the row's own page
+  - gives each entry its quote, time and fingerprint, or the reason it waits for a person
+  - keeps no entry for a row the register no longer holds
+- **the reader's quote** (4)
+  - finds a number in the forms a page writes it, never inside a larger one
+  - reads a page of many places by the part under the place's name
+  - says nothing where the page no longer shows the value, or the value holds no number
+  - takes the line that names a part first, and a date in the words a page uses
+- **the nightly refresh's change and log (the refresh proposal R4 and R5)** (2)
+  - sees a changed figure where a line of the last quote now stands with another number, and only proposes it
+  - keeps every change for good and the last 24 unchanged readings of a row
+- **the reader on saved copies of pages (the refresh proposal R7)** (1)
+  - finds a value its page shows, says when the page shows another, and leaves a page it has no copy of to a person
+
 #### FiguresInForce.test.ts (4)
 
 - **figures in force for an Organisation (Research 25 s6, R5)** (4)
@@ -4160,12 +4191,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says an expected value and its basis once the published ones run out
   - holds nothing for a country the register has no rows for
 
-#### LawSources.test.ts (3)
+#### LawSources.test.ts (4)
 
-- **the country law behind an "i"** (3)
+- **the country law behind an "i"** (4)
   - cites an official page for income tax and employer costs in each of the six countries
   - cites nothing where the app holds no page for the country
   - cites the least to live on from the register's own source
+  - names Scotland's Income Tax for a business working in Scotland only
 
 #### LegalFacts.test.ts (6)
 
@@ -4198,21 +4230,22 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (7)
+#### LegalStarts.test.ts (8)
 
 - **registering as an employer (Questions 19 s4.28)** (2)
   - once a member of staff is paid, whatever the legal form, in each country
   - not for a sole trader's own drawings
-- **the legal starts** (5)
+- **the legal starts** (6)
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
   - make no incorporation fee once the company is registered, and nothing for a sole trader
   - make a New York LLC's state items and the federal EIN; every other state its own row's
   - make each item once, by its rule or its name, and never one the founder removed
   - leave the examples as they are: Lumen holds its UK set, Quillfield, a sole proprietorship, needs none
+  - make a corporation's registration in the province where it works, where that is not its own
 
-#### LegalSuggestions.test.ts (10)
+#### LegalSuggestions.test.ts (15)
 
-- **the legal suggestions** (10)
+- **the legal suggestions** (15)
   - say a US state's own sales tax registration where it sells goods, and send to the state's page only where its filings are not confirmed
   - find the month turnover passes a threshold, over 12 months or in one month alone
   - say Lumen's VAT is already registered, and suggest only what its answers leave open
@@ -4222,7 +4255,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - say each kind's safety rules the activity code names, and the maker's duties, in place of GB16
   - follow each Physical product's kind once every one names it: Lumen's throws drop the furniture, children's and protective lines
   - say the hallmark, the zero rate and product liability from the Offering's kind
+  - say Proposition 65 for physical products from a business working in California
   - say the children's, e-publication and insurance lines a Digital product's and a Service's answers call for, by country and nation
+  - say the small business rate relief of the UK nation where the premises are
+  - say Northern Ireland's rules for goods
+  - say whom Australia's Privacy Act covers, its turnover line from the register
+  - say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province
 
 #### OfferingActivities.test.ts (3)
 
@@ -4230,6 +4268,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads what each code fits, in each scheme family
   - finds Lumen's Workshops outside SIC 13921, and fits them once 85520 is added; Quillfield's Offerings all fit NAICS 541512
   - narrows the Types to those clear codes cover, keeps a saved one, and starts where only one fits (N1, 2026-12-23)
+
+#### PlaceOfWork.test.ts (4)
+
+- **the place where the business works** (4)
+  - reads the US state from the ZIP code, the last one in the address, a ZIP+4 too
+  - reads the Canadian province from the postal code's first letter, and keeps X for the two territories that share it
+  - reads the Australian state and the UK nation from the postcode
+  - takes the place from the address over the place of formation, and keeps the place of formation where the address names none
 
 #### ProductSafety.test.ts (5)
 
@@ -4312,7 +4358,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
   - names each country's own week and sick pay in the "i"
 
-### src/framework/engine/status/ (2 files, 12 tests)
+### src/framework/engine/status/
 
 #### PageStatus.test.ts (6)
 
@@ -4336,9 +4382,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 192 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
-### src/data/ (6 files, 44 tests)
+### src/data/
 
 #### betaQuestionnaire.test.ts (9)
 
@@ -4408,7 +4454,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the symbols (System, Resource, Capability)** (1)
   - choose one drawing at every width: ranges from one width to the next, no gap
 
-### src/data/examples/ (1 file, 4 tests)
+### src/data/examples/
 
 #### examplesFollowAppOptions.test.ts (4)
 
@@ -4418,7 +4464,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lumen-and-loom-studio.json files every Offering resource card in a group of its category
   - quillfield-automation-llc.json files every Offering resource card in a group of its category
 
-### src/hooks/ (3 files, 6 tests)
+### src/hooks/
 
 #### useListAutoFormat.test.tsx (4)
 
@@ -4438,7 +4484,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 138 tests)
+### src/services/
 
 #### AppInstallService.test.ts (6)
 
@@ -4676,9 +4722,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Whole pages: every test
 
-10 files, 115 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
+Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
 
-### src/pages/ (10 files, 115 tests)
+### src/pages/
 
 #### Conversation.test.tsx (18)
 
@@ -4856,9 +4902,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Design system and docs: every test
 
-21 files, 130 tests. The look stays on the tokens, the design library agrees with the app, the documents name only what exists, and the house rules.
+The look stays on the tokens, the design library agrees with the app, the documents name only what exists, and the house rules.
 
-### src/docs/ (5 files, 23 tests)
+### src/docs/
 
 #### documentAssets.test.ts (2)
 
@@ -4887,6 +4933,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - hold in the rulebook: every plain number in a token row is what the code gives
   - compare a good number of rows
 
+#### generatedDocsStable.test.ts (3)
+
+- **the generated documents hold nothing that changes by itself** (3)
+  - the indexes are the same on another day and without the history
+  - the questions register names no commit
+  - a new test changes only its own file's part of the tests list
+
 #### interfaceDocs.test.ts (4)
 
 - **the generated Interface documents match the code** (4)
@@ -4903,7 +4956,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Interface 7 s4: each tooltip is said as the doc says, and its words are in the code
   - Interface 7 s5: the Ctrl keys of the table are the keys the code answers to
 
-### src/library/ (3 files, 20 tests)
+#### logGather.test.ts (3)
+
+- **the log's entries, one file each** (3)
+  - takes one row dated as its name, word for word
+  - refuses a name without its date, a row of another day and two rows
+  - gathers the rows under the table's head, newest day on top, and keeps every row there was
+
+### src/library/
 
 #### componentTokens.test.ts (4)
 
@@ -4937,7 +4997,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps its geometry equal to its size table
   - names the WCAG 2.2 criteria that apply
 
-### src/library/data/ (1 file, 7 tests)
+### src/library/data/
 
 #### library.test.ts (7)
 
@@ -4950,7 +5010,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - has every category, and no asset twice
   - builds fields from components and cards from fields
 
-### src/library/inventory/ (1 file, 4 tests)
+### src/library/inventory/
 
 #### inventory.test.tsx (4)
 
@@ -4960,7 +5020,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - builds every component, tile and frame, and each variant, without a failure
   - builds every field from its components, and every card from its fields
 
-### src/library/logs/ (1 file, 6 tests)
+### src/library/logs/
 
 #### diff.test.ts (6)
 
@@ -4972,7 +5032,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - logs an edit of an asset, naming the fields that changed, and a table row change in the app log
   - logs every asset as added from an empty state
 
-### src/library/model/ (1 file, 7 tests)
+### src/library/model/
 
 #### check.test.ts (7)
 
@@ -4985,7 +5045,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps a variant inside its asset, numbered in order, with values of the asset's variables
   - rejects a requirement or a placement that points at nothing
 
-### src/library/tables/ (1 file, 3 tests)
+### src/library/tables/
 
 #### tables.test.ts (3)
 
@@ -4994,7 +5054,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - points from each table to an id that exists in the table above it
   - holds the four Foundation systems and the three parts of the app
 
-### src/styles/ (4 files, 47 tests)
+### src/styles/
 
 #### layers.test.ts (1)
 
@@ -5071,7 +5131,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the tint steps** (1)
   - are taken from their tokens wherever a part is drawn in its card's ink at a step's strength
 
-### src/styles/tokens/ (1 file, 6 tests)
+### src/styles/tokens/
 
 #### tokens.test.ts (6)
 
@@ -5083,7 +5143,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - holds every pair of colours that meet at its ratio, in every reading mode
   - reads every seed of every mode as a plain colour
 
-### src/test/ (3 files, 7 tests)
+### src/test/
 
 #### layoutProbe.test.ts (4)
 
@@ -5106,9 +5166,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Content files: every test
 
-1 file, 63 tests. The Systems' Markdown: every link reaches a real page and column, every shared field is registered, and each System's three files agree.
+The Systems' Markdown: every link reaches a real page and column, every shared field is registered, and each System's three files agree.
 
-### src/framework/parser/ (1 file, 63 tests)
+### src/framework/parser/
 
 #### contentRelations.test.ts (63)
 
