@@ -3677,22 +3677,21 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **a rating's "i"** (1)
   - names its points as ratings, never as numbered steps
 
-#### ShopPlan.test.ts (11)
+#### ShopPlan.test.ts (10)
 
 - **the Segment's one shop option (Questions 12, Box 4, 7)** (1)
   - offers In a shop for people and From a shop or supplier for businesses, and no longer asks which shops
-- **Which shops sell it? (Questions 16, O40)** (5)
-  - is asked only where the Segment buys in a shop, once the Type is chosen
-  - hides only what an earlier answer makes impossible, and keeps a saved tick
-  - leaves out Your own shop or studio where they pick a Physical product up from it, and sells it there (2026-12-27)
-  - orders by who buys, where they are, the role, where it is given and the activity codes
+- **Which shops sell it? (Questions 16, O40)** (4)
+  - is asked only of a business Segment that buys from a shop or supplier, once the Type is chosen
+  - offers the businesses that sell it on, hiding a distributor where there is no stock, and keeps a saved tick
+  - sells a product picked up from your shop there, with its Studio / Shop channel and payments (2026-12-27)
   - starts from the Offering before it, and unticked to none it stays none
 - **what Which shops sell it? makes** (3)
   - makes each shop its channel for that Offering, a stockist a wholesale account for a business Segment
   - makes a wholesale account where the customers are shops that buy directly from you
   - asks How do you take payments? only for an Offering your own shop sells, where the Segment buys only in shops
-- **the five scenarios of the plan (section 5) and Lumen & Loom** (2)
-  - gives each scenario its options and channels
+- **five start-ups and Lumen & Loom (the review of 2026-12-27)** (2)
+  - asks the people Segment no shop and the business Segment the businesses that sell it on
   - keeps Lumen & Loom's studio for both its Offerings: the throws picked up there, the workshops at your place
 
 #### StrategyChoices.test.ts (7)
