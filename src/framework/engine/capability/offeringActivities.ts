@@ -32,12 +32,16 @@ export interface OfferingWork {
     business: boolean;
     /** Whether a Materials & Stock card is ticked for it (a Service's kits, products or supplies): withOfferingActivities reads it from the cards. */
     materials?: boolean;
+    /** Duration (hr) of one session or course, as typed on the Offering card (its Delivery's sessionHours): withOfferingActivities reads it from the page. */
+    sessionHours?: string;
 }
 
 interface OfferingActivity {
     id: string;
     /** The work, before ": [Offering]". */
     name: string;
+    /** The work in the Offering card's own words, by its answers (Prepare the service: "Prepare the session", "Prepare the course"); absent is name. */
+    named?: (offering: OfferingWork) => string;
     place: OfferingActivityPlace;
     timing: "routine" | "one-off";
     /** What a routine starts with, and a one-off's Start: Before Opening Date (worked out, madeCardDates.ts) or the Opening Date. */
@@ -60,7 +64,6 @@ const youMake = (offering: OfferingWork) => physical(offering) && first(offering
 const otherMakes = (offering: OfferingWork) => physical(offering) && (first(offering.answers, "o26") === "resell" || first(offering.answers, "o26m") === "other");
 /** A Service your organisation does (Who does the work? Your organisation). */
 const youDo = (offering: OfferingWork) => service(offering) && first(offering.answers, "o35") !== "other";
-const atYourPlace = (offering: OfferingWork) => (offering.answers.o29w ?? []).includes("yours");
 const onSubscription = (offering: OfferingWork) => first(offering.answers, "o28") === "subscription";
 /** The Service sales whose terms are agreed client by client. */
 const QUOTED_SALES: readonly string[] = ["project", "words", "retainer", "share"];
@@ -72,6 +75,23 @@ const PREPARE_WORK: Readonly<Record<string, string>> = {
     work: "Get your equipment ready, and set up your method, templates and tools.",
     advice: "Get your equipment ready, and write your method, questions and report templates.",
     task: "Get your equipment ready, and write the checklist and set up the kit."
+};
+/** The sales given as a session or a course (Questions 16, O25), each with its Duration (hr) on the Offering card. */
+const SESSION_SALES: readonly string[] = ["session", "course"];
+/** Deliver the service's name by What is one sale?: the Offering card's own word. */
+const DELIVER_NAME: Readonly<Record<string, string>> = {
+    session: "Deliver the session",
+    course: "Deliver the course"
+};
+/** Hours as a clock reads them ("04:00", "01:30"). */
+const clock = (hours: number) => {
+    const minutes = Math.round(hours * 60);
+    return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+};
+/** Prepare the service's name by What is one sale? (Questions 16, O25): the Offering card's own word. */
+const PREPARE_NAME: Readonly<Record<string, string>> = {
+    session: "Prepare the session",
+    course: "Prepare the course"
 };
 const WRITE_WORK: Readonly<Record<string, string>> = {
     book: "Write, edit and design it.",
@@ -86,7 +106,7 @@ const STARTUP: OfferingActivityPlace = { scope: "infrastructure", category: "pre
 const PRODUCTION: OfferingActivityPlace = { scope: "offering", category: "production" };
 const SALES: OfferingActivityPlace = { scope: "offering", category: "sales" };
 
-/** The eleven cards (the doc's sections 3 to 6), in the order an Offering's work comes. */
+/** The cards (the doc's sections 3 to 6), in the order an Offering's work comes. */
 export const OFFERING_ACTIVITIES: readonly OfferingActivity[] = [
     {
         id: "workshop", name: "Set up the workshop", place: CAPEX, timing: "one-off", startsOn: "before",
@@ -139,14 +159,24 @@ export const OFFERING_ACTIVITIES: readonly OfferingActivity[] = [
         work: () => "Design, test and package the files, and write how to use them and what the licence allows."
     },
     {
-        id: "prepare", name: "Prepare the service", place: PRODUCTION, timing: "routine", startsOn: "before", endsAtOpening: () => true,
+        // (One-off work before the opening, with a Start and an End (owner, 2026-12-27 15:33 UTC+2: "Then it is not a routine but one off"), named in the
+        // Offering card's words by What is one sale? (15:27 UTC+2: "Use words from the offering card").)
+        id: "prepare", name: "Prepare the service", place: PRODUCTION, timing: "one-off", startsOn: "before",
+        named: offering => PREPARE_NAME[first(offering.answers, "o25")] ?? "Prepare the service",
         makes: youDo,
         work: offering => PREPARE_WORK[first(offering.answers, "o34")] ?? "Get your equipment ready, and the method, kit and tools you give the service with."
     },
     {
-        id: "sessions", name: "Set up & clear away sessions", place: PRODUCTION, timing: "routine", startsOn: "opening",
-        makes: offering => youDo(offering) && atYourPlace(offering) && ["session", "course"].includes(first(offering.answers, "o25")),
-        work: () => "Set up before each session, clear away after, and restock the materials."
+        // (The session or course itself, with its setting up and clearing away inside it, so no hour is counted twice (owner, 2026-12-27 15:46 UTC+2: "the
+        // activity includes the session, the Delivery and Capacity what it requires in general"). Its Team's hours are each person's a week, typed.)
+        id: "deliver", name: "Deliver the service", place: PRODUCTION, timing: "routine", startsOn: "opening",
+        named: offering => DELIVER_NAME[first(offering.answers, "o25")] ?? "Deliver the service",
+        makes: offering => youDo(offering) && SESSION_SALES.includes(first(offering.answers, "o25")),
+        work: offering => {
+            const hours = Number.parseFloat(offering.sessionHours ?? "");
+            const each = first(offering.answers, "o25") === "course" ? "course" : "session";
+            return "Give each " + each + (hours > 0 ? " of " + clock(hours) + " hours" : "") + ", set up before it, clear away after, and restock the materials.";
+        }
     },
     {
         id: "quote", name: "Quote & agree the work", place: SALES, timing: "routine", startsOn: "opening",
@@ -165,8 +195,17 @@ export function offeringActivityOf(activity: Pick<BusinessActivityValue, "offeri
     return made ? { made, offeringId: key.slice(at + 1) } : undefined;
 }
 
-/** The card's name for an Offering: the work, then the Offering's name. */
-const offeringActivityName = (made: OfferingActivity, offeringName: string) => made.name + ": " + (offeringName.trim() || "Unnamed Offering");
+/** The card's name for an Offering: the work, in the Offering card's words, then the Offering's name. */
+const offeringActivityName = (made: OfferingActivity, offering: OfferingWork) => (made.named?.(offering) ?? made.name) + ": " + (offering.name.trim() || "Unnamed Offering");
+
+/** Every name the card's work has had or may have (Prepare the service's by each sale), each before ": [Offering]". */
+const workNames = (made: OfferingActivity): string[] => [made.name, ...Object.values(made.id === "prepare" ? PREPARE_NAME : made.id === "deliver" ? DELIVER_NAME : {})];
+
+/** Whether the card still carries the name its Offering gave it (not the founder's own card standing in its place, "Use an existing activity"). */
+export function underMadeName(activity: Pick<BusinessActivityValue, "name" | "offeringActivity">): boolean {
+    const of = offeringActivityOf(activity);
+    return of !== undefined && (activity.name.trim() === "" || workNames(of.made).some(work => activity.name.startsWith(work + ": ")));
+}
 
 /** Each Offering on Page 1 with its answers as its card shows them, in page order. */
 export function offeringWorkOf(segments: readonly BusinessCustomerSegmentValue[], identity: SegmentIdentity | undefined): OfferingWork[] {
@@ -229,7 +268,8 @@ function withPreOperationalActivity(capability: BusinessCapabilityValue, activit
  * THE CARDS THE OFFERINGS MAKE, kept in step with their answers. For each Offering and each card its answers make:
  * - no card holds it: made once (and remembered), with its name, group, Timing, Starts, Ends and the Offering linked; dated by madeCardDates;
  * - one made before that the founder deleted is not made again for that Offering;
- * - while it stands: its name follows the Offering's (a name that can't be edited, as a channel card's); its description and Offering while it is untouched;
+ * - while it stands: its name and its Offering follow the Offering's (neither edited on the card, as a channel card's); its description, Timing and Ends while
+ *   it is untouched;
  * - its answer gone, or the Offering gone: an untouched card goes, an edited one stays.
  * The founder's own card standing in its place keeps its own name. The capability is returned as it was where nothing changes.
  */
@@ -239,7 +279,9 @@ export function withOfferingActivities(
     dates: MadeCardDatesInput
 ): BusinessCapabilityValue {
     // (A Service's materials: a Materials & Stock card ticked for it.)
-    const offerings = given.map(offering => ({ ...offering, materials: capability.offering.resources.some(slot => slot.group === "materials-stock" && slot.offeringIds.includes(offering.id)) }));
+    // (A session's Duration (hr): the Offering card's, kept on its Delivery.)
+    const offerings = given.map(offering => ({ ...offering, materials: capability.offering.resources.some(slot => slot.group === "materials-stock" && slot.offeringIds.includes(offering.id)),
+        sessionHours: offering.sessionHours ?? capability.delivery[offering.id]?.sessionHours ?? "" }));
     const madeBefore = capability.offeringActivitiesMade ?? [];
     const madeNext = [...madeBefore];
     const fresh = new Set<string>();
@@ -256,7 +298,7 @@ export function withOfferingActivities(
                 continue;
             }
             const card = allActivities(next).find(activity => activity.offeringActivity === key);
-            const name = offeringActivityName(made, offering.name);
+            const name = offeringActivityName(made, offering);
             const description = made.work(offering);
             const ends = made.timing === "routine" && made.endsAtOpening?.(offering) === true;
             // (Made after the order: the making starts with the Opening Date, with no opening stock.)
@@ -286,16 +328,18 @@ export function withOfferingActivities(
                 fresh.add(activity.id);
                 continue;
             }
-            // (Kept in step: the made card's name always follows the Offering; its description, Offering and Ends while it is untouched. The founder's own card
-            // standing in its place keeps its own name.)
-            const own = card.name.trim() !== "" && !card.name.startsWith(made.name + ": ");
+            // (Kept in step: the made card's name and its Offering always follow the Offering (owner, 2026-12-27 14:45 UTC+2, 8: "if they were created for a
+            // specific offering then deactivate or hide the other/s"); its description, Timing and Ends while it is untouched. The founder's own card standing
+            // in its place keeps its own name and Offerings.)
+            const own = !underMadeName(card);
             const untouched = untouchedOfferingActivity(card);
             const patch: Partial<BusinessActivityValue> = {
                 ...(!own && card.name !== name ? { name } : {}),
                 ...(untouched && card.description !== description ? { description } : {}),
-                ...(untouched && (card.offeringIds.length !== 1 || card.offeringIds[0] !== offering.id) ? { offeringIds: [offering.id], offeringShares: {} } : {}),
+                ...(!own && (card.offeringIds.length !== 1 || card.offeringIds[0] !== offering.id) ? { offeringIds: [offering.id], offeringShares: {} } : {}),
+                ...(untouched && card.timing !== made.timing ? { timing: made.timing, frequency: made.timing === "routine" ? "weekly" : "", ...(made.timing === "one-off" ? { endsOn: undefined } : {}) } : {}),
                 ...(untouched && made.id === "make" && card.startsOn !== undefined && card.startsOn !== startsOn ? { startsOn } : {}),
-                ...(untouched && made.timing === "routine" && (card.endsOn === "opening") !== ends ? { endsOn: ends ? "opening" as const : undefined, ...(ends ? {} : { endDate: "" }) } : {})
+                ...(untouched && made.timing === "routine" && card.timing === "routine" && (card.endsOn === "opening") !== ends ? { endsOn: ends ? "opening" as const : undefined, ...(ends ? {} : { endDate: "" }) } : {})
             };
             if (Object.keys(patch).length > 0) {
                 next = withActivityChanged(next, card.id, activity => ({ ...activity, ...patch }));
