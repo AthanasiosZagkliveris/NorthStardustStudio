@@ -431,6 +431,8 @@ interface OfferingFacts {
     onChangeLegalEntity?: (value: unknown) => void;
     onOpenLegalEntity?: OpenPage;
     sessionMinimums?: Readonly<Record<string, number>>;
+    /** The plan's first day and the Opening Date: what the activity cards the Offerings make are dated from (withOfferingActivities). */
+    madeDates?: { planStart: string; opening: string };
 }
 
 /**

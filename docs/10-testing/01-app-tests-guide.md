@@ -2964,7 +2964,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: £11,205 before, £11,570 with the costs at the opening)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 12 throws, £1,487; Quillfield has none) (the opening stock plan, C4)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 7 throws, £1,200; Quillfield has none) (the opening stock plan, C4)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3020,6 +3020,24 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **dates away** (2)
   - keeps each row's dates and kind as saved, a Holiday where the kind is unknown
   - lays every day of leave on the Calendar, each kind named, its link the person's Leave in the Taskbook
+
+#### offeringActivities.test.ts (7)
+
+- **the cards each Offering's answers make** (5)
+  - by Type and answers
+  - makes them named for the Offering, in their places, dated
+  - follows the Offering's name and answers; goes while untouched, stays once edited
+  - a card the founder deleted is not made again for that Offering
+  - the founder's own card can stand in its place
+- **the dates Tiles works out** (2)
+  - makes the first month's sales before the opening, at the making's rate, and orders the Lead weeks before
+  - names a card that starts before the one it waits for has ended
+
+#### offeringActivityHelp.test.ts (2)
+
+- **what an Offering-made card often needs (owner, 2026-12-27 06:56 UTC+2)** (2)
+  - lists a Service's preparation by what they have at the end
+  - lists the making by the product's kind, and a common list for the rest
 
 #### partnerGroups.test.ts (4)
 
@@ -4012,7 +4030,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 12 throws, £797.40 of materials and £689.94 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 7 throws, £797.40 of materials and £402.46 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -4839,6 +4857,13 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - Interface 7 s1: every name pattern becomes a "Click to ..." sentence
   - Interface 7 s4: each tooltip is said as the doc says, and its words are in the code
   - Interface 7 s5: the Ctrl keys of the table are the keys the code answers to
+
+#### logGather.test.ts (3)
+
+- **the log's entries, one file each** (3)
+  - takes one row dated as its name, word for word
+  - refuses a name without its date, a row of another day and two rows
+  - gathers the rows under the table's head, newest day on top, and keeps every row there was
 
 ### src/library/
 

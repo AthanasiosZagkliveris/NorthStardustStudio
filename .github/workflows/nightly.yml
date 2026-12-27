@@ -80,6 +80,44 @@ jobs:
             gh issue close "$open" --comment "Nothing is waiting for a person: every figure was read again on its page."
           fi
 
+  # THE LOG'S ENTRIES TO GATHER (docs/standard.md, section 3): each pull request writes its log entry as its own file in docs/09-records/log/, so open
+  # pull requests never conflict in the log. While entries from an earlier day wait, one open issue asks the thread that fixes the nightly issues to
+  # gather them into Records 1 (npm run log:gather) in a pull request of their own; a night with none waiting closes it.
+  log-entries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Log entries from an earlier day
+        id: due
+        # (Exit 0: none waits; 3: entries wait; anything else is a fault in an entry or the script, which fails the job.)
+        run: |
+          set +e
+          node tools/scripts/docs/log-gather.mjs --due > log-entries.md
+          code=$?
+          set -e
+          if [ "$code" = 3 ]; then echo "due=yes" >> "$GITHUB_OUTPUT"; elif [ "$code" != 0 ]; then cat log-entries.md; exit "$code"; fi
+
+      - name: Open, add to or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DUE: ${{ steps.due.outputs.due }}
+        run: |
+          open=$(gh issue list --state open --search "Log entries to gather in:title" --json number --jq '.[0].number // empty')
+          if [ "$DUE" = "yes" ]; then
+            if [ -z "$open" ]; then gh issue create --title "Log entries to gather" --body-file log-entries.md; exit 0; fi
+            last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
+            if [ "$last" = "$(cat log-entries.md)" ]; then echo "The list is unchanged."; exit 0; fi
+            gh issue comment "$open" --body-file log-entries.md
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Every log entry is gathered into Records 1."
+          fi
+
   layout-full:
     runs-on: ubuntu-latest
     timeout-minutes: 120

@@ -13,7 +13,7 @@ This file is the route; it holds no rule of its own. Each step names the documen
 ## 2. Before pushing
 
 1. **Verify** in the order of AI 3, "Verify a change, in order": the typecheck, the tests the change touches, `npm run verify`'s fast checks, a look at the screens it changes. Long runs (the full layout check, the screens) run on GitHub, not on the owner's computer (AI 3, "Continuous integration").
-2. **Write the log row** (Records 1, the only place a change is written) and run `npm run docs:index` (AI 1, "Always").
+2. **Write the log row** as its own file, `docs/09-records/log/YYYY-MM-DD-what.md` (Records 1, the only place a change is written; the standard, section 3) and run `npm run docs:index` (AI 1, "Always").
 3. **Commit** with a message that says what changed and cites the rule ("Design 2 s11").
 
 ## 3. The pull request
@@ -28,7 +28,7 @@ This file is the route; it holds no rule of its own. Each step names the documen
 ## 4. When `main` moves
 
 1. A pull request merges once `verify`, `layout result` and `screens result` are green (AI 3, "Continuous integration", "The branch rule on main"). Since 2026-12-16 it need not be up to date with `main`; because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343), the layout check runs again on `main` after each merge, where the merged change and `main`'s commits it never took in meet (AI 3, "After a merge").
-2. When `main` gains a commit the branch conflicts with, take it in: `git fetch origin main && git merge origin/main`, then `npm run docs:index`, and push. Resolve a conflict by keeping both sides' meaning: in the log (Records 1) keep both rows, the branch's on top; in `measures.mjs` take `main`'s file and add the branch's own functions again.
+2. When `main` gains a commit the branch conflicts with, take it in: `git fetch origin main && git merge origin/main`, then `npm run docs:index`, and push. Resolve a conflict by keeping both sides' meaning: in the log (Records 1, rows written before 2026-12-27 and the gathering pull requests) keep both rows, the branch's on top; in `measures.mjs` take `main`'s file and add the branch's own functions again.
 3. That run is short: verify runs whole, layout and screens only where the branch and `main`'s new commits meet (AI 3, "Continuous integration", "After main moves").
 
 ## 5. Merge

@@ -274,3 +274,22 @@ export function busiestFounderMonth(months: readonly FounderMonth[]): { index: n
     });
     return best;
 }
+
+/**
+ * EACH OFFERING'S SALES IN THE OPENING DATE'S MONTH, in units, by Offering id (the Offering-made cards plan, step 5): what Make the products makes before the
+ * Opening Date, so the opening stock covers the first month (madeCardDates.ts). Offerings with none are left out.
+ */
+export function firstMonthUnits(revenuePage: FinancialSustainabilityValue, planStart: StrategyMonthValue, openingDate: string): Record<string, number> {
+    const at = monthIndexOf(openingDate, planStart);
+    const out: Record<string, number> = {};
+    if (at === null || at < 0) {
+        return out;
+    }
+    revenuePage.streams.forEach(stream => {
+        const units = streamVolumes(stream, planStart)[at] ?? 0;
+        if (units > 0) {
+            out[stream.offeringId] = (out[stream.offeringId] ?? 0) + units;
+        }
+    });
+    return out;
+}

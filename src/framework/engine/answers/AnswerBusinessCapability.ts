@@ -28,7 +28,7 @@ export { partnerKindOf, partnerNoun, partnerCategoryLabel, givesWorkingHours, LE
 export { activityCategoryLabel, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, BUSINESS_DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
 export { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, soleUnitOf, unitsOf, GROUP_UNITS, frequencyIdsOf, BUSINESS_COST_FREQUENCIES, GROUP_FREQUENCIES, TIME_FREQUENCIES, costFrequencyLabel, COST_FREQUENCY_COLUMN, validCostOption, costOptionOf, costOptionsOf, allCostOptionLabels, COST_OPTIONS, INSURANCE_OPTIONS, costWithOption, optionFrequenciesOf, billingOf, BILLING_TYPES } from "../capability/costOptions.ts";
 export { cappedUnits, cappedMeasure, unitsCap, resourcesStartingTooLate, activityLastDay, activityDateIssues, activityPeriod, PAYMENT_DAY, timeToIso, isoToTime, paymentPlanIncomplete, paymentPlanLines, instalmentLines, equalPercents, paymentPlanTotal, asPaymentPlan, isoDateText, businessDecimalText, BUSINESS_PAYMENT_PLANS, emptyPaymentPlan } from "../capability/paymentPlans.ts";
-export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_STARTS, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
+export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type ActivityTiming, ACTIVITY_FREQUENCIES, ACTIVITY_ENDS, ACTIVITY_STARTS, ACTIVITY_TIMINGS, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 
 /* ==================================================================
    Business System -- Infrastructure & Capability (Page 3)
@@ -1044,8 +1044,8 @@ function activityTimingOf(activity: Record<string, unknown>): Pick<BusinessActiv
         timing,
         frequency: timing !== "routine" ? "" : activity.timing === undefined ? "monthly" : ACTIVITY_FREQUENCIES.some(entry => entry.id === frequency) ? frequency : "",
         startDate,
-        // (A routine's End date is the day it Ended on, kept only once it is Completed.)
-        endDate: timing === "routine" ? (activity.completed === true ? endDate : "") : timing === "one-off" ? endDate || startDate : endDate
+        // (A routine's End date is the day it ends (Ends: Opening Date or On a date) or Ended on (Completed), else none.)
+        endDate: timing === "routine" ? (activity.completed === true || activity.endsOn === "opening" || activity.endsOn === "date" ? endDate : "") : timing === "one-off" ? endDate || startDate : endDate
     };
 }
 
@@ -1074,7 +1074,11 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
         madeBy: asText(activity.madeBy),
         ...activityTimingOf(activity),
         // (A routine's Starts: the Plan Start or the Opening Date; absent is On a date.)
-        ...(activityTimingOf(activity).timing === "routine" && (activity.startsOn === "plan" || activity.startsOn === "opening") ? { startsOn: activity.startsOn } : {}),
+        // (Starts: Before Opening Date or the Opening Date on a routine, Before Opening Date on a one-off; absent is On a date.)
+        ...(activityTimingOf(activity).timing === "routine" && (activity.startsOn === "before" || activity.startsOn === "opening") ? { startsOn: activity.startsOn }
+            : activityTimingOf(activity).timing === "one-off" && activity.startsOn === "before" ? { startsOn: "before" as const } : {}),
+        // (A routine's Ends: the Opening Date or On a date, with its End date; absent is Ongoing.)
+        ...(activityTimingOf(activity).timing === "routine" && (activity.endsOn === "opening" || activity.endsOn === "date") && isoDateText(activity.endDate) ? { endsOn: activity.endsOn } : {}),
         offeringShares: asOfferingShares(activity.offeringShares, offeringIdsOf(activity)),
         resources: (Array.isArray(activity.resources) ? activity.resources : [])
             // (Units are whole numbers. A row still waiting for its resource is kept: its id is "".)
@@ -1102,6 +1106,8 @@ function asBusinessActivity(entry: unknown, fallbackCategory = ""): BusinessActi
         })(),
         // (The channel work it stands for (the channels plan, Part B): kept only when it names one.)
         ...(/^A\d{1,2}$/.test(asText(activity.channelActivity)) ? { channelActivity: asText(activity.channelActivity) } : {}),
+        // (The Offering work it stands for (the Offering-made cards plan): kept only when it names a card and an Offering.)
+        ...(/^[a-z]+:.+$/.test(asText(activity.offeringActivity)) ? { offeringActivity: asText(activity.offeringActivity) } : {}),
         // (Its Production section (production.ts): kept only on a Production activity while its tick is on.)
         ...(() => {
             const production = asProduction(activity.production);
@@ -1447,7 +1453,8 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         ...(Array.isArray(source.skillsOther) ? { skillsOther: source.skillsOther.map(asText) } : {}),
         ...(typeof source.skillsNotes === "string" ? { skillsNotes: source.skillsNotes } : {}),
         // (The channel activities made so far (the channels plan, Part B): kept only once one is made.)
-        ...(Array.isArray(source.channelActivitiesMade) && source.channelActivitiesMade.length > 0 ? { channelActivitiesMade: [...new Set(source.channelActivitiesMade.map(asText).filter(Boolean))] } : {})
+        ...(Array.isArray(source.channelActivitiesMade) && source.channelActivitiesMade.length > 0 ? { channelActivitiesMade: [...new Set(source.channelActivitiesMade.map(asText).filter(Boolean))] } : {}),
+        ...(Array.isArray(source.offeringActivitiesMade) && source.offeringActivitiesMade.length > 0 ? { offeringActivitiesMade: [...new Set(source.offeringActivitiesMade.map(asText).filter(Boolean))] } : {})
 
     }));
 
