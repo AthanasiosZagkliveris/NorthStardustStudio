@@ -3116,6 +3116,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **windowLabel** (1)
   - names the window between the arrows
 
+#### workshopChoice.test.ts (3)
+
+- **Which workshop? (the Offering-made cards plan, step 4)** (3)
+  - reads the card ticked for the Offering
+  - ticks the chosen card and unticks the others, with their share
+  - makes a Workshop & Storage card for A new one
+
 ### src/framework/engine/cards/
 
 #### CardCompleteness.test.ts (11)
