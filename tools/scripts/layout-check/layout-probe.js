@@ -2047,6 +2047,20 @@
                         if (!rules.near(size, box.hasAttribute("data-title-small") || phoneDialog ? smallStep : bodyStep, 0.5)) {
                             fail("a card tile's title is the body step (the small step where it is too long for its room)", box, { size });
                         }
+                        // A CUT TITLE ENDS IN A WHOLE "…" INSIDE ITS CENTRED LINE (Design 2 s9, "Tile title"; owner, 2026-12-27 10:48 UTC+2, "1 and 5 tile title have
+                        // different alignment, why?"): words of several that still run past their rows are the browser's clamp, its "…" after the centred line
+                        // (leaning right, or clipped at the edge); TileTitle's cutWords leaves them fitting, and every row centred in the title.
+                        const words = title.querySelector(":scope > :is(.section-tile-title-lines, .section-tile-title-named)");
+                        if (words && words.clientHeight > 0 && words.children.length === 0) {
+                            const several = (words.textContent || "").trim().includes(" ");
+                            const range = document.createRange();
+                            range.selectNodeContents(words);
+                            const frame = rect(title);
+                            const leaning = [...range.getClientRects()].filter(line => line.width > 0.5).find(line => Math.abs((line.left - frame.left) - (frame.right - line.right)) > 2);
+                            if ((several && words.scrollHeight > words.clientHeight + 1) || leaning) {
+                                fail("a cut tile title ends in a whole ellipsis inside its centred line", box, { text: words.textContent, scroll: words.scrollHeight, client: words.clientHeight, leaning: leaning ? [leaning.left - frame.left, frame.right - leaning.right] : null });
+                            }
+                        }
                     }
                     if ((box.closest(".section-tile-slot") || box).querySelectorAll(".section-tile-list > li").length === 0 && !box.closest(".section-tile-completed") && !box.closest(".section-tile-slot-empty") && !box.closest("[data-own]") && !box.hasAttribute("data-own")) {
                         fail("a card tile lists at least one line", box, {});
