@@ -13,7 +13,7 @@ import PersonLog from "./TaskbookLog.tsx";
 import { EarlierLeave } from "./TaskbookLeave.tsx";
 import TaskbookOverview from "./TaskbookOverview.tsx";
 import TaskbookYear from "./TaskbookYear.tsx";
-import { saveActivitySlots, saveTaskbookActivities, saveTaskbookChanges, saveTaskbookLog, saveTaskbookPerson, saveTaskbookSession, taskbookActivities, taskbookLeave, taskbookLog, taskbookPeople, taskbookOverview, taskbookPlanBlocks, taskbookPlanDays, taskbookSessions, type PlannedDay, type TaskbookPerson } from "../../services/TaskbookService.ts";
+import { saveActivitySlots, saveTaskbookActivities, saveTaskbookChanges, saveTaskbookLog, saveTaskbookPerson, saveTaskbookSession, savedTaskbookLog, taskbookActivities, taskbookLeave, taskbookLog, taskbookPeople, taskbookOverview, taskbookPlanBlocks, taskbookPlanDays, taskbookSessions, type PlannedDay, type TaskbookPerson } from "../../services/TaskbookService.ts";
 import { addDays, type SessionPlacementValue } from "../../framework/engine/capability/activityPlacement.ts";
 import { stepWindow, windowOf, type TimelineZoom } from "../../framework/engine/capability/timelineWindow.ts";
 import type { LogRecordValue } from "../../framework/engine/capability/taskbookLog.ts";
@@ -85,8 +85,9 @@ export default function Taskbook({ organizationId, landing }: {
     const [blocks, setBlocks] = useState(() => planBlocks(organizationId, today));
     const [typical, setTypical] = useState(() => typicalBlocks(organizationId));
     const [leave, setLeave] = useState(() => taskbookLeave(organizationId, today));
-    // (The Log: brought up to yesterday when the Taskbook opens, then as edited.)
-    const [log, setLog] = useState(() => taskbookLog(organizationId, today).records);
+    // (The Log: as saved at the first draw, brought up to yesterday just after it (the effect below), then as edited. Never written while drawing: a write
+    // then updates the header's saved signal in the middle of this draw, which React refuses (react.dev, "setState in render").)
+    const [log, setLog] = useState(() => savedTaskbookLog(organizationId).records);
     // (The Overview's timeline: its zoom and window, this month at first; "period" where From and To were chosen.)
     const [zoom, setZoom] = useState<TimelineZoom | "period">("month");
     const [span, setSpan] = useState(() => windowOf("month", today));

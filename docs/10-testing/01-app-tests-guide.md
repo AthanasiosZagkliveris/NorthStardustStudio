@@ -2028,9 +2028,9 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
-#### Taskbook.test.tsx (24)
+#### Taskbook.test.tsx (25)
 
-- **the Taskbook** (24)
+- **the Taskbook** (25)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -2038,6 +2038,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - shows the Opening Hours, folded at first, with the shop-hours law in its "i"
   - counts a Daily routine on every open day, and a Completed routine up to the day it Ended on
   - places a weekly routine's hours on its weekdays, a monthly one on its key day, and the workshop each Saturday by turn
+  - opens without writing while it draws, so the header's saved signal is never updated mid-draw
   - writes each passed day into the Log once, so a later change to the plan never rewrites it
   - shows the Log's records to edit, and each placed day on the Calendar
   - keeps the example's edited records and writes the other days around them
