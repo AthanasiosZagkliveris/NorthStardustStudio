@@ -22,9 +22,12 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
 import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
+import { mostSales, timeContext, timeThereIs } from "../../../framework/engine/capability/timeThereIs.ts";
+import { salesToSurvive, survivalSaving } from "../../../framework/engine/financial/salesLevels.ts";
 import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, foundersMonthsOf, openingStockInputOf, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
-import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
+import { deliveryAllocation, demandResult, staffWithHours } from "../../../framework/engine/DemandCapacity.ts";
+import { peopleASession } from "../../../framework/engine/capability/activityHours.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { type FinancialSection, FigureTiles, ShareTable } from "./FinancialParts.tsx";
 import { summaryText } from "../cards/cardSummary.ts";
@@ -143,7 +146,7 @@ export default function FinancialSustainabilityEditor({
     const start = financial.planStart;
 
     // (A shared cost split by hours or by revenue: what each Offering uses a month.)
-    const lines = consolidateCosts(financial, costSourcesFor(legalEntity, countedCapability(capability), currency, offeringShareWeights(capability.delivery, asBusinessEngagementValue(engagement).demand, page.streams)));
+    const lines = consolidateCosts(financial, costSourcesFor(legalEntity, countedCapability(capability), currency, offeringShareWeights(capability.delivery, asBusinessEngagementValue(engagement).demand, page.streams, (id, places) => peopleASession(capability, id, places))));
 
     // Whole units everywhere on this read-only page: an amount
     // someone can edit shows the string they typed, never this
@@ -407,7 +410,9 @@ export default function FinancialSustainabilityEditor({
         const charges = chargesAllowed(offeringSays.charged);
         const unitsFor = offeringSays.units ?? revenueUnitsFor(stream.frequency);
         const fromDemand = demandResult(demand[stream.offeringId], demand);
-        const allocation = deliveryAllocation(capability.delivery[stream.offeringId]);
+        // (A session's hours shared by the people the plan counts in it: the places sold over the sessions the Taskbook dates, else the average.)
+        const places = result.streams.filter(item => item.stream.offeringId === stream.offeringId).reduce((sum, item) => sum + item.volume, 0);
+        const allocation = deliveryAllocation(capability.delivery[stream.offeringId], peopleASession(capability, stream.offeringId, places));
         const founderIds = new Set(capability.founders.map(founder => founder.id));
         const founderEffort = Object.entries(allocation)
             .filter(([personId]) => personId === "" || founderIds.has(personId))
@@ -929,12 +934,29 @@ export default function FinancialSustainabilityEditor({
                                     "Based on: pricing from costs, competitors and value {startUpLoansPricing}. The breakeven selling price {breakevenPricing}."
                                 ]
                             },
-                            ...(range.salesNeeded !== null ? [{
+                            ...(range.salesNeeded !== null ? [((survive: number | null, most: number | null) => ({
                                 label: "Sales needed",
-                                value: formatUnits(Math.ceil(range.salesNeeded)) + " a month",
-                                ...(range.salesNeeded > own.sales + 0.005 ? { tone: "risk" as const } : {}),
-                                info: ["The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-even quantity).", "Based on: the breakeven concept {breakevenPricing}."]
-                            }] : []),
+                                value: formatUnits(Math.ceil(range.salesNeeded!)) + " a month",
+                                // (THE FOUR LEVELS (Questions 19 s4.33): to survive, to break even (the figure above), expected and the most the time allows, whole sales.)
+                                detail: [
+                                    ...(survive !== null ? ["To survive " + formatUnits(Math.ceil(survive - 1e-9))] : []),
+                                    "Expected " + formatUnits(Math.round(own.sales * 10) / 10),
+                                    ...(most !== null ? ["The time allows " + formatUnits(most)] : [])
+                                ],
+                                ...(range.salesNeeded! > own.sales + 0.005 || (most !== null && own.sales > most + 0.005) ? { tone: "risk" as const } : {}),
+                                info: [
+                                    "The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-even quantity).",
+                                    ...(survive !== null ? ["To survive: the same with each owner paid the Minimum Pay of their " + (legalEntity.organisation.country === "GB" ? "Survival" : "Personal") + " Budget in place of the salary typed."] : []),
+                                    ...(most !== null ? ["The time allows: the Opening Hours less the break, closed days and each person's Dates Away, less the rest of their month, over the hours one sale needs. Information only: the plan keeps the expected sales as typed."] : []),
+                                    "Based on: the breakeven concept {breakevenPricing}."
+                                ]
+                            }))(
+                                salesToSurvive(own, range.salesNeeded, economics.shared, survivalSaving(financial, capability.founders, legalEntity.organisation.country)),
+                                (() => {
+                                    const { context, from } = timeContext(capability, legalEntity.organisation, financial.planStart, staffWithHours(capability).length > 0);
+                                    return mostSales(capability, stream.offeringId, Object.fromEntries(economics.rows.map(row => [row.offeringId, row.sales])), people => timeThereIs(people, context, from));
+                                })()
+                            )] : []),
                             // (No Direct cost, Contribution, Full cost, Margin or Sales a month here (owner, 2026-12-14: "They are in a mess, optimise them"; Design 2
                             // s16, "Reading for everyone", item 2): one sale's costs are the Offering's sum on the Costs tile, its sales the Expected Sales above.)
                             ...(below ? [{ label: "Each sale", value: "Costs more than its price", tone: "risk" as const, info: ["Its own costs of one sale are more than its price, before any share of the running costs: one sale on the Costs tile."] as InfoPoint[] }] : [])

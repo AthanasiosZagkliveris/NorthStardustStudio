@@ -168,11 +168,16 @@ export const OFFERING_ACTIVITIES: readonly OfferingActivity[] = [
     },
     {
         // (The session or course itself, with its setting up and clearing away inside it, so no hour is counted twice (owner, 2026-12-27 15:46 UTC+2: "the
-        // activity includes the session, the Delivery and Capacity what it requires in general"). Its Team's hours are each person's a week, typed.)
+        // activity includes the session, the Delivery and Capacity what it requires in general"). Its Team's hours are each person's a week, typed. Every
+        // Service your organisation does has one, so each person who delivers it has their week planned (owner, 2026-12-27 20:13 UTC+2, his go on the doc
+        // "Capacity & Delivery: what the hours should say": the people come from the activity cards).)
         id: "deliver", name: "Deliver the service", place: PRODUCTION, timing: "routine", startsOn: "opening",
         named: offering => DELIVER_NAME[first(offering.answers, "o25")] ?? "Deliver the service",
-        makes: offering => youDo(offering) && SESSION_SALES.includes(first(offering.answers, "o25")),
+        makes: youDo,
         work: offering => {
+            if (!SESSION_SALES.includes(first(offering.answers, "o25"))) {
+                return "Do the work each client has bought, from the first day to the hand-over.";
+            }
             const hours = Number.parseFloat(offering.sessionHours ?? "");
             const each = first(offering.answers, "o25") === "course" ? "course" : "session";
             return "Give each " + each + (hours > 0 ? " of " + clock(hours) + " hours" : "") + ", set up before it, clear away after, and restock the materials.";

@@ -16,26 +16,26 @@ interface SaleOfOne {
  * each Offering carries them for one participant, times the participants the plan counts on -- over what each place leaves (the price less what each participant
  * uses), rounded up. Null where the price leaves nothing over what a participant uses, or nothing is known.
  */
-export function fewestToCover(row: SaleOfOne | undefined, delivery: DeliveryValue | undefined): number | null {
+export function fewestToCover(row: SaleOfOne | undefined, delivery: DeliveryValue | undefined, people: number = customersPerSession(delivery)): number | null {
     if (!row || row.price === null) {
         return null;
     }
     const left = row.price - row.direct;
-    const session = row.runningOfOne * customersPerSession(delivery);
+    const session = row.runningOfOne * people;
     if (!(left > 0.005) || !(session > 0.005)) {
         return null;
     }
     return Math.max(1, Math.ceil(session / left - 1e-9));
 }
 
-/** Each Offering's minimum (fewestToCover), for the Offerings delivered in sessions with participants: its first stream's sale. */
-export function sessionMinimums(rows: readonly SaleOfOne[], delivery: Readonly<Record<string, DeliveryValue | undefined>>): Record<string, number> {
+/** Each Offering's minimum (fewestToCover), for the Offerings delivered in sessions with participants: its first stream's sale, at the people a session `people` gives where it is known. */
+export function sessionMinimums(rows: readonly SaleOfOne[], delivery: Readonly<Record<string, DeliveryValue | undefined>>, people: Readonly<Record<string, number>> = {}): Record<string, number> {
     const out: Record<string, number> = {};
     for (const row of rows) {
         if (row.offeringId in out || !delivery[row.offeringId]) {
             continue;
         }
-        const least = fewestToCover(row, delivery[row.offeringId]);
+        const least = fewestToCover(row, delivery[row.offeringId], people[row.offeringId] ?? customersPerSession(delivery[row.offeringId]));
         if (least !== null) {
             out[row.offeringId] = least;
         }
