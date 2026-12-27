@@ -58,7 +58,7 @@ Each entry follows Questions 1, section 11. The "i" follows Interface 9, 3.2: th
 - **Length:** one or two sentences, about 35 words or fewer.
 - **The "i" says:**
   - Who do you serve? What do you do for them? Why does it matter to them?
-  - Say what you do today; the future you aim for belongs in the Vision.
+  - Say what you do today. The future you aim for belongs in the Vision.
   - Make it specific enough to describe your business alone.
   - Example: "We weave personalised throws that let people give a gift that lasts."
 - **Connections.** *Comes from:* Positioning (who you sell to, the purpose and the differentiation chosen, the Notes), on the same page above. *Read by (built):* the Business Plan, executive summary, the line "Mission" (`BusinessDocuments.ts`, `executiveSummary`); the Review, "Mission: not answered yet." (`OpenItems.ts`); the library placements. *Read by (not built yet):* the Positioning Notes shown behind an "i" note beside the box, as the Segment shows them ("Your Positioning (Identity)"); a Review note when the Mission names a customer that no Segment describes.
@@ -71,7 +71,7 @@ Each entry follows Questions 1, section 11. The "i" follows Interface 9, 3.2: th
 - **Length:** one sentence, two at most.
 - **The "i" says:**
   - What will be different for your customers when you succeed, and what will the business be by then?
-  - Think five to ten years ahead. Describe the result; the steps belong in the Strategy.
+  - Think five to ten years ahead. Describe the result. The steps belong in the Strategy.
   - Example: "Every home in the UK and Ireland has one throw it keeps for life."
 - **Connections.** *Comes from:* the Mission (the same customer, further on). *Read by (built):* the Business Plan, executive summary, the line "Vision"; the Strategy System's Strategic Compass, which shows the Vision beside it (`Conversation.tsx`, `identityVision`, read from section 1); the Review, "Vision: not answered yet." *Read by (not built yet):* none proposed. The time horizon is not asked as a number: the Strategic Period (Strategy) owns the plan's length, and one owner per fact applies.
 
@@ -114,7 +114,7 @@ Each entry follows Questions 1, section 11. The "i" follows Interface 9, 3.2: th
 - **Length:** one short paragraph, three to five sentences.
 - **The "i" says:**
   - What do you believe about your trade?
-  - One or two sentences that explain the belief; the rules it leads to go in Principles.
+  - One or two sentences that explain the belief. The rules it leads to go in Principles.
   - Example: "We believe a thing made slowly is used for longer, so we make fewer and better."
 - **Connections.** *Comes from:* the Values and Principles above. *Read by (built):* the Business Plan, company description, "Values and Principles", the line "Philosophy"; the Review. *Read by (not built yet):* none proposed.
 
