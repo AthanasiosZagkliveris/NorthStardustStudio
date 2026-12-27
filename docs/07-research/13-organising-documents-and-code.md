@@ -69,7 +69,7 @@ Each idea, what `docs/` does today, and what was done. "Holds" means the practic
 
 ## 5. What the owner decided
 
-1. **One date for the last change (D13):** the status line keeps the date the document was written; the index's Updated column (from git) is the one date of the last change (owner, 2026-11-28 17:26 UTC+2: "Do as you recommend").
+1. **One date for the last change (D13):** the status line keeps the date the document was written; the index's Updated column (from git) is the one date of the last change (owner, 2026-11-28 17:26 UTC+2: "Do as you recommend"). Since 2026-12-27 the one date is the history itself (GitHub shows it beside each file): the index's column was rewritten by every pull request and made them conflict (the standard, section 2, item 2).
 2. **The `delete/` folder (C6):** deleted (owner, the same message: "you can delete").
 
 ## 6. Sources
