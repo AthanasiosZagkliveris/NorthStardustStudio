@@ -2,7 +2,8 @@
 
 import { activityHoursByPerson, steadyActivityHours } from "../capability/activityHours.ts";
 import { type BusinessCapabilityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
-import { openingStock, productionLimit, salesBeyondStock } from "../capability/production.ts";
+import { productionLimit, salesBeyondStock } from "../capability/production.ts";
+import { openingPlaceOf, openingStock, type OpeningPlace } from "../capability/openingStock.ts";
 import { type CapacityCheck, type DemandValue, capacityCheck, demandResult } from "../DemandCapacity.ts";
 import { isRecurringRevenue, type FinancialSustainabilityValue } from "./revenueStored.ts";
 import { numberAsText } from "./breakEven.ts";
@@ -130,20 +131,24 @@ export function withDemand(
     };
 }
 
-/** The Opening Date and the Offerings whose Type is Physical product: what the opening stock (openingStock) needs to be counted. */
-interface OpeningStockInput {
+/**
+ * The Opening Date, the Offerings whose Type is Physical product and where the Taskbook plans (its public holidays and break rule): what the opening stock
+ * (openingStock) needs to be counted.
+ */
+export interface OpeningStockInput {
     date: string;
     physical: ReadonlySet<string>;
+    place?: OpeningPlace;
 }
 
-/** The OpeningStockInput from Page 1's answers and the Opening Date (Settings); undefined without an Opening Date. */
-export function openingStockInputOf(businessFoundation: unknown, openingDate: string | undefined): OpeningStockInput | undefined {
+/** The OpeningStockInput from Page 1's answers, the Opening Date (Settings) and the Legal Entity's Organisation; undefined without an Opening Date. */
+export function openingStockInputOf(businessFoundation: unknown, openingDate: string | undefined, organisation?: { country: string; subdivision: string; addressLine1: string }): OpeningStockInput | undefined {
     if (!openingDate || openingDate.trim() === "" || businessFoundation === undefined || businessFoundation === null) {
         return undefined;
     }
     const physical = new Set(businessFoundationSegments(businessFoundation).flatMap(segment => segment.offerings)
         .filter(offering => offering.category === "Physical product").map(offering => offering.id));
-    return { date: openingDate, physical };
+    return { date: openingDate, physical, ...(organisation ? { place: openingPlaceOf(organisation, openingDate) } : {}) };
 }
 
 /**
@@ -165,7 +170,7 @@ export function salesCapacity(
     });
     // (SALES FROM THE OPENING STOCK FIRST (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C2): what is ready on the opening day serves the
     // first sales, so the hours and the Production cards' limit count only the units beyond it.)
-    const stock = opening ? openingStock(capability, opening.physical, opening.date) : {};
+    const stock = opening ? openingStock(capability, opening.physical, opening.date, opening.place) : {};
     Object.entries(stock).forEach(([offeringId, units]) => {
         if (volumesByOffering[offeringId]) {
             volumesByOffering[offeringId] = salesBeyondStock(volumesByOffering[offeringId], units);

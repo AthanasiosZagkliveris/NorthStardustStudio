@@ -29,7 +29,9 @@ import {
     amortisationOfCostOption
 } from "../GlobalSettings.ts";
 import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
-import { openingStock, productionLimit, PRODUCTION_UNIT_GROUPS } from "../capability/production.ts";
+import { productionLimit, PRODUCTION_UNIT_GROUPS } from "../capability/production.ts";
+import { openingStock } from "../capability/openingStock.ts";
+import type { OpeningStockInput } from "./expectedSales.ts";
 import type { BusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
 import { BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER } from "../businessFoundation/channelCategories.ts";
 import { FEE_CHANNEL_CATEGORIES, marketplacePlan } from "../channels/ChannelFeeData.ts";
@@ -243,8 +245,8 @@ interface CalculationInput {
     notTaxRegistered?: boolean;
     /** Where the business works (PlaceOfWork.ts workPlaceOf): an HST province's rate on that tax. */
     taxPlace?: string;
-    /** The Offerings whose Type is Physical product: only they have opening stock in units (openingStock, the opening stock plan C1). */
-    physicalOfferings?: ReadonlySet<string>;
+    /** The Offerings whose Type is Physical product and where the Taskbook plans: only they have opening stock in units (openingStock, Questions 19 s4.25). */
+    openingStock?: OpeningStockInput;
 }
 
 /** The Infrastructure groups whose recurring costs are the space's: rent, service charge and the premises' utilities (production overhead, C3). */
@@ -591,7 +593,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         purchased[at] += natureOf(line).before?.amount ?? 0;
     });
     const firstSale = Math.max(0, openingIndex ?? 0);
-    const units = input.physicalOfferings ? openingStock(capability, input.physicalOfferings, openingDate) : {};
+    const units = input.openingStock ? openingStock(capability, input.openingStock.physical, openingDate, input.openingStock.place) : {};
     const weights = input.engagement ? offeringShareWeights(capability.delivery, input.engagement.demand, input.revenuePage.streams).hours : {};
     const totalWeight = Object.values(weights).reduce((sum, hours) => sum + hours, 0);
     // (The production overhead: the space and the Unit cards' recurring costs paid before the opening, written off as Pre-Operating Expenses.)

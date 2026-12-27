@@ -179,7 +179,7 @@ export default function FinancialFoundationEditor({
     const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings, legalEntity.organisation.country), assetUnitCosts: assetUnitCostsOf(countedCards) };
     const chosenNatures = Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined]));
     const calculatedFor = (costLines: CostLine[]) => calculatedLines(
-        { foundation: page, revenuePage, lines: costLines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagementValue), physicalOfferings: openingStockInputOf(foundation, openingDate)?.physical },
+        { foundation: page, revenuePage, lines: costLines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, ...employerPlaceOf(legalEntity.organisation), notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", taxPlace: workPlaceOf(legalEntity.organisation), engagement: asBusinessEngagementValue(engagementValue), openingStock: openingStockInputOf(foundation, openingDate, legalEntity.organisation) },
         incomeTaxRate(page)
     );
     const calculated = calculatedFor(lines);

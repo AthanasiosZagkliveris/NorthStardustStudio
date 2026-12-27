@@ -138,7 +138,7 @@ export function unitHasHours(slot: (Pick<BusinessResourceSlotValue, "machine"> &
 const SPACE_UNIT_GROUPS: readonly string[] = ["workshop-storage"];
 
 /** A Unit busy the whole period with nobody at it: a machine that runs by itself and needs nothing to work, or a space. */
-function holdsTheWholePeriod(unit: Pick<BusinessResourceSlotValue, "machine"> & Partial<Pick<BusinessResourceSlotValue, "group">>): boolean {
+export function holdsTheWholePeriod(unit: Pick<BusinessResourceSlotValue, "machine"> & Partial<Pick<BusinessResourceSlotValue, "group">>): boolean {
     return unit.machine?.works === "self" || SPACE_UNIT_GROUPS.includes(unit.group ?? "");
 }
 
@@ -465,55 +465,6 @@ export function madeBeforeOpening(
 }
 
 /**
- * EACH OFFERING'S OPENING STOCK, in units (owner's go 2026-12-21 13:45 UTC+2, "Plan: opening stock in Tiles" C1 and C1b): only for an Offering whose Type is
- * Physical product (`physical`). Made: what its Production cards (linked to it alone) have ready by the Opening Date. Bought in or made by a supplier (it has
- * no Production card): the sales its Materials & Stock cards dated before the opening can serve, each card's Qty over what one sale needs of it (DV17, one
- * where not said), the fewest of them -- 120 raincoats and 100 boxes serve 100 sales. Materials a Production card uses are never stock of their own: their
- * cost goes into the units made. Offerings with none are left out.
- */
-export function openingStock(
-    capability: {
-        offering: { activities: readonly BusinessActivityValue[]; resources: readonly BusinessResourceSlotValue[] };
-        delivery: Readonly<Record<string, { duration?: string; needs?: Record<string, string> } | undefined>>;
-        openingHours?: OpeningHoursValue;
-    },
-    physical: ReadonlySet<string>,
-    openingDate: string
-): Record<string, number> {
-    const opening = dayOf(openingDate);
-    if (opening === null) {
-        return {};
-    }
-    const stock: Record<string, number> = {};
-    physical.forEach(offeringId => {
-        const delivery = capability.delivery[offeringId];
-        const calendarWeeks = positive(delivery?.duration ?? "") ?? 0;
-        const cards = capability.offering.activities.filter(activity => productionAllowed(activity) && activity.production?.unitId
-            && activity.offeringIds.length === 1 && activity.offeringIds[0] === offeringId);
-        if (cards.length > 0) {
-            const made = cards.reduce((sum, activity) => sum + madeBeforeOpening(activity,
-                capability.offering.resources.find(slot => slot.id === activity.production?.unitId), openingDate, calendarWeeks, capability.openingHours), 0);
-            if (made > 0) {
-                stock[offeringId] = made;
-            }
-            return;
-        }
-        const serves = capability.offering.resources
-            .filter(slot => slot.group === "materials-stock" && slot.offeringIds.includes(offeringId) && (dayOf(slot.startDate) ?? opening) < opening)
-            .map(slot => {
-                const quantity = positive(slot.quantity) ?? 0;
-                const need = positive(delivery?.needs?.[slot.id] ?? "") ?? 1;
-                return Math.floor(quantity / need + 1e-9);
-            });
-        const least = serves.length > 0 ? Math.min(...serves) : 0;
-        if (least > 0) {
-            stock[offeringId] = least;
-        }
-    });
-    return stock;
-}
-
-/**
  * SALES FROM THE STOCK FIRST (C2): each month's units, less what the opening stock still holds; what is left of the stock carries to the next month. The
  * months' units beyond the stock are what the hours and the Production cards must make.
  */
@@ -527,7 +478,7 @@ export function salesBeyondStock(volumes: readonly number[], stock: number): num
 }
 
 /** An ISO date as the app writes it in a sentence: 10/03/2025. */
-const dateText = (iso: string): string => {
+export const dateText = (iso: string): string => {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
     return match ? match[3] + "/" + match[2] + "/" + match[1] : iso;
 };
