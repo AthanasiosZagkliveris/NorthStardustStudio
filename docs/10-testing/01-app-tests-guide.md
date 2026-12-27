@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,073 tests in 300 files.**
+**3,075 tests in 300 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,162 | 121 |
-| [Business rules](#business-rules-every-test) | 1,411 | 123 |
+| [Business rules](#business-rules-every-test) | 1,413 | 123 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2073,7 +2073,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-123 files, 1,411 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+123 files, 1,413 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (48 files, 546 tests)
 
@@ -3798,8 +3798,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
 - **employer on-costs and key-person or health cover (X3)** (4)
-  - each country's own employer tax on the pay (Questions 19 s4.28): two clerks at 3,000 in Ireland pay 11.40% PRSI, 684 a month
-  - nothing where the country sets no national employer tax on pay
+  - each country's own employer tax and pension on the pay (Questions 19 s4.28): two clerks at 3,000 in Ireland pay 11.40% PRSI and 1.5% MyFutureFund, 774 a month
+  - Australia: no national employer tax, the 12% super guarantee
   - no on-costs on owners' drawings
   - key-person or health cover: the headcount x the card's own price, when a key-person card exists
 - **channel fees, royalties and partner commissions (X4, X5)** (7)
@@ -3886,7 +3886,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Ireland: the lower PRSI rate up to EUR 552 a week, the higher above, the October 2026 rates
   - United States: Social Security to the wage base, Medicare on all, FUTA on the first $7,000
   - Canada: CPP above the monthly exemption, CPP2 past the YMPE, EI at 1.4 times; Quebec has no CPP here
-  - Australia and New Zealand: no national employer tax on pay here
+  - the pension duty: GB 3% between the limits from GBP 10,000 a year, IE 1.5% from EUR 20,000, AU 12%, NZ 3.5%
 
 #### fairPay.test.ts (4)
 
@@ -4102,7 +4102,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (12 files, 87 tests)
+### src/framework/engine/legal/ (12 files, 89 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -4150,8 +4150,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the least paid leave a year** (1)
   - holds each country's weeks, the US none, and reads the first value for a day before the register's
 
-#### LegalStarts.test.ts (5)
+#### LegalStarts.test.ts (7)
 
+- **registering as an employer (Questions 19 s4.28)** (2)
+  - once a member of staff is paid, whatever the legal form, in each country
+  - not for a sole trader's own drawings
 - **the legal starts** (5)
   - make a UK limited company's filings, with the official fees, and PAYE once anyone is paid
   - make no incorporation fee once the company is registered, and nothing for a sole trader

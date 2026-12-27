@@ -15,6 +15,23 @@ const rules = (starts: readonly { rule: string }[]) => starts.map(start => start
 let counter = 0;
 const id = (prefix: string) => prefix + "-" + (counter += 1);
 
+describe("registering as an employer (Questions 19 s4.28)", () => {
+
+    it("once a member of staff is paid, whatever the legal form, in each country", () => {
+        // (A Norwich sole trader with a shop assistant; a Waterford company paying its director; a Perth company and a Napier sole trader with staff.)
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "GB", legalForm: "Sole Trader" }), paid: true, staff: true }))).toEqual(["GB10"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "IE", legalForm: "Private Company Limited by Shares (LTD)" }), paid: true }))).toContain("IE5");
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "AU", legalForm: "Proprietary Limited Company (Pty Ltd)" }), paid: true, staff: true }))).toContain("AU4");
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "NZ", legalForm: "Sole Trader" }), paid: true, staff: true }))).toEqual(["NZ4"]);
+        expect(rules(legalStartsFor({ entity: entityWith({ country: "CA", legalForm: "Sole Proprietorship" }), paid: false, staff: true }))).toEqual(["CA4"]);
+    });
+
+    it("not for a sole trader's own drawings", () => {
+        expect(legalStartsFor({ entity: entityWith({ country: "IE", legalForm: "Sole Trader" }), paid: true })).toEqual([]);
+    });
+
+});
+
 describe("the legal starts", () => {
 
     it("make a UK limited company's filings, with the official fees, and PAYE once anyone is paid", () => {
