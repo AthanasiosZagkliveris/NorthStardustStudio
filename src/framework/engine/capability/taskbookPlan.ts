@@ -404,6 +404,9 @@ function planDays(input: PersonPlanInput, from: string, to: string, early: Reado
             if (!changeOn(change, date, context)) continue;
             const target = ordered.find(entry => entry.activity.id === change.activityId);
             if (!target || !sectionBefore(target.section, change.section) && !(target.section === "events" && change.section === "events")) continue;
+            // (A change holds only while its activity runs: before a routine's Start date it lays none of its work (a reported fault, 2026-12-27: Lumen's
+            // weaving stood on 4 March 2025, six days before it starts, from the first Tuesday's bookkeeping change).)
+            if (!running(target.activity, date)) continue;
             const own = raw.filter(block => block.activityId === change.activityId);
             const before = own.reduce((sum, block) => sum + block.hours, 0);
             raw = raw.filter(block => block.activityId !== change.activityId);
