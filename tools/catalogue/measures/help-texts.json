@@ -2236,21 +2236,21 @@
   {
    "label": "Price",
    "place": "floating card",
-   "text": "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.\nMarket: what the competitors meeting the same needs charge for a similar offer (Automation agencies, AI consultancies), from their prices on Competitors: a guide, never a price the app sets.\nEarns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings.",
+   "text": "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.\nMarket: what the competitors meeting the same needs charge for a similar offer (AI consultancies), from their prices on Competitors: a guide, never a price the app sets.\nEarns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.",
-      "Market: what the competitors meeting the same needs charge for a similar offer (Automation agencies, AI consultancies), from their prices on Competitors: a guide, never a price the app sets.",
+      "Market: what the competitors meeting the same needs charge for a similar offer (AI consultancies), from their prices on Competitors: a guide, never a price the app sets.",
       "Earns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings."
      ]
     }
    ],
-   "lines": 22,
+   "lines": 21,
    "points": 3,
    "w": 360,
-   "chars": 534,
+   "chars": 513,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -2282,13 +2282,13 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $1,188, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $1,188, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nThe economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
       "Never under the full cost, $1,188, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
-      "Then the middle third of what its competitors charge (Automation agencies, AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
+      "Then the middle third of what its competitors charge (AI consultancies): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely.",
       "A guide for the price you type, never a price the app sets."
@@ -2304,7 +2304,7 @@
    "lines": 37,
    "points": 6,
    "w": 360,
-   "chars": 827,
+   "chars": 806,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1"
    ]
@@ -2422,13 +2422,13 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $4,473, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $4,473, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
       "Never under the full cost, $4,473, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
-      "Then the middle third of what its competitors charge (Freelance specialists): it is rated much as they are on what it does well. The delivery hours are fully booked at the expected sales, so it moves up a third.",
+      "Then the upper third of what its competitors charge (Freelance specialists, Automation agencies): it is strong on convenience, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "It is not on sale yet: an introductory price still has to reach the sustainable price.",
       "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "A guide for the price you type, never a price the app sets."
@@ -2441,10 +2441,10 @@
      ]
     }
    ],
-   "lines": 36,
+   "lines": 37,
    "points": 6,
    "w": 360,
-   "chars": 793,
+   "chars": 827,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 2"
    ]
@@ -2512,15 +2512,16 @@
   {
    "label": "Suggested price",
    "place": "floating card",
-   "text": "Never under the full cost, $455, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nNo competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.\nIt is charged again and again: compare it with what competitors charge for the same period.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
+   "text": "Never under the full cost, $455, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.\nThen the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.\nIt is charged again and again: compare it with what competitors charge for the same period.\nIt is not on sale yet: an introductory price still has to reach the sustainable price.\nSome of its competitors are growing (Competitors): expect them to compete on price or offer.\nA guide for the price you type, never a price the app sets.\n\nBased on: pricing from costs, competitors and value (Start Up Loans, n.d.); the breakeven selling price (Hood and Morgan, 2021).",
    "groups": [
     {
      "group": "app",
      "points": [
       "Never under the full cost, $455, nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
-      "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
+      "Then the upper third of what its competitors charge (DIY AI tools): it is strong on support, where they rate weak (1 or 2 of 5). The delivery hours are fully booked at the expected sales, so it moves up a third.",
       "It is charged again and again: compare it with what competitors charge for the same period.",
       "It is not on sale yet: an introductory price still has to reach the sustainable price.",
+      "Some of its competitors are growing (Competitors): expect them to compete on price or offer.",
       "A guide for the price you type, never a price the app sets."
      ]
     },
@@ -2531,10 +2532,10 @@
      ]
     }
    ],
-   "lines": 33,
-   "points": 6,
+   "lines": 40,
+   "points": 7,
    "w": 360,
-   "chars": 695,
+   "chars": 883,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 3"
    ]
@@ -3141,13 +3142,13 @@
   {
    "label": "Purchase",
    "place": "floating card",
-   "text": "Where they buy and pay.\nMade by your answers: how they pay.\nNo Sales Forecast counts the customers it brings yet.",
+   "text": "Where they buy and pay.\nMade by your answers: how you take payments.\nNo Sales Forecast counts the customers it brings yet.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Where they buy and pay.",
-      "Made by your answers: how they pay.",
+      "Made by your answers: how you take payments.",
       "No Sales Forecast counts the customers it brings yet."
      ]
     }
@@ -3155,7 +3156,7 @@
    "lines": 8,
    "points": 3,
    "w": 360,
-   "chars": 113,
+   "chars": 122,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6"
    ]
@@ -3296,14 +3297,14 @@
   {
    "label": "How will you stand apart?",
    "place": "tile dialog",
-   "text": "What the offering does differently from the competitors: where it hits exactly the blind spot they leave.\nIt is about the offering; the result the buyer gets from it is asked on each Offering.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\n\nStarted from the openings you ticked on your Competitors (What could you do differently?); change it freely.\n\nBased on: (Institute for Strategy and Competitiveness, n.d.)\nAlso: (Loy, 2007)",
+   "text": "What the offering does differently from the competitors: where it hits exactly the blind spot they leave.\nIt is about the offering; the result the buyer gets from it is asked on each Offering.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it.\n\nStarted from the openings you ticked on your Competitors (What could you do differently?); change it freely.\n\nBased on: (Institute for Strategy and Competitiveness, n.d.)\nAlso: (Loy, 2007)",
    "groups": [
     {
      "group": "app",
      "points": [
       "What the offering does differently from the competitors: where it hits exactly the blind spot they leave.",
       "It is about the offering; the result the buyer gets from it is asked on each Offering.",
-      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty."
+      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it."
      ]
     },
     {
@@ -3320,10 +3321,10 @@
      ]
     }
    ],
-   "lines": 25,
+   "lines": 26,
    "points": 6,
    "w": 360,
-   "chars": 508,
+   "chars": 524,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
@@ -3511,23 +3512,23 @@
   {
    "label": "Type",
    "place": "floating card",
-   "text": "Direct competitor: Offers a similar solution to the same need in your area.\nIndirect competitor: Offers a different solution but solves the same customer problem.\nSubstitute: Offers an alternative way to satisfy the exact same customer need.\nInternal solution: The customer meets the need without outside help.\nStatus quo: The customer does nothing and continues with the current situation.",
+   "text": "Direct competitor: Sells the same kind of offering to the same customers, for the same need.\nIndirect competitor: Sells a different kind of offering that meets the same need for the same customers.\nSubstitute: A different kind of product or activity that meets the same need, offered by many sellers.\nInternal solution: The customer meets the need without outside help.\nStatus quo: The customer does nothing and continues with the current situation.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Direct competitor: Offers a similar solution to the same need in your area.",
-      "Indirect competitor: Offers a different solution but solves the same customer problem.",
-      "Substitute: Offers an alternative way to satisfy the exact same customer need.",
+      "Direct competitor: Sells the same kind of offering to the same customers, for the same need.",
+      "Indirect competitor: Sells a different kind of offering that meets the same need for the same customers.",
+      "Substitute: A different kind of product or activity that meets the same need, offered by many sellers.",
       "Internal solution: The customer meets the need without outside help.",
       "Status quo: The customer does nothing and continues with the current situation."
      ]
     }
    ],
-   "lines": 21,
+   "lines": 23,
    "points": 5,
    "w": 360,
-   "chars": 390,
+   "chars": 449,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
@@ -3574,6 +3575,34 @@
    "points": 1,
    "w": 360,
    "chars": 101,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+   ]
+  },
+  {
+   "label": "What do customers have at the end?",
+   "place": "floating card",
+   "text": "The same kinds as an Offering's. For a service, what their customers have once it is done.\n\nFor a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The same kinds as an Offering's. For a service, what their customers have once it is done."
+     ]
+    },
+    {
+     "group": "after",
+     "points": [
+      "For a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it."
+     ]
+    }
+   ],
+   "lines": 12,
+   "points": 2,
+   "w": 360,
+   "chars": 275,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
@@ -4036,6 +4065,52 @@
    "points": 1,
    "w": 360,
    "chars": 101,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+   ]
+  },
+  {
+   "label": "What kind of alternative is it?",
+   "place": "floating card",
+   "text": "The same kinds as an Offering's. For a service, what their customers have once it is done.\n\nFor a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The same kinds as an Offering's. For a service, what their customers have once it is done."
+     ]
+    },
+    {
+     "group": "after",
+     "points": [
+      "For a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it."
+     ]
+    }
+   ],
+   "lines": 12,
+   "points": 2,
+   "w": 360,
+   "chars": 275,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+   ]
+  },
+  {
+   "label": "Which?",
+   "place": "floating card",
+   "text": "The closest one. The details go in the note.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The closest one. The details go in the note."
+     ]
+    }
+   ],
+   "lines": 3,
+   "points": 1,
+   "w": 360,
+   "chars": 44,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
@@ -4506,142 +4581,6 @@
    ]
   },
   {
-   "label": "Market Size & Outlook",
-   "place": "tile dialog",
-   "text": "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?\nThese answers describe the market the customers belong to.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?",
-      "These answers describe the market the customers belong to."
-     ]
-    }
-   ],
-   "lines": 9,
-   "points": 2,
-   "w": 360,
-   "chars": 168,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
-   "label": "How many potential customers are there?",
-   "place": "tile dialog",
-   "text": "Everyone in the area you serve who could buy it, if every one of them chose you (the total addressable market).\nFor a Segment of businesses, count each organisation once.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Everyone in the area you serve who could buy it, if every one of them chose you (the total addressable market).",
-      "For a Segment of businesses, count each organisation once."
-     ]
-    }
-   ],
-   "lines": 9,
-   "points": 2,
-   "w": 360,
-   "chars": 170,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
-   "label": "Is your market growing or shrinking?",
-   "place": "tile dialog",
-   "text": "Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.\n\n1: falling demand, or deep structural change. 3: flat, a saturated market. 5: an emerging market, growing fast every year.\n\n1 = Shrinking, 5 = Booming.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "1: falling demand, or deep structural change. 3: flat, a saturated market. 5: an emerging market, growing fast every year."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "1 = Shrinking, 5 = Booming."
-     ]
-    }
-   ],
-   "lines": 13,
-   "points": 3,
-   "w": 360,
-   "chars": 268,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
-   "label": "What is changing most for your customers?",
-   "place": "tile dialog",
-   "text": "The changes that affect your customers most. Choose up to two.\nTechnology: Automation, AI, old systems being replaced\nRules & law: New compliance, tax changes\nThe economy: Inflation, budget cuts, shifts in spending power\nSociety & lifestyle: Remote work, changing habits\nSupply & delivery: Material shortages, logistics costs, local sourcing\nEnvironment & climate: Extreme weather, sustainability, environmental mandates\n\nEach Competitor is rated on how every one of these could affect it, the ones ticked here first.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The changes that affect your customers most. Choose up to two.",
-      "Technology: Automation, AI, old systems being replaced",
-      "Rules & law: New compliance, tax changes",
-      "The economy: Inflation, budget cuts, shifts in spending power",
-      "Society & lifestyle: Remote work, changing habits",
-      "Supply & delivery: Material shortages, logistics costs, local sourcing",
-      "Environment & climate: Extreme weather, sustainability, environmental mandates"
-     ]
-    },
-    {
-     "group": "after",
-     "points": [
-      "Each Competitor is rated on how every one of these could affect it, the ones ticked here first."
-     ]
-    }
-   ],
-   "lines": 27,
-   "points": 8,
-   "w": 360,
-   "chars": 517,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
-   "label": "How crowded is your market?",
-   "place": "tile dialog",
-   "text": "Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.\n\n1: very few direct competitors; the niche is new. 3: many small players, none in control. 5: big established players and price wars.\n\n1 = Open, 5 = Crowded.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "1: very few direct competitors; the niche is new. 3: many small players, none in control. 5: big established players and price wars."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "1 = Open, 5 = Crowded."
-     ]
-    }
-   ],
-   "lines": 13,
-   "points": 3,
-   "w": 360,
-   "chars": 272,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
    "label": "Geographics",
    "place": "tile dialog",
    "text": "Where do they live, work or operate?\nWhere most of your customers are.\nOnce you are managing or growing, and for customers in one place or one country: the kind of area they live or work in.",
@@ -4690,7 +4629,7 @@
   {
    "label": "Where do your customers live or work?",
    "place": "tile dialog",
-   "text": "1 is countryside or remote places, 3 the suburbs and towns around a city, 5 a city centre.\n\n1 = Rural, 5 = Urban.",
+   "text": "Rated 1, countryside or remote places; 3, the suburbs and towns around a city; 5, a city centre.\n\n1 = Rural, 5 = Urban.",
    "groups": [
     {
      "group": "how",
@@ -4702,7 +4641,7 @@
    "lines": 7,
    "points": 2,
    "w": 360,
-   "chars": 113,
+   "chars": 119,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
@@ -4821,13 +4760,13 @@
   {
    "label": "Where do your customers buy?",
    "place": "tile dialog",
-   "text": "Where most of their purchases happen. The devices they buy on are asked on each Profile.\nA marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.\nDirectly from you: by phone, message, email or in person\n\nChoose up to three.",
+   "text": "Where most of their purchases happen. The devices they buy on are asked on each Profile.\nA marketplace is a site where many sellers sell, such as Fiverr or Upwork.\nDirectly from you: by phone, message, email or in person\n\nChoose up to three.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Where most of their purchases happen. The devices they buy on are asked on each Profile.",
-      "A marketplace is a site that sells many sellers' goods, such as Etsy, Amazon or eBay. An app store is Apple's App Store or Google Play.",
+      "A marketplace is a site where many sellers sell, such as Fiverr or Upwork.",
       "Directly from you: by phone, message, email or in person"
      ]
     },
@@ -4838,10 +4777,10 @@
      ]
     }
    ],
-   "lines": 15,
+   "lines": 14,
    "points": 4,
    "w": 360,
-   "chars": 302,
+   "chars": 241,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
@@ -4849,31 +4788,135 @@
    ]
   },
   {
-   "label": "How do you take payments?",
+   "label": "Market Size & Outlook",
    "place": "tile dialog",
-   "text": "The ways you take payment in your own shop, on your website or by invoice. On a marketplace, the marketplace sets them.\nDigital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.\nCash is still about one payment in ten in the UK (UK Finance, 2024).\nInvoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.\nChoosing Online as where they buy starts Digital wallets here; change it freely.\n\nSelect all that apply.",
+   "text": "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?\nThese answers describe the market the customers belong to.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The ways you take payment in your own shop, on your website or by invoice. On a marketplace, the marketplace sets them.",
-      "Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.",
-      "Cash is still about one payment in ten in the UK (UK Finance, 2024).",
-      "Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.",
-      "Choosing Online as where they buy starts Digital wallets here; change it freely."
+      "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?",
+      "These answers describe the market the customers belong to."
+     ]
+    }
+   ],
+   "lines": 9,
+   "points": 2,
+   "w": 360,
+   "chars": 168,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
+   ]
+  },
+  {
+   "label": "How many potential customers are there?",
+   "place": "tile dialog",
+   "text": "Everyone in the area you serve who could buy it, if every one of them chose you (the total addressable market).\nFor a Segment of businesses, count each organisation once.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Everyone in the area you serve who could buy it, if every one of them chose you (the total addressable market).",
+      "For a Segment of businesses, count each organisation once."
+     ]
+    }
+   ],
+   "lines": 9,
+   "points": 2,
+   "w": 360,
+   "chars": 170,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
+   ]
+  },
+  {
+   "label": "Is your market growing or shrinking?",
+   "place": "tile dialog",
+   "text": "Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.\n\nRated 1, demand is falling or the market is changing deeply; 3, it is flat and saturated; 5, it is new and growing fast every year.\n\n1 = Shrinking, 5 = Booming.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Rated 1, demand is falling or the market is changing deeply; 3, it is flat and saturated; 5, it is new and growing fast every year."
      ]
     },
     {
      "group": "how",
      "points": [
-      "Select all that apply."
+      "1 = Shrinking, 5 = Booming."
      ]
     }
    ],
-   "lines": 25,
-   "points": 6,
+   "lines": 13,
+   "points": 3,
    "w": 360,
-   "chars": 526,
+   "chars": 277,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
+   ]
+  },
+  {
+   "label": "What is changing most for your customers?",
+   "place": "tile dialog",
+   "text": "The changes that affect your customers most. Choose up to two.\nTechnology: Automation, AI, old systems being replaced\nRules & law: New compliance, tax changes\nThe economy: Inflation, budget cuts, shifts in spending power\nSociety & lifestyle: Remote work, changing habits\nSupply & delivery: Material shortages, logistics costs, local sourcing\nEnvironment & climate: Extreme weather, sustainability, environmental mandates\n\nEach Competitor is rated on how every one of these could affect it, the ones ticked here first.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The changes that affect your customers most. Choose up to two.",
+      "Technology: Automation, AI, old systems being replaced",
+      "Rules & law: New compliance, tax changes",
+      "The economy: Inflation, budget cuts, shifts in spending power",
+      "Society & lifestyle: Remote work, changing habits",
+      "Supply & delivery: Material shortages, logistics costs, local sourcing",
+      "Environment & climate: Extreme weather, sustainability, environmental mandates"
+     ]
+    },
+    {
+     "group": "after",
+     "points": [
+      "Each Competitor is rated on how every one of these could affect it, the ones ticked here first."
+     ]
+    }
+   ],
+   "lines": 27,
+   "points": 8,
+   "w": 360,
+   "chars": 517,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
+   ]
+  },
+  {
+   "label": "How crowded is your market?",
+   "place": "tile dialog",
+   "text": "Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.\n\nRated 1, very few direct competitors in a new niche; 3, many small players, none in control; 5, big established players and price wars.\n\n1 = Open, 5 = Crowded.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Rated 1, very few direct competitors in a new niche; 3, many small players, none in control; 5, big established players and price wars."
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "1 = Open, 5 = Crowded."
+     ]
+    }
+   ],
+   "lines": 13,
+   "points": 3,
+   "w": 360,
+   "chars": 275,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
@@ -5392,69 +5435,6 @@
    ]
   },
   {
-   "label": "Objections",
-   "place": "floating card",
-   "text": "What concerns or reasons might stop the customer from choosing a solution?\n\nUse Notes for their doubts, in their own words.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "What concerns or reasons might stop the customer from choosing a solution?"
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "Use Notes for their doubts, in their own words."
-     ]
-    }
-   ],
-   "lines": 8,
-   "points": 2,
-   "w": 360,
-   "chars": 123,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
-   "label": "What might hold this person back?",
-   "place": "floating card",
-   "text": "Their doubts about buying from you; today's frustrations have their own question. Choose up to three, then rate each.\n\nFor example, whether a beginner can keep up, or whether you will still be there after the sale.\nCredibility: whether you can be trusted.\nOnboarding: the time to get started.\nComplexity: how hard it is to use.\nFit: whether it suits their need.\nSupport: help after buying.\nMigration: the work of leaving what they use now.\nRisk: risk or security.\nImage: what others will think of them.\nStarts with the price where the Segment's household income is rated 1; change it freely.\n\n1 = Minor, 5 = Blocking.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "For example, whether a beginner can keep up, or whether you will still be there after the sale.",
-      "Credibility: whether you can be trusted.",
-      "Onboarding: the time to get started.",
-      "Complexity: how hard it is to use.",
-      "Fit: whether it suits their need.",
-      "Support: help after buying.",
-      "Migration: the work of leaving what they use now.",
-      "Risk: risk or security.",
-      "Image: what others will think of them.",
-      "Starts with the price where the Segment's household income is rated 1; change it freely."
-     ]
-    },
-    {
-     "group": "how",
-     "points": [
-      "1 = Minor, 5 = Blocking."
-     ]
-    }
-   ],
-   "lines": 33,
-   "points": 12,
-   "w": 360,
-   "chars": 617,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
-   ]
-  },
-  {
    "label": "Needs",
    "place": "floating card",
    "text": "Functional: tick and rate up to three jobs, then write their own tasks, one numbered line each; the Offerings choose from these lines.\nEmotional and Social: tick and rate up to three each, then add Notes.",
@@ -5555,13 +5535,14 @@
   {
    "label": "How does this person want to feel?",
    "place": "floating card",
-   "text": "The feelings that decide whether they buy. Choose up to three, then rate each.\n\nFor example, sure they chose the right supplier, or glad to work with you again.\nConfident: sure they made the right choice.\nProsperous: growing in their work.\nOptimistic: hopeful about their business.\n\n1 = Mild, 5 = Strong.\n\nBased on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).",
+   "text": "The feelings that decide whether they buy. Choose up to three, then rate each.\n\nFor example, sure they chose the right supplier, or satisfied enough to come back.\nConfident: sure they made the right choice.\nSatisfied: glad to work with you again.\nProsperous: growing in their work.\nOptimistic: hopeful about their business.\n\n1 = Mild, 5 = Strong.\n\nBased on: the Elements of Value (Almquist, Senior and Bloch, 2016); (Almquist, Cleghorn and Sherer, 2018).",
    "groups": [
     {
      "group": "app",
      "points": [
-      "For example, sure they chose the right supplier, or glad to work with you again.",
+      "For example, sure they chose the right supplier, or satisfied enough to come back.",
       "Confident: sure they made the right choice.",
+      "Satisfied: glad to work with you again.",
       "Prosperous: growing in their work.",
       "Optimistic: hopeful about their business."
      ]
@@ -5579,10 +5560,10 @@
      ]
     }
    ],
-   "lines": 24,
-   "points": 7,
+   "lines": 27,
+   "points": 8,
    "w": 360,
-   "chars": 412,
+   "chars": 454,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
@@ -5618,6 +5599,69 @@
    "points": 6,
    "w": 360,
    "chars": 365,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
+   ]
+  },
+  {
+   "label": "Objections",
+   "place": "floating card",
+   "text": "What concerns or reasons might stop the customer from choosing a solution?\n\nUse Notes for their doubts, in their own words.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "What concerns or reasons might stop the customer from choosing a solution?"
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "Use Notes for their doubts, in their own words."
+     ]
+    }
+   ],
+   "lines": 8,
+   "points": 2,
+   "w": 360,
+   "chars": 123,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
+   ]
+  },
+  {
+   "label": "What might hold this person back?",
+   "place": "floating card",
+   "text": "Their doubts about buying from you; today's frustrations have their own question. Choose up to three, then rate each.\n\nFor example, whether a beginner can keep up, or whether you will still be there after the sale.\nCredibility: whether you can be trusted.\nOnboarding: the time to get started.\nComplexity: how hard it is to use.\nFit: whether it suits their need.\nSupport: help after buying.\nMigration: the work of leaving what they use now.\nRisk: risk or security.\nImage: what others will think of them.\nStarts with the price where the Segment's household income is rated 1; change it freely.\n\n1 = Minor, 5 = Blocking.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "For example, whether a beginner can keep up, or whether you will still be there after the sale.",
+      "Credibility: whether you can be trusted.",
+      "Onboarding: the time to get started.",
+      "Complexity: how hard it is to use.",
+      "Fit: whether it suits their need.",
+      "Support: help after buying.",
+      "Migration: the work of leaving what they use now.",
+      "Risk: risk or security.",
+      "Image: what others will think of them.",
+      "Starts with the price where the Segment's household income is rated 1; change it freely."
+     ]
+    },
+    {
+     "group": "how",
+     "points": [
+      "1 = Minor, 5 = Blocking."
+     ]
+    }
+   ],
+   "lines": 33,
+   "points": 12,
+   "w": 360,
+   "chars": 617,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers / card 2"
@@ -5951,7 +5995,7 @@
   {
    "label": "How do you keep in touch after the sale?",
    "place": "tile dialog",
-   "text": "How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.\nOnly when they get in touch stands alone: ticking it clears the others.\nAutomatic emails: a thank-you, a reminder, a review request\nTick Other to write another.\nChoose up to two. A name written under Other counts as one.",
+   "text": "How customers hear from you once they've bought: a newsletter, offers by email, posts or a personal note.\nOnly when they get in touch stands alone: ticking it clears the others.\nAutomatic emails: a thank-you, a reminder, a review request\nTick Other to write another.\nChoose up to three. A name written under Other counts as one.",
    "groups": [
     {
      "group": "app",
@@ -5965,14 +6009,14 @@
      "group": "how",
      "points": [
       "Tick Other to write another.",
-      "Choose up to two. A name written under Other counts as one."
+      "Choose up to three. A name written under Other counts as one."
      ]
     }
    ],
    "lines": 18,
    "points": 5,
    "w": 360,
-   "chars": 326,
+   "chars": 328,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
@@ -6019,6 +6063,74 @@
    "points": 2,
    "w": 360,
    "chars": 143,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
+   ]
+  },
+  {
+   "label": "Content & Scope",
+   "place": "floating card",
+   "text": "What does it include, and what are its boundaries?",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "What does it include, and what are its boundaries?"
+     ]
+    }
+   ],
+   "lines": 3,
+   "points": 1,
+   "w": 360,
+   "chars": 50,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
+   ]
+  },
+  {
+   "label": "What is one sale?",
+   "place": "floating card",
+   "text": "What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices.\nA pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices.",
+      "A pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription."
+     ]
+    }
+   ],
+   "lines": 10,
+   "points": 2,
+   "w": 360,
+   "chars": 223,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
+   ]
+  },
+  {
+   "label": "Who does the work?",
+   "place": "floating card",
+   "text": "Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name.\nIts cost then comes from that business's card, and its limit sets how many you can sell.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name.",
+      "Its cost then comes from that business's card, and its limit sets how many you can sell."
+     ]
+    }
+   ],
+   "lines": 10,
+   "points": 2,
+   "w": 360,
+   "chars": 225,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
@@ -6092,74 +6204,6 @@
    "points": 2,
    "w": 360,
    "chars": 228,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
-   ]
-  },
-  {
-   "label": "Content & Scope",
-   "place": "floating card",
-   "text": "What does it include, and what are its boundaries?",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "What does it include, and what are its boundaries?"
-     ]
-    }
-   ],
-   "lines": 3,
-   "points": 1,
-   "w": 360,
-   "chars": 50,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
-   ]
-  },
-  {
-   "label": "What is one sale?",
-   "place": "floating card",
-   "text": "What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices.\nA pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "What one customer buys at one price. A single one and a pack of six are two Offerings, with two prices.",
-      "A pack of sessions is one sale of a session with its Price Options; a membership is a session bought on a subscription."
-     ]
-    }
-   ],
-   "lines": 10,
-   "points": 2,
-   "w": 360,
-   "chars": 223,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
-   ]
-  },
-  {
-   "label": "Who does the work?",
-   "place": "floating card",
-   "text": "Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name.\nIts cost then comes from that business's card, and its limit sets how many you can sell.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "Another business: you sell it, and another business does it, paid by you, such as a freelance developer building a site under your name.",
-      "Its cost then comes from that business's card, and its limit sets how many you can sell."
-     ]
-    }
-   ],
-   "lines": 10,
-   "points": 2,
-   "w": 360,
-   "chars": 225,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
@@ -6265,27 +6309,6 @@
    ]
   },
   {
-   "label": "How do they pay?",
-   "place": "floating card",
-   "text": "When the money comes in. How they pay (card, invoice) is the Segment's question.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "When the money comes in. How they pay (card, invoice) is the Segment's question."
-     ]
-    }
-   ],
-   "lines": 5,
-   "points": 1,
-   "w": 360,
-   "chars": 80,
-   "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2"
-   ]
-  },
-  {
    "label": "How long until they have it?",
    "place": "floating card",
    "text": "From the order until they have it.",
@@ -6301,6 +6324,57 @@
    "points": 1,
    "w": 360,
    "chars": 34,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2"
+   ]
+  },
+  {
+   "label": "How do you take payments?",
+   "place": "floating card",
+   "text": "The ways you take the money yourself, in your shop, on your website or by invoice. On a marketplace or in another shop, they take it for you.\nDigital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.\nInvoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults.\n\nEach becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it; change it freely.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The ways you take the money yourself, in your shop, on your website or by invoice. On a marketplace or in another shop, they take it for you.",
+      "Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.",
+      "Invoice or purchase order is offered for business customers only. Buy Now, Pay Later is for adults."
+     ]
+    },
+    {
+     "group": "before",
+     "points": [
+      "Each becomes a Direct Payment channel on Foundation & Engagement. The Offering before this one starts it; change it freely."
+     ]
+    }
+   ],
+   "lines": 22,
+   "points": 4,
+   "w": 360,
+   "chars": 487,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3"
+   ]
+  },
+  {
+   "label": "How do they pay?",
+   "place": "floating card",
+   "text": "When the money comes in.",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "When the money comes in."
+     ]
+    }
+   ],
+   "lines": 2,
+   "points": 1,
+   "w": 360,
+   "chars": 24,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2"
@@ -9092,73 +9166,125 @@
    ]
   },
   {
-   "label": "Who do you serve first?",
+   "label": "Your Business Today",
    "place": "tile dialog",
-   "text": "The customers your Mission speaks of first: your Segments.\n\nYour choices write the Mission's draft; change the text freely.",
+   "text": "Written by the app from your Organisation and Positioning, to answer the questions below with it in view. Change it there.",
    "groups": [
     {
      "group": "app",
      "points": [
-      "The customers your Mission speaks of first: your Segments."
-     ]
-    },
-    {
-     "group": "after",
-     "points": [
-      "Your choices write the Mission's draft; change the text freely."
+      "Written by the app from your Organisation and Positioning, to answer the questions below with it in view. Change it there."
      ]
     }
    ],
-   "lines": 7,
-   "points": 2,
+   "lines": 6,
+   "points": 1,
    "w": 360,
-   "chars": 123,
+   "chars": 122,
    "scenes": [
     "Identity System / main / tile mission-vision"
    ]
   },
   {
-   "label": "What do you offer them?",
+   "label": "Who do you serve?",
    "place": "tile dialog",
-   "text": "What you offer those customers: the Offerings of the Segments you chose.",
+   "text": "The people or businesses you work for, in your own words.\nExample: \"busy dog owners in Cork\".",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "The people or businesses you work for, in your own words.",
+      "Example: \"busy dog owners in Cork\"."
+     ]
+    }
+   ],
+   "lines": 6,
+   "points": 2,
+   "w": 360,
+   "chars": 93,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
+   "label": "What do you do for them?",
+   "place": "tile dialog",
+   "text": "What you make or do, in a few words.\nExample: \"walk and mind their dogs\".",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "What you make or do, in a few words.",
+      "Example: \"walk and mind their dogs\"."
+     ]
+    }
+   ],
+   "lines": 6,
+   "points": 2,
+   "w": 360,
+   "chars": 73,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
+   "label": "Why does it matter to them?",
+   "place": "tile dialog",
+   "text": "What changes for them because of you.\nExample: \"their dogs stay happy while they work\".",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "What changes for them because of you.",
+      "Example: \"their dogs stay happy while they work\"."
+     ]
+    }
+   ],
+   "lines": 6,
+   "points": 2,
+   "w": 360,
+   "chars": 87,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
+   "label": "Who else does your business help?",
+   "place": "tile dialog",
+   "text": "Anyone besides your customers whom your business does good for: your team, your suppliers or makers, your neighbourhood.\nExample: \"the farms we buy from, by paying fair prices\".",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Anyone besides your customers whom your business does good for: your team, your suppliers or makers, your neighbourhood.",
+      "Example: \"the farms we buy from, by paying fair prices\"."
+     ]
+    }
+   ],
+   "lines": 9,
+   "points": 2,
+   "w": 360,
+   "chars": 177,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
+   "label": "Mission statement",
+   "place": "tile dialog",
+   "text": "Written for you from your answers above. Change it freely: the Business Plan prints this text.",
    "groups": [
     {
      "group": "before",
      "points": [
-      "What you offer those customers: the Offerings of the Segments you chose."
+      "Written for you from your answers above. Change it freely: the Business Plan prints this text."
      ]
     }
    ],
    "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 72,
-   "scenes": [
-    "Identity System / main / tile mission-vision"
-   ]
-  },
-  {
-   "label": "What do they gain?",
-   "place": "tile dialog",
-   "text": "Why it matters to them: what they want to achieve, as ticked on their Profiles, the most chosen first.\n\nBased on: gains (Osterwalder et al., 2014).",
-   "groups": [
-    {
-     "group": "before",
-     "points": [
-      "Why it matters to them: what they want to achieve, as ticked on their Profiles, the most chosen first."
-     ]
-    },
-    {
-     "group": "references",
-     "points": [
-      "Based on: gains (Osterwalder et al., 2014)."
-     ]
-    }
-   ],
-   "lines": 8,
-   "points": 2,
-   "w": 360,
-   "chars": 147,
+   "chars": 94,
    "scenes": [
     "Identity System / main / tile mission-vision"
    ]
@@ -9186,62 +9312,63 @@
    ]
   },
   {
-   "label": "Where will your customers be?",
+   "label": "What will be different for your customers by 2032?",
    "place": "tile dialog",
-   "text": "Where your customers will be when your Vision comes true.\nThe distance from today's reach, shown below, guides the growth choices on the Strategy page.",
+   "text": "The future you work towards, as your customers will see it.\nExample: \"every dog owner in Cork will have a walker they trust\".",
    "groups": [
     {
      "group": "app",
      "points": [
-      "Where your customers will be when your Vision comes true.",
-      "The distance from today's reach, shown below, guides the growth choices on the Strategy page."
+      "The future you work towards, as your customers will see it.",
+      "Example: \"every dog owner in Cork will have a walker they trust\"."
      ]
     }
    ],
-   "lines": 7,
+   "lines": 6,
    "points": 2,
    "w": 360,
-   "chars": 151,
+   "chars": 125,
    "scenes": [
     "Identity System / main / tile mission-vision"
    ]
   },
   {
-   "label": "Today",
+   "label": "What will your business be by then?",
    "place": "tile dialog",
-   "text": "Read from the Segment that reaches widest today: NYC Service Firms.",
+   "text": "Its size, its place or what it is known for.\nExample: \"a team of six walkers with our own van\".",
+   "groups": [
+    {
+     "group": "app",
+     "points": [
+      "Its size, its place or what it is known for.",
+      "Example: \"a team of six walkers with our own van\"."
+     ]
+    }
+   ],
+   "lines": 6,
+   "points": 2,
+   "w": 360,
+   "chars": 95,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
+   "label": "Vision statement",
+   "place": "tile dialog",
+   "text": "Written for you from your answers above. Change it freely: the Business Plan prints this text.",
    "groups": [
     {
      "group": "before",
      "points": [
-      "Read from the Segment that reaches widest today: NYC Service Firms."
+      "Written for you from your answers above. Change it freely: the Business Plan prints this text."
      ]
     }
    ],
    "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 67,
-   "scenes": [
-    "Identity System / main / tile mission-vision"
-   ]
-  },
-  {
-   "label": "What will your business be when your Vision comes true?",
-   "place": "tile dialog",
-   "text": "The kind of future your Vision describes.",
-   "groups": [
-    {
-     "group": "app",
-     "points": [
-      "The kind of future your Vision describes."
-     ]
-    }
-   ],
-   "lines": 3,
-   "points": 1,
-   "w": 360,
-   "chars": 41,
+   "chars": 94,
    "scenes": [
     "Identity System / main / tile mission-vision"
    ]
@@ -9423,7 +9550,7 @@
   {
    "label": "Seller & Buyer Relationship",
    "place": "tile dialog",
-   "text": "Who pays: the buyer who approves the budget; the person who uses it can be someone else.\nThe positioning statement is written for the buyers; each distinct group of them may need its own.\nB2C (Business-to-Consumer): individuals or consumers who pay for personal or family use.\nB2B (Business-to-Business): businesses, companies, freelancers or public bodies.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\nBased on: (Stayman, 2015)\nAlso: (Loy, 2007)",
+   "text": "Who pays: the buyer who approves the budget; the person who uses it can be someone else.\nThe positioning statement is written for the buyers; each distinct group of them may need its own.\nB2C (Business-to-Consumer): individuals or consumers who pay for personal or family use.\nB2B (Business-to-Business): businesses, companies, freelancers or public bodies.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it.\nBased on: (Stayman, 2015)\nAlso: (Loy, 2007)",
    "groups": [
     {
      "group": "app",
@@ -9432,7 +9559,7 @@
       "The positioning statement is written for the buyers; each distinct group of them may need its own.",
       "B2C (Business-to-Consumer): individuals or consumers who pay for personal or family use.",
       "B2B (Business-to-Business): businesses, companies, freelancers or public bodies.",
-      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty."
+      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it."
      ]
     },
     {
@@ -9443,10 +9570,10 @@
      ]
     }
    ],
-   "lines": 26,
+   "lines": 27,
    "points": 7,
    "w": 360,
-   "chars": 527,
+   "chars": 543,
    "scenes": [
     "Identity System / main / tile positioning"
    ]
@@ -9454,7 +9581,7 @@
   {
    "label": "Audience Specialisation & Scale",
    "place": "tile dialog",
-   "text": "How big the businesses you sell to are. Your Segment's size question offers the sizes that go with it.\nSolopreneurs & Freelancers: individual professionals (immediate decision, need for low cost or self-service).\nStartups & SMBs: small and medium-sized or rapidly growing companies (need for speed, flexibility and an immediate solution).\nMid-Market: medium-sized businesses with structured departments (need for workflows, roles and scale).\nEnterprise or Public Sector: multinationals or public bodies (multi-month sales or tender cycle, need for maximum security).\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\nBased on: (U.S. Small Business Administration, n.d.)",
+   "text": "How big the businesses you sell to are. Your Segment's size question offers the sizes that go with it.\nSolopreneurs & Freelancers: individual professionals (immediate decision, need for low cost or self-service).\nStartups & SMBs: small and medium-sized or rapidly growing companies (need for speed, flexibility and an immediate solution).\nMid-Market: medium-sized businesses with structured departments (need for workflows, roles and scale).\nEnterprise or Public Sector: multinationals or public bodies (multi-month sales or tender cycle, need for maximum security).\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it.\nBased on: (U.S. Small Business Administration, n.d.)",
    "groups": [
     {
      "group": "app",
@@ -9464,7 +9591,7 @@
       "Startups & SMBs: small and medium-sized or rapidly growing companies (need for speed, flexibility and an immediate solution).",
       "Mid-Market: medium-sized businesses with structured departments (need for workflows, roles and scale).",
       "Enterprise or Public Sector: multinationals or public bodies (multi-month sales or tender cycle, need for maximum security).",
-      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty."
+      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it."
      ]
     },
     {
@@ -9474,10 +9601,10 @@
      ]
     }
    ],
-   "lines": 37,
+   "lines": 38,
    "points": 7,
    "w": 360,
-   "chars": 745,
+   "chars": 761,
    "scenes": [
     "Identity System / main / tile positioning"
    ]
@@ -9485,7 +9612,7 @@
   {
    "label": "Buyer's category",
    "place": "tile dialog",
-   "text": "What the buyer buys for. It tells the buyer who pays from the person who uses it, whatever the buyer's life stage or scale.\nDirect Buyers: purchasing exclusively for their own personal use.\nProxy Buyers: purchasing exclusively on behalf of someone else (a gift, a parent buying for a child, an employer buying for its staff).\nDual-Intent Buyers: purchasing a single offering to be used by themselves and their dependents (a family plan, a shared tier).\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\n\nFor Proxy and Dual-Intent Buyers the questions about the end user follow.\n\nBased on: (The Open University, n.d.)",
+   "text": "What the buyer buys for. It tells the buyer who pays from the person who uses it, whatever the buyer's life stage or scale.\nDirect Buyers: purchasing exclusively for their own personal use.\nProxy Buyers: purchasing exclusively on behalf of someone else (a gift, a parent buying for a child, an employer buying for its staff).\nDual-Intent Buyers: purchasing a single offering to be used by themselves and their dependents (a family plan, a shared tier).\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it.\n\nFor Proxy and Dual-Intent Buyers the questions about the end user follow.\n\nBased on: (The Open University, n.d.)",
    "groups": [
     {
      "group": "app",
@@ -9494,7 +9621,7 @@
       "Direct Buyers: purchasing exclusively for their own personal use.",
       "Proxy Buyers: purchasing exclusively on behalf of someone else (a gift, a parent buying for a child, an employer buying for its staff).",
       "Dual-Intent Buyers: purchasing a single offering to be used by themselves and their dependents (a family plan, a shared tier).",
-      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty."
+      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it."
      ]
     },
     {
@@ -9510,10 +9637,10 @@
      ]
     }
    ],
-   "lines": 34,
+   "lines": 35,
    "points": 7,
    "w": 360,
-   "chars": 692,
+   "chars": 708,
    "scenes": [
     "Identity System / main / tile positioning"
    ]
@@ -9521,13 +9648,13 @@
   {
    "label": "Purpose",
    "place": "tile dialog",
-   "text": "Why the offering is bought: the purpose it serves for the person who gets it.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\n\nOnly the purposes that fit your activity codes and your answers above are offered: your activity code's first, then the primary ones, then the possible ones.",
+   "text": "Why the offering is bought: the purpose it serves for the person who gets it.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it.\n\nOnly the purposes that fit your activity codes and your answers above are offered: your activity code's first, then the primary ones, then the possible ones.",
    "groups": [
     {
      "group": "app",
      "points": [
       "Why the offering is bought: the purpose it serves for the person who gets it.",
-      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty."
+      "At this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the new limit stays, and the Review lists it."
      ]
     },
     {
@@ -9537,10 +9664,10 @@
      ]
     }
    ],
-   "lines": 17,
+   "lines": 18,
    "points": 3,
    "w": 360,
-   "chars": 362,
+   "chars": 378,
    "scenes": [
     "Identity System / main / tile positioning"
    ]

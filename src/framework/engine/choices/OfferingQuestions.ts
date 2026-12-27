@@ -416,8 +416,8 @@ export const OFFERING_QUESTIONS: readonly OfferingQuestion[] = [
     { id: "o22", label: "Which tool do you meet them on?", many: true, other: true, info: ["The tool each live session runs on: each becomes a channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o21", label: "How do you send the files?", many: true, other: true, info: ["The way they receive the files: each becomes a delivery channel on Foundation & Engagement.", "Tick Other to write another."] },
     { id: "o15", label: "How long until they have it?", many: false, info: ["From the order until they have it."] },
-    { id: "o40", label: "Which shops sell it?", many: true, max: 3, info: ["Where it is sold in shops: each becomes a channel on Foundation & Engagement.",
-        "A space inside another shop is a concession or shop-in-shop.", "Choose up to three, or none where it is not sold in shops."] },
+    { id: "o40", label: "Which shops sell it?", many: true, info: ["The businesses that sell it on to your customers: each becomes a channel on Foundation & Engagement.",
+        "Left empty, your customers buy it from you."] },
     { id: "o39", label: "How do they book it?", many: true, info: ["Where customers book a time or a place. The Segment's Where do your customers buy? gives the options.",
         "A booking tool puts a Book button on your Google profile and on Instagram, and it opens your booking page."] },
     { id: "o38", label: "How do you take payments?", many: true, info: [
@@ -600,40 +600,22 @@ function bookingOptions(context: OfferingContext, answers: OfferingAnswers): Seg
 }
 
 /**
- * WHICH SHOPS SELL IT? (O40; owner's go 2026-12-24 14:53 UTC+2, "Ok, build it"; his 14:44 "it should be tailored accordingly too. Check which previous options
- * could filter it"). Hidden only where an earlier answer makes it impossible (Questions 16): a Service is not stocked on a shelf nor bought in volume to sell on;
- * made after the order leaves no stock for a distributor; a subscription renews with you, so no shop or distributor sells it once. Every other link only orders.
- * A saved tick stays shown.
+ * WHICH SHOPS SELL IT? (O40; owner's go 2026-12-24 14:53 UTC+2, "Ok, build it"). A route the organisation chooses to reach its customers (the owner, 2026-12-27
+ * 05:40 UTC+2: "This part examines how to find the customers. If someone finds one of the offering randomly in a store is different than where the organisation
+ * focus"; his 05:35 "If that offering was selled to other shops, then the organisation and segment should not be B2B?"). Asked of a business Segment only: a
+ * shop that buys it to sell on is that business customer, so a people Segment's card asks no shop (your own place is From where? or Where?, `ownShopSells`).
+ * The business card offers the businesses that sell it on to them: distributors or wholesalers, and resellers. Shops that stock it is the Segment itself (its
+ * Wholesale Account). Hidden where an earlier answer makes it impossible: a Service, made after the order or a subscription leaves no stock for a distributor.
+ * A saved tick stays shown until unticked, its channel kept.
  */
+const SELLS_ON: readonly string[] = ["distributors", "resellers"];
 function shopOptions(context: OfferingContext, answers: OfferingAnswers): SegmentOption[] {
     const saved = answers.o40 ?? [];
-    const made = first(answers, "o27");
-    const subscription = first(answers, "o28") === "subscription";
-    const hidden = [
-        ...(isService(context) || subscription ? ["stockists", "distributors"] : []),
-        // (A Service: its own place is Where? At your place (ownShopSells), and another shop's space holds it only in person (2026-12-24 18:41 UTC+2).)
-        ...(isService(context) ? ["own"] : []),
-        // (A Physical product they pick up from your shop, studio or workshop: From where? names that place (2026-12-27).)
-        ...(ownPlaceAsked(context.type, answers) ? ["own"] : []),
-        ...(isService(context) && !(answers.o29 ?? []).includes("inperson") ? ["concession"] : []),
-        ...(isPhysical(context) && made === "after" ? ["distributors"] : [])
-    ];
-    const reach = context.reach ?? [];
-    const role = roleFromCodes(context.country ?? "", codesOf(context)).first;
-    const ownPlace = first(answers, "o26") === "resell" || (answers.o29p ?? []).includes("shop") || (answers.o29w ?? []).includes("yours");
-    const lead = [
-        ...(ownPlace ? ["own"] : []),
-        ...(isBusiness(context) && context.industry === "trade" ? ["distributors"] : []),
-        ...(reach.includes("countries") ? ["distributors"] : []),
-        ...(reach.includes("city") ? ["own", "stockists"] : []),
-        ...(isBusiness(context) ? ["distributors", "resellers"] : context.frame === "people" ? ["own", "stockists", "concession"] : []),
-        ...(isDigital(context) ? ["resellers", "distributors"] : []),
-        ...(role.includes("resell") ? ["own"] : role.includes("make") ? ["stockists"] : [])
-    ];
-    const last = [...(isPhysical(context) && made === "after" ? ["stockists"] : []), ...(isDigital(context) ? ["concession"] : [])];
-    const ordered = putFirst(SHOPS, [...new Set(lead)].filter(id => !last.includes(id)));
-    return [...ordered.filter(option => !last.includes(option.id)), ...ordered.filter(option => last.includes(option.id))]
-        .filter(option => !hidden.includes(option.id) || saved.includes(option.id) && !(option.id === "own" && ownPlaceAsked(context.type, answers)));
+    const noStock = isService(context) || first(answers, "o28") === "subscription" || isPhysical(context) && first(answers, "o27") === "after";
+    const offered = isBusiness(context) ? SELLS_ON.filter(id => !(id === "distributors" && noStock)) : [];
+    // (A digital product: app and software resellers first.)
+    return putFirst(SHOPS, isDigital(context) ? ["resellers"] : [])
+        .filter(option => offered.includes(option.id) || saved.includes(option.id) && !(option.id === "own" && ownPlaceAsked(context.type, answers)));
 }
 
 /** Whether a question is asked of this Offering (Questions 16, "Asked when"), by its Type and the answers shown above it. */
@@ -673,7 +655,8 @@ export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, a
         // (Where you take the money yourself: not where the Segment buys only on a marketplace or in other shops, nor for a download handed over only by a
         // marketplace or an app store, which take the payment.)
         case "o39": return booked(context, answers) && offeringOptions("o39", context, answers).length > 1;
-        case "o40": return !!context.type && (context.buysAt ?? []).includes("shop");
+        // (A business Segment that buys from a shop or supplier; elsewhere only while a saved tick waits to be unticked, 2026-12-27.)
+        case "o40": return !!context.type && (context.buysAt ?? []).includes("shop") && shopOptions(context, answers).length > 0;
         case "o38": return takesPayment(context, answers) && offeringOptions("o38", context, answers).length > 1;
         case "o30": return offeringOptions("o30", context, answers).length > 1;
         case "o15": return isPhysical(context) || isService(context);
@@ -1355,7 +1338,8 @@ export function offeringShown(saved: OfferingAnswers, context: OfferingContext):
             }
             continue;
         }
-        if (!offeringAsks(id, context, shown)) {
+        // (Its own saved answer too: a saved tick no longer offered keeps its question shown until unticked, as Which shops sell it? on a people Segment.)
+        if (!offeringAsks(id, context, id in saved ? { ...shown, [id]: saved[id] ?? [] } : shown)) {
             continue;
         }
         const offered = [...offeringOptions(id, context, { ...shown, [id]: saved[id] ?? [] }), ...(OFFERING_RETIRED[id] ?? [])].map(option => option.id);

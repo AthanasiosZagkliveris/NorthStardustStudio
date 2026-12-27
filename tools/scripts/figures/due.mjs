@@ -3,7 +3,7 @@
  * register (src/framework/engine/legal/LegalFigures.ts) whose review day has come. Each is read again from its source, its values and `checked` updated, and
  * merged; the installed app takes it with the next deploy. The nightly run (nightly.yml) opens one issue, or adds to the open one, while any row is due.
  *
- *   node tools/scripts/figures/due.mjs          lists the rows due as Markdown; exit 1 when there is any
+ *   node tools/scripts/figures/due.mjs          lists the rows due as Markdown; exit 3 when there is any (an error exits 1, so a fault is never read as "due")
  *   node tools/scripts/figures/due.mjs --date=YYYY-MM-DD   as on that day
  */
 import { figuresDue, nextReview } from "../../../src/framework/engine/legal/LegalFigures.ts";
@@ -38,4 +38,5 @@ for (const [key, countries] of lines) {
 }
 console.log("");
 console.log("Read each source again, add the new dated value (keep the old ones), set `checked` to the day of reading, and merge.");
+process.exit(3);
 process.exit(1);
