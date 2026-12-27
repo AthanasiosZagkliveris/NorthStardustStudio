@@ -4223,7 +4223,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - moves a row's check to the day the refresh found its value on the page, and so its next review
   - keeps a row's own check where the reading is older
 
-#### figuresEvidence.test.ts (10)
+#### figuresEvidence.test.ts (13)
 
 - **the evidence behind each row of the figures register** (3)
   - has an entry for every row, on the row's own page
@@ -4234,6 +4234,10 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - reads a page of many places by the part under the place's name
   - says nothing where the page no longer shows the value, or the value holds no number
   - takes the line that names a part first, and a date in the words a page uses
+- **a next value announced on its page (owner, 2026-12-27: check a law on the day it changes)** (3)
+  - finds a later year's line beside the quoted one, with a number the row does not hold
+  - says nothing once the register holds the next value, nor for a past year's line
+  - gathers every number a row holds across its dated values
 - **the nightly refresh's change and log (the refresh proposal R4 and R5)** (2)
   - sees a changed figure where a line of the last quote now stands with another number, and only proposes it
   - keeps every change for good and the last 24 unchanged readings of a row
@@ -4268,9 +4272,9 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (14)
+#### LegalFigures.test.ts (16)
 
-- **the figures register** (12)
+- **the figures register** (14)
   - keeps every row sourced, checked and its values in date order
   - gives the value in force on a day, with when it started and when the next starts
   - gives the minimum wage by age and apprenticeship (gov.uk)
@@ -4282,7 +4286,9 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - says in the "i" when a value started, the next one, and when it was checked
   - holds the company registry fees and the Universal Credit standard allowance
   - clears a row once it is read again: never due on the day it is checked, on any day of the year (no repeat loop)
+  - names, for each part of a value read on another page, a key the row holds and an accepted page (the US youth wage, Fact Sheet #32)
   - dates the next review and lists the rows due
+  - dates a row's review on its next value's start where that comes sooner (owner, 2026-12-27: check a law on the day it changes)
 - **the activity-code editions (Research 25 L1 to L5)** (1)
   - holds, for every list the app ships, the edition that list is built from, never projected
 - **the least paid leave a year** (1)

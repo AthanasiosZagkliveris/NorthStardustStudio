@@ -178,3 +178,51 @@ export function changeOf(text, lastQuote, near = "") {
     }
     return changes.length ? { quote: now.join(" … "), changes } : null;
 }
+
+/** Every number a row holds, in any of its dated values: a page's line with only these is no news. */
+export function numbersHeld(values) {
+    const out = new Set();
+    const walk = value => {
+        if (typeof value === "number") out.add(value);
+        else if (value && typeof value === "object") Object.values(value).forEach(walk);
+    };
+    values.forEach(entry => walk(entry.value));
+    return out;
+}
+
+/**
+ * A NEXT VALUE ANNOUNCED ON THE PAGE (owner, 2026-12-27: "if we know when they are going to change ... the best is to check it on that date"): where a page
+ * still shows the value held, a line of the same words as a line of its quote, naming this year or a later one, with a number the row holds in none of its
+ * values ("From 1 April 2026: £12.71" beside "From 1 April 2027: £13.21"). Null where there is none, so a row read with its next value already held, or a
+ * page that lists only past years, says nothing. Only ever a proposal, for a person to add the dated value.
+ */
+export function announcedOf(text, quote, held, today, near = "") {
+    if (!quote) {
+        return null;
+    }
+    const year = Number(today.slice(0, 4));
+    const lines = text.split("\n");
+    let allowed = lines.map(() => !near);
+    if (near) {
+        const named = new RegExp("\\b" + escape(near) + "\\b", "i");
+        lines.forEach((line, index) => {
+            if (named.test(line)) for (let next = index; next <= index + SECTION && next < lines.length; next++) allowed[next] = true;
+        });
+    }
+    const quoted = new Set(quote.split(" … "));
+    for (const old of quoted) {
+        const shape = shapeOf(old);
+        for (const [index, line] of lines.entries()) {
+            const cut = line.slice(0, 300);
+            if (!allowed[index] || quoted.has(cut) || shapeOf(cut) !== shape) continue;
+            const numbers = numbersIn(cut);
+            const years = numbers.filter(number => Number.isInteger(number) && number >= 2000 && number <= 2100);
+            if (!years.some(found => found >= year)) continue;
+            const news = numbers.filter(number => !years.includes(number) && !held.has(number) && !(number >= 1 && number <= 31 && Number.isInteger(number)));
+            if (news.length) {
+                return { quote: cut, numbers: news };
+            }
+        }
+    }
+    return null;
+}
