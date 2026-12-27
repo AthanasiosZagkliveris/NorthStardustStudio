@@ -1,4 +1,4 @@
-import { figureChecked, figureOn, figurePeriods, legalFigure, staffPayPeriods, type FigurePeriod, type FigurePoint } from "./LegalFigures.ts";
+import { figureChecked, figureOn, figurePeriods, legalFigure, legalFigureWhere, staffPayPeriods, type FigurePeriod, type FigurePoint } from "./LegalFigures.ts";
 import type { Source } from "../Sources.ts";
 
 /*
@@ -81,18 +81,28 @@ export function workingWeekInfo(country: string, place: string, day: string, mon
     } else if (country === "CA") {
         points.push("Each province and territory sets its own hours of work.");
     }
-    const sick = legalFigure("sick-pay", country);
+    // (A state's or province's own paid sick leave first, "US-CA", "CA-BC": the law by place proposal, 2026-12-27. Laid out as every law's figure is,
+    // Interface 9 s8.9: the amount and how it is earned each on its own row.)
+    const sick = legalFigureWhere("sick-pay", country, place);
     if (sick) {
         points.push({
             title: sick.label,
             figure: {
-                periods: periodsOn<Record<string, number>>("sick-pay", country, day, value => [value.weekly !== undefined ? { label: "Up to", value: money(value.weekly) + " a week" } : { label: "", value: value.days + " days a year" }]),
+                periods: periodsOn<Record<string, number>>("sick-pay", sick.country, day, value => [
+                    value.weekly !== undefined ? { label: "Up to", value: money(value.weekly) + " a week" }
+                        : value.days !== undefined ? { label: "", value: value.days + " days a year" }
+                        : value.hours !== undefined ? { label: "Up to", value: value.hours + " hours a year" }
+                        : { label: "", value: "No yearly limit" },
+                    ...(value.per !== undefined ? [{ label: "Earned", value: "1 hour for each " + value.per + " hours worked" }] : [])
+                ]),
                 note: sick.note,
-                checked: figureChecked("sick-pay", country)
+                checked: figureChecked("sick-pay", sick.country)
             }
         });
         points.push("Sick days are kept in the Log, so they are not planned or costed.");
         points.push({ title: "Source", source: sick.source });
+    } else if (country === "US") {
+        points.push("Federal law sets no paid sick leave. Some states and cities set their own.");
     }
     return points;
 }

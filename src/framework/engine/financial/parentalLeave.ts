@@ -1,5 +1,5 @@
 import type { DateAwayValue } from "../capability/datesAway.ts";
-import { figureChecked, figureOn, figurePeriods, legalFigure, type FigurePoint } from "../legal/LegalFigures.ts";
+import { figureChecked, figureOn, figurePeriods, legalFigure, legalFigureWhere, type FigurePoint } from "../legal/LegalFigures.ts";
 import { todayIsoDate } from "../answers/AnswerProcess.ts";
 import { SOURCES, type Source } from "../Sources.ts";
 import type { DateAwayKind } from "../capability/datesAway.ts";
@@ -104,9 +104,15 @@ function maternityFigure(today: string): FigurePoint | null {
  * WHAT A MEMBER OF STAFF'S LEAVE MEANS FOR THE PAY, in the business's own country (Questions 19 s4.29; the "i" beside the kind on the Taskbook's Leave tab):
  * Parental (who pays), Training (paid time) and Holiday (the holiday pay on hours that change). Empty where the country adds nothing.
  */
-export function leaveNotes(country: string, kind: DateAwayKind): Note[] {
+export function leaveNotes(country: string, kind: DateAwayKind, place = ""): Note[] {
     if (kind === "training") {
         return [{ text: "Training is paid time: the pay runs on through these dates." }];
+    }
+    if (kind === "holiday" && country === "CA") {
+        // (Canada's vacation pay by province and territory: the law by place proposal, 2026-12-27.)
+        const row = legalFigureWhere("holiday-pay-rate", country, place);
+        const rate = row?.values.slice(-1)[0]?.value as number | undefined;
+        return row && rate ? [{ text: "A member of staff on irregular hours is paid " + rate + "% of their pay as vacation pay, a line on the Staff card's costs." }, ...(row.note ? [{ text: row.note }] : []), { source: row.source }] : [];
     }
     if (kind === "holiday") {
         const rate = legalFigure("holiday-pay-rate", country)?.values.slice(-1)[0]?.value as number | undefined;

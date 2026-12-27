@@ -4081,14 +4081,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
   - nothing on a loss
 
-#### parentalLeave.test.ts (9)
+#### parentalLeave.test.ts (10)
 
 - **Parental days on the pay** (3)
   - gives the share of each month's working days on Parental leave, and nothing for Training or Holiday
   - stops that share of a monthly pay line in the forecast
   - leaves Great Britain's employer 8% of Statutory Maternity Pay, or nothing under Small Employers' Relief
-- **holiday pay on hours that change** (2)
+- **holiday pay on hours that change** (3)
   - adds GB 12.07%, IE 8% and NZ 8% for irregular hours, and NZ 8% on a fixed term under 12 months
+  - adds Canada's vacation pay by province on hours that change: 4%, Saskatchewan's 3/52, Ontario's where no province is known (the law by place proposal)
   - counts the holiday pay as pay for the employer's tax on it
 - **a Staff card's Parental dates in the costs** (2)
   - stops the pay where the state pays the parent (a Galway café's barista)
@@ -4380,13 +4381,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - writes every amount as plain dollars in digits
   - marks every formation and publication fee as one time
 
-#### workingWeek.test.ts (4)
+#### workingWeek.test.ts (5)
 
-- **workingWeek** (4)
+- **workingWeek** (5)
   - reads a week where the country pays by the week, a month in Great Britain or for a Monthly pay
   - keeps the hours a month: a week is x 52 / 12
   - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
   - names each country's own week and sick pay in the "i", each figure laid out by date with one value a row (Interface 9 s8.9)
+  - names a state's or province's own paid sick leave, laid out by date with one value a row (the law by place proposal, Interface 9 s8.9)
 
 ### src/framework/engine/status/
 

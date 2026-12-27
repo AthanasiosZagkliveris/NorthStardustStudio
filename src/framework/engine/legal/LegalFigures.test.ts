@@ -196,5 +196,10 @@ describe("the least paid leave a year", () => {
         expect(leastTimeOffWeeks("NZ", "2027-01-01")).toBe(4);
         expect(leastTimeOffWeeks("GB", "2025-03-01")).toBe(5.6);
         expect(leastTimeOffWeeks("FR", "2027-01-01")).toBeNull();
+        // (By province and territory, Ontario's for a business with no province: the law by place proposal.)
+        expect(leastTimeOffWeeks("CA", "2027-01-01", "SK")).toBe(3);
+        expect(leastTimeOffWeeks("CA", "2027-01-01", "BC")).toBe(2);
+        expect(leastTimeOffWeeks("CA", "2027-01-01", "ON")).toBe(2);
+        expect(leastTimeOffWeeks("US", "2027-01-01", "CA")).toBe(0);
     });
 });

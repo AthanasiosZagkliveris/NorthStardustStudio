@@ -1,6 +1,6 @@
 import { hoursMinutesText } from "../../controls/hoursInput.ts";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { figureChecked, figurePeriods, leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
+import { figureChecked, figurePeriods, leastTimeOffWeeks, legalFigure, legalFigureWhere } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../framework/engine/financial/Amounts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
@@ -170,9 +170,10 @@ export function fullMonthLabel(label: string): string {
  * as information only for now"; Questions 19 s4.21): in a Staff card's Working Hours "i", the country's least paid leave (the figures register,
  * `annual-leave-least`) and its note; no figure takes it out of the hours.
  */
-export function paidLeaveInfo(country: string): InfoPoint[] {
-    const figure = legalFigure("annual-leave-least", country);
-    const least = leastTimeOffWeeks(country, todayIsoDate());
+export function paidLeaveInfo(country: string, place = ""): InfoPoint[] {
+    // (A province's or territory's own row first, "CA-BC": the law by place proposal, 2026-12-27.)
+    const figure = legalFigureWhere("annual-leave-least", country, place);
+    const least = leastTimeOffWeeks(country, todayIsoDate(), place);
     if (!figure || least === null) {
         return [];
     }
@@ -183,9 +184,9 @@ export function paidLeaveInfo(country: string): InfoPoint[] {
         {
             title: figure.label,
             figure: {
-                periods: figurePeriods<number>("annual-leave-least", country, day < first ? first : day, weeks => [weeks > 0 ? { label: "At least", value: weeks + " weeks a year" } : { label: "", value: "None in law" }]),
+                periods: figurePeriods<number>("annual-leave-least", figure.country, day < first ? first : day, weeks => [weeks > 0 ? { label: "At least", value: weeks + " weeks a year" } : { label: "", value: "None in law" }]),
                 note: figure.note,
-                checked: figureChecked("annual-leave-least", country)
+                checked: figureChecked("annual-leave-least", figure.country)
             }
         },
         "For information: it is not taken out of the hours.",
