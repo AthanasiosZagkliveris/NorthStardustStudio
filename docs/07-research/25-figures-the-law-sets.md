@@ -189,7 +189,7 @@ Every card or check that uses a register figure shows, in its "i", three lines a
 
 Each night the refresh (`npm run figures:refresh`, `tools/scripts/figures/refresh.mjs`; the nightly job `figures-refresh`) reads every row on its page (section 5.8):
 
-- **Found as held:** its evidence and checked day move on. When a row that was due for review is found so, the night opens one pull request, "Figures read again", holding only the evidence (`evidence.json`, `figuresChecked.ts`, the log); it merges by itself once its checks pass, as it changes no figure.
+- **Found as held:** its evidence and checked day move on. When a row that was due for review is found so, the night opens one pull request, "Figures read again", holding only the evidence (`evidence.json`, `figuresChecked.ts`, the log); it merges by itself once its checks pass, as it changes no figure (the merge rule, AI 9 s6).
 - **Changed on its page:** a line of the row's last quote now stands with other numbers ("Basic Minimum Rate (per hour): $14.00", now "$15.00"). The issue "Figures due for review" lists the figure, the old and new numbers, the lines the page now shows and its link; a person adds the new dated value and merges. A changed figure never enters the register by itself.
 - **Due, and a machine cannot read it** (the site refuses a machine, the page holds no text, the page was rewritten): listed in the same issue, with why, as the reminder did; so is a public holidays list due for review.
 

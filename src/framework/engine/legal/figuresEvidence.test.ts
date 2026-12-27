@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LEGAL_FIGURES } from "./LegalFigures.ts";
+import { LEGAL_FIGURES, figureOn } from "./LegalFigures.ts";
 
 /*
     THE EVIDENCE BEHIND EACH ROW (Research 25 s5.8; the refresh proposal R2, owner's go 2026-12-27 07:19 UTC+2): every row of the figures register has an
@@ -88,5 +88,31 @@ describe("the nightly refresh's change and log (the refresh proposal R4 and R5)"
         const lines = log.trim().split("\n").map(line => JSON.parse(line));
         expect(lines.filter(line => line.changed).map(line => line.quote)).toEqual(["£12.21", "£12.71"]);
         expect(lines.filter(line => !line.changed)).toHaveLength(24);
+    });
+});
+
+describe("the reader on saved copies of pages (the refresh proposal R7)", () => {
+    // (Node's own modules by name, as the tools are: the app's types hold no Node types.)
+    const reads = "../../../../tools/scripts/figures/read.mjs";
+    const node = (name: string) => import(/* @vite-ignore */ "node:" + name);
+
+    it("finds a value its page shows, says when the page shows another, and leaves a page it has no copy of to a person", async () => {
+        const { readFigures } = await import(/* @vite-ignore */ reads);
+        const [{ createHash }, { mkdtempSync, writeFileSync }, { tmpdir }, { join }] = await Promise.all(["crypto", "fs", "os", "path"].map(node));
+        const saved = (dir: string, url: string, html: string) =>
+            writeFileSync(join(dir, createHash("sha256").update(url).digest("hex").slice(0, 12) + ".bin"), html);
+        const now = new Date("2027-01-10T02:17:00Z");
+        const fee = LEGAL_FIGURES.find(row => row.id === "data-protection-fee" && row.country === "GB")!;
+        const cover = LEGAL_FIGURES.find(row => row.id === "employers-liability-cover" && row.country === "GB")!;
+        const cancel = LEGAL_FIGURES.find(row => row.id === "cancel-days" && row.country === "GB")!;
+        const value = figureOn<{ fee: number }>("data-protection-fee", "GB", now)!.value.fee;
+        const dir = mkdtempSync(join(tmpdir(), "figures-"));
+        saved(dir, fee.source.url, "<html><body><p>Tier 1: micro organisations pay £" + value + " a year. Pay by Direct Debit and get £5 off.</p></body></html>");
+        saved(dir, cover.source.url, "<html><body><p>You must be insured for at least £10 million.</p></body></html>");
+        const readings = await readFigures({ figures: [fee, cover, cancel], pages: dir, now });
+        expect(readings.map((reading: { result: string }) => reading.result)).toEqual(["found", "missing", "person"]);
+        expect(readings[0].quote).toContain("£" + value);
+        expect(readings[1].reason).toBe("the page no longer shows the value held");
+        expect(readings[2].reason).toBe("no saved copy");
     });
 });
