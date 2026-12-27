@@ -119,6 +119,10 @@ describe("the Taskbook", () => {
         const third = taskbookPlanDays(id, "2027-01-19", "2027-01-19").filter(day => day.personId === "founder-z2jgpf8v" && day.hours > 0);
         expect(third.filter(day => day.activityId === "activity-lm-studio-admin" || day.activityId === "activity-lm-ws-stock").map(day => [day.activityId, day.start, day.end])).toEqual([["activity-lm-studio-admin", "16:00", "17:00"], ["activity-lm-ws-stock", "17:00", "17:30"]]);
         expect(third.some(day => day.pastClosing || day.notPlaced)).toBe(false);
+        // (The throws sold online are packed and posted from the opening, on Tuesday and Friday before the Post Office's 12:00 cut-off (owner, 2026-12-27: "Do not forget to place the
+        // packing and sending days"); a bank holiday or a closed week skips the day.)
+        const opening = taskbookPlanDays(id, "2025-03-25", "2025-04-18").filter(day => day.activityId === "activity-lm-shop");
+        expect(opening.map(day => [day.date, day.start, day.end, day.skipped ?? ""])).toEqual([["2025-04-01", "10:30", "11:20", ""], ["2025-04-04", "09:20", "10:00", ""], ["2025-04-08", "10:30", "11:20", ""], ["2025-04-11", "09:20", "10:00", ""], ["2025-04-15", "10:30", "11:20", ""], ["2025-04-18", "", "", "holiday"]]);
         expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-09", 5]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
     });
