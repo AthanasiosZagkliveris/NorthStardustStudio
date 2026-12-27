@@ -4948,13 +4948,15 @@ The look stays on the tokens, the design library agrees with the app, the docume
   - the questions register names no commit
   - a new test changes only its own file's part of the tests list
 
-#### interfaceDocs.test.ts (4)
+#### interfaceDocs.test.ts (5)
 
 - **the generated Interface documents match the code** (4)
   - Interface 1, the text holders (node tools/scripts/catalogue/text-holders-doc.mjs)
   - Interface 3, the Frequency options (npx vite-node tools/scripts/catalogue/frequency-options.mjs)
   - Interface 5, the text links (node tools/scripts/catalogue/text-links-doc.mjs)
   - Interface 8, the help texts (node tools/scripts/catalogue/help-texts-doc.mjs)
+- **the nightly walk keeps one open issue for documents out of step** (1)
+  - adds a later run's patch to the open issue instead of opening another (issues 760 and 769, 2026-12-27)
 
 #### interfaceInStep.test.ts (4)
 
