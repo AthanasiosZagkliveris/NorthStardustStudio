@@ -31,7 +31,6 @@ import CardBody from "../../cards/CardBody.tsx";
 import { CrumbNote, DialogHeading, TileAdd } from "../../tiles/SectionTiles.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import SumSteps from "../../cards/SumSteps.tsx";
-import FoldHead from "../../../controls/FoldHead.tsx";
 import { mostSales, timeContext, timeThereIs } from "../../../../framework/engine/capability/timeThereIs.ts";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
@@ -1828,13 +1827,6 @@ batches && (
                     pattern": tints alternate field by field): the capacity and its breakdown, each founder's month, each person's hours, the busy times. */}
                 <DialogSectionBand title="Capacity" fields>
                     {totalHoursSum()}
-                    <FoldHead
-                        open={collapsed.has("capacity-people")}
-                        label="Each person's month"
-                        name="Each person's month"
-                        onToggle={() => setCollapsed(current => toggledIn(current, "capacity-people"))}
-                    />
-                    {collapsed.has("capacity-people") && (<>
                     {/* EACH FOUNDER'S MONTH AT THE EXPECTED SALES, as a sum in words (Interface 9 s5; Design 2 s16): their ongoing activities and what each Offering
                         uses, adding up to their month. No limit and no bar: a founder works the hours their work takes (owner's pick 2026-12-16 14:10 UTC+2,
                         "From their Activities and sales"; Questions 19 s4.19). */}
@@ -1899,7 +1891,6 @@ batches && (
                         );
                     })}
 
-                    </>)}
 
                     {/* BUSY TIMES (Questions 19, 4.4): customers who buy in the evenings or at weekends, of an Offering delivered live. */}
                     {busyLine()}
