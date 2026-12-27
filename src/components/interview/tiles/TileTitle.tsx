@@ -82,6 +82,56 @@ export function useTitleSlide(ref: RefObject<HTMLElement | null>) {
     }, [ref]);
 }
 
+/**
+ * A CLAMPED TITLE CUTS ITS OWN WORDS (owner, 2026-12-27 10:48 UTC+2, "1 and 5 tile title have different alignment, why?"; Design 2 s8, "Tile anatomy"): the
+ * browser's line clamp centres its last line first and puts the "…" after it, so a cut line leans right by the "…", and a line that reaches the edge clips it
+ * ("Needle.."). Where the words run past their lines, the title keeps as many whole words as fit with a "…" after them, the "…" inside the centred line. The
+ * whole words stay in data-full (the title's tooltip and the next measure); a single word too long for a line keeps the browser's own cut.
+ */
+const WORDS_SPAN = ":scope > :is(.section-tile-title-lines, .section-tile-title-named)";
+function restoreWords(words: HTMLElement | null) {
+    if (!words || !words.hasAttribute("data-full")) {
+        return;
+    }
+    // (React may have written new words since: those stand, and the old ones are forgotten.)
+    if (words.textContent === words.getAttribute("data-cut")) {
+        words.textContent = words.getAttribute("data-full");
+    }
+    words.removeAttribute("data-full");
+    words.removeAttribute("data-cut");
+}
+function cutWords(words: HTMLElement | null) {
+    if (!words || words.children.length > 0 || words.clientHeight === 0) {
+        return;
+    }
+    const fits = () => words.scrollHeight <= words.clientHeight + 1;
+    if (fits()) {
+        return;
+    }
+    const full = words.textContent ?? "";
+    const parts = full.split(" ");
+    const cutAt = (count: number) => parts.slice(0, count).join(" ").replace(/[\s,;:&–-]+$/, "") + "\u2026";
+    let low = 0;
+    let high = parts.length - 1;
+    while (low < high) {
+        const middle = Math.ceil((low + high) / 2);
+        words.textContent = cutAt(middle);
+        if (fits()) {
+            low = middle;
+        } else {
+            high = middle - 1;
+        }
+    }
+    if (low === 0) {
+        words.textContent = full;
+        return;
+    }
+    const cut = cutAt(low);
+    words.textContent = cut;
+    words.setAttribute("data-full", full);
+    words.setAttribute("data-cut", cut);
+}
+
 /** What a title's measure depends on that a render can change without resizing its tile: its own words and the classes round it. */
 function titleSignature(node: HTMLElement, tile: HTMLElement): string {
     return node.className + "|" + tile.className + "|" + (tile.closest(".section-tile-dialog")?.className ?? "") + "|" + node.innerHTML;
@@ -201,6 +251,8 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         // (What the first measure reads, read with every title drawn at the same time: measureTitlesSoon.)
         let first: { width: string | null; shown: boolean; over: boolean } | null = null;
         const apply = () => {
+            // (Its whole words back before anything is measured: cutWords, at the end.)
+            restoreWords(node.querySelector<HTMLElement>(WORDS_SPAN));
             const slotNode = tile.closest<HTMLElement>(".section-tile-slot");
             const cardNode = node.closest(".section-tiles-quad") ? tile.closest<HTMLElement>(".conversation-card") : null;
             const key = [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML, slotNode?.querySelector(".section-tile-list")?.children.length ?? 0].join("|");
@@ -424,10 +476,11 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                     tile.removeAttribute("data-tip-named");
                 }
             }
+            cutWords(node.querySelector<HTMLElement>(WORDS_SPAN));
             drawBand(writeLift);
 
-            // (A title with a forced break says itself on one line: a space where its lines meet.)
-            const said = [...node.childNodes].map(part => part.nodeName === "BR" ? " " : part.textContent ?? "").join("");
+            // (A title with a forced break says itself on one line: a space where its lines meet; a cut title its whole words.)
+            const said = [...node.childNodes].map(part => part.nodeName === "BR" ? " " : (part instanceof HTMLElement ? part.getAttribute("data-full") : null) ?? part.textContent ?? "").join("");
             if (node.title !== said) {
                 node.title = said;
             }

@@ -374,16 +374,6 @@
 
 }
 
-/* THE CONNECTION LINES: a 4px line down the LEFT edge of the cell in the
-   colour of each resource the action is linked to (split into equal
-   segments, top to bottom, for two or more), and one down the RIGHT edge in
-   the colour of a shared action -- the same on every row it stands in. Set
-   by --line-left / --line-right on the row (BusinessEngagementEditor). The
-   box's rounded corners clip them. */
-
-/* Each is a list of layers (ActionOrder.ts, connectionPaint): one part of the
-   line per colour, and, past six colours, the hue's stripes or cross-hatch. */
-
 /* Lit: the twins of the row under the pointer, or the actions of the
    resource under it, on the tint's very light wash. */
 .numbered-list-row{

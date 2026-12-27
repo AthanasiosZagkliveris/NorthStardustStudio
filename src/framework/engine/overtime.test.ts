@@ -54,3 +54,21 @@ describe("the hours past the law's week", () => {
     });
 
 });
+
+describe("the week by the place where the business works (the law by place proposal P2 and P3)", () => {
+
+    it("reads the province's week first, the country's after", () => {
+        // (200 hours a month = 46.15 a week: British Columbia's week is 40, Nova Scotia's 48, Ontario's (the country's row) 44.)
+        expect(overtimeOf(cost("20", "per-unit", "hour"), "200", "CA", "2027-01-01", "BC")!.limit).toBe(40);
+        expect(overtimeOf(cost("20", "per-unit", "hour"), "200", "CA", "2027-01-01", "NS")).toBeNull();
+        expect(overtimeOf(cost("20", "per-unit", "hour"), "200", "CA", "2027-01-01", "ON")!.limit).toBe(44);
+        expect(overtimeOf(cost("20", "per-unit", "hour"), "200", "US", "2027-01-01", "CA")!.limit).toBe(40);
+    });
+
+    it("pays New Brunswick's overtime at 1.5 times the minimum wage, so a pay above that adds nothing", () => {
+        expect(overtimeOf(cost("40", "per-unit", "hour"), "200", "CA", "2027-01-01", "NB")!.extra).toBe(0);
+        const low = overtimeOf(cost("16", "per-unit", "hour"), "200", "CA", "2027-01-01", "NB")!;
+        expect(low.extra).toBeGreaterThan(0);
+        expect(low.limit).toBe(44);
+    });
+});

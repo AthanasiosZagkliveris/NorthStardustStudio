@@ -173,7 +173,7 @@ The rail component owns all geometry (Design 2 s10). Outside a Capability colour
 
 ## 6. Text: one sentence, one ink
 
-**Every colour from its root chapter card** (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in the cards and tiles should have a card's colour tint"; "All the colours should be related to their root chapter card!"). This rule governs every row of this guide inside a coloured part. Wherever a part is drawn in a hue of its own (`--strategy-theme-hue`, given on the part), everything in it draws in that hue: its dialogs, tiles and floating cards; its titles (dialog, column, card, section, tile), a card's written name and number, its Back arrow, rails and "i"; its labels, values, tile lines and links. Three things keep their own colours: the field boxes and the words typed or picked in them stay neutral (owner, 2026-12-10, "Neutral", s8); the meaning colours stay (a missing field's or a remove x's red, a met total's green, a Channel's green mark on the lines it made); and a completed card keeps its state's ink (s3). It is built once, in `src/styles/colors.css` ("A coloured card's words in its own hue"): inside a coloured part the neutral inks are named again in the hue. The strong, body, default, secondary, muted, subtle and title inks become the hue's deep ink `--theme-text-ink-deep` (`--card-ink`), which holds 4.5:1 on a title band's 24% tint as on the card; a link on a band takes it too. A label and a link elsewhere take the hue's text ink `--theme-text-ink`, so a label never looks like the words around it (walk row `label-owner`), in sepia on a band too. A part with no hue keeps the neutral inks. The walk checks every word and mark of every layer (`card-hue`, phone and laptop) and their contrast (`text-contrast`) in the three modes. The founder's, PSC register's and Trade mark's labels had taken the Legal Entity's teal wherever they stood; they now take their card's hue.
+**Every colour from its root chapter card** (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in the cards and tiles should have a card's colour tint"; "All the colours should be related to their root chapter card!"). This rule governs every row of this guide inside a coloured part. Wherever a part is drawn in a hue of its own (`--strategy-theme-hue`, given on the part), everything in it draws in that hue: its dialogs, tiles and floating cards; its titles (dialog, column, card, section, tile), a card's written name and number, its Back arrow, rails and "i"; its labels, values, tile lines and links. Three things keep their own colours: the field boxes and the words typed or picked in them stay neutral (owner, 2026-12-10, "Neutral", s8); the meaning colours stay (a missing field's or a remove x's red, a met total's green, a Channel's green mark on the lines it made, and an Offering-made card's line in `--text-primary`, Design 2 s9, the made mark); and a completed card keeps its state's ink (s3). It is built once, in `src/styles/colors.css` ("A coloured card's words in its own hue"): inside a coloured part the neutral inks are named again in the hue. The strong, body, default, secondary, muted, subtle and title inks become the hue's deep ink `--theme-text-ink-deep` (`--card-ink`), which holds 4.5:1 on a title band's 24% tint as on the card; a link on a band takes it too. A label and a link elsewhere take the hue's text ink `--theme-text-ink`, so a label never looks like the words around it (walk row `label-owner`), in sepia on a band too. A part with no hue keeps the neutral inks. The walk checks every word and mark of every layer (`card-hue`, phone and laptop) and their contrast (`text-contrast`) in the three modes. The founder's, PSC register's and Trade mark's labels had taken the Legal Entity's teal wherever they stood; they now take their card's hue.
 
 **One sentence, one ink** (owner, 2026-12-09, the Aesthetics dialog: mixed inks inside one label): every word of a label, an option or a title is drawn in ONE ink. The last word held to its "i" (`.info-note-glue`) and a bold or slanted word take their sentence's ink. The "i", a link and the muted line under an option are separate parts and keep their own. The rule's owner is Design 2 s2, "One sentence, one ink" (next to "Text holds its contrast where it is drawn"); the walk checks it (`one-ink-per-label`, `one-ink-per-label-page`).
 
@@ -288,7 +288,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
 | `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
-| `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 36 | 2, 4, 5, 6, 7 |
+| `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 37 | 2, 4, 5, 6, 7 |
 | `--text-primary-ink` | Text | #023a94 | #adccff | #1a456b | 2 | 6 |
 | `--text-quiet` | Text | #9498a0 | #94999e | #85796a | 2 |  |
 | `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 18 | 6 |
@@ -392,7 +392,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--shadow-ink-12` | Shadows and their tints | rgba(22, 24, 28, 0.12) | rgba(0, 0, 0, 0.3) | rgba(73, 65, 53, 0.12) | 2 |  |
 | `--shadow-ink-16` | Shadows and their tints | rgba(22, 24, 28, 0.16) | rgba(0, 0, 0, 0.4) | rgba(73, 65, 53, 0.16) | 3 | 2 |
 | `--shadow-ink-18` | Shadows and their tints | rgba(22, 24, 28, 0.18) | rgba(0, 0, 0, 0.45) | rgba(73, 65, 53, 0.18) | 2 |  |
-| `--pattern-alt` | The second colour of a striped / cross-hatched action mark | #1b1d21 | #eff0f1 | #262118 | 2 | 7 |
+| `--pattern-alt` | The second colour of a striped / cross-hatched action mark | #1b1d21 | #eff0f1 | #262118 | 1 | 7 |
 | `--theme-ground-weight` | A system ground -- a card, a tint inside it, a roadmap bar -- | 100% | 100% | 62% | 32 | 2 |
 | `--theme-ground-paper` | A system ground -- a card, a tint inside it, a roadmap bar -- | #ffffff | #ffffff | #f4ebdd | 32 | 2 |
 | `--capability-ink-weight` | A capability or system colour used as text or a thin line is | 100% | 45% | 100% | 3 | 2, 7 |
@@ -420,7 +420,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-line-edge` | Card-tint family | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 21 | 3 |
 | `--theme-line-edge-soft` | Card-tint family | hue 24% 62% | hue 24% 50.8% | hue 20% 58% | **never drawn** |  |
 | `--theme-line-ink` | Card-tint family | hue 28% 34% | hue 28% 67.6% | hue 24% 33% | 6 |  |
-| `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 7 | 3, 6, 7 |
+| `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 6 | 3, 6, 7 |
 | `--theme-line-meter` | Card-tint family | hue 30% 84% | hue 18% 33.6% | hue 24% 78% | 1 |  |
 | `--theme-line-result-edge` | Card-tint family | hue 40% 44% | hue 40% 61.6% | hue 30% 44% | 1 |  |
 | `--theme-line-rule-light` | Card-tint family | hue 24% 42% | hue 14% 50% | hue 20% 40% | 1 |  |
@@ -603,9 +603,9 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/pages/capability-overview.css:612` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | #0f662f | `--channel-marker: #0f662f;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | #76c788 | `--channel-marker: #76c788;` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:768` | #ffffff | `color: #ffffff;` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:781` | rgba(0, 0, 0, 0.65) | `background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:791` | rgba(0, 0, 0, 0.6) | `text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:777` | #ffffff | `color: #ffffff;` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:790` | rgba(0, 0, 0, 0.65) | `background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:800` | rgba(0, 0, 0, 0.6) | `text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);` |
 <!-- /colours:written -->
 
 The colour families of section 2 are data, not stylesheet colours: the Capability colours (`src/data/capabilities.ts`, with the fallback `#111827`), the work colours (`WorkColours.ts`) and the palette hues (`Palette.ts`).
@@ -713,7 +713,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
 | `section-tiles/04-tile-slot-and-floating-card.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--shadow-12`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge` |
 | `section-tiles/05-card-statuses-and-completed.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-line-accent` |
-| `section-tiles/06-floating-card-links-and-rows.css` | `--bg-hover`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
+| `section-tiles/06-floating-card-links-and-rows.css` | `--bg-hover`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
 | `section-tiles/07-floating-cards-and-page-layout.css` | `--bg-card-tint`, `--bg-hover`, `--bg-page`, `--line-card`, `--line-rule`, `--shadow-18`, `--text-completed-ink`, `--text-default`, `--text-on-fill`, `--text-strong`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--title-ink` |
 | `section-tiles/08-card-costs-and-payment-plans.css` | `--line-faint`, `--line-primary`, `--text-default`, `--text-muted` |
 | `section-tiles/09-segment-frame-and-dialogs.css` | `--bg-hover`, `--line-card`, `--text-secondary`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
@@ -729,5 +729,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**147 colour tokens** are drawn by 91 stylesheets. The most shared: `--text-default` (58), `--text-muted` (45), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (33), `--theme-ground-paper` (31), `--text-subtle` (25).
+**147 colour tokens** are drawn by 91 stylesheets. The most shared: `--text-default` (58), `--text-muted` (45), `--line-primary` (39), `--bg-surface` (39), `--line-rule` (35), `--text-primary` (34), `--theme-ground-paper` (31), `--text-subtle` (25).
 <!-- /colours:register -->

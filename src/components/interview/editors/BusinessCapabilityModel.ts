@@ -74,7 +74,8 @@ export const PRODUCTION_HELP = [
 ];
 export const PRODUCTION_UNIT_HELP = [
     "The machine, device, booked room or space that makes this Offering, with its Hrs for the card's period.",
-    "More of the same machine are rows of their own, each with its Hrs, up to its Qty; a helper that makes nothing itself, as a fume extractor, runs in the Unit's Hrs or its own.",
+    "More of the same machine are rows of their own, each with its Hrs, up to its Qty.",
+    "A helper that makes nothing itself, as a fume extractor, runs in the Unit's Hrs or its own.",
     "Its rate, who works it and what it uses are on its own card."
 ];
 export const PRODUCTION_RATE_HELP = [

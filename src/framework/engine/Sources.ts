@@ -125,6 +125,8 @@ const ACCEPTED_DOMAINS = [
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
     "revenuquebec.ca",    // Revenu Québec, Quebec's tax authority (the QST; the law by place proposal P2)
     "gov.wales",          // the Welsh Government (Business Wales; the law by place proposal P4)
+    "labourcourt.ie",     // the Labour Court, Ireland's body that sets the Employment Regulation Orders (sector pay; the law by place proposal P6)
+    "gov.scot",           // the Scottish Government (the Agricultural Wages (Scotland) Order; the law by place proposal P4)
     "mygov.scot",         // the Scottish Government's public services site (non-domestic rates relief; the law by place proposal P4)
     "irishstatutebook.ie", // Irish Statute Book, the Office of the Attorney General's official text of Irish Acts (the Hallmarking Act 1981; Questions 10, section 9)
     "dataprotection.ie",  // Ireland's Data Protection Commission (children online, Questions 10 s10)
@@ -152,6 +154,14 @@ const ACCEPTED_DOMAINS = [
     "startuploans.co.uk", // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
     "acc.co.nz",          // ACC, the Accident Compensation Corporation, New Zealand's Crown entity for injury cover (its levy rates; legal/LegalFigures.ts, Research 25 F25)
     "workplacerelations.ie", // Workplace Relations Commission, Ireland's statutory employment rights body (annual leave; LegalFigures.ts, Questions 19 s4.8)
+    "hsa.ie",             // Health and Safety Authority, Ireland's state workplace safety regulator (machine installing and first use; legal/MachineInstallation.ts)
+    "cru.ie",             // Commission for Regulation of Utilities, Ireland's energy and water regulator (water connections; legal/MachineInstallation.ts)
+    "water.ie",           // Uisce Éireann, Ireland's national water utility, a state body that licenses trade effluent (legal/MachineInstallation.ts)
+    "lawreform.ie",       // Law Reform Commission, Ireland's state body that publishes the revised Acts and regulations (legal/MachineInstallation.ts)
+    "tssa.org",           // Technical Standards and Safety Authority, Ontario's delegated safety regulator for pressure vessels (legal/MachineInstallation.ts)
+    "toronto.ca",         // City of Toronto, the city government (its backflow by-law; legal/MachineInstallation.ts)
+    "sydneywater.com.au", // Sydney Water, the NSW Government's statutory water corporation that sets its network's backflow and trade waste rules (legal/MachineInstallation.ts)
+    "watercare.co.nz",    // Watercare, Auckland Council's water organisation that runs its backflow and trade waste rules (legal/MachineInstallation.ts)
     "futurpreneur.ca"     // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
 ];
 
@@ -2160,6 +2170,303 @@ export const SOURCES = {
         checked: "2026-12-27"
     },
 
+    abOvertime: {
+        authors: ["Government of Alberta"],
+        year: "2026",
+        title: "Overtime hours and overtime pay",
+        publisher: "Government of Alberta",
+        url: "https://www.alberta.ca/overtime-hours-overtime-pay",
+        checked: "2026-12-27"
+    },
+
+    bcOvertime: {
+        authors: ["Government of British Columbia"],
+        year: "2026",
+        title: "Overtime pay",
+        publisher: "Government of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/hours/overtime-pay",
+        checked: "2026-12-27"
+    },
+
+    mbOvertime: {
+        authors: ["Government of Manitoba"],
+        year: "2026",
+        title: "Overtime: fact sheet",
+        publisher: "Manitoba Employment Standards",
+        url: "https://gov.mb.ca/labour/standards/doc,overtime,factsheet.html",
+        checked: "2026-12-27"
+    },
+
+    nbOvertime: {
+        authors: ["Government of New Brunswick"],
+        year: "2026",
+        title: "Salaire minimum, heures supplémentaires et salaire de présence minimale",
+        publisher: "Government of New Brunswick",
+        url: "https://www.gnb.ca/fr/sujet/emplois-lieux-travail/marche-du-travail/normes-emploi/salaire-payee.html",
+        checked: "2026-12-27"
+    },
+
+    nlOvertime: {
+        authors: ["House of Assembly of Newfoundland and Labrador"],
+        year: "2026",
+        title: "Labour Standards Regulations, ss.5 and 9",
+        publisher: "House of Assembly of Newfoundland and Labrador",
+        url: "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc960781.htm",
+        checked: "2026-12-27"
+    },
+
+    nsOvertime: {
+        authors: ["Government of Nova Scotia"],
+        year: "2026",
+        title: "Overtime",
+        publisher: "Nova Scotia Labour Standards",
+        url: "https://novascotia.ca/lae/employmentrights/overtime.asp",
+        checked: "2026-12-27"
+    },
+
+    peOvertime: {
+        authors: ["Government of Prince Edward Island"],
+        year: "2026",
+        title: "Overtime",
+        publisher: "Government of Prince Edward Island",
+        url: "https://princeedwardisland.ca/en/information/workforce-advanced-learning-and-population/overtime",
+        checked: "2026-12-27"
+    },
+
+    qcOvertime: {
+        authors: ["CNESST"],
+        year: "2026",
+        title: "Overtime",
+        publisher: "Commission des normes, de l'équité, de la santé et de la sécurité du travail",
+        url: "https://www.cnesst.gouv.qc.ca/en/working-conditions/salaire-paye/salaire/overtime",
+        checked: "2026-12-27"
+    },
+
+    skOvertime: {
+        authors: ["Government of Saskatchewan"],
+        year: "2026",
+        title: "Overtime in a day versus overtime in a week",
+        publisher: "Government of Saskatchewan",
+        url: "https://www.saskatchewan.ca/en/business/employment-standards/overtime/general-overtime-information/overtime-in-a-day-versus-overtime-in-a-week",
+        checked: "2026-12-27"
+    },
+
+    ntOvertime: {
+        authors: ["Government of the Northwest Territories"],
+        year: "2026",
+        title: "Employment standards fact sheet",
+        publisher: "Education, Culture and Employment",
+        url: "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
+        checked: "2026-12-27"
+    },
+
+    nuOvertime: {
+        authors: ["Government of Nunavut"],
+        year: "2026",
+        title: "Labour Standards Act, ss.4 and 11",
+        publisher: "Government of Nunavut",
+        url: "https://gov.nu.ca/sites/default/files/labour_standards_act.pdf",
+        checked: "2026-12-27"
+    },
+
+    ytOvertime: {
+        authors: ["Government of Yukon"],
+        year: "2026",
+        title: "Employment standards: general fact sheet",
+        publisher: "Government of Yukon",
+        url: "https://yukon.ca/sites/yukon.ca/files/cs/cs-employment-standards-general-fact-sheet.pdf",
+        checked: "2026-12-27"
+    },
+
+    usCaOvertime: {
+        authors: ["California Department of Industrial Relations"],
+        year: "2026",
+        title: "Overtime: frequently asked questions",
+        publisher: "Division of Labor Standards Enforcement",
+        url: "https://dir.ca.gov/dlse/FAQ_Overtime.htm",
+        checked: "2026-12-27"
+    },
+
+    usAkOvertime: {
+        authors: ["Alaska Department of Labor and Workforce Development"],
+        year: "2026",
+        title: "Alaska Wage and Hour Act",
+        publisher: "Labor Standards and Safety",
+        url: "https://dol.alaska.gov/lss/whact.htm",
+        checked: "2026-12-27"
+    },
+
+    usCoOvertime: {
+        authors: ["Colorado Department of Labor and Employment"],
+        year: "2026",
+        title: "COMPS Order #40 poster, 2026",
+        publisher: "Division of Labor Standards and Statistics",
+        url: "https://cdle.colorado.gov/sites/cdle/files/2026_comps_order_poster_english_%5Baccessible%5D.pdf",
+        checked: "2026-12-27"
+    },
+
+    usNvOvertime: {
+        authors: ["Nevada Labor Commissioner"],
+        year: "2026",
+        title: "Annual bulletin: daily overtime, 1 July 2026",
+        publisher: "Office of the Labor Commissioner",
+        url: "https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/26.06.29%20Annual%20Bulletin%20-%20Daily%20Overtime.pdf",
+        checked: "2026-12-27"
+    },
+
+    qcEmployerRates2026: {
+        authors: ["Revenu Québec"],
+        year: "2026",
+        title: "Principal changes for 2026",
+        publisher: "Revenu Québec",
+        url: "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/employers-principal-changes-for-2026-1/",
+        checked: "2026-12-27"
+    },
+
+    qcEmployerRates2027: {
+        authors: ["Revenu Québec"],
+        year: "2026",
+        title: "Principal changes for 2027",
+        publisher: "Revenu Québec",
+        url: "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2026/",
+        checked: "2026-12-27"
+    },
+
+    onEht: {
+        authors: ["Ontario Ministry of Finance"],
+        year: "2026",
+        title: "Employer Health Tax (EHT): tax exemption",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/employer-health-tax-eht/tax-exemption",
+        checked: "2026-12-27"
+    },
+
+    bcEht: {
+        authors: ["Government of British Columbia"],
+        year: "2026",
+        title: "Employer health tax overview",
+        publisher: "Government of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/taxes/employer-health-tax/employer-health-tax-overview",
+        checked: "2026-12-27"
+    },
+
+    mbHeLevy: {
+        authors: ["Government of Manitoba"],
+        year: "2026",
+        title: "Health and Post Secondary Education Tax Levy",
+        publisher: "Manitoba Finance",
+        url: "https://www.gov.mb.ca/finance/taxation/taxes/payroll.html",
+        checked: "2026-12-27"
+    },
+
+    nlHapset: {
+        authors: ["Government of Newfoundland and Labrador"],
+        year: "2026",
+        title: "Health and Post-Secondary Education Tax",
+        publisher: "Department of Finance",
+        url: "https://www.gov.nl.ca/fin/tax-programs-incentives/business/education/",
+        checked: "2026-12-27"
+    },
+
+    auPayrollTax: {
+        authors: ["Australian Government"],
+        year: "2026",
+        title: "Payroll tax",
+        publisher: "business.gov.au",
+        url: "https://business.gov.au/finance/taxation/payroll-tax",
+        checked: "2026-12-27"
+    },
+
+    auWorkersComp: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Workers compensation",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/leave/workers-compensation",
+        checked: "2026-12-27"
+    },
+
+    auWhsRegulators: {
+        authors: ["Safe Work Australia"],
+        year: "2026",
+        title: "WHS regulators and workers' compensation authorities contact information",
+        publisher: "Safe Work Australia",
+        url: "https://www.safeworkaustralia.gov.au/law-and-regulation/whs-regulators-and-workers-compensation-authorities-contact-information",
+        checked: "2026-12-27"
+    },
+
+    waWhichSystem: {
+        authors: ["Government of Western Australia"],
+        year: "2026",
+        title: "Which system of employment laws applies",
+        publisher: "Private Sector Labour Relations",
+        url: "https://www.wa.gov.au/organisation/private-sector-labour-relations/which-system-of-employment-laws-applies",
+        checked: "2026-12-27"
+    },
+
+    auAboutAwards: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "About awards",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/employment-conditions/awards/about-awards",
+        checked: "2026-12-27"
+    },
+
+    ieEros: {
+        authors: ["Labour Court"],
+        year: "2026",
+        title: "Employment Regulation Orders",
+        publisher: "Labour Court",
+        url: "https://labourcourt.ie/en/industrial-relations/employment-regulation-orders/",
+        checked: "2026-12-27"
+    },
+
+    scotAgriWages: {
+        authors: ["Scottish Government"],
+        year: "2026",
+        title: "The Agricultural Wages (Scotland) Order (No. 73) 2026",
+        publisher: "Scottish Government",
+        url: "https://www.gov.scot/publications/agricultural-wages-scotland-order-no-73-2026/pages/1/",
+        checked: "2026-12-27"
+    },
+
+    niAgriWages: {
+        authors: ["DAERA"],
+        year: "2026",
+        title: "Agricultural Wages Board: rates of pay, orders and reports",
+        publisher: "Department of Agriculture, Environment and Rural Affairs",
+        url: "https://www.daera-ni.gov.uk/articles/awb-agricultural-rates-pay-orders-and-reports",
+        checked: "2026-12-27"
+    },
+
+    usCaAbcTest: {
+        authors: ["California Department of Industrial Relations"],
+        year: "2026",
+        title: "Independent contractor versus employee",
+        publisher: "Division of Labor Standards Enforcement",
+        url: "https://www.dir.ca.gov/dlse/faq_independentcontractor.htm",
+        checked: "2026-12-27"
+    },
+
+    walesAgriWages: {
+        authors: ["Welsh Government"],
+        year: "2026",
+        title: "Agricultural minimum wage changes from 1 April 2026",
+        publisher: "Welsh Government",
+        url: "https://www.gov.wales/agricultural-wages-minimum-rates-pay",
+        checked: "2026-12-27"
+    },
+
+    usStateUiLaws: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "Significant provisions of state unemployment insurance laws, January 2026",
+        publisher: "U.S. Department of Labor, Employment and Training Administration",
+        url: "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
+        checked: "2026-12-27"
+    },
+
     caExtraProvincial: {
         authors: ["Corporations Canada"],
         year: "2026",
@@ -2312,6 +2619,294 @@ export const SOURCES = {
         title: "Accident Compensation Act 2001, section 317: Proceedings for personal injury",
         publisher: "New Zealand Legislation",
         url: "https://www.legislation.govt.nz/act/public/2001/49/en/latest",
+        checked: "2026-12-27"
+    },
+
+    hseLevFaqs: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "LEV: frequently asked questions",
+        publisher: "Health and Safety Executive",
+        url: "https://www.hse.gov.uk/lev/faqs.htm",
+        checked: "2026-12-27"
+    },
+
+    hsaLevGuidance: {
+        authors: ["Health and Safety Authority"],
+        year: "2021",
+        title: "Local exhaust ventilation (LEV) guidance",
+        publisher: "Health and Safety Authority",
+        url: "https://www.hsa.ie/eng/Publications_and_Forms/Publications/Occupational_Health/Local_Exhaust_Ventilation_LEV_Guidance.pdf",
+        checked: "2026-12-27"
+    },
+
+    oshaWoodDust: {
+        authors: ["Occupational Safety and Health Administration"],
+        year: "n.d.",
+        title: "Woodworking eTool: wood dust",
+        publisher: "U.S. Department of Labor",
+        url: "https://www.osha.gov/etools/woodworking/production/wood-dust",
+        checked: "2026-12-27"
+    },
+
+    ontarioDesignatedSubstances: {
+        authors: ["Government of Ontario"],
+        year: "n.d.",
+        title: "Guide to designated substances in the workplace: controlling exposure",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/guide-designated-substances-workplace/controlling-exposure",
+        checked: "2026-12-27"
+    },
+
+    qldLev: {
+        authors: ["WorkSafe Queensland"],
+        year: "n.d.",
+        title: "Local exhaust ventilation (LEV)",
+        publisher: "Queensland Government",
+        url: "https://www.worksafe.qld.gov.au/safety-and-prevention/creating-safe-work/managing-risks/local-exhaust-ventilation-lev",
+        checked: "2026-12-27"
+    },
+
+    nzLevQuickGuide: {
+        authors: ["WorkSafe New Zealand"],
+        year: "n.d.",
+        title: "Local exhaust ventilation quick guide",
+        publisher: "WorkSafe New Zealand",
+        url: "https://worksafe.govt.nz/topic-and-industry/fumes/local-exhaust-ventilation-quick-guide/",
+        checked: "2026-12-27"
+    },
+
+    hsePssr: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "Pressure Systems Safety Regulations 2000 (PSSR)",
+        publisher: "Health and Safety Executive",
+        url: "https://www.hse.gov.uk/pressure-systems/pssr.htm",
+        checked: "2026-12-27"
+    },
+
+    hsaPressureSystems: {
+        authors: ["Health and Safety Authority"],
+        year: "n.d.",
+        title: "General Application (Amendment) Regulations: pressure systems",
+        publisher: "Health and Safety Authority",
+        url: "https://hsa.ie/eng/Publications_and_Forms/Publications/General_Application_Regulations/General_Application_Amendment_Regulations_Pressure_Systems.pdf",
+        checked: "2026-12-27"
+    },
+
+    calOshaPressure: {
+        authors: ["California Division of Occupational Safety and Health"],
+        year: "n.d.",
+        title: "Pressure vessels",
+        publisher: "State of California Department of Industrial Relations",
+        url: "https://www.dir.ca.gov/dosh/pressure.html",
+        checked: "2026-12-27"
+    },
+
+    tssaPressureVessels: {
+        authors: ["Technical Standards and Safety Authority"],
+        year: "n.d.",
+        title: "Boilers and pressure vessels FAQs",
+        publisher: "Technical Standards and Safety Authority",
+        url: "https://www.tssa.org/boilers-and-pressure-vessels-faqs",
+        checked: "2026-12-27"
+    },
+
+    qldPlantRegistration: {
+        authors: ["Business Queensland"],
+        year: "2019",
+        title: "Plant equipment requiring registration in Queensland",
+        publisher: "Queensland Government",
+        url: "https://www.business.qld.gov.au/running-business/whs/plant-registration/required",
+        checked: "2026-12-27"
+    },
+
+    nzPecpr: {
+        authors: ["New Zealand Government"],
+        year: "1999",
+        title: "Health and Safety in Employment (Pressure Equipment, Cranes, and Passenger Ropeways) Regulations 1999",
+        publisher: "New Zealand Legislation",
+        url: "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/1999/128/en/latest/",
+        checked: "2026-12-27"
+    },
+
+    ukWaterFittings: {
+        authors: ["UK Government"],
+        year: "1999",
+        title: "Water Supply (Water Fittings) Regulations 1999, regulation 5",
+        publisher: "legislation.gov.uk",
+        url: "https://www.legislation.gov.uk/uksi/1999/1148/regulation/5",
+        checked: "2026-12-27"
+    },
+
+    cruWaterConnections: {
+        authors: ["Commission for Regulation of Utilities"],
+        year: "n.d.",
+        title: "Water and wastewater connections",
+        publisher: "Commission for Regulation of Utilities",
+        url: "https://cru.ie/consumer-information/connections-and-disconnections/water-and-waste-water-connections",
+        checked: "2026-12-27"
+    },
+
+    nycCrossConnection: {
+        authors: ["New York City Department of Environmental Protection"],
+        year: "n.d.",
+        title: "Cross connection controls",
+        publisher: "City of New York",
+        url: "https://www.nyc.gov/site/dep/about/cross-connection-controls.page",
+        checked: "2026-12-27"
+    },
+
+    torontoBackflow: {
+        authors: ["City of Toronto"],
+        year: "n.d.",
+        title: "Backflow prevention program",
+        publisher: "City of Toronto",
+        url: "https://www.toronto.ca/services-payments/water-environment/water-sewer-related-permits-and-bylaws/water-supply-by-law/backflow-prevention-program/",
+        checked: "2026-12-27"
+    },
+
+    sydneyWaterBackflow: {
+        authors: ["Sydney Water"],
+        year: "n.d.",
+        title: "Backflow prevention",
+        publisher: "Sydney Water",
+        url: "https://sydneywater.com.au/your-business/meeting-your-responsibilities/backflow-prevention.html",
+        checked: "2026-12-27"
+    },
+
+    watercareBackflow: {
+        authors: ["Watercare"],
+        year: "n.d.",
+        title: "Backflow",
+        publisher: "Watercare",
+        url: "https://www.watercare.co.nz/Water-and-wastewater/Backflow",
+        checked: "2026-12-27"
+    },
+
+    ukWaterIndustryAct118: {
+        authors: ["UK Parliament"],
+        year: "1991",
+        title: "Water Industry Act 1991, section 118",
+        publisher: "legislation.gov.uk",
+        url: "https://legislation.gov.uk/ukpga/1991/56/section/118",
+        checked: "2026-12-27"
+    },
+
+    uisceTradeEffluent: {
+        authors: ["Uisce Éireann"],
+        year: "n.d.",
+        title: "About trade effluent",
+        publisher: "Uisce Éireann",
+        url: "https://www.water.ie/business/trade-effluent/about",
+        checked: "2026-12-27"
+    },
+
+    pierceHairPet: {
+        authors: ["Pierce County"],
+        year: "n.d.",
+        title: "Sewer: hair salons and pet grooming",
+        publisher: "Pierce County, Washington",
+        url: "https://www.piercecountywa.gov/DocumentCenter/View/41803/Sewer-Hair-Salons-and-Pet-Grooming",
+        checked: "2026-12-27"
+    },
+
+    sydneyWaterTrade: {
+        authors: ["Sydney Water"],
+        year: "n.d.",
+        title: "Commercial trade wastewater",
+        publisher: "Sydney Water",
+        url: "https://www.sydneywater.com.au/your-business/managing-trade-wastewater/commercial-trade-wastewater.html",
+        checked: "2026-12-27"
+    },
+
+    aucklandTradeWaste: {
+        authors: ["Auckland Council"],
+        year: "n.d.",
+        title: "Trade waste bylaw",
+        publisher: "Auckland Council",
+        url: "https://aucklandcouncil.govt.nz/en/plans-policies-bylaws-reports-projects/bylaws/trade-waste-bylaw.html",
+        checked: "2026-12-27"
+    },
+
+    hseLiftingExaminations: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "Thorough examinations and inspections of lifting equipment",
+        publisher: "Health and Safety Executive",
+        url: "https://hse.gov.uk/work-equipment-machinery/thorough-examinations-lifting-equipment.htm",
+        checked: "2026-12-27"
+    },
+
+    ieGeneralApplicationSch1: {
+        authors: ["Government of Ireland"],
+        year: "2007",
+        title: "Safety, Health and Welfare at Work (General Application) Regulations 2007, Schedule 1",
+        publisher: "Law Reform Commission",
+        url: "https://revisedacts.lawreform.ie/eli/2007/si/299/schedule/1/revised/en/html",
+        checked: "2026-12-27"
+    },
+
+    oshaCranes: {
+        authors: ["Occupational Safety and Health Administration"],
+        year: "n.d.",
+        title: "1910.179: overhead and gantry cranes",
+        publisher: "U.S. Department of Labor",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.179",
+        checked: "2026-12-27"
+    },
+
+    ontarioPreStart: {
+        authors: ["Government of Ontario"],
+        year: "n.d.",
+        title: "Guideline for pre-start health and safety reviews",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/guideline-pre-start-health-and-safety-reviews/pre-start-reviews-psrs",
+        checked: "2026-12-27"
+    },
+
+    hseInspectionWorkEquipment: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "Inspection of work equipment",
+        publisher: "Health and Safety Executive",
+        url: "https://hse.gov.uk/work-equipment-machinery/inspection.htm",
+        checked: "2026-12-27"
+    },
+
+    ieGeneralApplicationReg30: {
+        authors: ["Government of Ireland"],
+        year: "2007",
+        title: "Safety, Health and Welfare at Work (General Application) Regulations 2007, regulation 30",
+        publisher: "Law Reform Commission",
+        url: "https://revisedacts.lawreform.ie/eli/2007/si/299/section/30/revised/en/html",
+        checked: "2026-12-27"
+    },
+
+    oshaLockout: {
+        authors: ["Occupational Safety and Health Administration"],
+        year: "n.d.",
+        title: "1910.147: the control of hazardous energy (lockout/tagout)",
+        publisher: "U.S. Department of Labor",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+        checked: "2026-12-27"
+    },
+
+    swaPlantCode: {
+        authors: ["Safe Work Australia"],
+        year: "2016",
+        title: "Model code of practice: managing the risks of plant in the workplace",
+        publisher: "Safe Work Australia",
+        url: "https://www.safeworkaustralia.gov.au/system/files/documents/1705/mcop-managing-risks-of-plant-in-the-workplace-v3.pdf",
+        checked: "2026-12-27"
+    },
+
+    nzSafeUseMachinery: {
+        authors: ["WorkSafe New Zealand"],
+        year: "n.d.",
+        title: "Safe use of machinery",
+        publisher: "WorkSafe New Zealand",
+        url: "https://www.worksafe.govt.nz/topic-and-industry/machinery/safe-use-of-machinery/",
         checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;

@@ -25,3 +25,14 @@ describe("the generated Interface documents match the code", () => {
         expect(doc("08-help-texts.md")).toBe(await generated("help-texts-doc.mjs"));
     });
 });
+
+describe("the nightly walk keeps one open issue for documents out of step", () => {
+    it("adds a later run's patch to the open issue instead of opening another (issues 760 and 769, 2026-12-27)", () => {
+        const nightly = readFileSync(".github/workflows/nightly.yml", "utf8");
+        const step = nightly.slice(nightly.indexOf("- name: Open an issue with the documents that changed"));
+        const search = step.indexOf('gh issue list --state open --search "Interface documents out of step in:title"');
+        expect(search).toBeGreaterThan(-1);
+        expect(step.indexOf('gh issue comment "$open"')).toBeGreaterThan(search);
+        expect(step.indexOf("gh issue create")).toBeGreaterThan(step.indexOf('gh issue comment "$open"'));
+    });
+});

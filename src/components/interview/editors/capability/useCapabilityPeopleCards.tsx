@@ -40,7 +40,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { channelLinks, linkChannelAdd, capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { channelLinks, linkChannelAdd, capability, capacityRamp, cardDates, financialFoundation, rampPlan, categoryRow, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -571,8 +571,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             return null;
         }
         // Every group of the place, Partners' then Suppliers': the group picked says whether the card is a Partner or a Supplier.
-        // (Logistics & Fulfilment is left out while no Offering has a physical item and no card is in it: partnerGroupHidden.)
-        const options = (["partners", "suppliers"] as const).flatMap(type => BUSINESS_PARTNER_GROUPS[scope][type].filter(entry => !partnerGroupHidden(entry.id) || entry.id === partner.group).map(entry => ({ id: entry.id, label: entry.label, type })));
+        const options = (["partners", "suppliers"] as const).flatMap(type => BUSINESS_PARTNER_GROUPS[scope][type].map(entry => ({ id: entry.id, label: entry.label, type })));
         const current = options.find(entry => entry.type === partner.category && entry.id === partner.group);
         return categoryRow({
             owner,

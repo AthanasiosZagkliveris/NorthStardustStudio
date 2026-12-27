@@ -47,7 +47,6 @@ export function widest(widths: readonly number[]): number {
 
 /** How Offerings and Action divide the rest of the table: Action, the column of sentences, the larger part. */
 export const OFFERINGS_SHARE = 0.45;
-export const ACTION_SHARE = 1 - OFFERINGS_SHARE;
 
 /**
  * What is left of the table's width after the two fitted columns, shared

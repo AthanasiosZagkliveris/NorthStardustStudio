@@ -13,7 +13,7 @@ import NumberedListInput from "../../fields/NumberedListInput.tsx";
 import { jumpTo } from "../../tiles/jumpTo.ts";
 import { rowActions, withChosenAction, withRowLines } from "../../../../framework/engine/channels/ChannelActions.ts";
 import { useChannelColumns } from "../useChannelColumns.ts";
-import { noPhysicalOffering, offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { capabilityCards } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
@@ -149,8 +149,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
     // (Read again whenever the answer or the Foundation changes.)
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [value, foundation, identity, disabled]);
-    /** NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one, the Physical Delivery and Retail & Wholesale channels are hidden where a Segment has none (channelCategoryHidden), as Page 3 hides its physical categories. */
-    const noPhysical = noPhysicalOffering(segments);
     /** The cards folded away, by key. Not stored with the answer:
      *  which cards a reader has closed is how they are looking at
      *  the page, not part of what they have said. */
@@ -482,6 +480,6 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
 
     // (No Fees fold on a subchannel's card: the fee is the fee card's on Infrastructure & Capability, read from the Channel Fee Table; owner, 2026-12-19 11:46 UTC+2.)
 
-    return { identity, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, noPhysical, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, segmentOf, segments, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
+    return { identity, capabilityValue, storedOfferingRelationshipsOf, asTiles, cards, channelActions, channelCategoryFoldKey, channelCategoryFoldKeys, channelTileId, collapsed, columnsDivider, currency, disabled, engagement, folds, interactionOf, offeringRelationshipsOf, onChange, onOpenCapability, onOpenFinancialFoundation, onOpenFoundation, openAction, segmentOf, segments, toggle, typeOf, updateChannel, updateInteraction, updateOfferingRelationships, updateSegment, updateType, value };
 
 }
