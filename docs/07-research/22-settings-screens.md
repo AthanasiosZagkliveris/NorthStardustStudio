@@ -1,4 +1,4 @@
-# 22. Settings
+# 22. Settings screens: other apps & Tiles
 
 Status: **research**, written 2026-12-07. How the most used apps and design systems lay out and run their settings, what the TILES Settings are and do today (gathered from the documents and the code into one place), the two compared, and a proposal of what to fix, change and optimise, in priority order; S1 to S4, S5's reopening and S6 built and S7 done on 2026-12-07; on 2026-12-08 the owner undid S1 to S3 ("Settings have only organisation's data, not generic, and should not exist in the landing page"): no Preferences section, Settings only inside an Organisation, Date presentation and Week starts on back in the Calendar's funnel; S4's one name, S5's reopening and S6 stay, S5's list of sections is dropped ("Why do settings need a rail system?") (Records 1). Asked by the owner on 2026-12-07 (11:26 UTC+2): "Is there any document for the settings? If not follow the same process that you did with the Calendar" (the process of Research 21).
 

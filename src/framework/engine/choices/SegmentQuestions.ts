@@ -731,7 +731,7 @@ function has(answers: SegmentAnswers, id: string, option: string): boolean {
 const SEGMENT_HELD_WHILE_PLANNING: readonly string[] = ["workenv", "workincome", "share", "reply"];
 
 /** Whether a question is held back by the stage alone: it would be asked from Launching, with the same answers. */
-export function segmentHeldBack(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext): boolean {
+function segmentHeldBack(question: SegmentQuestion, answers: SegmentAnswers, context: SegmentContext): boolean {
     return SEGMENT_HELD_WHILE_PLANNING.includes(question.id) && onlyPlanning(context.stage) && segmentQuestionAsked(question, answers, { ...context, stage: "launch" });
 }
 
@@ -1098,7 +1098,7 @@ export function segmentSettleSaved(saved: SegmentAnswers, context: SegmentContex
 }
 
 /** The ticks the answers start (segmentAnswerStarts): unticked to none, the empty answer is saved and kept, so the start does not come back (a start unticked is the founder's answer: owner, 2026-11-18). */
-export const SEGMENT_TICK_STARTS: readonly string[] = ["authorise"];
+const SEGMENT_TICK_STARTS: readonly string[] = ["authorise"];
 
 export function segmentChoose(question: SegmentQuestion, answers: SegmentAnswers, next: string[]): SegmentAnswers {
 

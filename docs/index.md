@@ -24,19 +24,19 @@ Status: **index**, written 2026-12-27, written by `npm run docs:index` (the subj
 - **Buyer category and life stage**: [Questions 4 section 5](05-questions/04-specs-and-limitations.md); [Research 5](07-research/05-positioning-categories.md)
 ## C
 
-- **Calendar (how it works, compared with common calendars, the proposal)**: [Research 21](07-research/21-calendars.md); [Guide 1 section 4.7](02-guide/01-user-guide.md)
-- **Capabilities after the Foundation (Value Delivery, Information, Organisation, Communication, Performance)**: [Guide 3 section 12](02-guide/03-future-features.md)
+- **Calendar (how it works, compared with common calendars, the proposal)**: [Research 21](07-research/21-calendar-apps.md); [Guide 1 section 4.7](02-guide/01-user-guide.md)
+- **Capabilities after the Foundation (Value Delivery, Information, Organisation, Communication, Performance)**: [Guide 2 section 12](02-guide/02-future-features.md)
 - **Card kinds**: [card-kinds](11-ai/08-card-kinds.md)
-- **Card links (proposal)**: [archive](14-archive/proposals/card-links.md)
+- **Card links (proposal)**: [archive](14-archive/archive.md)
 - **Card structure**: [Foundation 2](04-foundation/02-card-structure.md); [layout-rules section 8](08-design/02-layout-rules.md)
 - **Caregiving**: [Research 5 section 4](07-research/05-positioning-categories.md)
 - **Catalogue record**: [Records 3](09-records/03-catalogue-record.md)
-- **Change history (log)**: [Records 1](09-records/01-log.md); [archive (before 2026-11-01)](14-archive/log/log-archive-2026-07-to-10.md); [archive (2026-11-01 to 07)](14-archive/log/log-archive-2026-11-01-to-07.md); [archive (2026-11-08 to 10)](14-archive/log/log-archive-2026-11-08-to-10.md); [archive (2026-11-11 to 17)](14-archive/log/log-archive-2026-11-11-to-17.md); [archive (2026-11-18 to 21)](14-archive/log/log-archive-2026-11-18-to-21.md); [archive (2026-11-22 to 28)](14-archive/log/log-archive-2026-11-22-to-28.md); [archive (2026-11-29 to 12-05)](14-archive/log/log-archive-2026-11-29-to-12-05.md)
+- **Change history (log)**: [Records 1](09-records/01-log.md); [the archive, section 2 (older rows)](14-archive/archive.md)
 - **Channel fees and Sales Forecast additions**: [Questions 18](05-questions/18-channel-fees-and-sales-forecast.md); [Settings](03-specifications/07-settings/README.md)
 - **Colour map of the pages**: [Foundation 1 Part I](04-foundation/01-current-design.md)
 - **Colours (the guide: every colour by part, its token, values and contrast)**: [Design 5](08-design/05-colours.md); [Design 2 sections 2 and 8](08-design/02-layout-rules.md)
 - **Competitor card**: [Questions 14 (as built)](05-questions/14-competitor-questions.md); [Questions 2 section 6.6](05-questions/02-questionnaire-specification.md)
-- **Competitors (who they are, prices, features, terms, promotion, size, TILES compared)**: [Research 23](07-research/23-competitors.md); [Research 16 (what TILES lacks)](07-research/16-business-planning-apps-compared.md); [Guide 3](02-guide/03-future-features.md)
+- **Competitors (who they are, prices, features, terms, promotion, size, TILES compared)**: [Research 23](07-research/23-tiles-competitors.md); [Research 16 (what TILES lacks)](07-research/16-what-tiles-lacks-against-planning-apps.md); [Guide 2](02-guide/02-future-features.md)
 - **Components, defaults**: [Design 7, Defaults](08-design/07-assets-library.md)
 - **Components, list**: [Design 8](08-design/08-components-list.md)
 - **Components, shared**: [Design 4](08-design/04-shared-components.md)
@@ -62,9 +62,9 @@ Status: **index**, written 2026-12-27, written by `npm run docs:index` (the subj
 - **Folders of the repository**: [ai/folder-plan](11-ai/05-folder-plan.md)
 - **Free texts**: [Interface 2](06-interface/02-free-text-categories.md); [Interface 1 (text holders)](06-interface/01-text-holders.md)
 - **Frequency options**: [Interface 3](06-interface/03-frequency-options.md)
-- **Funding, how it is received (schedules, Periodic as instalments)**: [Research 24](07-research/24-receiving-funding.md); [specifications, Business System](03-specifications/03-business-system/06-costs-funding-and-position.md)
+- **Funding, how it is received (schedules, Periodic as instalments)**: [Research 24](07-research/24-start-up-funding.md); [specifications, Business System](03-specifications/03-business-system/06-costs-funding-and-position.md)
 - **Future features**: [Questions 4](05-questions/04-specs-and-limitations.md)
-- **Future features (after Version 1)**: [Guide 3](02-guide/03-future-features.md)
+- **Future features (after Version 1)**: [Guide 2](02-guide/02-future-features.md)
 ## G
 
 - **Glossary**: [app/glossary](01-app/03-glossary.md)
@@ -81,7 +81,7 @@ Status: **index**, written 2026-12-27, written by `npm run docs:index` (the subj
 - **Layout rules and the layout check**: [layout-rules](08-design/02-layout-rules.md)
 - **Legal forms**: [Questions 4 section 3](05-questions/04-specs-and-limitations.md)
 - **Legal starts (registrations, taxes, legal expenses)**: [Questions 10](05-questions/10-legal-starts.md)
-- **Library log**: [Design 11](08-design/11-library-log.md); [archive](14-archive/log/library-log-archive.md); [Design 12 (app structure)](08-design/12-app-structure-log.md)
+- **Library log**: [Design 11](08-design/11-library-log.md); [archive](14-archive/archive.md); [Design 12 (app structure)](08-design/12-app-structure-log.md)
 - **Lists and classifications**: [Research 3](07-research/03-lists-and-classifications.md)
 ## M
 
@@ -108,12 +108,12 @@ Status: **index**, written 2026-12-27, written by `npm run docs:index` (the subj
 - **Reactions (hover, press, focus)**: [Interface 4](06-interface/04-reactions.md)
 - **References and sources**: [Research 1](07-research/01-references.md); [Research 6 (positioning)](07-research/06-positioning-sources.md)
 - **Relationships (buyer and user)**: [Research 5 section 6](07-research/05-positioning-categories.md); [Questions 4 section 5](05-questions/04-specs-and-limitations.md)
-- **Research**: [Research 2](07-research/02-research.md); [Research 4](07-research/04-age-limits-by-activity.md); [Research 6](07-research/06-positioning-sources.md); [the research chapter](07-research/README.md)
+- **Research**: [Research 2](07-research/02-costs-resources-and-activities.md); [Research 4](07-research/04-age-limits-by-activity.md); [Research 6](07-research/06-positioning-sources.md); [the research chapter](07-research/README.md)
 - **Rule 14 (lists come from documents)**: [Questions 2 section 3](05-questions/02-questionnaire-specification.md)
 ## S
 
 - **Segment card**: [Questions 12 (as built)](05-questions/12-segment-questions.md); [Questions 2 section 6.3](05-questions/02-questionnaire-specification.md)
-- **Settings (Preferences, the Organisation's settings, Appearance, Focus)**: [specifications, Settings](03-specifications/07-settings/README.md); [Research 22 (compared with common apps, the proposal)](07-research/22-settings.md)
+- **Settings (Preferences, the Organisation's settings, Appearance, Focus)**: [specifications, Settings](03-specifications/07-settings/README.md); [Research 22 (compared with common apps, the proposal)](07-research/22-settings-screens.md)
 - **Shared components**: [Design 4](08-design/04-shared-components.md)
 - **Speed of the app (targets, tools, what was done)**: [Research 12](07-research/12-app-speed.md); [AI 3, How fast it answers](11-ai/03-toolchain-and-verification-playbook.md)
 - **Standard of the documents**: [standard](standard.md)

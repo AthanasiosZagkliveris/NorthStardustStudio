@@ -1,4 +1,4 @@
-# 21. Calendars
+# 21. Calendar apps: how they look & work
 
 Status: **research**, written 2026-12-07; C1 to C9 built the same day (the owner chose steps 1 and 2: User Guide 4.7, Design 2 s10 and s15), C10 and C11 not yet. How the most used online calendars look and work, what the TILES Calendar is and does today (gathered from the documents and the code into one place), the two compared, and a proposal of what to fix, change and optimise, in priority order. Asked by the owner on 2026-12-07 (07:27 UTC+2): "Do online research, and describe how the most popular and common online calendars look like. Check if there is already a file in the docs folder, for the app's calendar. Get all the information, combine the information from the research and create a new document. Compare that document with the current calendar design and function. Check what could be improved, change, optimised. Report back with a proposal."
 

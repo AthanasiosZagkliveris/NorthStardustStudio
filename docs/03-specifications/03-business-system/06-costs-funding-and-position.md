@@ -1,4 +1,4 @@
-# Business System — Page 3, Financials: Costs, Funding & Position
+# Business System: Costs, Funding & Position (Financials)
 
 **Where it stands (Questions 20, section 11):** Section 5 of the saved answer, drawn on Page 3, Financials, after Section 4, so each section reads only the sections before it: its Funding Need reads revenue from Section 4, Revenue & Pricing; the dates of the move are in the log. Its answer moved once to Section 5 (`storageMigrations.swapFinancialPages`), every key inside it as it was. In the requirement below, "Page 4 — Financial Foundation" is this section, Section 5, and "Page 5" is Section 4, Revenue & Pricing (all the old page numbers: `README.md`).
 
@@ -851,4 +851,4 @@ A Per project card with a Start date or a ticked payment plan is a dated payment
 
 ### 30.7 Not built
 
-The Repair Record (the use of the contingency fund against actuals), and the plan against actual; VAT as a pass-through and import VAT included, and the rates in Settings (Records 2, section 5.2 (K1), and Guide 3, section 10 (K2)).
+The Repair Record (the use of the contingency fund against actuals), and the plan against actual; VAT as a pass-through and import VAT included, and the rates in Settings (Records 2, section 5.2 (K1), and Guide 2, section 10 (K2)).

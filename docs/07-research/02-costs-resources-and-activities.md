@@ -1,4 +1,4 @@
-# 2. Research
+# 2. Costs, resources & activities: early research
 
 Status: **research**, written 2026-10-14. This document keeps the research behind the design decisions: the question, the recommendation, the reason and the source. Parts R1 to R9 are the research notes written 2026-10-04 to 2026-10-08; Part R10 is the analysis of 2026-10-14. The notes say "Recommend" where they propose; the decided design is in Foundation 1. Where a note and Foundation 1 differ, Foundation 1 prevails. The proposal tables of the notes (the categories, groups, places and behaviours, in their names of the time) are not kept here where Foundation 1, part D, section 3 now holds the decided version; each place says so. The "Decisions for you" and "Questions for you" lists are the questions put to the owner at the time; the answers are the design built, in Foundation 1.
 

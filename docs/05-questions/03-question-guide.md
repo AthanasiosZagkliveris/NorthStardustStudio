@@ -301,12 +301,12 @@ The decision list is in one place: Questions 2, section 13. The twelve decisions
 
 ## 10. Where each question stands, and what should change (as built, 2026-10-26)
 
-Moved on 2026-11-21 to [the archive](../14-archive/reports/question-guide-review-2026-10-26.md): a review of 2026-10-26, not guidance.
+Moved on 2026-11-21 to [the archive](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md): a review of 2026-10-26, not guidance.
 
 ## 11. Conflicts found and decided (Identity and the Segment)
 
-Moved on 2026-11-21 to [the archive](../14-archive/reports/question-guide-review-2026-10-26.md): a review of 2026-10-26, not guidance.
+Moved on 2026-11-21 to [the archive](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md): a review of 2026-10-26, not guidance.
 
 ## 12. Optimisation: what was merged or deleted
 
-Moved on 2026-11-21 to [the archive](../14-archive/reports/question-guide-review-2026-10-26.md): a review of 2026-10-26, not guidance.
+Moved on 2026-11-21 to [the archive](https://github.com/AthanasiosZagkliveris/NorthStardustStudio/blob/edf2b72b679349d84e3330bca4e4810c62e75857/docs/14-archive/archive.md): a review of 2026-10-26, not guidance.

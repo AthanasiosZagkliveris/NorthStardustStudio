@@ -1,4 +1,4 @@
-# 4. Specs and limitations: the first published version, and what is left for later (owner, 2026-10-29)
+# 4. Specs & limitations: the first version and what waits
 
 Status: **specification**, written 2026-10-29, as given by the owner. What the first published version of the app contains and what it does not. The owner's items are written as given; the assistant's checks against the app, Questions 2 and Research 5 are marked **Check** and are for the owner to confirm. The Organisation tile, Early Positioning and the Segment card follow it (section 8); the Profile card is built in part (Questions 13). What the first version leaves out is in sections 10 to 15 (the future features: **all other existing information is a future feature**; nothing there is scheduled; items already built stay in the code, hidden or unused, and are not deleted; they were Questions 4 until 2026-11-02, a living list).
 
@@ -135,7 +135,7 @@ The tiles that follow this document are described as built in their own document
 1. Settled: the owner's list, sent unfinished more than once, is complete as far as it goes; the country picker is built (section 3) and Purpose / Differentiation / Outcome are three questions (2026-10-30, section 5, check 6). Anything new is added here.
 2. Still open: whether the six countries' legal-form lists are complete (section 3, second check) and the four coarse life stages (section 5, check 3).
 
-**Closed on 2026-10-30 (the owner: close the open points of the Positioning tile):** the Outcome lists (buyer and end user) and the relationships offered for each category are approved as written; a purpose a table does not list is read from the next table; the master matrix stays a reference; no "Recommended" tag is added (Research 5, decision 38). Still future: the routing of the outcome for the end user into the second Profile (Guide 3, section 8.2, item 13).
+**Closed on 2026-10-30 (the owner: close the open points of the Positioning tile):** the Outcome lists (buyer and end user) and the relationships offered for each category are approved as written; a purpose a table does not list is read from the next table; the master matrix stays a reference; no "Recommended" tag is added (Research 5, decision 38). Still future: the routing of the outcome for the end user into the second Profile (Guide 2, section 8.2, item 13).
 
 **Left out on 2026-10-30 as heavy, public or late-stage institutional (the owner):** the **public company** legal forms (Public Limited Company, PLC, Public Company, Corp, AG) in every country list and in the generic forms; the **Nonprofit Corporation** (United States) and **Cooperative** (Canada) forms. They are listed in Questions 4, section 14. A legal form already saved stays as the App User's text. **The audience scale is not touched:** Audience Specialisation & Scale is the App User's audience (the customers of the business described, from Solopreneurs & Freelancers to Enterprise or Public Sector), a different thing from the app's own audience; the owner corrected the first reading on 2026-10-30.
 
@@ -145,12 +145,12 @@ The tiles that follow this document are described as built in their own document
 
 ## 10. Product scope
 
-Moved to Guide 3 (`../02-guide/03-future-features.md`), section 8.1, on 2026-11-27, with its item numbers: everything after Version 1 is in one document.
+Moved to Guide 2 (`../02-guide/02-future-features.md`), section 8.1, on 2026-11-27, with its item numbers: everything after Version 1 is in one document.
 
 
 ## 11. Buyer and end user (positioning)
 
-Moved to Guide 3 (`../02-guide/03-future-features.md`), section 8.2, on 2026-11-27, with its item numbers: everything after Version 1 is in one document.
+Moved to Guide 2 (`../02-guide/02-future-features.md`), section 8.2, on 2026-11-27, with its item numbers: everything after Version 1 is in one document.
 
 Age limits by activity and by buyer, once listed here, are in the first version: they are checked on the Offering (O12) and the Review (Questions 16, O12; section 6) (not built yet).
 
@@ -165,7 +165,7 @@ Age limits by activity and by buyer, once listed here, are in the first version:
 
 ## 13. Rule for this list
 
-An item of the later list (Guide 3, section 8) moves into sections 1 to 9 only when the owner says so; sections 1 to 9 then govern and the row leaves Guide 3. The work the first version still needs is in the to-do list (Records 2).
+An item of the later list (Guide 2, section 8) moves into sections 1 to 9 only when the owner says so; sections 1 to 9 then govern and the row leaves Guide 2. The work the first version still needs is in the to-do list (Records 2).
 
 ## 14. Heavy, public and institutional options (moved from Research 5 and the app, 2026-10-30)
 
@@ -216,7 +216,7 @@ The first collection's four public rows (Research 5, section 8) are rows 13, 14,
 
 ## 15. Thoughts (evaluated, not decided, not scheduled; owner's review of the Segment, 2026-11-01)
 
-Moved to Guide 3 (`../02-guide/03-future-features.md`), section 8.3, on 2026-11-27, with its item numbers: everything after Version 1 is in one document.
+Moved to Guide 2 (`../02-guide/02-future-features.md`), section 8.3, on 2026-11-27, with its item numbers: everything after Version 1 is in one document.
 
 ## 16. What comes with an Offering: not asked (owner, 2026-12-17)
 
@@ -250,7 +250,7 @@ Moved to Guide 3 (`../02-guide/03-future-features.md`), section 8.3, on 2026-11-
 
 In real life the warranty money sits with makers: in 2024 US manufacturers' warranty accruals were 67% vehicles, 18% electronics and 15% building trades (appliances, HVAC, new homes, building materials), USD 31.0bn in all (Warranty Week, 3 April 2025, https://www.warrantyweek.com/archive/ww20250403.html). Makers are a small share of start-ups (manufacturing is about 1 UK business in 20), so the app's core audience is mostly in the lower rows.
 
-**Later:** Guide 3, section 10, "What comes with an Offering".
+**Later:** Guide 2, section 10, "What comes with an Offering".
 
 
 ## 18. Returns and refunds: not counted (owner, 2026-12-19)
@@ -267,7 +267,7 @@ In real life the warranty money sits with makers: in 2024 US manufacturers' warr
 
 **The kinds of business it touches.** Online shops sending clothing and footwear most (online returns are about one sale in five), then other goods sent by post. Services and digital products have a cancellation window, not returns; anything bought in person is hardly affected. Most of the app's core audience (services, makers selling in person, digital) meets it little.
 
-**Later:** Guide 3, section 10, "Returns and refunds" (P3: Returned (%) on the Revenue Stream for goods sent, the refund a month after the sale, a refund liability and the stock put back).
+**Later:** Guide 2, section 10, "Returns and refunds" (P3: Returned (%) on the Revenue Stream for goods sent, the refund a month after the sale, a refund liability and the stock put back).
 
 ## 17. Kinds of business the Offering card does not cover (owner, 2026-12-18)
 
@@ -275,11 +275,11 @@ In real life the warranty money sits with makers: in 2024 US manufacturers' warr
 
 **The Offering card's Types** are Physical product, Digital product and Service; a Service ticks Classes & events when it is a class, workshop, event or course (Questions 16). A product and a service sold together are two Offerings. The kinds below fit none of them well, and the app does not ask what they would need.
 
-| Kind of business | Why it is left out | Guide 3 |
+| Kind of business | Why it is left out | Guide 2 |
 |---|---|---|
 | Food and drink (cafés, caterers, food makers, drinks) | Food expires: stock thrown away, returns from shops, date checks and food waste collection need tracking the app has not; registration and allergen rules differ by country. A saved "Food or drink" (O24) is dropped and the Review says so. | 8.4, 1 |
-| Platforms and marketplaces with two sides | One Segment per side and fees from one side paying for the other (built and hidden: Guide 3, 8.1, item 5) | 8.1, 5 |
-| Selling to government by tender | Tender rules, payment terms set by the buyer (Guide 3, 8.1, items 6 and 7) | 8.1, 6-7 |
+| Platforms and marketplaces with two sides | One Segment per side and fees from one side paying for the other (built and hidden: Guide 2, 8.1, item 5) | 8.1, 5 |
+| Selling to government by tender | Tender rules, payment terms set by the buyer (Guide 2, 8.1, items 6 and 7) | 8.1, 6-7 |
 | Charities, co-operatives and work paid by donations or grants | The payer is not the customer; legal forms left out (Questions 4, section 14) | 8.4, 2 |
 | Rentals, hire and stays | A unit is lent for a time and comes back: no stock sold, occupancy in place of sales | 8.4, 3 |
 | Seasonal farming and growing | Money and work far apart in time; every month counts the same since seasons left (2026-12-17) | 8.4, 5 |
