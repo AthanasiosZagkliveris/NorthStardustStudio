@@ -6,7 +6,8 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { figureNote, hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum, staffPayPeriods } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum, payBandOf, payInPeriod, payNotes, staffPayPeriods, startingRateEnds } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { figuresInForce } from "../../../../framework/engine/legal/FiguresInForce.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
 import { FLOOR_GROUPS, MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, bookedHours, countWords, emptyMachine, floorFit, unitHasHours } from "../../../../framework/engine/capability/production.ts";
@@ -32,7 +33,9 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import CardLinkLine from "../../cards/CardLinkLine.tsx";
-import { Scope, WARRANTY_GROUPS, paidLeaveInfo } from "../BusinessCapabilityModel.ts";
+import { Scope, WARRANTY_GROUPS, hoursText, paidLeaveInfo } from "../BusinessCapabilityModel.ts";
+import { PreferencesService } from "../../../../services/PreferencesService.ts";
+import { isoToDisplay } from "../../fields/DateCellInput.tsx";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import MilestoneRows from "../../cards/MilestoneRows.tsx";
@@ -89,12 +92,26 @@ export function useCapabilityCardFields(earlier: Earlier) {
         const payDay = where?.payFrom && /^\d{4}-\d{2}-\d{2}$/.test(where.payFrom) ? where.payFrom : todayIsoDate();
         const wageRange = staff ? minimumWageRange(organisation.country, payDay, subdivisionOption(organisation.country, organisation.subdivision)?.code) : null;
         const payCheck = (next: BusinessCostValue) => payAgainstMinimum(hourlyPayOf(next, where?.hoursAMonth ?? ""), wageRange);
-        const payWarning: { infoTone: "warning"; info: InfoPoint[] } | null = wageRange && payCheck(cost) === "under-adult" ? {
-            infoTone: "warning",
+        // (THE PAY "i" BY COUNTRY, Questions 19 s4.27: the country's minimum wage by band, what its law adds, each with its source; under the adult rate it opens
+        // with the warning and its "!".)
+        const region = subdivisionOption(organisation.country, organisation.subdivision)?.code;
+        const younger: Readonly<Record<string, string>> = { GB: ", or an apprentice", NZ: ", or on the starting-out or training rate", US: ", or on the youth wage in their first 90 days" };
+        const payWarningText = (): string => {
+            // (The age read from the pay, Questions 19 s4.27: the band its rate meets, so no age is asked.)
+            const hourly = hourlyPayOf(cost, where?.hoursAMonth ?? "") ?? 0;
+            const band = payBandOf(organisation.country, payDay, hourly, region);
+            return moneyFormatter(organisationCurrency)(hourly) + " an hour is under the adult minimum wage, " + moneyFormatter(organisationCurrency)(wageRange!.adult) + " an hour. "
+                + (band ? "It meets the rate for " + band + ", so it is legal only for someone of that age or younger" + (younger[organisation.country] ?? "") + "."
+                    : "It is legal only for someone younger" + (younger[organisation.country] ?? "") + ": check this person's age.");
+        };
+        const payInfo: { infoTone?: "warning"; info: InfoPoint[] } | null = wageRange ? {
+            ...(payCheck(cost) === "under-adult" ? { infoTone: "warning" as const } : {}),
             info: [
-                moneyFormatter(organisationCurrency)(hourlyPayOf(cost, where?.hoursAMonth ?? "") ?? 0) + " an hour is under the adult minimum wage, " + moneyFormatter(organisationCurrency)(wageRange.adult) + " an hour. It is legal only for someone younger or an apprentice on a lower band: check this person's age and band.",
-                figureNote<Record<string, number>>("minimum-wage", organisation.country, payDay, bands => moneyFormatter(organisationCurrency)(Math.max(...Object.values(bands)))),
-                ...(legalFigure("minimum-wage", organisation.country) ? [{ title: "Source", source: legalFigure("minimum-wage", organisation.country)!.source }] : [])
+                ...(payCheck(cost) === "under-adult" ? [payWarningText()] : []),
+                ...figuresInForce(organisation.country, organisation.subdivision, payDay)
+                    .filter(row => (row.key === organisation.country || row.key === organisation.country + "-" + region) && legalFigure("minimum-wage", row.key) && /minimum wage/i.test(row.text))
+                    .flatMap(row => [row.text, { title: "Source", source: legalFigure("minimum-wage", row.key)!.source }]),
+                ...payNotes(organisation.country, payDay).map(note => note.source ? { title: "Source", source: note.source } : note.text!)
             ].filter(point => point !== "")
         } : null;
         /** The pay raised to the lowest legal rate, where it was typed under it: a Per hour price to the rate, a Monthly one to the rate for the hours. */
@@ -165,7 +182,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                     {quantityField?.field}
 
-                    <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", ...(payWarning ?? {}), control: <>
+                    <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", ...(payInfo ?? {}), control: <>
                         {/* A number and nothing else: the currency is in the label, and "per month" is Frequency. */}
                         <NumberCell
                             limits={NUMBER_LIMITS.money}
@@ -236,6 +253,26 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 )}
 
                 {wide?.after && <div className="business-capability-cost-after">{wide.after}</div>}
+
+                {/* (THE LEAST PAY IN THE PERIOD TYPED, Questions 19 s4.27: the lowest rate the law allows anyone and the adult rate, a line under the Pay.) */}
+                {wageRange && cost.frequency !== "" && (() => {
+                    const shown = (hourly: number) => payInPeriod(hourly, cost.frequency, where?.hoursAMonth ?? "");
+                    const lowest = shown(wageRange.lowest);
+                    const adult = shown(wageRange.adult);
+                    const money = moneyFormatter(organisationCurrency);
+                    // (A starting rate ends on its day from the Start date: New Zealand's starting-out after 6 months, the US youth wage after 90 days.)
+                    const startingRate = () => {
+                        const ends = startingRateEnds(organisation.country, where?.payFrom ?? "");
+                        const rate = ends ? legalFigure("minimum-wage", organisation.country)?.values.map(entry => (entry.value as Record<string, number>)[ends.band]).find(value => value === wageRange.lowest) : undefined;
+                        return ends && rate !== undefined ? " (" + ends.band + " rate, until " + isoToDisplay(ends.day, PreferencesService.getDateFormat()) + ")" : "";
+                    };
+                    return (
+                        <p className="business-capability-total">
+                            {(lowest.amount === adult.amount ? "Least: " + money(adult.amount) + " " + adult.per : "Least: " + money(lowest.amount) + " " + lowest.per + startingRate() + ", adult " + money(adult.amount))
+                                + (adult.per !== "an hour" ? ", for " + hoursText(Number.parseFloat((where?.hoursAMonth ?? "").replace(/,/g, ""))) + " a month." : ".")}
+                        </p>
+                    );
+                })()}
 
             </div>
             </div>
@@ -1077,8 +1114,11 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         info: [
                             "The hours a month they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.",
                             ...paidLeaveInfo(asLegalEntityValue(legalEntity).organisation.country),
-                            "Add an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.",
-                            "Based on: the apprenticeship off-the-job training guidance {ukApprenticeOffTheJob}."
+                            // (England's apprenticeship rule, so only in Great Britain's "i": Questions 19 s4.27, every "i" by country.)
+                            ...(asLegalEntityValue(legalEntity).organisation.country === "GB" ? [
+                                "Add an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.",
+                                "Based on: the apprenticeship off-the-job training guidance {ukApprenticeOffTheJob}."
+                            ] : [])
                         ],
                         control: (
                             <HoursCell

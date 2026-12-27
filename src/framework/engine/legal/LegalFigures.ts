@@ -308,6 +308,9 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     // (an Australian award may): no row, so no Staff card there pays more for its Working Hours.
     { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt; some states also count a day's hours.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 40, times: 1.5 } }], source: SOURCES.usOvertime, checked: "2026-12-16", review: { months: 12 } },
+    // THE SALARY LEVEL FOR THE OVERTIME EXEMPTION (US, Questions 19 s4.27): a salaried manager or professional paid under it is owed overtime; in the Pay "i".
+    { id: "salary-level", country: "US", label: "Salary level for the overtime exemption", unit: "per week",
+        values: [{ from: "2026-12-27", startKnown: false, value: 684 }], source: SOURCES.usSalaryLevel, checked: "2026-12-27", review: { months: 12 } },
     { id: "overtime-week", country: "CA", label: "Overtime pay (Ontario)", unit: "hours a week", note: "Other provinces set their own week.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 44, times: 1.5 } }], source: SOURCES.onOvertime, checked: "2026-12-16", review: { months: 12 } },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
@@ -336,7 +339,8 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         country: "US",
         label: "Federal minimum wage",
         unit: "per hour",
-        values: [{ from: "2009-07-24", value: { "0": 7.25 } }],
+        // (The youth rate: under 20, for the first 90 calendar days of the job, where no state or local law sets more (Fact Sheet #32; Questions 19 s4.27).)
+        values: [{ from: "2009-07-24", value: { "0": 7.25, youth: 4.25 } }],
         source: SOURCES.usStateMinimumWage,
         checked: "2026-12-14",
         review: { yearlyOn: "01-02" }
@@ -553,14 +557,90 @@ export function minimumWageRange(country: string, date: Date | string, region?: 
     const national = bandsIn(country);
     const regional = region ? bandsIn(country + "-" + region) : undefined;
     const ages = [...new Set([...Object.keys(national ?? {}), ...Object.keys(regional ?? {})].filter(key => /^\d+$/.test(key)).map(Number))];
+    const adult = minimumWageOn(country, date, 200, { region });
+    // (The US youth rate holds only where the state's own rate is no higher than the federal one: Fact Sheet #32.)
+    const youthAllowed = adult !== null && national?.["0"] !== undefined && adult <= national["0"];
     const rates = [
         ...ages.map(age => minimumWageOn(country, date, age, { region })),
         minimumWageOn(country, date, 16, { region, apprentice: { firstYear: true } }),
         // (A rate the card names, as New Zealand's starting-out and training rate, is in the national bands under its own key.)
-        ...Object.entries(national ?? {}).filter(([key]) => !/^\d+$/.test(key) && key !== "apprentice").map(([, rate]) => rate)
+        ...Object.entries(national ?? {}).filter(([key]) => !/^\d+$/.test(key) && key !== "apprentice" && (key !== "youth" || youthAllowed)).map(([, rate]) => rate)
     ].filter((rate): rate is number => rate !== null);
-    const adult = minimumWageOn(country, date, 200, { region });
     return adult === null || rates.length === 0 ? null : { lowest: Math.min(...rates, adult), adult };
+}
+
+/**
+ * THE AGE READ FROM THE PAY (Questions 19 s4.27; owner, 2026-12-14, Questions 20 s19: "No need any age band"): the oldest age band whose minimum the pay an hour
+ * meets, named as the law names it ("18 to 20", "21 and over"), so no age is asked. null where the pay meets the adult rate (nothing to say), is under every
+ * rate, or the country holds one rate.
+ */
+export function payBandOf(country: string, date: Date | string, hourly: number | null, region?: string): string | null {
+    const bands = figureExpectedOn<WageBands>("minimum-wage", country, date)?.value;
+    const adult = minimumWageOn(country, date, 200, { region });
+    if (!bands || hourly === null || adult === null || Math.round(hourly * 100) >= Math.round(adult * 100)) {
+        return null;
+    }
+    const ages = Object.keys(bands).filter(key => /^\d+$/.test(key)).map(Number).sort((a, b) => a - b);
+    const met = ages.filter(age => (minimumWageOn(country, date, age, { region }) ?? Infinity) * 100 <= Math.round(hourly * 100) + 0.5);
+    if (met.length === 0 || ages.length < 2) {
+        return null;
+    }
+    const from = met[met.length - 1];
+    const next = ages[ages.indexOf(from) + 1];
+    return next === undefined ? from + " and over" : from === 0 ? "under " + next : next - 1 === from ? String(from) : from + " to " + (next - 1);
+}
+
+/**
+ * THE LEAST PAY IN THE PERIOD TYPED (Questions 19 s4.27): an hour's rate as a week's, a month's or a year's for the card's Working Hours a month; the rate an
+ * hour where the pay is Per hour, or the hours are not known.
+ */
+export function payInPeriod(hourly: number, frequency: string, hoursAMonth = ""): { amount: number; per: "an hour" | "a week" | "a month" | "a year" } {
+    const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
+    const months = frequency === "weekly" ? 12 / 52 : frequency === "monthly" ? 1 : frequency === "annually" ? 12 : 0;
+    if (!(months > 0) || !(hours > 0)) {
+        return { amount: hourly, per: "an hour" };
+    }
+    return { amount: Math.ceil(hourly * hours * months * 100) / 100, per: frequency === "weekly" ? "a week" : frequency === "monthly" ? "a month" : "a year" };
+}
+
+/**
+ * THE DAY A STARTING RATE ENDS (Questions 19 s4.27), counted from the card's Start date: New Zealand's starting-out rate after 6 months of the job
+ * (Employment New Zealand), the US youth wage after 90 calendar days (Fact Sheet #32). null where the country has none or the Start date is not typed.
+ */
+export function startingRateEnds(country: string, start: string): { day: string; band: "starting-out" | "youth" } | null {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+        return null;
+    }
+    const [year, month, day] = start.split("-").map(Number);
+    if (country === "NZ") {
+        const last = new Date(year, month - 1 + 6 + 1, 0).getDate();
+        return { day: dayOf(new Date(year, month - 1 + 6, Math.min(day, last))), band: "starting-out" };
+    }
+    if (country === "US") {
+        return { day: dayOf(new Date(year, month - 1, day + 90)), band: "youth" };
+    }
+    return null;
+}
+
+/**
+ * THE PAY "i" OF A STAFF CARD, BY COUNTRY (Questions 19 s4.27; owner, 2026-12-27 07:49 UTC+2: "even the helpful information should be tailored to each country"):
+ * what the country's own law adds to its minimum wage, with its source. Empty where it adds nothing.
+ */
+export function payNotes(country: string, date: Date | string): ({ text: string; source?: undefined } | { text?: undefined; source: Source })[] {
+    switch (country) {
+        case "GB": return [{ text: "An apprentice under 19, or in the first year of the apprenticeship, can be paid the apprentice rate." }];
+        case "NZ": return [{ text: "The starting-out rate holds for a 16 or 17 year old in their first 6 months with you, and the training rate for an employee on recognised training." }];
+        case "US": {
+            const level = figureOn<number>("salary-level", "US", date)?.value ?? (legalFigure("salary-level", "US")?.values[0].value as number | undefined);
+            return [
+                { text: "The youth wage, $4.25 an hour, holds for an employee under 20 in their first 90 calendar days, where the state sets no more." },
+                { source: SOURCES.usYouthMinimumWage },
+                ...(level ? [{ text: "A salaried manager or professional is owed overtime unless paid at least $" + level + " a week." }, { source: SOURCES.usSalaryLevel }] : [])
+            ];
+        }
+        case "AU": return [{ text: "Most jobs are covered by a modern award, whose rates by age and level can be higher: type the award's rate." }];
+        default: return [];
+    }
 }
 
 /** A Staff card's pay an hour: its price where it is paid Per hour, a Monthly price over the hours a month they give; null where neither is known. */

@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,051 tests in 297 files.**
+**3,067 tests in 299 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,156 | 120 |
-| [Business rules](#business-rules-every-test) | 1,395 | 121 |
+| [Screens](#screens-every-test) | 1,161 | 121 |
+| [Business rules](#business-rules-every-test) | 1,406 | 122 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-120 files, 1,156 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+121 files, 1,161 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -684,7 +684,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (23 files, 276 tests)
+### src/components/interview/editors/capability/ (24 files, 281 tests)
 
 #### activities.test.tsx (12)
 
@@ -940,6 +940,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - moves a saved Constraints text once into Other, one row a sentence
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
+
+#### deliveryTeamOffering.test.tsx (5)
+
+- **a new Delivery Team card** (2)
+  - starts with the first Offering ticked and keeps its last tick
+  - is taken away when left with nothing else written
+- **a Staff card's pay periods (Questions 19 s4.27)** (3)
+  - offers the periods its country pays by
+  - shows the least pay in the period typed
+  - tells each country's pay law in the Price "i"
 
 #### Extras.test.tsx (13)
 
@@ -2062,9 +2072,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-121 files, 1,395 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+122 files, 1,406 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (48 files, 543 tests)
+### src/framework/engine/ (48 files, 546 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2275,7 +2285,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - activities: Operational stays; the other earlier categories are 'No category' in Infrastructure, with the old one named
   - reading it again moves nothing; an answer that carries the version is read as it is
 - **frequencies and quantity (F4)** (6)
-  - the eight frequencies: Quarterly, % of Rev and Every two years (Questions 10, decision 2) added; Per order and Other gone
+  - the nine frequencies: Quarterly, % of Rev and Every two years (Questions 10, decision 2) added, Weekly for a Staff card's pay (Questions 19 s4.27); Per order and Other gone
   - Per order is Per unit with the unit 'order'; Other is cleared and its words kept in the description
   - an asset purchase moves from One-time to Per unit (its quantity kept); a bought space, a lease and other groups stay as they are
   - a Per unit purchase is multiplied by its quantity; any other Per unit price is not
@@ -2890,12 +2900,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the references of the "i" (Interface 9, section 8)** (1)
   - cites every work of a "Based on:" line as {sourceId} of a registered reference
 
-#### staffPerHour.test.ts (3)
+#### staffPerHour.test.ts (6)
 
 - **a Staff card paid per hour** (3)
   - costs its pay an hour times its Working Hours each month, the same as that pay typed Monthly
   - counts every person on the card
   - does the same on an Admin Team card
+- **a Staff card paid by the week or the year (Questions 19 s4.27)** (3)
+  - costs a week's pay x 52 / 12 each month
+  - costs a year's pay / 12 each month, never once a year
+  - counts every person on the card
 
 #### ValueIds.test.ts (4)
 
@@ -4078,7 +4092,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (11 files, 79 tests)
+### src/framework/engine/legal/ (12 files, 87 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -4192,6 +4206,21 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **the i beside Max** (1)
   - says in a few words, by country, what sets the most people a space may hold
+
+#### staffPayPeriods.test.ts (8)
+
+- **a Staff card's pay periods** (3)
+  - offers each country its own periods
+  - reads every period as a month's pay
+  - reads every period as an hour's pay over the Working Hours
+- **the age read from the pay (Questions 19 s4.27)** (2)
+  - names the oldest band whose rate the pay meets
+  - says nothing at the adult rate, under every rate or with one rate
+- **the least pay in the period typed (Questions 19 s4.27)** (1)
+  - gives an hour's rate as the week's, month's or year's for the Working Hours
+- **the dated starting rates (Questions 19 s4.27)** (2)
+  - ends New Zealand's starting-out rate after 6 months and the US youth wage after 90 days, from the Start date
+  - lets the US youth wage stand only where the state sets no more than the federal rate
 
 #### UsStates.test.ts (11)
 

@@ -22,13 +22,18 @@ function bandWords(bands: Record<string, number>): [string, string][] {
     const ages = Object.keys(bands).filter(key => /^\d+$/.test(key)).map(Number).sort((a, b) => b - a);
     const words: [string, string][] = ages.map((age, index) => [
         String(age),
-        ages.length === 1 ? "" : index === 0 ? age + " and over" : age === 0 ? "under " + ages[index - 1] : age + " to " + (ages[index - 1] - 1)
+        ages.length === 1 ? "" : index === 0 ? age + " and over" : age === 0 ? "under " + ages[index - 1]
+            // (One year is the year alone: Ireland's "19", never "19 to 19".)
+            : ages[index - 1] - 1 === age ? String(age) : age + " to " + (ages[index - 1] - 1)
     ]);
     if ("apprentice" in bands) {
         words.push(["apprentice", "apprentices"]);
     }
     if ("starting-out" in bands) {
         words.push(["starting-out", "starting-out and training"]);
+    }
+    if ("youth" in bands) {
+        words.push(["youth", "under 20, first 90 days"]);
     }
     return words;
 }

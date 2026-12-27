@@ -527,6 +527,22 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    usYouthMinimumWage: {
+        authors: ["U.S. Department of Labor"],
+        year: "2008",
+        title: "Fact Sheet #32: Youth Minimum Wage - Fair Labor Standards Act",
+        publisher: "U.S. Department of Labor, Wage and Hour Division",
+        url: "https://www.dol.gov/agencies/whd/fact-sheets/32-minimum-wage-youth",
+        checked: "2026-12-27"
+    },
+    usSalaryLevel: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "Earnings thresholds for the Executive, Administrative, and Professional exemption from minimum wage and overtime protections under the FLSA",
+        publisher: "U.S. Department of Labor, Wage and Hour Division",
+        url: "https://www.dol.gov/agencies/whd/overtime/salary-levels",
+        checked: "2026-12-27"
+    },
     usStateMinimumWage: {
         authors: ["U.S. Department of Labor"],
         year: "2026",
