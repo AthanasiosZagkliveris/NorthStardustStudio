@@ -840,7 +840,7 @@
                     "name": "AI consultancies",
                     "type": "indirect",
                     "description": {
-                      "offerings": "AI strategy, custom model work and enterprise integrations; readiness audits for law firms are quoted at £3,500–£8,000 in the UK, with day rates of £800–£1,200.",
+                      "offerings": "AI strategy, custom model work and enterprise integrations, sold as large engagements with a minimum size.",
                       "market": "Mid-size and enterprise firms, often in finance and healthcare.",
                       "acquisition": "",
                       "experience": "Polished and thorough."
@@ -3022,7 +3022,7 @@
                     "id": "activity-f2l8c4ow",
                     "category": "pre-operational",
                     "name": "Register business name",
-                    "description": "Certificate of Assumed Name filed with the Kings County Clerk in August 2026; EIN issued by the IRS the same week.",
+                    "description": "Certificate of Assumed Name filed with the Kings County Clerk; the EIN issued by the IRS the same week.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3214,7 +3214,7 @@
                     "id": "activity-qf-calls-admin",
                     "category": "operational",
                     "name": "Discovery calls and proposals",
-                    "description": "Discovery calls with prospects and the proposals that follow, about 29 hours a month.",
+                    "description": "Discovery calls with prospects and the proposals that follow.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -3301,7 +3301,7 @@
                     "id": "activity-qf-books",
                     "category": "operational",
                     "name": "Bookkeeping",
-                    "description": "Invoice. Invoices out on the first working day, late payers chased, payouts matched in QuickBooks with the accountant.",
+                    "description": "Invoices sent, late payers chased, and payouts matched in QuickBooks with the accountant.",
                     "performerIds": [
                       "founder-q7m2x4ke"
                     ],
@@ -4233,7 +4233,7 @@
                   "id": "activity-l8i3n6kd",
                   "category": "marketing",
                   "name": "Promote on social media and in groups",
-                  "description": "LinkedIn, Slack and Agency founder communities. Three LinkedIn posts a week for the first six months: demos, teardowns and lessons learned; answers in the communities.",
+                  "description": "Three LinkedIn posts a week, written and scheduled in one sitting each month: demos, teardowns and lessons learned; answers in the communities.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4292,7 +4292,7 @@
                   "id": "activity-n4e1w7zo",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Newsletter, Direct Email, Zoom, Client Portal, Customer Referral, Email Attachment, Contact Page and Demo. First thing each working day, a quarter of an hour: client email and portal messages, and from February 2027 a few lines a day towards the monthly newsletter.",
+                  "description": "Client email and portal messages, and a few lines a day towards the monthly newsletter.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4427,7 +4427,7 @@
                   "id": "activity-qf-online",
                   "category": "sales",
                   "name": "Online representation",
-                  "description": "Main Website, Review Sites and Help Centre / FAQ. Prices and help pages kept right; new reviews answered.",
+                  "description": "Prices and help pages kept up to date; new reviews answered.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],
@@ -4475,7 +4475,7 @@
                   "id": "activity-qf-events",
                   "category": "marketing",
                   "name": "Markets, fairs and events",
-                  "description": "Event / Talk. A talk at a small-business meetup in Brooklyn: prepare, travel and present.",
+                  "description": "A talk at a small-business meetup in Brooklyn: prepare, travel and present.",
                   "performerIds": [
                     "founder-q7m2x4ke"
                   ],

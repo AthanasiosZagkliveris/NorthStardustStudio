@@ -1212,13 +1212,17 @@
                         "once"
                       ],
                       "o29": [
-                        "delivered"
+                        "delivered",
+                        "pickup"
                       ],
                       "o29d": [
                         "address"
                       ],
                       "o20": [
                         "postal"
+                      ],
+                      "o29p": [
+                        "shop"
                       ],
                       "o40": [
                         "own"
@@ -2857,7 +2861,7 @@
                     "id": "activity-rf2dybpu",
                     "category": "operational",
                     "name": "Register trade mark and ICO",
-                    "description": "Filed with the IPO and registered with the ICO in February 2025.",
+                    "description": "The trade mark filed online with the IPO, and the studio registered with the ICO.",
                     "performerIds": [
                       "founder-z2jgpf8v",
                       "professional-lawyer"
@@ -2909,7 +2913,7 @@
                     "id": "activity-lm-bookkeeping",
                     "category": "operational",
                     "name": "Monthly bookkeeping",
-                    "description": "The first Monday of the month: receipts and invoices into the accountant's bookkeeping software; the accountant reviews them and files the VAT each quarter.",
+                    "description": "Receipts and invoices into the accountant's bookkeeping software; the accountant reviews them and files the VAT each quarter.",
                     "performerIds": [
                       "founder-z2jgpf8v",
                       "professional-accountant"
@@ -2983,7 +2987,7 @@
                     "id": "activity-lm-studio-admin",
                     "category": "operational",
                     "name": "Order yarn, frames, tea and cake",
-                    "description": "Monday: the week's yarn, the frame looms and the workshop tea, coffee and cake.",
+                    "description": "The week's yarn and frame looms, and the tea, coffee and cake for Saturday's workshop.",
                     "performerIds": [
                       "founder-z2jgpf8v"
                     ],
@@ -3023,7 +3027,7 @@
                     "id": "activity-lm-upkeep",
                     "category": "operational",
                     "name": "Loom and warping-mill upkeep",
-                    "description": "Friday afternoon: each of us keeps our own loom tensioned, cleaned and oiled; the warping mill is checked.",
+                    "description": "Each of us keeps our own loom tensioned, cleaned and oiled; the warping mill is checked.",
                     "performerIds": [
                       "founder-3aux8uyh",
                       "founder-z2jgpf8v"
@@ -3077,7 +3081,7 @@
                     "id": "activity-lm-tidy",
                     "category": "operational",
                     "name": "Operating a studio or shop",
-                    "description": "Studio / Shop. Friday, the last half hour: the studio tidied and cleaned for Saturday's workshop.",
+                    "description": "The studio tidied and cleaned for Saturday's workshop.",
                     "performerIds": [
                       "founder-3aux8uyh",
                       "founder-z2jgpf8v"
@@ -3132,7 +3136,7 @@
                     "id": "activity-lm-stock",
                     "category": "operational",
                     "name": "Stock count",
-                    "description": "The last Friday of the month: yarn, frames and finished throws counted against the shop.",
+                    "description": "Yarn, frame looms and finished throws counted and checked against the stock list.",
                     "performerIds": [
                       "founder-3aux8uyh"
                     ],
@@ -3437,7 +3441,7 @@
                   "name": "Yarn",
                   "quantity": "9",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A throw: 1,350 m, about 0.5 kg, a square metre, £42.50 a m²; an average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about 0.75 kg a throw (£63.75). Opening stock 9 kg, bought in March for the first 12 throws.",
+                  "description": "British wool DK yarn at £85 a kg, bought by the cone for the throws. A square metre of throw takes about 1,350 m, 0.5 kg: £42.50. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m²; 30%, 50% and 20% of the sales), about 0.75 kg (£63.75). Opening stock 9 kg, bought in March for the first 12 throws.",
                   "status": "costs",
                   "cost": {
                     "price": "85",
@@ -3856,7 +3860,7 @@
                   "name": "Handmade Chelsea stand",
                   "quantity": "1",
                   "hoursAvailable": "",
-                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November (makers in their first three years): £400. No workshop that Saturday.",
+                  "description": "A 1 × 1 m new-maker stand at Handmade Chelsea in early November (makers in their first three years): £400.",
                   "status": "costs",
                   "cost": {
                     "price": "400",
@@ -4121,7 +4125,7 @@
                   "id": "activity-lm-ig-make",
                   "category": "marketing",
                   "name": "Promote on social media and in groups",
-                  "description": "Instagram. Monday morning: plan the week. Tuesday: film and edit the Reel; Wednesday: the carousel of a finished throw. Each weekday: stories and replies. Saturday: the workshop post, scheduled for Sunday.",
+                  "description": "Monday: plan the week. Tuesday: film and edit the Reel. Wednesday: the carousel of a finished throw. Thursday: the stories, the replies and the workshop post, scheduled for the weekend.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4190,7 +4194,7 @@
                   "id": "activity-1p999t4p",
                   "category": "sales",
                   "name": "Run first workshops",
-                  "description": "The first eight Saturday workshops from the opening in April, four to eight places each.",
+                  "description": "The first Saturday workshops after the opening, up to eight places each.",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -4248,7 +4252,7 @@
                   "id": "activity-lm-patterns",
                   "category": "production",
                   "name": "New colourways on published drafts",
-                  "description": "One afternoon a month: sample a published draft in our own yarns and colours (drafts from the classic pattern books, so the throws can be sold). Orders the yarn it needs.",
+                  "description": "Sample a published draft in our own yarns and colours (drafts from the classic pattern books, so the throws can be sold), and order the yarn it needs.",
                   "performerIds": [
                     "founder-3aux8uyh"
                   ],
@@ -4496,7 +4500,7 @@
                   "id": "activity-lm-shop",
                   "category": "sales",
                   "name": "Pack and send orders",
-                  "description": "Postal Service. Each weekday morning: pack the day before's orders. Monday, Wednesday and Friday at 12:00: the post drop at the Post Office, before the cut-off.",
+                  "description": "Pack the day before's orders; on Monday, Wednesday and Friday, take them to the Post Office by 12:00, before the cut-off.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4567,7 +4571,7 @@
                   "id": "activity-lm-listings",
                   "category": "sales",
                   "name": "Online representation",
-                  "description": "Etsy and Review Sites. Friday: new throws photographed and listed on Etsy, sold ones taken down; new reviews answered.",
+                  "description": "New throws photographed and listed on Etsy, sold ones taken down; new reviews answered.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4610,7 +4614,7 @@
                   "id": "activity-lm-care",
                   "category": "sales",
                   "name": "Customer communication",
-                  "description": "Customer Referral, Direct Email and Etsy messages. First thing each open day, half an hour: emails, Etsy messages, questions from customers and the ClassBento bookings; on Saturday, the workshop fills the day, so they wait for Monday.",
+                  "description": "Emails, Etsy messages, customers' questions and the ClassBento bookings; on Saturday the workshop fills the day, so they wait for Monday.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -4680,7 +4684,7 @@
                   "id": "activity-lm-fair-2027",
                   "category": "marketing",
                   "name": "Run the Handmade Chelsea stand",
-                  "description": "Two days at Handmade Chelsea in early November 2027, a loom for live weaving and the throws to touch: Oliver sets up and runs the Friday, his studio work that day put aside; Maya takes the Saturday while Oliver runs the workshop.",
+                  "description": "A loom for live weaving and the throws to touch. Oliver sets up and runs the Friday, his studio work that day put aside; Maya takes the Saturday while Oliver runs the workshop.",
                   "performerIds": [
                     "founder-z2jgpf8v",
                     "founder-3aux8uyh"
@@ -5341,7 +5345,7 @@
                     "month": "100"
                   }
                 ],
-                "notes": "Lives with Maya; they share the rent and the bills. Pays off a credit card over 24 months."
+                "notes": "Lives with Maya; they share the rent and the bills."
               }
             }
           }
