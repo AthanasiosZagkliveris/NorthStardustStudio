@@ -460,7 +460,7 @@ describe("a resource's links to the cards it is connected with", () => {
         expect(screen.queryByRole("option", { name: "Other…" })).toBeNull();
     });
 
-    it("a resource that is Partners & Suppliers picks a Group (of any of the two types) and then a Name from that group; changing the Group above clears the name", () => {
+    it("a resource that is Partners & Suppliers picks a Group (of those that connect to it) and then a Name from that group; changing the Group above clears the name", () => {
         const base = asBusinessCapabilityValue(undefined);
         const partner = createBusinessPartner("Accountant", "partners");
         const provider = createBusinessPartner("DPD Local", "suppliers");
@@ -472,11 +472,13 @@ describe("a resource's links to the cards it is connected with", () => {
         fireEvent.click(screen.getByLabelText(/Resource 1 supplier: /));
         expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["DPD Local", "Other…"]);
         fireEvent.keyDown(document, { key: "Escape" });
-        // Another Group (a Partners one): the name is no longer one of the list, so it is cleared; the Name then lists that group's cards.
+        // Another Group (Production Machinery connects to Contractors & Advisers alone, Foundation 2 Display rules): the name is no longer one of the list, so
+        // it is cleared; the Name then lists that group's cards.
         fireEvent.click(screen.getByLabelText(/Resource 1 supplier group: /));
-        fireEvent.click(screen.getByRole("option", { name: "Revenue Partners" }));
-        expect(screen.getByLabelText(/Resource 1 supplier group: /).getAttribute("aria-label")).toMatch(/Revenue Partners$/);
-        expect(screen.getByLabelText(/Resource 1 partner: /).getAttribute("aria-label")).toMatch(/Select$/);
+        expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Contractors & Advisers", "No group"]);
+        fireEvent.click(screen.getByRole("option", { name: "Contractors & Advisers" }));
+        expect(screen.getByLabelText(/Resource 1 supplier group: /).getAttribute("aria-label")).toMatch(/Contractors & Advisers$/);
+        expect(screen.getByLabelText(/Resource 1 supplier: /).getAttribute("aria-label")).toMatch(/Select$/);
         expect(screen.queryByRole("button", { name: /^Open (Supplier|Partner) / })).toBeNull();
     });
 

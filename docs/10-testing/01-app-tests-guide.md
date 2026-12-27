@@ -1116,13 +1116,14 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - moving a card into a space group turns its Partners & Suppliers into Rent and its Costs into Buy, and back
   - a rented space is incomplete until its supplier is named; a bought one until its price is
 
-#### SupplierCascade.test.tsx (5)
+#### SupplierCascade.test.tsx (6)
 
-- **Category, Group, Name** (4)
-  - shows the Group first, with every group in the list, and the Name once the Group is picked
+- **Category, Group, Name** (5)
+  - shows the Group first, with only the groups that connect to the resource, and the Name once the Group is picked
   - the link symbol appears beside the chosen name and opens that card with this one; there is no 'Open …' line
-  - a chosen name shows its own Group; changing the Group clears the name
-  - 'Other…' makes a new card in the Category and Group picked, and chooses it
+  - a chosen name shows its own Group, kept in the list where it does not connect; changing the Group clears the name
+  - 'Other…' makes a new card in the Group picked, and chooses it
+  - one group that connects is shown as text, and its suppliers are offered at once
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
@@ -1627,7 +1628,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - shows, on a provider's card, one line per resource that uses it; a click opens that resource with the card
   - gives a Partners & Suppliers card no Category row (its tile says Partner or Supplier): its Group comes first
   - gives an Activity card a Group under its name; changing it files the activity in that group (Infrastructure) or sets it (Offering), no Other… under its name; changing it files the activity in that category (Infrastructure) or sets it (Offering), no Other…
-  - a resource that is Partners & Suppliers picks a Group (of any of the two types) and then a Name from that group; changing the Group above clears the name
+  - a resource that is Partners & Suppliers picks a Group (of those that connect to it) and then a Name from that group; changing the Group above clears the name
   - a resource at the status Activity shows, below its Status, the activity it chose with its category, and the link symbol that opens it
   - gives an Infrastructure resource a Category and a Group; moving it files the card there and it stays open
   - shows what a floated card lacks in the field itself: its Offerings ticks flash
@@ -3131,6 +3132,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - flags in the Taskbook: Team hours outside the runs, a short crew, too many sharing, mixed runs and too many at hand machines
   - measures the machines' floor, with a quarter more for walkways, against the spaces' floor
   - reads a saved machine, keeping only known answers
+
+#### resourceSupplierGroups.test.ts (4)
+
+- **RESOURCE_SUPPLIER_GROUPS** (4)
+  - names every resource group of each place, and only groups of that place
+  - lists only the groups that connect: Business Consumables names Goods & Equipment alone
+  - every resource connects to a group, and every group to a resource except Agencies & Influencers (owner, 2026-12-27 16:50 UTC+2)
+  - an unknown resource group offers every group
 
 #### skills.test.ts (6)
 
