@@ -6,13 +6,13 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
-import { figureNote, hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { figureNote, hourlyPayOf, legalFigure, overtimeOf, minimumWageRange, payAgainstMinimum, staffPayPeriods } from "../../../../framework/engine/legal/LegalFigures.ts";
 import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
 import { FLOOR_GROUPS, MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, bookedHours, countWords, emptyMachine, floorFit, unitHasHours } from "../../../../framework/engine/capability/production.ts";
 import type { BusinessMachineValue } from "../../../../framework/engine/capability/types.ts";
 import { MACHINE_FLOOR_HELP, MACHINE_POWER_HELP, MACHINE_RATE_HELP, MACHINE_WORKS_HELP, SPACE_FLOOR_HELP } from "./machineHelp.ts";
-import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_PEOPLE_GROUP_IDS, DELIVERY_TEAM_GROUP_ID, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: the Employers' Liability (Compulsory Insurance) Act 1969 {employersLiability}."];
 import AddButton from "../../../controls/AddButton.tsx";
@@ -103,15 +103,19 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 return null;
             }
             const hours = Number.parseFloat((where?.hoursAMonth ?? "").replace(/,/g, ""));
-            return (next.frequency === "monthly" ? Math.ceil(wageRange.lowest * hours * 100) / 100 : wageRange.lowest).toFixed(2);
+            // (A week's, a month's or a year's pay raised to the lowest rate for its hours: Questions 19 s4.27.)
+            const months = next.frequency === "weekly" ? 12 / 52 : next.frequency === "monthly" ? 1 : next.frequency === "annually" ? 12 : 0;
+            return (months > 0 ? Math.ceil(wageRange.lowest * hours * months * 100) / 100 : wageRange.lowest).toFixed(2);
         };
 
         // THE FREQUENCIES THE GROUP OFFERS (all seven where it is not known; the one already chosen stays offered). One frequency is nothing to choose: it is
         // text, and a One-time one is implied, so it is not shown at all.
         // (A chosen cost option locks the driver to the ones its billing type allows.)
-        const listed = where
+        const grouped = where
             ? optionFrequenciesOf(place, groupId, where.costOption ?? "") ?? frequencyIdsOf(place, groupId)
-            : BUSINESS_COST_FREQUENCIES.map(entry => entry.id).filter(id => id !== "biennially");
+            : BUSINESS_COST_FREQUENCIES.map(entry => entry.id).filter(id => id !== "biennially" && id !== "weekly");
+        // (A STAFF CARD'S PAY IN ITS COUNTRY'S PERIODS (Questions 19 s4.27): only those its country pays by; a saved one stays, never moved.)
+        const listed = staff ? grouped.filter(id => staffPayPeriods(organisation.country).includes(id) || id === cost.frequency) : grouped;
         // (A card that already holds Every two years keeps it, whatever its group offers: a saved answer is never moved; owner, 2026-11-20 13:31 UTC+2.)
         const offered = cost.frequency === "biennially" && !listed.includes("biennially") ? [...listed, "biennially"] : listed;
         // (Only what the group offers: a frequency set before its group, or kept from another group, that this group does not offer is not listed -- it moves to the group's own, or to its only one.)
@@ -1110,7 +1114,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 // The links last, under the Description (the one card order).
                 scope === "offering" && offeringsField(
                     slot.offeringIds,
-                    (next) => onSlot(next),
+                    // (A Delivery Team card keeps its last Offering ticked: Questions 19 s4.27.)
+                    (next) => slot.group === DELIVERY_TEAM_GROUP_ID && next.offeringIds.length === 0 && slot.offeringIds.length > 0 ? undefined : onSlot(next),
                     "Resource " + number + " linked Offerings",
                     <>
                         Define an Offering on Foundation & Engagement first

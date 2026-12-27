@@ -116,7 +116,7 @@ export interface FloorChannel {
 const dayText = (iso: string) => isoToDisplay(iso, PreferencesService.getDateFormat()) || iso;
 /** A card's dates: both days, or -- with no End date -- the Start date, saying "From" only where the cost runs on a schedule (monthly, quarterly, annually). */
 const periodLine = (start: string, end: string, scheduled = false) => start && end ? dayText(start) + " - " + dayText(end) : start ? (scheduled ? "From " : "") + dayText(start) : end ? "Until " + dayText(end) : "";
-const SCHEDULED = new Set(["monthly", "quarterly", "annually"]);
+const SCHEDULED = new Set(["weekly", "monthly", "quarterly", "annually"]);
 
 const INFRASTRUCTURE = "Infrastructure";
 const OFFERING = "Offering's Capability";

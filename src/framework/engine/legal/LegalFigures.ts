@@ -573,7 +573,42 @@ export function hourlyPayOf(cost: { price: string; frequency: string; unit: stri
     if (cost.frequency === "per-unit" && cost.unit === "hour") {
         return price;
     }
-    return cost.frequency === "monthly" && hours > 0 ? price / hours : null;
+    const month = payAMonth(cost, hoursAMonth);
+    return month !== null && hours > 0 ? month / hours : null;
+}
+
+/**
+ * A STAFF CARD'S PAY A MONTH (Questions 19 s4.27), whatever period it is typed in: an hour's pay times the Working Hours a month, a week's x 52 / 12, a year's / 12,
+ * a month's as it is. null where it is not a pay of these, or an hour's pay has no hours.
+ */
+export function payAMonth(cost: { price: string; frequency: string; unit: string }, hoursAMonth = ""): number | null {
+    const price = Number.parseFloat(cost.price.replace(/,/g, ""));
+    const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
+    if (!(price > 0)) {
+        return null;
+    }
+    switch (cost.frequency) {
+        case "per-unit": return cost.unit === "hour" && hours > 0 ? price * hours : null;
+        case "weekly": return price * 52 / 12;
+        case "monthly": return price;
+        case "annually": return price / 12;
+        default: return null;
+    }
+}
+
+/**
+ * THE PERIODS A COUNTRY'S PAY IS TYPED IN (Questions 19 s4.27; owner, 2026-12-27 04:31 UTC+2: "type the payment per hr, month, year (whatever works for each
+ * country)"): Great Britain pays by the hour, the month or the year (GOV.UK's National Minimum Wage pay reference period is at most a month); Ireland by all four
+ * (Revenue's PAYE weekly and monthly bands); the United States, Canada, Australia and New Zealand by the hour, the week or the year. A card's own saved period
+ * stays offered.
+ */
+export function staffPayPeriods(country: string): readonly string[] {
+    switch (country) {
+        case "GB": return ["per-unit", "monthly", "annually"];
+        case "IE": return ["per-unit", "weekly", "monthly", "annually"];
+        case "US": case "CA": case "AU": case "NZ": return ["per-unit", "weekly", "annually"];
+        default: return ["per-unit", "weekly", "monthly", "annually"];
+    }
 }
 
 /**

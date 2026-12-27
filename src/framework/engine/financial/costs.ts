@@ -6,7 +6,7 @@ import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { BUSINESS_EXTRAS, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
 import { founderMonthlySalary, needQuantity } from "../DemandCapacity.ts";
-import { overtimeOf } from "../legal/LegalFigures.ts";
+import { overtimeOf, payAMonth } from "../legal/LegalFigures.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../legal/PublicHolidays.ts";
 import { taskbookCosts } from "./taskbookCosts.ts";
 
@@ -405,14 +405,22 @@ export function consolidateCosts(
        monthly pay line, the same as that pay typed Monthly. A card with no Working Hours has no pay to count yet. Any other card keeps its own cost. */
     const staffHours = (slot: BusinessResourceSlotValue, groupId: string): string | null | undefined => {
         if (!(BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId) || slot.cost.frequency !== "per-unit" || slot.cost.unit !== "hour") {
-            return undefined;
+            return staffPeriod(slot, groupId) ? slot.quantity : undefined;
         }
         const hours = parseDecimal(slot.hoursAvailable);
         const people = parseDecimal(slot.quantity) ?? 1;
         return hours !== null && hours > 0 && people > 0 ? String(Math.round(hours * people * 100) / 100) : null;
     };
-    const staffCost = (slot: BusinessResourceSlotValue, hours: string | null): BusinessCostValue =>
-        ({ ...slot.cost, price: hours === null ? "" : slot.cost.price, frequency: "monthly" });
+    // (PAY TYPED BY THE WEEK OR THE YEAR (Questions 19 s4.27) is paid monthly: a week x 52 / 12, a year / 12, never once a year as an Annually cost is.)
+    const staffPeriod = (slot: BusinessResourceSlotValue, groupId: string) =>
+        (BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId) && (slot.cost.frequency === "weekly" || slot.cost.frequency === "annually");
+    const staffCost = (slot: BusinessResourceSlotValue, hours: string | null): BusinessCostValue => {
+        if (slot.cost.frequency === "weekly" || slot.cost.frequency === "annually") {
+            const month = payAMonth(slot.cost);
+            return { ...slot.cost, price: month === null ? "" : String(Math.round(month * 100) / 100), frequency: "monthly" };
+        }
+        return { ...slot.cost, price: hours === null ? "" : slot.cost.price, frequency: "monthly" };
+    };
 
 
     /* Founders' salaries -- given for the founder's Frequency (a week,
