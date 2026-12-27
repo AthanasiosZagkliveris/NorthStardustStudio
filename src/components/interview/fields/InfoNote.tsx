@@ -3,6 +3,7 @@ import { Children, Fragment, ReactNode, useLayoutEffect, useRef, useState } from
 import PopupPanel from "../../controls/PopupPanel.tsx";
 
 import { SOURCES, harvardCitation, type Source, type SourceId } from "../../../framework/engine/Sources.ts";
+import type { FigurePoint } from "../../../framework/engine/legal/LegalFigures.ts";
 import { useInRouterContext, useLocation, useNavigate } from "react-router-dom";
 import { openWorkbook } from "../../notepad/WorkbookButton.tsx";
 import HarvardReference from "../../references/HarvardReference.tsx";
@@ -28,7 +29,16 @@ import { groupOf, inGroups, keyValueRuns, type InfoGroup } from "./infoGroups.ts
 export type InfoPoint =
     | string
     | { title: string; text: string; onOpen?: () => void; group?: InfoGroup }
-    | { title: string; source: Source };
+    | { title: string; source: Source }
+    | { title: string; figure: InfoFigure };
+
+/**
+ * A FIGURE THE LAW SETS, LAID OUT (Interface 9 s8.9; owner, 2026-12-27: "The information should be well structured. The app pays attention to accessibility
+ * and to people with dyslexia and other reading problems"): its name bold, then each dated part under its own heading ("From 1 Apr 2026"), one value a row
+ * with whom it is for first, then what an expected value rests on, the register's note and the day it was checked, each its own line. Written from the register
+ * by `figuresInForce` (FiguresInForce.ts), so every figure in every country reads the same way.
+ */
+type InfoFigure = FigurePoint["figure"];
 
 interface InfoNoteProps {
 
@@ -421,6 +431,31 @@ function PointGroup({ group, points, asReference }: { group: InfoGroup; points: 
 
 }
 
+/** A law's figure as Interface 9 s8.9 lays it out: name, dated parts with one value a row (a description list, read out as term and value), then its lines. */
+function FigureLayout({ title, figure }: { title: string; figure: InfoFigure }) {
+    return (
+        <>
+            <strong className="info-note-point-title">{title}</strong>
+            {figure.periods.map(period => (
+                <div key={period.heading} className="info-note-figure-period">
+                    {period.heading ? <p className="info-note-figure-heading">{period.heading}</p> : null}
+                    <dl className="info-note-figure-rows">
+                        {period.rows.map(row => (
+                            <div key={row.label + row.value} className="info-note-figure-row">
+                                {row.label ? <dt>{row.label}</dt> : null}
+                                <dd>{withKeyValues(row.value)}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                    {period.basis ? <p className="info-note-figure-line">{withKeyValues(period.basis)}</p> : null}
+                </div>
+            ))}
+            {figure.note ? <p className="info-note-figure-line">{withKeyValues(figure.note)}</p> : null}
+            {figure.checked ? <p className="info-note-figure-line">{figure.checked}</p> : null}
+        </>
+    );
+}
+
 /** One point of a list. */
 function PointItem({ point, asReference }: { point: InfoPoint; asReference?: boolean }) {
 
@@ -439,6 +474,10 @@ function PointItem({ point, asReference }: { point: InfoPoint; asReference?: boo
                 {id ? <Citation id={id} /> : <HarvardReference source={point.source} />}
             </li>
         );
+    }
+
+    if ("figure" in point) {
+        return <li className="info-note-figure"><FigureLayout title={point.title} figure={point.figure} /></li>;
     }
 
     if (asReference) {

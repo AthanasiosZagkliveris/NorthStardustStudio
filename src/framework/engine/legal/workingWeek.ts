@@ -1,4 +1,4 @@
-import { figureOn, legalFigure, staffPayPeriods } from "./LegalFigures.ts";
+import { figureChecked, figureOn, figurePeriods, legalFigure, staffPayPeriods, type FigurePeriod, type FigurePoint } from "./LegalFigures.ts";
 import type { Source } from "../Sources.ts";
 
 /*
@@ -32,12 +32,12 @@ export function monthOfWeek(week: string): string {
 interface WeekRule { hours: number; hard: boolean; averaged?: string; day?: number }
 
 /** The law's week for the place (a province's or territory's first, "CA-NT"), with its figure; null where none is held. */
-function weeklyHoursRule(country: string, place: string, day: string): { rule: WeekRule; label: string; note?: string; source: Source } | null {
+function weeklyHoursRule(country: string, place: string, day: string): { rule: WeekRule; key: string; label: string; note?: string; source: Source } | null {
     for (const key of place ? [country + "-" + place, country] : [country]) {
         const figure = legalFigure("weekly-hours", key);
         if (figure) {
             const rule = figureOn<WeekRule>("weekly-hours", key, day)?.value ?? (figure.values[0].value as WeekRule);
-            return { rule, label: figure.label, note: figure.note, source: figure.source };
+            return { rule, key, label: figure.label, note: figure.note, source: figure.source };
         }
     }
     return null;
@@ -49,25 +49,49 @@ export function workingHoursMost(country: string, place: string, day: string, we
     return law?.rule.hard ? (weekly ? law.rule.hours : Math.floor(law.rule.hours * WEEKS_A_MONTH)) : null;
 }
 
-type Point = string | { title: string; source: Source };
+type Point = string | { title: string; source: Source } | FigurePoint;
 
-/** The Working Hours "i" for the law's week and paid sick leave, in the country's own words and figures (every "i" by country). */
+/** A figure's dated parts on a day, or from its first value where the day is earlier (the law held then is not in the register). */
+function periodsOn<T>(id: string, key: string, day: string, rows: (value: T) => { label: string; value: string }[]): FigurePeriod[] {
+    const first = legalFigure(id, key)?.values[0]?.from ?? day;
+    return figurePeriods<T>(id, key, day < first ? first : day, rows);
+}
+
+/** A register note and the app's own line after it, as one note: each a sentence of its own. */
+function noteWith(note: string | undefined, line: string): string {
+    return [note ?? "", line].filter(Boolean).join(" ");
+}
+
+/** The Working Hours "i" for the law's week and paid sick leave, in the country's own words and figures (every "i" by country), each figure laid out by date. */
 export function workingWeekInfo(country: string, place: string, day: string, money: (amount: number) => string): Point[] {
     const points: Point[] = [];
     const law = weeklyHoursRule(country, place, day);
     if (law) {
-        points.push(law.label + ": " + law.rule.hours + " hours a week" + (law.rule.hard ? ", so the box takes no more. " : ". ") + (law.note ?? ""));
+        points.push({
+            title: law.label,
+            figure: {
+                periods: periodsOn<WeekRule>("weekly-hours", law.key, day, rule => [{ label: rule.day ? "A week" : "", value: rule.hours + " hours" + (rule.day ? "" : " a week") }, ...(rule.day ? [{ label: "A day", value: rule.day + " hours" }] : [])]),
+                note: noteWith(law.note, law.rule.hard ? "The box takes no more." : ""),
+                checked: figureChecked("weekly-hours", law.key)
+            }
+        });
         points.push({ title: "Source", source: law.source });
     } else if (country === "US") {
-        points.push("Federal law sets no limit on the hours a week; each hour past 40 is overtime.");
+        points.push("Federal law sets no limit on the hours a week. Each hour past 40 is overtime.");
     } else if (country === "CA") {
         points.push("Each province and territory sets its own hours of work.");
     }
     const sick = legalFigure("sick-pay", country);
-    const value = sick ? (figureOn<Record<string, number>>("sick-pay", country, day)?.value ?? sick.values[0].value as Record<string, number>) : null;
-    if (sick && value) {
-        const what = value.weekly !== undefined ? "up to " + money(value.weekly) + " a week" : value.days + " days a year";
-        points.push(sick.label + ": " + what + ". " + (sick.note ?? "") + " Sick days are kept in the Log, so they are not planned or costed.");
+    if (sick) {
+        points.push({
+            title: sick.label,
+            figure: {
+                periods: periodsOn<Record<string, number>>("sick-pay", country, day, value => [value.weekly !== undefined ? { label: "Up to", value: money(value.weekly) + " a week" } : { label: "", value: value.days + " days a year" }]),
+                note: sick.note,
+                checked: figureChecked("sick-pay", country)
+            }
+        });
+        points.push("Sick days are kept in the Log, so they are not planned or costed.");
         points.push({ title: "Source", source: sick.source });
     }
     return points;

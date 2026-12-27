@@ -303,7 +303,7 @@ const ROWS: readonly LegalFigure[] = [
     },
     {
         id: "living-least", country: "US", label: "IRS National Standards for living expenses", unit: "per month",
-        note: "By the household's size: food, housekeeping supplies, clothing, personal care and other items; each person after four adds the last amount.",
+        note: "By the household's size: food, housekeeping supplies, clothing, personal care and other items. Each person after four adds the last amount.",
         values: [{ from: "2026-06-29", value: { "1": 867, "2": 1558, "3": 1857, "4": 2176, extra: 397 } }],
         source: SOURCES.usIrsNationalStandards, checked: "2026-12-14", review: { yearlyOn: "05-01" }
     },
@@ -316,23 +316,23 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
     { id: "annual-leave-least", country: "US", label: "Federal paid leave", unit: "weeks a year", note: "No federal law requires paid vacation or paid public holidays: they are agreed with each employee.",
         values: [{ from: "2026-12-15", startKnown: false, value: 0 }], source: SOURCES.usVacationLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "CA", label: "Vacation time (Ontario)", unit: "weeks a year", note: "Three weeks after five years; the public holidays are on top. Other provinces set their own.",
+    { id: "annual-leave-least", country: "CA", label: "Vacation time (Ontario)", unit: "weeks a year", note: "Three weeks after five years. The public holidays are on top. Other provinces set their own.",
         values: [{ from: "2026-12-15", startKnown: false, value: 2 }], source: SOURCES.onVacation, checked: "2026-12-15", review: { months: 12 } },
     { id: "annual-leave-least", country: "AU", label: "Annual leave (National Employment Standards)", unit: "weeks a year", note: "The public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.auAnnualLeave, checked: "2026-12-15", review: { months: 12 } },
-    { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer; the public holidays are on top.",
+    { id: "annual-leave-least", country: "NZ", label: "Annual holidays", unit: "weeks a year", note: "After 12 months with the employer. The public holidays are on top.",
         values: [{ from: "2026-12-15", startKnown: false, value: 4 }], source: SOURCES.nzAnnualHolidays, checked: "2026-12-15", review: { months: 12 } },
     // THE WEEK OVERTIME STARTS AFTER (holidays 9, the merged time plan; owner, 2026-12-16 11:00 UTC+2, "Do what is the best"; Questions 19 s4.20): the hours a
     // week an employee works before each further hour is paid at `times` their regular rate. The United States' federal week (the Fair Labor Standards Act)
     // and Ontario's (Canada's rows are Ontario's, as the provinces set their own). Great Britain, Ireland, Australia and New Zealand set no overtime rate in law
     // (an Australian award may): no row, so no Staff card there pays more for its Working Hours.
-    { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt; some states also count a day's hours.",
+    { id: "overtime-week", country: "US", label: "Overtime (Fair Labor Standards Act)", unit: "hours a week", note: "For employees not exempt. Some states also count a day's hours.",
         values: [{ from: "2026-12-16", startKnown: false, value: { hours: 40, times: 1.5 } }], source: SOURCES.usOvertime, checked: "2026-12-16", review: { months: 12 } },
     // THE EMPLOYER'S OWN TAX ON PAY, NATIONAL (Questions 19 s4.28; plan "Staff cards", PR 2): read by EmployerCosts.ts, a line of its own beside the pay. A
     // state's, a province's or a sector's comes with the place rules into the same lines. Australia sets none nationally (payroll tax is each state's).
-    { id: "employer-tax", country: "GB", label: "Employer's National Insurance", unit: "per year", note: "15% of each employee's pay above the Secondary Threshold; the Employment Allowance takes the first of it off each tax year.",
+    { id: "employer-tax", country: "GB", label: "Employer's National Insurance", unit: "per year", note: "15% of each employee's pay above the Secondary Threshold. The Employment Allowance takes the first of it off each tax year.",
         values: [{ from: "2025-04-06", value: { rate: 15, threshold: 5000, allowance: 10500 } }], source: SOURCES.gbEmployerRates2026, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
-    { id: "employer-tax", country: "IE", label: "Employer's PRSI", unit: "per week", note: "Class A: the lower rate up to the weekly band, the higher above it; none under the floor.",
+    { id: "employer-tax", country: "IE", label: "Employer's PRSI", unit: "per week", note: "Class A: the lower rate up to the weekly band, the higher above it. None under the floor.",
         values: [
             { from: "2026-01-01", value: { lower: 9, higher: 11.25, band: 552, floor: 38 } },
             { from: "2026-10-01", value: { lower: 9.15, higher: 11.4, band: 552, floor: 38 } }
@@ -342,7 +342,7 @@ const ROWS: readonly LegalFigure[] = [
             { from: "2026-01-01", value: { socialSecurity: 6.2, base: 184500, medicare: 1.45, futa: 0.6, futaBase: 7000 } },
             { from: "2027-01-01", value: { socialSecurity: 6.2, base: 192300, medicare: 1.45, futa: 0.6, futaBase: 7000 } }
         ], source: SOURCES.usSocialSecurityBase, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
-    { id: "employer-tax", country: "CA", label: "Employer's CPP, CPP2 & EI", unit: "per year", note: "CPP above the basic exemption up to the YMPE, CPP2 up to the YAMPE, EI at 1.4 times the employee's rate up to the maximum insurable earnings; Quebec's QPP and QPIP are the province's.",
+    { id: "employer-tax", country: "CA", label: "Employer's CPP, CPP2 & EI", unit: "per year", note: "CPP above the basic exemption up to the YMPE, CPP2 up to the YAMPE, EI at 1.4 times the employee's rate up to the maximum insurable earnings. Quebec's QPP and QPIP are the province's.",
         values: [
             { from: "2026-01-01", value: { cpp: 5.95, exemption: 3500, ympe: 74600, cpp2: 4, yampe: 85000, ei: 1.63, eiQc: 1.3, mie: 68900, eiTimes: 1.4 } },
             { from: "2027-01-01", value: { cpp: 5.75, exemption: 3500, ympe: 76700, cpp2: 4, yampe: 87400, ei: 1.64, eiQc: 1.29, mie: 70800, eiTimes: 1.4 } }
@@ -354,7 +354,7 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2024-04-01", value: 12.07 }], source: SOURCES.gbHolidayPayReforms2024, checked: "2026-12-27", review: { months: 12 } },
     { id: "holiday-pay-rate", country: "IE", label: "Annual leave on hours worked", unit: "% of hours worked", note: "8% of the hours worked in a leave year, at most 4 working weeks.",
         values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.ieAnnualLeave, checked: "2026-12-27", review: { months: 12 } },
-    { id: "holiday-pay-rate", country: "NZ", label: "Pay-as-you-go holiday pay", unit: "% of gross earnings", note: "Irregular or intermittent work, or a genuine fixed term under 12 months; never less than 8%.",
+    { id: "holiday-pay-rate", country: "NZ", label: "Pay-as-you-go holiday pay", unit: "% of gross earnings", note: "Irregular or intermittent work, or a genuine fixed term under 12 months. Never less than 8%.",
         values: [{ from: "2026-12-27", startKnown: false, value: 8 }], source: SOURCES.nzPayAsYouGoHolidayPay, checked: "2026-12-27", review: { months: 12 } },
     // THE OWNERS' OWN CONTRIBUTIONS (Questions 19 s4.30): what an owner who takes drawings pays personally on their share of the profit, read by
     // ownContributions.ts. Great Britain's Class 4 (Class 2 is treated as paid from £7,105 of profit); the United States' self-employment tax on 92.35% of the
@@ -366,7 +366,7 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-01-01", startKnown: false, value: { share: 92.35, least: 400 } }], source: SOURCES.usSelfEmploymentTax, checked: "2026-12-27", review: { yearlyOn: "10-20" } },
     // THE WEEKLY HOURS THE LAW HOLDS (Questions 19 s4.32; plan "Staff cards", PR 4 S5): a hard limit where `hard` is true -- Ireland's 48 a week on average,
     // the Northwest Territories' and Nunavut's 60 a week (10 a day) -- so a Staff card's Working Hours take no more; elsewhere the law's week, for the "i".
-    { id: "weekly-hours", country: "GB", label: "Maximum weekly working hours", unit: "hours a week", note: "On average, normally over 17 weeks; the worker may opt out.",
+    { id: "weekly-hours", country: "GB", label: "Maximum weekly working hours", unit: "hours a week", note: "On average, normally over 17 weeks. The worker may opt out.",
         values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: false, averaged: "17 weeks" } }], source: SOURCES.gbMaximumWeeklyHours, checked: "2026-12-27", review: { months: 12 } },
     { id: "weekly-hours", country: "IE", label: "Maximum average working week", unit: "hours a week", note: "On average over 4 months, 6 for seasonal work.",
         values: [{ from: "2026-12-27", startKnown: false, value: { hours: 48, hard: true, averaged: "4 months" } }], source: SOURCES.ieHoursAndWages, checked: "2026-12-27", review: { months: 12 } },
@@ -384,9 +384,9 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-04-06", startKnown: false, value: { weekly: 123.25, weeks: 28 } }], source: SOURCES.gbStatutorySickPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
     { id: "sick-pay", country: "IE", label: "Statutory sick leave", unit: "days a year", note: "Certified sick days at 70% of the usual daily pay, at most €110 a day, after 13 weeks' service.",
         values: [{ from: "2024-01-01", value: { days: 5, share: 70, cap: 110, serviceWeeks: 13 } }], source: SOURCES.ieSickLeave, checked: "2026-12-27", review: { yearlyOn: "11-15" } },
-    { id: "sick-pay", country: "AU", label: "Paid sick & carer's leave", unit: "days a year", note: "For full-time employees, pro rata for part-time; casuals get none paid.",
+    { id: "sick-pay", country: "AU", label: "Paid sick & carer's leave", unit: "days a year", note: "For full-time employees, pro rata for part-time. Casuals get none paid.",
         values: [{ from: "2026-12-27", startKnown: false, value: { days: 10 } }], source: SOURCES.auSickCarersLeave, checked: "2026-12-27", review: { months: 12 } },
-    { id: "sick-pay", country: "NZ", label: "Sick leave", unit: "days a year", note: "After 6 months with the same employer; unused days roll over to at most 20.",
+    { id: "sick-pay", country: "NZ", label: "Sick leave", unit: "days a year", note: "After 6 months with the same employer. Unused days roll over to at most 20.",
         values: [{ from: "2026-12-27", startKnown: false, value: { days: 10, afterMonths: 6, most: 20 } }], source: SOURCES.nzSickLeave, checked: "2026-12-27", review: { months: 12 } },
     // STATUTORY MATERNITY PAY (Great Britain, Questions 19 s4.29): 90% of average weekly earnings for 6 weeks, then the flat rate or 90% if lower, to 39 weeks;
     // the employer claims back 92%, or 109% under Small Employers' Relief (Class 1 National Insurance of £45,000 or less in the last tax year).
@@ -394,7 +394,7 @@ const ROWS: readonly LegalFigure[] = [
         values: [{ from: "2026-04-06", startKnown: false, value: { flat: 194.32, share: 90, firstWeeks: 6, weeks: 39, reclaim: 92, smallReclaim: 109, smallLimit: 45000 } }], source: SOURCES.gbMaternityPayEmployers, checked: "2026-12-27", review: { yearlyOn: "02-01" } },
     { id: "employer-pension", country: "GB", label: "Workplace pension", unit: "per year", note: "At least 3% of pay between the lower and upper limits, for a worker earning at least £10,000 a year.",
         values: [{ from: "2026-04-06", startKnown: false, value: { rate: 3, lower: 6240, upper: 50270, trigger: 10000 } }], source: SOURCES.gbWorkplacePensionPay, checked: "2026-12-27", review: { yearlyOn: "01-15" } },
-    { id: "employer-pension", country: "IE", label: "MyFutureFund", unit: "per year", note: "For an employee aged 23 to 60 earning €20,000 or more with no pension through payroll; pay over €80,000 is not counted.",
+    { id: "employer-pension", country: "IE", label: "MyFutureFund", unit: "per year", note: "For an employee aged 23 to 60 earning €20,000 or more with no pension through payroll. Pay over €80,000 is not counted.",
         values: [
             { from: "2026-01-01", value: { rate: 1.5, cap: 80000, trigger: 20000 } },
             { from: "2029-01-01", value: { rate: 3, cap: 80000, trigger: 20000 } },
@@ -497,9 +497,9 @@ const ROWS: readonly LegalFigure[] = [
     usState("WY", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
     // THE ACTIVITY-CODE EDITIONS (Research 25 s2.2, L1 to L5): the edition the registry uses, the newer one and its status as the note.
     edition("GB", { from: "2008-01-01", value: "UK SIC 2007" },
-        "UK SIC 2026 is published by the ONS for statistics; Companies House keeps SIC 2007 until the law changes", SOURCES.ukSicCodes, "2026-12-14"),
+        "UK SIC 2026 is published by the ONS for statistics. Companies House keeps SIC 2007 until the law changes", SOURCES.ukSicCodes, "2026-12-14"),
     edition("IE", { from: "2008-01-01", value: "NACE Rev. 2" },
-        "the Companies Act 2014 names NACE Rev. 2; the CSO uses NACE Rev. 2.1 for statistics from 2026", SOURCES.ieCsoNace, "2026-12-14"),
+        "the Companies Act 2014 names NACE Rev. 2. The CSO uses NACE Rev. 2.1 for statistics from 2026", SOURCES.ieCsoNace, "2026-12-14"),
     edition("US", { from: "2022-01-01", value: "NAICS 2022" },
         "NAICS 2027 was proposed in July 2026, for use once adopted", SOURCES.usNaics2022, "2026-12-14"),
     edition("CA", { from: "2026-10-23", startKnown: false, value: "NAICS Canada 2022 v1.0" },
@@ -507,7 +507,7 @@ const ROWS: readonly LegalFigure[] = [
     edition("AU", { from: "2026-10-23", startKnown: false, value: "ANZSIC 2006 Revision 2.0" },
         "the ABS is reviewing ANZSIC", SOURCES.auAnzsic2006, "2026-10-23"),
     edition("NZ", { from: "2022-04-01", value: "BIC Code List 2022" },
-        "the BIC list is updated each year; a later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
+        "the BIC list is updated each year. A later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
     edition("default", { from: "2026-10-23", startKnown: false, value: "ISIC Rev. 4" },
         "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-10-23"),
     // THE FIGURES ONCE HELD ONLY IN A SENTENCE (Research 25 F4, F5, F16 to F21; the refresh proposal R1, owner's go 2026-12-27 07:19 UTC+2): each sentence
@@ -885,32 +885,70 @@ export function leastTimeOffWeeks(country: string, date: Date | string): number 
     return figureOn<number>("annual-leave-least", country, date)?.value ?? (figure.values[0].value as number);
 }
 
+/** One dated part of a figure as an "i" lays it out (Interface 9 s8.9): its heading, then one row a value, each led by whom it is for. */
+export interface FigurePeriod {
+    /** "From 1 Apr 2026", "In force on 19 Nov 2026", "Expected from 1 Apr 2028"; empty for a lone value whose start the source does not give. */
+    heading: string;
+    /** One value a row: whom it is for first ("21 and over"), then the value ("£12.71"); a figure of one value has an empty label. */
+    rows: { label: string; value: string }[];
+    /** What an expected value rests on, a sentence under its rows. */
+    basis?: string;
+}
+
+/** A law's figure laid out for the "i" (Interface 9 s8.9): drawn by InfoNote as its name, dated parts with one value a row, then its lines. */
+export interface FigurePoint { title: string; figure: { periods: FigurePeriod[]; note?: string; checked?: string } }
+
 /**
- * WHAT THE "i" SAYS OF A FIGURE (Research 25 s5.3): one sentence after the help text, beside the Source link -- when the value in force started, the next value
- * where one is published (or, after the last published one, that the value is expected and on what basis), and when it was checked. `shown` writes one value as
- * the place shows it ("£12.71"). Empty where the register holds no value on that day.
- *   "In force from 1 Apr 2026; £13.21 from 1 Apr 2027. Checked 14 Dec 2026."
- *   "Expected from 1 Apr 2028, the average of the last 3 rises. Checked 14 Dec 2026."
- *   "Expected from 1 Apr 2027, the law's yearly rise by consumer prices, with the Bank of Canada's forecast. Checked 14 Dec 2026."
+ * THE DATED PARTS OF A FIGURE (Research 25 s5.3; Interface 9 s8.9, owner 2026-12-27: "The information should be well structured. The app pays attention to
+ * accessibility and to people with dyslexia and other reading problems"): the value in force on the day under the day it started, then the next published value
+ * under its own day, or, after the last published one, the expected value under "Expected from" with what it rests on. `rows` writes one value as rows, whom
+ * each is for first. Empty where the register holds no value on that day.
  */
-export function figureNote<T>(id: string, country: string, date: Date | string, shown: (value: T) => string): string {
+export function figurePeriods<T>(id: string, country: string, date: Date | string, rows: (value: T) => { label: string; value: string }[]): FigurePeriod[] {
     const figure = legalFigure(id, country);
     const inForce = figureOn<T>(id, country, date);
     const expected = figureExpectedOn<T>(id, country, date);
     if (!figure || !inForce || !expected) {
-        return "";
+        return [];
     }
-    const checked = " Checked " + shownDay(figure.checked) + ".";
     if (expected.expected) {
         const published = figure.values.filter(entry => !entry.estimate).length;
         const basis = expected.basis === "formula" ? figure.indexation!.basis
-            : expected.basis === "estimate" ? figure.values.filter(entry => entry.estimate && entry.from <= expected.from).reverse()[0].estimate!.source.publisher + "'s estimate"
-            : "the average of the last " + Math.min(TREND_CHANGES, published - 1) + " rises";
-        return "Expected from " + shownDay(expected.from) + ", " + basis + "." + checked;
+            : expected.basis === "estimate" ? "The " + figure.values.filter(entry => entry.estimate && entry.from <= expected.from).reverse()[0].estimate!.source.publisher + "'s estimate"
+            : "The average of the last " + Math.min(TREND_CHANGES, published - 1) + " rises";
+        return [{ heading: "Expected from " + shownDay(expected.from), rows: rows(expected.value), basis: basis.charAt(0).toUpperCase() + basis.slice(1) + "." }];
     }
-    const start = figure.values.find(entry => entry.from === inForce.from)?.startKnown === false ? "In force on " + shownDay(figure.checked) : "In force from " + shownDay(inForce.from);
     const next = inForce.until ? figure.values.find(entry => entry.from === inForce.until) : undefined;
-    return start + (next ? "; " + shown(next.value as T) + " from " + shownDay(next.from) : "") + "." + checked;
+    // (A value whose start the source does not give has no day of its own to head it: alone, it stands under no heading, the check day saying when it was
+    // found in force; beside a next value it reads "In force on" that day.)
+    const unknown = figure.values.find(entry => entry.from === inForce.from)?.startKnown === false;
+    const start = unknown ? (next ? "In force on " + shownDay(figure.checked) : "") : "From " + shownDay(inForce.from);
+    return [
+        { heading: start, rows: rows(inForce.value) },
+        ...(next ? [{ heading: "From " + shownDay(next.from), rows: rows(next.value as T) }] : [])
+    ];
+}
+
+/** The day a figure's row was last checked, as the "i" says it: "Checked 14 Dec 2026." Empty where there is no row. */
+export function figureChecked(id: string, country: string): string {
+    const figure = legalFigure(id, country);
+    return figure ? "Checked " + shownDay(figure.checked) + "." : "";
+}
+
+/**
+ * WHAT A FIGURE'S DATES SAY IN ONE LINE, for a list that has no room for rows (the Workbook's Review): the same parts as `figurePeriods`, each its own short
+ * sentence. `shown` writes one value as the place shows it ("£12.71"). Empty where the register holds no value on that day.
+ *   "In force from 1 Apr 2026. From 1 Apr 2027: £13.21. Checked 14 Dec 2026."
+ *   "Expected from 1 Apr 2028. The average of the last 3 rises. Checked 14 Dec 2026."
+ */
+export function figureNote<T>(id: string, country: string, date: Date | string, shown: (value: T) => string): string {
+    const periods = figurePeriods<T>(id, country, date, value => [{ label: "", value: shown(value) }]);
+    if (!periods.length) {
+        return "";
+    }
+    const [first, next] = periods;
+    const opening = first.basis ? first.heading + ". " + first.basis : first.heading ? first.heading.replace(/^From /, "In force from ") + "." : "In force on " + shownDay(legalFigure(id, country)!.checked) + ".";
+    return opening + (next ? " " + next.heading + ": " + next.rows[0].value + "." : "") + " " + figureChecked(id, country);
 }
 
 /** The day a row is next due for review: the first review day after its last check. */

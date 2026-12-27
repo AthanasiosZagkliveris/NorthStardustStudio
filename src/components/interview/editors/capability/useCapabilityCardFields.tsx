@@ -121,7 +121,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 ...(payCheck(cost) === "under-adult" ? [payWarningText()] : []),
                 ...figuresInForce(organisation.country, organisation.subdivision, payDay)
                     .filter(row => (row.key === organisation.country || row.key === organisation.country + "-" + region) && legalFigure("minimum-wage", row.key) && /minimum wage/i.test(row.text))
-                    .flatMap(row => [row.text, { title: "Source", source: legalFigure("minimum-wage", row.key)!.source }]),
+                    .flatMap(row => [{ title: row.table.title, figure: row.table }, { title: "Source", source: legalFigure("minimum-wage", row.key)!.source }]),
                 ...payNotes(organisation.country, payDay).map(note => note.source ? { title: "Source", source: note.source } : note.text!)
             ].filter(point => point !== "")
         } : null;
@@ -1168,7 +1168,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         return {
                         field: "Working Hours", by: "business", keyLabel: "Working Hours", side: true,
                         info: [
-                            "The hours " + (weekly ? "a week" : "a month") + " they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.",
+                            "The hours " + (weekly ? "a week" : "a month") + " they are paid to work, as the Offerings' delivery needs them. Their activities come out first. The rest delivers their part of each sale, from their start date.",
                             ...workingWeekInfo(organisation.country, place, slot.startDate || todayIsoDate(), moneyFormatter(organisationCurrency)),
                             ...paidLeaveInfo(organisation.country),
                             // (England's apprenticeship rule, so only in Great Britain's "i": Questions 19 s4.27, every "i" by country.)

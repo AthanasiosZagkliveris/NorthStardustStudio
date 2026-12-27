@@ -1,5 +1,6 @@
 import type { DateAwayValue } from "../capability/datesAway.ts";
-import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
+import { figureChecked, figureOn, figurePeriods, legalFigure, type FigurePoint } from "../legal/LegalFigures.ts";
+import { todayIsoDate } from "../answers/AnswerProcess.ts";
 import { SOURCES, type Source } from "../Sources.ts";
 import type { DateAwayKind } from "../capability/datesAway.ts";
 
@@ -77,7 +78,27 @@ export function maternityPayLeft(rows: readonly DateAwayValue[] | undefined, mon
     return out;
 }
 
-type Note = { text: string; source?: undefined } | { text?: undefined; source: Source };
+type Note = { text: string; source?: undefined; figure?: undefined } | { text?: undefined; source: Source; figure?: undefined } | { text?: undefined; source?: undefined; figure: FigurePoint };
+
+/** Great Britain's Statutory Maternity Pay laid out as every law's figure is (Interface 9 s8.9): one part a row, whom it is for first, then what it means. */
+function maternityFigure(today: string): FigurePoint | null {
+    const figure = legalFigure("maternity-pay", "GB");
+    if (!figure) {
+        return null;
+    }
+    const first = figure.values[0].from;
+    return {
+        title: figure.label,
+        figure: {
+            periods: figurePeriods<MaternityRates>("maternity-pay", "GB", today < first ? first : today, rates => [
+                { label: "First " + rates.firstWeeks + " weeks", value: rates.share + "% of average weekly earnings" },
+                { label: "Weeks " + (rates.firstWeeks + 1) + " to " + rates.weeks, value: "£" + rates.flat.toFixed(2) + " a week, or " + rates.share + "% if lower" }
+            ]),
+            note: "It takes the place of the pay. HMRC pays back " + (figure.values.slice(-1)[0].value as MaternityRates).reclaim + "%, or " + (figure.values.slice(-1)[0].value as MaternityRates).smallReclaim + "% to a small employer.",
+            checked: figureChecked("maternity-pay", "GB")
+        }
+    };
+}
 
 /**
  * WHAT A MEMBER OF STAFF'S LEAVE MEANS FOR THE PAY, in the business's own country (Questions 19 s4.29; the "i" beside the kind on the Taskbook's Leave tab):
@@ -97,9 +118,9 @@ export function leaveNotes(country: string, kind: DateAwayKind): Note[] {
     if (kind !== "parental") {
         return [];
     }
-    const flat = (legalFigure("maternity-pay", "GB")?.values.slice(-1)[0]?.value as { flat: number } | undefined)?.flat;
+    const maternity = country === "GB" ? maternityFigure(todayIsoDate()) : null;
     switch (country) {
-        case "GB": return [{ text: "Statutory Maternity Pay takes the place of the pay: 90% of average weekly earnings for 6 weeks, then £" + (flat ?? 0).toFixed(2) + " a week or 90% if lower, to 39 weeks. HMRC pays back 92%, or 109% to a small employer." }, { source: SOURCES.gbMaternityPayEmployers }, { source: SOURCES.gbRecoverStatutoryPayments }];
+        case "GB": return [...(maternity ? [{ figure: maternity }] : []), { source: SOURCES.gbMaternityPayEmployers }, { source: SOURCES.gbRecoverStatutoryPayments }];
         case "IE": return [{ text: "The pay stops on these dates: the Department of Social Protection pays Maternity Benefit to the parent." }, { source: SOURCES.ieMaternityBenefit }];
         case "CA": return [{ text: "The pay stops on these dates: Employment Insurance pays maternity and parental benefits (in Québec, the province's own plan)." }, { source: SOURCES.caEiMaternityParental }];
         case "AU": return [{ text: "The pay stops on these dates: Parental Leave Pay is funded by the government." }, { source: SOURCES.auPaymentDuringParentalLeave }];

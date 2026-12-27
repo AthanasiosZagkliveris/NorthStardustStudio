@@ -225,4 +225,36 @@ describe("InfoNote", () => {
 
     });
 
+    it("lays a law's figure out by date, one value a row with whom it is for first, each line its own (Interface 9 s8.9; owner, 2026-12-27)", () => {
+
+        render(
+            <InfoNote
+                label="Rate"
+                points={[
+                    {
+                        title: "Minimum wage, per hour",
+                        figure: {
+                            periods: [
+                                { heading: "From 1 Apr 2026", rows: [{ label: "21 and over", value: "£12.71" }, { label: "18 to 20", value: "£10.85" }] },
+                                { heading: "From 1 Apr 2027", rows: [{ label: "21 and over", value: "£13.21" }, { label: "18 to 20", value: "£11.27" }] }
+                            ],
+                            checked: "Checked 27 Dec 2026."
+                        }
+                    }
+                ]}
+            />
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Rate: what this means" }));
+
+        const periods = [...document.querySelectorAll(".info-note-figure-period")];
+        expect(periods.map(period => period.querySelector(".info-note-figure-heading")?.textContent)).toEqual(["From 1 Apr 2026", "From 1 Apr 2027"]);
+        // (A description list: each row read out as whom it is for, then the value, bold.)
+        const rows = [...periods[0].querySelectorAll(".info-note-figure-row")].map(row => [row.querySelector("dt")?.textContent, row.querySelector("dd .info-note-key")?.textContent]);
+        expect(rows).toEqual([["21 and over", "£12.71"], ["18 to 20", "£10.85"]]);
+        expect(document.querySelector(".info-note-figure")?.textContent).not.toContain(";");
+        expect(screen.getByText("Checked 27 Dec 2026.")).toBeTruthy();
+
+    });
+
 });

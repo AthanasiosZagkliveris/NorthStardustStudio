@@ -1,6 +1,6 @@
 import { hoursMinutesText } from "../../controls/hoursInput.ts";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, DERIVED_ACTIVITY_CATEGORY, BUSINESS_RESOURCE_GROUPS, frequencyIdsOf, unitsOf, BusinessActivityValue, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, todayIsoDate, ACTIVITY_FREQUENCIES } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
+import { figureChecked, figurePeriods, leastTimeOffWeeks, legalFigure } from "../../../framework/engine/legal/LegalFigures.ts";
 import { DeliveryValue } from "../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../framework/engine/financial/Amounts.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
@@ -175,8 +175,19 @@ export function paidLeaveInfo(country: string): InfoPoint[] {
     if (!figure || least === null) {
         return [];
     }
+    // (Laid out as every law's figure is, Interface 9 s8.9: its name, the day it holds from, the value on its own row, the note and the check.)
+    const day = todayIsoDate();
+    const first = figure.values[0].from;
     return [
-        (least > 0 ? figure.label + ": at least " + least + " weeks of paid leave a year." : figure.label + ": none in law.") + (figure.note ? " " + figure.note : "") + " For information: it is not taken out of the hours.",
+        {
+            title: figure.label,
+            figure: {
+                periods: figurePeriods<number>("annual-leave-least", country, day < first ? first : day, weeks => [weeks > 0 ? { label: "At least", value: weeks + " weeks a year" } : { label: "", value: "None in law" }]),
+                note: figure.note,
+                checked: figureChecked("annual-leave-least", country)
+            }
+        },
+        "For information: it is not taken out of the hours.",
         { title: "Source", source: figure.source }
     ];
 }

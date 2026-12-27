@@ -1348,9 +1348,9 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - puts a Watch out after the instructions and before the references
   - finds the key values: money, shares, figures with units, marked words
 
-#### InfoNote.test.tsx (12)
+#### InfoNote.test.tsx (13)
 
-- **InfoNote** (12)
+- **InfoNote** (13)
   - renders a Formula point and a source link
   - draws the groups in their order, a hairline between two, key values bold (owner, 2026-12-15)
   - draws one Watch out after the instructions, kept with the references beyond the three points
@@ -1363,6 +1363,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - leaves a label without a note as plain text
   - opens inside a locked card's disabled fieldset, by tap and by key (owner, 2026-12-03)
   - draws a warning as a red "!" that opens its note as an "i" does (owner, 2026-12-14)
+  - lays a law's figure out by date, one value a row with whom it is for first, each line its own (Interface 9 s8.9; owner, 2026-12-27)
 
 #### InterviewInput.test.tsx (5)
 
@@ -4190,12 +4191,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **the reader on saved copies of pages (the refresh proposal R7)** (1)
   - finds a value its page shows, says when the page shows another, and leaves a page it has no copy of to a person
 
-#### FiguresInForce.test.ts (4)
+#### FiguresInForce.test.ts (5)
 
-- **figures in force for an Organisation (Research 25 s6, R5)** (4)
+- **figures in force for an Organisation (Research 25 s6, R5)** (5)
   - lists a UK Organisation's minimum wage bands, VAT threshold and registry fees, each with when it came into force and was checked
   - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
   - says an expected value and its basis once the published ones run out
+  - lays each figure out for the "i" by date, one value a row with whom it is for first, never run together in one sentence (Interface 9 s8.9)
   - holds nothing for a country the register has no rows for
 
 #### LawSources.test.ts (4)
@@ -4363,7 +4365,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - reads a week where the country pays by the week, a month in Great Britain or for a Monthly pay
   - keeps the hours a month: a week is x 52 / 12
   - holds the box at a hard limit only: Ireland 48, the Northwest Territories and Nunavut 60
-  - names each country's own week and sick pay in the "i"
+  - names each country's own week and sick pay in the "i", each figure laid out by date with one value a row (Interface 9 s8.9)
 
 ### src/framework/engine/status/
 

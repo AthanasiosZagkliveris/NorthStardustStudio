@@ -85,7 +85,11 @@ describe("a Staff card's Parental dates in the costs", () => {
 describe("the leave \"i\" by country", () => {
     const text = (country: string, kind: "parental" | "training" | "holiday") => leaveNotes(country, kind).map(note => note.text ?? "").join(" ");
     it("says who pays Parental leave, in the business's own country only", () => {
-        expect(text("GB", "parental")).toContain("Statutory Maternity Pay");
+        // (Great Britain's Statutory Maternity Pay is laid out as every law's figure is: one part a row, whom it is for first, Interface 9 s8.9.)
+        const maternity = leaveNotes("GB", "parental").find(note => note.figure)!.figure!;
+        expect(maternity.title).toBe("Statutory Maternity Pay");
+        expect(maternity.figure.periods[0].rows).toEqual([{ label: "First 6 weeks", value: "90% of average weekly earnings" }, { label: "Weeks 7 to 39", value: "£194.32 a week, or 90% if lower" }]);
+        expect(maternity.figure.note).toBe("It takes the place of the pay. HMRC pays back 92%, or 109% to a small employer.");
         expect(text("IE", "parental")).toContain("Maternity Benefit");
         expect(text("CA", "parental")).toContain("Employment Insurance");
         expect(text("AU", "parental")).toContain("Parental Leave Pay");
