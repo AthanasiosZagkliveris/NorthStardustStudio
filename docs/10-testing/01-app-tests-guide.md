@@ -4279,6 +4279,14 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - say whom Australia's Privacy Act covers, its turnover line from the register
   - say the own sales tax of the province where a Canadian business works, beside the GST, and nothing in an HST province
 
+#### MachineInstallation.test.ts (4)
+
+- **what a machine needs before its first run, by the activity code and the country** (4)
+  - reads each country's own scheme for the same work
+  - names no connection for work whose machines plug in
+  - gives every country a point for each connection, the check before first use, and an accepted page for each
+  - keeps the check before first use without a code that needs an installer, and says nothing for a country it has no rules for
+
 #### OfferingActivities.test.ts (3)
 
 - **the Offerings against the activity codes (2026-12-18, G3 and G8)** (3)
