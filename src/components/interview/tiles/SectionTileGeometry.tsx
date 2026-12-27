@@ -519,6 +519,11 @@ export function boldWords(text: string): ReactNode {
 export const CHANNEL_TILE_HUE = 172;
 
 
+/** The hue of an activity card an Offering made (the palette's periwinkle, a blue; owner, 2026-12-27 09:48 UTC+2: "Make the offering-based activity cards a single
+ * colour (like the channel-made offering cards) in a blue tint"). */
+export const OFFERING_MADE_TILE_HUE = 228;
+
+
 /**
  * THE POINT A TILE SCALES FROM (150% on hover): the corner of the group it stands in (the left column from its left edge, the
  * right from its right, the middle from the centre; the top row from the top, the bottom from the bottom; a single row or

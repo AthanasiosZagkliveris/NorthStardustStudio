@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import HoursCell from "./HoursCell.tsx";
-import { HOURS_LIMITS, hoursLimitOfPeriod, hoursStep, keptHoursText, shownHoursText, typedHoursText } from "./hoursInput.ts";
+import { HOURS_LIMITS, TEAM_HOURS_MOST, hoursLimitOfPeriod, hoursStep, keptHoursText, shownHoursText, typedHoursText } from "./hoursInput.ts";
 
 let kept = "";
 function Box({ start, maxHours = HOURS_LIMITS.month }: { start: string; maxHours?: number }) {
@@ -50,6 +50,9 @@ describe("the Time cell, hh:mm (owner, 2026-12-21)", () => {
         expect(hoursLimitOfPeriod("in all")).toBe(8760);
         expect(hoursStep(HOURS_LIMITS.month)).toBe("xs");
         expect(hoursStep(HOURS_LIMITS.year)).toBe("code");
+        // (A Team cell holds up to 999:59 on every card, the XS step, so its hours stand beside the name with the name whole: owner, 2026-12-27.)
+        expect(hoursStep(TEAM_HOURS_MOST)).toBe("xs");
+        expect(keptHoursText("1200:00", TEAM_HOURS_MOST)).toBe("999");
     });
 
     it("rolls minutes over 59 into the hours once it is left, and a point on a phone's keypad stands for the colon", () => {
