@@ -62,3 +62,25 @@ describe("the Taskbook's costs", () => {
         expect(staffWeeks(every, "nobody", "AU", none, "2027-03-01", "2027-05-30")).toEqual([]);
     });
 });
+
+describe("overtime by the place where the business works (the law by place proposal P2 and P3)", () => {
+    // (A Sacramento meal-prep cook: four 10-hour days a week, 40 hours, the card's own week, at $20 an hour. No breaks are passed, so only the shifts count.)
+    const days = (["mon", "tue", "wed", "thu"] as const).map((day, at) => ({ id: "d" + at, day, hours: "10", times: "1", start: "07:00" }));
+    const cook = staff({ id: "cook", name: "Cook", hoursAvailable: "173.3333", cost: { price: "3466.666", frequency: "monthly", frequencyOther: "", unit: "", currency: "" } });
+    const shifts = activity("prep", "cook", { frequency: "weekly", hours: { cook: "40" }, placements: { cook: { slots: days } } });
+    const capability = capabilityWith({}, { resources: [cook], activities: [shifts] });
+
+    it("pays California's daily overtime on the hours past 8 a day, which the federal week leaves out", () => {
+        const week = (place: string) => taskbookCosts(capability, "US", none, "2027-03-01", "2027-03-07", "", place);
+        expect(week("")).toEqual([]);
+        // (2 hours past 8 on each of 4 days: 8 hours at half the $20 again, $80.)
+        expect(week("CA").map(line => [line.id, line.amount])).toEqual([["cook:taskbook-extra", 80]]);
+        // (Colorado counts a day past 12 hours only: none.)
+        expect(week("CO")).toEqual([]);
+    });
+
+    it("pays British Columbia's daily overtime, and Ontario's (the country's row) none within its 44-hour week", () => {
+        expect(taskbookCosts(capability, "CA", none, "2027-03-01", "2027-03-07", "", "BC").map(line => line.amount)).toEqual([80]);
+        expect(taskbookCosts(capability, "CA", none, "2027-03-01", "2027-03-07", "", "ON")).toEqual([]);
+    });
+});

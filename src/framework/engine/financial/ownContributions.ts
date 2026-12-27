@@ -11,7 +11,7 @@ import { parseDecimal } from "./Amounts.ts";
     - United States: self-employment tax, on 92.35% of the net earnings once that comes to $400: Social Security at both halves (12.4%) up to the wage base, and
       Medicare at both halves (2.9%) on all of it; the rates and the base are the employer-tax row's.
     - Canada: both halves of CPP above the basic exemption up to the YMPE, and of CPP2 up to the YAMPE, from the employer-tax row. Quebec's QPP is the
-      province's (the place rules).
+      province's: both halves of the QPP and QPP2, from Quebec's own row (the law by place proposal P2).
     - Ireland, Australia and New Zealand: none here.
 
     Worked out on each plan year's profit, as the forecast's income tax is: accrued month by month on the year's profit so far, so the months of a year add up to
@@ -52,6 +52,10 @@ function yearly(country: string, place: string, day: string): ((profit: number) 
         const rates = ratesOn("employer-tax", "CA", day);
         return rates ? profit => (Math.max(0, Math.min(profit, rates.ympe) - rates.exemption) * rates.cpp * 2 + Math.max(0, Math.min(profit, rates.yampe) - rates.ympe) * rates.cpp2 * 2) / 100 : null;
     }
+    if (country === "CA" && place === "QC") {
+        const rates = ratesOn("employer-tax", "CA-QC", day);
+        return rates ? profit => (Math.max(0, Math.min(profit, rates.mpe) - rates.exemption) * rates.qpp * 2 + Math.max(0, Math.min(profit, rates.ampe) - rates.mpe) * rates.qpp2 * 2) / 100 : null;
+    }
     return null;
 }
 
@@ -67,7 +71,7 @@ export function profitShares(founders: readonly Founder[]): Record<string, numbe
  */
 export function ownContributions(country: string, place: string, founders: readonly Founder[], profit: readonly number[], start: { month: string; year: string }): OwnContributions | null {
     const figureId = country === "GB" || country === "US" ? "self-employed-contributions" : "employer-tax";
-    const figure = legalFigure(figureId, country);
+    const figure = legalFigure(figureId, country === "CA" && place === "QC" ? "CA-QC" : country);
     if (!figure || founders.length === 0 || yearly(country, place, start.year + "-" + String(start.month).padStart(2, "0") + "-15") === null) {
         return null;
     }
@@ -89,6 +93,6 @@ export function ownContributions(country: string, place: string, founders: reado
             }
         });
     }
-    const label = country === "GB" ? "Class 4 National Insurance" : country === "US" ? "Self-employment tax" : "CPP contributions, both halves";
+    const label = country === "GB" ? "Class 4 National Insurance" : country === "US" ? "Self-employment tax" : place === "QC" ? "QPP contributions, both halves" : "CPP contributions, both halves";
     return { label, owners, source: figure.source };
 }

@@ -2672,12 +2672,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - unticks it on a Customer Engagement channel, keeping what is keyed by Offering
   - leaves an answer that holds none of them as it is
 
-#### overtime.test.ts (3)
+#### overtime.test.ts (5)
 
 - **the hours past the law's week** (3)
   - cost half as much again in the US past 40 hours a week, and in Ontario past 44
   - adds nothing within the week, where the law sets no rate, or where the pay an hour is not known
   - is a monthly line of the Staff card's own, which the employer's on-costs read as pay
+- **the week by the place where the business works (the law by place proposal P2 and P3)** (2)
+  - reads the province's week first, the country's after
+  - pays New Brunswick's overtime at 1.5 times the minimum wage, so a pay above that adds nothing
 
 #### OwnerMinimumPay.test.ts (5)
 
@@ -3896,15 +3899,16 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
 
-#### employerCosts.test.ts (6)
+#### employerCosts.test.ts (7)
 
-- **employer costs by country** (6)
+- **employer costs by country** (7)
   - Great Britain: 15% above the Secondary Threshold, the Employment Allowance off first
   - Ireland: the lower PRSI rate up to EUR 552 a week, the higher above, the October 2026 rates
   - United States: Social Security to the wage base, Medicare on all, FUTA on the first $7,000
   - Canada: CPP above the monthly exemption, CPP2 past the YMPE, EI at 1.4 times; Quebec has no CPP here
   - the pension duty: GB 3% between the limits from GBP 10,000 a year, IE 1.5% from EUR 20,000, AU 12%, NZ 3.5%
   - New Zealand's ACC work levy: the main BIC code's unit rate plus Working Safer, per $100, up to the maximum liable earnings
+  - Quebec: the QPP in place of the CPP, the QPIP and the Health Services Fund (the law by place proposal P2)
 
 #### fairPay.test.ts (4)
 
@@ -4074,7 +4078,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **ownContributions** (5)
   - Great Britain: Class 4, 6% between the profits limits and 2% above
   - United States: self-employment tax on 92.35% of the earnings, Social Security up to the wage base
-  - Canada: both halves of CPP and CPP2; Quebec's QPP is the province's
+  - Canada: both halves of CPP and CPP2; in Quebec both halves of the QPP and QPP2 (the law by place proposal P2)
   - splits the profit by Ownership, else equally; none in Ireland, Australia and New Zealand
   - nothing on a loss
 
@@ -4145,7 +4149,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-#### taskbookCosts.test.ts (5)
+#### taskbookCosts.test.ts (7)
 
 - **the Taskbook's costs** (5)
   - costs nothing with no staff and no added Hrs (both examples)
@@ -4153,6 +4157,9 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
   - gives a Staff card's planned hours week by week, and the contract they make (Questions 19 s4.28)
+- **overtime by the place where the business works (the law by place proposal P2 and P3)** (2)
+  - pays California's daily overtime on the hours past 8 a day, which the federal week leaves out
+  - pays British Columbia's daily overtime, and Ontario's (the country's row) none within its 44-hour week
 
 ### src/framework/engine/legal/
 
@@ -4166,6 +4173,15 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **contractName and contractLoading** (2)
   - names the irregular contract in each country's words
   - adds the 25% casual loading in Australia only
+
+#### EmployerPlaceNotes.test.ts (5)
+
+- **the Pay "i" by place** (5)
+  - names each province's employer health tax line, and Quebec's own contributions
+  - names the state unemployment tax in every state, and California's ABC test there only
+  - names the state's payroll tax and workers' compensation, and Western Australia's own system for an employer that is not a company
+  - names Ireland's Employment Regulation Order and the UK nations' farm wage orders by the main activity
+  - writes no semicolon or em dash in any text (owner, 2026-12-27)
 
 #### figuresChecked.test.ts (2)
 

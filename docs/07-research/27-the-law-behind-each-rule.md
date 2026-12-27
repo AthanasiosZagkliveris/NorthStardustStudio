@@ -122,9 +122,8 @@ The activity codes (L1 to L5), the currencies (L9) and the useful lives of asset
 Research 26 names G1 to G12. This research adds:
 
 - **G13** Canada: a provincial corporation's own fees are not held. (Its registration in another province where it works is the legal start CA3.)
-- **G14** Canada: the provincial employer health taxes are not named in the "i".
-- **G15** Sector orders above the national floor: Australia's modern awards (pay, overtime, breaks, holiday premiums), Ireland's Employment Regulation Orders and construction Sectoral Employment Order, the Agricultural Wages Orders of Scotland and Wales and Northern Ireland's board, and Quebec's decrees. The app names none, and an Australian staff card uses the national minimum wage where an award sets its own minimum rates.
-- **G16** The US "i" on employee or in business does not say that some states apply a stricter test.
+- **G15** Sector orders above the national floor: the construction Sectoral Employment Order and Quebec's decrees are not named. Australia's modern awards, Ireland's Employment Regulation Orders (contract cleaning, security, early years, by the main activity's NACE code) and the agricultural wages orders of Scotland, Wales and Northern Ireland (SIC division 01) are named in the Pay "i", and the founder types the order's rate.
+- **G16** The US "i" on employee or in business names California's ABC test on the Pay "i" only; other states' stricter tests are not named.
 - **G18** The US product safety lines name no state's own rule beyond California's Proposition 65.
 - **G20** The music licence is not named in the US and Canada.
 
