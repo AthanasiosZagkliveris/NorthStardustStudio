@@ -53,6 +53,14 @@ describe("the organisation planner", () => {
         expect(plan([late("move")], {}, "2027-03-01", "2027-03-02").map(block => block.date + " " + block.hours)).toEqual(["2027-03-01 1", "2027-03-02 1"]);
     });
 
+    it("lays no work of a change before its activity starts", () => {
+        const weaving = activity("weave", { startDate: "2027-03-10", ...slots([{ id: "w", day: "tue", hours: "6", times: "1", start: "09:00" }]) });
+        const books: TaskbookChange = { id: "books", section: "monthly", activityId: "weave", personId: "p", on: "1-tue", hours: "3", start: "", basis: 6 };
+        // (2 March 2027 is the first Tuesday, before the weaving starts; 6 April is the first Tuesday after it.)
+        expect(plan([weaving], { changes: [books] }, "2027-03-01", "2027-03-07")).toEqual([]);
+        expect(plan([weaving], { changes: [books] }, "2027-04-05", "2027-04-07").map(block => block.date + " " + block.hours)).toEqual(["2027-04-06 3"]);
+    });
+
     it("removes the work of a holiday and of leave, moves nothing, and flags due work", () => {
         const monthly = activity("payroll", { frequency: "monthly", ...slots([{ id: "m", on: "day-17", hours: "2", times: "1", start: "10:00" }]) });
         // (17 March 2027 is a public holiday here: Day 17 is not moved, it is flagged.)

@@ -2994,7 +2994,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 18 throws woven in the Taskbook's hours before the opening (17 ready on 1 April, the 18th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £1,007.64 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 16 throws woven in the weaving hours the Taskbook leaves after March's other work (15 ready on 1 April, the 16th on 3 April), the yarn of the two orders before the opening (65 cones), the labels and boxes, and the first workshop kits, £3,472.58 of materials and £895.68 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3252,7 +3252,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £14,282 both; with its stools bought on the opening day, £14,150 before and £14,270 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws ready on 1 April and the 18th on 3 April, £4,480; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 15 throws ready on 1 April and the 16th on 3 April, £4,368; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
@@ -3610,14 +3610,15 @@ Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes
 
 ### src/framework/engine/capability/
 
-#### taskbookPlan.test.ts (13)
+#### taskbookPlan.test.ts (14)
 
-- **the organisation planner** (13)
+- **the organisation planner** (14)
   - stands Daily work on every open day untimed, and keeps Weekly work waiting until arranged
   - reads a placing saved before the slots as slots, timed
   - splits a row's Hrs into its Times, spread over the day from its Start
   - never takes a time twice: the next work starts when the earlier ends, and splits around what is taken
   - follows the row's choice at closing time
+  - lays no work of a change before its activity starts
   - removes the work of a holiday and of leave, moves nothing, and flags due work
   - lets a later section change earlier work, never the other way round, and says when the work above changed since
   - moves a change's work to its new date, earlier or later, also when the day it leaves lies past the plan's last day
