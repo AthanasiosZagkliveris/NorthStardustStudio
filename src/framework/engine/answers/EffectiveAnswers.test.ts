@@ -96,8 +96,8 @@ describe("the Differentiation and the end user's outcome start from the Position
         expect(cleared.questions.differentiation).toEqual([]);
         expect(effectiveSegmentAnswers(cleared, proxy).differentiation).toEqual([]);
         expect(segmentSettle({ differentiation: [] }, segmentContextFor(proxy, false))).toEqual({ differentiation: [] });
-        // (A saved answer over the stage's limit goes back to empty, as on Positioning.)
-        expect(segmentSettle({ differentiation: ["cost", "premium"] }, segmentContextFor({ ...proxy, stage: "plan" }, false))).toEqual({ differentiation: [] });
+        // (A saved answer over the stage's limit stays and the Review lists it, as on Positioning: Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2.)
+        expect(segmentSettle({ differentiation: ["cost", "premium"] }, segmentContextFor({ ...proxy, stage: "plan" }, false))).toEqual({ differentiation: ["cost", "premium"] });
     });
 
     it("asks the end user's outcome only where the Segment has an end user", () => {

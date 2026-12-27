@@ -4,6 +4,7 @@ import { AnswerType } from "../enums/AnswerType.ts";
 import { frameworkRegistry } from "./FrameworkRegistry.ts";
 import { systems } from "../../data/systems";
 import { asBusinessCapabilityValue, asBusinessFoundationValue, createBusinessActivity } from "./answers/AnswerUtils.ts";
+import { asLegalEntityValue } from "./answers/AnswerLegal.ts";
 import { figuresOnceEach, nothingOpen, reviewItems } from "./ReviewItems.ts";
 import { positioningLacks } from "./OpenItems.ts";
 import lumenText from "../../data/examples/lumen-and-loom-studio.json?raw";
@@ -73,6 +74,41 @@ describe("the Review page's items", () => {
             "3. Business System → 1. Foundation: London Homemakers, The Considered Nester: “How does this person compare options?” has 4, more than 3: keep the main ones."
         ]);
         expect(over.every(item => item.group === "second-look")).toBe(true);
+    });
+
+    // (Plan A of the "max" limits, owner's go 2026-12-25 00:45 UTC+2: a stage change keeps an answer over the new limit, and the Review lists it once.)
+    test("a Positioning answer over the stage's limit stays and is one second look, at Positioning", () => {
+        const sessions = load();
+        const identity = sessions[1]!;
+        const legal = pageOf(identity, AnswerType.LegalEntity);
+        const entity = asLegalEntityValue(identity.getResponse(legal.number));
+        identity.saveResponse(legal.number, { ...entity, organisation: { ...entity.organisation, purpose: ["creation", "gifting"] } });
+        // (No Opening Date: Planning, one purpose.)
+        const over = reviewItems({ sessions, titles, organisationName: "Lumen" }).filter(item => /more than/.test(item.text));
+        expect(over.map(item => item.text)).toEqual([
+            "1. Identity System → " + legal.number + ". " + legal.title + ": Early Positioning: “Purpose” has 2, more than 1: keep the main one."
+        ]);
+        expect(over[0].group).toBe("second-look");
+        expect(over[0].place).toMatchObject({ systemNumber: 1, sectionNumber: legal.number });
+        // A growing business has no limit: nothing is listed.
+        const grow = reviewItems({ sessions, titles, organisationName: "Lumen", globalSettings: { openingDate: "2015-01-01" } }).filter(item => /more than/.test(item.text));
+        expect(grow).toEqual([]);
+    });
+
+    test("keeping in touch takes three ticks, and a fourth is one second look; Differentiation takes the stage's limit", () => {
+        const sessions = load();
+        const business = sessions[3]!;
+        const page = pageOf(business, AnswerType.BusinessFoundation);
+        const foundation = asBusinessFoundationValue(business.getResponse(page.number));
+        const segment = foundation.segments[0];
+        const save = (questions: Record<string, string[]>) => business.saveResponse(page.number, { ...foundation, segments: [{ ...segment, questions: { ...segment.questions, ...questions } }, ...foundation.segments.slice(1)] });
+        const over = () => reviewItems({ sessions, titles, organisationName: "Lumen" }).filter(item => /more than/.test(item.text)).map(item => item.text);
+        save({ keep: ["newsletter", "offers", "personal"] });
+        expect(over()).toEqual([]);
+        save({ keep: ["newsletter", "offers", "personal", "auto"] });
+        expect(over()).toEqual(["3. Business System → 1. Foundation: London Homemakers: “How do you keep in touch after the sale?” has 4, more than 3: keep the main ones."]);
+        save({ differentiation: ["personal", "premium"] });
+        expect(over()).toEqual(["3. Business System → 1. Foundation: London Homemakers: “Differentiation” has 2, more than 1: keep the main one."]);
     });
 
     test("a System not started is one item, with the way to it", () => {
