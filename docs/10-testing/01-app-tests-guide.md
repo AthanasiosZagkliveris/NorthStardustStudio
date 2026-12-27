@@ -1783,7 +1783,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - lines up the first tile rows of the two cards with a heading-height row in Capability
   - gives each title its guidance in its own 'i' (owner, 2026-12-03: arrows that give information become an 'i'), closed to begin with, one open at a time
   - closes the guidance with Escape (the key goes no further) and with a press outside it
-  - sets the tile titles at the item step, with the bold tracking (Design 2 s4, "Text sizes by screen group"; s6, "Tracking follows weight")
+  - sets the tile titles at the body step, one under the item step (owner, 2026-12-27), with the bold tracking (Design 2 s4, "Text sizes by screen group"; s6, "Tracking follows weight")
   - sizes every text by its purpose in each screen group (owner 2026-12-08): page, chapter, dialog, item, body, small
 - **the dialog's square and backdrop** (2)
   - measures a page-wide frame from the underline of the page heading to 12px above the window's foot, over the footer's band (owner, 2026-11-12), the page card area's width, at most 92% of the window's
@@ -3113,6 +3113,13 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - draws a column a day up to 100 days, else a column a week
 - **windowLabel** (1)
   - names the window between the arrows
+
+#### workshopChoice.test.ts (3)
+
+- **Which workshop? (the Offering-made cards plan, step 4)** (3)
+  - reads the card ticked for the Offering
+  - ticks the chosen card and unticks the others, with their share
+  - makes a Workshop & Storage card for A new one
 
 ### src/framework/engine/cards/
 

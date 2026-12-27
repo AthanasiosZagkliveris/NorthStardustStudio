@@ -2042,8 +2042,10 @@
                         // 2026-12-15, replacing 2026-12-11's item step in every dialog. Design 2 s8, "Tile anatomy".)
                         const smallStep = tokenPx("--font-small") || 14;
                         const phoneDialog = !!box.closest(".section-tile-dialog") && window.matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
-                        if (!rules.near(size, box.hasAttribute("data-title-small") || phoneDialog ? smallStep : 18, 0.5)) {
-                            fail("a card tile's title is 18px (14px where it is too long for its room)", box, { size });
+                        // (The body step since 2026-12-27: owner, 09:48 UTC+2, "the next lower in the hierarchy"; Design 2 s4.)
+                        const bodyStep = tokenPx("--font-body") || 16;
+                        if (!rules.near(size, box.hasAttribute("data-title-small") || phoneDialog ? smallStep : bodyStep, 0.5)) {
+                            fail("a card tile's title is the body step (the small step where it is too long for its room)", box, { size });
                         }
                     }
                     if ((box.closest(".section-tile-slot") || box).querySelectorAll(".section-tile-list > li").length === 0 && !box.closest(".section-tile-completed") && !box.closest(".section-tile-slot-empty") && !box.closest("[data-own]") && !box.hasAttribute("data-own")) {
@@ -2789,7 +2791,7 @@
             // (A dialog's tiles keep the item step even where a title is too long: owner, 2026-12-11; Design 2 s9 "Tile anatomy".)
             // (Since 2026-12-15 a dialog's tiles take the small step all together where one title is too long, and on a phone always: Design 2 s8, "Tile anatomy".)
             const phoneNow = window.matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
-            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]") && !(phoneNow && title.closest(".section-tile-dialog"))), item, "a tile or box title is the item step");
+            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]") && !(phoneNow && title.closest(".section-tile-dialog"))), body, "a tile title is the body step (owner, 2026-12-27)");
             expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")], scale("--font-small") || 14, "a title too long for its room is the small size (14), in a dialog every title with it");
             expect([...document.querySelectorAll(".section-tile-dialog .section-tile-list > li")], scale("--font-small") || 14, "a dialog tile's list is the small step");
             expect([...document.querySelectorAll(".section-tile-list > li")].filter(line => !line.closest(".section-tile-dialog")), body, "a master tile's list is the body step");

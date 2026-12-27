@@ -786,6 +786,7 @@ export default function CapabilityOverview({ rows, format = String, currency = "
                                 marks={tileMarks(row, tileLines(row, format, currency))}
                                 links={row.links}
                                 tone={row.tone}
+                                hue={row.hue}
                                 missing={row.missing}
                                 inactive={row.status === "completed"}
                                 label={kindName(row) + ": " + tileName(plainTitle(row.name), tileLines(row, format, currency))}

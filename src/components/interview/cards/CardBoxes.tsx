@@ -36,6 +36,9 @@ export interface CardBox {
     /** The colour of the section it stands in. */
     tone?: FloorTone;
 
+    /** A hue of its own, over its section's: an activity card an Offering made (OFFERING_MADE_TILE_HUE). */
+    hue?: number;
+
     /** Its lines are centred, with no bullets; its title is its name alone, with no order number. */
     plain?: boolean;
 
@@ -195,6 +198,7 @@ export default function CardBoxes({
                             marks={item.marks}
                             links={item.links}
                             tone={item.tone ?? "infrastructure"}
+                            hue={item.hue}
                             own={item.own}
                             inactive={item.inactive}
                             faded={item.faded}

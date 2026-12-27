@@ -18,6 +18,10 @@ export const HOURS_LIMITS = {
     year: 8760
 } as const;
 
+/** The most an Activity's Team cell holds for one person, whatever the card's period: 999:59, the XS step, so the hours stand beside the person's name on
+ *  every card with the name whole (owner, 2026-12-27 09:59 UTC+2: "Be consistant with the layout. Follow the green's card, place the hrs next to the names"). */
+export const TEAM_HOURS_MOST = 999;
+
 /** The most hours a cell holds for an activity's period: a day, a week, a month (or an older card's month), or a year (an annual routine, a one-off in all). */
 export function hoursLimitOfPeriod(period: string | null | undefined): number {
     return period === "a day" ? HOURS_LIMITS.day
