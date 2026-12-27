@@ -5142,6 +5142,26 @@
                 "date": "2026-12-23"
               },
               {
+                "id": "change-lm-xmas-eve-weave-maya",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-3aux8uyh",
+                "hours": "4",
+                "start": "",
+                "basis": 8,
+                "date": "2026-12-24"
+              },
+              {
+                "id": "change-lm-xmas-eve-weave-oliver",
+                "section": "events",
+                "activityId": "activity-lm-weaving",
+                "personId": "founder-z2jgpf8v",
+                "hours": "1",
+                "start": "",
+                "basis": 5,
+                "date": "2026-12-24"
+              },
+              {
                 "id": "change-lm-stock-leave-weave",
                 "section": "events",
                 "activityId": "activity-lm-weaving",
