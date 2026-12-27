@@ -115,7 +115,9 @@ export function everydayLeast(budget: SurvivalBudgetValue, date: Date | string, 
     if (country === "US") {
         return pennies(usHousehold(adultsOf(budget), date));
     }
-    return pennies(monthlyFigure("living-least", country, date)[budget.lives === "partner" ? "couple" : "single"] ?? 0);
+    // (A couple: the row's own couple rate, or the personal rate with the increase for a qualified adult, Ireland's as its page gives them.)
+    const rates = monthlyFigure("living-least", country, date);
+    return pennies(budget.lives === "partner" ? rates.couple ?? (rates.adultIncrease !== undefined ? (rates.single ?? 0) + rates.adultIncrease : 0) : rates.single ?? 0);
 }
 
 /** The name of the country's least to live on, for the "i" ("Universal Credit standard allowance"); "" where it has none. */

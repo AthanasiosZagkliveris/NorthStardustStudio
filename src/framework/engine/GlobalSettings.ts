@@ -371,15 +371,6 @@ export function amortisationOfCostOption(settings: GlobalSettingsValue, costOpti
 export const targetReserveMonthsOf = (settings: GlobalSettingsValue): number => settingNumber(settings.targetReserveMonths) ?? 3;
 
 /**
- * What a channel takes of its sales (X4): revenue x (commission % + chargeback %) + fixed fee x orders. Stripe, 100,000 of revenue and 4,000 orders:
- * 2,000 + 500 + 1,000 = 3,500.
- */
-export function channelFeeOf(row: ChannelFeeRow, revenue: number, orders: number): number {
-    const percent = (settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0);
-    return Math.round((revenue * percent / 100 + (settingNumber(row.fixedFee) ?? 0) * orders) * 100) / 100;
-}
-
-/**
  * THE TAX ON A MARKETPLACE'S FEE (owner, 2026-12-14 10:27 UTC+2: fees per marketplace): where the marketplace adds VAT or GST to its fees (feeTaxed) and the
  * business is not registered for it, the fee costs that much more -- 1 plus the country's standard rate (the register's "consumption-tax-rate") --; 1 for
  * a registered business (it reclaims the tax), a row the founder made, or a marketplace that adds none. Etsy UK for a business not VAT registered: 1.2.

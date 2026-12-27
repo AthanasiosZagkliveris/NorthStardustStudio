@@ -7,6 +7,7 @@ import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValu
 import { BUSINESS_EXTRAS, BUSINESS_PEOPLE_GROUP_IDS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
 import { founderMonthlySalary, needQuantity } from "../DemandCapacity.ts";
 import { overtimeOf, payAMonth } from "../legal/LegalFigures.ts";
+import { workPlaceOf } from "../legal/PlaceOfWork.ts";
 import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../legal/PublicHolidays.ts";
 import { taskbookCosts } from "./taskbookCosts.ts";
 import { STATE_PAID_PARENTAL, maternityPayLeft, unpaidShares } from "./parentalLeave.ts";
@@ -391,7 +392,7 @@ export function consolidateCosts(
         if (!(BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId)) {
             return;
         }
-        const over = overtimeOf(slot.cost, slot.hoursAvailable, sources.legalEntity.organisation.country, slot.startDate || new Date());
+        const over = overtimeOf(slot.cost, slot.hoursAvailable, sources.legalEntity.organisation.country, slot.startDate || new Date(), workPlaceOf(sources.legalEntity.organisation));
         if (!over || over.extra <= 0) {
             return;
         }
@@ -636,7 +637,7 @@ export function consolidateCosts(
         const holidays = new Set(place ? publicHolidaysBetween(place.lists, from, last).map(holiday => holiday.date) : []);
         const paths = new Map<string, string[]>(lines.map(line => [line.id, line.sourcePath]));
         const origins = new Map<string, Pick<CostLine, "origin" | "sourceLabel">>(lines.map(line => [line.id, { origin: line.origin, sourceLabel: line.sourceLabel }]));
-        taskbookCosts(capability, sources.legalEntity.organisation.country, holidays, from, last, sources.legalEntity.organisation.subdivision).forEach(cost => {
+        taskbookCosts(capability, sources.legalEntity.organisation.country, holidays, from, last, sources.legalEntity.organisation.subdivision, workPlaceOf(sources.legalEntity.organisation)).forEach(cost => {
             const forOffering = cost.offeringIds.length > 0 || capability.offering.resources.some(slot => slot.id === cost.cardId)
                 || capability.offering.professionals.some(partner => partner.id === cost.cardId) || capability.offering.providers.some(partner => partner.id === cost.cardId);
             const own = origins.get(cost.cardId);

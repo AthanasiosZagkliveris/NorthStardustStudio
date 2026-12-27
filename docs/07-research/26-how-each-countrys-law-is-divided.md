@@ -143,12 +143,10 @@ These are the places where the law differs inside the country and the app gives 
 
 | # | Country | Area | The app today | What differs |
 |---|---|---|---|---|
-| G1 | CA | Working time (3.5) | Ontario's overtime week (44 hours), break, vacation and holiday premium for every province | Each province sets its own; the territories and federally regulated industries follow the Canada Labour Code |
-| G3 | CA | Employer costs (3.4) | One national source | Quebec's QPP and QPIP |
+| G1 | CA | Working time (3.5) | Ontario's break, vacation and holiday premium for every province; the overtime week and day by province and territory | Each province sets its own; the territories and federally regulated industries follow the Canada Labour Code |
 | G5 | GB | Employment (3.5) | Great Britain's working time rules for the whole UK | Northern Ireland's own employment law |
-| G8 | AU | Employer costs, safety (3.4, 3.6) | No state question; the state is read from the postcode for holidays only | Payroll tax, workers' compensation and WHS by state |
-| G9 | AU | Employment (3.5) | The national system for every business | Western Australia's state system for a sole trader, partnership or trust without a company |
-| G10 | US | Working time (3.5) | The federal overtime week, no break | Daily overtime and breaks in some states |
+| G8 | AU | Employer costs, safety (3.4, 3.6) | The state, from the postcode, names its payroll tax and workers' compensation in the Pay "i" | WHS by state |
+| G10 | US | Working time (3.5) | The federal week, with the daily overtime of California, Alaska, Colorado and Nevada | Breaks in some states |
 | G11 | US | Company filings (section 2) | The state of formation's filings only | A business that works in another state registers there too |
 | G12 | CA | Shop trading hours (3.10) | Ontario's retail holidays in the Opening Hours' "i" | Each province sets its own |
 
@@ -166,12 +164,11 @@ Research 25, section 2, gives the level each row is held for (its Held for colum
 
 | Row (Research 25) | Gap (section 4) |
 |---|---|
-| F13 Least paid leave, F14 Overtime week, F15 Breaks, F16 Holiday premium | G1; F14 and F15 also G10, F15 also G5 |
+| F13 Least paid leave, F15 Breaks, F16 Holiday premium | G1; F15 also G10 and G5 |
 | L15 Shop trading hours | G12 |
-| L17 Statements of law | G3 |
 | F2 Company fees | CA: only the federal incorporation's fees |
 
-The gaps with no row in Research 25: G8 (Australian payroll tax and workers' compensation by state), G9 (Western Australia's employment system), and the state and provincial consumer and privacy laws (sections 3.7 and 3.9).
+The gaps with no row in Research 25: the state and provincial consumer and privacy laws (sections 3.7 and 3.9). Australian payroll tax, workers' compensation and Western Australia's employment system are named in the Pay "i" by state (`legal/EmployerPlaceNotes.ts`).
 
 ## 7. Sources
 

@@ -313,4 +313,8 @@ jobs:
             git diff docs/06-interface | head -n 80
             echo '```'
           } > body.md
+          # One open issue at a time (issues 760 and 769, 2026-12-27: a run started by hand and the night's run each opened one): a later run that
+          # still finds the documents out of step adds its patch to the open issue as a comment.
+          open=$(gh issue list --state open --search "Interface documents out of step in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file body.md; exit 0; fi
           gh issue create --title "Nightly: Interface documents out of step with the app on $(date -u +%Y-%m-%d)" --body-file body.md

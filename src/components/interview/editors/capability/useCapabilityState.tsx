@@ -7,7 +7,7 @@ import CardBody from "../../cards/CardBody.tsx";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGoneOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { useEffect, useRef, useState } from "react";
-import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, PHYSICAL_PARTNER_GROUP_IDS, PHYSICAL_RESOURCE_CATEGORY_IDS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { type InfoPoint } from "../../fields/InfoNote.tsx";
 import type { BusinessActivityValue } from "../../../../framework/engine/capability/types.ts";
 import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
@@ -26,7 +26,6 @@ import { channelCards, channelFacts } from "../../tiles/channelInventory.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
 import { ADD_ACTIVITY, Scope, newActivityFor, costInGroup, startOfCard, withActivity, withActivityPatched, OTHER_PARTNER, WORKSPACE_PROVIDER, NO_CATEGORY, NO_GROUP, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
-import { noPhysicalOffering } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { BusinessCapabilityEditorProps } from "./types.ts";
 import { offeringShareWeights } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialSustainabilityValue } from "../../../../framework/engine/financial/revenueStored.ts";
@@ -198,18 +197,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
     const capacityRamp = salesCapacity(rampRevenue, rampPlan, capability, openingStockInputOf(foundation, openingDate));
     /** Each Offering's sales in the Opening Date's month: what Make the products makes before the opening (madeCardDates). */
     const firstMonthSales = firstMonthUnits(rampRevenue, rampPlan.planStart, openingDate);
-    /*
-        NO PHYSICAL ITEM (Questions 2, 11.7): while no Offering on Page 1 has one (each is a Service, or its form, O1, is digital, online or project work), the Offering's
-        Vehicles and Materials & Inventory categories and the Logistics & Fulfilment group are hidden where they hold no card: never deleted, back when a Type or form changes.
-    */
-    const noPhysical = noPhysicalOffering(businessFoundationSegments(foundation));
-    function resourceCategoryHidden(categoryId: string): boolean {
-        return noPhysical && PHYSICAL_RESOURCE_CATEGORY_IDS.includes(categoryId) && !capability.offering.resources.some(slot => slot.category === categoryId);
-    }
-    function partnerGroupHidden(groupId: string): boolean {
-        return noPhysical && PHYSICAL_PARTNER_GROUP_IDS.includes(groupId)
-            && ![...capability.offering.professionals, ...capability.offering.providers].some(partner => partner.group === groupId);
-    }
     /**
      * The cards a Customer Channel made ("+ Add expenses" on a channel, ChannelResources.ts): they get their own tile and colour, apart from the user's own cards,
      * in the category they belong to; the cards in the channel's colour; the channels each card is under, by name (channelInventory.ts, shared with Customer
@@ -663,7 +650,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                     label: "Category",
                     allowNew: false,
                     key: slot.id + ":offering-category",
-                    options: BUSINESS_OFFERING_RESOURCE_GROUPS.filter(entry => !resourceCategoryHidden(entry.id)).map(entry => ({ id: entry.id, label: entry.label })),
+                    options: BUSINESS_OFFERING_RESOURCE_GROUPS.map(entry => ({ id: entry.id, label: entry.label })),
                     value: category?.label ?? "",
                     custom: undefined,
                     onPick: (id) => {
@@ -840,7 +827,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         // The Group list holds every group of the place, Partners' first then Suppliers': the group chosen is what says which of the two the card is.
         const everyGroup = [
             ...BUSINESS_PARTNER_GROUPS[scope].partners.map(entry => ({ id: entry.id, label: entry.label, type: "partners" as const })),
-            ...BUSINESS_PARTNER_GROUPS[scope].suppliers.filter(entry => !partnerGroupHidden(entry.id)).map(entry => ({ id: entry.id, label: entry.label, type: "suppliers" as const }))
+            ...BUSINESS_PARTNER_GROUPS[scope].suppliers.map(entry => ({ id: entry.id, label: entry.label, type: "suppliers" as const }))
         ];
         const groupOptions = [
             ...everyGroup,
@@ -1119,6 +1106,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return billingOf(place, groupId, optionId) === "percentage" && cost.price.trim() === "" && rate !== "" ? { ...cost, price: rate } : cost;
     }
 
-    return { offeringActivityInfo, firstMonthSales, channelLinks, linkChannelAdd, channelActivityInfo, shareWeights, capacityRamp, rampPlan, activityRows, capability, partnerGroupHidden, resourceCategoryHidden, cardDates, categoryRow, channelCardIds, channelFactsById, foundationOfferings, openEngagementAction, channelNamesById, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
+    return { offeringActivityInfo, firstMonthSales, channelLinks, linkChannelAdd, channelActivityInfo, shareWeights, capacityRamp, rampPlan, activityRows, capability, cardDates, categoryRow, channelCardIds, channelFactsById, foundationOfferings, openEngagementAction, channelNamesById, channelToneIds, collapsed, columnsDivider, completedOpen, costOptionRows, dateNotice, defaultRateOf, disabled, discard, engagementValue, financialFoundation, folds, formatMoney, foundation, founders, foundersProfile, globalSettings, latestPaymentOf, legalEntity, legalEntityFounders, legalEntityPrefill, legalExpenses, legalUnder, linksOpen, live, offeringCategoryCells, onChange, onChangeLegalEntity, onOpenFoundation, onOpenLegalEntity, openPair, openingDate, organisationCurrency, pair, partnersOf, patchPartner, pending, rentRow, resourceCategoryCells, responsibilityFolds, responsibilityOff, setCollapsed, setCompletedOpen, setDateNotice, setLegalUnder, setLinksOpen, setPair, setPending, setResponsibilityFolds, setResponsibilityOff, showInstructions, stored, supplierRows, value, withDefaultRate, withPartners, write };
 
 }

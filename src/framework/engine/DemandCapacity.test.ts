@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, WEEKS_PER_MONTH, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits, staffWithHours } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, WEEKS_PER_MONTH, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringLimits, staffWithHours } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -349,13 +349,6 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         expect(holdUpsText(saved, id => names[id] ?? "")).toBe("Linen yarn, Equipment or a workspace, holds 3 at once, Hand fringing");
         expect(holdUpsText({ ...saved, holdUps: ["other"] }, () => "")).toBe("Equipment or a workspace, holds 3 at once, Hand fringing");
         expect(holdUpsText({ ...createDelivery(), constraints: "Three floor looms." }, () => "")).toBe("Three floor looms.");
-    });
-
-    it("counts an Offering's sales in words: a plural name counts itself, any other name counts orders", () => {
-        expect(offeringCount(1, "Bespoke Commissions")).toBe("1 Bespoke Commission");
-        expect(offeringCount(3, "Bespoke Commissions")).toBe("3 Bespoke Commissions");
-        expect(offeringCount(3, "Trade Collection")).toBe("3 Trade Collection orders");
-        expect(offeringCount(1, "Trade Collection")).toBe("1 Trade Collection order");
     });
 
 });

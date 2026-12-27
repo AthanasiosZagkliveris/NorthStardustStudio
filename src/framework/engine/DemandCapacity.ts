@@ -845,17 +845,6 @@ export const HOLD_UPS = [
 ] as const;
 const HOLD_UP_IDS: readonly string[] = HOLD_UPS.map(entry => entry.id);
 
-/**
- * A COUNT OF AN OFFERING'S SALES, in words (Questions 19, 4.2): a name said in the plural counts itself ("1 Bespoke Commission", "3 Bespoke Commissions"); any other
- * name counts orders of it ("1 Trade Collection order", "3 Trade Collection orders").
- */
-export function offeringCount(count: number, name: string): string {
-    const figure = count.toLocaleString("en-GB", { maximumFractionDigits: 1 });
-    const one = count === 1;
-    const plural = /[^s]s$/i.test(name.trim());
-    return figure + " " + (plural ? (one ? name.trim().replace(/s$/i, "") : name.trim()) : name.trim() + (one ? " order" : " orders"));
-}
-
 /** What can hold up an Offering's delivery, in words (DV12): the supplier, and the rows written under Other. */
 export function holdUpsText(delivery: DeliveryValue, nameOf: (id: string) => string): string {
     return [

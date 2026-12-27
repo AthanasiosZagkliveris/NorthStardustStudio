@@ -135,6 +135,37 @@ const EMPLOYER_RULES: readonly EmployerRule[] = [
             return rates ? between(facts, 0, rates.mie) * (facts.place === "QC" ? rates.eiQc : rates.ei) * rates.eiTimes / 100 : 0;
         }
     },
+    // QUEBEC (the law by place proposal P2, G3 and G14; register row `employer-tax` "CA-QC", Revenu Québec's principal changes of the year): the QPP in place of
+    // the CPP, the QPIP employer premium, and the Health Services Fund at its rate for a payroll of $1 million or less (a start-up's; primary and manufacturing
+    // pay less, which the "i" names).
+    {
+        id: "qpp", country: "CA", place: "QC", label: "Employer's QPP & QPP2", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "CA" && facts.place === "QC",
+        monthly: facts => {
+            const rates = ratesOn("CA-QC", facts.month);
+            if (!rates) {
+                return 0;
+            }
+            const pensionable = Math.max(0, between(facts, 0, rates.mpe) - rates.exemption / 12);
+            return pensionable * rates.qpp / 100 + between(facts, rates.mpe, rates.ampe) * rates.qpp2 / 100;
+        }
+    },
+    {
+        id: "qpip", country: "CA", place: "QC", label: "Employer's QPIP", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "CA" && facts.place === "QC",
+        monthly: facts => {
+            const rates = ratesOn("CA-QC", facts.month);
+            return rates ? between(facts, 0, rates.qpipMie) * rates.qpip / 100 : 0;
+        }
+    },
+    {
+        id: "hsf", country: "CA", place: "QC", label: "Health Services Fund", figureId: "employer-tax", yearStarts: 1,
+        applies: facts => facts.country === "CA" && facts.place === "QC",
+        monthly: facts => {
+            const rates = ratesOn("CA-QC", facts.month);
+            return rates ? facts.monthPay * rates.hsfSmall / 100 : 0;
+        }
+    },
     // THE PENSION DUTY (PR 2 S2; register rows `employer-pension`). No age is asked (Questions 20 s19), so each person is counted as in the duty's ages.
     {
         // (GOV.UK: at least 3% of pay between £6,240 and £50,270 a year, a month's twelfth, for a worker earning at least £10,000 a year. A director with no

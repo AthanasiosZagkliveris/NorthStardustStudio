@@ -142,9 +142,17 @@ export function addDays(iso: string, days: number): string {
     return new Date(utc(iso) + days * DAY).toISOString().slice(0, 10);
 }
 
+/** Each date's weekday, worked out once: the Taskbook asks it of every day of a year, many times over (Research 12, "a tap answers within 200 ms"). */
+const WEEKDAY_OF = new Map<string, WeekdayId>();
+
 /** The weekday of a date (Monday first, as WEEKDAYS). */
 export function weekdayOf(iso: string): WeekdayId {
-    return WEEKDAYS[(new Date(utc(iso)).getUTCDay() + 6) % 7].id;
+    let day = WEEKDAY_OF.get(iso);
+    if (day === undefined) {
+        day = WEEKDAYS[(new Date(utc(iso)).getUTCDay() + 6) % 7].id;
+        WEEKDAY_OF.set(iso, day);
+    }
+    return day;
 }
 
 export function weekdayOpen(day: WeekdayId, hours: OpeningHoursValue | undefined): boolean {
@@ -266,16 +274,6 @@ function number(text: string | undefined): number {
     return Number.isFinite(value) && value > 0 ? value : 0;
 }
 
-/** A weekly routine's hours on each weekday: as placed, else spread evenly over the open weekdays. */
-function weeklyDays(hours: number, placement: ActivityPlacementValue | undefined, openingHours: OpeningHoursValue | undefined): Partial<Record<WeekdayId, number>> {
-    const placed = Object.entries(placement?.days ?? {}).map(([day, text]) => [day, number(text)] as const).filter(([, value]) => value > 0);
-    if (placed.length) {
-        return Object.fromEntries(placed);
-    }
-    const open = WEEKDAYS.filter(day => weekdayOpen(day.id, openingHours));
-    return Object.fromEntries(open.map(day => [day.id, hours / Math.max(1, open.length)]));
-}
-
 /** A one-off's hours on each date: as placed, else spread evenly over the working days from its Start to its End that the person is not on leave. */
 export function oneOffDates(activity: Pick<BusinessActivityValue, "startDate" | "endDate">, hours: number, placement: ActivityPlacementValue | undefined, context: PlacingContext, away: ReadonlySet<string>): Record<string, number> {
     const placed = Object.entries(placement?.dates ?? {}).map(([date, text]) => [date, number(text)] as const).filter(([, value]) => value > 0);
@@ -304,72 +302,6 @@ function keyDayOf(activity: Pick<BusinessActivityValue, "frequency" | "startDate
     return { on: placement?.on || "first-working", month: activity.frequency === "quarterly" ? Math.min(3, month) : month };
 }
 
-/**
- * Every day of one activity's hours for one person between two dates (both included), before their times are worked out. A routine runs from its Start date
- * to its Ended on date when Completed; a one-off from its Start to its End.
- */
-export function placeActivity(activity: BusinessActivityValue, personId: string, from: string, to: string, context: PlacingContext, away: ReadonlySet<string>): PlacedDay[] {
-    const hours = number(activity.hours?.[personId]);
-    if (!hours || !activity.performerIds.includes(personId) || !activity.startDate) {
-        return [];
-    }
-    const placement = activity.placements?.[personId];
-    const out: PlacedDay[] = [];
-    const day = (date: string, value: number, extra: Partial<PlacedDay> = {}): PlacedDay => ({ date, activityId: activity.id, personId, hours: value, start: "", end: "", ...extra });
-    if (activity.timing === "one-off") {
-        for (const [date, value] of Object.entries(oneOffDates(activity, hours, placement, context, away))) {
-            if (date >= from && date <= to) out.push(day(date, value, away.has(date) ? { skipped: "leave" } : {}));
-        }
-        return out.sort((a, b) => a.date.localeCompare(b.date));
-    }
-    const first = activity.startDate > from ? activity.startDate : from;
-    const last = (activity.completed || activity.endsOn) && activity.endDate && activity.endDate < to ? activity.endDate : to;
-    if (first > last) {
-        return [];
-    }
-    if (activity.frequency === "daily" || activity.frequency === "weekly") {
-        const each = activity.frequency === "daily"
-            ? Object.fromEntries(WEEKDAYS.filter(entry => weekdayOpen(entry.id, context.openingHours)).map(entry => [entry.id, hours]))
-            : weeklyDays(hours, placement, context.openingHours);
-        for (let date = first, guard = 0; date <= last && guard < 4000; date = addDays(date, 1), guard++) {
-            const value = each[weekdayOf(date)];
-            if (!value) continue;
-            const special = context.openingHours?.special.find(row => row.date === date);
-            const skipped = closedDay(date, context) ? "holiday" as const : away.has(date) ? "leave" as const : undefined;
-            out.push(day(date, value, {
-                ...(skipped ? { skipped } : {}),
-                ...(!special && !weekdayOpen(weekdayOf(date), context.openingHours) ? { outside: true } : {})
-            }));
-        }
-        return out;
-    }
-    const step = activity.frequency === "monthly" ? 1 : activity.frequency === "quarterly" ? 3 : activity.frequency === "annually" ? 12 : 0;
-    if (!step) {
-        return [];
-    }
-    const { on, month } = keyDayOf(activity, placement);
-    // (From the month before the first, as a key day can move back into it, to the month after the last.)
-    let year = Number(first.slice(0, 4));
-    let at = Number(first.slice(5, 7)) - 1;
-    const lastYear = Number(last.slice(0, 4));
-    const lastMonth = Number(last.slice(5, 7)) + 1;
-    for (let guard = 0; guard < 600 && (year < lastYear || (year === lastYear && at <= lastMonth)); guard++, at++) {
-        if (at < 1) { at += 12; year -= 1; }
-        if (at > 12) { at -= 12; year += 1; }
-        const comes = step === 1 || (step === 3 ? (at - 1) % 3 === month - 1 : at === month);
-        if (!comes) continue;
-        let date = keyDayIn(on, year, at, context);
-        if (!date) continue;
-        if (away.has(date)) {
-            date = nearest(date, on === "first-working" || on.startsWith("1-"), candidate => workingDay(candidate, context) && !away.has(candidate));
-        }
-        if (date < first || date > last) continue;
-        // (Hours past the day's closing run on to the next working day: timeTheDays carries them.)
-        out.push(day(date, hours));
-    }
-    return out;
-}
-
 export function minutes(time: string): number {
     const [hours, mins] = time.split(":").map(Number);
     return hours * 60 + mins;
@@ -379,52 +311,6 @@ export function clock(total: number): string {
     // (Rounded to the minute first, so 12:59.6 reads 13:00, never "12:60".)
     const bounded = Math.max(0, Math.min(Math.round(total), 24 * 60 - 1));
     return String(Math.floor(bounded / 60)).padStart(2, "0") + ":" + String(bounded % 60).padStart(2, "0");
-}
-
-/**
- * The times of one person's days (T9): each activity starts at its own Start Time, else the person's Usual Start, else the day's opening; those that share a
- * start run one after the other in the cards' order (`order`). A key day's hours past the day's closing run on to the next working day, from its opening.
- */
-export function timeTheDays(days: readonly PlacedDay[], order: readonly BusinessActivityValue[], usualStart: string, context: PlacingContext, keyDayIds: ReadonlySet<string>): PlacedDay[] {
-    const rank = new Map(order.map((activity, index) => [activity.id, index]));
-    const startOf = (entry: PlacedDay) => order[rank.get(entry.activityId) ?? -1]?.startTimes?.[entry.personId] || usualStart || dayHours(entry.date, context.openingHours, context.holidayNames?.get(entry.date)).from;
-    const carried: PlacedDay[] = [];
-    const out: PlacedDay[] = [];
-    const byDate = new Map<string, PlacedDay[]>();
-    for (const entry of days) {
-        (byDate.get(entry.date) ?? byDate.set(entry.date, []).get(entry.date)!).push(entry);
-    }
-    for (const [date, entries] of [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-        const next = new Map<string, number>();
-        const close = minutes(dayHours(date, context.openingHours, context.holidayNames?.get(date)).to);
-        for (const entry of [...entries].sort((a, b) => (rank.get(a.activityId) ?? 0) - (rank.get(b.activityId) ?? 0))) {
-            if (entry.skipped) {
-                out.push({ ...entry, start: "", end: "" });
-                continue;
-            }
-            const start = startOf(entry);
-            const begin = next.get(start) ?? minutes(start);
-            let end = begin + entry.hours * 60;
-            if (keyDayIds.has(entry.activityId) && end > close && begin < close && !entry.carried) {
-                let rest = (end - close) / 60;
-                end = close;
-                out.push({ ...entry, hours: entry.hours - rest, start: clock(begin), end: clock(end) });
-                // (On to the next working days, each from its opening to its closing, until the hours are placed.)
-                for (let on = date, guard = 0; rest > 0 && guard < 60; guard++) {
-                    on = nearest(addDays(on, 1), true, candidate => workingDay(candidate, context));
-                    const { from: opening, to: closing } = dayHours(on, context.openingHours, context.holidayNames?.get(on));
-                    const room = Math.max(0.25, (minutes(closing) - minutes(opening)) / 60);
-                    const part = Math.min(rest, room);
-                    carried.push({ ...entry, date: on, hours: part, carried: true, start: opening, end: clock(minutes(opening) + part * 60) });
-                    rest -= part;
-                }
-            } else {
-                out.push({ ...entry, start: clock(begin), end: clock(end) });
-            }
-            next.set(start, end);
-        }
-    }
-    return [...out, ...carried].sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 }
 
 /** A session Offering's day in the week (the Taskbook; owner, 2026-12-18 09:59 UTC+2, "there are workshops every Saturday"), and whether its people take it by turn. */

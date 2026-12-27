@@ -12,15 +12,6 @@ afterEach(cleanup);
 
 describe("Time Off, weeks a year", () => {
 
-    it("a Founder card asks no Weeks Off: a founder's month is the hours their work takes (Questions 19 s4.19)", () => {
-        render(<BusinessCapabilityEditor value={asBusinessCapabilityValue(undefined)} onChange={() => undefined}
-            legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
-            legalEntity={{ organisation: { country: "GB" } }} />);
-        openTile("Founders");
-        expect(screen.queryByLabelText(/^Ann time off, weeks a year/)).toBeNull();
-        expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
-    });
-
     // (STAFF HAVE NO WEEKS OFF EITHER (owner, 2026-12-16 16:09 UTC+2: "the time off should be removed from the human resource cards too ... Keep as information
     // only for now"; Questions 19 s4.21): the law's paid leave is in the Working Hours "i", taken out of nothing; a saved Weeks Off is left behind.)
     it("a Staff card asks no Weeks Off, and a saved one is left behind", () => {

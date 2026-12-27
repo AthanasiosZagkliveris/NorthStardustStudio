@@ -141,12 +141,16 @@ export function marketplacePlan(provider: string, country: string): MarketplaceP
  * data does not list, counts as offered. Read by the Segment's marketplaces and payment services, so a provider is never suggested where it does not sell.
  */
 export function providerOffered(provider: string, country: string | undefined): boolean {
-    return !country || !CHANNEL_FEE_DATA.some(row => row.provider === provider && row.country === country && row.status === "not-available");
+    return !country || !feeRowStatuses().has(provider + "|" + country + "|not-available");
 }
 
-/** A payment service's name in a country: Zettle is PayPal Point of Sale in the US (owner, 2026-11-17 07:16). */
-export function paymentServiceName(name: string, country: string | undefined): string {
-    return name === "Zettle" && country === "US" ? "PayPal Point of Sale" : name;
+let statuses: Set<string> | undefined;
+
+/** Each row's provider, country and status, and each provider's status in any country ("provider|*|status"), read once: the Segment's questions ask it of
+ *  every marketplace on every change (Research 12, "a tap answers within 200 ms"). */
+export function feeRowStatuses(): ReadonlySet<string> {
+    statuses ??= new Set(CHANNEL_FEE_DATA.flatMap(row => [row.provider + "|" + row.country + "|" + row.status, row.provider + "|*|" + row.status]));
+    return statuses;
 }
 
 export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [

@@ -5,7 +5,7 @@
 import { focusCard } from "../../tiles/jumpTo.ts";
 import { Fragment, ReactNode } from "react";
 import AddButton from "../../../controls/AddButton.tsx";
-import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_ENGAGEMENT_SECTIONS, BUSINESS_JOURNEY_STAGES, BusinessChannelValue, BusinessCustomerSegmentValue, businessChannelNamePlaceholder, channelCategoryHelp, channelCategoryHidden, channelOptionHelp, createBusinessChannel, subchannelHidden } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_ENGAGEMENT_SECTIONS, BUSINESS_JOURNEY_STAGES, BusinessChannelValue, BusinessCustomerSegmentValue, businessChannelNamePlaceholder, channelCategoryHelp, channelOptionHelp, createBusinessChannel } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessStep, BusinessTicks, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoText, type InfoPoint } from "../../fields/InfoNote.tsx";
 import OptionPicker from "../../fields/OptionPicker.tsx";
@@ -31,7 +31,7 @@ type Earlier = ReturnType<typeof useEngagementState>;
 
 export function useEngagementChannelBoxes(earlier: Earlier) {
 
-    const { capabilityValue, onOpenCapability, identity, channelActions, channelCategoryFoldKey, collapsed, disabled, engagement, folds, noPhysical, onOpenFoundation, segmentOf, segments, toggle, updateChannel, updateSegment } = earlier;
+    const { capabilityValue, onOpenCapability, identity, channelActions, channelCategoryFoldKey, collapsed, disabled, engagement, folds, onOpenFoundation, segmentOf, segments, toggle, updateChannel, updateSegment } = earlier;
     /** The activity card a subchannel made (channelActivities.ts), or the founder's own card standing in its place: its name, and a press that opens it. */
     function channelActivityCard(channel: BusinessChannelValue): { name: string; onOpen: () => void } | undefined {
         const id = channelActivityOf(channel.category, channel.name);
@@ -424,7 +424,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                 placeholder="Select a subchannel"
                                 // (A subchannel that is already used -- it has a card -- is not offered again: its Offerings are added on its own card.)
                                 options={channelNameOptions(channel.category, answers.channels.filter(candidate => candidate.id !== channel.id))
-                                    .filter(option => option === channel.name || !subchannelHidden(channel.category, option, noPhysical))
                                     .filter(option => option === BUSINESS_CHANNEL_OTHER || !answers.channels.some(other => other.id !== channel.id && other.category === channel.category && other.name.trim().toLocaleLowerCase() === option.toLocaleLowerCase()))}
                                 disabled={disabled}
                                 value={channel.name}
@@ -645,8 +644,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 other.label === category.label
                                                             )
                                                         )
-                                                        // (Physical Delivery and Retail & Wholesale are not offered while no Offering has a physical item: Questions 2, 11.7.)
-                                                        .filter(category => !channelCategoryHidden(category.label, noPhysical, groups.map(other => other.label)))
                                                         .map(category => category.label),
                                                     BUSINESS_CHANNEL_OTHER
                                                 ]}

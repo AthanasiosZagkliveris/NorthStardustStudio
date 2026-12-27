@@ -3,13 +3,8 @@ import { describe, expect, it } from "vitest";
 import { collectDefinitions, differences, evaluate, sync, tokenRows, valuesOf } from "../../tools/scripts/docs/values.ts";
 import { sheetSource } from "../test/stylesheet.ts";
 
-/* The numbers in the rulebook's token tables must be what the stylesheets give
-   (tools/scripts/docs/values.ts). When this fails: run `npm run docs:values` and
-   commit the result; the code is right and the table follows it. A row about a
-   property the code does not define is listed in NOT_DEFINED until the row is
-   removed from the rulebook. */
-
-const NOT_DEFINED: string[] = [];
+/* The numbers in the rulebook's token tables must be what the stylesheets give (tools/scripts/docs/values.ts); npm run docs:values:check (in
+   verify and CI) fails when they differ: run `npm run docs:values` and commit the result. Here: the reader itself. */
 
 const names = Object.keys(import.meta.glob(["../styles/*.css", "../styles/{controls,cards,shell,pages}/*.css"])).map(path => path.split("/").pop() as string);
 const sheets = names.map(name => ({ name, text: sheetSource(name) }));
@@ -39,12 +34,6 @@ describe("the token values of the documents", () => {
         expect(differences(table, defs).map(d => d.name + " " + d.documented)).toEqual(["--info-gap 8px", "--space-field 7px"]);
         expect(sync(table, defs).text).toContain("| `--info-gap` | 6px | a gap |");
         expect(sync(table, defs).text).toContain("| `--card-padding`, `--space-field` | 12px, 12px | two |");
-    });
-
-    it("hold in the rulebook: every plain number in a token row is what the code gives", () => {
-        const result = sync(rulebook, defs);
-        expect(result.changed.map(d => d.name + " " + d.documented + " -> " + d.code[0])).toEqual([]);
-        expect(result.unresolved.map(d => d.name).sort()).toEqual(NOT_DEFINED);
     });
 
     it("compare a good number of rows", () => {

@@ -249,17 +249,6 @@ export function sharedResourceLinks(
         });
 }
 
-/** The actions of a resource's link that stand in this channel's rows: the ones it serves the channel through ("via shared action"). */
-export function actionsServing(
-    engagement: BusinessEngagementValue,
-    segmentId: string,
-    channelId: string,
-    link: BusinessChannelResourceValue
-): string[] {
-    const here = new Set(channelActionIds(engagement, segmentId, channelId));
-    return link.actionIds.filter(id => here.has(id));
-}
-
 /**
  * The other channels a resource serves through its actions (their ids, in
  * table order): every channel whose rows hold one of its actions, whether
@@ -287,21 +276,6 @@ export function withLinkedExistingCard(engagement: BusinessEngagementValue, segm
         ...engagement,
         channelResources: [...engagement.channelResources, { id: randomId("channel-resource"), segmentId, channelId, resourceId: cardId, actionIds: [], existing: true }]
     };
-}
-
-/** The resources (links whose card is there) an action is linked to, from whichever channel they were made, in the order they were made. */
-export function actionResourceLinks(
-    engagement: BusinessEngagementValue,
-    segmentId: string,
-    actionId: string,
-    cards: readonly CostCard[]
-): { link: BusinessChannelResourceValue; card: CostCard }[] {
-    return engagement.channelResources
-        .filter(link => link.segmentId === segmentId && link.actionIds.includes(actionId))
-        .flatMap(link => {
-            const card = cards.find(candidate => candidate.id === link.resourceId);
-            return card ? [{ link, card }] : [];
-        });
 }
 
 /** A card taken off one of its channels: the link goes, the card stays. */
