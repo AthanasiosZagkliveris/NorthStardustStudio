@@ -8,7 +8,7 @@ Written from the asset contracts in `src/library`; the library runner (`npm run 
 
 ### Label arrow
 
-One frameless triangle beside a label or a title that shows or hides what belongs to it. Outline at rest, filled under the pointer and the keyboard focus; right while hidden, down while open.
+One frameless triangle beside a label or a title that shows or hides what belongs to it. Outline at rest, filled under the pointer and the keyboard focus. Right while hidden, down while open.
 
 - **Kind:** fold arrow. **Code:** `src/components/interview/fields/FoldArrow.tsx`. **Stylesheet:** `src/styles/controls/label-arrow.css`.
 - **Parts:** button (the hit area); triangle (svg polygon, 2px line inside its edge).
@@ -36,7 +36,7 @@ One frameless triangle beside a label or a title that shows or hides what belong
 
 ### Plus box
 
-A square button with a drawn plus that adds a card or a row. A swap of two colours between rest and hover or focus (transparent with a stroke at rest, filled under the pointer); it never changes size.
+A square button with a drawn plus that adds a card or a row. A swap of two colours between rest and hover or focus (transparent with a stroke at rest, filled under the pointer). It never changes size.
 
 - **Kind:** add button. **Code:** `a <button className="plus-box"> in SectionTiles.tsx, SectionView.tsx, SubTiles.tsx, BusinessCapabilityEditor.tsx`. **Stylesheet:** `src/styles/section-tiles.css`.
 - **Parts:** button (the square, 2px stroke); two bars (::before, ::after) drawn from the middle of the box.
@@ -73,7 +73,7 @@ A square button with a drawn plus that adds a card or a row. A swap of two colou
 
 ### Info note
 
-A round "i" after a label that opens a note, a 16px circle on every screen with a 24px press area. A swap of two colours under the pointer (the disc filled, the letter in the ground colour); it never changes size.
+A round "i" after a label that opens a note, a 16px circle on every screen with a 24px press area. A swap of two colours under the pointer (the disc filled, the letter in the ground colour). It never changes size.
 
 - **Kind:** round button. **Code:** `src/components/interview/fields/InfoNote.tsx`. **Stylesheet:** `src/styles/conversation.css` (also `src/styles/section-tiles.css`, `src/styles/cards/capability-edges.css`, `src/styles/global.css`).
 - **Parts:** button (a 16px disc with a stroke); the letter i (bold, upright as U+24D8 ⓘ, 12px); an invisible 24px hit area (::after).
@@ -104,11 +104,11 @@ A round "i" after a label that opens a note, a 16px circle on every screen with 
 - the letter against the disc under the pointer, the focus and while open (swapped): at least 3:1.
 
 **Known findings** (measured, not changed; to decide):
-- `tinted-rule-overridden`: The rule that gives an "i" the tint of its card (section-tiles.css, ":where(.section-tile-overlay, [style*=--strategy-theme-hue]) .info-note-button", about line 3869) has the same specificity as the base ".info-note-button" rule in conversation.css, which the app loads after it, so the base wins: an "i" in a card of a hue that has no page-3 rule is drawn in the page blue, at rest and under the pointer. Measured with the stylesheets in the order the interview page loads them. Not changed; to decide.
+- `tinted-rule-overridden`: The rule that gives an "i" the tint of its card (section-tiles.css, ":where(.section-tile-overlay, [style*=--strategy-theme-hue]) .info-note-button", about line 3869) has the same specificity as the base ".info-note-button" rule in conversation.css, which the app loads after it, so the base wins: an "i" in a card of a hue that has no page-3 rule is drawn in the page blue, at rest and under the pointer. Measured with the stylesheets in the order the interview page loads them. Not changed. To decide.
 
 ### Remove x
 
-A 32px square with a drawn X that removes a card or a row. Red stroke and X at rest, filled red under the pointer and the focus; it never changes size.
+A 32px square with a drawn X that removes a card or a row. Red stroke and X at rest, filled red under the pointer and the focus. It never changes size.
 
 - **Kind:** remove button. **Code:** `src/components/interview/cards/BusinessCardFields.tsx (RemoveButton) and the other cards that use .strategy-box-remove`. **Stylesheet:** `src/styles/controls/remove-button.css` (also `src/styles/section-tiles.css`, `src/styles/global.css`).
 - **Parts:** button (the square, 2px stroke); two bars (::before, ::after) turned +45 and -45 degrees, drawn from the middle of the box.
@@ -170,18 +170,18 @@ A frameless X inside a cell, at its right end, that removes what the cell holds 
 
 ### Rails
 
-The Pages and Sections rails: a column of items, each a bullet and a label in one button. Rest, lit and hover looks; in a tab of the one rail geometry: bullets only (the name a tooltip) in the 53px tab, labels inline in the 388px named tab only where it fits beside the frame and every label is whole (layout rules section 10, "One rail for every layer").
+The Pages and Sections rails: a column of items, each a bullet and a label in one button. Rest, lit and hover looks. In a tab of the one rail geometry: bullets only (the name a tooltip) in the 53px tab, labels inline in the 388px named tab only where it fits beside the frame and every label is whole (layout rules section 10, "One rail for every layer").
 
 - **Kind:** navigation rail. **Code:** `src/components/interview/rails/BulletRail.tsx`. **Stylesheet:** `src/styles/shell/bullet-rail.css` (also `src/styles/controls/status-shape.css`, `src/styles/global.css`).
-- **Parts:** nav (the rail); list (18px between items); item button (label, 12px gap, bullet; 2px padding above and below); bullet (a plain dot, or a page status shape); label (a tooltip in the dots-only tab; inline, one 16px row, in the named tab).
+- **Parts:** nav (the rail); list (18px between items); item button (label, 12px gap, bullet, 2px padding above and below); bullet (a plain dot, or a page status shape); label (a tooltip in the dots-only tab, inline, one 16px row, in the named tab).
 - **States:** rest, hover, focus, open.
 - **Used in:** the Pages rail (left) and the Sections rail (right) beside the interview card.
 - **Custom properties it reads:** `--rail-dot`, `--rail-dot-active`, `--rail-bloom`, `--rail-dot-hover`, `--rail-hover-ring`, `--rail-status`, `--rail-status-hover`, `--text-subtle`, `--text-strong`, `--text-primary`, `--hover-bold`, `--bold-tracking`, `--line-primary`, `--tooltip-bg`, `--tooltip-text`, `--tooltip-border`.
 
 | Variant | Where | Note |
 |---|---|---|
-| pages-left | left | the Pages rail: label then bullet; page status shapes (not started, in progress, defined); one lit item |
-| sections-right | right | the Sections rail: bullet then label; plain bullets; one lit item |
+| pages-left | left | the Pages rail: label then bullet. Page status shapes (not started, in progress, defined). One lit item |
+| sections-right | right | the Sections rail: bullet then label. Plain bullets. One lit item |
 
 | Number | Value |
 |---|---|
@@ -201,7 +201,7 @@ The Pages and Sections rails: a column of items, each a bullet and a label in on
 | underlineOffsetEm | 0.2 |
 | tolerancePx | 0.5 |
 
-**Accessibility.** Keyboard focus is shown by a ring or outline. Name: The label (with the status word on the Pages rail); aria-current on the lit item. Contrast it must hold:
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: The label (with the status word on the Pages rail). The lit item carries aria-current. Contrast it must hold:
 - a page status shape (its ink) against the page (status): at least 3:1.
 - the label against the page, where labels stand inline (from 1700px) (label): at least 4.5:1.
 - the label under the pointer (the link colour) against the page (hover): at least 4.5:1.
@@ -209,7 +209,7 @@ The Pages and Sections rails: a column of items, each a bullet and a label in on
 
 ### Back button
 
-The way back out of a dialog or card: a left-pointing triangle and the word Back. Plain at rest; the card's tint, thickened, under the pointer and the focus.
+The way back out of a dialog or card: a left-pointing triangle and the word Back. Plain at rest. The card's tint, thickened, under the pointer and the focus.
 
 - **Kind:** navigation button. **Code:** `src/components/interview/tiles/SectionTiles.tsx (the dialog foot's .section-tile-back, the rail tab's .carousel-rail-back`. **Stylesheet:** `src/styles/section-tiles.css` (also `src/styles/controls/label-arrow.css`, `src/styles/global.css`).
 - **Parts:** button; back-arrow (a solid left-pointing triangle, 0.8em high); the word Back (capitals in the rail form).
@@ -243,7 +243,7 @@ The way back out of a dialog or card: a left-pointing triangle and the word Back
 
 ### Fold arrow
 
-The standard 36px fold arrow: an outlined triangle, right while folded and down while open, filled under the pointer and the keyboard focus (no ground, no ring under the pointer); a primary stroke on the button under the keyboard focus.
+The standard 36px fold arrow: an outlined triangle, right while folded and down while open, filled under the pointer and the keyboard focus (no ground, no ring under the pointer). A primary stroke on the button under the keyboard focus.
 
 - **Kind:** fold arrow. **Code:** `src/components/interview/fields/FoldArrow.tsx`. **Stylesheet:** `src/styles/controls/fold-arrow.css` (also `src/styles/cards/card-folding.css`).
 - **Parts:** button (36px square, 1px stroke, transparent at rest); triangle (::before, an outlined mask from the button's middle, filled under the pointer).
@@ -253,7 +253,7 @@ The standard 36px fold arrow: an outlined triangle, right while folded and down 
 
 | Variant | Where | Note |
 |---|---|---|
-| plain | any head | the arrow on its own; in a card head it also takes the body size and an invisible fallback glyph (card-folding.css) |
+| plain | any head | the arrow on its own. In a card head it also takes the body size and an invisible fallback glyph (card-folding.css) |
 
 | Number | Value |
 |---|---|
@@ -275,9 +275,9 @@ The standard 36px fold arrow: an outlined triangle, right while folded and down 
 A drawn dropdown: a 44px trigger in one of the standard widths (or hugging its widest option) with a chevron, and a floating list of 43px options exactly as wide as the trigger.
 
 - **Kind:** dropdown. **Code:** `src/components/interview/fields/OptionPicker.tsx`. **Stylesheet:** `src/styles/controls/option-picker.css` (also `src/styles/global.css`, `src/styles/conversation.css`).
-- **Parts:** trigger (button.interview-input with the value, a hidden copy of every option, and a drawn chevron); list (role listbox, floating under the trigger); option (role option; the chosen one bold, aria-selected).
+- **Parts:** trigger (button.interview-input with the value, a hidden copy of every option, and a drawn chevron); list (role listbox, floating under the trigger); option (role option, the chosen one bold, aria-selected).
 - **States:** rest, hover, focus, open, disabled.
-- **Used in:** every choice of one value on the Foundation pages and in the cards; frequencies, statuses, types, currencies, countries (searchable); ONE OPTION IS A RECORD (owner, 2026-11-14 14:21): with a single option it shows that option read only (.option-picker-record, the read-only value's look, the field's height) and saves it; a second option makes it a dropdown again. An optional link keeps its dropdown (keepChoice), as does an option that does something (+ Add, Other...).
+- **Used in:** every choice of one value on the Foundation pages and in the cards; frequencies, statuses, types, currencies, countries (searchable); ONE OPTION IS A RECORD (owner, 2026-11-14 14:21): with a single option it shows that option read only (.option-picker-record, the read-only value's look, the field's height) and saves it. A second option makes it a dropdown again. An optional link keeps its dropdown (keepChoice), as does an option that does something (+ Add, Other...).
 - **Custom properties it reads:** `--control-s`, `--control-m`, `--control-l`, `--control-square`, `--select-padding-left`, `--select-padding-right`, `--select-chevron`, `--select-chevron-inset`, `--bg-surface`, `--text-default`, `--text-faint`, `--line-card`, `--glow-color`, `--box-inset`.
 
 | Variant | Where | Note |
@@ -287,7 +287,7 @@ A drawn dropdown: a 44px trigger in one of the standard widths (or hugging its w
 | step-l | step l | a long choice ("Private Company Limited by Shares"): --control-l wide |
 | hug | hug | as wide as its widest option exactly, no wider (a side-label picker's allowed exception) |
 | disabled | disabled | a disabled trigger: faint text, the card-line edge, not-allowed cursor |
-| with-headings | grouped list | `headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard; the Activity's Team (Founders, Staff, Partners, Suppliers); a hairline (--line-rule) over every group after the first, and a line that makes something ("+ New staff card", .option-picker-option-action) in the link colour, an action not a choice (owner, 2026-12-19 14:12 UTC+2) |
+| with-headings | grouped list | `headings`: a muted heading line (.option-picker-heading, role presentation) over each group's options, skipped by the keyboard. The Activity's Team (Founders, Staff, Partners, Suppliers). A hairline (--line-rule) over every group after the first, and a line that makes something ("+ New staff card", .option-picker-option-action) in the link colour, an action not a choice (owner, 2026-12-19 14:12 UTC+2) |
 
 | Number | Value |
 |---|---|
@@ -361,7 +361,7 @@ The one surface every floating card stands on: 494px wide, every kind (a founder
 4. **Rows** (12px above, `--space-field`): One row per field, 12px apart: a side-label row (the label in the 160px column, then the control), a label above its control (6px), a tick row (the tick and its words on one line), an optional field (the tick, then a growing box under it), a tick list (one tick per line, 12px box to box).
 5. **Groups** (12px above, `--space-field`): Two groups are divided by a rule, 12px either side of it.
 6. **Completed row (Activity cards)** (12px above, `--space-field`): A divider line stands above the Completed tick, 12px either side of it, and the Links (Linked to) come last, after Completed (the owner, 2026-10-15).
-7. **Card bottom padding** (12px above, `--card-padding`): The card's own padding under its last row; the height follows the contents.
+7. **Card bottom padding** (12px above, `--card-padding`): The card's own padding under its last row. The height follows the contents.
 
 **Accessibility.** Keyboard focus is shown by a ring or outline. Name: role dialog, aria-modal, aria-label (the box name). Contrast it must hold:
 - the card's text against the card's ground (card): at least 4.5:1.
@@ -372,12 +372,12 @@ The one surface every floating card stands on: 494px wide, every kind (a founder
 - **1.4.11 Non-text contrast.** Every border, mark and ring that identifies a control holds 3:1 on the card ground.
 - **2.4.7 Focus visible.** Every control shows its keyboard focus (a ring, or the asset's filled state).
 - **2.5.8 Target size (minimum).** Every control is at least 24px, or has the spacing exception.
-- **1.4.10 Reflow.** The card is never wider than the window less the window margin and its content wraps; the app works from 320px wide, the 400% zoom of Reflow (Design 2, section 4; owner, 2026-11-22).
-- **4.1.2 Name, role, value.** The host is a dialog with aria-modal and a name; the focus returns to the control that opened it; Escape and a press outside close it.
+- **1.4.10 Reflow.** The card is never wider than the window less the window margin and its content wraps. The app works from 320px wide, the 400% zoom of Reflow (Design 2, section 4, owner, 2026-11-22).
+- **4.1.2 Name, role, value.** The host is a dialog with aria-modal and a name. The focus returns to the control that opened it. Escape and a press outside close it.
 
 ### Rating Scale
 
-A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 over them. Alone, the rounds fill the width under the question; in a group, the right half beside each row's words.
+A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 over them. Alone, the rounds fill the width under the question. In a group, the right half beside each row's words.
 
 - **Kind:** choice control. **Code:** `src/components/controls/RatingScale.tsx, RatingScaleGroup.tsx, RatingScaleEnds.tsx`. **Stylesheet:** `src/styles/controls/rating-scale.css` (also `src/styles/controls/radio-choice.css`).
 - **Parts:** the row's words, or a tick and its words (a group's row); the track: five radio rounds, spread evenly; the numbers 1 to 5, once per group, each over its round.
@@ -387,10 +387,10 @@ A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 ove
 
 | Variant | Where | Note |
 |---|---|---|
-| vertical (14px label) | a single question: the rounds under it, across the whole width (the Segment's online comfort, market growth and crowding; the Competitor's K4) | RatingScale with its numbers: the track fills its place |
+| vertical (14px label) | a single question: the rounds under it, across the whole width (the Segment's online comfort, market growth and crowding, the Competitor's K4) | RatingScale with its numbers: the track fills its place |
 | horizontal (18px label) | a group: the words in the left half, the rounds in the right half (the Competitor's K7 to K9, the Profile's B1) | RatingScaleGroup: the numbers once, over the rounds' half |
-| selectable (18px label) | a group whose rows are ticked first; the rounds show once a row is ticked (the Competitor's K6, the Profile's B1, E1 to E3 and the Needs) | RatingScaleGroup selectable: unticking a row clears its rating; a `foot` closes the group on its two columns (K6: the Other tick, then the numbered list in the words' column, each named row's rounds on its row) |
-| chosen and disabled (18px label) | the chosen round, and a group that cannot be changed | the chosen round is the app's blue with a white bullet; a disabled group is drawn faint |
+| selectable (18px label) | a group whose rows are ticked first. The rounds show once a row is ticked (the Competitor's K6, the Profile's B1, E1 to E3 and the Needs) | RatingScaleGroup selectable: unticking a row clears its rating. A `foot` closes the group on its two columns (K6: the Other tick, then the numbered list in the words' column, each named row's rounds on its row) |
+| chosen and disabled (18px label) | the chosen round, and a group that cannot be changed | the chosen round is the app's blue with a white bullet. A disabled group is drawn faint |
 
 | Number | Value |
 |---|---|
@@ -401,17 +401,17 @@ A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 ove
 | endsFontPx | 14 |
 | rowFontPx | 18 |
 
-**Accessibility.** Keyboard focus is shown by a ring or outline. Name: each row a radio group named by its words; each round "1 of 5, [low word]" to "5 of 5, [high word]". Contrast it must hold:
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: each row a radio group named by its words. Each round "1 of 5, [low word]" to "5 of 5, [high word]". Contrast it must hold:
 - a round's --text-muted edge at rest against the band it stands on (rest): at least 3:1.
 - the chosen round's fill against the band (rest): at least 3:1.
 - the numbers and the row's words against the band (rest): at least 4.5:1.
 
 ### Calendar month
 
-The month in view with its arrows, seven weekday names from the week's first day (Monday unless Sunday is chosen) and six weeks of days, the days of the months around faded; one day in the tab order, moved by the arrow keys, Home, End, Page Up and Page Down; a sideways swipe changes the month.
+The month in view with its arrows, seven weekday names from the week's first day (Monday unless Sunday is chosen) and six weeks of days, the days of the months around faded. One day in the tab order, moved by the arrow keys, Home, End, Page Up and Page Down. A sideways swipe changes the month.
 
 - **Kind:** calendar part. **Code:** `src/components/calendar/CalendarMonth.tsx`. **Stylesheet:** `src/styles/shell/organization-calendar.css`.
-- **Parts:** month line (NavArrow, the month and year, NavArrow); weekday names (seven, from the week's first day); days (DayButton, 42: the month's own and the faded days around it; today ringed, the chosen one filled; up to three dots and a "+N").
+- **Parts:** month line (NavArrow, the month and year, NavArrow); weekday names (seven, from the week's first day); days (DayButton, 42: the month's own and the faded days around it, today ringed, the chosen one filled, up to three dots and a "+N").
 - **States:** rest, hover, focus.
 - **Used in:** an Organisation's Calendar; Your Calendar on the Organisations screen.
 - **Custom properties it reads:** `--gap-4`, `--text-faint`, `--bg-primary`, `--bg-primary-selected`.
@@ -435,15 +435,15 @@ The month in view with its arrows, seven weekday names from the week's first day
 - a faded day's number against the panel (panel): at least 3:1.
 
 **WCAG 2.2 criteria it must meet:**
-- **2.1.1 Keyboard.** one tab stop, the chosen day; the WAI-ARIA date grid's keys move it
+- **2.1.1 Keyboard.** one tab stop, the chosen day. The WAI-ARIA date grid's keys move it
 - **2.5.1 Pointer Gestures.** the swipe has the month arrows beside it, single presses
 
 ### Calendar day list
 
-The chosen day's date as its title, with the AddButton Today at the title's right end while another day or month is in view; then the day's entries (Calendar entry) in time order, or "Nothing on this date."; then "+ Add note" last.
+The chosen day's date as its title, with the AddButton Today at the title's right end while another day or month is in view, then the day's entries (Calendar entry) in time order, or "Nothing on this date.", then "+ Add note" last.
 
 - **Kind:** calendar part. **Code:** `src/components/calendar/CalendarDayList.tsx`. **Stylesheet:** `src/styles/shell/organization-calendar.css`.
-- **Parts:** title (the date in the reader's format; Today at its right end); entries (Calendar entry, by time), or the empty line; "+ Add note" (AddButton), last.
+- **Parts:** title (the date in the reader's format, Today at its right end); entries (Calendar entry, by time), or the empty line; "+ Add note" (AddButton), last.
 - **States:** rest, open.
 - **Used in:** an Organisation's Calendar; Your Calendar on the Organisations screen.
 - **Custom properties it reads:** `--gap-8`, `--text-subtle`.
@@ -462,10 +462,10 @@ The chosen day's date as its title, with the AddButton Today at the title's righ
 
 ### Calendar entry
 
-One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows its link (Open card: its card at the date's field; Open Settings for a key date kept there; Open page only for a date with no card), its Time (optional: a TickCell, the label beside the cell) and its own Notes. A dated note opens as the Notes' own card (NoteCard: its name on the title band, its x at the top right, its words, Link a field, Date and Time ticks), the same card the Notes panel shows. A 4px bar at its left in its colour.
+One entry of a day: closed, a row. Open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time). Open, a card date shows its link (Open card: its card at the date's field, Open Settings for a key date kept there, Open page only for a date with no card), its Time (optional: a TickCell, the label beside the cell) and its own Notes. A dated note opens as the Notes' own card (NoteCard: its name on the title band, its x at the top right, its words, Link a field, Date and Time ticks), the same card the Notes panel shows. A 4px bar at its left in its colour.
 
 - **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/shell/organization-calendar.css` (also `src/styles/cards/card-title-row.css`, `src/styles/controls/tick-cell.css`, `src/styles/shell/notepad.css`).
-- **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (the link to where the date is, an optional Time, Notes) for a card date; the Notes' card for a note.
+- **Parts:** title line (CardTitleRow: kind, time, name, an open note's x last); open part (the link to where the date is, an optional Time, Notes) for a card date. The Notes' card for a note.
 - **States:** closed, open, hover, focus.
 - **Used in:** every entry of a chosen day; an entry pressed in a period's list opens here, in its day.
 - **Custom properties it reads:** `--capability-color`, `--line-rule`, `--card-padding`, `--space-field`.
@@ -483,13 +483,13 @@ One entry of a day: closed, a row; open, a card with 12px room on every side, it
 | removeRightGapPx | 0 |
 | tolerancePx | 1 |
 
-**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the name, with aria-expanded; the x: Remove note. Contrast it must hold:
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the name, with aria-expanded. The x: Remove note. Contrast it must hold:
 - the name (a text link) against the panel (panel): at least 4.5:1.
 - the bar in its colour against the panel (panel): at least 3:1.
 
 ### Card frame
 
-The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. A band that meets its edge, at its top or its foot, is rounded as the frame is, inside its 1px edge, so no colour shows past its round corners. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.
+The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands. The band its title row lies on, from the frame's top edge and from side to side, and its x, last on the title line, 12px from the frame's top right corner. A band that meets its edge, at its top or its foot, is rounded as the frame is, inside its 1px edge, so no colour shows past its round corners. CardShell is this frame with the Business pages' box classes. An open Calendar entry is one too.
 
 - **Kind:** card. **Code:** `src/components/controls/CardFrame.tsx`. **Stylesheet:** `src/styles/cards/card-frame.css` (also `src/styles/cards/title-band.css`, `src/styles/cards/card-title-row.css`).
 - **Parts:** frame (its edge and ground, the kind's); title row on its band (CardHead, or CardTitleRow for a card with no fold, number or name cell), the frame's first child; body (CardBody: fields, bands, lines, Notes).
@@ -517,12 +517,12 @@ The box every card stands in. It owns the card's room, 12px inside its edge on e
 2. **body** (12px above, `--space-field`): the card's parts, 12px under the band
 3. **foot** (12px above, `--card-padding`): the frame's room under the last part
 
-**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the card's name (its title row); the x: Remove <what>. Contrast it must hold:
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the card's name (its title row). The x: Remove <what>. Contrast it must hold:
 - the title's words against its band (card): at least 4.5:1.
 
 ### Tick cell
 
-An optional cell on one row: its tick (TickBox), its label beside the tick, and, while ticked, its cell beside the label, 8px apart; unticked, no cell. Where the row has no room the cell wraps under the label. TimeTick is the Time of day: ticked, an empty time cell as wide as a date cell (--control-date) takes the focus; unticked, the time is taken off. A note's Date and Time, a Calendar card date's Time.
+An optional cell on one row: its tick (TickBox), its label beside the tick, and, while ticked, its cell beside the label, 8px apart. Unticked, no cell. Where the row has no room the cell wraps under the label. TimeTick is the Time of day: ticked, an empty time cell as wide as a date cell (--control-date) takes the focus. Unticked, the time is taken off. A note's Date and Time, a Calendar card date's Time.
 
 - **Kind:** field part. **Code:** `src/components/controls/TickCell.tsx`. **Stylesheet:** `src/styles/controls/tick-cell.css`.
 - **Parts:** tick; label; cell (while ticked: open; unticked: closed).
@@ -540,7 +540,7 @@ An optional cell on one row: its tick (TickBox), its label beside the tick, and,
 | gapPx | 8 |
 | tolerancePx | 1 |
 
-**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the tick: its label's words; the cell: its own name (Note date, Note time, Time of <entry>). Contrast it must hold:
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the tick: its label's words. The cell: its own name (Note date, Note time, Time of <entry>). Contrast it must hold:
 - the label against the card (panel): at least 4.5:1.
 
 <!-- /generated:assets -->

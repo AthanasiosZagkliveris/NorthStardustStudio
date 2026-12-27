@@ -17,7 +17,7 @@ export const PB13_LABEL = "What matters most in how you work?";
 
 export const PB13_INFO = [
     "The kind of value your business holds to in its daily work.",
-    "Each choice starts a line of your Values; finish it in your own words.",
+    "Each choice starts a line of your Values. Finish it in your own words.",
     "Based on: the Competing Values Framework {cameronQuinnCulture}."
 ];
 

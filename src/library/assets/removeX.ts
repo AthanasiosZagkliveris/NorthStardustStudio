@@ -12,7 +12,7 @@ import { lookHeight } from "../componentTokens.ts";
 export const removeX: AssetContract = {
     name: "Remove x",
     kind: "remove button",
-    summary: "A 32px square with a drawn X that removes a card or a row. Red stroke and X at rest, filled red under the pointer and the focus; it never changes size.",
+    summary: "A 32px square with a drawn X that removes a card or a row. Red stroke and X at rest, filled red under the pointer and the focus. It never changes size.",
     component: "src/components/interview/cards/BusinessCardFields.tsx (RemoveButton) and the other cards that use .strategy-box-remove",
     stylesheet: "src/styles/controls/remove-button.css",
     alsoStylesheets: ["src/styles/section-tiles.css", "src/styles/global.css"],

@@ -77,11 +77,11 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
                 starts.push({ rule: "GB1", kind: "expense", name: "Company incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company incorporation" }, source: registryFee(country, "formation", today).source });
             }
             starts.push({ rule: "GB2", kind: "requirement", type: "additional", name: "Confirmation statement", says: "Sent to Companies House at least once every " + confirmation!.months + " months, confirming the company's details.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Confirmation statement fee" }, source: registryFee(country, "annual", today).source });
-            starts.push({ rule: "GB3", kind: "requirement", type: "additional", name: "Annual accounts to Companies House", says: "Sent every year; a small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
-            starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors; changes reported within " + law<number>("psc-change-days", "GB", today) + " days.", source: legalFigure("psc-change-days", "GB")!.source.url });
+            starts.push({ rule: "GB3", kind: "requirement", type: "additional", name: "Annual accounts to Companies House", says: "Sent every year. A small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
+            starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors. Changes reported within " + law<number>("psc-change-days", "GB", today) + " days.", source: legalFigure("psc-change-days", "GB")!.source.url });
         }
         if (company) {
-            starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period; the Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
+            starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period. The Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
             starts.push({ rule: "GB7", kind: "requirement", type: "other", name: "Company details on the website, order forms and letters", says: "The registered number, the registered office, the place of registration and \"Limited\".", source: "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material" });
         }
         // (PAYE: anyone on the payroll paid, a sole director of a limited company too: "You must register even if you're only employing yourself".)
@@ -92,7 +92,7 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
     if (country === "US") {
         const formed = /LLC|Corporation|\(LP\)/.test(form);
         if (formed || paid) {
-            starts.push({ rule: "US1", kind: "requirement", type: "additional", name: "EIN from the IRS", says: "Applied for once the state has formed the business; there is no fee.", source: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" });
+            starts.push({ rule: "US1", kind: "requirement", type: "additional", name: "EIN from the IRS", says: "Applied for once the state has formed the business. There is no fee.", source: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" });
         }
         // EVERY STATE FROM ITS ROW (owner, 2026-11-19 21:44 UTC+2: "I need the registrations, tax and legal docs to cover the whole USA, not only NY"; Questions 10): the state's
         // formation filing and fee while the business is planned, its publication where the state asks for one, its periodic report (yearly or every two years) and
@@ -155,7 +155,7 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
     if (country === "IE" && /\((LTD|DAC|CLG)\)/.test(form)) {
         // (Ireland's fees wait for their official pages, which refused the fetch: Questions 10, section 5.)
         starts.push({ rule: "IE2", kind: "requirement", type: "additional", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", source: "https://cro.ie/" });
-        starts.push({ rule: "IE3", kind: "requirement", type: "beneficial-owner", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation; changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
+        starts.push({ rule: "IE3", kind: "requirement", type: "beneficial-owner", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation. Changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
     }
     return starts;
 }

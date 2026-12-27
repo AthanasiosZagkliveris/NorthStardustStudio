@@ -107,7 +107,7 @@ function helpReachOf(segment: BusinessCustomerSegmentValue, identity: Earlier["i
     return reach ? { ...reach, places: segmentHelpPlaces(segment, identity) } : undefined;
 }
 
-const DIFFERENTIATION_FROM_OPENINGS = "Started from the openings you ticked on your Competitors (What could you do differently?); change it freely.";
+const DIFFERENTIATION_FROM_OPENINGS = "Started from the openings you ticked on your Competitors (What could you do differently?). Change it freely.";
 
 /**
  * The exact age of a Profile (A1). What is typed stays in the cell while it is typed: the age is settled against the Segment's age group (an age outside it is cleared), and a first digit
@@ -645,7 +645,7 @@ export function useFoundationSubsections(earlier: Earlier) {
          * One band pattern everywhere (the Needs section of a Direct Segment's Profile and the end user's Needs box, Questions 13, 2.1): under the title band the ticks untinted, their Notes
          * (or own tasks) the next tint. In the end user's box the questions are written of the end user.
          */
-        const NEEDS_INFO = ["Functional: tick and rate up to three jobs, then write their own tasks, one numbered line each; the Offerings choose from these lines.", "Emotional and Social: tick and rate up to three each, then add Notes."];
+        const NEEDS_INFO = ["Functional: tick and rate up to three jobs, then write their own tasks, one numbered line each. The Offerings choose from these lines.", "Emotional and Social: tick and rate up to three each, then add Notes."];
         const needsBands = (profile: BusinessCustomerProfileValue, profileIndex: number, inBox: boolean) => SUBSECTIONS.segments.needs.map((kind, at) => {
             // Emotional and Social are ticked and rated (Questions 13, section 10), their numbered list kept as the note; Functional stays the list.
             const choices = profileQuestionsOf("needs", profileSegment, asked).find(question => question.id.split("-")[0] === kind.id);

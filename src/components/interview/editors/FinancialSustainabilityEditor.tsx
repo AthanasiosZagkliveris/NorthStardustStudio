@@ -458,7 +458,7 @@ export default function FinancialSustainabilityEditor({
             ...(readyLater ? ["It is not on sale yet: an introductory price still has to reach the sustainable price."] : []),
             ...(matched.competitors.some(competitor => Number.parseFloat((competitor.questions?.k4 ?? [])[0] ?? "") >= 4) ? ["Some of its competitors are growing (Competitors): expect them to compete on price or offer."] : []),
             ...(matched.competitors.some(competitor => (competitor.questions?.["k9-rating"] ?? []).some(entry => entry === "economy:1" || entry === "economy:2")) ? ["The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely."] : []),
-            ...(stored.vatBasis === "excluding" ? ["Its prices here are without VAT; competitors usually show consumers prices with VAT."] : [])
+            ...(stored.vatBasis === "excluding" ? ["Its prices here are without VAT. Competitors usually show consumers prices with VAT."] : [])
         ];
         const options = stream.options ?? [];
         const floor = priceFloor(stream.id);
@@ -586,9 +586,9 @@ export default function FinancialSustainabilityEditor({
                                     : "From every competitor of the Segment with a price (" + competitorsRange.names.join(", ") + "). Tick which needs each one meets, on its card, and this counts only those that meet this Offering's needs.",
                                 "What customers already pay for these needs: a guide for your price, never a price the app sets.",
                                 ...(competitorsRange.turned ? ["A price a month or a year is turned into this price's period: a year divided by 12, a quarter is 3 months."] : []),
-                                ...(taxOff > 0 ? ["Customers see these prices with VAT; this price is without it, so " + taxOff + "% is taken off theirs to compare like for like."] : []),
+                                ...(taxOff > 0 ? ["Customers see these prices with VAT. This price is without it, so " + taxOff + "% is taken off theirs to compare like for like."] : []),
                                 ...competitorsRange.left.map(entry => (entry.name || "A competitor") + " is left out: its price is " + entry.why + "."),
-                                "Based on: value-based pricing {icaewValuePricing}; {valuePropositionDesign}."
+                                "Based on: value-based pricing {icaewValuePricing}. {valuePropositionDesign}."
                             ]} />
                         </InfoText>
                     </p>
@@ -797,13 +797,13 @@ export default function FinancialSustainabilityEditor({
                             { title: "On completion", text: "Paid in full the months given after the sale." },
                             { title: "Split", text: "A share when the sale is made, the rest the months given after." },
                             { title: "Milestones", text: "As Split: a share at the start, the rest the months given after, at the milestone." },
-                            { title: "Other", text: "Counted when the sale is made; say how under Assumptions." }
+                            { title: "Other", text: "Counted when the sale is made. Say how under Assumptions." }
                         ],
                         true)}
 
                     {splitPayment && textInput("Upfront (%)", what + " percent paid at start", stream.firstPercent,
                         (next) => changeStream(stream.id, { firstPercent: next }), "e.g. 50",
-                        ["The share of the price paid when the sale is made; the rest arrives the months after given beside it."],
+                        ["The share of the price paid when the sale is made. The rest arrives the months after given beside it."],
                         true, NUMBER_LIMITS.percent)}
                     {delayedPayment && textInput(
                         timing === "completion" ? "Paid After" : "Rest After",
@@ -885,7 +885,7 @@ export default function FinancialSustainabilityEditor({
                 const positionWords = position.position === "lower" ? "Lower part of the market" : position.position === "upper" ? "Upper part of the market" : "Middle of the market";
                 return [{
                     key: "economics", title: "This Offering's Economics",
-                    info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}; value-based pricing {icaewValuePricing}."] as InfoPoint[],
+                    info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: time-driven activity-based costing {gilbertTimeDrivenAbc}. Value-based pricing {icaewValuePricing}."] as InfoPoint[],
                     body: (
                         <>
                         <FigureTiles tiles={[
@@ -925,7 +925,7 @@ export default function FinancialSustainabilityEditor({
                                         : "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
                                     ...priceFactors,
                                     "A guide for the price you type, never a price the app sets.",
-                                    "Based on: pricing from costs, competitors and value {startUpLoansPricing}; the breakeven selling price {breakevenPricing}."
+                                    "Based on: pricing from costs, competitors and value {startUpLoansPricing}. The breakeven selling price {breakevenPricing}."
                                 ]
                             },
                             ...(range.salesNeeded !== null ? [{

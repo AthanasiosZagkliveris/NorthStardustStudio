@@ -67,9 +67,9 @@ const STAGE_ROWS: readonly { field: "planning" | "launching" | "managing" | "gro
 /** What the amortisation of an intangible asset is, and the standards its years come from (Global Settings > Assets > Intangible assets). */
 const AMORTISATION_POINTS = [
     { title: "What it is", text: "Amortisation is depreciation for an asset you cannot touch: a licence, a permit, a franchise right, software, a website, a trademark. Its cost is spread over the years it serves the business, in a straight line." },
-    { title: "UK & Ireland (FRS 102)", text: "Every intangible has a finite life, estimated from evidence; where it cannot be estimated reliably, no more than 10 years." },
-    { title: "International (IAS 38)", text: "A finite life is amortised; an asset with no foreseeable limit (a well-established brand) is not, and is tested for impairment each year." },
-    { title: "US tax", text: "Intangibles bought with a business (goodwill, customer lists) are amortised over 15 years; purchased software outside such a deal over 36 months." },
+    { title: "UK & Ireland (FRS 102)", text: "Every intangible has a finite life, estimated from evidence. Where it cannot be estimated reliably, no more than 10 years." },
+    { title: "International (IAS 38)", text: "A finite life is amortised. An asset with no foreseeable limit (a well-established brand) is not, and is tested for impairment each year." },
+    { title: "US tax", text: "Intangibles bought with a business (goodwill, customer lists) are amortised over 15 years. Purchased software outside such a deal over 36 months." },
     { title: "Common practice", text: "Small companies write off websites and software over about 3 years, domain names and trademarks over 10." }
 ];
 const AMORTISATION_SOURCES = [SOURCES.frs102Intangibles, SOURCES.ias38Examples, SOURCES.section197Amortisation, SOURCES.smallCompanyIntangibleLives];
@@ -534,7 +534,7 @@ export default function GlobalSettings() {
 
                 <section className="settings-section" aria-label="Rates" data-rail={railId("Royalties & commissions")}>
                     {sectionTitle("Royalties & commissions")}
-                    {figureField("Royalty on sales", "The default rate; a card may set its own for its contract.", settings.royaltyRate, (next) => change({ royaltyRate: next }), NUMBER_LIMITS.percent, "%")}
+                    {figureField("Royalty on sales", "The default rate. A card may set its own for its contract.", settings.royaltyRate, (next) => change({ royaltyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Affiliate network or influencer commission", "The default rate.", settings.affiliateRate, (next) => change({ affiliateRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Sales agent or B2B broker commission", "The default rate.", settings.agentRate, (next) => change({ agentRate: next }), NUMBER_LIMITS.percent, "%")}
                 </section>
@@ -548,7 +548,7 @@ export default function GlobalSettings() {
 
                 <section className="settings-section" aria-label="Assets" data-rail={railId("Assets")}>
                     {sectionTitle("Assets")}
-                    {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), ["A purchase of one unit at or above it is CapEx; below it, OpEx.", CAPITALISATION_LIMIT_HELP[legalEntity.organisation.country.toUpperCase()] ?? CAPITALISATION_LIMIT_HELP[""]],
+                    {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), ["A purchase of one unit at or above it is CapEx. Below it, OpEx.", CAPITALISATION_LIMIT_HELP[legalEntity.organisation.country.toUpperCase()] ?? CAPITALISATION_LIMIT_HELP[""]],
                         settings.capitalisationLimit || String(COUNTRY_CAPITALISATION_LIMITS[legalEntity.organisation.country.toUpperCase()] ?? ""), (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.settingsMoney) }), NUMBER_LIMITS.settingsMoney)}
                     <div className="settings-table-wrap">
                         <table className="settings-table settings-assets-table" aria-label="Assets">
@@ -569,7 +569,7 @@ export default function GlobalSettings() {
                                         <InfoNote
                                             label="Useful Life"
                                             fullList
-                                            points={[...USEFUL_LIFE_MEANING, "A group has one useful life in years; an asset of the group can have its own under it, and an empty one takes the group's.", ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
+                                            points={[...USEFUL_LIFE_MEANING, "A group has one useful life in years. An asset of the group can have its own under it, and an empty one takes the group's.", ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
                                         />
                                     </th>
                                 </tr>
@@ -724,7 +724,7 @@ export default function GlobalSettings() {
                     {sectionTitle("Reserve")}
                     {figureField("Startup Contingency Fund", "A share of the Total Pre-operational Budget, usually 10 to 20%. It is held when operations start. Source: NYU Entrepreneurship, The Runway Equation (2025).", settings.startupContingencyRate, (next) => change({ startupContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Operational Contingency Fund", "A share of a month's OpEx, 3 to 5%, set aside each month after the launch until the target is reached. A cash set-aside, held as savings.", settings.operationalContingencyRate, (next) => change({ operationalContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
-                    {figureField("Target operating reserve", "Months of OpEx the Operational Contingency Fund builds up to. 3 by default; an investor may ask for 6.", settings.targetReserveMonths, (next) => change({ targetReserveMonths: next }), NUMBER_LIMITS.months, "months")}
+                    {figureField("Target operating reserve", "Months of OpEx the Operational Contingency Fund builds up to. 3 by default. An investor may ask for 6.", settings.targetReserveMonths, (next) => change({ targetReserveMonths: next }), NUMBER_LIMITS.months, "months")}
                 </section>
 
             </main>

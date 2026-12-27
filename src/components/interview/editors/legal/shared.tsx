@@ -322,9 +322,9 @@ export { positioningName } from "../../../../framework/engine/ActivityClassifica
 /** The "i" of the Activities: the first is the primary one, others may be added, and each ends in the code the country's register uses. */
 export function activitiesInfo(country: string): string {
     if (!FIRST_VERSION_COUNTRIES.includes(country)) {
-        return "The first is the primary activity; add others, up to four in all. Type each activity and its code: the official code your country's register uses.";
+        return "The first is the primary activity. Add others, up to four in all. Type each activity and its code: the official code your country's register uses.";
     }
-    return "The first is the primary activity; add others, up to four in all. Each one ends in one official code of your country (the " + SCHEME_CODE_LABEL[schemeKeyOf(country)] + " code).";
+    return "The first is the primary activity. Add others, up to four in all. Each one ends in one official code of your country (the " + SCHEME_CODE_LABEL[schemeKeyOf(country)] + " code).";
 }
 
 export const INFO = {
@@ -357,7 +357,7 @@ export const INFO = {
 
     openingDate: [
         "The day the business opens and issues its first receipt. It sets the stage: planning before it, launching from it.",
-        "The stage also sets Positioning's name and how many choices its questions allow; a change of stage empties an answer over the new limit.",
+        "The stage also sets Positioning's name and how many choices its questions allow. A change of stage empties an answer over the new limit.",
         "Costs dated before it make the pre-operational budget, on Financials."
     ],
 
@@ -367,8 +367,8 @@ export const INFO = {
     ],
 
     customerType: [
-        "Who pays: the buyer who approves the budget; the person who uses it can be someone else.",
-        "The positioning statement is written for the buyers; each distinct group of them may need its own.",
+        "Who pays: the buyer who approves the budget. The person who uses it can be someone else.",
+        "The positioning statement is written for the buyers. Each distinct group of them may need its own.",
         "B2C (Business-to-Consumer): individuals or consumers who pay for personal or family use.",
         "B2B (Business-to-Business): businesses, companies, freelancers or public bodies.",
         { title: "Based on", source: SOURCES.positioningStatement },
@@ -380,7 +380,7 @@ export const INFO = {
         "Single-sided Market: we sell a product or service directly to a specific audience of buyers. One group pays, and the product does not need another group to be worth buying.",
         "Multi-sided Market / Platform: we build a platform/marketplace that connects and facilitates direct transaction between two or more distinct groups (e.g. drivers and passengers).",
         "Multi-sided while planning or launching: choose the most critical side for the startup (usually the one that pays) and answer the questions below only for that side.",
-        "Multi-sided while managing or growing: you can choose several sides in the seller and buyer relationship; each side opens its own questions, and the last question is asked for each side."
+        "Multi-sided while managing or growing: you can choose several sides in the seller and buyer relationship. Each side opens its own questions, and the last question is asked for each side."
     ],
 
     audienceScale: [
@@ -394,9 +394,9 @@ export const INFO = {
 
     lifeStage: [
         "The stage of life of the people who buy. Your Segment's age groups follow it.",
-        "Students / Young Adults: they buy for themselves; tech-savvy, low budget, sensitive to trends.",
-        "Workers / Professionals: they buy for themselves, with their own income; they seek time savings, convenience or status and decide inside a busy working life.",
-        "Seniors: they buy for themselves, often on a fixed income and with time to compare; they look for accessibility, simplicity, trust and health support.",
+        "Students / Young Adults: they buy for themselves. Tech-savvy, low budget, sensitive to trends.",
+        "Workers / Professionals: they buy for themselves, with their own income. They seek time savings, convenience or status and decide inside a busy working life.",
+        "Seniors: they buy for themselves, often on a fixed income and with time to compare. They look for accessibility, simplicity, trust and health support.",
         "Where a family member buys for them, the buyer's category below is Proxy or Dual-Intent.",
         { title: "Based on", source: SOURCES.marketResearch },
         { title: "Also", source: SOURCES.brandPositioningStatement }
@@ -435,8 +435,8 @@ export const INFO = {
     ],
 
     userLifeStage: [
-        "The life stage of the person who will use it. A broad group is enough to give the end user's Profile its first shape; the exact age comes later, on the Profile.",
-        "Minors: under 18; some goods and online services have extra rules for them.", "Young Adults: 18 to 24.", "Adults: 25 to 64.", "Seniors: 65 and over.",
+        "The life stage of the person who will use it. A broad group is enough to give the end user's Profile its first shape. The exact age comes later, on the Profile.",
+        "Minors: under 18, with extra rules for some goods and online services.", "Young Adults: 18 to 24.", "Adults: 25 to 64.", "Seniors: 65 and over.",
         "The Segment then asks the end user's stage within it (Baby, Child, Teenager and so on)."
     ],
 
@@ -447,7 +447,7 @@ export const INFO = {
 
     differentiation: [
         "What the offering does differently from the competitors: where it hits exactly the blind spot they leave.",
-        "It is about the offering; the result the buyer gets from it is asked on each Offering.",
+        "It is about the offering. The result the buyer gets from it is asked on each Offering.",
         "Cost-driven (saving resources): targets the blind spot of expensive competitors with a budget-friendly alternative.",
         "Convenience-driven (speed and ease): targets the blind spot of complex or slow solutions.",
         "Compliance, Risk & Security: targets the blind spot of uncertified or questionable alternatives.",
@@ -471,22 +471,22 @@ export const INFO = {
 
     capital: [
         "Capital is what the founders put into the organisation to start it.",
-        "Some legal forms set a minimum amount; many set none.",
+        "Some legal forms set a minimum amount. Many set none.",
         "Tick it to record how much each founder put in."
     ],
 
     registrationStatus: [
         "Registered: the organisation exists in the public register, with a date and a number.",
-        "Not yet registered: you are planning it. Choose the legal form you intend to use; the date, the registration number and the tax numbers can wait until it is registered."
+        "Not yet registered: you are planning it. Choose the legal form you intend to use. The date, the registration number and the tax numbers can wait until it is registered."
     ],
     registrationAuthority: [
-        "The body that keeps the public register your organisation is on; on a further row, the name of that registration.",
-        "Filled in from the country you chose; for another country, write it."
+        "The body that keeps the public register your organisation is on. On a further row, the name of that registration.",
+        "Filled in from the country you chose. For another country, write it."
     ],
 
     taxNumber: [
         "The number the tax office knows the organisation by.",
-        "In some countries it is the registration number; in others it is issued separately when you register for tax."
+        "In some countries it is the registration number. In others it is issued separately when you register for tax."
     ],
 
     links: [

@@ -134,7 +134,7 @@ export const modeSources: Record<Mode, ModeSource> = {
                 ]
             },
             {
-                note: "The neutral card ground: white boxes stand out on it; every text\ntoken keeps 4.5:1 on it (the faint one as --text-subtle).",
+                note: "The neutral card ground: white boxes stand out on it. Every text\ntoken keeps 4.5:1 on it (the faint one as --text-subtle).",
                 tokens: [
                     ["bg-card-tint", "#f3f4f6"],
                     ["bg-primary", "#0b57d0"],
@@ -279,7 +279,7 @@ export const modeSources: Record<Mode, ModeSource> = {
     },
     dark: {
         selector: ":root[data-theme=\"dark\"]",
-        note: "Dark\nThe same tokens for the dark theme, set when <html> carries\ndata-theme=\"dark\" (ThemeService: the user's choice, or the\nsystem's under Auto). Dark neutrals, not black: the page at\n#121417 and cards a step lighter; text light enough for 4.5:1 on\nthe grounds it sits on. Every System colour keeps its hue: its\ngrounds and tints go dark, its text and lines go light, and a\nfilled bar or button keeps the fill that carries white text.\ncolor-scheme makes the native parts -- selects, date pickers,\ncheckboxes -- dark too.",
+        note: "Dark\nThe same tokens for the dark theme, set when <html> carries\ndata-theme=\"dark\" (ThemeService: the user's choice, or the\nsystem's under Auto). Dark neutrals, not black: the page at\n#121417 and cards a step lighter. Text light enough for 4.5:1 on\nthe grounds it sits on. Every System colour keeps its hue: its\ngrounds and tints go dark, its text and lines go light, and a\nfilled bar or button keeps the fill that carries white text.\ncolor-scheme makes the native parts -- selects, date pickers,\ncheckboxes -- dark too.",
         properties: [["color-scheme", "dark"]],
         groups: [
             {
@@ -349,7 +349,7 @@ export const modeSources: Record<Mode, ModeSource> = {
                 ]
             },
             {
-                note: "The neutral card ground: white boxes stand out on it; every text\ntoken keeps 4.5:1 on it (the faint one as --text-subtle).",
+                note: "The neutral card ground: white boxes stand out on it. Every text\ntoken keeps 4.5:1 on it (the faint one as --text-subtle).",
                 tokens: [
                     ["bg-card-tint", "#23272c"],
                     ["bg-primary", "#2563d8"],
@@ -471,7 +471,7 @@ export const modeSources: Record<Mode, ModeSource> = {
     },
     sepia: {
         selector: ":root[data-theme=\"sepia\"]",
-        note: "Sepia\nThe paper theme, set when <html> carries data-theme=\"sepia\" (the\nswitch's Sepia; Auto never picks it). A warm, low-glare reading\nground like natural paper: the page #f4ebdd, cards #fbf5ea, ink\n#3b2f25 and a warm brown for secondary text, every text at 4.5:1\non the grounds it sits on. The app's blue becomes a muted ink blue\n(#3e5f7e, white on it 6.6:1); success, warning and danger go warm\nand muted; neutrals, the completed grey and the highlights take\nthe paper's warmth. Every System colour keeps its hue, its inks\nand lines a little less saturated, and its grounds mixed 38%\ntoward the paper (--theme-ground-weight), so a card sits warm on\nthe page instead of standing on it as a cold pastel. Native\ncontrols stay light.",
+        note: "Sepia\nThe paper theme, set when <html> carries data-theme=\"sepia\" (the\nswitch's Sepia, Auto never picks it). A warm, low-glare reading\nground like natural paper: the page #f4ebdd, cards #fbf5ea, ink\n#3b2f25 and a warm brown for secondary text, every text at 4.5:1\non the grounds it sits on. The app's blue becomes a muted ink blue\n(#3e5f7e, white on it 6.6:1). Success, warning and danger go warm\nand muted. Neutrals, the completed grey and the highlights take\nthe paper's warmth. Every System colour keeps its hue, its inks\nand lines a little less saturated, and its grounds mixed 38%\ntoward the paper (--theme-ground-weight), so a card sits warm on\nthe page instead of standing on it as a cold pastel. Native\ncontrols stay light.",
         properties: [["color-scheme", "light"]],
         groups: [
             {
@@ -548,7 +548,7 @@ export const modeSources: Record<Mode, ModeSource> = {
                 ]
             },
             {
-                note: "The neutral card ground: white boxes stand out on it; every text\ntoken keeps 4.5:1 on it (the faint one as --text-subtle).",
+                note: "The neutral card ground: white boxes stand out on it. Every text\ntoken keeps 4.5:1 on it (the faint one as --text-subtle).",
                 tokens: [
                     ["bg-card-tint", "#f3e8d8"],
                     ["bg-primary", "#3e5f7e"],

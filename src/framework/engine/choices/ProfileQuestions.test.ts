@@ -191,7 +191,7 @@ describe("Psychographics and Motivations ticked and rated (Questions 13, section
 
     it("prints each tick with its rating, the highest first, and an unrated tick after", () => {
         const lines = profileAnswerLines({ b1: ["lower-price", "speed", "good-support"], "b1-rating": ["speed:5", "lower-price:3"] });
-        expect(lines.find(line => line.value.includes("Speed"))?.value).toBe("Speed (5/5); Affordability (3/5); Support");
+        expect(lines.find(line => line.value.includes("Speed"))?.value).toBe("Speed (5/5), Affordability (3/5), Support");
     });
 
 });
@@ -211,7 +211,7 @@ describe("the Emotional and Social needs ticked and rated (Questions 13, section
         expect(ticked.social).toHaveLength(3);
         const settled = profileSettle(ticked, {}, people);
         expect(settled["social-rating"]).toEqual(["as-part-of-a-group-they-value:4"]);
-        expect(profileAnswerLines(settled).find(line => line.value.startsWith("Included"))?.value).toBe("Included (4/5); Stylish; Exclusive");
+        expect(profileAnswerLines(settled).find(line => line.value.startsWith("Included"))?.value).toBe("Included (4/5), Stylish, Exclusive");
         // A business Segment does not keep a person's list.
         expect(profileSettle(ticked, {}, business).social).toBeUndefined();
     });
@@ -279,7 +279,7 @@ describe("goals, frustrations and worries from the research (2026-11-08)", () =>
         expect(words("they-lack-the-know-how")).toBe("Skills gap");
         const read = asProfileAnswers({ e2: ["it-is-too-complicated", "they-lack-the-know-how"] });
         expect(profileSettle(read, {}, people).e2).toEqual(["it-is-too-complicated", "they-lack-the-know-how"]);
-        expect(profileAnswerLines(read)[0].value).toBe("Hassle; Skills gap");
+        expect(profileAnswerLines(read)[0].value).toBe("Hassle, Skills gap");
     });
 
     it("adds the worry Image, what others will think", () => {

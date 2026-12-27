@@ -391,11 +391,11 @@ function legalEntityBlocks(value: unknown, context: ExportContext): ExportBlock[
             ["Name", organisation.name],
             ["Activities", activitiesLine(organisation.country, organisation.activities) || (organisation.activityCodeOn ? organisation.activityCode : "")],
             ["Market Structure", MARKET_TYPE_WORDS[organisation.marketType] ?? ""],
-            ["Seller and Buyer Relationship", organisation.customerType.map(id => CUSTOMER_TYPE_WORDS[id] ?? "").filter(Boolean).join("; ")],
-            ["Audience", organisation.audience.map(id => AUDIENCE_WORDS[id] ?? "").filter(Boolean).join("; ")],
-            ["Buyer's category", organisation.buyerCategory.map(id => BUYER_CATEGORY_WORDS[id] ?? "").filter(Boolean).join("; ")],
-            ["End User", organisation.endUser.map(id => END_USER_WORDS[id] ?? "").filter(Boolean).join("; ")],
-            ["Purpose", organisation.purpose.map(id => PURPOSE_WORDS[id] ?? "").filter(Boolean).join("; ")],
+            ["Seller and Buyer Relationship", organisation.customerType.map(id => CUSTOMER_TYPE_WORDS[id] ?? "").filter(Boolean).join(", ")],
+            ["Audience", organisation.audience.map(id => AUDIENCE_WORDS[id] ?? "").filter(Boolean).join(", ")],
+            ["Buyer's category", organisation.buyerCategory.map(id => BUYER_CATEGORY_WORDS[id] ?? "").filter(Boolean).join(", ")],
+            ["End User", organisation.endUser.map(id => END_USER_WORDS[id] ?? "").filter(Boolean).join(", ")],
+            ["Purpose", organisation.purpose.map(id => PURPOSE_WORDS[id] ?? "").filter(Boolean).join(", ")],
             // (The Differentiation and the outcomes left Positioning on 2026-11-08: each Segment's block prints its Differentiation and its end user's outcome, each Offering O4.)
             ["Legal Form", organisation.legalForm === "Other (not listed)" ? organisation.legalFormOther : organisation.legalForm],
             ["Country", COUNTRIES.find(country => country.code === organisation.country)?.name ?? organisation.country],
@@ -439,7 +439,7 @@ function legalEntityBlocks(value: unknown, context: ExportContext): ExportBlock[
         ...table(["Expense", "Date", "Responsibility", "Cost", "Frequency", "Registration"],
             entity.expenses.map(expense => [
                 expense.name, expense.date, founderName(expense.responsibility), moneyText(expense.cost, currency), expense.frequency,
-                expense.links.map(numberLabel).filter(Boolean).join("; ")
+                expense.links.map(numberLabel).filter(Boolean).join(", ")
             ]))
     ];
 
@@ -532,9 +532,9 @@ function segmentBlocks(segment: BusinessCustomerSegmentValue, index: number, org
                 ...paragraph(profile.challenges, "Challenges")
             ];
             const needs = [
-                ...paragraph(profile.needs.functional.filter(Boolean).join("; "), "Functional needs"),
-                ...paragraph(profile.needs.emotional.filter(Boolean).join("; "), "Emotional needs"),
-                ...paragraph(profile.needs.social.filter(Boolean).join("; "), "Social needs")
+                ...paragraph(profile.needs.functional.filter(Boolean).join(", "), "Functional needs"),
+                ...paragraph(profile.needs.emotional.filter(Boolean).join(", "), "Emotional needs"),
+                ...paragraph(profile.needs.social.filter(Boolean).join(", "), "Social needs")
             ];
             // A Segment with an end user (Proxy or Dual-Intent; Questions 13, 2.1): the Profile is printed in its two parts, the buyer's and the end user's.
             if (segmentContextFor(identity, segmentIsBusiness(segment)).endsUser) {
@@ -587,7 +587,7 @@ function segmentBlocks(segment: BusinessCustomerSegmentValue, index: number, org
         ...(segment.offerings.length > 0 ? [heading("Offerings", 2)] : []),
         ...segment.offerings.flatMap(offering => [
             ...paragraph((offering.name.trim() || "Unnamed offering") + (offering.category ? " (" + offering.category + ")" : "")),
-            ...paragraph(businessOfferingNeedTexts(segment, offering).join("; "), "Needs addressed"),
+            ...paragraph(businessOfferingNeedTexts(segment, offering).join(", "), "Needs addressed"),
             // The card's answers (Questions 16, O1 to O18), each with its question.
             ...details(offeringAnswerLines(effectiveOfferingAnswers(offering, segment, identity), offeringContextOf(offering, segment, identity)).map((line): [string, string] => [line.label, line.value])),
             ...describe(offering.description, OFFERING_FIELDS)
@@ -636,7 +636,7 @@ function businessEngagementBlocks(value: unknown, context: ExportContext): Expor
                     position === 0 ? channel.name : "",
                     position === 0 ? carried : "",
                     stageId ? stage(stageId) : "",
-                    (channel.actions[stageId] ?? []).filter(Boolean).join("; ")
+                    (channel.actions[stageId] ?? []).filter(Boolean).join(", ")
                 ]);
             })),
 
@@ -649,7 +649,7 @@ function businessEngagementBlocks(value: unknown, context: ExportContext): Expor
                         position === 0 ? channel.name.trim() || "Unnamed channel" : "",
                         costCardName(card),
                         costCardAmountText(card, currency) || "No cost yet",
-                        link.actionIds.map(id => entry.actions.find(action => action.id === id)?.text ?? "").filter(Boolean).join("; ")
+                        link.actionIds.map(id => entry.actions.find(action => action.id === id)?.text ?? "").filter(Boolean).join(", ")
                     ]));
                 return rows.length > 0
                     ? [heading("Channel Resources", 2), ...table(["Channel", "Resource", "Cost", "Linked actions"], rows)]
@@ -811,7 +811,7 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
                 ? moneyText(founderMonthlySalary(founder) === null ? "" : String(founderMonthlySalary(founder)), currency)
                 : moneyText(founder.salary, currency),
             businessFounderResponsibilities(capability, founder.id)
-                .map(entry => entry.name + (entry.completed ? " (completed)" : "")).join("; ")
+                .map(entry => entry.name + (entry.completed ? " (completed)" : "")).join(", ")
         ])),
 
         ...workspacesOf(capability).flatMap((workspace, index) => [
@@ -860,7 +860,7 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
                 return [
                     offeringName(foundation, offeringId) || "Unnamed offering",
                     Object.entries(allocation).map(([personId, hours]) =>
-                        (people(personId) || "Unassigned") + (founderIds.has(personId) || personId === "" ? "" : " (external)") + ": " + hours + " h").join("; "),
+                        (people(personId) || "Unassigned") + (founderIds.has(personId) || personId === "" ? "" : " (external)") + ": " + hours + " h").join(", "),
                     (deliveryEffort(entry) ?? 0) + " h",
                     entry.duration,
                     holdUpsText(entry, id => [...capability.offering.resources, ...capability.offering.providers].find(card => card.id === id)?.name.trim() ?? "")
@@ -998,7 +998,7 @@ export function financialFoundationBlocks(value: unknown, context: ExportContext
                 ? "The first year, month by month, below"
                 : need.parts.length === 0
                     ? "Nothing recorded"
-                    : need.parts.map(part => part.name + " " + format(part.amount)).join("; ")
+                    : need.parts.map(part => part.name + " " + format(part.amount)).join(", ")
         ])),
         // No loan, no Loan repayments column.
         ...position.needs.filter(need => need.months).flatMap(need => [
@@ -1119,7 +1119,7 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
                 heading("Stress Test", 2),
                 // (Which money each figure counts, said where it is printed (owner, 2026-12-13: a reader saw "exhausted in Jul 2025" beside "no shortfall").)
                 ...paragraph(test.sought > 0.005
-                    ? "Every case counts the funding being sought, " + format(test.sought) + ", as arriving when planned; the break even outlook counts only the funding available or confirmed."
+                    ? "Every case counts the funding being sought, " + format(test.sought) + ", as arriving when planned. The break even outlook counts only the funding available or confirmed."
                     : "Every case counts the funding available or confirmed."),
                 ...table(["Case", "Break even", "Lowest cash", "Shortfall"], test.scenarios.map(scenario => [
                     scenario.label,
@@ -1172,7 +1172,7 @@ export function capacityBlocks(capacity: CapacityCheck | null, start: StrategyMo
         })(),
         ...(capacity.external.length > 0
             ? paragraph("Delivered outside the founders' capacity: " + capacity.external
-                .map(entry => entry.name + " about " + hours(entry.peak) + " a month at the busiest").join("; ") +
+                .map(entry => entry.name + " about " + hours(entry.peak) + " a month at the busiest").join(", ") +
                 ". Their cost is part of the Offering's costs.")
             : [])
     ];
@@ -1254,7 +1254,7 @@ function strategicRoadmapBlocks(context: ExportContext): ExportBlock[] {
                 (themeIndex + 1) + "." + (goalIndex + 1) + "." + (objectiveIndex + 1) + " " + objective.name,
                 month(objective.period.start),
                 month(objective.period.end),
-                objective.initiatives.filter(Boolean).join("; ")
+                objective.initiatives.filter(Boolean).join(", ")
             ]))))
     ];
 

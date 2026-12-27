@@ -99,7 +99,7 @@ export function currentSituationDraft(sessions: FoundationSessions): string {
         const standOut = (answers.differentiation ?? []).map(id => DIFFERENTIATION_PHRASES[id] ?? "").filter(Boolean);
         return [
             traits.length > 0 ? (name ? "The market for " + name : "Our customers' market") + " " + joinNames(traits) + "." : "",
-            rivals > 0 ? "We have named " + rivals + (rivals === 1 ? " competitor" : " competitors") + (name ? " for " + name : "") + (standOut.length > 0 ? "; we stand out for " + joinNames(standOut) : "") + "." : ""
+            rivals > 0 ? "We have named " + rivals + (rivals === 1 ? " competitor" : " competitors") + (name ? " for " + name : "") + (standOut.length > 0 ? ". We stand out for " + joinNames(standOut) : "") + "." : ""
         ].filter(Boolean);
     });
     // (Ready later than the opening, its Ready From on Sales Forecast: the plan "Offering cards", section 5.8.)

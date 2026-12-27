@@ -150,7 +150,7 @@ export function readStrategy({ session, system, organizationId, organizationName
             message:
                 `${formatRangeShort(period)} leaves out ` +
                 `${stranded.length === 1 ? "this Objective" : "these Objectives"}: ` +
-                `${stranded.join("; ")}. Change ` +
+                `${stranded.join(", ")}. Change ` +
                 `${stranded.length === 1 ? "its period" : "their periods"} on the ` +
                 "Strategic Period page first, or continue and set " +
                 `${stranded.length === 1 ? "it" : "them"} again.`,

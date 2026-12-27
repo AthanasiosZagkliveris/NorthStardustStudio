@@ -466,7 +466,7 @@ describe("the Segment's Support & Communication", () => {
             "Messages on Instagram", "Messages on LinkedIn", "Your community on Slack", "Messages on Etsy", "Other"]);
         // (A tick saved on a place no longer named, or the older generic tick, stays shown until it is unticked.)
         expect(help({ help: ["social", "social:TikTok"] }, { ...people, help: { ...reach, social: true, places } })).toEqual(expect.arrayContaining(["social", "social:TikTok", "social:Instagram"]));
-        expect(segmentAnswerLines({ help: ["email", "social:Instagram"] }).find(line => line.value.includes("Instagram"))?.value).toBe("Email; Messages on Instagram");
+        expect(segmentAnswerLines({ help: ["email", "social:Instagram"] }).find(line => line.value.includes("Instagram"))?.value).toBe("Email, Messages on Instagram");
     });
     it("lets Only when they get in touch stand alone", () => {
         expect(segmentChoose(question("keep"), { keep: ["newsletter"] }, ["newsletter", "none"]).keep).toEqual(["none"]);

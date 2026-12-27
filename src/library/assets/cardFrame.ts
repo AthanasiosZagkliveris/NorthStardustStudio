@@ -9,7 +9,7 @@ import type { AssetContract } from "../contract.ts";
 export const cardFrame: AssetContract = {
     name: "Card frame",
     kind: "card",
-    summary: "The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. A band that meets its edge, at its top or its foot, is rounded as the frame is, inside its 1px edge, so no colour shows past its round corners. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.",
+    summary: "The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands. The band its title row lies on, from the frame's top edge and from side to side, and its x, last on the title line, 12px from the frame's top right corner. A band that meets its edge, at its top or its foot, is rounded as the frame is, inside its 1px edge, so no colour shows past its round corners. CardShell is this frame with the Business pages' box classes. An open Calendar entry is one too.",
     component: "src/components/controls/CardFrame.tsx",
     stylesheet: "src/styles/cards/card-frame.css",
     alsoStylesheets: ["src/styles/cards/title-band.css", "src/styles/cards/card-title-row.css"],
@@ -39,7 +39,7 @@ export const cardFrame: AssetContract = {
             { ink: "the title's words against its band", ground: "card", min: 4.5 }
         ],
         focusRing: true,
-        accessibleName: "the card's name (its title row); the x: Remove <what>"
+        accessibleName: "the card's name (its title row). The x: Remove <what>"
     },
     anatomy: [
         { part: "title band", note: "from the frame's top edge, from side to side, holding the title row 12px inside it" },

@@ -325,7 +325,7 @@ describe("Quillfield: the documents tie together", () => {
     test("the Current Situation draft says the market and the competition, each Segment (Questions 21, sections 2.3 and 10)", () => {
         const draft = currentSituationDraft(all);
         expect(draft).toContain("The market for NYC Service Firms is growing.");
-        expect(draft).toContain("We have named 5 competitors for NYC Service Firms; we stand out for making things easy.");
+        expect(draft).toContain("We have named 5 competitors for NYC Service Firms. We stand out for making things easy.");
     });
 
     test("SW2 offers each quadrant the suggestions its answers support (Questions 21, sections 2.3 and 10)", () => {
@@ -384,8 +384,8 @@ describe("Quillfield: the documents tie together", () => {
     test("the funding request states its terms, debt and equity, period and repayment", () => {
         const request = planMd.slice(planMd.indexOf("## 12. Financial Appendix A: Funding Request"), planMd.indexOf("## 13. "));
         expect(request).toContain("| Source | Type | Amount | Status | Received | Terms |");
-        expect(request).toContain("| SBA Microloan | Microloan | $15,000 | Requested / Applied | $0 | 8% a year, fixed; 36 monthly repayments of $470 from Mar 2027 |");
-        expect(request).toContain("**Debt and equity:** Debt: $15,000; equity and owner's capital: $10,700");
+        expect(request).toContain("| SBA Microloan | Microloan | $15,000 | Requested / Applied | $0 | 8% a year, fixed, 36 monthly repayments of $470 from Mar 2027 |");
+        expect(request).toContain("**Debt and equity:** Debt: $15,000, equity and owner's capital: $10,700");
         expect(request).toContain("**Period covered:** The plan's 36 months, Aug 2026 – Jul 2029.");
         expect(request).toContain("**Repayment:** SBA Microloan: repaid from the business's cash over 36 repayments, the last in Feb 2030.");
     });
@@ -395,8 +395,8 @@ describe("Quillfield: the documents tie together", () => {
         const headings = [...projections.matchAll(/^### (.+)$/gm)].map(match => match[1]);
         expect(headings).toEqual(["Profit & Loss", "Profit Kept in the Business", "Balance Sheet", "Cash Flow", "Capital Expenditure", "Assumptions"]);
         expect(projections).toContain("| USD | Q1 | Q2 | Q3 | Q4 | Year 1 | Year 2 | Year 3 |");
-        expect(projections).toContain("**Periods:** Q1: Aug – Oct 2026; Q2: Nov 2026 – Jan 2027; Q3: Feb – Apr 2027; Q4: May – Jul 2027; Year 2: Aug 2027 – Jul 2028; Year 3: Aug 2028 – Jul 2029.");
-        expect(projections).toContain("they are not extended to five years");
+        expect(projections).toContain("**Periods:** Q1: Aug – Oct 2026, Q2: Nov 2026 – Jan 2027, Q3: Feb – Apr 2027, Q4: May – Jul 2027, Year 2: Aug 2027 – Jul 2028, Year 3: Aug 2028 – Jul 2029.");
+        expect(projections).toContain("They are not extended to five years");
         // The drawings are not in the profit and loss; the reconciliation below it ties to Page 5.
         const pl = projections.slice(projections.indexOf("### Profit & Loss"), projections.indexOf("### Profit Kept"));
         expect(pl).not.toMatch(/drawings/i);
@@ -478,10 +478,10 @@ describe("Quillfield: the documents tie together", () => {
         expect(blocks.resources.map(entry => entry.split(":")[0])).toEqual(["Human", "Physical", "Physical (systems)", "Intellectual", "Financial"]);
         // The equipment under Physical; the software as its essentials, the Offerings' own first (the website, booking and email), then how many more
         // (owner, 2026-12-14: compared with real published canvases, a few items a block).
-        expect(resources).toContain("Physical: Laptop; 27-inch monitor; Webcam and headset; Video kit");
-        expect(resources).toContain("Physical (systems): Squarespace Core; Calendly Standard; Mailchimp Standard and 10 more");
-        expect(resources).toContain("Intellectual: the Quillfield Automation brand; the website quillfieldautomation.com");
-        expect(resources).toContain("Financial: $10,700 in hand; $15,000 sought (SBA Microloan)");
+        expect(resources).toContain("Physical: Laptop, 27-inch monitor, Webcam and headset, Video kit");
+        expect(resources).toContain("Physical (systems): Squarespace Core, Calendly Standard, Mailchimp Standard and 10 more");
+        expect(resources).toContain("Intellectual: the Quillfield Automation brand, the website quillfieldautomation.com");
+        expect(resources).toContain("Financial: $10,700 in hand, $15,000 sought (SBA Microloan)");
         expect(resources).not.toMatch(/Electricity|AI usage|Coworking Space/);
         expect(blocks.costs).toContain("Founder pay (owner's drawings): Jordan Ellis ($4,500 a month)");
         // $45 of running costs on each month’s retainer (the card or ACH fee is a calculated percent of revenue now, not a cost per unit).
@@ -529,7 +529,7 @@ describe("Quillfield: the documents tie together", () => {
         const appendix = planMd.slice(planMd.indexOf("## 16. Financial Appendix B: Financial Plan, Costs in Full"));
         expect(appendix).toContain("#### Establishment");
         expect(appendix).toContain("| Subtotal | $630 one-time |");
-        expect(appendix).toContain("**Total:** $630 one-time; $5,320 a month");
+        expect(appendix).toContain("**Total:** $630 one-time, $5,320 a month");
         expect(appendix).not.toContain("| Source |");
         // The Roadmap numbers each Theme's Objectives from 1.
         expect(planMd).toContain("| 1. Financial Stability | 1. Close the funding gap (Jan 2027 – Jun 2027)<br>2. Reach monthly break even");

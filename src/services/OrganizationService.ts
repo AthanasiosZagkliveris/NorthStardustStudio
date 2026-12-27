@@ -225,7 +225,7 @@ export class UnsupportedFormatVersionError extends Error {
     readonly version: number;
 
     constructor(version: number) {
-        super(`This organisation was saved in format version ${version}; this app reads up to version ${ORGANIZATION_FORMAT_VERSION}.`);
+        super(`This organisation was saved in format version ${version}. This app reads up to version ${ORGANIZATION_FORMAT_VERSION}.`);
         this.name = "UnsupportedFormatVersionError";
         this.version = version;
     }

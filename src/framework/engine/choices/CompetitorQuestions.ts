@@ -132,17 +132,17 @@ export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = 
         "For another place, tick Other and write it. Google is where most people read reviews of local businesses (71% in 2026)."
     ],
     k7: [
-        "Where their customers are let down along the way, and where it goes smoothly. The values below say what falls short; this says where.",
+        "Where their customers are let down along the way, and where it goes smoothly. The values below say what falls short. This says where.",
         "To find out, look at their website and social media, sign up to their newsletter or buy from them once."
     ],
     k8: ["Rate each from what their customers say and what you have seen."],
     k9: ["How each change could help or hurt them. The changes and their examples are your Segment's."],
     k10: ["Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text.", "Your ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match."],
-    k15: ["The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what one price is for and, for a seat or a subscription, how often it is paid. It helps you place your own price: only a range per the same unit and period as your Offering's price is set beside it.", "Based on: competitors and pricing {startUpLoansPricing}; {mitPricing}."],
+    k15: ["The price range customers see today, From and To in your currency, with VAT as customers pay it (for a Segment of businesses, the trade price they pay), what one price is for and, for a seat or a subscription, how often it is paid. It helps you place your own price: only a range per the same unit and period as your Offering's price is set beside it.", "Based on: competitors and pricing {startUpLoansPricing}. {mitPricing}."],
     k17: ["The same kinds as an Offering's. For a service, what their customers have once it is done.",
         "For a direct competitor, the kinds your activity code names come first. The price beside each of your Offerings on Financials then counts a direct competitor of the same kind with it."],
     k18: ["The closest one. The details go in the note."],
-    k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: {valuePropositionDesign}; jobs to be done {jobsToBeDone}."]
+    k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: {valuePropositionDesign}. Jobs to be done {jobsToBeDone}."]
 };
 
 /** K8's "i" line for the band (owner, 2026-11-04). */
@@ -1126,7 +1126,7 @@ export function competitorTable(
 ): { head: string[]; rows: string[][] } {
     const label = (list: readonly SegmentOption[], id: string) => list.find(option => option.id === id)?.label ?? "";
     const rated = (answers: CompetitorAnswers, id: CompetitorQuestionId, list: readonly SegmentOption[], keep: (point: number) => boolean) =>
-        Object.entries(competitorRatings(answers, id)).filter(([, point]) => point !== undefined && keep(point)).map(([option]) => label(list, option)).filter(Boolean).join("; ");
+        Object.entries(competitorRatings(answers, id)).filter(([, point]) => point !== undefined && keep(point)).map(([option]) => label(list, option)).filter(Boolean).join(", ");
     const cells = competitors.map((competitor, at) => {
         const answers = competitorSettle(competitor.questions ?? {}, competitor.type);
         const others = competitors.filter((_, other) => other !== at).map(other => other.questions ?? {});
@@ -1140,15 +1140,15 @@ export function competitorTable(
             label(COMPETITOR_SIZE_OPTIONS, answers.k3?.[0] ?? ""),
             // (In words, never "3 of 5": Design 2 s16, "Reading for everyone"; owner, 2026-12-14, the documents compared with real published plans.)
             growth ? (["Declining", "Slightly declining", "Steady", "Slightly growing", "Growing"][Number(growth) - 1] ?? "") : "",
-            (answers.k5 ?? []).map(id => label(COMPETITOR_CHANNEL_OPTIONS, id)).filter(Boolean).join("; "),
+            (answers.k5 ?? []).map(id => label(COMPETITOR_CHANNEL_OPTIONS, id)).filter(Boolean).join(", "),
             Object.entries(competitorRatings(answers, "k6")).filter(([, point]) => point !== undefined)
-                .map(([id, point]) => (label(REVIEW_PLATFORMS, id) || competitorOthers(answers, "k6")[Number(id.replace(/^other-/, ""))]?.trim() || "Another platform") + ", " + point + " of 5").join("; "),
+                .map(([id, point]) => (label(REVIEW_PLATFORMS, id) || competitorOthers(answers, "k6")[Number(id.replace(/^other-/, ""))]?.trim() || "Another platform") + ", " + point + " of 5").join(", "),
             rated(answers, "k7", COMPETITOR_STAGES, point => point <= 2),
             rated(answers, "k8", COMPETITOR_VALUES, point => point >= 4),
             rated(answers, "k8", COMPETITOR_VALUES, point => point <= 2),
             rated(answers, "k9", COMPETITOR_CHANGES, point => point >= 4),
             rated(answers, "k9", COMPETITOR_CHANGES, point => point <= 2),
-            (answers.k10 ?? []).map(id => openings.find(opening => opening.id === id)?.label ?? "").filter(Boolean).join("; ")
+            (answers.k10 ?? []).map(id => openings.find(opening => opening.id === id)?.label ?? "").filter(Boolean).join(", ")
         ];
     });
     const names = ["What they offer", "What they charge", "Where they sell", "How big they are", "Growing", "How they reach customers", "Where they are reviewed", "Stages they make hard",

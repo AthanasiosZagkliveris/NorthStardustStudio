@@ -346,8 +346,8 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         expect(saved.holdUps).toEqual(["materials", "other"]);
         expect(saved.holdUpsOther).toEqual(["Equipment or a workspace, holds 3 at once", "Hand fringing"]);
         const names: Record<string, string> = { yarn: "Linen yarn" };
-        expect(holdUpsText(saved, id => names[id] ?? "")).toBe("Linen yarn; Equipment or a workspace, holds 3 at once; Hand fringing");
-        expect(holdUpsText({ ...saved, holdUps: ["other"] }, () => "")).toBe("Equipment or a workspace, holds 3 at once; Hand fringing");
+        expect(holdUpsText(saved, id => names[id] ?? "")).toBe("Linen yarn, Equipment or a workspace, holds 3 at once, Hand fringing");
+        expect(holdUpsText({ ...saved, holdUps: ["other"] }, () => "")).toBe("Equipment or a workspace, holds 3 at once, Hand fringing");
         expect(holdUpsText({ ...createDelivery(), constraints: "Three floor looms." }, () => "")).toBe("Three floor looms.");
     });
 

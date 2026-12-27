@@ -593,7 +593,7 @@ export function fundingNeeds(
                 // Funding Request's "Cash to Raise Before the Opening" and this need never read as two answers to one question; Questions 20 s9, 2026-12-13.)
                 when: (kept > 0.005 ? "By " : "Before ") + planMonthLabel(start, launch.openingIndex + 1),
                 note: "The cash to raise before the opening: the Total Pre-operational Budget, the Startup Contingency Fund and the cash for opening inventory" +
-                    (kept > 0.005 ? "; with the one-time costs paid at or after the opening." : ".")
+                    (kept > 0.005 ? ". With the one-time costs paid at or after the opening." : ".")
             };
         }
         return {

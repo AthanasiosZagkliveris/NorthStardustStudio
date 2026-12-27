@@ -114,7 +114,7 @@ export default function FinancialPlanSettings({
 
             {row(
                 "Income Tax",
-                ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate; ask your accountant.",
+                ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate. Ask your accountant.",
                     ...lawReference("income-tax", legalEntity.organisation.country), ...incomeTaxOfPlace(legalEntity.organisation.country, workPlaceOf(legalEntity.organisation))],
                 <OptionPicker
                     hug

@@ -122,7 +122,7 @@ export function shopHoursLaw(country: string): string[] {
     switch (country) {
         case "GB": return [
             "England and Wales: a shop over 280 m² may open for 6 hours on a Sunday, between 10:00 and 18:00, and must close on Easter Sunday and Christmas Day (Sunday Trading Act 1994). Smaller shops and services set their own hours.",
-            "Scotland and Northern Ireland have their own rules: Scotland sets no Sunday limit; in Northern Ireland a large shop opens 13:00 to 18:00 on a Sunday."
+            "Scotland and Northern Ireland have their own rules: Scotland sets no Sunday limit. In Northern Ireland a large shop opens 13:00 to 18:00 on a Sunday."
         ];
         case "IE": return ["No law sets shop opening hours: you choose them. Staff working on a Sunday are owed a premium, paid time off or a higher rate (Organisation of Working Time Act 1997, s14)."];
         case "US": return ["No federal law sets opening hours. Some states and counties keep Sunday or holiday limits for some trades (often car dealers and alcohol sales): check your state and city."];

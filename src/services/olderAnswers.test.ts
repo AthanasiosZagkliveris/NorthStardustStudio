@@ -439,7 +439,7 @@ describe("an Offering's What comes with it? saved before 2026-12-17", () => {
     it("adds the ticks, None left out, as one line at the end of the Notes, and takes O17 off", () => {
         const offerings = comesWithMovedToNotes(segment).offerings as { questions: Record<string, string[]>; description?: Record<string, string> }[];
         expect(offerings.map(offering => offering.questions)).toEqual([{ o6: ["shipped"] }, {}, {}]);
-        expect(offerings.map(offering => offering.description?.delivery)).toEqual(["By post.\nComes with: Guarantee / warranty; Training.", "Booked online.", "Comes with: Repairs / maintenance."]);
+        expect(offerings.map(offering => offering.description?.delivery)).toEqual(["By post.\nComes with: Guarantee / warranty, Training.", "Booked online.", "Comes with: Repairs / maintenance."]);
     });
 
     it("runs once per Organisation", () => {

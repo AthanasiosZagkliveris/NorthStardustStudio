@@ -78,7 +78,7 @@ export const BETA_QUESTIONS: BetaQuestion[] = [
     {
         number: 1, code: "B1", part: "beginning", kind: "single", words: "Who is this plan for?",
         options: ["My own business", "Someone else's business (I advise, mentor or teach)", "A course or practice"],
-        info: ["Choose the one closest to you.", "Advisers, mentors and teachers use TILES too; this helps us make it right for each."]
+        info: ["Choose the one closest to you.", "Advisers, mentors and teachers use TILES too. This helps us make it right for each."]
     },
     {
         number: 2, code: "B2", part: "beginning", kind: "single", words: "How did you plan a business before?",
@@ -134,7 +134,7 @@ export const BETA_QUESTIONS: BetaQuestion[] = [
     {
         number: 20, code: "E2", part: "end", kind: "group", words: "How much did TILES help you with each of these?",
         rows: ["Seeing my business as a whole", "Knowing my customers", "Knowing whether the money works", "Having a plan to act on"], lowWords: "Not at all", highWords: "A great deal",
-        info: ["Rate each one for your plan.", "Strong ratings are what we keep; low ones show what to improve."]
+        info: ["Rate each one for your plan.", "Strong ratings are what we keep. Low ones show what to improve."]
     },
     {
         number: 21, code: "E3", part: "end", kind: "group", words: "How useful was each tool you used?",

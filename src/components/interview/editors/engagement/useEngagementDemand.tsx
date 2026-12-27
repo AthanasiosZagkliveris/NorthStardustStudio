@@ -682,7 +682,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                     ))}
                                     {result.recurring && result.joining !== null && (
                                         <li>
-                                            {result.sources.filter(part => part.expected !== null).length > 1 ? "Together about " : "About "}{result.joining} new clients a month; with {demand.cancel}% cancelling a month, they level off at about {result.expected} active clients.
+                                            {result.sources.filter(part => part.expected !== null).length > 1 ? "Together about " : "About "}{result.joining} new clients a month. With {demand.cancel}% cancelling a month, they level off at about {result.expected} active clients.
                                         </li>
                                     )}
                                 </ul>

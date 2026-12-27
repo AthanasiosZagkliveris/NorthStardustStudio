@@ -69,7 +69,7 @@ export const CHANNEL_ACTIVITIES: readonly ChannelActivity[] = [
     },
     {
         id: "A6", name: "Visit customers and trade buyers", place: SALES, frequency: "monthly", startsOn: "opening",
-        work: "Travel to meet shops, trade buyers and customers at their place; pitch, take orders and re-orders.",
+        work: "Travel to meet shops, trade buyers and customers at their place. Pitch, take orders and re-orders.",
         resources: { channels: ["Mileage", "Samples given away", "Printing (a price list)"], common: ["A vehicle", "Parking"] },
         team: { channels: [], common: [] }
     },

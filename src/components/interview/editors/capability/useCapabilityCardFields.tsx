@@ -1071,7 +1071,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && {
                         field: "Working Hours", by: "business", keyLabel: "Working Hours", side: true,
                         info: [
-                            "The hours a month they are paid to work, as the Offerings' delivery needs them. Their activities come out first; the rest delivers their part of each sale, from their start date.",
+                            "The hours a month they are paid to work, as the Offerings' delivery needs them. Their activities come out first. The rest delivers their part of each sale, from their start date.",
                             ...paidLeaveInfo(asLegalEntityValue(legalEntity).organisation.country),
                             "Add an apprentice's off-the-job training as an activity: paid working time, at least 187 hours over an apprenticeship, that delivers no sales.",
                             "Based on: the apprenticeship off-the-job training guidance {ukApprenticeOffTheJob}."

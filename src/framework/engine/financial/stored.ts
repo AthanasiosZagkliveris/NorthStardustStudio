@@ -146,7 +146,7 @@ interface FounderCapitalStanding {
 const VAT_BASES = [
     { id: "excluding", label: "Excluding VAT", explanation: "Registered for VAT: amounts are net. VAT charged is not revenue, and VAT paid is reclaimed." },
     { id: "including", label: "Including VAT", explanation: "Amounts are gross, as paid and charged." },
-    { id: "not-registered", label: "Not VAT registered", explanation: "No VAT is charged; VAT paid on purchases is part of their cost." }
+    { id: "not-registered", label: "Not VAT registered", explanation: "No VAT is charged. VAT paid on purchases is part of their cost." }
 ] as const;
 
 export type VatBasis = typeof VAT_BASES[number]["id"];
@@ -200,7 +200,7 @@ export function vatBases(taxName = "VAT"): { id: VatBasis; label: string; explan
         {
             id: "not-registered",
             label: "Not registered for " + tax,
-            explanation: "No " + tax + " is charged; " + tax + " paid on purchases is part of their cost."
+            explanation: "No " + tax + " is charged, " + tax + " paid on purchases is part of their cost."
         }
     ];
 }

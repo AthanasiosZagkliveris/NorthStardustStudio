@@ -214,7 +214,7 @@ describe("each figure says what it counts", () => {
         // (Each kind its first three channels and how many more; a payment channel is not a channel; the key resources the equipment, first five.)
         expect(documents).toContain("Social Media: Instagram<br>");
         expect(documents).not.toContain("Direct Payment: Card");
-        expect(documents).toContain("Physical: Second-hand floor looms; Warping mill");
+        expect(documents).toContain("Physical: Second-hand floor looms, Warping mill");
         expect(documents).not.toMatch(/Physical: [^\n]*(Liability insurance|Fibre broadband)/);
         expect(documents).toContain("Founders' pay (£3,000 a month)");
         expect(documents).toContain("Costs of each sale: £92 per product (Handwoven Throws)");
@@ -237,7 +237,7 @@ describe("each figure says what it counts", () => {
     test("the Funding Request says what funders check, and the documents a lender also asks for (Questions 20 s21, the funding doc s9)", () => {
         const { text: lumen } = documentsOf(JSON.parse(lumenText) as Example);
         expect(lumen).toContain("### What Funders Check");
-        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| £1,190 short, in Feb 2026 – Jan 2027 \| SBA, 13 CFR 120\.150; Start Up Loans \|/m);
+        expect(lumen).toMatch(/^\| Loan repayments, from the business's own cash \| £1,190 short, in Feb 2026 – Jan 2027 \| SBA, 13 CFR 120\.150 and Start Up Loans \|/m);
         expect(lumen).toContain("### Other Documents to Gather");
         expect(lumen).toContain("Three months of personal bank statements, proof of identity and proof of address.");
         const { text: quill } = documentsOf(JSON.parse(quillfieldText) as Example);

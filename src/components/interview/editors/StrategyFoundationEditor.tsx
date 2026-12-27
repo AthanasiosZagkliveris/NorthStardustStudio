@@ -295,7 +295,7 @@ export default function StrategyFoundationEditor({
         [
             { title: "What do you sell, and who uses it?", text: "(3. Business System → Foundation & Engagement: Offerings and Customer Segments)", onOpen: pageLink(AnswerType.BusinessFoundation, "offering") },
             { title: "How do people discover and reach you?", text: "(3. Business System → Foundation & Engagement: Customer Channels)", onOpen: pageLink(AnswerType.BusinessEngagement, "customer-channel") },
-            { title: "How are you supported financially today?", text: "(3. Business System → Financials: Revenue and prices; costs, funding and break even)", onOpen: pageLink(AnswerType.FinancialFoundation, "revenue") }
+            { title: "How are you supported financially today?", text: "(3. Business System → Financials: Revenue and prices, costs, funding and break even)", onOpen: pageLink(AnswerType.FinancialFoundation, "revenue") }
         ],
         [
             "Strengths and Weaknesses: inside your organisation.",
@@ -305,7 +305,7 @@ export default function StrategyFoundationEditor({
         [
             "Where do you want your organisation to be heading, and what do you want it to build, become, or achieve over the long term?",
             "Choose a time horizon far enough ahead to give your strategy direction, yet close enough for your organisation to make meaningful decisions about.",
-            { title: "The Vision is the goal; the Compass is the route.", text: vision.trim() ? vision.trim() : "Your Vision is not written yet. Write it under 1. Identity System → Definition & Purpose → Mission & Vision." }
+            { title: "The Vision is the goal. The Compass is the route.", text: vision.trim() ? vision.trim() : "Your Vision is not written yet. Write it under 1. Identity System → Definition & Purpose → Mission & Vision." }
         ],
         [
             "Choose a start and an end: three to five years.",

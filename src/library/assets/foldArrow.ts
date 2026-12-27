@@ -12,14 +12,14 @@ import { lookHeight } from "../componentTokens.ts";
 export const foldArrow: AssetContract = {
     name: "Fold arrow",
     kind: "fold arrow",
-    summary: "The standard 36px fold arrow: an outlined triangle, right while folded and down while open, filled under the pointer and the keyboard focus (no ground, no ring under the pointer); a primary stroke on the button under the keyboard focus.",
+    summary: "The standard 36px fold arrow: an outlined triangle, right while folded and down while open, filled under the pointer and the keyboard focus (no ground, no ring under the pointer). A primary stroke on the button under the keyboard focus.",
     component: "src/components/interview/fields/FoldArrow.tsx",
     stylesheet: "src/styles/controls/fold-arrow.css",
     alsoStylesheets: ["src/styles/cards/card-folding.css"],
     parts: ["button (36px square, 1px stroke, transparent at rest)", "triangle (::before, an outlined mask from the button's middle, filled under the pointer)"],
     states: ["rest", "hover", "focus", "open", "closed"],
     variants: [
-        { id: "plain", context: "any head", note: "the arrow on its own; in a card head it also takes the body size and an invisible fallback glyph (card-folding.css)" }
+        { id: "plain", context: "any head", note: "the arrow on its own. In a card head it also takes the body size and an invisible fallback glyph (card-folding.css)" }
     ],
     tokens: ["--text-default", "--line-primary", "--glow-color", "--radius-md"],
     geometry: {

@@ -248,7 +248,7 @@ describe("the legal suggestions", () => {
         expect(rates("Unit 4, Hackney Wick Maker Yard\nLondon\nE9 5LN")).toContain("small business rate relief takes them to nothing at a rateable value up to £12,000, tapering to £15,000");
         expect(rates("Glasgow\nG1 1XQ")).toContain("the Small Business Bonus Scheme takes them to nothing at a rateable value up to £12,000, tapering to 25% off at £15,000 and to nothing at £20,000");
         expect(rates("Cardiff\nCF10 1EP")).toContain("up to £6,000, tapering to £12,000");
-        expect(rates("Belfast\nBT1 5GS")).toContain("Land & Property Services; Small Business Rate Relief takes 50% off at a net annual value up to £2,000, 25% up to £5,000 and 20% up to £15,000");
+        expect(rates("Belfast\nBT1 5GS")).toContain("Land & Property Services. Small Business Rate Relief takes 50% off at a net annual value up to £2,000, 25% up to £5,000 and 20% up to £15,000");
     });
 
     // NORTHERN IRELAND'S OWN (the law by place proposal P4, G6): the EU's rules for goods.

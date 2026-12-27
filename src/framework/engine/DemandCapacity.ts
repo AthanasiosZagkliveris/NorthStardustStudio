@@ -196,8 +196,8 @@ export const DEMAND_SOURCES: DemandSourceType[] = [
 const TYPICAL: readonly { type: string; key: string; channel?: (channel: { category: string; name: string }) => boolean; text: string; source: string; placeholder?: string }[] = [
     {
         type: "marketplace", key: "buy", channel: channel => channel.category === "Website" && channel.name.trim() !== "Landing Page",
-        text: "Most online shops turn about 1.3% of visits into a sale; one in five is below 0.5% and one in five above 2.8%.",
-        source: "Based on: Littledata (2026), conversion rates of 450 Shopify stores; retail website design and conversion {websiteDesignConversion}.",
+        text: "Most online shops turn about 1.3% of visits into a sale. One in five is below 0.5% and one in five above 2.8%.",
+        source: "Based on: Littledata (2026), conversion rates of 450 Shopify stores. Retail website design and conversion {websiteDesignConversion}.",
         placeholder: "e.g. 1.3"
     },
     {
@@ -588,7 +588,7 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
                 });
                 if (lines.length === 0) return done(null, "");
                 const expected = round(lines.reduce((sum, line) => sum + line.sales, 0));
-                return done(expected, lines.map(line => line.words).join("; ") + ": about " + expected + per);
+                return done(expected, lines.map(line => line.words).join(", ") + ": about " + expected + per);
             }
             const [v, b] = [n("visitors"), pct("buy")];
             if (!all(v, b)) return done(null, "");
@@ -863,7 +863,7 @@ export function holdUpsText(delivery: DeliveryValue, nameOf: (id: string) => str
         ...(delivery.holdUps.includes("other") ? delivery.holdUpsOther.map(row => row.trim()).filter(Boolean) : []),
         // (A card not opened since DV5 retired: its Constraints text, as saved.)
         ...(delivery.constraints.trim() ? [delivery.constraints.trim()] : [])
-    ].join("; ");
+    ].join(", ");
 }
 
 /** The planning ceiling (Questions 19, 4.1): a plan holds best with each person's delivery hours at 85% or less (Choo, 2016, after Kingman). */

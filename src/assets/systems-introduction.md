@@ -2,7 +2,7 @@
 
 ## 01. Identity System
 
-Identity sets out who your business is and what it stands for; every other System builds on it.
+Identity sets out who your business is and what it stands for. Every other System builds on it.
 
 Its pages:
 - **Definition** records your organisation, its positioning, its founders and owners, and the registrations, taxes and legal costs it needs.

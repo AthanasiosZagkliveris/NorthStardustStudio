@@ -74,7 +74,7 @@ export const PRODUCTION_HELP = [
 ];
 export const PRODUCTION_UNIT_HELP = [
     "The machine, device, booked room or space that makes this Offering, with its Hrs for the card's period.",
-    "More of the same machine are rows of their own, each with its Hrs, up to its Qty; a helper that makes nothing itself, as a fume extractor, runs in the Unit's Hrs or its own.",
+    "More of the same machine are rows of their own, each with its Hrs, up to its Qty. A helper that makes nothing itself, as a fume extractor, runs in the Unit's Hrs or its own.",
     "Its rate, who works it and what it uses are on its own card."
 ];
 export const PRODUCTION_RATE_HELP = [
@@ -96,13 +96,13 @@ export const NEW_TEAM_CARD: Readonly<Record<TeamKind, string>> = { staff: "+ New
 
 /** The "i" of an Activity's Working Hours, by person (the time budget, T1; Questions 19 s4.7). */
 export const ACTIVITY_HOURS_HELP = [
-    "The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year); for a one-off, in all, spread over its months.",
+    "The hours each person of its Team gives it: for a routine, each time it comes round (a day, a week, a month, a quarter or a year). For a one-off, in all, spread over its months.",
     "A founder's add up to their month with the delivery their sales need. A staff member's come out of their Working Hours before delivery."
 ];
 
 export const DELIVERY_HELP = {
     section: [
-        "How each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it; then each person's month at the expected sales, and the skills the business still needs.",
+        "How each Offering is delivered: the hours one unit takes, how long it takes, and who delivers it, then each person's month at the expected sales, and the skills the business still needs.",
         "Every Offering has its card here. Leave a card empty if it does not apply."
     ],
     period: ["The period of the salary: a week, a month or a year, whichever you know. Every calculation turns it into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month, a year's divided by 12."],
@@ -111,7 +111,7 @@ export const DELIVERY_HELP = {
         { title: "Every month", text: "Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it is served first." },
         "Match how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month."
     ],
-    recurring: ["A subscription or retainer is served every period. Give each client's hours a week or a month; weekly hours become monthly at about 4.33 weeks a month."],
+    recurring: ["A subscription or retainer is served every period. Give each client's hours a week or a month. Weekly hours become monthly at about 4.33 weeks a month."],
     effort: [
         "The working hours one unit of this Offering takes, by each person who works on it.",
         "A founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.",

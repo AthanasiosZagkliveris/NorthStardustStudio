@@ -7,13 +7,13 @@ import type { AssetContract } from "../contract.ts";
 export const calendarMonth: AssetContract = {
     name: "Calendar month",
     kind: "calendar part",
-    summary: "The month in view with its arrows, seven weekday names from the week's first day (Monday unless Sunday is chosen) and six weeks of days, the days of the months around faded; one day in the tab order, moved by the arrow keys, Home, End, Page Up and Page Down; a sideways swipe changes the month.",
+    summary: "The month in view with its arrows, seven weekday names from the week's first day (Monday unless Sunday is chosen) and six weeks of days, the days of the months around faded. One day in the tab order, moved by the arrow keys, Home, End, Page Up and Page Down. A sideways swipe changes the month.",
     component: "src/components/calendar/CalendarMonth.tsx",
     stylesheet: "src/styles/shell/organization-calendar.css",
     parts: [
         "month line (NavArrow, the month and year, NavArrow)",
         "weekday names (seven, from the week's first day)",
-        "days (DayButton, 42: the month's own and the faded days around it; today ringed, the chosen one filled; up to three dots and a \"+N\")"
+        "days (DayButton, 42: the month's own and the faded days around it, today ringed, the chosen one filled, up to three dots and a \"+N\")"
     ],
     states: ["rest", "hover", "focus"],
     variants: [
@@ -38,7 +38,7 @@ export const calendarMonth: AssetContract = {
         focusRing: true,
         accessibleName: "each day in full: \"Thursday 10 December 2026, today, 2 entries\" (or \"nothing on it\")",
         criteria: [
-            { id: "2.1.1", name: "Keyboard", how: "one tab stop, the chosen day; the WAI-ARIA date grid's keys move it" },
+            { id: "2.1.1", name: "Keyboard", how: "one tab stop, the chosen day. The WAI-ARIA date grid's keys move it" },
             { id: "2.5.1", name: "Pointer Gestures", how: "the swipe has the month arrows beside it, single presses" }
         ]
     },

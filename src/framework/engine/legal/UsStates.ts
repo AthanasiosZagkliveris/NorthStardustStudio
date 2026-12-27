@@ -87,12 +87,12 @@ export const US_STATES: readonly UsState[] = [
         code: "AZ", name: "Arizona", checked: C,
         llc: {
             formation: once("Articles of Organization", "50"),
-            publication: { says: "Publish a notice of the Articles once the Arizona Corporation Commission approves them; for a statutory agent in Maricopa or Pima county the Commission publishes it on its website." }
+            publication: { says: "Publish a notice of the Articles once the Arizona Corporation Commission approves them. For a statutory agent in Maricopa or Pima county the Commission publishes it on its website." }
         },
         corporation: {
             formation: once("Articles of Incorporation", "60"),
             report: yearly("Annual Report", "45"),
-            publication: { says: "Publish a notice of the Articles once the Arizona Corporation Commission approves them; for a statutory agent in Maricopa or Pima county the Commission publishes it on its website." }
+            publication: { says: "Publish a notice of the Articles once the Arizona Corporation Commission approves them. For a statutory agent in Maricopa or Pima county the Commission publishes it on its website." }
         },
         salesTax: true,
         salesTaxRegistration: "Transaction Privilege Tax (TPT) License, Arizona Department of Revenue",
