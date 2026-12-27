@@ -39,4 +39,3 @@ for (const [key, countries] of lines) {
 console.log("");
 console.log("Read each source again, add the new dated value (keep the old ones), set `checked` to the day of reading, and merge.");
 process.exit(3);
-process.exit(1);

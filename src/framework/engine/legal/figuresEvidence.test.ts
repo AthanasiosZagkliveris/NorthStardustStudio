@@ -1,0 +1,69 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { LEGAL_FIGURES } from "./LegalFigures.ts";
+
+/*
+    THE EVIDENCE BEHIND EACH ROW (Research 25 s5.8; the refresh proposal R2, owner's go 2026-12-27 07:19 UTC+2): every row of the figures register has an
+    entry in tools/scripts/figures/evidence.json, with the lines its page shows the value in, word for word, the time it was read and the page's fingerprint;
+    or, where a machine cannot read the page, why it waits for a person. The reader's own rules (quote.mjs) are tested here too.
+*/
+
+const evidence: Record<string, { url: string; read?: string; quote?: string; fingerprint?: string; waiting?: string }> =
+    JSON.parse(readFileSync(new URL("../../../../tools/scripts/figures/evidence.json", import.meta.url), "utf8"));
+// (The tools are plain JavaScript, loaded by path.)
+const quotes = "../../../../tools/scripts/figures/quote.mjs";
+const { quoteOf, formsOf } = await import(/* @vite-ignore */ quotes);
+
+describe("the evidence behind each row of the figures register", () => {
+    it("has an entry for every row, on the row's own page", () => {
+        for (const figure of LEGAL_FIGURES) {
+            const entry = evidence[figure.id + "|" + figure.country];
+            expect(entry, figure.id + "|" + figure.country).toBeDefined();
+            expect(entry.url).toBe(figure.source.url);
+        }
+    });
+
+    it("gives each entry its quote, time and fingerprint, or the reason it waits for a person", () => {
+        for (const [key, entry] of Object.entries(evidence)) {
+            if (entry.waiting) {
+                expect(entry.waiting.length, key).toBeGreaterThan(0);
+                continue;
+            }
+            expect(entry.quote?.length, key).toBeGreaterThan(0);
+            expect(entry.read, key).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+            expect(entry.fingerprint, key).toMatch(/^[0-9a-f]{16}$/);
+        }
+    });
+
+    it("keeps no entry for a row the register no longer holds", () => {
+        const keys = new Set(LEGAL_FIGURES.map(figure => figure.id + "|" + figure.country));
+        expect(Object.keys(evidence).filter(key => !keys.has(key))).toEqual([]);
+    });
+});
+
+describe("the reader's quote", () => {
+    it("finds a number in the forms a page writes it, never inside a larger one", () => {
+        expect(formsOf(12000)).toContain("12,000");
+        expect(formsOf(5_000_000)).toContain("5 million");
+        expect(formsOf(1.5)).toContain("1½");
+        expect(formsOf(14)).toContain("14.00");
+        expect(quoteOf("Founded in 2014\nYou have 14 days to cancel.", 14, "", "days")).toBe("You have 14 days to cancel.");
+        expect(quoteOf("Rates for 2012.71\nThe rate is £12.71 an hour.", 12.71)).toBe("The rate is £12.71 an hour.");
+    });
+
+    it("reads a page of many places by the part under the place's name", () => {
+        const page = "Alaska\nBasic Minimum Rate (per hour): $14.00\nFlorida\nBasic Minimum Rate (per hour): $15.00";
+        expect(quoteOf(page, { "0": 15 }, "Florida")).toBe("Basic Minimum Rate (per hour): $15.00");
+        expect(quoteOf(page, { "0": 14 }, "Florida")).toBeNull();
+    });
+
+    it("says nothing where the page no longer shows the value, or the value holds no number", () => {
+        expect(quoteOf("The rate is £13.21 an hour.", 12.71)).toBeNull();
+        expect(quoteOf("Every item is hallmarked.", { gold: 0 })).toBeNull();
+    });
+
+    it("takes the line that names a part first, and a date in the words a page uses", () => {
+        expect(quoteOf("gold 1 gram\npalladium 1 gram", { palladium: 1 }, "", "grams")).toBe("palladium 1 gram");
+        expect(quoteOf("may not be used after 31 December 2027.", "2027-12-31")).toBe("may not be used after 31 December 2027.");
+    });
+});

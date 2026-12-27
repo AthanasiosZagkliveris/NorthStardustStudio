@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,048 tests in 296 files.**
+**3,057 tests in 298 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,156 | 120 |
-| [Business rules](#business-rules-every-test) | 1,392 | 120 |
+| [Business rules](#business-rules-every-test) | 1,401 | 122 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2062,7 +2062,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-120 files, 1,392 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+122 files, 1,401 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 540 tests)
 
@@ -4071,7 +4071,25 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (11 files, 79 tests)
+### src/framework/engine/legal/ (13 files, 88 tests)
+
+#### figuresChecked.test.ts (2)
+
+- **the refresh's readings in the register** (2)
+  - moves a row's check to the day the refresh found its value on the page, and so its next review
+  - keeps a row's own check where the reading is older
+
+#### figuresEvidence.test.ts (7)
+
+- **the evidence behind each row of the figures register** (3)
+  - has an entry for every row, on the row's own page
+  - gives each entry its quote, time and fingerprint, or the reason it waits for a person
+  - keeps no entry for a row the register no longer holds
+- **the reader's quote** (4)
+  - finds a number in the forms a page writes it, never inside a larger one
+  - reads a page of many places by the part under the place's name
+  - says nothing where the page no longer shows the value, or the value holds no number
+  - takes the line that names a part first, and a date in the words a page uses
 
 #### FiguresInForce.test.ts (4)
 

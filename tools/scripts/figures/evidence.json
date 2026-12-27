@@ -1,571 +1,663 @@
 {
+  "activity-codes|AU": {
+    "url": "https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-industrial-classification-anzsic/2006-revision-2-0/numbering-system-and-titles/division-subdivision-group-and-class-codes-and-titles",
+    "waiting": "no saved copy"
+  },
+  "activity-codes|CA": {
+    "url": "https://www.statcan.gc.ca/en/subjects/standard/naics/2022/v1/introduction",
+    "waiting": "the page no longer shows the value held"
+  },
+  "activity-codes|default": {
+    "url": "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC_Rev_4_english_structure.Txt",
+    "waiting": "the page no longer shows the value held"
+  },
+  "activity-codes|GB": {
+    "url": "https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic",
+    "waiting": "the page no longer shows the value held"
+  },
   "activity-codes|IE": {
     "url": "https://www.cso.ie/en/methods/classifications/csodatastandardsandclassifications/csostatisticalclassifications/nace-classificationofeconomicactivities/",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Since the last version of NACE, NACE Rev. 2, was published in 2006, the European economy has evolved significantly, leading to a need to update the NACE classification. NACE Rev. 2.1 has introduced new concepts at all levels of the classification, and has restructured a number of the existing headin",
     "fingerprint": "e7949a910412a73b"
   },
+  "activity-codes|NZ": {
+    "url": "https://portal.api.business.govt.nz/api/nzbn",
+    "waiting": "the page no longer shows the value held"
+  },
+  "activity-codes|US": {
+    "url": "https://www.census.gov/naics/2022NAICS/2022_NAICS_Structure.xlsx",
+    "waiting": "the page holds no text a machine can read"
+  },
+  "annual-leave-least|AU": {
+    "url": "https://www.fairwork.gov.au/leave/annual-leave",
+    "waiting": "no saved copy"
+  },
   "annual-leave-least|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Note: The calculation of the stub period entitlement will be based on three weeks of vacation only if an employer converts from a standard vacation entitlement year to an alternative one and the employee has five or more years of employment upon completion of the stub period (see example 2 below).",
     "fingerprint": "f33aa76bf8f1e416"
   },
   "annual-leave-least|GB": {
     "url": "https://www.gov.uk/holiday-entitlement-rights",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Almost all people classed as workers are legally entitled to 5.6 weeks’ paid holiday a year (known as statutory leave entitlement or annual leave).",
     "fingerprint": "fbb4908eee460098"
   },
   "annual-leave-least|IE": {
     "url": "https://www.workplacerelations.ie/en/what_you_should_know/leave/annual-leave/",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "4 working weeks in a leave year in which the employee works at least 1,365 hours (unless it is a leave year in which he or she changes employment)",
     "fingerprint": "fe2a8a38fa87a819"
   },
   "annual-leave-least|NZ": {
     "url": "https://www.employment.govt.nz/leave-and-holidays/annual-holidays",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "All employees become entitled to 4 weeks annual holidays (annual leave) after 12 months of continuous employment.",
     "fingerprint": "b7b5259708592a08"
   },
+  "annual-leave-least|US": {
+    "url": "https://www.dol.gov/general/topic/workhours/vacation_leave",
+    "waiting": "the row holds no figure to look for (the law sets none here)"
+  },
+  "beneficial-owner-deadlines|IE": {
+    "url": "https://rbo.gov.ie/",
+    "waiting": "no saved copy"
+  },
   "cancel-days|GB": {
     "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "the cancellation period ends at the end of 14 days after the day on which the contract is entered into.",
     "fingerprint": "5deee33588463cf1"
   },
+  "cancel-days|IE": {
+    "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+    "waiting": "the page holds no text a machine can read"
+  },
+  "child-least|AU": {
+    "url": "https://www.servicesaustralia.gov.au/family-tax-benefit-part-payment-rates",
+    "waiting": "no saved copy"
+  },
   "child-least|IE": {
     "url": "https://www.gov.ie/en/department-of-social-protection/publications/budget-2026",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Weekly increase of €16 to €78 for children aged 12 and over (up to €4,056 per annum) and, … Weekly increase of €8 to €58 for children under 12 (up to €3,016 per annum).",
     "fingerprint": "8244d28c2b9415a8"
   },
   "child-least|NZ": {
     "url": "https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "$151.91 … $123.78",
     "fingerprint": "5958079c75d8abcd"
   },
+  "company-fees|AU": {
+    "url": "https://business.gov.au/news/changes-for-businesses-from-1-july-2026",
+    "waiting": "the page no longer shows the value held"
+  },
   "company-fees|CA": {
     "url": "https://ised-isde.canada.ca/site/corporations-canada/en/services-fees-and-processing-times",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "It will cost $200 and will take 1 day. … It will cost $12 and will take 1 day.",
     "fingerprint": "e898cf45ab4205a2"
   },
   "company-fees|GB": {
     "url": "https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "£100 … £50",
     "fingerprint": "ebe57f09905ba9d0"
   },
   "company-fees|NZ": {
     "url": "https://companies-register.companiesoffice.govt.nz/help-centre/managing-your-online-account/schedule-of-fees/",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "$136.55 … $57.20",
     "fingerprint": "a58b44e737c1a77b"
   },
   "company-tax-deadlines|GB": {
     "url": "https://www.gov.uk/company-tax-returns",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "The deadline for your tax return is 12 months after the end of the accounting period it covers. You’ll have to pay a penalty for late filing if you miss the deadline. … There’s a separate deadline to pay your Corporation Tax bill . It’s usually 9 months and one day after the end of the accounting period.",
     "fingerprint": "d83c7e34cc9c90a9"
   },
   "confirmation-statement|GB": {
     "url": "https://www.gov.uk/guidance/confirmation-statement-guidance",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "You must review your records and file at least one confirmation statement every 12 months. You can file your statement up to 14 days after the review period has ended.",
     "fingerprint": "b3cb4dcbc62677dc"
   },
+  "consumption-tax-rate|AU": {
+    "url": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/in-detail/trans-tasman-rules/comparing-the-new-zealand-and-australian-tax-system/goods-and-services-tax",
+    "waiting": "no saved copy"
+  },
   "consumption-tax-rate|CA": {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "If Emma instead picks up the laptop in Winnipeg, the place of supply is Manitoba (a non‑participating province). The electronics store charges GST of 5% and the PST that applies in Manitoba of 7%.",
     "fingerprint": "d97b6fc062e209fe"
   },
   "consumption-tax-rate|GB": {
     "url": "https://www.gov.uk/vat-rates",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "The standard VAT rate is 20%",
     "fingerprint": "0cd073486899cd61"
   },
   "consumption-tax-rate|IE": {
     "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/current-vat-rates.aspx",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "23",
     "fingerprint": "232fc3325d2c8ebe"
   },
+  "consumption-tax-rate|NZ": {
+    "url": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/in-detail/trans-tasman-rules/comparing-the-new-zealand-and-australian-tax-system/goods-and-services-tax",
+    "waiting": "no saved copy"
+  },
   "consumption-tax-threshold|AU": {
     "url": "https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "your business has a GST turnover of $75,000 or more",
     "fingerprint": "f30a55941f62dab9"
   },
   "consumption-tax-threshold|CA": {
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Small supplier means a person whose revenue (along with the revenue of all persons associated with that person) from worldwide taxable supplies was equal to or less than $30,000 ($50,000 for public service bodies) in a single calendar quarter and over the last four consecutive calendar quarters. The",
     "fingerprint": "7698cf96dd4af510"
   },
   "consumption-tax-threshold|GB": {
     "url": "https://www.gov.uk/register-for-vat",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "your total taxable turnover for the last 12 months goes over £90,000 (the VAT threshold)",
     "fingerprint": "3a7397fadce829af"
   },
   "consumption-tax-threshold|IE": {
     "url": "https://www.revenue.ie/en/corporate/press-office/budget-information/previous-years/2025/budget-summary.pdf",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "for a year until 31 December 2025. be €85,000, up from €80,000 … and expenses for certain road vehicles the new threshold will be €42,500, up from",
     "fingerprint": "7a17211e4131e396"
   },
   "consumption-tax-threshold|NZ": {
     "url": "https://www.ird.govt.nz/gst/registering-for-gst",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Sales from your taxable activity are at least $60,000 a year or you add GST to your prices.",
     "fingerprint": "f393514a88464ba9"
   },
   "data-protection-fee|GB": {
     "url": "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "retain the £5 discount applicable to Direct Debit payments across all tiers; and … Having carefully considered the consultation feedback, the government intends to proceed with increasing the fees for Tier 1, but at a lower rate of 29.8%. This is below the 37.2% increase consulted on and below historic RPI increases since 2018. This means that the fee payable will go up from £40 t",
     "fingerprint": "47afa249ff46e3a2"
   },
   "employers-liability-cover|GB": {
     "url": "https://www.hse.gov.uk/pubns/hse40.pdf",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "You must be insured for at least £5 million. However, you should look carefully at",
     "fingerprint": "3527fefd5b0d4c37"
   },
   "hallmark-weights|GB": {
     "url": "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "gold 1 gram … silver 7.78 grams … platinum 0.5 gram … palladium 1 gram",
     "fingerprint": "e1922b6a16493aca"
   },
+  "hallmark-weights|IE": {
+    "url": "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print",
+    "waiting": "the row holds no figure to look for (the law sets none here)"
+  },
   "holiday-premium|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Premium pay is 1½ times an employee's regular rate of pay. If an employee is entitled to receive premium pay for work on a public holiday, they must be paid 1½ times their regular rate of pay for each hour worked.",
     "fingerprint": "992c6be0cfba51a0"
   },
   "holiday-premium|NZ": {
     "url": "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-rights-for-employees",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "for the time worked on the day, not including any penal rates, plus half that amount again (time and a half), or",
     "fingerprint": "dbc5cb52dda8e2cc"
   },
   "importer-details-until|GB": {
     "url": "https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "On 20 June 2022, the Government announced the provisions for UKCA labelling and importer labelling would be extended until 31 December 2025. On 14 November 2022 the Government announced it would be extending the provisions for UKCA labelling and importer labelling until 31 December 2027. The Product",
     "fingerprint": "81faf7a6d6735034"
   },
+  "living-least|AU": {
+    "url": "https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf",
+    "waiting": "no saved copy"
+  },
+  "living-least|IE": {
+    "url": "https://www.gov.ie/en/department-of-social-protection/publications/budget-2026",
+    "waiting": "the page no longer shows the value held"
+  },
   "living-least|NZ": {
     "url": "https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "$372.55 … $633.94",
     "fingerprint": "5958079c75d8abcd"
   },
   "living-least|US": {
     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/national-standards-food-clothing-and-other-items",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Total | $867 | $1,558 | $1,857 | $2,176 … For each additional person, add to four-person total allowance: | $397",
     "fingerprint": "d9538fdacc6896dc"
   },
+  "minimum-wage|AU": {
+    "url": "https://www.fwc.gov.au/documents/resources/annual-wage-review-2026-decision-announcement.pdf",
+    "waiting": "no saved copy"
+  },
   "minimum-wage|CA": {
     "url": "https://www.canada.ca/en/employment-social-development/news/2026/03/government-of-canada-raises-the-federal-minimum-wage.html",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Today, the Government of Canada announced that, starting April 1, 2026, the federal minimum wage will rise to $18.15 per hour. This represents a total cumulative increase of 21% since the introduction of the standalone federal minimum wage in 2021. This measure has supported thousands of workers in ",
     "fingerprint": "1248ee79602ac1d2"
   },
   "minimum-wage|CA-AB": {
     "url": "https://www.alberta.ca/minimum-wage",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Most employees (general minimum wage) | $15/hour",
     "fingerprint": "285215fe22197369"
   },
   "minimum-wage|CA-BC": {
     "url": "https://news.gov.bc.ca/releases/2026LBR0021-000581",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "B.C.’s minimum wage increases to $18.25, June 1",
     "fingerprint": "c062c13485fda23e"
   },
   "minimum-wage|CA-MB": {
     "url": "https://www.gov.mb.ca/labour/standards/doc,minimum-wage,factsheet.html",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Minimum wage is $16.40 per hour effective October 1, 2026.",
     "fingerprint": "63c01d88dd19cc95"
   },
   "minimum-wage|CA-NB": {
     "url": "https://www.gnb.ca/en/news/n-b.2026.02.minimum-wage-to-increase-to-1590-per-hour.html",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Minimum wage to increase to $15.90 per hour - gnb.ca",
     "fingerprint": "b0e758858ce01dd9"
   },
   "minimum-wage|CA-NL": {
     "url": "https://www.stats.gov.nl.ca/Statistics/Topics/minimumwage/PDF/Minimum_Wage_Rate.pdf",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "April 1, 2026 16.35",
     "fingerprint": "8a6bfa374047a39a"
   },
   "minimum-wage|CA-NS": {
     "url": "https://news.novascotia.ca/en/2026/10/01/minimum-wage-rises-17",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Minimum Wage Rises to $17 | Government of Nova Scotia News Releases",
     "fingerprint": "2d3fe81819257c23"
   },
+  "minimum-wage|CA-NT": {
+    "url": "https://www.gov.nt.ca/en/newsroom/nwt-minimum-wage-set-increase-sept-1-2026",
+    "waiting": "no saved copy"
+  },
+  "minimum-wage|CA-NU": {
+    "url": "https://www.gov.nu.ca/en/newsroom/nunavuts-minimum-wage-increases-september-1-2017-hour-2026-06-30",
+    "waiting": "no saved copy"
+  },
   "minimum-wage|CA-ON": {
     "url": "https://www.ontario.ca/minimumwage",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "General minimum wage | $17.95 per hour | $17.60 per hour | $17.20 per hour | $16.55 per hour",
     "fingerprint": "0b5600bcc695c05d"
   },
+  "minimum-wage|CA-PE": {
+    "url": "https://www.princeedwardisland.ca/en/news/minimum-wage-set-to-increase",
+    "waiting": "no saved copy"
+  },
+  "minimum-wage|CA-QC": {
+    "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/minimum-wage",
+    "waiting": "no saved copy"
+  },
   "minimum-wage|CA-SK": {
     "url": "https://www.saskatchewan.ca/government/news-and-media/2026/june/29/protecting-jobs-and-increasing-workers-wages",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "On October 1, 2026, minimum wage in Saskatchewan will increase to $15.70 per hour.",
     "fingerprint": "44388a305f70bc98"
   },
+  "minimum-wage|CA-YT": {
+    "url": "https://yukon.ca/en/find-minimum-wage-yukon",
+    "waiting": "no saved copy"
+  },
   "minimum-wage|GB": {
     "url": "https://www.gov.uk/national-minimum-wage-rates",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "£12.71 … £10.85 … £8 … An apprentice aged 21 in the first year of their apprenticeship is entitled to a minimum hourly rate of £8.",
     "fingerprint": "b7f538ced3bf7886"
   },
   "minimum-wage|IE": {
     "url": "https://assets.gov.ie/static/documents/14a24e70/Low_Pay_Commission_Annual_Report_2026.pdf",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "by 79 cents from €14.15 to €14.94 per hour from 1st January 2027. … Aged 19 €12.74 90% … Age-based Rates Aged 18 €11.32 80% … Aged under 18 €9.91 70%",
     "fingerprint": "deb3ccee75bf0331"
   },
   "minimum-wage|NZ": {
     "url": "https://www.employment.govt.nz/news-and-updates/minimum-wage-is-increasing-on-1-april-2026",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Adult minimum wage: increases from NZD$23.50 to NZD$23.95 per hour … Starting-out and training minimum wage: increases from NZD$18.80 to NZD$19.16 per hour.",
     "fingerprint": "0ec5c6c967439f88"
   },
   "minimum-wage|US": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Employers subject to the Fair Labor Standards Act must pay the current Federal minimum wage of $7.25 per hour.",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-AK": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $14.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-AR": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $11.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-AZ": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.15",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-CA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $16.90",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-CO": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.16",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-CT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $16.94",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-DC": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $18.40",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-DE": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-FL": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-GA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $5.15",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-HI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $16.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-IA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-ID": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-IL": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-IN": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-KS": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-KY": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-MA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-MD": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-ME": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.10",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-MI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $13.73",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-MN": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $11.41",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-MO": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-MT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $10.85",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-NC": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-ND": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-NE": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-NH": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-NJ": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.92",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-NM": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $12.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-NV": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $12.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-NY": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $17.00 (New York City, Nassau County, Suffolk County, & Westchester County); $16.00 (remainder of the state)",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-OH": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $11.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-OK": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-OR": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $15.55 (standard state rate); $16.80 (Portland Metro Area); $14.55 (Non-Urban counties)",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-PA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-RI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $16.00",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-SD": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $11.85",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-TX": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-UT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-VA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $12.77",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-VT": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $14.42",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-WA": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $17.13",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-WI": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $7.25",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-WV": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $8.75",
     "fingerprint": "c2f1746b686cd945"
   },
   "minimum-wage|US-WY": {
     "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "Basic Minimum Rate (per hour): $5.15",
     "fingerprint": "c2f1746b686cd945"
   },
   "overtime-week|CA": {
     "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/overtime-pay",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "For most employees, whether they work full-time, part-time, are students, temporary help agency assignment employees, or casual workers, overtime begins after they have worked 44 hours in a work week. Their hours after 44 must be paid at the overtime pay rate. … An employee works as a punch press operator earning $20.00/hour and also as a shipping logistics coordinator earning $25.00/hour for the same employer. The employee’s overtime threshold is 44 hours and the overtime rate is 1.5 times the regular rate.",
     "fingerprint": "deebc68a54804c1e"
   },
   "overtime-week|US": {
     "url": "https://www.dol.gov/agencies/whd/overtime",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "The federal overtime provisions are contained in the Fair Labor Standards Act (FLSA). Unless exempt, employees covered by the Act must receive overtime pay for hours worked over 40 in a workweek at a rate not less than time and one-half their regular rates of pay. There is no limit in the Act on the",
     "fingerprint": "6439d0b4423ae907"
   },
   "paye-earliest|GB": {
     "url": "https://www.gov.uk/register-employer",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "You must register before the first payday to get your employer PAYE reference number. This will be sent to you in a letter. You cannot register more than 2 months before you start paying people.",
     "fingerprint": "b45d76f4f9a5bd48"
   },
   "psc-change-days|GB": {
     "url": "https://www.gov.uk/guidance/people-with-significant-control-pscs",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "You must tell Companies House about any changes to your PSC information, such as a change of personal details or nature of control. You must do this within 14 days of confirming the change.",
     "fingerprint": "8d31a44f4569d43c"
   },
   "rate-relief|GB": {
     "url": "https://www.gov.uk/apply-for-business-rate-relief/small-business-rate-relief",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "your property’s rateable value is less than £15,000 … You will not pay business rates on a property with a rateable value of £12,000 or less, if that’s the only property you use.",
     "fingerprint": "55d1cb67a63c6536"
   },
   "uc-child-amounts|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "You’ll get £303.94 a month for each child that lives with you. … £164.79 - the lower amount",
     "fingerprint": "2058cedeb517e54f"
   },
   "uc-standard-allowance|GB": {
     "url": "https://www.gov.uk/universal-credit/what-youll-get",
-    "read": "2026-12-27T05:39:23Z",
+    "read": "2026-12-27T05:47:13Z",
     "quote": "£338.58 … £424.90 … £528.34 (for you both) … £666.97 (for you both)",
     "fingerprint": "2058cedeb517e54f"
   }
