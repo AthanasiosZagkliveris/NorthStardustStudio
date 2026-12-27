@@ -71,7 +71,12 @@ export function needlesOf(value, unit = "", key = "") {
         return value === 0 ? [] : [{ key, forms: withUnit(value, unitOf(key, unit)) }];
     }
     if (typeof value === "string") {
-        return [{ key, forms: /^\d{4}-\d{2}-\d{2}$/.test(value) ? dayForms(value) : [value] }];
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            return [{ key, forms: dayForms(value) }];
+        }
+        // (An edition's name, "UK SIC 2007", "NAICS Canada 2022 v1.0": its acronym and year on one line, in any order; the name as a whole before them.)
+        const tokens = value.match(/\b[A-Z]{3,}\b|\b\d{4}\b/g) ?? [];
+        return [{ key, forms: [value], tokens: tokens.length >= 2 ? tokens : null }];
     }
     if (value && typeof value === "object") {
         return Object.entries(value).flatMap(([name, part]) => needlesOf(part, unit, name));
@@ -112,11 +117,14 @@ export function quoteOf(text, value, near = "", unit = "") {
         });
     }
     const chosen = new Set();
-    for (const { key, forms } of needles) {
+    for (const { key, forms, tokens } of needles) {
         // (Each form in its order, the fullest first: "14 days" before "14 day"; a line that also names the part, "silver 7.78 grams", before any other.)
         const named = /^[a-z]{3,}$/i.test(key) ? new RegExp("\\b" + escape(key) + "\\b", "i") : null;
         let found = -1;
-        for (const form of forms) {
+        if (tokens) {
+            found = lines.findIndex((line, index) => allowed[index] && (line.includes(forms[0]) || tokens.every(token => new RegExp("\\b" + token + "\\b").test(line))));
+        }
+        for (const form of found >= 0 ? [] : forms) {
             found = named ? lines.findIndex((line, index) => allowed[index] && named.test(line) && holds(line, [form])) : -1;
             if (found < 0) found = lines.findIndex((line, index) => allowed[index] && holds(line, [form]));
             if (found >= 0) break;
@@ -127,4 +135,45 @@ export function quoteOf(text, value, near = "", unit = "") {
         chosen.add(found);
     }
     return [...chosen].sort((a, b) => a - b).map(index => lines[index].slice(0, 300)).join(" … ");
+}
+
+/** A line's numbers as written ("$15.00", "12,000", "7.78"), in order, as numbers. */
+function numbersIn(line) {
+    return [...line.matchAll(/(?<![\d.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\d.,])\d+(?:\.\d+)?/g)].map(match => Number(match[0].replace(/,/g, "")));
+}
+
+/** A line with its numbers taken out: what stays the same when only a figure changes. */
+const shapeOf = line => line.replace(/(?<![\d.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\d.,])\d+(?:\.\d+)?/g, "#").replace(/\s+/g, " ").trim().toLowerCase();
+
+/**
+ * What a page seems to say now, where it no longer shows the value held: for each line of the last quote, the line of the page with the same words around
+ * other numbers ("Basic Minimum Rate (per hour): $14.00" now "... $15.00"), and the numbers that changed. Null where no line keeps its words: the page was
+ * rewritten, and a person reads it. Only ever a proposal: a changed figure waits for a person (the refresh proposal R6).
+ */
+export function changeOf(text, lastQuote, near = "") {
+    if (!lastQuote) {
+        return null;
+    }
+    const lines = text.split("\n");
+    let allowed = lines.map(() => !near);
+    if (near) {
+        const named = new RegExp("\\b" + escape(near) + "\\b", "i");
+        lines.forEach((line, index) => {
+            if (named.test(line)) for (let next = index; next <= index + SECTION && next < lines.length; next++) allowed[next] = true;
+        });
+    }
+    const changes = [];
+    const now = [];
+    for (const old of lastQuote.split(" … ")) {
+        const shape = shapeOf(old);
+        const index = lines.findIndex((line, at) => allowed[at] && shapeOf(line.slice(0, 300)) === shape);
+        if (index < 0) {
+            return null;
+        }
+        const was = numbersIn(old);
+        const is = numbersIn(lines[index]);
+        was.forEach((number, at) => { if (is[at] !== number) changes.push({ was: number, is: is[at] }); });
+        now.push(lines[index].slice(0, 300));
+    }
+    return changes.length ? { quote: now.join(" … "), changes } : null;
 }

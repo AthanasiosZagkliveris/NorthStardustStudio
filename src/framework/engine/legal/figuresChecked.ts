@@ -3,7 +3,9 @@
     (Research 25 s5.8). The register takes the later of this day and its own `checked`. Do not edit by hand.
 */
 export const FIGURES_CHECKED: Readonly<Record<string, string>> = {
+    "activity-codes|CA": "2026-12-27",
     "activity-codes|IE": "2026-12-27",
+    "activity-codes|NZ": "2026-12-27",
     "annual-leave-least|CA": "2026-12-27",
     "annual-leave-least|GB": "2026-12-27",
     "annual-leave-least|IE": "2026-12-27",
@@ -19,7 +21,6 @@ export const FIGURES_CHECKED: Readonly<Record<string, string>> = {
     "consumption-tax-rate|CA": "2026-12-27",
     "consumption-tax-rate|GB": "2026-12-27",
     "consumption-tax-rate|IE": "2026-12-27",
-    "consumption-tax-threshold|AU": "2026-12-27",
     "consumption-tax-threshold|CA": "2026-12-27",
     "consumption-tax-threshold|GB": "2026-12-27",
     "consumption-tax-threshold|IE": "2026-12-27",

@@ -73,13 +73,16 @@ async function pageOf(url, pages) {
  * Reads each row: "found" with its quote, "missing" where the page no longer shows the value held, "person" where the page cannot be read by a machine.
  * One page is fetched once, however many rows rest on it.
  */
+// (A page several places rest on, the US Department of Labor's table, is read by each place's own part of it; a place's own page, as a whole.)
+const PLACES = new Map();
+for (const figure of LEGAL_FIGURES) {
+    PLACES.set(figure.source.url, new Set([...(PLACES.get(figure.source.url) ?? []), figure.country]));
+}
+/** The place whose part of its page a row is read in, or "" where the page is the place's own. */
+export const nearOfRow = figure => (PLACES.get(figure.source.url)?.size ?? 0) > 1 ? nearOf(figure.country) : "";
+
 export async function readFigures({ figures = LEGAL_FIGURES, pages, now = new Date() } = {}) {
     const cache = new Map();
-    // (A page several places rest on, the US Department of Labor's table, is read by each place's own part of it; a place's own page, as a whole.)
-    const places = new Map();
-    for (const figure of LEGAL_FIGURES) {
-        places.set(figure.source.url, new Set([...(places.get(figure.source.url) ?? []), figure.country]));
-    }
     const out = [];
     for (const figure of figures) {
         const url = figure.source.url;
@@ -99,8 +102,9 @@ export async function readFigures({ figures = LEGAL_FIGURES, pages, now = new Da
             out.push({ ...base, result: "person", reason: "the row holds no figure to look for (the law sets none here)", fingerprint: page.fingerprint });
             continue;
         }
-        const quote = quoteOf(page.text, value, places.get(url).size > 1 ? nearOf(figure.country) : "", figure.unit);
-        out.push(quote ? { ...base, result: "found", quote, fingerprint: page.fingerprint } : { ...base, result: "missing", reason: "the page no longer shows the value held", fingerprint: page.fingerprint });
+        const quote = quoteOf(page.text, value, nearOfRow(figure), figure.unit);
+        // (The page's text goes with a missing row, for the refresh to see what the page says now; it is never saved.)
+        out.push(quote ? { ...base, result: "found", quote, fingerprint: page.fingerprint } : { ...base, result: "missing", reason: "the page no longer shows the value held", fingerprint: page.fingerprint, text: page.text });
     }
     return out;
 }

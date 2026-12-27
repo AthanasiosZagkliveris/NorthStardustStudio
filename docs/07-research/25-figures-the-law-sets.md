@@ -187,9 +187,15 @@ Every card or check that uses a register figure shows, in its "i", three lines a
 
 ### 5.4 The nightly check
 
-`npm run figures:due` lists the rows whose `nextReview` has passed; `nightly.yml` runs it and opens (or updates) one GitHub issue, "Figures due for review", listing each row, its source and its last check. Fixing a row means reading the source again, updating `values` and `checked`, and merging. The issue holds one list at a time: a night adds a comment only when the list differs from the last one, and a night with nothing due closes the issue. The script exits 0 when nothing is due and 3 when rows are due; any other exit is a fault in the check, which fails the nightly job and opens no issue. A row read again is never due on the day it is checked, and a review in months stays inside its month (checked on 31 August, due on the last day of February); a test holds both for every row. A unit test fails if a row has no source, no checked date, or values out of date order. Built on 2026-12-14: `npm run figures:due` (`tools/scripts/figures/due.mjs`, rows read from one page on one day on one line) and the nightly job `figures-due`, which opens the issue "Figures due for review" or comments on the open one.
+Each night the refresh (`npm run figures:refresh`, `tools/scripts/figures/refresh.mjs`; the nightly job `figures-refresh`) reads every row on its page (section 5.8):
 
-- **The public holidays register** (`PublicHolidays.ts`, Questions 19 s4.14, 2026-12-16) is kept the same way: each list has its source, the day it was read and a yearly review day, and the same nightly check lists the lists due.
+- **Found as held:** its evidence and checked day move on. When a row that was due for review is found so, the night opens one pull request, "Figures read again", holding only the evidence (`evidence.json`, `figuresChecked.ts`, the log); it merges by itself once its checks pass, as it changes no figure.
+- **Changed on its page:** a line of the row's last quote now stands with other numbers ("Basic Minimum Rate (per hour): $14.00", now "$15.00"). The issue "Figures due for review" lists the figure, the old and new numbers, the lines the page now shows and its link; a person adds the new dated value and merges. A changed figure never enters the register by itself.
+- **Due, and a machine cannot read it** (the site refuses a machine, the page holds no text, the page was rewritten): listed in the same issue, with why, as the reminder did; so is a public holidays list due for review.
+
+The issue holds one list at a time: a night adds a comment only when the list differs from the last one, and a night with nothing for a person closes the issue. The script exits 0, or 1 on a fault, which fails the job and opens no issue or pull request. A row read again is never due on the day it is checked, and a review in months stays inside its month (checked on 31 August, due on the last day of February); a test holds both for every row. A unit test fails if a row has no source, no checked date, or values out of date order.
+
+- **The public holidays register** (`PublicHolidays.ts`, Questions 19 s4.14, 2026-12-16) is kept the same way: each list has its source, the day it was read and a yearly review day, and the nightly refresh lists the lists due for a person.
 
 ### 5.5 The review rhythms
 

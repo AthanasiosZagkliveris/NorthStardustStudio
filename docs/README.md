@@ -22,7 +22,7 @@ Status: **index**, written 2026-12-27. The one index of every document in the re
 7. [The interface (`06-interface/`, Interface 1 to 11)](#7-the-interface-06-interface-interface-1-to-11)
 8. [The research and the sources (`07-research/`, Research 1 to 27)](#8-the-research-and-the-sources-07-research-research-1-to-27)
 9. [The design system (`08-design/`, Design 1 to 12)](#9-the-design-system-08-design-design-1-to-12)
-10. [The records (`09-records/`, Records 1 to 4)](#10-the-records-09-records-records-1-to-4)
+10. [The records (`09-records/`, Records 1 to 5)](#10-the-records-09-records-records-1-to-5)
 11. [The tests](#11-the-tests-10-testing)
 12. [Rules for the assistant](#12-rules-for-the-assistant-11-ai)
 13. [The marketing](#13-the-marketing-12-marketing)
@@ -186,9 +186,9 @@ Every rule of how the app looks, in one place: the map of who owns which rule (1
 | [08-design/11-library-log.md](08-design/11-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-12-24 |
 | [08-design/12-app-structure-log.md](08-design/12-app-structure-log.md) | log | The app structure log: every change of the tables, that is of the structure of the app, newest on top. | 2026-12-02 |
 
-## 10. The records (`09-records/`, Records 1 to 4)
+## 10. The records (`09-records/`, Records 1 to 5)
 
-The log of every change (1), what has not been done (2), and the generated catalogue record and structure tables (3, 4).
+The log of every change (1), what has not been done (2), and the generated catalogue record, structure tables and figures' evidence (3 to 5).
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
@@ -196,6 +196,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 | [09-records/02-to-do-list.md](09-records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-24 |
 | [09-records/03-catalogue-record.md](09-records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-14 |
 | [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-24 |
+| [09-records/05-figures-evidence.md](09-records/05-figures-evidence.md) | generated | The figures' evidence: each row of the figures register with the last time its page was read, what it showed word for word and its fingerprint, and every change, from the nightly refresh's log. | 2026-12-27 |
 
 ## 11. The tests (`10-testing/`)
 

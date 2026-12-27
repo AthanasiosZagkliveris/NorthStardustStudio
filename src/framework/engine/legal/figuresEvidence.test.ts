@@ -12,7 +12,9 @@ const evidence: Record<string, { url: string; read?: string; quote?: string; fin
     JSON.parse(readFileSync(new URL("../../../../tools/scripts/figures/evidence.json", import.meta.url), "utf8"));
 // (The tools are plain JavaScript, loaded by path.)
 const quotes = "../../../../tools/scripts/figures/quote.mjs";
-const { quoteOf, formsOf } = await import(/* @vite-ignore */ quotes);
+const { quoteOf, formsOf, changeOf } = await import(/* @vite-ignore */ quotes);
+const logs = "../../../../tools/scripts/figures/log.mjs";
+const { logAfter } = await import(/* @vite-ignore */ logs);
 
 describe("the evidence behind each row of the figures register", () => {
     it("has an entry for every row, on the row's own page", () => {
@@ -65,5 +67,26 @@ describe("the reader's quote", () => {
     it("takes the line that names a part first, and a date in the words a page uses", () => {
         expect(quoteOf("gold 1 gram\npalladium 1 gram", { palladium: 1 }, "", "grams")).toBe("palladium 1 gram");
         expect(quoteOf("may not be used after 31 December 2027.", "2027-12-31")).toBe("may not be used after 31 December 2027.");
+    });
+});
+
+describe("the nightly refresh's change and log (the refresh proposal R4 and R5)", () => {
+    it("sees a changed figure where a line of the last quote now stands with another number, and only proposes it", () => {
+        const page = "Alaska\nBasic Minimum Rate (per hour): $14.00\nFlorida\nBasic Minimum Rate (per hour): $15.00";
+        expect(changeOf(page, "Basic Minimum Rate (per hour): $14.00", "Florida")).toEqual({ quote: "Basic Minimum Rate (per hour): $15.00", changes: [{ was: 14, is: 15 }] });
+        expect(changeOf("The page was rewritten.", "Basic Minimum Rate (per hour): $14.00")).toBeNull();
+        expect(changeOf("Basic Minimum Rate (per hour): $14.00", "Basic Minimum Rate (per hour): $14.00")).toBeNull();
+    });
+
+    it("keeps every change for good and the last 24 unchanged readings of a row", () => {
+        const reading = (day: string, quote: string) => ({ key: "minimum-wage|GB", read: day + "T02:17:00Z", result: "found", quote, fingerprint: "0123456789abcdef" });
+        let log = "";
+        log = logAfter(log, [reading("2026-01-01", "£12.21")]);
+        for (let night = 2; night <= 40; night++) {
+            log = logAfter(log, [reading("2026-02-" + String(night).padStart(2, "0"), night === 20 ? "£12.71" : night > 20 ? "£12.71" : "£12.21")]);
+        }
+        const lines = log.trim().split("\n").map(line => JSON.parse(line));
+        expect(lines.filter(line => line.changed).map(line => line.quote)).toEqual(["£12.21", "£12.71"]);
+        expect(lines.filter(line => !line.changed)).toHaveLength(24);
     });
 });
