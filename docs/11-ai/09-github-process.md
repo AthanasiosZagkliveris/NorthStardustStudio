@@ -27,15 +27,16 @@ This file is the route; it holds no rule of its own. Each step names the documen
 
 ## 4. When `main` moves
 
-1. A pull request merges once `verify`, `layout result` and `screens result` are green (AI 3, "Continuous integration", "The branch rule on main"). Since 2026-12-16 it need not be up to date with `main`; because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343), the layout check runs again on `main` after each merge, where the merged change and `main`'s commits it never took in meet (AI 3, "After a merge").
+1. A pull request merges once `verify`, `layout result` and `screens result` are green (AI 3, "Continuous integration", "The branch rule on main"). Since 2026-12-16 it need not be up to date with `main`; because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343), the unit tests run whole on `main` after each merge, and a layout clash is found by the nightly run (AI 3, "After a merge"; 6.5).
 2. When `main` gains a commit the branch conflicts with, take it in: `git fetch origin main && git merge origin/main`, then `npm run docs:index`, and push. Resolve a conflict by keeping both sides' meaning: in the log (Records 1, rows written before 2026-12-27 and the gathering pull requests) keep both rows, the branch's on top; in `measures.mjs` take `main`'s file and add the branch's own functions again.
-3. That run is short: verify runs whole, layout and screens only where the branch and `main`'s new commits meet (AI 3, "Continuous integration", "After main moves").
+3. That run is short: verify runs the unit tests the branch reaches, layout and screens only where the branch and `main`'s new commits meet (AI 3, "Continuous integration", "After main moves").
 
 ## 5. Merge
 
 1. **Merge once every check is green**, without asking the owner (AI 1, "Always"; owner, 2026-12-10: "Push and merge should be automatically done without my permission"). Merging is the session's job, never the owner's.
-2. **Squash and merge**, the title kept with its pull request number, then delete the branch. The squash commit's message is the pull request's title and summary only: drop the branch's own commit lines and every "Merge branch 'main'" line.
-3. **Tell the owner it is merged**, in one line, with the link.
+2. **Auto-merge, turned on when the pull request opens** (owner, 2026-12-27 15:15 UTC+2: "is there any way to check whatever is green and promote to the queue for merging?"; first used on PR 777). Before turning it on, test the branch with the latest `main` locally: `git fetch origin main && git merge origin/main`, then the checks of section 2. Then turn on GitHub's auto-merge, squash, so the pull request merges by itself the moment `verify`, `layout result` and `screens result` are green, with no session waiting to press the button: `gh api repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge -X PUT -f merge_method=squash` from a cloud session, or the pull request's "Enable auto-merge" button (docs.github.com, "Automatically merging a pull request"; it needs auto-merge allowed in the repository's settings, on since 2026-12-27). A red check leaves it waiting: fix it on the branch and push, and it merges once green. A push to the branch keeps it on.
+3. **Squash**, the title kept with its pull request number, then delete the branch. The squash commit's message is the pull request's title and summary only: drop the branch's own commit lines and every "Merge branch 'main'" line.
+4. **Tell the owner it is merged**, in one line, with the link.
 
 ## 6. After the merge
 
