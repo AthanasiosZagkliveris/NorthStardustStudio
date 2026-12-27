@@ -4,7 +4,7 @@ import CardBody from "../../cards/CardBody.tsx";
  * THE EDITOR'S STATE: the writes, the folds, the reads of the other pages and the numbers worked out from them.
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
  */
-import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { asLegalEntityValue, supplierGroupsFor } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGoneOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { useEffect, useRef, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupInfo, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, allCostOptionLabels, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -818,22 +818,33 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         ownerId: string,
         providerId: string,
         offeringIds: string[],
-        apply: (base: BusinessCapabilityValue, providerId: string) => BusinessCapabilityValue
+        apply: (base: BusinessCapabilityValue, providerId: string) => BusinessCapabilityValue,
+        /** The resource's own group: its Group list holds only the groups that connect to it (RESOURCE_SUPPLIER_GROUPS), most likely first. */
+        resourceGroupId = ""
     ) {
 
         const all = [...partnersOf(scope, "professionals"), ...partnersOf(scope, "providers")];
         const chosen = all.find(partner => partner.id === providerId);
         const picked = cascade[key] ?? { category: "", group: "" };
 
-        const category = chosen ? chosen.category : picked.category;
-        const type = category === "partners" || category === "suppliers" ? category : undefined;
-
-        const ungrouped = type ? all.filter(partner => partner.category === type && partner.group === "") : [];
-        // The Group list holds every group of the place, Partners' first then Suppliers': the group chosen is what says which of the two the card is.
-        const everyGroup = [
+        // The groups of the place, Partners' first then Suppliers': the group chosen is what says which of the two the card is.
+        const placeGroups = [
             ...BUSINESS_PARTNER_GROUPS[scope].partners.map(entry => ({ id: entry.id, label: entry.label, type: "partners" as const })),
             ...BUSINESS_PARTNER_GROUPS[scope].suppliers.map(entry => ({ id: entry.id, label: entry.label, type: "suppliers" as const }))
         ];
+        // (ONLY THE GROUPS THAT CONNECT TO THE RESOURCE, in their order (owner, 2026-12-27 15:57 UTC+2; Questions 19 s4.31). A card chosen before, in another
+        // group, keeps its group in the list so the answer stays readable.)
+        const fits = supplierGroupsFor(scope, resourceGroupId);
+        const everyGroup = fits === undefined
+            ? placeGroups
+            : placeGroups
+                .filter(entry => fits.includes(entry.id) || entry.id === chosen?.group)
+                .sort((a, b) => (fits.includes(a.id) ? fits.indexOf(a.id) : fits.length) - (fits.includes(b.id) ? fits.indexOf(b.id) : fits.length));
+        const category = chosen ? chosen.category : picked.category;
+        // (One group connects: it says which of the two the card is, with nothing to pick.)
+        const type = category === "partners" || category === "suppliers" ? category : everyGroup.length === 1 ? everyGroup[0].type : undefined;
+
+        const ungrouped = type ? all.filter(partner => partner.category === type && partner.group === "") : [];
         const groupOptions = [
             ...everyGroup,
             // (Cards an earlier answer left with no group stay reachable.)

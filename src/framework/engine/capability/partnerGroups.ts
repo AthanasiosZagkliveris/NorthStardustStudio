@@ -56,6 +56,60 @@ export const BUSINESS_PARTNER_GROUPS: Record<"infrastructure" | "offering", Reco
     }
 };
 
+/**
+ * THE GROUPS THAT CONNECT TO EACH RESOURCE (owner, 2026-12-27 15:57 UTC+2: "If there is no connection I do not see the reason to be in their list"; Questions 19
+ * s4.31): the Partners & Suppliers groups a resource's Partners & Suppliers status lists, by place and resource group, most likely first. A resource with no
+ * group here offers no Partners & Suppliers status. A Rent names its one group (RENT_SUPPLIER_GROUP) and is not read from here.
+ */
+export const RESOURCE_SUPPLIER_GROUPS: Record<"infrastructure" | "offering", Readonly<Record<string, readonly string[]>>> = {
+    infrastructure: {
+        "premises": ["property-vehicles-facilities", "technical-support"],
+        "premises-utilities": ["property-vehicles-facilities"],
+        "furniture-fittings": ["goods-equipment", "technical-support"],
+        "devices-tools": ["goods-equipment", "technical-support", "creative-it-services"],
+        "company-vehicles": ["property-vehicles-facilities", "goods-equipment", "technical-support"],
+        "vehicle-running-costs": ["goods-equipment"],
+        "software-web": ["business-services", "creative-it-services"],
+        "cloud-security": ["creative-it-services", "business-services"],
+        "business-consumables": ["goods-equipment"],
+        "insurances": ["business-services"],
+        "licences": ["creative-it-services", "business-services"],
+        "certificates": ["technical-support", "business-services"],
+        "tickets-trips": ["business-services"],
+        "admin-team": ["business-services"]
+    },
+    offering: {
+        "site-hire": ["venues-organisers"],
+        "workshop-storage": ["landlords-leasing-warehouses", "logistics-fulfilment"],
+        "process-utilities": ["landlords-leasing-warehouses"],
+        "fixtures-displays": ["contractors-advisers"],
+        "production-machinery": ["contractors-advisers"],
+        "devices-tools": ["platforms-payments", "contractors-advisers"],
+        "delivery-vehicles": ["landlords-leasing-warehouses"],
+        "delivery-running-costs": [],
+        "sales-delivery-tools": ["platforms-payments"],
+        "platforms-apis": ["platforms-payments"],
+        "materials-stock": ["producers-wholesalers", "logistics-fulfilment"],
+        "insurances": [],
+        "licences": ["contractors-advisers", "accreditation-bodies"],
+        "royalties": ["revenue-partners"],
+        "certificates": ["accreditation-bodies", "contractors-advisers"],
+        "tickets-trips": [],
+        "delivery-team": ["contractors-advisers", "revenue-partners"]
+    }
+};
+
+/** The Partners & Suppliers groups that connect to a resource of this group, most likely first; undefined where the resource's group is not known (every group). */
+export function supplierGroupsFor(scope: "infrastructure" | "offering", resourceGroupId: string): readonly string[] | undefined {
+    return RESOURCE_SUPPLIER_GROUPS[scope][resourceGroupId];
+}
+
+/** Whether a resource of this group can name a partner or supplier (its Partners & Suppliers status): some group connects to it, or its group is not known. */
+export function resourceHasSupplierGroups(scope: "infrastructure" | "offering", resourceGroupId: string): boolean {
+    const groups = supplierGroupsFor(scope, resourceGroupId);
+    return groups === undefined || groups.length > 0;
+}
+
 /** The help text of Founders & Owners, the first group of Human Resources in Infrastructure (the Founders tile): the help-texts document's own. */
 export const FOUNDERS_OWNERS_HELP = "Owners who work in the company and draw pay from it, e.g. Founder salary, Part-time director fee.";
 

@@ -19,7 +19,7 @@ import InfoNote, { type InfoPoint } from "../../fields/InfoNote.tsx";
 import { FLOOR_GROUPS, MACHINE_GROUPS, MACHINE_WORKS, RATE_TIMES, bookedHours, countWords, emptyMachine, floorFit, unitHasHours } from "../../../../framework/engine/capability/production.ts";
 import type { BusinessMachineValue } from "../../../../framework/engine/capability/types.ts";
 import { MACHINE_FLOOR_HELP, MACHINE_POWER_HELP, MACHINE_RATE_HELP, MACHINE_WORKS_HELP, SPACE_FLOOR_HELP } from "./machineHelp.ts";
-import { BUSINESS_PEOPLE_GROUP_IDS, DELIVERY_TEAM_GROUP_ID, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_PEOPLE_GROUP_IDS, DELIVERY_TEAM_GROUP_ID, asLegalEntityValue, resourceHasSupplierGroups } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: the Employers' Liability (Compulsory Insurance) Act 1969 {employersLiability}."];
 import AddButton from "../../../controls/AddButton.tsx";
@@ -515,8 +515,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
         const onSlot = (patch: Partial<BusinessResourceSlotValue>) =>
             onChange(applySlot(capability, patch));
 
+        // (Partners & Suppliers only where a group connects to the resource (RESOURCE_SUPPLIER_GROUPS); a status chosen before is kept.)
+        const suppliers = resourceHasSupplierGroups(scope, groupId);
         const options = BUSINESS_RESOURCE_STATUSES.filter(
-            status => allowed.includes(status.id)
+            status => allowed.includes(status.id) && (status.id !== "partners-suppliers" || suppliers || slot.status === status.id)
         );
 
         // The statuses added with the "+" (a further supplier: the installer, the insurer ...), each a row of its own.
@@ -579,7 +581,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {/* The order under a Partners & Suppliers Status: its Category, its Group, then the Name -- the link symbol beside it opens that card. */}
                 {isPartnered(slot.status) && supplierRows(
                     what, scope, slot.id, slot.id, slot.providerId, slot.offeringIds,
-                    (base, providerId) => applySlot(base, { providerId })
+                    (base, providerId) => applySlot(base, { providerId }),
+                    groupId
                 )}
 
                 {/* The Activity status: the activities of this place that have not ended at the card's Start date, with their category; "Other…" makes a new one.
@@ -592,7 +595,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {/* The status rows added with the "+": the status (Partners & Suppliers or Activity), the × that takes the row away, then the same rows as the first. */}
                 {extraRows.map((row, position) => {
                     const rowLabel = what + " status " + (position + 2);
-                    const rowStatuses = BUSINESS_RESOURCE_STATUSES.filter(status => (BUSINESS_EXTRA_STATUS_IDS as readonly string[]).includes(status.id));
+                    const rowStatuses = BUSINESS_RESOURCE_STATUSES.filter(status => (BUSINESS_EXTRA_STATUS_IDS as readonly string[]).includes(status.id)
+                        && (status.id !== "partners-suppliers" || suppliers || row.status === status.id));
                     const patchRow = (base: BusinessCapabilityValue, patch: Partial<BusinessStatusRow>) => applySlot(base, {
                         extraStatuses: extraRows.map(entry => entry.id === row.id ? { ...entry, ...patch } : entry)
                     });
@@ -621,7 +625,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             </> }]} />
                             {row.status === "partners-suppliers" && supplierRows(
                                 rowLabel, scope, row.id, slot.id, row.providerId, slot.offeringIds,
-                                (base, providerId) => patchRow(base, { providerId })
+                                (base, providerId) => patchRow(base, { providerId }),
+                                groupId
                             )}
                             {row.status === "activity" && activityRows(
                                 rowLabel, scope, row.id, slot.id, slot.startDate, row.activityId, slot.offeringIds,

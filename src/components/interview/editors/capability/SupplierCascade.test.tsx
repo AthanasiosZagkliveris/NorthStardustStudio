@@ -39,14 +39,15 @@ function setup(extra: Record<string, unknown> = {}) {
 
 describe("Category, Group, Name", () => {
 
-    it("shows the Group first, with every group in the list, and the Name once the Group is picked", () => {
+    it("shows the Group first, with only the groups that connect to the resource, and the Name once the Group is picked", () => {
         setup();
         // (No Category: the group picked says whether the card is a Partner or a Supplier.)
         expect(screen.queryByLabelText(/Resource 1 supplier category: /)).toBeNull();
         expect(screen.getByLabelText(/Resource 1 supplier group: /)).toBeTruthy();
         expect(screen.queryByLabelText(/Resource 1 supplier: /)).toBeNull();
         fireEvent.click(screen.getByLabelText(/Resource 1 supplier group: /));
-        expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Alliances & Networks", "Goods & Equipment", "Business Services", "Creative & IT Services", "Property, Vehicles & Facilities", "Technical Support"]);
+        // (Devices & Tools: who sells, repairs or supports them, most likely first. RESOURCE_SUPPLIER_GROUPS.)
+        expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Goods & Equipment", "Technical Support", "Creative & IT Services"]);
         expect(screen.queryByLabelText(/Resource 1 supplier: /)).toBeNull();
         fireEvent.click(screen.getByRole("option", { name: "Technical Support" }));
         fireEvent.click(screen.getByLabelText(/Resource 1 supplier: /));
@@ -69,31 +70,39 @@ describe("Category, Group, Name", () => {
         expect(document.querySelector("[data-pair]")).toBeTruthy();
     });
 
-    it("a chosen name shows its own Group; changing the Group clears the name", () => {
+    it("a chosen name shows its own Group, kept in the list where it does not connect; changing the Group clears the name", () => {
         const value = setup({ resources: { equipment: [{ id: "devices-tools", name: "", slots: [{ ...oven(), providerId: "clerk" }] }] } });
         expect(screen.getByLabelText(/Resource 1 supplier group: /).getAttribute("aria-label")).toMatch(/Business Services$/);
         expect(screen.getByLabelText(/Resource 1 supplier: /).getAttribute("aria-label")).toMatch(/Clerk & Co$/);
         fireEvent.click(screen.getByLabelText(/Resource 1 supplier group: /));
+        expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Goods & Equipment", "Technical Support", "Creative & IT Services", "Business Services"]);
         fireEvent.click(screen.getByRole("option", { name: "Technical Support" }));
         expect(value().resources.equipment[0].slots[0].providerId).toBe("");
         expect(screen.getByLabelText(/Resource 1 supplier: /).getAttribute("aria-label")).toMatch(/Select$/);
         expect(screen.queryByRole("button", { name: /^Open Supplier/ })).toBeNull();
     });
 
-    it("'Other…' makes a new card in the Category and Group picked, and chooses it", () => {
+    it("'Other…' makes a new card in the Group picked, and chooses it", () => {
         const value = setup();
-        // (A Partners group: the card made is a Partner.)
         fireEvent.click(screen.getByLabelText(/Resource 1 supplier group: /));
-        fireEvent.click(screen.getByRole("option", { name: "Alliances & Networks" }));
-        fireEvent.click(screen.getByLabelText(/Resource 1 partner: /));
+        fireEvent.click(screen.getByRole("option", { name: "Goods & Equipment" }));
+        fireEvent.click(screen.getByLabelText(/Resource 1 supplier: /));
         expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Other…"]);
         fireEvent.click(screen.getByRole("option", { name: "Other…" }));
-        const made = value().professionals.find(partner => partner.category === "partners")!;
-        expect(made).toMatchObject({ group: "alliances-networks" });
+        const made = value().providers.find(partner => partner.group === "goods-equipment")!;
+        expect(made).toMatchObject({ category: "suppliers" });
         expect(value().resources.equipment[0].slots[0].providerId).toBe(made.id);
-        // The name is typed in the box that appears.
-        fireEvent.change(screen.getByRole("textbox", { name: /Name the partner/i }) ?? screen.getByLabelText(/Name the partner/i), { target: { value: "Makers Guild" } });
-        expect(value().professionals.find(partner => partner.id === made.id)!.name).toBe("Makers Guild");
+    });
+
+    it("one group that connects is shown as text, and its suppliers are offered at once", () => {
+        const base = asBusinessCapabilityValue(undefined);
+        render(<Harness initial={{ ...base, resources: { materials: [{ id: "business-consumables", name: "", slots: [{ ...oven(), name: "Copy paper" }] }] }, providers: [supplier("paper", "Paper Merchant", "goods-equipment"), supplier("clerk", "Clerk & Co", "business-services")] }} />);
+        openTile("Materials & Inventory");
+        openCard("Copy paper");
+        expect(screen.getByLabelText(/Resource 1 supplier group: /).getAttribute("aria-readonly")).toBe("true");
+        expect(screen.getByLabelText(/Resource 1 supplier group: /).textContent).toBe("Goods & Equipment");
+        fireEvent.click(screen.getByLabelText(/Resource 1 supplier: /));
+        expect(screen.getAllByRole("option").map(option => option.textContent)).toEqual(["Paper Merchant", "Other…"]);
     });
 
 });
