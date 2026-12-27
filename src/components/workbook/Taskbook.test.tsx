@@ -114,6 +114,15 @@ describe("the Taskbook", () => {
         const days = taskbookPlanDays(id, "2027-01-01", "2027-01-10");
         expect(days.filter(day => day.activityId === "activity-lm-bookkeeping").map(day => [day.personId, day.date, day.start, day.end])).toEqual([["founder-z2jgpf8v", "2027-01-05", "14:00", "17:00"]]);
         expect(days.some(day => day.activityId === "activity-lm-bookkeeping" && day.pastClosing)).toBe(false);
+        // (The yarn and frames are ordered on the Third Tuesday, 19 January, at the end of Oliver's day: the throws' Suppliers & stock 1:00 and the workshops' 0:30, his weaving shortened by the
+        // 1:30 they take, so the day ends at the 17:30 closing (owner, 2026-12-27: "lets set a specific day per month for the orders").)
+        const third = taskbookPlanDays(id, "2027-01-19", "2027-01-19").filter(day => day.personId === "founder-z2jgpf8v" && day.hours > 0);
+        expect(third.filter(day => day.activityId === "activity-lm-studio-admin" || day.activityId === "activity-lm-ws-stock").map(day => [day.activityId, day.start, day.end])).toEqual([["activity-lm-studio-admin", "16:00", "17:00"], ["activity-lm-ws-stock", "17:00", "17:30"]]);
+        expect(third.some(day => day.pastClosing || day.notPlaced)).toBe(false);
+        // (The throws sold online are packed and posted from the opening, on Tuesday and Friday before the Post Office's 12:00 cut-off (owner, 2026-12-27: "Do not forget to place the
+        // packing and sending days"); a bank holiday or a closed week skips the day.)
+        const opening = taskbookPlanDays(id, "2025-03-25", "2025-04-18").filter(day => day.activityId === "activity-lm-shop");
+        expect(opening.map(day => [day.date, day.start, day.end, day.skipped ?? ""])).toEqual([["2025-04-01", "10:30", "11:20", ""], ["2025-04-04", "09:20", "10:00", ""], ["2025-04-08", "10:30", "11:20", ""], ["2025-04-11", "09:20", "10:00", ""], ["2025-04-15", "10:30", "11:20", ""], ["2025-04-18", "", "", "holiday"]]);
         expect(days.filter(day => day.kind === "session").map(day => [day.date, day.hours])).toEqual([["2027-01-02", 5], ["2027-01-09", 5]]);
         expect(new Set(days.filter(day => day.kind === "session").map(day => day.personId)).size).toBe(2);
     });
@@ -191,9 +200,10 @@ describe("the Taskbook", () => {
             const timeline = screen.getByRole("grid", { name: "Timeline from Tue 1 Dec 2026 to Thu 31 Dec 2026" });
             // (The looms are hand machines: their weavers carry the hours, so they have no lane of their own (owner, 2026-12-22: "did you add team members?").)
             expect(within(timeline).getAllByRole("rowheader").map(cell => cell.textContent)).toEqual(["Organisation", "Maya Chen", "Oliver Grant"]);
-            fireEvent.click(within(timeline).getByRole("gridcell", { name: /^Oliver Grant, Mon 21 Dec 2026:/ }));
+            fireEvent.click(within(timeline).getByRole("gridcell", { name: /^Oliver Grant, Tue 15 Dec 2026:/ }));
             const day = document.querySelector<HTMLElement>(".taskbook-overview-day")!;
-            expect(within(day).getByRole("heading").textContent).toBe("Mon 21 Dec 2026");
+            // (The yarn is ordered on the Third Tuesday of the month.)
+            expect(within(day).getByRole("heading").textContent).toBe("Tue 15 Dec 2026");
             expect(within(day).getByText("Suppliers & stock: Handwoven Throws")).toBeTruthy();
             // (The arrows move a month; Year shows a column a week; a week pressed zooms to it; From and To choose a period.)
             fireEvent.click(screen.getByRole("button", { name: "Next month" }));
@@ -224,7 +234,7 @@ describe("the Taskbook", () => {
         expect(weaving.filter(label => label === "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs")).toHaveLength(4);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
-        expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First Tuesday"]);
+        expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First Tuesday", "Third Tuesday"]);
     });
 
     it("lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's", () => {
@@ -248,7 +258,7 @@ describe("the Taskbook", () => {
         render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
         const names = () => [...document.querySelectorAll<HTMLElement>("[data-group='weekly'] [data-activity]")].map(row => row.getAttribute("data-activity"));
-        expect(names()[0]).toBe("activity-lm-ws-stock");
+        expect(names()[0]).toBe("activity-lm-listings");
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Choose which sections and people show" })); });
         act(() => { fireEvent.click(screen.getByRole("radio", { name: "Most Hrs first" })); });
         expect(names()[0]).toBe("activity-lm-weaving");

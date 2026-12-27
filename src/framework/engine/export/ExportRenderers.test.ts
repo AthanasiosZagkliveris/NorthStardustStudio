@@ -60,7 +60,7 @@ describe("exporting the Foundation capability", () => {
         const session = InterviewSession.fromJSON(example.systems["3"], frameworkRegistry.getFramework("business"));
         const globalSettings = asGlobalSettings((JSON.parse(exampleText) as { globalSettings?: unknown }).globalSettings);
         const content = buildExportContent(session, "Foundation", undefined, undefined, { legalEntity, currency: "GBP", globalSettings });
-        expect(new MarkdownExporter().toMarkdown(session, "Foundation", content)).toContain("Total Funding Need: £31,739");
+        expect(new MarkdownExporter().toMarkdown(session, "Foundation", content)).toContain("Total Funding Need: £32,739");
     });
 
     test("the Funding Need table uses an em dash, not \"n/a\", for a $0 need's When", () => {
