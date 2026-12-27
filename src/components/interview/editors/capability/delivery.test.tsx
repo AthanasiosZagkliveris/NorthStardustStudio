@@ -143,7 +143,7 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         expect(asBusinessCapabilityValue(saved).delivery["o-rug"].holdUps).toContain("materials");
     });
 
-    it("shows the session's facts from the Offering card, plans on the least it runs with and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2; Questions 19 s4.33)", () => {
+    it("shows the session's facts from the Offering card, plans on the average of the least and the most where no sessions are dated, and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2; Questions 19 s4.33)", () => {
         let saved: unknown;
         const base = asBusinessCapabilityValue(undefined);
         const yarn = { ...createBusinessResourceSlot(), id: "yarn", name: "Yarn", group: "materials-stock", category: "materials", status: "costs", offeringIds: ["o-class"], cost: { price: "56", frequency: "per-unit", frequencyOther: "", unit: "kg", currency: "" } };
@@ -156,8 +156,8 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         fireEvent.change(screen.getByLabelText("Yarn each participant uses, in kg"), { target: { value: "0.1" } });
         const delivery = asBusinessCapabilityValue(saved).delivery["o-class"];
         expect(delivery.needs).toEqual({ yarn: "0.1" });
-        // (The hours a participant read the least a session runs with: 5 hours for 4 people.)
-        expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 01:15 hours a participant, at 4 a session");
+        // (No Deliver card dates the sessions: the hours a participant read the average of 4 and 6, 5 hours for 5 people.)
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 01:00 hours a participant, at 5 a session");
         // (Each participant pays for 0.10 kg of a card priced 56 a kg; no currency in this test.)
         expect(document.querySelector(".floating-card-host")!.textContent).toContain("Yarn 5.60");
     });

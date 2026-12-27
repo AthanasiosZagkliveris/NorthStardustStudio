@@ -32,7 +32,8 @@ import { AUDIENCE_WORDS, BUYER_CATEGORY_WORDS, END_USER_WORDS, CUSTOMER_TYPE_WOR
 
 import { countedCapability } from "../cards/CardCompleteness.ts";
 import { AnswerType } from "../../enums/AnswerType.ts";
-import { type CapacityCheck, type DemandResult, deliveryAllocation, deliveryEffort, demandResult, founderMonthlySalary, hasDemand } from "../DemandCapacity.ts";
+import { type CapacityCheck, type DemandResult, deliveryAllocation, demandResult, founderMonthlySalary, hasDemand } from "../DemandCapacity.ts";
+import { peopleASession } from "../capability/activityHours.ts";
 import type { AnswerDefinition } from "../../model/index.ts";
 import {
     BRAND_COLOUR_SLOTS,
@@ -322,7 +323,7 @@ export function costLines(page: FinancialFoundationValue, context: ExportContext
     const legalEntity = context.legalEntity ?? asLegalEntityValue(undefined);
     const capability = capabilityOf(context.responseOf?.(AnswerType.BusinessCapability), context);
     // (A shared cost split by hours or by revenue: what each Offering uses a month.)
-    const weights = offeringShareWeights(capability.delivery, demandOf(context) ?? {}, asFinancialSustainabilityValue(context.responseOf?.(AnswerType.FinancialSustainability)).streams);
+    const weights = offeringShareWeights(capability.delivery, demandOf(context) ?? {}, asFinancialSustainabilityValue(context.responseOf?.(AnswerType.FinancialSustainability)).streams, (id, places) => peopleASession(capability, id, places));
     return consolidateCosts(page, costSourcesFor(legalEntity, capability, context.currency ?? "", weights));
 }
 
@@ -780,7 +781,7 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
     const foundation = context.responseOf?.(AnswerType.BusinessFoundation);
     const currency = context.currency ?? "";
     // (Each shared cost's split, by its basis: the documents print it beside the Offerings.)
-    const weights = offeringShareWeights(capability.delivery, demandOf(context) ?? {}, asFinancialSustainabilityValue(context.responseOf?.(AnswerType.FinancialSustainability)).streams);
+    const weights = offeringShareWeights(capability.delivery, demandOf(context) ?? {}, asFinancialSustainabilityValue(context.responseOf?.(AnswerType.FinancialSustainability)).streams, (id, places) => peopleASession(capability, id, places));
     const splitOf = (card: { offeringIds: string[]; offeringShares: Record<string, string>; cost: { frequency: string }; group?: string }) =>
         costIsShared(card.cost.frequency, isPurchaseGroup(card.group ?? "")) && card.offeringIds.length > 1 ? offeringFractions(card.offeringIds, card.offeringShares, weights) : undefined;
 
@@ -856,13 +857,15 @@ function businessCapabilityBlocks(value: unknown, context: ExportContext): Expor
         heading("Delivery", 2),
         ...table(["Offering", "Effort per Unit, by Person", "Total", "Duration (weeks)", "What Can Hold Up Delivery"],
             Object.entries(capability.delivery).map(([offeringId, entry]) => {
-                const allocation = deliveryAllocation(entry);
+                // (A session's hours shared by the people the plan counts in it: the places sold over the sessions the Taskbook dates, else the average.)
+                const places = demandResult(demandOf(context)?.[offeringId], demandOf(context) ?? {}).expected ?? 0;
+                const allocation = deliveryAllocation(entry, peopleASession(capability, offeringId, places));
                 const founderIds = new Set(capability.founders.map(founder => founder.id));
                 return [
                     offeringName(foundation, offeringId) || "Unnamed offering",
                     Object.entries(allocation).map(([personId, hours]) =>
                         (people(personId) || "Unassigned") + (founderIds.has(personId) || personId === "" ? "" : " (external)") + ": " + hours + " h").join(", "),
-                    (deliveryEffort(entry) ?? 0) + " h",
+                    Object.values(allocation).reduce((sum, hours) => sum + hours, 0) + " h",
                     entry.duration,
                     holdUpsText(entry, id => [...capability.offering.resources, ...capability.offering.providers].find(card => card.id === id)?.name.trim() ?? "")
                 ];

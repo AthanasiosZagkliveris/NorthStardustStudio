@@ -751,7 +751,7 @@ export interface DeliveryValue {
     constraints: string;
     /** DV6: how many customers one session serves (a class, a workshop, an event); "" is one. The hours typed are then a session's. */
     perSession: string;
-    /** DV15, Min: the fewest customers a session runs with; DV6 (perSession) is the Max. The plan counts the Min (customersPerSession). */
+    /** DV15, Min: the fewest customers a session runs with; DV6 (perSession) is the Max. The plan counts the people a session as customersPerSession says. */
     sessionLeast: string;
     /** Duration (hr), how long one class or event lasts (owner, 2026-12-18 14:36 UTC+2), asked on the Offering card with the participants. */
     sessionHours: string;
@@ -865,14 +865,24 @@ function mostPerSession(delivery: DeliveryValue | undefined): number {
 }
 
 /**
- * THE CUSTOMERS THE PLAN COUNTS IN ONE SESSION (owner, 2026-12-27 16:55 UTC+2, "why 3 workshops per month?"; his go 20:13 UTC+2 on the doc "Capacity & Delivery:
- * what the hours should say"; Questions 19 s4.33): the Min (DV15), so the places sold make the sessions they really need (places ÷ least per session); with no
- * Min, the Max. The sessions a card puts in the week are the hours planned, compared with these.
+ * THE CUSTOMERS THE PLAN COUNTS IN ONE SESSION (owner, 2026-12-18 16:13 UTC+2: "The delivery card would choose the average"; Questions 19 s4.33): where a
+ * running Deliver card puts the sessions in the Taskbook, the places sold shared over the sessions it dates (`dated`, from `peopleASession`), never more than
+ * the Max; with no dates, the average of the Min (DV15) and the Max (DV6), rounded; with no Min, the Max.
  */
-export function customersPerSession(delivery: DeliveryValue | undefined): number {
+export function customersPerSession(delivery: DeliveryValue | undefined, dated: number | null = null): number {
     const most = mostPerSession(delivery);
+    if (delivery && delivery.mode !== "monthly" && most > 1 && dated !== null && dated > 0) {
+        return Math.min(most, Math.max(1, dated));
+    }
+    const usual = sessionMiddle(delivery);
+    return delivery && delivery.mode !== "monthly" && usual !== null && usual >= 1 ? (most > 1 ? Math.min(usual, most) : usual) : most;
+}
+
+/** The average of the Min (DV15) and the Max (DV6), rounded: the people the plan counts in a session with no dates; null where either is not said. */
+function sessionMiddle(delivery: DeliveryValue | undefined): number | null {
     const least = readNumber(delivery?.sessionLeast ?? "");
-    return delivery && delivery.mode !== "monthly" && least !== null && least >= 1 ? (most > 1 ? Math.min(least, most) : least) : most;
+    const most = readNumber(delivery?.perSession ?? "");
+    return least !== null && most !== null && least >= 1 && most >= least ? Math.round((least + most) / 2) : null;
 }
 
 /**
@@ -916,12 +926,11 @@ export function setupPerUnit(delivery: DeliveryValue | undefined): number {
  * customers it serves (DV6); a batch's set-up is spread over its units (DV9,
  * DV10), each person carrying it in proportion to their own hours.
  */
-export function deliveryAllocation(delivery: DeliveryValue | undefined): Record<string, number> {
+export function deliveryAllocation(delivery: DeliveryValue | undefined, per: number = customersPerSession(delivery)): Record<string, number> {
     const result: Record<string, number> = {};
     if (!delivery) {
         return result;
     }
-    const per = customersPerSession(delivery);
     // (A course: one sale is all its sessions, each session's hours shared by its customers.)
     const course = readNumber(delivery.courseSessions ?? "");
     const sessions = course !== null && course >= 1 ? course : 1;
@@ -1235,12 +1244,15 @@ export function offeringMonthlyRevenue(
 export function offeringShareWeights(
     delivery: Readonly<Record<string, DeliveryValue | undefined>>,
     demand: Readonly<Record<string, DemandValue | undefined>>,
-    streams: readonly { offeringId: string; price: string; itemsPerOrder: string }[]
+    streams: readonly { offeringId: string; price: string; itemsPerOrder: string }[],
+    /** The people a session at the places sold (`peopleASession`): a session's hours shared over the sessions the Taskbook dates. Left out, the average. */
+    peopleOf?: (offeringId: string, places: number) => number
 ): { hours: Record<string, number>; revenue: Record<string, number> } {
     const hours: Record<string, number> = {};
     for (const [offeringId, entry] of Object.entries(delivery)) {
-        const effort = deliveryEffort(entry);
         const expected = demandResult(demand[offeringId], demand).expected;
+        const total = Object.values(deliveryAllocation(entry, peopleOf && expected !== null ? peopleOf(offeringId, expected) : customersPerSession(entry))).reduce((sum, value) => sum + value, 0);
+        const effort = total > 0 ? total : null;
         if (effort !== null && expected !== null && expected > 0) {
             hours[offeringId] = effort * expected;
         }

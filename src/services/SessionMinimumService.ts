@@ -1,6 +1,7 @@
 import { readFoundation } from "../framework/engine/businessDocuments/reading.ts";
 import { offeringEconomicsOf } from "../framework/engine/financial/offeringEconomics.ts";
 import { sessionMinimums } from "../framework/engine/financial/sessionMinimum.ts";
+import { peopleASession } from "../framework/engine/capability/activityHours.ts";
 import type { InterviewSession } from "../framework/interview/InterviewSession.ts";
 import { OrganizationService } from "./OrganizationService";
 import { StorageService } from "./StorageService";
@@ -28,7 +29,11 @@ export function organisationSessionMinimums(organizationId: string | null, busin
             organisationName: OrganizationService.getSummary(organizationId)?.name ?? "",
             globalSettings
         });
-        const value = sessionMinimums(offeringEconomicsOf(f.outlook, f.lines, f.capability).rows, f.capability.delivery);
+        // (The people a session as Cost of each Offering counts them: the places sold over the sessions the Taskbook dates, else the average.)
+        const sales: Record<string, number> = {};
+        f.outlook.streams.forEach(entry => { sales[entry.stream.offeringId] = (sales[entry.stream.offeringId] ?? 0) + entry.volume; });
+        const people = Object.fromEntries(Object.keys(sales).map(id => [id, peopleASession(f.capability, id, sales[id])]));
+        const value = sessionMinimums(offeringEconomicsOf(f.outlook, f.lines, f.capability).rows, f.capability.delivery, people);
         last = { key, value };
         return value;
     } catch {

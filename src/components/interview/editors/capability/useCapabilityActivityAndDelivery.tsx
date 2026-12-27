@@ -17,7 +17,7 @@ import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } fro
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { DELIVERY_TEAM_GROUP_ID, BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { activityHoursByOffering, activityHoursPeriod, monthByWork, plannedOfferings, plannedShares, plansDelivery, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
+import { activityHoursByOffering, activityHoursPeriod, datedSessions, monthByWork, peopleASession, plannedOfferings, plannedShares, plansDelivery, steadyActivityHours } from "../../../../framework/engine/capability/activityHours.ts";
 import { MACHINE_GROUPS, PRODUCTION_INPUT_GROUPS, PRODUCTION_UNIT_GROUPS, emptyProduction, productionLimit, productionMakesText, productionRate, rateTimeWords, unitCount, unitHasHours, countWords, productionUses } from "../../../../framework/engine/capability/production.ts";
 import { DeliveryValue, createDelivery, deliveryAllocation, WEEKS_PER_MONTH, demandResult, staffWithHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter, planStartDayOf, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
@@ -42,7 +42,7 @@ import { offeringStartsById } from "../../../../framework/engine/answers/Effecti
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
-import { HOLD_UPS, customersPerSession, needQuantity, sessionFactsLine, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
+import { HOLD_UPS, needQuantity, sessionFactsLine, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
 import { PLANNING_CEILING, offeringLimits } from "../../../../framework/engine/DemandCapacity.ts";
 import { effectiveProfileAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
@@ -1135,13 +1135,17 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     const steadyHours = steadyActivityHours(capability);
     const teamStaff = staffWithHours(capability);
     const teamIds = new Set([...founders.map(founder => founder.id), ...teamStaff.map(person => person.id)]);
-    const teamDeliveryOf = (offeringId: string) => Object.entries(deliveryAllocation(capability.delivery[offeringId]))
+    const teamDeliveryOf = (offeringId: string) => Object.entries(sessionAllocation(offeringId))
         .filter(([personId]) => personId === "" || teamIds.has(personId)).reduce((sum, [, hours]) => sum + hours, 0);
     const offeringActivity = activityHoursByOffering(capability, teamIds, offeringChoices.map(choice => choice.id),
         Object.fromEntries(offeringChoices.map(choice => [choice.id, teamDeliveryOf(choice.id) * (expectedFor(choice.id)?.volume ?? 0)])));
     const personName = (personId: string) => founderChoices.find(choice => choice.id === personId)?.label
         ?? (staffOf("offering").find(card => card.id === personId)?.name.trim() || "Staff");
 
+    /** One sale's hours by person, a session's shared by the people the plan counts in it (`peopleASession`). */
+    function sessionAllocation(offeringId: string): Record<string, number> {
+        return deliveryAllocation(capability.delivery[offeringId], peopleASession(capability, offeringId, expectedFor(offeringId)?.volume ?? 0));
+    }
     /** The most an Offering can sell a month in the time there is (timeThereIs.ts), the others at their expected sales; null where it cannot be told. */
     function mostSalesOf(offeringId: string): number | null {
         const { context, from } = timeContext(capability, asLegalEntityValue(legalEntity).organisation, asFinancialFoundationValue(financialFoundation).planStart, teamStaff.length > 0);
@@ -1170,10 +1174,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const supplier = delivery && delivery.holdUps.includes("materials") ? soleOr(capability.offering.providers, delivery.supplierId) : undefined;
         const lead = readHours(supplier?.leadWeeks) ?? 0;
         const weeks = (readHours(delivery?.duration) ?? 0) + lead;
-        const perSession = customersPerSession(delivery);
+        // (The people a session: the places sold over the sessions the Taskbook dates, else the average; Questions 19 s4.33.)
+        const dated = datedSessions(capability, offeringId);
+        const perSession = peopleASession(capability, offeringId, expected?.volume ?? 0);
 
         // Hours a month for one unit or client, as the capacity counts them (deliveryAllocation: a session's hours shared, a batch's set-up spread).
-        const allocation = deliveryAllocation(delivery ? { ...delivery, hours } : undefined);
+        const allocation = deliveryAllocation(delivery ? { ...delivery, hours } : undefined, perSession);
         const founders = perPerson.filter(row => !row.external).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
         const external = perPerson.filter(row => row.external).reduce((sum, row) => sum + (allocation[row.id] ?? 0), 0);
         const needed = expected ? (founders + external) * expected.volume : 0;
@@ -1265,8 +1271,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 {[
                                     needed > 0 ? "The sales need " + hoursText(Math.round(needed * 100) / 100) + " a month" : "No working hours given",
                                     ...(planned > 0 ? ["Its cards plan " + hoursText(Math.round(planned * 100) / 100) + " a month"] : []),
-                                    // (The sessions the places sold fill, at the least a session runs with.)
-                                    ...(!recurring && perSession > 1 ? ["About " + formatHours(Math.ceil(expected.volume / perSession)) + " sessions a month, " + formatHours(perSession) + " in each"] : []),
+                                    // (The sessions the Taskbook dates, the places sold shared over them; with no dates, the sessions the places fill at the average.)
+                                    ...(!recurring && perSession > 1 ? ["About " + formatHours(dated > 0 ? Math.round(dated) : Math.ceil(expected.volume / perSession)) + " sessions a month, " + (Number.isInteger(perSession) ? "" : "about ") + formatHours(Math.round(perSession)) + " in each"] : []),
                                     ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
                                     ...(most !== null ? ["The time there is allows " + formatHours(most) + (recurring ? " clients" : " a month")] : [])
                                 ].map(line => <li key={line}>{line}</li>)}
@@ -1405,7 +1411,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         const recurring = recorded ? recorded === "monthly" : delivery.mode === "monthly";
         const sessions = !recurring && !!starts.sessions;
         const batches = !recurring && !!starts.batches;
-        const perSession = sessions ? customersPerSession(delivery) : 1;
+        const perSession = sessions ? peopleASession(capability, offering.id, expectedFor(offering.id)?.volume ?? 0) : 1;
         const setup = batches ? setupPerUnit(delivery) : 0;
 
         const weekly = recurring && delivery.period === "week";
@@ -1506,7 +1512,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         {(weekly || perSession > 1 || setup > 0) && (
                             <ul className="delivery-capacity-breakdown">
                                 {weekly && <li>{"About " + hoursText(total * WEEKS_PER_MONTH) + " a month"}</li>}
-                                {perSession > 1 && <li>{"About " + hoursText(Math.round(total / perSession * 100) / 100) + " a participant, at " + formatHours(perSession) + " a session"}</li>}
+                                {perSession > 1 && <li>{"About " + hoursText(Math.round(total / perSession * 100) / 100) + " a participant, at " + (Number.isInteger(perSession) ? "" : "about ") + formatHours(Math.round(perSession)) + " a session"}</li>}
                                 {setup > 0 && <li>{"Set-up adds " + hoursText(Math.round(setup * 100) / 100) + " a unit"}</li>}
                             </ul>
                         )}
@@ -1685,7 +1691,7 @@ batches && (
         const planned = plannedOfferings(capability);
         const items = offeringChoices.flatMap(choice => {
             const delivery = capability.delivery[choice.id];
-            const perUnit = deliveryAllocation(delivery)[founderId];
+            const perUnit = sessionAllocation(choice.id)[founderId];
             const expected = expectedFor(choice.id);
             if (!perUnit || !expected || planned.get(choice.id)?.has(founderId)) {
                 return [];
@@ -1757,7 +1763,7 @@ batches && (
     function totalHoursSum(): ReactNode {
         const needed = Object.fromEntries(offeringChoices.map(choice => {
             const expected = expectedFor(choice.id);
-            return [choice.id, Object.fromEntries(Object.entries(deliveryAllocation(capability.delivery[choice.id])).map(([personId, perUnit]) => [personId, perUnit * (expected?.volume ?? 0)]))];
+            return [choice.id, Object.fromEntries(Object.entries(sessionAllocation(choice.id)).map(([personId, perUnit]) => [personId, perUnit * (expected?.volume ?? 0)]))];
         }));
         const month = monthByWork(capability, teamIds, needed);
         const offerings = offeringChoices.map(choice => {
@@ -1865,7 +1871,7 @@ batches && (
                         const busy = steadyHours[card.id] ?? 0;
                         const uses = offeringChoices.map(choice => {
                             const expected = expectedFor(choice.id);
-                            return { label: choice.label, hours: expected ? (deliveryAllocation(capability.delivery[choice.id])[card.id] ?? 0) * expected.volume : 0 };
+                            return { label: choice.label, hours: expected ? (sessionAllocation(choice.id)[card.id] ?? 0) * expected.volume : 0 };
                         }).filter(use => use.hours > 0);
                         const needed = uses.reduce((sum, use) => sum + use.hours, 0);
                         if (given <= 0 || needed <= 0) {
@@ -1903,7 +1909,7 @@ batches && (
                         say so, so "Left" is not read as free time. */}
                     {(() => {
                         const missing = offeringChoices.filter(choice =>
-                            founders.some(founder => (deliveryAllocation(capability.delivery[choice.id])[founder.id] ?? 0) > 0) &&
+                            founders.some(founder => (sessionAllocation(choice.id)[founder.id] ?? 0) > 0) &&
                             expectedFor(choice.id) === null
                         );
                         return missing.length > 0 && (

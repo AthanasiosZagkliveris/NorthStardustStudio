@@ -1,4 +1,4 @@
-import { addDays, dayHours, leaveDays, workingDay, type PlacingContext } from "./activityPlacement.ts";
+import { addDays, dayHours, leaveDays, weekdayOf, workingDay, type PlacingContext, type SessionPlacementValue } from "./activityPlacement.ts";
 import { breakOn, breakTaken, minutesOf, type TaskbookBreaksValue } from "./taskbookBreaks.ts";
 import { plannedOfferings, plansDelivery, steadyActivityHours } from "./activityHours.ts";
 import { deliveryAllocation, type DeliveryValue } from "../DemandCapacity.ts";
@@ -14,7 +14,8 @@ import { holidayPlaceOfOrganisation, publicHolidaysBetween } from "../legal/Publ
     Dates Away left out. Information only: a founder still has no limit (s4.19), and the expected sales are never cut to it.
 */
 
-type Person = { id: string; datesAway?: DateAwayValue[] };
+/** A person, and the days of the week their time is counted on where only some are (`days`, as the Taskbook lays their making). */
+type Person = { id: string; datesAway?: DateAwayValue[]; days?: ReadonlySet<string> };
 
 /** The hours a month, on average over the year from `from`, the given people can work in the Opening Hours. */
 export function timeThereIs(
@@ -27,7 +28,7 @@ export function timeThereIs(
     for (const person of people) {
         const away = leaveDays(person.datesAway);
         for (let day = 0, date = from; day < 365; day++, date = addDays(date, 1)) {
-            if (away.has(date) || !workingDay(date, context)) {
+            if (away.has(date) || !workingDay(date, context) || (person.days && !person.days.has(weekdayOf(date)))) {
                 continue;
             }
             const open = dayHours(date, context.openingHours, context.holidayNames?.get(date));
@@ -50,6 +51,7 @@ export function mostSales(
         openingHours?: OpeningHoursValue;
         delivery: Record<string, DeliveryValue>;
         founders: readonly Person[];
+        sessions?: Record<string, SessionPlacementValue>;
     },
     offeringId: string,
     expected: Readonly<Record<string, number>>,
@@ -71,9 +73,28 @@ export function mostSales(
     }
     const ids = new Set(people.map(person => person.id));
     const planned = plannedOfferings(capability);
-    const steady = steadyActivityHours(capability);
     const theirs = (hours: Record<string, number>) => Object.entries(hours).filter(([id]) => ids.has(id)).reduce((sum, [, value]) => sum + value, 0);
-    // (Their month: every card of theirs, and the delivery the other Offerings' expected sales need where no card plans it.)
+    // (THE DAYS THE SESSIONS TAKE (owner, 2026-12-27 17:15 UTC+2: "5 days x 8 hrs - admin"): a day of the week another Offering's sessions are dated on in
+    // the Taskbook, where this Offering's cards lay none of a person's work, is the sessions' day: it leaves their time, and the sessions' card leaves their
+    // other work, so the time counted is the days the work is laid on.)
+    const making = capability.offering.activities.filter(activity => plansDelivery(activity) && (activity.offeringIds ?? []).includes(offeringId));
+    const sessionDays = new Map(capability.offering.activities.flatMap(activity => {
+        const other = /^deliver:(.+)$/.exec(activity.offeringActivity ?? "")?.[1];
+        const day = other && other !== offeringId && activity.timing === "routine" && !activity.completed ? capability.sessions?.[other]?.day : "";
+        return day ? [[activity.id, day] as const] : [];
+    }));
+    const daysOf = (personId: string): Set<string> | undefined => {
+        const laid = new Set<string>(making.flatMap(activity => (activity.placements?.[personId]?.slots ?? []).flatMap(slot => slot.day ? [slot.day] : [])));
+        const away = new Set<string>([...sessionDays.values()].filter(day => laid.size > 0 && !laid.has(day)));
+        return away.size > 0 ? new Set(["mon", "tue", "wed", "thu", "fri", "sat", "sun"].filter(day => !away.has(day))) : undefined;
+    };
+    const counted = people.map(person => ({ ...person, days: daysOf(person.id) }));
+    const outside = (activity: BusinessActivityValue) => {
+        const day = sessionDays.get(activity.id);
+        return !!day && counted.every(person => person.days && !person.days.has(day));
+    };
+    const steady = steadyActivityHours({ ...capability, offering: { activities: capability.offering.activities.filter(activity => !outside(activity)) } });
+    // (Their month: every card of theirs on the days counted, and the delivery the other Offerings' expected sales need where no card plans it.)
     const cards = theirs(steady);
     const unplanned = Object.entries(expected).filter(([id]) => id !== offeringId).reduce((sum, [id, volume]) => {
         const shares = deliveryAllocation(capability.delivery[id]);
@@ -81,7 +102,7 @@ export function mostSales(
     }, 0);
     // (This Offering's own card hours are the time it is given, so they go back to it.)
     const own = theirs(steadyActivityHours({ activities: [], offering: { activities: capability.offering.activities.filter(activity => plansDelivery(activity) && (activity.offeringIds ?? []).includes(offeringId)) }, openingHours: capability.openingHours }));
-    const left = timeOf(people) - (cards - own) - unplanned;
+    const left = timeOf(counted) - (cards - own) - unplanned;
     return Math.max(0, Math.floor(left / perSale + 1e-9));
 }
 

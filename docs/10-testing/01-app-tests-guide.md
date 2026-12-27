@@ -1993,7 +1993,7 @@ What the business needs to deliver: activities and their hours, people, founders
   - carries no static explanation: the paragraphs sit behind the "i" of the hours label
 - **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (5)
   - asks DV6 for sessions (the hours then a session's), DV9 and DV10 for a product, and DV12 in place of Constraints, each tick opening its own question
-  - shows the session's facts from the Offering card, plans on the least it runs with and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2; Questions 19 s4.33)
+  - shows the session's facts from the Offering card, plans on the average of the least and the most where no sessions are dated, and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2; Questions 19 s4.33)
   - moves a saved Constraints text once into Other, one row a sentence
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
@@ -2320,11 +2320,12 @@ What the business needs to deliver: activities and their hours, people, founders
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
 
-#### timeThereIs.test.ts (3)
+#### timeThereIs.test.ts (4)
 
-- **Capacity & Delivery from the cards** (3)
+- **Capacity & Delivery from the cards** (4)
   - shares the Delivery card's one total by the Team hours of the card that plans it
-  - counts a session at the least it runs with
+  - counts the people a session over the sessions the Taskbook dates, else at the average of the least and the most
+  - leaves out the day another Offering's sessions take, where the making is laid on other days
   - gives the time there is from the Opening Hours less the closed days and Dates Away, and the most an Offering can sell in it
 
 #### workshopChoice.test.ts (3)
@@ -2993,7 +2994,7 @@ The money: costs, prices, funding, the cash flow and position, the forecast and 
 #### OpeningStockCost.test.ts (4)
 
 - **the opening stock at cost (the opening stock plan, C3)** (4)
-  - Lumen: 17 throws woven in the Taskbook's hours before the opening, the yarn for them with its spares, and the first workshop kits, £2,472.88 of materials and £954.22 of March's studio costs at normal capacity, all reach the cost of sales as they sell
+  - Lumen: 17 throws woven in the Taskbook's hours before the opening, the yarn for them with its spares, and the first workshop kits, £2,472.88 of materials and £951.66 of March's studio costs at normal capacity, all reach the cost of sales as they sell
   - Lumen's studio deposit is an asset returned later, apart from the launch budget
   - neither example has a date that cannot work (C7)
   - Quillfield sells no physical product: no stock, nothing moved
@@ -3251,7 +3252,7 @@ The documents built from the answers, the Review, and the export: every printed 
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - the cash to raise before the opening and the Establishment need say why they differ (Lumen: all bought before the opening, £13,282 both; with its stools bought on the opening day, £13,150 before and £13,270 with them)
-  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws, all ready on 1 April, £3,427; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
+  - the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws, all ready on 1 April, £3,425; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)
   - the Appendix shows the logo, the icon and each brand image once
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics

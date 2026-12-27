@@ -27,6 +27,7 @@ import { salesToSurvive, survivalSaving } from "../../../framework/engine/financ
 import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, revenueUnitsFor, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createPriceOption, createRevenueStream, MAX_PRICE_OPTIONS, optionsAverage, type PriceOption, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, fairPayTopUp, foundersMonthsOf, openingStockInputOf, planMonthLabel, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult, staffWithHours } from "../../../framework/engine/DemandCapacity.ts";
+import { peopleASession } from "../../../framework/engine/capability/activityHours.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { type FinancialSection, FigureTiles, ShareTable } from "./FinancialParts.tsx";
 import { summaryText } from "../cards/cardSummary.ts";
@@ -145,7 +146,7 @@ export default function FinancialSustainabilityEditor({
     const start = financial.planStart;
 
     // (A shared cost split by hours or by revenue: what each Offering uses a month.)
-    const lines = consolidateCosts(financial, costSourcesFor(legalEntity, countedCapability(capability), currency, offeringShareWeights(capability.delivery, asBusinessEngagementValue(engagement).demand, page.streams)));
+    const lines = consolidateCosts(financial, costSourcesFor(legalEntity, countedCapability(capability), currency, offeringShareWeights(capability.delivery, asBusinessEngagementValue(engagement).demand, page.streams, (id, places) => peopleASession(capability, id, places))));
 
     // Whole units everywhere on this read-only page: an amount
     // someone can edit shows the string they typed, never this
@@ -409,7 +410,9 @@ export default function FinancialSustainabilityEditor({
         const charges = chargesAllowed(offeringSays.charged);
         const unitsFor = offeringSays.units ?? revenueUnitsFor(stream.frequency);
         const fromDemand = demandResult(demand[stream.offeringId], demand);
-        const allocation = deliveryAllocation(capability.delivery[stream.offeringId]);
+        // (A session's hours shared by the people the plan counts in it: the places sold over the sessions the Taskbook dates, else the average.)
+        const places = result.streams.filter(item => item.stream.offeringId === stream.offeringId).reduce((sum, item) => sum + item.volume, 0);
+        const allocation = deliveryAllocation(capability.delivery[stream.offeringId], peopleASession(capability, stream.offeringId, places));
         const founderIds = new Set(capability.founders.map(founder => founder.id));
         const founderEffort = Object.entries(allocation)
             .filter(([personId]) => personId === "" || founderIds.has(personId))

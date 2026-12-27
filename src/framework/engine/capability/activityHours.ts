@@ -5,7 +5,7 @@
  */
 import { ACTIVITY_FREQUENCIES, type BusinessActivityValue, type BusinessCapabilityValue } from "./types.ts";
 import { openDaysAWeek, type OpeningHoursValue } from "./openingHours.ts";
-import { type DeliveryValue, offeringLimits } from "../DemandCapacity.ts";
+import { customersPerSession, type DeliveryValue, offeringLimits } from "../DemandCapacity.ts";
 import { offeringFractions } from "./offeringShares.ts";
 import { productionLimit } from "./production.ts";
 
@@ -133,6 +133,25 @@ export function plannedOfferings(capability: { offering: { activities: readonly 
         }
     }
     return result;
+}
+
+/**
+ * THE SESSIONS THE TASKBOOK DATES (owner, 2026-12-18 16:13 UTC+2, the average where nothing else says; Questions 19 s4.33): the sessions a month that an
+ * Offering's running Deliver card puts in the week (Weekly 4.33), 0 where no such card runs.
+ */
+export function datedSessions(capability: { offering: { activities: readonly BusinessActivityValue[] }; openingHours?: OpeningHoursValue }, offeringId: string): number {
+    const card = capability.offering.activities.find(activity => activity.offeringActivity === "deliver:" + offeringId && activity.timing === "routine" && activitySteady(activity));
+    return card ? routineMonthFactor(card, capability.openingHours) : 0;
+}
+
+/** The people the plan counts in one session of an Offering at `places` sold a month: shared over the sessions the Taskbook dates, else the average (`customersPerSession`). */
+export function peopleASession(
+    capability: { delivery: Record<string, DeliveryValue | undefined>; offering: { activities: readonly BusinessActivityValue[] }; openingHours?: OpeningHoursValue },
+    offeringId: string,
+    places: number
+): number {
+    const sessions = datedSessions(capability, offeringId);
+    return customersPerSession(capability.delivery[offeringId], sessions > 0 && places > 0 ? places / sessions : null);
 }
 
 /**
