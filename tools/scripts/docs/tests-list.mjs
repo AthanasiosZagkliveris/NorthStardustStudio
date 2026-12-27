@@ -20,15 +20,79 @@ const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const GUIDE = join(ROOT, "docs/10-testing/01-app-tests-guide.md");
 const START = "## Every test, in detail";
 
-/** The six groups, by the folder a test file stands in: the first whose test answers. Their headings are the guide's anchors. */
+/** The groups, by what a test protects: the app's own parts first (each System's pages, the law, the documents, the tools round the Systems), then what holds
+ *  every part (saving, the shared screen parts, the design system and the docs). A file joins the FIRST group one of whose patterns its path matches, so a
+ *  test of a Business page's law stands with the law. Their headings are the guide's anchors (owner, 2026-12-27 14:15 UTC+2: "can you group the tests
+ *  according to their purpose?"). */
+const match = (...patterns) => path => patterns.some(pattern => pattern.test(path));
 export const GROUPS = [
-    { name: "Screens", test: path => path.startsWith("src/components/"), about: "Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would." },
-    { name: "Business rules", test: path => path.startsWith("src/framework/engine/"), about: "Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents." },
-    { name: "Saved data and examples", test: path => /^src\/(services|data|hooks)\//.test(path), about: "Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks." },
-    { name: "Whole pages", test: path => path.startsWith("src/pages/"), about: "Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up." },
-    { name: "Design system and docs", test: path => /^src\/(library|styles|docs|test)\//.test(path), about: "The look stays on the tokens, the design library agrees with the app, the documents name only what exists, and the house rules." },
-    { name: "Content files", test: path => path.startsWith("src/framework/"), about: "The Systems' Markdown: every link reaches a real page and column, every shared field is registered, and each System's three files agree." }
+    {
+        name: "Law by country",
+        about: "What each country's law sets, for GB, IE, US, CA, AU and NZ: registrations and taxes, legal figures in force and their sources, staff pay, leave, overtime and holidays, contracts, product safety and room capacity.",
+        test: match(/^src\/framework\/engine\/legal\//, /\/editors\/legal\/(LegalExpenseCard|registrationsAndTaxes)\./, /\/CountryScenarios\./, /\/engine\/(overtime|staffPerHour|KeyDates|Sources)\./,
+            /\/financial\/(employerCosts|parentalLeave|fairPay|staffCheck)\./)
+    },
+    {
+        name: "Identity & Brand",
+        about: "The Identity and Brand Systems: the Legal Entity and its founders, the Opening Date, positioning, purpose, Mission and Ambassador, the brand style, palette and inventory.",
+        test: match(/\/editors\/(Brand|AssetPreview|LegalEntity|FoundersProfile|OpeningDate)/, /\/editors\/(legal|purpose)\//, /\/editors\/foundation\/identityLink\./,
+            /\/engine\/(BrandInventory|Palette|PurposeRelevance|DifferentiationFromOpenings|FoundersProfile|BusinessStage)\./, /\/choices\/(Mission|Ambassador)/)
+    },
+    {
+        name: "Business: Foundation & Engagement",
+        about: "Who the business sells to and how: Segments, Profiles, Offerings, Competitors and marketplaces, the questions each is asked, the channels, the customer journey and its suggestions.",
+        test: match(/\/editors\/(BusinessFoundation|BusinessEngagement|OfferingInfo)/, /\/editors\/(engagement|foundation)\//, /\/engine\/choices\/(?!Strategy)/, /\/engine\/(businessFoundation|channels)\//,
+            /\/engine\/(channelNamesMatch|OfferingChannels|JourneySuggestions|RelationshipFit|reviewSites|FoundationShaping|FunctionalNeeds|ActionOrder|longLists|offeringRemoval)\./, /^src\/pages\/segmentPage\./)
+    },
+    {
+        name: "Business: Infrastructure & Capability",
+        about: "What the business needs to deliver: activities and their hours, people, founders and staff, time off, resources, suppliers and their costs, demand against capacity, and the other Capabilities' pages.",
+        test: match(/\/editors\/capability\//, /\/editors\/ProcessLibrary/, /\/engine\/capability\/(?!taskbookPlan|tasks|timelineWindow)/,
+            /\/engine\/(CapabilityDescriptions|DemandCapacity|DemandRecheck|demandReaders|ResourceStatuses|Responsibility|PartnerGroupHelp|CardExtras|CostNature)\./)
+    },
+    {
+        name: "Business: Financials",
+        about: "The money: costs, prices, funding, the cash flow and position, the forecast and the founders' period, the owner's minimum pay and the survival budget.",
+        test: match(/\/editors\/(Financial|FundsBlock)/, /\/engine\/financial\//, /\/engine\/(BusinessForecast|FounderPeriod|OwnerMinimumPay|offeringEconomics|PaymentScheduling)\./)
+    },
+    {
+        name: "Strategy",
+        about: "The Strategy System: its choices, dates, roadmap and its zoom.",
+        test: match(/\/editors\/(Strategy|roadmap)/, /\/choices\/Strategy/)
+    },
+    {
+        name: "Business documents",
+        about: "The documents built from the answers, the Review, and the export: every printed figure and word matches the app.",
+        test: match(/\/engine\/(BusinessDocuments|BusinessDocumentImages|ReviewItems)\./, /\/engine\/(businessDocuments|export)\//, /\/workbook\/FinancialDocuments\./, /\/editors\/answer\//,
+            /^src\/pages\/(ExportFlow|Review)\./)
+    },
+    {
+        name: "Workbook, Calendar & tools",
+        about: "Everything round the Systems: the Workbook and its Taskbook, the Calendar, Notes, Search, Settings, the Menu, the header, the Organisations page, the System pages, the tour and the Beta questions.",
+        test: match(/^src\/components\/(workbook|calendar|menu|notepad|shell|systems)\//, /\/capability\/(taskbookPlan|tasks|timelineWindow)\./, /\/engine\/(Search|GlobalSettings)\./,
+            /^src\/pages\/(Workbook|GlobalSettings|Landing|SystemSelection|Conversation)\./, /^src\/data\/(glossaryPlaces|betaQuestionnaire|edition|deviceWords)\./,
+            /^src\/services\/(Glossary|BetaQuestionnaire|Terms|Welcome|Turnstile|AppInstall)Service\./)
+    },
+    {
+        name: "Saving & examples",
+        about: "Saving and loading an Organisation, bringing old answers up to date, undoing a removal, and the two example businesses, page by page.",
+        test: match(/^src\/services\//, /^src\/data\/examples\//, /^src\/pages\/examplePages\./, /\/engine\/(CapabilityMigration|RetiredCodes|ValueIds|RemovalPatch|autoFilled|answerReaders|BusinessUnlock)\./,
+            /\/engine\/answers\//)
+    },
+    {
+        name: "Shared screen parts",
+        about: "The parts every page is built from: tiles, dialogs, floating cards and links, cards, fields, rails, the shared controls, card dates and statuses, and the shared hooks.",
+        test: match(/^src\/components\//, /^src\/hooks\//, /\/engine\/(cards|status|fields)\//, /\/engine\/(CardDates|ampersandLabels)\./, /^src\/data\/(resource|system)Icons\./)
+    },
+    {
+        name: "Design system & docs",
+        about: "The look stays on the tokens, the design library agrees with the app, the documents name only what exists, the Systems' Markdown files agree, and the house rules.",
+        test: match(/^src\/(library|styles|docs|test)\//, /^src\/framework\/parser\//)
+    }
 ];
+
+/** A heading's anchor, as GitHub makes it: lower case, punctuation dropped, each space a hyphen. */
+const anchorOf = heading => heading.toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/ /g, "-");
 
 /** Every test vitest collects: [{ file, titles }], `titles` its describe blocks then its own name. */
 function collect(from) {
@@ -76,7 +140,7 @@ export function write(tests) {
     const out = [START, ""];
     out.push("Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.", "");
     // (No totals for the whole list, a group or a folder: every new test would change them, so two pull requests that add tests to different files would conflict. Each file and describe block keeps its own count; standard, section 2, item 2.)
-    out.push("The groups: " + GROUPS.map(group => "[" + group.name + "](#" + group.name.toLowerCase().replace(/ /g, "-") + "-every-test)").join(", ") + ".", "");
+    out.push("The groups: " + GROUPS.map(group => "[" + group.name + "](#" + anchorOf(group.name + ": every test") + ")").join(", ") + ".", "");
     for (const group of GROUPS) {
         const own = files.filter(file => groupOf(file) === group);
         out.push("## " + group.name + ": every test", "", group.about, "");

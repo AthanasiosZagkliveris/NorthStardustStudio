@@ -204,7 +204,7 @@ What the app's tests check, file by file, and how they run.
 
 | Document | Kind | What it holds |
 |---|---|---|
-| [10-testing/01-app-tests-guide.md](10-testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). |
+| [10-testing/01-app-tests-guide.md](10-testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, grouped by purpose (the law, each System's pages, the documents, the tools round the Systems, saving and examples, shared screen parts, design system and docs). |
 | [10-testing/02-layout-rule-coverage.md](10-testing/02-layout-rule-coverage.md) | generated | Which written layout rule (Design 2's tables) has a check: the rule table's check ids, or the probe, the Screens comparison or a test; and the rows with none yet. |
 
 ## 12. Rules for the assistant (`11-ai/`)

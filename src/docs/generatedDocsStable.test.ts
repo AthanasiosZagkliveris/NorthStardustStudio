@@ -35,7 +35,7 @@ describe("the generated documents hold nothing that changes by itself", () => {
 
     it("a new test changes only its own file's part of the tests list", () => {
         const test = (file: string, title: string) => ({ file, titles: ["block", title] });
-        const before = [test("src/components/a.test.tsx", "one"), test("src/components/b.test.tsx", "two"), test("src/framework/engine/c.test.ts", "three")];
+        const before = [test("src/components/a.test.tsx", "one"), test("src/components/b.test.tsx", "two"), test("src/framework/engine/financial/c.test.ts", "three")];
         const after = [...before, test("src/components/b.test.tsx", "four")];
         const parts = (text: string) => text.split(/\n(?=#### )/);
         const [old, now] = [parts(write(before)), parts(write(after))];
