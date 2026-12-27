@@ -1403,7 +1403,7 @@ export const SOURCES = {
         title: "Employers' Liability (Compulsory Insurance) Act 1969: a brief guide for employers",
         details: "HSE40(rev4)",
         publisher: "Health and Safety Executive",
-        url: "https://www.hse.gov.uk/pubns/hse40.htm",
+        url: "https://www.hse.gov.uk/pubns/hse40.pdf",
         checked: "2026-12-15"
     },
 
@@ -1769,6 +1769,134 @@ export const SOURCES = {
         publisher: "Employment New Zealand",
         url: "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
         checked: "2026-12-16"
+    },
+
+    dataProtectionFee: {
+        authors: ["Department for Science, Innovation and Technology"],
+        year: "2025",
+        title: "Data protection fee regime: government response",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response",
+        checked: "2026-12-27"
+    },
+
+    smallBusinessRateRelief: {
+        authors: ["GOV.UK"],
+        year: "n.d.",
+        title: "Small business rate relief",
+        in: "Apply for business rate relief",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/apply-for-business-rate-relief/small-business-rate-relief",
+        checked: "2026-12-27"
+    },
+
+    hallmarkingSummary: {
+        authors: ["British Hallmarking Council"],
+        year: "2022",
+        title: "Hallmarking: practical guidance - summary",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary",
+        checked: "2026-12-27"
+    },
+
+    ieHallmarkingAct: {
+        authors: ["Ireland"],
+        year: "1981",
+        title: "Hallmarking Act 1981",
+        publisher: "Irish Statute Book",
+        url: "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print",
+        checked: "2026-12-27"
+    },
+
+    ukCancellationPeriod: {
+        authors: ["United Kingdom"],
+        year: "2013",
+        title: "The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regulation 30: normal cancellation period",
+        publisher: "legislation.gov.uk",
+        url: "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30",
+        checked: "2026-12-27"
+    },
+
+    euCancellationPeriod: {
+        authors: ["European Parliament and Council of the European Union"],
+        year: "2011",
+        title: "Directive 2011/83/EU on consumer rights, Article 9: right of withdrawal",
+        publisher: "EUR-Lex",
+        url: "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+        checked: "2026-12-27"
+    },
+
+    ontarioPublicHolidays: {
+        authors: ["Government of Ontario"],
+        year: "2024",
+        title: "Public holidays",
+        in: "Your guide to the Employment Standards Act",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
+        checked: "2026-12-27"
+    },
+
+    nzPublicHolidayPay: {
+        authors: ["Employment New Zealand"],
+        year: "n.d.",
+        title: "Public holidays rights for employees",
+        publisher: "Employment New Zealand",
+        url: "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-rights-for-employees",
+        checked: "2026-12-27"
+    },
+
+    confirmationStatement: {
+        authors: ["Companies House"],
+        year: "2022",
+        title: "Confirmation statement guidance",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/confirmation-statement-guidance",
+        checked: "2026-12-27"
+    },
+
+    companyTaxReturns: {
+        authors: ["HM Revenue & Customs"],
+        year: "n.d.",
+        title: "Company Tax Returns",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/company-tax-returns",
+        checked: "2026-12-27"
+    },
+
+    pscGuidance: {
+        authors: ["Companies House"],
+        year: "2022",
+        title: "People with significant control (PSCs)",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/people-with-significant-control-pscs",
+        checked: "2026-12-27"
+    },
+
+    registerEmployer: {
+        authors: ["HM Revenue & Customs"],
+        year: "n.d.",
+        title: "Register as an employer",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/register-employer",
+        checked: "2026-12-27"
+    },
+
+    rboFaqs: {
+        authors: ["Register of Beneficial Ownership"],
+        year: "n.d.",
+        title: "Register of Beneficial Ownership",
+        publisher: "Register of Beneficial Ownership",
+        url: "https://rbo.gov.ie/",
+        checked: "2026-12-26"
+    },
+
+    gbToysImporterDetails: {
+        authors: ["Office for Product Safety and Standards"],
+        year: "2025",
+        title: "Toys (Safety) Regulations 2011: Great Britain",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain",
+        checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;
 

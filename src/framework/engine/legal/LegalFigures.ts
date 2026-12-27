@@ -1,4 +1,5 @@
 import { SOURCES, type Source } from "../Sources.ts";
+import { FIGURES_CHECKED } from "./figuresChecked.ts";
 
 /*
     THE FIGURES THE LAW SETS (Research 25, section 5; owner, 2026-12-14 08:03 UTC+2: "a kind of mechanism/tool. Identifying existing information in the app,
@@ -112,7 +113,16 @@ function edition(country: string, value: DatedValue<string>, note: string, sourc
     return { id: "activity-codes", country, label: "Activity codes", unit: "edition", values: [value], note, source, checked, review: { months: 6 } };
 }
 
-export const LEGAL_FIGURES: readonly LegalFigure[] = [
+/**
+ * A figure the law sets that the app reads in one sentence or date, found in force on the day it was read (2026-12-27). Its start is not known, so it is held
+ * from 2000 (`startKnown: false`): a plan's earlier months read it too, and the "i" says "In force on" the day it was read.
+ */
+function figure<T>(id: string, country: string, label: string, unit: string, value: T, source: Source, review: Review, note?: string): LegalFigure<T> {
+    return { id, country, label, unit, values: [{ from: "2000-01-01", startKnown: false, value }], note, source, checked: "2026-12-27", review };
+}
+
+/** The rows as written; `LEGAL_FIGURES` adds the day each was last read again by the refresh (figuresChecked.ts). */
+const ROWS: readonly LegalFigure[] = [
     {
         id: "minimum-wage",
         country: "GB",
@@ -349,7 +359,7 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     usState("CT", [{ from: "2026-07-01", startKnown: false, value: { "0": 16.94 } }]),
     usState("DE", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
     usState("DC", [{ from: "2026-07-01", startKnown: false, value: { "0": 18.4 } }]),
-    usState("FL", [{ from: "2026-07-01", startKnown: false, value: { "0": 14 } }]),
+    usState("FL", [{ from: "2026-07-01", startKnown: false, value: { "0": 14 } }, { from: "2026-09-30", value: { "0": 15 } }]), // (Florida: $15.00 from 30 September 2026, the US Department of Labor's table, read 2026-12-27.)
     usState("GA", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
     usState("HI", [{ from: "2026-07-01", startKnown: false, value: { "0": 16 } }]),
     usState("ID", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
@@ -402,7 +412,36 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         "the BIC list is updated each year; a later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
     edition("default", { from: "2026-10-23", startKnown: false, value: "ISIC Rev. 4" },
         "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-10-23"),
+    // THE FIGURES ONCE HELD ONLY IN A SENTENCE (Research 25 F4, F5, F16 to F21; the refresh proposal R1, owner's go 2026-12-27 07:19 UTC+2): each sentence
+    // reads its figure here, so the nightly refresh watches it like every other row. (Found in force on the day of reading: the pages give no start.)
+    figure("data-protection-fee", "GB", "Data protection fee, smallest tier", "per year", { fee: 52, directDebitOff: 5 }, SOURCES.dataProtectionFee, { months: 12 }),
+    figure("company-tax-deadlines", "GB", "Company Tax Return and Corporation Tax", "after the accounting period", { returnMonths: 12, payMonths: 9, payDays: 1 }, SOURCES.companyTaxReturns, { months: 12 }),
+    figure("confirmation-statement", "GB", "Confirmation statement", "each period", { months: 12, fileDays: 14 }, SOURCES.confirmationStatement, { months: 12 }),
+    figure("psc-change-days", "GB", "People with significant control: a change reported", "days", 14, SOURCES.pscGuidance, { months: 12 }),
+    figure("paye-earliest", "GB", "PAYE registration, earliest before the first payday", "months", 2, SOURCES.registerEmployer, { months: 12 }),
+    figure("beneficial-owner-deadlines", "IE", "Register of Beneficial Ownership", "after incorporation, after a change", { fileMonths: 5, changeDays: 14 }, SOURCES.rboFaqs, { months: 12 }),
+    figure("holiday-premium", "CA", "Pay for a public holiday worked (Ontario's, for every province)", "times the regular rate", 1.5, SOURCES.ontarioPublicHolidays, { months: 12 }),
+    figure("holiday-premium", "NZ", "Pay for a public holiday worked", "times the regular rate", 1.5, SOURCES.nzPublicHolidayPay, { months: 12 },
+        "the Employment Leave Act 2026 replaces the Holidays Act 2003 from 6 August 2028"),
+    figure("employers-liability-cover", "GB", "Employers' liability insurance, least cover", "per claim", 5_000_000, SOURCES.employersLiability, { months: 12 }),
+    figure("rate-relief", "GB", "Small business rate relief (England)", "rateable value", { none: 12_000, taper: 15_000 }, SOURCES.smallBusinessRateRelief, { yearlyOn: "04-01" },
+        "Wales, Scotland and Northern Ireland have schemes of their own"),
+    figure("hallmark-weights", "GB", "Hallmarking, least weight", "grams", { gold: 1, silver: 7.78, platinum: 0.5, palladium: 1 }, SOURCES.hallmarkingSummary, { months: 12 }),
+    figure("hallmark-weights", "IE", "Hallmarking, least weight", "grams", { gold: 0, silver: 0, platinum: 0, palladium: 0 }, SOURCES.ieHallmarkingAct, { months: 12 },
+        "every item, whatever it weighs"),
+    figure("cancel-days", "GB", "Right to cancel a sale at a distance", "days", 14, SOURCES.ukCancellationPeriod, { months: 12 }),
+    figure("cancel-days", "IE", "Right to cancel a sale at a distance", "days", 14, SOURCES.euCancellationPeriod, { months: 12 }),
+    figure("importer-details-until", "GB", "Importer details on the packaging of a toy or protective equipment from the EEA", "last day", "2027-12-31", SOURCES.gbToysImporterDetails, { months: 6 }),
 ];
+
+/**
+ * The figures register: each row with the later of its own `checked` and the day the refresh last read its page and found the value held (Research 25 s5.8,
+ * tools/scripts/figures/read.mjs), so a row read again by a machine is due for review a full rhythm later, as one a person read.
+ */
+export const LEGAL_FIGURES: readonly LegalFigure[] = ROWS.map(row => {
+    const read = FIGURES_CHECKED[row.id + "|" + row.country];
+    return read && read > row.checked ? { ...row, checked: read } : row;
+});
 
 /** A day as YYYY-MM-DD (a Date by its own calendar day, as the forecast's months are). */
 function dayOf(date: Date | string): string {

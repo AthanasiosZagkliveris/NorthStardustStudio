@@ -70,6 +70,9 @@ export function thresholdMonth(earned: readonly number[], threshold: number): nu
 export function legalSuggestions(f: Foundation, today: Date = new Date()): LegalSuggestion[] {
     const { country, subdivision, legalForm } = f.legalEntity.organisation;
     const out: LegalSuggestion[] = [];
+    /** A figure of the register in force today, and the page it rests on (LegalFigures.ts; Research 25 F4, F17 to F20). */
+    const held = <T>(id: string, where = country): T => figureOn<T>(id, where, today)!.value;
+    const page = (id: string, where = country) => legalFigure(id, where)!.source.url;
 
     // (b) THE CONSUMPTION TAX at its threshold, from the forecast's monthly turnover; once registered, nothing is said.
     const tax = CONSUMPTION_TAXES[country];
@@ -121,9 +124,10 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
 
     // HALLMARKS, THE ZERO RATE AND PRODUCT LIABILITY, from each Physical product's kind (Questions 10, section 9).
     if (safety.precious && (country === "GB" || country === "IE") && !said(f, /hallmark/i)) {
+        const grams = held<Record<"gold" | "silver" | "platinum" | "palladium", number>>("hallmark-weights");
         out.push(country === "GB"
-            ? { rule: "GB-hallmark", text: "Hallmarks: an item sold as gold over 1 g, silver over 7.78 g, platinum over 0.5 g or palladium over 1 g is hallmarked by an assay office before it is sold, and the dealer's notice is shown where it is sold.", source: "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary" }
-            : { rule: "IE-hallmark", text: "Hallmarks: every item sold as gold, silver, platinum or palladium is hallmarked by the Assay Office before it is sold, whatever it weighs.", source: "https://www.irishstatutebook.ie/eli/1981/act/18/enacted/en/print" });
+            ? { rule: "GB-hallmark", text: "Hallmarks: an item sold as gold over " + grams.gold + " g, silver over " + grams.silver + " g, platinum over " + grams.platinum + " g or palladium over " + grams.palladium + " g is hallmarked by an assay office before it is sold, and the dealer's notice is shown where it is sold.", source: page("hallmark-weights") }
+            : { rule: "IE-hallmark", text: "Hallmarks: every item sold as gold, silver, platinum or palladium is hallmarked by the Assay Office before it is sold, whatever it weighs.", source: page("hallmark-weights") });
     }
     if (country === "GB" && (safety.childrensClothing || safety.books)) {
         const what = [safety.childrensClothing ? "young children's clothing and shoes (VAT Notice 714)" : "", safety.books ? "printed books (VAT Notice 701/10)" : ""].filter(Boolean).join(" and ");
@@ -191,7 +195,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         // (Wherever customers' details may be kept -- a people Segment, an Offering sold online -- or the activity keeps people's details (the code), the fee is suggested with
         // its exemption named; the question that asked it is withdrawn: owner, 2026-11-19 21:44 UTC+2, "What is the point of the: What do you keep people's details for?".)
         if ((online || personalDataFromCode(country, code) === "other") && !said(f, /\bICO\b|data protection/i)) {
-            out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£52 at the smallest tier, £5 less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response" });
+            out.push({ rule: "GB13", text: "Data protection fee (ICO): a business that keeps its customers' details on a computer usually pays it each year (£" + held<{ fee: number }>("data-protection-fee").fee + " at the smallest tier, £" + held<{ directDebitOff: number }>("data-protection-fee").directDebitOff + " less by Direct Debit); one that keeps them only for its own staff, marketing and accounts is exempt. The ICO's self-assessment, on ico.org.uk, says which.", source: page("data-protection-fee") });
         }
         // MUSIC (GB18; owner, 2026-11-19 21:05 UTC+2: "Use it only wherever is required"): no question; the licence is suggested where it is required in practice --
         // an activity code of PPL PRS's sectors (musicFromCode), or an In Person channel of public gatherings, Event / Talk or Market / Pop-up.
@@ -209,17 +213,17 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         if (employees.length > 0 && !allFamily && !said(f, /employers.? liability/i)) {
             out.push({
                 rule: "GB11",
-                text: "Employers' liability insurance: required once you employ someone, at least £5 million of cover, its certificate on show. "
+                text: "Employers' liability insurance: required once you employ someone, at least £" + held<number>("employers-liability-cover") / 1_000_000 + " million of cover, its certificate on show. "
                     + (company ? "A limited company needs it for family members too; one that employs only its owner, holding 50% or more of its shares, is exempt." : "A business whose employees are all close relatives is exempt.")
                     + " Its premium is costed once, as an Insurance card on Infrastructure & Capability (Documents & Rights).",
-                source: "https://www.hse.gov.uk/pubns/hse40.pdf"
+                source: page("employers-liability-cover")
             });
         }
-        // (c) BUSINESS RATES on premises of the business's own; small business rate relief takes them to nothing at a rateable value up to £12,000, tapering to £15,000.
+        // (c) BUSINESS RATES on premises of the business's own; small business rate relief takes them to nothing up to a rateable value (the register, `rate-relief`).
         // (A home is no business premises: the Workspace's kind says it, with no question; Questions 10, stage 4.)
         const premises = (f.capability.resources[WORKSPACE_GROUP_ID] ?? []).some(subsection => subsection.id === PREMISES_GROUP_ID && subsection.slots.some(slot => slot.workspaceKind !== "home"));
         if (premises && !said(f, /business rates/i)) {
-            out.push({ rule: "GB17", text: "Business rates: premises of the business's own pay them to the council; small business rate relief takes them to nothing at a rateable value up to £12,000, tapering to £15,000. Your council's bill says which; they are costed with the premises, on Infrastructure & Capability.", source: "https://www.gov.uk/introduction-to-business-rates" });
+            out.push({ rule: "GB17", text: "Business rates: premises of the business's own pay them to the council; small business rate relief takes them to nothing at a rateable value up to " + money("£", held<{ none: number }>("rate-relief").none) + ", tapering to " + money("£", held<{ taper: number }>("rate-relief").taper) + ". Your council's bill says which; they are costed with the premises, on Infrastructure & Capability.", source: page("rate-relief") });
         }
     }
 
@@ -230,10 +234,10 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         const where = country === "GB" ? "the UK" : "Ireland and the EU";
         const law = country === "GB" ? "Consumer Contracts Regulations 2013" : "Consumer Rights Directive 2011/83/EU";
         if (toPeople("Digital product") && !said(f, /right to cancel|cooling.off/i)) {
-            out.push({ rule: country + "-cancel-digital", text: "Right to cancel digital products: people in " + where + " who buy online have 14 days to cancel, unless they agree at checkout to lose it once the download or access starts. Ask for that agreement before they get it (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/37" : "https://eur-lex.europa.eu/eli/dir/2011/83/oj" });
+            out.push({ rule: country + "-cancel-digital", text: "Right to cancel digital products: people in " + where + " who buy online have " + held<number>("cancel-days") + " days to cancel, unless they agree at checkout to lose it once the download or access starts. Ask for that agreement before they get it (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/37" : page("cancel-days") });
         }
         if (toPeople("Service") && !said(f, /right to cancel|cooling.off/i)) {
-            out.push({ rule: country + "-cancel-service", text: "Right to cancel services: people in " + where + " who book online, by phone or away from your place have 14 days to cancel; where they ask you to start sooner and then cancel, they pay for the work done. A leisure activity booked for a set date, such as a class, a course or an event, has no right to cancel (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28" : "https://eur-lex.europa.eu/eli/dir/2011/83/oj" });
+            out.push({ rule: country + "-cancel-service", text: "Right to cancel services: people in " + where + " who book online, by phone or away from your place have " + held<number>("cancel-days") + " days to cancel; where they ask you to start sooner and then cancel, they pay for the work done. A leisure activity booked for a set date, such as a class, a course or an event, has no right to cancel (" + law + ").", source: country === "GB" ? "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28" : page("cancel-days") });
         }
         if (toPeople("Digital product") && !said(f, /\bOSS\b|one stop shop/i)) {
             out.push({ rule: country + "-digital-vat", text: country === "GB"

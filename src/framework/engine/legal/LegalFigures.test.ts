@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+// (The register as written: the day the nightly refresh last read each row, figuresChecked.ts, moves every night, and is tested in figuresChecked.test.ts.)
+vi.mock("./figuresChecked.ts", () => ({ FIGURES_CHECKED: {} }));
 import { LEGAL_FIGURES, figureExpectedOn, figureNote, figureOn, figuresDue, hourlyPayOf, leastTimeOffWeeks, legalFigure, minimumWageOn, minimumWageRange, payAgainstMinimum, nextReview, type LegalFigure } from "./LegalFigures.ts";
 
 /* THE FIGURES THE LAW SETS (Research 25, section 5). */

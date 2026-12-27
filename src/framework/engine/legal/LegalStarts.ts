@@ -49,9 +49,17 @@ export interface LegalFacts {
 
 
 /** The rules of level (a), by country, from the legal form (Questions 10, section 2). */
+/** A figure of the register in force today (LegalFigures.ts, Research 25 F5): the sentences below read their deadlines from it. */
+function law<T>(id: string, country: string, today: Date): T {
+    return figureOn<T>(id, country, today)!.value;
+}
+
 export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new Date()): LegalStart[] {
     const { country, subdivision, legalForm } = entity.organisation;
     const form = legalForm.trim();
+    const confirmation = country === "GB" ? law<{ months: number }>("confirmation-statement", "GB", today) : null;
+    const companyTax = country === "GB" ? law<{ returnMonths: number; payMonths: number; payDays: number }>("company-tax-deadlines", "GB", today) : null;
+    const rbo = country === "IE" ? law<{ fileMonths: number; changeDays: number }>("beneficial-owner-deadlines", "IE", today) : null;
     // (Registered or not is worked out, never chosen: a registration number is the proof; formationStatusOf.)
     const planned = formationStatusOf(legalForm, entity.formation.registrationNumber, entity.formation.date) === "planned";
     if (!form || NO_REGISTRY_FORM.test(form)) {
@@ -65,17 +73,17 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
             if (planned) {
                 starts.push({ rule: "GB1", kind: "expense", name: "Company incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company incorporation" }, source: registryFee(country, "formation", today).source });
             }
-            starts.push({ rule: "GB2", kind: "requirement", type: "additional", name: "Confirmation statement", says: "Sent to Companies House at least once every 12 months, confirming the company's details.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Confirmation statement fee" }, source: registryFee(country, "annual", today).source });
+            starts.push({ rule: "GB2", kind: "requirement", type: "additional", name: "Confirmation statement", says: "Sent to Companies House at least once every " + confirmation!.months + " months, confirming the company's details.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Confirmation statement fee" }, source: registryFee(country, "annual", today).source });
             starts.push({ rule: "GB3", kind: "requirement", type: "additional", name: "Annual accounts to Companies House", says: "Sent every year; a small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
-            starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors; changes reported within 14 days.", source: "https://www.gov.uk/guidance/people-with-significant-control-pscs" });
+            starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors; changes reported within " + law<number>("psc-change-days", "GB", today) + " days.", source: legalFigure("psc-change-days", "GB")!.source.url });
         }
         if (company) {
-            starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within 12 months of the end of the accounting period; the Corporation Tax paid 9 months and 1 day after it.", source: "https://www.gov.uk/company-tax-returns" });
+            starts.push({ rule: "GB6", kind: "requirement", type: "additional", name: "Company Tax Return", says: "Filed within " + companyTax!.returnMonths + " months of the end of the accounting period; the Corporation Tax paid " + companyTax!.payMonths + " months and " + companyTax!.payDays + " day after it.", source: legalFigure("company-tax-deadlines", "GB")!.source.url });
             starts.push({ rule: "GB7", kind: "requirement", type: "other", name: "Company details on the website, order forms and letters", says: "The registered number, the registered office, the place of registration and \"Limited\".", source: "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material" });
         }
         // (PAYE: anyone on the payroll paid, a sole director of a limited company too: "You must register even if you're only employing yourself".)
         if (paid && (company || llp)) {
-            starts.push({ rule: "GB10", kind: "tax-row", name: "PAYE Employer Reference", says: "Registered with HMRC before the first payday, at most 2 months before.", source: "https://www.gov.uk/register-employer" });
+            starts.push({ rule: "GB10", kind: "tax-row", name: "PAYE Employer Reference", says: "Registered with HMRC before the first payday, at most " + law<number>("paye-earliest", "GB", today) + " months before.", source: legalFigure("paye-earliest", "GB")!.source.url });
         }
     }
     if (country === "US") {
@@ -134,7 +142,7 @@ export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new D
     if (country === "IE" && /\((LTD|DAC|CLG)\)/.test(form)) {
         // (Ireland's fees wait for their official pages, which refused the fetch: Questions 10, section 5.)
         starts.push({ rule: "IE2", kind: "requirement", type: "additional", name: "Annual return (Form B1)", says: "Filed with the Companies Registration Office every year.", source: "https://cro.ie/" });
-        starts.push({ rule: "IE3", kind: "requirement", type: "beneficial-owner", name: "Register of Beneficial Ownership (RBO)", says: "Filed within 5 months of incorporation; changes within 14 days.", source: "https://rbo.gov.ie/" });
+        starts.push({ rule: "IE3", kind: "requirement", type: "beneficial-owner", name: "Register of Beneficial Ownership (RBO)", says: "Filed within " + rbo!.fileMonths + " months of incorporation; changes within " + rbo!.changeDays + " days.", source: legalFigure("beneficial-owner-deadlines", "IE")!.source.url });
     }
     return starts;
 }
