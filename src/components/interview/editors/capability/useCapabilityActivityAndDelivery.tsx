@@ -48,6 +48,8 @@ import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/cho
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import { OfferingInfo } from "../OfferingInfo.tsx";
 import { workPlaceOf } from "../../../../framework/engine/legal/PlaceOfWork.ts";
+import { installationHelp } from "../../../../framework/engine/legal/MachineInstallation.ts";
+import { inGroup } from "../../fields/infoGroups.ts";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
@@ -568,6 +570,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 ? nameOf(unit) + ": " + countWords(rate.units) + " " + offeringName + " in " + rateTimeWords(unit, offeringId) + ", about " + countWords(Math.round(rate.units / rate.hours * 100) / 100) + " an hour."
                 : nameOf(unit) + ": its card has no Production rate for " + offeringName + "."
             : "";
+        // (THE UNIT'S "i" BY THE ACTIVITY AND THE COUNTRY (owner, 2026-12-27 12:13 UTC+2): what the Organisation's activity codes' machines usually connect to, who
+        // installs each and the check before first use in its country, each with its official page (legal/MachineInstallation.ts; Questions 19 s4.24).)
+        const organisation = asLegalEntityValue(legalEntity).organisation;
+        const install = installationHelp(organisation.country, organisation.activities.map(entry => entry.code));
+        const unitInfo: InfoPoint[] = [
+            ...PRODUCTION_UNIT_HELP,
+            ...(install.lead ? [inGroup("before", install.lead)] : []),
+            ...install.points.map(point => ({ ...point, group: "before" as const })),
+            ...install.sources
+        ];
         const amountLimits = (slot: Pick<BusinessResourceSlotValue, "cost">) => businessUnitIsMeasured(slot.cost.unit) || ["kg", "metre", "litre", "m³"].includes(slot.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.rowCount;
         return (
             <OptionalField
@@ -589,7 +601,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             {/* (THE UNIT ROWS (the plan's rule 6): the Unit, its Qty after it where its card holds more than one (owner, 2026-12-22; 2026-12-27, as an Input's amount), and its Hrs beside it, then
                                 helpers -- a machine whose Production rate is clear -- whose Hrs follow the Unit's (the link symbol pressed) or are their own. A
                                 Unit that takes no Hrs (a hand machine, one that needs nothing to work, a space) shows none.) */}
-                            <CardBody parts={[{ field: "Unit", info: PRODUCTION_UNIT_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
+                            <CardBody parts={[{ field: "Unit", info: unitInfo, fullList: true, inline: true, className: "business-capability-performer-field", by: "business", control: <>
                                 {units.length === 0
                                     ? <BusinessEmpty>Add a machine, device, site or space under Resources and link it to this Offering.</BusinessEmpty>
                                     : (

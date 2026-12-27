@@ -154,6 +154,14 @@ const ACCEPTED_DOMAINS = [
     "startuploans.co.uk", // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
     "acc.co.nz",          // ACC, the Accident Compensation Corporation, New Zealand's Crown entity for injury cover (its levy rates; legal/LegalFigures.ts, Research 25 F25)
     "workplacerelations.ie", // Workplace Relations Commission, Ireland's statutory employment rights body (annual leave; LegalFigures.ts, Questions 19 s4.8)
+    "hsa.ie",             // Health and Safety Authority, Ireland's state workplace safety regulator (machine installing and first use; legal/MachineInstallation.ts)
+    "cru.ie",             // Commission for Regulation of Utilities, Ireland's energy and water regulator (water connections; legal/MachineInstallation.ts)
+    "water.ie",           // Uisce Éireann, Ireland's national water utility, a state body that licenses trade effluent (legal/MachineInstallation.ts)
+    "lawreform.ie",       // Law Reform Commission, Ireland's state body that publishes the revised Acts and regulations (legal/MachineInstallation.ts)
+    "tssa.org",           // Technical Standards and Safety Authority, Ontario's delegated safety regulator for pressure vessels (legal/MachineInstallation.ts)
+    "toronto.ca",         // City of Toronto, the city government (its backflow by-law; legal/MachineInstallation.ts)
+    "sydneywater.com.au", // Sydney Water, the NSW Government's statutory water corporation that sets its network's backflow and trade waste rules (legal/MachineInstallation.ts)
+    "watercare.co.nz",    // Watercare, Auckland Council's water organisation that runs its backflow and trade waste rules (legal/MachineInstallation.ts)
     "futurpreneur.ca"     // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
 ];
 
@@ -2611,6 +2619,294 @@ export const SOURCES = {
         title: "Accident Compensation Act 2001, section 317: Proceedings for personal injury",
         publisher: "New Zealand Legislation",
         url: "https://www.legislation.govt.nz/act/public/2001/49/en/latest",
+        checked: "2026-12-27"
+    },
+
+    hseLevFaqs: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "LEV: frequently asked questions",
+        publisher: "Health and Safety Executive",
+        url: "https://www.hse.gov.uk/lev/faqs.htm",
+        checked: "2026-12-27"
+    },
+
+    hsaLevGuidance: {
+        authors: ["Health and Safety Authority"],
+        year: "2021",
+        title: "Local exhaust ventilation (LEV) guidance",
+        publisher: "Health and Safety Authority",
+        url: "https://www.hsa.ie/eng/Publications_and_Forms/Publications/Occupational_Health/Local_Exhaust_Ventilation_LEV_Guidance.pdf",
+        checked: "2026-12-27"
+    },
+
+    oshaWoodDust: {
+        authors: ["Occupational Safety and Health Administration"],
+        year: "n.d.",
+        title: "Woodworking eTool: wood dust",
+        publisher: "U.S. Department of Labor",
+        url: "https://www.osha.gov/etools/woodworking/production/wood-dust",
+        checked: "2026-12-27"
+    },
+
+    ontarioDesignatedSubstances: {
+        authors: ["Government of Ontario"],
+        year: "n.d.",
+        title: "Guide to designated substances in the workplace: controlling exposure",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/guide-designated-substances-workplace/controlling-exposure",
+        checked: "2026-12-27"
+    },
+
+    qldLev: {
+        authors: ["WorkSafe Queensland"],
+        year: "n.d.",
+        title: "Local exhaust ventilation (LEV)",
+        publisher: "Queensland Government",
+        url: "https://www.worksafe.qld.gov.au/safety-and-prevention/creating-safe-work/managing-risks/local-exhaust-ventilation-lev",
+        checked: "2026-12-27"
+    },
+
+    nzLevQuickGuide: {
+        authors: ["WorkSafe New Zealand"],
+        year: "n.d.",
+        title: "Local exhaust ventilation quick guide",
+        publisher: "WorkSafe New Zealand",
+        url: "https://worksafe.govt.nz/topic-and-industry/fumes/local-exhaust-ventilation-quick-guide/",
+        checked: "2026-12-27"
+    },
+
+    hsePssr: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "Pressure Systems Safety Regulations 2000 (PSSR)",
+        publisher: "Health and Safety Executive",
+        url: "https://www.hse.gov.uk/pressure-systems/pssr.htm",
+        checked: "2026-12-27"
+    },
+
+    hsaPressureSystems: {
+        authors: ["Health and Safety Authority"],
+        year: "n.d.",
+        title: "General Application (Amendment) Regulations: pressure systems",
+        publisher: "Health and Safety Authority",
+        url: "https://hsa.ie/eng/Publications_and_Forms/Publications/General_Application_Regulations/General_Application_Amendment_Regulations_Pressure_Systems.pdf",
+        checked: "2026-12-27"
+    },
+
+    calOshaPressure: {
+        authors: ["California Division of Occupational Safety and Health"],
+        year: "n.d.",
+        title: "Pressure vessels",
+        publisher: "State of California Department of Industrial Relations",
+        url: "https://www.dir.ca.gov/dosh/pressure.html",
+        checked: "2026-12-27"
+    },
+
+    tssaPressureVessels: {
+        authors: ["Technical Standards and Safety Authority"],
+        year: "n.d.",
+        title: "Boilers and pressure vessels FAQs",
+        publisher: "Technical Standards and Safety Authority",
+        url: "https://www.tssa.org/boilers-and-pressure-vessels-faqs",
+        checked: "2026-12-27"
+    },
+
+    qldPlantRegistration: {
+        authors: ["Business Queensland"],
+        year: "2019",
+        title: "Plant equipment requiring registration in Queensland",
+        publisher: "Queensland Government",
+        url: "https://www.business.qld.gov.au/running-business/whs/plant-registration/required",
+        checked: "2026-12-27"
+    },
+
+    nzPecpr: {
+        authors: ["New Zealand Government"],
+        year: "1999",
+        title: "Health and Safety in Employment (Pressure Equipment, Cranes, and Passenger Ropeways) Regulations 1999",
+        publisher: "New Zealand Legislation",
+        url: "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/1999/128/en/latest/",
+        checked: "2026-12-27"
+    },
+
+    ukWaterFittings: {
+        authors: ["UK Government"],
+        year: "1999",
+        title: "Water Supply (Water Fittings) Regulations 1999, regulation 5",
+        publisher: "legislation.gov.uk",
+        url: "https://www.legislation.gov.uk/uksi/1999/1148/regulation/5",
+        checked: "2026-12-27"
+    },
+
+    cruWaterConnections: {
+        authors: ["Commission for Regulation of Utilities"],
+        year: "n.d.",
+        title: "Water and wastewater connections",
+        publisher: "Commission for Regulation of Utilities",
+        url: "https://cru.ie/consumer-information/connections-and-disconnections/water-and-waste-water-connections",
+        checked: "2026-12-27"
+    },
+
+    nycCrossConnection: {
+        authors: ["New York City Department of Environmental Protection"],
+        year: "n.d.",
+        title: "Cross connection controls",
+        publisher: "City of New York",
+        url: "https://www.nyc.gov/site/dep/about/cross-connection-controls.page",
+        checked: "2026-12-27"
+    },
+
+    torontoBackflow: {
+        authors: ["City of Toronto"],
+        year: "n.d.",
+        title: "Backflow prevention program",
+        publisher: "City of Toronto",
+        url: "https://www.toronto.ca/services-payments/water-environment/water-sewer-related-permits-and-bylaws/water-supply-by-law/backflow-prevention-program/",
+        checked: "2026-12-27"
+    },
+
+    sydneyWaterBackflow: {
+        authors: ["Sydney Water"],
+        year: "n.d.",
+        title: "Backflow prevention",
+        publisher: "Sydney Water",
+        url: "https://sydneywater.com.au/your-business/meeting-your-responsibilities/backflow-prevention.html",
+        checked: "2026-12-27"
+    },
+
+    watercareBackflow: {
+        authors: ["Watercare"],
+        year: "n.d.",
+        title: "Backflow",
+        publisher: "Watercare",
+        url: "https://www.watercare.co.nz/Water-and-wastewater/Backflow",
+        checked: "2026-12-27"
+    },
+
+    ukWaterIndustryAct118: {
+        authors: ["UK Parliament"],
+        year: "1991",
+        title: "Water Industry Act 1991, section 118",
+        publisher: "legislation.gov.uk",
+        url: "https://legislation.gov.uk/ukpga/1991/56/section/118",
+        checked: "2026-12-27"
+    },
+
+    uisceTradeEffluent: {
+        authors: ["Uisce Éireann"],
+        year: "n.d.",
+        title: "About trade effluent",
+        publisher: "Uisce Éireann",
+        url: "https://www.water.ie/business/trade-effluent/about",
+        checked: "2026-12-27"
+    },
+
+    pierceHairPet: {
+        authors: ["Pierce County"],
+        year: "n.d.",
+        title: "Sewer: hair salons and pet grooming",
+        publisher: "Pierce County, Washington",
+        url: "https://www.piercecountywa.gov/DocumentCenter/View/41803/Sewer-Hair-Salons-and-Pet-Grooming",
+        checked: "2026-12-27"
+    },
+
+    sydneyWaterTrade: {
+        authors: ["Sydney Water"],
+        year: "n.d.",
+        title: "Commercial trade wastewater",
+        publisher: "Sydney Water",
+        url: "https://www.sydneywater.com.au/your-business/managing-trade-wastewater/commercial-trade-wastewater.html",
+        checked: "2026-12-27"
+    },
+
+    aucklandTradeWaste: {
+        authors: ["Auckland Council"],
+        year: "n.d.",
+        title: "Trade waste bylaw",
+        publisher: "Auckland Council",
+        url: "https://aucklandcouncil.govt.nz/en/plans-policies-bylaws-reports-projects/bylaws/trade-waste-bylaw.html",
+        checked: "2026-12-27"
+    },
+
+    hseLiftingExaminations: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "Thorough examinations and inspections of lifting equipment",
+        publisher: "Health and Safety Executive",
+        url: "https://hse.gov.uk/work-equipment-machinery/thorough-examinations-lifting-equipment.htm",
+        checked: "2026-12-27"
+    },
+
+    ieGeneralApplicationSch1: {
+        authors: ["Government of Ireland"],
+        year: "2007",
+        title: "Safety, Health and Welfare at Work (General Application) Regulations 2007, Schedule 1",
+        publisher: "Law Reform Commission",
+        url: "https://revisedacts.lawreform.ie/eli/2007/si/299/schedule/1/revised/en/html",
+        checked: "2026-12-27"
+    },
+
+    oshaCranes: {
+        authors: ["Occupational Safety and Health Administration"],
+        year: "n.d.",
+        title: "1910.179: overhead and gantry cranes",
+        publisher: "U.S. Department of Labor",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.179",
+        checked: "2026-12-27"
+    },
+
+    ontarioPreStart: {
+        authors: ["Government of Ontario"],
+        year: "n.d.",
+        title: "Guideline for pre-start health and safety reviews",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/guideline-pre-start-health-and-safety-reviews/pre-start-reviews-psrs",
+        checked: "2026-12-27"
+    },
+
+    hseInspectionWorkEquipment: {
+        authors: ["Health and Safety Executive"],
+        year: "n.d.",
+        title: "Inspection of work equipment",
+        publisher: "Health and Safety Executive",
+        url: "https://hse.gov.uk/work-equipment-machinery/inspection.htm",
+        checked: "2026-12-27"
+    },
+
+    ieGeneralApplicationReg30: {
+        authors: ["Government of Ireland"],
+        year: "2007",
+        title: "Safety, Health and Welfare at Work (General Application) Regulations 2007, regulation 30",
+        publisher: "Law Reform Commission",
+        url: "https://revisedacts.lawreform.ie/eli/2007/si/299/section/30/revised/en/html",
+        checked: "2026-12-27"
+    },
+
+    oshaLockout: {
+        authors: ["Occupational Safety and Health Administration"],
+        year: "n.d.",
+        title: "1910.147: the control of hazardous energy (lockout/tagout)",
+        publisher: "U.S. Department of Labor",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+        checked: "2026-12-27"
+    },
+
+    swaPlantCode: {
+        authors: ["Safe Work Australia"],
+        year: "2016",
+        title: "Model code of practice: managing the risks of plant in the workplace",
+        publisher: "Safe Work Australia",
+        url: "https://www.safeworkaustralia.gov.au/system/files/documents/1705/mcop-managing-risks-of-plant-in-the-workplace-v3.pdf",
+        checked: "2026-12-27"
+    },
+
+    nzSafeUseMachinery: {
+        authors: ["WorkSafe New Zealand"],
+        year: "n.d.",
+        title: "Safe use of machinery",
+        publisher: "WorkSafe New Zealand",
+        url: "https://www.worksafe.govt.nz/topic-and-industry/machinery/safe-use-of-machinery/",
         checked: "2026-12-27"
     }
 } satisfies Record<string, Source>;
