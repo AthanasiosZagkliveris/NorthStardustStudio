@@ -60,6 +60,19 @@ describe("Which shops sell it? (Questions 16, O40)", () => {
         expect(ids(offeringOptions("o40", shopOf("Service"), { o28: ["subscription"], o29: ["inperson"] }))).toEqual(["concession", "resellers"]);
     });
 
+    it("leaves out Your own shop or studio where they pick a Physical product up from it, and sells it there (2026-12-27)", () => {
+        // (From where? Your shop, studio or workshop names the place once; a saved tick drops with it; a market stall alone keeps the option.)
+        const pickup = { o29: ["delivered", "pickup"], o29p: ["shop"] };
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), pickup))).toEqual(["stockists", "concession", "distributors", "resellers"]);
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { ...pickup, o40: ["own"] }))).not.toContain("own");
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o29: ["pickup"], o29p: ["stall"] }))).toContain("own");
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o29: ["delivered"], o29p: ["shop"] }))).toContain("own");
+        // (The Studio / Shop channel and How do you take payments? follow From where?, as they followed Your own shop or studio.)
+        const bristol = segmentOf({ setting: ["shop"] }, [{ questions: { ...pickup, o40: [], o38: ["card"] } }]);
+        expect(purchase(bristol, people).find(entry => entry.name === "Studio / Shop")?.offeringIds).toEqual(["o0"]);
+        expect(effectiveOfferingAnswers(bristol.offerings[0], bristol, people).o38).toEqual(["card"]);
+    });
+
     it("orders by who buys, where they are, the role, where it is given and the activity codes", () => {
         expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business" }), {})).slice(0, 2)).toEqual(["distributors", "resellers"]);
         expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business", industry: "trade" }), {}))[0]).toBe("distributors");
@@ -124,13 +137,14 @@ describe("the five scenarios of the plan (section 5) and Lumen & Loom", () => {
         expect(ids(offeringOptions("o40", shopOf("Digital product", { country: "NZ" }), {})).slice(-1)).toEqual(["concession"]);
     });
 
-    it("keeps Lumen & Loom's studio for both its Offerings: the throws on Which shops sell it?, the workshops at your place", () => {
+    it("keeps Lumen & Loom's studio for both its Offerings: the throws picked up there, the workshops at your place", () => {
         const systems = JSON.parse(lumenText).systems as Record<string, { responses?: { sectionNumber: number; value: unknown }[] }>;
         const foundation = Object.values(systems).flatMap(system => system.responses ?? []).find(entry => Array.isArray((entry.value as { segments?: unknown })?.segments));
         const segment = asBusinessFoundationValue(foundation!.value).segments[0];
         expect(segment.questions.setting).toContain("shop");
-        // (The throws: Which shops sell it? Your own shop or studio; the workshops: Where? At your place (2026-12-24).)
-        expect(segment.offerings.map(offering => offering.questions?.o40 ?? [])).toEqual([["own"], []]);
+        // (The throws: picked up from your shop, studio or workshop (2026-12-27); the workshops: Where? At your place (2026-12-24). Neither ticks it again.)
+        expect(segment.offerings.map(offering => offering.questions?.o40 ?? [])).toEqual([[], []]);
+        expect(segment.offerings[0].questions?.o29p).toEqual(["shop"]);
         expect(segment.offerings[1].questions?.o29w).toEqual(["yours"]);
     });
 });

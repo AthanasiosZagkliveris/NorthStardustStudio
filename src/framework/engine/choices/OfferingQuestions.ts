@@ -548,7 +548,18 @@ const otherMakes = (answers: OfferingAnswers) => first(answers, "o26") === "rese
  * a Service at your place was asked it three times (Where?, Which shops sell it?, How do they book it?), each making the same In Person, Studio / Shop card.
  */
 export function ownShopSells(type: string | undefined, answers: OfferingAnswers, buysAt: readonly string[] = []): boolean {
-    return (answers.o40 ?? []).includes("own") || type === "Service" && buysAt.includes("shop") && (answers.o29w ?? []).includes("yours");
+    return (answers.o40 ?? []).includes("own") || buysAt.includes("shop") && ownPlaceAsked(type, answers);
+}
+
+/**
+ * WHETHER AN EARLIER ANSWER ALREADY NAMES YOUR OWN SHOP OR STUDIO: a Service's Where? At your place (2026-12-24 18:41 UTC+2), or a Physical product's From where?
+ * Your shop, studio or workshop, where they pick it up (the owner's "Which shops sell it? Needs to be tailored out", 2026-12-27 03:00 UTC+2). Which shops sell
+ * it? then leaves out Your own shop or studio, as the place is asked once.
+ */
+function ownPlaceAsked(type: string | undefined, answers: OfferingAnswers): boolean {
+    const get = answers.o29 ?? [];
+    return type === "Service" && (answers.o29w ?? []).includes("yours")
+        || type === "Physical product" && get.includes("pickup") && (answers.o29p ?? []).includes("shop");
 }
 
 function takesPayment(context: OfferingContext, answers: OfferingAnswers): boolean {
@@ -602,6 +613,8 @@ function shopOptions(context: OfferingContext, answers: OfferingAnswers): Segmen
         ...(isService(context) || subscription ? ["stockists", "distributors"] : []),
         // (A Service: its own place is Where? At your place (ownShopSells), and another shop's space holds it only in person (2026-12-24 18:41 UTC+2).)
         ...(isService(context) ? ["own"] : []),
+        // (A Physical product they pick up from your shop, studio or workshop: From where? names that place (2026-12-27).)
+        ...(ownPlaceAsked(context.type, answers) ? ["own"] : []),
         ...(isService(context) && !(answers.o29 ?? []).includes("inperson") ? ["concession"] : []),
         ...(isPhysical(context) && made === "after" ? ["distributors"] : [])
     ];
@@ -620,7 +633,7 @@ function shopOptions(context: OfferingContext, answers: OfferingAnswers): Segmen
     const last = [...(isPhysical(context) && made === "after" ? ["stockists"] : []), ...(isDigital(context) ? ["concession"] : [])];
     const ordered = putFirst(SHOPS, [...new Set(lead)].filter(id => !last.includes(id)));
     return [...ordered.filter(option => !last.includes(option.id)), ...ordered.filter(option => last.includes(option.id))]
-        .filter(option => !hidden.includes(option.id) || saved.includes(option.id) && !(option.id === "own" && (answers.o29w ?? []).includes("yours")));
+        .filter(option => !hidden.includes(option.id) || saved.includes(option.id) && !(option.id === "own" && ownPlaceAsked(context.type, answers)));
 }
 
 /** Whether a question is asked of this Offering (Questions 16, "Asked when"), by its Type and the answers shown above it. */
