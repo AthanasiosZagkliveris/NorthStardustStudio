@@ -15,9 +15,9 @@ type Value = ReturnType<typeof asBusinessCapabilityValue>;
 // (A Sligo surf school: two lessons.)
 const FOUNDATION = { segments: [{ offerings: [{ id: "lesson", name: "Group lesson" }, { id: "private", name: "Private lesson" }] }] };
 
-function Harness({ onValue, country = "IE" }: { onValue: (value: Value) => void; country?: string }) {
+function Harness({ onValue, country = "IE", activity = "" }: { onValue: (value: Value) => void; country?: string; activity?: string }) {
     const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
-    return <BusinessCapabilityEditor value={value} onChange={(next) => { setValue(next); onValue(next as Value); }} foundation={FOUNDATION} legalEntity={{ organisation: { country } }} organisationCurrency={({ GB: "GBP", IE: "EUR" } as Record<string, string>)[country] ?? ""} />;
+    return <BusinessCapabilityEditor value={value} onChange={(next) => { setValue(next); onValue(next as Value); }} foundation={FOUNDATION} legalEntity={{ organisation: { country, activities: activity ? [{ code: activity, edition: "BIC 2022" }] : [] } }} organisationCurrency={({ GB: "GBP", IE: "EUR", NZ: "NZD", AU: "AUD" } as Record<string, string>)[country] ?? ""} />;
 }
 
 // (An empty group box opens with its first card made.)
@@ -127,6 +127,24 @@ describe("a Staff card's pay periods (Questions 19 s4.27)", () => {
         fireEvent.click(screen.getByRole("option", { name: "Monthly" }));
         fireEvent.change(screen.getByRole("textbox", { name: /Resource 1 price/ }), { target: { value: "3000" } });
         expect(screen.getByText("Employer costs a month: Employer's PRSI €342, MyFutureFund €45.")).toBeTruthy();
+    });
+
+    it("names New Zealand's ACC work levy by the main activity (Questions 19 s4.28)", () => {
+        const line = (activity: string) => {
+            render(<Harness onValue={() => undefined} country="NZ" activity={activity} />);
+            addDeliveryTeamCard();
+            fireEvent.click(screen.getByRole("button", { name: /Resource 1 status/ }));
+            fireEvent.click(screen.getByRole("option", { name: "Costs" }));
+            fireEvent.click(screen.getByRole("button", { name: /Resource 1 charged/ }));
+            fireEvent.click(screen.getByRole("option", { name: "Weekly" }));
+            fireEvent.change(screen.getByRole("textbox", { name: /Resource 1 price/ }), { target: { value: "1000" } });
+            const text = [...document.querySelectorAll(".business-capability-total")].map(node => node.textContent ?? "").find(entry => entry.includes("ACC")) ?? "";
+            cleanup();
+            return text;
+        };
+        // (A Whanganui map publisher, BIC J541910: NZD 1,000 a week is 4,333.33 a month; KiwiSaver 3.5%, ACC $0.05 and WorkSafe $0.08 for every $100.)
+        expect(line("J541910")).toBe("Employer costs a month: KiwiSaver employer contribution $151.67, ACC work levy $5.63. The ACC work levy is for classification unit 24231 Publishing (not elsewhere classified): $0.05 for every $100 of pay, and WorkSafe's $0.08.");
+        expect(line("")).toBe("Employer costs a month: KiwiSaver employer contribution $151.67. The ACC work levy follows the main activity on the Organisation card, once it is chosen.");
     });
 
 });

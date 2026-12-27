@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,082 tests in 301 files.**
+**3,084 tests in 301 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,162 | 121 |
-| [Business rules](#business-rules-every-test) | 1,420 | 124 |
+| [Screens](#screens-every-test) | 1,163 | 121 |
+| [Business rules](#business-rules-every-test) | 1,421 | 124 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-121 files, 1,162 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+121 files, 1,163 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -684,7 +684,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (24 files, 282 tests)
+### src/components/interview/editors/capability/ (24 files, 283 tests)
 
 #### activities.test.tsx (12)
 
@@ -941,16 +941,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
 
-#### deliveryTeamOffering.test.tsx (6)
+#### deliveryTeamOffering.test.tsx (7)
 
 - **a new Delivery Team card** (2)
   - starts with the first Offering ticked and keeps its last tick
   - is taken away when left with nothing else written
-- **a Staff card's pay periods (Questions 19 s4.27)** (4)
+- **a Staff card's pay periods (Questions 19 s4.27)** (5)
   - offers the periods its country pays by
   - shows the least pay in the period typed
   - tells each country's pay law in the Price "i"
   - shows the employer's own costs on the pay, by country (Questions 19 s4.28)
+  - names New Zealand's ACC work levy by the main activity (Questions 19 s4.28)
 
 #### Extras.test.tsx (13)
 
@@ -2073,7 +2074,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-124 files, 1,420 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+124 files, 1,421 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (48 files, 546 tests)
 
@@ -3776,7 +3777,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (19 files, 209 tests)
+### src/framework/engine/financial/ (19 files, 210 tests)
 
 #### Amounts.test.ts (9)
 
@@ -4095,13 +4096,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-#### taskbookCosts.test.ts (4)
+#### taskbookCosts.test.ts (5)
 
-- **the Taskbook's costs** (4)
+- **the Taskbook's costs** (5)
   - costs nothing with no staff and no added Hrs (both examples)
   - pays a staff week's hours past the card's Working Hours at the hourly pay
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
+  - gives a Staff card's planned hours week by week, and the contract they make (Questions 19 s4.28)
 
 ### src/framework/engine/legal/ (13 files, 95 tests)
 
