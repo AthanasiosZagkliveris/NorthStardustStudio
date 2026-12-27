@@ -1628,7 +1628,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - shows, on a provider's card, one line per resource that uses it; a click opens that resource with the card
   - gives a Partners & Suppliers card no Category row (its tile says Partner or Supplier): its Group comes first
   - gives an Activity card a Group under its name; changing it files the activity in that group (Infrastructure) or sets it (Offering), no Other… under its name; changing it files the activity in that category (Infrastructure) or sets it (Offering), no Other…
-  - a resource that is Partners & Suppliers picks a Group (of any of the two types) and then a Name from that group; changing the Group above clears the name
+  - a resource that is Partners & Suppliers picks a Group (of those that connect to it) and then a Name from that group; changing the Group above clears the name
   - a resource at the status Activity shows, below its Status, the activity it chose with its category, and the link symbol that opens it
   - gives an Infrastructure resource a Category and a Group; moving it files the card there and it stays open
   - shows what a floated card lacks in the field itself: its Offerings ticks flash
