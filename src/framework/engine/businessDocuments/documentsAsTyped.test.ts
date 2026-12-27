@@ -148,11 +148,11 @@ describe("each figure says what it counts", () => {
         expect(withLater).toContain("This table counts what is paid before the opening. The Establishment need, £13,270, adds £120 of one-time costs paid at or after the opening.");
     });
 
-    test("the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws, all ready on 1 April, £3,450; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)", () => {
+    test("the plan says what is ready at the opening and the starting inventory at cost (Lumen: 17 throws, all ready on 1 April, £3,425; Quillfield has none) (the opening stock plan, C4; Questions 19 s4.25)", () => {
         const { text: lumen } = documentsOf(JSON.parse(lumenText) as Example);
         expect(lumen).toMatch(/^\| Offering \| Units \| From \|/m);
         expect(lumen).toMatch(/^\| Handwoven Throws \| 17 \| 01\/04\/2025 \|/m);
-        expect(lumen).toContain("Starting inventory at cost: £3,450, the stock bought (£2,473) and the production costs before the opening it carries (£977), moved from the Pre-Operating Expenses.");
+        expect(lumen).toContain("Starting inventory at cost: £3,425, the stock bought (£2,473) and the production costs before the opening it carries (£952), moved from the Pre-Operating Expenses.");
         const { text: quillfield } = documentsOf(JSON.parse(quillfieldText) as Example);
         expect(quillfield).not.toContain("Ready at the Opening");
         expect(quillfield).not.toContain("Starting inventory at cost");

@@ -11,52 +11,13 @@ afterEach(cleanup);
 
 describe("BusinessCapabilityEditor Delivery", () => {
 
-    it("shows a person's hours with no unit after the box (the label names the hours)", () => {
-        const base = asBusinessCapabilityValue(undefined);
-        function DeliveryHarness() {
-            const [value, setValue] = useState<unknown>(base);
-            return (
-                <BusinessCapabilityEditor
-                    value={value}
-                    onChange={setValue}
-                    legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
-                    foundation={{ segments: [{ offerings: [{ id: "offering-1", name: "Offering One" }] }] }}
-                />
-            );
-        }
-        render(<DeliveryHarness />);
-        openTile("Capacity & Delivery");
-        expect(document.querySelector(".delivery-person-unit")).toBeNull();
-        for (const person of document.querySelectorAll(".delivery-person")) {
-            expect(person.textContent).not.toMatch(/\bh$/);
-        }
-    });
-
-    it("does not draw '(founder)' or '(external)' after a person: it is in the tooltip and the input's name", () => {
-        const base = asBusinessCapabilityValue(undefined);
-        render(
-            <BusinessCapabilityEditor
-                value={base}
-                onChange={() => undefined}
-                legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
-                foundation={{ segments: [{ offerings: [{ id: "offering-1", name: "Offering One" }] }] }}
-            />
-        );
-        openTile("Capacity & Delivery");
-        openCard("Offering One");
-        const person = document.querySelector(".delivery-card .delivery-person")!;
-        expect(person.textContent).not.toMatch(/\((founder|external)\)/);
-        expect(person.querySelector(".delivery-person-kind")).toBeNull();
-        expect(person.querySelector(".delivery-person-name")!.getAttribute("title")).toBe("Ann (founder)");
-        expect(person.querySelector("input")!.getAttribute("aria-label")).toMatch(/\(founder\)$/);
-    });
-
-    it("names a Staff card on a Delivery card as staff, not external (staff are the business's own people; Partners stay external)", () => {
+    it("asks one total a unit, with no row a person: the people come from the card that plans it (Questions 19 s4.33)", () => {
         const base = asBusinessCapabilityValue(undefined);
         const staff = { ...createBusinessResourceSlot(), id: "s1", name: "Maya", category: "hr", offeringIds: ["offering-1"], hoursAvailable: "52" };
+        const make = { ...createBusinessActivity("production"), id: "make", name: "Make the products: Offering One", offeringActivity: "make:offering-1", offeringIds: ["offering-1"], performerIds: ["f1", "s1"], timing: "routine", frequency: "weekly", hours: { f1: "30", s1: "10" } };
         render(
             <BusinessCapabilityEditor
-                value={{ ...base, offering: { ...base.offering, resources: [staff] } }}
+                value={{ ...base, offering: { ...base.offering, resources: [staff], activities: [make] }, delivery: { "offering-1": { ...asBusinessCapabilityValue({ delivery: { "offering-1": {} } }).delivery["offering-1"], effort: "12" } } }}
                 onChange={() => undefined}
                 legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
                 foundation={{ segments: [{ offerings: [{ id: "offering-1", name: "Offering One" }] }] }}
@@ -64,9 +25,9 @@ describe("BusinessCapabilityEditor Delivery", () => {
         );
         openTile("Capacity & Delivery");
         openCard("Offering One");
-        const names = [...document.querySelectorAll(".delivery-card .delivery-person-name")].map(node => node.getAttribute("title"));
-        expect(names).toContain("Maya (staff)");
-        expect(names).not.toContain("Maya (external)");
+        expect(document.querySelector(".delivery-card .delivery-person")).toBeNull();
+        expect((screen.getByLabelText("Offering One working hours per unit") as HTMLInputElement).value).toBe("12:00");
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Done by Ann and Maya, as their Team hours on Make the products: Offering One.");
     });
 
     it("lists each Offering on the Delivery tile as a link that opens THAT Offering's Delivery card alone, floating, under the caption 'Delivery'", () => {
@@ -170,7 +131,7 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         render(<Harness initial={{ ...asBusinessCapabilityValue(undefined), offering: { ...asBusinessCapabilityValue(undefined).offering, resources: [{ ...createBusinessResourceSlot(), id: "loom", name: "Floor loom", offeringIds: ["o-rug"] }] } }} onValue={(next) => { saved = next; }} />);
         openTile("Capacity & Delivery");
         openCard("Classes");
-        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Working Hours per Session, by person");
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Working Hours per Session");
         expect(screen.queryByLabelText("Classes set-up hours for a batch")).toBeNull();
         closeTile();
         openCard("Rugs");
@@ -182,7 +143,7 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         expect(asBusinessCapabilityValue(saved).delivery["o-rug"].holdUps).toContain("materials");
     });
 
-    it("shows the session's facts from the Offering card, plans on the average of its Min and Max and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2)", () => {
+    it("shows the session's facts from the Offering card, plans on the average of the least and the most where no sessions are dated, and costs what each one needs (DV14 to DV17; owner, 2026-12-18 07:49 UTC+2; Questions 19 s4.33)", () => {
         let saved: unknown;
         const base = asBusinessCapabilityValue(undefined);
         const yarn = { ...createBusinessResourceSlot(), id: "yarn", name: "Yarn", group: "materials-stock", category: "materials", status: "costs", offeringIds: ["o-class"], cost: { price: "56", frequency: "per-unit", frequencyOther: "", unit: "kg", currency: "" } };
@@ -190,13 +151,13 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         openTile("Capacity & Delivery");
         openCard("Classes");
         // (Participants and length are the Offering card's: one line here, linked to it; Questions 19 s4.20.)
-        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Each session: 4 to 6 people, 5 on average, 4 hours. Change it on the Offering card");
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("Each session: 4 to 6 people, 4 hours. Change it on the Offering card");
         expect(screen.queryByLabelText("Classes usual participants in one session")).toBeNull();
         fireEvent.change(screen.getByLabelText("Yarn each participant uses, in kg"), { target: { value: "0.1" } });
         const delivery = asBusinessCapabilityValue(saved).delivery["o-class"];
         expect(delivery.needs).toEqual({ yarn: "0.1" });
-        // (The hours a participant read the average of 4 and 6: 5 hours for 5 people.)
-        expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 01:00 hours a participant");
+        // (No Deliver card dates the sessions: the hours a participant read the average of 4 and 6, 5 hours for 5 people.)
+        expect(document.querySelector(".floating-card-host")!.textContent).toContain("About 01:00 hours a participant, at 5 a session");
         // (Each participant pays for 0.10 kg of a card priced 56 a kg; no currency in this test.)
         expect(document.querySelector(".floating-card-host")!.textContent).toContain("Yarn 5.60");
     });

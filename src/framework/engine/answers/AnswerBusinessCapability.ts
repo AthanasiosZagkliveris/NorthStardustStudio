@@ -5,6 +5,7 @@
 import { FLOOR_GROUPS, MACHINE_GROUPS, asMachine, asProduction } from "../capability/production.ts";
 import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
+import { withDeliveryShares } from "../capability/activityHours.ts";
 import { asOpeningHours } from "../capability/openingHours.ts";
 import { asBreaks } from "../capability/taskbookBreaks.ts";
 import { asPlacements, asSessionPlacements } from "../capability/activityPlacement.ts";
@@ -1360,7 +1361,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         return { ...read, category, group: groups.some(group => group.id === read.group) ? read.group : soleGroupOf(groups) };
     };
 
-    return withTasksAsActivities(withDepositsOnLandlords({
+    return withDeliveryShares(withTasksAsActivities(withDepositsOnLandlords({
 
         formatVersion: BUSINESS_CAPABILITY_FORMAT_VERSION,
 
@@ -1450,7 +1451,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         ...(Array.isArray(source.channelActivitiesMade) && source.channelActivitiesMade.length > 0 ? { channelActivitiesMade: [...new Set(source.channelActivitiesMade.map(asText).filter(Boolean))] } : {}),
         ...(Array.isArray(source.offeringActivitiesMade) && source.offeringActivitiesMade.length > 0 ? { offeringActivitiesMade: [...new Set(source.offeringActivitiesMade.map(asText).filter(Boolean))] } : {})
 
-    }));
+    })));
 
 }
 

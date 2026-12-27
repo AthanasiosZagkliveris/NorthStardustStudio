@@ -30,6 +30,7 @@ import {
 } from "../GlobalSettings.ts";
 import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, offeringShareWeights, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
 import { productionLimit, PRODUCTION_UNIT_GROUPS } from "../capability/production.ts";
+import { peopleASession } from "../capability/activityHours.ts";
 import { openingStock } from "../capability/openingStock.ts";
 import type { OpeningStockInput } from "./expectedSales.ts";
 import type { BusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
@@ -594,7 +595,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     });
     const firstSale = Math.max(0, openingIndex ?? 0);
     const units = input.openingStock ? openingStock(capability, input.openingStock.physical, openingDate, input.openingStock.place) : {};
-    const weights = input.engagement ? offeringShareWeights(capability.delivery, input.engagement.demand, input.revenuePage.streams).hours : {};
+    const weights = input.engagement ? offeringShareWeights(capability.delivery, input.engagement.demand, input.revenuePage.streams, (id, places) => peopleASession(capability, id, places)).hours : {};
     const totalWeight = Object.values(weights).reduce((sum, hours) => sum + hours, 0);
     // (The production overhead: the space and the Unit cards' recurring costs paid before the opening, written off as Pre-Operating Expenses.)
     const overheadLines = counted.filter(line => natureOf(line).before?.nature === "pre-operating" && (

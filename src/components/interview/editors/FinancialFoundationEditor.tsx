@@ -1,5 +1,6 @@
 import { employerPlaceOf } from "../../../framework/engine/financial/EmployerCosts.ts";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { peopleASession } from "../../../framework/engine/capability/activityHours.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
@@ -166,7 +167,7 @@ export default function FinancialFoundationEditor({
     });
 
     // (A shared cost split by hours or by revenue: what each Offering uses a month.)
-    const lines = consolidateCosts(page, costSourcesFor(legalEntity, countedCapability(capability), currency, offeringShareWeights(capability.delivery, asBusinessEngagementValue(engagementValue).demand, asFinancialSustainabilityValue(sustainabilityValue).streams)));
+    const lines = consolidateCosts(page, costSourcesFor(legalEntity, countedCapability(capability), currency, offeringShareWeights(capability.delivery, asBusinessEngagementValue(engagementValue).demand, asFinancialSustainabilityValue(sustainabilityValue).streams, (id, places) => peopleASession(capability, id, places))));
 
     // Whole units everywhere on this read-only page: an amount
     // someone can edit shows the string they typed, never this

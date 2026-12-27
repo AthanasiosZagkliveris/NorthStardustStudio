@@ -114,9 +114,9 @@ export const DELIVERY_HELP = {
     ],
     recurring: ["A subscription or retainer is served every period. Give each client's hours a week or a month. Weekly hours become monthly at about 4.33 weeks a month."],
     effort: [
-        "The working hours one unit of this Offering takes, by each person who works on it.",
-        "A founder's hours add up to their month. A staff member's come out of their Working Hours. A partner's or supplier's are paid for on their own card.",
-        "To share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering."
+        "The working hours one unit of this Offering needs, whoever does them: one product, one project, one session, or each client a month.",
+        "Who does them comes from the Team hours of its Make the products, Deliver the service or Production card, which share this total. The card plans the hours, this total says what the sales need: they are compared, never added.",
+        "To share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and put them in the card's Team."
     ],
     expected: ["The expected sales are the Offering's, from Sales Forecast on Foundation & Engagement."],
     unit: [
