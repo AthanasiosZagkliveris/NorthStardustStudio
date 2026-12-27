@@ -1,6 +1,6 @@
 # The research and the sources (Research 1 to 27)
 
-Status: **index**, written 2026-12-26. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
+Status: **index**, written 2026-12-27. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
 The research behind the app, in seven topics: **sources & lists** (the source register 1, the lists and classifications 3, the owner's positioning data and its sources 5, 6); **law** (age limits 4, the Terms of Use 11, the figures the law sets 25, how each country's law is divided 26, the law behind each rule 27); **business** (costs, resources and activities 2, delivery and capacity 7, start-up funding 24); **similar apps** (what Tiles lacks against them 16, Tiles' competitors 23); **screens & behaviour** (tables on phones 14, currencies 15, the help and data pages 17, welcoming new users 18, tour videos 19, calendar apps 21, settings screens 22); **the app's technology** (app formats and stores 9, protecting the code 10, speed 12, organising the documents and code 13, stopping layout regressions 20); and the **Beta** questionnaire 8.
 

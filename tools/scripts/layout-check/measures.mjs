@@ -737,7 +737,12 @@ export function measureColumnEnds() {
         const positions = layer.style.backgroundPosition.split(", ");
         const sizes = layer.style.backgroundSize.split(", ");
         for (const column of level) {
-            const band = column.lastElementChild;
+            // (The column's last band, where a part groups its bands in a wrapper of its own: the Mission's and the Vision's questions and statement stand in one
+            // SingleColumn, its last band the statement (owner, 2026-12-26, M1). The wrapper draws no colour, so its own last band is the one measured.)
+            let band = column.lastElementChild;
+            while (!band.matches(".legal-entity-org-section") && band.dataset.endBand === undefined && band.lastElementChild?.matches(".legal-entity-org-section, :has(.legal-entity-org-section)")) {
+                band = band.lastElementChild;
+            }
             const colour = band.dataset.endBand ?? getComputedStyle(band).backgroundColor;
             const r = column.getBoundingClientRect();
             const middle = (r.left + r.right) / 2 - box.left - layer.clientLeft;

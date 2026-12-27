@@ -1,6 +1,6 @@
 # Tiles: index of the documents
 
-Status: **index**, written 2026-12-26. The one index of every document in the repository: one line per document, with where it is, what kind it is, what it holds and when it last changed (the date of its last commit). It is written from the code on every change, so it stays up to date.
+Status: **index**, written 2026-12-27. The one index of every document in the repository: one line per document, with where it is, what kind it is, what it holds and when it last changed (the date of its last commit). It is written from the code on every change, so it stays up to date.
 
 ## How the documents are kept
 
@@ -75,7 +75,7 @@ The pages of the four Systems (Identity, Brand, Business, Strategy), the Invento
 | [03-specifications/03-business-system/06-costs-funding-and-position.md](03-specifications/03-business-system/06-costs-funding-and-position.md) | specification | Section 5: Costs, Funding & Position, drawn on the page Financials. | 2026-12-22 |
 | [03-specifications/05-inventory/README.md](03-specifications/05-inventory/README.md) | current design | The Inventory: the help tile of Infrastructure & Capability that holds every card of the page, as tiles or a table, under one funnel. | 2026-11-21 |
 | [03-specifications/04-strategy-system/01-situation-and-direction.md](03-specifications/04-strategy-system/01-situation-and-direction.md) | current design | 4. Strategy System, Situation & Direction: the four Master Tiles, the cards of the Strategic Period, what the page reads and writes, and the rules it follows. | 2026-12-23 |
-| [03-specifications/06-workbook/README.md](03-specifications/06-workbook/README.md) | current design | The Workbook: the page drawn as a dialog, and each of its sections: Business Documents, Financial Documents, Review, References and Glossary, Card Notes. | 2026-12-22 |
+| [03-specifications/06-workbook/README.md](03-specifications/06-workbook/README.md) | current design | The Workbook: the page drawn as a dialog, and each of its sections: Business Documents, Financial Documents, Review, References and Glossary, Card Notes. | 2026-12-26 |
 | [03-specifications/07-settings/README.md](03-specifications/07-settings/README.md) | specification | Settings: the Settings screen (how it is drawn and the rule each part follows), the reading mode (Appearance) and Focus, all three in the header's Menu. | 2026-12-23 |
 
 ## 5. The design of the Foundation (`04-foundation/`, Foundation 1 and 2)
