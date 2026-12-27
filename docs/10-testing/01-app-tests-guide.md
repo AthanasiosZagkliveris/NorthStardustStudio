@@ -343,7 +343,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
   - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 
-#### BusinessEngagementEditor.test.tsx (28)
+#### BusinessEngagementEditor.test.tsx (27)
 
 - **BusinessEngagementEditor folding** (6)
   - starts the per-Offering blocks and the page sections open (they are content)
@@ -367,9 +367,8 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
 - **BusinessEngagementEditor starts from Page 1 (phase 5f, 2026-11-09)** (2)
   - reads Customers Buy from the Offering's O3, shown as the terms say it (owner, 2026-11-13 16:50)
   - keeps the terms over an answer saved before: a retainer is bought every month
-- **BusinessEngagementEditor without a physical item (Questions 2, 11.7)** (2)
-  - hides the Physical Delivery and Retail & Wholesale channels while no Offering is physical, as Page 3 hides its physical categories
-  - says which channel categories are hidden: only the two physical ones, only with no physical item, only while unused
+- **BusinessEngagementEditor without a physical item (Questions 2, 11.7)** (1)
+  - offers Retail & Wholesale whatever the Offerings, a service's too, where the answers suggest it (owner, 2026-12-27: no hiding without a physical item)
 - **Customer Engagement follows the Foundation (Questions 17, section 3)** (5)
   - suggests a channel from how the customers discover you, in the one grid of channels, and pressing it adds that channel at its stage
   - links a subchannel tile's Offerings only where they have cards of their own (owner, 2026-11-16 14:24)
@@ -818,7 +817,7 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
 - **the opened card's columns: everything under the head starts and ends at the name cell** (1)
   - lays a Resource / Activity / Partner / Provider card out on three columns (the marker, the content, the x) with the head on a subgrid
 
-#### BusinessCapabilityEditor.test.tsx (21)
+#### BusinessCapabilityEditor.test.tsx (20)
 
 - **BusinessCapabilityEditor lists of cards as boxes** (7)
   - adds a Resource with the add box, which opens it at once; the earlier ones stay closed boxes
@@ -845,9 +844,8 @@ Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, 
   - shows Delivered as O3's record, starts Calendar Time from O15, and asks what can hold up delivery (DV12) in place of Constraints
   - starts Every month for a retainer, and saves the start with the first thing written
   - keeps the page's own Delivery over the starts
-- **BusinessCapabilityEditor without a physical item (Questions 2, 11.7; phase 5f)** (2)
-  - hides Vehicles and Materials & Inventory in the Offering's Resources while every Offering is a service and they hold no card
-  - shows them for a physical item, and shows a category that holds a card whatever the Offerings
+- **BusinessCapabilityEditor without a physical item (Questions 2, 11.7; phase 5f)** (1)
+  - shows Vehicles and Materials & Inventory in the Offering's Resources whatever the Offerings, a service's too (owner, 2026-12-27)
 
 #### CardDatesAndStatuses.test.tsx (8)
 
@@ -2556,7 +2554,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - falls back to the time zone where the language names no region of the six
   - suggests nothing for any other country
 
-#### JourneySuggestions.test.ts (40)
+#### JourneySuggestions.test.ts (39)
 
 - **the channels the Foundation suggests, stage by stage** (6)
   - Quillfield's NYC Service Firms: every stage from its Page 1 answers
@@ -2586,11 +2584,10 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - each tick its delivery subchannel, Other by the name written; a session suggests the booking page
 - **Other as a list (owner, 2026-11-15 16:43: "Other could be more than 1 channel!")** (1)
   - two names give two channels; a row removed takes its untouched channel away; an old text is read once by its commas
-- **discovery and trial options** (4)
+- **discovery and trial options** (3)
   - adverts by where they are seen, flyers and post: each named at Discover
   - free samples, tasters or trials: one way per Offering's form, a Demo with none
   - D1 offers every way to try it whatever the Offerings, each its channel at Evaluation; the old demo becomes A demo (owner, 2026-12-26 22:47 UTC+2)
-  - a Free Sample is hidden from its picker while no Offering is physical
 - **relationship types and Customer Sources from the answers** (3)
   - where they reach you for help makes the types: a help centre Self-Service, the community Community, every direct way Personal Assistance (2026-12-17)
   - an Other relationship type is named; its label is its name
@@ -2924,7 +2921,7 @@ Each test runs the app's logic without drawing anything: the questions and choic
 - **a page's name** (1)
   - leaves out the period placeholder
 
-#### EffectiveAnswers.test.ts (26)
+#### EffectiveAnswers.test.ts (25)
 
 - **a field set saves that field only** (1)
   - takes the field, its ratings and its Other from the answers shown, and nothing else
@@ -2948,9 +2945,8 @@ Each test runs the app's logic without drawing anything: the questions and choic
   - starts Calendar Time from O15's band for an Offering delivered per unit only
   - finds an Offering by its id in any Segment, and gives nothing for an id not on Page 1
   - reads an answer saved before under O3 and O3t as today's (offeringTypeRead)
-- **an Offering without a physical item (Questions 2, 11.7)** (2)
+- **an Offering without a physical item (Questions 2, 11.7)** (1)
   - is a Service or a Digital product; an Offering with no Type may have one
-  - hides the physical groups only when every Offering is without one, and not when there are no Offerings
 - **a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)** (4)
   - keeps the Segment's Who decides, and an Offering's How do you take payments?, empty through a reload and a change of their source
   - keeps a Profile's D1 and D3, and an Offering's O20, empty through a reload and a change of their source

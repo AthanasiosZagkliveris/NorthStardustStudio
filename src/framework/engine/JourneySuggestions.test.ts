@@ -6,7 +6,6 @@ import { createDemand, createDemandSource } from "./DemandCapacity.ts";
 import { relationshipTypeLabel } from "./businessFoundation/engagementReaders.ts";
 import { effectiveProfileAnswers } from "./answers/EffectiveAnswers.ts";
 import { PROFILE_QUESTIONS, profileOptionsShown } from "./choices/ProfileQuestions.ts";
-import { subchannelHidden } from "./businessFoundation/channelCategories.ts";
 import lumenText from "../../data/examples/lumen-and-loom-studio.json?raw";
 import quillText from "../../data/examples/quillfield-automation-llc.json?raw";
 import type { SegmentIdentity } from "./SegmentContext";
@@ -335,11 +334,6 @@ describe("discovery and trial options", () => {
         expect(shown).toEqual(expect.arrayContaining(tries));
     });
 
-    test("a Free Sample is hidden from its picker while no Offering is physical", () => {
-        expect(subchannelHidden("Samples & Trials", "Free Sample", true)).toBe(true);
-        expect(subchannelHidden("Samples & Trials", "Free Sample", false)).toBe(false);
-        expect(subchannelHidden("Samples & Trials", "Demo", true)).toBe(false);
-    });
 });
 
 /* Owner, 2026-11-16 19:18: relationship types and Customer Sources come from the answers, as the channels do, with Other written in. */
