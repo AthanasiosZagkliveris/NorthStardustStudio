@@ -5175,7 +5175,7 @@ export function measureDialogTileItemSize() {
         const words = title.querySelector(":scope > :is(.section-tile-title-named, .section-tile-title-lines)") ?? title;
         const size = parseFloat(getComputedStyle(words).fontSize);
         if (Math.abs(size - want) > 0.1) {
-            out.push({ rule: "a dialog's tile titles are the item step, the small step together where one does not fit, the small step on a phone (the body step since 2026-12-27)", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, wanted " + want + "px" + (phone ? " (a phone)" : anySmall ? " (one title does not fit)" : "") });
+            out.push({ rule: "a dialog's tile titles are the body step, the small step together where one does not fit, the small step on a phone", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, wanted " + want + "px" + (phone ? " (a phone)" : anySmall ? " (one title does not fit)" : "") });
         }
     }
     return out;
