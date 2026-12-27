@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,047 tests in 296 files.**
+**3,048 tests in 296 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,156 | 120 |
-| [Business rules](#business-rules-every-test) | 1,391 | 120 |
+| [Business rules](#business-rules-every-test) | 1,392 | 120 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2062,7 +2062,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-120 files, 1,391 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+120 files, 1,392 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 540 tests)
 
@@ -4071,7 +4071,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds nothing for a week within the card's Working Hours
   - costs nothing for a partner's or a supplier's Hrs: they are not in the Taskbook, their card holds their cost (owner, 2026-12-21)
 
-### src/framework/engine/legal/ (11 files, 78 tests)
+### src/framework/engine/legal/ (11 files, 79 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -4099,9 +4099,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (13)
+#### LegalFigures.test.ts (14)
 
-- **the figures register** (11)
+- **the figures register** (12)
   - keeps every row sourced, checked and its values in date order
   - gives the value in force on a day, with when it started and when the next starts
   - gives the minimum wage by age and apprenticeship (gov.uk)
@@ -4112,6 +4112,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - holds the consumption-tax registration thresholds of the five countries that have one
   - says in the "i" when a value started, the next one, and when it was checked
   - holds the company registry fees and the Universal Credit standard allowance
+  - clears a row once it is read again: never due on the day it is checked, on any day of the year (no repeat loop)
   - dates the next review and lists the rows due
 - **the activity-code editions (Research 25 L1 to L5)** (1)
   - holds, for every list the app ships, the edition that list is built from, never projected

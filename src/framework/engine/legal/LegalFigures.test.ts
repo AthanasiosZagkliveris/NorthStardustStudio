@@ -141,11 +141,29 @@ describe("the figures register", () => {
         expect(figureOn<Record<string, number>>("uc-standard-allowance", "GB", "2026-12-14")?.value["single-25"]).toBe(424.9);
     });
 
+    it("clears a row once it is read again: never due on the day it is checked, on any day of the year (no repeat loop)", () => {
+        for (const figure of LEGAL_FIGURES) {
+            for (let month = 1; month <= 12; month++) {
+                for (const date of [1, 15, 28, 31]) {
+                    const day = new Date(2027, month - 1, date);
+                    if (day.getMonth() !== month - 1) {
+                        continue;
+                    }
+                    const checked = day.getFullYear() + "-" + String(month).padStart(2, "0") + "-" + String(date).padStart(2, "0");
+                    expect(nextReview({ ...figure, checked }) > checked).toBe(true);
+                    expect(figuresDue(checked, [{ ...figure, checked }])).toEqual([]);
+                }
+            }
+        }
+    });
+
     it("dates the next review and lists the rows due", () => {
         const row = (checked: string, review: LegalFigure["review"]): LegalFigure => ({ ...LEGAL_FIGURES[0], checked, review });
         expect(nextReview(row("2026-12-14", { yearlyOn: "12-01" }))).toBe("2027-12-01");
         expect(nextReview(row("2026-11-19", { yearlyOn: "12-01" }))).toBe("2026-12-01");
         expect(nextReview(row("2026-11-19", { months: 6 }))).toBe("2027-05-19");
+        expect(nextReview(row("2026-08-31", { months: 6 }))).toBe("2027-02-28");
+        expect(nextReview(row("2027-08-31", { months: 6 }))).toBe("2028-02-29");
         const due = row("2026-11-19", { yearlyOn: "12-01" });
         expect(figuresDue("2026-12-14", [due, row("2026-12-14", { months: 12 })])).toEqual([due]);
         expect(figuresDue("2026-12-14")).toEqual([]);
