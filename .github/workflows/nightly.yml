@@ -31,15 +31,30 @@ jobs:
 
       - name: Figures due for review
         id: due
-        run: node tools/scripts/figures/due.mjs > figures-due.md || echo "due=yes" >> "$GITHUB_OUTPUT"
+        # (Exit 0: nothing due; 3: rows due; anything else is a fault in the check, which fails the job rather than opening an issue.)
+        run: |
+          set +e
+          node tools/scripts/figures/due.mjs > figures-due.md
+          code=$?
+          set -e
+          if [ "$code" = 3 ]; then echo "due=yes" >> "$GITHUB_OUTPUT"; elif [ "$code" != 0 ]; then cat figures-due.md; exit "$code"; fi
 
-      - name: Open or add to the issue
-        if: steps.due.outputs.due == 'yes'
+      - name: Open, add to or close the issue
         env:
           GH_TOKEN: ${{ github.token }}
+          DUE: ${{ steps.due.outputs.due }}
+        # (One open issue at a time. A night adds a comment only when the list differs from the last one it holds, so an unchanged list is not repeated
+        # every night; a night with nothing due closes the open issue.)
         run: |
-          open=$(gh issue list --state open --search "Figures due for review in:title" --json number --jq '.[0].number')
-          if [ -n "$open" ]; then gh issue comment "$open" --body-file figures-due.md; else gh issue create --title "Figures due for review" --body-file figures-due.md; fi
+          open=$(gh issue list --state open --search "Figures due for review in:title" --json number --jq '.[0].number // empty')
+          if [ "$DUE" = "yes" ]; then
+            if [ -z "$open" ]; then gh issue create --title "Figures due for review" --body-file figures-due.md; exit 0; fi
+            last=$(gh issue view "$open" --json body,comments --jq '(.comments | last | .body) // .body')
+            if [ "$(printf '%s' "$last" | sed '1d')" = "$(sed '1d' figures-due.md)" ]; then echo "The list is unchanged."; exit 0; fi
+            gh issue comment "$open" --body-file figures-due.md
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "No figure is due for review: every row has been read again."
+          fi
 
   layout-full:
     runs-on: ubuntu-latest
