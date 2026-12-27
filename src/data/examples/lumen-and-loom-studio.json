@@ -482,7 +482,7 @@
                   "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYAAACadoJwAAAQAElEQVR4AezbP44sy1IH4NFz2QqsAB+BAQ4uwmIBLOEtgQVgIVwcMED4rABWgYcENu/NzOmjnjw93fUnszIi8ru6Pd1ZXZUZ8UU7P13d3/zv//z3/3sx8BvwG/Ab8BvwG/Ab8BvwG/Ab8Bu44jfwmzf/ECAwScCxBAgQIECAAIH1BASQ9WauYwIECBAgQIAAAQLTBASQafQOJkCAAAECBAisJ6BjAgKI3wABAgQIECBAgAABApcJCCCXUbcHWRMgQIAAAQIECBBYT0AAWW/mOiZAgAABAgQIECAwTUAAmUbvYAIECBAgsJ6AjgkQICCA+A0QIECAAAECBAgQqC8QpkMBJMwoFEKAAAECBAgQIECgvoAAUn/GOmwFrAkQIECAAAECBKYJCCDT6B1MgACB9QR0TIAAAQIEBBC/AQIECBAgQIBAfQEdEggjIICEGYVCCBAgQIAAAQIECNQXWC+A1J+pDgkQIECAAAECBAiEFRBAwo5GYQTqCeiIAAECBAgQICCA+A0QIECAAIH6AjokQIBAGAEBJMwoFEKAAAECBAgQIFBPQEetgADSilgTIECAAAECBAgQIDBMQAAZRmvjVsCaAAECBAgQIECAgADiN0CAAIH6AjokQIAAAQJhBASQMKNQCAECBAgQIFBPQEcECLQCAkgrYk2AAAECBAgQIECAwDCBywLIsA5sTIAAAQIECBAgQIBAGgEBJM2oFErgsIAHCRAgQIAAAQJhBASQMKNQCAECBAjUE9ARAQIECLQCAkgrYk2AAAECBAgQIJBfQAdhBQSQsKNRGAECBAgQIECAAIF6AgJIvZm2HVkTIECAAAECBAgQCCMggIQZhUIIEKgnoCMCBAgQIECgFRBAWhFrAgQIECBAIL+ADggQCCsggIQdjcIIECBAgAABAgQI5BN4VbEA8krI9wQIECBAgAABAgQIdBMQQLpR2ohAK2BNgAABAgQIECDQCgggrYg1AQIECOQX0AEBAgQIhBUQQMKORmEECBAgQIAAgXwCKibwSkAAeSXkewIECBAgQIAAAQIEugkIIN0o242sCRAgQIAAAQIECBBoBQSQVsSaAIH8AjogQIAAAQIEwgoIIGFHozACBAgQIJBPQMUECBB4JSCAvBLyPQECBAgQIECAAIH4AmkqFEDSjEqhBAgQIECAAAECBPILCCD5Z6iDVsCaAAECBAgQIEAgrIAAEnY0CiNAgEA+ARUTIECAAIFXAgLIKyHfEyBAgAABAgTiC6iQQBoBASTNqBRKgAABAgQIECBAIL9AvQCSfyY6IECAAAECBAgQIFBWQAApO1qNEbhewIkECBAgQIAAgVcCAsgrId8TIECAAIH4AiokQIBAGgEBJM2oFEqAAAECBAgQIBBPQEV7BQSQvWLuJ0CAAAECBAgQIEDgsIAAcpjOg62ANQECBAgQIECAAIFXAgLIKyHfEyBAIL6ACgkQIECAQBoBASTNqBRKgAABAgQIxBNQEQECewUEkL1i7idAgAABAgQIECBA4LBAtwByuAIPEiBAgAABAgQIECCwjIAAssyoNVpYQGsECBAgQIAAgTQCAkiaUSmUAAECBOIJqIgAAQIE9goIIHvF3E+AAAECBAgQIDBfQAVpBQSQtKNTOAECBAgQIECAAIF8AuEDyB//+V+93V73vLdr7++LX0/hcz+jCJ//62/+8u32uq/ndu393fVPo8gO97VF+Px3//YPb7fXfT23a+/vrn8aRXa4ry3C5//7z9++3V739dyuvb+7/mkU2eG+tgif/+TP/uLt9rqv53bt/d31T6PIDve1ZfocPoBkwlQrAQKrCeiXAAECBAgQ2CsggOwVcz8BAgQIECAwX0AFBAikFRBA0o5O4QQIECBAgAABAgSuFzh7ogByVtDzBAgQIECAAAECBAhsFhBANlO5kUArYE2AAAECBAgQILBXQADZK+Z+AgQIEJgvoAICBAgQSCsggKQdncIJECBAgAABAtcLOJHAWQEB5Kyg5wkQIECAAAECBAgQ2CwggGymam+0JkCAAAECBAgQIEBgr4AAslfM/QQIzBdQAQECBAgQIJBWQABJOzqFEyBAgACB6wWcSIAAgbMCAshZQc8TIECAAAECBAgQGC9Q5gQBpMwoNUKAAAECBAgQIEAgvoAAEn9GKmwFrAkQIECAAAECBNIKCCBpR6dwAgQIXC/gRAIECBAgcFZAADkr6HkCBAgQIECAwHgBJxAoIyCAlBmlRggQIECAAAECBAjEF8gXQOKbqpAAAQIECBAgQIAAgW8EBJBvYFwmQOBXAVcIECBAgAABAmcFBJCzgp4nQIAAAQLjBZxAgACBMgICSJlRaoQAAQIECBAgQKC/gB17CwggvUXtR4AAAQIECBAgQIDAtwICyLc0vmgFrAkQIECAAAECBAicFRBAzgp6ngABAuMFnECAAAECBMoICCBlRqkRAgQIECBAoL+AHQkQ6C0ggPQWtR8BAgQIECBAgAABAt8KbA4g3+7gCwIECBAgQIAAAQIECGwUEEA2QrmNwEQBRxMgQIAAAQIEyggIIGVGqRECBAgQ6C9gRwIECBDoLSCA9Ba1HwECBAgQIECAwHkBO5QVEEDKjlZjBAgQIECAAAECBOIJCCDxZtJWZE2AAAECBAgQIECgjIAAUmaUGiFAoL+AHQkQIECAAIHeAgJIb1H7ESBAgAABAucF7ECAQFkBAaTsaDVGgAABAgQIECBAYL/A6CcEkNHC9idAgAABAgQIECBA4KeAAPKTwgcCrYA1AQIECBAgQIBAbwEBpLeo/QgQIEDgvIAdCBAgQKCsgABSdrQaI0CAAAECBAjsF/AEgdECAshoYfsTIECAAAECBAgQIPBTQAD5SdF+sCZAgAABAgQIECBAoLeAANJb1H4ECJwXsAMBAgQIECBQVkAAKTtajREgQIAAgf0CniBAgMBoAQFktLD9CRAgQIAAAQIECLwWWOYOAWSZUWuUAAECBAgQIECAwHwBAWT+DFTQClgTIECAAAECBAiUFRBAyo5WYwQIENgv4AkCBAgQIDBaQAAZLWx/AgQIECBAgMBrAXcQWEZAAFlm1BolQIAAAQIECBAgMF8gXgCZb6ICAgQIECBAgAABAgQGCQggg2BtSyCjgJoJECBAgAABAqMFBJDRwvYnQIAAAQKvBdxBgACBZQQEkGVGrVECBAgQIECAAIFfBVy5WkAAuVrceQQIECBAgAABAgQWFhBAFh5+27o1AQIECBAgQIAAgdECAshoYfsTIEDgtYA7CBAgQIDAMgICyDKj1igBAgQIECDwq4ArBAhcLSCAXC3uPAIECBAgQIAAAQILC/wMIAsbaJ0AAQIECBAgQIAAgYsEBJCLoB1D4ImArwgQIECAAAECywgIIMuMWqMECBAg8KuAKwQIECBwtYAAcrW48wgQIECAAAECBN7eGCwrIIAsO3qNEyBAgAABAgQIELheQAC53rw90ZoAAQIECBAgQIDAMgICyDKj1igBAr8KuEKAAAECBAhcLSCAXC3uPAIECBAgQODtjQEBAssKCCDLjl7jBAgQIECAAAECKwrM7lkAmT0B5xMgQIAAAQIECBBYSEAAWWjYWm0FrAkQIECAAAECBK4WEECuFnceAQIECLy9MSBAgACBZQUEkGVHr3ECBAgQIEBgRQE9E5gtIIDMnoDzCRAgQIAAAQIECCwksHAAWWjKWiVAgAABAgQIECAQREAACTIIZRBYSkCzBAgQIECAwLICAsiyo9c4AQIECKwooGcCBAjMFhBAZk/A+QQIECBAgAABAisI6PGHgADyA8IbAQIECBAgQIAAAQLjBQSQ8cZOaAWsCRAgQIAAAQIElhUQQJYdvcYJEFhRQM8ECBAgQGC2gAAyewLOJ0CAAAECBFYQ0CMBAj8EBJAfEN4IECBAgAABAgQIEBgvcH0AGd+TEwgQIECAAAECBAgQCCoggAQdjLIIjBCwJwECBAgQIEBgtoAAMnsCzidAgACBFQT0SIAAAQI/BASQHxDeCBAgQIAAAQIEKgroKZqAABJtIuohQIAAAQIECBAgUFhAACk83LY1awIECBAgQIAAAQKzBQSQ2RNwPgECKwjokQABAgQIEPghIID8gPBGgAABAgQIVBTQEwEC0QQEkGgTUQ8BAgQIECBAgACBCgLf9CCAfAPjMgECBAgQIECAAAEC/QUEkP6mdiTQClgTIECAAAECBAj8EBBAfkB4I0CAAIGKAnoiQIAAgWgCAki0iaiHAAECBAgQIFBBQA8EvhEQQL6BcZkAAQIECBAgQIAAgf4CAkh/03ZHawIECBAgQIAAAQIEfggIID8gvBEgUFFATwQIECBAgEA0AQEk2kTUQ4AAAQIEKgjogQABAt8ICCDfwLhMgAABAgQIECBAIKNA9JoFkOgTUh8BAgQIECBAgACBQgICSKFhaqUVsCZAgAABAgQIEIgmIIBEm4h6CBAgUEFADwQIECBA4BsBAeQbGJcJECBAgAABAhkF1EwguoAAEn1C6iNAgAABAgQIECBQSKBwACk0Ja0QIECAAAECBAgQKCIggBQZpDYIhBJQDAECBAgQIEDgGwEB5BsYlwkQIECAQEYBNRMgQCC6gAASfULqI0CAAAECBAgQyCCgxo0CAshGKLcRIECAAAECBAgQIHBeQAA5b2iHVsCaAAECBAgQIECAwDcCAsg3MC4TIEAgo4CaCRAgQIBAdAEBJPqE1EeAAAECBAhkEFAjAQIbBQSQjVBuI0CAAAECBAgQIEDgvED/AHK+JjsQIECAAAECBAgQIFBUQAApOlhtrSmgawIECBAgQIBAdAEBJPqE1EeAAAECGQTUSIAAAQIbBQSQjVBuI0CAAAECBAgQiCigpmwCAki2iamXAAECBAgQIECAQGIBASTx8NrSrQkQIECAAAECBAhEFxBAok9IfQQIZBBQIwECBAgQILBRQADZCOU2AgQIECBAIKKAmggQyCYggGSbmHoJECBAgAABAgQIRBA4WIMAchDOYwQIECBAgAABAgQI7BcQQPabeYJAK2BNgAABAgQIECCwUUAA2QjlNgIECBCIKKAmAgQIEMgmIIBkm5h6CRAgQIAAAQIRBNRA4KCAAHIQzmMECBAgQIAAAQIECOwXEED2m7VPWBMgQIAAAQIECBAgsFFAANkI5TYCBCIKqIkAAQIECBDIJiCAZJuYegkQIECAQAQBNRAgQOCggAByEM5jBAgQIECAAAECBGYIZD9TAMk+QfUTIECAAAECBAgQSCQggCQallJbAWsCBAgQIECAAIFsAgJItomplwABAhEE1ECAAAECBA4KCCAH4TxGgAABAgQIEJgh4EwC2QUEkOwTVD8BAgQIECBAgACBRAKJA0giZaUSIECAAAECBAgQIPAhIIB8MPhDgMAuATcTIECAAAECBA4KCCAH4TxGgAABAgRmCDiTAAEC2QUEkOwTVD8BAgQIECBAgMAVAs7ofBM6WAAAEABJREFUJCCAdIK0DQECBAgQIECAAAECrwUEkNdG7mgFrAkQIECAAAECBAgcFBBADsJ5jAABAjMEnEmAAAECBLILCCDZJ6h+AgQIECBA4AoBZxAg0ElAAOkEaRsCBAgQIECAAAECBF4L7A8gr/d0BwECBAgQIECAAAECBB4KCCAPWVwkEFNAVQQIECBAgACB7AICSPYJqp8AAQIErhBwBgECBAh0EhBAOkHahgABAgQIECBAYISAPasJCCDVJqofAgQIECBAgAABAoEFBJDAw2lLsyZAgAABAgQIECCQXUAAyT5B9RMgcIWAMwgQIECAAIFOAgJIJ0jbECBAgAABAiME7EmAQDUBAaTaRPVDgAABAgQIECBAoIfAoD0EkEGwtiVAgAABAgQIECBA4FcBAeRXE1cItALWBAgQIECAAAECnQQEkE6QtiFAgACBEQL2JECAAIFqAgJItYnqhwABAgQIECDQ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89YtAQIECBAgQIAAgakCAshUfoe3AtYECBAgQIAAAQK1BQSQ2vPVHQECBLYKuI8AAQIECFwiIIBcwuwQAgQIECBAgMB3Aq4TWEtAAFlr3rolQIAAAQIECBAgMFUgVACZKuFwAgQIECBAgAABAgSGCwggw4kdQCCFgCIJECBAgAABApcICCCXMDuEAAECBAh8J+A6AQIE1hIQQNaat24JECBAgAABAgRuAt6nCAggU9gdSoAAAQIECBAgQGBNAQFkzbm3XVsTIECAAAECBAgQuERAALmE2SEECBD4TsB1AgQIECCwloAAsta8dUuAAAECBAjcBLwTIDBFQACZwu5QAgQIECBAgAABAmsKvAeQNTvXNQECBAgQIECAAAEClwsIIJeTO5DAvYDPBAgQIECAAIG1BASQteatWwIECBC4CXgnQIAAgSkCAsgUdocSIECAAAECBNYV0PnaAgLI2vPXPQECBAgQIECAAIFLBQSQS7nbw6wJECBAgAABAgQIrCUggKw1b90SIHAT8E6AAAECBAhMERBAprA7lAABAgQIrCugcwIE1hYQQNaev+4JECBAgAABAgTWEQjRqQASYgyKIECAAAECBAgQILCGgACyxpx12QpYEyBAgAABAgQITBEQQKawO5QAAQLrCuicAAECBNYWEEDWnr/uCRAgQIAAgXUEdEoghIAAEmIMiiBAgAABAgQIECCwhsCaAWSN2eqSAAECBAgQIECAQDgBASTcSBREoLaA7ggQIECAAIG1BQSQteevewIECBBYR0CnBAgQCCEggIQYgyIIECBAgAABAgTqCujsXkAAudfwmQABAgQIECBAgACBoQICyFBem7cC1gQIECBAgAABAmsLCCBrz1/3BAisI6BTAgQIECAQQkAACTEGRRAgQIAAAQJ1BXRGgMC9gAByr+EzAQIECBAgQIAAAQJDBS4NIEM7sTkBAgQIECBAgAABAuEFBJDwI1IggS4CNiFAgAABAgQIhBAQQEKMQREECBAgUFdAZwQIECBwLyCA3Gv4TIAAAQIECBAgUEdAJyEFBJCQY1EUAQIECBAgQIAAgZoCAkjNubZdWRMgQIAAAQIECBAIISCAhBiDIggQqCugMwIECBAgQOBeQAC51/CZAAECBAgQqCOgEwIEQgoIICHHoigCBAgQIECAAAECeQWeVR4+gPzHv/zj2+1138jt2vu7659GkR3ua4vw+Q///p/ebq/7em7X3t9d/zSK7HBfW4TPf/unf/12e93Xc7v2/u76p1Fkh/vaInz+gz/67dvtdV/P7dr7u+ufRpEd7muL8Pnf//Wf326v+3pu197fXf80iuxwX1umz+EDSCZMtRL4VcAVAgQIECBAgACBewEB5F7DZwIECBCoI6ATAgQIEAgpIICEHIuiCBAgQIAAAQJ5BVRO4JmAAPJMx3cECBAgQIAAAQIECHQVEEC6crabWRMgQIAAAQIECBAgcC8ggNxr+EyAQB0BnRAgQIAAAQIhBQSQkGNRFAECBAgQyCugcgIECDwTEECe6fiOAAECBAgQIECAQB6BFJUKICnGpEgCBAgQIECAAAECNQQEkBpz1EUrYE2AAAECBAgQIBBSQAAJORZFESBAIK+AygkQIECAwDMBAeSZju8IECBAgAABAnkEVEoghYAAkmJMiiRAgAABAgQIECBQQ6BmAKkxG10QIECAAAECBAgQKCcggJQbqYYIzBVwOgECBAgQIEDgmYAA8kzHdwQIECBAII+ASgkQIJBCQABJMSZFEiBAgAABAgQIxBVQ2R4BAWSPlnsJECBAgAABAgQIEDglIICc4vNwK2BNgAABAgQIECBA4JmAAPJMx3cECBDII6BSAgQIECCQQkAASTEmRRIgQIAAAQJxBVRGgMAeAQFkj5Z7CRAgQIAAAQIECBA4JdA1gJyqxMMECBAgQIAAAQIECJQXEEDKj1iDiwhokwABAgQIECCQQkAASTEmRRIgQIBAXAGVESBAgMAeAQFkj5Z7CRAgQIAAAQIE4gioJKWAAJJybIomQIAAAQIECBAgkFNAAMk5t7ZqawIECBAgQIAAAQIpBASQFGNSJAECcQVURoAAAQIECOwREED2aLmXAAECBAgQiCOgEgIEUgoIICnHpmgCBAgQIECAAAEC8wTOnCyAnNHzLAECBAgQIECAAAECuwQEkF1cbibQClgTIECAAAECBAjsERBA9mi5lwABAgTiCKiEAAECBFIKCCApx6ZoAgQIECBAgMA8AScTOCMggJzR8ywBAgQIECBAgAABArsEBJBdXO3N1gQIECBAgAABAgQI7BEQQPZouZcAgTgCKiFAgAABAgRSCgggKcemaAIECBAgME/AyQQIEDgjIICc0fMsAQIECBAgQIAAgesESpwkgJQYoyYIECBAgAABAgQI5BAQQHLMSZWtgDUBAgQIECBAgEBKAQEk5dgUTYAAgXkCTiZAgAABAmcEBJAzep4lQIAAAQIECFwn4CQCJQQEkBJj1AQBAgQIECBAgACBHAI5A0gOW1USIECAAAECBAgQINAICCANiCUBAs8FfEuAAAECBAgQOCMggJzR8ywBAgQIELhOwEkECBAoISCAlBijJggQIECAAAECBMYJ2LmngADSU9NeBAgQIECAAAECBAg8FRBAnvL4shWwJkCAAAECBAgQIHBGQAA5o+dZAgQIXCfgJAIECBAgUEJAACkxRk0QIECAAAEC4wTsTIBATwEBpKemvQgQIECAAAECBAgQeCqwK4A83cmXBAgQIECAAAECBAgQeCEggLwA8jWBIALKIECAAAECBAiUEBBASoxREwQIECAwTsDOBAgQINBTQADpqWkvAgQIECBAgACBfgJ2KikggJQcq6YIECBAgAABAgQIxBT4HQAAAP//v1cxtQAAAAZJREFUAwD4ukBSSGVRPQAAAABJRU5ErkJggg==",
                   "fileName": "yarn-palette.png",
                   "name": "Yarn Palette",
-                  "description": "Our five core yarn colours on the warp, shot in north light at the studio. Use to introduce the brand palette and on workshop materials."
+                  "description": "Our eight core yarn colours on the warp, shot in north light at the studio. Use to introduce the brand palette and on workshop materials."
                 }
               ]
             }
@@ -2588,7 +2588,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-26",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "3",
@@ -2630,7 +2630,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-26",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "3",
@@ -2722,7 +2722,7 @@
                       "deposit": "",
                       "category": "",
                       "group": "",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-17",
                       "endDate": "",
                       "activityId": "activity-1t2mxo8g",
                       "usefulLife": "",
@@ -2764,7 +2764,7 @@
                       "deposit": "",
                       "category": "equipment",
                       "group": "devices-tools",
-                      "startDate": "2025-04-01",
+                      "startDate": "2025-03-17",
                       "endDate": "",
                       "activityId": "",
                       "usefulLife": "3",
@@ -2894,8 +2894,8 @@
                     "madeBy": "",
                     "timing": "one-off",
                     "frequency": "",
-                    "startDate": "2025-03-03",
-                    "endDate": "2025-03-07",
+                    "startDate": "2025-02-17",
+                    "endDate": "2025-02-21",
                     "offeringShares": {},
                     "resources": [
                       {
@@ -2957,8 +2957,8 @@
                     "madeBy": "",
                     "timing": "one-off",
                     "frequency": "",
-                    "startDate": "2025-04-01",
-                    "endDate": "2025-04-30",
+                    "startDate": "2025-03-03",
+                    "endDate": "2025-03-10",
                     "offeringShares": {},
                     "resources": [],
                     "performerPeople": {},
@@ -3014,7 +3014,7 @@
                     "id": "activity-1t2mxo8g",
                     "category": "operational",
                     "name": "Set up Product photography",
-                    "description": "A window-light corner, the phone and the tripod. Shoot the first throws.",
+                    "description": "A window-light corner, the phone and the tripod. Shoot the first throws about ten days into the weaving, then arrange the shop window with them.",
                     "performerIds": [
                       "founder-3aux8uyh",
                       "founder-z2jgpf8v"
@@ -3026,8 +3026,8 @@
                     "madeBy": "resource-044hvqz1",
                     "timing": "one-off",
                     "frequency": "",
-                    "startDate": "2025-04-05",
-                    "endDate": "2025-04-30",
+                    "startDate": "2025-03-21",
+                    "endDate": "2025-03-28",
                     "offeringShares": {},
                     "resources": [
                       {
@@ -3363,9 +3363,9 @@
                 {
                   "id": "resource-c1ehnp3b",
                   "name": "Yarn",
-                  "quantity": "9",
+                  "quantity": "21",
                   "hoursAvailable": "",
-                  "description": "British wool DK yarn, bought by the cone for the throws. A square metre of throw takes about 1,350 m, 0.5 kg: £42.50. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m², 30%, 50% and 20% of the sales), about 0.75 kg (£63.75). The opening stock is for the first 12 throws, woven from 11 March: the throws on show in the studio, the ones for the online shop, and stock in the studio so it never looks empty.",
+                  "description": "Good quality British wool for the throws, in 500 g cones at £42.50 (£85 a kg) and 8 core colours (the workshops use a simpler wool). A square metre of throw takes about 0.5 kg. An average throw is 1.49 m² (lap 1.00, single 1.44, full 2.34 m², 30%, 50% and 20% of the sales), about 0.75 kg or 1.5 cones (£63.75). The first order goes in on 1 March to the supplier chosen in February and arrives by 7 March: 42 cones, 26 for the first 17 throws and 2 spare cones of each colour, so a late delivery never stops the looms. After that, an order every two weeks of about 16 cones, placed when about 24 are left (5 working days of delivery and the spares), always over £100 so delivery is £8.50. The opening throws are for display in the studio, the online shop, and stock so the studio never looks empty.",
                   "status": "costs",
                   "cost": {
                     "price": "85",
@@ -3383,7 +3383,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-03-10",
+                  "startDate": "2025-03-07",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3429,7 +3429,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-26",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3473,7 +3473,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-26",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3517,7 +3517,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-26",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3561,7 +3561,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-03-10",
+                  "startDate": "2025-03-07",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3607,7 +3607,7 @@
                   "deposit": "",
                   "category": "materials",
                   "group": "materials-stock",
-                  "startDate": "2025-03-10",
+                  "startDate": "2025-03-07",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "",
@@ -3653,7 +3653,7 @@
                   "deposit": "",
                   "category": "equipment",
                   "group": "production-machinery",
-                  "startDate": "2025-03-10",
+                  "startDate": "2025-03-01",
                   "endDate": "",
                   "activityId": "",
                   "usefulLife": "3",
@@ -3878,7 +3878,7 @@
                   "id": "activity-4etvpuzs",
                   "category": "marketing",
                   "name": "Open the Etsy shop and the ClassBento class",
-                  "description": "The Etsy shop with the first throws, and the Saturday workshop listed on ClassBento with its gift cards, once the first throws are woven.",
+                  "description": "The Etsy and ClassBento accounts opened in early March. The first throws listed on Etsy once they are photographed, about two weeks into the weaving, and the Saturday workshop listed on ClassBento with its gift cards, all ready for the opening.",
                   "performerIds": [
                     "founder-z2jgpf8v"
                   ],
@@ -3892,8 +3892,8 @@
                   "madeBy": "",
                   "timing": "one-off",
                   "frequency": "",
-                  "startDate": "2025-06-02",
-                  "endDate": "2025-07-15",
+                  "startDate": "2025-03-03",
+                  "endDate": "2025-03-31",
                   "offeringShares": {
                     "offering-nvfuu2km": "70",
                     "offering-8e935f0e": "30",
@@ -3957,7 +3957,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "weekly",
-                  "startDate": "2025-04-05",
+                  "startDate": "2025-03-01",
                   "endDate": "",
                   "offeringShares": {
                     "offering-nvfuu2km": "55.81",
@@ -4143,7 +4143,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "weekly",
-                  "startDate": "2025-03-11",
+                  "startDate": "2025-03-10",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [
@@ -4406,6 +4406,35 @@
                   "channelActivity": "A3"
                 },
                 {
+                  "id": "activity-lm-opening-evening",
+                  "category": "marketing",
+                  "name": "Opening evening for friends",
+                  "description": "After work on the opening day, a small celebration in the studio with friends, to mark the opening.",
+                  "performerIds": [
+                    "founder-z2jgpf8v",
+                    "founder-3aux8uyh"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": true,
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "one-off",
+                  "frequency": "",
+                  "startDate": "2025-04-01",
+                  "endDate": "2025-04-01",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "2",
+                    "founder-3aux8uyh": "2"
+                  }
+                },
+                {
                   "id": "activity-lm-open-studio",
                   "category": "marketing",
                   "name": "Christmas open studio weekend",
@@ -4508,8 +4537,8 @@
                   "madeBy": "",
                   "timing": "one-off",
                   "frequency": "",
-                  "startDate": "2025-04-01",
-                  "endDate": "2025-04-11",
+                  "startDate": "2025-03-26",
+                  "endDate": "2025-04-04",
                   "offeringShares": {},
                   "resources": [],
                   "performerPeople": {},

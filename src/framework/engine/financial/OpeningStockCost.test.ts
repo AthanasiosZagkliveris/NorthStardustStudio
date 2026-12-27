@@ -15,21 +15,21 @@ function foundationOf(text: string) {
 const sum = (values: readonly number[]) => Math.round(values.reduce((total, amount) => total + amount, 0) * 100) / 100;
 
 describe("the opening stock at cost (the opening stock plan, C3)", () => {
-    test("Lumen: 12 throws, £797.40 of materials and £689.94 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
+    test("Lumen: 13 throws ready and the yarn for 17 with its spares, and the first workshop kits, £2,472.88 of materials and £747.43 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
         const f = foundationOf(lumenText);
         const inventory = f.calculated!.inventory;
-        expect(sum(inventory.purchased)).toBe(797.4);
-        expect(sum(inventory.absorbed)).toBe(689.94);
-        expect(sum(inventory.released)).toBe(1487.34);
-        // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, 12 throws.)
-        expect(sum(inventory.covered)).toBe(797.4);
+        expect(sum(inventory.purchased)).toBe(2472.88);
+        expect(sum(inventory.absorbed)).toBe(747.43);
+        expect(sum(inventory.released)).toBe(3220.32);
+        // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, 42 cones of yarn, and the workshop yarn, frames and tea bought on 26 March.)
+        expect(sum(inventory.covered)).toBe(2472.88);
         // (Moved on the opening month, April 2025.)
-        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(689.94);
+        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(747.43);
     });
     test("Lumen's studio deposit is an asset returned later, apart from the launch budget", () => {
         const f = foundationOf(lumenText);
         expect(f.funds?.schedule.deposits).toBe(3750);
-        expect(f.funds?.schedule.startup).toBe(1057.93);
+        expect(f.funds?.schedule.startup).toBe(1422.93);
     });
     test("neither example has a date that cannot work (C7)", () => {
         expect(productionDateFaults(foundationOf(lumenText).capability, "2025-04-01")).toEqual([]);
