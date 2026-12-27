@@ -371,9 +371,12 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     $500 pilot and builds from $7,500; XRAY.Tech's design sprint is $2,500 and its maintenance from $2,500 a month. Only Quillfield's export words moved;
     every figure as it was. WRITE_GOLDEN=all.
     The same day, Squarespace Core at the monthly price on Squarespace's own page, $39 (was $36): Quillfield's costs rise $3 a month, its Funding Need
-    $26,473 -> $26,494. Quillfield's plan, forecast and export digests written again; Lumen's as they were. WRITE_GOLDEN=all.    2026-12-27 (owner, 08:36 UTC+2, "apply the corrections"): Quillfield's Care Retainer is paid before each month (How do they pay? Before, Payment
+    $26,473 -> $26,494. Quillfield's plan, forecast and export digests written again; Lumen's as they were. WRITE_GOLDEN=all.
+    2026-12-27 (owner, 08:36 UTC+2, "apply the corrections"): Quillfield's Care Retainer is paid before each month (How do they pay? Before, Payment
     Timing Upfront), the Audit's roadmap is the firm's to use with any builder, and each statement of work gives a right to payment for work done so far.
     Only the plan's and the export's words moved; every figure as it was. WRITE_GOLDEN=all.
+    2026-12-27 (owner's pick, 10:36 UTC+2, "Charge the Care Retainer per automation looked after"): the Retainer looks after up to five
+    automations, with bigger changes quoted; its six hours a month leave the offer. Only the words moved. WRITE_GOLDEN=all.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
