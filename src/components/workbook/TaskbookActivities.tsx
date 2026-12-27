@@ -71,10 +71,13 @@ export function BreaksParts({ value, onChange, onUsualStart, openDays, staff, ru
     const hasStaff = staff.length > 0;
     const taken = hasStaff || breaks.on;
     const limits = hasStaff ? breakLimitsOf(rule, staff.map(person => person.usualStart || opening)) : { earliest: "", latest: "" };
-    const setDay = (day: WeekdayId, patch: { from?: string; to?: string }) => {
+    const setDay = (day: WeekdayId, patch: { from?: string; to?: string; off?: boolean }) => {
         const row = { ...breaks.days[day], ...patch };
-        onChange({ ...breaks, days: { ...breaks.days, [day]: { from: row.from === breaks.from ? "" : row.from, to: row.to === breaks.to ? "" : row.to } } });
+        onChange({ ...breaks, days: { ...breaks.days, [day]: { from: row.from === breaks.from ? "" : row.from, to: row.to === breaks.to ? "" : row.to, ...(row.off ? { off: true } : {}) } } });
     };
+    // (A weekday's break can be removed (owner, 2026-12-27: "Add delete to the break at least to the owners"): always with only the owners; with staff only
+    // where the law gives none of them a break for their day (Research 27 s5), since the shared break holds the law's.)
+    const removable = !hasStaff || staff.every(person => leastBreak(rule, person.dayHours) === 0);
     const setStaff = (id: string, patch: Partial<StaffBreakValue>) => onChange({ ...breaks, staff: { ...breaks.staff, [id]: { ...(breaks.staff[id] ?? { minutes: "", paid: false }), ...patch } } });
     const own = breaks.from && breaks.to ? Math.max(0, minutesOf(breaks.to) - minutesOf(breaks.from)) : 0;
     const info = hasStaff && rule ? [rule.rule, { title: "Source", source: rule.source }] : [];
@@ -94,7 +97,20 @@ export function BreaksParts({ value, onChange, onUsualStart, openDays, staff, ru
                 },
                 ...(taken ? WEEKDAYS.filter(day => openDays.includes(day.id)).map(day => {
                     const row = breaks.days[day.id];
-                    return { field: day.label, side: true, by: "business" as const, control: <TimeSpan what={day.label + " break"} from={row.from || breaks.from} to={row.to || breaks.to} fromLimits={limits} onChange={(patch) => setDay(day.id, patch)} /> };
+                    if (row.off) {
+                        // (A removed day: the row stays, muted, with the button that brings its break back.)
+                        return { field: day.label, side: true, by: "business" as const, className: "taskbook-day-off", control: <span className="taskbook-record"><BusinessAddButton label={day.label + " break"} onAdd={() => setDay(day.id, { off: false })} /></span> };
+                    }
+                    return {
+                        field: day.label, side: true, by: "business" as const,
+                        // (Its × after its To, as a Special Day's row ends.)
+                        control: (
+                            <span className="taskbook-record">
+                                <TimeSpan what={day.label + " break"} from={row.from || breaks.from} to={row.to || breaks.to} fromLimits={limits} onChange={(patch) => setDay(day.id, patch)} />
+                                {removable && <BusinessRemove cell what={day.label + " break"} onRemove={() => setDay(day.id, { off: true })} />}
+                            </span>
+                        )
+                    };
                 }) : []),
                 ...staff.flatMap(person => {
                     const least = leastBreak(rule, person.dayHours);
