@@ -179,10 +179,21 @@
 
 }
 
-/* THE ONE DATE CELL: the size of a card's Start date cell (the input, the calendar button and the gap between them), wherever a date is asked. The month field is
-   the same cell (Design 2, "One date field and one month field": --control-date wide wherever asked): it stood stretched to its band in the Sales Forecast's Ready
-   From, 2026-12-27. */
-.date-cell, :where(.month-picker){
+/* THE ONE DATE CELL: the size of a card's Start date cell (the input, the calendar button and the gap between them), wherever a date is asked. */
+.date-cell{
+
+    width:var(--control-date);
+    max-width:100%;
+
+    box-sizing:border-box;
+
+}
+
+/* A month field on its label's field in a dialog or a floated card is the same cell (Design 2, "One date field and one month field": --control-date wide wherever
+   asked): the Sales Forecast's Ready From stood stretched across its band, 2026-12-27. (The Strategic Period's month fields keep their own rules.) */
+:is(.floating-card-host, .section-tile-overlay) .business-foundation-field > .month-picker{
+
+    justify-self:start;
 
     width:var(--control-date);
     max-width:100%;
