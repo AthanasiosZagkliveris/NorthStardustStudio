@@ -122,7 +122,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 ...(payCheck(cost) === "under-adult" ? [payWarningText()] : []),
                 ...figuresInForce(organisation.country, organisation.subdivision, payDay)
                     .filter(row => (row.key === organisation.country || row.key === organisation.country + "-" + region) && legalFigure("minimum-wage", row.key) && /minimum wage/i.test(row.text))
-                    .flatMap(row => [row.text, { title: "Source", source: legalFigure("minimum-wage", row.key)!.source }]),
+                    .flatMap(row => [{ title: row.table.title, figure: row.table }, { title: "Source", source: legalFigure("minimum-wage", row.key)!.source }]),
                 ...payNotes(organisation.country, payDay).map(note => note.source ? { title: "Source", source: note.source } : note.text!),
                 // (What the place where the business works adds: the law by place proposal, EmployerPlaceNotes.ts.)
                 ...employerPlaceNotes(organisation.country, employerPlaceOf(organisation).place, organisation.legalForm, employerPlaceOf(organisation).activity)
