@@ -295,13 +295,6 @@ export function oneOffDates(activity: Pick<BusinessActivityValue, "startDate" | 
     return Object.fromEntries(days.map(date => [date, hours / days.length]));
 }
 
-/** A routine's key day as placed (the First working day where none is), and the month it comes in for a quarterly or annual routine. */
-function keyDayOf(activity: Pick<BusinessActivityValue, "frequency" | "startDate">, placement: ActivityPlacementValue | undefined): { on: string; month: number } {
-    const fallback = activity.frequency === "annually" ? Number(activity.startDate.slice(5, 7)) || 1 : 1;
-    const month = Number(placement?.month) || fallback;
-    return { on: placement?.on || "first-working", month: activity.frequency === "quarterly" ? Math.min(3, month) : month };
-}
-
 export function minutes(time: string): number {
     const [hours, mins] = time.split(":").map(Number);
     return hours * 60 + mins;
@@ -362,48 +355,3 @@ export function placeSessions(offeringId: string, session: SessionPlacementValue
     return out;
 }
 
-/** A length of time in the app's time style, hh:mm with the word, as the Time cell and every total show it (owner, 2026-12-21: "it should follow the app's time
-    style"): "00:50 hours", "01:00 hour". */
-function hoursPhrase(hours: number): string {
-    const minutes = Math.round(hours * 60);
-    const text = String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
-    return text + (minutes === 60 ? " hour" : " hours");
-}
-
-/**
- * Where one person's hours of an activity go, in one line for the Activity card (the proposal: "the card shows them in one line ... with a link to the
- * Taskbook"): "Tuesday 02:00 hours, Wednesday 01:00 hour, from 14:00" (hh:mm, the app's time style); "First working day, from 10:00"; "Every open day"; "" with nothing to say.
- */
-export function placementText(activity: BusinessActivityValue, personId: string): string {
-    const hours = number(activity.hours?.[personId]);
-    if (!hours || !activity.timing) {
-        return "";
-    }
-    const placement = activity.placements?.[personId];
-    // (Arranged in the Taskbook's rows: each row's when, its Hrs and its own Start.)
-    if (placement?.slots) {
-        return placement.slots.filter(slot => number(slot.hours) > 0).map(slot => {
-            const when = slot.day ? WEEKDAYS.find(day => day.id === slot.day)!.label
-                : slot.date ? slot.date.split("-").reverse().join("/")
-                    : slot.on ? keyDayLabel(slot.on) + (slot.month && activity.frequency === "quarterly" ? ", " + (QUARTER_MONTHS[Number(slot.month) - 1]?.label ?? "") : slot.month && activity.frequency === "annually" ? ", " + (YEAR_MONTHS[Number(slot.month) - 1]?.label ?? "") : "")
-                        : activity.frequency === "daily" ? "Every open day" : "No day chosen";
-            return when + " " + hoursPhrase(number(slot.hours)) + (slot.start ? " from " + slot.start : "");
-        }).join(", ");
-    }
-    let where = "";
-    if (activity.timing === "one-off") {
-        const dates = Object.entries(placement?.dates ?? {}).filter(([, text]) => number(text) > 0).sort(([a], [b]) => a.localeCompare(b));
-        where = dates.length ? dates.map(([date, text]) => date.split("-").reverse().join("/") + " " + hoursPhrase(number(text))).join(", ") : "Spread over its open days";
-    } else if (activity.frequency === "daily") {
-        where = "Every open day";
-    } else if (activity.frequency === "weekly") {
-        const days = WEEKDAYS.filter(day => number(placement?.days?.[day.id]) > 0);
-        where = days.length ? days.map(day => day.label + " " + hoursPhrase(number(placement?.days?.[day.id]))).join(", ") : "Spread over the open days";
-    } else if (["monthly", "quarterly", "annually"].includes(activity.frequency)) {
-        const { on, month } = keyDayOf(activity, placement);
-        where = keyDayLabel(on)
-            + (activity.frequency === "quarterly" ? ", " + QUARTER_MONTHS[month - 1].label : activity.frequency === "annually" ? ", " + YEAR_MONTHS[month - 1].label : "");
-    }
-    const start = activity.startTimes?.[personId];
-    return where + (where && start ? ", from " + start : "");
-}

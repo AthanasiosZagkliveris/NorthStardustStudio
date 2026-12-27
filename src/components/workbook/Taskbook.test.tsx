@@ -8,7 +8,6 @@ import { newBreaks } from "../../framework/engine/capability/taskbookBreaks";
 import { breakRuleOf } from "../../framework/engine/legal/BreakRules";
 import { OrganizationService, type OrganizationDocument } from "../../services/OrganizationService";
 import { taskbookActivities, taskbookLog, taskbookOverview, taskbookPeople, taskbookPlanDays, taskbookPlanBlocks, saveActivityPlacement } from "../../services/TaskbookService";
-import { placementText } from "../../framework/engine/capability/activityPlacement";
 import { MemoryRouter } from "react-router-dom";
 import { asBusinessCapabilityValue } from "../../framework/engine/answers/AnswerUtils";
 import { steadyActivityHours } from "../../framework/engine/capability/activityHours";
@@ -210,13 +209,6 @@ describe("the Taskbook", () => {
         }
     });
 
-    it("says where an activity's hours go in one line for its card", () => {
-        const oliver = taskbookActivities(id)!.people.find(person => person.id === "founder-z2jgpf8v")!;
-        const find = (activity: string) => oliver.activities.find(entry => entry.id === activity)!;
-        expect(placementText(find("activity-lm-ig-make"), "founder-z2jgpf8v")).toBe("Monday 01:00 hour from 09:30, Tuesday 01:30 hours from 09:30, Wednesday 01:30 hours from 09:30, Thursday 02:00 hours from 09:30");
-        // (Arranged in the Taskbook's rows: each row's day, its Hrs and its own Start.)
-        expect(placementText(find("activity-lm-bookkeeping"), "founder-z2jgpf8v")).toBe("First Tuesday 03:00 hours from 14:00");
-    });
 
 
     it("draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)", () => {
@@ -227,9 +219,9 @@ describe("the Taskbook", () => {
         expect(within(week).queryByRole("button", { name: /Previous|Next week/ })).toBeNull();
         // (A typical week holds the Weekly and Daily work only: Monthly's change on the First Tuesday is not in it (owner, 2026-12-22, Lumen's week).)
         const weaving = [...week.querySelectorAll(".time-grid-block")].map(block => block.getAttribute("aria-label") ?? "").filter(label => label.startsWith("Make the products: Handwoven Throws, Oliver Grant"));
-        // (Oliver weaves 11:30 to 13:30 and 14:00 to 17:00 around the examples' break; the First Tuesday's change keeps only his morning, so three afternoons show.)
+        // (Oliver weaves 11:30 to 13:30 and 14:00 to 17:30 around the examples' break; the First Tuesday's change keeps only his morning, so Monday to Thursday afternoons show, every one to the 17:30 closing (owner, 2026-12-27: "This is a typical week. no gaps.").)
         expect(weaving).toContain("Make the products: Handwoven Throws, Oliver Grant, 11:30 to 13:30, 02:00 Hrs");
-        expect(weaving.filter(label => label === "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:00, 03:00 Hrs")).toHaveLength(3);
+        expect(weaving.filter(label => label === "Make the products: Handwoven Throws, Oliver Grant, 14:00 to 17:30, 03:30 Hrs")).toHaveLength(4);
         act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Monthly" })); });
         const month = document.querySelector<HTMLElement>("[data-grid='monthly']")!;
         expect([...month.querySelectorAll(".time-grid-head > span:first-child")].map(head => head.textContent)).toEqual(["First Tuesday", "Second Wednesday", "Last Friday"]);
@@ -302,6 +294,21 @@ describe("the Taskbook", () => {
         expect(taskbookActivities(id)!.breaks?.days.tue).toEqual({ from: "", to: "" });
     });
 
+    it("lets the owners remove one weekday's break and add it back (owner, 2026-12-27: \"Add delete to the break at least to the owners\")", () => {
+        render(<MemoryRouter><Taskbook organizationId={id} /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Maximise Weekly" })); });
+        const part = () => document.querySelector<HTMLElement>("[data-group='weekly'] [data-anchor='breaks']")!;
+        act(() => { fireEvent.click(within(part()).getByRole("button", { name: /Remove.*Monday break/ })); });
+        expect(taskbookActivities(id)!.breaks?.days.mon.off).toBe(true);
+        expect(within(part()).queryByLabelText("Monday break from")).toBeNull();
+        // (2027-03-01 is a Monday: no shared break that day, Tuesday keeps its own.)
+        expect(taskbookPlanBlocks(id, "2027-03-01", "2027-03-01").filter(block => block.isBreak)).toEqual([]);
+        expect(taskbookPlanBlocks(id, "2027-03-02", "2027-03-02").some(block => block.isBreak)).toBe(true);
+        act(() => { fireEvent.click(within(part()).getByRole("button", { name: "+ Add Monday break" })); });
+        expect(taskbookActivities(id)!.breaks?.days.mon.off).toBeUndefined();
+        expect(within(part()).getByLabelText("Monday break from")).toBeTruthy();
+    });
+
     it("gives each Staff card its break, never under the law's least, and a Usual Start kept inside the law's window (owner, 2026-12-27 01:45 UTC+2)", () => {
         const saved: string[] = [];
         let breaks = { ...newBreaks(), from: "13:30", to: "14:00" };
@@ -319,6 +326,8 @@ describe("the Taskbook", () => {
         cleanup();
         draw();
         expect(screen.getByLabelText("Usual Break from").getAttribute("max")).toBe("14:00");
+        // (Ontario gives Ava a break for her 08:00 Hrs, so the shared break that holds it has no ×.)
+        expect(screen.queryByRole("button", { name: /Remove.*Monday break/ })).toBeNull();
     });
 
     it("opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs", () => {

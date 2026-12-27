@@ -25,7 +25,6 @@ import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import TaskbookLink from "../../fields/TaskbookLink.tsx";
-import { placementText } from "../../../../framework/engine/capability/activityPlacement.ts";
 import { hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -476,24 +475,20 @@ export function useCapabilitySections(earlier: Earlier) {
                 </div>
 
                 {/* (THE TEAM'S HOURS IN ALL, for the card's period (owner, 2026-12-18 09:18 UTC+2: "All the cards should contain the total number of hours in
-                    that period"); a routine that does not come monthly adds its average month.) */}
+                    that period"); a routine that does not come monthly adds its average month. Where each person's hours go is the Taskbook's (owner, 2026-12-27:
+                    "No need to have in each activity card too many details, the details could be seen in the task book"): the total ends with the link to it.) */}
                 {(() => {
                     const line = teamHoursLine(activity, capability.openingHours);
-                    return line ? <p className="business-capability-total">{line}</p> : null;
-                })()}
-
-                {/* (WHERE THE HOURS GO, a line a person (the Taskbook, T8): set in the Taskbook's Activities, which the link opens at the person; a running
-                    activity only.) */}
-                {!activity.completed && activity.performerIds.map(id => {
-                    const line = placementText(activity, id);
-                    const person = who.find(choice => choice.id === id)?.label ?? "Unnamed";
+                    const first = activity.performerIds[0];
                     return line ? (
-                        <p className="business-capability-total" key={"placed-" + id}>
-                            {person + ": " + line + ". "}
-                            <TaskbookLink person={id} activity={activity.id} ariaLabel={"Place the hours of " + person + " in the Taskbook"}>Taskbook</TaskbookLink>
+                        <p className="business-capability-total">
+                            {line}
+                            {!activity.completed && first && activity.timing ? (
+                                <>{" "}<TaskbookLink person={first} activity={activity.id} ariaLabel={"See where the hours of " + (activity.name || "this activity") + " go in the Taskbook"}>Taskbook</TaskbookLink></>
+                            ) : null}
                         </p>
                     ) : null;
-                })}
+                })()}
 
                 {/* (THE TEAM'S COSTS STAND WITH THE TEAM, as the Resources' with the Resources (owner, 2026-11-22 18:58 UTC+2: "In the Activities, Team section, do not mix
                     up the dividing lines between different parts and expenses"): a line between the Team, the Resources and the Responsible, none between a part and its
