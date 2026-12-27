@@ -1,11 +1,18 @@
-/* Writes docs/README.md: one line per document (kind, what it holds, the date of its last commit). Run: npm run docs:index. A new document is added to the lists below. */
-import { writeFileSync, existsSync } from "node:fs";
-import { execSync } from "node:child_process";
+/* Writes docs/README.md, docs/index.md and the README of each design shelf (04 to 09): one line per document (kind, what it holds). Run: npm run docs:index; npm run docs:index:check (in npm run docs:check) fails where a file is not what it would write. A new document is added to the lists below.
+   What it writes comes from these lists alone: no date, commit or count that changes by itself, so two pull requests that change different documents never conflict here (standard, section 2, item 2; 2026-12-27). */
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const R = fileURLToPath(new URL("../../../", import.meta.url));
-const git = (args) => execSync("git " + args, { cwd: R, encoding: "utf8" }).trim();
-// (The commit that put the documents on their numbered shelves, 2026-12-11, says "[docs-move]": it moved and re-pointed them without changing what they say, so a document's date is its last change before or after it, followed across the move.)
-const date = (p) => (git('log --follow --format=%cs%x09%s -- "' + p + '"').split("\n").find(l => l && !l.includes("[docs-move]")) ?? "").split("\t")[0] || git('log -1 --format=%cs -- "' + p + '"') || new Date().toISOString().slice(0, 10);
+const CHECK = process.argv.includes("--check");
+const stale = [];
+// (Writes a file, or with --check notes it where it differs from what is saved.)
+const put = (file, text) => {
+    if (!CHECK) { writeFileSync(R + file, text); return; }
+    const saved = existsSync(R + file) ? readFileSync(R + file, "utf8").replace(/\r\n/g, "\n") : "";
+    if (saved !== text) stale.push(file);
+};
+// (The date the form of these indexes was set; it stays fixed, the history keeps the date of each change.)
+const WRITTEN = "2026-12-27";
 
 // [path, kind, what it is, addHeader]
 const STANDARD = [
@@ -220,9 +227,9 @@ const ARCHIVE = [
 ];
 
 // 3. the index
-const row = ([p, kind, what]) => "| [" + p.replace(/^docs\//, "") + "](" + p.replace(/^docs\//, "") + ") | " + kind + " | " + what + " | " + date(p) + " |";
+const row = ([p, kind, what]) => "| [" + p.replace(/^docs\//, "") + "](" + p.replace(/^docs\//, "") + ") | " + kind + " | " + what + " |";
 const ar = ARCHIVE.map(([, to, kind, what]) => [to, kind, what]);
-const table = (list) => "| Document | Kind | What it holds | Updated |\n|---|---|---|---|\n" + list.map(row).join("\n") + "\n";
+const table = (list) => "| Document | Kind | What it holds |\n|---|---|---|\n" + list.map(row).join("\n") + "\n";
 
 const slug = (h) => h.toLowerCase().replace(/[^a-z0-9 _-]/g, "").replace(/ /g, "-");
 const archiveRows = [...ARCHIVED_DESIGN.map(([p, k, w]) => [p, k, w]), ...ar];
@@ -241,11 +248,11 @@ const CHAPTERS = [
   ["Rules for the assistant (`11-ai/`)", "Standing rules, references and playbooks for an AI assistant working on the project, the code map and the folder plan.", AI],
   ["The marketing (`12-marketing/`)", "Everything that presents TILES to the people who may use it: the marketing plan (1), the store text (2) and the promotional video (3) and the pricing strategy (4), and later the screenshots plan and the founders' quotes.", MARKETING],
   ["The proposals (`13-proposals/`)", "Plans that are still open and not started; each leaves for the archive when it is built or replaced.", PROPOSALS],
-  ["The archive (`14-archive/`)", "Documents that are finished or replaced; each is kept for its information.", "| Document | Kind | What it holds | Updated |\n|---|---|---|---|\n" + archiveRows.map(row).join("\n") + "\n\n**The old numbers.** Until 2026-11-21 the design documents had one sequence (1 to 55); 12, 25 and 40 had been retired. What each old number is now:\n\n| Old | Now |\n|---|---|\n" + OLD_NUMBERS.map(([n, p]) => "| " + n + " | [" + p.replace(/^docs\//, "") + "](" + p.replace(/^docs\//, "") + ") |").join("\n") + "\n\n**The old names of the design system.** On 2026-12-13 the documents of the design system were gathered on one shelf, `08-design/` (owner, 2026-12-13: \"Should not they be more organised and gathered together at least under the same folder?\"). The log and the archive keep the old names; what each is now:\n\n| Old | Now |\n|---|---|\n| AI 9 | Design 2, [08-design/02-layout-rules.md](08-design/02-layout-rules.md) |\n| AI 10 | Design 3, [08-design/03-layout-assets.md](08-design/03-layout-assets.md) |\n| AI 11 | AI 9, [11-ai/09-github-process.md](11-ai/09-github-process.md) |\n| Interface 1 | Design 4, [08-design/04-shared-components.md](08-design/04-shared-components.md) |\n| Interface 2 to 12 | Interface 1 to 11, [06-interface/README.md](06-interface/README.md) |\n| Interface 13 | Design 5, [08-design/05-colours.md](08-design/05-colours.md) |\n| Library 1 to 7 | Design 6 to 12, [08-design/README.md](08-design/README.md) |\n| the map, `docs/design-system.md` | Design 1, [08-design/01-design-system-map.md](08-design/01-design-system-map.md) |\n"]
+  ["The archive (`14-archive/`)", "Documents that are finished or replaced; each is kept for its information.", "| Document | Kind | What it holds |\n|---|---|---|\n" + archiveRows.map(row).join("\n") + "\n\n**The old numbers.** Until 2026-11-21 the design documents had one sequence (1 to 55); 12, 25 and 40 had been retired. What each old number is now:\n\n| Old | Now |\n|---|---|\n" + OLD_NUMBERS.map(([n, p]) => "| " + n + " | [" + p.replace(/^docs\//, "") + "](" + p.replace(/^docs\//, "") + ") |").join("\n") + "\n\n**The old names of the design system.** On 2026-12-13 the documents of the design system were gathered on one shelf, `08-design/` (owner, 2026-12-13: \"Should not they be more organised and gathered together at least under the same folder?\"). The log and the archive keep the old names; what each is now:\n\n| Old | Now |\n|---|---|\n| AI 9 | Design 2, [08-design/02-layout-rules.md](08-design/02-layout-rules.md) |\n| AI 10 | Design 3, [08-design/03-layout-assets.md](08-design/03-layout-assets.md) |\n| AI 11 | AI 9, [11-ai/09-github-process.md](11-ai/09-github-process.md) |\n| Interface 1 | Design 4, [08-design/04-shared-components.md](08-design/04-shared-components.md) |\n| Interface 2 to 12 | Interface 1 to 11, [06-interface/README.md](06-interface/README.md) |\n| Interface 13 | Design 5, [08-design/05-colours.md](08-design/05-colours.md) |\n| Library 1 to 7 | Design 6 to 12, [08-design/README.md](08-design/README.md) |\n| the map, `docs/design-system.md` | Design 1, [08-design/01-design-system-map.md](08-design/01-design-system-map.md) |\n"]
 ];
 const idx = `# Tiles: index of the documents
 
-Status: **index**, written ${new Date().toISOString().slice(0, 10)}. The one index of every document in the repository: one line per document, with where it is, what kind it is, what it holds and when it last changed (the date of its last commit). It is written from the code on every change, so it stays up to date.
+Status: **index**, written ${WRITTEN}. The one index of every document in the repository: one line per document, with where it is, what kind it is and what it holds. It is written from the lists in the code, so it stays up to date; the date each document last changed is in the history (GitHub shows it beside each file).
 
 ## How the documents are kept
 
@@ -274,13 +281,12 @@ ${CHAPTERS.map(([title, blurb, list], i) => "## " + (i + 1) + ". " + title + "\n
         if (nums.some((n, i) => n !== i + 1)) { console.error("docs/" + folder + ": not numbered 1 to " + nums.length + " without a gap or a repeat: " + nums.join(", ")); process.exit(1); }
     }
 }
-writeFileSync(R + "docs/README.md", idx);
-console.log("docs/README.md written");
+put("docs/README.md", idx);
 
 // 5. a README on each design shelf (docs/04-foundation/ to docs/09-records/README.md), from the same data
 {
     const chapterDefs = [["04-foundation", "The design of the Foundation", FOUNDATION], ["05-questions", "The questions", QUESTIONS], ["06-interface", "The interface", INTERFACE], ["07-research", "The research and the sources", RESEARCH], ["08-design", "The design system", DESIGNS], ["09-records", "The records", RECORDS]];
-    const rowIn = ([p, kind, what]) => "| [" + p.split("/").pop() + "](" + p.split("/").pop() + ") | " + kind + " | " + what + " | " + date(p) + " |";
+    const rowIn = ([p, kind, what]) => "| [" + p.split("/").pop() + "](" + p.split("/").pop() + ") | " + kind + " | " + what + " |";
     for (const [name, title, list] of chapterDefs) {
         const nums = list.map(([p]) => +/\/(\d\d)-[^/]+$/.exec(p)[1]).sort((x, y) => x - y);
         // (Runs of numbers written as ranges: 27 to 29, 33, 35 to 38.)
@@ -288,15 +294,14 @@ console.log("docs/README.md written");
         const scope = CHAPTERS.find(([heading]) => heading.includes("`" + name + "/`"))[1];
         const word = name.slice(3, 4).toUpperCase() + name.slice(4);
         const text = ["# " + title + " (" + word + " " + (runs.length > 1 ? runs.slice(0, -1).join(", ") + " and " + runs[runs.length - 1] : runs[0]) + ")", "",
-            "Status: **index**, written " + new Date().toISOString().slice(0, 10) + ". Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.", "",
+            "Status: **index**, written " + WRITTEN + ". Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.", "",
             scope, "",
             "The standard for these documents is [the standard of the documents](../standard.md); the contents of all the documents are [README.md](../README.md) and the alphabetical index is [index.md](../index.md).", "",
             ...(name === "07-research"
-                ? RESEARCH_TOPICS.flatMap(([topic, ns]) => ["## " + topic, "", "| Document | Kind | What it holds | Updated |", "|---|---|---|---|", ...list.filter(([p]) => ns.includes(+/\/(\d\d)-[^/]+$/.exec(p)[1])).map(rowIn), ""])
-                : ["| Document | Kind | What it holds | Updated |", "|---|---|---|---|", ...list.map(rowIn), ""])].join("\n");
-        writeFileSync(R + "docs/" + name + "/README.md", text);
+                ? RESEARCH_TOPICS.flatMap(([topic, ns]) => ["## " + topic, "", "| Document | Kind | What it holds |", "|---|---|---|", ...list.filter(([p]) => ns.includes(+/\/(\d\d)-[^/]+$/.exec(p)[1])).map(rowIn), ""])
+                : ["| Document | Kind | What it holds |", "|---|---|---|", ...list.map(rowIn), ""])].join("\n");
+        put("docs/" + name + "/README.md", text);
     }
-    console.log("chapter READMEs written");
 }
 
 
@@ -307,14 +312,14 @@ const TOPICS = [["Accessibility (user needs)", [["Research 5 section 3", "07-res
     const missing = TOPICS.flatMap(([, refs]) => refs.map(r => r[1])).filter(f => !existsSync(R + "docs/" + f));
     if (missing.length) { console.error("index.md: missing files " + [...new Set(missing)].join(", ")); process.exit(1); }
     const sorted = [...TOPICS].sort((x, y) => x[0].localeCompare(y[0]));
-    const out = ["# Index of the documents", "", "Status: **index**, written " + new Date().toISOString().slice(0, 10) + ", written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).", ""];
+    const out = ["# Index of the documents", "", "Status: **index**, written " + WRITTEN + ", written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).", ""];
     let letter = "";
     for (const [topic, refs] of sorted) {
         const l = topic[0].toUpperCase();
         if (l !== letter) { letter = l; out.push("## " + l, ""); }
         out.push("- **" + topic + "**: " + refs.map(([label, f]) => "[" + label + "](" + f + ")").join("; "));
     }
-    writeFileSync(R + "docs/index.md", out.join("\n") + "\n");
-    console.log("docs/index.md written");
+    put("docs/index.md", out.join("\n") + "\n");
 }
-
+if (CHECK && stale.length) { console.error("Not what npm run docs:index writes (run it and commit the result): " + stale.join(", ")); process.exit(1); }
+console.log(CHECK ? "The indexes of the documents are what npm run docs:index writes." : "Written: docs/README.md, docs/index.md and the README of each design shelf.");

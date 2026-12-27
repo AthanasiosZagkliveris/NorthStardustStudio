@@ -5,7 +5,7 @@ Status: **index**, written 2026-08-02. The map of the knowledge base for AI assi
 This folder is NorthStardustStudio's shared knowledge for AI assistants (Claude, ChatGPT, or any other coding assistant working on this project). It exists so an assistant does not have to re-derive facts about the code every session. This file is the map. It does not explain any concept itself; every concept below is owned by exactly one other file.
 
 Elsewhere in `docs/`:
-- `../README.md`: the contents of every document of the project (design, specifications, archive), with its kind and date; `../index.md`: the alphabetical index of the subjects. Both are written by `npm run docs:index`.
+- `../README.md`: the contents of every document of the project (design, specifications, archive), with its kind and what it holds; `../index.md`: the alphabetical index of the subjects. Both are written by `npm run docs:index`.
 - `../01-app/01-contents.md`: the contents of the app (how it is entered, the Systems and pages, the places in the code); `../01-app/02-index.md`: an alphabetical list of its places; `../01-app/03-glossary.md`: one line per term (framework, app, questionnaire, documents), with a pointer to the document that explains it. Start there to find your way into the product.
 - `../09-records/01-log.md`: every change, newest on top, and the only place a change is written; `../09-records/02-to-do-list.md`: what is still open.
 - `../14-archive/`: proposals that were written and not built, and finished plans; nothing there is a rule.
