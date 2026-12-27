@@ -3239,58 +3239,30 @@
                         "slots": [
                           {
                             "id": "slot-qf-calls-1",
-                            "hours": "4.25",
+                            "hours": "7.25",
                             "times": "1",
                             "start": "",
-                            "on": "2-wed"
-                          },
-                          {
-                            "id": "slot-qf-calls-1-pm",
-                            "hours": "3",
-                            "times": "1",
-                            "start": "14:00",
                             "on": "2-wed"
                           },
                           {
                             "id": "slot-qf-calls-2",
-                            "hours": "4.25",
+                            "hours": "7.25",
                             "times": "1",
                             "start": "",
-                            "on": "3-wed"
-                          },
-                          {
-                            "id": "slot-qf-calls-2-pm",
-                            "hours": "3",
-                            "times": "1",
-                            "start": "14:00",
                             "on": "3-wed"
                           },
                           {
                             "id": "slot-qf-calls-3",
-                            "hours": "4.25",
+                            "hours": "7.25",
                             "times": "1",
                             "start": "",
-                            "on": "4-wed"
-                          },
-                          {
-                            "id": "slot-qf-calls-3-pm",
-                            "hours": "3",
-                            "times": "1",
-                            "start": "14:00",
                             "on": "4-wed"
                           },
                           {
                             "id": "slot-qf-calls-4",
-                            "hours": "4.25",
+                            "hours": "7.25",
                             "times": "1",
                             "start": "",
-                            "on": "3-fri"
-                          },
-                          {
-                            "id": "slot-qf-calls-4-pm",
-                            "hours": "3",
-                            "times": "1",
-                            "start": "14:00",
                             "on": "3-fri"
                           }
                         ]
@@ -4271,16 +4243,9 @@
                       "slots": [
                         {
                           "id": "slot-qf-social-1",
-                          "hours": "4.25",
+                          "hours": "6",
                           "times": "1",
                           "start": "",
-                          "on": "2-thu"
-                        },
-                        {
-                          "id": "slot-qf-social-1-pm",
-                          "hours": "1.75",
-                          "times": "1",
-                          "start": "14:00",
                           "on": "2-thu"
                         }
                       ]
@@ -4761,6 +4726,42 @@
               ],
               "openOnHolidays": false,
               "holidays": {}
+            },
+            "breaks": {
+              "on": true,
+              "from": "13:30",
+              "to": "14:00",
+              "days": {
+                "mon": {
+                  "from": "",
+                  "to": ""
+                },
+                "tue": {
+                  "from": "",
+                  "to": ""
+                },
+                "wed": {
+                  "from": "",
+                  "to": ""
+                },
+                "thu": {
+                  "from": "",
+                  "to": ""
+                },
+                "fri": {
+                  "from": "",
+                  "to": ""
+                },
+                "sat": {
+                  "from": "",
+                  "to": ""
+                },
+                "sun": {
+                  "from": "",
+                  "to": ""
+                }
+              },
+              "staff": {}
             },
             "usualStarts": {
               "founder-q7m2x4ke": "09:00"

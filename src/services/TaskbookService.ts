@@ -15,7 +15,9 @@ import { DATE_AWAY_KINDS } from "../framework/engine/capability/datesAway.ts";
 import { WEEKDAYS } from "../framework/engine/capability/openingHours.ts";
 import { leastTimeOffWeeks } from "../framework/engine/legal/LegalFigures.ts";
 import { addDays, dayHours, leaveDays, minutes, placeSessions, workingDay, type ActivityPlacementValue, type PlacingContext, type SessionPlacementValue } from "../framework/engine/capability/activityPlacement.ts";
-import { breakRuleOf, planPerson, sectionBefore, sectionOf, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange, type TaskbookSectionId } from "../framework/engine/capability/taskbookPlan.ts";
+import { breakRuleOf, type BreakRule } from "../framework/engine/legal/BreakRules.ts";
+import { breakTaken, type TaskbookBreaksValue } from "../framework/engine/capability/taskbookBreaks.ts";
+import { planPerson, sectionBefore, sectionOf, withUnitLane, type PlanBlock, type PlacementSlot, type TaskbookChange, type TaskbookSectionId } from "../framework/engine/capability/taskbookPlan.ts";
 import { PRODUCTION_UNIT_GROUPS, productionLanes } from "../framework/engine/capability/production.ts";
 import { asTaskbookLog, hoursText, type LogRecordValue, type TaskbookLogValue } from "../framework/engine/capability/taskbookLog.ts";
 
@@ -131,7 +133,7 @@ export interface TaskbookActivityPerson {
 }
 
 /** THE TASKBOOK'S ACTIVITIES (T6, T7, T9): the Opening Hours, the section that holds them, and each person with their running activities. */
-export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; sectionNumber: number; people: TaskbookActivityPerson[]; changes: TaskbookChange[]; country: string; holidays: Record<string, string>; machines: BusinessResourceSlotValue[] } | null {
+export function taskbookActivities(organizationId: string): { openingHours: OpeningHoursValue | undefined; breaks: TaskbookBreaksValue | undefined; rule: BreakRule | null; sectionNumber: number; people: TaskbookActivityPerson[]; changes: TaskbookChange[]; country: string; holidays: Record<string, string>; machines: BusinessResourceSlotValue[] } | null {
     const found = capabilityOf(organizationId);
     if (!found) {
         return null;
@@ -160,6 +162,9 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
     ];
     return {
         openingHours: capability.openingHours,
+        breaks: capability.breaks,
+        // (The law's break of the Organisation's place: its state's or province's where it has one (legal/BreakRules.ts).)
+        rule: breakRuleOf(found.organisation.country, found.organisation.subdivision),
         sectionNumber,
         // (The machines and devices of the Offerings: the Production cards' flags read who works them; production.ts, productionFlags.)
         machines: capability.offering.resources.filter(slot => slot.machine !== undefined),
@@ -176,7 +181,7 @@ export function taskbookActivities(organizationId: string): { openingHours: Open
 }
 
 /** Writes the Taskbook's Activities onto Infrastructure & Capability and saves the Business System: the Opening Hours, a Usual Start, an activity's Start Time. */
-export function saveTaskbookActivities(organizationId: string, patch: { openingHours?: OpeningHoursValue; usualStart?: { person: string; time: string }; startTime?: { activity: string; person: string; time: string } }): void {
+export function saveTaskbookActivities(organizationId: string, patch: { openingHours?: OpeningHoursValue; breaks?: TaskbookBreaksValue; usualStart?: { person: string; time: string }; startTime?: { activity: string; person: string; time: string } }): void {
     const found = capabilityOf(organizationId);
     if (!found) {
         return;
@@ -210,6 +215,7 @@ export function saveTaskbookActivities(organizationId: string, patch: { openingH
     const updated: BusinessCapabilityValue = {
         ...capability,
         ...(patch.openingHours ? { openingHours: patch.openingHours } : {}),
+        ...(patch.breaks ? { breaks: patch.breaks } : {}),
         usualStarts,
         activities: capability.activities.map(category => ({ ...category, activities: category.activities.map(timed) })),
         offering: { ...capability.offering, activities: capability.offering.activities.map(timed) }
@@ -316,7 +322,8 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     const partners = new Set([...capability.professionals, ...capability.providers, ...capability.offering.professionals, ...capability.offering.providers].map(partner => partner.id));
     const units = new Set(unitsOf(capability).map(unit => unit.id));
     const staff = staffIds(capability);
-    const rule = breakRuleOf(organisation.country);
+    const rule = breakRuleOf(organisation.country, organisation.subdivision);
+    const shared = breakTaken(capability.breaks, staff.size > 0) ? capability.breaks : undefined;
     const out: (PlanBlock & { name: string; kind: "activity" | "session" | "break" })[] = [];
     // (The sessions first, from the Opening Date (before it no session is sold): each runs at its own hours, and the person's other work is laid around it.)
     const sessions: (PlanBlock & { name: string; kind: "session" })[] = [];
@@ -339,7 +346,8 @@ export function taskbookPlanBlocks(organizationId: string, from: string, to: str
     for (const person of new Set(activities.flatMap(activity => activity.performerIds).filter(id => !partners.has(id)))) {
         const blocks = planPerson({
             personId: person, activities, changes, context, away: away(person),
-            partner: partners.has(person) || units.has(person), unit: units.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null, busy: busy.get(person)
+            partner: partners.has(person) || units.has(person), unit: units.has(person), usualStart: capability.usualStarts?.[person] ?? "", breaks: staff.has(person) ? rule : null, busy: busy.get(person),
+            ...(shared && !units.has(person) ? { sharedBreak: shared } : {}), ...(staff.has(person) ? { staffBreak: capability.breaks?.staff[person] } : {})
         }, from, to);
         out.push(...blocks.map(block => ({ ...block, name: block.isBreak ? "Break" : names.get(block.activityId) ?? "", kind: block.isBreak ? "break" as const : "activity" as const })));
     }

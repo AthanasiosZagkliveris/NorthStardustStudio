@@ -4281,16 +4281,9 @@
                       "slots": [
                         {
                           "id": "slot-lm-patterns-1",
-                          "hours": "1",
+                          "hours": "4",
                           "times": "1",
                           "start": "12:30",
-                          "on": "2-wed"
-                        },
-                        {
-                          "id": "slot-lm-patterns-1-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
                           "on": "2-wed"
                         }
                       ]
@@ -4338,72 +4331,37 @@
                       "slots": [
                         {
                           "id": "slot-lm-weave-maya-mon",
-                          "hours": "4.5",
+                          "hours": "7.5",
                           "times": "1",
                           "start": "09:00",
-                          "day": "mon"
-                        },
-                        {
-                          "id": "slot-lm-weave-maya-mon-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-maya-tue",
-                          "hours": "4.5",
+                          "hours": "7.5",
                           "times": "1",
                           "start": "09:00",
-                          "day": "tue"
-                        },
-                        {
-                          "id": "slot-lm-weave-maya-tue-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "tue"
                         },
                         {
                           "id": "slot-lm-weave-maya-wed",
-                          "hours": "4.5",
+                          "hours": "7.5",
                           "times": "1",
                           "start": "09:00",
-                          "day": "wed"
-                        },
-                        {
-                          "id": "slot-lm-weave-maya-wed-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "wed"
                         },
                         {
                           "id": "slot-lm-weave-maya-thu",
-                          "hours": "4.5",
+                          "hours": "7.5",
                           "times": "1",
                           "start": "09:00",
-                          "day": "thu"
-                        },
-                        {
-                          "id": "slot-lm-weave-maya-thu-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "thu"
                         },
                         {
                           "id": "slot-lm-weave-maya-fri",
-                          "hours": "4.5",
+                          "hours": "6",
                           "times": "1",
                           "start": "09:00",
-                          "day": "fri"
-                        },
-                        {
-                          "id": "slot-lm-weave-maya-fri-pm",
-                          "hours": "1.5",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "fri"
                         }
                       ]
@@ -4412,72 +4370,37 @@
                       "slots": [
                         {
                           "id": "slot-lm-weave-oliver-mon",
-                          "hours": "2",
+                          "hours": "5",
                           "times": "1",
                           "start": "11:30",
-                          "day": "mon"
-                        },
-                        {
-                          "id": "slot-lm-weave-oliver-mon-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "mon"
                         },
                         {
                           "id": "slot-lm-weave-oliver-tue",
-                          "hours": "2",
+                          "hours": "5",
                           "times": "1",
                           "start": "11:30",
-                          "day": "tue"
-                        },
-                        {
-                          "id": "slot-lm-weave-oliver-tue-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "tue"
                         },
                         {
                           "id": "slot-lm-weave-oliver-wed",
-                          "hours": "2",
+                          "hours": "5",
                           "times": "1",
                           "start": "11:30",
                           "day": "wed"
                         },
                         {
-                          "id": "slot-lm-weave-oliver-wed-pm",
-                          "hours": "3",
-                          "times": "1",
-                          "start": "14:00",
-                          "day": "wed"
-                        },
-                        {
                           "id": "slot-lm-weave-oliver-thu",
-                          "hours": "1.5",
+                          "hours": "4.6",
                           "times": "1",
                           "start": "12:00",
                           "day": "thu"
                         },
                         {
-                          "id": "slot-lm-weave-oliver-thu-pm",
-                          "hours": "3.1",
-                          "times": "1",
-                          "start": "14:00",
-                          "day": "thu"
-                        },
-                        {
                           "id": "slot-lm-weave-oliver-fri",
-                          "hours": "2.9",
+                          "hours": "4.4",
                           "times": "1",
                           "start": "10:36",
-                          "day": "fri"
-                        },
-                        {
-                          "id": "slot-lm-weave-oliver-fri-pm",
-                          "hours": "1.5",
-                          "times": "1",
-                          "start": "14:00",
                           "day": "fri"
                         }
                       ]
@@ -4717,16 +4640,9 @@
                       "slots": [
                         {
                           "id": "slot-lm-fair-fri",
-                          "hours": "4.5",
+                          "hours": "8",
                           "times": "1",
                           "start": "09:00",
-                          "date": "2027-11-05"
-                        },
-                        {
-                          "id": "slot-lm-fair-fri-pm",
-                          "hours": "3.5",
-                          "times": "1",
-                          "start": "14:00",
                           "date": "2027-11-05"
                         }
                       ]
@@ -4999,6 +4915,42 @@
               "openOnHolidays": false,
               "holidays": {}
             },
+            "breaks": {
+              "on": true,
+              "from": "13:30",
+              "to": "14:00",
+              "days": {
+                "mon": {
+                  "from": "",
+                  "to": ""
+                },
+                "tue": {
+                  "from": "",
+                  "to": ""
+                },
+                "wed": {
+                  "from": "",
+                  "to": ""
+                },
+                "thu": {
+                  "from": "",
+                  "to": ""
+                },
+                "fri": {
+                  "from": "",
+                  "to": ""
+                },
+                "sat": {
+                  "from": "",
+                  "to": ""
+                },
+                "sun": {
+                  "from": "",
+                  "to": ""
+                }
+              },
+              "staff": {}
+            },
             "usualStarts": {
               "founder-3aux8uyh": "09:00",
               "founder-z2jgpf8v": "09:00"
@@ -5138,7 +5090,7 @@
                 "section": "monthly",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-3aux8uyh",
-                "hours": "4.5",
+                "hours": "5",
                 "start": "",
                 "basis": 6,
                 "on": "last-fri"
@@ -5148,7 +5100,7 @@
                 "section": "events",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-3aux8uyh",
-                "hours": "4.5",
+                "hours": "6.5",
                 "start": "",
                 "basis": 7.5,
                 "date": "2026-12-23"
@@ -5158,7 +5110,7 @@
                 "section": "events",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-3aux8uyh",
-                "hours": "4.5",
+                "hours": "5",
                 "start": "",
                 "basis": 6,
                 "date": "2027-01-22"
@@ -5168,7 +5120,7 @@
                 "section": "events",
                 "activityId": "activity-lm-weaving",
                 "personId": "founder-3aux8uyh",
-                "hours": "4.5",
+                "hours": "6.5",
                 "start": "",
                 "basis": 7.5,
                 "date": "2027-03-25"

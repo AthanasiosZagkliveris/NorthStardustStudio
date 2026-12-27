@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,039 tests in 296 files.**
+**3,044 tests in 296 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,153 | 120 |
-| [Business rules](#business-rules-every-test) | 1,386 | 120 |
+| [Screens](#screens-every-test) | 1,156 | 120 |
+| [Business rules](#business-rules-every-test) | 1,388 | 120 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-120 files, 1,153 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+120 files, 1,156 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -2022,7 +2022,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-### src/components/workbook/ (2 files, 25 tests)
+### src/components/workbook/ (2 files, 28 tests)
 
 #### FinancialDocuments.test.tsx (4)
 
@@ -2032,9 +2032,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
-#### Taskbook.test.tsx (21)
+#### Taskbook.test.tsx (24)
 
-- **the Taskbook** (21)
+- **the Taskbook** (24)
   - arranges the organisation's work on one Plan: sections by frequency, empty ones hidden, then Leave and the Opening Hours
   - opens an activity into a person's rows, and a lowered Total Hrs leaves the rest on a row directly below
   - keeps the people's tasks as One-off Activity cards on their dates
@@ -2050,6 +2050,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws Daily to Annually as a typical day, week or month, never a date (owner, 2026-12-20)
   - lists a person's Leave by kind, numbered under it, each row's days and the year's total; earlier years are the Log's
   - orders the activities from the least Hrs by default, and by Most, A to Z or Z to A from the funnel (owner, 2026-12-21)
+  - shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)
+  - keeps one break for the owners in Weekly, Optional by its tick, each open weekday with its own times (owner, 2026-12-27 00:10 UTC+2)
+  - gives each Staff card its break, never under the law's least, and a Usual Start kept inside the law's window (owner, 2026-12-27 01:45 UTC+2)
   - opens an activity by its folded arrow once, puts its team side by side, and names the Responsible without placing their Hrs
   - keeps partners and suppliers out of the Taskbook: their card holds their Hrs and cost (owner, 2026-12-21)
   - adds a Special Day as one row: closed (unticked, no hours) until ticked, then its hours beside its date, no Closed word (owner, 2026-12-21: "Closed - no point!")
@@ -2059,7 +2062,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-120 files, 1,386 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+120 files, 1,388 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -2990,7 +2993,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps every row, different items in different amounts, a row being typed too
   - has no rows where nothing was typed
 
-### src/framework/engine/capability/ (9 files, 59 tests)
+### src/framework/engine/capability/ (9 files, 61 tests)
 
 #### activityHours.test.ts (5)
 
@@ -3064,9 +3067,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **Delivery: only the people who give working hours** (1)
   - keeps a contractor, leaves out a courier and a payment service, keeps one that says its hours or holds some
 
-#### taskbookPlan.test.ts (11)
+#### taskbookPlan.test.ts (13)
 
-- **the organisation planner** (11)
+- **the organisation planner** (13)
   - stands Daily work on every open day untimed, and keeps Weekly work waiting until arranged
   - reads a placing saved before the slots as slots, timed
   - splits a row's Hrs into its Times, spread over the day from its Start
@@ -3076,6 +3079,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lets a later section change earlier work, never the other way round, and says when the work above changed since
   - moves a change's work to its new date, earlier or later, also when the day it leaves lies past the plan's last day
   - gives staff the country's breaks inside the working day
+  - lays the Taskbook's break for everyone at its time, at least the law's length for a member of staff, and none on a day whose work ends before it (2026-12-27)
+  - reads the law's break for each place and its least length for the day's Hrs (Research 27 s5)
   - puts the Hrs taken off a row in a row directly below
   - places a Production card's Unit in its own lane with the section's Hrs, any time of day, and flags a run another card pushes (P4, 2026-12-20)
 
