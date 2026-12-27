@@ -35,60 +35,48 @@ describe("the Segment's one shop option (Questions 12, Box 4, 7)", () => {
 });
 
 describe("Which shops sell it? (Questions 16, O40)", () => {
-    it("is asked only where the Segment buys in a shop, once the Type is chosen", () => {
-        expect(offeringAsks("o40", shopOf("Physical product"), {})).toBe(true);
-        expect(offeringAsks("o40", shopOf("Physical product", { buysAt: ["online", "marketplace"] }), {})).toBe(false);
-        expect(offeringAsks("o40", shopOf(""), {})).toBe(false);
+    // (A route the organisation chooses to reach its customers: a shop that buys it to sell on is a business customer, so only a business Segment's card asks it;
+    // the owner, 2026-12-27 05:35 and 05:40 UTC+2.)
+    it("is asked only of a business Segment that buys from a shop or supplier, once the Type is chosen", () => {
+        expect(offeringAsks("o40", shopOf("Physical product", { frame: "business" }), {})).toBe(true);
+        expect(offeringAsks("o40", shopOf("Physical product"), {})).toBe(false);
+        expect(offeringAsks("o40", shopOf("Physical product", { frame: "business", buysAt: ["online", "marketplace"] }), {})).toBe(false);
+        expect(offeringAsks("o40", shopOf("", { frame: "business" }), {})).toBe(false);
     });
 
-    it("hides only what an earlier answer makes impossible, and keeps a saved tick", () => {
-        expect(ids(offeringOptions("o40", shopOf("Physical product"), {}))).toEqual(["own", "stockists", "concession", "distributors", "resellers"]);
-        // (A service is not stocked on a shelf nor bought in volume to sell on. Its own place is Where? At your place, and another shop's space holds it only in
-        // person (2026-12-24 18:41 UTC+2). A saved Your own shop or studio stays until Where? says At your place.)
-        expect(ids(offeringOptions("o40", shopOf("Service"), {}))).toEqual(["resellers"]);
-        expect(ids(offeringOptions("o40", shopOf("Service"), { o29: ["inperson"], o29w: ["yours"] }))).toEqual(["concession", "resellers"]);
-        expect(ids(offeringOptions("o40", shopOf("Service"), { o29: ["live"], o40: ["own"] }))).toEqual(["own", "resellers"]);
-        expect(ids(offeringOptions("o40", shopOf("Service"), { o29: ["inperson"], o29w: ["yours"], o40: ["own"] }))).toEqual(["concession", "resellers"]);
-        // (Made after the order: no stock for a distributor; a shop can still take orders from a sample, so stockists go last.)
-        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o27: ["after"] }))).toEqual(["own", "concession", "resellers", "stockists"]);
-        // (A subscription renews with you.)
-        expect(ids(offeringOptions("o40", shopOf("Digital product"), { o28: ["subscription"] }))).not.toEqual(expect.arrayContaining(["stockists", "distributors"]));
-        // (A digital product keeps the space inside another shop, last.)
-        expect(ids(offeringOptions("o40", shopOf("Digital product"), {})).slice(-1)).toEqual(["concession"]);
-        expect(ids(offeringOptions("o40", shopOf("Service"), { o40: ["stockists"] }))).toContain("stockists");
-        // (A Service on a subscription, in person: another shop's space and resellers stay.)
-        expect(ids(offeringOptions("o40", shopOf("Service"), { o28: ["subscription"], o29: ["inperson"] }))).toEqual(["concession", "resellers"]);
+    it("offers the businesses that sell it on, hiding a distributor where there is no stock, and keeps a saved tick", () => {
+        const firm = (type: string) => shopOf(type, { frame: "business" });
+        expect(ids(offeringOptions("o40", firm("Physical product"), {}))).toEqual(["distributors", "resellers"]);
+        // (A service, a product made after the order and a subscription leave no stock to buy in volume.)
+        expect(ids(offeringOptions("o40", firm("Service"), {}))).toEqual(["resellers"]);
+        expect(ids(offeringOptions("o40", firm("Physical product"), { o27: ["after"] }))).toEqual(["resellers"]);
+        expect(ids(offeringOptions("o40", firm("Digital product"), { o28: ["subscription"] }))).toEqual(["resellers"]);
+        // (A digital product: resellers first.)
+        expect(ids(offeringOptions("o40", firm("Digital product"), {}))).toEqual(["resellers", "distributors"]);
+        // (A people Segment's card asks no shop; a saved tick stays shown, with its channel, until unticked.)
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), {}))).toEqual([]);
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o40: ["stockists"] }))).toEqual(["stockists"]);
+        const kept = segmentOf({ setting: ["shop"] }, [{ questions: { o40: ["stockists"] } }]);
+        expect(effectiveOfferingAnswers(kept.offerings[0], kept, people).o40).toEqual(["stockists"]);
+        expect(purchase(kept, people).find(entry => entry.name === "Retail Stockist")?.offeringIds).toEqual(["o0"]);
+        // (Your own shop is From where? or Where? At your place: a saved tick drops once either says it.)
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o29: ["pickup"], o29p: ["shop"], o40: ["own"] }))).toEqual([]);
     });
 
-    it("leaves out Your own shop or studio where they pick a Physical product up from it, and sells it there (2026-12-27)", () => {
-        // (From where? Your shop, studio or workshop names the place once; a saved tick drops with it; a market stall alone keeps the option.)
-        const pickup = { o29: ["delivered", "pickup"], o29p: ["shop"] };
-        expect(ids(offeringOptions("o40", shopOf("Physical product"), pickup))).toEqual(["stockists", "concession", "distributors", "resellers"]);
-        expect(ids(offeringOptions("o40", shopOf("Physical product"), { ...pickup, o40: ["own"] }))).not.toContain("own");
-        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o29: ["pickup"], o29p: ["stall"] }))).toContain("own");
-        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o29: ["delivered"], o29p: ["shop"] }))).toContain("own");
-        // (The Studio / Shop channel and How do you take payments? follow From where?, as they followed Your own shop or studio.)
-        const bristol = segmentOf({ setting: ["shop"] }, [{ questions: { ...pickup, o40: [], o38: ["card"] } }]);
+    it("sells a product picked up from your shop there, with its Studio / Shop channel and payments (2026-12-27)", () => {
+        const bristol = segmentOf({ setting: ["shop"] }, [{ questions: { o29: ["delivered", "pickup"], o29p: ["shop"], o38: ["card"] } }]);
+        expect(effectiveOfferingAnswers(bristol.offerings[0], bristol, people).o40).toBeUndefined();
         expect(purchase(bristol, people).find(entry => entry.name === "Studio / Shop")?.offeringIds).toEqual(["o0"]);
         expect(effectiveOfferingAnswers(bristol.offerings[0], bristol, people).o38).toEqual(["card"]);
     });
 
-    it("orders by who buys, where they are, the role, where it is given and the activity codes", () => {
-        expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business" }), {})).slice(0, 2)).toEqual(["distributors", "resellers"]);
-        expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business", industry: "trade" }), {}))[0]).toBe("distributors");
-        expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business" }), { o26: ["resell"] }))[0]).toBe("own");
-        expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business" }), { o29p: ["shop"] }))[0]).toBe("own");
-        expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "open", reach: ["countries"] }), {}))[0]).toBe("distributors");
-        expect(ids(offeringOptions("o40", shopOf("Digital product", { frame: "open" }), {})).slice(0, 2)).toEqual(["resellers", "distributors"]);
-    });
-
     it("starts from the Offering before it, and unticked to none it stays none", () => {
-        const segment = segmentOf({ setting: ["shop"] }, [{ questions: { o40: ["stockists"] } }, {}]);
-        expect(effectiveOfferingAnswers(segment.offerings[1], segment, people).o40).toEqual(["stockists"]);
-        expect(offeringShown({ o40: [] }, offeringContextOf(segment.offerings[1], segment, people)).o40).toBeUndefined();
-        // (The start holds only an option this Offering offers: a service takes no stockist.)
-        const mixed = segmentOf({ setting: ["shop"] }, [{ questions: { o40: ["stockists"] } }, { category: "Service" }]);
-        expect(effectiveOfferingAnswers(mixed.offerings[1], mixed, people).o40).toBeUndefined();
+        const segment = segmentOf({ setting: ["shop"] }, [{ questions: { o40: ["distributors"] } }, {}], true);
+        expect(effectiveOfferingAnswers(segment.offerings[1], segment, firms).o40).toEqual(["distributors"]);
+        expect(offeringShown({ o40: [] }, offeringContextOf(segment.offerings[1], segment, firms)).o40).toBeUndefined();
+        // (The start holds only an option this Offering offers: a service takes no distributor.)
+        const mixed = segmentOf({ setting: ["shop"] }, [{ questions: { o40: ["distributors"] } }, { category: "Service" }], true);
+        expect(effectiveOfferingAnswers(mixed.offerings[1], mixed, firms).o40).toBeUndefined();
     });
 });
 
@@ -116,25 +104,22 @@ describe("what Which shops sell it? makes", () => {
     });
 });
 
-describe("the five scenarios of the plan (section 5) and Lumen & Loom", () => {
-    it("gives each scenario its options and channels", () => {
-        // Portland hot sauce maker, no shop yet: stockists; no Studio / Shop, no payments asked.
-        const portland = segmentOf({ setting: ["shop"] }, [{ questions: { o27: ["before"], o40: ["stockists"] } }]);
-        expect(purchase(portland, people).map(entry => entry.name)).toEqual(expect.arrayContaining(["Retail Stockist"]));
-        expect(purchase(portland, people).some(entry => entry.name === "Studio / Shop")).toBe(false);
-        expect(effectiveOfferingAnswers(portland.offerings[0], portland, people).o38).toBeUndefined();
-        // Dublin bike repair workshop: a service at your place, sold there (Where? At your place), no stockists or distributors.
-        expect(ids(offeringOptions("o40", shopOf("Service", { country: "IE" }), { o29: ["inperson"], o29w: ["yours"] }))).toEqual(["concession", "resellers"]);
-        const dublin = segmentOf({ setting: ["shop"] }, [{ category: "Service", questions: { o34: ["task"], o25: ["session"], o29: ["inperson"], o29w: ["yours"], o40: [], o38: ["card"] } }]);
-        expect(purchase(dublin, people).find(entry => entry.name === "Studio / Shop")?.offeringIds).toEqual(["o0"]);
-        expect(effectiveOfferingAnswers(dublin.offerings[0], dublin, people).o38).toEqual(["card"]);
-        // Toronto brewery selling to bottle shops: distributors first; their direct buying, a wholesale account.
-        expect(ids(offeringOptions("o40", shopOf("Physical product", { country: "CA", frame: "business", industry: "trade", reach: ["countries"] }), {}))[0]).toBe("distributors");
-        // Melbourne skincare: the refill pouch in no shop, the gift set in a concession.
-        const melbourne = segmentOf({ setting: ["shop", "online"] }, [{}, { questions: { o40: ["concession"] } }]);
-        expect(purchase(melbourne, people).find(entry => entry.name === "Concession / Shop-in-shop")?.offeringIds).toEqual(["o1"]);
-        // Auckland illustrator: the printed books through resellers; the downloads keep the space inside another shop last.
-        expect(ids(offeringOptions("o40", shopOf("Digital product", { country: "NZ" }), {})).slice(-1)).toEqual(["concession"]);
+describe("five start-ups and Lumen & Loom (the review of 2026-12-27)", () => {
+    it("asks the people Segment no shop and the business Segment the businesses that sell it on", () => {
+        const firm = (type: string, more: Partial<OfferingContext> = {}) => shopOf(type, { frame: "business", ...more });
+        // Belfast hot sauce maker: its people buy at its kitchen door (no shop asked); delis that buy to sell on are its business Segment, a wholesale account.
+        expect(offeringAsks("o40", shopOf("Physical product"), { o29: ["pickup"], o29p: ["shop"] })).toBe(false);
+        const delis = segmentOf({ setting: ["direct", "shop"], industry: ["trade"] }, [{ questions: { o27: ["before"] } }], true);
+        expect(purchase(delis, firms).some(entry => entry.name === "Wholesale Account")).toBe(true);
+        // Wellington board game maker: game shops reached through a distributor.
+        expect(ids(offeringOptions("o40", firm("Physical product", { country: "NZ" }), { o27: ["before"] }))).toEqual(["distributors", "resellers"]);
+        // Winnipeg furniture made to order: interior designers resell it; no stock for a distributor.
+        expect(ids(offeringOptions("o40", firm("Physical product", { country: "CA" }), { o27: ["after"] }))).toEqual(["resellers"]);
+        // Adelaide meditation app for employers: software resellers first.
+        expect(ids(offeringOptions("o40", firm("Digital product", { country: "AU" }), {}))[0]).toBe("resellers");
+        // Cork mobile bike repair: its people Segment asks no shop; a business one, resellers only.
+        expect(offeringAsks("o40", shopOf("Service", { country: "IE" }), { o29: ["inperson"], o29w: ["theirs"] })).toBe(false);
+        expect(ids(offeringOptions("o40", firm("Service", { country: "IE" }), { o29: ["inperson"] }))).toEqual(["resellers"]);
     });
 
     it("keeps Lumen & Loom's studio for both its Offerings: the throws picked up there, the workshops at your place", () => {
