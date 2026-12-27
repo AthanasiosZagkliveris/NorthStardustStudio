@@ -33,6 +33,8 @@ import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
 import { productionAllowed } from "../../../../framework/engine/capability/production.ts";
+import { underMadeName } from "../../../../framework/engine/capability/offeringActivities.ts";
+import { underChannelName } from "../../../../framework/engine/channels/channelActivities.ts";
 import { OFFERING_MADE_TILE_HUE } from "../../tiles/SectionTileGeometry.tsx";
 import { activityHoursPeriod, routineMonthFactor } from "../../../../framework/engine/capability/activityHours.ts";
 import type { OpeningHoursValue } from "../../../../framework/engine/capability/openingHours.ts";
@@ -739,7 +741,9 @@ export function useCapabilitySections(earlier: Earlier) {
                     "Activity " + number + " linked Offerings",
                     "Define an Offering on Foundation & Engagement first.",
                     activity.offeringShares,
-                    false,
+                    // (A card an Offering or a channel made carries their Offerings, kept in step there, its ticks shown and not changed (owner, 2026-12-27
+                    // 14:45 UTC+2, 8 and 9: "deactivate or hide the other/s", "better to not be editable"); the founder's own card in its place stays free.)
+                    underMadeName(activity) || underChannelName(activity),
                     activity.madeBy !== "" ? connectedOfferings(capability, activity).ids : [],
                     // (An activity carries no cost: nothing to share, the ticks alone.)
                     true

@@ -107,7 +107,7 @@ const OFFERING_MADE_PRODUCTION = "make";
 
 /**
  * Whether the card can carry a Production section: a Production activity of Offering's Capability. Of the cards an Offering makes, only Make the
- * products runs a machine, so the others (Suppliers & stock, Prepare the service, the software and the writing) offer none (owner, 2026-12-27 11:25 UTC+2,
+ * products runs a machine, so the others (Suppliers & stock, Prepare the service, Deliver the session, the software and the writing) offer none (owner, 2026-12-27 11:25 UTC+2,
  * "The offering generated activity cards that do not require production (with machine), they should not have it as option").
  */
 export function productionAllowed(activity: Pick<BusinessActivityValue, "category" | "offeringActivity">): boolean {

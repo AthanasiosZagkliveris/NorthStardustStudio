@@ -4336,9 +4336,7 @@
                   "responsibleId": "founder-q7m2x4ke",
                   "completed": false,
                   "offeringIds": [
-                    "offering-a4k9r2td",
-                    "offering-b7w3m5qx",
-                    "offering-c2p8j6nv"
+                    "offering-a4k9r2td"
                   ],
                   "type": "",
                   "madeBy": "",
@@ -4348,10 +4346,7 @@
                   "endDate": "",
                   "startsOn": "before",
                   "offeringShares": {
-                    "offering-a4k9r2td": "34",
-                    "offering-b7w3m5qx": "33",
-                    "offering-c2p8j6nv": "33",
-                    "~basis": "own"
+                    "offering-a4k9r2td": "34"
                   },
                   "resources": [],
                   "performerPeople": {},

@@ -261,7 +261,7 @@ describe("the Taskbook", () => {
         act(() => { fireEvent.click(screen.getByRole("radio", { name: "Most Hrs first" })); });
         expect(names()[0]).toBe("activity-lm-weaving");
         act(() => { fireEvent.click(screen.getByRole("radio", { name: "A to Z" })); });
-        expect(names()[0]).toBe("activity-lm-upkeep");
+        expect(names()[0]).toBe("activity-lm-deliver");
     });
 
     it("shows each section by team member from the funnel, each one carrying their activities (owner, 2026-12-27 00:39 UTC+2)", () => {
