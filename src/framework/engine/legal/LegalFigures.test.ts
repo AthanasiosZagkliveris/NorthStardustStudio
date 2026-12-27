@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 // (The register as written: the day the nightly refresh last read each row, figuresChecked.ts, moves every night, and is tested in figuresChecked.test.ts.)
 vi.mock("./figuresChecked.ts", () => ({ FIGURES_CHECKED: {} }));
 import { LEGAL_FIGURES, figureExpectedOn, figureNote, figureOn, figuresDue, hourlyPayOf, leastTimeOffWeeks, legalFigure, minimumWageOn, minimumWageRange, payAgainstMinimum, nextReview, type LegalFigure } from "./LegalFigures.ts";
+import { isAcceptedUrl } from "../Sources.ts";
 
 /* THE FIGURES THE LAW SETS (Research 25, section 5). */
 describe("the figures register", () => {
@@ -156,6 +157,17 @@ describe("the figures register", () => {
                     expect(figuresDue(checked, [{ ...figure, checked }])).toEqual([]);
                 }
             }
+        }
+    });
+
+    it("names, for each part of a value read on another page, a key the row holds and an accepted page (the US youth wage, Fact Sheet #32)", () => {
+        const others = LEGAL_FIGURES.filter(figure => figure.alsoFrom);
+        expect(others.map(figure => figure.id + "|" + figure.country)).toContain("minimum-wage|US");
+        for (const figure of others) {
+            for (const key of figure.alsoFrom!.keys) {
+                expect(figure.values.some(entry => key in (entry.value as object)), figure.id + " " + key).toBe(true);
+            }
+            expect(isAcceptedUrl(figure.alsoFrom!.source.url), figure.alsoFrom!.source.url).toBe(true);
         }
     });
 

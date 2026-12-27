@@ -60,6 +60,8 @@ export interface LegalFigure<T = unknown> {
     /** What the "i" adds, where the figure has a variant the register does not hold (a region's or a small employer's rate). */
     note?: string;
     source: Source;
+    /** Parts of the value an official page of their own shows, not `source` (the US youth wage, on Fact Sheet #32): the nightly refresh reads those keys there. */
+    alsoFrom?: { keys: readonly string[]; source: Source };
     /** Where the law sets the yearly rise by a formula. */
     indexation?: Indexation;
     /** The day the values were last read from the source (YYYY-MM-DD). */
@@ -583,6 +585,8 @@ const ROWS: readonly LegalFigure[] = [
         // (The youth rate: under 20, for the first 90 calendar days of the job, where no state or local law sets more (Fact Sheet #32; Questions 19 s4.27).)
         values: [{ from: "2009-07-24", value: { "0": 7.25, youth: 4.25 } }],
         source: SOURCES.usStateMinimumWage,
+        // (The state table shows $7.25 only: the youth wage is read on its own fact sheet.)
+        alsoFrom: { keys: ["youth"], source: SOURCES.usYouthMinimumWage },
         checked: "2026-12-14",
         review: { yearlyOn: "01-02" }
     },
