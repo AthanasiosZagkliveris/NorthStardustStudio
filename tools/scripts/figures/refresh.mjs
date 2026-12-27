@@ -29,6 +29,11 @@ const readings = await readFigures({ pages: option("pages"), now });
 const byKey = new Map(LEGAL_FIGURES.map(figure => [keyOf(figure), figure]));
 const due = new Set(figuresDue(day).map(keyOf));
 
+/** Whether a person read the row from its page after the machine last found it there: its register `checked` (the later of its own and the machine's) is later. */
+function readByPerson(figure, entry) {
+    return Boolean(figure?.checked) && figure.checked > (entry?.read ?? "").slice(0, 10);
+}
+
 // (A change: the page no longer shows the value held, and a line of its last quote now stands with other numbers.)
 const changed = [];
 const waiting = [];
@@ -40,8 +45,9 @@ for (const reading of readings) {
     const change = reading.text ? changeOf(reading.text, previous[reading.key]?.quote, nearOfRow(figure)) : null;
     if (change) {
         changed.push({ reading, figure, change });
-    } else if (reading.result === "missing" || due.has(reading.key)) {
-        // (A page that no longer shows the value held is said at once, due or not; a page a machine cannot read, once the row is due.)
+    } else if ((reading.result === "missing" && !readByPerson(figure, previous[reading.key])) || due.has(reading.key)) {
+        // (A page that no longer shows the value held is said at once, due or not, unless a person has read the row from it since the machine last found it
+        // (its `checked` set later, the issue's own step): it then waits for its next review. A page a machine cannot read is said once the row is due.)
         waiting.push({ reading, figure });
     }
 }

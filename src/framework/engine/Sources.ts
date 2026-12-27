@@ -125,6 +125,8 @@ const ACCEPTED_DOMAINS = [
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
     "revenuquebec.ca",    // Revenu Québec, Quebec's tax authority (the QST; the law by place proposal P2)
     "gov.wales",          // the Welsh Government (Business Wales; the law by place proposal P4)
+    "labourcourt.ie",     // the Labour Court, Ireland's body that sets the Employment Regulation Orders (sector pay; the law by place proposal P6)
+    "gov.scot",           // the Scottish Government (the Agricultural Wages (Scotland) Order; the law by place proposal P4)
     "mygov.scot",         // the Scottish Government's public services site (non-domestic rates relief; the law by place proposal P4)
     "irishstatutebook.ie", // Irish Statute Book, the Office of the Attorney General's official text of Irish Acts (the Hallmarking Act 1981; Questions 10, section 9)
     "dataprotection.ie",  // Ireland's Data Protection Commission (children online, Questions 10 s10)
@@ -2157,6 +2159,303 @@ export const SOURCES = {
         title: "GST/HST calculator (and rates)",
         publisher: "Government of Canada",
         url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+        checked: "2026-12-27"
+    },
+
+    abOvertime: {
+        authors: ["Government of Alberta"],
+        year: "2026",
+        title: "Overtime hours and overtime pay",
+        publisher: "Government of Alberta",
+        url: "https://www.alberta.ca/overtime-hours-overtime-pay",
+        checked: "2026-12-27"
+    },
+
+    bcOvertime: {
+        authors: ["Government of British Columbia"],
+        year: "2026",
+        title: "Overtime pay",
+        publisher: "Government of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/hours/overtime-pay",
+        checked: "2026-12-27"
+    },
+
+    mbOvertime: {
+        authors: ["Government of Manitoba"],
+        year: "2026",
+        title: "Overtime: fact sheet",
+        publisher: "Manitoba Employment Standards",
+        url: "https://gov.mb.ca/labour/standards/doc,overtime,factsheet.html",
+        checked: "2026-12-27"
+    },
+
+    nbOvertime: {
+        authors: ["Government of New Brunswick"],
+        year: "2026",
+        title: "Salaire minimum, heures supplémentaires et salaire de présence minimale",
+        publisher: "Government of New Brunswick",
+        url: "https://www.gnb.ca/fr/sujet/emplois-lieux-travail/marche-du-travail/normes-emploi/salaire-payee.html",
+        checked: "2026-12-27"
+    },
+
+    nlOvertime: {
+        authors: ["House of Assembly of Newfoundland and Labrador"],
+        year: "2026",
+        title: "Labour Standards Regulations, ss.5 and 9",
+        publisher: "House of Assembly of Newfoundland and Labrador",
+        url: "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc960781.htm",
+        checked: "2026-12-27"
+    },
+
+    nsOvertime: {
+        authors: ["Government of Nova Scotia"],
+        year: "2026",
+        title: "Overtime",
+        publisher: "Nova Scotia Labour Standards",
+        url: "https://novascotia.ca/lae/employmentrights/overtime.asp",
+        checked: "2026-12-27"
+    },
+
+    peOvertime: {
+        authors: ["Government of Prince Edward Island"],
+        year: "2026",
+        title: "Overtime",
+        publisher: "Government of Prince Edward Island",
+        url: "https://princeedwardisland.ca/en/information/workforce-advanced-learning-and-population/overtime",
+        checked: "2026-12-27"
+    },
+
+    qcOvertime: {
+        authors: ["CNESST"],
+        year: "2026",
+        title: "Overtime",
+        publisher: "Commission des normes, de l'équité, de la santé et de la sécurité du travail",
+        url: "https://www.cnesst.gouv.qc.ca/en/working-conditions/salaire-paye/salaire/overtime",
+        checked: "2026-12-27"
+    },
+
+    skOvertime: {
+        authors: ["Government of Saskatchewan"],
+        year: "2026",
+        title: "Overtime in a day versus overtime in a week",
+        publisher: "Government of Saskatchewan",
+        url: "https://www.saskatchewan.ca/en/business/employment-standards/overtime/general-overtime-information/overtime-in-a-day-versus-overtime-in-a-week",
+        checked: "2026-12-27"
+    },
+
+    ntOvertime: {
+        authors: ["Government of the Northwest Territories"],
+        year: "2026",
+        title: "Employment standards fact sheet",
+        publisher: "Education, Culture and Employment",
+        url: "https://www.ece.gov.nt.ca/en/content/employment-standards-fact-sheet",
+        checked: "2026-12-27"
+    },
+
+    nuOvertime: {
+        authors: ["Government of Nunavut"],
+        year: "2026",
+        title: "Labour Standards Act, ss.4 and 11",
+        publisher: "Government of Nunavut",
+        url: "https://gov.nu.ca/sites/default/files/labour_standards_act.pdf",
+        checked: "2026-12-27"
+    },
+
+    ytOvertime: {
+        authors: ["Government of Yukon"],
+        year: "2026",
+        title: "Employment standards: general fact sheet",
+        publisher: "Government of Yukon",
+        url: "https://yukon.ca/sites/yukon.ca/files/cs/cs-employment-standards-general-fact-sheet.pdf",
+        checked: "2026-12-27"
+    },
+
+    usCaOvertime: {
+        authors: ["California Department of Industrial Relations"],
+        year: "2026",
+        title: "Overtime: frequently asked questions",
+        publisher: "Division of Labor Standards Enforcement",
+        url: "https://dir.ca.gov/dlse/FAQ_Overtime.htm",
+        checked: "2026-12-27"
+    },
+
+    usAkOvertime: {
+        authors: ["Alaska Department of Labor and Workforce Development"],
+        year: "2026",
+        title: "Alaska Wage and Hour Act",
+        publisher: "Labor Standards and Safety",
+        url: "https://dol.alaska.gov/lss/whact.htm",
+        checked: "2026-12-27"
+    },
+
+    usCoOvertime: {
+        authors: ["Colorado Department of Labor and Employment"],
+        year: "2026",
+        title: "COMPS Order #40 poster, 2026",
+        publisher: "Division of Labor Standards and Statistics",
+        url: "https://cdle.colorado.gov/sites/cdle/files/2026_comps_order_poster_english_%5Baccessible%5D.pdf",
+        checked: "2026-12-27"
+    },
+
+    usNvOvertime: {
+        authors: ["Nevada Labor Commissioner"],
+        year: "2026",
+        title: "Annual bulletin: daily overtime, 1 July 2026",
+        publisher: "Office of the Labor Commissioner",
+        url: "https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/26.06.29%20Annual%20Bulletin%20-%20Daily%20Overtime.pdf",
+        checked: "2026-12-27"
+    },
+
+    qcEmployerRates2026: {
+        authors: ["Revenu Québec"],
+        year: "2026",
+        title: "Principal changes for 2026",
+        publisher: "Revenu Québec",
+        url: "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/employers-principal-changes-for-2026-1/",
+        checked: "2026-12-27"
+    },
+
+    qcEmployerRates2027: {
+        authors: ["Revenu Québec"],
+        year: "2026",
+        title: "Principal changes for 2027",
+        publisher: "Revenu Québec",
+        url: "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2026/",
+        checked: "2026-12-27"
+    },
+
+    onEht: {
+        authors: ["Ontario Ministry of Finance"],
+        year: "2026",
+        title: "Employer Health Tax (EHT): tax exemption",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/document/employer-health-tax-eht/tax-exemption",
+        checked: "2026-12-27"
+    },
+
+    bcEht: {
+        authors: ["Government of British Columbia"],
+        year: "2026",
+        title: "Employer health tax overview",
+        publisher: "Government of British Columbia",
+        url: "https://www2.gov.bc.ca/gov/content/taxes/employer-health-tax/employer-health-tax-overview",
+        checked: "2026-12-27"
+    },
+
+    mbHeLevy: {
+        authors: ["Government of Manitoba"],
+        year: "2026",
+        title: "Health and Post Secondary Education Tax Levy",
+        publisher: "Manitoba Finance",
+        url: "https://www.gov.mb.ca/finance/taxation/taxes/payroll.html",
+        checked: "2026-12-27"
+    },
+
+    nlHapset: {
+        authors: ["Government of Newfoundland and Labrador"],
+        year: "2026",
+        title: "Health and Post-Secondary Education Tax",
+        publisher: "Department of Finance",
+        url: "https://www.gov.nl.ca/fin/tax-programs-incentives/business/education/",
+        checked: "2026-12-27"
+    },
+
+    auPayrollTax: {
+        authors: ["Australian Government"],
+        year: "2026",
+        title: "Payroll tax",
+        publisher: "business.gov.au",
+        url: "https://business.gov.au/finance/taxation/payroll-tax",
+        checked: "2026-12-27"
+    },
+
+    auWorkersComp: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "Workers compensation",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/leave/workers-compensation",
+        checked: "2026-12-27"
+    },
+
+    auWhsRegulators: {
+        authors: ["Safe Work Australia"],
+        year: "2026",
+        title: "WHS regulators and workers' compensation authorities contact information",
+        publisher: "Safe Work Australia",
+        url: "https://www.safeworkaustralia.gov.au/law-and-regulation/whs-regulators-and-workers-compensation-authorities-contact-information",
+        checked: "2026-12-27"
+    },
+
+    waWhichSystem: {
+        authors: ["Government of Western Australia"],
+        year: "2026",
+        title: "Which system of employment laws applies",
+        publisher: "Private Sector Labour Relations",
+        url: "https://www.wa.gov.au/organisation/private-sector-labour-relations/which-system-of-employment-laws-applies",
+        checked: "2026-12-27"
+    },
+
+    auAboutAwards: {
+        authors: ["Fair Work Ombudsman"],
+        year: "2026",
+        title: "About awards",
+        publisher: "Fair Work Ombudsman",
+        url: "https://www.fairwork.gov.au/employment-conditions/awards/about-awards",
+        checked: "2026-12-27"
+    },
+
+    ieEros: {
+        authors: ["Labour Court"],
+        year: "2026",
+        title: "Employment Regulation Orders",
+        publisher: "Labour Court",
+        url: "https://labourcourt.ie/en/industrial-relations/employment-regulation-orders/",
+        checked: "2026-12-27"
+    },
+
+    scotAgriWages: {
+        authors: ["Scottish Government"],
+        year: "2026",
+        title: "The Agricultural Wages (Scotland) Order (No. 73) 2026",
+        publisher: "Scottish Government",
+        url: "https://www.gov.scot/publications/agricultural-wages-scotland-order-no-73-2026/pages/1/",
+        checked: "2026-12-27"
+    },
+
+    niAgriWages: {
+        authors: ["DAERA"],
+        year: "2026",
+        title: "Agricultural Wages Board: rates of pay, orders and reports",
+        publisher: "Department of Agriculture, Environment and Rural Affairs",
+        url: "https://www.daera-ni.gov.uk/articles/awb-agricultural-rates-pay-orders-and-reports",
+        checked: "2026-12-27"
+    },
+
+    usCaAbcTest: {
+        authors: ["California Department of Industrial Relations"],
+        year: "2026",
+        title: "Independent contractor versus employee",
+        publisher: "Division of Labor Standards Enforcement",
+        url: "https://www.dir.ca.gov/dlse/faq_independentcontractor.htm",
+        checked: "2026-12-27"
+    },
+
+    walesAgriWages: {
+        authors: ["Welsh Government"],
+        year: "2026",
+        title: "Agricultural minimum wage changes from 1 April 2026",
+        publisher: "Welsh Government",
+        url: "https://www.gov.wales/agricultural-wages-minimum-rates-pay",
+        checked: "2026-12-27"
+    },
+
+    usStateUiLaws: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "Significant provisions of state unemployment insurance laws, January 2026",
+        publisher: "U.S. Department of Labor, Employment and Training Administration",
+        url: "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
         checked: "2026-12-27"
     },
 

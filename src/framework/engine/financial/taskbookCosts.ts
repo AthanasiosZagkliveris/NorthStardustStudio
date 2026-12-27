@@ -3,7 +3,7 @@ import { planPerson, type PlanBlock } from "../capability/taskbookPlan.ts";
 import { breakRuleOf } from "../legal/BreakRules.ts";
 import { breakTaken } from "../capability/taskbookBreaks.ts";
 import type { BusinessCapabilityValue, BusinessResourceSlotValue } from "../capability/types.ts";
-import { figureOn, hourlyPayOf, legalFigure } from "../legal/LegalFigures.ts";
+import { figureOn, hourlyPayOf, overtimePremium, overtimeRuleOf } from "../legal/LegalFigures.ts";
 import { contractOf, type ContractKind } from "../legal/Contracts.ts";
 
 /**
@@ -55,12 +55,6 @@ function monthOfWeek(monday: string): string {
     return day.toISOString().slice(0, 7);
 }
 
-/** The country's overtime week (hours and the times it pays), or none. */
-function overtimeWeek(country: string, date: string): { hours: number; times: number } | null {
-    return figureOn<{ hours: number; times: number }>("overtime-week", country, date)?.value
-        ?? (legalFigure("overtime-week", country)?.values[0].value as { hours: number; times: number } | undefined)
-        ?? null;
-}
 
 /**
  * The Taskbook's cost lines from `from` to `to` (both included): nothing unless the Organisation has staff, or a change adds Hrs, so a plan with neither (both
@@ -112,7 +106,7 @@ export function staffContract(capability: BusinessCapabilityValue, slotId: strin
     return { contract, termMonths };
 }
 
-export function taskbookCosts(capability: BusinessCapabilityValue, country: string, holidays: ReadonlySet<string>, from: string, to: string, subdivision = ""): TaskbookCostLine[] {
+export function taskbookCosts(capability: BusinessCapabilityValue, country: string, holidays: ReadonlySet<string>, from: string, to: string, subdivision = "", place = ""): TaskbookCostLine[] {
     const staff = [...capability.offering.resources.filter(slot => slot.category === "hr"), ...(capability.resources["hr"] ?? []).flatMap(subsection => subsection.slots)];
     const changes = capability.taskbookChanges ?? [];
     const adds = changes.some(change => number(change.hours) > change.basis + 0.005);
@@ -139,26 +133,38 @@ export function taskbookCosts(capability: BusinessCapabilityValue, country: stri
         else out.push({ ...line, amount: Math.round(line.amount * 100) / 100 });
     };
 
-    // (Staff: the weeks' hours past the card's Working Hours and past the law's week; the public holidays worked.)
+    // (Staff: the weeks' hours past the card's Working Hours and past the law's week or day where the business works; the public holidays worked.)
+    const headcount = staff.reduce((sum, slot) => sum + Math.max(1, number(slot.quantity ?? "1")), 0);
     for (const slot of staff) {
         const hourly = hourlyPayOf(slot.cost, slot.hoursAvailable);
         if (hourly === null) continue;
         const contract = number(slot.hoursAvailable) * 12 / 52;
         const name = (slot.name.trim() || "Staff");
         const weeks = new Map<string, number>();
+        const days = new Map<string, number>();
         const blocks = plan(slot.id, true);
         for (const block of blocks) {
             weeks.set(mondayOf(block.date), (weeks.get(mondayOf(block.date)) ?? 0) + block.hours);
+            days.set(block.date, (days.get(block.date) ?? 0) + block.hours);
             if (holidays.has(block.date) && holidayPremium(country, block.date) > 0) {
                 add({ id: slot.id + ":taskbook-holiday", name: name + ": public holidays worked", month: block.date.slice(0, 7), amount: block.hours * hourly * holidayPremium(country, block.date), cardId: slot.id, kind: "staff-holiday", offeringIds: slot.offeringIds ?? [] });
             }
         }
         for (const [monday, worked] of weeks) {
-            const law = overtimeWeek(country, monday);
+            const law = overtimeRuleOf(country, place, monday);
             const past = Math.max(0, worked - contract);
-            const overLaw = law ? Math.max(0, worked - Math.max(contract, law.hours)) : 0;
-            const amount = past * hourly + overLaw * hourly * ((law?.times ?? 1) - 1);
-            add({ id: slot.id + ":taskbook-extra", name: name + ": extra hours", month: monthOfWeek(monday), amount, cardId: slot.id, kind: "staff-extra", offeringIds: slot.offeringIds ?? [] });
+            let premium = 0;
+            if (law) {
+                // (A day's rule holds for this employer and pay: Alaska's from 4 employees, Nevada's under its hourly line.)
+                const daily = law.dayHours !== undefined && (law.leastStaff === undefined || headcount >= law.leastStaff) && (law.dayUnder === undefined || hourly < law.dayUnder);
+                const week = [...days].filter(([day]) => mondayOf(day) === monday).map(([, hours]) => hours);
+                const overDays = daily ? week.reduce((sum, hours) => sum + Math.max(0, hours - law.dayHours!), 0) : 0;
+                // (The greater of the hours past the day and past the week, less what the Staff card's own overtime line already pays: costs.ts, overtimeOf.)
+                const hours = Math.max(0, Math.max(overDays, worked - law.hours) - Math.max(0, contract - law.hours));
+                const twice = law.doubleHours !== undefined ? week.reduce((sum, day) => sum + Math.max(0, day - law.doubleHours!), 0) : 0;
+                premium = hours * overtimePremium(law, hourly, country, place, monday) + twice * hourly * (2 - law.times);
+            }
+            add({ id: slot.id + ":taskbook-extra", name: name + ": extra hours", month: monthOfWeek(monday), amount: past * hourly + premium, cardId: slot.id, kind: "staff-extra", offeringIds: slot.offeringIds ?? [] });
         }
     }
 
