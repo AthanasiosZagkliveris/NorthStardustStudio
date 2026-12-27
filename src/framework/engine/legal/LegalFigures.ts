@@ -659,7 +659,9 @@ export function figureNote<T>(id: string, country: string, date: Date | string, 
 export function nextReview(figure: LegalFigure): string {
     const [year, month, day] = figure.checked.split("-").map(Number);
     if ("months" in figure.review) {
-        return dayOf(new Date(year, month - 1 + figure.review.months, day));
+        // (Kept inside its month: a row checked on 31 August is due on the last day of February, not in March.)
+        const last = new Date(year, month - 1 + figure.review.months + 1, 0).getDate();
+        return dayOf(new Date(year, month - 1 + figure.review.months, Math.min(day, last)));
     }
     const sameYear = year + "-" + figure.review.yearlyOn;
     return sameYear > figure.checked ? sameYear : (year + 1) + "-" + figure.review.yearlyOn;
