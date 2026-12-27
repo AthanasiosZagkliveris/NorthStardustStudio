@@ -103,7 +103,7 @@ export function connectedOfferings(value: BusinessCapabilityValue, card: { id: s
  * changes that card. (Only in Offering's Capability: Infrastructure's cards serve no Offering.)
  */
 /**
- * A DELETED OFFERING TAKES ITS SHARE WITH IT (owner, 2026-11-16): every card of Offering's Capability keeps only the Offerings Page 1 still has, and their shares
+ * A DELETED OFFERING TAKES ITS SHARE WITH IT (owner, 2026-11-16): every card of Offering's Capability, and every Infrastructure activity, keeps only the Offerings Page 1 still has, and their shares
  * (the basis kept). The same value where nothing changes; nothing is done while Page 1 names no Offering at all (still to be read).
  */
 export function withoutGoneOfferings(value: BusinessCapabilityValue, offeringIds: readonly string[]): BusinessCapabilityValue {
@@ -121,6 +121,8 @@ export function withoutGoneOfferings(value: BusinessCapabilityValue, offeringIds
     };
     const next: BusinessCapabilityValue = {
         ...value,
+        // (Infrastructure's activities carry an Offering link too: the Offering-made cards plan, step 7.)
+        activities: value.activities.map(category => ({ ...category, activities: category.activities.map(keep) })),
         offering: {
             ...value.offering,
             resources: value.offering.resources.map(keep),

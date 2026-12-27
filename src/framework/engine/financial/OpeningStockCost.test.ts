@@ -15,16 +15,16 @@ function foundationOf(text: string) {
 const sum = (values: readonly number[]) => Math.round(values.reduce((total, amount) => total + amount, 0) * 100) / 100;
 
 describe("the opening stock at cost (the opening stock plan, C3)", () => {
-    test("Lumen: 12 throws, £797.40 of materials and £689.94 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
+    test("Lumen: 7 throws, £797.40 of materials and £402.46 of March's studio costs at normal capacity, all reach the cost of sales as they sell", () => {
         const f = foundationOf(lumenText);
         const inventory = f.calculated!.inventory;
         expect(sum(inventory.purchased)).toBe(797.4);
-        expect(sum(inventory.absorbed)).toBe(689.94);
-        expect(sum(inventory.released)).toBe(1487.34);
+        expect(sum(inventory.absorbed)).toBe(402.46);
+        expect(sum(inventory.released)).toBe(1199.86);
         // (The materials of the throws sold from the stock are not a variable cost again: £66.45 a throw, 12 throws.)
         expect(sum(inventory.covered)).toBe(797.4);
         // (Moved on the opening month, April 2025.)
-        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(689.94);
+        expect(inventory.absorbed[f.calculated!.openingIndex!]).toBe(402.46);
     });
     test("Lumen's studio deposit is an asset returned later, apart from the launch budget", () => {
         const f = foundationOf(lumenText);

@@ -2848,7 +2848,68 @@
               {
                 "id": "pre-operational",
                 "name": "",
-                "activities": []
+                "activities": [
+                  {
+                    "id": "activity-lm-workshop",
+                    "category": "pre-operational",
+                    "name": "Set up the workshop: Handwoven Throws",
+                    "description": "Install and test the machines and tools, and arrange the space for making.",
+                    "performerIds": [
+                      "founder-3aux8uyh"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": true,
+                    "offeringIds": [
+                      "offering-nvfuu2km"
+                    ],
+                    "type": "capex",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startsOn": "before",
+                    "startDate": "2025-02-01",
+                    "endDate": "2025-03-17",
+                    "offeringShares": {},
+                    "resources": [],
+                    "performerPeople": {},
+                    "offeringActivity": "workshop:offering-nvfuu2km",
+                    "hours": {
+                      "founder-3aux8uyh": "8"
+                    }
+                  },
+                  {
+                    "id": "activity-3ukis4h4",
+                    "category": "pre-operational",
+                    "name": "Find suppliers & agree terms: Handwoven Throws",
+                    "description": "Compare the suppliers of your materials, agree prices and terms, and approve a sample or a first order.",
+                    "performerIds": [
+                      "founder-3aux8uyh"
+                    ],
+                    "responsibleId": "founder-3aux8uyh",
+                    "completed": true,
+                    "offeringIds": [
+                      "offering-nvfuu2km"
+                    ],
+                    "type": "startup",
+                    "madeBy": "",
+                    "timing": "one-off",
+                    "frequency": "",
+                    "startDate": "2025-03-03",
+                    "endDate": "2025-03-07",
+                    "offeringShares": {},
+                    "resources": [
+                      {
+                        "id": "resource-c1ehnp3b",
+                        "units": "1"
+                      }
+                    ],
+                    "performerPeople": {},
+                    "hours": {
+                      "founder-3aux8uyh": "12"
+                    },
+                    "offeringActivity": "suppliers:offering-nvfuu2km"
+                  }
+                ]
               },
               {
                 "id": "operational",
@@ -2978,46 +3039,6 @@
                     "hours": {
                       "founder-3aux8uyh": "6",
                       "founder-z2jgpf8v": "10"
-                    }
-                  },
-                  {
-                    "id": "activity-lm-studio-admin",
-                    "category": "operational",
-                    "name": "Order yarn, frames, tea and cake",
-                    "description": "",
-                    "performerIds": [
-                      "founder-z2jgpf8v"
-                    ],
-                    "responsibleId": "founder-z2jgpf8v",
-                    "completed": false,
-                    "offeringIds": [],
-                    "type": "",
-                    "madeBy": "",
-                    "timing": "routine",
-                    "frequency": "weekly",
-                    "startDate": "2025-08-01",
-                    "endDate": "",
-                    "offeringShares": {},
-                    "resources": [],
-                    "performerPeople": {},
-                    "hours": {
-                      "founder-z2jgpf8v": "0.5"
-                    },
-                    "startTimes": {
-                      "founder-z2jgpf8v": "10:30"
-                    },
-                    "placements": {
-                      "founder-z2jgpf8v": {
-                        "slots": [
-                          {
-                            "id": "slot-lm-order-mon",
-                            "hours": "0.5",
-                            "times": "1",
-                            "start": "10:30",
-                            "day": "mon"
-                          }
-                        ]
-                      }
                     }
                   },
                   {
@@ -3974,86 +3995,6 @@
                   }
                 },
                 {
-                  "id": "activity-3ukis4h4",
-                  "category": "production",
-                  "name": "Source yarns",
-                  "description": "Agree the supply of British wool DK cones with two British mills.",
-                  "performerIds": [
-                    "founder-3aux8uyh"
-                  ],
-                  "responsibleId": "founder-3aux8uyh",
-                  "completed": true,
-                  "offeringIds": [
-                    "offering-nvfuu2km"
-                  ],
-                  "type": "",
-                  "madeBy": "",
-                  "timing": "one-off",
-                  "frequency": "",
-                  "startDate": "2025-03-03",
-                  "endDate": "2025-03-07",
-                  "offeringShares": {},
-                  "resources": [
-                    {
-                      "id": "resource-c1ehnp3b",
-                      "units": "1"
-                    }
-                  ],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-3aux8uyh": "12"
-                  }
-                },
-                {
-                  "id": "activity-l7ai37v1",
-                  "category": "production",
-                  "name": "Weave the first throws",
-                  "description": "The first 12 throws of the catalogue, in its set patterns and three sizes.",
-                  "performerIds": [
-                    "founder-3aux8uyh",
-                    "founder-z2jgpf8v"
-                  ],
-                  "responsibleId": "founder-3aux8uyh",
-                  "completed": true,
-                  "offeringIds": [
-                    "offering-nvfuu2km"
-                  ],
-                  "type": "",
-                  "madeBy": "",
-                  "timing": "one-off",
-                  "frequency": "",
-                  "startDate": "2025-03-10",
-                  "endDate": "2025-03-31",
-                  "offeringShares": {},
-                  "resources": [
-                    {
-                      "id": "resource-25sgrc67",
-                      "units": "1"
-                    },
-                    {
-                      "id": "resource-lm-shuttles",
-                      "units": "2"
-                    }
-                  ],
-                  "performerPeople": {},
-                  "hours": {
-                    "founder-3aux8uyh": "120",
-                    "founder-z2jgpf8v": "40"
-                  },
-                  "production": {
-                    "unitId": "resource-m3zilp7e",
-                    "hours": "",
-                    "rateUnits": "1",
-                    "rateHours": "12",
-                    "inputs": [
-                      "resource-c1ehnp3b",
-                      "resource-lm-labels",
-                      "resource-packaging"
-                    ],
-                    "qty": "2"
-                  }
-                },
-                {
                   "id": "activity-4etvpuzs",
                   "category": "marketing",
                   "name": "Open the Etsy shop and the ClassBento class",
@@ -4288,10 +4229,54 @@
                   }
                 },
                 {
+                  "id": "activity-lm-studio-admin",
+                  "category": "production",
+                  "name": "Suppliers & stock: Handwoven Throws",
+                  "description": "Count stock, order materials and stock, check each delivery, and sort out late or faulty orders and price changes with your suppliers.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-nvfuu2km"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-03-18",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "hours": {
+                    "founder-z2jgpf8v": "0.5"
+                  },
+                  "startTimes": {
+                    "founder-z2jgpf8v": "10:30"
+                  },
+                  "placements": {
+                    "founder-z2jgpf8v": {
+                      "slots": [
+                        {
+                          "id": "slot-lm-order-mon",
+                          "hours": "0.5",
+                          "times": "1",
+                          "start": "10:30",
+                          "day": "mon"
+                        }
+                      ]
+                    }
+                  },
+                  "offeringActivity": "stock:offering-nvfuu2km",
+                  "startsOn": "before"
+                },
+                {
                   "id": "activity-lm-weaving",
                   "category": "production",
-                  "name": "Weaving on the looms",
-                  "description": "Warping, weaving and finishing.",
+                  "name": "Make the products: Handwoven Throws",
+                  "description": "Make what you sell, by the batch or to order, with your tools and materials.",
                   "performerIds": [
                     "founder-3aux8uyh",
                     "founder-z2jgpf8v"
@@ -4305,7 +4290,7 @@
                   "madeBy": "",
                   "timing": "routine",
                   "frequency": "weekly",
-                  "startDate": "2025-04-01",
+                  "startDate": "2025-03-18",
                   "endDate": "",
                   "offeringShares": {},
                   "resources": [
@@ -4414,7 +4399,9 @@
                       "resource-packaging"
                     ],
                     "qty": "2"
-                  }
+                  },
+                  "offeringActivity": "make:offering-nvfuu2km",
+                  "startsOn": "before"
                 },
                 {
                   "id": "activity-lm-shop",
@@ -4655,6 +4642,90 @@
                         }
                       ]
                     }
+                  }
+                },
+                {
+                  "id": "activity-lm-prepare",
+                  "category": "production",
+                  "name": "Prepare the service: Needle Weaving Workshops",
+                  "description": "Get your equipment ready, plan the lessons, make the kits and handouts, and try a session out.",
+                  "performerIds": [
+                    "founder-3aux8uyh"
+                  ],
+                  "responsibleId": "founder-3aux8uyh",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startDate": "2025-04-01",
+                  "endDate": "2025-04-11",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "prepare:offering-8e935f0e",
+                  "endsOn": "date",
+                  "hours": {
+                    "founder-3aux8uyh": "3"
+                  }
+                },
+                {
+                  "id": "activity-lm-sessions",
+                  "category": "production",
+                  "name": "Set up & clear away sessions: Needle Weaving Workshops",
+                  "description": "Set up before each session, clear away after, and restock the materials.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "opening",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "sessions:offering-8e935f0e",
+                  "hours": {
+                    "founder-z2jgpf8v": "1"
+                  }
+                },
+                {
+                  "id": "activity-lm-ws-stock",
+                  "category": "production",
+                  "name": "Suppliers & stock: Needle Weaving Workshops",
+                  "description": "Count stock, order materials, check each delivery, and sort out late or faulty orders.",
+                  "performerIds": [
+                    "founder-z2jgpf8v"
+                  ],
+                  "responsibleId": "founder-z2jgpf8v",
+                  "completed": false,
+                  "offeringIds": [
+                    "offering-8e935f0e"
+                  ],
+                  "type": "",
+                  "madeBy": "",
+                  "timing": "routine",
+                  "frequency": "weekly",
+                  "startsOn": "before",
+                  "startDate": "2025-04-01",
+                  "endDate": "",
+                  "offeringShares": {},
+                  "resources": [],
+                  "performerPeople": {},
+                  "offeringActivity": "stock:offering-8e935f0e",
+                  "hours": {
+                    "founder-z2jgpf8v": "0.5"
                   }
                 }
               ],
@@ -5136,6 +5207,15 @@
               "A5",
               "A7",
               "A8"
+            ],
+            "offeringActivitiesMade": [
+              "workshop:offering-nvfuu2km",
+              "suppliers:offering-nvfuu2km",
+              "stock:offering-nvfuu2km",
+              "make:offering-nvfuu2km",
+              "prepare:offering-8e935f0e",
+              "sessions:offering-8e935f0e",
+              "stock:offering-8e935f0e"
             ]
           }
         },

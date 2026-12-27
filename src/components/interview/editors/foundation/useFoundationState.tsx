@@ -19,6 +19,8 @@ import { bothPeopleAndBusinesses } from "../../../../framework/engine/businessFo
 import { segmentSettleSaved } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { segmentContextFor } from "../../../../framework/engine/SegmentContext.ts";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
+import { asBusinessCapabilityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { offeringWorkOf, withOfferingActivities } from "../../../../framework/engine/capability/offeringActivities.ts";
 
 export function useFoundationState(props: BusinessFoundationEditorProps) {
 
@@ -99,6 +101,20 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
         onChange({ ...latest.current, segments: [...made, ...current.slice(2)] });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [needsFix]);
+    // (THE ACTIVITY CARDS THE OFFERINGS MAKE (the Offering-made cards plan; owner's go 2026-12-27 06:33 UTC+2): each Offering's cards follow its answers -- made,
+    // kept in step, removed while untouched (withOfferingActivities). Written only where the page can write Infrastructure & Capability too.)
+    const offeringWorkKey = JSON.stringify(offeringWorkOf(foundation.segments, identity));
+    useEffect(() => {
+        if (disabled || !offeringFacts?.onChangeCapability || offeringFacts.capability === undefined) {
+            return;
+        }
+        const capability = asBusinessCapabilityValue(offeringFacts.capability);
+        const made = withOfferingActivities(capability, offeringWorkOf(latest.current.segments, identity), offeringFacts.madeDates ?? { planStart: "", opening: "" });
+        if (made !== capability) {
+            offeringFacts.onChangeCapability(made);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [offeringWorkKey, disabled, offeringFacts?.madeDates?.planStart, offeringFacts?.madeDates?.opening]);
     function updateSegment(index: number, patch: Partial<BusinessCustomerSegmentValue>) {
         update({
             segments: foundation.segments.map(

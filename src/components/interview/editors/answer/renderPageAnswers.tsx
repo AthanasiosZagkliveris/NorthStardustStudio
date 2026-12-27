@@ -13,6 +13,7 @@ import type { FoundersProfileValue } from "../../../../framework/engine/answers/
 import type { AnswerScope } from "./scope.ts";
 import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.ts";
 import { planStartDayOf } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { asGlobalSettings } from "../../../../framework/engine/GlobalSettings.ts";
 
 /*
  * THE BUSINESS SYSTEM'S FIVE EDITORS LOAD WHEN THEY ARE FIRST NEEDED (Research 12 s4; owner, 2026-12-14: tasks of the December 13 round left undone,
@@ -76,7 +77,7 @@ export function preloadBusinessEditors(): Promise<void> {
 
 export function renderBusinessFoundation(scope: AnswerScope) {
 
-    const { value, onChange, disabled, targetAudience, legalEntity, columnsDivider, frameTitle, showInstructions, businessStage, businessCapability, onChangeBusinessCapability, onChangeLegalEntity, sessionMinimums, onOpenLegalEntity } = scope;
+    const { value, onChange, disabled, targetAudience, legalEntity, columnsDivider, frameTitle, showInstructions, businessStage, businessCapability, onChangeBusinessCapability, onChangeLegalEntity, sessionMinimums, onOpenLegalEntity, globalSettings, financialFoundation } = scope;
 
     // What Identity says of who the Segment sells to (the Positioning tile's answers).
     const organisation = asLegalEntityValue(legalEntity).organisation;
@@ -91,7 +92,7 @@ export function renderBusinessFoundation(scope: AnswerScope) {
             frameTitle={frameTitle}
             asTiles
             targetAudience={targetAudience}
-            offeringFacts={{ capability: businessCapability, onChangeCapability: onChangeBusinessCapability, legalEntity: legalEntity ? asLegalEntityValue(legalEntity) : undefined, onChangeLegalEntity, onOpenLegalEntity, sessionMinimums }}
+            offeringFacts={{ capability: businessCapability, onChangeCapability: onChangeBusinessCapability, legalEntity: legalEntity ? asLegalEntityValue(legalEntity) : undefined, onChangeLegalEntity, onOpenLegalEntity, sessionMinimums, madeDates: { planStart: planStartDayOf(financialFoundation), opening: asGlobalSettings(globalSettings).openingDate } }}
             onChange={onChange}
             disabled={disabled}
         />
