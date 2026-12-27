@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**3,039 tests in 296 files.**
+**3,040 tests in 296 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,153 | 120 |
-| [Business rules](#business-rules-every-test) | 1,386 | 120 |
+| [Business rules](#business-rules-every-test) | 1,387 | 120 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 192 | 24 |
 | [Whole pages](#whole-pages-every-test) | 115 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -2059,7 +2059,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-120 files, 1,386 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+120 files, 1,387 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (47 files, 538 tests)
 
@@ -3189,7 +3189,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (19 files, 359 tests)
+### src/framework/engine/choices/ (19 files, 360 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -3672,13 +3672,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a rating's "i"** (1)
   - names its points as ratings, never as numbered steps
 
-#### ShopPlan.test.ts (10)
+#### ShopPlan.test.ts (11)
 
 - **the Segment's one shop option (Questions 12, Box 4, 7)** (1)
   - offers In a shop for people and From a shop or supplier for businesses, and no longer asks which shops
-- **Which shops sell it? (Questions 16, O40)** (4)
+- **Which shops sell it? (Questions 16, O40)** (5)
   - is asked only where the Segment buys in a shop, once the Type is chosen
   - hides only what an earlier answer makes impossible, and keeps a saved tick
+  - leaves out Your own shop or studio where they pick a Physical product up from it, and sells it there (2026-12-27)
   - orders by who buys, where they are, the role, where it is given and the activity codes
   - starts from the Offering before it, and unticked to none it stays none
 - **what Which shops sell it? makes** (3)

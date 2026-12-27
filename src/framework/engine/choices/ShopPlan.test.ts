@@ -60,6 +60,19 @@ describe("Which shops sell it? (Questions 16, O40)", () => {
         expect(ids(offeringOptions("o40", shopOf("Service"), { o28: ["subscription"], o29: ["inperson"] }))).toEqual(["concession", "resellers"]);
     });
 
+    it("leaves out Your own shop or studio where they pick a Physical product up from it, and sells it there (2026-12-27)", () => {
+        // (From where? Your shop, studio or workshop names the place once; a saved tick drops with it; a market stall alone keeps the option.)
+        const pickup = { o29: ["delivered", "pickup"], o29p: ["shop"] };
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), pickup))).toEqual(["stockists", "concession", "distributors", "resellers"]);
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { ...pickup, o40: ["own"] }))).not.toContain("own");
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o29: ["pickup"], o29p: ["stall"] }))).toContain("own");
+        expect(ids(offeringOptions("o40", shopOf("Physical product"), { o29: ["delivered"], o29p: ["shop"] }))).toContain("own");
+        // (The Studio / Shop channel and How do you take payments? follow From where?, as they followed Your own shop or studio.)
+        const bristol = segmentOf({ setting: ["shop"] }, [{ questions: { ...pickup, o40: [], o38: ["card"] } }]);
+        expect(purchase(bristol, people).find(entry => entry.name === "Studio / Shop")?.offeringIds).toEqual(["o0"]);
+        expect(effectiveOfferingAnswers(bristol.offerings[0], bristol, people).o38).toEqual(["card"]);
+    });
+
     it("orders by who buys, where they are, the role, where it is given and the activity codes", () => {
         expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business" }), {})).slice(0, 2)).toEqual(["distributors", "resellers"]);
         expect(ids(offeringOptions("o40", shopOf("Physical product", { frame: "business", industry: "trade" }), {}))[0]).toBe("distributors");
