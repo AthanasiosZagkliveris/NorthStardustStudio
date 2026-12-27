@@ -543,4 +543,31 @@ An optional cell on one row: its tick (TickBox), its label beside the tick, and,
 **Accessibility.** Keyboard focus is shown by a ring or outline. Name: the tick: its label's words; the cell: its own name (Note date, Note time, Time of <entry>). Contrast it must hold:
 - the label against the card (panel): at least 4.5:1.
 
+### Eye toggle
+
+A square toggle with a drawn eye that switches a card on or off for the whole plan. Open eye on an outline box while the card is counted; struck-through eye on a filled box while it is switched off.
+
+- **Kind:** toggle button. **Code:** `src/components/controls/EyeButton.tsx`. **Stylesheet:** `src/styles/controls/add-button.css` (also `src/styles/section-tiles/09-segment-frame-and-dialogs.css`).
+- **Parts:** button (the square, the "+" box's); svg: the eye's outline and its pupil; switched off: a strike from top left to bottom right, with a gap in the box's fill on each side.
+- **States:** rest, hover, focus, open, closed, disabled.
+- **Used in:** an Offering's card tile in its Segment's Offerings dialog; an Offering's card head, before its x.
+- **Custom properties it reads:** `--plus-fill`, `--plus-ground`, `--size-box-button`.
+
+| Variant | Where | Note |
+|---|---|---|
+| tile | tile | 32px, at the lower right of an Offering's card tile, 12px from the edges (.eye-box.section-tile-plus) |
+| card | card head | 32px, at the right end of the name's column, before the x (.strategy-box-head > .eye-box) |
+
+| Number | Value |
+|---|---|
+| size | 32 |
+| icon | 24 |
+| strokeWidth | 2 |
+| strikeGap | 6 |
+| insetTile | 12 |
+
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: Include Offering <N>: <name> in the plan. Contrast it must hold:
+- the eye and the stroke (the darker tone) against the card or tile it stands on (card): at least 3:1.
+- switched off: the struck eye (the ground colour) against the fill (fill): at least 3:1.
+
 <!-- /generated:assets -->
