@@ -14,7 +14,9 @@ function walk(dir, out = []) {
     return out;
 }
 const problems = [];
-const files = walk(R + "docs").map(f => path.relative(R, f).replace(/\\/g, "/"));
+const files = walk(R + "docs").map(f => path.relative(R, f).replace(/\\/g, "/"))
+    // (The log's entries waiting to be gathered, docs/09-records/log/, are rows of Records 1, not documents: npm run log:check checks them; standard, section 3.)
+    .filter(f => !f.startsWith("docs/09-records/log/"));
 const numbers = [];
 for (const f of files) {
     const lines = readFileSync(R + f, "utf8").replace(/\r\n/g, "\n").split("\n");

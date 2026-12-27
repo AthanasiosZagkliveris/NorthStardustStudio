@@ -48,12 +48,14 @@ export function brokenAnchors(root = ROOT) {
     const problems = [];
     for (const file of files) {
         const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+        // (A log entry waiting to be gathered is a row of Records 1, so its links are read from there; standard, section 3.)
+        const at = /[\\/]09-records[\\/]log[\\/]/.test(file) ? path.join(root, "docs/09-records/01-log.md") : file;
         let fenced = false;
         for (const line of text.split("\n")) {
             if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; continue; }
             if (fenced) continue;
             for (const m of line.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]*?)#([^)\s]+)\)/g)) {
-                const target = m[1] ? path.resolve(path.dirname(file), decodeURI(m[1])) : file;
+                const target = m[1] ? path.resolve(path.dirname(at), decodeURI(m[1])) : at;
                 if (m[1] && /^[a-z]+:/i.test(m[1])) continue;
                 let heads;
                 try { heads = headingsOf(target); } catch { continue; }
