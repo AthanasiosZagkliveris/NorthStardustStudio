@@ -6,6 +6,7 @@ import { FLOOR_GROUPS, MACHINE_GROUPS, asMachine, asProduction } from "../capabi
 import { asDatesAway } from "../capability/datesAway.ts";
 import { asTasks } from "../capability/tasks.ts";
 import { asOpeningHours } from "../capability/openingHours.ts";
+import { asBreaks } from "../capability/taskbookBreaks.ts";
 import { asPlacements, asSessionPlacements } from "../capability/activityPlacement.ts";
 import { asTaskbookChanges } from "../capability/taskbookPlan.ts";
 import { parseAmount } from "../financial/Amounts.ts";
@@ -1437,6 +1438,7 @@ export function asBusinessCapabilityValue(value: unknown): BusinessCapabilityVal
         // (The Taskbook's Opening Hours and Usual Starts, T6 and T9: kept only once set.)
         ...(source.openingHours !== undefined && source.openingHours !== null ? { openingHours: asOpeningHours(source.openingHours) } : {}),
         ...(Object.keys(timesByPerson(source.usualStarts)).length > 0 ? { usualStarts: timesByPerson(source.usualStarts) } : {}),
+        ...(source.breaks !== undefined && source.breaks !== null ? { breaks: asBreaks(source.breaks) } : {}),
         ...(asSessionPlacements(source.sessions) ? { sessions: asSessionPlacements(source.sessions) } : {}),
         ...(asTaskbookChanges(source.taskbookChanges) ? { taskbookChanges: asTaskbookChanges(source.taskbookChanges) } : {}),
 

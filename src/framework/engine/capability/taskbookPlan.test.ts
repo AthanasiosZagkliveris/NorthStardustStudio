@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { asBusinessCapabilityValue } from "../answers/AnswerUtils.ts";
 import type { PlacingContext } from "./activityPlacement.ts";
 import { newOpeningHours } from "./openingHours.ts";
-import { breakRuleOf, keyDayDate, lowerSlot, planPerson, slotsOf, withUnitLane, type PersonPlanInput, type PlacementSlot, type TaskbookChange } from "./taskbookPlan.ts";
+import { breakRuleOf, leastBreak } from "../legal/BreakRules.ts";
+import { breakLimitsOf, newBreaks } from "./taskbookBreaks.ts";
+import { keyDayDate, lowerSlot, planPerson, slotsOf, withUnitLane, type PersonPlanInput, type PlacementSlot, type TaskbookChange } from "./taskbookPlan.ts";
 import type { BusinessActivityValue } from "./types.ts";
 
 /* THE ORGANISATION PLANNER (the Taskbook Plan v4): defaults by section, slots and Times, the time taken not taken twice, closing time, leave and holidays,
@@ -88,7 +90,36 @@ describe("the organisation planner", () => {
         const blocks = plan([long], { breaks: breakRuleOf("GB") });
         expect(blocks.filter(block => block.isBreak).map(block => block.start + " " + block.end)).toEqual(["12:30 12:50"]);
         expect(blocks.filter(block => !block.isBreak).map(block => block.start + " " + block.end)).toEqual(["09:00 12:30", "12:50 16:20"]);
-        expect(breakRuleOf("US")).toBeNull();
+        expect(breakRuleOf("US")?.meal).toEqual([]);
+    });
+
+    it("lays the Taskbook's break for everyone at its time, at least the law's length for a member of staff, and none on a day whose work ends before it (2026-12-27)", () => {
+        const breaks = { ...newBreaks(), on: true, from: "13:30", to: "14:00" };
+        const day = activity("make", slots([{ id: "w", day: "mon", hours: "7.5", times: "1", start: "09:00" }]));
+        const morning = activity("make", slots([{ id: "w", day: "mon", hours: "3", times: "1", start: "09:00" }]));
+        const breaksOf = (blocks: ReturnType<typeof plan>) => blocks.filter(block => block.isBreak).map(block => block.slotId + " " + block.start + " " + block.end + (block.paid ? " paid" : ""));
+        // (A founder: the break alone, the work split around it; a morning's work takes none.)
+        expect(brief(plan([day], { sharedBreak: breaks })).filter(line => line.startsWith("make"))).toEqual(["make 09:00 13:30", "make 14:00 17:00"]);
+        expect(breaksOf(plan([morning], { sharedBreak: breaks }))).toEqual([]);
+        // (Ireland's staff: 30 minutes past 6 Hrs, not 15 + 15; a longer break typed for the Staff card holds, and its Paid tick.)
+        expect(breaksOf(plan([day], { sharedBreak: { ...breaks, to: "13:45" }, breaks: breakRuleOf("IE") }))).toEqual(["break 13:30 14:00"]);
+        expect(breaksOf(plan([day], { sharedBreak: breaks, breaks: breakRuleOf("IE"), staffBreak: { minutes: "45", paid: true } }))).toEqual(["break 13:30 14:15 paid"]);
+        // (New Zealand: the meal is the shared break; the paid rests stay, each near its hour.)
+        expect(breaksOf(plan([day], { sharedBreak: breaks, breaks: breakRuleOf("NZ") }))).toEqual(["rest-0 11:00 11:10 paid", "rest-1 15:00 15:10 paid", "break 13:30 14:00"]);
+        // (A weekday's own times.)
+        expect(breaksOf(plan([day], { sharedBreak: { ...breaks, days: { ...breaks.days, mon: { from: "12:00", to: "12:30" } } } }))).toEqual(["break 12:00 12:30"]);
+    });
+
+    it("reads the law's break for each place and its least length for the day's Hrs (Research 27 s5)", () => {
+        expect(leastBreak(breakRuleOf("GB"), 6)).toBe(0);
+        expect(leastBreak(breakRuleOf("GB"), 6.5)).toBe(20);
+        expect(leastBreak(breakRuleOf("IE"), 5)).toBe(15);
+        expect(leastBreak(breakRuleOf("CA", "Newfoundland and Labrador"), 8)).toBe(60);
+        expect(leastBreak(breakRuleOf("US", "New York"), 7)).toBe(30);
+        expect(leastBreak(breakRuleOf("US", "Texas"), 9)).toBe(0);
+        expect(breakRuleOf("CA", "Nunavut")?.meal).toEqual([]);
+        expect(breakLimitsOf(breakRuleOf("CA", "Ontario"), ["09:00", "10:00"])).toEqual({ earliest: "", latest: "14:00" });
+        expect(breakLimitsOf(breakRuleOf("US", "Washington"), ["09:00"])).toEqual({ earliest: "11:00", latest: "14:00" });
     });
 
     it("puts the Hrs taken off a row in a row directly below", () => {
