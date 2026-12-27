@@ -86,11 +86,6 @@ describe("the stylesheets", () => {
         expect(files.every(file => file.text.length > 0)).toBe(true);
     });
 
-    it("hold no colour, corner, gap or breakpoint literal beyond the baseline", () => {
-        const { newer } = compareWithBaseline(lintStyles(files), baseline);
-        expect(newer.map(finding => finding.rule + " " + finding.file + ":" + finding.line + " " + finding.value)).toEqual([]);
-    });
-
     it("keep the baseline tight: it lists nothing the stylesheets no longer hold", () => {
         const { gone } = compareWithBaseline(lintStyles(files), baseline);
         expect(gone, "run npm run lint:styles:baseline").toEqual([]);

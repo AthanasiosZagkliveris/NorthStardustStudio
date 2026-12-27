@@ -7,7 +7,7 @@ import {
     createBusinessPartner,
     createBusinessResourceSlot
 } from "../answers/AnswerUtils";
-import { calculatedLines, channelFeeFor, channelFeeRowFor, chargedFeeFor, monthIndexOf, openingStockMonths, revenueFractions } from "./CalculatedLines";
+import { calculatedLines, channelFeeRowFor, chargedFeeFor, monthIndexOf, openingStockMonths, revenueFractions } from "./CalculatedLines";
 import { createDemand, createDemandSource, offeringPayingRevenue, referralOnly } from "../DemandCapacity";
 import { financialForecast, type ForecastTable } from "./FinancialForecast";
 import {
@@ -16,7 +16,7 @@ import {
     consolidateCosts,
     createRevenueStream
 } from "./FinancialModel";
-import { channelFeeOf, createGlobalSettings, feeTaxFactor, feeTaxNote, type GlobalSettingsValue } from "../GlobalSettings";
+import { createGlobalSettings, feeTaxFactor, feeTaxNote, type GlobalSettingsValue } from "../GlobalSettings";
 
 /* I5: the calculated lines (on-costs, fees, royalties, commissions, depreciation, amortisation, inventory, the accumulated start-up row, income tax). */
 
@@ -361,16 +361,9 @@ describe("the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-
         expect(channelFeeRowFor("Wolf & Badger", table, "GB")).toBeUndefined();
         expect(channelFeeRowFor("OnBuy", table, "IE")).toBeUndefined();
     });
-
-    test("a subchannel is matched by its own name, else by its expense cards' names", () => {
-        expect(channelFeeFor(["Etsy", "Etsy listing fees"], table)?.by).toBe("Etsy");
-        expect(channelFeeFor(["Card", "Card reader", "SumUp card reader"], table)).toMatchObject({ by: "SumUp card reader", row: { channel: "SumUp" } });
-        expect(channelFeeFor(["Online Store", "Shopify Basic"], table)).toBeUndefined();
-    });
-
     test("the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)", () => {
-        const etsy = channelFeeRowFor("Etsy", table)!;
-        expect(channelFeeOf(etsy, 95, 1)).toBeCloseTo(10.78, 1);
+        const etsy = chargedFeeFor("Etsy", { ...createGlobalSettings(), channelFees: table }, "", "GBP")!;
+        expect(95 * etsy.percent / 100 + etsy.perOrder).toBeCloseTo(10.78, 1);
     });
 });
 

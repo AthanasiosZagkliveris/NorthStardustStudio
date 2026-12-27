@@ -65,26 +65,6 @@ export function actionPlacements(segment: BusinessSegmentEngagementValue): Actio
     return placements;
 }
 
-/** The number of one line of the table. */
-export function orderAt(placements: readonly ActionPlacement[], channelId: string, stage: string, line: number): number | undefined {
-    return placements.find(entry => entry.channelId === channelId && entry.stage === stage && entry.line === line)?.order;
-}
-
-/** The action that has a total order number ("#12" is 12), if any. */
-export function actionAtOrder(placements: readonly ActionPlacement[], order: number): string | undefined {
-    return placements.find(entry => entry.order === order)?.actionId;
-}
-
-/**
- * Reads "#12" (a hash and digits, nothing else, spaces around allowed)
- * as 12; anything else is not a number.
- */
-export function parseOrderReference(text: string): number | undefined {
-    const match = /^\s*#\s*(\d+)\s*$/.exec(text);
-    const order = match ? Number(match[1]) : NaN;
-    return Number.isSafeInteger(order) && order > 0 ? order : undefined;
-}
-
 /**
  * An action's number (the same wherever it stands; asked by channel for
  * the resource cards, which read their channel's rows).
@@ -92,34 +72,6 @@ export function parseOrderReference(text: string): number | undefined {
 export function orderIn(placements: readonly ActionPlacement[], actionId: string, channelId: string): number | undefined {
     return (placements.find(entry => entry.actionId === actionId && entry.channelId === channelId)
         ?? placements.find(entry => entry.actionId === actionId))?.order;
-}
-
-/** The rows (channel at a stage) that hold an action. */
-function actionRows(placements: readonly ActionPlacement[], actionId: string): ActionPlacement[] {
-    const seen = new Set<string>();
-    return placements.filter(entry => {
-        const key = entry.channelId + "|" + entry.stage;
-        if (entry.actionId !== actionId || seen.has(key)) {
-            return false;
-        }
-        seen.add(key);
-        return true;
-    });
-}
-
-/** The actions placed in more than one row, each once, in table order. */
-function sharedActionIds(placements: readonly ActionPlacement[]): string[] {
-    const ids = [...new Set(placements.map(entry => entry.actionId))];
-    return ids.filter(id => actionRows(placements, id).length > 1);
-}
-
-/**
- * Which place (0, 1, 2 ...) each shared action takes in the shared
- * palette: its position among them. The hue is `markHue(place)`, the
- * pattern `markPattern(place)`: past six they go round with a pattern.
- */
-export function sharedColours(placements: readonly ActionPlacement[]): Map<string, number> {
-    return new Map(sharedActionIds(placements).map((id, index) => [id, index]));
 }
 
 /** The hue (0..5) of a place in a palette. */
@@ -136,40 +88,6 @@ export function markPattern(place: number): MarkPattern {
 export function markTint(kind: "shared" | "resource", place: number): string {
     const pattern = markPattern(place);
     return "tint-" + kind + "-" + (markHue(place) + 1) + (pattern === "solid" ? "" : " tint-pattern-" + pattern);
-}
-
-/**
- * The paint of a 4px connection line made of one or more places (a
- * resource's places split top to bottom in equal parts): CSS values for
- * background-image, -size and -position. A solid place is its mark ink; a
- * striped one 4px diagonal bands of it and the contrasting `--pattern-alt`
- * (colors.css); a cross-hatch the same two crossed. Every place is its own
- * layer in its own part of the line, so patterns can sit side by side.
- */
-export function connectionPaint(kind: "shared" | "resource", places: readonly number[]): { image: string; size: string; position: string } {
-    const part = 100 / Math.max(1, places.length);
-    const layers = places.map((place, at) => {
-        const ink = "hsl(var(--" + kind + "-hue-" + (markHue(place) + 1) + ") var(--theme-mark-ink))";
-        const pattern = markPattern(place);
-        const image = pattern === "solid"
-            ? ["linear-gradient(" + ink + ", " + ink + ")"]
-            : pattern === "stripes"
-                ? ["repeating-linear-gradient(45deg, " + ink + " 0 4px, var(--pattern-alt) 4px 8px)"]
-                : [
-                    "repeating-linear-gradient(90deg, var(--pattern-alt) 0 1px, transparent 1px 6px)",
-                    "repeating-linear-gradient(0deg, var(--pattern-alt) 0 1px, " + ink + " 1px 6px)"
-                ];
-        return {
-            image,
-            size: image.map(() => "100% " + part + "%").join(", "),
-            position: image.map(() => places.length > 1 ? "0 " + (at * 100 / (places.length - 1)) + "%" : "0 0").join(", ")
-        };
-    });
-    return {
-        image: layers.flatMap(layer => layer.image).join(", "),
-        size: layers.map(layer => layer.size).join(", "),
-        position: layers.map(layer => layer.position).join(", ")
-    };
 }
 
 /** Which place in the resource palette each resource of the Segment takes: its position among those linked. */

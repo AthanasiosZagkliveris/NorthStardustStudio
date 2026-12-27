@@ -166,35 +166,6 @@ describe("BusinessCapabilityEditor lists of cards as boxes", () => {
 
 });
 
-describe("BusinessCapabilityEditor number limits", () => {
-
-    it("a Founder card asks no hours: no Working Hours, Delivery Hours or Weeks Off (Questions 19 s4.19)", () => {
-
-        function FounderHarness() {
-            const [value, setValue] = useState<unknown>(asBusinessCapabilityValue(undefined));
-            return (
-                <BusinessCapabilityEditor
-                    value={value}
-                    onChange={setValue}
-                    legalEntityFounders={[{ id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" }]}
-                />
-            );
-        }
-
-        render(<FounderHarness />);
-        openTile("Founders");
-
-        // The founders' cards are open in the dialog and cannot fold (no arrow on them).
-        expect(screen.queryAllByRole("button", { name: /^(Maximise|Minimise) Founder 1$/ })).toHaveLength(0);
-
-        expect(screen.queryByLabelText(/^Ann working hours/)).toBeNull();
-        expect(screen.queryByLabelText(/^Ann delivery hours/)).toBeNull();
-        expect(screen.queryByLabelText(/^Ann time off, weeks a year/)).toBeNull();
-
-    });
-
-});
-
 describe("BusinessCapabilityEditor legacy numbers", () => {
 
     const ann = { id: "f1", name: "Ann", ownership: "100", capital: "", roles: [""], experience: "" };

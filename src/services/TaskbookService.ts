@@ -441,6 +441,11 @@ export function taskbookLog(organizationId: string, today: string = todayIsoDate
     return next;
 }
 
+/** The Log as saved, read only: for a first draw, which must not write (the Taskbook brings it up to yesterday after it is drawn, with taskbookLog). */
+export function savedTaskbookLog(organizationId: string): TaskbookLogValue {
+    return asTaskbookLog(OrganizationService.getTaskbookLog(organizationId));
+}
+
 /** Saves the Log's records as edited (a record changed, added or taken away), keeping the last day written. */
 export function saveTaskbookLog(organizationId: string, records: LogRecordValue[]): void {
     const log = asTaskbookLog(OrganizationService.getTaskbookLog(organizationId));

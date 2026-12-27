@@ -1,7 +1,7 @@
 import { describe, expect, test, it } from "vitest";
 import { segmentIdentityOf } from "./SegmentContext";
 import { asBusinessEngagementValue, asBusinessFoundationValue, createBusinessChannel } from "./answers/AnswerUtils.ts";
-import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, demandSourceKey, withAnswerSources, offeringRoute, firstSourceKind, segmentHelpPlaces } from "./JourneySuggestions.ts";
+import { DEFAULT_RELATIONSHIP_TYPE, autoRelationshipTypes, offeringRelationshipsFor, demandSuggestions, journeySuggestions, relationshipTypesOf, suggestionMet, withAnswerChannels, dismissedAfter, channelKey, startGoals, funnelIsTrial, demandSourceOf, withAnswerSources, offeringRoute, firstSourceKind, segmentHelpPlaces } from "./JourneySuggestions.ts";
 import { createDemand, createDemandSource } from "./DemandCapacity.ts";
 import { relationshipTypeLabel } from "./businessFoundation/engagementReaders.ts";
 import { effectiveProfileAnswers } from "./answers/EffectiveAnswers.ts";
@@ -380,11 +380,10 @@ describe("relationship types and Customer Sources from the answers", () => {
         const grown = withAnswerSources(made, segment, offering.id, [site, board, landing], false)!;
         expect(grown.sources.length).toBe(1);
         expect(grown.sources[0].channelIds).toEqual(["site", "board", "landing"]);
-        expect(demandSourceKey(grown.sources[0])).toBe("funnel|group:Sales funnel");
         // (Nothing new: the same value.)
         expect(withAnswerSources(made, segment, offering.id, [site, board], false)).toBe(made);
         // (No source is removed by hand: one gone while its answer stands is made again; a removal saved before is not read. Owner, 2026-12-16 14:02 UTC.)
-        const removed = { ...made, sources: [], dismissed: [demandSourceKey(made.sources[0])] } as typeof made;
+        const removed = { ...made, sources: [], dismissed: ["funnel|group:Sales funnel"] } as typeof made;
         expect(withAnswerSources(removed, segment, offering.id, [site, board], false)!.sources.map(source => source.type)).toEqual(["funnel"]);
         // (A source saved by hand keeps its figures and takes its kind's channels: a kind never twice; owner, 2026-11-16 20:29.)
         const hand = { ...createDemand(), sources: [{ ...createDemandSource("funnel", "site"), id: "mine", estimate: "4" }] };

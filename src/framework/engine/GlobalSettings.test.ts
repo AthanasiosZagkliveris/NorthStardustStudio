@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { asGlobalSettings, capitalisationLimitOf, channelFeeOf, createChannelFeeRow, createGlobalSettings, targetReserveMonthsOf, usefulLifeOf } from "./GlobalSettings";
-import { CHANNEL_FEE_DATA, CHANNEL_FEE_PROVIDERS, FEE_COUNTRIES, K1_PROVIDERS, paymentServiceName, providerOffered } from "./channels/ChannelFeeData";
+import { asGlobalSettings, capitalisationLimitOf, createChannelFeeRow, createGlobalSettings, targetReserveMonthsOf, usefulLifeOf } from "./GlobalSettings";
+import { CHANNEL_FEE_DATA, CHANNEL_FEE_PROVIDERS, FEE_COUNTRIES, K1_PROVIDERS, providerOffered } from "./channels/ChannelFeeData";
 import { ownFeeChannelNames, resetChannelFees, shownChannelFees } from "./financial/CalculatedLines";
 import { asBusinessEngagementValue } from "./businessFoundation/engagementReaders";
 import { BUSINESS_CHANNEL_CATEGORIES } from "./businessFoundation/channelCategories";
@@ -142,12 +142,6 @@ describe("the readers", () => {
         expect(targetReserveMonthsOf({ ...settings, targetReserveMonths: "" })).toBe(3);
     });
 
-    it("work out the channel fee of the cost model: Stripe (UK cards, checked 14/11/2026) on 100,000 and 4,000 orders is 2,800", () => {
-        const stripe = createGlobalSettings().channelFees.find(row => row.channel === "Stripe")!;
-        expect(channelFeeOf(stripe, 100000, 4000)).toBe(2800);
-        expect(channelFeeOf({ ...createChannelFeeRow(), commission: "25" }, 1000, 0)).toBe(250);
-    });
-
 });
 
 /* THE CHANNEL FEE DATA (owner, 2026-11-15 15:10 and 15:11): every listed provider in each of the six countries; the screen shows what the answers use. */
@@ -185,13 +179,11 @@ describe("the channel fee data", () => {
         expect(read).toHaveLength(v3.length);
     });
 
-    it("never offers a provider where it does not sell, and names Zettle PayPal Point of Sale in the US", () => {
+    it("never offers a provider where it does not sell", () => {
         expect(providerOffered("Square", "NZ")).toBe(false);
         expect(providerOffered("Square", "GB")).toBe(true);
         expect(providerOffered("Folksy", "US")).toBe(false);
         expect(providerOffered("Folksy", undefined)).toBe(true);
-        expect(paymentServiceName("Zettle", "US")).toBe("PayPal Point of Sale");
-        expect(paymentServiceName("Zettle", "GB")).toBe("Zettle");
     });
 
     it("holds a row for every listed provider and marketplace in each of the six countries", () => {

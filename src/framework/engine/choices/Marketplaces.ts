@@ -1,6 +1,6 @@
 import { schemeKeyOf } from "../ActivityClassification.ts";
 import { kindsFromCode, physicalFromCodes, roleFromCodes } from "../legal/OfferingActivities.ts";
-import { CHANNEL_FEE_DATA, providerOffered } from "../channels/ChannelFeeData.ts";
+import { feeRowStatuses, providerOffered } from "../channels/ChannelFeeData.ts";
 
 /*
     THE MARKETPLACES A SEGMENT IS OFFERED (K1, the plan "Segment card & Business System unlock", section 2; owner's go 2026-12-23 20:37 UTC+2, "Build it").
@@ -246,12 +246,12 @@ const BEFORE_K1: readonly string[] = ["etsy", "amazon", "ebay", "noths", "folksy
  * a marketplace K1 added is offered only in a country where its fee row is checked on its own pages.
  */
 function feeChecked(entry: Marketplace, country: string): boolean {
-    return BEFORE_K1.includes(entry.id) || CHANNEL_FEE_DATA.some(row => row.provider === entry.provider && row.country === country && row.status === "checked");
+    return BEFORE_K1.includes(entry.id) || feeRowStatuses().has(entry.provider + "|" + country + "|checked");
 }
 
 /** Whether a marketplace waits for its fee in every country: not offered anywhere, and not yet a subchannel or an option. */
 export function awaitingFee(entry: Marketplace): boolean {
-    return !BEFORE_K1.includes(entry.id) && !CHANNEL_FEE_DATA.some(row => row.provider === entry.provider && row.status === "checked");
+    return !BEFORE_K1.includes(entry.id) && !feeRowStatuses().has(entry.provider + "|*|checked");
 }
 
 /** Where a marketplace sells: its own countries and the fee data's; a new one only where its fee is checked. */
